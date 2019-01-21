@@ -132,6 +132,8 @@ import './codeMaintenance/gtEscalation/gtEscalation';
 import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 import './correctiveAction/caAdministration/caCodeMaintenance/caCategory/caCategory';
 import './correctiveAction/caAdministration/caCodeMaintenance/caHumanFactoryCategory/caHumanFactoryCategory';
+import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
+import chProcessReportType from './complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType';
 
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
@@ -257,6 +259,10 @@ export default angular.module( 'app.components', [
     'app.rimasterrelation',
     'app.rimaintenance',
     'app.cacategory',
+    'app.chlettertype',
+    'app.cahumanfactorycategory',
+    chProcessReportType.name,
+    'app.cahumanfactorycategory'
     'app.cahumanfactorycategory',
     'app.tmclassscheduling'
 ] )

@@ -1,4 +1,4 @@
-// LINT_TAG C9338CDF309D78046F8336AD98C844800BD3F5D222E31712455E65C4469C9F4A
+// LINT_TAG E2014CCEDC81C28FEAE51DA9B1760A5C1BCB85B83119D7AB8696AF24CF3E8750
 'use strict';
 import $log from 'hlog';
 
@@ -18,6 +18,30 @@ class chProductComplaintService {
     getMemoText(request) {
         return this.dataService.getMemo(request).then(result => result.data);
     }
+
+    getChLetterList(request) {
+        return this.dataService.getChLetterList(request).then(result => result.data);
+    }
+
+    getNextStatusAssignTo(request){
+        return this.dataService.getNextStatusAssignToCh(request).then(result => result.data);
+    }
+
+    getApprovalData(request){
+        return this.dataService.getApprovalData(request).then(result => result.data);
+    }
+
+    // loadComplaintCodeBasedOnChTypeForCh(request){
+    //     return this.dataService.loadComplaintCodeBasedOnChTypeForCh(request).then(result => result.data);
+    // }
+
+    // loadProductGroupBasedOnChTypeForCh(request){
+    //     return this.dataService.loadProductGroupBasedOnChTypeForCh(request).then(result => result.data);
+    // }
+
+    // loadProductSubGroupBasedOnChTypeForCh(request){
+    //     return this.dataService.loadProductSubGroupBasedOnChTypeForCh(request).then(result => result.data);
+    // }
 
     reassignCh(request){
         return this.dataService.reassignCh(request).then(result => result.data);
@@ -47,9 +71,6 @@ class chProductComplaintService {
          return this.dataService.getDefectCodesBasedOnProcCodeForCh(request).then(result => result.data);
     }
 
-    getDefectCodeBasedOnDefLocationForCh(request){
-        return this.dataService.getDefectCodeBasedOnDefLocationForCh(request).then(result => result.data);
-    }
 
     validatePartNum(request){
         return this.dataService.validatePartNum(request).then(result => result.data);
@@ -65,14 +86,6 @@ class chProductComplaintService {
 
     getChRecord(request) {
         return this.dataService.getChRecord(request).then(result => result.data);
-    }
-
-    getApprovalData(request){
-        return this.dataService.getApprovalData(request).then(result => result.data);
-    }
-
-    getNextStatusAssignTo(request){
-        return this.dataService.getNextStatusAssignTo(request).then(result => result.data);
     }
 
     checkModifyChline(request) {
@@ -105,6 +118,32 @@ class chProductComplaintService {
                 dataField: 'sn',
                 caption: lang.SERIAL_NUMBER,
                 width: 110
+            }
+        ];
+        return columns;
+    }
+
+    getLetterListGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'chLetter',
+                caption: lang.LETTER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'quantity',
+                caption: lang.QUANTITY,
+            },
+            {
+                alignment: 'center',
+                dataField: 'complaintCode',
+                caption: lang.COMPLAINT_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'complaintCodeDescription',
+                caption: lang.DESCRIPTION
             }
         ];
         return columns;

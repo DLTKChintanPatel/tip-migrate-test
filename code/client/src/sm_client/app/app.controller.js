@@ -2813,7 +2813,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('ACfrmLoginIdSetup318'),
                                         "name": lang.GT_MASTER,
-                                        "url": "app.gtmaster.gtmasterquery",// app.gageandtool.gtprocess
+                                        "url": "app.gtmaster.gtmastergridview",// app.gageandtool.gtprocess
                                         //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
                                     },
                                     {
@@ -3260,6 +3260,23 @@ class AppController extends ComponentController {
                             },
                             {
                                 "name": lang.GENERAL
+                            },
+                            {
+                                "name": lang.MODULE_SETUP,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChStandardLetter506'),
+                                        "name": lang.CH_LETTER_TYPE,
+                                        "url": "app.chlettertype.chlettertypelist",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChStandardLetter506 ? this.userData.menuAccessMap.CHfrmChStandardLetter506.accessType : "N")
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmCaProcessReport416'),
+                                        "name": lang.CA_PROCESS_REPORT_TYPE,
+                                        "url": "app.chprocessreporttype.chprocessreporttypelist",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaProcessReport416 ? this.userData.menuAccessMap.CAfrmCaProcessReport416.accessType : "N"
+                            }
+                        ]
                             }
                         ]
                     },
@@ -3531,6 +3548,12 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.partgroup.partgroupquery",
                                         "isVisible": this.userCanViewPage('MDfrmPartGroup953'),
                                         "accessType": this.userData.menuAccessMap.MDfrmPartGroup953 ? this.userData.menuAccessMap.MDfrmPartGroup953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmProcess953'),
+                                        "name": lang.PROCESS_CODE,
+                                        "url": "app.codemaintenance.programcode.programcodequery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmProcess953 ? this.userData.menuAccessMap.MDfrmProcess953.accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('MDfrmProgram953'),

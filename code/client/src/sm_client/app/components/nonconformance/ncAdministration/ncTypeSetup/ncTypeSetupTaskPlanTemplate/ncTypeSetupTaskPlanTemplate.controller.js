@@ -1,4 +1,4 @@
-// LINT_TAG 76D60341C1243658AA1F9C2236FE2EA6B3B22CC5C0109D20B396BBDD9D294A4E
+// LINT_TAG 2EFC328080E9814123610A109956620E879E2BA7ED44BADD6ABF6DEC34062A30
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -132,9 +132,9 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
         warningMessOkAction();
     }
     
-    getTaskPlanTemplateNcTypeListGridConfig(self){
+    getTaskPlanTemplateNcTypeListGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getTaskPlanTemplateNcTypeListColumn( this.vari[0] );
+        gridConfig.columns = self.getTaskPlanTemplateNcTypeListColumn( self.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -150,9 +150,7 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
         };
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": this.gridCanEdit,
-            // "allowDeleting": this.gridCanEdit,
-            // "allowAdding":   this.gridCanEdit,
+            "allowUpdating": self.gridCanEdit,
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -160,11 +158,11 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
             superOnContentReady(e); 
             var dataGrid = getGridInstance( self.taskPlanTemplateNcTypeListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 && !this.newRecIndex) {
+            if ( keys.length == 0 && !self.newRecIndex) {
                 self.selectedRelationIndex = 0;
                 e.component.selectRowsByIndexes( 0 );
             } else {
-                e.component.selectRowsByIndexes(this.newRecIndex);
+                e.component.selectRowsByIndexes(self.newRecIndex);
             }
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
@@ -175,21 +173,11 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
             }
             $.each( columns, ( index, col ) => {
                 if(col.dataField === 'disposition'){
-                    // col.cellTemplate = (container, options) => {
-                    //     if (options.data.disposition) {
-                    //         container.append(`${options.data.disposition} `);
-                    //     } else {
-                    //         container.append(`${""} `);
-                    //     }
-                    //     // if (self.domain.ncType.businessUnit == self.userData.businessUnit) {
-                    //     //     container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridDispositionCode(${options.rowIndex})"></i>`)(self.scope));
-                    //     // }
-                    // };
-                    if(this.domain.dispositionCodeList && this.domain.dispositionCodeList.length > 0) {
+                    if(self.domain.dispositionCodeList && self.domain.dispositionCodeList.length > 0) {
                         col.lookup = {
                             "dataSource": function (options) {
                                 var dataSourceConfiguration = {
-                                    store: this.domain.dispositionCodeList
+                                    store: self.domain.dispositionCodeList
                                 };
                                 return dataSourceConfiguration;
                             },
@@ -204,8 +192,8 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
                         } else {
                             container.append(` `);
                         }
-                        if (this.domain.ncType.businessUnit === this.userData.businessUnit) {
-                            container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openTaskPlanTemplatesGrid(${options.rowIndex})"></i>`)(this.scope));
+                        if (self.domain.ncType.businessUnit === self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openTaskPlanTemplatesGrid(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                 }
@@ -229,24 +217,24 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             let index = self.taskPlanTemplateNcTypeList.indexOf(e.data);
-            if (index != self.selectedRelationIndex || this.domain.ncType.businessUnit != this.userData.businessUnit) {
+            if (index != self.selectedRelationIndex || self.domain.ncType.businessUnit != self.userData.businessUnit) {
                 e.cancel = true;
             }
         };
         gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
-            if (e.data && (e.data.businessUnit != this.userData.businessUnit ) ) {
-                this.disableDeleteButton = true;
+            if (e.data && (e.data.businessUnit != self.userData.businessUnit ) ) {
+                self.disableDeleteButton = true;
                 e.component.columnOption("disposition", "allowEditing", false);
                 e.component.columnOption("templateName", "allowEditing", false);
             } else {
-                this.disableDeleteButton = false;
+                self.disableDeleteButton = false;
                 e.component.columnOption("disposition", "allowEditing", true);
                 e.component.columnOption("templateName", "allowEditing", true);
             }
 
-            if (this.isGridDataModified == false) {
-                 this.newRecIndex = e.rowIndex;
+            if (self.isGridDataModified == false) {
+                 self.newRecIndex = e.rowIndex;
             }
             e.component.selectRowsByIndexes(e.rowIndex);
         }
@@ -272,13 +260,9 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
-            // if ( this.itemMasterRecord.businessUnit != this.userData.businessUnit ) {
-            //     e.cancel = true;
-            // } else {
-                let defer = $.Deferred();
-                this.deleteRow( e.data, defer, e);
-                e.cancel = defer.promise();
-            // }
+            let defer = $.Deferred();
+            self.deleteRow( e.data, defer, e);
+            e.cancel = defer.promise();
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.taskPlanTemplateNcTypeListGridContainer, self.taskPlanTemplateNcTypeListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {

@@ -1,6 +1,6 @@
 <div id="reporting" class="white-bk">
     <div class="row">
-        <div class="col-md-5 col-sm-5">
+        <div class="col-md-4 col-sm-4">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
                 <input type="text" class="form-control"  ng-model="vm.domain.loginIdQuery.loginid" tolowercase="true">
@@ -96,7 +96,7 @@
                 <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.project" capitalize="true"><span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
-        <div class="col-md-2 col-sm-2">
+        <div class="col-md-3 col-sm-3">
             <div class="pull-right">
                 <div dx-check-box='{value: true}' ng-model="vm.domain.loginIdQuery.activeRecords"></div><label>{{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
