@@ -1,4 +1,4 @@
-// LINT_TAG C7CC7E23407BB6432706831F52EEC2C416EAA76F6CD5040FBBB835633E16B0F8
+// LINT_TAG C1F87190356009C37EF25E909CA5C934C26C828043FEF76DCF341CC3F784F001
 'use strict';
 import $log from 'hlog';
 
@@ -23,6 +23,7 @@ class RiMaintenanceDomain {
     clear() {
         // General 
         this.recordIsEdited = false;
+        this.subrecordIsEdited = false;
 
         // List Tab
         this.riMaintenanceListData = [];

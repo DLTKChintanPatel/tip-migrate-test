@@ -1,4 +1,4 @@
-// LINT_TAG 924A11B49D5AF0222FB01232E5ABE352EB22CEB8B86DA780C3EFEC3AFE2C5773
+// LINT_TAG 53B6DE6BAF79FF040C3C2BAADD36DB86AC98061FE0D9424D2B30B5BE2A4CB40D
 'use strict';
 
 class Enums {
@@ -124,6 +124,10 @@ class Enums {
         this.SFE_INTCUSTDATA_GRID_CONTAINER = 'sfeinternalcustomergrid';
         this.SFE_TRANSACTIONS_GENERIC_NAME = 'sfetransactions';
         this.SFE_TRANSACTIONS_GRID_CONTAINER = 'transGridContainer';
+
+        // GT grids
+        this.GT_MASTER_LIST_GRID_CONTAINER = 'gtMasterListGridContainer';
+        this.GT_MASTER_LIST_GENERIC_NAME = 'gtMasterList';
 
         // MRU
         this.MRUWORKORDER = "workorder";
@@ -703,10 +707,17 @@ class Enums {
         this.MANUFACTURER_SITE_LIST_GRID_CONTAINER = 'manufacturerSiteCodeMaintenanceListGridContainer';
         this.MANUFACTURER_SITE_LIST_GENERIC_NAME = 'manufacturerSiteCodeMaintenanceListGridGenericName';
         
-        
         //Source Code
         this.SOURCE_CODE_GRID_CONTAINER = 'sourceCodeGridContainer';
         this.SOURCE_CODE_GRID_GENERIC_NAME = 'sourceCodeGridGenericName';
+        
+        // Ch Letter Type
+        this.CH_LETTER_TYPE_LIST_GRID_CONTAINER = 'chLetterTypeListGridContainer';
+        this.CH_LETTER_TYPE_LIST_GENERIC_NAME = 'chLetterTypeListGridGenericName';
+
+        //CH Process Report Type
+        this.CH_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "chProcessReportTypeListGridContainer";
+        this.CH_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "chProcessReportTypeListGridGenericName";
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 2E8994C7C3337BA82C387A1069678AC2BAB70B56D7890D6EBE92DBAC417F53D3
+// LINT_TAG 2A1AC14AE31BBAC74739186AA790DA91FBB65129BF6ABDD96EF4A1AF736761E3
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from './nonconformance.controller';
@@ -6,8 +6,8 @@ import NonconformanceController from './nonconformance.controller';
 //This controller is used by the correctiveAction directive.  It just passes the name to correctiveActionController
 //Place any required functionality for correctiveAction state in correctiveActionController, not here. 
 class NonconformanceStateController extends NonconformanceController{
-      constructor(dataService, nonconformancedomain,nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout, $location){
-        super('nonconformance', dataService, nonconformancedomain,nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout, $location);
+      constructor(dataService, nonconformancedomain,nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout, $location, messageDialogBoxService){
+        super('nonconformance', dataService, nonconformancedomain,nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout, $location, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
         if( this.userData.moduleId == this.enums.MODULE_NAME.SFE ){

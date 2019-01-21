@@ -1,4 +1,4 @@
-// LINT_TAG 3C4C103C8CD9137357D027A84C564D92F508BB79426D2DFEFF9CEE40A283C55
+// LINT_TAG E638146C724EABB4691732B0BA59C4AEFA8C3B008CABC2BAC20CA273ADB9A2DD
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,7 +18,6 @@ import tmTrainingMethod from './tmAdministration/tmCodeMaintenance/tmTrainingMet
 import tmSurveyFollowUpFreq from './tmAdministration/tmCodeMaintenance/tmSurveyFollowUpFreq/tmSurveyFollowUpFreq';
 import tmRoomSetup from './tmAdministration/tmCodeMaintenance/tmRoomSetup/tmRoomSetup';
 import tmTrainingType from './tmAdministration/tmCodeMaintenance/tmTrainingType/tmTrainingType';
-
 import tmSetup from './tmAdministration/tmSetup/tmSetup';
 
 let trainingManagementComponent = function () {

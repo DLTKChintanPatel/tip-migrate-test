@@ -1,4 +1,4 @@
-// LINT_TAG C192BCAD59DA431E66F9285BA245BF654DC68D6FA9629F574FC9E1DFF14B83A
+// LINT_TAG D374CBB66630C9DCF8926A76B4253804D63A245A344956E2738FA2062AD01273
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -630,9 +630,9 @@ class CorrectiveActionController extends ComponentController {
     }
 
     reassignCaPrompt () {
-        let caRecord = this.domain.getCaRecord();
-
-        if ( !this.isNullOrEmpty( caRecord.casn ) ) {
+        this.caRecord = this.domain.getCaRecord();
+        this.caType = this.domain.getCaType();
+        if ( !this.isNullOrEmpty( this.caRecord.casn ) ) {
             if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element( '#warningMess' ).modal( 'show' );
@@ -657,13 +657,14 @@ class CorrectiveActionController extends ComponentController {
                 "newCaWhoResp":      newWhoResp,
                 "isSupplier":        this.userData.restrictSupplier ? true : false
             };
+            let self = this;
             this.dataService.reassignCa( params ).then( data =>{
                 if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
+                    self.warningMessage = data.data.message;
                     angular.element( '#warningMess' ).modal( 'show' );
                 } else {
-                    this.updateCaRecordFieldAfterReassign( data.data.caRecord );
-                    this.warningMessage = this.vari[0].CA_REASSIGNED_TO + " " + data.data.caRecord.caWhoResp;
+                    self.updateCaRecordFieldAfterReassign( self, data.data.caRecord );
+                    self.warningMessage = self.vari[0].CA_REASSIGNED_TO + " " + data.data.caRecord.caWhoResp;
                     angular.element( '#warningMess' ).modal( 'show' );
                 }
             } );
@@ -673,17 +674,17 @@ class CorrectiveActionController extends ComponentController {
         }
     }
 
-    updateCaRecordFieldAfterReassign ( data ) {
-        let caRecord = this.domain.getCaRecord();
+    updateCaRecordFieldAfterReassign ( self, data ) {
+        let caRecord = self.domain.getCaRecord();
         caRecord.whoModified = data.whoModified;
-        caRecord.dateModified = data.dateModified;
+        caRecord.dateModified = self.frmtDateToDate(data.dateModified);
         caRecord.revision = data.revision;
-        caRecord.nextEscDate = data.nextEscDate;
+        caRecord.nextEscDate = self.frmtDateToDate(data.nextEscDate);
         caRecord.lastEscLoginId = data.lastEscLoginId;
         caRecord.caWhoResp = data.caWhoResp;
         caRecord.correctPk = data.correctPk;
-        this.domain.setCaRecord( caRecord );
-        super.setHeaderInfo( caRecord, this.parentScope );
+        self.domain.setCaRecord( caRecord );
+        super.setHeaderInfo( caRecord, self.parentScope );
     }
 
     constructDownloadForm () {

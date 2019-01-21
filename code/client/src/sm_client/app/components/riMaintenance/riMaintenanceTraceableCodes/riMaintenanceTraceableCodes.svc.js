@@ -1,4 +1,4 @@
-// LINT_TAG 84E1C2919BF0F8B2FBBE1BDB89353494DB2A2E4CB5D723F5FA26873172FF77D7
+// LINT_TAG B13C294ABF5D7017BB1072F8E1D3FBF08495E422AC83643A09C659D2D12136AB
 'use strict';
 
 class ReceivingInspectionTraceableCodesService {
@@ -15,7 +15,7 @@ class ReceivingInspectionTraceableCodesService {
     }
 
     updateSaveRiTransact(params) {
-        return this.dataService.updateSaveRiTransact(params.then(result => result.data));
+        return this.dataService.updateSaveRiTransact(params).then(result => result.data);
     }
 
     getListGridColumns(lang){
@@ -27,7 +27,7 @@ class ReceivingInspectionTraceableCodesService {
                 caption: lang.SERIAL_NUMBER
             },
             {
-                allowEditing: false,
+                allowEditing: true,
                 alignment: 'center',
                 dataField: 'dateCode',
                 caption: lang.DATE_CODE
@@ -39,7 +39,7 @@ class ReceivingInspectionTraceableCodesService {
                 caption: lang.LOT_CODE
             },
             {
-                allowEditing: false,
+                allowEditing: true,
                 alignment: 'center',
                 dataField: 'heatCode',
                 caption: lang.HEAT_CODE

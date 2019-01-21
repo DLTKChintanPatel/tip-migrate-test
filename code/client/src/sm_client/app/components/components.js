@@ -1,4 +1,4 @@
-// LINT_TAG E56F851FD99AA3FB62B58FA014BDB77432C01B5748F1DE53178403CA91CB5D68
+// LINT_TAG 4CF5B1042C518CF8678D9BA5EC98941C174635F6B41E7E1035D8B1DF5A2FAC15
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -83,7 +83,7 @@ import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalR
 //import './dmType/dmTypeList/dmTypeList';
 import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
-
+import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 import './codeMaintenance/specificCalibration/specificCalibration';
@@ -131,6 +131,9 @@ import './codeMaintenance/assetTransaction/assetTransaction';
 import './codeMaintenance/gtEscalation/gtEscalation';
 import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 import './correctiveAction/caAdministration/caCodeMaintenance/caCategory/caCategory';
+import './correctiveAction/caAdministration/caCodeMaintenance/caHumanFactoryCategory/caHumanFactoryCategory';
+import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
+import chProcessReportType from './complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType';
 
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
@@ -255,6 +258,10 @@ export default angular.module( 'app.components', [
     'app.issuetoupdate',
     'app.rimasterrelation',
     'app.rimaintenance',
-    'app.cacategory'
+    'app.cacategory',
+    'app.chlettertype',
+    'app.cahumanfactorycategory',
+    chProcessReportType.name,
+    'app.tmclassscheduling'
 ] )
     .controller( 'ComponentController', ComponentController );

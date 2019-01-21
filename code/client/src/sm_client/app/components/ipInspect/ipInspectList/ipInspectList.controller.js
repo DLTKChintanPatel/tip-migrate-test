@@ -1,4 +1,4 @@
-// LINT_TAG 1D4D231BE9990D69DA4B41CE70C2813A3942F93CD79060475C9942AEE749ADA8
+// LINT_TAG 4A5E4DCA8FA5774ECEC03AB549B3AB1CEDFB8AF98EF1DEFD3011F9292CD9CC88
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -90,12 +90,12 @@ class IpInspectListController extends IpInspectController {
         var self = this;
         if ( this.vari ) {
             this.ipInspectListGridConfig = this.getListGridConfig( this.vari[0] );
-            this.getGridData( this.vari[0] );
+            this.getGridData();
         } else {
             $scope.$on( 'LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
                 self.ipInspectListGridConfig = self.getListGridConfig( self.vari[0] );
-                self.getGridData( self.vari[0] );
+                self.getGridData();
             } );
         }
 
@@ -238,7 +238,7 @@ class IpInspectListController extends IpInspectController {
         return gridConfig;
     }
 
-    getGridData ( lang ) {
+    getGridData ( ) {
         var self = this;
         if ( this.domain.locus === 'SFE' ) {
             if ( this.domain.step ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 925D38412024F31798A60A02FAD9AC3E9B78982B64ED7A7F9F6CC00BFEE6E6CF
+// LINT_TAG 9039037085CC76B33616F6A62A10833E990FD864BB6944D684694FBBA9127586
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2324,7 +2324,19 @@ class AppController extends ComponentController {
                 "heading": lang.TRAINING_MANAGEMENT,
                 "menuItem": [
                     {
-                        "menuName": lang.PROCESS
+                        "menuName": lang.PROCESS,
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTMClassSchedule571'),
+                                        "name": lang.CLASS_SCHEDULING,
+                                        "url": "app.trainingmanagement.tmclassscheduling.classschedulingquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTMClassSchedule571"] ? this.userData.menuAccessMap["TMfrmTMClassSchedule571"].accessType : "N"
+                                    },
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.REPORTS
@@ -2721,11 +2733,17 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
-                                    {
-                                        "isVisible": this.userCanViewPage('CAfrmCaEscalation160'),
+                                    {   
+                                        "isVisible": this.userCanViewPage('CAfrmCaDiscrepCatCodes168'),
                                         "name": lang.CATEGORY,
                                         "url": "app.cacategory.cacategoryquery",
-                                        "accessType": this.userData.menuAccessMap.CAfrmCaEscalation160 ? this.userData.menuAccessMap.CAfrmCaEscalation160.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaDiscrepCatCodes168 ? this.userData.menuAccessMap.CAfrmCaDiscrepCatCodes168.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmCaHumanFactorCategory168'),
+                                        "name": lang.HUMAN_FACTORY_CATEGORY,
+                                        "url": "app.cahumanfactorycategory.cahumanfactorycategoryquery",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaHumanFactorCategory168 ? this.userData.menuAccessMap.CAfrmCaHumanFactorCategory168.accessType : "N"
                                     },
                                 ]
                             },
@@ -2795,7 +2813,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('ACfrmLoginIdSetup318'),
                                         "name": lang.GT_MASTER,
-                                        "url": "app.gtmaster.gtmasterquery",// app.gageandtool.gtprocess
+                                        "url": "app.gtmaster.gtmastergridview",// app.gageandtool.gtprocess
                                         //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
                                     },
                                     {
@@ -3242,6 +3260,23 @@ class AppController extends ComponentController {
                             },
                             {
                                 "name": lang.GENERAL
+                            },
+                            {
+                                "name": lang.MODULE_SETUP,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChStandardLetter506'),
+                                        "name": lang.CH_LETTER_TYPE,
+                                        "url": "app.chlettertype.chlettertypelist",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChStandardLetter506 ? this.userData.menuAccessMap.CHfrmChStandardLetter506.accessType : "N")
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmCaProcessReport416'),
+                                        "name": lang.CA_PROCESS_REPORT_TYPE,
+                                        "url": "app.chprocessreporttype.chprocessreporttypelist",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaProcessReport416 ? this.userData.menuAccessMap.CAfrmCaProcessReport416.accessType : "N"
+                            }
+                        ]
                             }
                         ]
                     },
@@ -3513,6 +3548,12 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.partgroup.partgroupquery",
                                         "isVisible": this.userCanViewPage('MDfrmPartGroup953'),
                                         "accessType": this.userData.menuAccessMap.MDfrmPartGroup953 ? this.userData.menuAccessMap.MDfrmPartGroup953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmProcess953'),
+                                        "name": lang.PROCESS_CODE,
+                                        "url": "app.codemaintenance.processcode.processcodequery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmProcess953 ? this.userData.menuAccessMap.MDfrmProcess953.accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('MDfrmProgram953'),
