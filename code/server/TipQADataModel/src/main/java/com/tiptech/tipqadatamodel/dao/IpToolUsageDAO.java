@@ -1,4 +1,4 @@
-// LINT_TAG 5A61DAE9A9165A8EE4EC9E843CB8E5CF58C72AB1A66FBFB751E05889C61F58BD
+// LINT_TAG 2671CB8D7C00ACB1080295B62723B765EA7C178F38A91FF0AFC4CADA9F3CD683
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,29 +63,24 @@ public class IpToolUsageDAO extends BaseDAO {
         return response;
     } 
     
-    public void deleteIpResultUsageTools( String businessUnit, long ipsn  ) throws Exception {
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout( 1000 );
-            StringBuilder sb = new StringBuilder( 256 );
+    public void deleteIpResultUsageTools( Session session, String businessUnit, long ipsn  ) throws Exception {
+        StringBuilder sb = new StringBuilder( 256 );
+        sb.append( "DELETE FROM IP_RESULT_TOOL_USAGE WHERE BUSINESS_UNIT = :businessUnit AND IPSN = :ipsn  " );
+        NativeQuery query = session.createNativeQuery( sb.toString() );
 
-            sb.append( "DELETE FROM IP_RESULT_TOOL_USAGE WHERE BUSINESS_UNIT = :businessUnit AND IPSN =:ipsn;  " );
-            NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameter( "businessUnit", businessUnit );
+        query.setParameter( "ipsn", ipsn );
+        query.executeUpdate();
+    }
+    
+    public void deleteIpComponentUsageHist( Session session, String businessUnit, long ipsn  ) throws Exception {
+        StringBuilder sb = new StringBuilder( 256 );
+        sb.append( "DELETE FROM IP_COMPONENT_USAGE_HIST WHERE BUSINESS_UNIT = :businessUnit AND IPSN = :ipsn  " );
+        NativeQuery query = session.createNativeQuery( sb.toString() );
 
-            query.setParameter( "businessUnit", businessUnit );
-            query.setParameter( "ipsn", ipsn );
-            query.executeUpdate();
-
-            tx.commit();
-            session.close();
-        } catch ( IllegalArgumentException iae ) {
-            tx.rollback();
-            session.close();
-            Exception exception = new Exception( iae );
-            throw exception;
-        }
+        query.setParameter( "businessUnit", businessUnit );
+        query.setParameter( "ipsn", ipsn );
+        query.executeUpdate();
     }
     
     public IpResultToolUsage getIpResultToolUsage(long usageSn, String BusinessUnit) throws Exception {

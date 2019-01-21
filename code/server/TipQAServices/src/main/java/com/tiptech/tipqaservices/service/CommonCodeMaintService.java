@@ -1,4 +1,4 @@
-// LINT_TAG 6F5386DA86839AF311066839D3300C379414CECF3846FA5356A32E7DFD122AFB
+// LINT_TAG 30504A44A7A8DBB58C812AF8952E9EB6AC6EA94BD3FE6C8A6045FCE82424F6E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,6 +41,7 @@ import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriahstDAO;
 import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
+import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLettersDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
 import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
@@ -139,6 +140,7 @@ import com.tiptech.tipqadatamodel.domain.GManufacturerExt;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GOperationStatusHist;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
+import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GSampleLetters;
 import com.tiptech.tipqadatamodel.domain.GSampleLettersExt;
@@ -298,6 +300,7 @@ import com.tiptech.tipqadatamodel.dto.GtIndustrialSecClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIntervalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterCalibrationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterPropertyRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
@@ -345,12 +348,17 @@ import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodToSampleSizeSaveOrUpdateRequestDTO;
@@ -496,6 +504,7 @@ import com.tiptech.tipqaservices.dto.OperationStatusListRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.PartCriticalityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.PartCriticalityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
 import java.sql.SQLException;
@@ -526,70 +535,31 @@ import org.springframework.web.bind.annotation.RequestBody;
 public class CommonCodeMaintService {
 
     @Autowired
-    private UserInfo userInfo;
-
-    @Autowired
-    private DateUtils dateUtils;
+    private AccessControlDAO accessControlDAO;
 
     @Autowired
     private BusinessUnitService businessUnitService;
 
     @Autowired
-    private GBinLocationCodesDAO gBinLocationCodesDAO;
+    private ChCostWorkTypeDAO chCostWorkTypeDAO;
 
     @Autowired
-    private GCauseCodesDAO gCauseCodesDAO;
+    private ChEnvironmentDAO chEnvironmentDAO;
+
+    @Autowired
+    private ChEventLocationDao chEventLocationDAO;
+
+    @Autowired
+    private ChManufacturerSiteDao chManufacturerSiteDAO;
+
+    @Autowired
+    private ChSourceDAO chSourceDAO;
+
+    @Autowired
+    private ContractDAO contractDAO;
 
     @Autowired
     private CorrectiveActionDAO correctiveActionDAO;
-
-    @Autowired
-    private DesignAuthorityDAO designAuthorityDAO;
-
-    @Autowired
-    private DefectCodesDAO defectCodesDAO;
-
-    @Autowired
-    private DispositionCodesDAO dispositionCodesDAO;
-
-    @Autowired
-    private DefectLocationDAO defectLocationDAO;
-
-    @Autowired
-    private StandardClosureDAO standardClosureDAO;
-
-    @Autowired
-    private StandardDispDAO standardDispDAO;
-
-    @Autowired
-    private MemoService memoService;
-
-    @Autowired
-    private NonconformanceTaskDAO nonconformanceTaskDAO;
-
-    @Autowired
-    private GInspSkillLevelDAO gInspSkillLevelDAO;
-
-    @Autowired
-    private GComplaintCodeDAO gComplaintCodeDAO;
-
-    @Autowired
-    private WorkCenterDAO workCenterDAO;
-
-    @Autowired
-    private WorkOrderDAO workOrderDAO;
-
-    @Autowired
-    private ProgramDAO programDAO;
-
-    @Autowired
-    private DepartmentDAO departmentDAO;
-
-    @Autowired
-    private SubscriptionDAO subscriptionDAO;
-
-    @Autowired
-    private AccessControlDAO accessControlDAO;
 
     @Autowired
     private CountryCodeDAO countryCodeDAO;
@@ -598,105 +568,130 @@ public class CommonCodeMaintService {
     private CustomerDAO customerDAO;
 
     @Autowired
-    private WarehouseDAO warehouseDAO;
+    private CustomerTypeDAO customerTypeDAO;
 
     @Autowired
+    private DateUtils dateUtils;
+
+    @Autowired
+    private DefectCodesDAO defectCodesDAO;
+
+    @Autowired
+    private DefectLocationDAO defectLocationDAO;
+
+    @Autowired
+    private DepartmentDAO departmentDAO;
+
+    @Autowired
+    private DesignAuthorityDAO designAuthorityDAO;
+
+    @Autowired
+    private DispositionCodesDAO dispositionCodesDAO;
+
+    @Autowired
+    private ExportLicenseService exportLicenseSvc;
+    
+    @Autowired
     private FactoryDAO factoryDAO;
+
+    @Autowired
+    private GActionCodeDAO gActionCodeDAO;
+
+    @Autowired
+    private GAqlSampleDAO gAqlSampleDAO;
+
+    @Autowired
+    private GAutoLevelDAO gAutoLevelDAO;
+
+    @Autowired
+    private GBinLocationCodesDAO gBinLocationCodesDAO;
+
+    @Autowired
+    private GCauseCodesDAO gCauseCodesDAO;
+
+    @Autowired
+    private GClassCodeDAO gClassCodeDAO;
+
+    @Autowired
+    private GClauseCodeDAO gClauseCodeDAO;
 
     @Autowired
     private GCommCodeDAO gCommCodeDAO;
 
     @Autowired
-    private ItemDAO itemDAO;
+    private GComplaintCodeDAO gComplaintCodeDAO;
 
     @Autowired
-    private GClauseCodeDAO gClauseCodeDAO;
-    
-    @Autowired
-    private GActionCodeDAO gActionCodeDAO;
-    
-    @Autowired
     private GFindingCodeDAO gFindingCodeDAO;
-    
+
     @Autowired
-    private PartCriticalityDAO partCriticalityDAO;
-    
-    @Autowired
-    private GPartGroupDAO gPartGroupDAO;
+    private GInspSkillLevelDAO gInspSkillLevelDAO;
 
     @Autowired
     private GLocationCodeDAO gLocationCodeDAO;
 
     @Autowired
-    private GtStatusDAO gtStatusDAO;
+    private GManufacturerDAO gManufacturerDAO;
 
-    @Autowired
-    private GtToolLimitationsDAO gtToolLimitationsDAO;
-
-    @Autowired
-    private GtToolCriticalityDAO gtToolCriticalityDAO;
-
-    @Autowired
-    private GtCategoryDAO gtCategoryDAO;
-
-    @Autowired
-    private GtStockRoomDAO gtStockRoomDAO;
-    
-    @Autowired
-    private GtLocationDAO gtLocationDAO;
-    
-    @Autowired
-    private GtToolClassDAO gtToolClassDAO;
-    
-    @Autowired
-    private GtRepairCdDAO gtRepairCdDAO; 
-    
-    @Autowired
-    private GtCommCodeDAO gtCommCodeDAO;   
-
-    @Autowired
-    private GtIntervalDAO gtIntervalDAO;
-    
-    @Autowired
-    private GtFedSupplyClassDAO gtFedSupplyClassDAO;
-    
-    @Autowired
-    private GtFedSupplyCodeDAO gtFedSupplyCodeDAO;
-    
-    @Autowired
-    private GtIndustrialSecClassDAO gtIndustrialSecClassDAO;
-    
-    @Autowired
-    private GtCommCritDAO gtCommCritDAO;
-    
-    @Autowired
-    private GtCommToCritDAO gtCommToCritDAO;
     @Autowired
     private GOperationStatusDAO gOperationStatusDAO;
-    
-//    @Autowired
-//    private GProjectProgramRelDAO gProjectProgramRelDao;
+
+    @Autowired
+    private GPartGroupDAO gPartGroupDAO;
+
+    @Autowired
+    private GSampleLettersDAO gSampleLettersDAO;
+
+    @Autowired
+    private GSampleLevelsDAO gSampleLevelsDAO;
+
+    @Autowired
+    private GSamplePlanDAO gSamplePlanDAO;
+
+    @Autowired
+    private GStandardTextDAO gStandardTextDAO;
 
     @Autowired
     private GtCalCriteriaSpecificCalibrationDAO gtCalCriteriaSpecificDAO;
-
-//    @Autowired
-//    private GtCommToCritandComcodeDAO gtCommToCritandComcodeDAO;
-
-    @Autowired
-    private GtToolFamilyDAO gtToolFamilyDAO;
-
-    @Autowired
-    private GtTypeDOA gtTypeDAO;
-
-    @Autowired
-    private GtCommCritHistDAO gtCommCritHistDAO;
 
     @Autowired
     private GtCalCriteriahstDAO gtCalCriteriahstDAO;
 
     @Autowired
-    private GtProgramToLoginDAO gtProgramToLoginDAO;
+    private GtCategoryDAO gtCategoryDAO;
+
+    @Autowired
+    private GtCommCodeDAO gtCommCodeDAO;
+
+    @Autowired
+    private GtCommCritDAO gtCommCritDAO;
+
+    @Autowired
+    private GtCommCritHistDAO gtCommCritHistDAO;
+
+    @Autowired
+    private GtCommToCritDAO gtCommToCritDAO;
+
+    @Autowired
+    private GtCustTransDAO gtCustTransDAO;
+
+    @Autowired
+    private GtFedSupplyClassDAO gtFedSupplyClassDAO;
+
+    @Autowired
+    private GtFedSupplyCodeDAO gtFedSupplyCodeDAO;
+
+    @Autowired
+    private GtIndustrialSecClassDAO gtIndustrialSecClassDAO;
+
+    @Autowired
+    private GtIntervalDAO gtIntervalDAO;
+
+    @Autowired
+    private GtInventoryDAO gtInventoryDAO;
+
+    @Autowired
+    private GtLocationDAO gtLocationDAO;
 
     @Autowired
     private GtMasterDAO gtMasterDAO;
@@ -705,22 +700,40 @@ public class CommonCodeMaintService {
     private GtMasterHistDAO gtMasterHistDAO;
 
     @Autowired
-    private GtRepairDAO gtRepairDAO;
-
-    @Autowired
-    private GtTypeHistDAO gtTypeHistDAO;
-
-    @Autowired
-    private GtCustTransDAO gtCustTransDAO;
-
-    @Autowired
     private GtMasterUsageDAO gtMasterUsageDAO;
 
     @Autowired
     private GtPreventMaintenanceDAO gtPreventMaintenanceDAO;
 
     @Autowired
-    private GtInventoryDAO gtInventoryDAO;
+    private GtProgramToLoginDAO gtProgramToLoginDAO;
+
+    @Autowired
+    private GtRepairCdDAO gtRepairCdDAO;
+
+    @Autowired
+    private GtRepairDAO gtRepairDAO;
+
+    @Autowired
+    private GtStatusDAO gtStatusDAO;
+
+    @Autowired
+    private GtStdUsedDAO gtStdUsedDAO;
+
+    @Autowired
+    private GtStockRoomDAO gtStockRoomDAO;
+
+    @Autowired
+    private GtToolClassDAO gtToolClassDAO;
+
+    @Autowired
+    private GtToolCriticalityDAO gtToolCriticalityDAO;
+
+    @Autowired
+    private GtToolFamilyDAO gtToolFamilyDAO;
+
+    @Autowired
+    private GtToolLimitationsDAO gtToolLimitationsDAO;
 
     @Autowired
     private GtToolUseDAO gtToolUseDAO;
@@ -729,59 +742,59 @@ public class CommonCodeMaintService {
     private GtTstStationDAO gtTstStationDAO;
 
     @Autowired
-    private GtStdUsedDAO gtStdUsedDAO;
+    private GtTypeDOA gtTypeDAO;
+
+    @Autowired
+    private GtTypeHistDAO gtTypeHistDAO;
 
     @Autowired
     private GtVendUseDAO gtVendUseDAO;
 
     @Autowired
-    private IpTypeDAO ipTypeDAO;    
+    private IpTypeDAO ipTypeDAO;
+
+    @Autowired
+    private ItemDAO itemDAO;
+
+    @Autowired
+    private MemoService memoService;
+
+    @Autowired
+    private NonconformanceTaskDAO nonconformanceTaskDAO;
+
+    @Autowired
+    private PartCriticalityDAO partCriticalityDAO;
+
+    @Autowired
+    private GProcessCodesDAO processDAO;
     
     @Autowired
-    private GClassCodeDAO gClassCodeDAO;
+    private ProgramDAO programDAO;
     
     @Autowired
-    private GManufacturerDAO gManufacturerDAO;
-    
+    private QueryService queryService;
+
     @Autowired
-    private ContractDAO contractDAO;
-    
+    private StandardClosureDAO standardClosureDAO;
+
     @Autowired
-    private GStandardTextDAO gStandardTextDAO;
-    
+    private StandardDispDAO standardDispDAO;
+
     @Autowired
-    private GSampleLevelsDAO gSampleLevelsDAO;
-    
+    private SubscriptionDAO subscriptionDAO;
+
     @Autowired
-    private ChCostWorkTypeDAO chCostWorkTypeDAO;
-    
+    private UserInfo userInfo;
+
     @Autowired
-    private GSamplePlanDAO gSamplePlanDAO;
-    
+    private WarehouseDAO warehouseDAO;
+
     @Autowired
-    private GSampleLettersDAO gSampleLettersDAO;
-    
+    private WorkCenterDAO workCenterDAO;
+
     @Autowired
-    private GAqlSampleDAO gAqlSampleDAO;
-    
-    @Autowired
-    private GAutoLevelDAO gAutoLevelDAO;
-    
-    @Autowired
-    private CustomerTypeDAO customerTypeDAO;
-    
-    @Autowired
-    private ChEnvironmentDAO chEnvironmentDAO;
-    
-    @Autowired
-    private ChEventLocationDao chEventLocationDAO;
-    
-    @Autowired
-    private ChSourceDAO chSourceDAO;
-    
-    @Autowired
-    private ChManufacturerSiteDao chManufacturerSiteDAO;
-    
+    private WorkOrderDAO workOrderDAO;
+
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
@@ -1408,6 +1421,43 @@ public class CommonCodeMaintService {
         return response;
     }
 
+    public ProcessCodeListResponseDTO getProcessCodeList(ProcessCodeListRequestDTO request) {
+        ProcessCodeListResponseDTO response = new ProcessCodeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setProcessCodeList(processDAO.getProcessCodeList(
+                request.getProcessCode(), 
+                request.getProcessDesc(), 
+                request.getAppliesToAm(), 
+                request.getAppliesToCa(), 
+                request.getAppliesToIp(), 
+                request.getAppliesToNcCreate(), 
+                request.getAppliesToNcIdent(), 
+                request.getAppliesToSr(),
+                request.getCustomerApproval(), 
+                request.getProcessCategory(),
+                request.getProcessIntS(), 
+                request.getProcessIntSRev(),
+                request.getProcessSRev(), 
+                request.getProcessSpec(),
+                request.getSpecialProcess(), 
+                request.getrStatus(), 
+                businessUnits));
+        return response;
+    }
+
+    public ProcessCodeUpdateResponseDTO updateSaveProcessCode(ProcessCodeUpdateRequestDTO request) throws Exception {
+        ProcessCodeUpdateResponseDTO response = new ProcessCodeUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GProcessCodes processCode = processDAO.getProcess(request.getProcessRecord().getProcessCode(), businessUnits);
+        if (processCode != null && request.isIsNew() == true) {
+            response.setMessage("DUPLICATE_PROCESS_CODE");
+        } else {
+            processDAO.updateSaveProcessCode(request.getProcessRecord(), request.isIsNew());
+            response.setProcessRecord(processDAO.getProcess(request.getProcessRecord().getProcessCode(), businessUnits));
+        }
+        return response;
+    }
+    
     public CodeMaintenanceDepartmentListResponseDTO getDepartmentList(CodeMaintenanceDepartmentListRequestDTO request) {
         CodeMaintenanceDepartmentListResponseDTO response = new CodeMaintenanceDepartmentListResponseDTO();
         List<String> businessUnitList = null;
@@ -3213,6 +3263,39 @@ public class CommonCodeMaintService {
         responseList.setGtMasterResponseList(gtMasterlist);
         return responseList;
 
+    }
+    
+    public GtMasterResponseListDTO queryGtMaster(QueryRequestDTO req) throws Throwable {
+        GtMasterResponseListDTO response = new GtMasterResponseListDTO();
+        
+        QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
+        
+        List<String> buList = new ArrayList();
+        buList.add( userInfo.getBusinessUnit() );
+        if ( userInfo.getMasterBusinessUnit() != null ) {
+            buList.add( userInfo.getMasterBusinessUnit() );
+        }
+        
+        String active = "A";
+        if (StringUtils.isNotEmpty(req.getrStatus())) {
+            active = req.getrStatus();
+        }
+        List<GtMasterDTO> tlist = gtMasterDAO.queryGtMaster(buList, qOptions, active);
+        
+        List<GtMasterResponseDTO> reslist = new ArrayList<>();
+        
+        for(GtMasterDTO rec : tlist) {
+            if(!exportLicenseSvc.exportRestricted(rec.getPartNumber(), "", Boolean.TRUE)) {
+                GtMasterResponseDTO dto = new GtMasterResponseDTO();
+                PropertyHelper.copyProperties(rec, dto);
+                reslist.add(dto);
+            }
+        }
+        
+        response.setGtMasterResponseList(reslist);
+        
+        return response;
+        
     }
 
     public GtMasterResponseDTO saveOrUpdateGtMaster(GtMasterRequestDTO req) {

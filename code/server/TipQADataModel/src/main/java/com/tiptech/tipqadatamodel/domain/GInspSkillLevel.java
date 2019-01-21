@@ -1,4 +1,4 @@
-// LINT_TAG AAAEE8FA95ABA0A78238E0EFE93520B1BB2D8C41B17FB02B25E22FCEBD4EB61A
+// LINT_TAG 61BA4C2C5EF2211EB146DAAE2C65679A53D122714B70CCF5E6F0943E895B4369
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -51,8 +51,55 @@ public class GInspSkillLevel  extends DomainBase {
      private String appliesToCa;
      private String skillClass;
      private String RStatus;
+     //NonDbField
+     private String prereqSkill;
 
     public GInspSkillLevel() {
+    }
+    
+    public GInspSkillLevel(Object[] element){
+        this.skillLevel = (String)element[0];
+        this.skillDesc = (String)element[1];
+        this.appliesToRi = (String)element[2];
+        this.appliesToIp = (String)element[3];
+        this.appliesToGt = (String)element[4];
+        this.appliesToAm = (String)element[5];
+        this.businessUnit = (String)element[6];
+        this.frequencyType = (String)element[7];
+        this.frequency = element[8] != null? ((Number)element[8]).longValue(): null;
+        this.whoModified = (String)element[9];
+        this.dateModified = (Date)element[10];
+        this.skillLevelMtsn = element[11] != null? ((Number)element[11]).longValue(): null;
+        this.attachmentGrp = element[12] != null? ((Number)element[12]).longValue(): 0;
+        this.appliesToSn = (String)element[13];
+        this.revision = element[14] != null? ((Number)element[14]).longValue(): 0;
+        this.appliesToTm = (String)element[15];
+        this.skillSortCode = (String)element[16];
+        this.trainingType = (String)element[17];
+        this.trainingTypeCode = (String)element[18];
+        this.initTrainingFreq = element[19] != null? new BigDecimal(((Number)element[19]).toString()) : BigDecimal.ZERO;
+        this.initTrainingFreqType = (String)element[20];
+        this.refreshReq = (String)element[21];
+        this.refreshFreq = element[22] != null? new BigDecimal(((Number)element[22]).toString()) : BigDecimal.ZERO;
+        this.refreshFreqType = (String)element[23];
+        this.refreshGrace = element[24] != null? ((Number)element[24]).shortValue() : 0;
+        this.refreshTrainDurFreq = element[25] != null? ((Number)element[25]).longValue() : null;
+        this.refreshTrainDurFreqType = (String)element[26];
+        this.testingReq = (String)element[27];
+        this.gradeReq = (String)element[28];
+        this.gradeParams = (String)element[29];
+        this.certificateReq = (String)element[30];
+        this.attachmentGrp2 = element[31] != null? ((Number)element[31]).longValue() : null;
+        this.skillTrainMtsn = element[32] != null? ((Number)element[32]).longValue() : null;
+        this.appliesToNc = (String)element[33];
+        this.classesReq = (String)element[34];
+        this.appliesToCa = (String)element[35];
+        this.skillClass = (String)element[36];
+        this.RStatus = (String)element[37];
+        this.GInspSkillLevelPk = element[38] != null? ((Number)element[38]).longValue() : null;
+        if(element.length == 40){
+            this.prereqSkill = (String)element[39];
+        }
     }
 
 	
@@ -392,6 +439,14 @@ public class GInspSkillLevel  extends DomainBase {
     
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
+    }
+
+    public String getPrereqSkill() {
+        return prereqSkill;
+    }
+
+    public void setPrereqSkill(String prereqSkill) {
+        this.prereqSkill = prereqSkill;
     }
 
 

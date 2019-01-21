@@ -1,4 +1,4 @@
-// LINT_TAG 6396B8412737C97F2878C07BAA5672E9C7841FAE5EBA33CE3191ABCE6DA274D2
+// LINT_TAG 487388634B872C8B91D2BCC4533656FF4223C6CB66A394356C9B6FF996A0C153
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -171,6 +171,9 @@ import static java.util.Objects.isNull;
 import java.util.Set;
 import org.apache.logging.log4j.Level;
 import org.apache.maven.shared.utils.StringUtils;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 
 @Service( value = "InspectionService" )
 @Scope( "singleton" )
@@ -286,6 +289,9 @@ public class InspectionService {
     
     @Autowired
     CriteriaDAO criteriaDAO;
+    
+    @Autowired
+    private SessionFactory sessionFactory;
     
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
@@ -4104,13 +4110,34 @@ public class InspectionService {
             ipRecord.setInspStatus(request.getIpRecordNewStatus());
             ipRecord.setLotResultMtsn(new Long(0));
             ipRecord.setAttachmentGrp(0);
+            ipRecord.setDateInsp(null);
             ipRecord.setRevision(ipRecord.getRevision() + 1);
             ipRecord.setDateModified(dateUtils.getCurrentDBDate());
             ipRecord.setWhoModified(userInfo.getLoginId());
-            ipToolUsageDAO.deleteIpResultUsageTools(request.getBusinessUnit(), request.getIpsn());
-            inspectionDAO.deleteIpResults(request.getBusinessUnit(), request.getIpsn());
-            inspectionDAO.saveIpRecord(ipRecord);
+            
+            Session session = sessionFactory.openSession();
+            Transaction tx = session.beginTransaction();
+            tx.setTimeout(10000);
+            try {
+                ipToolUsageDAO.deleteIpResultUsageTools(session, request.getBusinessUnit(), request.getIpsn());
+                ipToolUsageDAO.deleteIpComponentUsageHist(session, request.getBusinessUnit(), request.getIpsn());
+                inspectionDAO.deleteIpResults(session, request.getBusinessUnit(), request.getIpsn());
+                inspectionDAO.deleteIpResultsAudit(session, request.getBusinessUnit(), request.getIpsn());
+                inspectionDAO.deleteIpNumResult(session, request.getBusinessUnit(), request.getIpsn());
+                if(ipRecord.getSerializedFrmHst().equals("F")){
+                    transactionDAO.deleteIpTraceableElements(session, request.getBusinessUnit(), request.getIpsn());
+                }
+                inspectionDAO.deleteSpcSession(session, request.getBusinessUnit(), request.getIpsn());
+                tx.commit();
+               session.close();
+           } catch (Exception e) {
+               tx.rollback();
+               session.close();
+               throw e;
+           }
+            
             inspectionDAO.deleteIpRecordAuditTrail(request.getBusinessUnit(), request.getIpsn());
+            inspectionDAO.saveIpRecord(ipRecord);
         }
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 47F52D69BFE5B2147DACE57972B9C9E4035F0DCF75586883C7A9BA1F1A2A3D00
+// LINT_TAG 475B7D6A5528DA1586C0C94FD763E8CC91BC149D3E67AA8F2911ADF05D1F45B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -159,8 +159,13 @@ import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCodeListRequestDTO;
+import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodToSampleSizeSaveOrUpdateRequestDTO;
@@ -194,6 +199,8 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ActionCodeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ActionCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseListDTO;
 import com.tiptech.tipqaservices.dto.AssetStatusResponseDTO;
@@ -450,21 +457,21 @@ public class CommonCodeMaintController {
         return response;
     }
     
-//    @RequestMapping(value = "/cm/updateSaveActionCode", method = RequestMethod.PUT)
-//    public ActionCodeUpdateResponseDTO updateSaveActionCode(@RequestBody ActionCodeUpdateRequestDTO request) {
-//        ActionCodeUpdateResponseDTO response = null;
-//        try {
-//            if (request != null && request.validate()) {
-//                response = commonCodeMaintService.updateSaveActionCode(request);
-//            }
-//        } catch (Exception e) {
-//            logger.error(e.getMessage(), e);
-//            response = new ActionCodeUpdateResponseDTO();
-//            response.setMessage(e.getMessage());
-//            return response;
-//        }
-//        return response;
-//    }
+    @RequestMapping(value = "/cm/updateSaveActionCode", method = RequestMethod.PUT)
+    public ActionCodeUpdateResponseDTO updateSaveActionCode(@RequestBody ActionCodeUpdateRequestDTO request) {
+        ActionCodeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveActionCode(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ActionCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
     
     @RequestMapping(value = "/cm/deleteOrReactivateActionCode", method = RequestMethod.PUT)
     public BaseDTO deleteOrReactivateActionCode(@RequestBody ActionCodeDeleteOrReactivateRequestDTO req) {
@@ -1116,6 +1123,37 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ProgramCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    @RequestMapping(value = "/cm/getProcessCodeList", method = RequestMethod.PUT)
+    public ProcessCodeListResponseDTO getProcessCodeList(@RequestBody ProcessCodeListRequestDTO request) {
+        ProcessCodeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getProcessCodeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ProcessCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveProcessCode", method = RequestMethod.PUT)
+    public ProcessCodeUpdateResponseDTO updateSaveProgramCode(@RequestBody ProcessCodeUpdateRequestDTO request) {
+        ProcessCodeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveProcessCode(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ProcessCodeUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }
@@ -2406,6 +2444,22 @@ public class CommonCodeMaintController {
                 response = commonCodeMaintService.getGtMaster(req);
             }
         } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtMasterResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/queryGtMaster", method = RequestMethod.PUT)
+    public GtMasterResponseListDTO queryGtMaster(@RequestBody QueryRequestDTO req) {
+        GtMasterResponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.queryGtMaster(req);
+            }
+        } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtMasterResponseListDTO();
             response.setMessage(e.getMessage());
