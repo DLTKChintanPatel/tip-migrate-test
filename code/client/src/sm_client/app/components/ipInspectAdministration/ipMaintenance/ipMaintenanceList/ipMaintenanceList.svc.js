@@ -1,4 +1,4 @@
-// LINT_TAG 6A3CD31185B4D5C7D8F3971EAFE4A56DD0296E99FC99E63531CF930938856641
+// LINT_TAG 50D53DEBB8B62086D94E3075564C7D74735A82A76AB4C53A4B62A826B5DC2D08
 'use strict';
 import $log from 'hlog';
 
@@ -6,6 +6,10 @@ class ipMaintenanceListService {
     constructor ( dataService ) {
         $log.info( "ipMaintenanceListService" );
         this.dataService = dataService;
+    }
+
+    queryIpList(params) {
+        return this.dataService.queryIpList(params).then(result => result.data);
     }
 
     getIpMaintenanceListColumns ( lang ) {

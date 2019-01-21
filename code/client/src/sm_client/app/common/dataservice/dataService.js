@@ -1,4 +1,4 @@
-// LINT_TAG 313789B3317ED99D4AB79B241F685F790C4E70DCBF91BDED67E0C3E386A2F8E8
+// LINT_TAG B1336AD0E84FBA9EA0963E81904DE6168B395F1710BAEA24DFC5B731E852C9A9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5936,6 +5936,10 @@ class DataService {
 
     getInspToLotQtyList(params) {
         return this.doPut('cm/getInspToLotQtyList', params);
+    }
+
+    queryIpList(params) {
+        return this.doPut('ip/queryIPInspectList', params);
     }
 
     static factory($q, $http, restService) {
