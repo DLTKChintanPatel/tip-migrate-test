@@ -1,4 +1,4 @@
-// LINT_TAG 504B211141C84FD85A313677D0917886C7C50F5F53BEF1EBABF2D7124CD01518
+// LINT_TAG F59F344F59AA516CE7D155A9D9A73AD2307721C08128F15B376AB73D286B7C82
 /**
  * Base controller class
  */
@@ -1252,14 +1252,15 @@ class ComponentController {
         return reg;
     }
 
-    getVariMessage(message) {
-        let warning;
-        if (this.vari[0][message]) {
-            warning = this.vari[0][message];
-        } else {
-            warning = message;
-        }
-        return warning;
+    getVariMessage(keyFori18nTranslation) {
+        /** Trim the key first and then 
+         * if it exists in property file return value  else return key
+         **/
+        let translatedi18nPropertyValue = keyFori18nTranslation.trim();
+        if (this.vari[0][translatedi18nPropertyValue]) {
+            translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
+        } 
+        return translatedi18nPropertyValue;
     }
 
     getSplitterSettings(splitterGenericName) {
@@ -1283,6 +1284,15 @@ class ComponentController {
 
     parentRecordChanged(){
         MYSCOPE.get(this).$broadcast('RECORD_CHANGED');
+    }
+
+    IsJsonString(str) {
+        try {
+            JSON.parse(str);
+        } catch (e) {
+            return false;
+        }
+        return true;
     }
 }
 //ComponentController.controller.$inject = [$timeout];

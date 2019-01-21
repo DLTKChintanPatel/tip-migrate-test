@@ -1,4 +1,4 @@
-// LINT_TAG 34C69430E460DD382F47AC504A6DFCEABA0755BC215881DC6353094BEEA55F8F
+// LINT_TAG 281DF19375F8906D21D89AFA72FA0C54D949C5EC7FE3FAE157A59D9EE453D3A2
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -308,19 +308,23 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
 
     processMenuItemDescription(menuItem) {
         menuItem.menuTypeDefinition = this.menuTypeDefinition[menuItem.menuType];
-        menuItem.menuItemDesc = this.vari[0][menuItem.menuItemDesc];
+        menuItem.menuItemDesc = this.getVariMessage(menuItem.menuItemDesc);
         let tabSpace = '\t'; // tab space
         menuItem.menuItemDesc = tabSpace.repeat(menuItem.level) + menuItem.menuItemDesc;
     }
 
-    traversingTree(node, childList, hierarchyList, menuItemByMenuId) {
+    traversingTree(node, childList, hierarchyList, menuItemByMenuId, visited) {
+        if(visited[node.menuId]){
+            return;
+        }
+        visited[node.menuId] = true;
         hierarchyList.push(node);
         this.processMenuItemDescription(node);
 
         for (let childId of childList[node.menuId]) {
             let child = menuItemByMenuId[childId];
             child.level = node.level + 1;
-            this.traversingTree(child, childList, hierarchyList, menuItemByMenuId);
+            this.traversingTree(child, childList, hierarchyList, menuItemByMenuId, visited);
         }
     }
 
@@ -361,10 +365,11 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         topoSortList.reverse();
 
         let hierarchyList = [];
+        let traversed = [];
         for (let menuId of topoSortList) {
             let menuItem = menuItemByMenuId[menuId];
             if (menuItem.level === 0) {
-                this.traversingTree(menuItem, childList, hierarchyList, menuItemByMenuId);
+                this.traversingTree(menuItem, childList, hierarchyList, menuItemByMenuId, traversed);
             }
         }
 

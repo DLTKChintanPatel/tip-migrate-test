@@ -1,4 +1,4 @@
-// LINT_TAG BD487B25466F539958B6A97F786B071DD559AA8AFB251E92B9A5E30348EC35F8
+// LINT_TAG 521429FBEF56D1F6DC7F52B5321F0AC4E03D7D340A85E65CCC670F6FD9CFA895
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -3823,8 +3823,8 @@ class NcIdentificationController extends NonconformanceController {
         angular.element('#contractQuery').modal('show');
         openContractFindForm(this);
     }
-
-    clickContractOkFunction(selectedRow) {
+    
+    contractFindFormGridClickOK(selectedRow) {
         angular.element('#contractQuery').modal('hide');
         this.ncRecord.ncContract = selectedRow[0].contract;
     }

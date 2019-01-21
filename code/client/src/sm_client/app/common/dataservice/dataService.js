@@ -1,4 +1,4 @@
-// LINT_TAG 8328FFF6EA833BD111302D801BEBA936DFC61C5B767232885A2F1B02FC3F872C
+// LINT_TAG EE45E517274B0A72F002837E7BEB98D0A5B7928581783F72D70D4154787E1D69
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1766,7 +1766,7 @@ class DataService {
 
     saveOrUpdatePartCriticality(params) {
         return this.doPut('cm/updateSavePartCriticality', params);
-    }
+    } 
 
     //Corrective Action
     // TODO Remove
@@ -2147,7 +2147,7 @@ class DataService {
     }
 
     processToNextChStatus(params) {
-        return this.doPut('ch/processToNextChState', params);
+        return this.doPut('ch/processToNextState', params);
     }
 
     loadComplaintCodeBasedOnChTypeForCh(params) {
@@ -2169,10 +2169,6 @@ class DataService {
     getChLetterList(params) {
         return this.doPut('ch/letterList', params);
     } 
-
-    getApprovalDataCh(params) {
-        return this.doPut('ch/getLoginidListForApprovalGroup', params);
-    }
 
     // saveCaCoForNc(params) {
     //     return this.doPut('nc/saveCaCoForNc', params);
@@ -4354,6 +4350,15 @@ class DataService {
         return this.doPut('find/complaintCodeList', params);
     }
 
+    //CH Process Report Type
+    getChProcessReportList(params) {
+        return this.doPut('ch/getChProcessReportList', params);
+    }
+
+    updateSaveChProcessReport(params) {
+        return this.doPut('ch/updateSaveChProcessReport', params);
+    }
+
     getDefectList(params) {
         return this.doPut('ncGeneral/getDefectList', params);
     }
@@ -5081,7 +5086,7 @@ class DataService {
         return this.doPut('audit/getAmCommonCriteriaHist', params);
     }
 
-    saveDmCategoryData(params) {
+   saveDmCategoryData(params) {
         return this.doPut('dm/updateDMCategory', params);
     }
     saveKeywodFormView(params) {
@@ -5971,12 +5976,24 @@ class DataService {
         return this.doPut('cm/getInspToLotQtyList', params);
     }
 
+    inspToLotQtySaveOrUpdate(params) {
+        return this.doPut('cm/InspToLotQtySaveOrUpdate', params);
+    }
+
 	getCaHumanFactoryCategoryListByQuery(params) {
         return this.doPut('ca/getCaHumanFactoryCategoryListByQuery', params);
     }
 
     saveCaHumanFactoryCategoryData(params) {
         return this.doPut('ca/updateCaHumanFactoryCategory', params);
+    }
+
+    getChLetterTypeList(params) {
+        return this.doPut('ch/getChLetterTypeList', params);
+    }
+
+    updateSaveChLetterType(params) {
+        return this.doPut('ch/updateSaveChLetterType', params);
     }
 
 

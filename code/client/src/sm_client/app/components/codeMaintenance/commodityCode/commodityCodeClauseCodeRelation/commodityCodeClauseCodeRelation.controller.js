@@ -1,4 +1,4 @@
-// LINT_TAG C44D892F31E57BAE247E74040327B1AA79D4067BA88913F77F200793A8A91241
+// LINT_TAG 43AC724D7D9826F90FB646C7A1C1034D5AC69D060B8BBE6561E3B45AEAE9D72
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -38,7 +38,7 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
             self_.vari = self.dataService.returnLanguage();
         } );
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            self_.loadClauseCodeRelationList();
+            self_.loadCommodityCodeClauseCodeRelationList();
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             self_.saveData();

@@ -1,4 +1,4 @@
-// LINT_TAG 7ACAA380F579F2C683D6EF14581983E4088C2435097CE35456C9C546DE5F219A
+// LINT_TAG 8D17F1617C4088A383DA87BA02BC27FB4F18D67860CC627755202D6E34C71A8A
 'use strict';
 
 class Enums {
@@ -707,10 +707,17 @@ class Enums {
         this.MANUFACTURER_SITE_LIST_GRID_CONTAINER = 'manufacturerSiteCodeMaintenanceListGridContainer';
         this.MANUFACTURER_SITE_LIST_GENERIC_NAME = 'manufacturerSiteCodeMaintenanceListGridGenericName';
         
-        
         //Source Code
         this.SOURCE_CODE_GRID_CONTAINER = 'sourceCodeGridContainer';
         this.SOURCE_CODE_GRID_GENERIC_NAME = 'sourceCodeGridGenericName';
+        
+        // Ch Letter Type
+        this.CH_LETTER_TYPE_LIST_GRID_CONTAINER = 'chLetterTypeListGridContainer';
+        this.CH_LETTER_TYPE_LIST_GENERIC_NAME = 'chLetterTypeListGridGenericName';
+
+        //CH Process Report Type
+        this.CH_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "chProcessReportTypeListGridContainer";
+        this.CH_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "chProcessReportTypeListGridGenericName";
     }
 }
 

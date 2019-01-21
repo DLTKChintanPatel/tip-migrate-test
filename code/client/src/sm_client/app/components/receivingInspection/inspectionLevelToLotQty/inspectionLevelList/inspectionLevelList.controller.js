@@ -1,4 +1,4 @@
-// LINT_TAG 7617371CEC354184ED97D1517F48436BB4008420F77FB319E81BCB3C693AED39
+// LINT_TAG 991A26E4BF84F14C8DCE2CDDC555CAA636AA06E2276700AD29563CFAD8ACB56
 'use strict';
 import $log from 'hlog';
 import InspectionLevelToLotQtyController from '../inspectionLevelToLotQty.controller'
@@ -53,6 +53,8 @@ class InspectionLevelListController extends InspectionLevelToLotQtyController {
         this.scope.$on('INSPECTION_LEVEL_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
         });
+
+        this.domain.isScreenReadOnly = $stateParams && $stateParams.accessType && $stateParams.accessType == "E";
 
         this.domain.createMapSource();
         // this.loadData();

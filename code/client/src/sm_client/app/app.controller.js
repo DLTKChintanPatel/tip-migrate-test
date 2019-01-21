@@ -1,4 +1,4 @@
-// LINT_TAG C9F0AA6CA886166A251DD1987788CED5E6B872DDAA97AB111E2B68C9E6DE95B9
+// LINT_TAG 56065F3F0352EDF5BE0AF12B90D3487AD4797FBCEC585F4D73158A1C2D37C914
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2324,7 +2324,19 @@ class AppController extends ComponentController {
                 "heading": lang.TRAINING_MANAGEMENT,
                 "menuItem": [
                     {
-                        "menuName": lang.PROCESS
+                        "menuName": lang.PROCESS,
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTMClassSchedule571'),
+                                        "name": lang.CLASS_SCHEDULING,
+                                        "url": "app.trainingmanagement.tmclassscheduling.classschedulingquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTMClassSchedule571"] ? this.userData.menuAccessMap["TMfrmTMClassSchedule571"].accessType : "N"
+                                    },
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.REPORTS
@@ -3248,6 +3260,23 @@ class AppController extends ComponentController {
                             },
                             {
                                 "name": lang.GENERAL
+                            },
+                            {
+                                "name": lang.MODULE_SETUP,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChStandardLetter506'),
+                                        "name": lang.CH_LETTER_TYPE,
+                                        "url": "app.chlettertype.chlettertypelist",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChStandardLetter506 ? this.userData.menuAccessMap.CHfrmChStandardLetter506.accessType : "N")
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmCaProcessReport416'),
+                                        "name": lang.CA_PROCESS_REPORT_TYPE,
+                                        "url": "app.chprocessreporttype.chprocessreporttypelist",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaProcessReport416 ? this.userData.menuAccessMap.CAfrmCaProcessReport416.accessType : "N"
+                            }
+                        ]
                             }
                         ]
                     },
@@ -3519,6 +3548,12 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.partgroup.partgroupquery",
                                         "isVisible": this.userCanViewPage('MDfrmPartGroup953'),
                                         "accessType": this.userData.menuAccessMap.MDfrmPartGroup953 ? this.userData.menuAccessMap.MDfrmPartGroup953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmProcess953'),
+                                        "name": lang.PROCESS_CODE,
+                                        "url": "app.codemaintenance.programcode.programcodequery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmProcess953 ? this.userData.menuAccessMap.MDfrmProcess953.accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('MDfrmProgram953'),

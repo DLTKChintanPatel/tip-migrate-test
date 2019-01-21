@@ -1,4 +1,4 @@
-// LINT_TAG 74E5A881B2D4BA357C9B4DC21393407C8B5348CA46C741D959E8C3976A0F627E
+// LINT_TAG A77868EF65953D376EEC134D8322AA0F71D465C0148F005CF439527ABC4FC475
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2064,7 +2064,7 @@ class documentManagementController extends ComponentController {
         return customElementDataDTO;
     }
 
-    findDmTypeCodes (){
+    findDmTypeCodes () {
         this.departmentListGridData = [];
         let params ={
             businessUnit: this.userData.businessUnit,
@@ -2159,8 +2159,6 @@ class documentManagementController extends ComponentController {
         let selectedRows = dataGrid.getSelectedRowsData();
         this.domain.dmTypeInDM = selectedRows[0];
         angular.element( '#DmRevisionSelect' ).modal( 'show' );
-        // this.Scope.$broadcast('OPEN_RECORD_REVISION');
-        //  this.Scope.$broadcast('OPEN_RECORD_REVISION');
     }
 
     revisionOk() {

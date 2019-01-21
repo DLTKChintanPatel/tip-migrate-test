@@ -1,4 +1,4 @@
-// LINT_TAG C574A0FFA6BA5D9D14B128522DD5576B23F67F439BAC409248C49CD6DDE71BDD
+// LINT_TAG B6EE9371CC874ED973D3306F8BC69FA0263A1A0158FAECBBA6F7321A4883A293
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -365,18 +365,18 @@ class ReassigneeFindFormController{
                 else if(fromModuleScreen == "NC_APPROVALS"){
                     parentScope.createNCApprovalGroup(this.newWhoResp);
                 }
-            }else if(parentScope.addApprovalGrp){
-                if(fromModuleScreen == "CA_APPROVALS"){
+            }else if(parentScope.addApprovalGrp) {
+                if(fromModuleScreen == "CA_APPROVALS") {
                     parentScope.createCAApprovalGroup(this.newWhoResp);
-                }
-                else if(fromModuleScreen == "NC_APPROVALS"){
+                } else if(fromModuleScreen == "NC_APPROVALS") {
                     parentScope.createNCApprovalGroup(this.newWhoResp);
+                } else if (fromModuleScreen == "DM_APPROVALS") {
+                    parentScope.approvalGroupClickOk(this.newWhoResp);
                 }
             } else if(fromModuleScreen == "NC_TYPE_APPR" || fromModuleScreen == "LOGIN_ID" ) {
                 angular.element('#findAssigneeModel').modal('hide');
                 parentScope.approvalGroupClickOk(this.newWhoResp);
-            } 
-            else if(fromModuleScreen == "APPROVAL_FIND_FORM") {
+            } else if(fromModuleScreen == "APPROVAL_FIND_FORM") {
                 angular.element('#findAssigneeModel').modal('hide');
                 parentScope.approvalGroupClickOk(assigneeRowData);
             } else if (fromModuleScreen == 'RI') {

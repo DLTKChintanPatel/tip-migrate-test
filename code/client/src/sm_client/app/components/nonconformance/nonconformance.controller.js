@@ -1,4 +1,4 @@
-// LINT_TAG E787BF5AEA82A11C86FAC73A6D0B9F918F24DFA4F74C20BB711AFDBD4D58350
+// LINT_TAG 17AD7C0CBC58FBB086F699CC530D1231202CCD45D31DC59EC3DC3121ADD74711
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -441,7 +441,13 @@ class NonconformanceController extends ComponentController {
     }
 
     allowPrintLabel () {
-        return !this.domain.isNCOnHold() && this.keyDataNcsn && this.domain.getNcData() && (this.domain.getNcData().ncTypeObject.printLabels === 'T');
+        return (
+            !this.domain.isNCOnHold() && 
+            this.keyDataNcsn && 
+            this.domain.getNcData() && 
+            this.domain.getNcData().ncTypeObject && 
+            (this.domain.getNcData().ncTypeObject.printLabels === 'T')
+        );
     }
 
     checkCurrentPage ( pageName ) {
