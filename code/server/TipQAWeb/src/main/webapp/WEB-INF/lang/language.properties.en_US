@@ -8708,3 +8708,5 @@ SHOW_BLANK_APPROVAL = Show Blank Approval
 DUPLICATE_CH_PROCESS_REPORT_TYPE = A duplicate CH Process Report Type already exists in the database. Please re-enter.
 REVERSE_TO_W_WARNING = Reversing an Inspection to an Inspection Status of 'W' Waiting, will clear all Inspection Results including Audit Trail. Do you wish to reverse this Inspection to a status of 'W' Waiting?
 APPLIES_TO_MODULE_OR_SCREEN = Applies to Module or Screen
+SKILL_TRAINING = Skill Training
+PREREQUISITE_SKILL = Prerequisite Skill
