@@ -1,4 +1,4 @@
-// LINT_TAG ABD9C7BF3299523E414EAEEA572D78E08E8EAC0E53E3FAE64AD5C892B0BC26FF
+// LINT_TAG E201FC692A559D451BAAF29993F800A2A1D81A02E6AEC8DFDEF25611892CABBF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,8 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
-import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -15,6 +16,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -35,21 +37,21 @@ public class GInspSkillLevelDAO {
     public List<GInspSkillLevel> getInspSkillLevelList(String skillLevel, String skillDesc, String trainingTypeCode, String trainingType, String skillClass, String module ,String appliesToValue, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GInspSkillLevel.class);
-        if(!StringHelper.isNullorEmpty(skillLevel)){
+        if(!isNullorEmpty(skillLevel)){
             if(skillLevel.contains("%") || skillLevel.contains("_")){
                 cr.add(Restrictions.like("skillLevel", skillLevel));
             }else{
                 cr.add(Restrictions.eq("skillLevel", skillLevel));
             }
         }
-        if(!StringHelper.isNullorEmpty(skillDesc)){
+        if(!isNullorEmpty(skillDesc)){
             if(skillDesc.contains("%") || skillDesc.contains("_")){
                 cr.add(Restrictions.like("skillDesc", skillDesc));
             }else{
                 cr.add(Restrictions.eq("skillDesc", skillDesc));
             }
         }
-        if(!StringHelper.isNullorEmpty(trainingTypeCode)){
+        if(!isNullorEmpty(trainingTypeCode)){
             if(trainingTypeCode.contains("%") || trainingTypeCode.contains("_")){
                 cr.add(Restrictions.like("trainingTypeCode", trainingTypeCode));
             }else{
@@ -57,31 +59,31 @@ public class GInspSkillLevelDAO {
             }
         }
 
-        if(!StringHelper.isNullorEmpty(trainingType)){
+        if(!isNullorEmpty(trainingType)){
             if(trainingType.contains("%") || trainingType.contains("_")){
                 cr.add(Restrictions.like("trainingType", trainingType));
             }else{
                 cr.add(Restrictions.eq("trainingType", trainingType));
             }
         }
-        if(!StringHelper.isNullorEmpty(skillClass)){
+        if(!isNullorEmpty(skillClass)){
             if(skillClass.contains("%") || skillClass.contains("_")){
                 cr.add(Restrictions.like("skillClass", skillClass));
             }else{
                 cr.add(Restrictions.eq("skillClass", skillClass));
             }
         }
-        if(!StringHelper.isNullorEmpty(module) && !StringHelper.isNullorEmpty(appliesToValue)){
-            if(module.equals("IP")){
+        if(!isNullorEmpty(module) && !isNullorEmpty(appliesToValue)){
+            if("IP".equals(module)){
                 cr.add(Restrictions.eq("appliesToIp", appliesToValue));
             }
-            else if(module.equals("RI")){
+            else if("RI".equals(module)){
                 cr.add(Restrictions.eq("appliesToRi", appliesToValue));
             }
-            else if(module.equals("AM")){
+            else if("AM".equals(module)){
                 cr.add(Restrictions.eq("appliesToAm", appliesToValue));
             }
-            else if(module.equals("GT")){
+            else if("GT".equals(module)){
                 cr.add(Restrictions.eq("appliesToGt", appliesToValue));
             } 
         }
@@ -99,6 +101,80 @@ public class GInspSkillLevelDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("skillLevel", skillLevel));
         GInspSkillLevel response = (GInspSkillLevel) cr.uniqueResult();  
+        return response;
+    }
+    
+    public List<GInspSkillLevel> getSkillLevelQueryResult ( List<String> businessUnits, String preSkillLevel, String skillLevel, String skillDesc, String appliesToAm, String appliesToCa, String appliesToGt, String appliesToIp, String appliesToRi, String appliesToSn, String appliesToTm, String appliesToNc, String rStatus ) {
+        StringBuilder sb = new StringBuilder( 1024 );
+        sb.append( " SELECT SL.*");
+        if(!isNullorEmpty(preSkillLevel)){
+                sb.append(" , PS.PREREQ_SKILL \n");
+        }
+        sb.append("  FROM G_INSP_SKILL_LEVEL SL \n" );
+        if(!isNullorEmpty(preSkillLevel)){
+            sb.append( " INNER JOIN TM_SKILL_TO_PREREQ_SKILL PS \n" +
+                    "  ON  PS.SKILL_LEVEL = SL.SKILL_LEVEL \n" +
+                    "  AND SL.BUSINESS_UNIT = PS.BUSINESS_UNIT \n" +
+                    "  AND PS.PREREQ_SKILL = :preSkillLevel \n" );
+        }
+        sb.append(" WHERE 1=1 ");
+        if(!isNullorEmpty(skillLevel)){
+            if(skillLevel.contains("%") || skillLevel.contains("_")){
+                sb.append(" AND (SL.SKILL_LEVEL = :skillLevel) \n" );
+            }
+            else{
+                sb.append(" AND (SL.SKILL_LEVEL like :skillLevel) \n" );
+            }
+        }
+        if(!isNullorEmpty(skillDesc)){
+            if(skillDesc.contains("%") || skillDesc.contains("_")){
+                sb.append(" AND (SL.SKILL_DESC = :skillDesc) \n" );
+            }
+            else{
+                sb.append(" AND (SL.SKILL_DESC like :skillDesc) \n" );
+            }
+        }
+        if(!isNullorEmpty(appliesToAm)){
+            sb.append(" AND (SL.APPLIES_TO_AM = :appliesToAm) \n" );
+        }
+        if(!isNullorEmpty(appliesToAm)){
+            sb.append(" AND (SL.APPLIES_TO_CA = :appliesToAm) \n" );
+        }
+        if(!isNullorEmpty(appliesToAm)){
+            sb.append(" AND (SL.APPLIES_TO_GT = :appliesToAm) \n" );
+        }
+        if(!isNullorEmpty(appliesToAm)){
+            sb.append(" AND (SL.APPLIES_TO_IP = :appliesToAm) \n" );
+        }
+        if(!isNullorEmpty(appliesToAm)){
+            sb.append(" AND (SL.APPLIES_TO_RI = :appliesToAm) \n" );
+        }
+        if(!isNullorEmpty(appliesToAm)){
+            sb.append(" AND (SL.APPLIES_TO_SN = :appliesToAm) \n" );
+        }
+        if(!isNullorEmpty(appliesToAm)){
+            sb.append(" AND (SL.APPLIES_TO_TM = :appliesToAm) \n" );
+        }
+        if(!isNullorEmpty(appliesToAm)){
+            sb.append(" AND (SL.APPLIES_TO_NC = :appliesToAm) \n" );
+        }
+        sb.append(" AND (SL.R_STATUS = :rStatus) \n");
+        sb.append(" AND (SL.BUSINESS_UNIT IN (:businessUnitList))\n" +
+                    "ORDER BY SL.SKILL_LEVEL ASC" );
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameterList( "BUSINESS_UNITS", businessUnits );
+
+        List<GInspSkillLevel> response = new ArrayList<>();
+        
+        List<Object[]> result = query.list();
+        
+        for(Object[] element: result){
+            GInspSkillLevel record = new GInspSkillLevel(element);
+            response.add(record);
+        }
+
         return response;
     }
 }

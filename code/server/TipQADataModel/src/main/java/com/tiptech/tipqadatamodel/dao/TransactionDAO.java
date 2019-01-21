@@ -1,3 +1,4 @@
+// LINT_TAG 9F81B6E063C26FC571C8D54B8CB4883BC0E13ED09F2E93C95B5938983D1CF3F0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.IpTransact;
@@ -12,6 +13,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -271,5 +273,15 @@ public class TransactionDAO extends BaseDAO {
         query.setParameter("IPSN", ipsn);
         List<Object[]> result = query.list();
         return result;
+    }
+    
+    public void deleteIpTraceableElements(Session session, String businessUnit, long ipsn  ) throws Exception {
+        StringBuilder sb = new StringBuilder( 256 );
+        sb.append( "DELETE FROM IP_TRANSACT WHERE BUSINESS_UNIT = :businessUnit AND IPSN = :ipsn  " );
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+
+        query.setParameter( "businessUnit", businessUnit );
+        query.setParameter( "ipsn", ipsn );
+        query.executeUpdate();
     }
 }
