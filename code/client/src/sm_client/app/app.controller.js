@@ -1,4 +1,4 @@
-// LINT_TAG 11045292BB2AA6B81B8ADA2F9AF390FBF1F33B6A798EC88BCE57939755B13655
+// LINT_TAG DE3FF35D7C16D5666C42406BBF9F3C8D681CC3A501633DF1039DED9FF4256FC2
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2329,6 +2329,12 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
+                                        "isVisible": this.userCanViewPage('TMfrmTMClassSchedule571'),
+                                        "name": lang.CLASS_SCHEDULING,
+                                        "url": "app.trainingmanagement.tmclassscheduling.classschedulingquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTMClassSchedule571"] ? this.userData.menuAccessMap["TMfrmTMClassSchedule571"].accessType : "N"
+                                    },
+                                    {
                                         "isVisible": true,//this.userCanViewPage('TMfrmTMJobCode575'),
                                         "name": lang.SKILL_LEVEL,
                                         "url": "app.tmskilllevel",
@@ -3275,8 +3281,8 @@ class AppController extends ComponentController {
                                         "name": lang.CA_PROCESS_REPORT_TYPE,
                                         "url": "app.chprocessreporttype.chprocessreporttypelist",
                                         "accessType": this.userData.menuAccessMap.CAfrmCaProcessReport416 ? this.userData.menuAccessMap.CAfrmCaProcessReport416.accessType : "N"
-                                    }
-                                ]
+                            }
+                        ]
                             }
                         ]
                     },
