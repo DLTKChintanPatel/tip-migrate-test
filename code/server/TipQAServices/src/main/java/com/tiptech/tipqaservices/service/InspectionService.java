@@ -44,6 +44,7 @@ import com.tiptech.tipqadatamodel.domain.IpFirstReceipt;
 import com.tiptech.tipqadatamodel.domain.IpNumResult;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
 import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
 import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpResultAudit;
@@ -121,6 +122,7 @@ import com.tiptech.tipqadatamodel.dto.GetDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCommonCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpGetDefaultCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.IpRecordToProcDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -152,6 +154,7 @@ import com.tiptech.tipqaservices.dto.IpSpecificCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveIpMaintenanceRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveMultipleIpSpecCritRequestDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
@@ -415,12 +418,19 @@ public class InspectionService {
         
         //get relation of process codes
         List<IpRecordToProc> recordToProcess = gProcessCodesDAO.getIpRecordToProcessCode(ipRec.getIpsn());
-        List<GProcessCodes> recordProcessCodes = new ArrayList<>();
+        List<IpRecordToProcDTO> recordProcessCodes = new ArrayList<>();
         
         //needed for defect code?!?
         List<String> processCodeStringList = new ArrayList<>();
         for(IpRecordToProc procRec : recordToProcess){
-            recordProcessCodes.add(gProcessCodesDAO.getProcessCode(procRec.getProcessCode(), businessUnits, EnumTypes.MODULE_NAME.IP, false));
+            GProcessCodes tempProcCode = gProcessCodesDAO.getProcessCode(procRec.getProcessCode(), businessUnits, EnumTypes.MODULE_NAME.IP, false);
+            IpRecordToProcDTO tempProcessToProc = new IpRecordToProcDTO();
+            BeanUtils.copyProperties(tempProcessToProc, tempProcCode);
+            tempProcessToProc.setIpRecordToProcPk(procRec.getIpRecordToProcPk());
+            tempProcessToProc.setDateModified(procRec.getDateModified());
+            tempProcessToProc.setWhoModified(procRec.getWhoModified());
+            recordProcessCodes.add(tempProcessToProc);
+            //recordProcessCodes.add(gProcessCodesDAO.getProcessCode(procRec.getProcessCode(), businessUnits, EnumTypes.MODULE_NAME.IP, false));
             
             //needed for defect code?!?
             processCodeStringList.add(procRec.getProcessCode());
@@ -4101,6 +4111,43 @@ public class InspectionService {
             inspectionDAO.deleteIpResults(request.getBusinessUnit(), request.getIpsn());
             inspectionDAO.saveIpRecord(ipRecord);
             inspectionDAO.deleteIpRecordAuditTrail(request.getBusinessUnit(), request.getIpsn());
+        }
+        return response;
+    }
+    
+    public IPInspectionResponseDTO ipMaintenanceSave(SaveIpMaintenanceRequestDTO req) throws Exception{
+        IPInspectionResponseDTO response = new IPInspectionResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList( userInfo.getBusinessUnit() );
+        IpRecord ipRec = new IpRecord();
+        BeanUtils.copyProperties( ipRec, req.getIpRec() );
+        
+        IpRecordAudit ipRecAudit = new IpRecordAudit();
+        BeanUtils.copyProperties( ipRecAudit, ipRec );
+        
+        //save ip record  ip maintenance has no validations 
+        inspectionDAO.saveOrUpdate(ipRec);
+        //save ip history
+        inspectionDAO.saveOrUpdate(ipRecAudit);
+        
+        //update process codes 
+        for(IpRecordToProcDTO recToProcDTO : req.getProcessCodeRel()){
+            IpRecordToProc recToProc = new IpRecordToProc();
+            //new or updated row 
+            if(recToProcDTO.getIpRecordToProcPk() == 0 || recToProcDTO.isModified()){
+                GProcessCodes procCode = gProcessCodesDAO.getProcessCode(recToProcDTO.getProcessCode(), businessUnits, EnumTypes.MODULE_NAME.IP, false);
+                BeanUtils.copyProperties( recToProc, procCode );
+                recToProc.setIpRecordToProcPk(recToProcDTO.getIpRecordToProcPk());
+                recToProc.setDateModified(dateUtils.getCurrentDBDate());
+                recToProc.setWhoModified(userInfo.getLoginId());
+                inspectionDAO.saveOrUpdate(recToProc);
+            }  
+        }
+        
+        //update serial numbers 
+                
+        if(isNullorEmpty(response.getMessage())){
+            IPInspectDetailRequestDTO respRequest = new IPInspectDetailRequestDTO(req.getIpRec().getIpRecordPk(), false, req.getIpRec().getBusinessUnit(), req.getIpRec().getIpsn());
+            response = getIPInspectDetail(respRequest);
         }
         return response;
     }
