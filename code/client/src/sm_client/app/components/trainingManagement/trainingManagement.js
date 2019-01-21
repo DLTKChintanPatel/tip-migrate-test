@@ -43,7 +43,7 @@ let trainingManagement = angular.module( 'app.trainingmanagement', [
     tmSurveyFollowUpFreq.name,
     tmRoomSetup.name,
     tmTrainingType.name,
-    tmSetup.name,
+    tmSetup.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

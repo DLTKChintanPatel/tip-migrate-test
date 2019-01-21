@@ -2315,7 +2315,19 @@ class AppController extends ComponentController {
                 "heading": lang.TRAINING_MANAGEMENT,
                 "menuItem": [
                     {
-                        "menuName": lang.PROCESS
+                        "menuName": lang.PROCESS,
+                        "ul":[
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": true,//this.userCanViewPage('TMfrmTMJobCode575'),
+                                        "name": lang.SKILL_LEVEL,
+                                        "url": "app.tmskilllevel",
+                                        "accessType": "E"//this.userData.menuAccessMap["TMfrmTMJobCode575"] ? this.userData.menuAccessMap["TMfrmTMJobCode575"].accessType : "N"
+                                    },
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.REPORTS

@@ -248,7 +248,10 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
                 e.component.columnOption("changeId", "allowEditing", false);
                 e.component.columnOption("changeDirection", "allowEditing", false);
                 if(e.data.riMasterPk >0){
-                    e.component.columnOption("palnCode", "allowEditing", false);
+                    e.component.columnOption("planCode", "allowEditing", false);
+                }
+                else{
+                    e.component.columnOption("planCode", "allowEditing", true);
                 }
 
             } else {
@@ -469,7 +472,7 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
                 else{
                     this.riMasterRelationSamplingListGridConfig = this.samplingHistoryListGetGridConfig(this);
                     this.samplingHistoryList = data.riSampleLevelHistList;
-                    angular.element('#riMasterRelationSamplingHistoryWarningMess').modal('show');
+                    angular.element('#samplingAuditModal').modal('show');
                 }
             })
         }
@@ -477,7 +480,7 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
 
     samplingHistoryListGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.riMasterRelationFirstReceiptService.getRiSampleLevelColumnsList( this.vari[0] );
+        gridConfig.columns = this.riMasterRelationSamplingService.getRiSampleLevelColumnsList( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -518,30 +521,7 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
     }
 
     cleanup ( eventType, event ) {
-        $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
-        switch ( eventType ) {
-            case "stateChange":
-                super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
-                if ( this.domain.dataChanged) {
-                    event.preventDefault();
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#riMasterRelationSamplingWarningMess' ).modal( 'show' );
-                }
-                doLogout = false;
-
-                break;
-            case "tip:download":
-                doLogout = false;
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                $log.info( "unloadHandler" );
-                doLogout = false;
-                break;
-        }
-        return doLogout;
+        return this.cleanupHandlerEvent ( eventType, event ) ;
     }
     
 }

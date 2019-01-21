@@ -135,7 +135,7 @@ class RiMasterRelationFirstReceiptController extends RiMasterRelationController 
     }
 
     cleanup ( eventType, event ) {
-        // return this.cleanupHandlerEvent ( eventType, event ) ;
+        return this.cleanupHandlerEvent ( eventType, event ) ;
     }
 
     

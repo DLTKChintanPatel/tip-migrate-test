@@ -83,7 +83,7 @@ import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalR
 //import './dmType/dmTypeList/dmTypeList';
 import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
-
+//import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 import './codeMaintenance/specificCalibration/specificCalibration';
@@ -255,6 +255,7 @@ export default angular.module( 'app.components', [
     'app.issuetoupdate',
     'app.rimasterrelation',
     'app.rimaintenance',
-    'app.cacategory'
+    'app.cacategory',
+    //'app.tmskilllevel'
 ] )
     .controller( 'ComponentController', ComponentController );

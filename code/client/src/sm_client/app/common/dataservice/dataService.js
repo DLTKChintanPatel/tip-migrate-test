@@ -5846,6 +5846,10 @@ class DataService {
         return this.doPut('ip/updateIpDefaultCriteria', params);
     }
 
+    reverseInspectionRecord(params) {
+        return this.doPut("/ip/reverseInspectionRecord", params);
+    }
+
     getCaListForEsca(params) {
         return this.doPut('caGeneral/getCaListForEsca', params);
     }
@@ -5924,6 +5928,11 @@ class DataService {
 
     getInspToLotQtyList(params) {
         return this.doPut('cm/getInspToLotQtyList', params);
+    }
+
+    // tm
+    getTmSkillLevelQueryResult(params){
+        return this.doPut('/tm/getTmSkillLevelQueryResult', params);
     }
 
     static factory($q, $http, restService) {

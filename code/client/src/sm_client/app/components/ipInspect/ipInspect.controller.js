@@ -1161,6 +1161,12 @@ class IpInspectController extends ComponentController {
                 this.newRec.iptype = 'F';
                 this.headerText ();
                 break;
+            case "statusCToSWarn":
+                this.statusChange("S");
+                break;
+            case "statusSToWWarn":
+                this.statusChange("W");
+                break;
             default:
                 var self = this;
                 let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
@@ -1187,6 +1193,10 @@ class IpInspectController extends ComponentController {
                 break;
             case "faiNotComplete":
                 this.domain.ipDto.faiIpsn = null;
+                break;
+            case "statusCToSWarn":
+                break;
+            case "statusSToWWarn":
                 break;
             default:
                 this.doFocus();
@@ -2566,6 +2576,50 @@ class IpInspectController extends ComponentController {
                 return true;
             }
         })
+    }
+
+    reverseIP(){
+        if(this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipRecordPk){
+            if(this.domain.inspectDetails.ipRec.inspStatus == "C"){
+                this.domain.ipInspectYesNoMessage = this.vari[0].DO_YOU_WANT_TO_REVERSE_IP_TO_A_STARTED_STATUS;
+                this.ynSelect = "statusCToSWarn";
+                angular.element( '#warningMessYesNo' ).modal( 'show' );
+                return;
+            }
+            else if(this.domain.inspectDetails.ipRec.inspStatus == "S"){
+                if(this.domain.inspectDetails.ipRec.qtyAccepted > 0 || this.domain.inspectDetails.ipRec.qtyScrap > 0 || this.domain.inspectDetails.ipRec.qtyMrb > 0){
+                    this.domain.ipInspectMessage = this.vari[0].QUANTITY_OPEN_MUST_BE_EQUAL_TO_INSPECTION_QTY;
+                    angular.element( '#ipInspectWarn' ).modal( 'show' );
+                    return;
+                }
+                else if(this.domain.inspectDetails.ipRec.qtyAccepted == 0 && this.domain.inspectDetails.ipRec.qtyScrap == 0 && this.domain.inspectDetails.ipRec.qtyMrb == 0){
+                    this.domain.ipInspectYesNoMessage = this.vari[0].REVERSE_TO_W_WARNING;
+                    this.ynSelect = "statusSToWWarn";
+                    angular.element( '#warningMessYesNo' ).modal( 'show' );
+                    return;
+                }
+            }
+        }
+    }
+
+    statusChange(ipStatusChange){
+        if(this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipRecordPk){
+            let params ={
+                ipRecordNewStatus:  ipStatusChange,
+                ipsn:               this.domain.inspectDetails.ipRec.ipsn,
+                businessUnit:       this.domain.inspectDetails.ipRec.businessUnit
+            }
+            this.dataService.reverseInspectionRecord(params).then(data =>{
+                if(data.data.message){
+                    this.domain.ipInspectMessage = data.data.message;
+                    angular.element( '#ipInspectWarn' ).modal( 'show' );
+                }
+                else{
+                    this.$state.go( "app.shopfloorexecution.sfeipinspect.sfeipinspectident", {},  { "reload": 'app.shopfloorexecution.sfeipinspect.sfeipinspectident' } );
+                }
+            })
+        }
+
     }
     
 }
