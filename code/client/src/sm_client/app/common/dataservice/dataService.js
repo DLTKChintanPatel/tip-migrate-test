@@ -1,4 +1,4 @@
-// LINT_TAG E345CE7B2CCA941AFF3C4A14DECC66EC4F49E3255C1C201B416A12BCFDDF1B8B
+// LINT_TAG B1336AD0E84FBA9EA0963E81904DE6168B395F1710BAEA24DFC5B731E852C9A9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6004,6 +6004,10 @@ class DataService {
         return this.doPut('ch/updateSaveChLetterType', params);
     }
 
+
+    queryIpList(params) {
+        return this.doPut('ip/queryIPInspectList', params);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
