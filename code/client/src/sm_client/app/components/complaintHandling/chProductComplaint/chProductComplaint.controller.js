@@ -1,4 +1,4 @@
-// LINT_TAG 8A132C095DD5C92F38678D2EE87BBCDC504555CE8D58A86AAFB1BA8C0C527B35
+// LINT_TAG 949B4CB851F38E6342424589C38F44282847AAF0402182CC9F68AB2EC7392CBE
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -82,7 +82,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         this.loadData( this );
         this.canEditWithoutReverse = false;
         this.canEditThisStatus = false;
-
+        this.domain.isChUpdating = false;
         $scope.$on( 'tip:logout', () => {
             $log.info( "chProductComplaint tip:logout" );
             this.removeOrAddListeners( false );
@@ -442,7 +442,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isReadOnly": false,
                 "dataSourceName": "chProductComplaint.product",
                 "bindValue": "workOrder",
-                "ngChangeEventName": "workOrderModified",
+                "ngBlurEventName": "workOrderModified",
                 "ngClickEventName": "openWorkOrderFindForm",
                 "isAddButtonEnable": false,
                 "isLockIconVisible": false,
@@ -1378,6 +1378,25 @@ class ChProductComplaintController extends ComplaintHandlingController {
         this.doFocus();
     }
 
+    clickWarningYesValidation() {
+        // if (this.addingAssociatedWO) {
+        //     this.deleteAssocWOClickYes();
+        // } else {
+        let index = this.savedDataWarningMsgs.indexOf(this.invalidField);
+        if (index > -1) {
+            this.savedDataWarningMsgs.splice(index, 1);
+        }
+
+        angular.element('#warningMessYesNoValidation').modal('hide');
+        this.showNextWarningMessage();
+        // }
+    }
+
+    clickWarningNoValidation() {
+        angular.element('#warningMessYesNoValidation').modal('hide');
+        this.doFocus();
+    }
+
     doFocus () {
         if ( this.focusId ) { //set focus for validation.
             setTimeout( () => {
@@ -1498,30 +1517,6 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 return;
             }
             if ( this.isRequired( "programCode", this.chProductComplaint.complaint.programCode, this.vari[0].ENTER_VALID_PROGRAM_CODE ) ) {
-                deferred.reject( "chProductComplaint validation failed" );
-                return;
-            }
-            if ( this.isRequired( "deviceType", this.chProductComplaint.product.deviceType, this.vari[0].ENTER_VALID_DEVICE_TYPE ) ) {
-                deferred.reject( "chProductComplaint validation failed" );
-                return;
-            }
-            if ( this.isRequired( "productModelNum", this.chProductComplaint.product.productModelNum, this.vari[0].ENTER_VALID_MODEL_NUMBER ) ) {
-                deferred.reject( "chProductComplaint validation failed" );
-                return;
-            }
-            if ( this.isRequired( "lotNumber", this.chProductComplaint.product.lotNumber, this.vari[0].ENTER_VALID_LOT_CODE ) ) {
-                deferred.reject( "chProductComplaint validation failed" );
-                return;
-            }
-            if ( this.isRequired( "returnAuthNumber", this.chProductComplaint.product.returnAuthNumber, this.vari[0].ENTER_VALID_RMA_NUMBER ) ) {
-                deferred.reject( "chProductComplaint validation failed" );
-                return;
-            }
-            if ( this.isRequired( "customerQarNumber", this.chProductComplaint.product.customerQarNumber, this.vari[0].ENTER_VALID_QAR_NUMBER ) ) {
-                deferred.reject( "chProductComplaint validation failed" );
-                return;
-            }
-            if ( this.isRequired( "value", this.chProductComplaint.product.value, this.vari[0].ENTER_VALID_VALUE ) ) {
                 deferred.reject( "chProductComplaint validation failed" );
                 return;
             }
@@ -1772,16 +1767,13 @@ class ChProductComplaintController extends ComplaintHandlingController {
             "enableApprovalByLocateCode": this.chType.enableApprovalRelation == 'T' ? true : false,
             "locateCode":                 this.chRecord.chLocation,
             "loginId":                    this.userData.loginId,
-            "chWhoResp":                  this.chRecord.chWhoResp
+            "chWhoResp":                  this.chRecord.chWhoResp,
+            "userAcceptedAllWarnings":    this.userAcceptedAllWarnings
         };
         this.chProductComplaintService.processToNextChStatus( params )
             .then( data =>{
-                if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                    self.warningMessage = self.vari[0][data.message];
-                    if ( !self.warningMessage ) {
-                        self.warningMessage = self.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
-                    }
-                    angular.element( '#warningMessChDiscrep' ).modal( 'show' );
+                if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+                    this.handleValidationErrors(data.message);
                 } else {
                     if(data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED"){
                         this.chScope.$emit("SET_WARNING_MESS",this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED);
@@ -1810,6 +1802,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                                     self.chRecord = chData.chRecord;
                                     this.updateWithChRecord(this.chRecord);
                                     // this.eraseRedBorders();
+                                    this.userAcceptedAllWarnings = false;
                                     self.domain.setHighestLetter( self.scope.letterHighest );
                                     if ( self.chRecord.chStatus == 'SPR' || self.chRecord.chStatus == 'WPD' ) {
                                         // this.$state.go('app.complainthandling.chproductcomplaint', {}, {reload: true});
@@ -1827,16 +1820,87 @@ class ChProductComplaintController extends ComplaintHandlingController {
             } );
     }
 
+    handleValidationErrors(message) {
+        if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
+            this.warningMessage = message;
+            angular.element('#warningMessChDiscrep').modal('show');
+        } else {
+            this.warningMessage = '';
+            this.focusId = "";
+            this.validData = true;
+            this.savedDataWarningMsgs = [];
+            this.userAcceptedAllWarnings = false;
+
+            let errors = JSON.parse(message);
+            let str = "";
+            let errorMsg = "";
+            let letterHavingError = null;
+            for(let i=0; i<errors.length; i++){
+                if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
+                    this.validData = false;
+                    
+                    this.lookUpUIElementById[errors[i].fieldName].drawRedBorder = true;
+                    str = this.vari[0].ENTER_VALID_VARIABLE;
+                    errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById[errors[i].fieldName].displayLabelID]) + '\n';
+                    if (this.focusId == "") {
+                        this.focusId = errors[i].fieldName;
+                        letterHavingError = errors[i].letter;
+                    }
+                } else {
+                    this.savedDataWarningMsgs.push({"fieldName" : errors[i].fieldName, "letter": errors[i].letter});
+                }
+            }
+
+            if (!this.validData) {
+                // If there are Errors, user cannot continue.
+                this.savedDataWarningMsgs = [];
+                this.warningMessage = errorMsg;
+                angular.element('#warningMessChDiscrep').modal('show');
+                //Show the letter where validation failed
+                this.currentLineIndex = this.getNumberFromLetter(letterHavingError);
+                this.scope.currentNumber = angular.copy(this.currentLineIndex);
+                this.chProductComplaint = this.getChProductComplaint( this.scope.currentNumber );
+                this.checkViewUpdate();
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if (this.savedDataWarningMsgs != []) {
+                    this.showNextWarningMessage();
+                }
+            }
+        }
+    }
+
+    showNextWarningMessage() {
+        if (this.savedDataWarningMsgs.length) {
+            this.invalidField = this.savedDataWarningMsgs[0];
+            //Show the letter where validation failed
+            this.currentLineIndex = this.getNumberFromLetter(this.invalidField.letter);
+            this.scope.currentNumber = angular.copy(this.currentLineIndex);
+            this.chProductComplaint = this.getChProductComplaint( this.scope.currentNumber );
+            this.checkViewUpdate();
+            this.focusId = this.invalidField.fieldName;
+            this.warningMessage = this.vari[0].YES_NO_VARIABLE;
+            this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][this.lookUpUIElementById[this.invalidField.fieldName].displayLabelID]);
+            angular.element('#warningMessYesNoValidation').modal('show');
+            return false;
+        } else {
+            this.userAcceptedAllWarnings = true;
+            this.process();
+            return true;
+        }
+    }
+
     changeState () {
         $log.info ( 'changeState from ' + this.chRecord.chStatus );
-        if ( this.chRecord.chStatus == 'WCA' ) {
+        if ( this.chRecord.chStatus == 'WE' ) {
+            // this.$state.go('app.complainthandling.chcausecorrectiveaction');
+            super.navigateToPage( 'chwaitingevaluation' );
+        } else if ( this.chRecord.chStatus == 'WCA' ) {
             // this.$state.go('app.complainthandling.chcausecorrectiveaction');
             super.navigateToPage( 'chcausecorrectiveaction' );
-        } else if ( this.chRecord.chStatus == 'WD' && this.chPwAdmin.allowViewWdPriorToWcl == 'F' ) {
-            this.$state.go( 'app.complainthandling.chidentification' );
-        } else if ( this.chRecord.chStatus == 'WD' ) {
-            // this.$state.go('app.complainthandling.chdisposition');
-            super.navigateToPage( 'chdisposition' );
+        } else if ( this.chRecord.chStatus == 'WA' ) {
+            // this.$state.go('app.complainthandling.chproductcomplaint', {}, {reload: true});
+            super.navigateToPage( 'chproductcomplaint', {}, true );
         } else if ( this.chRecord.chStatus == 'WA' ) {
             // this.$state.go('app.complainthandling.chproductcomplaint', {}, {reload: true});
             super.navigateToPage( 'chproductcomplaint', {}, true );
