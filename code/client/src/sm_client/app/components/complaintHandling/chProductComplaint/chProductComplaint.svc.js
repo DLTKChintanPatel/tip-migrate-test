@@ -1,4 +1,4 @@
-// LINT_TAG EA9C9E7F8CD43DE49F05BB2E4CF78DB0763EED42A913372ACB42E42F29455BE0
+// LINT_TAG E2014CCEDC81C28FEAE51DA9B1760A5C1BCB85B83119D7AB8696AF24CF3E8750
 'use strict';
 import $log from 'hlog';
 
@@ -28,7 +28,7 @@ class chProductComplaintService {
     }
 
     getApprovalData(request){
-        return this.dataService.getApprovalDataCh(request).then(result => result.data);
+        return this.dataService.getApprovalData(request).then(result => result.data);
     }
 
     // loadComplaintCodeBasedOnChTypeForCh(request){

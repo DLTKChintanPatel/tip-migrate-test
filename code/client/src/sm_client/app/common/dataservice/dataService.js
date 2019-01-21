@@ -1,4 +1,4 @@
-// LINT_TAG 6E09BDB22DE1211FB1EF4EE283EB1E43D5293CD7A49AD56680FF35CE2B15060C
+// LINT_TAG F86D0712B2B31AE6B391D3C9C77BD450B9959BEE6AA05C145BF4503270EF38D3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2147,7 +2147,7 @@ class DataService {
     }
 
     processToNextChStatus(params) {
-        return this.doPut('ch/processToNextChState', params);
+        return this.doPut('ch/processToNextState', params);
     }
 
     loadComplaintCodeBasedOnChTypeForCh(params) {
@@ -2169,10 +2169,6 @@ class DataService {
     getChLetterList(params) {
         return this.doPut('ch/letterList', params);
     } 
-
-    getApprovalDataCh(params) {
-        return this.doPut('ch/getLoginidListForApprovalGroup', params);
-    }
 
     // saveCaCoForNc(params) {
     //     return this.doPut('nc/saveCaCoForNc', params);
@@ -5090,7 +5086,7 @@ class DataService {
         return this.doPut('audit/getAmCommonCriteriaHist', params);
     }
 
-    saveDmCategoryData(params) {
+   saveDmCategoryData(params) {
         return this.doPut('dm/updateDMCategory', params);
     }
     saveKeywodFormView(params) {
