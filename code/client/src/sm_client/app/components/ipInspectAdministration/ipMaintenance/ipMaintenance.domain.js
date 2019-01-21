@@ -1,4 +1,4 @@
-// LINT_TAG AAF24DB06F3C4400A3D95DE367EFD36F8C392369E41168487EF2E51208880709
+// LINT_TAG C1579D0309062A7AC58CAC9E628D8B957636E61EF1C2309E41C5A147D4069ED0
 'use strict';
 import $log from 'hlog';
 
@@ -10,7 +10,7 @@ class IpMaintenanceDomain {
         this.inspectDetails = { "ipRec": {} };
         this.origDetails = {};
         this.ipSelectRow = { };
-        this.ipInspectListGridData = [];
+        this.ipMaintenanceListGridData = [];
         this.flagChange = false;
     }
 

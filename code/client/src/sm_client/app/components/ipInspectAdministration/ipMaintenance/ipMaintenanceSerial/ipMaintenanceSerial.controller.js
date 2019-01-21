@@ -1,4 +1,4 @@
-// LINT_TAG 7DC7B26A9DAFF72D9DDB7597501F3C3DB08A4FDC0CBDA6473DF438699E7FBADD
+// LINT_TAG F6E80DC5588A6DF50BEFDC58E68FE0B5C4B0FEEDBFCC29FA7A0AD5464E3D18E5
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -16,7 +16,6 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
 
         this.gridContainer = this.enums.IP_SERIAL_GRID_CONTAINER;
         this.ipSerialGenericName = this.enums.IP_SERIAL_GRID_GENERIC_NAME;
-        this.ipMaintenanceSerialGridData = [];
 
         this.parentScope = $scope.$parent.$parent.vm;
         this.ipSerialService = ipMaintenanceSerialService;
@@ -25,38 +24,26 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
         var self = this;
         if ( this.vari ) {
             this.ipMaintenanceSerialGridConfig = this.getSerialGridConfig( this.vari[0] );
-            this.getGridData( this.vari[0] );
         } else {
             $scope.$on( 'LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
                 self.ipMaintenanceSerialGridConfig = self.getSerialGridConfig( self.vari[0] );
-                self.getGridData( self.vari[0] );
             } );
         }
 
-        this.activate();
-
-        $scope.$on( 'tip:logout', ( event ) => {
-            $log.info( "auditident tip:logout", event );
-            this.removeOrAddListeners( false );
-            var doLogout = this.cleanup( "tip:logout" );
-            if ( angular.isUndefined( doLogout ) ) {
-                doLogout = true;
-            }
-            if ( doLogout ) {
-                this.logout( true );
-            } else {
-                this.springlogout();
-            }
+        $scope.$on( 'IP_RECORD_CHANGED', function () {
+            self.getInspectionData();
         } );
+
+        $scope.$on( 'IP_RECORD_CANCEL', function () {
+            self.getInspectionData();
+        } );
+
+        this.activate();
     }
 
     activate () {
         super.activate();
-        if(this.domain.inspectDetails){
-            this.ipMaintenanceSerialGridData = this.domain.inspectDetails.serialList;
-        }
-        
     }
 
 
@@ -111,8 +98,72 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
         return gridConfig;
     }
 
-    getGridData () {
+    valChanged () {
+        this.domain.setFlagChange( true );
+    }
 
+    addRemoveSerialNum() {
+        this.assignedSerialNumbers = this.domain.inspectDetails.assignedSerialNumbers;
+        this.serialNumbers = this.domain.inspectDetails.serialNumbers
+        angular.element( '#serialAllocationModal' ).modal( 'show' );
+    }
+
+
+    snAllocationRight() {
+        this.valChanged();
+        var selectedOpts = $('#unassignedSerial option:selected');
+        this.manageAssignedUnassignedSerials(this.serialNumbers, this.assignedSerialNumbers, selectedOpts);
+    }
+
+    snAllocationRightAll() {
+        this.valChanged();
+        var selectedOpts = $('#unassignedSerial option');
+        this.manageAssignedUnassignedSerials(this.serialNumbers, this.assignedSerialNumbers, selectedOpts);
+    }
+
+    snAllocationLeft() {
+        this.valChanged();
+        var selectedOpts = $('#assignedSerial option:selected');
+        this.manageAssignedUnassignedSerials(this.assignedSerialNumbers, this.serialNumbers, selectedOpts);
+    }
+
+    snAllocationLeftAll() {
+        this.valChanged();
+        var selectedOpts = $('#assignedSerial option');
+        this.manageAssignedUnassignedSerials(this.assignedSerialNumbers, this.serialNumbers, selectedOpts);
+    }
+
+    allocateSerialNumbers() {
+        this.allocateSerialNumbersAllocation();
+    }
+
+    allocateSerialNumbersAllocation() {
+        var selectedOpts = $('#assignedSerial option');
+        let serialNumberList = [];
+        if (selectedOpts && selectedOpts.length > 0) {
+            for (let i = 0; i < selectedOpts.length; i++) {
+                serialNumberList.push(selectedOpts[i].value);
+            }
+        }
+        if (serialNumberList.length > 0) {
+            this.completionQty = serialNumberList.length;
+            this.checkForDispositions(serialNumberList);
+        }
+    }
+
+    manageAssignedUnassignedSerials(arrayFrom, arrayTo, selectedOpts) {
+        if (selectedOpts) {
+            for (let i = 0; i < selectedOpts.length; i++) {
+                let elementIndex = arrayFrom.indexOf(selectedOpts[i].value);
+                if (elementIndex > -1) {
+                    arrayTo.push(arrayFrom[elementIndex]);
+                    arrayFrom.splice(elementIndex, 1);
+                }
+            }
+        }
+    }
+
+    checkForDispositions(assignedSerialNumbers) {
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG EE45E517274B0A72F002837E7BEB98D0A5B7928581783F72D70D4154787E1D69
+// LINT_TAG D30C20475260A754A0DFF09FF523E6651160A2DED0BAAD7B4726598BF5F864E3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4418,6 +4418,14 @@ class DataService {
         return this.doPut('cm/getProgramCodeList', params);
     }
 
+    saveUpdateProcessCode(params) {
+        return this.doPut('cm/updateSaveProcessCode', params);
+    }
+
+    getProcessCodeList(params) {
+        return this.doPut('cm/getProcessCodeList', params);
+    }
+
     getAllBusinessUnitsDataForSecurityGroup(params) {
         return this.doPut('getLoginIdSecurityGroupListAllBusinessUnitsData', params);
     }
@@ -5996,6 +6004,10 @@ class DataService {
         return this.doPut('ch/updateSaveChLetterType', params);
     }
 
+
+    queryIpList(params) {
+        return this.doPut('ip/queryIPInspectList', params);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
