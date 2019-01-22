@@ -1,4 +1,4 @@
-// LINT_TAG 426630841788A1EFF93880EC66F022D36AF7D4D29826D0C52F230718430E9641
+// LINT_TAG 90C8675848217E1B7D07C0DB7F0D803D1BE11C10F6A0FDF005DA5E5D93653F2A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -846,13 +846,15 @@ public class ReceivingInspectionCodeMaintenanceService {
             RiClauseToCommonCrit mergedRecord = new RiClauseToCommonCrit();
             copyProperties(temp, mergedRecord);
             RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, temp.getCritCode());
-            mergedRecord.setAppliesToCertify(comCrit.getAppliesToCertify());
-            RiClauseToCritExt clauseToCritExt = criteriaDAO.getRiClauseToCritExt(businessUnitList, temp.getRiClauseToCritPk());
-            if(clauseToCritExt != null) {
-                mergedRecord.setRevisedBy(clauseToCritExt.getRevisedBy());
-                mergedRecord.setDateRevised(clauseToCritExt.getDateRevised());
+            if(comCrit != null) {
+                mergedRecord.setAppliesToCertify(comCrit.getAppliesToCertify());
+                RiClauseToCritExt clauseToCritExt = criteriaDAO.getRiClauseToCritExt(businessUnitList, temp.getRiClauseToCritPk());
+                if(clauseToCritExt != null) {
+                    mergedRecord.setRevisedBy(clauseToCritExt.getRevisedBy());
+                    mergedRecord.setDateRevised(clauseToCritExt.getDateRevised());
+                }
+                clauseToCommonCritList.add(mergedRecord);
             }
-            clauseToCommonCritList.add(mergedRecord);
         }
         
         response.setClauseToCommonCritList(clauseToCommonCritList);
