@@ -1,4 +1,4 @@
-// LINT_TAG C9A712D51A1EE2AA33E9FF55957715BD85B20F5E351B144A829B012E417B9D30
+// LINT_TAG E1D3627A95760B4588109512EEFEEBCB2787B681C861CE9AB9620EC8831BA0F9
 'use strict';
 
 class Enums {
@@ -724,6 +724,10 @@ class Enums {
         //CH Escalation
         this.CH_ESCALATION_GRID_CONTAINER = "chEscalationGridContainer";
         this.CH_ESCALATION_GRID_GENERIC_NAME = "chEscalationGridGenericName";
+
+        // Ch Void Complaint
+        this.CH_VOID_COMPLAINT_LIST_GRID_CONTAINER = 'chVoidComplaintListGridContainer';
+        this.CH_VOID_COMPLAINT_LIST_GENERIC_NAME = 'chVoidComplaintListGridGenericName';
     }
 }
 
