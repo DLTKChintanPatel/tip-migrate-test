@@ -1,4 +1,4 @@
-// LINT_TAG D5C0786483EDC76BEDE23DB7DEA0A229EEB24F61F06B7553D82F8D356B6992C7
+// LINT_TAG 4DFFCEB1EC669A586C1AADEBF5249CB167B8A368E5DA56BD2D2E85BB2AB5F109
 'use strict';
 
 class Enums {
@@ -718,6 +718,10 @@ class Enums {
         //CH Process Report Type
         this.CH_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "chProcessReportTypeListGridContainer";
         this.CH_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "chProcessReportTypeListGridGenericName";
+
+        //CH Escalation
+        this.CH_ESCALATION_GRID_CONTAINER = "chEscalationGridContainer";
+        this.CH_ESCALATION_GRID_GENERIC_NAME = "chEscalationGridGenericName";
     }
 }
 

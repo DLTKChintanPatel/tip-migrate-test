@@ -1,4 +1,4 @@
-// LINT_TAG A4272ED493F9D89A413FC247F7384BAA964BD298D9E8B472A5074464D5320C61
+// LINT_TAG EDCA7E14CCC6503E658064E7DB575983640243691AB82DCBA10380CB20C68709
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -437,7 +437,7 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
                     row.heatCode = this.domain.modifiedRiIdentRec.trace.defaultHeatCode;
                 }
             }
-            this.saveRITransactList().then(res => {
+            this.saveRITransactList(true, false).then(res => {
                 if (res.yes) {
                     this.reinspectRecord();
                 }
@@ -458,7 +458,7 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
 
     updateSerialList(data) {
         this.transactList = angular.copy(data);
-        this.saveRITransactList(true).then(res => {
+        this.saveRITransactList(true, true).then(res => {
             if (res.yes) {
                 this.reinspectRecord();
             }

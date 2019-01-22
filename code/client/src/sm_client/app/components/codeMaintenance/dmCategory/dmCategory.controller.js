@@ -1,4 +1,4 @@
-// LINT_TAG 9AD97FE9F5C62E99EA6A36AD9146C39026C373ACDFCF747CD5667219573BA5C8
+// LINT_TAG 39BF56D386022A6A08445CC7D692252773AC3C7657D8B772838CD7544B731022
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -187,3 +187,4 @@ class DMCategoryController extends ComponentController {
 }
 
 export default DMCategoryController;
+

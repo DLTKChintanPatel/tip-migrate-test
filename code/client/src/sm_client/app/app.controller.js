@@ -1,4 +1,4 @@
-// LINT_TAG B752D9A5352E25426DBB79D4381EE07F680164FE674ED3A184F02843BA128064
+// LINT_TAG A506E7D7F6B5F1445FCF16EA51C8D9FAA91E5113F17C2915C1DB49E866502588
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2324,7 +2324,19 @@ class AppController extends ComponentController {
                 "heading": lang.TRAINING_MANAGEMENT,
                 "menuItem": [
                     {
-                        "menuName": lang.PROCESS
+                        "menuName": lang.PROCESS,
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTMClassSchedule571'),
+                                        "name": lang.CLASS_SCHEDULING,
+                                        "url": "app.trainingmanagement.tmclassscheduling.classschedulingquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTMClassSchedule571"] ? this.userData.menuAccessMap["TMfrmTMClassSchedule571"].accessType : "N"
+                                    },
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.REPORTS
@@ -3247,7 +3259,15 @@ class AppController extends ComponentController {
                                 ]
                             },
                             {
-                                "name": lang.GENERAL
+                                "name": lang.GENERAL,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChEscalation508'),
+                                        "name": lang.ESCALATION,
+                                        "url": "app.chescalation.chescalationquery",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChEscalation508 ? this.userData.menuAccessMap.CHfrmChEscalation508.accessType : "N")
+                                    }
+                                ]
                             },
                             {
                                 "name": lang.MODULE_SETUP,
@@ -3263,8 +3283,8 @@ class AppController extends ComponentController {
                                         "name": lang.CA_PROCESS_REPORT_TYPE,
                                         "url": "app.chprocessreporttype.chprocessreporttypelist",
                                         "accessType": this.userData.menuAccessMap.CAfrmCaProcessReport416 ? this.userData.menuAccessMap.CAfrmCaProcessReport416.accessType : "N"
-                                    }
-                                ]
+                            }
+                        ]
                             }
                         ]
                     },
@@ -3536,6 +3556,12 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.partgroup.partgroupquery",
                                         "isVisible": this.userCanViewPage('MDfrmPartGroup953'),
                                         "accessType": this.userData.menuAccessMap.MDfrmPartGroup953 ? this.userData.menuAccessMap.MDfrmPartGroup953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmProcess953'),
+                                        "name": lang.PROCESS_CODE,
+                                        "url": "app.codemaintenance.processcode.processcodequery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmProcess953 ? this.userData.menuAccessMap.MDfrmProcess953.accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('MDfrmProgram953'),

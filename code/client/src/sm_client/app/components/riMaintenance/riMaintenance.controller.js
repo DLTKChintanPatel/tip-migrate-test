@@ -1,4 +1,4 @@
-// LINT_TAG 1F46A8BF6CF934D227E7A71410FBDF5D13DB24D1B849DE0675294CAE67A8CFB4
+// LINT_TAG DF49EE3198A29B215F4D3E705CF91C399B66E37AEDACA90FC076657638054454
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -176,14 +176,15 @@ class RiMaintenanceController extends ComponentController {
         dest.splice(0, dest.length, ...src);
     }
     
-    saveRITransactList(serialOnly = false) {
+    saveRITransactList(serialOnly = false, deleteMissing = false) {
         return new Promise((resolve, reject) => {
           let params = {
               serialOnly: !!serialOnly,
               businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit,
               risn: this.domain.modifiedRiIdentRec.riRecord.risn,
               transactList: this.transactList,
-              userAcceptedWarnings: this.userAcceptedWarnings ? this.userAcceptedWarnings : []
+              userAcceptedWarnings: this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
+              deleteMissing: deleteMissing
           };
           this.riMaintenanceService.saveRITransactList(params).then(data => {
               if (data.message) {

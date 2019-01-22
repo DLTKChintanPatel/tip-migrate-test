@@ -1,5 +1,4 @@
-// LINT_TAG D53BDF3CD9A62F3F6C5F1E5A2CA617B1DC644728A7AE704A2FA4B6B6383031C2
-// LINT_TAG 2CD2F44BF83DC5F2FE0659B9995486E00C30F33FF2F331F8D249EB348DFE73DA
+// LINT_TAG 27AC5FD9EEB865084EF90680B0A94DE0E77D922ED4CCED9C3519D92453BDF9F
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -458,3 +457,4 @@ class DMCategoryFormViewController extends DMCategoryController {
 }
 
 export default DMCategoryFormViewController;
+

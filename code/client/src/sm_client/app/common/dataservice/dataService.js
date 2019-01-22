@@ -1,4 +1,4 @@
-// LINT_TAG EF854C86EA3284A330D50FD07627B08E7B4618C0AE1E9EE0010CA2BBD2C0FBAA
+// LINT_TAG 4CEF0A4ACFC6A2777E0615BF19371F6A31FF3AF5706D097551A749A166EA2577
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2120,6 +2120,20 @@ class DataService {
 
     complaintHandlingLock(nonconformanceGetRequestDto) {
         return this.doPut('ch/Lock', nonconformanceGetRequestDto);
+    }
+
+    //CH Escalation
+    getChEscalationList(params) {
+        return this.doPut('ch/getChEscalationList', params);
+    }
+
+    chEscalationUpdate(params) {
+        return this.doPut('ch/chEscalationUpdate', params);
+    }
+
+    //CH Type
+    getChTypes(params) {
+        return this.doPut('ch/getChTypeList', params);
     }
 
     getChTypeList(params) {
@@ -4418,6 +4432,14 @@ class DataService {
         return this.doPut('cm/getProgramCodeList', params);
     }
 
+    saveUpdateProcessCode(params) {
+        return this.doPut('cm/updateSaveProcessCode', params);
+    }
+
+    getProcessCodeList(params) {
+        return this.doPut('cm/getProcessCodeList', params);
+    }
+
     getAllBusinessUnitsDataForSecurityGroup(params) {
         return this.doPut('getLoginIdSecurityGroupListAllBusinessUnitsData', params);
     }
@@ -5996,6 +6018,10 @@ class DataService {
         return this.doPut('ch/updateSaveChLetterType', params);
     }
 
+
+    queryIpList(params) {
+        return this.doPut('ip/queryIPInspectList', params);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
