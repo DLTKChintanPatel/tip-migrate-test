@@ -1,4 +1,4 @@
-// LINT_TAG E344B5E28C683D566EBEBBAABAC40ADBE8A6BF8539473164B1E455F5A86E7E2D
+// LINT_TAG 4072C6EF07F48F4158D12731C2F0B8DF4955C9F0707F5F1578245F0FB88FCDC3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -80,6 +80,7 @@ import com.tiptech.tipqaservices.dto.ChBaseDTO;
 import com.tiptech.tipqaservices.dto.ChCcaListDTO;
 import com.tiptech.tipqaservices.dto.ChComplaintDTO;
 import com.tiptech.tipqaservices.dto.ChCreateAndUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChEvaluationDTO;
 import com.tiptech.tipqaservices.dto.ChEvaluationListDTO;
 import com.tiptech.tipqaservices.dto.ChLetterListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChLetterListResp;
@@ -468,8 +469,8 @@ public class ComplaintHandlingService {
         List<ChClosure> chClosures = complaintHandlingDAO.getChClosures(chRecord.getChsn(), chRecord.getBusinessUnit());
         List<ChSerialMaster> serialMaster = complaintHandlingDAO.getChSerialMaster(chRecord.getChsn(), chRecord.getBusinessUnit());
         chResponse.setChProductComplaint(chProductComplaintList);
-        chResponse.setChEvaluations(chEvaluations);
-        chResponse.setChCca(chCca);
+        chResponse.setChEvaluation(chEvaluations);
+        chResponse.setCauseCorrectiveActions(chCca);
         chResponse.setChApprovals(chApprovals);
         chResponse.setChClosures(chClosures);
         chResponse.setSerialMaster(serialMaster);
@@ -569,6 +570,24 @@ public class ComplaintHandlingService {
             chProductComplaintList.add(chProductComplaintDto);
         }
         return chProductComplaintList;
+    }
+    
+    private List<ChEvaluationDTO> getChEvaluationList(long chsn, String businessUnit) {//NOPMD
+        List<ChEvaluationDTO> chChEvaluationList = new ArrayList<>();
+        List<ChEvaluation> chEvaluations = complaintHandlingDAO.getChEvaluations(chsn, businessUnit);
+        Map<String, ChEvaluation> chEvaluationMap = chEvaluations.stream().collect(Collectors.toMap(ChEvaluation::getChLetter, Function.identity()));
+        List<ChEvaluationStd> chEvaluationsStd = complaintHandlingDAO.getChEvaluationsStandard(chsn, businessUnit);
+        Map<String, ChEvaluationStd> chEvaluationsStdMap = chEvaluationsStd.stream().collect(Collectors.toMap(ChEvaluationStd::getChLetter, Function.identity()));
+        
+        for (String key : chEvaluationMap.keySet()) {
+            ChEvaluation chEvaluation = chEvaluationMap.get(key);
+            ChEvaluationDTO chEvaluationDto = new ChEvaluationDTO();
+            BeanUtils.copyProperties(chEvaluation, chEvaluationDto);
+            ChEvaluationStd chEvaluationStd = chEvaluationsStdMap.get(key);
+            BeanUtils.copyProperties(chEvaluationStd, chEvaluationDto);
+            chChEvaluationList.add(chEvaluationDto);
+        }
+        return chChEvaluationList;
     }
     
     public ChApprovalsListResponseDTO getChApprovals(ChApprovalsListRequestDTO request) throws Exception{
@@ -874,9 +893,10 @@ public class ComplaintHandlingService {
     public ChEvaluationListDTO saveChEvaluation(ChEvaluationListDTO req) throws Exception {
         Date now = dateUtils.getCurrentDBDate();
         ChEvaluationListDTO response = new ChEvaluationListDTO();
-        List<ChEvaluation> chEvaluationResponse = new ArrayList<>();
-        List<ChEvaluation> chEvaluationList = req.getEvaluations();
+        List<ChEvaluationDTO> chEvaluationResponse = new ArrayList<>();
+        List<ChEvaluationDTO> chEvaluationList = req.getChEvaluation();
         List<ChEvaluation> chEvaluationListFromDb = complaintHandlingDAO.getChEvaluations(req.getChsn(), req.getBusinessUnit());
+        List<ChEvaluationStd> chEvaluationStdListFromDb = complaintHandlingDAO.getChEvaluationsStd(req.getChsn(), req.getBusinessUnit());
         if(!isNull(chEvaluationListFromDb)){
             chEvaluationListFromDb.forEach((chEvaluationsFromDb) -> {
                 boolean found = false;
@@ -888,48 +908,73 @@ public class ComplaintHandlingService {
                 }
             });
         }
-        this.saveEvaluation(chEvaluationList, chEvaluationListFromDb, req.getChsn(), now, req.getLoginId(), req.getBusinessUnit(), chEvaluationResponse);
-        response.setEvaluations(chEvaluationResponse);
+        if(!isNull(chEvaluationStdListFromDb)){
+            chEvaluationStdListFromDb.forEach((chEvaluationsFromDb) -> {
+                boolean found = false;
+                for(int i = 0; i < chEvaluationList.size() && !found; i++) {
+                    found = chEvaluationList.get(i).getChLetter().equals(chEvaluationsFromDb.getChLetter());
+                }
+                if (!found) {
+                    complaintHandlingDAO.deleteObject(chEvaluationsFromDb);
+                }
+            });
+        }
+        this.saveEvaluation(chEvaluationList, chEvaluationListFromDb, chEvaluationStdListFromDb, req.getChsn(), now, req.getLoginId(), req.getBusinessUnit());
+        response.setChEvaluation(chEvaluationResponse);
         return response;
     }
     
-    private void saveEvaluation(List<ChEvaluation> chEvaluationList, List<ChEvaluation> chEvaluationListFromDb, long chsn, Date now, String loginId, String businessUnit, List<ChEvaluation> chEvaluationResponse) throws IllegalAccessException, InvocationTargetException {
+    private void saveEvaluation(List<ChEvaluationDTO> chEvaluationList, List<ChEvaluation> chEvaluationListFromDb, List<ChEvaluationStd> chEvaluationStdListFromDb, long chsn, Date now, String loginId, String businessUnit) throws IllegalAccessException, InvocationTargetException {
        if(chEvaluationList != null){
-            for(ChEvaluation chEvaluation: chEvaluationList){
+            for(ChEvaluationDTO chEvaluation: chEvaluationList){
                 ChEvaluation chEvaluationUpdate = null;
-                ChEvaluation fetchedNcline = null;
+                ChEvaluationStd chEvaluationStdUpdate = null;
+                ChEvaluation fetchedChEvaluation = null;
+                ChEvaluationStd fetchedChEvaluationStd = null;
                 chEvaluation.setChsn(chsn);
-                //Ncline fetchedNcline = nonconformanceDAO.getNcline(aNcsn, dto.getNcLetter(), dto.getBusinessUnit());
+                //Ncline fetchedChEvaluation = nonconformanceDAO.getNcline(aNcsn, dto.getNcLetter(), dto.getBusinessUnit());
                 boolean found = false;
                 for(int i = 0; i < chEvaluationListFromDb.size() && !found; i++) {
                     if (chEvaluationListFromDb.get(i).getChLetter().equals(chEvaluation.getChLetter())) {
-                        fetchedNcline = chEvaluationListFromDb.get(i);
+                        fetchedChEvaluation = chEvaluationListFromDb.get(i);
                         found = true;
                     }
                 }
+                for(int i = 0; i < chEvaluationStdListFromDb.size(); i++) {
+                    if (chEvaluationStdListFromDb.get(i).getChLetter().equals(chEvaluation.getChLetter())) {
+                        fetchedChEvaluationStd = chEvaluationStdListFromDb.get(i);
+                    }
+                }
 
-                boolean isNew = isNull(fetchedNcline);
+                boolean isNew = isNull(fetchedChEvaluation);
                 boolean canSave = false;
 
-                ChEvaluation updatesNcline = new ChEvaluation();
-                BeanUtils.copyProperties(chEvaluation, updatesNcline,PropertyHelper.getNullPropertyNames(chEvaluation));
+                ChEvaluation updateChEvaluation = new ChEvaluation();
+                BeanUtils.copyProperties(chEvaluation, updateChEvaluation,PropertyHelper.getNullPropertyNames(chEvaluation));
+                ChEvaluationStd updateChEvaluationStd = new ChEvaluationStd();
+                BeanUtils.copyProperties(chEvaluation, updateChEvaluationStd,PropertyHelper.getNullPropertyNames(chEvaluation));
 
                 if (isNew) {
                     canSave = true;
-                    chEvaluationUpdate = updatesNcline;
+                    chEvaluationUpdate = updateChEvaluation;
+                    chEvaluationStdUpdate = updateChEvaluationStd;
                     //SET DEFAULT PEOPERTIES
                     setDeafultChEvaluationFields(chEvaluationUpdate);
                 } else {
-                    updatesNcline.setRevision(fetchedNcline.getRevision());
+                    updateChEvaluation.setRevision(fetchedChEvaluation.getRevision());
+                    updateChEvaluationStd.setRevision(fetchedChEvaluationStd.getRevision());
                     String[] excludedProperties = {"commentsText","isAttachmentRevised","isTextRevised","chEvaluationPk"};
-                    canSave = (PropertyHelper.isModified(fetchedNcline, updatesNcline, false, excludedProperties) ||
+                    canSave = (PropertyHelper.isModified(fetchedChEvaluation, updateChEvaluation, false, excludedProperties) ||
                             ("T".equalsIgnoreCase(chEvaluation.getIsTextRevised()))  ||
                             ("T".equalsIgnoreCase(chEvaluation.getIsAttachmentRevised())));
-                    chEvaluationUpdate = fetchedNcline;
+                    String[] excludedProperties2 = {"chEvaluationStdPk"};
+                    canSave = canSave || (PropertyHelper.isModified(fetchedChEvaluationStd, updateChEvaluationStd, false, excludedProperties2));
+                    chEvaluationUpdate = fetchedChEvaluation;
+                    chEvaluationStdUpdate = fetchedChEvaluationStd;
                 }
-                if (!canSave) {
-                    chEvaluationResponse.add(chEvaluationUpdate);
-                }
+//                if (!canSave) {
+//                    chEvaluationResponse.add(chEvaluationUpdate);
+//                }
                 if (!canSave) {
                     continue;
                 }
@@ -939,14 +984,17 @@ public class ComplaintHandlingService {
                 if (isNew) {
                     chEvaluationUpdate.setRevision(1);
                     chEvaluationUpdate.setBusinessUnit(businessUnit);
-//TODO                    complaintHandlingDAO.saveChEvaluation(chEvaluationUpdate, chEvaluationUpdate.getCommentsText());
+                    chEvaluationStdUpdate.setRevision(1);
+                    chEvaluationStdUpdate.setBusinessUnit(businessUnit);
+                    complaintHandlingDAO.saveChEvaluation(chEvaluationUpdate, chEvaluationStdUpdate, chEvaluationUpdate.getCommentsText());
                 } else {
                     String[] excludedProperties = {"chEvaluationPk"};
-                    BeanUtils.copyProperties(updatesNcline, chEvaluationUpdate, excludedProperties);
+                    BeanUtils.copyProperties(updateChEvaluation, chEvaluationUpdate, excludedProperties);
                     chEvaluationUpdate.setRevision(chEvaluationUpdate.getRevision() + 1);
-//TODO                    complaintHandlingDAO.updateChEvaluation(chEvaluationUpdate, chEvaluationUpdate.getCommentsText());
+                    chEvaluationStdUpdate.setRevision(chEvaluationStdUpdate.getRevision() + 1);
+                    complaintHandlingDAO.updateChEvaluation(chEvaluationUpdate, chEvaluationStdUpdate, chEvaluationUpdate.getCommentsText());
                 }
-                chEvaluationResponse.add(chEvaluationUpdate);
+//                chEvaluationResponse.add(chEvaluationUpdate);
             }
         }
    }
@@ -977,39 +1025,39 @@ public class ComplaintHandlingService {
        if(chCcaList != null){
             for(ChCca chCca: chCcaList){
                 ChCca chCcaUpdate = null;
-                ChCca fetchedNcline = null;
+                ChCca fetchedChCca = null;
                 chCca.setChsn(chsn);
-                //Ncline fetchedNcline = nonconformanceDAO.getNcline(aNcsn, dto.getNcLetter(), dto.getBusinessUnit());
+                //Ncline fetchedChCca = nonconformanceDAO.getNcline(aNcsn, dto.getNcLetter(), dto.getBusinessUnit());
                 boolean found = false;
                 for(int i = 0; i < chCcaListFromDb.size() && !found; i++) {
                     if (chCcaListFromDb.get(i).getChLetter().equals(chCca.getChLetter())) {
-                        fetchedNcline = chCcaListFromDb.get(i);
+                        fetchedChCca = chCcaListFromDb.get(i);
                         found = true;
                     }
                 }
 
-                boolean isNew = isNull(fetchedNcline);
+                boolean isNew = isNull(fetchedChCca);
                 boolean canSave = false;
 
-                ChCca updatesNcline = new ChCca();
-                BeanUtils.copyProperties(chCca, updatesNcline,PropertyHelper.getNullPropertyNames(chCca));
+                ChCca updateChCca = new ChCca();
+                BeanUtils.copyProperties(chCca, updateChCca,PropertyHelper.getNullPropertyNames(chCca));
 
                 if (isNew) {
                     canSave = true;
-                    chCcaUpdate = updatesNcline;
+                    chCcaUpdate = updateChCca;
                     //SET DEFAULT PEOPERTIES
                     setDeafultChCcaFields(chCcaUpdate);
                 } else {
-                    updatesNcline.setRevision(fetchedNcline.getRevision());
+                    updateChCca.setRevision(fetchedChCca.getRevision());
                     String[] excludedProperties = {"commentsText","isAttachmentRevised","isTextRevised","chCcaPk"};
-                    canSave = (PropertyHelper.isModified(fetchedNcline, updatesNcline, false, excludedProperties) ||
+                    canSave = (PropertyHelper.isModified(fetchedChCca, updateChCca, false, excludedProperties) ||
                             ("T".equalsIgnoreCase(chCca.getIsCauseTextRevised()))  ||
                             ("T".equalsIgnoreCase(chCca.getIsCaTextRevised()))  ||
                             ("T".equalsIgnoreCase(chCca.getIsPaTextRevised()))  ||
                             ("T".equalsIgnoreCase(chCca.getIsCauseAttachmentRevised()))  ||
                             ("T".equalsIgnoreCase(chCca.getIsPaAttachmentRevised()))  ||
                             ("T".equalsIgnoreCase(chCca.getIsCaAttachmentRevised())));
-                    chCcaUpdate = fetchedNcline;
+                    chCcaUpdate = fetchedChCca;
                 }
                 if (!canSave) {
                     chCcaResponse.add(chCcaUpdate);
@@ -1026,7 +1074,7 @@ public class ComplaintHandlingService {
                     complaintHandlingDAO.saveChCca(chCcaUpdate, chCcaUpdate.getCauseDescription(), chCcaUpdate.getCorrectiveActionDescription(), chCcaUpdate.getPreventiveActionDescription());
                 } else {
                     String[] excludedProperties = {"chCcaPk"};
-                    BeanUtils.copyProperties(updatesNcline, chCcaUpdate, excludedProperties);
+                    BeanUtils.copyProperties(updateChCca, chCcaUpdate, excludedProperties);
                     chCcaUpdate.setRevision(chCcaUpdate.getRevision() + 1);
                     complaintHandlingDAO.updateChCca(chCcaUpdate, chCcaUpdate.getCauseDescription(), chCcaUpdate.getCorrectiveActionDescription(), chCcaUpdate.getPreventiveActionDescription());
                 }

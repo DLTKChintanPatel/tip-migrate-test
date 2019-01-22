@@ -1,4 +1,4 @@
-// LINT_TAG 5875F348676A5245830C0A164549615CF72896700420DC2CE708B5701E416040
+// LINT_TAG EEF13AC134F084B7A4BD604E9DD1DBB5D198B8562601128DAC2AC19586FD9FEC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,20 +7,19 @@
 
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.ChEvaluation;
 import java.util.List;
 
 
 public class ChEvaluationListDTO extends ChBaseDTO {
     
-    private List<ChEvaluation> evaluations;
+    private List<ChEvaluationDTO> chEvaluation;
 
-    public List<ChEvaluation> getEvaluations() {
-        return evaluations;
+    public List<ChEvaluationDTO> getChEvaluation() {
+        return chEvaluation;
     }
 
-    public void setEvaluations(List<ChEvaluation> evaluations) {
-        this.evaluations = evaluations;
+    public void setChEvaluation(List<ChEvaluationDTO> chEvaluation) {
+        this.chEvaluation = chEvaluation;
     }
 
 }

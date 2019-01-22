@@ -1,4 +1,4 @@
-// LINT_TAG 3A129056500CBE2F79E77C801772B0F860098E4534513FAA2229B88E887A9B94
+// LINT_TAG C58FCFFEA45298EE7074536027F6B4A54D114EB1AFF58ABDB4AFF6316B2758AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -175,6 +175,32 @@ public class ComplaintHandlingDAO extends BaseDAO {
         );
         List<ChEvaluation> chEvaluations = session.createQuery(criteria).getResultList();
         return chEvaluations;
+    }
+    
+    public List<ChEvaluationStd> getChEvaluationsStd(long chsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChEvaluationStd> criteria = builder.createQuery(ChEvaluationStd.class);
+        Root<ChEvaluationStd> root = criteria.from(ChEvaluationStd.class);
+        criteria.select(root).where(
+                builder.equal(root.get("chsn"), chsn),
+                builder.equal(root.get("businessUnit"), businessUnit)
+        );
+        List<ChEvaluationStd> chEvaluationsStd = session.createQuery(criteria).getResultList();
+        return chEvaluationsStd;
+    }
+    
+    public List<ChEvaluationStd> getChEvaluationsStandard(long chsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChEvaluationStd> criteria = builder.createQuery(ChEvaluationStd.class);
+        Root<ChEvaluationStd> root = criteria.from(ChEvaluationStd.class);
+        criteria.select(root).where(
+                builder.equal(root.get("chsn"), chsn),
+                builder.equal(root.get("businessUnit"), businessUnit)
+        );
+        List<ChEvaluationStd> chChEvaluationsStd = session.createQuery(criteria).getResultList();
+        return chChEvaluationsStd;
     }
     
     public List<ChCca> getChCauseCorrectiveActions(long chsn, String businessUnit) {
