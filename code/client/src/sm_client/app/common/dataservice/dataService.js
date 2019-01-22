@@ -1,4 +1,4 @@
-// LINT_TAG 4CEF0A4ACFC6A2777E0615BF19371F6A31FF3AF5706D097551A749A166EA2577
+// LINT_TAG F6364292E24B4B3D6CEBC359BE0D28A5FA6D1F67C505EB61711613D807814BAB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6018,6 +6018,13 @@ class DataService {
         return this.doPut('ch/updateSaveChLetterType', params);
     }
 
+    getChPersonList(params) {
+        return this.doPut('ch/getPersonList', params);
+    }
+
+    getChApprovalGroupList(params) {
+        return this.doPut('ch/getApprovalGroupList', params);
+    }
 
     queryIpList(params) {
         return this.doPut('ip/queryIPInspectList', params);

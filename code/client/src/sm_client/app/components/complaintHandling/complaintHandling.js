@@ -1,4 +1,4 @@
-// LINT_TAG 3EE78DC075764FB181C9911A9AADBDD13F9D57DCD971551FDBB1153F287DD7E5
+// LINT_TAG 36895EEDCE915663B6F5298C7E025744D88816D9C51FADB11068EFDB1C1BD35F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,6 +14,7 @@ import chProductComplaint from './chProductComplaint/chProductComplaint';
 // import ncDisposition from './ncDisposition/ncDisposition';
 // import ncTypeList from './ncTypeList/ncTypeList';
 // import ncActionHistory from './ncActionHistory/ncActionHistory';
+import chPersonOrApprovalGroup from './chPersonOrApprovalGroup/chPersonOrApprovalGroup';
 import complaintHandlingDomain from './complaintHandling.domain';
 import complaintHandlingService from './complaintHandling.svc';
 import 'angular-ui-sortable';
@@ -21,6 +22,8 @@ import template from './complaintHandling.html!text';
 import controller from './complaintHandlingState.controller';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import LoginIdFindForm from '../common/loginIdFindForm/loginIdFindForm';
+import '../common/reassigneeFindForm/reassigneeFindForm';
+import messageDialogBox from '../messageDialogBox/messageDialogBox';
 
 let complaintHandlingComponent = function () {
     return {
@@ -45,10 +48,12 @@ let complaintHandling = angular.module( 'app.complainthandling', [
     // ncDisposition.name,
     // ncClosure.name,
     // ncActionHistory.name,
+    chPersonOrApprovalGroup.name,
     'reassigneefindform',
     'infodrilldownform',
     'loginidfindform',
-    'attachmentBar'
+    'attachmentBar',
+    messageDialogBox.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
