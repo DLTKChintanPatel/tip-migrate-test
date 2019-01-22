@@ -1,4 +1,4 @@
-// LINT_TAG 4072C6EF07F48F4158D12731C2F0B8DF4955C9F0707F5F1578245F0FB88FCDC3
+// LINT_TAG 10ACDABDE029306E3E587E19A8E7C40B7C529809C33515051924BD2E344D279B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,6 +62,7 @@ import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChSerialProductDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetChVoidComplaintRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
@@ -121,10 +122,12 @@ import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormProductGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormProductSubGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.GetChLetterTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetChVoidComplaintResponsetDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidationResponse;
+import com.tiptech.tipqaservices.dto.VoidChIdentificationStatusRequestDTO;
 import com.tiptech.tipqaservices.enums.ComplaintHandlingStatus;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
@@ -2449,6 +2452,49 @@ public class ComplaintHandlingService {
                 request.getApprovalGroup(), request.getDescription(), businessUnitList);
 
         response.setApprovalGroupList(approvalGroupList);
+        return response;
+    }
+
+    public GetChVoidComplaintResponsetDTO getVoidComplaintList(GetChVoidComplaintRequestDTO request){
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GetChVoidComplaintResponsetDTO response = new GetChVoidComplaintResponsetDTO();
+        response.setComplaintList(complaintHandlingDAO.getChVoidComplaintList(request, businessUnitList));
+        return response;
+    }
+
+    public BaseDTO voidChIdentificationStatus(VoidChIdentificationStatusRequestDTO request) throws SQLException, IllegalAccessException, InvocationTargetException{
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        ChIdentification chRecord = complaintHandlingDAO.getChRecord(request.getChsn(), request.getBusinessUnit());
+        ChType chType = chTypeDAO.getChType(chRecord.getChType(), chRecord.getChTypeRev(), businessUnitList);
+        boolean isValid = true;
+        if(chType != null){
+            if("NEW".equals(chRecord.getChStatus()) && "F".equals(chType.getAlwVdFromNew())){
+                isValid = false;
+            } else if("WC".equals(chRecord.getChStatus()) && "F".equals(chType.getAlwVdFromWc())){
+                 isValid = false;
+            } else if("WE".equals(chRecord.getChStatus()) && "F".equals(chType.getAlwVdFromWe())){
+                 isValid = false;
+            } else if("WCA".equals(chRecord.getChStatus()) && "F".equals(chType.getAlwVdFromWca())){
+                 isValid = false;
+            } else if("WA".equals(chRecord.getChStatus()) && "F".equals(chType.getAlwVdFromWa())){
+                 isValid = false;
+            } else if("WCL".equals(chRecord.getChStatus()) && "F".equals(chType.getAlwVdFromWcl())){
+                 isValid = false;
+            } else if("CLS".equals(chRecord.getChStatus()) && "F".equals(chType.getAlwVdFromCls())){
+                 isValid = false;
+            }
+        }
+        
+        if(isValid == false){
+            response.setMessage("THIS_CH_TYPE_DOES_NOT_ALLOW_YOU_TO_VOID_A_COMPLAINT_RECORD_WHEN_THE_STATUS");
+            return response;
+        }
+        chRecord.setRevision(chRecord.getRevision() + 1);
+        chRecord.setWhoModified(userInfo.getLoginId());
+        chRecord.setDateModified(dateUtils.getCurrentDBDate());
+        chRecord.setChStatus("VD");
+        complaintHandlingDAO.updateChRecord(chRecord);
         return response;
     }
 }

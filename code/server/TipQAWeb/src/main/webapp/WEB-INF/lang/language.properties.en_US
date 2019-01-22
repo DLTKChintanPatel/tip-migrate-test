@@ -8749,3 +8749,7 @@ CH_STATUS_VD = VD - Void
 YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING = You must select Record Status before continuing.
 LOT_QUANTITY_CODE = Lot Quantity Code
 CH_ESCALATION_EMAIL_USER = CH Escalation Email User
+SOURCE = Source
+THIS_CH_TYPE_DOES_NOT_ALLOW_YOU_TO_VOID_A_COMPLAINT_RECORD_WHEN_THE_STATUS = This CH Type does not allow you to void a Complaint record when the status = %1%
+WARNING_ONCE_YOU_VOID_A_CH_NUMBER_YOU_CANNOT_UNDO_THE_VOID_ARE_YOU_SURE_YOU_WANT_TO_VOID_THIS_RECORD = Warning: Once you void a CH Number, you CANNOT undo the void. Are you sure you want to void this record?
+CH_STATUS_NEW_FOR_VOID_COMPLAINT = NEW - New
