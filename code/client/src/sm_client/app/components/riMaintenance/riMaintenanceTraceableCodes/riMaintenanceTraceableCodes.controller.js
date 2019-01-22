@@ -437,7 +437,7 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
                     row.heatCode = this.domain.modifiedRiIdentRec.trace.defaultHeatCode;
                 }
             }
-            this.saveRITransactList().then(res => {
+            this.saveRITransactList(true, false).then(res => {
                 if (res.yes) {
                     this.reinspectRecord();
                 }
@@ -458,7 +458,7 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
 
     updateSerialList(data) {
         this.transactList = angular.copy(data);
-        this.saveRITransactList(true).then(res => {
+        this.saveRITransactList(true, true).then(res => {
             if (res.yes) {
                 this.reinspectRecord();
             }

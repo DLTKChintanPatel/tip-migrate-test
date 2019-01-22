@@ -1,4 +1,4 @@
-// LINT_TAG 4CF5B1042C518CF8678D9BA5EC98941C174635F6B41E7E1035D8B1DF5A2FAC15
+// LINT_TAG 51E1806D32F8DFED02206B8F831B50D6DC70CD5EC510F5680BA574EC9DA5BA8A
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -134,7 +134,7 @@ import './correctiveAction/caAdministration/caCodeMaintenance/caCategory/caCateg
 import './correctiveAction/caAdministration/caCodeMaintenance/caHumanFactoryCategory/caHumanFactoryCategory';
 import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
 import chProcessReportType from './complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType';
-
+import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
 export default angular.module( 'app.components', [
@@ -262,6 +262,7 @@ export default angular.module( 'app.components', [
     'app.chlettertype',
     'app.cahumanfactorycategory',
     chProcessReportType.name,
-    'app.tmclassscheduling'
+    'app.tmclassscheduling',
+    chEscalation.name
 ] )
     .controller( 'ComponentController', ComponentController );
