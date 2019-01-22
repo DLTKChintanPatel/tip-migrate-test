@@ -1,4 +1,4 @@
-// LINT_TAG D59A431841702308935713AD59D3B0329A431DB2AC92F040F6A9E6CB64351FDF
+// LINT_TAG F3B7E89F835CACE0186138C4B3292D89D2A4D05BB8C09C878F2E834D242B842D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,13 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ChType;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.util.ArrayList;
 import java.util.List;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -57,4 +63,27 @@ public class ChTypeDAO {
         return chTypes;
     }
     
+    public List<ChType> getChTypeList(String chType, String rStatus, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChType> criteria = builder.createQuery(ChType.class);
+        Root<ChType> root = criteria.from(ChType.class);
+        List<Predicate> predicates = new ArrayList<>(2);
+        
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        
+        if(!isNullorEmpty(chType)) {
+            predicates.add(builder.like(root.get("chType"), chType));
+        }
+        
+        if(!isNullorEmpty(rStatus)){
+            predicates.add(builder.equal(root.get("RStatus"), rStatus));
+        }else{
+            predicates.add(builder.equal(root.get("RStatus"), "A"));
+        }
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<ChType> chTypeList = session.createQuery(criteria).getResultList();
+        return chTypeList;
+    }
 }
