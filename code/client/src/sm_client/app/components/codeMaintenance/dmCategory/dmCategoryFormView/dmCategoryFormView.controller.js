@@ -38,13 +38,12 @@ class DMCategoryFormViewController extends DMCategoryController {
         let self = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self.vari = self.dataService.returnLanguage();
-        } );
+        });
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             self.loadData();
             self.setUserAccess();
-        } );
+        });
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            if (this.segmentRecord.dmCategory === '' && this.segmentRecord.dmCategory === null){
             if (self.segmentRecord.dmCategory === '' && self.segmentRecord.dmCategory === null){
                 let warningMessage = "Please Enter a DM Category Code before continuing.";
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -55,7 +54,7 @@ class DMCategoryFormViewController extends DMCategoryController {
         });
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self.cancelChanges();
-        } );
+        });
         $scope.$on( 'CREATE_RECORD', function ( event, arg ) {
             self.initNew();
         } );
@@ -276,7 +275,6 @@ class DMCategoryFormViewController extends DMCategoryController {
             params.dmCatToAprovalsList = this.programToDMApprovalRelationGridData;
             return this.dataService.saveDmCategoryData(params).then( data => {
                 $log.info("saveDmCategoryData:", data);
-                if (data.data.message) {
                 if (!data.data.success) {
                     this.warningMessage = this.getVariMessage(data.data.message);
                     angular.element("#agWarningModal").modal("show");
@@ -440,7 +438,6 @@ class DMCategoryFormViewController extends DMCategoryController {
             }
         };
 
-
         return gridConfig;
     }
 
@@ -458,28 +455,6 @@ class DMCategoryFormViewController extends DMCategoryController {
         angular.element('#loginIdQuery').modal('hide');
         console.log(JSON.stringify(data));
     }
-    
-    }   
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
 }
 
 export default DMCategoryFormViewController;
