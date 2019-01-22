@@ -6,9 +6,10 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.sql.Connection;
-import java.sql.DatabaseMetaData;
 import java.sql.ResultSet;
+import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.SQLQuery;
@@ -40,6 +41,30 @@ public class TablesNameDAO {
             //.getConnectionProvider().getConnection().getCatalog();
 
             Connection connection = sessionImpl.connection();
+            
+            Statement stmt = connection.createStatement();
+             ResultSet rset = stmt.executeQuery("select * from GT_COMM_TO_CRIT where BUSINESS_UNIT='DEM'");
+            ResultSetMetaData rsmd = rset.getMetaData();
+            rset.next();
+            FileWriter cname = new FileWriter("filename");
+            System.out.println("No of columns in the table:"
+                    + rsmd.getColumnCount());
+            for (int i = 1; i <= rsmd.getColumnCount(); i++) {
+                System.out.print(rsmd.getColumnName(i) + " ");
+                                
+                   cname.append(rsmd.getColumnName(i)); cname.append(",");
+                   cname.flush();
+                 
+            }
+ 
+            System.out.println();
+            while (rset.next()) {
+                System.out.println(rset.getString(1) + " " + rset.getString(2)
+                        + " " + rset.getString(3) + " " + rset.getString(4));
+            }
+            stmt.close();
+ 
+            /*
             DatabaseMetaData databaseMetaData = connection.getMetaData();
             ResultSet resultSet = databaseMetaData.getTables("ORA12C", null, "GT_COMM_TO_CRIT", new String[]{"TABLE"});
             while (resultSet.next()) {
@@ -61,6 +86,7 @@ public class TablesNameDAO {
             }
 
             TablesNameDAO.close(resultSet, sessionImpl, connection);
+               */
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -78,6 +104,8 @@ public class TablesNameDAO {
         SQLQuery query = session.createSQLQuery(sql);
         // Create List to storage the records
         List list = query.list();
+        
+        //GT_COMM_TO_CRIT - GtCommToCrit
 
         // System.out.println(list.get(0));
         // System.out.println(list.get(1));
