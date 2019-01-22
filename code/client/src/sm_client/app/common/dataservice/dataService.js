@@ -1,4 +1,4 @@
-// LINT_TAG 59A718094DD6DC1D0D8FAB79069ACB21C9A1DB0D1021BCFFF92FAABB0A8F903F
+// LINT_TAG A86D1B8B31C2D97C351D58EB29631CFF1C82D196209A4791DC15D4EC5F3F149F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5742,6 +5742,10 @@ class DataService {
 
     splitRiTransact(params) {
         return this.doPut("ri/splitRiTransact", params);
+    }
+
+    listSpcCriteria(params) {
+        return this.doPut('spc/listCriteria', params);
     }
 
     listSpcSubgroups(params) {
