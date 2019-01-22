@@ -1,4 +1,4 @@
-// LINT_TAG 3A129056500CBE2F79E77C801772B0F860098E4534513FAA2229B88E887A9B94
+// LINT_TAG B3B782CDEBE86CF8945D92E4889550D6E47403DB1126291D2D67A26B069F3CFE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1280,4 +1280,45 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return chProcessReport;
     }
 
+    public List<ChIdentification> getChEscalationList(String chType, String chnumber, Date nextEscDateFrom, Date nextEscDateTo, List<String> selectedChStatus, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChIdentification> criteria = builder.createQuery(ChIdentification.class);
+        Root<ChIdentification> root = criteria.from(ChIdentification.class);
+        
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        
+        if(!isNullorEmpty(chType)){
+            if(chType.contains("%") || chType.contains("_")){
+                predicates.add(builder.like(root.get("chType"), chType));
+            }else{
+                predicates.add(builder.equal(root.get("chType"), chType));
+            }
+        }
+        
+        if(!isNullorEmpty(chnumber)){
+            if(chnumber.contains("%") || chnumber.contains("_")){
+                predicates.add(builder.like(root.get("chnumber"), chnumber));
+            }else{
+                predicates.add(builder.equal(root.get("chnumber"), chnumber));
+            }
+        }
+        
+        if(nextEscDateFrom != null) {
+            predicates.add(builder.greaterThanOrEqualTo(root.<Date>get("nextEscDate"), nextEscDateFrom));
+        }
+        
+        if(nextEscDateTo != null) {
+            predicates.add(builder.lessThanOrEqualTo(root.<Date>get("nextEscDate"), nextEscDateTo));
+        }
+        
+        if(selectedChStatus != null && selectedChStatus.size() > 0) {
+            predicates.add(builder.in(root.get("chStatus")).value(selectedChStatus));
+        }
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<ChIdentification> chIdentificationList = session.createQuery(criteria).getResultList();
+        return chIdentificationList;
+    }
 }

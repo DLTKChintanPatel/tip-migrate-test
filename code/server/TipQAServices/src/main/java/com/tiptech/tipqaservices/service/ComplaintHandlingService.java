@@ -1,4 +1,4 @@
-// LINT_TAG E344B5E28C683D566EBEBBAABAC40ADBE8A6BF8539473164B1E455F5A86E7E2D
+// LINT_TAG 180ACC61A55F2F0A4DEB0BF97C2EF7FD98F6A5221C9C1E941A998CBADB785208
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -80,6 +80,10 @@ import com.tiptech.tipqaservices.dto.ChBaseDTO;
 import com.tiptech.tipqaservices.dto.ChCcaListDTO;
 import com.tiptech.tipqaservices.dto.ChComplaintDTO;
 import com.tiptech.tipqaservices.dto.ChCreateAndUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChEscalationListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChEscalationListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChEscalationUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChEscalationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ChEvaluationListDTO;
 import com.tiptech.tipqaservices.dto.ChLetterListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChLetterListResp;
@@ -98,6 +102,7 @@ import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ChSerialEvaluationListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChSerialMasterListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChSerialProductListDTO;
+import com.tiptech.tipqaservices.dto.ChTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.CheckModifyDTO;
@@ -2346,4 +2351,26 @@ public class ComplaintHandlingService {
         return tempMessage.trim();
     }
 
+    public ChTypeListResponseDTO getChTypeListByBU(ChTypeListRequestDTO request) {
+        ChTypeListResponseDTO response = new ChTypeListResponseDTO();
+        List<String> businessUnitList = new ArrayList<>(1);
+        businessUnitList.add(request.getBusinessUnit());
+        response.setChTypeList(chTypeDAO.getChTypeList(request.getChType(), "A", businessUnitList));
+        return response;
+    }
+    
+    public ChEscalationListResponseDTO getChEscalationList(ChEscalationListRequestDTO request) {
+        ChEscalationListResponseDTO response = new ChEscalationListResponseDTO();
+        List<String> businessUnitList = new ArrayList<String>(1);
+        businessUnitList.add(request.getBusinessUnit());
+        response.setEscalationList(complaintHandlingDAO.getChEscalationList(request.getChType(), request.getChnumber(), request.getNextEscDateFrom(), request.getNextEscDateTo(), request.getSelectedChStatus(), businessUnitList));
+        return response;
+    }
+    
+    public ChEscalationUpdateResponseDTO chEscalationUpdate(ChEscalationUpdateRequestDTO request) throws IllegalAccessException, InvocationTargetException {
+        ChEscalationUpdateResponseDTO response = new ChEscalationUpdateResponseDTO();
+        complaintHandlingDAO.updateChRecord(request.getEscalation());
+        response.setEscalation(complaintHandlingDAO.getChRecord(request.getEscalation().getChsn(), request.getEscalation().getBusinessUnit()));
+        return response;
+    }
 }

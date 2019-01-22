@@ -1,4 +1,4 @@
-// LINT_TAG D97B7673D2DF7862FD2377AE837E39FA6DB5BE94792F28BA016842E3FFBB37AB
+// LINT_TAG 8F960B7C79EEE805A07D8E7D76AE9E1F2450DE312D29572A21CACD197848C8D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,10 @@ import com.tiptech.tipqaservices.dto.ChApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChBaseDTO;
 import com.tiptech.tipqaservices.dto.ChCcaListDTO;
 import com.tiptech.tipqaservices.dto.ChCreateAndUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChEscalationListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChEscalationListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChEscalationUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChEscalationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ChEvaluationListDTO;
 import com.tiptech.tipqaservices.dto.ChLetterListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChLetterListResp;
@@ -37,6 +41,7 @@ import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ChSerialEvaluationListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChSerialMasterListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChSerialProductListDTO;
+import com.tiptech.tipqaservices.dto.ChTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintCodeForChTypeRequestDTO;
@@ -441,6 +446,51 @@ public class ComplaintHandlingController {
             }
         } catch (Exception e) {
             response = new ChProcessReportUpdateSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/getChTypeList", method = RequestMethod.PUT)
+    public ChTypeListResponseDTO getChTypeList(@RequestBody ChTypeListRequestDTO request) {
+        ChTypeListResponseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = complaintHandlingService.getChTypeListByBU(request);
+            }
+        } catch(Exception e) {
+            response = new ChTypeListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/getChEscalationList", method = RequestMethod.PUT)
+    public ChEscalationListResponseDTO getChEscalationList(@RequestBody ChEscalationListRequestDTO request) {
+        ChEscalationListResponseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = complaintHandlingService.getChEscalationList(request);
+            }
+        } catch(Exception e) {
+            response = new ChEscalationListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/chEscalationUpdate", method = RequestMethod.PUT)
+    public ChEscalationUpdateResponseDTO chEscalationUpdate(@RequestBody ChEscalationUpdateRequestDTO request) {
+        ChEscalationUpdateResponseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = complaintHandlingService.chEscalationUpdate(request);
+            }
+        } catch(Exception e) {
+            response = new ChEscalationUpdateResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
