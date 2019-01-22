@@ -1,4 +1,4 @@
-// LINT_TAG 44F07948F1E461EB564B5E25CFD37115D12BB568696237C4FDC0F8B3B1899B97
+// LINT_TAG C26DAC9DE07799006F2D5D50D96F0FA374E8AC66752A43FE040DB6781C9AECEA
 'use strict';
 
 class dmCategoryListService {
@@ -50,4 +50,3 @@ class dmCategoryListService {
 
 dmCategoryListService.factory.$inject = [ 'dataService' ];
 export default dmCategoryListService;
-

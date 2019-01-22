@@ -148,8 +148,7 @@ class DmTaskCodeFindFormController {
     clickDmTaskCodeOkFunction() {
         let dataGrid = getGridInstance(this.taskCodeListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.dmTaskCodeFindFormGridClickOK(selectedRows)
-
+        parentScope.dmTaskCodeFindFormGridClickOK(selectedRows);
     }
 
     getTaskCodeNotesData(data) {
