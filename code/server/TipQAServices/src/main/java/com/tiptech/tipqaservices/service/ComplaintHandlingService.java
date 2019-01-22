@@ -1,4 +1,4 @@
-// LINT_TAG 10ACDABDE029306E3E587E19A8E7C40B7C529809C33515051924BD2E344D279B
+// LINT_TAG 37538EFC3ABAD243ABE74394291F5D35DCAC01210ED7E314853CC45872F578B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2456,7 +2456,8 @@ public class ComplaintHandlingService {
     }
 
     public GetChVoidComplaintResponsetDTO getVoidComplaintList(GetChVoidComplaintRequestDTO request){
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = new ArrayList<>(1);
+        businessUnitList.add(request.getBusinessUnit());
         GetChVoidComplaintResponsetDTO response = new GetChVoidComplaintResponsetDTO();
         response.setComplaintList(complaintHandlingDAO.getChVoidComplaintList(request, businessUnitList));
         return response;
@@ -2464,7 +2465,8 @@ public class ComplaintHandlingService {
 
     public BaseDTO voidChIdentificationStatus(VoidChIdentificationStatusRequestDTO request) throws SQLException, IllegalAccessException, InvocationTargetException{
         BaseDTO response = new BaseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = new ArrayList<>(1);
+        businessUnitList.add(request.getBusinessUnit());
         ChIdentification chRecord = complaintHandlingDAO.getChRecord(request.getChsn(), request.getBusinessUnit());
         ChType chType = chTypeDAO.getChType(chRecord.getChType(), chRecord.getChTypeRev(), businessUnitList);
         boolean isValid = true;
@@ -2486,15 +2488,15 @@ public class ComplaintHandlingService {
             }
         }
         
-        if(isValid == false){
+        if (isValid == false) {
             response.setMessage("THIS_CH_TYPE_DOES_NOT_ALLOW_YOU_TO_VOID_A_COMPLAINT_RECORD_WHEN_THE_STATUS");
-            return response;
+        } else {
+            chRecord.setRevision(chRecord.getRevision() + 1);
+            chRecord.setWhoModified(userInfo.getLoginId());
+            chRecord.setDateModified(dateUtils.getCurrentDBDate());
+            chRecord.setChStatus("VD");
+            complaintHandlingDAO.updateChRecord(chRecord);
         }
-        chRecord.setRevision(chRecord.getRevision() + 1);
-        chRecord.setWhoModified(userInfo.getLoginId());
-        chRecord.setDateModified(dateUtils.getCurrentDBDate());
-        chRecord.setChStatus("VD");
-        complaintHandlingDAO.updateChRecord(chRecord);
         return response;
     }
 }
