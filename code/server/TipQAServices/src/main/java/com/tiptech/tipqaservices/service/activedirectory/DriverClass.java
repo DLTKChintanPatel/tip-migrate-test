@@ -10,8 +10,8 @@ import javax.naming.ldap.LdapContext;
 
 /**
  * DriverClass class Has public static void main(String[] args) method. Run this
- * class to get the user information. Get the connection and validate the user
- * as well.
+ * class to get the user information. 
+ * Get the connection and validate the user as well.
  *
  * @author Pankaj
  */
@@ -24,12 +24,11 @@ public class DriverClass {
         String domainName ="tip.tiptech.com";
         try {
             /**
-             * getConnection(String userName,String password,String domainName)
+             * getConnection(String userName,String password,String domainName) is a
              * method present in ActiveDirectory class, to get the connection
-             * with the Active Directory and validate the user as well.For that
-             * we have to pass parameters userName,password and domainName. Will
-             * get the Initialized LdapContext object, having the user
-             * information.
+             * with the Active Directory and validate the user as well.
+             * For that we have to pass parameters userName,password and domainName.
+             * Will get the Initialized LdapContext object, having the user information.
              */
             LdapContext ctx = ActiveDirectory.getConnection(userName, password, domainName);
 

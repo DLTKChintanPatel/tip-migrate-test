@@ -7647,8 +7647,7 @@ IN_STOCK_ROOM_LOCATION = In Stock Room Location
 IN_QUANTITY = In Quantity
 MAINTENANCE_DETAILS_NEEDED = Maintenance Details Needed
 MAINTENANCE_DETAILS_UPDATED = Maintenance Details Updated
-TOOL_STATUS = TOOL_STATUS
-LAST_ISSUED_TO_LOCATION_CODE
+LAST_ISSUED_TO_LOCATION_CODE = Last Issued to Location Code
 TRANSACTION_OUT= Transaction Out
 APPROVAL_STATUS = Approval Status
 CHECKED_OUT_LOC = Checked Out Location
