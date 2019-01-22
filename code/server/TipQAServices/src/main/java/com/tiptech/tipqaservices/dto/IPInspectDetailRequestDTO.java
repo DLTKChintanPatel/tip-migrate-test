@@ -22,6 +22,13 @@ public class IPInspectDetailRequestDTO {
         this.businessunit = businessunit;
         this.ipsn = ipsn;
     }
+
+    public IPInspectDetailRequestDTO(Long ipRecordPk, Boolean lockRecord, String businessunit, Long ipsn) {
+        this.ipRecordPk = ipRecordPk;
+        this.lockRecord = lockRecord;
+        this.businessunit = businessunit;
+        this.ipsn = ipsn;
+    }
     
 
     public IPInspectDetailRequestDTO () {

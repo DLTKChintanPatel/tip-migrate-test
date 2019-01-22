@@ -1,4 +1,4 @@
-// LINT_TAG E70AF6C5A801F126FFE4C69ADB05B9B647BA8C00C5D47E1FEEAC393D6A14B359
+// LINT_TAG 3FDEF58E4DDC45C335F662664B3C4775534993E6B5270FFAF13B1422A55E303D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -162,6 +162,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.tiptech.tipqadatamodel.interfaces.MasterKeySelectIF;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.RIPurchaseDetailResponseDTO;
 import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
@@ -1504,7 +1505,7 @@ public class ReceivingInspectionService {
     }
 
     private void addCriteriaRows(Session session, boolean doSave, RiResult riResult, List<RiNumResult> numList, RiRecord riRecord, RiSetup riSetup, RiMaster riMaster, long ordCnt, InspectionPlanDTO dto, List<RiTransact> transactList) throws Throwable {
-        PropertyHelper.copyProperties(dto, riResult);
+        copyProperties(dto, riResult);
 
         String businessUnit = riRecord.getBusinessUnit();
 
@@ -1728,7 +1729,7 @@ public class ReceivingInspectionService {
 
                 for(RiNumResult numRes : numList) {
                     RICriteriaRecordDTO critRec = new RICriteriaRecordDTO();
-                    PropertyHelper.copyProperties(riResult, critRec);
+                    copyProperties(riResult, critRec);
 
                     critRec.setSerialNum(numRes.getSerialNum());
                     critRec.setPiece(numRes.getPiece());
@@ -2453,7 +2454,7 @@ public class ReceivingInspectionService {
         String[] ignoreArray = new String[ignore.size()];
         ignoreArray = ignore.toArray(ignoreArray);
 
-        PropertyHelper.copyProperties(dtoRec, riRecord, ignoreArray);
+        copyProperties(dtoRec, riRecord, ignoreArray);
         
         if("T".equals(dtoRec.getIsTextRevised())) {
             riRecord.setAuditCommentsMtsn(memoService.saveMemoHtml("RI", dtoRec.getBusinessUnit(), dto.getAuditCommentsText(), dtoRec.getAuditCommentsMtsn()));
@@ -3078,7 +3079,7 @@ public class ReceivingInspectionService {
         long sn = receivingDAO.getMaxRisetupSn(businessUnit);
         RiSetup riSetup = new RiSetup();
         String[] exclusions = {"riSetupPk", "risetupSn"};
-        PropertyHelper.copyProperties(req.getRiSetup(), riSetup, exclusions);
+        copyProperties(req.getRiSetup(), riSetup, exclusions);
         riSetup.setBusinessUnit(businessUnit);
         setRiSetupDefaults(riSetup);
         setRiSetupRequired(riSetup);
@@ -3247,7 +3248,7 @@ public class ReceivingInspectionService {
                 response.setMessage("RI_PRIORITY_NOT_FOUND");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             }
-            PropertyHelper.copyProperties(oldRecord, newRecord);
+            copyProperties(oldRecord, newRecord);
         } else {
             RiPriorityUpdateResponseDTO validateResponse = validateSaveRiPriority(request);
             if(!isNull(validateResponse)) {
@@ -3258,7 +3259,7 @@ public class ReceivingInspectionService {
             newRecord.setBusinessUnit(request.getRiPriorityRecord().getBusinessUnit());
         }
         String[] excluded = {"riPriorityPk", "dateAdded", "addedBy", "editDate", "editBy", "businessUnit"};
-        PropertyHelper.copyProperties(request.getRiPriorityRecord(), newRecord, excluded);
+        copyProperties(request.getRiPriorityRecord(), newRecord, excluded);
         newRecord.setEditDate(currentDate);
         newRecord.setEditBy(userInfo.getLoginId());
         receivingDAO.updateSaveRiPriority(newRecord, request.isIsNew());
@@ -3324,7 +3325,7 @@ public class ReceivingInspectionService {
             }
         }
 
-        if(!"T".equals(riRecord.getReinspect()) && !"N".equals(riSetup.getCheckDupPnSn())) {
+        if(!"T".equals(riRecord.getReinspect()) && !"N".equals(riSetup.getCheckDupPnSn()) && !req.getTransactList().isEmpty()) {
             List<String> serialNumbers = getSerialList(req.getTransactList());
             List<RiTransact> curList = receivingDAO.getRiTransactForList(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
             if(!curList.isEmpty()) {
@@ -3349,6 +3350,25 @@ public class ReceivingInspectionService {
         }
         
         session.clear();
+        
+        if(req.isDeleteMissing()) {
+            List<RiTransactDTO> tlist = receivingDAO.getRiTransactList(session, riRecord.getReceiverNum(), buList);
+            for (RiTransact rtAdd : req.getTransactList()) {
+                for(int i = 0; i < tlist.size(); i++) {
+                    RiTransactDTO rtOrig = tlist.get(i);
+                    if (rtAdd.getBusinessUnit().equals(rtOrig.getBusinessUnit()) && rtAdd.getRiTransactSn() == rtOrig.getRiTransactSn()) {
+                        tlist.remove(i);
+                        i--;
+                    }
+                }
+            }
+            for(RiTransactDTO dto : tlist) {
+                RiTransact rt = new RiTransact();
+                copyProperties(dto, rt);
+                rt.setRStatus("I");
+                riTransactDAO.saveRiTransact(session, rt);
+            }
+        }
         
         for(RiTransact rt : req.getTransactList()) {
             transactMinInfo(rt, riRecord);
@@ -3418,7 +3438,7 @@ public class ReceivingInspectionService {
             throw (e);
         }
         RICriteriaRecordDTO dto = new RICriteriaRecordDTO();
-        PropertyHelper.copyProperties(riResult, dto);
+        copyProperties(riResult, dto);
         dto.setInstMtsn(riResult.getBlankInstMtsn());
         dto.setCritDesc(riResult.getBlankCritDesc());
         List<RICriteriaRecordDTO> list = new ArrayList<>();
@@ -3471,7 +3491,7 @@ public class ReceivingInspectionService {
         }
 
         RICriteriaRecordDTO dto = new RICriteriaRecordDTO();
-        PropertyHelper.copyProperties(riResult, dto);
+        copyProperties(riResult, dto);
         dto.setAttachmentGrp(riResult.getInstAttachmentGrp());
         dto.setInstMtsn(riResult.getBlankInstMtsn());
         dto.setCritDesc(riResult.getBlankCritDesc());
@@ -3501,7 +3521,7 @@ public class ReceivingInspectionService {
 
         InspectionPlanDTO dto = new InspectionPlanDTO();
         RiCommCrit newCrit = req.getCommonCriteria();
-        PropertyHelper.copyProperties(newCrit, dto, PropertyHelper.getNullPropertyNames(newCrit));
+        copyProperties(newCrit, dto, PropertyHelper.getNullPropertyNames(newCrit));
         dto.setCritType("I");
 
         // get riSetup
@@ -3533,7 +3553,7 @@ public class ReceivingInspectionService {
 
         for(RiNumResult numRes : numList) {
             RICriteriaRecordDTO critRec = new RICriteriaRecordDTO();
-            PropertyHelper.copyProperties(riResult, critRec);
+            copyProperties(riResult, critRec);
 
             critRec.setSerialNum(numRes.getSerialNum());
             critRec.setPiece(numRes.getPiece());
@@ -4032,7 +4052,7 @@ public class ReceivingInspectionService {
         RiTransact newTransact = new RiTransact();
         String[] ignore = {"riTransactPk", "riTransactSn", "qtySn", "revision", "dateTransact", "riNcsn"};
 
-        PropertyHelper.copyProperties(sourceTransact, newTransact, ignore);
+        copyProperties(sourceTransact, newTransact, ignore);
         newTransact.setRevision(1L);
         newTransact.setQtySn(splitQty);
         newTransact.setDateTransact(dateUtils.getCurrentDBDate());
@@ -4097,7 +4117,7 @@ public class ReceivingInspectionService {
 
         RICriteriaRecordDTO dto = new RICriteriaRecordDTO();
         String[] ignore = {"actionCode", "attribute", "numCritType", "findingCode", "measure", "riNumResultPk"};
-        PropertyHelper.copyProperties(exist, dto, ignore);
+        copyProperties(exist, dto, ignore);
         dto.setNumCritType(riNumResult.getCritType());
         dto.setRiNumResultPk(riNumResult.getRiNumResultPk());
 
@@ -4188,7 +4208,7 @@ public class ReceivingInspectionService {
 
                 RICriteriaRecordDTO dto = new RICriteriaRecordDTO();
                 String[] ignore = {"piece", "measure", "attribute", "actionCode", "findingCode", "riNumResultPk", "numCritType"};
-                PropertyHelper.copyProperties(exist, dto, ignore);
+                copyProperties(exist, dto, ignore);
                 dto.setRiNumResultPk(nr.getRiNumResultPk());
                 dto.setSerialNum(nr.getSerialNum());
                 dto.setPiece(nr.getPiece());
@@ -4464,13 +4484,13 @@ public class ReceivingInspectionService {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
             }
-            PropertyHelper.copyProperties(oldRecord, newRecord);
+            copyProperties(oldRecord, newRecord);
         } else {
             newRecord.setDateTransact(utilDAO.getDBCurrentDate());
             newRecord.setBusinessUnit(request.getRiTransactRecord().getBusinessUnit());
         }
         String[] excluded = {"riTransactPk", "riTransactSn", "businessUnit", "dateTransact", "manufacturerDesc"};
-        PropertyHelper.copyProperties(request.getRiTransactRecord(), newRecord, excluded);;
+        copyProperties(request.getRiTransactRecord(), newRecord, excluded);;
         receivingDAO.updateSaveRiTransact(newRecord, request.isIsNew());
         RiTransactDTO newerRecord = receivingDAO.getRiTransact(newRecord.getRiTransactSn(), businessUnits);
         response.setRiTransactRecord(newerRecord);
@@ -4498,12 +4518,12 @@ public class ReceivingInspectionService {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
             }
-            PropertyHelper.copyProperties(oldRecord, newRecord);
+            copyProperties(oldRecord, newRecord);
         } else {
             newRecord.setBusinessUnit(request.getSrReceiverRecord().getBusinessUnit());
         }
         String[] excluded = {"srReceiverPk", "srReceiverId", "businessUnit"};
-        PropertyHelper.copyProperties(request.getSrReceiverRecord(), newRecord, excluded);;
+        copyProperties(request.getSrReceiverRecord(), newRecord, excluded);;
         srReceiverDAO.updateSaveSrReceiver(newRecord, request.isIsNew());
         SrReceiver newerRecord = srReceiverDAO.getSrReceiver(newRecord.getSrReceiverId(), newRecord.getBusinessUnit());
         response.setSrReceiverRecord(newerRecord);

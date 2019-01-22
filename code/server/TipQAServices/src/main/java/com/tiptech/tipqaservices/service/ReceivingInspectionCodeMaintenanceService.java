@@ -1,4 +1,4 @@
-// LINT_TAG 426630841788A1EFF93880EC66F022D36AF7D4D29826D0C52F230718430E9641
+// LINT_TAG F99791068B93D009035847AFF311EDE6516BB613E01264C9DC567B5EDB43407E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -846,13 +846,15 @@ public class ReceivingInspectionCodeMaintenanceService {
             RiClauseToCommonCrit mergedRecord = new RiClauseToCommonCrit();
             copyProperties(temp, mergedRecord);
             RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, temp.getCritCode());
-            mergedRecord.setAppliesToCertify(comCrit.getAppliesToCertify());
-            RiClauseToCritExt clauseToCritExt = criteriaDAO.getRiClauseToCritExt(businessUnitList, temp.getRiClauseToCritPk());
-            if(clauseToCritExt != null) {
-                mergedRecord.setRevisedBy(clauseToCritExt.getRevisedBy());
-                mergedRecord.setDateRevised(clauseToCritExt.getDateRevised());
+            if(comCrit != null) {
+                mergedRecord.setAppliesToCertify(comCrit.getAppliesToCertify());
+                RiClauseToCritExt clauseToCritExt = criteriaDAO.getRiClauseToCritExt(businessUnitList, temp.getRiClauseToCritPk());
+                if(clauseToCritExt != null) {
+                    mergedRecord.setRevisedBy(clauseToCritExt.getRevisedBy());
+                    mergedRecord.setDateRevised(clauseToCritExt.getDateRevised());
+                }
+                clauseToCommonCritList.add(mergedRecord);
             }
-            clauseToCommonCritList.add(mergedRecord);
         }
         
         response.setClauseToCommonCritList(clauseToCommonCritList);
@@ -961,14 +963,16 @@ public class ReceivingInspectionCodeMaintenanceService {
             RiPgrpToComCritDTO mergedRecord = new RiPgrpToComCritDTO();
             copyProperties(temp, mergedRecord);
             RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, temp.getCritCode());
-            mergedRecord.setCritDesc(comCrit.getCritDesc());
-            mergedRecord.setAppliesToCertify(comCrit.getAppliesToCertify());
-            RiPgrpToCritExt ext = criteriaDAO.getRiPgrpToCritExt(businessUnitList, temp.getRiPgrpToCritPk());
-            if(ext != null) {
-                mergedRecord.setRevisedBy(ext.getRevisedBy());
+            if(comCrit != null) {
+                mergedRecord.setCritDesc(comCrit.getCritDesc());
+                mergedRecord.setAppliesToCertify(comCrit.getAppliesToCertify());
+                RiPgrpToCritExt ext = criteriaDAO.getRiPgrpToCritExt(businessUnitList, temp.getRiPgrpToCritPk());
+                if(ext != null) {
+                    mergedRecord.setRevisedBy(ext.getRevisedBy());
                 mergedRecord.setDateRevised(ext.getDateRevised());
+                }
+                pgrpToCommonCritList.add(mergedRecord);
             }
-            pgrpToCommonCritList.add(mergedRecord);
         }
         
         response.setPartGrpToCommCritList(pgrpToCommonCritList);

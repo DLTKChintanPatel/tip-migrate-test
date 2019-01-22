@@ -54,8 +54,10 @@ import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChApprovalGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChLetterListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChListDTO;
+import com.tiptech.tipqadatamodel.dto.ChPersonListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChSerialProductDTO;
@@ -72,20 +74,29 @@ import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.booleanToSimpleString;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.ChActionHistoryResponseDTO;
+import com.tiptech.tipqaservices.dto.ChApprovalGroupListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChApprovalGroupListResp;
 import com.tiptech.tipqaservices.dto.ChApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChBaseDTO;
 import com.tiptech.tipqaservices.dto.ChCcaListDTO;
 import com.tiptech.tipqaservices.dto.ChComplaintDTO;
 import com.tiptech.tipqaservices.dto.ChCreateAndUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChEscalationListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChEscalationListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChEscalationUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChEscalationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ChEvaluationDTO;
 import com.tiptech.tipqaservices.dto.ChEvaluationListDTO;
 import com.tiptech.tipqaservices.dto.ChLetterListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChLetterListResp;
 import com.tiptech.tipqaservices.dto.ChLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.ChListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChPersonListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChPersonListResp;
 import com.tiptech.tipqaservices.dto.ChProcessReportListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChProcessReportUpdateSaveRequestDTO;
@@ -99,6 +110,7 @@ import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ChSerialEvaluationListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChSerialMasterListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChSerialProductListDTO;
+import com.tiptech.tipqaservices.dto.ChTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.CheckModifyDTO;
@@ -2394,4 +2406,49 @@ public class ComplaintHandlingService {
         return tempMessage.trim();
     }
 
+    public ChTypeListResponseDTO getChTypeListByBU(ChTypeListRequestDTO request) {
+        ChTypeListResponseDTO response = new ChTypeListResponseDTO();
+        List<String> businessUnitList = new ArrayList<>(1);
+        businessUnitList.add(request.getBusinessUnit());
+        response.setChTypeList(chTypeDAO.getChTypeList(request.getChType(), "A", businessUnitList));
+        return response;
+}
+    
+    public ChEscalationListResponseDTO getChEscalationList(ChEscalationListRequestDTO request) {
+        ChEscalationListResponseDTO response = new ChEscalationListResponseDTO();
+        List<String> businessUnitList = new ArrayList<String>(1);
+        businessUnitList.add(request.getBusinessUnit());
+        response.setEscalationList(complaintHandlingDAO.getChEscalationList(request.getChType(), request.getChnumber(), request.getNextEscDateFrom(), request.getNextEscDateTo(), request.getSelectedChStatus(), businessUnitList));
+        return response;
+    }
+    
+    public ChEscalationUpdateResponseDTO chEscalationUpdate(ChEscalationUpdateRequestDTO request) throws IllegalAccessException, InvocationTargetException {
+        ChEscalationUpdateResponseDTO response = new ChEscalationUpdateResponseDTO();
+        complaintHandlingDAO.updateChRecord(request.getEscalation());
+        response.setEscalation(complaintHandlingDAO.getChRecord(request.getEscalation().getChsn(), request.getEscalation().getBusinessUnit()));
+        return response;
+    }
+
+
+    public ChPersonListResp getChPersonList(ChPersonListRequestDTO request) {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        ChPersonListResp response = new ChPersonListResp();
+        List<ChPersonListResponseDTO> personList = complaintHandlingDAO.getChPersonList(
+                request.getLoginid(), request.getFirstname(), request.getLastname(),
+                request.getDeptNum(), request.getOrderBy(), request.getBusinessUnit(), businessUnitList);
+
+        response.setChPersonList(personList);
+        return response;
+    }
+
+    public ChApprovalGroupListResp getChApprovalGroupList(ChApprovalGroupListRequestDTO request) {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        ChApprovalGroupListResp response = new ChApprovalGroupListResp();
+
+        List<ChApprovalGroupListResponseDTO> approvalGroupList = complaintHandlingDAO.getChApprovalGroupList(
+                request.getApprovalGroup(), request.getDescription(), businessUnitList);
+
+        response.setApprovalGroupList(approvalGroupList);
+        return response;
+    }
 }
