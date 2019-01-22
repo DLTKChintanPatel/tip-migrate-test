@@ -67,8 +67,6 @@ public class UserLoginRequestDTO extends BaseDTO implements Serializable {
                 .append(getClass().getCanonicalName())
                 .append("/n loginId : ")
                 .append(this.loginId)
-                .append("/n password : ")
-                .append(this.password)
                 .append("/n businessUnit : ")
                 .append(this.businessUnit)
                 .append("/n remoteHost : ")
