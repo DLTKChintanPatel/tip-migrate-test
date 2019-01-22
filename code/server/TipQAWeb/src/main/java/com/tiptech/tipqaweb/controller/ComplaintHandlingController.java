@@ -1,4 +1,4 @@
-// LINT_TAG 4BA68552C7C9DBFDCBFE1681E037623CFCDE647E2F9B6463F305C651FA63BB56
+// LINT_TAG 459FE3B1BA518001FFAE07199330BD637256112590F3A397F5E039CB122049B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChSerialProductDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetChVoidComplaintRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -51,9 +52,11 @@ import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintCodeForChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintHandlingDTO;
 import com.tiptech.tipqaservices.dto.GetChLetterTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetChVoidComplaintResponsetDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.VoidChIdentificationStatusRequestDTO;
 import com.tiptech.tipqaservices.service.ComplaintHandlingService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import org.apache.logging.log4j.LogManager;
@@ -527,6 +530,36 @@ public class ComplaintHandlingController {
             }
         } catch (Exception e) {
             response = new ChApprovalGroupListResp();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/getVoidComplaintList", method = RequestMethod.PUT)
+    public GetChVoidComplaintResponsetDTO getVoidComplaintList(@RequestBody GetChVoidComplaintRequestDTO request) {
+        GetChVoidComplaintResponsetDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.getVoidComplaintList(request);
+            }
+        } catch (Exception e) {
+            response = new GetChVoidComplaintResponsetDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/voidChIdentificationStatus", method = RequestMethod.PUT)
+    public BaseDTO voidChIdentificationStatus(@RequestBody VoidChIdentificationStatusRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.voidChIdentificationStatus(request);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
