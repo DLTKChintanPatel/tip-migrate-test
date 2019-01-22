@@ -1,4 +1,4 @@
-// LINT_TAG F86D0712B2B31AE6B391D3C9C77BD450B9959BEE6AA05C145BF4503270EF38D3
+// LINT_TAG 4B93523931D971865B9FFD8A514124CC35E35556ADE5D3800C9035FA62CD28CF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2170,9 +2170,9 @@ class DataService {
         return this.doPut('ch/letterList', params);
     } 
 
-    // saveCaCoForNc(params) {
-    //     return this.doPut('nc/saveCaCoForNc', params);
-    // }
+    saveCaCoForNc(params) {
+        return this.doPut('ch/saveChCca', params);
+    }
 
     // sortNcApprovals(params) {
     //     return this.doPut('nc/sortApprovals', params);

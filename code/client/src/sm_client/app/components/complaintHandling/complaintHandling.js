@@ -1,4 +1,4 @@
-// LINT_TAG 3EE78DC075764FB181C9911A9AADBDD13F9D57DCD971551FDBB1153F287DD7E5
+// LINT_TAG E3BD31CF73B65DFDD83F917C26872BD5F3792A13053F2B126029A900A01E409E
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -6,14 +6,15 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import chList from './chList/chList';
 import chIdentification from './chIdentification/chIdentification';
-// import ncCauseCorrectiveAction from './ncCauseCorrectiveAction/ncCauseCorrectiveAction';
+import chCauseCorrectiveAction from './chCauseCorrectiveAction/chCauseCorrectiveAction';
 // import ncClosure from './ncClosure/ncClosure';
-// import ncApprovals from './ncApprovals/ncApprovals';
+import chApprovals from './chApprovals/chApprovals';
 import chProductComplaint from './chProductComplaint/chProductComplaint';
+import chEvaluation from './chEvaluation/chEvaluation';
 // import ncTaskPlan from './ncTaskPlan/ncTaskPlan';
 // import ncDisposition from './ncDisposition/ncDisposition';
 // import ncTypeList from './ncTypeList/ncTypeList';
-// import ncActionHistory from './ncActionHistory/ncActionHistory';
+import chActionHistory from './chActionHistory/chActionHistory';
 import complaintHandlingDomain from './complaintHandling.domain';
 import complaintHandlingService from './complaintHandling.svc';
 import 'angular-ui-sortable';
@@ -39,12 +40,13 @@ let complaintHandling = angular.module( 'app.complainthandling', [
     chList.name,
     chIdentification.name,
     chProductComplaint.name,
-    // ncCauseCorrectiveAction.name,
-    // ncApprovals.name,
+    chEvaluation.name,
+    chCauseCorrectiveAction.name,
+    chApprovals.name,
     // ncTaskPlan.name,
     // ncDisposition.name,
     // ncClosure.name,
-    // ncActionHistory.name,
+    chActionHistory.name,
     'reassigneefindform',
     'infodrilldownform',
     'loginidfindform',
