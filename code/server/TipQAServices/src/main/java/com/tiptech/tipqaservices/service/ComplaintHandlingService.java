@@ -1,4 +1,4 @@
-// LINT_TAG 180ACC61A55F2F0A4DEB0BF97C2EF7FD98F6A5221C9C1E941A998CBADB785208
+// LINT_TAG 4F5F352359576EA9A2D9AA22B44DFF79052667A0C88CC40079884C6217B0D730
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -54,8 +54,10 @@ import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChApprovalGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChLetterListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChListDTO;
+import com.tiptech.tipqadatamodel.dto.ChPersonListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChSerialProductDTO;
@@ -72,8 +74,11 @@ import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.booleanToSimpleString;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.ChActionHistoryResponseDTO;
+import com.tiptech.tipqaservices.dto.ChApprovalGroupListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChApprovalGroupListResp;
 import com.tiptech.tipqaservices.dto.ChApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChBaseDTO;
@@ -89,6 +94,8 @@ import com.tiptech.tipqaservices.dto.ChLetterListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChLetterListResp;
 import com.tiptech.tipqaservices.dto.ChLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.ChListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChPersonListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChPersonListResp;
 import com.tiptech.tipqaservices.dto.ChProcessReportListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChProcessReportUpdateSaveRequestDTO;
@@ -2371,6 +2378,29 @@ public class ComplaintHandlingService {
         ChEscalationUpdateResponseDTO response = new ChEscalationUpdateResponseDTO();
         complaintHandlingDAO.updateChRecord(request.getEscalation());
         response.setEscalation(complaintHandlingDAO.getChRecord(request.getEscalation().getChsn(), request.getEscalation().getBusinessUnit()));
+        return response;
+    }
+
+
+    public ChPersonListResp getChPersonList(ChPersonListRequestDTO request) {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        ChPersonListResp response = new ChPersonListResp();
+        List<ChPersonListResponseDTO> personList = complaintHandlingDAO.getChPersonList(
+                request.getLoginid(), request.getFirstname(), request.getLastname(),
+                request.getDeptNum(), request.getOrderBy(), request.getBusinessUnit(), businessUnitList);
+
+        response.setChPersonList(personList);
+        return response;
+    }
+
+    public ChApprovalGroupListResp getChApprovalGroupList(ChApprovalGroupListRequestDTO request) {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        ChApprovalGroupListResp response = new ChApprovalGroupListResp();
+
+        List<ChApprovalGroupListResponseDTO> approvalGroupList = complaintHandlingDAO.getChApprovalGroupList(
+                request.getApprovalGroup(), request.getDescription(), businessUnitList);
+
+        response.setApprovalGroupList(approvalGroupList);
         return response;
     }
 }

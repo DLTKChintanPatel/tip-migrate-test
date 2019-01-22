@@ -1,4 +1,4 @@
-// LINT_TAG 8F960B7C79EEE805A07D8E7D76AE9E1F2450DE312D29572A21CACD197848C8D1
+// LINT_TAG 4BA68552C7C9DBFDCBFE1681E037623CFCDE647E2F9B6463F305C651FA63BB56
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,8 @@ import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.ChActionHistoryResponseDTO;
+import com.tiptech.tipqaservices.dto.ChApprovalGroupListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChApprovalGroupListResp;
 import com.tiptech.tipqaservices.dto.ChApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChBaseDTO;
@@ -30,12 +32,14 @@ import com.tiptech.tipqaservices.dto.ChEvaluationListDTO;
 import com.tiptech.tipqaservices.dto.ChLetterListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChLetterListResp;
 import com.tiptech.tipqaservices.dto.ChListResponseDTO;
-import com.tiptech.tipqaservices.dto.ChProcessToNextStatusRequestDTO;
-import com.tiptech.tipqaservices.dto.ChProcessToNextStatusResponseDTO;
+import com.tiptech.tipqaservices.dto.ChPersonListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChPersonListResp;
 import com.tiptech.tipqaservices.dto.ChProcessReportListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ChProcessReportUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.ChProcessToNextStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.ChProcessToNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.ChProductComplaintListDTO;
 import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ChSerialEvaluationListResponseDTO;
@@ -491,6 +495,38 @@ public class ComplaintHandlingController {
             }
         } catch(Exception e) {
             response = new ChEscalationUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/getPersonList", method = RequestMethod.PUT)
+    public @ResponseBody
+    ChPersonListResp getChPersonList(@RequestBody ChPersonListRequestDTO req) {
+        ChPersonListResp response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.getChPersonList(req);
+            }
+        } catch (Exception e) {
+            response = new ChPersonListResp();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/getApprovalGroupList", method = RequestMethod.PUT)
+    public @ResponseBody
+    ChApprovalGroupListResp getChApprovalGroupList(@RequestBody ChApprovalGroupListRequestDTO req) {
+        ChApprovalGroupListResp response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.getChApprovalGroupList(req);
+            }
+        } catch (Exception e) {
+            response = new ChApprovalGroupListResp();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

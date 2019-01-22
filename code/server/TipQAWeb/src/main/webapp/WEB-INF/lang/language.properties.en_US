@@ -8737,3 +8737,5 @@ CH_STATUS_WCL = WCL - Waiting Close
 CH_STATUS_CLS = CLS - Closed
 CH_STATUS_VD = VD - Void
 YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING = You must select Record Status before continuing.
+LOT_QUANTITY_CODE = Lot Quantity Code
+CH_ESCALATION_EMAIL_USER = CH Escalation Email User

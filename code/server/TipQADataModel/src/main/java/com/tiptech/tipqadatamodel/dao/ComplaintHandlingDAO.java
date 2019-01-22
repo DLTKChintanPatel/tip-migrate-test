@@ -1,4 +1,4 @@
-// LINT_TAG B3B782CDEBE86CF8945D92E4889550D6E47403DB1126291D2D67A26B069F3CFE
+// LINT_TAG 4C1B7A53978FED5C0DABD6094F6A8579BE31EF142E3A2031E7CC9BCC523CA10
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,13 +32,15 @@ import com.tiptech.tipqadatamodel.domain.ChSerialMaster;
 import com.tiptech.tipqadatamodel.domain.ChSerialProduct;
 import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import com.tiptech.tipqadatamodel.dto.ChApprovalGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChLetterListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChListDTO;
+import com.tiptech.tipqadatamodel.dto.ChPersonListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.lang.reflect.InvocationTargetException;
@@ -1320,5 +1322,135 @@ public class ComplaintHandlingDAO extends BaseDAO {
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<ChIdentification> chIdentificationList = session.createQuery(criteria).getResultList();
         return chIdentificationList;
+    }
+
+    public List<ChPersonListResponseDTO> getChPersonList(String loginid, String firstname, String lastname, String deptNum, String orderBy, String businessUnit, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(2048);
+        String orderByForQuery = getOrderByForChPersonList(orderBy);
+        sql.append(" SELECT DISTINCT AB.DEPT_NUM, GD.DEPT_CODE, GD.DEPT_NAME, \n");
+        sql.append(" AC.LOGINID, AC.FIRSTNAME, AC.LASTNAME, AC.PHONE, AB.BUSINESS_UNIT \n");
+        sql.append(" FROM AC_IDS AC \n");
+        sql.append(" JOIN AC_IDS_BUM AB ON AB.LOGINID = AC.LOGINID \n");
+        sql.append(" RIGHT JOIN G_DEPARTMENTS GD ON AB.DEPT_NUM = GD.DEPT_NUMBER \n");
+        sql.append(" WHERE AB.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" AND GD.BUSINESS_UNIT IN (:businessUnitList) \n");
+        sql.append(" AND AB.ALLOW_BU_ACCESS = 'T' \n");
+        sql.append(" AND AC.R_STATUS = 'A' \n");
+
+        if (!isNullorEmpty(loginid)) {
+            sql.append(" AND AC.LOGINID LIKE :loginid \n");
+        }
+
+        if (!isNullorEmpty(firstname)) {
+            sql.append(" AND AC.FIRSTNAME LIKE :firstname \n");
+        }
+
+        if (!isNullorEmpty(lastname)) {
+            sql.append(" AND AC.LASTNAME LIKE :lastname \n");
+        }
+
+        if (!isNullorEmpty(deptNum)) {
+            sql.append(" AND AB.DEPT_NUM LIKE :deptNum \n");
+        }
+
+        sql.append(" ORDER BY " + orderByForQuery + " \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("businessUnit", businessUnit);
+
+
+        if (!isNullorEmpty(loginid)) {
+            query.setParameter("loginid", loginid);
+        }
+
+        if (!isNullorEmpty(firstname)) {
+            query.setParameter("firstname", firstname);
+        }
+
+
+        if (!isNullorEmpty(lastname)) {
+            query.setParameter("lastname", lastname);
+        }
+
+        if (!isNullorEmpty(deptNum)) {
+            query.setParameter("deptNum", deptNum);
+        }
+
+        List<Object[]> queryList = query.list();
+
+        List<ChPersonListResponseDTO> response = new ArrayList<>();
+        for (Object[] element : queryList) {
+            ChPersonListResponseDTO record = new ChPersonListResponseDTO(element);
+            response.add(record);
+        }
+
+        return response;
+    }
+
+    private String getOrderByForChPersonList(String orderBy) {
+        if (orderBy == null) {
+            return "AB.DEPT_NUM";
+        }
+
+        switch (orderBy) {
+            case "department":
+                return "AB.DEPT_NUM";
+            case "loginId":
+                return "AC.LOGINID";
+            case "firstName":
+                return  "AC.FIRSTNAME";
+            case "lastName":
+                return "AC.LASTNAME";
+            default:
+                return "AB.DEPT_NUM";
+        }
+    }
+
+    public List<ChApprovalGroupListResponseDTO> getChApprovalGroupList(
+            String approvalGroup, String description, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append(" SELECT GA.APPROVAL_GROUP, GA.GROUP_NAME, GA.FORCE_LOGINID_USE, GA.BUSINESS_UNIT, GL.LOGINID \n");
+        sql.append(" FROM G_APPR_GROUPS GA \n");
+        sql.append(" LEFT JOIN G_APPR_GROUPS_TO_LOGIN_REL GL ON GA.APPROVAL_GROUP = GL.APPROVAL_GROUP \n");
+        sql.append(" AND GA.BUSINESS_UNIT = GL.BUSINESS_UNIT \n");
+        sql.append(" AND GL.USE_AS_ESCALATION = 'T' \n");
+        sql.append(" AND GL.APPLIES_TO_MODULE = 'CH' \n");
+        sql.append(" WHERE GA.R_STATUS = 'A' \n");
+        sql.append(" AND GA.BUSINESS_UNIT IN (:businessUnitList) \n");
+
+        if (!isNullorEmpty(approvalGroup)) {
+            sql.append(" AND GA.APPROVAL_GROUP LIKE :approvalGroup \n");
+        }
+
+        if (!isNullorEmpty(description)) {
+            sql.append(" AND GA.GROUP_NAME LIKE :description \n");
+        }
+
+        sql.append(" ORDER BY GA.APPROVAL_GROUP \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+
+        if (!isNullorEmpty(approvalGroup)) {
+            query.setParameter("approvalGroup", approvalGroup);
+        }
+
+        if (!isNullorEmpty(description)) {
+            query.setParameter("description", description);
+        }
+
+        List<Object[]> queryList = query.list();
+
+        List<ChApprovalGroupListResponseDTO> response = new ArrayList<>();
+        for (Object[] element : queryList) {
+            ChApprovalGroupListResponseDTO record = new ChApprovalGroupListResponseDTO(element);
+            response.add(record);
+        }
+
+        return response;
     }
 }
