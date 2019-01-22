@@ -1,4 +1,4 @@
-// LINT_TAG 8A8EC76D9D57DE055F2D6AF4CEFBFD0F6B4BB1EBE53D6056340192623873264
+// LINT_TAG 5DBF5269BDC0034EBBD9AB5B30D7C943C37E17DC8372D239B08C39A3937AC0CB
 'use strict';
 import template from './chLetterTypeClosing.html!text';
 import controller from './chLetterTypeClosing.controller';

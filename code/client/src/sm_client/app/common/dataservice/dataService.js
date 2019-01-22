@@ -2122,6 +2122,20 @@ class DataService {
         return this.doPut('ch/Lock', nonconformanceGetRequestDto);
     }
 
+    //CH Escalation
+    getChEscalationList(params) {
+        return this.doPut('ch/getChEscalationList', params);
+    }
+
+    chEscalationUpdate(params) {
+        return this.doPut('ch/chEscalationUpdate', params);
+    }
+
+    //CH Type
+    getChTypes(params) {
+        return this.doPut('ch/getChTypeList', params);
+    }
+
     getChTypeList(params) {
         return this.doPut('ch/getChTypes', params);
     }
@@ -4418,6 +4432,14 @@ class DataService {
         return this.doPut('cm/getProgramCodeList', params);
     }
 
+    saveUpdateProcessCode(params) {
+        return this.doPut('cm/updateSaveProcessCode', params);
+    }
+
+    getProcessCodeList(params) {
+        return this.doPut('cm/getProcessCodeList', params);
+    }
+
     getAllBusinessUnitsDataForSecurityGroup(params) {
         return this.doPut('getLoginIdSecurityGroupListAllBusinessUnitsData', params);
     }
@@ -5996,6 +6018,17 @@ class DataService {
         return this.doPut('ch/updateSaveChLetterType', params);
     }
 
+    getChPersonList(params) {
+        return this.doPut('ch/getPersonList', params);
+    }
+
+    getChApprovalGroupList(params) {
+        return this.doPut('ch/getApprovalGroupList', params);
+    }
+
+    queryIpList(params) {
+        return this.doPut('ip/queryIPInspectList', params);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

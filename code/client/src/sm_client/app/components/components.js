@@ -1,4 +1,4 @@
-// LINT_TAG 46A926AC1EAE3ABA8E532636D85B2187FFC8D07B651F1703991412A0C3F5DB50
+// LINT_TAG 51E1806D32F8DFED02206B8F831B50D6DC70CD5EC510F5680BA574EC9DA5BA8A
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -83,7 +83,7 @@ import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalR
 //import './dmType/dmTypeList/dmTypeList';
 import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
-
+import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 import './codeMaintenance/specificCalibration/specificCalibration';
@@ -134,7 +134,7 @@ import './correctiveAction/caAdministration/caCodeMaintenance/caCategory/caCateg
 import './correctiveAction/caAdministration/caCodeMaintenance/caHumanFactoryCategory/caHumanFactoryCategory';
 import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
 import chProcessReportType from './complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType';
-
+import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
 export default angular.module( 'app.components', [
@@ -261,6 +261,8 @@ export default angular.module( 'app.components', [
     'app.cacategory',
     'app.chlettertype',
     'app.cahumanfactorycategory',
-    chProcessReportType.name
+    chProcessReportType.name,
+    'app.tmclassscheduling',
+    chEscalation.name
 ] )
     .controller( 'ComponentController', ComponentController );

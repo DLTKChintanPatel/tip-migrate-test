@@ -15,6 +15,7 @@ import chEvaluation from './chEvaluation/chEvaluation';
 // import ncDisposition from './ncDisposition/ncDisposition';
 // import ncTypeList from './ncTypeList/ncTypeList';
 import chActionHistory from './chActionHistory/chActionHistory';
+import chPersonOrApprovalGroup from './chPersonOrApprovalGroup/chPersonOrApprovalGroup';
 import complaintHandlingDomain from './complaintHandling.domain';
 import complaintHandlingService from './complaintHandling.svc';
 import 'angular-ui-sortable';
@@ -22,6 +23,8 @@ import template from './complaintHandling.html!text';
 import controller from './complaintHandlingState.controller';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import LoginIdFindForm from '../common/loginIdFindForm/loginIdFindForm';
+import '../common/reassigneeFindForm/reassigneeFindForm';
+import messageDialogBox from '../messageDialogBox/messageDialogBox';
 
 let complaintHandlingComponent = function () {
     return {
@@ -47,10 +50,12 @@ let complaintHandling = angular.module( 'app.complainthandling', [
     // ncDisposition.name,
     // ncClosure.name,
     chActionHistory.name,
+    chPersonOrApprovalGroup.name,
     'reassigneefindform',
     'infodrilldownform',
     'loginidfindform',
-    'attachmentBar'
+    'attachmentBar',
+    messageDialogBox.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

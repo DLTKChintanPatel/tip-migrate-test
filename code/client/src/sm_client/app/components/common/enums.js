@@ -720,6 +720,10 @@ class Enums {
         //CH Process Report Type
         this.CH_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "chProcessReportTypeListGridContainer";
         this.CH_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "chProcessReportTypeListGridGenericName";
+
+        //CH Escalation
+        this.CH_ESCALATION_GRID_CONTAINER = "chEscalationGridContainer";
+        this.CH_ESCALATION_GRID_GENERIC_NAME = "chEscalationGridGenericName";
     }
 }
 
