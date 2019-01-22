@@ -137,26 +137,26 @@ public class GInspSkillLevelDAO {
         if(!isNullorEmpty(appliesToAm)){
             sb.append(" AND (SL.APPLIES_TO_AM = :appliesToAm) \n" );
         }
-        if(!isNullorEmpty(appliesToAm)){
-            sb.append(" AND (SL.APPLIES_TO_CA = :appliesToAm) \n" );
+        if(!isNullorEmpty(appliesToCa)){
+            sb.append(" AND (SL.APPLIES_TO_CA = :appliesToCa) \n" );
         }
-        if(!isNullorEmpty(appliesToAm)){
-            sb.append(" AND (SL.APPLIES_TO_GT = :appliesToAm) \n" );
+        if(!isNullorEmpty(appliesToGt)){
+            sb.append(" AND (SL.APPLIES_TO_GT = :appliesToGt) \n" );
         }
-        if(!isNullorEmpty(appliesToAm)){
-            sb.append(" AND (SL.APPLIES_TO_IP = :appliesToAm) \n" );
+        if(!isNullorEmpty(appliesToIp)){
+            sb.append(" AND (SL.APPLIES_TO_IP = :appliesToIp) \n" );
         }
-        if(!isNullorEmpty(appliesToAm)){
-            sb.append(" AND (SL.APPLIES_TO_RI = :appliesToAm) \n" );
+        if(!isNullorEmpty(appliesToRi)){
+            sb.append(" AND (SL.APPLIES_TO_RI = :appliesToRi) \n" );
         }
-        if(!isNullorEmpty(appliesToAm)){
-            sb.append(" AND (SL.APPLIES_TO_SN = :appliesToAm) \n" );
+        if(!isNullorEmpty(appliesToSn)){
+            sb.append(" AND (SL.APPLIES_TO_SN = :appliesToSn) \n" );
         }
-        if(!isNullorEmpty(appliesToAm)){
-            sb.append(" AND (SL.APPLIES_TO_TM = :appliesToAm) \n" );
+        if(!isNullorEmpty(appliesToTm)){
+            sb.append(" AND (SL.APPLIES_TO_TM = :appliesToTm) \n" );
         }
-        if(!isNullorEmpty(appliesToAm)){
-            sb.append(" AND (SL.APPLIES_TO_NC = :appliesToAm) \n" );
+        if(!isNullorEmpty(appliesToNc)){
+            sb.append(" AND (SL.APPLIES_TO_NC = :appliesToNc) \n" );
         }
         sb.append(" AND (SL.R_STATUS = :rStatus) \n");
         sb.append(" AND (SL.BUSINESS_UNIT IN (:businessUnitList))\n" +
@@ -164,8 +164,41 @@ public class GInspSkillLevelDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
-        query.setParameterList( "BUSINESS_UNITS", businessUnits );
-
+        query.setParameter( "rStatus", rStatus );
+        query.setParameterList( "businessUnitList", businessUnits );
+        if(!isNullorEmpty(preSkillLevel)){
+            query.setParameter( "preSkillLevel", preSkillLevel );
+        }
+        if(!isNullorEmpty(skillLevel)){
+            query.setParameter( "skillLevel", skillLevel );
+        }
+        if(!isNullorEmpty(skillDesc)){
+            query.setParameter( "skillDesc", skillDesc );
+        }
+        if(!isNullorEmpty(appliesToAm)){
+            query.setParameter( "appliesToAm", appliesToAm );
+        }
+        if(!isNullorEmpty(appliesToCa)){
+            query.setParameter( "appliesToCa", appliesToCa );
+        }
+        if(!isNullorEmpty(appliesToGt)){
+            query.setParameter( "appliesToGt", appliesToGt );
+        }
+        if(!isNullorEmpty(appliesToIp)){
+            query.setParameter( "appliesToIp", appliesToIp );
+        }
+        if(!isNullorEmpty(appliesToRi)){
+            query.setParameter( "appliesToRi", appliesToRi );
+        }     
+        if(!isNullorEmpty(appliesToSn)){
+            query.setParameter( "appliesToSn", appliesToSn );
+        } 
+        if(!isNullorEmpty(appliesToTm)){
+            query.setParameter( "appliesToTm", appliesToTm );
+        } 
+        if(!isNullorEmpty(appliesToNc)){
+            query.setParameter( "appliesToNc", appliesToNc );
+        } 
         List<GInspSkillLevel> response = new ArrayList<>();
         
         List<Object[]> result = query.list();
