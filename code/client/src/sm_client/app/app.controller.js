@@ -1,4 +1,4 @@
-// LINT_TAG 8978C13ECA297CAD4ECC5429178D019B8CCD25F23CE1530E24551A6AB029D364
+// LINT_TAG A506E7D7F6B5F1445FCF16EA51C8D9FAA91E5113F17C2915C1DB49E866502588
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3259,7 +3259,15 @@ class AppController extends ComponentController {
                                 ]
                             },
                             {
-                                "name": lang.GENERAL
+                                "name": lang.GENERAL,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChEscalation508'),
+                                        "name": lang.ESCALATION,
+                                        "url": "app.chescalation.chescalationquery",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChEscalation508 ? this.userData.menuAccessMap.CHfrmChEscalation508.accessType : "N")
+                                    }
+                                ]
                             },
                             {
                                 "name": lang.MODULE_SETUP,
