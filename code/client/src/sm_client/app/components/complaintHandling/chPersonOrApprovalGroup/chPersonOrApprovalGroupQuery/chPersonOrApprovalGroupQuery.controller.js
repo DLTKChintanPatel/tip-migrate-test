@@ -1,4 +1,4 @@
-// LINT_TAG DEDA528D2DD4A9F29D7DC0C6D23C11672F6B67D2ADF0FE9BB009A11E9DF890AD
+// LINT_TAG FF6D8CE1794951575D81007D9A5B2229595C03D665226737ACC449F6121F3078
 
 'use strict';
 import ChPersonOrApprovalGroupController from '../chPersonOrApprovalGroup.controller';
@@ -69,7 +69,9 @@ class ChPersonOrApprovalGroupQueryController extends ChPersonOrApprovalGroupCont
     clearQuery() {
         this.domain.queryScreen = 'P';
         this.query = {
-            person: {},
+            person: {
+                orderBy: "department"
+            },
             approvalGroup: {}
         };
     }
