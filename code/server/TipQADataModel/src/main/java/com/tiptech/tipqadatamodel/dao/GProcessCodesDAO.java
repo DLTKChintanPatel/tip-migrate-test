@@ -1,4 +1,4 @@
-// LINT_TAG 2D5C01AE7A1E81B4B46BCE28A3BC9A264041E0F39E04BD127F889B89D4FDF184
+// LINT_TAG 642B29000321023480E343D76B794AF94C1E2ED535BBFB8FBB6685F6693D037D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
@@ -275,4 +276,164 @@ public class GProcessCodesDAO {
         return response;
     }
     
+    public List<GProcessCodes> getProcessCodeList(
+            String processCode,
+            String processDesc,
+            String appliesToAm,
+            String appliesToCa,
+            String appliesToIp,
+            String appliesToNcCreate,
+            String appliesToNcIdent,
+            String appliesToSr,
+            String customerApproval,
+            String processCategory,
+            String processIntS,
+            String processIntSRev,
+            String processSRev,
+            String processSpec,
+            String specialProcess,
+            String rStatus,
+            List<String> businessUnits){
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(GProcessCodes.class);
+        
+        if(!isNullorEmpty(rStatus)){
+            cr.add(Restrictions.eq("RStatus", rStatus));
+        }else{
+            cr.add(Restrictions.eq("RStatus", "A"));
+        }
+        
+        if(!isNullorEmpty(processCode)){
+            if(processCode.contains("%") || processCode.contains("_")){
+                cr.add(Restrictions.like("processCode", processCode));
+            }else{
+                cr.add(Restrictions.eq("processCode", processCode));
+            }
+        }
+        
+        if(!isNullorEmpty(processDesc)){
+            if(processDesc.contains("%") || processDesc.contains("_")){
+                cr.add(Restrictions.like("processDesc", processDesc));
+            }else{
+                cr.add(Restrictions.eq("processDesc", processDesc));
+            }
+        }
+        
+        if(!isNullorEmpty(customerApproval)){
+            if(customerApproval.contains("%") || customerApproval.contains("_")){
+                cr.add(Restrictions.like("customerApproval", customerApproval));
+            }else{
+                cr.add(Restrictions.eq("customerApproval", customerApproval));
+            }
+        }
+        
+        if(!isNullorEmpty(processCategory)){
+            if(processCategory.contains("%") || processCategory.contains("_")){
+                cr.add(Restrictions.like("processCategory", processCategory));
+            }else{
+                cr.add(Restrictions.eq("processCategory", processCategory));
+            }
+        }
+        
+        if(!isNullorEmpty(processIntS)){
+            if(processIntS.contains("%") || processIntS.contains("_")){
+                cr.add(Restrictions.like("processIntS", processIntS));
+            }else{
+                cr.add(Restrictions.eq("processIntS", processIntS));
+            }
+        }
+        
+        if(!isNullorEmpty(processIntSRev)){
+            if(processIntSRev.contains("%") || processIntSRev.contains("_")){
+                cr.add(Restrictions.like("processIntSRev", processIntSRev));
+            }else{
+                cr.add(Restrictions.eq("processIntSRev", processIntSRev));
+            }
+        }
+        
+        if(!isNullorEmpty(processSRev)){
+            if(processSRev.contains("%") || processSRev.contains("_")){
+                cr.add(Restrictions.like("processSRev", processSRev));
+            }else{
+                cr.add(Restrictions.eq("processSRev", processSRev));
+            }
+        }
+        
+        if(!isNullorEmpty(processSpec)){
+            if(processSpec.contains("%") || processSpec.contains("_")){
+                cr.add(Restrictions.like("processSpec", processSpec));
+            }else{
+                cr.add(Restrictions.eq("processSpec", processSpec));
+            }
+        }
+        if(!isNullorEmpty(specialProcess)){
+            if(specialProcess.contains("%") || specialProcess.contains("_")){
+                cr.add(Restrictions.like("specialProcess", specialProcess));
+            }else{
+                cr.add(Restrictions.eq("specialProcess", specialProcess));
+            }
+        }
+        
+        if(!isNullorEmpty(appliesToAm)){
+            cr.add(Restrictions.eq("appliesToAm", appliesToAm));
+        }
+        if(!isNullorEmpty(appliesToCa)){
+            cr.add(Restrictions.eq("appliesToCa", appliesToCa));
+        }
+        if(!isNullorEmpty(appliesToIp)){
+            cr.add(Restrictions.eq("appliesToIp", appliesToIp));
+        }
+        if(!isNullorEmpty(appliesToNcCreate)){
+            cr.add(Restrictions.eq("appliesToNcCreate", appliesToNcCreate));
+        }
+        if(!isNullorEmpty(appliesToNcIdent)){
+            cr.add(Restrictions.eq("appliesToNcIdent", appliesToNcIdent));
+        }
+        if(!isNullorEmpty(appliesToSr)){
+            cr.add(Restrictions.eq("appliesToSr", appliesToSr));
+        }
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+
+        List<GProcessCodes> response = cr.list();
+        return response;
+    }
+    
+    public GProcessCodes getProcess(String processCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(GProcessCodes.class);
+        cr.add(Restrictions.eq("processCode", processCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        
+        return (GProcessCodes) cr.uniqueResult();
+    }
+    
+    public void updateSaveProcessCode(GProcessCodes processCode, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                processCode.setRStatus("A");
+                session.save(processCode);
+            }
+            else{
+                session.update(processCode);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 85FB34D48D1BE88BF06F1812DDACA278567A5454F7FB31315BB7D9DBAFF361AA
+// LINT_TAG 30504A44A7A8DBB58C812AF8952E9EB6AC6EA94BD3FE6C8A6045FCE82424F6E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,6 +41,7 @@ import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriahstDAO;
 import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
+import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLettersDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
 import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
@@ -140,6 +141,7 @@ import com.tiptech.tipqadatamodel.domain.GManufacturerExt;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GOperationStatusHist;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
+import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GSampleLetters;
 import com.tiptech.tipqadatamodel.domain.GSampleLettersExt;
@@ -347,6 +349,9 @@ import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
@@ -500,6 +505,7 @@ import com.tiptech.tipqaservices.dto.OperationStatusListRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.PartCriticalityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.PartCriticalityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
 import java.sql.SQLException;
@@ -759,6 +765,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private PartCriticalityDAO partCriticalityDAO;
+    
+    @Autowired
+    private GProcessCodesDAO processDAO;
     
     @Autowired
     private ProgramDAO programDAO;
@@ -1419,6 +1428,43 @@ public class CommonCodeMaintService {
         return response;
     }
 
+    public ProcessCodeListResponseDTO getProcessCodeList(ProcessCodeListRequestDTO request) {
+        ProcessCodeListResponseDTO response = new ProcessCodeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setProcessCodeList(processDAO.getProcessCodeList(
+                request.getProcessCode(), 
+                request.getProcessDesc(), 
+                request.getAppliesToAm(), 
+                request.getAppliesToCa(), 
+                request.getAppliesToIp(), 
+                request.getAppliesToNcCreate(), 
+                request.getAppliesToNcIdent(), 
+                request.getAppliesToSr(),
+                request.getCustomerApproval(), 
+                request.getProcessCategory(),
+                request.getProcessIntS(), 
+                request.getProcessIntSRev(),
+                request.getProcessSRev(), 
+                request.getProcessSpec(),
+                request.getSpecialProcess(), 
+                request.getrStatus(), 
+                businessUnits));
+        return response;
+    }
+
+    public ProcessCodeUpdateResponseDTO updateSaveProcessCode(ProcessCodeUpdateRequestDTO request) throws Exception {
+        ProcessCodeUpdateResponseDTO response = new ProcessCodeUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GProcessCodes processCode = processDAO.getProcess(request.getProcessRecord().getProcessCode(), businessUnits);
+        if (processCode != null && request.isIsNew() == true) {
+            response.setMessage("DUPLICATE_PROCESS_CODE");
+        } else {
+            processDAO.updateSaveProcessCode(request.getProcessRecord(), request.isIsNew());
+            response.setProcessRecord(processDAO.getProcess(request.getProcessRecord().getProcessCode(), businessUnits));
+        }
+        return response;
+    }
+    
     public CodeMaintenanceDepartmentListResponseDTO getDepartmentList(CodeMaintenanceDepartmentListRequestDTO request) {
         CodeMaintenanceDepartmentListResponseDTO response = new CodeMaintenanceDepartmentListResponseDTO();
         List<String> businessUnitList = null;
@@ -4394,7 +4440,7 @@ public class CommonCodeMaintService {
     public GetInspToLotQtyListResponseDTO InspToLotQtySaveOrUpdate(InspToLotQtySaveOrUpdateRequestDTO request) throws SQLException{
         GetInspToLotQtyListResponseDTO response = new GetInspToLotQtyListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GSampleLetters letter = gSampleLettersDAO.getGSampleLetters(businessUnitList, request.getSampleLetter().getInspectionLevel(), request.getSampleLetter().getCodeLetter());
+        GSampleLetters letter = gSampleLettersDAO.getGSampleLetters(businessUnitList, request.getInspectionLevel(), request.getSampleLetter().getCodeLetter());
         if(request.isIsNew() && letter != null && !request.isUseHistory()){
             //duplicate record already exists in history
             response.setMessage("DUPLICATE_LOT_EXISTS_REACTIVATE");
@@ -4414,6 +4460,7 @@ public class CommonCodeMaintService {
             //is new with no existing or updating/saveing ... has R Status so no hard delete is done
             GSampleLetters letterRecord = new GSampleLetters();
             copyProperties(request.getSampleLetter(), letterRecord);
+            letterRecord.setInspectionLevel(request.getInspectionLevel());
             gSampleLettersDAO.saveOrUpdate(letterRecord);
             GSampleLettersExt extLetter = new GSampleLettersExt();
             letterRecord = gSampleLettersDAO.getGSampleLetters(businessUnitList, letterRecord.getInspectionLevel(), letterRecord.getCodeLetter());
