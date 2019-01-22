@@ -1,11 +1,11 @@
-// LINT_TAG 6E9C889B6545E5AFC5FB592A605F6C8C7B39DF6B47FC0C2FA50A2F60A79E2437
+// LINT_TAG E10E26FEDCD2FAE6DCF83C37AB4ACAF9381EAC13373BCE536012882E03995D89
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './dmCategory.controller';
 
 class DMCategoryStateController extends DMCategoryController{
-      constructor(dataService, dmcategorydomain, dmcategoryservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
-        super('dmcategory', dataService, dmcategorydomain, dmcategoryservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+      constructor(dataService, dmcategorydomain, dmcategoryservice, $state, $stateParams, $q, $scope, $timeout){
+        super('dmcategory', dataService, dmcategorydomain, dmcategoryservice, $state, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.activate();
     }   

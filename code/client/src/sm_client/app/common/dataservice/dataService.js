@@ -1,4 +1,4 @@
-// LINT_TAG B1336AD0E84FBA9EA0963E81904DE6168B395F1710BAEA24DFC5B731E852C9A9
+// LINT_TAG 59A718094DD6DC1D0D8FAB79069ACB21C9A1DB0D1021BCFFF92FAABB0A8F903F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2122,6 +2122,20 @@ class DataService {
         return this.doPut('ch/Lock', nonconformanceGetRequestDto);
     }
 
+    //CH Escalation
+    getChEscalationList(params) {
+        return this.doPut('ch/getChEscalationList', params);
+    }
+
+    chEscalationUpdate(params) {
+        return this.doPut('ch/chEscalationUpdate', params);
+    }
+
+    //CH Type
+    getChTypes(params) {
+        return this.doPut('ch/getChTypeList', params);
+    }
+
     getChTypeList(params) {
         return this.doPut('ch/getChTypes', params);
     }
@@ -2170,9 +2184,9 @@ class DataService {
         return this.doPut('ch/letterList', params);
     } 
 
-    // saveCaCoForNc(params) {
-    //     return this.doPut('nc/saveCaCoForNc', params);
-    // }
+    saveCaCoForNc(params) {
+        return this.doPut('ch/saveChCca', params);
+    }
 
     // sortNcApprovals(params) {
     //     return this.doPut('nc/sortApprovals', params);
@@ -6004,6 +6018,21 @@ class DataService {
         return this.doPut('ch/updateSaveChLetterType', params);
     }
 
+    getChPersonList(params) {
+        return this.doPut('ch/getPersonList', params);
+    }
+
+    getChApprovalGroupList(params) {
+        return this.doPut('ch/getApprovalGroupList', params);
+    }
+
+    chGetVoidComplaintList(params) {
+        return this.doPut('ch/getVoidComplaintList', params);
+    }
+
+    chVoidChIdentificationStatus(params) {
+        return this.doPut('ch/voidChIdentificationStatus', params);
+    }
 
     queryIpList(params) {
         return this.doPut('ip/queryIPInspectList', params);

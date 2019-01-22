@@ -176,14 +176,15 @@ class RiMaintenanceController extends ComponentController {
         dest.splice(0, dest.length, ...src);
     }
     
-    saveRITransactList(serialOnly = false) {
+    saveRITransactList(serialOnly = false, deleteMissing = false) {
         return new Promise((resolve, reject) => {
           let params = {
               serialOnly: !!serialOnly,
               businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit,
               risn: this.domain.modifiedRiIdentRec.riRecord.risn,
               transactList: this.transactList,
-              userAcceptedWarnings: this.userAcceptedWarnings ? this.userAcceptedWarnings : []
+              userAcceptedWarnings: this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
+              deleteMissing: deleteMissing
           };
           this.riMaintenanceService.saveRITransactList(params).then(data => {
               if (data.message) {

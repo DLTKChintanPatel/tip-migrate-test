@@ -1,4 +1,4 @@
-// LINT_TAG 9699A6FE2BB5398F241C10867B2D21C849F356DB4F6C92A7C6214ACDDF11DA86
+// LINT_TAG C50770E9AD449F56DFB12C18AA808293B2A18CE4E3CA29364349BAE5DC898071
 'use strict';
 import template from './classSchedulingList.html!text';
 import controller from './classSchedulingList.controller';
