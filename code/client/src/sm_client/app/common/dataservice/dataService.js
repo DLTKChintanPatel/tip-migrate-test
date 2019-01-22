@@ -1,4 +1,4 @@
-// LINT_TAG 4CEF0A4ACFC6A2777E0615BF19371F6A31FF3AF5706D097551A749A166EA2577
+// LINT_TAG 4B93523931D971865B9FFD8A514124CC35E35556ADE5D3800C9035FA62CD28CF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2184,9 +2184,9 @@ class DataService {
         return this.doPut('ch/letterList', params);
     } 
 
-    // saveCaCoForNc(params) {
-    //     return this.doPut('nc/saveCaCoForNc', params);
-    // }
+    saveCaCoForNc(params) {
+        return this.doPut('ch/saveChCca', params);
+    }
 
     // sortNcApprovals(params) {
     //     return this.doPut('nc/sortApprovals', params);
@@ -6018,6 +6018,13 @@ class DataService {
         return this.doPut('ch/updateSaveChLetterType', params);
     }
 
+    getChPersonList(params) {
+        return this.doPut('ch/getPersonList', params);
+    }
+
+    getChApprovalGroupList(params) {
+        return this.doPut('ch/getApprovalGroupList', params);
+    }
 
     queryIpList(params) {
         return this.doPut('ip/queryIPInspectList', params);

@@ -1,4 +1,4 @@
-// LINT_TAG 4DFFCEB1EC669A586C1AADEBF5249CB167B8A368E5DA56BD2D2E85BB2AB5F109
+// LINT_TAG C9A712D51A1EE2AA33E9FF55957715BD85B20F5E351B144A829B012E417B9D30
 'use strict';
 
 class Enums {
@@ -57,6 +57,8 @@ class Enums {
         this.COMPLAINT_HANDLING_LIST_GENERIC_NAME = 'chlist';
         this.CH_TYPE_LIST_GRID_CONTAINER = 'chTypeListGridContainer';
         this.CH_TYPE_LIST_GRID_GENERIC_NAME = 'chtypelist';
+        this.COMPLAINT_HANDLING_ACTION_HISTORY_GRID_CONTAINER = "chActionHistoryGridContainer";
+        this.COMPLAINT_HANDLING_ACTION_HISTORY_GENERIC_NAME = "chActionHistoryGenericName";
         // PMR ProcessMonthlyResults
         this.SUPPLIER_PMR_DELIVERY_GENERIC_NAME = 'suppmrdelivery';
         this.SUPPLIER_PMR_QUALITY_GENERIC_NAME = 'suppmrquality';
