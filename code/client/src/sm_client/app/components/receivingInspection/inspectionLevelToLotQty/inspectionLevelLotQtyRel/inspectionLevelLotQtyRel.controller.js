@@ -172,7 +172,11 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
 
     createNew() {
         const newRecord = {
-            codeLetter: ''
+            codeLetter: '',
+            rStatus: 'A',
+            businessUnit: this.userData.businessUnit,
+            tipDefault: 'F',
+            inspectionLevel: this.domain.currentSelectedRecord.inspectionLevel
         };
         this.domain.inspectionLevelLotQtyRelGridData.push(newRecord);
         this.currentSelectedRecord = newRecord;

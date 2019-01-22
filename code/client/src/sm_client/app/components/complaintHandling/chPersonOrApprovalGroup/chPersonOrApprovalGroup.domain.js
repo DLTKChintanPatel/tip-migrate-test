@@ -1,4 +1,4 @@
-// LINT_TAG 7729E5DA075D961EAFE5D07FB983E6ADE315175AEA4FE3031785C14FD573F8CE
+// LINT_TAG 82222DDD88E179189F0A5C71D0905B4187C9E61C41D96A23455E9F6AF580BA9E
 'use strict';
 import $log from 'hlog';
 
@@ -20,7 +20,9 @@ class ChPersonOrApprovalGroupDomain {
         this.currentSelectedRecord = {};
         this.chPersonOrApprovalGroupListGridData = [];
         this.query = {
-            person: {},
+            person: {
+                orderBy: "department"
+            },
             approvalGroup: {}
         };
         this.queryScreen = 'P';
