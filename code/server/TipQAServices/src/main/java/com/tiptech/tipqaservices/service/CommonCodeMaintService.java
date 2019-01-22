@@ -4433,7 +4433,7 @@ public class CommonCodeMaintService {
     public GetInspToLotQtyListResponseDTO InspToLotQtySaveOrUpdate(InspToLotQtySaveOrUpdateRequestDTO request) throws SQLException{
         GetInspToLotQtyListResponseDTO response = new GetInspToLotQtyListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GSampleLetters letter = gSampleLettersDAO.getGSampleLetters(businessUnitList, request.getSampleLetter().getInspectionLevel(), request.getSampleLetter().getCodeLetter());
+        GSampleLetters letter = gSampleLettersDAO.getGSampleLetters(businessUnitList, request.getInspectionLevel(), request.getSampleLetter().getCodeLetter());
         if(request.isIsNew() && letter != null && !request.isUseHistory()){
             //duplicate record already exists in history
             response.setMessage("DUPLICATE_LOT_EXISTS_REACTIVATE");
@@ -4453,6 +4453,7 @@ public class CommonCodeMaintService {
             //is new with no existing or updating/saveing ... has R Status so no hard delete is done
             GSampleLetters letterRecord = new GSampleLetters();
             copyProperties(request.getSampleLetter(), letterRecord);
+            letterRecord.setInspectionLevel(request.getInspectionLevel());
             gSampleLettersDAO.saveOrUpdate(letterRecord);
             GSampleLettersExt extLetter = new GSampleLettersExt();
             letterRecord = gSampleLettersDAO.getGSampleLetters(businessUnitList, letterRecord.getInspectionLevel(), letterRecord.getCodeLetter());
