@@ -72,4 +72,20 @@ public class LoggingControllerAspect {
         
    }
 
+   @Around("@annotation(com.tiptech.tipqaweb.aspect.Loggable)")
+   public void loggingControllerAdviceAroundLoggable(ProceedingJoinPoint joinPoint) throws Throwable {
+        System.out.println("####### loggingControllerAdviceAroundLoggable() start ####### ");
+        
+        System.out.println("####### target method : " + joinPoint.getSignature().getName());
+        System.out.println("####### target class : " + joinPoint.getTarget().toString());
+        System.out.println("####### target arguments : " + Arrays.toString(joinPoint.getArgs()));
+		
+        System.out.println("####### around before!");
+        joinPoint.proceed(); //continue on the intercepted method
+        System.out.println("####### around after!");
+
+        System.out.println("####### loggingControllerAdviceAroundLoggable() end ####### ");
+   }
+   
+   
 }
