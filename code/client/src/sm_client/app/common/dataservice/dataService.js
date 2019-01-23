@@ -1,4 +1,4 @@
-// LINT_TAG 7E6257FFACDF27B06B0FD9331EBDF128406E2A97113FD23E2B45DD406B017C8C
+// LINT_TAG CA821FE7A956859254CFD040E30389A3D3796D49C72EBD75DCE1DAF9201FE0B9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6048,6 +6048,10 @@ class DataService {
 
     saveOrUpdateReceivingInspectionModule(params) {
         return this.doPut('savereceivinginspectionmoduledata', params);
+    }
+
+    findFormGetComplaintList(params) {
+        return this.doPut('find/getComplaintList', params);
     }
 
     static factory($q, $http, restService) {

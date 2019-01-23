@@ -1,4 +1,4 @@
-// LINT_TAG 8E0201F211C45FD258C5F704F836D705701830FB176E06ADC1C5CD7AA1B2C148
+// LINT_TAG 72A5D6047E2A356DA28C2D9A7A8F5AD1893CA4E49315E197C53FD11D390831E7
 'use strict';
 import $log from 'hlog';
 import ChVoidComplaintController from '../chVoidComplaint.controller'
@@ -20,7 +20,7 @@ class ChVoidComplaintFormViewController extends ChVoidComplaintController {
     clickVoidComplaint() {
         this.messageDialogBoxService.show(this.getVariMessage("WARNING_ONCE_YOU_VOID_A_CH_NUMBER_YOU_CANNOT_UNDO_THE_VOID_ARE_YOU_SURE_YOU_WANT_TO_VOID_THIS_RECORD"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.voidComplaint();
+                angular.element('#voidCommentModal').modal('show');
             }
         });
     }
@@ -28,12 +28,13 @@ class ChVoidComplaintFormViewController extends ChVoidComplaintController {
     voidComplaint() {
         let params = {
             chsn: this.domain.currentSelectedRecord.chsn,
+            commentText: this.domain.currentSelectedRecord.voidComment,
             businessUnit: this.userData.businessUnit
         };
         this.chVoidComplaintFormViewService.chVoidChIdentificationStatus(params).then(data => {
             if (data.message) {
                 let message = this.getVariMessage(data.message);
-                message.replace('%1%', this.domain.currentSelectedRecord.chStatus);
+                message = message.replace('%1%', this.domain.currentSelectedRecord.chStatus);
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.originalGridData = this.domain.originalGridData.filter(row => ((row.chsn != params.chsn) || (row.businessUnit != params.businessUnit)));
@@ -42,6 +43,10 @@ class ChVoidComplaintFormViewController extends ChVoidComplaintController {
                 this.domain.currentSelectedRecord = this.domain.currentChVoidComplaintGridResults[0] ? this.domain.currentChVoidComplaintGridResults[0] : {};
             }
         });
+    }
+
+    disableVoid(){
+        return this.domain.screenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRecord);
     }
 }
 
