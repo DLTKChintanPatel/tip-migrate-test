@@ -1,3 +1,4 @@
+// LINT_TAG A1468DF196F594CB7BCE8604B85E1645093A7D8DE26A50EF135F875661A7A4A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +36,27 @@ public class LoggingControllerAspect {
             result = joinPoint.proceed(); //continue on the intercepted method
             
             com.tiptech.tipqaservices.dto.UserLoginResponseDTO userLoginResponseDTO = (com.tiptech.tipqaservices.dto.UserLoginResponseDTO) result;
+            
+            //STATIC METHOD WHERE YOU WILL PASS REQUEST AND RESPONSE DTO  -BASEDTO
+            /**
+             * Public static void AspectUtils.LogAspectRecordsToDB (BaseDTO requestDTO, BaseDTO, responseDTO) throws Exception
+             * //DataModel project
+             * 
+             * PK that connects both Base and ResponseDTO
+             * Request Response Date Time
+             * User ID
+             * Business Unit
+             * Type -> Value should indicate if this row was a request or a response
+             * OPERATION
+             * User Type --> Supplier vs Internal
+             * 
+             * 01/23  Action Items:
+             * Naveen : To create a static method in DataModel project with the signature as above and call it from this example class. That method will just SYSOUT the request and response
+             * Munish : 
+             *  1) Create table design where these would be stored and ensure Monte inserts in today afternoon's build
+             *  2) For SQM access, Please identify the dataservice URL mapping for Audit Management
+             * 
+             */
             
             System.out.println("####### result of proceed from the method call = " + userLoginResponseDTO.toString());
             System.out.println("####### around after!");
