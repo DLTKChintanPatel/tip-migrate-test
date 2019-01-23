@@ -1,4 +1,4 @@
-// LINT_TAG F79813007C4A586D2419571AA9866D50948D2D5918970B0A7B3910BC3A76C7DF
+// LINT_TAG AD134A0EF43DFEBD939F7439FE67E8512BCBE0FEBEF71006601CA89E1927F058
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller'
@@ -22,9 +22,9 @@ class ClassSchedulingListController extends TmClassSchedulingController {
 
         let self = this;
 
-        this.routingListGridData = []
+        this.classSchedulingListGridData = []
         if(this.domain.originalGridData){
-            this.routingListGridData = this.domain.originalGridData;
+            this.classSchedulingListGridData = this.domain.originalGridData;
         }
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
@@ -89,63 +89,83 @@ class ClassSchedulingListController extends TmClassSchedulingController {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'locateCode',
-                caption: lang.LOCATION_CODE
+                dataField: 'trainingClassSn',
+                caption: lang.CLASS_ID 
             },
             {
                 alignment: 'center',
-                dataField: 'locateCodeDesc',
-                caption: lang.DESCRIPTION
+                dataField: 'trainingClassDesc',
+                caption: lang.CLASS_DESC
             },
             {
                 alignment: 'center',
-                dataField: 'appliesToAm',
-                caption: lang.APPLIES_TO_AM
+                dataField: 'courseId',
+                caption: lang.COURSE_ID
             },
             {
                 alignment: 'center',
-                dataField: 'appliesToCa',
-                caption: lang.APPLIES_TO_CA
+                dataField: 'skillLevel',
+                caption: lang.SKILL_LEVEL
             },
             {
                 alignment: 'center',
-                dataField: 'appliesToCh',
-                caption: lang.APPLIES_TO_CH
+                dataField: 'courseDurationType',
+                caption: lang.DURATION_TYPE
             },
             {
                 alignment: 'center',
-                dataField: 'appliesToDm',
-                caption: lang.APPLIES_TO_DM
+                dataField: 'courseDuration',
+                caption: lang.DURATION_ONLY
             },
             {
                 alignment: 'center',
-                dataField: 'appliesToGt',
-                caption: lang.APPLIES_TO_GT
+                dataField: 'trainingMethod',
+                caption: lang.TRAINING_METHOD
             },
             {
                 alignment: 'center',
-                dataField: 'appliesToIp',
-                caption: lang.APPLIES_TO_IP
+                dataField: 'roomSetup',
+                caption: lang.ROOM_SETUP
             },
             {
                 alignment: 'center',
-                dataField: 'appliesToNc',
-                caption: lang.APPLIES_TO_NC
+                dataField: 'trainingLocation',
+                caption: lang.TRAINING_LOCATION
             },
             {
                 alignment: 'center',
-                dataField: 'appliesToRi',
-                caption: lang.APPLIES_TO_RI
+                dataField: 'instructorId',
+                caption: lang.INSTRUCTOR_ID
             },
             {
                 alignment: 'center',
-                dataField: 'appliesToSn',
-                caption: lang.APPLIES_TO_SN
+                dataField: 'plannedStartDate',
+                caption: lang.PLANNED_START_DATE
             },
             {
                 alignment: 'center',
-                dataField: 'appliesToTm',
-                caption: lang.APPLIES_TO_TM
+                dataField: 'plannedEndDate',
+                caption: lang.PLANNED_END_DATE
+            },
+            {
+                alignment: 'center',
+                dataField: 'startTime',
+                caption: lang.START_TIME
+            },
+            {
+                alignment: 'center',
+                dataField: 'endTime',
+                caption: lang.END_TIME
+            },
+            {
+                alignment: 'center',
+                dataField: 'minAttendees',
+                caption: lang.MIN_ATTENDEES 
+            },
+            {
+                alignment: 'center',
+                dataField: 'maxAttendees',
+                caption: lang.MAX_ATTENDEES
             },
             {
                 alignment: 'center',
@@ -154,23 +174,48 @@ class ClassSchedulingListController extends TmClassSchedulingController {
             },
             {
                 alignment: 'center',
-                dataField: 'useLocToBinLocRel',
-                caption: lang.USE_LOCATION_TO_BIN_LOCATION
+                dataField: 'RStatus',
+                caption: lang.RECORD_STATUS
             },
             {
                 alignment: 'center',
-                dataField: 'primaryLocationContact',
-                caption: lang.PRIMARY_LOCATION
+                dataField: 'revision',
+                caption: lang.REVISION
             },
             {
                 alignment: 'center',
-                dataField: 'secondaryLocationContact',
-                caption: lang.SECONDARY_LOCATION
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY
             },
             {
                 alignment: 'center',
-                dataField: 'alternateLocationContact',
-                caption: lang.ALTERNATE_CONTRACT
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED
+            },
+            {
+                alignment: 'center',
+                dataField: 'testingReq',
+                caption: lang.TESTING_REQUIRED
+            },
+            {
+                alignment: 'center',
+                dataField: 'certificateReq',
+                caption: lang.CERTIFICATE_REQUIRED
+            },
+            {
+                alignment: 'center',
+                dataField: 'gradeReq',
+                caption: lang.GRADE_REQUIRED
+            },
+            {
+                alignment: 'center',
+                dataField: 'gradeParams',
+                caption: lang.GRADE_PARAMETERS
+            },
+            {
+                alignment: 'center',
+                dataField: 'refresherCourseOnly',
+                caption: lang.REFRESHER_COURSE_ONLY
             }
         ]
         return columns;

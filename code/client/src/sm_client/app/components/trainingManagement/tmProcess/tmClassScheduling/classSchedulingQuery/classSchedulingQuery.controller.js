@@ -1,8 +1,8 @@
-// LINT_TAG 1E2353C829AEE868FDEAD9407775794758F0D41287D53E5D1963E0BE6421C0C9
+// LINT_TAG DD5829259B755C7E04CAD1B2DBB17D553F9E0F0ECF192B58B1667953F376B391
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
-// import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openSkillLevelFindForm } from '../../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
 class ClassSchedulingQueryController extends TmClassSchedulingController {
     constructor ( classSchedulingQueryService, dataService, $state, tmclassschedulingdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
@@ -28,23 +28,18 @@ class ClassSchedulingQueryController extends TmClassSchedulingController {
 
     queryData(){
         $log.info( 'queryData' );
-        let params = {
-            locateCode: this.domain.queryData.locateCode,
-            locateCodeDesc: this.domain.queryData.locateCodeDesc,
-            primaryLocationContact: this.domain.queryData.primaryLocationContact,
-            secondaryLocationContact: this.domain.queryData.secondaryLocationContact,
-            alternateLocationContact: this.domain.queryData.alternateLocationContact,
-            rStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
-        };
-        this.listLocationCodes( params )
+        let params = {};
+        //let params = angular.copy(this.domain.queryData);
+        params.RStatus =  this.domain.active == true ? "A" : "I";
+        params.businessUnit = this.userData.businessUnit;
+        this.listClassSchedule( params )
             .then( data => {
                 $log.info( 'listLocationCodes: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessLocationCodeQuery').modal('show');
                 } else {
-                    this.domain.originalGridData = data.locCodeList;
+                    this.domain.originalGridData = data.tmClassScheduleDTO;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();
@@ -52,31 +47,22 @@ class ClassSchedulingQueryController extends TmClassSchedulingController {
             } );
     }
 
-    listLocationCodes( params ) {
-        return this.dataService.listLocationCodes(params).then(result => result.data);
+    listClassSchedule( params ) {
+        return this.dataService.getClassSchedulingList(params).then(result => result.data);
     }
 
-    openLoginIdForm(contact){
-        this.contactLoginFind = contact;
-        angular.element("#loginIdQuery").modal("show")
-        openLoginIdFindForm(this);
+    //Find Forms
+
+    findSkillLevel(){
+        openSkillLevelFindForm(this)
+        angular.element("#skillLevelQuery").modal("show");
     }
 
-    loginIdFindFormGridClickOK(selectedRow){
-        angular.element('#loginIdQuery').modal('hide');
-        if(selectedRow && selectedRow[0].loginId){
-            if(this.contactLoginFind == "primary"){
-                this.domain.queryData.primaryLocationContact = selectedRow[0].loginId;
-            }
-            if(this.contactLoginFind == "secondary"){
-                this.domain.queryData.secondaryLocationContact = selectedRow[0].loginId;
-            }
-            if(this.contactLoginFind == "alternate"){
-                this.domain.queryData.alternateLocationContact = selectedRow[0].loginId;
-            }
-            
-        }
+    skillLevelFindFormGridClickOK(result){
+        this.domain.queryData.skillLevel = result.skillLevel;
+        angular.element("#skillLevelQuery").modal("hide");
     }
+
 }
 
 export default ClassSchedulingQueryController;

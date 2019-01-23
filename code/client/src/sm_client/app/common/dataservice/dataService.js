@@ -1,4 +1,4 @@
-// LINT_TAG EE45E517274B0A72F002837E7BEB98D0A5B7928581783F72D70D4154787E1D69
+// LINT_TAG 7E6257FFACDF27B06B0FD9331EBDF128406E2A97113FD23E2B45DD406B017C8C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5994,6 +5994,10 @@ class DataService {
 
     updateSaveChLetterType(params) {
         return this.doPut('ch/updateSaveChLetterType', params);
+    }
+
+    getClassSchedulingList(params) {
+        return this.doPut('tm/getTmClassSchedulingList', params);
     }
 
 
