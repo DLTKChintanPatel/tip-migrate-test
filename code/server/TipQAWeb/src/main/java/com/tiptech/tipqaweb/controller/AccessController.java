@@ -1,4 +1,4 @@
-// LINT_TAG 3BD7A6EE1EA933CC3703A1A635AA5D49E5C5BA8D4FFBCCE0E5ED78C12C709DA3
+// LINT_TAG F25BBA6960BB8283968970770D4C6528AF71D76FD231CC76AC229DFBBD07A6DF
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -8,8 +8,10 @@ import com.tiptech.tipqadatamodel.dto.MenuItemAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveAccessControlModuleDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveResponceDTO;
 import com.tiptech.tipqadatamodel.dto.ModuleSetupRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveReceivingInspectionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
@@ -116,6 +118,9 @@ public class AccessController {
                 case "NC":
                     response = accessService.getNonConformanceModuleData(request);
                     break;
+                case "RI":
+                    response = accessService.getReceivingInspectionModuleData(request);
+                    break;
                 default: break;
             }
         } catch(Exception e) {
@@ -142,6 +147,21 @@ public class AccessController {
         return response;
     }
 
+    @RequestMapping(value = "/savereceivinginspectionmoduledata", method = RequestMethod.PUT)
+    public RiPwadminResponseDTO saveOrUpdateNonConformanceModule(
+            @RequestBody SaveReceivingInspectionModuleDTO request) {
+        RiPwadminResponseDTO response = null;
+        try {
+            response = accessService.saveOrUpdateReceivingInspectionModule(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RiPwadminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/getAllowedModules", method = RequestMethod.PUT)
     AllowedModulesResponseDTO getAllowedModules(@RequestBody AllowedModulesRequestDTO request) {
         AllowedModulesResponseDTO response = null;
