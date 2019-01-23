@@ -8726,3 +8726,4 @@ CERTIFICATE_REQUIRED = Certificate Required
 GRADE_REQUIRED = Grade Required
 GRADE_PARAMETERS = Grade Parameters
 REFRESHER_COURSE_ONLY = Refresher Course Only
+CLASS_DESC = Class Description

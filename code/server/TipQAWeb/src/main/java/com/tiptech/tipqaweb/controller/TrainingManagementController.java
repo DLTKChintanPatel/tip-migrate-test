@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TmClassListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.InspSkillLevelQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
@@ -47,4 +49,21 @@ public class TrainingManagementController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/tm/getTmClassSchedulingList", method = RequestMethod.PUT)
+    public TmClassListResponseDTO getTmClassSchedulingList(@RequestBody TmClassListRequestDTO request) {
+        TmClassListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = trainingManagementService.getTmClassSchedulingList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TmClassListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
 }
