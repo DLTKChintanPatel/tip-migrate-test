@@ -1,4 +1,4 @@
-// LINT_TAG E8EDBF806DF7A9A93AB528D6639BB268A429EBE3337AC77493EA8A5365D15AAC
+// LINT_TAG 1F2F50126AB895CA00CD564C877A797A27643750050A9B3B2D6204783FA0D22D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,8 +32,8 @@ public class ComplaintHandlingDTO extends BaseDTO {
     
     private ChIdentification chRecord;
     private List<ChProductComplaintDTO> chProductComplaint;
-    private List<ChEvaluation> chEvaluations;
-    private List<ChCca> chCca;
+    private List<ChEvaluation> chEvaluation;
+    private List<ChCca> causeCorrectiveActions;
     private List<ChAppr> chApprovals;
     private List<ChClosure> chClosures;
     private List<ChSerialMaster> serialMaster;
@@ -70,20 +70,20 @@ public class ComplaintHandlingDTO extends BaseDTO {
         this.chProductComplaint = chProductComplaint;
     }
 
-    public List<ChEvaluation> getChEvaluations() {
-        return chEvaluations;
+    public List<ChEvaluation> getChEvaluation() {
+        return chEvaluation;
     }
 
-    public void setChEvaluations(List<ChEvaluation> chEvaluations) {
-        this.chEvaluations = chEvaluations;
+    public void setChEvaluation(List<ChEvaluation> chEvaluation) {
+        this.chEvaluation = chEvaluation;
     }
 
-    public List<ChCca> getChCca() {
-        return chCca;
+    public List<ChCca> getCauseCorrectiveActions() {
+        return causeCorrectiveActions;
     }
 
-    public void setChCca(List<ChCca> chCca) {
-        this.chCca = chCca;
+    public void setCauseCorrectiveActions(List<ChCca> causeCorrectiveActions) {
+        this.causeCorrectiveActions = causeCorrectiveActions;
     }
 
     public List<ChAppr> getChApprovals() {
