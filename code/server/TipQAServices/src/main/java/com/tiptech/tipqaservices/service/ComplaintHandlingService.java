@@ -1,4 +1,4 @@
-// LINT_TAG 37538EFC3ABAD243ABE74394291F5D35DCAC01210ED7E314853CC45872F578B6
+// LINT_TAG 5489893637309DBF06E20AB2F75F93C7AC920A25F53AFE7ADB7258BC0A13EF60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2425,8 +2425,11 @@ public class ComplaintHandlingService {
         return response;
     }
     
-    public ChEscalationUpdateResponseDTO chEscalationUpdate(ChEscalationUpdateRequestDTO request) throws IllegalAccessException, InvocationTargetException {
+    public ChEscalationUpdateResponseDTO chEscalationUpdate(ChEscalationUpdateRequestDTO request) throws IllegalAccessException, InvocationTargetException, SQLException {
         ChEscalationUpdateResponseDTO response = new ChEscalationUpdateResponseDTO();
+        request.getEscalation().setDateModified(dateUtils.getCurrentDBDate());
+        request.getEscalation().setWhoModified(userInfo.getLoginId());
+        request.getEscalation().setRevision(request.getEscalation().getRevision() + 1);
         complaintHandlingDAO.updateChRecord(request.getEscalation());
         response.setEscalation(complaintHandlingDAO.getChRecord(request.getEscalation().getChsn(), request.getEscalation().getBusinessUnit()));
         return response;
