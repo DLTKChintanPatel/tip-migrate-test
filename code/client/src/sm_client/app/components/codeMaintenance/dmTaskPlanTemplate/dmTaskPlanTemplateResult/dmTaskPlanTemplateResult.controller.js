@@ -562,7 +562,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             var taskPlanTaskCodeTemplateLower = {
                 "templateLLSN": 0,
                 "businessUnit": data[i].businessUnit,
-                "templateULSN": this.domain.selectedTemplateName.templateULSN,
+                "templateULSN": this.domain.selectedTemplateName.templateULSN ? this.domain.selectedTemplateName.templateULSN : this.dataObject.templateULSN,
                 "taskCode": data[i].taskCode,
                 "taskDesc": data[i].taskDesc,
                 "taskPlanMTSN": 0,
