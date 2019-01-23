@@ -5,7 +5,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 var parentScope = {};
 
 
-class DMCategoryFindFormController{
+class DMCategoryFindFormController {
 	constructor($stateParams, $state, $q, $scope, dataService){
         this.name = 'dmCategoryFindForm';
         this.dataService = dataService
@@ -33,7 +33,7 @@ class DMCategoryFindFormController{
     findDMCategoryCodes(){
         angular.element('#fndDeptListTab').trigger('click');
         this.dmCategoryListGridData = [];
-        let params ={
+        let params = {
             dmCategory: this.findForm.dmCategory ? this.findForm.dmCategory : null,
             businessUnit: this.userData.businessUnit,
             dmCategoryDesc: this.findForm.dmCategoryName ? this.findForm.dmCategoryName : null,

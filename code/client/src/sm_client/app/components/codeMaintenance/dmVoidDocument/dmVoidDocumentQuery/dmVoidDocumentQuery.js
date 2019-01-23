@@ -9,9 +9,10 @@ import dmVoidDocumentQueryService from './dmVoidDocumentQuery.svc';
 import  openNcNumberFindForm  from '../../../common/nonconformanceFindForm/nonconformanceFindForm';
 import  openDMCategoryFindForm  from '../../../common/dmCategoryFindForm/dmCategoryFindForm';
 import  dmNumberFindForm  from '../../../common/dmNumberFindForm/dmNumberFindForm';
+import  openDepartmentFindForm from '../../../common/departmentFindForm/departmentFindForm';
 let dmvoiddocumentquery = angular.module( 'dmvoiddocumentquery', [
     'ui.router',
-    'ui.bootstrap', openDMCategoryFindForm.name, dmNumberFindForm.name
+    'ui.bootstrap', openDMCategoryFindForm.name, dmNumberFindForm.name, openDepartmentFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
