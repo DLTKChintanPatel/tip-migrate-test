@@ -1,0 +1,283 @@
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
+import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TmClassScheduleDTO;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import static java.util.Objects.isNull;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author Anand
+ */
+@Repository(value = "TrainingManagementDAO")
+@Transactional
+public class TrainingManagementDAO extends BaseDAO {
+
+    final static Logger logger = LogManager.getLogger(TrainingManagementDAO.class);
+
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    public List<TmClassScheduleDTO> getTrainingClassQueryResult(TmClassListRequestDTO req, List<String> businessUnits) {
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" SELECT T.*, C.COURSE_DESC, S.SKILL_DESC");
+        sb.append("  FROM TM_TRAINING_CLASS T \n");
+        sb.append(" LEFT JOIN TM_COURSE_TEMPLATES C \n"
+                + "  ON C.COURSE_ID = T.COURSE_ID AND C.BUSINESS_UNIT = T.BUSINESS_UNIT \n"
+                + "  LEFT JOIN G_INSP_SKILL_LEVEL S \n"
+                + "  ON     S.SKILL_LEVEL = T.SKILL_LEVEL \n"
+                + " AND S.BUSINESS_UNIT = T.BUSINESS_UNIT \n");
+        sb.append(" WHERE 1=1 ");
+        if (req.getTrainingClassSn() > 0) {
+            sb.append(" AND (T.TRAINING_CLASS_SN = :trainingClassSn) \n");
+        }
+        if (!isNullorEmpty(req.getCourseId())) {
+            if (req.getCourseId().contains("%") || req.getCourseId().contains("_")) {
+                sb.append(" AND (T.COURSE_ID like :courseId) \n");
+            } else {
+                sb.append(" AND (T.COURSE_ID = :courseId) \n");
+            }
+        }
+        if (!isNullorEmpty(req.getSkillLevel())) {
+            sb.append(" AND (T.SKILL_LEVEL = :skillLevel) \n");
+        }
+        if (!isNullorEmpty(req.getCourseDurationType())) {
+            sb.append(" AND (T.COURSE_DURATION_TYPE = :courseDurationType) \n");
+        }
+        if (!isNullorEmpty(req.getTrainingMethod())) {
+            sb.append(" AND (T.TRAINING_METHOD = :trainingMethod) \n");
+        }
+        if (!isNullorEmpty(req.getRoomSetup())) {
+            sb.append(" AND (T.ROOM_SETUP = :roomSetup) \n");
+        }
+        if (!isNullorEmpty(req.getTrainingLocation())) {
+            sb.append(" AND (T.TRAINING_LOCATION = :trainingLocation) \n");
+        }
+        if (!isNullorEmpty(req.getInstructorId())) {
+            sb.append(" AND (T.INSTRUCTOR_ID = :instructorId) \n");
+        }
+        if (!isNullorEmpty(req.getStartTime())) {
+            sb.append(" AND (T.START_TIME = :startTime) \n");
+        }
+        if (!isNullorEmpty(req.getEndTime())) {
+            sb.append(" AND (T.END_TIME = :endTime) \n");
+        }
+        if (!isNullorEmpty(req.getTestingReq())) {
+            sb.append(" AND (T.TESTING_REQ = :appliesToNc) \n");
+        }
+        if (!isNullorEmpty(req.getCertificateReq())) {
+            sb.append(" AND (T.CERTIFICATE_REQ = :certificateReq) \n");
+        }
+        if (!isNullorEmpty(req.getGradeReq())) {
+            sb.append(" AND (T.GRADE_REQ = :gradeReq) \n");
+        }
+        if (!isNullorEmpty(req.getRefresherCourseOnly())) {
+            sb.append(" AND (T.REFRESHER_COURSE_ONLY = :refresherCourseOnly) \n");
+        }
+        if (!isNullorEmpty(req.getGradeParams())) {
+            sb.append(" AND (T.GRADE_PARAMS = :gradeParams) \n");
+        }
+        if (!isNullorEmpty(req.getRStatus())) {
+            sb.append(" AND (T.R_STATUS = :rStatus) \n");
+        }
+        if (!isNull(req.getPlannedStartDate())) {
+            sb.append(" AND (T.PLANNED_START_DATE = :plannedStartDate) \n");
+        }
+        if (!isNull(req.getPlannedEndDate())) {
+            sb.append(" AND (T.PLANNED_END_DATE = :appliesToNc) \n");
+        }
+        sb.append(" AND (S.BUSINESS_UNIT IN (:businessUnitList))\n"
+                + "ORDER BY T.TRAINING_CLASS_SN ASC");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameterList("businessUnitList", businessUnits);
+        if (req.getTrainingClassSn() > 0) {
+            query.setParameter("trainingClassSn", req.getTrainingClassSn());
+        }
+        if (!isNullorEmpty(req.getCourseId())) {
+            query.setParameter("courseId", req.getCourseId());
+        }
+        if (!isNullorEmpty(req.getSkillLevel())) {
+            query.setParameter("skillLevel", req.getSkillLevel());
+        }
+        if (!isNullorEmpty(req.getCourseDurationType())) {
+            query.setParameter("courseDurationType", req.getCourseDurationType());
+        }
+        if (!isNullorEmpty(req.getTrainingMethod())) {
+            query.setParameter("trainingMethod", req.getTrainingMethod());
+        }
+        if (!isNullorEmpty(req.getRoomSetup())) {
+            query.setParameter("roomSetup", req.getRoomSetup());
+        }
+        if (!isNullorEmpty(req.getTrainingLocation())) {
+            query.setParameter("trainingLocation", req.getTrainingLocation());
+        }
+        if (!isNullorEmpty(req.getInstructorId())) {
+            query.setParameter("instructorId", req.getInstructorId());
+        }
+        if (!isNullorEmpty(req.getStartTime())) {
+            query.setParameter("startTime", req.getStartTime());
+        }
+        if (!isNullorEmpty(req.getEndTime())) {
+            query.setParameter("endTime", req.getEndTime());
+        }
+        if (!isNullorEmpty(req.getTestingReq())) {
+            query.setParameter("testingReq", req.getTestingReq());
+        }
+        if (!isNullorEmpty(req.getCertificateReq())) {
+            query.setParameter("certificateReq", req.getCertificateReq());
+        }
+        if (!isNullorEmpty(req.getGradeReq())) {
+            query.setParameter("gradeReq", req.getGradeReq());
+        }
+        if (!isNullorEmpty(req.getRefresherCourseOnly())) {
+            query.setParameter("refresherCourseOnly", req.getRefresherCourseOnly());
+        }
+        if (!isNullorEmpty(req.getGradeParams())) {
+            query.setParameter("gradeParams", req.getGradeParams());
+        }
+        if (!isNullorEmpty(req.getRStatus())) {
+            query.setParameter("rStatus", req.getRStatus());
+        }
+        if (!isNull(req.getPlannedEndDate())) {
+            query.setParameter("plannedEndDate", req.getPlannedEndDate());
+        }
+        if (!isNull(req.getPlannedStartDate())) {
+            query.setParameter("plannedStartDate", req.getPlannedStartDate());
+        }
+        List<TmClassScheduleDTO> response = new ArrayList<>();
+
+        List<Object[]> result = query.list();
+
+        for (Object[] element : result) {
+            TmClassScheduleDTO record = new TmClassScheduleDTO();
+
+            record.setTrainingClassSn(element[0] != null ? ((Number) element[0]).longValue() : 0);
+            record.setTrainingClassDesc((String) element[1]);
+            record.setCourseId((String) element[2]);
+            record.setSkillLevel((String) element[3]);
+            record.setCourseDurationType((String) element[4]);
+            record.setCourseDuration(element[5] != null ? new BigDecimal(((Number) element[5]).toString()) : BigDecimal.ZERO);
+            record.setTrainingMethod((String) element[6]);
+            record.setRoomSetup((String) element[7]);
+            record.setTrainingLocation((String) element[8]);
+            record.setInstructorId((String) element[9]);
+            record.setPlannedStartDate((Date) element[10]);
+            record.setPlannedEndDate((Date) element[11]);
+            record.setDateCompleted((Date) element[12]);
+            record.setStartTime((String) element[13]);
+            record.setEndTime((String) element[14]);
+            record.setMinAttendees(element[15] != null ? new Integer(((Number) element[15]).toString()) : null);
+            record.setMaxAttendees(element[16] != null ? new Integer(((Number) element[16]).toString()) : null);
+            record.setSurveyReq((String) element[17]);
+            record.setFollowupSurveyReq((String) element[18]);
+            record.setSurveyFreq((String) element[19]);
+            record.setCourseBudget(element[20] != null ? new BigDecimal(((Number) element[20]).toString()) : BigDecimal.ZERO);
+            record.setBudgetApproved((String) element[21]);
+            record.setActualCost(element[22] != null ? new BigDecimal(((Number) element[22]).toString()) : BigDecimal.ZERO);
+            record.setTcMtsn(element[23] != null ? ((Number) element[23]).longValue() : null);
+            record.setAttachmentGrp(element[24] != null ? ((Number) element[24]).longValue() : 0);
+            record.setBusinessUnit((String) element[25]);
+            record.setRStatus((String) element[26]);
+            record.setRevision(element[27] != null ? ((Number) element[27]).longValue() : 0);
+            record.setWhoModified((String) element[28]);
+            record.setDateModified((Date) element[29]);
+            record.setTiMtsn(element[30] != null ? ((Number) element[30]).longValue() : null);
+            record.setAttachmentGrp2(element[31] != null ? ((Number) element[31]).longValue() : 0);
+            record.setRegistrationNotificationSent((String) element[32]);
+            record.setTestingReq((String) element[33]);
+            record.setGradeReq((String) element[34]);
+            record.setCertificateReq((String) element[35]);
+            record.setRefresherCourseOnly((String) element[36]);
+            record.setGradeParams((String) element[37]);
+            record.setUpdatePersonnelToSkillRel((String) element[38]);
+            record.setTmTrainingClassPk(element[39] != null ? ((Number) element[39]).longValue() : 0);
+            record.setCourseDesc((String) element[40]);
+            record.setSkillDesc((String) element[41]);
+
+            response.add(record);
+        }
+
+        return response;
+    }
+
+    public TmCourseTemplates getTmCourseTemplate(String courseId, String businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmCourseTemplates.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("courseId", courseId));
+        TmCourseTemplates response = (TmCourseTemplates) cr.uniqueResult();
+        return response;
+    }
+
+    public TmClassScheduleDTO getTrainingScheduleQueryResult(long trainingClassSn, String skillLevel, String businessUnit) {
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" SELECT TM_CLASS_SCHEDULE.*, TM_PERSONNEL.LOGINID, TM_PERSONNEL.LASTNAME, TM_PERSONNEL.FIRSTNAME, TM_MEMO_TEXT.MEMO_TEXT ");
+        sb.append(" , NULL AS SUPERVISOR, NULL AS DATE_SKILL_OBTAINED, NULL AS DATE_SKILL_EXPIRES, NULL AS DATE_EXTENDED \n");
+        sb.append("  FROM TM_CLASS_SCHEDULE \n");
+        sb.append(" LEFT JOIN TM_PERSONNEL \n"
+                + "  ON (TM_CLASS_SCHEDULE.PERSONNEL_ID = TM_PERSONNEL.PERSONNEL_ID) \n"
+                + "  LEFT JOIN TM_MEMO_TEXT \n"
+                + "  ON     (TM_CLASS_SCHEDULE.CS_MTSN = TM_MEMO_TEXT.MTSN) \n"
+                + " AND (TM_CLASS_SCHEDULE.BUSINESS_UNIT = TM_MEMO_TEXT.BUSINESS_UNIT)\n"
+                + " LEFT JOIN TM_PERSONNEL_BUM \n"
+                + " ON     (TM_PERSONNEL.PISN = TM_PERSONNEL_BUM.PISN) \n"
+                + " AND (TM_PERSONNEL_BUM.BUSINESS_UNIT = :businessUnit)\n"
+                + " LEFT JOIN G_SKILLS_TO_EMP \n"
+                + " ON     (TM_PERSONNEL.PISN = G_SKILLS_TO_EMP.PISN) \n"
+                + " AND (G_SKILLS_TO_EMP.SKILL_LEVEL = :skillLevel)\n"
+                + " AND (G_SKILLS_TO_EMP.BUSINESS_UNIT = :businessUnit)\n");
+        // }
+        sb.append(" WHERE (TRAINING_CLASS_SN = :trainingClassSn) AND (TM_CLASS_SCHEDULE.BUSINESS_UNIT = :businessUnit)");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("businessUnit", businessUnit);
+        if (!isNullorEmpty(skillLevel)) {
+            query.setParameter("skillLevel", skillLevel);
+        } else {
+            query.setParameter("skillLevel", null);
+        }
+        query.setParameter("trainingClassSn", trainingClassSn);
+
+        TmClassScheduleDTO response = new TmClassScheduleDTO();
+
+        Object[] result = (Object[]) query.uniqueResult();
+        if (!isNull(result)) {
+            response.setClassScheduleSn(result[0] != null ? ((Number) result[0]).longValue() : 0);
+            response.setPersonnelId((String) result[2]);
+            response.setDateAdded((Date) result[3]);
+            response.setScheduled((String) result[4]);
+            response.setConfirmed((String) result[5]);
+            response.setAttendance((String) result[6]);
+            response.setReasonForAbsence((String) result[7]);
+            response.setCsMtsn(result[8] != null ? ((Number) result[8]).longValue() : 0);
+            response.setReasonModified((String) result[11]);
+            response.setTestScore((String) result[15]);
+            response.setDateTested((Date) result[16]);
+            response.setDateClassTaken((Date) result[17]);
+            response.setTestResults((String) result[18]);
+            response.setTmClassSchedulePk(result[19] != null ? ((Number) result[19]).longValue() : 0);
+            response.setLoginid((String) result[20]);
+            response.setFirstname((String) result[21]);
+            response.setLastname((String) result[22]);
+        }
+        return response;
+    }
+}

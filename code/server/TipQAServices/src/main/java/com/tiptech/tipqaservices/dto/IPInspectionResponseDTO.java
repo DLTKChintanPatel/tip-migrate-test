@@ -7,15 +7,14 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
-import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
-import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
+import com.tiptech.tipqadatamodel.dto.IpRecordToProcDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.ipDuplicateDTO;
 import java.util.ArrayList;
@@ -43,7 +42,7 @@ public class IPInspectionResponseDTO extends BaseDTO {
     private boolean isFromSfe;
     
     //added for for grid of processCode's
-    private List<GProcessCodes> processCodeRel;
+    private List<IpRecordToProcDTO> processCodeRel;
 
     // used if we shouldn't repeat faiComplete items
     private Long faiIpsn;
@@ -56,13 +55,14 @@ public class IPInspectionResponseDTO extends BaseDTO {
         userAcceptedWarnings = new ArrayList<>();
     }
 
-    public List<GProcessCodes> getProcessCodeRel() {
+    public List<IpRecordToProcDTO> getProcessCodeRel() {
         return processCodeRel;
     }
 
-    public void setProcessCodeRel(List<GProcessCodes> processCodeRel) {
+    public void setProcessCodeRel(List<IpRecordToProcDTO> processCodeRel) {
         this.processCodeRel = processCodeRel;
     }
+
 
     public boolean isIsFromSfe() {
         return isFromSfe;

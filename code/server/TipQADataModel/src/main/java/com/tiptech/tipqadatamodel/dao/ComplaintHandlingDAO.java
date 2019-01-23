@@ -1,4 +1,4 @@
-// LINT_TAG 3A129056500CBE2F79E77C801772B0F860098E4534513FAA2229B88E887A9B94
+// LINT_TAG 4672FB967F1A923B166F069BDC1AE4E5A8577361ACB9F0674BE5F90643A13F15
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,13 +32,18 @@ import com.tiptech.tipqadatamodel.domain.ChSerialMaster;
 import com.tiptech.tipqadatamodel.domain.ChSerialProduct;
 import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import com.tiptech.tipqadatamodel.dto.ChApprovalGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChComplaintFindFormDTO;
 import com.tiptech.tipqadatamodel.dto.ChLetterListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChListDTO;
+import com.tiptech.tipqadatamodel.dto.ChPersonListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
+import com.tiptech.tipqadatamodel.dto.ChVoidComplaintResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
+import com.tiptech.tipqadatamodel.dto.GetChVoidComplaintRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.lang.reflect.InvocationTargetException;
@@ -175,6 +180,32 @@ public class ComplaintHandlingDAO extends BaseDAO {
         );
         List<ChEvaluation> chEvaluations = session.createQuery(criteria).getResultList();
         return chEvaluations;
+    }
+    
+    public List<ChEvaluationStd> getChEvaluationsStd(long chsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChEvaluationStd> criteria = builder.createQuery(ChEvaluationStd.class);
+        Root<ChEvaluationStd> root = criteria.from(ChEvaluationStd.class);
+        criteria.select(root).where(
+                builder.equal(root.get("chsn"), chsn),
+                builder.equal(root.get("businessUnit"), businessUnit)
+        );
+        List<ChEvaluationStd> chEvaluationsStd = session.createQuery(criteria).getResultList();
+        return chEvaluationsStd;
+    }
+    
+    public List<ChEvaluationStd> getChEvaluationsStandard(long chsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChEvaluationStd> criteria = builder.createQuery(ChEvaluationStd.class);
+        Root<ChEvaluationStd> root = criteria.from(ChEvaluationStd.class);
+        criteria.select(root).where(
+                builder.equal(root.get("chsn"), chsn),
+                builder.equal(root.get("businessUnit"), businessUnit)
+        );
+        List<ChEvaluationStd> chChEvaluationsStd = session.createQuery(criteria).getResultList();
+        return chChEvaluationsStd;
     }
     
     public List<ChCca> getChCauseCorrectiveActions(long chsn, String businessUnit) {
@@ -1279,5 +1310,467 @@ public class ComplaintHandlingDAO extends BaseDAO {
         
         return chProcessReport;
     }
+    
+    public List<ChVoidComplaintResponseDTO> getChVoidComplaintList(GetChVoidComplaintRequestDTO request, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT CH_IDENTIFICATION.CHSN,");
+        sql.append("	CH_IDENTIFICATION.BUSINESS_UNIT,");
+        sql.append("	CH_IDENTIFICATION.CH_TYPE,");
+        sql.append("	CH_IDENTIFICATION.CH_TYPE_REV,");
+        sql.append("	CH_IDENTIFICATION.CH_STATUS,");
+        sql.append("	CH_IDENTIFICATION.CHNUMBER,");
+        sql.append("	CH_IDENTIFICATION.CH_DATE_AWARE,");
+        sql.append("	CH_IDENTIFICATION.SOURCE_CODE,");
+        sql.append("	CH_IDENTIFICATION.CUSTOMER_NUMBER,");
+        sql.append("	CH_IDENTIFICATION.CUSTOMER_TYPE,");
+        sql.append("    CH_PRODUCT.CH_LETTER, ");
+        sql.append("    CH_PRODUCT.PART_NUMBER, ");
+        sql.append("    CH_PRODUCT.LOT_NUMBER, ");
+        sql.append("    CH_PRODUCT.PRODUCT_MODEL_NUM, ");
+        sql.append("    CH_PRODUCT.SERIAL_NUM, ");
+        sql.append("    CH_PRODUCT.CASN, ");
+        sql.append("    CH_COMPLAINT.DATE_OF_INCIDENT, ");
+        sql.append("    CH_EVALUATION.NCSN ");
+        sql.append("FROM   CH_IDENTIFICATION");
+        sql.append("       LEFT OUTER JOIN CH_PRODUCT ON ( CH_IDENTIFICATION.CHSN = CH_PRODUCT.CHSN AND CH_IDENTIFICATION.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT )");
+        sql.append("       LEFT OUTER JOIN CH_COMPLAINT ON ( CH_PRODUCT.CHSN = CH_COMPLAINT.CHSN AND CH_PRODUCT.CH_LETTER = CH_COMPLAINT.CH_LETTER AND CH_PRODUCT.BUSINESS_UNIT = CH_COMPLAINT.BUSINESS_UNIT ) ");
+        sql.append("       LEFT OUTER JOIN CH_EVALUATION ON (CH_COMPLAINT.CHSN = CH_EVALUATION.CHSN AND CH_COMPLAINT.CH_LETTER = CH_EVALUATION.CH_LETTER AND CH_COMPLAINT.BUSINESS_UNIT = CH_EVALUATION.BUSINESS_UNIT) ");
+        
+        sql.append("       WHERE CH_IDENTIFICATION.BUSINESS_UNIT IN (:businessUnitList) ");
+        sql.append("       AND ( CH_IDENTIFICATION.CH_STATUS IN ( :statusList) ) ");
+        
+        if (!isNullorEmpty(request.getChnumber())) {
+            if (request.getChnumber().contains("%") || request.getChnumber().contains("_")) {
+                sql.append("AND ( CH_IDENTIFICATION.CHNUMBER like :chnumber)");
+            } else {
+                sql.append("AND ( CH_IDENTIFICATION.CHNUMBER = :chnumber)");
+            }
+        }
+        if (!isNullorEmpty(request.getSourceCode())) {
+            if (request.getSourceCode().contains("%") || request.getSourceCode().contains("_")) {
+                sql.append("AND ( CH_IDENTIFICATION.SOURCE_CODE like :sourceCode)");
+            } else {
+                sql.append("AND ( CH_IDENTIFICATION.SOURCE_CODE = :sourceCode)");
+            }
+        }
+        if (!isNullorEmpty(request.getCustomerNumber())) {
+            if (request.getCustomerNumber().contains("%") || request.getCustomerNumber().contains("_")) {
+                sql.append("AND ( CH_IDENTIFICATION.CUSTOMER_NUMBER like :customerNumber)");
+            } else {
+                sql.append("AND ( CH_IDENTIFICATION.CUSTOMER_NUMBER = :customerNumber)");
+            }
+        }
+        if (!isNullorEmpty(request.getCustomerType())) {
+            if (request.getCustomerType().contains("%") || request.getCustomerType().contains("_")) {
+                sql.append("AND ( CH_IDENTIFICATION.CUSTOMER_TYPE like :customerType)");
+            } else {
+                sql.append("AND ( CH_IDENTIFICATION.CUSTOMER_TYPE = :customerType)");
+            }
+        }
+        if (!isNullorEmpty(request.getPartNumber())) {
+            if (request.getPartNumber().contains("%") || request.getPartNumber().contains("_")) {
+                sql.append("AND ( CH_PRODUCT.PART_NUMBER like :partNumber)");
+            } else {
+                sql.append("AND ( CH_PRODUCT.PART_NUMBER = :partNumber)");
+            }
+        }
+        if (!isNullorEmpty(request.getProductModelNum())) {
+            if (request.getProductModelNum().contains("%") || request.getProductModelNum().contains("_")) {
+                sql.append("AND ( CH_PRODUCT.PRODUCT_MODEL_NUM like :productModelNum)");
+            } else {
+                sql.append("AND ( CH_PRODUCT.PRODUCT_MODEL_NUM = :productModelNum)");
+            }
+        }
+        if (!isNullorEmpty(request.getLotNumber())) {
+            if (request.getLotNumber().contains("%") || request.getLotNumber().contains("_")) {
+                sql.append("AND ( CH_PRODUCT.LOT_NUMBER like :lotNumber)");
+            } else {
+                sql.append("AND ( CH_PRODUCT.LOT_NUMBER = :lotNumber)");
+            }
+        }
+        if (!isNullorEmpty(request.getSerialNum())) {
+            if (request.getSerialNum().contains("%") || request.getSerialNum().contains("_")) {
+                sql.append("AND ( CH_PRODUCT.SERIAL_NUM like :serialNum)");
+            } else {
+                sql.append("AND ( CH_PRODUCT.SERIAL_NUM = :serialNum)");
+            }
+        }
+        
+        if (request.getChDateAwareFrom()!= null) {
+            sql.append(" AND (CH_IDENTIFICATION.CH_DATE_AWARE >= :chDateAwareFrom)");
+        }
+        if (request.getChDateAwareTo()!= null) {
+            sql.append(" AND (CH_IDENTIFICATION.CH_DATE_AWARE < :chDateAwareTo)");
+        }
+        if (request.getDateOfIncidentFrom()!= null) {
+            sql.append(" AND (CH_COMPLAINT.DATE_OF_INCIDENT >= :dateOfIncidentFrom)");
+        }
+        if (request.getDateOfIncidentTo()!= null) {
+            sql.append(" AND (CH_COMPLAINT.DATE_OF_INCIDENT < :dateOfIncidentTo)");
+        }
+        
+        sql.append("ORDER  BY CH_IDENTIFICATION.chsn");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameterList("statusList", request.getSelectedStatus());
 
+        if (!isNullorEmpty(request.getChnumber())) {
+            query.setParameter("chnumber", request.getChnumber());
+        }
+        if (!isNullorEmpty(request.getSourceCode())) {
+            query.setParameter("sourceCode", request.getSourceCode());
+        }
+        if (!isNullorEmpty(request.getCustomerNumber())) {
+            query.setParameter("customerNumber", request.getCustomerNumber());
+        }
+        if (!isNullorEmpty(request.getCustomerType())) {
+            query.setParameter("customerType", request.getCustomerType());
+        }
+        if (!isNullorEmpty(request.getPartNumber())) {
+            query.setParameter("partNumber", request.getPartNumber());
+        }
+        if (!isNullorEmpty(request.getProductModelNum())) {
+            query.setParameter("productModelNum", request.getProductModelNum());
+        }
+        if (!isNullorEmpty(request.getLotNumber())) {
+            query.setParameter("lotNumber", request.getLotNumber());
+        }
+        if (!isNullorEmpty(request.getSerialNum())) {
+            query.setParameter("serialNum", request.getSerialNum());
+        }
+        if (request.getChDateAwareFrom()!= null) {
+            query.setParameter("chDateAwareFrom", request.getChDateAwareFrom());
+        }
+        if (request.getChDateAwareTo()!= null) {
+            query.setParameter("chDateAwareTo", request.getChDateAwareTo());
+        }
+        if (request.getDateOfIncidentFrom()!= null) {
+            query.setParameter("dateOfIncidentFrom", request.getDateOfIncidentFrom());
+        }
+        if (request.getDateOfIncidentTo()!= null) {
+            query.setParameter("dateOfIncidentTo", request.getDateOfIncidentTo());
+        }
+
+        List<Object[]> queryList = query.list();
+
+        List<ChVoidComplaintResponseDTO> response = new ArrayList<>();
+        for (Object[] element : queryList) {
+            ChVoidComplaintResponseDTO record = new ChVoidComplaintResponseDTO(element);
+            response.add(record);
+        }
+        return response;
+    }
+
+    public List<ChIdentification> getChEscalationList(String chType, String chnumber, Date nextEscDateFrom, Date nextEscDateTo, List<String> selectedChStatus, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChIdentification> criteria = builder.createQuery(ChIdentification.class);
+        Root<ChIdentification> root = criteria.from(ChIdentification.class);
+        
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        
+        if(!isNullorEmpty(chType)){
+            if(chType.contains("%") || chType.contains("_")){
+                predicates.add(builder.like(root.get("chType"), chType));
+            }else{
+                predicates.add(builder.equal(root.get("chType"), chType));
+}
+        }
+        
+        if(!isNullorEmpty(chnumber)){
+            if(chnumber.contains("%") || chnumber.contains("_")){
+                predicates.add(builder.like(root.get("chnumber"), chnumber));
+            }else{
+                predicates.add(builder.equal(root.get("chnumber"), chnumber));
+            }
+        }
+        
+        if(nextEscDateFrom != null) {
+            predicates.add(builder.greaterThanOrEqualTo(root.<Date>get("nextEscDate"), nextEscDateFrom));
+        }
+        
+        if(nextEscDateTo != null) {
+            predicates.add(builder.lessThanOrEqualTo(root.<Date>get("nextEscDate"), nextEscDateTo));
+        }
+        
+        if(selectedChStatus != null && selectedChStatus.size() > 0) {
+            predicates.add(builder.in(root.get("chStatus")).value(selectedChStatus));
+        }
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<ChIdentification> chIdentificationList = session.createQuery(criteria).getResultList();
+        return chIdentificationList;
+    }
+
+    public List<ChPersonListResponseDTO> getChPersonList(String loginid, String firstname, String lastname, String deptNum, String orderBy, String businessUnit, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(2048);
+        String orderByForQuery = getOrderByForChPersonList(orderBy);
+        sql.append(" SELECT DISTINCT AB.DEPT_NUM, GD.DEPT_CODE, GD.DEPT_NAME, \n");
+        sql.append(" AC.LOGINID, AC.FIRSTNAME, AC.LASTNAME, AC.PHONE, AB.BUSINESS_UNIT \n");
+        sql.append(" FROM AC_IDS AC \n");
+        sql.append(" JOIN AC_IDS_BUM AB ON AB.LOGINID = AC.LOGINID \n");
+        sql.append(" RIGHT JOIN G_DEPARTMENTS GD ON AB.DEPT_NUM = GD.DEPT_NUMBER \n");
+        sql.append(" WHERE AB.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" AND GD.BUSINESS_UNIT IN (:businessUnitList) \n");
+        sql.append(" AND AB.ALLOW_BU_ACCESS = 'T' \n");
+        sql.append(" AND AC.R_STATUS = 'A' \n");
+
+        if (!isNullorEmpty(loginid)) {
+            sql.append(" AND AC.LOGINID LIKE :loginid \n");
+        }
+
+        if (!isNullorEmpty(firstname)) {
+            sql.append(" AND AC.FIRSTNAME LIKE :firstname \n");
+        }
+
+        if (!isNullorEmpty(lastname)) {
+            sql.append(" AND AC.LASTNAME LIKE :lastname \n");
+        }
+
+        if (!isNullorEmpty(deptNum)) {
+            sql.append(" AND AB.DEPT_NUM LIKE :deptNum \n");
+        }
+
+        sql.append(" ORDER BY " + orderByForQuery + " \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("businessUnit", businessUnit);
+
+
+        if (!isNullorEmpty(loginid)) {
+            query.setParameter("loginid", loginid);
+        }
+
+        if (!isNullorEmpty(firstname)) {
+            query.setParameter("firstname", firstname);
+        }
+
+
+        if (!isNullorEmpty(lastname)) {
+            query.setParameter("lastname", lastname);
+        }
+
+        if (!isNullorEmpty(deptNum)) {
+            query.setParameter("deptNum", deptNum);
+        }
+
+        List<Object[]> queryList = query.list();
+
+        List<ChPersonListResponseDTO> response = new ArrayList<>();
+        for (Object[] element : queryList) {
+            ChPersonListResponseDTO record = new ChPersonListResponseDTO(element);
+            response.add(record);
+        }
+
+        return response;
+    }
+
+    private String getOrderByForChPersonList(String orderBy) {
+        if (orderBy == null) {
+            return "AB.DEPT_NUM";
+        }
+
+        switch (orderBy) {
+            case "department":
+                return "AB.DEPT_NUM";
+            case "loginId":
+                return "AC.LOGINID";
+            case "firstName":
+                return  "AC.FIRSTNAME";
+            case "lastName":
+                return "AC.LASTNAME";
+            default:
+                return "AB.DEPT_NUM";
+        }
+    }
+
+    public List<ChApprovalGroupListResponseDTO> getChApprovalGroupList(
+            String approvalGroup, String description, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append(" SELECT GA.APPROVAL_GROUP, GA.GROUP_NAME, GA.FORCE_LOGINID_USE, GA.BUSINESS_UNIT, GL.LOGINID \n");
+        sql.append(" FROM G_APPR_GROUPS GA \n");
+        sql.append(" LEFT JOIN G_APPR_GROUPS_TO_LOGIN_REL GL ON GA.APPROVAL_GROUP = GL.APPROVAL_GROUP \n");
+        sql.append(" AND GA.BUSINESS_UNIT = GL.BUSINESS_UNIT \n");
+        sql.append(" AND GL.USE_AS_ESCALATION = 'T' \n");
+        sql.append(" AND GL.APPLIES_TO_MODULE = 'CH' \n");
+        sql.append(" WHERE GA.R_STATUS = 'A' \n");
+        sql.append(" AND GA.BUSINESS_UNIT IN (:businessUnitList) \n");
+
+        if (!isNullorEmpty(approvalGroup)) {
+            sql.append(" AND GA.APPROVAL_GROUP LIKE :approvalGroup \n");
+        }
+
+        if (!isNullorEmpty(description)) {
+            sql.append(" AND GA.GROUP_NAME LIKE :description \n");
+        }
+
+        sql.append(" ORDER BY GA.APPROVAL_GROUP \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+
+        if (!isNullorEmpty(approvalGroup)) {
+            query.setParameter("approvalGroup", approvalGroup);
+        }
+
+        if (!isNullorEmpty(description)) {
+            query.setParameter("description", description);
+        }
+
+        List<Object[]> queryList = query.list();
+
+        List<ChApprovalGroupListResponseDTO> response = new ArrayList<>();
+        for (Object[] element : queryList) {
+            ChApprovalGroupListResponseDTO record = new ChApprovalGroupListResponseDTO(element);
+            response.add(record);
+        }
+
+        return response;
+    }
+    
+    public List<ChComplaintFindFormDTO> getComplaintsForFindForm(List<String> chTypeList, String chnumber, String chSummary,
+            String customerNumber, Date chDateCreatFrom, Date chDateCreatTo, Date dateModifiedFrom, Date dateModifiedTo,
+            String partNumber, String productGroup, String project, String programCode, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT CH_IDENTIFICATION.CHNUMBER, CH_IDENTIFICATION.CH_SUMMARY, CH_IDENTIFICATION.CUSTOMER_NUMBER, CH_IDENTIFICATION.CH_DATE_CREAT, CH_IDENTIFICATION.DATE_MODIFIED FROM CH_IDENTIFICATION ");
+        if(!isNullorEmpty(partNumber)) {
+            sql.append(" LEFT JOIN CH_PRODUCT ON (CH_IDENTIFICATION.CHSN = CH_PRODUCT.CHSN)")
+                .append(" AND (CH_IDENTIFICATION.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT)");
+        }
+
+        if(!isNullorEmpty(productGroup) || !isNullorEmpty(programCode)) {
+            sql.append(" LEFT JOIN CH_COMPLAINT_STD ON (CH_IDENTIFICATION.CHSN = CH_COMPLAINT_STD.CHSN)")
+                .append(" AND (CH_IDENTIFICATION.BUSINESS_UNIT = CH_COMPLAINT_STD.BUSINESS_UNIT)");
+        }
+
+        if(!isNullorEmpty(project)) {
+            sql.append(" LEFT JOIN CH_PRODUCT_STD ON (CH_IDENTIFICATION.CHSN = CH_PRODUCT_STD.CHSN)")
+                .append(" AND (CH_IDENTIFICATION.BUSINESS_UNIT = CH_PRODUCT_STD.BUSINESS_UNIT)");
+        }
+
+        if(!isNullorEmpty(businessUnit)) {
+            sql.append(" WHERE CH_IDENTIFICATION.BUSINESS_UNIT = :businessUnit ");
+        }
+
+        if(!isNullorEmpty(chnumber)) {
+            sql.append(" AND (CH_IDENTIFICATION.CHNUMBER = :chnumber)");
+        }
+
+        if(!isNullorEmpty(chSummary)) {
+            sql.append(" AND (CH_IDENTIFICATION.CH_SUMMARY =  :chSummary )");
+        }
+
+        if(!isNullorEmpty(customerNumber)) {
+            sql.append(" AND (CH_IDENTIFICATION.CUSTOMER_NUMBER = :customerNumber )");
+        }
+
+        if(chDateCreatFrom != null) {
+            sql.append(" AND ((CH_IDENTIFICATION.CH_DATE_CREAT >= :chDateCreatFrom )");
+        }
+
+        if(chDateCreatTo != null) {
+            sql.append(" AND (CH_IDENTIFICATION.CH_DATE_CREAT < :chDateCreatTo ))");
+        }
+
+        if(dateModifiedFrom != null) {
+            sql.append(" AND ((CH_IDENTIFICATION.DATE_MODIFIED >= :dateModifiedFrom )");
+        }
+
+        if(dateModifiedTo != null) {
+            sql.append(" AND (CH_IDENTIFICATION.DATE_MODIFIED < :dateModifiedTo ))");
+        }
+
+        if(!isNullorEmpty(partNumber)) {
+            sql.append(" AND (CH_PRODUCT.PART_NUMBER = :partNumber )");
+        }
+
+        if(!isNullorEmpty(productGroup)) {
+            sql.append(" AND (CH_COMPLAINT_STD.PRODUCT_GROUP = :productGroup )");
+        }
+
+        if(!isNullorEmpty(project)) {
+            sql.append(" AND (CH_PRODUCT_STD.PROJECT = :project )");
+        }
+
+        if(!isNullorEmpty(programCode)) {
+            sql.append(" (AND (CH_COMPLAINT_STD.PROGRAM_CODE = :programCode )");
+        }
+
+        if(chTypeList != null) {
+            sql.append(" AND CH_TYPE IN ( :chTypeList )");
+        }
+
+        sql.append(" ORDER BY CH_IDENTIFICATION.CHSN");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        if(!isNullorEmpty(chnumber)) {
+            query.setParameter("chnumber", chnumber);
+        }
+
+        if(!isNullorEmpty(chSummary)) {
+            query.setParameter("chSummary", chSummary);
+        }
+
+        if(!isNullorEmpty(customerNumber)) {
+            query.setParameter("customerNumber", customerNumber);
+        }
+
+        if(chDateCreatFrom != null) {
+            query.setParameter("chDateCreatFrom", chDateCreatFrom);
+        }
+
+        if(chDateCreatTo != null) {
+            query.setParameter("chDateCreatTo", chDateCreatTo);
+        }
+
+        if(dateModifiedFrom != null) {
+            query.setParameter("dateModifiedFrom", dateModifiedFrom);
+        }
+
+        if(dateModifiedTo != null) {
+            query.setParameter("dateModifiedTo", dateModifiedTo);
+        }
+
+        if(!isNullorEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
+        }
+
+        if(!isNullorEmpty(productGroup)) {
+            query.setParameter("productGroup", productGroup);
+        }
+
+        if(!isNullorEmpty(project)) {
+            query.setParameter("project", project);
+        }
+
+        if(!isNullorEmpty(programCode)) {
+            query.setParameter("programCode", programCode);
+        }
+
+        if(!isNullorEmpty(businessUnit)) {
+            query.setParameter("businessUnit", businessUnit);
+        }
+
+        if(chTypeList != null) {
+            query.setParameter("chTypeList", chTypeList);
+        }
+
+        List<Object[]> queryResult = query.list();
+        List<ChComplaintFindFormDTO> response = new ArrayList();
+        for (Object[] element : queryResult) {
+            ChComplaintFindFormDTO record = new ChComplaintFindFormDTO(element);
+            response.add(record);
+        }
+
+        return response;
+    }
 }
