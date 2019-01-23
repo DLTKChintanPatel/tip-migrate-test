@@ -1,4 +1,4 @@
-// LINT_TAG 6FB64407DD36C35E53931F54DDEA7AC30760AD746F6E45400B745C5D13B2BAD4
+// LINT_TAG D062F5C4F8A4687E71B031ECEF08D71D819EE0F1E3926C4D21BA7E08FA22A34B
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -959,7 +959,7 @@ class IpInspectResultController extends IpInspectController {
             let spcCritSn = [];
             let spcCritSnCount = new Map();
             let promises = []
-            for (let result of this.domain.actualCriteriaGridData) {
+            for (let result of this.specificCriteriaDTOList) {
                 if (result.spcCritSn) {
                     if (!spcCritSn.includes(result.spcCritSn)) {
                         spcCritSn.push(result.spcCritSn);
@@ -977,8 +977,8 @@ class IpInspectResultController extends IpInspectController {
                     sessionMap.set(session.spcCritSn, session.sessionSn);
                 }
                 let iterate = (i) => {
-                    if(i < this.dommain.actualCriteriaGridData.length) {
-                        let result = this.domain.actualCriteriaGridData[i];
+                    if(i < this.specificCriteriaDTOList.length) {
+                        let result = this.specificCriteriaDTOList[i];
                         if (result.spcCritSn) {
                             let countLeft = spcCritSnCount.get(result.spcCritSn);
                             spcCritSnCount.set(result.spcCritSn, countLeft - 1);
@@ -1006,7 +1006,7 @@ class IpInspectResultController extends IpInspectController {
                 critSn: result.spcCritSn,
                 businessUnit: this.domain.riIdentRec.riRecord.businessUnit
             }
-            this.receivingInspectionService.getSpcCriteria(spcCriteriaParams).then(spcCriteriaData => {
+            this.ipInspectResultService.getSpcCriteria(spcCriteriaParams).then(spcCriteriaData => {
                 let params = {
                     spcSession: {
                         //workOrder: this.domain.selectedWorkOrderData.workOrder,
@@ -1021,7 +1021,7 @@ class IpInspectResultController extends IpInspectController {
                     businessUnit: this.userData.businessUnit,
                     isNew: true
                 };
-                this.receivingInspectionService.saveOrUpdateSpcSession(params).then(data => {
+                this.ipInspectResultService.saveOrUpdateSpcSession(params).then(data => {
                     if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -1045,7 +1045,7 @@ class IpInspectResultController extends IpInspectController {
                     endSubgroup: countLeft <= 1,
                     businessUnit: this.domain.riIdentRec.businessUnit,
                 }
-                this.receivingInspectionService.registerSpcNumResult(params).then(data => {
+                this.ipInspectResultService.registerSpcNumResult(params).then(data => {
                     if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -1145,7 +1145,7 @@ class IpInspectResultController extends IpInspectController {
                 resolve(true);
             } else {
                 let params = { businessUnit: this.userData.businessUnit };
-                this.receivingInspectionService.listSpcSetups(params).then(data => {
+                this.ipInspectResultService.listSpcSetups(params).then(data => {
                     if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
