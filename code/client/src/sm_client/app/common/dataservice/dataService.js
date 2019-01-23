@@ -2122,6 +2122,20 @@ class DataService {
         return this.doPut('ch/Lock', nonconformanceGetRequestDto);
     }
 
+    //CH Escalation
+    getChEscalationList(params) {
+        return this.doPut('ch/getChEscalationList', params);
+    }
+
+    chEscalationUpdate(params) {
+        return this.doPut('ch/chEscalationUpdate', params);
+    }
+
+    //CH Type
+    getChTypes(params) {
+        return this.doPut('ch/getChTypeList', params);
+    }
+
     getChTypeList(params) {
         return this.doPut('ch/getChTypes', params);
     }
@@ -2170,9 +2184,9 @@ class DataService {
         return this.doPut('ch/letterList', params);
     } 
 
-    // saveCaCoForNc(params) {
-    //     return this.doPut('nc/saveCaCoForNc', params);
-    // }
+    saveCaCoForNc(params) {
+        return this.doPut('ch/saveChCca', params);
+    }
 
     // sortNcApprovals(params) {
     //     return this.doPut('nc/sortApprovals', params);
@@ -4418,6 +4432,14 @@ class DataService {
         return this.doPut('cm/getProgramCodeList', params);
     }
 
+    saveUpdateProcessCode(params) {
+        return this.doPut('cm/updateSaveProcessCode', params);
+    }
+
+    getProcessCodeList(params) {
+        return this.doPut('cm/getProcessCodeList', params);
+    }
+
     getAllBusinessUnitsDataForSecurityGroup(params) {
         return this.doPut('getLoginIdSecurityGroupListAllBusinessUnitsData', params);
     }
@@ -5722,6 +5744,10 @@ class DataService {
         return this.doPut("ri/splitRiTransact", params);
     }
 
+    listSpcCriteria(params) {
+        return this.doPut('spc/listCriteria', params);
+    }
+
     listSpcSubgroups(params) {
         return this.doPut('spc/listSubgroups', params);
     }
@@ -5996,12 +6022,29 @@ class DataService {
         return this.doPut('ch/updateSaveChLetterType', params);
     }
 
-    getClassSchedulingList(params) {
-        return this.doPut('tm/getTmClassSchedulingList', params);
+    getChPersonList(params) {
+        return this.doPut('ch/getPersonList', params);
     }
 
+    getChApprovalGroupList(params) {
+        return this.doPut('ch/getApprovalGroupList', params);
+    }
 
-    static factory($q, $http, restService) {
+    chGetVoidComplaintList(params) {
+        return this.doPut('ch/getVoidComplaintList', params);
+    }
+
+    chVoidChIdentificationStatus(params) {
+        return this.doPut('ch/voidChIdentificationStatus', params);
+    }
+
+    queryIpList(params) {
+        return this.doPut('ip/queryIPInspectList', params);
+    }
+
+	getClassSchedulingList(params) {
+        return this.doPut('tm/getTmClassSchedulingList', params);
+    }    static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
     }

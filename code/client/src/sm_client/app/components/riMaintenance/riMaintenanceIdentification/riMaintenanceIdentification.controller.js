@@ -1,4 +1,4 @@
-// LINT_TAG 364F528CB6E2F7C1218734DDA97B0A37594EEC44A4354152183349ACFB3B02B7
+// LINT_TAG 201B3F0A67003942C7276D10E8804D5E3FA3EB0A1C7B40702412573335F740E3
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -153,6 +153,14 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 usedIn1916Samp: 'F',
                 snPattern: '',
                 businessUnit: this.userData.businessUnit
+            },
+            trace: {
+                serialFromHost: false,
+                lotFromHost: false,
+                dateFromHost: false,
+                heatFromHost: false,
+                traceFromHost: false,
+                systemLotFromHost: false
             }
         };
         this.domain.recordNew = true;
@@ -510,7 +518,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType": "uicheckbox",
                 "displayLabelID": "ON_HOLD",
                 "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly,
+                "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec",

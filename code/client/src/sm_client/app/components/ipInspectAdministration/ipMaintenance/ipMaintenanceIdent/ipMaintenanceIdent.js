@@ -1,4 +1,4 @@
-// LINT_TAG 3A91A32A50C1087A4F67F8FDA779FEF9CED660F7A42178E64A0104A3FE4C295
+// LINT_TAG 46F8E9A7B70844C735AAEB62CF74305D3EC84DA2C95BB73744DE3FE9F8B2B581
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -24,6 +24,7 @@ import WorkCenterFindForm from '../../../common/workCenterFindForm/workCenterFin
 import ContractFindForm from '../../../common/contractFindForm/contractFindForm';
 import ProjectFindForm from '../../../common/projectFindForm/projectFindForm';
 import CustomerFindForm from '../../../common/customerFindForm/customerFindForm';
+import ProcessCodeFindForm from '../../../common/processCodeFindForm/processCodeFindForm';
 import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
 import dataSegmentFindForm from '../../../common/dataSegmentFindForm/dataSegmentFindForm';
 
@@ -31,7 +32,7 @@ let IpMaintenanceIdent = angular.module( 'ipmaintenanceident', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'programfindform', 'loginidfindform',
     'partnumberfindform', 'commodityfindform', 'partgroupfindform', 'productgroupfindform',
     'productsubgroupfindform', 'customerfindform', 'workorderfindform', 'workcenterfindform',
-    'projectfindform', 'contractfindform', 'infodrilldownform','datasegmentfindform'
+    'projectfindform', 'contractfindform', 'infodrilldownform','datasegmentfindform', ProcessCodeFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

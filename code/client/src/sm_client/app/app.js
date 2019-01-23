@@ -53,7 +53,7 @@ let appModule = angular.module( 'app', [
                             let myuser = userService.validateUser( data.data );
                             console.log( "User Data let: ", myuser );
                             return myuser;
-                        } );
+                        });
                         // var aUser = userService.validateUser(userObj);
                         return userObj;
                     }

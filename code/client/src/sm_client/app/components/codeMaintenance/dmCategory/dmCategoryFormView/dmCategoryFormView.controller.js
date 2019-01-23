@@ -1,4 +1,4 @@
-// LINT_TAG 7E6BA43C93417B43B174F92C099149E5510BF18F12081E6CD4FEF71978A2BEA8
+// LINT_TAG 2CD2F44BF83DC5F2FE0659B9995486E00C30F33FF2F331F8D249EB348DFE73DA
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -30,7 +30,6 @@ class DMCategoryFormViewController extends DMCategoryController {
         this.approvalGroupClickIndex = null;
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
-        
         if (this.domain.currentSelectedRecord) {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
@@ -128,7 +127,6 @@ class DMCategoryFormViewController extends DMCategoryController {
     }
 
     loadData () {
-        //debugger;
         $log.info("loadData");
         if (this.domain.currentSelectedRecord) {
             this.segmentRecord = angular.copy(this.domain.currentSelectedRecord);
@@ -238,7 +236,6 @@ class DMCategoryFormViewController extends DMCategoryController {
     }
 
     deleteLoginIdRelation() {
-        
         let params = {
             'dmCatToAprovalsPk': this.selectedRelation.dmCatToAprovalsPk
         };
@@ -254,9 +251,6 @@ class DMCategoryFormViewController extends DMCategoryController {
     }
 
     saveLoginIdRelation() {
-
-
-
         // let idx = this.domain.dmCategoryGridData.findIndex( function(elem) {
         //     return (elem.dmCategory == elem.dmCategory && elem.businessUnit == record.businessUnit);
         // });
@@ -270,7 +264,6 @@ class DMCategoryFormViewController extends DMCategoryController {
         }
         if ( this.programToDMApprovalRelationGridData.length > 0) {
             params.dmCatToAprovalsList = [];
-            params.dmCatToAprovalsList.push(this.programToDMApprovalRelationGridData);
             params.dmCatToAprovalsList = this.programToDMApprovalRelationGridData;
             return this.dataService.saveDmCategoryData(params).then( data => {
                 $log.info("saveDmCategoryData:", data);
@@ -390,11 +383,6 @@ class DMCategoryFormViewController extends DMCategoryController {
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             var index = self.programToDMApprovalRelationGridData.indexOf(e.data);
-            if (self.relationDataEdited == true && index != self.selectedRelationIndex) {
-                e.cancel = true;
-            }
-            self.oldRecord.ncProgramToLoginPk = e.data.ncProgramToLoginPk;
-            self.gridDataCopyBeforeInserting = angular.copy(self.programToDMApprovalRelationGridData);
         };
 
         let superCustomizeColumns = gridConfig.customizeColumns;
@@ -439,22 +427,8 @@ class DMCategoryFormViewController extends DMCategoryController {
 
 
         return gridConfig;
-    }
+    }   
+  
+}
 
-    openGridloginIdFindForm(index) {
-        // let datagrid = getGridInstance(this.gridListContainer);
-        // this.LocationGridkey = datagrid.getKeyByRowIndex(index);
-        // this.gridDataCopyBeforeInserting = angular.copy(this.programToDMApprovalRelationGridData);
-        // this.oldRecord = this.LocationGridkey;
-        // this.multiSelectLoginIdFindForm = false;
-         angular.element('#loginIdQuery').modal('show');
-         openLoginIdFindForm(this, false);
-    }
-
-    loginIdFindFormGridClickOK(data) {
-        angular.element('#loginIdQuery').modal('hide');
-        console.log(JSON.stringify(data));
-    }
-    
-}   
 export default DMCategoryFormViewController;

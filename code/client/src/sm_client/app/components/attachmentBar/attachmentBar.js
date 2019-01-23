@@ -93,7 +93,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
             "controller":  modalController,
             "size":        'sm',
             "backdrop":    'static'
-        } );
+        });
     };
 
     thisScope.canDoUpload = false;
@@ -544,7 +544,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
                 }, function () {
                     params.proprietary = "F";
                     thisScope.applyDmTemplate(params);
-                } );
+                });
             } else {
                 params.proprietary = "F";
                 thisScope.applyDmTemplate(params);

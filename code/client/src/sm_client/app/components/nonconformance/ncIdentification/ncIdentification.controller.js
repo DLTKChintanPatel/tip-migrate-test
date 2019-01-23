@@ -1,4 +1,4 @@
-// LINT_TAG 521429FBEF56D1F6DC7F52B5321F0AC4E03D7D340A85E65CCC670F6FD9CFA895
+// LINT_TAG A137803051C179B9B5478B63E5F764B31F0FAE55D36207F6C6F02B51149CAD59
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -205,7 +205,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
                         this.ncRecord = this.ncData.ncRecord;
                         this.setHoldRelData();
-                        //super.setHeaderInfo( this.ncRecord, this.parentScope );
+                        super.setHeaderInfo( this.ncRecord, this.parentScope );
                         // let row = {
                         //     "ncSupplier":    this.ncRecord.ncSupplier,
                         //     "siteCode":      this.ncRecord.siteCode,
@@ -228,7 +228,6 @@ class NcIdentificationController extends NonconformanceController {
                         // this.domain.setSelectedListRow( row );
                         this.updateWithNcRecord(self.ncRecord); // TESTING THIS
                         this.setAccess();
-                        this.enableDisableFields();
                         this.initUISortingOptions();
                         this.loadNcIdentificationData();
                         this.getWorkOrder();

@@ -1,4 +1,4 @@
-// LINT_TAG 235B938B2B8E362AED17690A2FC45A15DC3CD4C00D432F8B750ABA6F68368F4D
+// LINT_TAG 6EC73C5FA8C4B27D7F97E92DE9541F3F3C4AE23B4B72D58AFC1876B6E3B27695
 'use strict';
 import $log from 'hlog';
 import InspectionLevelToLotQtyController from '../inspectionLevelToLotQty.controller'
@@ -172,7 +172,11 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
 
     createNew() {
         const newRecord = {
-            codeLetter: ''
+            codeLetter: '',
+            rStatus: 'A',
+            businessUnit: this.userData.businessUnit,
+            tipDefault: 'F',
+            inspectionLevel: this.domain.currentSelectedRecord.inspectionLevel
         };
         this.domain.inspectionLevelLotQtyRelGridData.push(newRecord);
         this.currentSelectedRecord = newRecord;

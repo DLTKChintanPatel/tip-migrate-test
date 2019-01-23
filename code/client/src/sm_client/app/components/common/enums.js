@@ -1,4 +1,4 @@
-// LINT_TAG 8D17F1617C4088A383DA87BA02BC27FB4F18D67860CC627755202D6E34C71A8A
+// LINT_TAG E1D3627A95760B4588109512EEFEEBCB2787B681C861CE9AB9620EC8831BA0F9
 'use strict';
 
 class Enums {
@@ -57,6 +57,8 @@ class Enums {
         this.COMPLAINT_HANDLING_LIST_GENERIC_NAME = 'chlist';
         this.CH_TYPE_LIST_GRID_CONTAINER = 'chTypeListGridContainer';
         this.CH_TYPE_LIST_GRID_GENERIC_NAME = 'chtypelist';
+        this.COMPLAINT_HANDLING_ACTION_HISTORY_GRID_CONTAINER = "chActionHistoryGridContainer";
+        this.COMPLAINT_HANDLING_ACTION_HISTORY_GENERIC_NAME = "chActionHistoryGenericName";
         // PMR ProcessMonthlyResults
         this.SUPPLIER_PMR_DELIVERY_GENERIC_NAME = 'suppmrdelivery';
         this.SUPPLIER_PMR_QUALITY_GENERIC_NAME = 'suppmrquality';
@@ -718,6 +720,14 @@ class Enums {
         //CH Process Report Type
         this.CH_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "chProcessReportTypeListGridContainer";
         this.CH_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "chProcessReportTypeListGridGenericName";
+
+        //CH Escalation
+        this.CH_ESCALATION_GRID_CONTAINER = "chEscalationGridContainer";
+        this.CH_ESCALATION_GRID_GENERIC_NAME = "chEscalationGridGenericName";
+
+        // Ch Void Complaint
+        this.CH_VOID_COMPLAINT_LIST_GRID_CONTAINER = 'chVoidComplaintListGridContainer';
+        this.CH_VOID_COMPLAINT_LIST_GENERIC_NAME = 'chVoidComplaintListGridGenericName';
     }
 }
 
