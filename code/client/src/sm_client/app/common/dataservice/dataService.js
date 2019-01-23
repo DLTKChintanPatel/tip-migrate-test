@@ -1,4 +1,4 @@
-// LINT_TAG 4CEF0A4ACFC6A2777E0615BF19371F6A31FF3AF5706D097551A749A166EA2577
+// LINT_TAG CA821FE7A956859254CFD040E30389A3D3796D49C72EBD75DCE1DAF9201FE0B9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2184,9 +2184,9 @@ class DataService {
         return this.doPut('ch/letterList', params);
     } 
 
-    // saveCaCoForNc(params) {
-    //     return this.doPut('nc/saveCaCoForNc', params);
-    // }
+    saveCaCoForNc(params) {
+        return this.doPut('ch/saveChCca', params);
+    }
 
     // sortNcApprovals(params) {
     //     return this.doPut('nc/sortApprovals', params);
@@ -5744,6 +5744,10 @@ class DataService {
         return this.doPut("ri/splitRiTransact", params);
     }
 
+    listSpcCriteria(params) {
+        return this.doPut('spc/listCriteria', params);
+    }
+
     listSpcSubgroups(params) {
         return this.doPut('spc/listSubgroups', params);
     }
@@ -6018,9 +6022,36 @@ class DataService {
         return this.doPut('ch/updateSaveChLetterType', params);
     }
 
+    getChPersonList(params) {
+        return this.doPut('ch/getPersonList', params);
+    }
+
+    getChApprovalGroupList(params) {
+        return this.doPut('ch/getApprovalGroupList', params);
+    }
+
+    chGetVoidComplaintList(params) {
+        return this.doPut('ch/getVoidComplaintList', params);
+    }
+
+    chVoidChIdentificationStatus(params) {
+        return this.doPut('ch/voidChIdentificationStatus', params);
+    }
 
     queryIpList(params) {
         return this.doPut('ip/queryIPInspectList', params);
+    }
+
+    getClassSchedulingList(params) {
+        return this.doPut('tm/getTmClassSchedulingList', params);
+    }
+
+    saveOrUpdateReceivingInspectionModule(params) {
+        return this.doPut('savereceivinginspectionmoduledata', params);
+    }
+
+    findFormGetComplaintList(params) {
+        return this.doPut('find/getComplaintList', params);
     }
 
     static factory($q, $http, restService) {
