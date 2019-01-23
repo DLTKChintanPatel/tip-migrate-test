@@ -26,6 +26,7 @@ import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
 import com.tiptech.tipqaservices.service.UserInfo;
 //import com.tiptech.tipqaservices.service.SrAgentService;
 import com.tiptech.tipqaservices.service.UserService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import com.tiptech.tipqaweb.security.TipUser;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -466,6 +467,7 @@ public class LoginController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "/getBUObj", method = RequestMethod.PUT)
     public BusinessUnitDTO getBUObj(@RequestBody getBUObjectRequestDTO getBUObjectRequest) {
         BusinessUnitDTO resp = null;
