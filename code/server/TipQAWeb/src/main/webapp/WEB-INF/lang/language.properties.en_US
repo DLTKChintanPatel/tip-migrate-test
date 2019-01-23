@@ -8778,6 +8778,4 @@ FAI_DETAIL_ADMINISTRATION = FAI Detail Administration
 GENERAL_RI_SETUP = General RI Setup
 RECEIVING_INSPECTION_SCREEN = Receiving Inspection Screen
 RECEIVING_INSPECTION_SETUP = Receiving Inspection Setup
- 
-
-
+FIND_COMPLAINT = Find Complaint
