@@ -1,4 +1,4 @@
-// LINT_TAG 2538CF8B4B4FC85C9374151754E74260338B9DB1A93148A23611F2C85966E267
+// LINT_TAG 3EE1EBF7B08B903DF7CF687AD60FF58576B26F1734B1C9D3B47C19E06777E67
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -133,6 +133,7 @@ public class RecordLockingService {
                     Date date1 = localDateFormat.parse(startTime);
                     Date date2 = localDateFormat.parse(EndTime);
                     Long difference = date2.getTime() - date1.getTime();
+                    timeTrackingDTO.setSn(lockSN);
                     timeTrackingDTO.setEndDateTime(dateUtils.getCurrentDBDate());
                     timeTrackingDTO.setDuration(difference);
                     timeTrackingDTO.setModuleType(moduleCode);
