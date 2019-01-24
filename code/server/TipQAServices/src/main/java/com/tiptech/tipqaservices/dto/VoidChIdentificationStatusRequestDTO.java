@@ -1,4 +1,4 @@
-// LINT_TAG 810050DFEB8DEDA624258A81D17B44DB828E3C93553D12F5F1AFE4763033514F
+// LINT_TAG 5D773015F343729EEC7A908C259CF5912C83E7BE8C8F6467E26E2607F9526D49
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class VoidChIdentificationStatusRequestDTO extends BaseRequestDTO{
 
     private long chsn;
+    private String commentText;
 
     public long getChsn() {
         return chsn;
@@ -13,6 +14,14 @@ public class VoidChIdentificationStatusRequestDTO extends BaseRequestDTO{
 
     public void setChsn(long chsn) {
         this.chsn = chsn;
+    }
+
+    public String getCommentText() {
+        return commentText;
+    }
+
+    public void setCommentText(String commentText) {
+        this.commentText = commentText;
     }
     
 }

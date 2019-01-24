@@ -1,4 +1,4 @@
-// LINT_TAG 37538EFC3ABAD243ABE74394291F5D35DCAC01210ED7E314853CC45872F578B6
+// LINT_TAG 53B365109F070B3EAAF2EB0A59E4DA0DC3DB87CD1F962F722ADB138E03E0FE5F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2425,8 +2425,11 @@ public class ComplaintHandlingService {
         return response;
     }
     
-    public ChEscalationUpdateResponseDTO chEscalationUpdate(ChEscalationUpdateRequestDTO request) throws IllegalAccessException, InvocationTargetException {
+    public ChEscalationUpdateResponseDTO chEscalationUpdate(ChEscalationUpdateRequestDTO request) throws IllegalAccessException, InvocationTargetException, SQLException {
         ChEscalationUpdateResponseDTO response = new ChEscalationUpdateResponseDTO();
+        request.getEscalation().setDateModified(dateUtils.getCurrentDBDate());
+        request.getEscalation().setWhoModified(userInfo.getLoginId());
+        request.getEscalation().setRevision(request.getEscalation().getRevision() + 1);
         complaintHandlingDAO.updateChRecord(request.getEscalation());
         response.setEscalation(complaintHandlingDAO.getChRecord(request.getEscalation().getChsn(), request.getEscalation().getBusinessUnit()));
         return response;
@@ -2463,13 +2466,14 @@ public class ComplaintHandlingService {
         return response;
     }
 
-    public BaseDTO voidChIdentificationStatus(VoidChIdentificationStatusRequestDTO request) throws SQLException, IllegalAccessException, InvocationTargetException{
+    public BaseDTO voidChIdentificationStatus(VoidChIdentificationStatusRequestDTO request) throws SQLException, IllegalAccessException, InvocationTargetException, Exception{
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList = new ArrayList<>(1);
         businessUnitList.add(request.getBusinessUnit());
         ChIdentification chRecord = complaintHandlingDAO.getChRecord(request.getChsn(), request.getBusinessUnit());
         ChType chType = chTypeDAO.getChType(chRecord.getChType(), chRecord.getChTypeRev(), businessUnitList);
         boolean isValid = true;
+        String previousStatus = chRecord.getChStatus();
         if(chType != null){
             if("NEW".equals(chRecord.getChStatus()) && "F".equals(chType.getAlwVdFromNew())){
                 isValid = false;
@@ -2496,6 +2500,9 @@ public class ComplaintHandlingService {
             chRecord.setDateModified(dateUtils.getCurrentDBDate());
             chRecord.setChStatus("VD");
             complaintHandlingDAO.updateChRecord(chRecord);
+            agingService.saveAgingInfo("CH", chRecord.getChsn(), previousStatus, chRecord.getChStatus(),
+                    chRecord.getChWhoResp(), chRecord.getChDeptResp(), chRecord.getChRev(),
+                    request.getCommentText(), userInfo.getLoginId(), chRecord.getBusinessUnit());
         }
         return response;
     }

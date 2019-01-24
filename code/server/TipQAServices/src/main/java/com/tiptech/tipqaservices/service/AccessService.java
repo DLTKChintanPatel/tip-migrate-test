@@ -1,4 +1,4 @@
-// LINT_TAG 908DE8346D0AFA6E482CEA6FCC5D1ECA3BA81345CA92B1D1E3B88BB98425CDC7
+// LINT_TAG 68AA9FB6E585946826FE583363CFA9E3060695B66E4D69348FD044D165BD92F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,8 +16,10 @@ import com.tiptech.tipqadatamodel.dto.SaveAccessControlModuleDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveResponceDTO;
 import com.tiptech.tipqadatamodel.dto.ModuleSetupRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveReceivingInspectionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
@@ -80,6 +82,21 @@ public class AccessService {
     public ncPwAdminResponseDTO saveOrUpdateNonConformanceModule(SaveNonConformanceModuleDTO request) {
         ncPwAdminResponseDTO response = new ncPwAdminResponseDTO();
         response.setNcPwAdmin(securityDAO.saveOrUpdateNonConformanceModule(request.getNcPwadmin()));
+        return response;
+    }
+    
+    public RiPwadminResponseDTO getReceivingInspectionModuleData(ModuleSetupRequestDTO request) {
+        RiPwadminResponseDTO response = new RiPwadminResponseDTO();
+        response.setRiPwadmin(
+                securityDAO.getReceivingInspectionModuleData(request.getSecurityGroup(), 
+                request.getBusinessUnit()));
+        return response;
+    }
+    
+    public RiPwadminResponseDTO saveOrUpdateReceivingInspectionModule(SaveReceivingInspectionModuleDTO request) {
+        RiPwadminResponseDTO response = new RiPwadminResponseDTO();
+        response.setRiPwadmin(
+                securityDAO.saveOrUpdateReceivingInspectionModule(request.getRiPwadmin()));
         return response;
     }
 
