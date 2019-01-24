@@ -136,7 +136,7 @@ import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetter
 import chProcessReportType from './complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType';
 import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
 import chVoidComplaint from './complaintHandling/chAdministration/chGeneral/chVoidComplaint/chVoidComplaint';
-
+import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
 export default angular.module( 'app.components', [
@@ -266,6 +266,7 @@ export default angular.module( 'app.components', [
     chProcessReportType.name,
     'app.tmclassscheduling',
     chEscalation.name,
-    chVoidComplaint.name
+    chVoidComplaint.name,
+    'app.dmheaderpage'
 ] )
     .controller( 'ComponentController', ComponentController );

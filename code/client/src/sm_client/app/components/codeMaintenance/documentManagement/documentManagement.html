@@ -492,8 +492,7 @@
             <div class="modal-footer">
                     <!-- <button type="button" class="btn-sm btn-primary"> -->
                             <!-- <input type="file" class="input" ng-model="myfiles" ng-change="vm.attachOk()" id="myfile">{{vm.vari[0].YES}}</button> -->
-                            <input type="file" id="myFile" multiple size="50" onchange="myFunction()">
-                    <!-- <button type="button" class="btn-sm btn-primary" ng-click="vm.revisionOk()">{{vm.vari[0].NO}}</button> -->
+                            <input type="file" fileread="vm.fileUpload"> {{vm.fileUpload}}
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.cancelClick()">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
