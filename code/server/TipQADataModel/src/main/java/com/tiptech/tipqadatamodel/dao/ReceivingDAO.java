@@ -1,4 +1,4 @@
-// LINT_TAG B0D6E184E541164CBD89B254B496D4F6E7312D093F64D8C2D974E04DCAE36043
+// LINT_TAG 8D9A34F98DC3E8DA1C1AB7EB93E852755ED61E154F201262B4298F50788305AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -869,7 +869,9 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_RESULT.FAI_RESULT_TRACE, \n");
         sql.append("  RI_CRITERIA.TOLERANCE_TYPE, \n");   // 70
         sql.append("  RI_COMM_CRIT_HIST.TOLERANCE_TYPE AS TOLERANCE_TYPE2, \n");
-        sql.append("  RI_RESULT.RESULT_ATTACHMENT_GRP \n");
+        sql.append("  RI_RESULT.RESULT_ATTACHMENT_GRP, \n");
+        sql.append("  RI_CRITERIA.SPC_CRIT_SN, \n");
+        sql.append("  RI_COMM_CRIT_HIST.SPC_CRIT_SN AS SPC_CRIT_SN2 ");
 
         sql.append("FROM RI_RESULT \n");
         sql.append("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RI_RESULT.RISN AND RI_NUM_RESULT.BUSINESS_UNIT = RI_RESULT.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RI_RESULT.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' AND (RI_NUM_RESULT.CRIT_SN = RI_RESULT.CRIT_SN OR RI_RESULT.CRIT_SN IS NULL) \n");
@@ -1000,6 +1002,7 @@ public class ReceivingDAO extends BaseDAO {
                     dto.setNumberRowsPerPiece(((BigDecimal)item[66]).longValue());
                 }
                 dto.setToleranceType((String)item[70]);
+                dto.setSpcCritSn(!isNull(item[72]) ? Long.valueOf(((Number)item[72]).toString()) : null);
             } else if(item[31] != null) {
                 // RI_COMM_CRIT
                 dto.setAttachmentGrp(((BigDecimal)item[31]).longValue());
@@ -1027,6 +1030,7 @@ public class ReceivingDAO extends BaseDAO {
                     dto.setNumberRowsPerPiece(((BigDecimal)item[67]).longValue());
                 }
                 dto.setToleranceType((String)item[71]);
+                dto.setSpcCritSn(!isNull(item[72]) ? Long.valueOf(((Number)item[73]).toString()) : null);
             }
 
             response.add(dto);

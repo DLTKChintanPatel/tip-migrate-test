@@ -1,4 +1,4 @@
-// LINT_TAG FE06D252A4AF65C39A4FE5953C9FE2A226702AB7C9BEDFF754CC0F9A68CBDE2
+// LINT_TAG F16A6C799A4220C15B19252ED6D214801A80F9C1B445BF1978AB265AEEA3DEFD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,8 @@ import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BinLocationDAO;
 import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
+import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
+import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
@@ -51,6 +53,7 @@ import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.domain.AmCommCrit;
 import com.tiptech.tipqadatamodel.domain.ChProductGroup;
 import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
+import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
@@ -185,6 +188,8 @@ import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.ComplaintCodeFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintCodeFindFormResponseDTO;
+import com.tiptech.tipqaservices.dto.ComplaintFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.ComplaintFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeFindFormResponseDTO;
@@ -194,6 +199,7 @@ import com.tiptech.tipqaservices.dto.WorkShiftFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -346,6 +352,12 @@ public class LookupService {
 
     @Autowired
     private GComplaintCodeDAO gComplaintCodeDAO;
+    
+    @Autowired
+    private ComplaintHandlingDAO complaintHandlingDAO;
+    
+    @Autowired
+    private ChTypeDAO chTypeDAO;
     
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
@@ -1012,6 +1024,18 @@ public class LookupService {
         ComplaintCodeFindFormResponseDTO response = new ComplaintCodeFindFormResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setComplaintRecordList(gComplaintCodeDAO.getComplaintCodes(request.getComplaintCode(), request.getComplaintDesc(), "A", businessUnits));
+        return response;
+    }
+    
+    public ComplaintFindFormResponseDTO getComplaintList(ComplaintFindFormRequestDTO request) {
+        ComplaintFindFormResponseDTO response = new ComplaintFindFormResponseDTO();
+        List<String> businessUnitList = new ArrayList<String>();
+        businessUnitList.add(request.getBusinessUnit());
+        List<String> chTypeList = chTypeDAO.getChTypeList(null, "A", businessUnitList).stream().map(ChType::getChType).collect(Collectors.toList());;
+        response.setComplaintList(complaintHandlingDAO.getComplaintsForFindForm(chTypeList, request.getChnumber(), request.getChSummary(),
+                request.getCustomerNumber(), request.getChDateCreatFrom(), request.getChDateCreatTo(), request.getDateModifiedFrom(),
+                request.getDateModifiedTo(), request.getPartNumber(), request.getProductGroup(), request.getProject(),
+                request.getProgramCode(), request.getBusinessUnit()));
         return response;
     }
 }

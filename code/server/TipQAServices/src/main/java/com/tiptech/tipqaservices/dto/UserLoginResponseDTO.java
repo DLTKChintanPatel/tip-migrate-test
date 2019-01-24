@@ -368,4 +368,21 @@ public class UserLoginResponseDTO extends BaseDTO {
         this.licenseInfo = licenseInfo;
     }
     
+    @Override
+    public String toString() {
+        StringBuilder strBu = new StringBuilder(100)
+                .append("Class : ")
+                .append(getClass().getCanonicalName())
+                .append("\n loginId : ")
+                .append(this.loginId)
+                .append("\n businessUnit : ")
+                .append(this.businessUnit)
+                .append("\n lastName : ")
+                .append(this.lastName)
+                .append("\n firstName : ")
+                .append(this.firstName);
+                
+            return strBu.toString(); 
+    }
+    
 }
