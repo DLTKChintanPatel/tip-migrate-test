@@ -1,4 +1,4 @@
-// LINT_TAG CA821FE7A956859254CFD040E30389A3D3796D49C72EBD75DCE1DAF9201FE0B9
+// LINT_TAG 89B90EA9A32BBA889CFD01962408073BF937147FCD531D2B835D54141006956F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6052,6 +6052,15 @@ class DataService {
 
     findFormGetComplaintList(params) {
         return this.doPut('find/getComplaintList', params);
+    }
+
+	//TM Escalation
+    getTmEscalationList(params) {
+        return this.doPut('tm/getTmEscalationList', params);
+    }
+
+    updateTmEscalation(params) {
+        return this.doPut('tm/updateTmEscalation', params);
     }
 
     static factory($q, $http, restService) {
