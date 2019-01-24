@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Jan 23, 2019 6:10:12 PM -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.GTransactLog" optimistic-lock="version" table="G_TRANSACT_LOG">
+    <comment>PO Delivery Table for PO Delivery Rating Calculations</comment>
+    <composite-id>
+        <key-property name="transactId" column="TRANSACT_ID" type="long" length="10"/>
+        <key-property name="transactDate" column="TRANSACT_DATE" type="timestamp" />
+        <key-property name="loginId" column="LOGIN_ID" type="string" length="8" />
+    </composite-id>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT"/>
+    </property>
+    <property name="request" type="clob">
+      <column name="REQUEST"/>
+    </property>
+    <property name="response" type="clob">
+      <column name="RESPONSE"/>
+    </property>
+    <property name="operation" type="string">
+      <column length="255" name="OPERATION"/>
+    </property>
+    <property name="userType" type="string">
+      <column length="20" name="USER_TYPE"/>
+    </property>
+    <property name="sourceKey" type="string">
+      <column length="255" name="SOURCE_KEY"/>
+    </property>
+  </class>
+</hibernate-mapping>
