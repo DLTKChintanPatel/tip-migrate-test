@@ -277,6 +277,10 @@ public class TrainingManagementDAO extends BaseDAO {
             response.setLoginid((String) result[20]);
             response.setFirstname((String) result[21]);
             response.setLastname((String) result[22]);
+            response.setSupervisor((String) result[24]);
+            response.setDateSkillObtained((Date) result[25]);
+            response.setDateSkillExpires((Date) result[26]);
+            response.setDateExtended((Date) result[27]);
         }
         return response;
     }
