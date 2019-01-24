@@ -1,4 +1,4 @@
-// LINT_TAG DD5B239D232FC2FBD47746D8C1E462873875C6ABEE9ED8CF12EBCCF1A4CC0D14
+// LINT_TAG 183C5324D729C77DA3EC14F47A2CEED7C75AD6BE6EE7C336AE472436EB861F59
 
 package com.tiptech.tipqadatamodel.dao;
 
@@ -36,6 +36,7 @@ public class TimeTrackingDAO extends BaseDAO{
         if("IP".equals(req.getModuleType())){
             IpTime time = new IpTime();
             PropertyHelper.copyProperties(req, time);
+            time.setIpTimePk(req.getPk());
             time.setIpsn(req.getSn());
             if(req.isIsSave()){
                 session.save(time);
@@ -45,6 +46,7 @@ public class TimeTrackingDAO extends BaseDAO{
         }else if("RI".equals(req.getModuleType())){
             RiTime time = new RiTime();
             PropertyHelper.copyProperties(req, time);
+            time.setRiTimePk(req.getPk());
             time.setRisn(req.getSn());
             if(req.isIsSave()){
                 session.save(time);

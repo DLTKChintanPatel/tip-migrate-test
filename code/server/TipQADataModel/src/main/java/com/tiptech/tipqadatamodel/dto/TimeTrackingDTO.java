@@ -1,4 +1,4 @@
-// LINT_TAG CAD4AD040A563E1F3CAA2E4F2F6451CB983F296A077300672793CCF8A74EF9A9
+// LINT_TAG 675AC502A3982BE5839BF6FC87706115BE1B84010C1F242499A80159AB21EF70
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -10,6 +10,7 @@ import java.util.Date;
  */
 public class TimeTrackingDTO {
     
+    private long pk;
     private Long sn;
     private Date startDateTime;
     private Date endDateTime;
@@ -18,6 +19,14 @@ public class TimeTrackingDTO {
     private String businessUnit;
     private String moduleType;
     private boolean isSave;
+
+    public Long getPk() {
+        return pk;
+    }
+
+    public void setPk(Long pk) {
+        this.pk = pk;
+    }
 
     public Long getSn() {
         return sn;

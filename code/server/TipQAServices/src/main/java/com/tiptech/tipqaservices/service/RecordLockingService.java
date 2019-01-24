@@ -1,4 +1,4 @@
-// LINT_TAG 2538CF8B4B4FC85C9374151754E74260338B9DB1A93148A23611F2C85966E267
+// LINT_TAG 4A8E339ACABC727D0A77DC0B855FF4A0EEE008F611BB6818F753DE8F2EA62451
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -64,18 +64,21 @@ public class RecordLockingService {
             if(isActivateTimeTrac){
                 Date startDate = null;
                 Date EndDate = null;
+                long pk = 0;
                 if(("IP").equals(moduleCode)){
                     IpTime ipTime = timeTrackingDAO.getTimeTrack( lockSN, moduleCode, businessUnit, IpTime.class );
                     if(ipTime != null){
                         startDate = ipTime.getStartDateTime();
                         EndDate = ipTime.getEndDateTime();
+                        pk = ipTime.getIpTimePk();
                     }
                     
                 }else if(("RI").equals(moduleCode)){
                     RiTime riTime = timeTrackingDAO.getTimeTrack( lockSN, moduleCode, businessUnit, RiTime.class );
                     if(riTime != null){
                         startDate = riTime.getStartDateTime();
-                        EndDate = riTime.getEndDateTime();                      
+                        EndDate = riTime.getEndDateTime();
+                        pk = riTime.getRiTimePk();
                     }
 
                 }
@@ -85,6 +88,7 @@ public class RecordLockingService {
                     timeTrackingDTO.setStartDateTime(dateUtils.getCurrentDBDate());
                     timeTrackingDTO.setBusinessUnit(businessUnit);
                     timeTrackingDTO.setUserId(loginId);
+                    timeTrackingDTO.setPk(pk);
                     timeTrackingDTO.setSn(lockSN);
                     timeTrackingDTO.setModuleType(moduleCode);
                     timeTrackingDTO.setIsSave(true);
@@ -119,12 +123,16 @@ public class RecordLockingService {
                     IpTime ipTime = timeTrackingDAO.getTimeTrack( lockSN, moduleCode, businessUnit, IpTime.class );
                     if(!isNull(ipTime)){
                         PropertyHelper.copyProperties(ipTime, timeTrackingDTO);
+                        timeTrackingDTO.setPk(ipTime.getIpTimePk());
+                        timeTrackingDTO.setSn(ipTime.getIpsn());
                         startTime = localDateFormat.format(ipTime.getStartDateTime()); 
                     }
                 }else if(("RI").equals(moduleCode)){
                     RiTime riTime = timeTrackingDAO.getTimeTrack( lockSN, moduleCode, businessUnit, RiTime.class );
                     if(!isNull(riTime)){
                         PropertyHelper.copyProperties(riTime, timeTrackingDTO);
+                        timeTrackingDTO.setPk(riTime.getRiTimePk());
+                        timeTrackingDTO.setSn(riTime.getRisn());
                         startTime = localDateFormat.format(riTime.getStartDateTime());
                     }
                 }
