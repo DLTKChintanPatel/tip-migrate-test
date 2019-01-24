@@ -1,5 +1,8 @@
+// LINT_TAG 81C5A7FB57F106485FCCFB6FA5DF602FC552581902B2E83760C8469DEB9A79D0
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.GSkillsToEmpHist;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassScheduleDTO;
@@ -9,13 +12,19 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -283,5 +292,65 @@ public class TrainingManagementDAO extends BaseDAO {
             response.setDateExtended((Date) result[27]);
         }
         return response;
+    }
+    
+    public List<GSkillsToEmp> getTmEscalationList(String skillLevel, String loginid, Date nextEscDateFrom, Date nextEscDateTo, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GSkillsToEmp> criteria = builder.createQuery(GSkillsToEmp.class);
+        Root<GSkillsToEmp> root = criteria.from(GSkillsToEmp.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        
+        if(!isNullorEmpty(skillLevel)){
+            if(skillLevel.contains("%") || skillLevel.contains("_")){
+                predicates.add(builder.like(root.get("skillLevel"), skillLevel));
+            }else{
+                predicates.add(builder.equal(root.get("skillLevel"), skillLevel));
+            }
+        }
+        
+        if(!isNullorEmpty(loginid)){
+            if(loginid.contains("%") || loginid.contains("_")){
+                predicates.add(builder.like(root.get("loginid"), loginid));
+            }else{
+                predicates.add(builder.equal(root.get("loginid"), loginid));
+            }
+        }
+        
+        if(nextEscDateFrom != null) {
+            predicates.add(builder.greaterThanOrEqualTo(root.<Date>get("nextEscDate"), nextEscDateFrom));
+        }
+        
+        if(nextEscDateTo != null) {
+            predicates.add(builder.lessThanOrEqualTo(root.<Date>get("nextEscDate"), nextEscDateTo));
+        }
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GSkillsToEmp> escalationList = session.createQuery(criteria).getResultList();
+        return escalationList;
+    }
+    
+    public boolean updatetTmEscalation(GSkillsToEmp tmRecord) {
+        boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try{
+            session.update(tmRecord);
+            GSkillsToEmpHist gSkillsToEmpHist = new GSkillsToEmpHist();
+            BeanUtils.copyProperties(tmRecord, gSkillsToEmpHist);
+            session.save(gSkillsToEmpHist);
+            tx.commit();
+            session.close();
+            isSuccess = true;
+        } catch(Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+        
+        return isSuccess;
     }
 }

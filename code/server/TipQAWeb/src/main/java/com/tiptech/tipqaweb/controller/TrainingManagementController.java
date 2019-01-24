@@ -1,4 +1,4 @@
-// LINT_TAG C945F04A03B07FCF8984988A0D1DF2FEE066E2E1C6535D60FB6C4F114E5CADF6
+// LINT_TAG F7D52792689258A3DF14A359F27318DCED01DC2638E39768F44477BB89B6D44F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,11 +6,15 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.InspSkillLevelQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
+import com.tiptech.tipqaservices.dto.TmEscalationRequestDTO;
+import com.tiptech.tipqaservices.dto.TmEscalationResponseDTO;
+import com.tiptech.tipqaservices.dto.TmEscalationUpdateRequestDTO;
 import com.tiptech.tipqaservices.service.TrainingManagementService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -62,6 +66,36 @@ public class TrainingManagementController {
             response = new TmClassListResponseDTO();
             response.setMessage(e.getMessage());
             return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tm/getTmEscalationList", method = RequestMethod.PUT)
+    public TmEscalationResponseDTO getTmEscalationList(@RequestBody TmEscalationRequestDTO request) {
+        TmEscalationResponseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = trainingManagementService.getTmEscalationList(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TmEscalationResponseDTO();
+            response.setMessage(e.getMessage());;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tm/updateTmEscalation", method = RequestMethod.PUT)
+    public BaseDTO updateTmEscalation(@RequestBody TmEscalationUpdateRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        try{
+            if(request != null && request.validate()) {
+                trainingManagementService.updateTmEscalation(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }

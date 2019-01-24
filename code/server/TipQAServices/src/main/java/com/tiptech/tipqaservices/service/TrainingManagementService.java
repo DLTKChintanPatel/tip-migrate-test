@@ -1,4 +1,4 @@
-// LINT_TAG BCAD366B14554BD46C2E5EE45E9CAE2EE6E8A9E89091D07F31AD8CB25B629739
+// LINT_TAG 4856FD5375EC98820707081D618BA4889B8391FBDC0988CB49FABFDB483105B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,9 +13,14 @@ import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassScheduleDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.InspSkillLevelQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
+import com.tiptech.tipqaservices.dto.TmEscalationRequestDTO;
+import com.tiptech.tipqaservices.dto.TmEscalationResponseDTO;
+import com.tiptech.tipqaservices.dto.TmEscalationUpdateRequestDTO;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -46,6 +51,12 @@ public class TrainingManagementService {
     @Autowired
     private BusinessUnitService businessUnitService;
     
+    @Autowired
+    private UserInfo userInfo;
+    
+    @Autowired
+    private DateUtils dateUtils;
+    
     public InspectionSkillLevelResponseDTO getInspSkillLevelQueryResult(InspSkillLevelQueryRequestDTO req){
         InspectionSkillLevelResponseDTO response = new InspectionSkillLevelResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -73,5 +84,20 @@ public class TrainingManagementService {
         }
         response.setTmClassScheduleDTO(trainingClassQueryResult);
         return response;
+    }
+    
+    public TmEscalationResponseDTO getTmEscalationList(TmEscalationRequestDTO request) {
+        TmEscalationResponseDTO response = new TmEscalationResponseDTO();
+        List<String> businessUnitList = new ArrayList(1);
+        businessUnitList.add(request.getBusinessUnit());
+        response.setEscalationList(trainingManagementDAO.getTmEscalationList(request.getSkillLevel(), request.getLoginid(), request.getNextEscDateFrom(), request.getNextEscDateTo(), businessUnitList));
+        return response;
+    }
+    
+    public boolean updateTmEscalation(TmEscalationUpdateRequestDTO request) throws SQLException {
+        request.getEscalation().setRevision(request.getEscalation().getRevision() + 1);
+        request.getEscalation().setWhoModified(userInfo.getLoginId());
+        request.getEscalation().setDateModified(dateUtils.getCurrentDBDate());
+        return trainingManagementDAO.updatetTmEscalation(request.getEscalation());
     }
 }
