@@ -56,5 +56,25 @@ let documentManagement = angular.module( 'app.documentmanagement', [
     } )
     .directive( 'documentmanagement', documentManagementComponent )
     .factory( 'documentManagementdomain', documentManagementDomain.factory )
-    .factory( 'documentManagementservice', documentManagementService.factory );
+    .factory( 'documentManagementservice', documentManagementService.factory )
+    .directive("fileread", [function () {
+        return {
+            scope: {
+                fileread: "="
+            },
+            link: function (scope, element, attributes) {
+                element.bind("change", function (changeEvent) {
+                    scope.$apply(function () {
+                        scope.fileread = changeEvent.target.files[0];
+                        console.log(scope.fileread );
+                        angular.element( '#DmattachmentSelect' ).modal( 'hide' );
+                        scope.$parent.vm.domain.filenameUpload= scope.fileread.name;
+                        scope.$parent.vm.domain.documentBean.docTitle = scope.fileread.name;
+                        scope.$parent.vm.domain.documentBean.filename = scope.fileread.name;
+                        scope.$parent.vm.$state.go("app.documentmanagement.dmevaluation.dmparentdocument");
+                    });
+                });
+            }
+        }
+    }]);
 export default documentManagement;

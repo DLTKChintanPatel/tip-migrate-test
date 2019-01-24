@@ -53,6 +53,7 @@ class documentManagementController extends ComponentController {
         this.subscriptionIdentifiers = [];
         this.departmentListGridContainer = 'departmentListGridContainer'
         this.myfiles = null;
+        this.fileUpload = null;
         // for getting dmType
         this.departmentListGridConfig = this.getDepartmentListGridConfig();
         this.departmentListGridData = [];
@@ -2171,21 +2172,7 @@ class documentManagementController extends ComponentController {
 
     cancelClick() {
         angular.element( '#DmattachmentSelect' ).modal( 'hide' );
-        this.$state.go("app.documentmanagement.dmevaluation.dmparentdocument");
     }
-
-    // attachOk() {
-    //     var x = document.getElementById("myFile");
-    //     console.log(this.myfiles[0]);
-    // }
-
-    myFunction() {
-        let x = document.getElementById("myFile");
-        console.log(x[0]);
-    }
-    
-
-
 }
 
 export default documentManagementController;
