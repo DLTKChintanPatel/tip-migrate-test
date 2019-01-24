@@ -1,4 +1,4 @@
-// LINT_TAG DD9DA369DD3234E0E57ADFED6618D3D7DFF4735794461DA81902E16826A5489F
+// LINT_TAG 20354EA0922CED600D020181B459528A12C3B9F70D67D1C5220108D7F23E359
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -16,7 +16,6 @@ class IpMaintenanceController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.scope = $scope;
         this.$stateParams = $stateParams;
-
 
         $scope.$on( 'tip:logout', ( event ) => {
             $log.info( "auditident tip:logout", event );
@@ -119,17 +118,40 @@ class IpMaintenanceController extends ComponentController {
                     this.domain.inspectDetails = data;
                     angular.copy( this.domain.inspectDetails, this.domain.origDetails );
                     this.domain.setFlagChange( false );
-                    this.getSerialNumbers();
+                    this.getGSerialAssign();
                 }
             } );
         }
         return promise;
     }
 
+    getGSerialAssign(){
+        let params = {
+            workOrder: this.domain.inspectDetails.ipRec.workOrder,
+            businessUnit: this.userData.businessUnit
+        }
+        this.dataService.findSerialAssignList( params ).then( data => {
+            $log.info( "serialAssign: ", data );
+            if ( data.data.message ) {
+
+            } else {
+                this.domain.gSerialAssign = data.data.serialAssignList;
+                if(this.domain.gSerialAssign.length > 0){
+                    //get avaliable serial numbers 
+                    this.getSerialNumbers();
+                }
+            }
+        } );
+    }
+
     getSerialNumbers(){
         this.domain.inspectDetails.assignedSerialNumbers = [];
         for(var i=0;i<this.domain.inspectDetails.serialList.length;i++){
-            this.domain.inspectDetails.assignedSerialNumbers.push(this.domain.inspectDetails.serialList[i].serialNum);
+            //only allow O status to be moved otherwise you can curupt your data
+            if(this.domain.inspectDetails.serialList[i].mrpStatus == "O"){
+              this.domain.inspectDetails.assignedSerialNumbers.push(this.domain.inspectDetails.serialList[i].serialNum);  
+            }
+            
         }
         //get serial numbers
         let params = {
@@ -174,6 +196,19 @@ class IpMaintenanceController extends ComponentController {
             return false;
         } else {
             return true;
+        }
+    }
+
+    canReverse () {
+        if ( this.userData.menuAccessMap.IPfrmIpRecord121.accessType != 'E' ||  this.getFlagChange() ) {
+            return false;
+        } else {
+            if(this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.inspStatus != "W"){
+                return true;
+            } else {
+                return false;
+            }
+            
         }
     }
 

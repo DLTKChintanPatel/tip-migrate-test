@@ -1,4 +1,4 @@
-// LINT_TAG C72F372695C49CD02C1ABD4BA9CE47550D6DEB8AC4992C44EEA8CE9D5A5B472E
+// LINT_TAG 4DA1C57741340AC979F37B7DE399984D3DE61E88D77C34A0F024256FCFA6605B
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -61,35 +61,6 @@ class IpMaintenanceListController extends IpMaintenanceController {
         super.activate();
     }
 
-    cleanup ( eventType ) {
-        $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
-        switch ( eventType ) {
-            case "messageHandler":
-                super.cleanup();
-                doLogout = false;
-                break;
-            case "stateChange":
-                super.cleanup();
-                let goingTo = super.getGoingToState();
-                $log.info( "goingtostate=", goingTo );
-                doLogout = false;
-                break;
-            case "tip:download":
-                if ( this.standardAuditObjectiveAttachSettings.viewingDoc ) {
-                    this.standardAuditObjectiveAttachSettings.viewingDoc = false;
-                    doLogout = false;
-                }
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                super.cleanup();
-                doLogout = false;
-                break;
-        }
-        return doLogout;
-    }
-
     loadIpListGrid(params) {
         let self = this;
         this.ipListService.queryIpList(params).then( data => {
@@ -143,6 +114,7 @@ class IpMaintenanceListController extends IpMaintenanceController {
                     //self.setHeaderInfo(e.component.getSelectedRowsData(0)[0], this.parentScope);
                     self.domain.ipSelectRow = e.component.getSelectedRowsData( 0 )[0];
                     self.domain.currentIpRecordIndex = 0;
+                    self.changeSelectedRow();
                 }
             } else if ( lastSelectedRow ) {
                 e.component.selectRowsByIndexes( e.component.getRowIndexByKey( lastSelectedRow ) );
@@ -159,13 +131,9 @@ class IpMaintenanceListController extends IpMaintenanceController {
                     .done( function ( items ) {
                         $log.info( 'My filtered datasource', items );
                         self.domain.currentIpGridResults = items;
-                        if ( !self.firstLoad ) {
-                            self.domain.currentIpRecordIndex = 0;
-                            self.domain.ipSelectRow = self.domain.currentIpGridResults[self.domain.currentIpRecordIndex];
-                            self.changeSelectedRow();
-                        } else {
-                            self.firstLoad = false;
-                        }
+                        self.domain.currentIpRecordIndex = 0;
+                        self.domain.ipSelectRow = self.domain.currentIpGridResults[self.domain.currentIpRecordIndex];
+                        self.changeSelectedRow();
                     } );
             }
         };

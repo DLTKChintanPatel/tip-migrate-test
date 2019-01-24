@@ -1,4 +1,4 @@
-// LINT_TAG E1D3627A95760B4588109512EEFEEBCB2787B681C861CE9AB9620EC8831BA0F9
+// LINT_TAG 6B52508763870F4991E82960233BA1CDD9CE9A22D1F4497FDF880DBFA1720643
 'use strict';
 
 class Enums {
@@ -130,6 +130,10 @@ class Enums {
         // GT grids
         this.GT_MASTER_LIST_GRID_CONTAINER = 'gtMasterListGridContainer';
         this.GT_MASTER_LIST_GENERIC_NAME = 'gtMasterList';
+
+        //SN
+        this.SN_RANGE_GRID_CONTAINER = 'snRangeGridContainer';
+        this.SN_RANGE_GENERIC_NAME = 'snRangeGenericName';
 
         // MRU
         this.MRUWORKORDER = "workorder";
