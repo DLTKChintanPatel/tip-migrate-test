@@ -1,4 +1,4 @@
-// LINT_TAG ECFA7F4E4BD706A64C6E806400CF6AB1AD94D530272507C555A83F95D977028A
+// LINT_TAG E134212AA4234E9985E4F90C3B3DC5DF84380FD072620A756A24BE06E7F5AC3C
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2394,6 +2394,17 @@ class AppController extends ComponentController {
                                         "url": "app.trainingmanagement.tmtrainingtype.tmtrainingtypequery",
                                         "accessType": this.userData.menuAccessMap["TMfrmTMTrainingType575"] ? this.userData.menuAccessMap["TMfrmTMTrainingType575"].accessType : "N"
                                     },
+                                ]
+                            },
+                            {
+                                "name": lang.GENERAL,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTmEscalation598'),
+                                        "name": lang.ESCALATION,
+                                        "url": "app.tmescalation.tmescalationquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTmEscalation598"] ? this.userData.menuAccessMap["TMfrmTmEscalation598"].accessType : "N"
+                                    }
                                 ]
                             }
                         ]
