@@ -1,4 +1,4 @@
-// LINT_TAG FE5DAB1159B4A632226A0C35506CE4183A1004EBFAEF7B66FD172AA8D41981B2
+// LINT_TAG D18645685B71E76C6DB3375ECCC1CA0ADB3B73C4FEE711E72F0C093D2B596426
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -1138,7 +1138,12 @@ public class InspectionDAO extends BaseDAO {
         List<IpTransact> transact = cr.list();
         return transact;
     }
-
+    
+    public List<IpTransact> getIpTransactionData ( List<String> businessUnit, Long ipsn ) {
+        List<Long> ipsnList = new ArrayList<>();
+        ipsnList.add(ipsn);
+        return getIpTransactionData(businessUnit, ipsnList);
+    }
     public BigDecimal getNonConformCount ( String workOrder, String businessUnit ) {
         StringBuilder sql = new StringBuilder( 512 );
         sql.append( "SELECT count(*) " );

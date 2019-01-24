@@ -1,4 +1,4 @@
-// LINT_TAG B3041745BD2E89D04511E7348718802825CC2781832362305DD382DE3572C989
+// LINT_TAG 35EC2626EF5E19CF141AB7D94B9B9987CF4A765D27A7828CE9FC565415B10FAF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1928,13 +1928,20 @@ public class ShopFloorService {
             routeCodeDAO.saveOrUpdateRouteCode(gRouteCodeNew, true);
            
 
-            List<GRouteOperationSteps> gRouteOperationStepsOldList =  workOrderOperationStepsDAO.getGRouteOperationStepsRecord(record.getRouteCode(), record.getRouteNumber(), record.getRouteRev(), record.getBusinessUnit());
+            List<GRouteOperationSteps> gRouteOperationStepsOldList =  workOrderOperationStepsDAO.getGRouteOperationStepsRecord(
+                    record.getRouteCode(), 
+                    record.getRouteNumber(), 
+                    record.getRouteRev(),
+                    record.getBusinessUnit());
+            
             for(GRouteOperationSteps gRouteOperationStepsOld: gRouteOperationStepsOldList){
                 GRouteOperationSteps gRouteOperationStepsNew = new GRouteOperationSteps();
                 BeanUtils.copyProperties(gRouteOperationStepsOld, gRouteOperationStepsNew);
                 gRouteOperationStepsNew.setGRouteOperationStepsPk(0);
                 gRouteOperationStepsNew.setRouteRev(gRouteCodeNew.getRouteRev());
-                gRouteOperationStepsNew.setOpcodeRevision(request.getOperationRecord().getRevision());
+                if (record.getOperationCode().equals(gRouteOperationStepsNew.getOperationCode())) {
+                   gRouteOperationStepsNew.setOpcodeRevision(request.getOperationRecord().getRevision());
+                }
                 /*logger.debug("Old route operation steps is : "+gRouteOperationStepsOld);
                 logger.debug("NEW route operation steps is : "+gRouteOperationStepsNew);*/
                 gRouteOperationStepsDAO.saveOrUpdateGRouteOperationSteps(gRouteOperationStepsNew, true);
@@ -1957,12 +1964,12 @@ public class ShopFloorService {
             GWorkOrderOperationSteps gWorkOrderOperationStepsOld = workOrderOperationStepsDAO.getWOOperationStepsRecord(record.getWorkOrder(), record.getRouteRev(), record.getOperationCode(), record.getStepOrder(), record.getStepOrderSub(), record.getBusinessUnit());
             GWorkOrderOperationSteps gWorkOrderOperationStepsNew = new GWorkOrderOperationSteps();
             BeanUtils.copyProperties(gWorkOrderOperationStepsOld, gWorkOrderOperationStepsNew);
-            if(request.getOperationRecord().getOperationCode().equals(gWorkOrderOperationStepsNew.getOperationCode())) {
-                gWorkOrderOperationStepsNew.setOpcodeRevision(request.getOperationRecord().getRevision());
-            }
+            BeanUtils.copyProperties(request.getOperationRecord(), gWorkOrderOperationStepsNew);
             gWorkOrderOperationStepsNew.setStepSn(0);
             gWorkOrderOperationStepsNew.setRouteRev(gWorkOrderOperationStepsOld.getRouteRev() +1);
             gWorkOrderOperationStepsNew.setOpcodeRevision(request.getOperationRecord().getRevision());
+            gWorkOrderOperationStepsNew.setWhoModifiedStep(userInfo.getLoginId());
+            gWorkOrderOperationStepsNew.setDateModifiedStep(dateUtils.getCurrentDBDate());
             workOrderOperationStepsDAO.saveOrUpdateWOOperationSteps(gWorkOrderOperationStepsNew, true);
         }
         List<String> businessUnits = new ArrayList<>();

@@ -1,4 +1,4 @@
-// LINT_TAG 487388634B872C8B91D2BCC4533656FF4223C6CB66A394356C9B6FF996A0C153
+// LINT_TAG A54F22BE01AA9DA69F11684E1189D15C881197A79871E7E2C2DE90827889A63A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4145,6 +4145,8 @@ public class InspectionService {
     public IPInspectionResponseDTO ipMaintenanceSave(SaveIpMaintenanceRequestDTO req) throws Exception{
         IPInspectionResponseDTO response = new IPInspectionResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList( userInfo.getBusinessUnit() );
+        Date now = dateUtils.getCurrentDBDate();
+        
         IpRecord ipRec = new IpRecord();
         BeanUtils.copyProperties( ipRec, req.getIpRec() );
         
@@ -4170,7 +4172,61 @@ public class InspectionService {
             }  
         }
         
-        //update serial numbers 
+        //get Org ip transact
+        List<IpTransact> orgTransList = inspectionDAO.getIpTransactionData(businessUnits, req.getIpRec().getIpsn());
+        List<SerialDTO> newSerialList = new ArrayList<>();
+        
+        //check if serial already exists in ipTrans or if new
+        for ( SerialDTO tempSerial : req.getSerialList() ) {
+            boolean match = false;
+            for ( IpTransact orgTemp :  orgTransList ) {
+                if(tempSerial.getSerialNum() == orgTemp.getSerialNum()) { 
+                    //anything still left in this list needs to be deleted
+                    orgTransList.remove(orgTemp);
+                    match = true;
+                }
+            }
+            if(!match){
+                newSerialList.add(tempSerial);
+            }
+
+        }
+        
+        //delete remain list in org because they no longer exist in current list
+        for ( IpTransact orgDel :  orgTransList ) {
+            inspectionDAO.deleteObject(orgDel);
+        }
+        
+        //add new serials to ip trans 
+        for ( int i = 0; i < newSerialList.size(); i++ ) {
+            SerialDTO t = newSerialList.get( i );
+            
+            //set gSerial defaults
+            GSerialAssign gserialAssignRec = gSerialAssignDAO.getGSerialAssignRecord(t.getSerialNum(), req.getIpRec().getPartNumber(), req.getIpRec().getBusinessUnit());
+            if(gserialAssignRec != null){
+                BeanUtils.copyProperties( t, gserialAssignRec );
+            }
+             
+            t.setBusinessUnit( req.getIpRec().getBusinessUnit() );
+            if ( t.getQuantity() == null || t.getQuantity() == BigDecimal.ZERO ) {
+                t.setQuantity( BigDecimal.ONE );
+            }
+            t.setPartNumber( req.getIpRec().getPartNumber() );
+            t.setRStatus( "A" );
+            t.setUidConfirmed( "F" );
+            t.setMrpStatus( "O" );
+            t.setWhoResp( userInfo.getLoginId() );
+            t.setDateTransact( now );
+            t.setIpTransactSn( 0L );
+            t.setIpsn(req.getIpRec().getIpsn());
+            t.setBusinessUnit(req.getIpRec().getBusinessUnit());
+            
+            IpTransact ipTrans = new IpTransact();
+            BeanUtils.copyProperties( ipTrans, t );
+            inspectionDAO.saveOrUpdate(ipTrans);  
+        }
+        
+        
                 
         if(isNullorEmpty(response.getMessage())){
             IPInspectDetailRequestDTO respRequest = new IPInspectDetailRequestDTO(req.getIpRec().getIpRecordPk(), false, req.getIpRec().getBusinessUnit(), req.getIpRec().getIpsn());
