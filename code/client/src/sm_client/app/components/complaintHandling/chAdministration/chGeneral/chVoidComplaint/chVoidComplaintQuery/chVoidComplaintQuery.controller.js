@@ -1,10 +1,12 @@
-// LINT_TAG 5BD47220A344F517F860BE47B062E2001A6222A2055A7EA25E9444C2DCF48E22
+// LINT_TAG FB535340A4164001F5D5A503103DF0E0D271123BDE084759FE0CC88DDF4180C4
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
 import ChVoidComplaintController from '../chVoidComplaint.controller'
 import {openPartNumberFindForm} from '../../../../../common/partNumberFindForm/partNumberFindForm.controller';
 import {openCustomerFindForm} from '../../../../../common/customerFindForm/customerFindForm.controller';
+import {openSourceCodeFindForm} from '../../../../../common/sourceCodeFindForm/sourceCodeFindForm.controller';
+import {openComplaintFindForm} from '../../../../../common/complaintFindForm/complaintFindForm.controller';
 class ChVoidComplaintQueryController extends ChVoidComplaintController {
     constructor(chVoidComplaintQueryService, dataService, $state, chVoidComplaintDomain, $stateParams, $q, $scope, $location, $timeout, chVoidComplaintService, messageDialogBoxService) {
         super("chVoidComplaintQuery", chVoidComplaintService, dataService, $state, chVoidComplaintDomain, $stateParams, $q, $scope, $timeout)
@@ -115,7 +117,7 @@ class ChVoidComplaintQueryController extends ChVoidComplaintController {
     }
 
     openPartNumberFindForm(){
-        openPartNumberFindForm(this, true);
+        openPartNumberFindForm(this);
     }
 
     partNumberFindFormGridClickOK(data){
@@ -125,7 +127,7 @@ class ChVoidComplaintQueryController extends ChVoidComplaintController {
 
     openCustomerFindForm(){
         angular.element('#customerQuery').modal('show');
-        openCustomerFindForm(this, true);
+        openCustomerFindForm(this);
     }
 
     customerFindFormGridClickOK(data) {
@@ -133,7 +135,23 @@ class ChVoidComplaintQueryController extends ChVoidComplaintController {
         angular.element('#customerQuery').modal('hide');
     }
 
-    // TODO: complaint Find form
+    openSourceCodeFindForm(){
+        angular.element('#sourceCodeQuery').modal('show');
+        openSourceCodeFindForm(this);
+    }
+
+    sourceCodeFindFormGridClickOK(data) {
+        this.domain.queryData.sourceCode = data[0].sourceCode;
+        angular.element('#sourceCodeQuery').modal('hide');
+    }
+
+    openComplaintFindForm(){
+        openComplaintFindForm(this);
+    }
+
+    complaintFindFormGridClickOK(data) {
+        this.domain.queryData.chnumber = data.chnumber;
+    }
 
 }
 

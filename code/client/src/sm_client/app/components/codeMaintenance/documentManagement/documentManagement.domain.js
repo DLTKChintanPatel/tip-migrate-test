@@ -31,6 +31,7 @@ class DocumentManagementDomain {
         this.isProcessEnable = false;
         this.createNewDisable = false;
         this.saveDataDisable = true;
+        this.filenameUpload = null;
     }
 
     dumpToLog() {

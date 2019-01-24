@@ -18,6 +18,7 @@ import { openDMCategoryFindForm } from '../../../../common/dmCategoryFindForm/dm
 import { openProductGroupFindForm } from '../../../../common/productGroupFindForm/productGroupFindForm.controller';
 import { openProductSubGroupFindForm } from '../../../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
 import { openkeywordFindForm } from '../../../../common/keywordFindForm/keywordFindForm.controller';
+import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
 
 class DmParentDocumentController extends DocumentManagementController {
     constructor(dmParentDocumentService, dataService, documentManagementdomain, $state, $stateParams, $q, $scope, $location, $timeout) {
@@ -256,18 +257,18 @@ class DmParentDocumentController extends DocumentManagementController {
     }
 
     openLocationForm() {
-        // angular.element( '#locationQuery' ).modal( 'show' );
-        // openLocationFindForm( this, null ); // Need to discuss for this param//enums.MODULE_NAME_NC
+        angular.element( '#locationQuery' ).modal( 'show' );
+        openLocationFindForm( this, null ); // Need to discuss for this param//enums.MODULE_NAME_NC
     }
 
     locationFindFormGridClickOK(selectedRow) {
-        // this.dataObject.locationCode = selectedRow[0].locateCode;
-        // angular.element( '#locationQuery' ).modal( 'hide' );
+        this.domain.documentBean.location = selectedRow[0].locateCode;
+        angular.element( '#locationQuery' ).modal( 'hide' );
     }
 
     openFactoryFindForm() {
         angular.element( '#factoryQuery' ).modal( 'show' );
-        openFactoryFindForm( this, "" ); // Need to discuss for this param //"DM"
+        openFactoryFindForm( this ); // Need to discuss for this param //"DM"
     }
 
     factoryFindFormGridClickOK(selectedRow) {
@@ -298,11 +299,27 @@ class DmParentDocumentController extends DocumentManagementController {
     }
 
     openProductSubgroup() {
+        angular.element('#productSubGroupQuery').modal('show');
+        openProductSubGroupFindForm(this);
+    }
 
+    productSubGroupFindFormGridClickOK(selectedRow) {
+        angular.element('#productSubGroupQuery').modal('hide');
+        if (selectedRow && selectedRow[0].productSubgroup) {
+            this.domain.documentBean.productSubgroup = selectedRow[0].productSubgroup;
+        }
     }
 
     openProductgroup() {
+        angular.element('#productGroupQuery').modal('show');
+        openProductGroupFindForm(this)
+    }
 
+    productGroupFindFormGridClickOK(selectedRow) {
+        angular.element('#productGroupQuery').modal('hide');
+        if (selectedRow && selectedRow[0].productGroup) {
+            this.domain.documentBean.productGroup = selectedRow[0].productGroup;
+        }
     }
 
     openDmCategory() {

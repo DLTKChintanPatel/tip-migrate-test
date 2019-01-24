@@ -14,6 +14,7 @@ import {
 import lodash from 'lodash';
 import {openAccessControlModule} from '../../../common/moduleSetup/accessControlModule/accessControlModule.controller';
 import { openNonConformanceModule } from "../../../common/moduleSetup/nonConformanceModule/nonConformanceModule.controller";
+import {openReceivingInspectionModule} from '../../../common/moduleSetup/receivingInspectionModule/receivingInspectionModule.controller';
 
 class MenuItemAccessDetailsController extends MenuItemAccessController {
     constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -383,15 +384,14 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
     openModuleSetup() {
         switch (this.domain.currentSelectedModule) {
             case "AC":
-                {
-                    openAccessControlModule(this);
-                    break;
-                }
+                openAccessControlModule(this);
+                break;
             case "NC":
-                {
-                    openNonConformanceModule(this);
-                    break;
-                }
+                openNonConformanceModule(this);
+                break;
+            case "RI":
+                openReceivingInspectionModule(this);
+                break;
         }
     }
 

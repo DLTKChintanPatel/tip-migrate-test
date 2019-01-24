@@ -1,4 +1,4 @@
-// LINT_TAG 6AEDFF65EA3675A6B643EB4959B582765B6E5FD59656B7A5FC666EDDE7DB0DC2
+// LINT_TAG 52CCD66C1B5DA6372CBB4E9A15466E4AA681537DDDA000D69494F40406ED9A38
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -10,11 +10,15 @@ import chVoidComplaintQueryComponent from './chVoidComplaintQuery.component';
 import chVoidComplaintQueryService from './chVoidComplaintQuery.svc';
 import partNumberFindForm from '../../../../../common/partNumberFindForm/partNumberFindForm';
 import customerFindForm from '../../../../../common/customerFindForm/customerFindForm';
+import sourceCodeFindForm from '../../../../../common/sourceCodeFindForm/sourceCodeFindForm';
+import complaintFindForm from '../../../../../common/complaintFindForm/complaintFindForm';
 
 let chVoidComplaintQuery = angular.module('chVoidComplaintQuery', [
         'ui.router', 'dx', 'ngSanitize', 'app.common',
         partNumberFindForm.name,
         customerFindForm.name,
+        sourceCodeFindForm.name,
+        complaintFindForm.name,
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

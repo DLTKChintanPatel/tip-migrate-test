@@ -1,4 +1,4 @@
-// LINT_TAG 5CDACEA48104D204A8DA0D5EEC41C208EA42116A74FD9AE7441F93FB59E106B6
+// LINT_TAG 5D1D05997BC76BA45632407ED29360C69D27B632D6072C71D41148BB88A27F47
 'use strict';
 import TmClassSchedulingController from '../tmClassScheduling.controller'
 // import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -92,6 +92,34 @@ class TmClassController extends TmClassSchedulingController {
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
+
+        this.classPurposeAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "TM",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
+        this.setupAttachBars( this.classPurposeAttachSettings );
+
+        this.instructorCommentsAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "TM",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
+        this.setupAttachBars( this.instructorCommentsAttachSettings );
     }
 
     openLoginIdForm(contact){
@@ -125,7 +153,23 @@ class TmClassController extends TmClassSchedulingController {
         angular.element('#warningMessLocationCodeFormView').modal('show');
     }
 
+    classPurposeAttachments ( attachmentGrp ) {
+        $log.info( "classPurposeAttachments: ", attachmentGrp );
+        this.domain.currentRecord.attachmentGrp = attachmentGrp;
+        this.domain.currentRecord.isFaiAttachmentRevised = 'T';
+        this.valChanged();
+    }
 
+    instructorCommentsAttachments ( attachmentGrp ) {
+        $log.info( "instructorCommentsAttachments: ", attachmentGrp );
+        this.domain.currentRecord.attachmentGrp2 = attachmentGrp;
+        this.domain.currentRecord.isFaiAttachmentRevised = 'T';
+        this.valChanged();
+    }
+
+    valChanged () {
+        this.domain.setCurrentModified();
+    }
 
 }
 

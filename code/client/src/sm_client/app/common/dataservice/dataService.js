@@ -1,4 +1,4 @@
-// LINT_TAG 59A718094DD6DC1D0D8FAB79069ACB21C9A1DB0D1021BCFFF92FAABB0A8F903F
+// LINT_TAG 89B90EA9A32BBA889CFD01962408073BF937147FCD531D2B835D54141006956F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5744,6 +5744,10 @@ class DataService {
         return this.doPut("ri/splitRiTransact", params);
     }
 
+    listSpcCriteria(params) {
+        return this.doPut('spc/listCriteria', params);
+    }
+
     listSpcSubgroups(params) {
         return this.doPut('spc/listSubgroups', params);
     }
@@ -6036,6 +6040,27 @@ class DataService {
 
     queryIpList(params) {
         return this.doPut('ip/queryIPInspectList', params);
+    }
+
+    getClassSchedulingList(params) {
+        return this.doPut('tm/getTmClassSchedulingList', params);
+    }
+
+    saveOrUpdateReceivingInspectionModule(params) {
+        return this.doPut('savereceivinginspectionmoduledata', params);
+    }
+
+    findFormGetComplaintList(params) {
+        return this.doPut('find/getComplaintList', params);
+    }
+
+	//TM Escalation
+    getTmEscalationList(params) {
+        return this.doPut('tm/getTmEscalationList', params);
+    }
+
+    updateTmEscalation(params) {
+        return this.doPut('tm/updateTmEscalation', params);
     }
 
     static factory($q, $http, restService) {

@@ -562,7 +562,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             var taskPlanTaskCodeTemplateLower = {
                 "templateLLSN": 0,
                 "businessUnit": data[i].businessUnit,
-                "templateULSN": this.domain.selectedTemplateName.templateULSN,
+                "templateULSN": this.domain.selectedTemplateName.templateULSN ? this.domain.selectedTemplateName.templateULSN : this.dataObject.templateULSN,
                 "taskCode": data[i].taskCode,
                 "taskDesc": data[i].taskDesc,
                 "taskPlanMTSN": 0,
@@ -576,9 +576,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             params.isDeleted = false;
             params.dateModified = null;
             params.gtaskPlanTemplateLower.push(taskPlanTaskCodeTemplateLower);
-            // if (this.oldRecord) {
-            //     params.oldRecordKey = this.oldRecord.dmTaskPlanTemplateLowPk ? this.oldRecord.dmTaskPlanTemplateLowPk : 0;
-            // }
+
             } else {
                 if (data[i].dmTaskPlanTemplateLowPk == 0) {
                     this.warningMessage = this.vari[0].ENTER_VALID_TASK_CODE;

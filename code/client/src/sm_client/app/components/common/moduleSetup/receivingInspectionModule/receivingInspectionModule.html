@@ -1,0 +1,168 @@
+<div class="modal" id="receivingInspectionModule" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{ vm.vari[0].RECEIVING_INSPECTION_SETUP }}</h5>
+            </div>
+            <div class="modal-body">
+                <fieldset style="padding: 16px;">
+                    <legend>{{ vm.vari[0].GENERAL_RI_SETUP }}</legend>
+                    <div style="padding: 16px;">
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.receivingInspection.modSpecificMotd"></div>
+                                {{vm.vari[0].MAINTAIN_MODULE_SPECIFIC_MESSAGE_OF_THE_DAY}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.receivingInspection.recordSourceInsp"></div>
+                                {{vm.vari[0].ALLOW_TO_RECORD_SOURCE_INSPECTION}}
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset style="padding: 16px;">
+                    <legend>{{ vm.vari[0].RECEIVING_INSPECTION_SCREEN }}</legend>
+
+                    <div style="padding: 16px;">
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-change="vm.editClosedInspChanged()" ng-model="vm.receivingInspection.editClosedInsp"></div>
+                                {{vm.vari[0].ALLOW_EDIT_OF_CLOSED_INSPECTIONS_WITH_THE_EXCEPTION_OF_QUANTITIES_ON_THE_LOT_RESULTS_TAB}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true, bindingOptions : {disabled:'!vm.receivingInspection.editClosedInsp'}}"
+                                    ng-model="vm.receivingInspection.editClosedQty"></div>
+                                {{vm.vari[0].ALLOW_EDIT_OF_QUANTITIES_FOR_CLOSED_INSPECTIONS_ON_THE_LOT_RESULTS_TAB}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true,  bindingOptions : {disabled:'!vm.receivingInspection.editClosedInsp'}}"
+                                    ng-model="vm.receivingInspection.editClosedSerial"></div>
+                                {{vm.vari[0].ALLOW_EDIT_OF_SERIAL_NUMBERS_FOR_CLOSED_INSPECTIONS_ON_THE_LOT_RESULTS_TAB}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.receivingInspection.alwInspReverse"></div>
+                                {{vm.vari[0].ALLOW_REVERSE_OF_INSPECTIONS_FROM_THE_RECEIVING_INSPECTION_SCREEN }}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.receivingInspection.allowRtv"></div>
+                                {{vm.vari[0].ALLOW_EDIT_OF_RTV}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.receivingInspection.allowScrap"></div>
+                                {{vm.vari[0].ALLOW_EDIT_OF_SCRAP}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.receivingInspection.allowDestroy"></div>
+                                {{vm.vari[0].ALLOW_EDIT_OF_DESTROYED_IN_TEST}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.receivingInspection.allowNcr"></div>
+                                {{vm.vari[0].ALLOW_EDIT_OF_NCR}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.receivingInspection.editQtysOnMaint"></div>
+                                {{vm.vari[0].ALLOW_UPDATE_OF_QUANTITIES_FROM_THE_RECEIVING_INSPECTION_MAINTENANCE_SCREEN}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.receivingInspection.allowEditKeyData"></div>
+                                {{vm.vari[0].ALLOW_EDITING_OF_KEY_DATA}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.receivingInspection.insertCriteria"></div>
+                                {{vm.vari[0].ALLOW_INSERT_EDIT_DELETE_OF_CRITERIA_STEPS_FROM_EXISTING_STARTED_OR_COMPLETED_INSPECTIONS}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.receivingInspection.allowMassUpdateMaster"></div>
+                                {{vm.vari[0].ALLOW_MASS_UPDATE_OF_MASTER_RELATION_RECORD}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.receivingInspection.allowAddRemoveClause"></div>
+                                {{vm.vari[0].ALLOW_ABILITY_TO_ADD_REMOVE_A_QUALITY_CLAUSE_FROM_A_PO_LINE_ITEM}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.receivingInspection.useTemplates"></div>
+                                {{vm.vari[0].ALLOW_USE_OF_TEMPLATES_ON_THE_SET_INSPECTION_PARAMETERS_SCREEN}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.receivingInspection.allowReprocessAutomation"></div>
+                                {{vm.vari[0].ALLOW_RE_PROCESS_FOR_AUTOMATION_FOR_SELECTED_RECEIVERS}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.receivingInspection.allowViewEditInspections"></div>
+                                {{vm.vari[0].ALLOW_VIEW_EDIT_OF_STARTED_COMPLETED_INSPECTIONS_PERFORMED_BY_OTHER_THAN_THE_CURRENTLY_LOGGED_IN_USER}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.receivingInspection.allowConfigCreate"></div>
+                                {{vm.vari[0].ALLOW_USER_TO_CREATE_A_CONFIGURATION_FROM_AN_INSPECTION_TRANSACTION}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.receivingInspection.allowConfigUpdate"></div>
+                                {{vm.vari[0].ALLOW_USER_TO_UPDATE_A_CONFIGURATION_FROM_AN_INSPECTION_TRANSACTION}}
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>{{ vm.vari[0].FAI_DETAIL_ADMINISTRATION }}</legend>
+
+                    <div class="row" style="padding: 16px;">
+                        <label>
+                            <div dx-check-box="{value: true}" ng-model="vm.receivingInspection.allowCheckFaiRecComplete"></div>
+                            {{vm.vari[0].ALLOW_USER_TO_CHECK_FIRST_ARTICLE_INSPECTION_COMPLETE}}
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="row">
+                    <div class="col-sm-6 text-right">
+                        <button id="okButton" type="button" class="btn btn-primary" ng-click="vm.performUpdate()"
+                            ng-attr-title="{{vm.vari[0].OK}}">{{
+                            vm.vari[0].OK }}</button>
+                    </div>
+                    <div class="col-sm-6">
+                        <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL
+                            }}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

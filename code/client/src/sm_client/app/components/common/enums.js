@@ -732,6 +732,10 @@ class Enums {
         // Ch Void Complaint
         this.CH_VOID_COMPLAINT_LIST_GRID_CONTAINER = 'chVoidComplaintListGridContainer';
         this.CH_VOID_COMPLAINT_LIST_GENERIC_NAME = 'chVoidComplaintListGridGenericName';
+
+        //TM Escalation
+        this.TM_ESCALATION_GRID_CONTAINER = 'tmEscalationGridContainer';
+        this.TM_ESCALATION_GRID_GENERIC_NAME = 'tmEscalationGridGenericName';
     }
 }
 

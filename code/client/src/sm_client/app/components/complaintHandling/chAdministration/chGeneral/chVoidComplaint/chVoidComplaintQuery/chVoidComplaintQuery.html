@@ -16,6 +16,10 @@
                             <label>{{vm.vari[0].CH_NUMBER}}</label>
                             <input type="text" capitalize="true" class="form-control" ng-model="vm.domain.queryData.chnumber"
                                 maxlength='10' />
+                            <span ng-click="vm.openComplaintFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
+                                class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -25,6 +29,10 @@
                             <label>{{vm.vari[0].SOURCE_CODE}}</label>
                             <input type="text" capitalize="true" class="form-control" ng-model="vm.domain.queryData.sourceCode"
                                 maxlength='10' />
+                            <span ng-click="vm.openSourceCodeFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
+                                class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -171,3 +179,5 @@
 
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
 <tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
+<tipsourcecodefindform lang="vm.vari[0]" pagescope="vm"></tipsourcecodefindform>
+<tipcomplaintfindform lang="vm.vari[0]" pagescope="vm"></tipcomplaintfindform>

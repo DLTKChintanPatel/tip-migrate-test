@@ -22,10 +22,10 @@ import opendmcategoryFindForm  from '../../../../common/dmCategoryFindForm/dmCat
 import  ProductGroupFindForm  from '../../../../common/productGroupFindForm/productGroupFindForm';
 import  ProductSubGroupFindForm  from '../../../../common/productSubGroupFindForm/productSubGroupFindForm';
 import  openkeywordFindForm  from '../../../../common/keywordFindForm/keywordFindForm';
-
+import  LocationFindForm from '../../../../common/locationFindForm/locationFindForm';
 let dmParentDocument = angular.module('dmparentdocument', [
     'ui.router','dx','ngSanitize','app.common', 'grid','partnumberfindform', 'customerfindform', 'supplierfindform', 'projectfindform', 'contractfindform', 'programfindform',
-     ,FactoryFindForm.name, DepartmentFindForm.name, loginidfindform.name, opendmcategoryFindForm.name, openkeywordFindForm.name, ProductGroupFindForm.name, ProductSubGroupFindForm.name
+     ,FactoryFindForm.name, DepartmentFindForm.name, loginidfindform.name, opendmcategoryFindForm.name, openkeywordFindForm.name, ProductGroupFindForm.name, ProductSubGroupFindForm.name, LocationFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
