@@ -10,9 +10,10 @@ import Grid from '../../../grid/grid';
 import specificCalibrationQueryComponent from './specificCalibrationQuery.component';
 import TipqaUi from '../../../common/tipqaUi/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
+import toolTypeFindFormModule from '../../../common/toolTypeFindForm/toolTypeFindForm';
 
 let SpecificCalibrationQuery = angular.module( 'specificcalibrationquery', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',toolTypeFindFormModule.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

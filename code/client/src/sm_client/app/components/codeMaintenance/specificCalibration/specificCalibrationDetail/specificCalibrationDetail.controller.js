@@ -3,6 +3,7 @@
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
 import GridController from '../../../grid/grid.controller';
+import {openPartNumberFindForm} from '../../../common/partNumberFindForm/partNumberFindForm.controller'
 
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
@@ -900,6 +901,15 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                 break;
         }
         this.okExecute = null;
+    }
+
+    openPartNumberFindForm(){
+        angular.element('#partFamilyQuery').modal('show');//
+        openPartNumberFindForm(this);
+    }
+    partFamilyFindFormGridClickOK(res){
+        angular.element('#partFamilyQuery').modal('hide');
+        this.critRecord.componentPartNumber= res.componentPartNumber;
     }
 }
 

@@ -26,7 +26,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
         if (this.domain.programCodeNcrApprovalData && this.domain.programCodeNcrApprovalData.length > 0) {
             this.programToNotificationRelationGridData = this.domain.programCodeNcrApprovalData;
         } else if (this.domain.selectedProgram) {
-            this.loadProgramToNcrApprovalData();
+           // this.loadProgramToNcrApprovalData();
         }
 
         this.relationDataEdited = false;
