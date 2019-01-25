@@ -5,9 +5,10 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import gtMasterPropertyRecordComponent from './gtMasterPropertyRecord.component';
 import gtMasterPropertyRecordService from './gtMasterPropertyRecord.svc';
-
+import fedSupllyClassificationFindForm from './../../../common/fedSupllyClassificationFindForm/fedSupllyClassificationFindForm';
+import FedSupllyCodeFindForm from './../../../common/fedSupllyCodeFindForm/fedSupllyCodeFindForm';
 let gtMasterPropertyRecord = angular.module('gtMasterPropertyRecord', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', fedSupllyClassificationFindForm.name, FedSupllyCodeFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

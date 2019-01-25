@@ -7,8 +7,8 @@
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCEDURE_CODE}}">{{vm.vari[0].PROCEDURE_CODE}}</label>
                   
-                    <input type="text" class="form-control  has-feedback" ng-model="vm.record.commRefNum"
-                                                ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                    <input type="text" class="form-control has-feedback" ng-model="vm.record.commRefNum"
+                                                ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openProcedureCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                                 class="form-control-feedback">
                                                 <i class="fa fa-ellipsis-v"></i>
                                             </span>
@@ -134,7 +134,7 @@
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_FAMILY}}">{{vm.vari[0].TOOL_FAMILY}}</label>
                         <input type="text" class="form-control has-feedback" ng-model="vm.record.toolFamily"
-                        ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                        ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openAssetFamilyFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                         class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -156,7 +156,8 @@
             
         </div>
 </div>
-   
+<tipprocedurecodefindform lang="vm.vari[0]" pagescope="vm"></tipprocedurecodefindform>
+<tipassetFamilyfindform lang="vm.vari[0]" pagescope="vm"></tipassetFamilyfindform>
 <div class="modal" id="warningMessGTMasterQuery" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">

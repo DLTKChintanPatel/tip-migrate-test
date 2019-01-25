@@ -174,11 +174,10 @@ class FedSupllyClassificationFindFormController {
             showInfoDrilldown(this, caption, params);
         }
     }
-
 }
 
 export function openFedSupllyClassificationFindForm(pageScope, selectionModeMultiple) {
-    angular.element('#findfedSupllyClassificationQueryResultTab').trigger('click');
+    angular.element('#findlogQueryList').trigger('click');
     parentScope = pageScope;
 
     if (selectionModeMultiple) {
