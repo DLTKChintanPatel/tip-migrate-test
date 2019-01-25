@@ -8,7 +8,6 @@ package com.tiptech.tipqadatamodel.aspect;
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqaservices.service.UserInfo;
 import java.lang.reflect.Field;
 import java.sql.Clob;
 import java.util.Date;
@@ -28,8 +27,8 @@ public class AspectUtils {
     @Autowired
     DateUtils dateUtils;
     
-    @Autowired
-    private UserInfo userInfo;
+//    @Autowired
+//    private UserInfo userInfo;
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -60,8 +59,8 @@ public class AspectUtils {
         //Clob c = null;
         gTransactLog.setTransactId(12);
         //String loginid = request.getLoginId();
-        String whoModified = userInfo.getLoginId();
-        gTransactLog.setLoginId(whoModified);
+//        String whoModified = userInfo.getLoginId();
+//        gTransactLog.setLoginId(whoModified);
         
         gTransactLog.setOperation("save");
         gTransactLog.setSourceKey("df");
