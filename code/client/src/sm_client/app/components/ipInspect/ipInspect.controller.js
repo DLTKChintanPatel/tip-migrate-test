@@ -1,4 +1,4 @@
-// LINT_TAG 3485071B6B28F0E4A3014C246E1F7141E4AF0441289D684E61C0E0BA7BA42FA8
+// LINT_TAG 79D76554F6E737F4C269725BCA450AB61599FC7CA604A9609CE643E1BABA2EE3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -898,8 +898,9 @@ class IpInspectController extends ComponentController {
     userSelectedIpRow () {
         this.savingNewIpRecord = false;
         this.checkHistoryModal(this.domain.ipSelectRow);
-        console.log(`this.domain.woInfo.partNumber: ${JSON.stringify(this.domain.woInfo.partNumber)}`);
-        this.dataService.getIPInspectListForPartNumber( this.domain.woInfo.partNumber ).then( data => {
+        // console.log(`this.domain.woInfo.partNumber: ${JSON.stringify(this.domain.woInfo.partNumber)}`);
+        let partNumber = this.domain.woInfo ? this.domain.woInfo.partNumber : this.domain.ipSelectRow.partNumber;
+        this.dataService.getIPInspectListForPartNumber( partNumber ).then( data => {
             this.ipInspectGridData = data.data.records;
             this.continueUserSelectedIpRow();
         }, data => {
@@ -909,7 +910,8 @@ class IpInspectController extends ComponentController {
     }
 
     continueUserSelectedIpRow () {
-        this.dataService.getNCListForPartNumber( this.domain.woInfo.partNumber ).then( data => {
+        let partNumber = this.domain.woInfo ? this.domain.woInfo.partNumber : this.domain.ipSelectRow.partNumber;
+        this.dataService.getNCListForPartNumber( partNumber ).then( data => {
             this.ncGridData = data.data.nonconformanceList;
             if ( this.displayIPInspectList || this.displayNCList ) {
                 angular.element( "#historyModal" ).modal( "show" );

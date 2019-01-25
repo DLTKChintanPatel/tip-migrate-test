@@ -8,8 +8,7 @@
                     <input type="text" maxlength="20" class="form-control" ng-model="vm.record.courseId" ng-change="vm.domain.recordIsEdited()">
                 </div>
                 <div class="col-md-8 col-sm-12">
-                    <label class="wrap-lablel"></label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.courseDesc" ng-change="vm.domain.recordIsEdited()">
+                    <input type="text" maxlength="20" style="margin-top: 19px;" class="form-control" ng-model="vm.record.courseDesc" readonly>
                 </div>
             </fieldset>
         </div>
@@ -43,8 +42,7 @@
                     <input type="text" maxlength="10" class="form-control" ng-model="vm.record.skillLevel" ng-change="vm.domain.recordIsEdited()">
                 </div>
                 <div class="col-md-8 col-sm-12">
-                    <label class="wrap-lablel"></label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.skillDesc" ng-change="vm.domain.recordIsEdited()">
+                    <input type="text" maxlength="20" style="margin-top: 19px;" class="form-control" ng-model="vm.record.skillDesc" readonly>
                 </div>
             </fieldset>
         </div>
@@ -177,105 +175,95 @@
         <div class="col-md-12 col-sm-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INSTRUCTOR_INFO}}">{{vm.vari[0].INSTRUCTOR_INFO}}</legend>
-                <div class="row">
-                    <div class="col-md-4 col-sm-12">
-                        <fieldset class="scheduler-border">
-                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CLASS_BUDGET_COSTS }}">{{vm.vari[0].CLASS_BUDGET_COSTS}}</legend>
-                            <div class="row">
-                                <div class="col-md-10 col-sm-10">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUDGET}}">{{vm.vari[0].BUDGET}}</label>
-                                    <input type="text" maxlength="12" class="form-control" ng-model="vm.record.courseDuration"
-                                        ng-change="vm.domain.recordIsEdited()">
-                                </div>
+                <div class="col-md-4 col-sm-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CLASS_BUDGET_COSTS }}">{{vm.vari[0].CLASS_BUDGET_COSTS}}</legend>
+                        <div class="row">
+                            <div class="col-md-10 col-sm-10">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUDGET}}">{{vm.vari[0].BUDGET}}</label>
+                                <input type="text" maxlength="12" class="form-control" ng-model="vm.record.courseDuration"
+                                    ng-change="vm.domain.recordIsEdited()">
                             </div>
-                            <div class="row">
-                                <div class="pull-left">
-                                    <label>{{vm.vari[0].BUDGET_APPROVED}}</label>
-                                    <div id="budgetApprovedChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
-                                        ng-model="vm.record.budgetApproved"></div>
-                                </div>
+                        </div>
+                        <div class="row">
+                            <div class="pull-left">
+                                <label>{{vm.vari[0].BUDGET_APPROVED}}</label>
+                                <div id="budgetApprovedChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
+                                    ng-model="vm.record.budgetApproved"></div>
                             </div>
-                            <div class="row">
-                                <div class="col-md-10 col-sm-10">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ACTUAL_COST}}">{{vm.vari[0].ACTUAL_COST}}</label>
-                                    <input type="text" maxlength="12" class="form-control" ng-model="vm.record.actualCost"
-                                        ng-change="vm.domain.recordIsEdited()">
-                                </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-10 col-sm-10">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ACTUAL_COST}}">{{vm.vari[0].ACTUAL_COST}}</label>
+                                <input type="text" maxlength="12" class="form-control" ng-model="vm.record.actualCost"
+                                    ng-change="vm.domain.recordIsEdited()">
                             </div>
-                        </fieldset>
-                    </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SURVEY }}">{{vm.vari[0].SURVEY}}</legend>
+                        <div class="row">
+                            <div class="pull-left">
+                                <label>{{vm.vari[0].SURVEY_REQUIRED}}</label>
+                                <div id="surveyReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
+                                    ng-model="vm.record.surveyReq"></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="pull-left">
+                                <label>{{vm.vari[0].FOLLOW_UP_SURVEY_REQ }}</label>
+                                <div id="followupSurveyReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
+                                    ng-model="vm.record.followupSurveyReq"></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-10 col-sm-10">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FOLLOWUP_FREQUENCY}}">{{vm.vari[0].FOLLOWUP_FREQUENCY}}</label>
+                                <input type="text" maxlength="30" class="form-control" ng-model="vm.record.surveyFreq" readonly>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION }}">{{vm.vari[0].REVISION}}</legend>
+                        <div class="row">
+                            <div class="col-md-5 col-sm-5">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
+                                <input type="text" maxlength="30" class="form-control" ng-model="vm.record.surveyFreq" readonly>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-5 col-sm-5">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                                <input type="date" maxlength="30" class="form-control" ng-model="vm.record.dateModified" readonly>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-5 col-sm-5">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                                <input type="text" maxlength="8" class="form-control" ng-model="vm.record.surveyFreq" readonly>
+                            </div>
+                        </div>
+                    </fieldset>
                 </div>
                 <div class="row">
-                    <div class="col-md-4 col-sm-12">
-                        <fieldset class="scheduler-border">
-                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SURVEY }}">{{vm.vari[0].SURVEY}}</legend>
-                            <div class="row">
-                                <div class="pull-left">
-                                    <label>{{vm.vari[0].SURVEY_REQUIRED}}</label>
-                                    <div id="surveyReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
-                                        ng-model="vm.record.surveyReq"></div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="pull-left">
-                                    <label>{{vm.vari[0].FOLLOW_UP_SURVEY_REQ }}</label>
-                                    <div id="followupSurveyReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
-                                        ng-model="vm.record.followupSurveyReq"></div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-10 col-sm-10">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FOLLOWUP_FREQUENCY}}">{{vm.vari[0].FOLLOWUP_FREQUENCY}}</label>
-                                    <input type="text" maxlength="30" class="form-control" ng-model="vm.record.surveyFreq"
-                                        ng-change="vm.domain.recordIsEdited()">
-                                </div>
-                            </div>
-                        </fieldset>
+                        <div class="col-md-3 col-sm-4">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUDGET}}">{{vm.vari[0].BUDGET}}</label>
+                            <input type="text" maxlength="12" class="form-control" ng-model="vm.record.courseDuration" ng-change="vm.domain.recordIsEdited()">
+                        </div>
+                        <div class="pull-left" style="margin-top: 19px;">
+                            <label>{{vm.vari[0].UPDATE_PERSONNEL_TO_SKILL_REL}}</label>
+                            <div id="updatePersonnelToSkillRelChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
+                                ng-model="vm.record.updatePersonnelToSkillRel"></div>
+                        </div>
+                        <div class="col-md-3 col-sm-4">
+                
+                        </div>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-4 col-sm-12">
-                        <fieldset class="scheduler-border">
-                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION }}">{{vm.vari[0].REVISION}}</legend>
-                            <div class="row">
-                                <div class="col-md-5 col-sm-5">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
-                                    <input type="text" maxlength="30" class="form-control" ng-model="vm.record.surveyFreq"
-                                        ng-change="vm.domain.recordIsEdited()">
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-5 col-sm-5">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                                    <input type="date" maxlength="30" class="form-control" ng-model="vm.record.dateModified"
-                                        ng-change="vm.domain.recordIsEdited()">
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-5 col-sm-5">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                                    <input type="text" maxlength="8" class="form-control" ng-model="vm.record.surveyFreq"
-                                        ng-change="vm.domain.recordIsEdited()">
-                                </div>
-                            </div>
-                        </fieldset>
-                    </div>
-                </div>
             </fieldset>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-3 col-sm-4">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUDGET}}">{{vm.vari[0].BUDGET}}</label>
-            <input type="text" maxlength="12" class="form-control" ng-model="vm.record.courseDuration" ng-change="vm.domain.recordIsEdited()">
-        </div>
-        <div class="pull-left">
-            <label>{{vm.vari[0].UPDATE_PERSONNEL_TO_SKILL_REL}}</label>
-            <div id="updatePersonnelToSkillRelChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
-                ng-model="vm.record.updatePersonnelToSkillRel"></div>
-        </div>
-        <div class="col-md-3 col-sm-4">
-
         </div>
     </div>
     <div class="row">
@@ -301,7 +289,7 @@
     </div>
 </div>
 
-<div class="modal" id="warningMessLocationCodeFormView" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" id="warningMessTmClass" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">

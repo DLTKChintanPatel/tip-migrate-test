@@ -1,9 +1,13 @@
-// LINT_TAG 7445FE687BF2D5F1EC01B5847CDDC0AB4F5D3066E3F77731522B2A348B78A418
+// LINT_TAG C4CEC8986CC8872AB25001212037FB76E58FA933F098331D97B45696F93EEE91
 'use strict';
 
 class classSchedulingListService {
     constructor ( dataService ) {
         this.dataService = dataService;
+    }
+
+    getMemoText ( request ) {
+        return this.dataService.getMemo( request ).then( result => result.data );
     }
 
     static factory ( dataService ) {

@@ -1,4 +1,4 @@
-// LINT_TAG DD5829259B755C7E04CAD1B2DBB17D553F9E0F0ECF192B58B1667953F376B391
+// LINT_TAG 273CE9725201A964FAD7EA3C571FC34A997118C2CE15C73F309806C91F6ACFBD
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
@@ -40,6 +40,13 @@ class ClassSchedulingQueryController extends TmClassSchedulingController {
                     angular.element('#warningMessLocationCodeQuery').modal('show');
                 } else {
                     this.domain.originalGridData = data.tmClassScheduleDTO;
+                    if(this.domain.originalGridData){
+                        for(var i = 0; i < this.domain.originalGridData.size; i++){
+                            this.domain.originalGridData[i].plannedStartDate = this.frmtDateToDate( this.domain.originalGridData[i].plannedStartDate );
+                            this.domain.originalGridData[i].plannedEndDate = this.frmtDateToDate( this.domain.originalGridData[i].plannedEndDate );
+                            this.domain.originalGridData[i].dateModified = this.frmtDateToDate( this.domain.originalGridData[i].dateModified );
+                        }
+                    }
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();
