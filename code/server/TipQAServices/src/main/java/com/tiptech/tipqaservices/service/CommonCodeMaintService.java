@@ -4637,8 +4637,27 @@ public class CommonCodeMaintService {
     }
 
     public List<String> getAllTablesName() {
+       
         List<String> list = tablesNameDAO.getAllTablesName();
+        //generate csv file for the list of tables
+       /*
+        try{
+        for(String tableName:list){
+            tablesNameDAO.writeCSVFile(tableName);
+            tablesNameDAO.readCSVFile(tableName);
+            //stop after first iteration for demo purpose
+            break;
+            }
+        }catch(Exception e){
+            e.printStackTrace();
+        } */
+       tablesNameDAO.saveDataToDatabase("D:\\pankaj\\Personal\\GT_COMM_TO_CRIT.csv");
+       
         return list;
     }
-
+//    public String saveCSVToDatabase(String fileName){
+//        tablesNameDAO.saveDataToDatabase(fileName);
+//        return "Success";
+//    }
+    
 }
