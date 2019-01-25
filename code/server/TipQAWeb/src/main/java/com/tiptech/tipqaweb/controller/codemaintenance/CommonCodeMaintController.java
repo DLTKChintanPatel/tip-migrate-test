@@ -1626,7 +1626,7 @@ public class CommonCodeMaintController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-          AspectUtils.getFieldNamesAndValues(req, response);
+//          AspectUtils.getFieldNamesAndValues(req, response);
         return response;
         
     }
