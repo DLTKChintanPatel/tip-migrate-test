@@ -3399,7 +3399,7 @@ public class CommonCodeMaintController {
     }
     @RequestMapping(value="/cm/saveCSVToDatabase",method=RequestMethod.PUT)
     public String saveCSVToDatabase(String fileName){
-        commonCodeMaintService.saveCSVToDatabase(fileName);
+        //commonCodeMaintService.saveCSVToDatabase(fileName);
         return "Success";
     }
 }
