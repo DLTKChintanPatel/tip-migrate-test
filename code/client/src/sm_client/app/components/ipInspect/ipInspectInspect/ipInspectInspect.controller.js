@@ -1,4 +1,4 @@
-// LINT_TAG 8854ED53C38D6EA99E7196F279ACB48AF0F26C3D139649D12EC39362D83CB14
+// LINT_TAG 15CE6852EF9A5D2A92A4EAAAC5D47E3BC3333E1EBA05F812D91B82F4D8A25722
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1627,7 +1627,7 @@ class IpInspectInspectController extends IpInspectController {
                     let multiComplete = 0;
                     let multiFailed = 0;
                     for (var i=0;i<dupRows.length;i++){
-                        if(dupRows[i].measure != null && this.isMeasurementPass(dupRows[i].measure, dupRows[i].specMin, dupRows[i].specMax, dupRows[i].specMax.toleranceType) ){
+                        if(dupRows[i].measure != null && this.isMeasurementPass(dupRows[i].measure, dupRows[i].specMin, dupRows[i].specMax, dupRows[i].toleranceType) ){
                             multiComplete++;
                             data.isMesurementFailed = false;
                         }else if(dupRows[i].measure != null){
@@ -1648,7 +1648,7 @@ class IpInspectInspectController extends IpInspectController {
                         }
                     }
                     if(totalDone < 2){
-                        if(data.measure != null && this.isMeasurementPass(data.measure, data.specMin, data.specMax, data.specMax.toleranceType) ){
+                        if(data.measure != null && this.isMeasurementPass(data.measure, data.specMin, data.specMax, data.toleranceType) ){
                             data.passQty++;
                             data.isMesurementFailed = false;
                         }else if(data.measure != null){
