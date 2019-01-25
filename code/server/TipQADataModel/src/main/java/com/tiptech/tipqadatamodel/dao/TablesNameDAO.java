@@ -1,13 +1,9 @@
+// LINT_TAG 9F6F49DA1DAC2306C17F0FF9FC0EF72EFAB9E7C9C41093ECC3D35922DD1DA1F3
 package com.tiptech.tipqadatamodel.dao;
 
 
-import com.opencsv.CSVReader;
-import com.opencsv.CSVReaderBuilder;
-import com.opencsv.CSVWriter;
 import com.tiptech.tipqadatamodel.domain.GtCommToCrit;
 import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
@@ -15,7 +11,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 
@@ -30,9 +25,9 @@ public class TablesNameDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
-    @Autowired
-    private TablesNameDAO tablesNameDAO;
-    @Autowired
+    //@Autowired
+    //private TablesNameDAO tablesNameDAO;
+    
     private GtCommToCrit gtCommToCrit;
 
     public List<String> getAllTablesName() {
@@ -54,18 +49,18 @@ public class TablesNameDAO {
                 tableName = resultSet.getString(3);
                 // list.add(tableName);
                 System.out.println(tableName);
-                break;
+                //break;
             }
             ResultSet result = databaseMetaData.getColumns(null, null, tableName, "BUSINESS_UNIT");
             while (result.next()) {
                 String columnName = result.getString(4);
-                if (columnName.equals("BUSINESS_UNIT")) {
+                if ("BUSINESS_UNIT".equals (columnName)) {
                     list.add(tableName);
                 } else {
                 }
                 System.out.println(columnName);
                // tablesNameDAO.writeCSVFile(sessionImpl, tableName);
-                break;
+                //break;
             }
 
             TablesNameDAO.close(resultSet, sessionImpl, connection);
@@ -79,7 +74,7 @@ public class TablesNameDAO {
 
     public void writeCSVFile(String tableName) throws IOException {
 
-        Session session=sessionFactory.getCurrentSession();
+        //Session session=sessionFactory.getCurrentSession();
         // first create file object for file placed at location 
         // specified by filepath 
         //String filePath = "D:\\pankaj\\Personal\\DEMRecords.csv";
@@ -96,7 +91,7 @@ public class TablesNameDAO {
                             }
         
                         
-        String sql = "SELECT * FROM " + tableName + " WHERE BUSINESS_UNIT='DEM'";
+        /*String sql = "SELECT * FROM " + tableName + " WHERE BUSINESS_UNIT='DEM'";
         SQLQuery query = session.createSQLQuery(sql);
         // Create List to storage the records
         List list = query.list();
@@ -120,7 +115,7 @@ public class TablesNameDAO {
         } catch (IOException e) {
            
             e.printStackTrace();
-        }
+        }*/
 
     }
     
