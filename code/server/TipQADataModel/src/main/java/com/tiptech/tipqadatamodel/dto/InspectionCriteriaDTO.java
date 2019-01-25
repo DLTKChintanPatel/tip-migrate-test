@@ -1,3 +1,4 @@
+// LINT_TAG D8EF72DDFF04867A4B49E6D5C85247BB701B2B77BE8FBF4D45F1E9C0DB9BE2AA
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -77,6 +78,7 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private String classification;
     private byte[] attachment;
     private String firstarticle;
+    private Long spcCritSn;
 
     public byte[] getAttachment() {
         return attachment;
@@ -567,6 +569,14 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
 
     public void setFirstarticle ( String firstarticle ) {
         this.firstarticle = firstarticle;
+    }
+
+    public Long getSpcCritSn() {
+        return spcCritSn;
+    }
+
+    public void setSpcCritSn(Long spcCritSn) {
+        this.spcCritSn = spcCritSn;
     }
     
     @Override

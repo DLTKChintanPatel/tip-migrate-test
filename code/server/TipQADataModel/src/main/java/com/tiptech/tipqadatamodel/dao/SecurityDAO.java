@@ -1,4 +1,4 @@
-// LINT_TAG 4F74222131ACC247378FC652F9612C5DA491586DC38FD06FCC20AA2B8EFAF447
+// LINT_TAG 7567DD90D7B9E29487889AE7CA1D189DEC43F9BCEBC88CE42D1C6A695731C342
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
+import com.tiptech.tipqadatamodel.domain.RiPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
@@ -24,6 +25,7 @@ import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -160,7 +162,10 @@ public class SecurityDAO extends BaseDAO {
      * @param businessUnit
      * @return MenuAccessDataDTO raw menu item access settings.
      */
-    public MenuAccessDataDTO getMenuAccess(List securityGroupList, String businessUnit) {
+    public MenuAccessDataDTO getMenuAccess(List securityGroupList, String businessUnit, List<String> modules, List<Long> gtsnGroup) {
+        if(modules == null || modules.isEmpty()) {
+            modules = new ArrayList<>(Arrays.asList("GT", "CH", "DM", "SR", "PS", "AM", "IP", "CA", "NC", "RI","SFE", "SN", "MD", "AC", "SPC", "TM"));
+        }
         StringBuilder sb = new StringBuilder(2000);
         sb.append("SELECT MA.ACCESS_TYPE, MNU.MENU_ITEM, MA.MODULE_TYPE, MNU.PARENT_MENU_ID ");
         sb.append("FROM AC_MODULE_ACCESS MA, AC_MENU MNU ");
@@ -171,7 +176,10 @@ public class SecurityDAO extends BaseDAO {
         sb.append("AND MNU.MENU_TYPE in ('T','F') ");
         sb.append("AND (MA.ACCESS_TYPE in ('E','V')) ");
         //Add new modules as we go long in WEB
-        sb.append("AND (MA.MODULE_TYPE in ('GT', 'CH', 'DM', 'SR', 'PS', 'AM', 'IP', 'CA', 'NC', 'RI','SFE', 'SN', 'MD', 'AC', 'SPC', 'TM')) ");
+        sb.append("AND (MA.MODULE_TYPE in (:MODULES)) ");
+        if(gtsnGroup != null && !gtsnGroup.isEmpty()) {
+            sb.append("AND MA.AC_GTSN in (:GTSN) ");
+        }
         sb.append("AND (MNU.MENU_ITEM IS NOT NULL) ");
         sb.append("ORDER BY MNU.MODULE_TYPE, MNU.MENU_ITEM ");
 
@@ -179,6 +187,10 @@ public class SecurityDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameterList("SECURITYGROUP", securityGroupList);
+        query.setParameterList("MODULES", modules);
+        if(gtsnGroup != null && !gtsnGroup.isEmpty()) {
+            query.setParameterList("GTSN", gtsnGroup);
+        }
         List menuAccessList = query.list();
         MenuAccessDataDTO menuAccessDataDTO = new MenuAccessDataDTO();
         List<MenuItemDTO> menuItemList = new ArrayList();
@@ -297,6 +309,7 @@ public class SecurityDAO extends BaseDAO {
         return acIdSupplierRel;
     }
 
+    //# Module Setup Methods Starts
     public AcPwadmin getAccessControlModuleData(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcPwadmin.class);
@@ -365,6 +378,42 @@ public class SecurityDAO extends BaseDAO {
         return ncPwAdmin;
     }
 
+    public RiPwadmin getReceivingInspectionModuleData(String securityGroup, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiPwadmin.class);
+        cr.add(Restrictions.eq("securityGroup", securityGroup));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        RiPwadmin riPwadmin = (RiPwadmin) cr.uniqueResult();
+        return riPwadmin;
+    }
+
+    public RiPwadmin saveOrUpdateReceivingInspectionModule(RiPwadmin riPwadmin) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout( 1000 );
+            if(riPwadmin.getRiPwadminPk()== 0){
+                session.save(riPwadmin);
+                riPwadmin.setRiPwadminPk(riPwadmin.getRiPwadminPk() + 1);
+            } else {
+                session.update( riPwadmin );
+            }
+            transaction.commit();
+            session.close();
+        } catch ( Exception e ) {
+            if ( transaction != null ) {
+                transaction.rollback();
+            }
+
+            session.close();
+            throw e;
+        }
+
+        return riPwadmin;
+    }
+    //# Module Setup Methods Ends
+    
     public List getAllowTypes(String businessUnit, List<String> businessUnitList, List<String> securityGroupList, String typeField, String typeSecurityTable, String allowDenyField, String allowTypeField){
         StringBuilder businessUnitListStr = new StringBuilder();
         for (int i=0; i<businessUnitList.size(); i++){

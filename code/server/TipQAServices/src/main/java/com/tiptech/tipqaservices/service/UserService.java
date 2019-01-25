@@ -1,4 +1,4 @@
-// LINT_TAG 9ADB33C521155F26EF9AC442C02C0DD6624640E6022704E1757E4D68E6349AFA
+// LINT_TAG 5D63FB8D0071ED58D7826B30D168FBC521975AE1484A5D8C7D82B4A447022B52
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -52,6 +52,8 @@ import com.tiptech.tipqaservices.enums.AccessPrivilege;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.UserPref;
+import com.tiptech.tipqaservices.dto.GtMenuItemAccessRequestDTO;
+import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
 import com.tiptech.tipqaservices.dto.OtherUserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectListRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateUserSkillsResponseDTO;
@@ -413,7 +415,7 @@ public class UserService {
         // ---------------------------------------
         // Adding menu security
         //userLoginResponseDTO.setSecurityGroupMap(consolidatedSecurityGroupMap);
-        MenuAccessDataDTO menuData = securityDAO.getMenuAccess(securityGroupList, businessUnitName);
+        MenuAccessDataDTO menuData = securityDAO.getMenuAccess(securityGroupList, businessUnitName, null, null);
         Map menuAccessMap = getConsolidatedBestMenuItemAccessMap(menuData);
         userLoginResponseDTO.setMenuAccessMap(menuAccessMap);
 
@@ -1064,6 +1066,15 @@ public class UserService {
         response.setOperationRecord(operationRecord);
         response.setHasSkills(hasSkill);
         response.setClockOn(clockOn);
+        return response;
+    }
+    
+    public MenuItemAccessMapRespDTO getMenuItemAccessForGT(GtMenuItemAccessRequestDTO req) {
+        MenuItemAccessMapRespDTO response = new MenuItemAccessMapRespDTO();
+        List<String> moduleNames = new ArrayList<>(Arrays.asList("GT"));
+        MenuAccessDataDTO menuData = securityDAO.getMenuAccess(userInfo.getSecurityGroups(), req.getBusinessUnit(), moduleNames, req.getGtsnGroup() );
+        Map gtMenuItemAccessMap = getConsolidatedBestMenuItemAccessMap(menuData);
+        response.setMenuItemAccess(gtMenuItemAccessMap);
         return response;
     }
     

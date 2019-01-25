@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dto.GDmVendorRelationRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
+import org.hibernate.Query;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -97,12 +98,15 @@ public class GDmVendorRelDAO {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT DISTINCT GDMV.G_DM_VENDOR_REL_PK,GDMV.DMSN,GDMV.SUPPLIER,GDMV.SITE_CODE ,GDMV.BUSINESS_UNIT,GDMV.WHO_MODIFIED,GDMV.DATE_MODIFIED,GDMV.DMSN_BUSINESS_UNIT,GV.V_NAME,GV.SR_CATEGORY,GV.V_TYPE  FROM G_DM_VENDOR_REL GDMV,G_VENDOR GV WHERE GDMV.SUPPLIER=GV.V_NUMBER AND GDMV.DMSN=:DMSN AND GDMV.DMSN_BUSINESS_UNIT=:DMSN_BUSINESS_UNIT ");
 
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        //Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.withOptions().interceptor(new DmInterceptor()).openSession();
+        
+        Query  nativequerySQLQuery = session.createSQLQuery(sql.toString());
+        //Query  nativequerySQLQuery= session.createQuery(sql.toString(), GDmVendorRel.class);
         List<GDmVendorRelationRequestDTO> result = new ArrayList<>();
-        query.setParameter("DMSN", dmsn);
-        query.setParameter("DMSN_BUSINESS_UNIT", businessUnit);
-        List<Object[]> resultList = query.list();
+        nativequerySQLQuery.setParameter("DMSN", dmsn);
+        nativequerySQLQuery.setParameter("DMSN_BUSINESS_UNIT", businessUnit);
+        List<Object[]> resultList = nativequerySQLQuery.list();
         for (Object[] element : resultList) {
             GDmVendorRelationRequestDTO record = new GDmVendorRelationRequestDTO(element);
             result.add(record);

@@ -1,4 +1,4 @@
-// LINT_TAG F025F30488D965B89AE555C140FCED69A87AE8FCFE2D1A91421657D0AA3B0286
+// LINT_TAG 8AEEA4E1095F5AA6F88DCFC6B1A9F29637B4B7D6752C0DCF8AB722DBAC71305C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1026,15 +1026,14 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append(" AND CRIT_REV = ");
         sql.append("  (SELECT MAX (CRIT_REV)");
         sql.append("   FROM RI_COMM_CRIT_HIST b");
-        sql.append("   WHERE b.CRIT_SN       = RI_COMM_CRIT.CRIT_SN");
-        sql.append("     AND b.BUSINESS_UNIT = RI_COMM_CRIT.BUSINESS_UNIT");
+        sql.append("   WHERE b.CRIT_CODE       = COMM.CRIT_CODE");
+        sql.append("     AND b.BUSINESS_UNIT = COMM.BUSINESS_UNIT");
         sql.append("     AND CRIT_STATUS     = 'A')");
-        sql.append("  ) ");
         sql.append("  AND EXISTS ");
         sql.append("  (SELECT CRIT_SN ");
         sql.append("   FROM RI_COMM_CRIT c");
-        sql.append("   WHERE c.CRIT_CODE     = RI_COMM_CRIT.CRIT_CODE");
-        sql.append("     AND c.BUSINESS_UNIT = RI_COMM_CRIT.BUSINESS_UNIT ");
+        sql.append("   WHERE c.CRIT_CODE     = COMM.CRIT_CODE");
+        sql.append("     AND c.BUSINESS_UNIT = COMM.BUSINESS_UNIT) ");
         return sql;
     }
     

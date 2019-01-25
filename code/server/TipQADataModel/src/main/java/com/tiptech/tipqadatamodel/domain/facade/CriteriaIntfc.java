@@ -1,3 +1,4 @@
+// LINT_TAG DA3ABEE4419ECC63D5D864660A7EF26B911877DEDB691DD3AE63370D0BA450B0
 package com.tiptech.tipqadatamodel.domain.facade;
 
 import java.math.BigDecimal;
