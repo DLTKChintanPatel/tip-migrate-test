@@ -1626,7 +1626,7 @@ public class CommonCodeMaintController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-          AspectUtils.getFieldNamesAndValues(req, response);
+//          AspectUtils.getFieldNamesAndValues(req, response);
         return response;
         
     }
@@ -3396,5 +3396,10 @@ public class CommonCodeMaintController {
             logger.error(e.getMessage(), e);
         }
         return list;
+    }
+    @RequestMapping(value="/cm/saveCSVToDatabase",method=RequestMethod.PUT)
+    public String saveCSVToDatabase(String fileName){
+        commonCodeMaintService.saveCSVToDatabase(fileName);
+        return "Success";
     }
 }
