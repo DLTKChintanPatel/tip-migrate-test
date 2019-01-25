@@ -1,4 +1,4 @@
-// LINT_TAG 9F6F49DA1DAC2306C17F0FF9FC0EF72EFAB9E7C9C41093ECC3D35922DD1DA1F3
+// LINT_TAG 3055E9610480E169B414DBAD0A8C6C9AB2DF03D6FE7F2BE12DA96050304F9FA
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -179,7 +179,7 @@ public class TablesNameDAO {
      
      public void saveDataToDatabase(String fileName){
          Session session=sessionFactory.openSession();
-         List<GtCommToCrit> list=gtCommToCrit.readGtCommToCritFromCSV(fileName);
+         List<GtCommToCrit> list= gtCommToCrit.readGtCommToCritFromCSV(fileName);
          for(GtCommToCrit gtComm: list){
              session.save(gtComm);
          }
