@@ -298,7 +298,7 @@ public class RiCriteriaDAO extends BaseDAO{
 //        else{
         sql.append( " FROM RI_CRITERIA WHERE CRIT_CODE <> 'DFLT' \n" );
         sql.append(this.getRiSpecCritQueryString( partNumber, supplier, partRevision, customerNumber, siteCode, manufacturer, poNumber, poLine));
-        sql.append(" AND CRIT_REV = (").append("SELECT MAX(REIT_REV) FROM RI_CRITERIA WHERE CRIT_CODE <> 'DFLT' \n");
+        sql.append(" AND CRIT_REV = (").append("SELECT MAX(CRIT_REV) FROM RI_CRITERIA WHERE CRIT_CODE <> 'DFLT' \n");
         sql.append(this.getRiSpecCritQueryString( partNumber, supplier, partRevision, customerNumber, siteCode, manufacturer, poNumber, poLine)).append(")");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();

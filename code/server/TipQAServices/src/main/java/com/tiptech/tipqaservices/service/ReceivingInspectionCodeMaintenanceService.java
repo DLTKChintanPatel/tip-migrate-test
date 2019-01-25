@@ -441,9 +441,13 @@ public class ReceivingInspectionCodeMaintenanceService {
                 long instMtsn = memoService.saveMemoHtml("RI", riCriteria.getBusinessUnit(), riCriteria.getInstText(), riCriteria.getInstMtsn());
                 riCriteria.setInstMtsn(instMtsn);
             }
+            
+            if( request.isIsCreating() ) {
+                setRiCriteriaDefaults(riCriteria);
+            }
            
             //add spc critieria 
-            if(riCriteria.getSpcCritSn() == -1) {
+            if(riCriteria.getSpcCritSn() != null && riCriteria.getSpcCritSn() == -1) {
                 SpcCriteria spcCriteria = new SpcCriteria();
                 String[] excluded = {"spcCriteriaPk", "critSn", "instMtsn", "attachmentGrp", "critRev"};
                 copyProperties(riCriteria, spcCriteria, excluded);
@@ -509,6 +513,21 @@ public class ReceivingInspectionCodeMaintenanceService {
 
         return tempMessage.trim();
         
+    }
+    
+    private void setRiCriteriaDefaults( RiCriteria rec ) {
+        if(rec.getPeriodicInsp() == null){
+            rec.setPeriodicInsp("F");
+        }
+        if(rec.getAppliesToCertify() == null){
+            rec.setAppliesToCertify("F");
+        }
+        if(rec.getSourceInsp() == null){
+            rec.setSourceInsp("F");
+        }
+        if(rec.getRStatus() == null){
+            rec.setRStatus("A");
+        }
     }
     
     private void initializeOrUpdateRiCrit(SaveDeleteRiSpecCritRequestDTO request, RiCriteria riCriteria, RiSetup ipSetup) {
