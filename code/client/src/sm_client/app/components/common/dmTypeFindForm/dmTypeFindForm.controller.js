@@ -16,7 +16,7 @@ class DmTypeFindFormController{
         this.initialize();
     }
 
-    initialize(){
+    initialize() {
         this.departmentListGridConfig = this.getDepartmentListGridConfig();
         this.departmentListGridData = [];
         this.findForm ={}
@@ -30,11 +30,11 @@ class DmTypeFindFormController{
         return false
     }
 
-    findDmTypeCodes (){
+    findDmTypeCodes () {
         angular.element('#fndDeptListTab').trigger('click');
         this.departmentListGridData = [];
-        let params ={
-            dmTypeCode: this.findForm.departmentNumber ? this.findForm.departmentNumber : null,
+        let params = {
+            dmTypeCode: this.findForm.dmTypeCode ? this.findForm.dmTypeCode : null,
             businessUnit: this.userData.businessUnit,
             typeDesc: this.findForm.typeDesc ? this.findForm.typeDesc : null
         }

@@ -2399,6 +2399,17 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap["TMfrmTMTrainingType575"] ? this.userData.menuAccessMap["TMfrmTMTrainingType575"].accessType : "N"
                                     },
                                 ]
+                            },
+                            {
+                                "name": lang.GENERAL,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTmEscalation598'),
+                                        "name": lang.ESCALATION,
+                                        "url": "app.tmescalation.tmescalationquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTmEscalation598"] ? this.userData.menuAccessMap["TMfrmTmEscalation598"].accessType : "N"
+                            }
+                        ]
                             }
                         ]
                     },

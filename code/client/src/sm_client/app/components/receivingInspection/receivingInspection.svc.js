@@ -1,4 +1,4 @@
-// LINT_TAG CA2B349B4512512917B3735791C0102342EA13A2A49D80DDB5B2396CA339432C
+// LINT_TAG 4B5CED96F9F18295A3FCDC432B7382A510CB6C828BCD3700EB086F10F9888868
 'use strict';
 
 class ReceivingInspectionService {
@@ -48,6 +48,22 @@ class ReceivingInspectionService {
 
     riReverseRiRecord(params) {
         return this.dataService.riReverseRiRecord(params).then(result => result.data);
+    }
+
+    saveOrUpdateSpcSession(request) {
+        return this.dataService.saveOrUpdateSpcSession(request).then(result => result.data);
+    }
+
+    registerSpcNumResult(request) {
+        return this.dataService.registerSpcNumResult(request).then(result => result.data);
+    }
+
+    listSpcSetups(request) {
+        return this.dataService.listSpcSetups(request).then(result => result.data);
+    }
+
+    listSpcCriteria(request) {
+        return this.dataService.listCriteria(request).then(result => result.data);
     }
 
     getPurchasingDetailsColumns(lang) {

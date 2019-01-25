@@ -6,7 +6,6 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import dmEscalationQueryComponent from './dmEscalationQuery.component';
 import dmEscalationQueryService from './dmEscalationQuery.svc';
-import  openNcNumberFindForm  from '../../../common/nonconformanceFindForm/nonconformanceFindForm';
 import openDepartmentFindForm from '../../../common/departmentFindForm/departmentFindForm';
 import dmTypeFindForm from '../../../common/dmTypeFindForm/dmTypeFindForm';
 import  dmNumberFindForm  from '../../../common/dmNumberFindForm/dmNumberFindForm';

@@ -2,7 +2,6 @@
 'use strict';
 import $log from 'hlog';
 import dmEscalationController from '../dmEscalation.controller';
-import { openNonconformanceFindForm } from '../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
 import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
 import { openDmTypeFindForm } from '../../../common/dmTypeFindForm/dmTypeFindForm.controller.js';
 import { openDmNumberFindForm } from '../../../common/dmNumberFindForm/dmNumberFindForm.controller.js';
@@ -99,15 +98,6 @@ class dmEscalationQueryController extends dmEscalationController {
     }
 
     //Find Form Start
-    openNcNumber() {
-        angular.element('#nonconformanceQuery').modal('show');
-        openNonconformanceFindForm(this);
-    }
-
-    nonconformanceFindFormGridClickOK(rowData){
-        angular.element('#nonconformanceQuery').modal('hide');
-        this.queryData.ncnumber = rowData.ncnumber;
-    }
     openDepartmentFindForm() {
         angular.element( '#dmNumberQuery' ).modal( 'show' );
         openDmNumberFindForm( this );

@@ -7,6 +7,7 @@ import menuItemAccessDetailsComponent from './menuItemAccessDetails.component';
 import menuItemAccessDetailsService from './menuItemAccessDetails.svc';
 import accessControlModule from '../../../common/moduleSetup/accessControlModule/accessControlModule';
 import nonConformanceModule from '../../../common/moduleSetup/nonConformanceModule/nonConformanceModule';
+import receivingInspectionModule from '../../../common/moduleSetup/receivingInspectionModule/receivingInspectionModule';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
@@ -18,7 +19,8 @@ let menuItemAccessDetails = angular.module('menuItemAccessDetails', [
         'ui.router',
         'ui.bootstrap', 'dx', 'ngSanitize', 'ui.sortable',
         accessControlModule.name,
-        nonConformanceModule.name
+        nonConformanceModule.name,
+        receivingInspectionModule.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

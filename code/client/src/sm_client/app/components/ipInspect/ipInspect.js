@@ -1,4 +1,4 @@
-// LINT_TAG 63585A494D1B3F74B924D4493A0B3C658DA79B31D3C94DB3AE6FF4029B8D3C39
+// LINT_TAG A2F4585C5146F3E33EBEF130A92D6935E28FD39EBE3EE9B8DB7E5ABE06AA9E93
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -20,6 +20,7 @@ import ContractFindForm from '../common/contractFindForm/contractFindForm';
 import WarehouseFindForm from '../common/warehouseFindForm/warehouseFindForm';
 import TwoPaneForm from '../common/twoPaneForm/twoPaneForm';
 import SfeClock from '../common/sfeClock/sfeClock';
+import messageDialogBox from '../messageDialogBox/messageDialogBox';
 
 import ipInspectComponent from './ipInspect.component';
 
@@ -42,7 +43,8 @@ let ipInspectModule = angular.module( 'app.ipinspect', [
     ipInspectResult.name,
     ipInspectInspect.name,
     ipInspectIdent.name,
-    ipInspectList.name
+    ipInspectList.name,
+    messageDialogBox.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

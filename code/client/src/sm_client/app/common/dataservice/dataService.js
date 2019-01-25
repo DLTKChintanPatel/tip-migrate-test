@@ -5750,6 +5750,10 @@ class DataService {
         return this.doPut("ri/splitRiTransact", params);
     }
 
+    listSpcCriteria(params) {
+        return this.doPut('spc/listCriteria', params);
+    }
+
     listSpcSubgroups(params) {
         return this.doPut('spc/listSubgroups', params);
     }
@@ -6042,6 +6046,27 @@ class DataService {
 
     queryIpList(params) {
         return this.doPut('ip/queryIPInspectList', params);
+    }
+
+    getClassSchedulingList(params) {
+        return this.doPut('tm/getTmClassSchedulingList', params);
+    }
+
+    saveOrUpdateReceivingInspectionModule(params) {
+        return this.doPut('savereceivinginspectionmoduledata', params);
+    }
+
+    findFormGetComplaintList(params) {
+        return this.doPut('find/getComplaintList', params);
+    }
+
+	//TM Escalation
+    getTmEscalationList(params) {
+        return this.doPut('tm/getTmEscalationList', params);
+    }
+
+    updateTmEscalation(params) {
+        return this.doPut('tm/updateTmEscalation', params);
     }
 
     static factory($q, $http, restService) {

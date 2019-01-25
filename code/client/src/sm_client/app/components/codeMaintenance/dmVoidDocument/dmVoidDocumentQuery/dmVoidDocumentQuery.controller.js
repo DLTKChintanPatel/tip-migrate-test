@@ -4,7 +4,6 @@ import $log from 'hlog';
 import dmVoidDocumentController from '../dmVoidDocument.controller';
 import { openNonconformanceFindForm } from '../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
-import { openDmTemplateFindForm } from '../../../common/dmTemplateFindForm/dmTemplateFindForm.controller';
 import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
 import { openDMCategoryFindForm } from '../../../common/dmCategoryFindForm/dmCategoryFindForm.controller';
 import { openDmNumberFindForm } from '../../../common/dmNumberFindForm/dmNumberFindForm.controller.js';
@@ -110,32 +109,6 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
         this.$state.go('app.dmvoiddocument.dmvoiddocumentlist');
     }
 
-    //Find Form Start
-    // openNcNumber() {
-    //     angular.element('#nonconformanceQuery').modal('show');
-    //     openNonconformanceFindForm(this);
-    // }
-
-
-    // nonconformanceFindFormGridClickOK(rowData){
-    //     angular.element('#nonconformanceQuery').modal('hide');
-    //     this.queryData.ncnumber = rowData.ncnumber;
-    // }
-
-    // openLoginIdForm() {
-    //     angular.element('#nonconformanceQuery').modal('show');
-    //     openLoginIdFindForm(this);
-    // }
-
-    // loginIdFindFormGridClickOK(data) {
-    //     angular.element('#nonconformanceQuery').modal('hide');
-    //     if(this.loginIdFind == "assignedTo"){
-    //         this.record.assignedTo = data[0].loginId;
-    //     }
-    //     else{
-    //         this.record.toBeAudited = data[0].loginId;
-    //     }
-    // }
     lookupAssignedTo(from) {
         $log.info("lookupAssignedTo");
         this.from = from;
@@ -153,25 +126,23 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
         }
     }
 
-    openDmTemplateForm() {
-        angular.element('#nonconformanceQuery').modal('show');
-        openDmTemplateFindForm(this);
-    }
-
     openDepartmentFindForm() {
         angular.element('#departmentQuery').modal('show');
         openDepartmentFindForm(this);
     }
+
     departmentFindFormGridClickOK(selectedRows) {
         if (selectedRows != null && selectedRows[0] != null) {
             this.queryData.deptNumber = selectedRows[0].deptNumber;
         }
         angular.element('#departmentQuery').modal('hide');
     }
+
     openDMCategoryFindForm() {
         angular.element('#dmCategoryQuery').modal('show');
         openDMCategoryFindForm(this);
     }
+    
     dmCategoryFindFormGridClickOK(selectedRows) {
         if (selectedRows != null && selectedRows[0] != null) {
             this.queryData.dmCategory = selectedRows[0].dmCategory;
