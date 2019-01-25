@@ -1,4 +1,4 @@
-// LINT_TAG A137803051C179B9B5478B63E5F764B31F0FAE55D36207F6C6F02B51149CAD59
+// LINT_TAG 26C407938E712E99D5BBEACBF16FDA769AFCA8051B24FB02E7EE33C9A0EBEAA
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -648,6 +648,7 @@ class NcIdentificationController extends NonconformanceController {
                             this.getNcRecordInfo(data).then(() => {
                                 //Can not save cutom element data without NCSN
                                 this.saveCustomElementsData();
+                                this.dataService.childNcCreating = false;
                                 super.ncDataWasSaved();
                                 if (this.domain.isShopFloorNc) {
                                     this.$scope.$emit('UPDATE_STEP_NC_STATUS');

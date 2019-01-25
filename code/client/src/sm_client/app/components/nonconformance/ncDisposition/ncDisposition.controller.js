@@ -1,4 +1,4 @@
-// LINT_TAG 167C91239FECE73F230654BC0D808FD346F2B9363A40F5D8C1A1F6B8B612FA41
+// LINT_TAG C50A31EC10716D77838F4E64685488FABD409DB336EEFB05368B45FAE74857E3
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -159,13 +159,13 @@ class ncDispositionController extends NonconformanceController {
     loadData ( self ) {
         // No need to check where it came from, ncList always loads current record
         self.dataLoading = true;
-        if(this.dataService.childNcCreating != undefined && !this.dataService.childNcCreating){
-            this.ncType = this.dataService.tempNcType;
-            this.domain.setNcType(this.ncType);
-            this.ncData = this.dataService.tempNcData;
-        }else{
+        // if(this.dataService.childNcCreating != undefined && !this.dataService.childNcCreating){
+        //     this.ncType = this.dataService.tempNcType;
+        //     this.domain.setNcType(this.ncType);
+        //     this.ncData = this.dataService.tempNcData;
+        // }else{
         this.ncData = this.domain.getNcData();
-        }
+        // }
         this.ncRecord = this.ncData.ncRecord;
         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
         this.ncPwAdmin = this.domain.getPwadmin();
