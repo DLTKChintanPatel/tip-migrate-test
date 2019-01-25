@@ -1,4 +1,4 @@
-// LINT_TAG 59A718094DD6DC1D0D8FAB79069ACB21C9A1DB0D1021BCFFF92FAABB0A8F903F
+// LINT_TAG 2087CA302B084E46749E9EC0D652842FF6E2CD6C8FA0D613608E982E810CD294
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5489,6 +5489,12 @@ class DataService {
     }
     getData(params) {
         return this.doPut("cm/getCommonRelation", params)
+    }
+    getToolTypeToStockRoom(params) {
+        return this.doPut("gt/toolTypeStockRoomRel", params);
+    }
+    getGtMenuItemAccess(params) {
+        return this.doPut("getGtMenuItemAccess", params);
     }
     listGTMaster(params) {
         return this.doPut("gt/getGtMaster", params);
