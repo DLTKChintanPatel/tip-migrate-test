@@ -30,10 +30,10 @@ public class TablesNameDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
-    @Autowired
-    private TablesNameDAO tablesNameDAO;
-    @Autowired
-    private GtCommToCrit gtCommToCrit;
+//    @Autowired
+//    private TablesNameDAO tablesNameDAO;
+//    @Autowired
+//    private GtCommToCrit gtCommToCrit;
 
     public List<String> getAllTablesName() {
 
@@ -184,10 +184,10 @@ public class TablesNameDAO {
      
      public void saveDataToDatabase(String fileName){
          Session session=sessionFactory.openSession();
-         List<GtCommToCrit> list=gtCommToCrit.readGtCommToCritFromCSV(fileName);
-         for(GtCommToCrit gtComm: list){
-             session.save(gtComm);
-         }
+//         List<GtCommToCrit> list= gtCommToCrit.readGtCommToCritFromCSV(fileName);
+//         for(GtCommToCrit gtComm: list){
+//             session.save(gtComm);
+//         }
          
      }
      
