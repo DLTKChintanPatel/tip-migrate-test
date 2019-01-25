@@ -1,4 +1,4 @@
-// LINT_TAG 7567DD90D7B9E29487889AE7CA1D189DEC43F9BCEBC88CE42D1C6A695731C342
+// LINT_TAG BEB88BA78BE9296C0CFA790D3D2AD1C6DFFB51F1625C2C3309D16D32EAFA0DD2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -9,12 +9,14 @@ import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
+import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.RiPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
+import com.tiptech.tipqadatamodel.dto.GtAllowPairDTO;
 import com.tiptech.tipqadatamodel.dto.MenuAccessDataDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
@@ -30,6 +32,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -80,13 +86,66 @@ public class SecurityDAO extends BaseDAO {
     }
 
     //Returns generic object of any module's Pwadmin record
-    public <T> T getPwadmin(List securityGroupList, String businessUnit, Class<T> classType) throws Exception{
+    public <T> T getPwadmin(List securityGroupList, String businessUnit, Class<T> classType) throws Exception {
         Session session = sessionFactory.getCurrentSession();
+        return getPwadmin(session, securityGroupList, businessUnit, classType);
+    }
+    
+    public <T> T getPwadmin(Session session, List securityGroupList, String businessUnit, Class<T> classType) throws Exception {
         Criteria cr = session.createCriteria(classType);
         cr.add(Restrictions.in("securityGroup", securityGroupList));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         List<T> pwAdminObjList = (List<T>) cr.list();
         T consolidatedAdmin = PropertyHelper.consolidateSecurityProperties(pwAdminObjList, classType);
+        return consolidatedAdmin;
+    }
+    
+    public List<Long> getAcGtsnList(Session session, String businessUnit, String gtype, String stockRoom, List<String> securityGroupList) {
+        StringBuilder sql = new StringBuilder(256);
+        sql.append("SELECT AC_GTSN FROM AC_GT_ACCESS \n");
+        sql.append("WHERE AC_GT_ACCESS.GTYPE = :gtype \n");
+        sql.append("AND AC_GT_ACCESS.STOCK_ROOM = :stockRoom \n");
+        sql.append("AND AC_GT_ACCESS.BUSINESS_UNIT = :busUnit \n");
+        sql.append("AND AC_GT_ACCESS.SECURITY_GROUP IN ( :groups ) ");
+        
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("gtype", gtype);
+        query.setParameter("stockRoom", stockRoom);
+        query.setParameter("busUnit", businessUnit);
+        query.setParameterList("groups", securityGroupList);
+        
+        List<Long> acGtsnList = new ArrayList<>();
+        List<BigDecimal> tlist = (List<BigDecimal>) query.list();
+        if(tlist != null) {
+            for(BigDecimal bd : tlist) {
+                acGtsnList.add(bd.longValueExact());
+            }
+        }
+        
+        return acGtsnList;
+    }
+    
+    public GtPwadmin getGtPwadmin(Session session, String businessUnit, String gtype, String stockRoom, List securityGroupList) throws Exception {
+        List<Long> acGtsnList = getAcGtsnList(session, businessUnit, gtype, stockRoom, securityGroupList);
+        
+        if(acGtsnList.isEmpty()) {
+            return null;
+        }
+        
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GtPwadmin> criteria = builder.createQuery(GtPwadmin.class);
+        Root<GtPwadmin> root = criteria.from(GtPwadmin.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.in(root.get("acGtsn")).value(acGtsnList));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        List<GtPwadmin> pwList = session.createQuery(criteria).getResultList();
+        
+        GtPwadmin consolidatedAdmin = PropertyHelper.consolidateSecurityProperties(pwList, GtPwadmin.class);
         return consolidatedAdmin;
     }
 
@@ -892,5 +951,37 @@ public class SecurityDAO extends BaseDAO {
         modulePropertyMap.put("mdAccess", "MD");
 
         return modulePropertyMap;
+    }
+    
+    public List<GtAllowPairDTO> getGtAllowedPairs(String businessUnit, List<String> groupList) {
+        Session session = sessionFactory.getCurrentSession();
+        return getGtAllowedPairs(session, businessUnit, groupList);
+    }
+    
+    public List<GtAllowPairDTO> getGtAllowedPairs(Session session, String businessUnit, List<String> groupList) {
+        StringBuilder sql = new StringBuilder(256);
+        sql.append("SELECT DISTINCT GTYPE, STOCK_ROOM \n");
+        sql.append("FROM AC_GT_ACCESS \n");
+        sql.append("WHERE BUSINESS_UNIT = :businessUnit \n");
+        sql.append("AND SECURITY_GROUP IN ( :groupList ) \n");
+        sql.append("ORDER BY GTYPE, STOCK_ROOM \n");
+        
+        NativeQuery query = session.createNativeQuery( sql.toString() );
+        query.setParameterList("groupList", groupList);
+        query.setParameter("businessUnit", businessUnit);
+        
+        List<Object[]> qlist = query.list();
+        
+        List<GtAllowPairDTO> response = new ArrayList<>();
+        
+        for ( Object item[] : qlist ) {
+            GtAllowPairDTO dto = new GtAllowPairDTO();
+            dto.setGtype((String)item[0]);
+            dto.setStockRoom((String)item[1]);
+            
+            response.add(dto);
+        }
+        
+        return response;
     }
 }
