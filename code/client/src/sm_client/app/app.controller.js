@@ -1,4 +1,4 @@
-// LINT_TAG F3AEAB07366BD37CB68F87B7A40AF3773D5B8A94F6330C00E89D9AE5CB18ACCA
+// LINT_TAG F831C84F83E38189DB7FDE7EE147A2ADAC9F1065EADC64BE8E1D48CAACCAABD9
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -206,6 +206,12 @@ class AppController extends ComponentController {
                     setTimeout(function () {
                         $("#ncMenu").remove();
                     }, 1000)
+                }
+                this.userData.gtData = {
+                    "gtype": "TP",
+                    "stockRoom": "TP",
+                    "gtAccessMap": null,
+                    "gtPwadmin": null
                 }
                 $scope.$apply();
             } else {
@@ -2839,16 +2845,16 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible": this.userCanViewPage('ACfrmLoginIdSetup318'),
+                                        "isVisible": true,
                                         "name": lang.GT_MASTER,
                                         "url": "app.gtmaster.gtmastergridview",// app.gageandtool.gtprocess
                                         //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('ACfrmLoginIdSetup318'),
+                                        "isVisible": true,
                                         "name": lang.GT_PROCESS,
-                                        "url": "app.accesscontrol.loginid.loginidquery",// app.gageandtool.gtprocess
-                                        "accessType": this.userData.menuAccessMap.ACfrmLoginIdSetup318 ? this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType : "N"
+                                        "url": "app.gtprocess.gtprocesslist",// app.gageandtool.gtprocess
+                                        //"accessType": this.userData.gtData.gtAccessMap.GTtsCalibration232 ? this.userData.gtData.gtAccessMap.GTtsCalibration232.accessType : "N"
                                     },
                                     {
                                         "isVisible": true,
@@ -3806,7 +3812,23 @@ class AppController extends ComponentController {
             this.userData.gtData.stockRoom = this.selectedStockRoom.stockRoom,
             // this.userData.gtData.gtPwadmin = null;
             this.updateMenuAccessMapForGt( this.selectedStockRoom );
+            this.updatePwAdminForGt();
         }
+    }
+
+    updatePwAdminForGt() {
+        let params = {};
+        params.businessUnit = this.userData.businessUnit;
+        params.gtype = this.userData.gtData.gtype;
+        params.stockRoom = this.userData.gtData.stockRoom;
+        return this.dataService.getGtPwadmin(params).then(data => {
+            $log.info("updatePwAdminForGt: ", data);
+            if(data.data.message) {
+                this.$state.go('error', { "data": data.data.message });
+            } else {
+                this.userData.gtData.gtPwadmin = data.data.gtPwadmin;
+            }
+        });
     }
 
     updateMenuAccessMapForGt( selectedStockRoom ) {
@@ -3816,8 +3838,8 @@ class AppController extends ComponentController {
         }
         return this.dataService.getGtMenuItemAccess(request)
             .then(data => {
-                if (data.message) {
-                    this.$state.go('error', { "data": data.message });
+                if (data.data.message) {
+                    this.$state.go('error', { "data": data.data.message });
                 } else {
                     this.gtMenuItemAccess = data.data.menuItemAccess; 
                     this.userData.gtData.gtAccessMap = data.data.menuItemAccess;

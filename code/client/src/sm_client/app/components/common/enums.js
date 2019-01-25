@@ -1,4 +1,4 @@
-// LINT_TAG E042CB967C20725D54C37DDDA1786BF199607F6AAEBB23787DDE9C4BAAA8D4F9
+// LINT_TAG 3613DA69C677A4A217AE8DD77851C9B1787EE0EB42669D9B0896623EF81743ED
 'use strict';
 
 class Enums {
@@ -131,6 +131,9 @@ class Enums {
         this.GT_MASTER_LIST_GRID_CONTAINER = 'gtMasterListGridContainer';
         this.GT_MASTER_LIST_GENERIC_NAME = 'gtMasterList';
 
+        this.GT_PROCESS_LIST_GRID_CONTAINER = 'gtProcessListGridContainer';
+        this.GT_PROCESS_LIST_GENERIC_NAME = 'gtProcessList';
+
         //SN
         this.SN_RANGE_GRID_CONTAINER = 'snRangeGridContainer';
         this.SN_RANGE_GENERIC_NAME = 'snRangeGenericName';
@@ -178,6 +181,82 @@ class Enums {
             {
                 "key":     "NO",
                 "display": "NEXT_OP_CODE"
+            }
+        ];
+
+        this.gtProcessChoice = [
+            {
+                "key":     "C",
+                "display": "CALIBRATION_STATUS"
+            },
+            {
+                "key":     "P",
+                "display": "PREVENTIVE_MAINTENANCE_STATUS"
+            }
+        ];
+
+        this.gtCalibrationChoice = [
+            {
+                "key":     "W",
+                "display": "WAITING_CALIBRATION"
+            },
+            {
+                "key":     "S",
+                "display": "STARTED_CALIBRATION"
+            },
+            {
+                "key":     "C",
+                "display": "COMPLETED_CALIBRATION"
+            }
+        ];
+
+        this.gtPmChoice = [
+            {
+                "key":     "W",
+                "display": "WAITING_PM"
+            },
+            {
+                "key":     "S",
+                "display": "STARTED_PM"
+            },
+            {
+                "key":     "C",
+                "display": "COMPLETED_PM"
+            }
+        ];
+
+        this.gtPmType = [
+            {
+                "key":     "New Article",
+                "display": "NEW_ARTICLE"
+            },
+            {
+                "key":     "Weekly",
+                "display": "WEEKLY"
+            },
+            {
+                "key":     "Monthly",
+                "display": "MONTHLY"
+            },
+            {
+                "key":     "Quarterly",
+                "display": "QUARTERLY"
+            },
+            {
+                "key":     "Semi-Annual",
+                "display": "SEMI_ANNUAL"
+            },
+            {
+                "key":     "Annual",
+                "display": "ANNUAL"
+            },
+            {
+                "key":     "Uses",
+                "display": "USES"
+            },
+            {
+                "key":     "Interval",
+                "display": "INTERVAL"
             }
         ];
 

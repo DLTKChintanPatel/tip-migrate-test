@@ -1,4 +1,4 @@
-// LINT_TAG C2C7A51AC43026DD44D5A656CBA2370BED3F9106A303A57560F52CC48DF1C625
+// LINT_TAG 9DC7485237CF4EB16198ACF5DBF62D6C4A832F5E88255A06DDFCF5E3BBA0D518
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -139,6 +139,8 @@ import chProcessReportType from './complaintHandling/chAdministration/chModuleSe
 import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
 import chVoidComplaint from './complaintHandling/chAdministration/chGeneral/chVoidComplaint/chVoidComplaint';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
+import './gtProcess/gtProcess';
+
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
 export default angular.module( 'app.components', [
@@ -271,6 +273,7 @@ export default angular.module( 'app.components', [
     'app.tmpersonneltoskillrelation',
     chEscalation.name,
     chVoidComplaint.name,
-    'app.dmheaderpage'
+    'app.dmheaderpage',
+    'app.gtprocess'
 ] )
     .controller( 'ComponentController', ComponentController );
