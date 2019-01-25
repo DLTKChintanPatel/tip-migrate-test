@@ -1,4 +1,4 @@
-// LINT_TAG FF2FBFF785DC20CA9F346D9A8186027B47AC7043387CC1AB9C1B0E08E8270D4
+// LINT_TAG 5F489346CE1F55CF2D024B80C9D4C657C1C6AE9E50B9E622DBDE2ABEEABE88B9
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -283,6 +283,7 @@ class RIResultController extends ReceivingInspectionController {
                         resolve(true);
                     }
                 };
+                iterate(0);
             }).catch((err) => {
                 reject(err);
             });

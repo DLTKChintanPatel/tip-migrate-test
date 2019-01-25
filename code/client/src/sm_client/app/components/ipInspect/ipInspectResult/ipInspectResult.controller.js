@@ -1,4 +1,4 @@
-// LINT_TAG D062F5C4F8A4687E71B031ECEF08D71D819EE0F1E3926C4D21BA7E08FA22A34B
+// LINT_TAG 90F4BC2EB3EE8AEB2C66EC00340867F00867ECAE0669EEBBEF44DFE7343F4EB2
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -960,6 +960,7 @@ class IpInspectResultController extends IpInspectController {
             let spcCritSnCount = new Map();
             let promises = []
             for (let result of this.specificCriteriaDTOList) {
+                $log.info('XXX specific criteria', result);
                 if (result.spcCritSn) {
                     if (!spcCritSn.includes(result.spcCritSn)) {
                         spcCritSn.push(result.spcCritSn);
@@ -994,6 +995,7 @@ class IpInspectResultController extends IpInspectController {
                         resolve(true);
                     }
                 };
+                iterate(0);
             }).catch((err) => {
                 reject(err);
             });
@@ -1004,19 +1006,19 @@ class IpInspectResultController extends IpInspectController {
         return new Promise((resolve, reject) => {
             let spcCriteriaParams = {
                 critSn: result.spcCritSn,
-                businessUnit: this.domain.riIdentRec.riRecord.businessUnit
+                businessUnit: this.inspectionData.ipRec.businessUnit,
             }
             this.ipInspectResultService.getSpcCriteria(spcCriteriaParams).then(spcCriteriaData => {
                 let params = {
                     spcSession: {
-                        //workOrder: this.domain.selectedWorkOrderData.workOrder,
+                        workOrder: this.inspectionData.ipRec.workOrder,
                         operationCode: spcCriteriaData.spcCriteriaList.length > 0 ? spcCriteriaData.spcCriteriaList[0].operationCode : null,
-                        partNumber: this.domain.riIdentRec.riRecord.partNumber,
-                        partRevision: this.domain.riIdentRec.riRecord.partRevision,
-                        machine: 'FROMRI',
-                        businessUnit: this.domain.riIdentRec.businessUnit,
-                        modLinkSn: this.domain.riIdentRec.risn,
-                        modLinkFrom: 'RI'
+                        partNumber: this.inspectionData.ipRec.partNumber,
+                        partRevision: this.inspectionData.ipRec.partRevision,
+                        machine: 'FROMIP',
+                        businessUnit: this.inspectionData.ipRec.businessUnit,
+                        modLinkSn: this.inspectionData.ipRec.ipsn,
+                        modLinkFrom: 'IP'
                     },
                     businessUnit: this.userData.businessUnit,
                     isNew: true
@@ -1028,7 +1030,7 @@ class IpInspectResultController extends IpInspectController {
                             reject(warningMessage);
                         });
                     } else {
-                        resolve({ critSn: result.spcCritSn, sessionSn: data.spcSession.sessionSn });
+                        resolve({ spcCritSn: result.spcCritSn, sessionSn: data.spcSession.sessionSn });
                     }
                 });
             });

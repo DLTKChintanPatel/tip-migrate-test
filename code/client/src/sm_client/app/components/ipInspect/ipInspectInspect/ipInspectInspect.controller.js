@@ -1,4 +1,4 @@
-// LINT_TAG 89ACDDF6ABD5A83361BF30C51697113BAC6D798D536A8B86B3FCF869115934DC
+// LINT_TAG 7BBDFE195F37F49AFD92F5119AEA33A5C47B2886F828C409B10AB5ABAD01E081
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -327,8 +327,8 @@ class IpInspectInspectController extends IpInspectController {
                     }
                 }
             }
-            if(e.row.data) {
-                self.calculatePassFailQty(e.row.data);
+            if(e.selectedRowsData && e.selectedRowsData.length > 0 && e.selectedRowsData[0]) {
+                self.calculatePassFailQty(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
