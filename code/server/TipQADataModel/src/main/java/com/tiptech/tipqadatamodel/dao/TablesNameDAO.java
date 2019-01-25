@@ -1,7 +1,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 
-import com.opencsv.CSVWriter;
+//import com.opencsv.CSVWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -116,11 +116,11 @@ public class TablesNameDAO {
 
             
             // create CSVWriter object filewriter object as parameter 
-            CSVWriter writer = new CSVWriter(fileWriter);
-            writer.writeAll(list);
+            //CSVWriter writer = new CSVWriter(fileWriter);
+            //writer.writeAll(list);
 
             // closing writer connection 
-            writer.close();
+            //writer.close();
             
         } catch (IOException e) {
             // TODO Auto-generated catch block 

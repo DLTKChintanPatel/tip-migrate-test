@@ -18,7 +18,7 @@ import javax.persistence.Lob;
 public class GTransactLog extends DomainBase {
     
     private long transactId;
-    private String transactDate;
+    private Date transactDate;
     private String loginId;
     private String businessUnit;
     @Column(name = "REQUEST")
@@ -37,11 +37,11 @@ public class GTransactLog extends DomainBase {
         this.transactId = transactId;
     }
 
-    public String getTransactDate() {
+    public Date getTransactDate() {
         return transactDate;
     }
 
-    public void setTransactDate(String transactDate) {
+    public void setTransactDate(Date transactDate) {
         this.transactDate = transactDate;
     }
 
