@@ -3,12 +3,13 @@
 <!-- Generated Jan 23, 2019 6:10:12 PM -->
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.GTransactLog" optimistic-lock="version" table="G_TRANSACT_LOG">
-    <comment>PO Delivery Table for PO Delivery Rating Calculations</comment>
-    <composite-id>
-        <key-property name="transactId" column="TRANSACT_ID" type="long" length="10"/>
-        <key-property name="transactDate" column="TRANSACT_DATE" type="timestamp" />
-        <key-property name="loginId" column="LOGIN_ID" type="string" length="8" />
-    </composite-id>
+    <comment>Table to track transaction logs</comment>
+    <id name="transactId" type="long">
+      <column name="TRANSACT_ID" precision="10" scale="0"/>
+        <generator class="native">
+            <param name="sequence">G_TRANSACT_LOG_SEQ</param>
+        </generator>
+    </id>
     <property name="businessUnit" type="string">
       <column length="3" name="BUSINESS_UNIT"/>
     </property>
