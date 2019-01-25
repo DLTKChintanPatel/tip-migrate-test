@@ -1,4 +1,4 @@
-// LINT_TAG AD134A0EF43DFEBD939F7439FE67E8512BCBE0FEBEF71006601CA89E1927F058
+// LINT_TAG 434F2D07A5D59E6DEE5E0D458A44242D857C5668816B7F9A2D5461B4A2B4E532
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller'
@@ -62,12 +62,16 @@ class ClassSchedulingListController extends TmClassSchedulingController {
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
                 }
+                self.getClassPurpose(self.domain.currentSelectedRecord);
+                self.getInstructorComments(self.domain.currentSelectedRecord);
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );  
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            self.getClassPurpose(self.domain.currentSelectedRecord);
+            self.getInstructorComments(self.domain.currentSelectedRecord);           
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -83,6 +87,54 @@ class ClassSchedulingListController extends TmClassSchedulingController {
             getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
+    }
+
+    getClassPurpose (ref) {
+        if ( ref.tcMtsn && ref.tcMtsn > 0 && !ref.classPurpose ) {
+            let params = {};
+            params.moduleType = "TM";
+            params.rStatus = "A";
+            params.mtsn = ref.tcMtsn;
+            params.businessUnit = ref.businessUnit;
+
+            let self = this;
+            self.classSchedulingListService.getMemoText( params ).then( data => {
+                if ( data.message ) {
+                    if ( self.vari[0][data.message] ) {
+                        self.warningMessage = self.vari[0][data.message];
+                    } else {
+                        self.warningMessage = data.message;
+                    }
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    self.domain.currentSelectedRecord.classPurpose= data.text;
+                }
+            } );
+        }
+    }
+
+    getInstructorComments (ref) {
+        if ( ref.tiMtsn && ref.tiMtsn > 0 && !ref.instructorComments ) {
+            let params = {};
+            params.moduleType = "TM";
+            params.rStatus = "A";
+            params.mtsn = ref.tcMtsn;
+            params.businessUnit = ref.businessUnit;
+
+            let self = this;
+            self.classSchedulingListService.getMemoText( params ).then( data => {
+                if ( data.message ) {
+                    if ( self.vari[0][data.message] ) {
+                        self.warningMessage = self.vari[0][data.message];
+                    } else {
+                        self.warningMessage = data.message;
+                    }
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    self.domain.currentSelectedRecord.instructorComments= data.text;
+                }
+            } );
+        }
     }
 
     getListGridColumns(lang){
@@ -140,11 +192,13 @@ class ClassSchedulingListController extends TmClassSchedulingController {
             {
                 alignment: 'center',
                 dataField: 'plannedStartDate',
+                dataType: 'date',
                 caption: lang.PLANNED_START_DATE
             },
             {
                 alignment: 'center',
                 dataField: 'plannedEndDate',
+                dataType: 'date',
                 caption: lang.PLANNED_END_DATE
             },
             {
@@ -190,21 +244,37 @@ class ClassSchedulingListController extends TmClassSchedulingController {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType: 'date',
                 caption: lang.DATE_REVISED
             },
             {
                 alignment: 'center',
                 dataField: 'testingReq',
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.testingReq == 'T' || data.testingReq == true)? true: false;
+                    return cellvalue;
+                },
                 caption: lang.TESTING_REQUIRED
             },
             {
                 alignment: 'center',
                 dataField: 'certificateReq',
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.certificateReq == 'T' || data.certificateReq == true)? true: false;
+                    return cellvalue;
+                },
                 caption: lang.CERTIFICATE_REQUIRED
             },
             {
                 alignment: 'center',
                 dataField: 'gradeReq',
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.gradeReq == 'T' || data.gradeReq == true)? true: false;
+                    return cellvalue;
+                },
                 caption: lang.GRADE_REQUIRED
             },
             {
@@ -215,6 +285,11 @@ class ClassSchedulingListController extends TmClassSchedulingController {
             {
                 alignment: 'center',
                 dataField: 'refresherCourseOnly',
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.refresherCourseOnly == 'T' || data.refresherCourseOnly == true)? true: false;
+                    return cellvalue;
+                },
                 caption: lang.REFRESHER_COURSE_ONLY
             }
         ]
