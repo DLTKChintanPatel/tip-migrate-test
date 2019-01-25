@@ -12,6 +12,6 @@ import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm'
 let stockRoomFindFormModule = angular.module('tooltypefindform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform'
 ])
-    .directive('tiptooltypefindform', stockRoomFindFormComponent);
+    .directive('tipstockRoomfindform', stockRoomFindFormComponent);
 
 export default stockRoomFindFormModule;

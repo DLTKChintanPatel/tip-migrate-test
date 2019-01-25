@@ -251,7 +251,7 @@ class PartNumberFindFormController {
 
 export function openPartNumberFindForm ( pageScope, selectionModeSingle ) {
     if(pageScope.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T'){
-        angular.element( '#partNumberQuery' ).modal( 'show' );
+       // angular.element( '#partNumberQuery' ).modal( 'show' );
     
         angular.element( '#fpnumQuery' ).trigger( 'click' );
         parentScope = pageScope;
@@ -271,7 +271,7 @@ export function openPartNumberFindForm ( pageScope, selectionModeSingle ) {
             pnff.partNumberQueryListGridData= parentScope.pnData;
             // pnff.findPartNumbers();
         } else{
-            pnff.initialize();
+            //pnff.initialize();
         } 
 
         // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
@@ -280,4 +280,6 @@ export function openPartNumberFindForm ( pageScope, selectionModeSingle ) {
         }
 }
 
+ 
+// export default PartNumberFindFormController;
 export default PartNumberFindFormController;

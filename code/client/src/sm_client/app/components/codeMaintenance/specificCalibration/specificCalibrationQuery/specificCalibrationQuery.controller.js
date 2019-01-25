@@ -3,6 +3,7 @@
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
 import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
+import {openToolTypeFindForm} from '../../../common/toolTypeFindForm/toolTypeFindForm.controller';
 //import { classificationCodeFindForm } from '../../../common/classificationCodeFindForm/classificationCodeFindForm.controller';
 
 class SpecificCalibrationQueryController extends SpecificCalibrationController {
@@ -131,8 +132,14 @@ class SpecificCalibrationQueryController extends SpecificCalibrationController {
     //      angular.element('#classificationCodeQuery').modal('hide');
     //      //this.queryData.skillLevel = rowData[0].skillLevel;
     //  }
-
- 
+    openToolTypeFindForm(){
+        angular.element('#toolTypeFindFormQuery').modal('show');////
+        openToolTypeFindForm(this);
+    }
+    toolTypeFindFormGridClickOK(res){
+        angular.element('#toolTypeFindFormQuery').modal('hide');
+        this.domain.toolNum=res.toolNum;
+    }
 
     clickWarningOk() {
     }
