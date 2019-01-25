@@ -89,10 +89,12 @@ public class DmTaskCodeDAO extends BaseDAO{
             String appliesToDM,
             String rStatus) {
         
-        Session session = sessionFactory.getCurrentSession();
+        //Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.withOptions().interceptor(new DmInterceptor()).openSession();
         Criteria cr = session.createCriteria(GTaskCode.class);
         try {
-        session = sessionFactory.getCurrentSession();
+       // session = sessionFactory.getCurrentSession();
+       //session = sessionFactory.withOptions().interceptor(new DmInterceptor()).openSession();
         cr = session.createCriteria(GTaskCode.class);
         if (!StringHelper.isNullorEmpty(taskCode)) {
             if (taskCode.contains("%") || taskCode.contains("_")) {
@@ -131,7 +133,8 @@ public class DmTaskCodeDAO extends BaseDAO{
     
     public List<GTaskCode> getDMTaskCodeList() {
 
-        Session session = sessionFactory.withOptions().interceptor(new DmTaskInterceptor()).openSession();
+        Session session = sessionFactory.withOptions().eventListeners(new CustomSessionEventListener()).openSession();
+        //Session session = sessionFactory.withOptions().interceptor(new DmTaskInterceptor()).openSession();
         Criteria cr = session.createCriteria(GTaskCode.class);
 //        cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<GTaskCode> dmTaskCodeList = cr.list();

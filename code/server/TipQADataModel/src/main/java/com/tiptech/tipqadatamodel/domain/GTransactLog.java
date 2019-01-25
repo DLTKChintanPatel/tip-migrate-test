@@ -8,6 +8,8 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.sql.Clob;
 import java.util.Date;
+import javax.persistence.Column;
+import javax.persistence.Lob;
 
 /**
  *
@@ -19,8 +21,12 @@ public class GTransactLog extends DomainBase {
     private Date transactDate;
     private String loginId;
     private String businessUnit;
-    private Clob request;
-    private Clob response;
+    @Column(name = "REQUEST")
+    @Lob
+    private String request;
+    @Column(name = "REQUEST")
+    @Lob
+    private String response;
     private String operation;
     private String userType;
     private String sourceKey;
@@ -57,19 +63,19 @@ public class GTransactLog extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
-    public Clob getRequest() {
+    public String getRequest() {
         return request;
     }
 
-    public void setRequest(Clob request) {
+    public void setRequest(String request) {
         this.request = request;
     }
 
-    public Clob getResponse() {
+    public String getResponse() {
         return response;
     }
 
-    public void setResponse(Clob response) {
+    public void setResponse(String response) {
         this.response = response;
     }
 

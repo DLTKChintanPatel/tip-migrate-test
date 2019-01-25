@@ -7,6 +7,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveClassSchedulingRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -66,6 +67,20 @@ public class TrainingManagementController {
             response = new TmClassListResponseDTO();
             response.setMessage(e.getMessage());
             return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tm/saveOrUpdateClassScheduling", method = RequestMethod.PUT)
+    public TmClassListResponseDTO saveOrUpdateLocationCode(@RequestBody SaveClassSchedulingRequestDTO request) {
+        TmClassListResponseDTO response = null;
+        try {
+            response = trainingManagementService.saveOrUpdateClassScheduling(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TmClassListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

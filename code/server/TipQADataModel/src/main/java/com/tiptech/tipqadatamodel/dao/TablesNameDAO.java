@@ -111,11 +111,11 @@ public class TablesNameDAO {
            // FileWriter fileWriter = new FileWriter(file);
             FileWriter fileWriter = new FileWriter(tagFile);            
             // create CSVWriter object filewriter object as parameter 
-            CSVWriter writer = new CSVWriter(fileWriter);
-            writer.writeAll(list);
+            //CSVWriter writer = new CSVWriter(fileWriter);
+            //writer.writeAll(list);
 
             // closing writer connection 
-            writer.close();
+            //writer.close();
             
         } catch (IOException e) {
            

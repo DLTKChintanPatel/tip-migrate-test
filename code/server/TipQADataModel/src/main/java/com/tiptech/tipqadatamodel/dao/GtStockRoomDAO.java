@@ -1,4 +1,4 @@
-// LINT_TAG 1FC263861C36ACDF0ECA6E065E3E4F540C8F0EF6D3CBC97F17CA2F4E5D0C3E09
+// LINT_TAG 65E4B1318C9F15DBE4471DDF047AF233280D58590BC96889DFCA2063DA15519D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -70,6 +71,15 @@ public class GtStockRoomDAO extends BaseDAO {
         List<GtStockRoom> list = cr.list();
         return list;
 
+    }
+    
+    public List<AcGtAccess> getToolTypeToStockRoomRel(List<String> securityGroups, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcGtAccess.class);
+        cr.add(Restrictions.in("securityGroup", securityGroups));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<AcGtAccess> response = cr.list();
+        return response;
     }
 
     public GtStockRoom getStockRoom(String stockRoom, String rstatus,List<String> businessUnits) {

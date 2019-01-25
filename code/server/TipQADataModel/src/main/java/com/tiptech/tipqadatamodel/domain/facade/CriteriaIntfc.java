@@ -1,4 +1,4 @@
-// LINT_TAG C9EC9AC0C3FF60A38FC66E43F74000F70309669079FB5A47616F6CBF77CAB8C5
+// LINT_TAG DA3ABEE4419ECC63D5D864660A7EF26B911877DEDB691DD3AE63370D0BA450B0
 package com.tiptech.tipqadatamodel.domain.facade;
 
 import java.math.BigDecimal;
@@ -149,9 +149,5 @@ public interface CriteriaIntfc {
     public String getClassification();
     
     public void setClassification(String classification);
-    
-    public Long getSpcCritSn();
-    
-    public void setSpcCritSn(Long spcCritSn);
 
 }

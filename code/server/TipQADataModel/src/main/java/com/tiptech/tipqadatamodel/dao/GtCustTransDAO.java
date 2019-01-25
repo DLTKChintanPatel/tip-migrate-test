@@ -295,7 +295,7 @@ public class GtCustTransDAO extends BaseDAO{
         Session session = sessionFactory.openSession();
         List<GtCustTransResDTO> responseList=new ArrayList<GtCustTransResDTO>();
         StringBuilder custTransQuery = new StringBuilder(); 
-         custTransQuery.append("select master,trans from GtMaster master,GtCustTrans trans where master.toolNum=trans.toolNum ");
+         custTransQuery.append("master,trans from GtMaster master,GtCustTrans trans where master.toolNum=trans.toolNum ");
         if(!StringUtils.isEmpty(req.getToolNum())){
             custTransQuery .append(" and master.toolNum=:toolNum");
         }

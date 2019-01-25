@@ -12,11 +12,11 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class AssetLimitationRequestDTO extends BaseRequestDTO {
 
-    private String toolLimitationCode;
-    private String toolLimitationDesc;
-    private String businessUnit;
-    private String status;
-    private boolean isNew;
+    public String toolLimitationCode;
+    public String toolLimitationDesc;
+    public String businessUnit;
+    public String status;
+    public boolean isNew;
 
     public String getToolLimitationCode() {
         return toolLimitationCode;
@@ -56,6 +56,13 @@ public class AssetLimitationRequestDTO extends BaseRequestDTO {
 
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
+        
+  
+    }
+
+    @Override
+    public String toString() {
+        return "AssetLimitationRequestDTO{" + "toolLimitationCode=" + toolLimitationCode + ", toolLimitationDesc=" + toolLimitationDesc + ", businessUnit=" + businessUnit + ", status=" + status + ", isNew=" + isNew + '}';
     }
 
 }
