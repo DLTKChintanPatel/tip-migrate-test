@@ -1,4 +1,4 @@
-// LINT_TAG BDE9FE4BACBADB02D670223ADD32895E5FDC1A9613191B1BE38E45E1785DA5CF
+// LINT_TAG C92232B41FAE98906208DF35F22FA0FAD1B08A9C5FA35CB69F4E7D1D68EEEF94
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -104,6 +104,8 @@ import com.tiptech.tipqaservices.dto.RecordLockFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintCodeFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintCodeFindFormResponseDTO;
+import com.tiptech.tipqaservices.dto.ComplaintFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.ComplaintFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomerTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGAutoLevelListResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
@@ -1032,6 +1034,21 @@ public class LookupController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ComplaintCodeFindFormResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/find/getComplaintList", method = RequestMethod.PUT)
+    public ComplaintFindFormResponseDTO getComplaintList(@RequestBody ComplaintFindFormRequestDTO request) {
+        ComplaintFindFormResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = lookupService.getComplaintList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ComplaintFindFormResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

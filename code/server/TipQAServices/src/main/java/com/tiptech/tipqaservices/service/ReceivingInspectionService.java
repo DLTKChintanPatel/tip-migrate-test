@@ -1,4 +1,4 @@
-// LINT_TAG 3FDEF58E4DDC45C335F662664B3C4775534993E6B5270FFAF13B1422A55E303D
+// LINT_TAG 64B583F1540F13260B2BE3EFB47740BCCE71CACF7E0B9F690EE3AFADAFF95CDF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3901,6 +3901,9 @@ public class ReceivingInspectionService {
             riRecord.setDateModified(now);
         }
         riRecord.setWhoModified(userInfo.getLoginId());
+        
+        session.clear();
+        
         receivingDAO.saveRiRecord(session, riRecord);
         response.setRiRecord(riRecord);
 

@@ -1,4 +1,4 @@
-// LINT_TAG 38BC4F4BA13E88CD78E4C267C27518D3D7338A5CC043A0F8E420B0BB113877AD
+// LINT_TAG 4672FB967F1A923B166F069BDC1AE4E5A8577361ACB9F0674BE5F90643A13F15
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.dto.ChApprovalGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChComplaintFindFormDTO;
 import com.tiptech.tipqadatamodel.dto.ChLetterListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChListDTO;
 import com.tiptech.tipqadatamodel.dto.ChPersonListResponseDTO;
@@ -1628,6 +1629,145 @@ public class ComplaintHandlingDAO extends BaseDAO {
         List<ChApprovalGroupListResponseDTO> response = new ArrayList<>();
         for (Object[] element : queryList) {
             ChApprovalGroupListResponseDTO record = new ChApprovalGroupListResponseDTO(element);
+            response.add(record);
+        }
+
+        return response;
+    }
+    
+    public List<ChComplaintFindFormDTO> getComplaintsForFindForm(List<String> chTypeList, String chnumber, String chSummary,
+            String customerNumber, Date chDateCreatFrom, Date chDateCreatTo, Date dateModifiedFrom, Date dateModifiedTo,
+            String partNumber, String productGroup, String project, String programCode, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT CH_IDENTIFICATION.CHNUMBER, CH_IDENTIFICATION.CH_SUMMARY, CH_IDENTIFICATION.CUSTOMER_NUMBER, CH_IDENTIFICATION.CH_DATE_CREAT, CH_IDENTIFICATION.DATE_MODIFIED FROM CH_IDENTIFICATION ");
+        if(!isNullorEmpty(partNumber)) {
+            sql.append(" LEFT JOIN CH_PRODUCT ON (CH_IDENTIFICATION.CHSN = CH_PRODUCT.CHSN)")
+                .append(" AND (CH_IDENTIFICATION.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT)");
+        }
+
+        if(!isNullorEmpty(productGroup) || !isNullorEmpty(programCode)) {
+            sql.append(" LEFT JOIN CH_COMPLAINT_STD ON (CH_IDENTIFICATION.CHSN = CH_COMPLAINT_STD.CHSN)")
+                .append(" AND (CH_IDENTIFICATION.BUSINESS_UNIT = CH_COMPLAINT_STD.BUSINESS_UNIT)");
+        }
+
+        if(!isNullorEmpty(project)) {
+            sql.append(" LEFT JOIN CH_PRODUCT_STD ON (CH_IDENTIFICATION.CHSN = CH_PRODUCT_STD.CHSN)")
+                .append(" AND (CH_IDENTIFICATION.BUSINESS_UNIT = CH_PRODUCT_STD.BUSINESS_UNIT)");
+        }
+
+        if(!isNullorEmpty(businessUnit)) {
+            sql.append(" WHERE CH_IDENTIFICATION.BUSINESS_UNIT = :businessUnit ");
+        }
+
+        if(!isNullorEmpty(chnumber)) {
+            sql.append(" AND (CH_IDENTIFICATION.CHNUMBER = :chnumber)");
+        }
+
+        if(!isNullorEmpty(chSummary)) {
+            sql.append(" AND (CH_IDENTIFICATION.CH_SUMMARY =  :chSummary )");
+        }
+
+        if(!isNullorEmpty(customerNumber)) {
+            sql.append(" AND (CH_IDENTIFICATION.CUSTOMER_NUMBER = :customerNumber )");
+        }
+
+        if(chDateCreatFrom != null) {
+            sql.append(" AND ((CH_IDENTIFICATION.CH_DATE_CREAT >= :chDateCreatFrom )");
+        }
+
+        if(chDateCreatTo != null) {
+            sql.append(" AND (CH_IDENTIFICATION.CH_DATE_CREAT < :chDateCreatTo ))");
+        }
+
+        if(dateModifiedFrom != null) {
+            sql.append(" AND ((CH_IDENTIFICATION.DATE_MODIFIED >= :dateModifiedFrom )");
+        }
+
+        if(dateModifiedTo != null) {
+            sql.append(" AND (CH_IDENTIFICATION.DATE_MODIFIED < :dateModifiedTo ))");
+        }
+
+        if(!isNullorEmpty(partNumber)) {
+            sql.append(" AND (CH_PRODUCT.PART_NUMBER = :partNumber )");
+        }
+
+        if(!isNullorEmpty(productGroup)) {
+            sql.append(" AND (CH_COMPLAINT_STD.PRODUCT_GROUP = :productGroup )");
+        }
+
+        if(!isNullorEmpty(project)) {
+            sql.append(" AND (CH_PRODUCT_STD.PROJECT = :project )");
+        }
+
+        if(!isNullorEmpty(programCode)) {
+            sql.append(" (AND (CH_COMPLAINT_STD.PROGRAM_CODE = :programCode )");
+        }
+
+        if(chTypeList != null) {
+            sql.append(" AND CH_TYPE IN ( :chTypeList )");
+        }
+
+        sql.append(" ORDER BY CH_IDENTIFICATION.CHSN");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        if(!isNullorEmpty(chnumber)) {
+            query.setParameter("chnumber", chnumber);
+        }
+
+        if(!isNullorEmpty(chSummary)) {
+            query.setParameter("chSummary", chSummary);
+        }
+
+        if(!isNullorEmpty(customerNumber)) {
+            query.setParameter("customerNumber", customerNumber);
+        }
+
+        if(chDateCreatFrom != null) {
+            query.setParameter("chDateCreatFrom", chDateCreatFrom);
+        }
+
+        if(chDateCreatTo != null) {
+            query.setParameter("chDateCreatTo", chDateCreatTo);
+        }
+
+        if(dateModifiedFrom != null) {
+            query.setParameter("dateModifiedFrom", dateModifiedFrom);
+        }
+
+        if(dateModifiedTo != null) {
+            query.setParameter("dateModifiedTo", dateModifiedTo);
+        }
+
+        if(!isNullorEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
+        }
+
+        if(!isNullorEmpty(productGroup)) {
+            query.setParameter("productGroup", productGroup);
+        }
+
+        if(!isNullorEmpty(project)) {
+            query.setParameter("project", project);
+        }
+
+        if(!isNullorEmpty(programCode)) {
+            query.setParameter("programCode", programCode);
+        }
+
+        if(!isNullorEmpty(businessUnit)) {
+            query.setParameter("businessUnit", businessUnit);
+        }
+
+        if(chTypeList != null) {
+            query.setParameter("chTypeList", chTypeList);
+        }
+
+        List<Object[]> queryResult = query.list();
+        List<ChComplaintFindFormDTO> response = new ArrayList();
+        for (Object[] element : queryResult) {
+            ChComplaintFindFormDTO record = new ChComplaintFindFormDTO(element);
             response.add(record);
         }
 

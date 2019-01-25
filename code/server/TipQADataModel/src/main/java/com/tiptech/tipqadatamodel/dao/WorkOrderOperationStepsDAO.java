@@ -1,3 +1,4 @@
+// LINT_TAG 28B4889C52DDBF5B919EA7AD454F0442AD483DA1D566F27FA00842337E5B5FD4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,7 +22,6 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -193,7 +193,8 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
             query.setParameter("operationCode", request.getOperationRecord().getOperationCode());
             query.setParameter("stepOrder", routeCodeTemplate.getStepOrder());
             query.setParameter("stepOrderSub", routeCodeTemplate.getStepOrderSub());
-            int queryResult = query.executeUpdate();
+            
+            query.executeUpdate();
         }
     }
     
