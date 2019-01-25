@@ -1,4 +1,4 @@
-// LINT_TAG A7EB10A38952C4DE3A9639DE68498CA6247B19D1185AF3DB3446A29B69F9A0F7
+// LINT_TAG CFB8F409B8D479693621B299BD26AA18B909A022920407571925FEFE914B65D6
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -22,11 +22,11 @@ class TmClassSchedulingController extends ComponentController {
             this.initLanguage( $timeout );
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
-            this.domain.viewOnly = false;
-        }else{
-            this.domain.viewOnly = true;
-        }
+        // if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
+        //     this.domain.viewOnly = false;
+        // }else{
+        //     this.domain.viewOnly = true;
+        // }
         
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
@@ -54,7 +54,6 @@ class TmClassSchedulingController extends ComponentController {
     
 
     saveData(record){
-        if(record && record.locateCode){
             let params = {
                 isNew: this.domain.newRecord,
                 locCode: record,
@@ -79,7 +78,6 @@ class TmClassSchedulingController extends ComponentController {
                         this.segmentScope.$broadcast('RECORD_CHANGED');
                     }
                 } );
-        }
     }
 
     cancelData(){
@@ -208,6 +206,9 @@ class TmClassSchedulingController extends ComponentController {
     }
 
     setRecord(record) {
+        record.plannedStartDate = this.frmtDateToDate( record.plannedStartDate );
+        record.plannedEndDate = this.frmtDateToDate( record.plannedEndDate );
+        record.dateModified = this.frmtDateToDate( record.dateModified );
         this.domain.currentSelectedRecord = record;
         this.segmentScope.$broadcast('RECORD_CHANGED');
     }
