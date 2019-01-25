@@ -391,7 +391,7 @@ public class TrainingManagementDAO extends BaseDAO {
             tx.setTimeout(1000);
 
             if(isNewRecord){
-                tmClassSchedule.setRStatus("A");
+                //tmClassSchedule.setRStatus("A");
                 session.save(tmClassSchedule);
             }
             else{
