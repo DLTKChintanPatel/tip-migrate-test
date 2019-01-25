@@ -1,6 +1,11 @@
+// LINT_TAG 81C5A7FB57F106485FCCFB6FA5DF602FC552581902B2E83760C8469DEB9A79D0
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.GSkillsToEmpHist;
+import com.tiptech.tipqadatamodel.domain.TmClassSchedule;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
+import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassScheduleDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -9,13 +14,19 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -42,66 +53,66 @@ public class TrainingManagementDAO extends BaseDAO {
                 + "  LEFT JOIN G_INSP_SKILL_LEVEL S \n"
                 + "  ON     S.SKILL_LEVEL = T.SKILL_LEVEL \n"
                 + " AND S.BUSINESS_UNIT = T.BUSINESS_UNIT \n");
-        sb.append(" WHERE 1=1 ");
+        sb.append(" WHERE");
         if (req.getTrainingClassSn() > 0) {
-            sb.append(" AND (T.TRAINING_CLASS_SN = :trainingClassSn) \n");
+            sb.append(" (T.TRAINING_CLASS_SN = :trainingClassSn) AND \n");
         }
         if (!isNullorEmpty(req.getCourseId())) {
             if (req.getCourseId().contains("%") || req.getCourseId().contains("_")) {
-                sb.append(" AND (T.COURSE_ID like :courseId) \n");
+                sb.append(" (T.COURSE_ID like :courseId) AND \n");
             } else {
-                sb.append(" AND (T.COURSE_ID = :courseId) \n");
+                sb.append(" (T.COURSE_ID = :courseId) AND \n");
             }
         }
         if (!isNullorEmpty(req.getSkillLevel())) {
-            sb.append(" AND (T.SKILL_LEVEL = :skillLevel) \n");
+            sb.append(" (T.SKILL_LEVEL = :skillLevel) AND \n");
         }
         if (!isNullorEmpty(req.getCourseDurationType())) {
-            sb.append(" AND (T.COURSE_DURATION_TYPE = :courseDurationType) \n");
+            sb.append(" (T.COURSE_DURATION_TYPE = :courseDurationType) AND \n");
         }
         if (!isNullorEmpty(req.getTrainingMethod())) {
-            sb.append(" AND (T.TRAINING_METHOD = :trainingMethod) \n");
+            sb.append(" (T.TRAINING_METHOD = :trainingMethod) AND \n");
         }
         if (!isNullorEmpty(req.getRoomSetup())) {
-            sb.append(" AND (T.ROOM_SETUP = :roomSetup) \n");
+            sb.append(" (T.ROOM_SETUP = :roomSetup) AND \n");
         }
         if (!isNullorEmpty(req.getTrainingLocation())) {
-            sb.append(" AND (T.TRAINING_LOCATION = :trainingLocation) \n");
+            sb.append(" (T.TRAINING_LOCATION = :trainingLocation) AND \n");
         }
         if (!isNullorEmpty(req.getInstructorId())) {
-            sb.append(" AND (T.INSTRUCTOR_ID = :instructorId) \n");
+            sb.append(" (T.INSTRUCTOR_ID = :instructorId) AND \n");
         }
         if (!isNullorEmpty(req.getStartTime())) {
-            sb.append(" AND (T.START_TIME = :startTime) \n");
+            sb.append(" (T.START_TIME = :startTime) AND \n");
         }
         if (!isNullorEmpty(req.getEndTime())) {
-            sb.append(" AND (T.END_TIME = :endTime) \n");
+            sb.append(" (T.END_TIME = :endTime) AND \n");
         }
         if (!isNullorEmpty(req.getTestingReq())) {
-            sb.append(" AND (T.TESTING_REQ = :appliesToNc) \n");
+            sb.append(" (T.TESTING_REQ = :appliesToNc) AND \n");
         }
         if (!isNullorEmpty(req.getCertificateReq())) {
-            sb.append(" AND (T.CERTIFICATE_REQ = :certificateReq) \n");
+            sb.append(" (T.CERTIFICATE_REQ = :certificateReq) AND \n");
         }
         if (!isNullorEmpty(req.getGradeReq())) {
-            sb.append(" AND (T.GRADE_REQ = :gradeReq) \n");
+            sb.append(" (T.GRADE_REQ = :gradeReq) AND \n");
         }
         if (!isNullorEmpty(req.getRefresherCourseOnly())) {
-            sb.append(" AND (T.REFRESHER_COURSE_ONLY = :refresherCourseOnly) \n");
+            sb.append(" (T.REFRESHER_COURSE_ONLY = :refresherCourseOnly) AND \n");
         }
         if (!isNullorEmpty(req.getGradeParams())) {
-            sb.append(" AND (T.GRADE_PARAMS = :gradeParams) \n");
+            sb.append(" (T.GRADE_PARAMS = :gradeParams) AND \n");
         }
         if (!isNullorEmpty(req.getRStatus())) {
-            sb.append(" AND (T.R_STATUS = :rStatus) \n");
+            sb.append(" (T.R_STATUS = :rStatus) AND \n");
         }
         if (!isNull(req.getPlannedStartDate())) {
-            sb.append(" AND (T.PLANNED_START_DATE = :plannedStartDate) \n");
+            sb.append(" (T.PLANNED_START_DATE = :plannedStartDate) AND \n");
         }
         if (!isNull(req.getPlannedEndDate())) {
-            sb.append(" AND (T.PLANNED_END_DATE = :appliesToNc) \n");
+            sb.append(" (T.PLANNED_END_DATE = :appliesToNc) AND \n");
         }
-        sb.append(" AND (S.BUSINESS_UNIT IN (:businessUnitList))\n"
+        sb.append(" (T.BUSINESS_UNIT IN (:businessUnitList))\n"
                 + "ORDER BY T.TRAINING_CLASS_SN ASC");
 
         Session session = sessionFactory.getCurrentSession();
@@ -283,5 +294,118 @@ public class TrainingManagementDAO extends BaseDAO {
             response.setDateExtended((Date) result[27]);
         }
         return response;
+    }
+    
+    public List<GSkillsToEmp> getTmEscalationList(String skillLevel, String loginid, Date nextEscDateFrom, Date nextEscDateTo, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GSkillsToEmp> criteria = builder.createQuery(GSkillsToEmp.class);
+        Root<GSkillsToEmp> root = criteria.from(GSkillsToEmp.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        
+        if(!isNullorEmpty(skillLevel)){
+            if(skillLevel.contains("%") || skillLevel.contains("_")){
+                predicates.add(builder.like(root.get("skillLevel"), skillLevel));
+            }else{
+                predicates.add(builder.equal(root.get("skillLevel"), skillLevel));
+            }
+        }
+        
+        if(!isNullorEmpty(loginid)){
+            if(loginid.contains("%") || loginid.contains("_")){
+                predicates.add(builder.like(root.get("loginid"), loginid));
+            }else{
+                predicates.add(builder.equal(root.get("loginid"), loginid));
+            }
+        }
+        
+        if(nextEscDateFrom != null) {
+            predicates.add(builder.greaterThanOrEqualTo(root.<Date>get("nextEscDate"), nextEscDateFrom));
+        }
+        
+        if(nextEscDateTo != null) {
+            predicates.add(builder.lessThanOrEqualTo(root.<Date>get("nextEscDate"), nextEscDateTo));
+        }
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GSkillsToEmp> escalationList = session.createQuery(criteria).getResultList();
+        return escalationList;
+    }
+    
+    public boolean updatetTmEscalation(GSkillsToEmp tmRecord) {
+        boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try{
+            session.update(tmRecord);
+            GSkillsToEmpHist gSkillsToEmpHist = new GSkillsToEmpHist();
+            BeanUtils.copyProperties(tmRecord, gSkillsToEmpHist);
+            session.save(gSkillsToEmpHist);
+            tx.commit();
+            session.close();
+            isSuccess = true;
+        } catch(Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+        
+        return isSuccess;
+    }
+    
+         
+    public void updateSaveTrainingClass(TmTrainingClass tmTrainingClass, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                tmTrainingClass.setRStatus("A");
+                session.save(tmTrainingClass);
+            }
+            else{
+                session.update(tmTrainingClass);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void updateSaveTmClassSchedule(TmClassSchedule tmClassSchedule, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                tmClassSchedule.setRStatus("A");
+                session.save(tmClassSchedule);
+            }
+            else{
+                session.update(tmClassSchedule);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
     }
 }

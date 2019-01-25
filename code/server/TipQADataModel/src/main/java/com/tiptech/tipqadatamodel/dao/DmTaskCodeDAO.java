@@ -133,7 +133,8 @@ public class DmTaskCodeDAO extends BaseDAO{
     
     public List<GTaskCode> getDMTaskCodeList() {
 
-        Session session = sessionFactory.withOptions().interceptor(new DmInterceptor()).openSession();
+        Session session = sessionFactory.withOptions().eventListeners(new CustomSessionEventListener()).openSession();
+        //Session session = sessionFactory.withOptions().interceptor(new DmTaskInterceptor()).openSession();
         Criteria cr = session.createCriteria(GTaskCode.class);
 //        cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<GTaskCode> dmTaskCodeList = cr.list();

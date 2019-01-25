@@ -1,3 +1,4 @@
+// LINT_TAG C9AA984F69A740880114EA5F815157094F3C55C055238E3C5702A1D7A31C3838
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,11 +7,7 @@
 package com.tiptech.tipqadatamodel.aspect;
 
 import java.util.Arrays;
-import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.ProceedingJoinPoint;
-import org.aspectj.lang.annotation.After;
-import org.aspectj.lang.annotation.AfterReturning;
-import org.aspectj.lang.annotation.AfterThrowing;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
