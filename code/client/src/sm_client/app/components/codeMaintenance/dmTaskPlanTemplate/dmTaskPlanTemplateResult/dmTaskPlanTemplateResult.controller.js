@@ -1,4 +1,4 @@
-// LINT_TAG CD1DC4B12E37AF5D93154C384FD3128FC24278787F6E2AFE88C204441615B31D
+// LINT_TAG 2CD8CED3D9D2960BA46C585E33623E995801AD97BAC8A29673694E2167B7D43C
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -562,7 +562,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             var taskPlanTaskCodeTemplateLower = {
                 "templateLLSN": 0,
                 "businessUnit": data[i].businessUnit,
-                "templateULSN": this.domain.selectedTemplateName.templateULSN,
+                "templateULSN": this.domain.selectedTemplateName.templateULSN ? this.domain.selectedTemplateName.templateULSN : this.dataObject.templateULSN,
                 "taskCode": data[i].taskCode,
                 "taskDesc": data[i].taskDesc,
                 "taskPlanMTSN": 0,
@@ -576,9 +576,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             params.isDeleted = false;
             params.dateModified = null;
             params.gtaskPlanTemplateLower.push(taskPlanTaskCodeTemplateLower);
-            // if (this.oldRecord) {
-            //     params.oldRecordKey = this.oldRecord.dmTaskPlanTemplateLowPk ? this.oldRecord.dmTaskPlanTemplateLowPk : 0;
-            // }
+
             } else {
                 if (data[i].dmTaskPlanTemplateLowPk == 0) {
                     this.warningMessage = this.vari[0].ENTER_VALID_TASK_CODE;

@@ -1,4 +1,4 @@
-// LINT_TAG 5892F932CB97B605EBEEA40E3D0111239DCFB5114E479DBC7E818F6C7E49F6F8
+// LINT_TAG 10312E3736A28DD206E1A6D1DF4AF34181E44DE0B505E62AE8DA13726F0033AB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1291,6 +1291,20 @@ class NonconformanceController extends ComponentController {
 
     canCancelNcSubscription () {
         return this.ncSubscriptionModified;
+    }
+
+    canClickDone () {
+        if( this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && this.domain.getNcData().ncRecord.modLinkFrom == 'NC' ) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    onDoneClick () {
+        let params = { 'ncsn': this.domain.getNcData().ncRecord.modLinkSn  };
+        let stateToGo = 'app.nonconformance.ncidentification'; 
+        this.$state.go(stateToGo, params);
     }
 
     firstNcSubscription () {

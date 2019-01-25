@@ -1,4 +1,4 @@
-// LINT_TAG F86D0712B2B31AE6B391D3C9C77BD450B9959BEE6AA05C145BF4503270EF38D3
+// LINT_TAG B896FFB4578CC70AE97D06AEC779BF119D3A5858AB02E16345DA7BFD4AD9391B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1265,6 +1265,10 @@ class DataService {
         return this.doPut('ipMaintenance/saveIpCriteria', params);
     }
 
+    saveRiCriteriaRecord(params) {
+        return this.doPut('ri/saveDeleteRiSpecificCriteria', params);
+    }
+
     saveIpCommonCriteria(params) {
         return this.doPut('ipMaintenance/saveIpCommonCriteria', params);
     }
@@ -2122,6 +2126,20 @@ class DataService {
         return this.doPut('ch/Lock', nonconformanceGetRequestDto);
     }
 
+    //CH Escalation
+    getChEscalationList(params) {
+        return this.doPut('ch/getChEscalationList', params);
+    }
+
+    chEscalationUpdate(params) {
+        return this.doPut('ch/chEscalationUpdate', params);
+    }
+
+    //CH Type
+    getChTypes(params) {
+        return this.doPut('ch/getChTypeList', params);
+    }
+
     getChTypeList(params) {
         return this.doPut('ch/getChTypes', params);
     }
@@ -2170,9 +2188,9 @@ class DataService {
         return this.doPut('ch/letterList', params);
     } 
 
-    // saveCaCoForNc(params) {
-    //     return this.doPut('nc/saveCaCoForNc', params);
-    // }
+    saveCaCoForNc(params) {
+        return this.doPut('ch/saveChCca', params);
+    }
 
     // sortNcApprovals(params) {
     //     return this.doPut('nc/sortApprovals', params);
@@ -4418,6 +4436,14 @@ class DataService {
         return this.doPut('cm/getProgramCodeList', params);
     }
 
+    saveUpdateProcessCode(params) {
+        return this.doPut('cm/updateSaveProcessCode', params);
+    }
+
+    getProcessCodeList(params) {
+        return this.doPut('cm/getProcessCodeList', params);
+    }
+
     getAllBusinessUnitsDataForSecurityGroup(params) {
         return this.doPut('getLoginIdSecurityGroupListAllBusinessUnitsData', params);
     }
@@ -5468,6 +5494,12 @@ class DataService {
     getData(params) {
         return this.doPut("cm/getCommonRelation", params)
     }
+    getToolTypeToStockRoom(params) {
+        return this.doPut("gt/toolTypeStockRoomRel", params);
+    }
+    getGtMenuItemAccess(params) {
+        return this.doPut("getGtMenuItemAccess", params);
+    }
     listGTMaster(params) {
         return this.doPut("gt/getGtMaster", params);
     }
@@ -5720,6 +5752,10 @@ class DataService {
 
     splitRiTransact(params) {
         return this.doPut("ri/splitRiTransact", params);
+    }
+
+    listSpcCriteria(params) {
+        return this.doPut('spc/listCriteria', params);
     }
 
     listSpcSubgroups(params) {
@@ -6000,6 +6036,46 @@ class DataService {
         return this.doPut('ch/updateSaveChLetterType', params);
     }
 
+    getChPersonList(params) {
+        return this.doPut('ch/getPersonList', params);
+    }
+
+    getChApprovalGroupList(params) {
+        return this.doPut('ch/getApprovalGroupList', params);
+    }
+
+    chGetVoidComplaintList(params) {
+        return this.doPut('ch/getVoidComplaintList', params);
+    }
+
+    chVoidChIdentificationStatus(params) {
+        return this.doPut('ch/voidChIdentificationStatus', params);
+    }
+
+    queryIpList(params) {
+        return this.doPut('ip/queryIPInspectList', params);
+    }
+
+    getClassSchedulingList(params) {
+        return this.doPut('tm/getTmClassSchedulingList', params);
+    }
+
+    saveOrUpdateReceivingInspectionModule(params) {
+        return this.doPut('savereceivinginspectionmoduledata', params);
+    }
+
+    findFormGetComplaintList(params) {
+        return this.doPut('find/getComplaintList', params);
+    }
+
+	//TM Escalation
+    getTmEscalationList(params) {
+        return this.doPut('tm/getTmEscalationList', params);
+    }
+
+    updateTmEscalation(params) {
+        return this.doPut('tm/updateTmEscalation', params);
+    }
 
     // tm
     getTmSkillLevelQueryResult(params){

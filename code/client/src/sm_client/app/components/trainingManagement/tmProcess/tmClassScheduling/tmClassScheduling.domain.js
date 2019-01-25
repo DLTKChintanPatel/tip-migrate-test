@@ -1,4 +1,4 @@
-// LINT_TAG 893B8495CA469581FB9E1AC4A07C94A1509BF8F67E980FBD9DA911858E821155
+// LINT_TAG B0F61D17BB0A84A3F3F27B6B69D48EF326147E976BD578F2A40E8A1C09556550
 'use strict';
 import $log from 'hlog';
 
@@ -30,6 +30,15 @@ class tmClassSchedulingDomain {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
+    }
+    
+    setCurrentModified () {
+        $log.info( "setCurrentModified" );
+        this.currentModified = true;
+    }
+
+    getCurrentModified () {
+        return this.currentModified;
     }
 
     clear () {

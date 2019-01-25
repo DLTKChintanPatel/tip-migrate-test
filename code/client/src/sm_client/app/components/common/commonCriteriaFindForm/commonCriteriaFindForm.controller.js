@@ -1,4 +1,4 @@
-// LINT_TAG B1D5DAD8738560E65DA6646734D1E7BEBD86E2A7661B36DF6CAAB453AF679816
+// LINT_TAG 70CBC585AC14591ECFB31DA20CC0C6198CC5675D6046F2CD4C8DBAD00D5402A2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -70,6 +70,26 @@ class CommonCriteriaFindFormController {
                 "businessUnit":   this.userData.businessUnit
             };
             this.dataService.findCommonCriteriaAmList( params ).then( data =>{
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    this.commonCriteriaListGridData = data.data.commonCriteriaList;
+                }
+            } );
+        } else if ( moduleType && moduleType == 'IP') {
+            if ( this.findForm.critCode ) {
+                this.dataService.addMRUEntry( "commonCriteriaMRU", this.findForm.critCode );
+            }
+            let params = {
+                "critCode":       this.findForm.critCode,
+                "critDesc":       this.findForm.critDesc,
+                "classification": this.findForm.classification,
+                "businessUnit":   this.userData.businessUnit
+            };
+
+            this.dataService.findCommonCriteriaIpList( params ).then( data =>{
+            //this.dataService.findCommonCriteriaList( params ).then( data =>{
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
                     angular.element( '#warningMess' ).modal( 'show' );

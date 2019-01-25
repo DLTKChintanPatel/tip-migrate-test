@@ -1,4 +1,4 @@
-// LINT_TAG D4C9176CA0F42240EED0766CA1A5D238B81EE1DE145DFD44934910595996AAD6
+// LINT_TAG 3B965B9B51A1510E5660C7C3EDBD57547425A3CC0F4C26C32FD95D706BCF6961
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -19,6 +19,7 @@ import tmSurveyFollowUpFreq from './tmAdministration/tmCodeMaintenance/tmSurveyF
 import tmRoomSetup from './tmAdministration/tmCodeMaintenance/tmRoomSetup/tmRoomSetup';
 import tmTrainingType from './tmAdministration/tmCodeMaintenance/tmTrainingType/tmTrainingType';
 import tmSetup from './tmAdministration/tmSetup/tmSetup';
+import tmEscalation from './tmAdministration/tmGeneral/tmEscalation/tmEscalation';
 
 let trainingManagementComponent = function () {
     return {
@@ -42,7 +43,8 @@ let trainingManagement = angular.module( 'app.trainingmanagement', [
     tmSurveyFollowUpFreq.name,
     tmRoomSetup.name,
     tmTrainingType.name,
-    tmSetup.name
+    tmSetup.name,
+    tmEscalation.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

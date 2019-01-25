@@ -1,4 +1,4 @@
-// LINT_TAG B0D999FB09D05435E8FEFE7DF1E9C918570F6955C96BEBC012A5291D5DBEA46B
+// LINT_TAG F38D42ABA8095857AFBA1A22FB0F40FC6912BDADCA96D45D092C434668FC0BC
 'use strict';
 import TmClassSchedulingController from '../tmClassScheduling.controller'
 // import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -18,6 +18,9 @@ class TmClassController extends TmClassSchedulingController {
         this.record = {};
         if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
             this.record = angular.copy(this.domain.currentSelectedRecord);
+            this.record.plannedStartDate = this.frmtDateToDate( this.record.plannedStartDate );
+            this.record.plannedEndDate = this.frmtDateToDate( this.record.plannedEndDate );
+            this.record.dateModified = this.frmtDateToDate( this.record.dateModified );
         }
 
         if(this.domain.recordEdited){
@@ -45,11 +48,7 @@ class TmClassController extends TmClassSchedulingController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if (self.record.locateCode && self.record.locateCode != "") {
-                self.saveData(self.record);
-            } else {
-                self.showWarning();
-            } 
+            self.saveData(self.record);
         } );
 
         $scope.$on( 'ERROR_ON_SAVE', function ( event, arg ) {
@@ -63,20 +62,7 @@ class TmClassController extends TmClassSchedulingController {
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit,
-                appliesToAm: "F",
-                appliesToCa: "F",
-                appliesToCh: "F",
-                appliesToGt: "F",
-                appliesToIp: "F",
-                appliesToNc: "F",
-                appliesToRi: "F",
-                appliesToTm: "F",
-                appliesToDm: "F",
-                appliesToSn: "F",
-                fromHost: "F",
-                useLocToBinLocRel: "F",
-                locateCode: "",
+                businessUnit: self.userData.businessUnit
             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
@@ -87,11 +73,39 @@ class TmClassController extends TmClassSchedulingController {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                angular.element('#warningMessLocationCodeFormView').modal('show');
+                angular.element('#warningMessTmClass').modal('show');
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
+
+        this.classPurposeAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "TM",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
+        this.setupAttachBars( this.classPurposeAttachSettings );
+
+        this.instructorCommentsAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "TM",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
+        this.setupAttachBars( this.instructorCommentsAttachSettings );
     }
 
     openLoginIdForm(contact){
@@ -115,17 +129,24 @@ class TmClassController extends TmClassSchedulingController {
             
         }
     }
-    
-    showWarning(){
-        this.warningMessage = this.vari[0].ENTER_LOCATION_CODE;
-        this.warningMessOkClickAction = function(){
-            setTimeout(() => { $('#locateCode').focus(); }, 500);
-        };
-        this.warningMessOkClick = this.warningMessOkClickAction;
-        angular.element('#warningMessLocationCodeFormView').modal('show');
+
+    classPurposeAttachments ( attachmentGrp ) {
+        $log.info( "classPurposeAttachments: ", attachmentGrp );
+        this.domain.currentRecord.attachmentGrp = attachmentGrp;
+        this.domain.currentRecord.isFaiAttachmentRevised = 'T';
+        this.valChanged();
     }
 
+    instructorCommentsAttachments ( attachmentGrp ) {
+        $log.info( "instructorCommentsAttachments: ", attachmentGrp );
+        this.domain.currentRecord.attachmentGrp2 = attachmentGrp;
+        this.domain.currentRecord.isFaiAttachmentRevised = 'T';
+        this.valChanged();
+    }
 
+    valChanged () {
+        this.domain.setCurrentModified();
+    }
 
 }
 

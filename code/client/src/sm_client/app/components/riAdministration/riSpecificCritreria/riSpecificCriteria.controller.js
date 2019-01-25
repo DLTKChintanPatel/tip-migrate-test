@@ -1,4 +1,4 @@
-// LINT_TAG D8E9183471A650EF536488A296C2B19F80DA7898B52E13D8A051B9EA08895B57
+// LINT_TAG DED2D7AA9B3EB6E1160E04FDF9EBE65CECA0B19FF3FFACB1617CE9594A22956
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -289,13 +289,13 @@ class RiSpecificCriteriaController extends ComponentController {
             "isUpdating":           this.domain.modifiedCritRecord.ipCriteriaPk > 0 ? true : false,
             "userAcceptedWarnings": this.domain.userAcceptedWarnings
         };
-        this.dataService.saveIpCriteriaRecord( params ).then( data =>{
+        this.dataService.saveRiCriteriaRecord( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
             if ( data.data.message ) {
-                if ( data.data.message == "IP_CRIT_EXIST" ) {
+                if ( data.data.message == "RI_CRIT_EXIST" ) {
                     this.warningMessage = this.vari[0][data.data.message];
                     angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
-                } else if ( data.data.message == "IP_CRIT_NOT_FOUND" ) {
+                } else if ( data.data.message == "RI_CRIT_NOT_FOUND" ) {
                     this.warningMessage = this.vari[0][data.data.message];
                     angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
                 } else {

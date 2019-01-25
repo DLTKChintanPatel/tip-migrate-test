@@ -1,4 +1,4 @@
-// LINT_TAG 13CCD1C4E4742E4F661CC5C90D578AE5DC94BD93A06BE2B6760635DDE352A603
+// LINT_TAG 92BA6C4FC5DE2919974697A6A4B6B2EBAF0CED57A42B9F17C87E78F5E78729F1
 'use strict';
 
 class ipInspectResultService {
@@ -53,6 +53,22 @@ class ipInspectResultService {
         return this.dataService.getNcTypeList( request ).then( result => result.data );
     }
 
+    saveOrUpdateSpcSession(request) {
+        return this.dataService.saveOrUpdateSpcSession(request).then(result => result.data);
+    }
+
+    registerSpcNumResult(request) {
+        return this.dataService.registerSpcNumResult(request).then(result => result.data);
+    }
+
+    listSpcSetups(request) {
+        return this.dataService.listSpcSetups(request).then(result => result.data);
+    }
+
+    listSpcCriteria(request) {
+        return this.dataService.listCriteria(request).then(result => result.data);
+    }
+    
     getDispositionListColumns ( lang, $scope, $compile ) {
         //toad call for this page calls these tables, not sure which are needed:
         //IP_TYPE

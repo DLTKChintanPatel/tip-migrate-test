@@ -26,7 +26,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
         if (this.domain.programCodeNcrApprovalData && this.domain.programCodeNcrApprovalData.length > 0) {
             this.programToNotificationRelationGridData = this.domain.programCodeNcrApprovalData;
         } else if (this.domain.selectedProgram) {
-            this.loadProgramToNcrApprovalData();
+           // this.loadProgramToNcrApprovalData();
         }
 
         this.relationDataEdited = false;
@@ -227,7 +227,8 @@ class programToNotificationRelationFormViewController extends programToNotificat
                         })
                     }
                 })
-                this.domain.programCodeList[this.selectedProgramIndex].gDepartmentToAprovalsList = this.programToNotificationRelationGridData;
+                // DDD 1/25/19: Lint says unreachble code hence commented
+                // this.domain.programCodeList[this.selectedProgramIndex].gDepartmentToAprovalsList = this.programToNotificationRelationGridData;
             }
         });
        

@@ -1,4 +1,4 @@
-// LINT_TAG 191D7E31F58D8C6181C2E073997BA705C6A3E3720D2B264E8E260E5A66E20206
+// LINT_TAG 20CA2C9F24F66082FAD95F644AD845060D07B0FC531522DE7D1417FC4891DB0C
 import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
@@ -53,7 +53,7 @@ let appModule = angular.module( 'app', [
                             let myuser = userService.validateUser( data.data );
                             console.log( "User Data let: ", myuser );
                             return myuser;
-                        } );
+                        });
                         // var aUser = userService.validateUser(userObj);
                         return userObj;
                     }

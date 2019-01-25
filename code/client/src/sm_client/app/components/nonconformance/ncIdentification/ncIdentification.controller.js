@@ -1,4 +1,4 @@
-// LINT_TAG A61A0576416E5FDBC0EB17C743A03A775BF9D9A317AFF415D34CE4697B8F9A05
+// LINT_TAG 73AE6AA87585B91000CFCA6849DD2E0CA6ED4D1D60AE548AB61165323E31961F
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -205,7 +205,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
                         this.ncRecord = this.ncData.ncRecord;
                         this.setHoldRelData();
-                        //super.setHeaderInfo( this.ncRecord, this.parentScope );
+                        super.setHeaderInfo( this.ncRecord, this.parentScope );
                         // let row = {
                         //     "ncSupplier":    this.ncRecord.ncSupplier,
                         //     "siteCode":      this.ncRecord.siteCode,
@@ -228,7 +228,6 @@ class NcIdentificationController extends NonconformanceController {
                         // this.domain.setSelectedListRow( row );
                         this.updateWithNcRecord(self.ncRecord); // TESTING THIS
                         this.setAccess();
-                        this.enableDisableFields();
                         this.initUISortingOptions();
                         this.loadNcIdentificationData();
                         this.getWorkOrder();
@@ -649,6 +648,7 @@ class NcIdentificationController extends NonconformanceController {
                             this.getNcRecordInfo(data).then(() => {
                                 //Can not save cutom element data without NCSN
                                 this.saveCustomElementsData();
+                                this.dataService.childNcCreating = false;
                                 super.ncDataWasSaved();
                                 if (this.domain.isShopFloorNc) {
                                     this.$scope.$emit('UPDATE_STEP_NC_STATUS');

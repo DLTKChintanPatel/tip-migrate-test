@@ -1,8 +1,7 @@
-// LINT_TAG 9C5CFC7CE42DF93D6DD57761F05EFF1BD5077A4D3C0D16FD8C0A606EBD4B93C6
+// LINT_TAG A83E200BEDB968BB64C631828874E381643D21E53D27A0B69C9B8275A845F8
 'use strict';
 import $log from 'hlog';
 import dmEscalationController from '../dmEscalation.controller';
-import { openNonconformanceFindForm } from '../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
 import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
 import { openDmTypeFindForm } from '../../../common/dmTypeFindForm/dmTypeFindForm.controller.js';
 import { openDmNumberFindForm } from '../../../common/dmNumberFindForm/dmNumberFindForm.controller.js';
@@ -99,15 +98,6 @@ class dmEscalationQueryController extends dmEscalationController {
     }
 
     //Find Form Start
-    openNcNumber() {
-        angular.element('#nonconformanceQuery').modal('show');
-        openNonconformanceFindForm(this);
-    }
-
-    nonconformanceFindFormGridClickOK(rowData){
-        angular.element('#nonconformanceQuery').modal('hide');
-        this.queryData.ncnumber = rowData.ncnumber;
-    }
     openDepartmentFindForm() {
         angular.element( '#dmNumberQuery' ).modal( 'show' );
         openDmNumberFindForm( this );

@@ -1,4 +1,4 @@
-// LINT_TAG 476521CE72BEE8BBCFCC3E4160FECDC3A57673B400CA1A0F86E8D6FC7FE7326B
+// LINT_TAG 54FFA60FC0E0775900AA025B43962A5779E553C099F44108B4EC43D2DCF7D4B0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -53,6 +53,7 @@ class documentManagementController extends ComponentController {
         this.subscriptionIdentifiers = [];
         this.departmentListGridContainer = 'departmentListGridContainer'
         this.myfiles = null;
+        this.fileUpload = null;
         // for getting dmType
         this.departmentListGridConfig = this.getDepartmentListGridConfig();
         this.departmentListGridData = [];
@@ -2171,21 +2172,7 @@ class documentManagementController extends ComponentController {
 
     cancelClick() {
         angular.element( '#DmattachmentSelect' ).modal( 'hide' );
-        this.$state.go("app.documentmanagement.dmevaluation.dmparentdocument");
     }
-
-    // attachOk() {
-    //     var x = document.getElementById("myFile");
-    //     console.log(this.myfiles[0]);
-    // }
-
-    myFunction() {
-        let x = document.getElementById("myFile");
-        console.log(x[0]);
-    }
-    
-
-
 }
 
 export default documentManagementController;

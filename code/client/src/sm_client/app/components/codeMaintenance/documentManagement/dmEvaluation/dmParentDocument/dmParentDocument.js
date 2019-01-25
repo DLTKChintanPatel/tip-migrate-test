@@ -1,4 +1,4 @@
-// LINT_TAG 74103FB03E4960F7861BCD3BD6D05640719386BC685FF5CED1043FD547868FCA
+// LINT_TAG 3C55BB50998942FF6367CBB6D9DBA59C9C0854B6739F54A9D03843A210C919EC
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -22,10 +22,10 @@ import opendmcategoryFindForm  from '../../../../common/dmCategoryFindForm/dmCat
 import  ProductGroupFindForm  from '../../../../common/productGroupFindForm/productGroupFindForm';
 import  ProductSubGroupFindForm  from '../../../../common/productSubGroupFindForm/productSubGroupFindForm';
 import  openkeywordFindForm  from '../../../../common/keywordFindForm/keywordFindForm';
-
+import  LocationFindForm from '../../../../common/locationFindForm/locationFindForm';
 let dmParentDocument = angular.module('dmparentdocument', [
     'ui.router','dx','ngSanitize','app.common', 'grid','partnumberfindform', 'customerfindform', 'supplierfindform', 'projectfindform', 'contractfindform', 'programfindform',
-     ,FactoryFindForm.name, DepartmentFindForm.name, loginidfindform.name, opendmcategoryFindForm.name, openkeywordFindForm.name, ProductGroupFindForm.name, ProductSubGroupFindForm.name
+     ,FactoryFindForm.name, DepartmentFindForm.name, loginidfindform.name, opendmcategoryFindForm.name, openkeywordFindForm.name, ProductGroupFindForm.name, ProductSubGroupFindForm.name, LocationFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

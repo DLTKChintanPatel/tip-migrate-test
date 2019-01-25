@@ -1,3 +1,4 @@
+// LINT_TAG 93CC16F1506DC5E4DF481BBEE44E87C74A5FE65468EAD8FFEB025D80FB6E0D73
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from './tmClassScheduling.controller';

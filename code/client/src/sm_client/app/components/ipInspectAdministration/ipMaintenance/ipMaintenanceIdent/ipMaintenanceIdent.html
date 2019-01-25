@@ -45,7 +45,7 @@
 </div>
 
 <!-- General warning model -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal3" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -101,6 +101,8 @@
 
 <tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
 
+<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"></tipprocesscodefindform>
+
 <!-- Audit trail grid model -->
 <div class="modal" id="auditTrailGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px; width:65%;">
@@ -139,7 +141,7 @@
 </div>
 
 <!-- Process Code -->
-<div class="modal" id="inspectionIdentProcessCodeModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal2" id="inspectionIdentProcessCodeModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -147,13 +149,31 @@
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <div class="pull-right">
+                            <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.processCodeEditing" ng-click="vm.addProcessCode()">
+                                <i class="glyphicon glyphicon-plus noMargin"></i>
+                            </button>
+                            <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.processCodeEditing" ng-click="vm.removeProcessCode()">
+                                <i class="glyphicon glyphicon-minus noMargin"></i>
+                            </button>
+                            <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.processCodeEditing" ng-click="vm.saveProcessCode()">
+                                <i class="glyphicon glyphicon-ok noMargin"></i>
+                            </button>
+                            <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.processCodeEditing" ng-click="vm.cancelProcessCode()">
+                                <i class="glyphicon glyphicon-remove noMargin"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.inspectionIdentProcessCodeGridContainer" gridconfig="vm.inspectionIdentProcessCodeGridConfig" results="vm.inspectionIdentProcessCodeGridData"></tipgrid>
+                        <tipgrid gridcontainer="vm.inspectionIdentProcessCodeGridContainer" gridconfig="vm.inspectionIdentProcessCodeGridConfig" results="vm.domain.inspectDetails.processCodeRel"></tipgrid>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" >{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" ng-disabled="vm.processCodeEditing" data-dismiss="modal" >{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

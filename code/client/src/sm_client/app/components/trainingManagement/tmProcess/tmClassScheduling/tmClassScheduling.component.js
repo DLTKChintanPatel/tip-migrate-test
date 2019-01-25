@@ -1,4 +1,4 @@
-// LINT_TAG 63F2A08DA49FA28F3A187A5AA3636976939A65C4E11FF957A340494CA089A346
+// LINT_TAG 1C496563351532C2A9A7FA0B74AC9D960124C873DCFFDA767EAE68E676ECE236
 'use strict';
 import template from './tmClassScheduling.html!text';
 import controller from './tmClassSchedulingState.controller';

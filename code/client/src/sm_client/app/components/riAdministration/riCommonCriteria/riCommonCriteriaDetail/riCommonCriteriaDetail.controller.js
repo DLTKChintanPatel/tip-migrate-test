@@ -1,4 +1,4 @@
-// LINT_TAG 8D8DDF9536855BE52263C43F85B3BE4FF62E54C78A06C49B89EC8CE89AC20165
+// LINT_TAG F7B8FDBCD91F5E62A6E8F78B0E25DB01A024BFD3FF09647A78436F753C248670
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -224,8 +224,9 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             this.emptyCharecteristicFields();
         } else {
             this.measurementReqDisable = false;
+            this.toleranceControlDisable = false;
             if ( !this.dataLoading ) {
-                this.domain.selectedListRow.measurementReq == "F";
+                this.domain.selectedListRow.measurementReq == "T";
             }
         }
         this.defaultPreloadDataCaptureInfo();

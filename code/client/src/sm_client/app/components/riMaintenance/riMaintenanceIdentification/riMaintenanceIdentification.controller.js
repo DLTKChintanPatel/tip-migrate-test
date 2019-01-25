@@ -1,4 +1,4 @@
-// LINT_TAG 39CF1D43B7DBFE264FF104E8F9B28AC62B72239AE9E7243EED5C17ADC47BB01F
+// LINT_TAG 1FED2E6FBBAB25D4E16585B4014477049C933158BA69C42F5CEEF4A71BCD8364
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -92,7 +92,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
             this.actuallyCreateNewRecord($stateParams.createInspOrigin);
         }
 
-        if (this.domain.recordNew || (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isIdentificationTabEdited == false)) {
+        if (this.domain.recordNew || !this.objectIsEmpty(this.domain.currentSelectedRI)) {
             this.initializeRiIdentificationFields();
         }
         
@@ -151,7 +151,16 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 purchDetailViewed: 'F',
                 purchAttachmentGrp: 0,
                 usedIn1916Samp: 'F',
+                snPattern: '',
                 businessUnit: this.userData.businessUnit
+            },
+            trace: {
+                serialFromHost: false,
+                lotFromHost: false,
+                dateFromHost: false,
+                heatFromHost: false,
+                traceFromHost: false,
+                systemLotFromHost: false
             }
         };
         this.domain.recordNew = true;
@@ -509,7 +518,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType": "uicheckbox",
                 "displayLabelID": "ON_HOLD",
                 "isVisible": true,
-                "isReadOnly": this.domain.isFieldsReadOnly,
+                "isReadOnly": true,
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "domain.modifiedRiIdentRec",
@@ -1877,6 +1886,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                     this.domain.modifiedRiIdentRec.riRecord.drawingNumber = data.itemMaster.drawingNumber;
                     this.domain.modifiedRiIdentRec.riRecord.partIsOnHold = data.itemMaster.partIsOnHold;
                     this.domain.modifiedRiIdentRec.riRecord.hostOrganization = data.itemMaster.hostOrganization;
+                    this.domain.modifiedRiIdentRec.riRecord.snPattern = data.itemMaster.patterNumber;
                 } else {
                     this.domain.modifiedRiIdentRec.partDesc = null;
                 }

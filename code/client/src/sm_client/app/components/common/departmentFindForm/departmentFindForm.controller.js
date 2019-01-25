@@ -1,11 +1,10 @@
+// LINT_TAG 1F83DE68302378B911AEE486AB6694C3DD15FB20F0545A4D8616057BCCAB9736
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
-var parentScope = {};
 
-
-class DepartmentFindFormController{
+class DepartmentFindFormController {
 	constructor($stateParams, $state, $q, $scope, dataService){
         this.name = 'departmentFindForm';
         this.dataService = dataService
@@ -53,7 +52,7 @@ class DepartmentFindFormController{
         });
     }
 
-    getDepartmentListGridConfig(){
+    getDepartmentListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getDepartmentListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
@@ -117,15 +116,15 @@ class DepartmentFindFormController{
         this.clearFields();
     }
 
-    clearFields(){
+    clearFields() {
         this.findForm ={}
         this.departmentRowData = {}
     }
 
 }
 
-export function openDepartmentFindForm(pageScope, type){
-    angular.element('#fndDeptQuery').trigger('click');
+export function openDepartmentFindForm(pageScope, type) {
+    angular.element('#departmentQuery').trigger('click');
     parentScope = pageScope;
     openTab(event, 'findDepartmentQuery');
 }

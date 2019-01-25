@@ -1,4 +1,4 @@
-// LINT_TAG FA617DDF2150AE7C27C9798A468BA41E4677DE6FC1A6F99D7EED8634303B93C
+// LINT_TAG 6EDB8BDA676D8E77A37821080022C90A4CE4B28F36F98288FCC2DE42B1305A23
 'use strict';
 import $log from 'hlog';
 import ClauseToCommonRelation from '../riClauseToCommonRelation.controller';
@@ -108,8 +108,8 @@ class RiClauseIdListController extends ClauseToCommonRelation {
     updateHeaderInfo(data){
         if(data){
             this.riclausetocommonrelationdomain.currentClauseRecordIndex = this.riclausetocommonrelationdomain.clauseListForUI.indexOf(data);
-            $("#clauseCode").val(data.commRefNum)
-            $("#commCodeDesc").val(data.commDesc)
+            $("#clauseCode").val(data.clauseCode)
+            $("#clauseDesc").val(data.clauseDesc)
         }
 
     }

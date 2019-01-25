@@ -1,4 +1,4 @@
-// LINT_TAG F1021506EC58DBAF890E53C081F45382DAB72E9FACF8B7BC5572D66CB213B945
+// LINT_TAG C2C7A51AC43026DD44D5A656CBA2370BED3F9106A303A57560F52CC48DF1C625
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -136,7 +136,9 @@ import './correctiveAction/caAdministration/caCodeMaintenance/caCategory/caCateg
 import './correctiveAction/caAdministration/caCodeMaintenance/caHumanFactoryCategory/caHumanFactoryCategory';
 import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
 import chProcessReportType from './complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType';
-
+import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
+import chVoidComplaint from './complaintHandling/chAdministration/chGeneral/chVoidComplaint/chVoidComplaint';
+import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
 export default angular.module( 'app.components', [
@@ -266,6 +268,9 @@ export default angular.module( 'app.components', [
     chProcessReportType.name,
     'app.tmclassscheduling',
     'app.tmskilllevel',
-    'app.tmpersonneltoskillrelation'
+    'app.tmpersonneltoskillrelation',
+    chEscalation.name,
+    chVoidComplaint.name,
+    'app.dmheaderpage'
 ] )
     .controller( 'ComponentController', ComponentController );

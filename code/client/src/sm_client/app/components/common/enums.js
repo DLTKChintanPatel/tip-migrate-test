@@ -1,4 +1,4 @@
-// LINT_TAG D5C0786483EDC76BEDE23DB7DEA0A229EEB24F61F06B7553D82F8D356B6992C7
+// LINT_TAG E042CB967C20725D54C37DDDA1786BF199607F6AAEBB23787DDE9C4BAAA8D4F9
 'use strict';
 
 class Enums {
@@ -57,6 +57,8 @@ class Enums {
         this.COMPLAINT_HANDLING_LIST_GENERIC_NAME = 'chlist';
         this.CH_TYPE_LIST_GRID_CONTAINER = 'chTypeListGridContainer';
         this.CH_TYPE_LIST_GRID_GENERIC_NAME = 'chtypelist';
+        this.COMPLAINT_HANDLING_ACTION_HISTORY_GRID_CONTAINER = "chActionHistoryGridContainer";
+        this.COMPLAINT_HANDLING_ACTION_HISTORY_GENERIC_NAME = "chActionHistoryGenericName";
         // PMR ProcessMonthlyResults
         this.SUPPLIER_PMR_DELIVERY_GENERIC_NAME = 'suppmrdelivery';
         this.SUPPLIER_PMR_QUALITY_GENERIC_NAME = 'suppmrquality';
@@ -128,6 +130,10 @@ class Enums {
         // GT grids
         this.GT_MASTER_LIST_GRID_CONTAINER = 'gtMasterListGridContainer';
         this.GT_MASTER_LIST_GENERIC_NAME = 'gtMasterList';
+
+        //SN
+        this.SN_RANGE_GRID_CONTAINER = 'snRangeGridContainer';
+        this.SN_RANGE_GENERIC_NAME = 'snRangeGenericName';
 
         // MRU
         this.MRUWORKORDER = "workorder";
@@ -728,6 +734,18 @@ class Enums {
         //CH Process Report Type
         this.CH_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "chProcessReportTypeListGridContainer";
         this.CH_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "chProcessReportTypeListGridGenericName";
+
+        //CH Escalation
+        this.CH_ESCALATION_GRID_CONTAINER = "chEscalationGridContainer";
+        this.CH_ESCALATION_GRID_GENERIC_NAME = "chEscalationGridGenericName";
+
+        // Ch Void Complaint
+        this.CH_VOID_COMPLAINT_LIST_GRID_CONTAINER = 'chVoidComplaintListGridContainer';
+        this.CH_VOID_COMPLAINT_LIST_GENERIC_NAME = 'chVoidComplaintListGridGenericName';
+
+        //TM Escalation
+        this.TM_ESCALATION_GRID_CONTAINER = 'tmEscalationGridContainer';
+        this.TM_ESCALATION_GRID_GENERIC_NAME = 'tmEscalationGridGenericName';
     }
 }
 

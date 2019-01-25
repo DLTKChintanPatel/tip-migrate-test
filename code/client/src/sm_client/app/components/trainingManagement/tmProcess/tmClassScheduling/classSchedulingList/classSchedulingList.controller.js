@@ -1,4 +1,4 @@
-// LINT_TAG BA0A563F40626786F7C8AA1FD67CBB570155DFB3D3ACCB0A31BBCF0F6BE95DC3
+// LINT_TAG 86972CBAC56B045934905E6C44DBC80C2D8F7C35B431DD18BE4250C32EB8761C
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller'
@@ -22,9 +22,9 @@ class ClassSchedulingListController extends TmClassSchedulingController {
 
         let self = this;
 
-        this.routingListGridData = []
+        this.classSchedulingListGridData = []
         if(this.domain.originalGridData){
-            this.routingListGridData = this.domain.originalGridData;
+            this.classSchedulingListGridData = this.domain.originalGridData;
         }
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
@@ -62,12 +62,16 @@ class ClassSchedulingListController extends TmClassSchedulingController {
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
                 }
+                self.getClassPurpose(self.domain.currentSelectedRecord);
+                self.getInstructorComments(self.domain.currentSelectedRecord);
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );  
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            self.getClassPurpose(self.domain.currentSelectedRecord);
+            self.getInstructorComments(self.domain.currentSelectedRecord);           
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -85,67 +89,137 @@ class ClassSchedulingListController extends TmClassSchedulingController {
         return gridConfig;
     }
 
+    getClassPurpose (ref) {
+        if ( ref.tcMtsn && ref.tcMtsn > 0 && !ref.classPurpose ) {
+            let params = {};
+            params.moduleType = "TM";
+            params.rStatus = "A";
+            params.mtsn = ref.tcMtsn;
+            params.businessUnit = ref.businessUnit;
+
+            let self = this;
+            self.classSchedulingListService.getMemoText( params ).then( data => {
+                if ( data.message ) {
+                    if ( self.vari[0][data.message] ) {
+                        self.warningMessage = self.vari[0][data.message];
+                    } else {
+                        self.warningMessage = data.message;
+                    }
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    self.domain.currentSelectedRecord.classPurpose= data.text;
+                }
+            } );
+        }
+    }
+
+    getInstructorComments (ref) {
+        if ( ref.tiMtsn && ref.tiMtsn > 0 && !ref.instructorComments ) {
+            let params = {};
+            params.moduleType = "TM";
+            params.rStatus = "A";
+            params.mtsn = ref.tcMtsn;
+            params.businessUnit = ref.businessUnit;
+
+            let self = this;
+            self.classSchedulingListService.getMemoText( params ).then( data => {
+                if ( data.message ) {
+                    if ( self.vari[0][data.message] ) {
+                        self.warningMessage = self.vari[0][data.message];
+                    } else {
+                        self.warningMessage = data.message;
+                    }
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    self.domain.currentSelectedRecord.instructorComments= data.text;
+                }
+            } );
+        }
+    }
+
     getListGridColumns(lang){
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'locateCode',
-                caption: lang.LOCATION_CODE
+                dataField: 'trainingClassSn',
+                caption: lang.CLASS_ID 
             },
             {
                 alignment: 'center',
-                dataField: 'locateCodeDesc',
-                caption: lang.DESCRIPTION
+                dataField: 'trainingClassDesc',
+                caption: lang.CLASS_DESC
             },
             {
                 alignment: 'center',
-                dataField: 'appliesToAm',
-                caption: lang.APPLIES_TO_AM
+                dataField: 'courseId',
+                caption: lang.COURSE_ID
             },
             {
                 alignment: 'center',
-                dataField: 'appliesToCa',
-                caption: lang.APPLIES_TO_CA
+                dataField: 'skillLevel',
+                caption: lang.SKILL_LEVEL
             },
             {
                 alignment: 'center',
-                dataField: 'appliesToCh',
-                caption: lang.APPLIES_TO_CH
+                dataField: 'courseDurationType',
+                caption: lang.DURATION_TYPE
             },
             {
                 alignment: 'center',
-                dataField: 'appliesToDm',
-                caption: lang.APPLIES_TO_DM
+                dataField: 'courseDuration',
+                caption: lang.DURATION_ONLY
             },
             {
                 alignment: 'center',
-                dataField: 'appliesToGt',
-                caption: lang.APPLIES_TO_GT
+                dataField: 'trainingMethod',
+                caption: lang.TRAINING_METHOD
             },
             {
                 alignment: 'center',
-                dataField: 'appliesToIp',
-                caption: lang.APPLIES_TO_IP
+                dataField: 'roomSetup',
+                caption: lang.ROOM_SETUP
             },
             {
                 alignment: 'center',
-                dataField: 'appliesToNc',
-                caption: lang.APPLIES_TO_NC
+                dataField: 'trainingLocation',
+                caption: lang.TRAINING_LOCATION
             },
             {
                 alignment: 'center',
-                dataField: 'appliesToRi',
-                caption: lang.APPLIES_TO_RI
+                dataField: 'instructorId',
+                caption: lang.INSTRUCTOR_ID
             },
             {
                 alignment: 'center',
-                dataField: 'appliesToSn',
-                caption: lang.APPLIES_TO_SN
+                dataField: 'plannedStartDate',
+                dataType: 'date',
+                caption: lang.PLANNED_START_DATE
             },
             {
                 alignment: 'center',
-                dataField: 'appliesToTm',
-                caption: lang.APPLIES_TO_TM
+                dataField: 'plannedEndDate',
+                dataType: 'date',
+                caption: lang.PLANNED_END_DATE
+            },
+            {
+                alignment: 'center',
+                dataField: 'startTime',
+                caption: lang.START_TIME
+            },
+            {
+                alignment: 'center',
+                dataField: 'endTime',
+                caption: lang.END_TIME
+            },
+            {
+                alignment: 'center',
+                dataField: 'minAttendees',
+                caption: lang.MIN_ATTENDEES 
+            },
+            {
+                alignment: 'center',
+                dataField: 'maxAttendees',
+                caption: lang.MAX_ATTENDEES
             },
             {
                 alignment: 'center',
@@ -154,23 +228,69 @@ class ClassSchedulingListController extends TmClassSchedulingController {
             },
             {
                 alignment: 'center',
-                dataField: 'useLocToBinLocRel',
-                caption: lang.USE_LOCATION_TO_BIN_LOCATION
+                dataField: 'RStatus',
+                caption: lang.RECORD_STATUS
             },
             {
                 alignment: 'center',
-                dataField: 'primaryLocationContact',
-                caption: lang.PRIMARY_LOCATION
+                dataField: 'revision',
+                caption: lang.REVISION
             },
             {
                 alignment: 'center',
-                dataField: 'secondaryLocationContact',
-                caption: lang.SECONDARY_LOCATION
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY
             },
             {
                 alignment: 'center',
-                dataField: 'alternateLocationContact',
-                caption: lang.ALTERNATE_CONTRACT
+                dataField: 'dateModified',
+                dataType: 'date',
+                caption: lang.DATE_REVISED
+            },
+            {
+                alignment: 'center',
+                dataField: 'testingReq',
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.testingReq == 'T' || data.testingReq == true)? true: false;
+                    return cellvalue;
+                },
+                caption: lang.TESTING_REQUIRED
+            },
+            {
+                alignment: 'center',
+                dataField: 'certificateReq',
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.certificateReq == 'T' || data.certificateReq == true)? true: false;
+                    return cellvalue;
+                },
+                caption: lang.CERTIFICATE_REQUIRED
+            },
+            {
+                alignment: 'center',
+                dataField: 'gradeReq',
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.gradeReq == 'T' || data.gradeReq == true)? true: false;
+                    return cellvalue;
+                },
+                caption: lang.GRADE_REQUIRED
+            },
+            {
+                alignment: 'center',
+                dataField: 'gradeParams',
+                caption: lang.GRADE_PARAMETERS
+            },
+            {
+                alignment: 'center',
+                dataField: 'refresherCourseOnly',
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.refresherCourseOnly == 'T' || data.refresherCourseOnly == true)? true: false;
+                    return cellvalue;
+                },
+                caption: lang.REFRESHER_COURSE_ONLY
             }
         ]
         return columns;

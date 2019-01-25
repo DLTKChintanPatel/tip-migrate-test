@@ -1,8 +1,9 @@
-// LINT_TAG 59DB7DC7E49829137B32385D73297D0045F8AC2D5D23AAA34032A45043F8246E
+// LINT_TAG D71DFAED2A48B7CACC79B33E409335CEDFE14BE5DA62DA2C261B7F713D7C5DE
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
 import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
+import {openToolTypeFindForm} from '../../../common/toolTypeFindForm/toolTypeFindForm.controller';
 //import { classificationCodeFindForm } from '../../../common/classificationCodeFindForm/classificationCodeFindForm.controller';
 
 class SpecificCalibrationQueryController extends SpecificCalibrationController {
@@ -131,8 +132,14 @@ class SpecificCalibrationQueryController extends SpecificCalibrationController {
     //      angular.element('#classificationCodeQuery').modal('hide');
     //      //this.queryData.skillLevel = rowData[0].skillLevel;
     //  }
-
- 
+    openToolTypeFindForm(){
+        angular.element('#toolTypeFindFormQuery').modal('show');////
+        openToolTypeFindForm(this);
+    }
+    toolTypeFindFormGridClickOK(res){
+        angular.element('#toolTypeFindFormQuery').modal('hide');
+        this.domain.toolNum=res.toolNum;
+    }
 
     clickWarningOk() {
     }

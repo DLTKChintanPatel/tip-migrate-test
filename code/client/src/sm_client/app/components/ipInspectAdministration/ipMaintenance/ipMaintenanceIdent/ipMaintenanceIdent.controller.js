@@ -1,4 +1,4 @@
-// LINT_TAG 1ABC2AF2DB39D188A932316F41B0A96DB8100965BEB6D8884C809465D2276136
+// LINT_TAG A7CB576AB0CFFD62320CBD0CCD28335ACDFC160AA35026889364DF9DCEE83CB3
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -14,51 +14,31 @@ import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrd
 import { openContractFindForm } from '../../../common/contractFindForm/contractFindForm.controller';
 import { openWorkCenterFindForm } from '../../../common/workCenterFindForm/workCenterFindForm.controller';
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
+import { openProcessCodeFindForm } from '../../../common/processCodeFindForm/processCodeFindForm.controller';
 import GridController from '../../../grid/grid.controller';
 import openDataSegmentFindForm from '../../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../../../grid/grid.controller';
 
 class IpMaintenanceIdentController extends IpMaintenanceController {
-    constructor ( ipMaintenanceIdentService, dataService, $state, ipmaintenancedomain, $stateParams, $q, $scope, $location, $timeout, iptypeparamsdomain) {
+    constructor ( ipMaintenanceIdentService, dataService, $state, ipmaintenancedomain, $stateParams, $q, $scope, $location, $timeout, iptypeparamsdomain, $compile) {
         super( 'ipMaintenanceIdent', dataService, ipmaintenancedomain, ipMaintenanceIdentService, $state, $stateParams, $q, $scope, $timeout );
+        this.$compile = $compile;
         this.name = "ipMaintenanceIdent";
         this.domain = ipmaintenancedomain;
         this.ipIdentService = ipMaintenanceIdentService;
         $log.info( "ipMaintenanceController-state: ", $state );
 
         this.inspectionIdentProcessCodeGridContainer = "inspectionIdentProcessCodeGridContainer";
-        this.inspectionIdentProcessCodeGridData = [];
 
         this.iptypeparamsdomain = iptypeparamsdomain;
-        this.isFromIpUiConfig = false;
-        if(this.$state.previousState.name.includes("app.iptypeparams")){
-             this.isFromIpUiConfig = true;
-         }
+        
         this.activate();
 
         var self = this;
 
-        $scope.$on( 'tip:logout', ( event ) => {
-            $log.info( "auditident tip:logout", event );
-            this.removeOrAddListeners( false );
-            var doLogout = this.cleanup( "tip:logout" );
-            if ( angular.isUndefined( doLogout ) ) {
-                doLogout = true;
-            }
-            if ( doLogout ) {
-                this.logout( true );
-            } else {
-                this.springlogout();
-            }
-        } );
-
-        $scope.$on( 'RECORD_CHANGED', function () {
-            self.getData();
-        } );
-
         $scope.$on( 'IP_RECORD_CHANGED', function () {
-            self.unlockIP( false );
+            //self.unlockIP( false );
             self.getData();
         } );
 
@@ -67,7 +47,7 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
         } );
 
         $scope.$on( 'IP_RECORD_CANCEL', function () {
-            self.cancelIpIdent();
+            self.getInspectionData();
         } );
 
         $scope.$on( 'IP_FOCUS', function ( arg ) {
@@ -84,53 +64,6 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
         this.getData();
     }
 
-    cleanup ( eventType, event ) {
-        $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
-        switch ( eventType ) {
-            case "messageHandler":
-                super.cleanup();
-                doLogout = false;
-                break;
-            case "stateChange":
-                if ( event ) {
-                    //Need to show warning when user wants to navigate to different screen without saving
-                    if ( this.domain.getFlagChange() ) {
-                        this.goingToStateWithoutSaving = super.getGoingToState();
-                        event.preventDefault();
-                        doLogout = false;
-                        this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        angular.element( '#warnOnUnSavedData' ).modal( 'show' );
-                        break;
-                    }
-                }
-                super.cleanup();
-                let goingTo = super.getGoingToState();
-                $log.info( "goingtostate=", goingTo );
-                if ( goingTo != "app.ipinspect.ipinspectinspect" ||
-                    goingTo != "app.ipinspect.ipinspectresult" ||
-                    goingTo != "app.shopfloorexecution.sfeipinspect.sfeipinspectinspect" ||
-                    goingTo != "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
-                    this.unlockIP( false );
-                }
-                doLogout = false;
-                break;
-            case "tip:download":
-                if ( this.standardAuditObjectiveAttachSettings.viewingDoc ) {
-                    this.standardAuditObjectiveAttachSettings.viewingDoc = false;
-                    doLogout = false;
-                }
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                super.cleanup();
-                this.unlockIP( true );
-                doLogout = false;
-                break;
-        }
-        return doLogout;
-    }
-
     changeState () {
         this.domain.setFlagChange( false );
         angular.element( '#warnOnUnSavedData' ).modal( 'hide' );
@@ -140,15 +73,7 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
     }
 
     getData () {
-        if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
-            var self = this;
-            this.getInspectionData().then( data => {
-                $log.info( "getData: ", data );
-                self.loadUILayout( self );
-            } );
-        } else {
-            this.loadUILayout( this );
-        }
+        this.loadUILayout( this );
     }
 
     setElementState(element, readOnlyValue, validateValue, forceRequired) {
@@ -1104,9 +1029,7 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
                 //     self.lookUpUIElementById.stepOrder.isReadOnly = true;
                 //     self.lookUpUIElementById.stepOrderSub.isReadOnly = true;
                 // }
-
-                //
-                if ( self.userData.menuAccessMap.IPfrmIpRecord121.accessType != 'E' || !self.domain.inspectDetails.ipRec || self.domain.inspectDetails.ipRec.inspStatus != 'S' || (self.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F') ) {
+                if ( self.userData.menuAccessMap.IPfrmIpRecord121.accessType != 'E' || !self.domain.inspectDetails.ipRec || (self.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F') ) {
                     self.setScreenViewOnly();
                 }
             }
@@ -1448,26 +1371,34 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
 
     inpspectionIdentProcessCodeModal () {
         angular.element( '#inspectionIdentProcessCodeModal' ).modal( 'show' );
-        this.inspectionIdentProcessCodeGridConfig = this.getInspectionIdentProcessCodeConfig();
-        if(this.domain.inspectDetails && this.domain.inspectDetails.processCodeRel){
-            this.inspectionIdentProcessCodeGridData = this.domain.inspectDetails.processCodeRel;
-        }else{
-            this.inspectionIdentProcessCodeGridData = [];
-        }
+        this.inspectionIdentProcessCodeGridConfig = this.getInspectionIdentProcessCodeConfig(this);
     }
 
-    getInspectionIdentProcessCodeConfig () {
+    getInspectionIdentProcessCodeConfig (self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getInspectionIdentProcessCodeColumns( this.vari[0] );
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
         gridConfig.height = 400;
+
         gridConfig.scrolling = {
             "mode": 'virtual',
         };
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            var dataGrid = getGridInstance( this.inspectionIdentProcessCodeGridContainer );
+
+            var keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                if ( e.component.getSelectedRowsData( 0 )[0] ) {
+                    e.component.selectRowsByIndexes( 0 );
+                    self.selectedProcessCodeIndex = 0;
+                }
+            } else {
+                //e.component.selectRowsByIndexes( e.component.getRowIndexByKey( lastSelectedRow ) );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -1478,8 +1409,36 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
 
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
+            self.selectedProcessCodeIndex = self.domain.inspectDetails.processCodeRel.indexOf(e.key);
         };
 
+        gridConfig['onRowPrepared'] = (e) => {
+            $log.info('rowPrepared', e);
+            if (e.rowType != 'data')
+                return;
+            e.rowElement.addClass('myRow').data('keyValue', e.key);
+        };
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if(refreshColumnOnly){
+                return;
+            } 
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'processCode') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.processCode) {
+                            container.append(`${options.data.processCode} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openProcessCodeGridFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                }
+            });
+        };
         return gridConfig;
     }
 
@@ -1687,7 +1646,7 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
                 return this.dataService.getAllCustomElements(params).then(data => {
                     let message = data.data.message;
                     if (message) {
-                        this.warningMemssage = this.vari[0][message] ? this.vari[0][message] : message;
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                         angular.element( '#warningMess' ).modal( 'show' );
                     } else {
                         if (data.data.elements && data.data.elements.length > 0) {
@@ -1702,6 +1661,80 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
                     }
                 });
             }
+        }
+    }
+
+    addProcessCode() {
+        this.valChanged();
+        this.processCodeEditing = true;
+        let processCode = {
+            processCode: "",
+            processDesc: "",
+            processSpec: "",
+            customerApproval: "",
+            specialProcess: "",
+            whoModified: this.userData.loginId,
+            dateModified: "",
+            businessUnit: this.userData.businessunit,
+            ipRecordToProcPk: 0
+        };
+        this.domain.inspectDetails.processCodeRel.push(processCode);
+        this.selectedProcessCodeIndex = this.domain.inspectDetails.processCodeRel.length-1;
+        var dataGrid = getGridInstance( this.inspectionIdentProcessCodeGridContainer );
+        dataGrid.selectRowsByIndexes( this.selectedProcessCodeIndex );
+    }
+
+    openProcessCodeGridFindForm(index){
+        openProcessCodeFindForm( this, false );
+        angular.element( '#processCodeQuery' ).modal( 'show' );
+    }
+
+    processCodeFindFormGridClickOK ( rowData ) {
+        angular.element( '#processCodeQuery' ).modal( 'hide' );
+        this.domain.inspectDetails.processCodeRel[this.selectedProcessCodeIndex].processCode = rowData[0].processCode;
+        this.domain.inspectDetails.processCodeRel[this.selectedProcessCodeIndex].processDesc = rowData[0].processDesc;
+        this.domain.inspectDetails.processCodeRel[this.selectedProcessCodeIndex].processSpec = rowData[0].processSpec;
+        this.domain.inspectDetails.processCodeRel[this.selectedProcessCodeIndex].customerApproval = rowData[0].customerApproval;
+        this.domain.inspectDetails.processCodeRel[this.selectedProcessCodeIndex].specialProcess = rowData[0].specialProcess;
+        
+    }
+
+    removeProcessCode() {
+        this.domain.inspectDetails.processCodeRel.splice(this.selectedProcessCodeIndex,1); 
+        var dataGrid = getGridInstance( this.inspectionIdentProcessCodeGridContainer );
+        
+        if(this.domain.inspectDetails.processCodeRel.length > 0){
+            if(this.selectedProcessCodeIndex > 0){
+                this.selectedProcessCodeIndex--;
+            }
+            dataGrid.selectRowsByIndexes( this.selectedProcessCodeIndex );
+        }
+
+        this.valChanged();       
+    }
+
+    saveProcessCode() {
+        let add = 0;
+        for(var i=0; i < this.domain.inspectDetails.processCodeRel.length; i++){
+            if(this.domain.inspectDetails.processCodeRel[i].processCode == this.domain.inspectDetails.processCodeRel[this.selectedProcessCodeIndex].processCode){
+                add++;
+            }
+        }
+        if(add<=1) {
+            this.processCodeEditing = false;
+        } else {
+            this.warningMessage = this.vari[0].DUPLICATE_PROCESS_CODE;
+            angular.element( '#warningMess' ).modal( 'show' );
+        }
+    }
+
+    cancelProcessCode() {
+        if(this.domain.inspectDetails.processCodeRel[this.selectedProcessCodeIndex].ipRecordToProcPk = 0){
+            this.removeProcessCode();
+            this.processCodeEditing = false;
+        } else {
+            //revert toDO
+            this.processCodeEditing = false;
         }
     }
 }

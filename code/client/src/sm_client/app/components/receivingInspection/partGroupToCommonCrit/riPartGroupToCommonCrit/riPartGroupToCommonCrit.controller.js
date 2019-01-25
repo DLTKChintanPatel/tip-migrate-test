@@ -1,4 +1,4 @@
-// LINT_TAG F2227729ECF434C060CA4FC53ADFFA9F09BEA41C9C3C2450BEC02FC48544D03E
+// LINT_TAG EAD9E24C09195B9A8C318F9BC23A16A1B4E7764B50F457394190A258F2DCDC47
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../riPartGroupToCommonRelation.controller';
@@ -288,7 +288,7 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
     }
 
     saveRIPartGroupToCommonCritList(criteriaList){
-        if(this.riPartGroupToCommonCritListGridData && this.riPartGroupToCommonCritListGridData.length > 0){
+        if(criteriaList && criteriaList.length > 0){
             let params = {
                 partGrpToCommCritList: criteriaList,
                 partGroup: this.domain.getCurrentPartGroupData().partGroup,

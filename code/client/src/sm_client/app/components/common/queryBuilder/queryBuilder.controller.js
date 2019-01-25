@@ -1,4 +1,4 @@
-// LINT_TAG 2604467540777B0DFB7ABC72E23E1D385E01A116B23B0F859270D0C2F2C607BE
+// LINT_TAG CFB61F12CC29336D25F8917380BBA1CF0A4A711AE1E019E04796CF7CD642AE3B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -32,7 +32,7 @@ class QueryBuilderController extends ComponentController {
         this.isQueryViewOnly = false;
         this.internalUser = (this.userData.restrictSupplier==null? true:false);
         this.queryType = null;
-        this.useDefault = false;
+        this.useDefault = true;
         this.showList = true;
         this.quickFindCol = null;
         this.sortableOptionsQueryView = {
@@ -107,6 +107,10 @@ class QueryBuilderController extends ComponentController {
         this.newQuery = angular.copy(query);
         this.prepareUIFields(this.newQuery);
         this.showList = false;
+    }
+
+    ngEnterEvent() {
+        this.quickFind();
     }
 
     quickFind() {

@@ -78,7 +78,7 @@
     </form-->
             <!-- END HEADER SEARCH BOX -->
             <!-- BEGIN RESPONSIVE MENU TOGGLER -->
-            <a ui-sref="dashboard">
+            <a ui-sref="app.dashboard">
                 <img src="images/logo_mine.png" alt="logo" class="logo-default" />
                 <span class="logo-title">
                     <b>TIP</b>
@@ -284,7 +284,7 @@
                         </a>
                     </li>
                     <li class="nav-item" ng-class="{'ng-hide': vm.userData.restrictSupplier}" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && vm.hasModuleAccess('RI') && vm.userData.licenseInfo.ri">
-                        <a ng-click="vm.megaMenu('RI', images/icons/receiving_inspection.png)">
+                        <a ng-click="vm.megaMenu('RI', 'images/icons/receiving_inspection.png')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/receiving_inspection.png" title="{{vm.vari[0].RECEIVING_INSPECTION}}">
                             </span>
@@ -362,7 +362,7 @@
     </div>
 
     <div class="page-footer navbar-fixed-bottom ng-scope">
-        <div class="page-footer-inner text-center" style="width:100%">Trademark and Copyright information. 2018 &copy; TIP Technologies. </div>
+        <div class="page-footer-inner text-center" style="width:100%">Trademark and Copyright information. 2019 &copy; TIP Technologies. </div>
         <div class="scroll-to-top">
             <i class="icon-arrow-up"></i>
         </div>
@@ -444,14 +444,17 @@
             <div class="modal-body">
                 <div class="container-fluid">
                     <div class="row">
-                        <div class="col-md-12">
+                        <div class="col-md-6">
                             <h2> {{vm.megaMenuItem.megaMenu.heading}} </h2>
+                        </div>
+                        <div class="col-md-6" ng-if="vm.megaMenuItem.megaMenu.moduleName == 'GT'">
+                            <label>{{vm.vari[0].SELECTED_TOOL_TYPE}}</label>
+                            <select ng-model="vm.selectedStockRoom" class="form-control" ng-options="option as (vm.vari[0].GT_TYPE + ' - '+ option.gtype + '; ' +vm.vari[0].STOCK_ROOM + ' - '+ option.stockRoom) for option in vm.gtStockRoomList track by option.gtsnGroup" ng-change="vm.loadMenuItemAccessByStockRoom()"></select>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-3" style="min-height: 450px;" ng-repeat="menu in vm.megaMenuItem.megaMenu.menuItem">
                             <label>{{menu.menuName}}</label>
-
                             <ul class="list-unstyled" ng-repeat="ul in menu.ul" ng-if="menu.ul">
                                 <label ng-if="ul.name">{{ul.name}}</label>
                                 <li ng-repeat="li in ul.li" ng-if="li.isVisible">

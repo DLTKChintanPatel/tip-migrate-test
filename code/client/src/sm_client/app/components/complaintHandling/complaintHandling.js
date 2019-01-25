@@ -1,4 +1,4 @@
-// LINT_TAG 3EE78DC075764FB181C9911A9AADBDD13F9D57DCD971551FDBB1153F287DD7E5
+// LINT_TAG DA8922A3D758B7D124F629860E7132C20EE3696CD90D49CB897811C3A08D7744
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -6,14 +6,16 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import chList from './chList/chList';
 import chIdentification from './chIdentification/chIdentification';
-// import ncCauseCorrectiveAction from './ncCauseCorrectiveAction/ncCauseCorrectiveAction';
+import chCauseCorrectiveAction from './chCauseCorrectiveAction/chCauseCorrectiveAction';
 // import ncClosure from './ncClosure/ncClosure';
-// import ncApprovals from './ncApprovals/ncApprovals';
+import chApprovals from './chApprovals/chApprovals';
 import chProductComplaint from './chProductComplaint/chProductComplaint';
+import chEvaluation from './chEvaluation/chEvaluation';
 // import ncTaskPlan from './ncTaskPlan/ncTaskPlan';
 // import ncDisposition from './ncDisposition/ncDisposition';
 // import ncTypeList from './ncTypeList/ncTypeList';
-// import ncActionHistory from './ncActionHistory/ncActionHistory';
+import chActionHistory from './chActionHistory/chActionHistory';
+import chPersonOrApprovalGroup from './chPersonOrApprovalGroup/chPersonOrApprovalGroup';
 import complaintHandlingDomain from './complaintHandling.domain';
 import complaintHandlingService from './complaintHandling.svc';
 import 'angular-ui-sortable';
@@ -21,6 +23,8 @@ import template from './complaintHandling.html!text';
 import controller from './complaintHandlingState.controller';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import LoginIdFindForm from '../common/loginIdFindForm/loginIdFindForm';
+import '../common/reassigneeFindForm/reassigneeFindForm';
+import messageDialogBox from '../messageDialogBox/messageDialogBox';
 
 let complaintHandlingComponent = function () {
     return {
@@ -39,16 +43,19 @@ let complaintHandling = angular.module( 'app.complainthandling', [
     chList.name,
     chIdentification.name,
     chProductComplaint.name,
-    // ncCauseCorrectiveAction.name,
-    // ncApprovals.name,
+    chEvaluation.name,
+    chCauseCorrectiveAction.name,
+    chApprovals.name,
     // ncTaskPlan.name,
     // ncDisposition.name,
     // ncClosure.name,
-    // ncActionHistory.name,
+    chActionHistory.name,
+    chPersonOrApprovalGroup.name,
     'reassigneefindform',
     'infodrilldownform',
     'loginidfindform',
-    'attachmentBar'
+    'attachmentBar',
+    messageDialogBox.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

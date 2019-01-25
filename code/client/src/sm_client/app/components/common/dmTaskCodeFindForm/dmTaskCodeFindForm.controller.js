@@ -1,4 +1,4 @@
-// LINT_TAG 876CBA3B8E43F808CC51D112BCF3B1A6081B2DE9403B644C4E0A2F5BAD15D9F5
+// LINT_TAG DDC2D93A0322B296E87A98AC5B0C54348BD491C4FE36D0B856F0216432F87B10
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -148,8 +148,7 @@ class DmTaskCodeFindFormController {
     clickDmTaskCodeOkFunction() {
         let dataGrid = getGridInstance(this.taskCodeListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.dmTaskCodeFindFormGridClickOK(selectedRows)
-
+        parentScope.dmTaskCodeFindFormGridClickOK(selectedRows);
     }
 
     getTaskCodeNotesData(data) {

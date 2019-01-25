@@ -1,4 +1,4 @@
-// LINT_TAG 616C997DDB64440B387FF9AD5E30FF43544AA6FAC987E20ADB4384544DCFBF6B
+// LINT_TAG A9EE229F33ADBB303DB18B379693B1DFB4DB7C3612174E5C37FDB775AEC0A361
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -15,12 +15,11 @@ class openDmNumberFindFormController{
         this.initialize();
     }
     
-    initialize(){
+    initialize() {
         this.nonconformanceListGridConfig = this.getNonconformanceListGridConfig();
-        this.nonconformanceListGridData = [];
+        this.deptformanceListGridData = [];
         this.findForm = {};
         this.findForm.routingReleased = true;
-
     }
 
     isNullOrEmpty(field){
@@ -30,18 +29,17 @@ class openDmNumberFindFormController{
         return false
     }
 
-    findNonconformance(){
+    findDepartment() {
         angular.element('#nonconformanceListTab').trigger('click');
-
-        this.nonconformanceListGridData = [];
-        let params ={
-            dmsn: this.findForm.dmsn,
-            docTitle: this.findForm.docTitle,
-            dmTypeCode: this.findForm.dmTypeCode,
-            dmCategory: this.findForm.dmCategory,
-            dmReferenceDoc: this.findForm.dmReferenceDoc,
-            factoryCode: this.findForm.factoryCode,
-            location: this.findForm.commodityCode,
+        this.deptformanceListGridData = [];
+        let params = {
+            dmsn: this.findForm.dmsn ? this.findForm.dmsn: null,
+            docTitle: this.findForm.docTitle ? this.findForm.docTitle : null,
+            dmTypeCode: this.findForm.dmTypeCode ? this.findForm.dmTypeCode: null,
+            dmCategory: this.findForm.dmCategory ? this.findForm.dmCategory : null,
+            dmReferenceDoc: this.findForm.dmReferenceDoc ? this.findForm.dmReferenceDoc : null,
+            factoryCode: this.findForm.factoryCode ? this.findForm.factoryCode : null,
+            location: this.findForm.commodityCode ? this.findForm.commodityCode : null,
             businessUnit: this.userData.businessUnit,
 
         }
@@ -52,12 +50,12 @@ class openDmNumberFindFormController{
                 angular.element('#warningMess').modal('show');
             }
             else{
-                this.nonconformanceListGridData = data.data.dmDocumentList;
+                this.deptformanceListGridData = data.data.dmDocumentList;
             }
         });
     }
 
-    getNonconformanceListGridConfig(){
+    getNonconformanceListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getNonconformanceListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
@@ -160,10 +158,10 @@ class openDmNumberFindFormController{
     }
 }
 
-export function openDmNumberFindForm(pageScope){
+export function openDmNumberFindForm(pageScope) {
     angular.element('#dmNumberQuery').trigger('click');
     parentScope = pageScope;
-    
+    openTab(event, 'findNonconformanceQuery');
 }
 
 export default openDmNumberFindFormController;

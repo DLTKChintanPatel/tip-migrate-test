@@ -1,4 +1,4 @@
-// LINT_TAG 7C7950ED771C0EBEBD72DDA34C5515D445BF575886A77FFBC69CA5E3C0E41998
+// LINT_TAG 7B1BAF0EDD184AF33DB9B7CC715671937FC08440B1FC2452D23B39663ACADF44
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -56,5 +56,24 @@ let documentManagement = angular.module( 'app.documentmanagement', [
     } )
     .directive( 'documentmanagement', documentManagementComponent )
     .factory( 'documentManagementdomain', documentManagementDomain.factory )
-    .factory( 'documentManagementservice', documentManagementService.factory );
+    .factory( 'documentManagementservice', documentManagementService.factory )
+    .directive("fileread", [function () {
+        return {
+            scope: {
+                fileread: "="
+            },
+            link: function (scope, element, attributes) {
+                element.bind("change", function (changeEvent) {
+                    scope.$apply(function () {
+                        scope.fileread = changeEvent.target.files[0];
+                        angular.element( '#DmattachmentSelect' ).modal( 'hide' );
+                        scope.$parent.vm.domain.filenameUpload= scope.fileread.name;
+                        scope.$parent.vm.domain.documentBean.docTitle = scope.fileread.name;
+                        scope.$parent.vm.domain.documentBean.filename = scope.fileread.name;
+                        scope.$parent.vm.$state.go("app.documentmanagement.dmevaluation.dmparentdocument");
+                    });
+                });
+            }
+        }
+    }]);
 export default documentManagement;

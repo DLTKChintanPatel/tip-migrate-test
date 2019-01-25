@@ -1,4 +1,4 @@
-// LINT_TAG 3755F5D944C899FA24104817CF1936C8B2E371B8EF9BA026563DC58F93172BE6
+// LINT_TAG 55033BF17A61B2895AFB9F11C79A7CC4913A4C9917EE7BDCF17F05F91B83725C
 'use strict';
 import template from './chProcessReportTypeBodyAndClosing.html!text';
 import controller from './chProcessReportTypeBodyAndClosing.controller';

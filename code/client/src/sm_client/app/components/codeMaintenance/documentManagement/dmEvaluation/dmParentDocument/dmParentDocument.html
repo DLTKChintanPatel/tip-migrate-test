@@ -83,7 +83,7 @@
                 <div class="has-feedback">
                     <label for="location">{{vm.vari[0].LOCATION_CODE}}</label>
                     <input class="form-control input-sm" maxlength="60" ng-model="vm.domain.documentBean.location"
-                        capitalize="true"><span ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                        capitalize="true"><span ng-click="vm.openLocationForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <label for="dmReferenceDoc">{{vm.vari[0].REFERENCE_DOCUMENT}}</label>
@@ -99,7 +99,7 @@
                 <div class="has-feedback">
                     <label for="project">{{vm.vari[0].PROJECT}}</label>
                     <input class="form-control input-sm" maxlength="50" id="project" ng-model="vm.domain.documentBean.project"
-                        capitalize="true" ng-disable="this.domain.dmTypeInDM.lockProjectFld === 'T' || this.domain.dmTypeInDM.projectValidate === 'D'><span ng-click="
+                        capitalize="true" ng-disable="this.domain.dmTypeInDM.lockProjectFld === 'T' || this.domain.dmTypeInDM.projectValidate === 'D'"><span ng-click="
                         vm.openProjectFindForm()" ng-disable="this.domain.dmTypeInDM.lockProjectFld === 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>

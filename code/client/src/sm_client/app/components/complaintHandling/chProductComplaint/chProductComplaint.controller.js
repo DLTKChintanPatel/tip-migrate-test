@@ -1,4 +1,4 @@
-// LINT_TAG 2C11B6EAC6236F672C99D496435D79C5BA5DAECE8946925E7D08E2ADFD58B047
+// LINT_TAG ACDF6DC3CE98795266F8B0C6832E54F2733EE4AE483E706366298BAD4E52ED29
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -1539,13 +1539,13 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 return;
             }
 
-            if ( this.isRequired( "commentsText", this.chProductComplaint.product.commentsText, this.vari[0].NC_DESC_REQUIRED ) ) {
+            if ( this.isRequired( "commentsText", this.chProductComplaint.product.commentsText, this.vari[0].CH_DESC_REQUIRED ) ) {
                 deferred.reject( "chProductComplaint validation failed" );
                 return;
             } else if ( this.chType.mustEnterNonconformDesc == "M" && this.isNullOrEmpty( this.chProductComplaint.product.commentsText ) ) {
                 if ( !this.userClickedOkayForChDescWarning.includes( index ) ) {
                     this.lookUpUIElementById.commentsText.drawRedBorder = true;
-                    this.warningMessage = this.vari[0].NC_DESC_NOT_ENTERED + ": " + this.chProductComplaint.product.chLetter;
+                    this.warningMessage = this.vari[0].CH_DESC_NOT_ENTERED + ": " + this.chProductComplaint.product.chLetter;
                     this.currentLineIndex = index;
                     this.focusId = "commentsText";
                     angular.element( '#warningMessYesNoChDiscrep' ).modal( 'show' );
@@ -1978,7 +1978,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
     clickAdd () {
         $log.info( 'clickAdd' );
         if ( this.scope.letterHighest === 'ZZ' ) {
-            this.warningMessage = this.vari[0].MAX_NC_LINES;
+            this.warningMessage = this.vari[0].MAX_CH_LINES;
             angular.element( '#warningMessChDiscrep' ).modal( 'show' );
             return;
         }
@@ -2112,7 +2112,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         }
         for ( let chEvaluation of this.chData.chEvaluations ) {
             if ( this.chProductComplaint.product.chLetter === chEvaluation.chLetter ) {
-                this.warningMessage = this.vari[0].NC_MATCHING_DISCREPANCY_LETTER;
+                this.warningMessage = this.vari[0].CH_MATCHING_EVALUATION_LETTER;
                 angular.element( '#warningMessChDiscrep' ).modal( 'show' );
                 return;
             }

@@ -1,4 +1,4 @@
-// LINT_TAG DE3FF35D7C16D5666C42406BBF9F3C8D681CC3A501633DF1039DED9FF4256FC2
+// LINT_TAG F3AEAB07366BD37CB68F87B7A40AF3773D5B8A94F6330C00E89D9AE5CB18ACCA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -152,6 +152,9 @@ class AppController extends ComponentController {
         this.headerBusinessUnitImage;
         this.userObj = {};
         this.allowDashboardConfig = false;
+        this.selectedStockRoom = null;
+        this.gtStockRoomList = [];
+        this.gtMenuItemAccess = {};
         this.buHomeScreenAttachSettings = {
             "isViewOnly": true,
             "moduleType": "AC",
@@ -1564,6 +1567,7 @@ class AppController extends ComponentController {
                 break;
             }
             case 'GT': {
+                this.getStockRoomLocation();
                 this.megaMenuItem = this.getGageTool(this.vari[0]);
                 break;
             }
@@ -1615,7 +1619,7 @@ class AppController extends ComponentController {
             }
         } else {
             let getActiveMenuObj = this.getActiveMenuObjForMegaMennPerModule(this.megaMenuItem);
-            if (getActiveMenuObj.activeMenus == 1 && getActiveMenuObj.singleActiveMenupath.includes("app")) {
+            if (getActiveMenuObj.activeMenus == 1 && getActiveMenuObj.singleActiveMenupath.includes("app") && this.megaMenuItem.megaMenu.moduleName != "GT") {
                 angular.element('#favoritesMenu').modal('hide');
                 angular.element('#selectFavoriteModal').modal('hide');
                 this.$state.go(getActiveMenuObj.singleActiveMenupath);
@@ -2407,6 +2411,17 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap["TMfrmTMTrainingType575"] ? this.userData.menuAccessMap["TMfrmTMTrainingType575"].accessType : "N"
                                     },
                                 ]
+                            },
+                            {
+                                "name": lang.GENERAL,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTmEscalation598'),
+                                        "name": lang.ESCALATION,
+                                        "url": "app.tmescalation.tmescalationquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTmEscalation598"] ? this.userData.menuAccessMap["TMfrmTmEscalation598"].accessType : "N"
+                            }
+                        ]
                             }
                         ]
                     },
@@ -2815,6 +2830,7 @@ class AppController extends ComponentController {
         //console.log("getGageTool "+JSON.stringify(lang));
         let megaMenu = {
             "megaMenu": {
+                "moduleName": "GT",
                 "heading": lang.GAGE_AND_TOOL_MANAGEMENT,
                 "menuItem": [
                     {
@@ -3271,7 +3287,27 @@ class AppController extends ComponentController {
                                 ]
                             },
                             {
-                                "name": lang.GENERAL
+                                "name": lang.GENERAL,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChEscalation508'),
+                                        "name": lang.ESCALATION,
+                                        "url": "app.chescalation.chescalationquery",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChEscalation508 ? this.userData.menuAccessMap.CHfrmChEscalation508.accessType : "N")
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmViewPersonOrApprGrp160'),
+                                        "name": lang.VIEW_PERSON_APPR_GRP,
+                                        "url": "app.chpersonorapprovalgroup.chpersonorapprovalgroupquery",
+                                        "accessType": (this.userData.menuAccessMap.CAfrmViewPersonOrApprGrp160 ? this.userData.menuAccessMap.CAfrmViewPersonOrApprGrp160.accessType : "N")
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChVoid508'),
+                                        "name": lang.VOID_COMPLAINT,
+                                        "url": "app.chvoidcomplaint.chvoidcomplaintquery",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChVoid508 ? this.userData.menuAccessMap.CHfrmChVoid508.accessType : "N")
+                                    },
+                                ]
                             },
                             {
                                 "name": lang.MODULE_SETUP,
@@ -3564,7 +3600,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('MDfrmProcess953'),
                                         "name": lang.PROCESS_CODE,
-                                        "url": "app.codemaintenance.programcode.programcodequery",
+                                        "url": "app.codemaintenance.processcode.processcodequery",
                                         "accessType": this.userData.menuAccessMap.MDfrmProcess953 ? this.userData.menuAccessMap.MDfrmProcess953.accessType : "N"
                                     },
                                     {
@@ -3729,6 +3765,65 @@ class AppController extends ComponentController {
             }
         };
         return megaMenu;
+    }
+
+    getStockRoomLocation() {
+        this.gtStockRoomListWithDups = [];
+        let gtStockRoomList = [];
+        let request = {
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getToolTypeToStockRoom(request)
+            .then(data => {
+                if (data.message) {
+                    this.$state.go('error', { "data": data.message });
+                } else {
+                    this.gtStockRoomListWithDups = data.data.gtAccess;
+                    this.stockRoomMap = {};
+                    for(let i =0; i<this.gtStockRoomListWithDups.length; i++) {
+                        let key = this.gtStockRoomListWithDups[i].gtype + this.gtStockRoomListWithDups[i].stockRoom;
+                        if(!this.stockRoomMap[key]) {
+                            this.stockRoomMap[key] = [];
+                            gtStockRoomList.push(this.gtStockRoomListWithDups[i]);
+                            this.stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
+                        } else {
+                            this.stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
+                        }
+                    }
+                    for(let i =0; i< gtStockRoomList.length; i++) {
+                        let groupKey = gtStockRoomList[i].gtype + gtStockRoomList[i].stockRoom;
+                        gtStockRoomList[i].gtsnGroup = this.stockRoomMap[groupKey];
+                    }
+                    this.gtStockRoomList = gtStockRoomList;
+                }
+            });
+    }
+
+    loadMenuItemAccessByStockRoom() {
+        this.userData.gtData = this.userData.gtData? this.userData.gtData : {};
+        if(this.selectedStockRoom) {
+            this.userData.gtData.gtype = this.selectedStockRoom.gtype,
+            this.userData.gtData.stockRoom = this.selectedStockRoom.stockRoom,
+            // this.userData.gtData.gtPwadmin = null;
+            this.updateMenuAccessMapForGt( this.selectedStockRoom );
+        }
+    }
+
+    updateMenuAccessMapForGt( selectedStockRoom ) {
+        let request = {
+            businessUnit: this.userData.businessUnit,
+            gtsnGroup: selectedStockRoom.gtsnGroup
+        }
+        return this.dataService.getGtMenuItemAccess(request)
+            .then(data => {
+                if (data.message) {
+                    this.$state.go('error', { "data": data.message });
+                } else {
+                    this.gtMenuItemAccess = data.data.menuItemAccess; 
+                    this.userData.gtData.gtAccessMap = data.data.menuItemAccess;
+                    // Object.assign(this.userData.menuAccessMap, data.data.menuItemAccess); //Merge in current user data???
+                }
+            });
     }
 
     getActiveMenuObjForMegaMennPerModule(megaMenuItemObj) {

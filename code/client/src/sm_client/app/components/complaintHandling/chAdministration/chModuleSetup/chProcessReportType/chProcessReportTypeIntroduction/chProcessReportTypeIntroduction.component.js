@@ -1,4 +1,4 @@
-// LINT_TAG 71D6E20E2F4F99B10E156AE564E624FFF1CC03A148FC25049E973C3DF2E34103
+// LINT_TAG 4F04721B62AE5CDA3789DEB8DDCA2B7F8741ECFB09A62E69E6D9BB1CA31FF08C
 'use strict';
 import template from './chProcessReportTypeIntroduction.html!text';
 import controller from './chProcessReportTypeIntroduction.controller';

@@ -1,3 +1,4 @@
+// LINT_TAG 2C4A1BE3DE71F21F42AB81849C3A0BA64A72C678C452810AABE4117D2F1E1A02
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -16,7 +17,7 @@ class DmTypeFindFormController{
         this.initialize();
     }
 
-    initialize(){
+    initialize() {
         this.departmentListGridConfig = this.getDepartmentListGridConfig();
         this.departmentListGridData = [];
         this.findForm ={}
@@ -30,11 +31,11 @@ class DmTypeFindFormController{
         return false
     }
 
-    findDmTypeCodes (){
+    findDmTypeCodes () {
         angular.element('#fndDeptListTab').trigger('click');
         this.departmentListGridData = [];
-        let params ={
-            dmTypeCode: this.findForm.departmentNumber ? this.findForm.departmentNumber : null,
+        let params = {
+            dmTypeCode: this.findForm.dmTypeCode ? this.findForm.dmTypeCode : null,
             businessUnit: this.userData.businessUnit,
             typeDesc: this.findForm.typeDesc ? this.findForm.typeDesc : null
         }

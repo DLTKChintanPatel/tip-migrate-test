@@ -1,6 +1,5 @@
-// LINT_TAG 5BA79D65BB2E0D09322D2D56959DE9E2928C4A07DDEAFE43C60E9E295E3D8E7A
+// LINT_TAG 582BF55E268F18ABFDFF36100F6740706481F9081A337B593160FAA049B25BB6
 'use strict';
-
 class ReceivingInspectionTraceableCodesService {
     constructor(dataService) {
         this.dataService = dataService;
