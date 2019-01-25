@@ -289,13 +289,13 @@ class RiSpecificCriteriaController extends ComponentController {
             "isUpdating":           this.domain.modifiedCritRecord.ipCriteriaPk > 0 ? true : false,
             "userAcceptedWarnings": this.domain.userAcceptedWarnings
         };
-        this.dataService.saveIpCriteriaRecord( params ).then( data =>{
+        this.dataService.saveRiCriteriaRecord( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
             if ( data.data.message ) {
-                if ( data.data.message == "IP_CRIT_EXIST" ) {
+                if ( data.data.message == "RI_CRIT_EXIST" ) {
                     this.warningMessage = this.vari[0][data.data.message];
                     angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
-                } else if ( data.data.message == "IP_CRIT_NOT_FOUND" ) {
+                } else if ( data.data.message == "RI_CRIT_NOT_FOUND" ) {
                     this.warningMessage = this.vari[0][data.data.message];
                     angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
                 } else {

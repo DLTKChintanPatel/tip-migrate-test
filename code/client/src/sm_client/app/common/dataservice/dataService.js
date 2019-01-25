@@ -1265,6 +1265,10 @@ class DataService {
         return this.doPut('ipMaintenance/saveIpCriteria', params);
     }
 
+    saveRiCriteriaRecord(params) {
+        return this.doPut('ri/saveDeleteRiSpecificCriteria', params);
+    }
+
     saveIpCommonCriteria(params) {
         return this.doPut('ipMaintenance/saveIpCommonCriteria', params);
     }
