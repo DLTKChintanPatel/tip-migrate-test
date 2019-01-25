@@ -1,4 +1,4 @@
-// LINT_TAG C2E1F454B81C7A072E3C469601A3341EEFF75241DAEF9FF4CFE2F89665A664F4
+// LINT_TAG 596A9199C30F6B99CB238BA2945684797D1C0CF3206EF5115B5D6D35F6B74158
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -325,7 +325,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 this.updating = false;
             }
         };
-        if (this.userData.isWebAdmin == false || !this.isFromRiUIConfig || !this.riParametersDomain.recordIsEdited) {
+        if (this.userData.isWebAdmin == false || !this.isFromRiUIConfig || this.riParametersDomain.recordIsEdited) {
             this.sortableOptionsRIDrawer = {
                 "disabled": true,
             };
