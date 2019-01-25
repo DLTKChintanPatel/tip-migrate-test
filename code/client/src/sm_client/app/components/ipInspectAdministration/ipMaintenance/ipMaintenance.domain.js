@@ -1,4 +1,4 @@
-// LINT_TAG C1579D0309062A7AC58CAC9E628D8B957636E61EF1C2309E41C5A147D4069ED0
+// LINT_TAG B9888248D8B43051A9127790929F48F530C122831C2104166C63B57C6072F701
 'use strict';
 import $log from 'hlog';
 
@@ -12,6 +12,7 @@ class IpMaintenanceDomain {
         this.ipSelectRow = { };
         this.ipMaintenanceListGridData = [];
         this.flagChange = false;
+        this.gSerialAssign = null;
     }
 
     getFlagChange () {

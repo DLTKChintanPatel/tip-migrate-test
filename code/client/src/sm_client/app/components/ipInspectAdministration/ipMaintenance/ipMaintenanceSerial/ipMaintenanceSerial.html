@@ -38,7 +38,7 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-6">
-                        <label for="serialPartNumber">{{vm.vari[0].IP_NUMBER}}</label>
+                        <label for="serialPartNumber">{{vm.vari[0].IPSN}}</label>
                         <input type="text" class="form-control " style="width: 250px" id="ipNumber" ng-model="vm.domain.inspectDetails.ipRec.ipsn" ng-readonly="true">
                     </div>
                     <!-- <div class="col-xs-6">
@@ -84,6 +84,111 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-default" data-dismiss="modal" ng-click="">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.allocateSerialNumbers()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Trace by Serial model -->
+<div class="modal" id="assignRangeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{vm.vari[0].ADD_SERIALS_TO_AN_INSPECTION}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-8 col-sm-8">
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
+                                <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-8">
+                                <input type="text" class="form-control input-width" ng-model="vm.serialNumberParams.partNumber" readonly>
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
+                                <label ng-attr-title="{{vm.vari[0].LOT_QTY}}">{{vm.vari[0].LOT_QTY}}</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control input-width" readonly ng-model="vm.serialNumberParams.lotQty">
+                            </div>
+                            <div class="col-md-2 text-right">
+                                <label ng-attr-title="{{vm.vari[0].TOTAL_SNS}}">{{vm.vari[0].TOTAL_SNS}}</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control input-width" readonly ng-model="vm.serialNumberParams.numberOfSn">
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
+                                <label ng-attr-title="{{vm.vari[0].SN_PATTERN_FORMAT}}">{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
+                            </div>
+                            <div class="col-md-8">
+                                <input type="text" class="form-control input-width" ng-model="vm.serialNumberParams.serialPattern"
+                                    capitalize="true">
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
+                                <label ng-attr-title="{{vm.vari[0].STARTING_SERIAL_NUMBER}}">{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-8">
+                                <input type="text" class="form-control input-width" ng-model="vm.serialNumberParams.startSerialNum"
+                                    capitalize="true">
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
+                                <label ng-attr-title="{{vm.vari[0].ENDING_SERIAL_NUMBER}}">{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-8">
+                                <input type="text" class="form-control input-width" ng-model="vm.serialNumberParams.endSerialNum"
+                                    capitalize="true">
+                            </div>
+                        </div>
+                        <div ng-show="vm.invalidSerialRange" class="alert alert-danger">
+                            <strong>{{vm.invalidSerialRangeMessage}}</strong>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR }}"
+                                    ng-click="vm.clearSerialFields()">
+                                    <div class="fixed-length" style="width: 40px;">{{ vm.vari[0].CLEAR }}</div>
+                                </button>
+                            </div>
+                            <div class="col-sm-3">
+                                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].ADD }}"
+                                    ng-click="vm.generateSerialNums()">
+                                    <div class="fixed-length" style="width: 40px;">{{ vm.vari[0].ADD }}</div>
+                                </button>
+                            </div>
+                            <div class="col-sm-3">
+                                <button type="button" class="btn btn-default" 
+                                    ng-attr-title="{{vm.vari[0].REMOVE }}" ng-click="vm.removeSerialNum()">{{
+                                    vm.vari[0].REMOVE }} </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-4">
+                        <tipgrid   
+                            gridcontainer="vm.rangeGridContainer"
+                            gridconfig="vm.rangeGridConfig"
+                            results="vm.rangeGridData">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                    <div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}"
+                    ng-click="vm.manualAssignOkClick()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
             </div>
         </div>
     </div>
