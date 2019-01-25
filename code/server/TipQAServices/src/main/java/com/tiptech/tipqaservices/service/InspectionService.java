@@ -1,4 +1,4 @@
-// LINT_TAG A54F22BE01AA9DA69F11684E1189D15C881197A79871E7E2C2DE90827889A63A
+// LINT_TAG 5794FBF67229F8D81B06C11739ED4A677E83C3066BB57EFD6E5127CBF75EA4D4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1656,6 +1656,7 @@ public class InspectionService {
                     inspectionCriteriaDTO.setMinimumNumberToolsRequired( ipCriteria.getMinimumNumberToolsRequired() );
                     inspectionCriteriaDTO.setMinimumDecimalPrecision( ipCriteria.getMinimumDecimalPrecision() );
                     inspectionCriteriaDTO.setClassification( ipCriteria.getClassification() );
+                    inspectionCriteriaDTO.setSpcCritSn( ipCriteria.getSpcCritSn() );
                     //Use sample size from ip_result, don't recalculate.
                     //BigDecimal sampleSize = CalculationHelper.calculateSamplingValues(ipCriteria.getPlanCode(), ipCriteria.getPercentQty(), new Long(lotQty.longValue()));
                     //inspectionCriteriaDTO.setSampleSize(sampleSize.longValue());
@@ -1690,6 +1691,7 @@ public class InspectionService {
                     inspectionCriteriaDTO.setMinimumDecimalPrecision( ipCommCrit.getMinimumDecimalPrecision() );
                     inspectionCriteriaDTO.setAttachmentGrp( ipCommCrit.getAttachmentGrp() );
                     inspectionCriteriaDTO.setClassification( ipCommCrit.getClassification() );
+                    inspectionCriteriaDTO.setSpcCritSn( ipCommCrit.getSpcCritSn() );
                     //Use sample size from ip_result, don't recalculate.
                     //BigDecimal sampleSize = CalculationHelper.calculateSamplingValues(ipCommCrit.getPlanCode(), ipCommCrit.getPercentQty(), new Long(lotQty.longValue()));
                     //inspectionCriteriaDTO.setSampleSize(sampleSize.longValue());
