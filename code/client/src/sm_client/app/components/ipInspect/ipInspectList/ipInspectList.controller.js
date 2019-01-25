@@ -1,4 +1,4 @@
-// LINT_TAG 7CADA3AB4C6F289A61F198F3797C87A2D82F31C595C21440FDC35FD24B102E91
+// LINT_TAG 82DD01022D9429F8C4001F26BC1DA2C28C0CA7D1030707332BB0360121B8167F
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -268,7 +268,7 @@ class IpInspectListController extends IpInspectController {
                 } );
             }
         } else if(this.domain.lastQuery) {
-            this.loadIpListGrid(this.domain.lastQuery);
+            this.loadIPListGrid(this.domain.lastQuery);
         }
 
         

@@ -1,4 +1,4 @@
-// LINT_TAG 5D1D05997BC76BA45632407ED29360C69D27B632D6072C71D41148BB88A27F47
+// LINT_TAG ACC241490AACD1DA42D0C777F143BD7A7768FD1FF00EF0A2A7349523E423EC00
 'use strict';
 import TmClassSchedulingController from '../tmClassScheduling.controller'
 // import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -18,6 +18,9 @@ class TmClassController extends TmClassSchedulingController {
         this.record = {};
         if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
             this.record = angular.copy(this.domain.currentSelectedRecord);
+            this.record.plannedStartDate = this.frmtDateToDate( this.record.plannedStartDate );
+            this.record.plannedEndDate = this.frmtDateToDate( this.record.plannedEndDate );
+            this.record.dateModified = this.frmtDateToDate( this.record.dateModified );
         }
 
         if(this.domain.recordEdited){
@@ -45,11 +48,7 @@ class TmClassController extends TmClassSchedulingController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if (self.record.locateCode && self.record.locateCode != "") {
-                self.saveData(self.record);
-            } else {
-                self.showWarning();
-            } 
+            self.saveData(self.record);
         } );
 
         $scope.$on( 'ERROR_ON_SAVE', function ( event, arg ) {
@@ -63,20 +62,7 @@ class TmClassController extends TmClassSchedulingController {
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit,
-                appliesToAm: "F",
-                appliesToCa: "F",
-                appliesToCh: "F",
-                appliesToGt: "F",
-                appliesToIp: "F",
-                appliesToNc: "F",
-                appliesToRi: "F",
-                appliesToTm: "F",
-                appliesToDm: "F",
-                appliesToSn: "F",
-                fromHost: "F",
-                useLocToBinLocRel: "F",
-                locateCode: "",
+                businessUnit: self.userData.businessUnit
             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
@@ -87,7 +73,7 @@ class TmClassController extends TmClassSchedulingController {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                angular.element('#warningMessLocationCodeFormView').modal('show');
+                angular.element('#warningMessTmClass').modal('show');
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
@@ -142,15 +128,6 @@ class TmClassController extends TmClassSchedulingController {
             }
             
         }
-    }
-    
-    showWarning(){
-        this.warningMessage = this.vari[0].ENTER_LOCATION_CODE;
-        this.warningMessOkClickAction = function(){
-            setTimeout(() => { $('#locateCode').focus(); }, 500);
-        };
-        this.warningMessOkClick = this.warningMessOkClickAction;
-        angular.element('#warningMessLocationCodeFormView').modal('show');
     }
 
     classPurposeAttachments ( attachmentGrp ) {
