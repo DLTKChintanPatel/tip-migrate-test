@@ -6006,6 +6006,14 @@ class DataService {
         return this.doPut('/tm/getTmSkillLevelQueryResult', params);
     }
 
+    getSkillTrainingGridData(params){
+        return this.doPut('/tm/getSkillTrainingGridData', params);
+    }
+
+    saveUpdateDeleteSkillLevelRecord(params){
+        return this.doPut('/tm/saveUpdateDeleteTmSkillLevel', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

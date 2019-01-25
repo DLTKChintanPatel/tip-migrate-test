@@ -51,7 +51,7 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
             this.initializeVariables();
         }
 
-        this.domain.setCurrentGridResults(this.domain.currentGridResults);
+        this.domain.setCurrentGridResults(this.domain.riMasterRelGridData);
 
     }
 

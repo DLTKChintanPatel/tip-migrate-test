@@ -1294,6 +1294,22 @@ class ComponentController {
         }
         return true;
     }
+
+    removeHeadAndBodyTagsFromHTML ( memoText ) {
+        if(memoText){
+            let htmlText = memoText;
+            $log.info( 'Original text :' + htmlText );
+            let wrapped = $( "<div>" + htmlText + "</div>" );
+            wrapped.find( "meta" ).remove();
+            wrapped.find( "title" ).remove();
+            memoText = wrapped.html();
+            $log.info( 'Modified text with Head and Body removed :' + memoText );
+            return memoText;
+        }
+        else{
+            return memoText;
+        }
+    }
 }
 //ComponentController.controller.$inject = [$timeout];
 export default ComponentController;

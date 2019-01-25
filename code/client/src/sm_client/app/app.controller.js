@@ -2335,10 +2335,16 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap["TMfrmTMClassSchedule571"] ? this.userData.menuAccessMap["TMfrmTMClassSchedule571"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": true,//this.userCanViewPage('TMfrmTMJobCode575'),
+                                        "isVisible": this.userCanViewPage('TMfrmGInspSkillLevel571'),
                                         "name": lang.SKILL_LEVEL,
-                                        "url": "app.tmskilllevel",
-                                        "accessType": "E"//this.userData.menuAccessMap["TMfrmTMJobCode575"] ? this.userData.menuAccessMap["TMfrmTMJobCode575"].accessType : "N"
+                                        "url": "app.trainingmanagement.tmskilllevel.tmskilllevelquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmGInspSkillLevel571"] ? this.userData.menuAccessMap["TMfrmGInspSkillLevel571"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmGEmpToInspSkills571'),
+                                        "name": lang.PERSONNEL_TO_SKILL_RELATION,
+                                        "url": "app.trainingmanagement.tmpersonneltoskillrelation.tmpersonneltoskillrelationquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmGEmpToInspSkills571"] ? this.userData.menuAccessMap["TMfrmGEmpToInspSkills571"].accessType : "N"
                                     },
                                 ]
                             }

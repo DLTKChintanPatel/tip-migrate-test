@@ -84,6 +84,8 @@ import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalR
 import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
 import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
+import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
+import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 import './codeMaintenance/specificCalibration/specificCalibration';
@@ -262,8 +264,8 @@ export default angular.module( 'app.components', [
     'app.chlettertype',
     'app.cahumanfactorycategory',
     chProcessReportType.name,
-    'app.cahumanfactorycategory'
-    'app.cahumanfactorycategory',
-    'app.tmclassscheduling'
+    'app.tmclassscheduling',
+    'app.tmskilllevel',
+    'app.tmpersonneltoskillrelation'
 ] )
     .controller( 'ComponentController', ComponentController );
