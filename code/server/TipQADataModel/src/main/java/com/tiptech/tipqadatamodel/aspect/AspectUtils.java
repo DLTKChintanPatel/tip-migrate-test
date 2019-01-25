@@ -37,18 +37,24 @@ public class AspectUtils {
     private AspectUtils() {
     }
     
-    public void getFieldNamesAndValues(BaseDTO req, BaseDTO res)
-            throws IllegalArgumentException, IllegalAccessException, NoSuchFieldException {
+    public void getFieldNamesAndValues(BaseDTO req, BaseDTO res) throws IllegalArgumentException, IllegalAccessException, NoSuchFieldException {
+        
         Transaction tx = null;
         Session session = sessionFactory.openSession();
+        
         Class<? extends BaseDTO> cls = req.getClass();
         Field[] fields = cls.getDeclaredFields();
+        
+        Class<? extends BaseDTO> rls = res.getClass();
+        Field[] resfields = rls.getDeclaredFields();
+        
         //String cls = req.getClass().getName();
         System.out.println("class is"+cls);
         GTransactLog gTransactLog = new GTransactLog();
         Field bu = cls.getField("businessUnit");
         gTransactLog.setBusinessUnit(String.valueOf(bu));
-        gTransactLog.setRequest(req.toString());  
+        gTransactLog.setRequest(req.toString());
+        gTransactLog.setResponse(res.toString());
         Date dt = dateUtils.getDateTime();
         gTransactLog.setTransactDate(dt);
         //Clob c = null;

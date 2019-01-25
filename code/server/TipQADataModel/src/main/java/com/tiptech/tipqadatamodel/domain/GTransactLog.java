@@ -24,7 +24,9 @@ public class GTransactLog extends DomainBase {
     @Column(name = "REQUEST")
     @Lob
     private String request;
-    private Clob response;
+    @Column(name = "REQUEST")
+    @Lob
+    private String response;
     private String operation;
     private String userType;
     private String sourceKey;
@@ -69,11 +71,11 @@ public class GTransactLog extends DomainBase {
         this.request = request;
     }
 
-    public Clob getResponse() {
+    public String getResponse() {
         return response;
     }
 
-    public void setResponse(Clob response) {
+    public void setResponse(String response) {
         this.response = response;
     }
 
