@@ -227,7 +227,8 @@ class programToNotificationRelationFormViewController extends programToNotificat
                         })
                     }
                 })
-                this.domain.programCodeList[this.selectedProgramIndex].gDepartmentToAprovalsList = this.programToNotificationRelationGridData;
+                // DDD 1/25/19: Lint says unreachble code hence commented
+                // this.domain.programCodeList[this.selectedProgramIndex].gDepartmentToAprovalsList = this.programToNotificationRelationGridData;
             }
         });
        

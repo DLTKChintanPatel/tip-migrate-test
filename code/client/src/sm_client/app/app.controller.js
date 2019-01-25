@@ -1,4 +1,4 @@
-// LINT_TAG A0018D4ED0060AB69CD1AFABEC258ED64BC811461FC7D266BA00C5EAA80CBF1C
+// LINT_TAG F3AEAB07366BD37CB68F87B7A40AF3773D5B8A94F6330C00E89D9AE5CB18ACCA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2329,7 +2329,7 @@ class AppController extends ComponentController {
                 "menuItem": [
                     {
                         "menuName": lang.PROCESS,
-                        "ul": [
+                        "ul":[
                             {
                                 "li": [
                                     {
@@ -2337,6 +2337,18 @@ class AppController extends ComponentController {
                                         "name": lang.CLASS_SCHEDULING,
                                         "url": "app.trainingmanagement.tmclassscheduling.classschedulingquery",
                                         "accessType": this.userData.menuAccessMap["TMfrmTMClassSchedule571"] ? this.userData.menuAccessMap["TMfrmTMClassSchedule571"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmGInspSkillLevel571'),
+                                        "name": lang.SKILL_LEVEL,
+                                        "url": "app.trainingmanagement.tmskilllevel.tmskilllevelquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmGInspSkillLevel571"] ? this.userData.menuAccessMap["TMfrmGInspSkillLevel571"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmGEmpToInspSkills571'),
+                                        "name": lang.PERSONNEL_TO_SKILL_RELATION,
+                                        "url": "app.trainingmanagement.tmpersonneltoskillrelation.tmpersonneltoskillrelationquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmGEmpToInspSkills571"] ? this.userData.menuAccessMap["TMfrmGEmpToInspSkills571"].accessType : "N"
                                     },
                                 ]
                             }

@@ -1,4 +1,4 @@
-// LINT_TAG 6562232EFA5DC426661BB4695099BDBE60506FEA6D9F9FBF9CAB9019F8C9F8F2
+// LINT_TAG B66E6BC57745FB655639D695070AE34B1E2879E4A25A1B8A0EBE1643D85BA715
 'use strict';
 import template from './chEscalationFormView.html!text';
 import controller from './chEscalationFormView.controller';

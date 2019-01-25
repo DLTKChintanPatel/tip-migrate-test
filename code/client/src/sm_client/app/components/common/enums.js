@@ -1,4 +1,4 @@
-// LINT_TAG 6B52508763870F4991E82960233BA1CDD9CE9A22D1F4497FDF880DBFA1720643
+// LINT_TAG E042CB967C20725D54C37DDDA1786BF199607F6AAEBB23787DDE9C4BAAA8D4F9
 'use strict';
 
 class Enums {
@@ -520,6 +520,16 @@ class Enums {
         this.FIRST_RECEIPT_HISTORY_LIST_GENERIC_NAME = "firstReceiptHistoryListGenericName";
         this.RI_MASTER_SAMPLING_HISTORY_LIST_GRID_CONTAINER = "riSamplingHistoryListContainer";
         this.RI_MASTER_SAMPLING_HISTORY_LIST_GENERIC_NAME = "riSamplingHistoryListGenericName";
+
+        //TM
+        this.TM_SKILL_LEVEL_LIST_GRID_CONTAINER = "tmSkillLevelListGridContainer";
+        this.TM_SKILL_LEVEL_LIST_GENERIC_NAME = "tmSkillLevelListGenericName";
+        this.TM_APPLICABLE_PROCEDURES_GRID_CONTAINER = "applicableProcListGridContainer";
+        this.TM_APPLICABLE_GRID_GENERIC_NAME = "applicableProcListGenericName";
+        this.PRE_REQ_SKILLS_LIST_GRID_CONTAINER = "preqSkillsReqListGridContainer";
+        this.PRE_REQ_SKILL_LIST_GENERIC_NAME = "preqSkillsReqListGenericName";
+        this.COUTRSE_TEMP_LIST_GRID_CONTAINER = "courseTempListGridContainer";
+        this.COURSE_TEMP_LIST_GENERIC_NAME = "courseTempListGenericName";
         
         // RI Maintenance
         this.RI_MAINTENANCE_LIST_GRID_CONTAINER = "riMaintenanceGridContainer";

@@ -1,4 +1,4 @@
-// LINT_TAG 9B9846ACFE44B4D5C52BD7CAA763AF27A76BCE7E0A38CA58991358517A32281E
+// LINT_TAG A3FEDFD25E71003914B23E5BD52AB2A779D8FD1261099011D8CD97C15D5D236F
 'use strict';
 import template from './chPersonOrApprovalGroupQuery.html!text';
 import controller from './chPersonOrApprovalGroupQuery.controller';

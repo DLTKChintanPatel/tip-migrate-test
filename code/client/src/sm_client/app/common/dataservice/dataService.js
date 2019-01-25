@@ -1,4 +1,4 @@
-// LINT_TAG 2087CA302B084E46749E9EC0D652842FF6E2CD6C8FA0D613608E982E810CD294
+// LINT_TAG B896FFB4578CC70AE97D06AEC779BF119D3A5858AB02E16345DA7BFD4AD9391B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5929,6 +5929,10 @@ class DataService {
         return this.doPut('ip/updateIpDefaultCriteria', params);
     }
 
+    reverseInspectionRecord(params) {
+        return this.doPut("/ip/reverseInspectionRecord", params);
+    }
+
     getCaListForEsca(params) {
         return this.doPut('caGeneral/getCaListForEsca', params);
     }
@@ -6071,6 +6075,19 @@ class DataService {
 
     updateTmEscalation(params) {
         return this.doPut('tm/updateTmEscalation', params);
+    }
+
+    // tm
+    getTmSkillLevelQueryResult(params){
+        return this.doPut('/tm/getTmSkillLevelQueryResult', params);
+    }
+
+    getSkillTrainingGridData(params){
+        return this.doPut('/tm/getSkillTrainingGridData', params);
+    }
+
+    saveUpdateDeleteSkillLevelRecord(params){
+        return this.doPut('/tm/saveUpdateDeleteTmSkillLevel', params);
     }
 
     static factory($q, $http, restService) {

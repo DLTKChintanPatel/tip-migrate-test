@@ -1,4 +1,4 @@
-// LINT_TAG DDC611F5F5552C85A591FE9D14C51E5BA1917C322E13BAAA198E6630A9141214
+// LINT_TAG 4C1929184270E838F0264294402028112F5F2E60C4325AB8C244D9E6E582C677
 'use strict';
 import template from './chEscalationQuery.html!text';
 import controller from './chEscalationQuery.controller';

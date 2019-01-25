@@ -310,7 +310,7 @@ class IpInspectIdentController extends IpInspectController {
                 "elementType":       "input",
                 "displayLabelID":    "INSPECTION_STATUS",
                 "isVisible":         true,
-                "isReadOnly":        false,
+                "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",

@@ -1,4 +1,4 @@
-// LINT_TAG A6B3231C390754E9C9874FB58AAE28196FAFABA87A5741D96A30B4835AB599AA
+// LINT_TAG C2C7A51AC43026DD44D5A656CBA2370BED3F9106A303A57560F52CC48DF1C625
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -84,6 +84,8 @@ import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalR
 import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
 import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
+import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
+import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 import './codeMaintenance/specificCalibration/specificCalibration';
@@ -265,6 +267,8 @@ export default angular.module( 'app.components', [
     'app.cahumanfactorycategory',
     chProcessReportType.name,
     'app.tmclassscheduling',
+    'app.tmskilllevel',
+    'app.tmpersonneltoskillrelation',
     chEscalation.name,
     chVoidComplaint.name,
     'app.dmheaderpage'
