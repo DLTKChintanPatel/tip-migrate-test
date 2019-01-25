@@ -14,7 +14,7 @@ class StockRoomLocFindFormController {
         this.name = 'stockRoomLocFindForm';
         this.dataService = dataService
         this.scope = $scope;
-        this.assetFamilyListGridContainer = 'assetFamilyListGridContainer'
+        this.stockLocationListGridContainer = 'stockLocationListGridContainer'
         this.enums = new Enums();
         this.$scope = $scope;
         this.$compile = $compile;
@@ -24,8 +24,8 @@ class StockRoomLocFindFormController {
     }
 
     initialize() {
-        this.assetFamilyListGridConfig = this.getAssetFamilyListGridConfig();
-        this.assetFamilyListGridData = [];
+        this.stockLocationListGridConfig = this.getstockLocationListGridConfig();
+        this.stockLocationListGridData = [];
         this.findForm = {}
         this.isOKDisabled = false
     }
@@ -39,28 +39,28 @@ class StockRoomLocFindFormController {
 
     findAssetFamilyCodes() {
         angular.element('#findlogResult').trigger('click');
-        this.assetFamilyListGridData = [];
+        this.stockLocationListGridData = [];
         let params = {
-            assetFamily: this.findForm.assetFamily,
-            description: this.findForm.description,
+            location: this.findForm.location,
+            locationDesc: this.findForm.locationDesc,
             businessUnit: this.userData.businessUnit,
         }
-        this.dataService.getAssetFamilyList(params).then(data => {
+        this.dataService.listStockRoomLocation(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#assetFamilyQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
             }
             else {
-                this.assetFamilyListGridData = data.data.gtToolFamilyResponseList;
-                if (!this.assetFamilyListGridData || !(this.assetFamilyListGridData.length > 0)) {
+                this.stockLocationListGridData = data.data.gtLocationList;
+                if (!this.stockLocationListGridData || !(this.stockLocationListGridData.length > 0)) {
                     this.isOKDisabled = true
                 }
             }
         });
     }
 
-    getAssetFamilyListGridConfig() {
+    getstockLocationListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getAssetFamilyListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
@@ -74,11 +74,11 @@ class StockRoomLocFindFormController {
             $log.info('onContentReady');
             superOnContentReady(e);
             if (multiSelect) {
-                getGridInstance(this.assetFamilyListGridContainer).option('selection.mode', 'multiple');
+                getGridInstance(this.stockLocationListGridContainer).option('selection.mode', 'multiple');
             } else {
-                getGridInstance(this.assetFamilyListGridContainer).option('selection.mode', 'single');
+                getGridInstance(this.stockLocationListGridContainer).option('selection.mode', 'single');
             }
-            var dataGrid = getGridInstance(this.assetFamilyListGridContainer);
+            var dataGrid = getGridInstance(this.stockLocationListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
@@ -96,24 +96,13 @@ class StockRoomLocFindFormController {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'assetFamily',
-                caption: 'Login Id',
-                cellTemplate: (container, options) => {
-                    if (options.data.assetFamily) {
-                        container.append(`${options.data.assetFamily} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssetFamily(${options.rowIndex})"></i>`)(this.$scope));
-                    }
-                }
+                dataField: 'location',
+                caption: 'STOCK_ROOM_LOCATION',
             },
             {
                 alignment: 'center',
-                dataField: '',
-                caption: 'Tool Family'
-            },
-            {
-                alignment: 'center',
-                dataField: '',
-                caption: 'Description'
+                dataField: 'locationDesc',
+                caption: 'DESCRIPTION'
             },
 
         ];
@@ -121,7 +110,7 @@ class StockRoomLocFindFormController {
     }
 
     clickAssetFamilyOkFunction() {
-        let dataGrid = getGridInstance(this.assetFamilyListGridContainer);
+        let dataGrid = getGridInstance(this.stockLocationListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.stockRoomLocFindFormGridClickOK(selectedRows);
 
@@ -137,7 +126,7 @@ class StockRoomLocFindFormController {
     }
 
     drilldownAssetFamily(index) {
-        let datagrid = getGridInstance(this.assetFamilyListGridContainer);
+        let datagrid = getGridInstance(this.stockLocationListGridContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
@@ -147,7 +136,7 @@ class StockRoomLocFindFormController {
     }
 
     drilldownBuyer(index) {
-        let datagrid = getGridInstance(this.assetFamilyListGridContainer);
+        let datagrid = getGridInstance(this.stockLocationListGridContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
@@ -157,7 +146,7 @@ class StockRoomLocFindFormController {
     }
 
     drilldownPlanner(index) {
-        let datagrid = getGridInstance(this.assetFamilyListGridContainer);
+        let datagrid = getGridInstance(this.stockLocationListGridContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
