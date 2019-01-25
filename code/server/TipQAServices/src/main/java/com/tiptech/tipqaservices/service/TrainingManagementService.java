@@ -9,7 +9,10 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
+import com.tiptech.tipqadatamodel.domain.TmClassSchedule;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
+import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
+import com.tiptech.tipqadatamodel.dto.SaveClassSchedulingRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassScheduleDTO;
@@ -73,16 +76,38 @@ public class TrainingManagementService {
         if(trainingClassQueryResult.size() > 0){
             List<TmClassScheduleDTO> finalResult = new ArrayList();
             for(TmClassScheduleDTO result : trainingClassQueryResult){
+                TmClassScheduleDTO tempData =  new TmClassScheduleDTO();
+                PropertyHelper.copyProperties(result, tempData, PropertyHelper.getNullPropertyNames(result));
                 TmCourseTemplates tmCourseTemplates = trainingManagementDAO.getTmCourseTemplate(result.getCourseId(), result.getBusinessUnit());
                 if(!isNull(tmCourseTemplates)){
                     result.setCourseDesc(tmCourseTemplates.getCourseDesc());
                 }
                 TmClassScheduleDTO scheduleResult= trainingManagementDAO.getTrainingScheduleQueryResult(result.getTrainingClassSn(), result.getSkillLevel(), result.getBusinessUnit());
                 PropertyHelper.copyProperties(scheduleResult, result, PropertyHelper.getNullPropertyNames(scheduleResult));
+                //Set below values because it is changed on above copy
+                result.setTrainingClassSn(tempData.getTrainingClassSn());
+                result.setAttachmentGrp(tempData.getAttachmentGrp());
+                result.setRevision(tempData.getRevision());
                 finalResult.add(result);
             }
         }
         response.setTmClassScheduleDTO(trainingClassQueryResult);
+        return response;
+    }
+    
+    public TmClassListResponseDTO saveOrUpdateClassScheduling(SaveClassSchedulingRequestDTO req) throws Exception {
+        TmClassListResponseDTO response = new TmClassListResponseDTO();
+        TmClassScheduleDTO tmClassScheduleDTO = req.getTmClassScheduleDTO();
+        //Save Training Class Data
+        TmTrainingClass  tmTrainingClass = new TmTrainingClass();
+        PropertyHelper.copyProperties(tmClassScheduleDTO, tmTrainingClass, PropertyHelper.getNullPropertyNames(tmClassScheduleDTO));
+        trainingManagementDAO.updateSaveTrainingClass(tmTrainingClass, req.isIsNew());
+        
+        //Save Class Schedulr Data( WIP )
+//        TmClassSchedule tmClassSchedule = new TmClassSchedule();
+//        tmClassSchedule.setTmClassSchedulePk(tmClassScheduleDTO.getTmClassSchedulePk());
+//        tmClassSchedule.setClassScheduleSn(tmClassScheduleDTO.getClassScheduleSn());
+//        trainingManagementDAO.updateSaveTmClassSchedule(tmClassSchedule, req.isIsNew());
         return response;
     }
     
