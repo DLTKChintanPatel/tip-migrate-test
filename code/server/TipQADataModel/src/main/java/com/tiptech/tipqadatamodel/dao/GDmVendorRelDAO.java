@@ -97,7 +97,8 @@ public class GDmVendorRelDAO {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT DISTINCT GDMV.G_DM_VENDOR_REL_PK,GDMV.DMSN,GDMV.SUPPLIER,GDMV.SITE_CODE ,GDMV.BUSINESS_UNIT,GDMV.WHO_MODIFIED,GDMV.DATE_MODIFIED,GDMV.DMSN_BUSINESS_UNIT,GV.V_NAME,GV.SR_CATEGORY,GV.V_TYPE  FROM G_DM_VENDOR_REL GDMV,G_VENDOR GV WHERE GDMV.SUPPLIER=GV.V_NUMBER AND GDMV.DMSN=:DMSN AND GDMV.DMSN_BUSINESS_UNIT=:DMSN_BUSINESS_UNIT ");
 
-        Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.withOptions().eventListeners(new CustomSessionEventListener()).openSession();
+        //Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         List<GDmVendorRelationRequestDTO> result = new ArrayList<>();
         query.setParameter("DMSN", dmsn);

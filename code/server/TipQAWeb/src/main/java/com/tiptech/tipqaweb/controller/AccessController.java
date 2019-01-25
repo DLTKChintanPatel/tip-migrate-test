@@ -1,4 +1,4 @@
-// LINT_TAG F25BBA6960BB8283968970770D4C6528AF71D76FD231CC76AC229DFBBD07A6DF
+// LINT_TAG 8AAF6A36E3EFC98AF26DEF7B6D44F21937DF20E758895683F5F5911CABD3A910
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -20,7 +20,10 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AcPwadminResponseDTO;
 import com.tiptech.tipqaservices.dto.AllowedModulesRequestDTO;
 import com.tiptech.tipqaservices.dto.AllowedModulesResponseDTO;
+import com.tiptech.tipqaservices.dto.GtMenuItemAccessRequestDTO;
+import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
 import com.tiptech.tipqaservices.service.AccessService;
+import com.tiptech.tipqaservices.service.UserService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,6 +46,9 @@ public class AccessController {
     
     @Autowired
     private AccessService accessService;
+    
+    @Autowired
+    private UserService userService;
     
     @RequestMapping(value = "/getsecuritygrouplist", method = RequestMethod.PUT)
     public SecurityGroupListResponseDTO getSecurityGroupList(@RequestBody SecurityGroupListRequestDTO request) {
@@ -188,6 +194,21 @@ public class AccessController {
             }
         } catch (Exception e) {
             response = new AcPwadminResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/getGtMenuItemAccess", method = RequestMethod.PUT)
+    public @ResponseBody MenuItemAccessMapRespDTO getGtMenuItemAccess(@RequestBody GtMenuItemAccessRequestDTO request) {
+        MenuItemAccessMapRespDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = userService.getMenuItemAccessForGT(request);
+            }
+        } catch (Exception e) {
+            response = new MenuItemAccessMapRespDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

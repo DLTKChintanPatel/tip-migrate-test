@@ -8718,6 +8718,7 @@ DUPLICATE_CH_PROCESS_REPORT_TYPE = A duplicate CH Process Report Type already ex
 REVERSE_TO_W_WARNING = Reversing an Inspection to an Inspection Status of 'W' Waiting, will clear all Inspection Results including Audit Trail. Do you wish to reverse this Inspection to a status of 'W' Waiting?
 APPLIES_TO_MODULE_OR_SCREEN = Applies to Module or Screen
 SKILL_TRAINING = Skill Training
+SELECTED_TOOL_TYPE = Selected Tool Type
 PREREQUISITE_SKILL = Prerequisite Skill
 AS9102_FIRST_ARTICLE_INSPECTION = AS9102 First Article Inspection
 CLASS_ID = Class ID
