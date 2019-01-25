@@ -5,9 +5,10 @@ import java.io.Serializable;
 import java.util.Iterator;
 
 import org.hibernate.EmptyInterceptor;
+import org.hibernate.EntityMode;
 import org.hibernate.type.Type;
 
-public class DmTaskInterceptor extends EmptyInterceptor {
+public class DmInterceptor extends EmptyInterceptor {
 
 	
 	private static final long serialVersionUID = 1L;
@@ -32,11 +33,15 @@ public class DmTaskInterceptor extends EmptyInterceptor {
                      String[] propertyNames,
                      Type[] types) {
        if ( entity instanceof DmTaskCode ) {
-          System.out.println("Student Update Operation");
+          System.out.println(" Update Operation");
           return true; 
        }
        return false;
    }
+//   public Object instantiate(String entityName, EntityMode entityMode, Serializable id) {
+//        System.out.println("****************************** instantiated ***************************");
+//        return null;
+//    }
    
    // called on load events
    public boolean onLoad(Object entity,
@@ -57,7 +62,7 @@ public class DmTaskInterceptor extends EmptyInterceptor {
                     String[] propertyNames,
                     Type[] types) {
        if ( entity instanceof DmTaskCode ) {
-          System.out.println("Student Create Operation");
+          System.out.println(" Create Operation");
           return true; 
        }
        return false;
