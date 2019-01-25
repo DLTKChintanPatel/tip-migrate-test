@@ -66,7 +66,6 @@ let documentManagement = angular.module( 'app.documentmanagement', [
                 element.bind("change", function (changeEvent) {
                     scope.$apply(function () {
                         scope.fileread = changeEvent.target.files[0];
-                        console.log(scope.fileread );
                         angular.element( '#DmattachmentSelect' ).modal( 'hide' );
                         scope.$parent.vm.domain.filenameUpload= scope.fileread.name;
                         scope.$parent.vm.domain.documentBean.docTitle = scope.fileread.name;
