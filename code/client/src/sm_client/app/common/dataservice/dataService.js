@@ -1,4 +1,4 @@
-// LINT_TAG 576C46233C35545352FB760EF27550F2195852947DDC4A08E178E81E59A7D8C5
+// LINT_TAG B6EAB3DF68B7C8C7EAAA01274A2499060F7D2314F8388709000DEC3BDAB0A727
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2190,6 +2190,10 @@ class DataService {
 
     saveCaCoForNc(params) {
         return this.doPut('ch/saveChCca', params);
+    }
+
+    saveChEvaluation(params) {
+        return this.doPut('ch/saveEvaluation', params);
     }
 
     // sortNcApprovals(params) {
