@@ -1,4 +1,4 @@
-// LINT_TAG 65C86CA4862FD009FB29AC1026D5D24372865201B85417830835E30BE406DA76
+// LINT_TAG FD708246ADF678D28345ACE26F27CF0E228F0C0B881C96714AAB3C0BFF5A23C2
 'use strict';
 import template from './receivingInspectionModule.html!text';
 import controller from './receivingInspectionModule.controller';

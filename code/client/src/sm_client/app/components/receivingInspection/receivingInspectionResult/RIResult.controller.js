@@ -318,7 +318,7 @@ class RIResultController extends ReceivingInspectionController {
                             reject(warningMessage);
                         });
                     } else {
-                        resolve({ critSn: result.spcCritSn, sessionSn: data.spcSession.sessionSn });
+                        resolve({ spcCritSn: result.spcCritSn, sessionSn: data.spcSession.sessionSn });
                     }
                 });
             });
