@@ -7,14 +7,21 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
+import com.tiptech.tipqadatamodel.domain.GInspSkillLevelAudit;
+import com.tiptech.tipqadatamodel.domain.TmSkillToCourseTemplate;
+import com.tiptech.tipqadatamodel.domain.TmSkillToPrereqSkill;
+import com.tiptech.tipqadatamodel.domain.TmSkillToProc;
+import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -210,4 +217,246 @@ public class GInspSkillLevelDAO {
 
         return response;
     }
+    
+    public List<TmSkillToProc> getTmSkillToProcList(String skillLevel, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmSkillToProc.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("skillLevel", skillLevel));
+        List<TmSkillToProc> response = cr.list();  
+        return response;
+    }
+    
+    public boolean deleteProcRecord(TmSkillToProc tmSkillToProc){
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try{
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            session.delete(tmSkillToProc);
+
+            session.flush();
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch(Exception e) {
+            if(transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        
+        return isSuccess;
+    }
+    
+    public boolean saveOrUpdateProcRecord(TmSkillToProc tmSkillToProc, boolean isNew){
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try{
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            if(isNew){
+                session.save(tmSkillToProc);
+            }
+            else{
+                session.update(tmSkillToProc);
+            }
+
+            session.flush();
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch(Exception e) {
+            if(transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        
+        return isSuccess;
+    }
+    
+    public List<TmSkillToPrereqSkill> getTmSkillToPrereqSkillList(String skillLevel, String businessUnit, List<String> businessUnitList){
+         StringBuilder sb = new StringBuilder( 1024 );
+         sb.append("SELECT p.*,\n" +  
+                    "       s.SKILL_DESC\n" +
+                    "  FROM TM_SKILL_TO_PREREQ_SKILL  p\n" +
+                    "       LEFT JOIN G_INSP_SKILL_LEVEL s\n" +
+                    "           ON     (p.PREREQ_SKILL = s.SKILL_LEVEL)\n" +
+                    "              AND (s.BUSINESS_UNIT IN (:businessUnitList))\n" +
+                    " WHERE (p.SKILL_LEVEL = :skillLevel) AND (p.BUSINESS_UNIT = :businessUnit)");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("businessUnitList", businessUnitList);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("skillLevel", skillLevel);
+        List<Object[]> resList = query.list();  
+        List<TmSkillToPrereqSkill> response = new ArrayList<>();
+        for(Object[] element: resList){
+            TmSkillToPrereqSkill receord = new TmSkillToPrereqSkill(element);
+            response.add(receord);
+        }
+        return response;
+    }
+    
+    public boolean deletePrereqSkillRecord(TmSkillToPrereqSkill tmSkillToPrereqSkill){
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try{
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            session.delete(tmSkillToPrereqSkill);
+
+            session.flush();
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch(Exception e) {
+            if(transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        
+        return isSuccess;
+    }
+    
+    public boolean saveOrUpdatePrereqSkillRecord(TmSkillToPrereqSkill tmSkillToPrereqSkill, boolean isNew){
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try{
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            if(isNew){
+                session.save(tmSkillToPrereqSkill);
+            }
+            else{
+                session.update(tmSkillToPrereqSkill);
+            }
+
+            session.flush();
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch(Exception e) {
+            if(transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        
+        return isSuccess;
+    }
+
+    
+    public List<TmSkillToCourseTemplate> getTmSkillToCourseTemplateList(String skillLevel, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmSkillToCourseTemplate.class);
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("skillLevel", skillLevel));
+        List<TmSkillToCourseTemplate> response = cr.list();  
+        return response;
+    }
+    
+    public boolean saveUpdateDeleteInspSkillLevelRecord(GInspSkillLevel gInspSkillLevel, boolean isNew){
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try{
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            if(isNew) {
+                session.save(gInspSkillLevel);
+            } else {
+                session.update(gInspSkillLevel);
+            }
+            GInspSkillLevelAudit gInspSkillLevelAudit = new GInspSkillLevelAudit();
+            org.springframework.beans.BeanUtils.copyProperties(gInspSkillLevel, gInspSkillLevelAudit);
+            gInspSkillLevelAudit.setGInspSkillLevelAuditPk(0);
+//            session.save(gInspSkillLevelAudit);
+
+            session.flush();
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch(Exception e) {
+            if(transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        
+        return isSuccess;
+    }
+    
+    public boolean deleteSkillToCourseTemp(TmSkillToCourseTemplate tmSkillToCourseTemplate){
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try{
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            session.delete(tmSkillToCourseTemplate);
+
+            session.flush();
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch(Exception e) {
+            if(transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        
+        return isSuccess;
+    }
+    
+    public boolean saveOrUpdateSkillToCourseTempRecord(TmSkillToCourseTemplate tmSkillToCourseTemplate, boolean isNew){
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try{
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            if(isNew){
+                session.save(tmSkillToCourseTemplate);
+            }
+            else{
+                session.update(tmSkillToCourseTemplate);
+            }
+
+            session.flush();
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch(Exception e) {
+            if(transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        
+        return isSuccess;
+    }
+
+    
 }

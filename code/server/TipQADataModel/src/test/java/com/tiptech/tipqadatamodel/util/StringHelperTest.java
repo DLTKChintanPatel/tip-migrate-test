@@ -1,4 +1,4 @@
-// LINT_TAG 72FF4EE36049C66C201B4DA6126457DC1CE306C6658909C594CD717CFBA84DC9
+// LINT_TAG CA2CF6613CE5F2040158783FD5DB549134155BD20B0787A61DE78482EC288487
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -111,6 +111,16 @@ public class StringHelperTest {
         tlist = new ArrayList();
         tlist.add("What's just won't");
         assertEquals("Double apostrophe", "'What''s just won''t'", StringHelper.stringListToSQLString(tlist));
+    }
+    
+    @Test
+    public void testStringToSQLString() {
+        System.out.println("stringToSQLString");
+        assertEquals("''", StringHelper.stringToSQLString(""));
+        assertEquals("'bob'", StringHelper.stringToSQLString("bob"));
+        assertEquals("'bob''s'", StringHelper.stringToSQLString("bob's"));
+        assertEquals("'bobs'''", StringHelper.stringToSQLString("bobs'"));
+        assertEquals("'Paul''s and Jane''s'", StringHelper.stringToSQLString("Paul's and Jane's"));
     }
     
     @Test

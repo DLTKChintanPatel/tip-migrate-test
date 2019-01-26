@@ -1,4 +1,4 @@
-// LINT_TAG 7C9B303FF721C6437663608B9882CA26D2EF81B96B3A9108640F4CA3A275D579
+// LINT_TAG 751ED3B2592D6CC7DF2F95CD76826A83942B828A478E4AB490C30D50CE1F92B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import java.util.List;
 import org.apache.commons.lang.StringUtils;
 
 /**
@@ -29,6 +30,10 @@ public class QueryRequestDTO extends RequestDTO {
     private Boolean startedSourceInspection;
     private Boolean completedSourceInspection;
     private String skippable;
+    private String type;
+    private String location;
+    private String status;
+    private List<String> strList;
 
     public QueryRequestDTO() {
         this.ignoreSupplierRestriction = false;
@@ -157,6 +162,38 @@ public class QueryRequestDTO extends RequestDTO {
 
     public void setSkippable(String skippable) {
         this.skippable = skippable;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public List<String> getStrList() {
+        return strList;
+    }
+
+    public void setStrList(List<String> strList) {
+        this.strList = strList;
     }
 
     @Override
