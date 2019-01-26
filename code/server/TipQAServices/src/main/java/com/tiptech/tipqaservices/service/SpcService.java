@@ -1,4 +1,4 @@
-// LINT_TAG 68D1A73CDF69FA9FC4EADC335946EE5204BCB6483C6CA16E316E7FB68E0E787D
+// LINT_TAG 4A7B93FCA8F7A92050A204A3242509E6100A05215F857FA7FFE0F8D55E86D2E4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -344,8 +344,22 @@ public class SpcService {
             BigDecimal xlcl = xbarBar.subtract(xbarSigmaTimes3);
             BigDecimal rucl = Rbar.add(rangeSigmaTimes3);
             BigDecimal rlcl = Rbar.subtract(xbarSigmaTimes3).max(BigDecimal.ZERO);
-            BigDecimal Cp = criterion.getSpecMax().subtract(criterion.getSpecMin()).divide(xbarSigma.multiply(new BigDecimal("6")), mathContext);
-            BigDecimal Cpk = xbarBar.subtract(criterion.getSpecMin()).divide(xbarSigmaTimes3, mathContext).min(criterion.getSpecMax().subtract(xbarBar).divide(xbarSigmaTimes3, mathContext));
+            BigDecimal Cp;
+            if(xbarSigma.compareTo(new BigDecimal("0.000001")) > 0 || xbarSigma.compareTo(new BigDecimal("-0.000001")) < 0) {
+                Cp = criterion.getSpecMax().subtract(criterion.getSpecMin()).divide(xbarSigma.multiply(new BigDecimal("6")), mathContext);
+            } else if(criterion.getSpecMax().subtract(criterion.getSpecMin()).compareTo(BigDecimal.ZERO) >= 0) {
+                Cp = new BigDecimal("9999999.999999");
+            } else {
+                Cp = new BigDecimal("-9999999.999999");
+            }
+            BigDecimal Cpk;
+            if(xbarSigmaTimes3.compareTo(new BigDecimal("0.000001")) > 0 || xbarSigmaTimes3.compareTo(new BigDecimal("-0.000001")) < 0) {
+                Cpk = xbarBar.subtract(criterion.getSpecMin()).divide(xbarSigmaTimes3, mathContext).min(criterion.getSpecMax().subtract(xbarBar).divide(xbarSigmaTimes3, mathContext));
+            } else if(xbarBar.subtract(criterion.getSpecMin()).min(criterion.getSpecMax().subtract(xbarBar)).compareTo(BigDecimal.ZERO) >= 0) {
+                Cpk = new BigDecimal("9999999.999999");
+            } else {
+                Cpk = new BigDecimal("-9999999.999999");
+            }
             BigDecimal minMeasure = calculateMin(subgroupsMin);
             BigDecimal maxMeasure = calculateMax(subgroupsMax);
             long nextId;
@@ -376,18 +390,18 @@ public class SpcService {
             result.setSessionSn(session.getSessionSn());
             result.setCritSn(criterion.getCritSn());
             result.setCritRev(criterion.getCritRev());
-            result.setXbar(subgroupsXbar.get(subgroupsXbar.size() - 1));
-            result.setRange(subgroupsRange.get(subgroupsRange.size() - 1));
-            result.setXucl(xucl);
-            result.setXlcl(xlcl);
-            result.setRucl(rucl);
-            result.setRlcl(rlcl);
-            result.setMinMeasure(minMeasure);
-            result.setMaxMeasure(maxMeasure);
-            result.setCpClCalc(Cp);
-            result.setCpkClCalc(Cpk);
-            result.setXbarBar(xbarBar);
-            result.setRBar(Rbar);
+            result.setXbar(subgroupsXbar.get(subgroupsXbar.size() - 1).setScale(6, BigDecimal.ROUND_HALF_EVEN));
+            result.setRange(subgroupsRange.get(subgroupsRange.size() - 1).setScale(6, BigDecimal.ROUND_HALF_EVEN));
+            result.setXucl(xucl.setScale(6, BigDecimal.ROUND_HALF_EVEN));
+            result.setXlcl(xlcl.setScale(6, BigDecimal.ROUND_HALF_EVEN));
+            result.setRucl(rucl.setScale(6, BigDecimal.ROUND_HALF_EVEN));
+            result.setRlcl(rlcl.setScale(6, BigDecimal.ROUND_HALF_EVEN));
+            result.setMinMeasure(minMeasure.setScale(6, BigDecimal.ROUND_HALF_EVEN));
+            result.setMaxMeasure(maxMeasure.setScale(6, BigDecimal.ROUND_HALF_EVEN));
+            result.setCpClCalc(Cp.setScale(6, BigDecimal.ROUND_HALF_EVEN));
+            result.setCpkClCalc(Cpk.setScale(6, BigDecimal.ROUND_HALF_EVEN));
+            result.setXbarBar(xbarBar.setScale(6, BigDecimal.ROUND_HALF_EVEN));
+            result.setRBar(Rbar.setScale(6, BigDecimal.ROUND_HALF_EVEN));
             result.setCritCodeOrder(0L);
             result.setCritGroupOrder(0L);
             spcDAO.updateSaveResult(result);
