@@ -1,4 +1,4 @@
-// LINT_TAG 5BC70F746F4051ECB6A7131A79451D600952D5AEFDF283A34D0D5687A03C1A6
+// LINT_TAG D9B04AD418A174F04D340D97FC8B858110FD36FAFE08D9FCAF8C2810AC46FADD
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsDetailsNonStandaloneController from '../spcPastResults.controller'
@@ -21,6 +21,31 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
         this.parentScope = $scope.$parent.$parent;
         this.stateName = $state.current.name;
         let self = this;
+        this.clearValues();
+        this.loadChartData();
+        this.getSetup().then(success => {
+            if(success) {
+                if(!this.domain.standalone) {
+                    this.setupCharts();
+                }
+            } else {
+                console.log(`SETUP NOT AVAILABLE`);
+            }
+        });
+        $scope.$on('SPC_PAST_RESULTS_RECORD_CHANGED', () => {
+            this.clearValues();
+            this.loadChartData();
+            this.setupCharts();
+        })
+        if(this.domain.standalone) {
+            console.log('STANDALONE');
+            standaloneController = this;
+        } else {
+            console.log('NOT STANDALONE');
+        }
+    }
+
+    clearValues() {
         this.xbarData = [];
         this.rangeData = [];
         this.runData = [];
@@ -55,28 +80,8 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
         this.histogramChartIsExpanded = false;
         this.rangeChartIsExpanded = false;
         this.runChartIsExpanded = false;
-        this.selectedSubgroupData = { employee: 'Travis' };
+        this.selectedSubgroupData = null;
         this.selectedPointData = null;
-        this.loadChartData();
-        this.getSetup().then(success => {
-            if(success) {
-                if(!this.domain.standalone) {
-                    this.setupCharts();
-                }
-            } else {
-                console.log(`SETUP NOT AVAILABLE`);
-            }
-        });
-        $scope.$on('SPC_PAST_RESULTS_RECORD_CHANGED', () => {
-            this.loadChartData();
-            this.setupCharts();
-        })
-        if(this.domain.standalone) {
-            console.log('STANDALONE');
-            standaloneController = this;
-        } else {
-            console.log('NOT STANDALONE');
-        }
     }
 
     loadChartData() {
@@ -435,6 +440,10 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
         this.xbarChartExpanded.size = { width: 1000, height: 600 }
         $('#xbarChart').dxChart(this.xbarChart);
         $('#xbarChartExpanded').dxChart(this.xbarChartExpanded);
+        setTimeout(() => {
+            $('#xbarChart').data('dxChart').getArgumentAxis().visualRange(this.xbarChart.argumentAxis.visualRange);
+            $('#xbarChartExpanded').data('dxChart').getArgumentAxis().visualRange(this.xbarChartExpanded.argumentAxis.visualRange);
+        }, 0);
     }
 
     configHistogram() {
@@ -532,9 +541,13 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
             }
         };
         this.histogramChartExpanded = angular.copy(this.histogramChart);
-        this.histogramChartExpanded.size = { width: 1000, height: 600 }
+        this.histogramChartExpanded.size = { width: 1000, height: 600 };
         $('#histogramChart').dxChart(this.histogramChart);
         $('#histogramChartExpanded').dxChart(this.histogramChartExpanded);
+        setTimeout(() => {
+            $('#histogramChart').data('dxChart').getArgumentAxis().visualRange(this.histogramChart.argumentAxis.visualRange);
+            $('#histogramChartExpanded').data('dxChart').getArgumentAxis().visualRange(this.histogramChartExpanded.argumentAxis.visualRange);
+        }, 0);
     }
 
     configRangeChart() {
@@ -724,6 +737,10 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
         this.rangeChartExpanded.size = { width: 1000, height: 600 }
         $('#rangeChart').dxChart(this.rangeChart);
         $('#rangeChartExpanded').dxChart(this.rangeChartExpanded);
+        setTimeout(() => {
+            $('#rangeChart').data('dxChart').getArgumentAxis().visualRange(this.rangeChart.argumentAxis.visualRange);
+            $('#rangeChartExpanded').data('dxChart').getArgumentAxis().visualRange(this.rangeChartExpanded.argumentAxis.visualRange);
+        }, 0);
     }
 
     configRunChart() {
@@ -829,6 +846,10 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
         this.runChartExpanded.size = { width: 1000, height: 600 }
         $('#runChart').dxChart(this.runChart);
         $('#runChartExpanded').dxChart(this.runChartExpanded);
+        setTimeout(() => {
+            $('#runChart').data('dxChart').getArgumentAxis().visualRange(this.runChart.argumentAxis.visualRange);
+            $('#runChartExpanded').data('dxChart').getArgumentAxis().visualRange(this.runChartExpanded.argumentAxis.visualRange);
+        }, 0);
     }
 
     toggleXbarSigmaZones() {
