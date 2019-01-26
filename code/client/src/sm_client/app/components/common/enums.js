@@ -1,4 +1,4 @@
-// LINT_TAG 6B52508763870F4991E82960233BA1CDD9CE9A22D1F4497FDF880DBFA1720643
+// LINT_TAG 6CACAC6BE8351B207C5EC200EC5732D4B96B4B03441A06141617A45A15AE5AD9
 'use strict';
 
 class Enums {
@@ -131,6 +131,9 @@ class Enums {
         this.GT_MASTER_LIST_GRID_CONTAINER = 'gtMasterListGridContainer';
         this.GT_MASTER_LIST_GENERIC_NAME = 'gtMasterList';
 
+        this.GT_PROCESS_LIST_GRID_CONTAINER = 'gtProcessListGridContainer';
+        this.GT_PROCESS_LIST_GENERIC_NAME = 'gtProcessList';
+
         //SN
         this.SN_RANGE_GRID_CONTAINER = 'snRangeGridContainer';
         this.SN_RANGE_GENERIC_NAME = 'snRangeGenericName';
@@ -178,6 +181,82 @@ class Enums {
             {
                 "key":     "NO",
                 "display": "NEXT_OP_CODE"
+            }
+        ];
+
+        this.gtProcessChoice = [
+            {
+                "key":     "C",
+                "display": "CALIBRATION_STATUS"
+            },
+            {
+                "key":     "P",
+                "display": "PREVENTIVE_MAINTENANCE_STATUS"
+            }
+        ];
+
+        this.gtCalibrationChoice = [
+            {
+                "key":     "W",
+                "display": "WAITING_CALIBRATION"
+            },
+            {
+                "key":     "S",
+                "display": "STARTED_CALIBRATION"
+            },
+            {
+                "key":     "C",
+                "display": "COMPLETED_CALIBRATION"
+            }
+        ];
+
+        this.gtPmChoice = [
+            {
+                "key":     "W",
+                "display": "WAITING_PM"
+            },
+            {
+                "key":     "S",
+                "display": "STARTED_PM"
+            },
+            {
+                "key":     "C",
+                "display": "COMPLETED_PM"
+            }
+        ];
+
+        this.gtPmType = [
+            {
+                "key":     "New Article",
+                "display": "NEW_ARTICLE"
+            },
+            {
+                "key":     "Weekly",
+                "display": "WEEKLY"
+            },
+            {
+                "key":     "Monthly",
+                "display": "MONTHLY"
+            },
+            {
+                "key":     "Quarterly",
+                "display": "QUARTERLY"
+            },
+            {
+                "key":     "Semi-Annual",
+                "display": "SEMI_ANNUAL"
+            },
+            {
+                "key":     "Annual",
+                "display": "ANNUAL"
+            },
+            {
+                "key":     "Uses",
+                "display": "USES"
+            },
+            {
+                "key":     "Interval",
+                "display": "INTERVAL"
             }
         ];
 
@@ -520,6 +599,16 @@ class Enums {
         this.FIRST_RECEIPT_HISTORY_LIST_GENERIC_NAME = "firstReceiptHistoryListGenericName";
         this.RI_MASTER_SAMPLING_HISTORY_LIST_GRID_CONTAINER = "riSamplingHistoryListContainer";
         this.RI_MASTER_SAMPLING_HISTORY_LIST_GENERIC_NAME = "riSamplingHistoryListGenericName";
+
+        //TM
+        this.TM_SKILL_LEVEL_LIST_GRID_CONTAINER = "tmSkillLevelListGridContainer";
+        this.TM_SKILL_LEVEL_LIST_GENERIC_NAME = "tmSkillLevelListGenericName";
+        this.TM_APPLICABLE_PROCEDURES_GRID_CONTAINER = "applicableProcListGridContainer";
+        this.TM_APPLICABLE_GRID_GENERIC_NAME = "applicableProcListGenericName";
+        this.PRE_REQ_SKILLS_LIST_GRID_CONTAINER = "preqSkillsReqListGridContainer";
+        this.PRE_REQ_SKILL_LIST_GENERIC_NAME = "preqSkillsReqListGenericName";
+        this.COUTRSE_TEMP_LIST_GRID_CONTAINER = "courseTempListGridContainer";
+        this.COURSE_TEMP_LIST_GENERIC_NAME = "courseTempListGenericName";
         
         // RI Maintenance
         this.RI_MAINTENANCE_LIST_GRID_CONTAINER = "riMaintenanceGridContainer";

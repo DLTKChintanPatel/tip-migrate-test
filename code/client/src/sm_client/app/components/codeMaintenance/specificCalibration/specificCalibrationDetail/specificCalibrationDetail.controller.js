@@ -1,8 +1,9 @@
-// LINT_TAG AE24BD33CF9583F535F987C6CFA244A50AFFDBCFE0170C621C198E35B4217766
+// LINT_TAG C4031512CDE99962E9BAED181901F7DA67E3A271FA13162EAE27FE6EAC75A40F
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
 import GridController from '../../../grid/grid.controller';
+import {openPartNumberFindForm} from '../../../common/partNumberFindForm/partNumberFindForm.controller'
 
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
@@ -900,6 +901,15 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                 break;
         }
         this.okExecute = null;
+    }
+
+    openPartNumberFindForm(){
+        angular.element('#partFamilyQuery').modal('show');//
+        openPartNumberFindForm(this);
+    }
+    partFamilyFindFormGridClickOK(res){
+        angular.element('#partFamilyQuery').modal('hide');
+        this.critRecord.componentPartNumber= res.componentPartNumber;
     }
 }
 

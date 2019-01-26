@@ -1,4 +1,4 @@
-// LINT_TAG A0018D4ED0060AB69CD1AFABEC258ED64BC811461FC7D266BA00C5EAA80CBF1C
+// LINT_TAG D3D5EC0A85DCCA2784F5E8DD4F2D1270C34814E3E2BB08BE8FE4AA1602756BE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -206,6 +206,12 @@ class AppController extends ComponentController {
                     setTimeout(function () {
                         $("#ncMenu").remove();
                     }, 1000)
+                }
+                this.userData.gtData = {
+                    "gtype": "TP",
+                    "stockRoom": "TP",
+                    "gtAccessMap": null,
+                    "gtPwadmin": null
                 }
                 $scope.$apply();
             } else {
@@ -2329,7 +2335,7 @@ class AppController extends ComponentController {
                 "menuItem": [
                     {
                         "menuName": lang.PROCESS,
-                        "ul": [
+                        "ul":[
                             {
                                 "li": [
                                     {
@@ -2337,6 +2343,18 @@ class AppController extends ComponentController {
                                         "name": lang.CLASS_SCHEDULING,
                                         "url": "app.trainingmanagement.tmclassscheduling.classschedulingquery",
                                         "accessType": this.userData.menuAccessMap["TMfrmTMClassSchedule571"] ? this.userData.menuAccessMap["TMfrmTMClassSchedule571"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmGInspSkillLevel571'),
+                                        "name": lang.SKILL_LEVEL,
+                                        "url": "app.trainingmanagement.tmskilllevel.tmskilllevelquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmGInspSkillLevel571"] ? this.userData.menuAccessMap["TMfrmGInspSkillLevel571"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmGEmpToInspSkills571'),
+                                        "name": lang.PERSONNEL_TO_SKILL_RELATION,
+                                        "url": "app.trainingmanagement.tmpersonneltoskillrelation.tmpersonneltoskillrelationquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmGEmpToInspSkills571"] ? this.userData.menuAccessMap["TMfrmGEmpToInspSkills571"].accessType : "N"
                                     },
                                 ]
                             }
@@ -2827,16 +2845,16 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible": this.userCanViewPage('ACfrmLoginIdSetup318'),
+                                        "isVisible": true,
                                         "name": lang.GT_MASTER,
                                         "url": "app.gtmaster.gtmastergridview",// app.gageandtool.gtprocess
                                         //"accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('ACfrmLoginIdSetup318'),
+                                        "isVisible": true,
                                         "name": lang.GT_PROCESS,
-                                        "url": "app.accesscontrol.loginid.loginidquery",// app.gageandtool.gtprocess
-                                        "accessType": this.userData.menuAccessMap.ACfrmLoginIdSetup318 ? this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType : "N"
+                                        "url": "app.gtprocess.gtprocesslist",// app.gageandtool.gtprocess
+                                        //"accessType": this.userData.gtData.gtAccessMap.GTtsCalibration232 ? this.userData.gtData.gtAccessMap.GTtsCalibration232.accessType : "N"
                                     },
                                     {
                                         "isVisible": true,
@@ -3794,7 +3812,23 @@ class AppController extends ComponentController {
             this.userData.gtData.stockRoom = this.selectedStockRoom.stockRoom,
             // this.userData.gtData.gtPwadmin = null;
             this.updateMenuAccessMapForGt( this.selectedStockRoom );
+            this.updatePwAdminForGt();
         }
+    }
+
+    updatePwAdminForGt() {
+        let params = {};
+        params.businessUnit = this.userData.businessUnit;
+        params.gtype = this.userData.gtData.gtype;
+        params.stockRoom = this.userData.gtData.stockRoom;
+        return this.dataService.getGtPwadmin(params).then(data => {
+            $log.info("updatePwAdminForGt: ", data);
+            if(data.data.message) {
+                this.$state.go('error', { "data": data.data.message });
+            } else {
+                this.userData.gtData.gtPwadmin = data.data.gtPwadmin;
+            }
+        });
     }
 
     updateMenuAccessMapForGt( selectedStockRoom ) {
@@ -3804,8 +3838,8 @@ class AppController extends ComponentController {
         }
         return this.dataService.getGtMenuItemAccess(request)
             .then(data => {
-                if (data.message) {
-                    this.$state.go('error', { "data": data.message });
+                if (data.data.message) {
+                    this.$state.go('error', { "data": data.data.message });
                 } else {
                     this.gtMenuItemAccess = data.data.menuItemAccess; 
                     this.userData.gtData.gtAccessMap = data.data.menuItemAccess;
