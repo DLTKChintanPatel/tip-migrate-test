@@ -1,4 +1,4 @@
-// LINT_TAG 68AA9FB6E585946826FE583363CFA9E3060695B66E4D69348FD044D165BD92F7
+// LINT_TAG 96B6D2A588F9A7F1686A036F4E0E53B2D0A62257F7F4F2FADFE22322C9E23D0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,11 +17,13 @@ import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveResponceDTO;
 import com.tiptech.tipqadatamodel.dto.ModuleSetupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPwadminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveCorrectiveActionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceivingInspectionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqaservices.dto.AcPwadminResponseDTO;
@@ -58,45 +60,60 @@ public class AccessService {
         response.setMenuItemAccessList(securityDAO.getMenuItemAccessList(request.getSecurityGroup(), request.getBusinessUnit(), request.getModuleType()));
         return response;
     }
-    
+
     public AccessControlModuleResponseDTO getAccessControlModuleData(ModuleSetupRequestDTO request) {
         AccessControlModuleResponseDTO response = new AccessControlModuleResponseDTO();
         response.setAcPwadmin(securityDAO.getAccessControlModuleData(request.getSecurityGroup(), request.getBusinessUnit()));
         return response;
     }
-    
+
     public AccessControlModuleResponseDTO saveOrUpdateAccessControlModule(SaveAccessControlModuleDTO saveAccessControlModuleDTO) {
         AccessControlModuleResponseDTO response = new AccessControlModuleResponseDTO();
-        if(securityDAO.saveOrUpdateAccessControlModule(saveAccessControlModuleDTO.getAcPwadmin())) {
+        if (securityDAO.saveOrUpdateAccessControlModule(saveAccessControlModuleDTO.getAcPwadmin())) {
             response.setAcPwadmin(saveAccessControlModuleDTO.getAcPwadmin());
         }
         return response;
     }
-    
+
     public ncPwAdminResponseDTO getNonConformanceModuleData(ModuleSetupRequestDTO request) {
         ncPwAdminResponseDTO response = new ncPwAdminResponseDTO();
         response.setNcPwAdmin(securityDAO.getNonConformanceModuleData(request.getSecurityGroup(), request.getBusinessUnit()));
         return response;
     }
-    
+
     public ncPwAdminResponseDTO saveOrUpdateNonConformanceModule(SaveNonConformanceModuleDTO request) {
         ncPwAdminResponseDTO response = new ncPwAdminResponseDTO();
         response.setNcPwAdmin(securityDAO.saveOrUpdateNonConformanceModule(request.getNcPwadmin()));
         return response;
     }
-    
+
     public RiPwadminResponseDTO getReceivingInspectionModuleData(ModuleSetupRequestDTO request) {
         RiPwadminResponseDTO response = new RiPwadminResponseDTO();
         response.setRiPwadmin(
-                securityDAO.getReceivingInspectionModuleData(request.getSecurityGroup(), 
-                request.getBusinessUnit()));
+                securityDAO.getReceivingInspectionModuleData(request.getSecurityGroup(),
+                        request.getBusinessUnit()));
         return response;
     }
-    
+
     public RiPwadminResponseDTO saveOrUpdateReceivingInspectionModule(SaveReceivingInspectionModuleDTO request) {
         RiPwadminResponseDTO response = new RiPwadminResponseDTO();
         response.setRiPwadmin(
                 securityDAO.saveOrUpdateReceivingInspectionModule(request.getRiPwadmin()));
+        return response;
+    }
+
+    public caPwAdminResponseDTO getCorrectiveActionData(ModuleSetupRequestDTO request) {
+        caPwAdminResponseDTO response = new caPwAdminResponseDTO();
+        response.setCaPwadmin(
+                securityDAO.getCorrectiveActionModuleData(request.getSecurityGroup(),
+                        request.getBusinessUnit()));
+        return response;
+    }
+
+    public caPwAdminResponseDTO saveOrUpdateCorrectiveActionModule(
+            SaveCorrectiveActionModuleDTO request) {
+        caPwAdminResponseDTO response = new caPwAdminResponseDTO();
+        response.setCaPwadmin(securityDAO.saveOrUpdateCorrectiveActionModule(request.getCaPwadmin()));
         return response;
     }
 
@@ -118,8 +135,8 @@ public class AccessService {
 
         return response;
     }
-    
-    public AcPwadminResponseDTO getPwadmin(pwAdminRequestDTO request) throws Exception{
+
+    public AcPwadminResponseDTO getPwadmin(pwAdminRequestDTO request) throws Exception {
         AcPwadmin AcPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), AcPwadmin.class);
         AcPwadminResponseDTO response = new AcPwadminResponseDTO();
         response.setAcPwadmin(AcPwAdmin);

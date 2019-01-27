@@ -1,4 +1,4 @@
-// LINT_TAG BEB88BA78BE9296C0CFA790D3D2AD1C6DFFB51F1625C2C3309D16D32EAFA0DD2
+// LINT_TAG B8D896DEDE71EE7FF153E25E1D215D9B8ACD51D066431E45666BD48EE3908102
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
+import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
@@ -470,6 +471,41 @@ public class SecurityDAO extends BaseDAO {
         }
 
         return riPwadmin;
+    }
+    
+    public CaPwadmin getCorrectiveActionModuleData(String securityGroup, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(CaPwadmin.class);
+        cr.add(Restrictions.eq("securityGroup", securityGroup));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        CaPwadmin riPwadmin = (CaPwadmin) cr.uniqueResult();
+        return riPwadmin;
+    }
+
+    public CaPwadmin saveOrUpdateCorrectiveActionModule(CaPwadmin caPwadmin) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout( 1000 );
+            if(caPwadmin.getCaPwadminPk()== 0){
+                session.save(caPwadmin);
+                caPwadmin.setCaPwadminPk(caPwadmin.getCaPwadminPk() + 1);
+            } else {
+                session.update( caPwadmin );
+            }
+            transaction.commit();
+            session.close();
+        } catch ( Exception e ) {
+            if ( transaction != null ) {
+                transaction.rollback();
+            }
+
+            session.close();
+            throw e;
+        }
+
+        return caPwadmin;
     }
     //# Module Setup Methods Ends
     

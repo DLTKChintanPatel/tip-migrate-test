@@ -1,4 +1,4 @@
-// LINT_TAG 8AAF6A36E3EFC98AF26DEF7B6D44F21937DF20E758895683F5F5911CABD3A910
+// LINT_TAG FBB7EB8B3C990B4E1E5A78801D43AB465B617001FA997F3C83858DFB3FEB6F1E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -9,11 +9,13 @@ import com.tiptech.tipqadatamodel.dto.SaveAccessControlModuleDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveResponceDTO;
 import com.tiptech.tipqadatamodel.dto.ModuleSetupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPwadminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveCorrectiveActionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceivingInspectionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -127,6 +129,9 @@ public class AccessController {
                 case "RI":
                     response = accessService.getReceivingInspectionModuleData(request);
                     break;
+                case "CA":
+                    response = accessService.getCorrectiveActionData(request);
+                    break;
                 default: break;
             }
         } catch(Exception e) {
@@ -154,7 +159,7 @@ public class AccessController {
     }
 
     @RequestMapping(value = "/savereceivinginspectionmoduledata", method = RequestMethod.PUT)
-    public RiPwadminResponseDTO saveOrUpdateNonConformanceModule(
+    public RiPwadminResponseDTO saveOrUpdateReceivingInspectionModule(
             @RequestBody SaveReceivingInspectionModuleDTO request) {
         RiPwadminResponseDTO response = null;
         try {
@@ -162,6 +167,21 @@ public class AccessController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RiPwadminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/savecorrectiveactionmoduledata", method = RequestMethod.PUT)
+    public caPwAdminResponseDTO saveOrUpdateCorrectiveActionModule(
+            @RequestBody SaveCorrectiveActionModuleDTO request) {
+        caPwAdminResponseDTO response = null;
+        try {
+            response = accessService.saveOrUpdateCorrectiveActionModule(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new caPwAdminResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
