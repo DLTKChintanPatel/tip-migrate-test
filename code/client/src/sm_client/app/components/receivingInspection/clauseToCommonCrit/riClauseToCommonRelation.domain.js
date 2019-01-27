@@ -1,4 +1,4 @@
-// LINT_TAG DB504DBD3BF6F0E4F225F220B231CD4E51311980E9EEFBC156749E2084F417A8
+// LINT_TAG 613D1A4487FBE7A0A4ACAF18BB14AC2DC15F0526CBE60E22A29F0D5B4992A828
 'use strict';
 import $log from 'hlog';
 
@@ -27,7 +27,7 @@ class ClauseToCommonRelationDomain {
     }
 
     setCurrentClauseCodeData(data){
-        this.currentRecordIndex = this.clauseListForUI.findIndex(clause => clause.clauseCode === data.clauseDesc);
+        this.currentRecordIndex = this.clauseListForUI.findIndex(clause => clause.clauseCode === data.clauseCode);
         this.currentClauseCodeData = data
     }
 
