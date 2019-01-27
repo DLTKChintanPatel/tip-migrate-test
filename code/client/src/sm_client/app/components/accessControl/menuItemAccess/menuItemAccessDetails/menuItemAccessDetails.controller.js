@@ -1,4 +1,4 @@
-// LINT_TAG 53F7CEBBF126ADF7AD81269C31748748390E3D2285BA770531FEAC41027878B2
+// LINT_TAG E20B2B043B0F3E5E3D7026C9DA1C766971A5416C61D48E9F9D3BD0D053734A2D
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -15,6 +15,7 @@ import lodash from 'lodash';
 import {openAccessControlModule} from '../../../common/moduleSetup/accessControlModule/accessControlModule.controller';
 import { openNonConformanceModule } from "../../../common/moduleSetup/nonConformanceModule/nonConformanceModule.controller";
 import {openReceivingInspectionModule} from '../../../common/moduleSetup/receivingInspectionModule/receivingInspectionModule.controller';
+import {openCorrectiveActionModule} from    '../../../common/moduleSetup/correctiveActionModule/correctiveActionModule.controller';
 
 class MenuItemAccessDetailsController extends MenuItemAccessController {
     constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -391,6 +392,9 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
                 break;
             case "RI":
                 openReceivingInspectionModule(this);
+                break;
+            case "CA":
+                openCorrectiveActionModule(this);
                 break;
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG B6EAB3DF68B7C8C7EAAA01274A2499060F7D2314F8388709000DEC3BDAB0A727
+// LINT_TAG AED87F7D9215D42B1C2783BFB749B21CC16371631B91C5FC3E4CAE267940513
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6095,6 +6095,10 @@ class DataService {
 
     saveUpdateDeleteSkillLevelRecord(params){
         return this.doPut('/tm/saveUpdateDeleteTmSkillLevel', params);
+    }
+
+    saveOrUpdateCorrectiveActionModule(params) {
+        return this.doPut('savecorrectiveactionmoduledata', params);
     }
 
     static factory($q, $http, restService) {
