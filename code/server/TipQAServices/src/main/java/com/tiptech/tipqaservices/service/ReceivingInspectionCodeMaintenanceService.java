@@ -1,4 +1,4 @@
-// LINT_TAG F99791068B93D009035847AFF311EDE6516BB613E01264C9DC567B5EDB43407E
+// LINT_TAG 85A81D1ACBF6CE59E63DC38181B7500D8B9CFFE310148085F647902D7F841F5F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -867,6 +867,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, temp.getCritCode());
             if(comCrit != null) {
                 mergedRecord.setAppliesToCertify(comCrit.getAppliesToCertify());
+                mergedRecord.setCritDesc(comCrit.getCritDesc());
                 RiClauseToCritExt clauseToCritExt = criteriaDAO.getRiClauseToCritExt(businessUnitList, temp.getRiClauseToCritPk());
                 if(clauseToCritExt != null) {
                     mergedRecord.setRevisedBy(clauseToCritExt.getRevisedBy());
