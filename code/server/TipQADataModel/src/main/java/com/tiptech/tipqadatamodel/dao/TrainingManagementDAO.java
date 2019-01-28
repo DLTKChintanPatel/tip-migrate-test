@@ -4,10 +4,14 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmpHist;
 import com.tiptech.tipqadatamodel.domain.TmClassSchedule;
+import com.tiptech.tipqadatamodel.domain.TmClassScheduleHist;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
+import com.tiptech.tipqadatamodel.domain.TmTrainingClassHist;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassScheduleDTO;
+import com.tiptech.tipqadatamodel.dto.TmSchedulingDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -89,7 +93,7 @@ public class TrainingManagementDAO extends BaseDAO {
             sb.append(" (T.END_TIME = :endTime) AND \n");
         }
         if (!isNullorEmpty(req.getTestingReq())) {
-            sb.append(" (T.TESTING_REQ = :appliesToNc) AND \n");
+            sb.append(" (T.TESTING_REQ = :testingReq) AND \n");
         }
         if (!isNullorEmpty(req.getCertificateReq())) {
             sb.append(" (T.CERTIFICATE_REQ = :certificateReq) AND \n");
@@ -110,7 +114,7 @@ public class TrainingManagementDAO extends BaseDAO {
             sb.append(" (T.PLANNED_START_DATE = :plannedStartDate) AND \n");
         }
         if (!isNull(req.getPlannedEndDate())) {
-            sb.append(" (T.PLANNED_END_DATE = :appliesToNc) AND \n");
+            sb.append(" (T.PLANNED_END_DATE = :plannedEndDate) AND \n");
         }
         sb.append(" (T.BUSINESS_UNIT IN (:businessUnitList))\n"
                 + "ORDER BY T.TRAINING_CLASS_SN ASC");
@@ -237,7 +241,7 @@ public class TrainingManagementDAO extends BaseDAO {
         return response;
     }
 
-    public TmClassScheduleDTO getTrainingScheduleQueryResult(long trainingClassSn, String skillLevel, String businessUnit) {
+    public List<TmSchedulingDTO> getTrainingScheduleQueryResult(long trainingClassSn, String skillLevel, String businessUnit) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT TM_CLASS_SCHEDULE.*, TM_PERSONNEL.LOGINID, TM_PERSONNEL.LASTNAME, TM_PERSONNEL.FIRSTNAME, TM_MEMO_TEXT.MEMO_TEXT ");
         sb.append(" , NULL AS SUPERVISOR, NULL AS DATE_SKILL_OBTAINED, NULL AS DATE_SKILL_EXPIRES, NULL AS DATE_EXTENDED \n");
@@ -267,32 +271,44 @@ public class TrainingManagementDAO extends BaseDAO {
         }
         query.setParameter("trainingClassSn", trainingClassSn);
 
-        TmClassScheduleDTO response = new TmClassScheduleDTO();
+        List<TmSchedulingDTO> response = new ArrayList<>();
 
-        Object[] result = (Object[]) query.uniqueResult();
-        if (!isNull(result)) {
-            response.setClassScheduleSn(result[0] != null ? ((Number) result[0]).longValue() : 0);
-            response.setPersonnelId((String) result[2]);
-            response.setDateAdded((Date) result[3]);
-            response.setScheduled((String) result[4]);
-            response.setConfirmed((String) result[5]);
-            response.setAttendance((String) result[6]);
-            response.setReasonForAbsence((String) result[7]);
-            response.setCsMtsn(result[8] != null ? ((Number) result[8]).longValue() : 0);
-            response.setReasonModified((String) result[11]);
-            response.setTestScore((String) result[15]);
-            response.setDateTested((Date) result[16]);
-            response.setDateClassTaken((Date) result[17]);
-            response.setTestResults((String) result[18]);
-            response.setTmClassSchedulePk(result[19] != null ? ((Number) result[19]).longValue() : 0);
-            response.setLoginid((String) result[20]);
-            response.setFirstname((String) result[21]);
-            response.setLastname((String) result[22]);
-            response.setSupervisor((String) result[24]);
-            response.setDateSkillObtained((Date) result[25]);
-            response.setDateSkillExpires((Date) result[26]);
-            response.setDateExtended((Date) result[27]);
+        List<Object[]> result = query.list();
+
+        for (Object[] element : result) {
+            TmSchedulingDTO record = new TmSchedulingDTO();
+            
+            record.setClassScheduleSn(element[0] != null ? ((Number) element[0]).longValue() : 0);
+            record.setTrainingClassSn(element[1] != null ? ((Number) element[1]).longValue() : 0);
+            record.setPersonnelId((String) element[2]);
+            record.setDateAdded((Date) element[3]);
+            record.setScheduled((String) element[4]);
+            record.setConfirmed((String) element[5]);
+            record.setAttendance((String) element[6]);
+            record.setReasonForAbsence((String) element[7]);
+            record.setCsMtsn(element[8] != null ? ((Number) element[8]).longValue() : 0);
+            record.setAttachmentGrp(element[9] != null ? ((Number) element[9]).longValue() : 0);
+            record.setBusinessUnit((String) element[10]);
+            record.setReasonModified((String) element[11]);
+            record.setRevision(element[12] != null ? ((Number) element[12]).longValue() : 0);
+            record.setWhoModified((String) element[13]);
+            record.setDateModified((Date) element[14]);
+            record.setTestScore((String) element[15]);
+            record.setDateTested((Date) element[16]);
+            record.setDateClassTaken((Date) element[17]);
+            record.setTestResults((String) element[18]);
+            record.setTmClassSchedulePk(element[19] != null ? ((Number) element[19]).longValue() : 0);
+            record.setLoginid((String) element[20]);
+            record.setFirstname((String) element[21]);
+            record.setLastname((String) element[22]);
+            record.setSupervisor((String) element[24]);
+            record.setDateSkillObtained((Date) element[25]);
+            record.setDateSkillExpires((Date) element[26]);
+            record.setDateExtended((Date) element[27]);
+            
+            response.add(record);
         }
+
         return response;
     }
     
@@ -363,14 +379,11 @@ public class TrainingManagementDAO extends BaseDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-
-            if(isNewRecord){
-                tmTrainingClass.setRStatus("A");
-                session.save(tmTrainingClass);
-            }
-            else{
-                session.update(tmTrainingClass);
-            }
+            TmTrainingClassHist tmTrainingClassHist = new TmTrainingClassHist();
+            PropertyHelper.copyProperties(tmTrainingClass, tmTrainingClassHist, PropertyHelper.getNullPropertyNames(tmTrainingClass));
+                
+            session.saveOrUpdate(tmTrainingClass);
+            session.save(tmTrainingClassHist);
 
             tx.commit();
             session.close();
@@ -389,15 +402,13 @@ public class TrainingManagementDAO extends BaseDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-
-            if(isNewRecord){
-                //tmClassSchedule.setRStatus("A");
-                session.save(tmClassSchedule);
-            }
-            else{
-                session.update(tmClassSchedule);
-            }
-
+            
+            TmClassScheduleHist tmClassScheduleHist = new TmClassScheduleHist();
+            PropertyHelper.copyProperties(tmClassSchedule, tmClassScheduleHist, PropertyHelper.getNullPropertyNames(tmClassSchedule));
+            
+            session.saveOrUpdate(tmClassSchedule);
+            session.update(tmClassSchedule);
+            
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -407,5 +418,17 @@ public class TrainingManagementDAO extends BaseDAO {
             session.close();
             throw e;
         }
+    }
+    
+    public TmClassSchedule getTmClassSchedule (long classScheduleSn,long trainingClassSn, String personnelId, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmClassSchedule.class);
+        cr.add(Restrictions.eq("classScheduleSn", classScheduleSn));
+        cr.add(Restrictions.eq("trainingClassSn", trainingClassSn));
+        cr.add(Restrictions.eq("personnelId", personnelId));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+
+        TmClassSchedule tmClassSchedule = (TmClassSchedule) cr.uniqueResult();   
+        return tmClassSchedule;        
     }
 }

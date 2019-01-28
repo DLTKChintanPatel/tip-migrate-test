@@ -7,6 +7,7 @@ package com.tiptech.tipqadatamodel.dto;
 public class SaveClassSchedulingRequestDTO extends BaseRequestDTO{
     private TmClassScheduleDTO tmClassScheduleDTO;
     private boolean isNew;
+    private boolean isClassUpdated;
 
     public TmClassScheduleDTO getTmClassScheduleDTO() {
         return tmClassScheduleDTO;
@@ -22,6 +23,14 @@ public class SaveClassSchedulingRequestDTO extends BaseRequestDTO{
 
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
+    }
+
+    public boolean isIsClassUpdated() {
+        return isClassUpdated;
+    }
+
+    public void setIsClassUpdated(boolean isClassUpdated) {
+        this.isClassUpdated = isClassUpdated;
     }
 
 }
