@@ -7,9 +7,14 @@ import com.tiptech.tipqadatamodel.domain.TmClassSchedule;
 import com.tiptech.tipqadatamodel.domain.TmClassScheduleHist;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
+import com.tiptech.tipqadatamodel.domain.TmJobCode;
+import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClassHist;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassScheduleDTO;
+import com.tiptech.tipqadatamodel.dto.TmJobCodeToSkillLevelRelationDetailsDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.TmSchedulingDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -17,6 +22,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
@@ -25,6 +31,7 @@ import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -402,7 +409,7 @@ public class TrainingManagementDAO extends BaseDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            
+//                tmClassSchedule.setRStatus("A");
             TmClassScheduleHist tmClassScheduleHist = new TmClassScheduleHist();
             PropertyHelper.copyProperties(tmClassSchedule, tmClassScheduleHist, PropertyHelper.getNullPropertyNames(tmClassSchedule));
             
@@ -418,6 +425,193 @@ public class TrainingManagementDAO extends BaseDAO {
             session.close();
             throw e;
         }
+    }
+
+    public List<TmJobCode> getTmJobCodeList(String jobCode, String jobCodeDesc, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TmJobCode> criteria = builder.createQuery(TmJobCode.class);
+        Root<TmJobCode> root = criteria.from(TmJobCode.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+
+        if (!isNullorEmpty(jobCode)) {
+            if (jobCode.contains("%") || jobCode.contains("_")) {
+                predicates.add(builder.like(root.get("jobCode"), jobCode));
+            } else {
+                predicates.add(builder.equal(root.get("jobCode"), jobCode));
+            }
+        }
+
+        if (!isNullorEmpty(jobCodeDesc)) {
+            if (jobCodeDesc.contains("%") || jobCodeDesc.contains("_")) {
+                predicates.add(builder.like(root.get("jobCodeDesc"), jobCodeDesc));
+            } else {
+                predicates.add(builder.equal(root.get("jobCodeDesc"), jobCodeDesc));
+            }
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<TmJobCode> jobList = session.createQuery(criteria).getResultList();
+        return jobList;
+    }
+
+    public TmJobCodeToSkills getTmJobCodeToSkill(String jobCode, String skillLevel, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TmJobCodeToSkills> criteria = builder.createQuery(TmJobCodeToSkills.class);
+        Root<TmJobCodeToSkills> root = criteria.from(TmJobCodeToSkills.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("jobCode"), jobCode));
+        predicates.add(builder.equal(root.get("skillLevel"), skillLevel));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return session.createQuery(criteria).uniqueResult();
+    }
+
+    public TmJobCodeToSkills getTmJobCodeToSkillByPk(long tmJobCodeToSkillsPk) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TmJobCodeToSkills> criteria = builder.createQuery(TmJobCodeToSkills.class);
+        Root<TmJobCodeToSkills> root = criteria.from(TmJobCodeToSkills.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("tmJobCodeToSkillsPk"), tmJobCodeToSkillsPk));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return session.createQuery(criteria).uniqueResult();
+    }
+
+    public List<TmJobCodeToSkillLevelRelationDetailsDTO> getTmJobCodeToSkillRelationList(String jobCode, List<String> businessUnits) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT TM_JOB_CODE_TO_SKILLS.JOB_CODE,");
+        sql.append("	TM_JOB_CODE_TO_SKILLS.SKILL_LEVEL,");
+        sql.append("	TM_JOB_CODE_TO_SKILLS.BUSINESS_UNIT,");
+        sql.append("	TM_JOB_CODE_TO_SKILLS.ORIG_BUSINESS_UNIT,");
+        sql.append("	TM_JOB_CODE_TO_SKILLS.TM_JOB_CODE_TO_SKILLS_PK,");
+        sql.append("    G_INSP_SKILL_LEVEL.SKILL_DESC ");
+        sql.append("FROM   TM_JOB_CODE_TO_SKILLS");
+        sql.append("       LEFT OUTER JOIN G_INSP_SKILL_LEVEL ON ( TM_JOB_CODE_TO_SKILLS.SKILL_LEVEL = G_INSP_SKILL_LEVEL.SKILL_LEVEL AND TM_JOB_CODE_TO_SKILLS.ORIG_BUSINESS_UNIT = G_INSP_SKILL_LEVEL.BUSINESS_UNIT )");
+        sql.append("       WHERE TM_JOB_CODE_TO_SKILLS.BUSINESS_UNIT IN (:businessUnitList) ");
+        sql.append("       AND ( TM_JOB_CODE_TO_SKILLS.JOB_CODE = :jobCode ) ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnits);
+        query.setParameter("jobCode", jobCode);
+
+        List<Object[]> queryList = query.list();
+
+        List<TmJobCodeToSkillLevelRelationDetailsDTO> response = new ArrayList<>();
+        for (Object[] element : queryList) {
+            TmJobCodeToSkillLevelRelationDetailsDTO record = new TmJobCodeToSkillLevelRelationDetailsDTO(element);
+            response.add(record);
+        }
+        return response;
+    }
+
+    public TmJobCodeToSkillLevelRelationDetailsDTO getSingleTmJobCodeToSkillRelation(String jobCode, String skillLevel, List<String> businessUnits) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT TM_JOB_CODE_TO_SKILLS.JOB_CODE,");
+        sql.append("	TM_JOB_CODE_TO_SKILLS.SKILL_LEVEL,");
+        sql.append("	TM_JOB_CODE_TO_SKILLS.BUSINESS_UNIT,");
+        sql.append("	TM_JOB_CODE_TO_SKILLS.ORIG_BUSINESS_UNIT,");
+        sql.append("	TM_JOB_CODE_TO_SKILLS.TM_JOB_CODE_TO_SKILLS_PK,");
+        sql.append("    G_INSP_SKILL_LEVEL.SKILL_DESC ");
+        sql.append("FROM   TM_JOB_CODE_TO_SKILLS");
+        sql.append("       LEFT OUTER JOIN G_INSP_SKILL_LEVEL ON ( TM_JOB_CODE_TO_SKILLS.SKILL_LEVEL = G_INSP_SKILL_LEVEL.SKILL_LEVEL AND TM_JOB_CODE_TO_SKILLS.ORIG_BUSINESS_UNIT = G_INSP_SKILL_LEVEL.BUSINESS_UNIT )");
+        sql.append("       WHERE TM_JOB_CODE_TO_SKILLS.BUSINESS_UNIT IN (:businessUnitList) ");
+        sql.append("       AND ( TM_JOB_CODE_TO_SKILLS.JOB_CODE = :jobCode ) ");
+        sql.append("       AND ( TM_JOB_CODE_TO_SKILLS.SKILL_LEVEL = :skillLevel ) ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnits);
+        query.setParameter("jobCode", jobCode);
+        query.setParameter("skillLevel", skillLevel);
+
+        Object[] element = (Object[]) query.uniqueResult();
+        return new TmJobCodeToSkillLevelRelationDetailsDTO(element);
+    }
+    
+    public List<TmCourseTemplates> queryTmCourseTemplates(List<String> buList, QueryOptionsDTO qOptions, String rStatus) {
+        StringBuilder sql = new StringBuilder(6144);
+        sql.append("SELECT ");
+        sql.append("TM_COURSE_TEMPLATES.ACTUAL_COST, \n");
+        sql.append("TM_COURSE_TEMPLATES.ATTACHMENT_GRP, \n");
+        sql.append("TM_COURSE_TEMPLATES.BUDGET_APPROVED, \n");
+        sql.append("TM_COURSE_TEMPLATES.BUSINESS_UNIT, \n");
+        sql.append("TM_COURSE_TEMPLATES.CERTIFICATE_REQ, \n");
+        sql.append("TM_COURSE_TEMPLATES.COURSE_BUDGET, \n");
+        sql.append("TM_COURSE_TEMPLATES.COURSE_DESC, \n");
+        sql.append("TM_COURSE_TEMPLATES.COURSE_DURATION, \n");
+        sql.append("TM_COURSE_TEMPLATES.COURSE_DURATION_TYPE, \n");
+        sql.append("TM_COURSE_TEMPLATES.COURSE_ID, \n");
+        sql.append("TM_COURSE_TEMPLATES.CT_MTSN, \n");
+        sql.append("TM_COURSE_TEMPLATES.DATE_MODIFIED, \n");
+        sql.append("TM_COURSE_TEMPLATES.END_TIME, \n");
+        sql.append("TM_COURSE_TEMPLATES.FOLLOWUP_SURVEY_REQ, \n");
+        sql.append("TM_COURSE_TEMPLATES.GRADE_PARAMS, \n");
+        sql.append("TM_COURSE_TEMPLATES.GRADE_REQ, \n");
+        sql.append("TM_COURSE_TEMPLATES.INSTRUCTOR_ID, \n");
+        sql.append("TM_COURSE_TEMPLATES.MAX_ATTENDEES, \n");
+        sql.append("TM_COURSE_TEMPLATES.MIN_ATTENDEES, \n");
+        sql.append("TM_COURSE_TEMPLATES.REFRESHER_COURSE_ONLY, \n");
+        sql.append("TM_COURSE_TEMPLATES.ROOM_SETUP, \n");
+        sql.append("TM_COURSE_TEMPLATES.R_STATUS, \n");
+        sql.append("TM_COURSE_TEMPLATES.SKILL_LEVEL, \n");
+        sql.append("TM_COURSE_TEMPLATES.START_TIME, \n");
+        sql.append("TM_COURSE_TEMPLATES.SURVEY_FREQ, \n");
+        sql.append("TM_COURSE_TEMPLATES.SURVEY_REQ, \n");
+        sql.append("TM_COURSE_TEMPLATES.TESTING_REQ, \n");
+        sql.append("TM_COURSE_TEMPLATES.TM_COURSE_TEMPLATES_PK, \n");
+        sql.append("TM_COURSE_TEMPLATES.TRAINING_LOCATION, \n");
+        sql.append("TM_COURSE_TEMPLATES.TRAINING_METHOD, \n");
+        sql.append("TM_COURSE_TEMPLATES.WHO_MODIFIED \n");
+        
+        sql.append("FROM TM_COURSE_TEMPLATES \n");
+        
+        for(String join : qOptions.getJoins()) {
+            sql.append(join);
+            sql.append("\n");
+        }
+        
+        sql.append("WHERE R_STATUS = :rs \n");
+        sql.append("AND BUSINESS_UNIT = :busUnit \n");
+        
+        for(String crit : qOptions.getCriteria()) {
+            sql.append(crit);
+            sql.append("\n");
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), TmCourseTemplates.class);
+
+        query.setParameter("rs", rStatus);
+        query.setParameter("busUnit", buList.get(0));
+        if(StringHelper.stringListHasSubstring(qOptions.getCriteria(), "buList")) {
+            query.setParameterList("buList", buList);
+        }
+        
+        Map<String, List> vars = qOptions.getLists();
+        for(String key : vars.keySet()) {
+            query.setParameterList(key, vars.get(key));
+        }
+        Map<String, Date> dates = qOptions.getDates();
+        for(String key : dates.keySet()) {
+            query.setParameter(key, dates.get(key));
+        }
+        
+        List<TmCourseTemplates> result = (List<TmCourseTemplates>) query.list();
+        if (result == null) {
+            result = new ArrayList<>();
+        }
+        
+        return result;
     }
     
     public TmClassSchedule getTmClassSchedule (long classScheduleSn,long trainingClassSn, String personnelId, String businessUnit){

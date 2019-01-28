@@ -1,4 +1,4 @@
-// LINT_TAG F7D52792689258A3DF14A359F27318DCED01DC2638E39768F44477BB89B6D44F
+// LINT_TAG C020D3231ED12E6836E34EE5993990B4F62D4C40CCF5991304979BBA5722DDEF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,16 +6,26 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.FindFormSkillLevelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveClassSchedulingRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.GetSkillTrainingGridDataResponseDTO;
+import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelRequestDTO;
+import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelResponseDTO;
+import com.tiptech.tipqaservices.dto.GetTmJobCodeListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetTmJobCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.InspSkillLevelQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
+import com.tiptech.tipqaservices.dto.TmCourseTemplateResponseDTO;
+import com.tiptech.tipqaservices.dto.TmSkillLevelSaveUpdateDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.TmEscalationRequestDTO;
 import com.tiptech.tipqaservices.dto.TmEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.TmEscalationUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveJobCodeToSkillRelRequestDTO;
 import com.tiptech.tipqaservices.service.TrainingManagementService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -49,6 +59,40 @@ public class TrainingManagementController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new InspectionSkillLevelResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tm/getSkillTrainingGridData", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetSkillTrainingGridDataResponseDTO getSkillTrainingGridData(@RequestBody FindFormSkillLevelRequestDTO aRequest) {
+        GetSkillTrainingGridDataResponseDTO response = null;
+        try {
+//            if (aRequest != null && aRequest.validate()) {
+                response = trainingManagementService.getSkillTrainingGridData(aRequest);
+//            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetSkillTrainingGridDataResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tm/saveUpdateDeleteTmSkillLevel", method = RequestMethod.PUT)
+    public @ResponseBody
+    TmSkillLevelSaveUpdateDeleteRequestDTO saveUpdateDeleteTmSkillLevel(@RequestBody TmSkillLevelSaveUpdateDeleteRequestDTO aRequest) {
+        TmSkillLevelSaveUpdateDeleteRequestDTO response = null;
+        try {
+//            if (aRequest != null && aRequest.validate()) {
+                response = trainingManagementService.saveUpdateDeleteTmSkillLevel(aRequest);
+//            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TmSkillLevelSaveUpdateDeleteRequestDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -110,6 +154,69 @@ public class TrainingManagementController {
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tm/getTmJobCodeList", method = RequestMethod.PUT)
+    public GetTmJobCodeListResponseDTO getTmJobCodeList(@RequestBody GetTmJobCodeListRequestDTO request) {
+        GetTmJobCodeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = trainingManagementService.getTmJobCodeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetTmJobCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tm/getTmJobCodeToSkillRelationList", method = RequestMethod.PUT)
+    public GetJobCodeToSkillRelResponseDTO getTmJobCodeToSkillRelationList(@RequestBody GetJobCodeToSkillRelRequestDTO request) {
+        GetJobCodeToSkillRelResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = trainingManagementService.getTmJobCodeToSkillRelationList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetJobCodeToSkillRelResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tm/updateSaveTmJobCodeToSkillRelation", method = RequestMethod.PUT)
+    public GetJobCodeToSkillRelResponseDTO updateSaveTmJobCodeToSkillRelation(@RequestBody SaveJobCodeToSkillRelRequestDTO request) {
+        GetJobCodeToSkillRelResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = trainingManagementService.updateSaveTmJobCodeToSkillRelation(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetJobCodeToSkillRelResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "tm/queryCourseTemplate", method = RequestMethod.PUT)
+    public TmCourseTemplateResponseDTO queryCourseTemplate(@RequestBody QueryRequestDTO req) {
+        TmCourseTemplateResponseDTO response = null;
+        try{
+            if(req != null && req.validate()) {
+                response = trainingManagementService.queryCourseTemplate(req);
+            }
+        } catch(Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new TmCourseTemplateResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

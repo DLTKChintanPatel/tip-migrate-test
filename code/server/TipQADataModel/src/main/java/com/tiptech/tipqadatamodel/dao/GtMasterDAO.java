@@ -1,4 +1,4 @@
-// LINT_TAG A053808EFCA08034E3F2972B29E70458B0F585D7AD19ACF14E28D06B65A829FC
+// LINT_TAG 2784F3129FBF5051C03141DEF94B7CBDF862F2E8F9C5434478A615B28B82E269
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import static com.tiptech.tipqadatamodel.dao.InspectionDAO.logger;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
@@ -14,6 +13,7 @@ import com.tiptech.tipqadatamodel.dto.GtMasterDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.interfaces.GtMasterIF;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
@@ -21,6 +21,8 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -36,6 +38,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository("GtMasterDAO")
 @Transactional
 public class GtMasterDAO extends BaseDAO {
+    
+    final static Logger logger = LogManager.getLogger(GtMasterDAO.class);
    
     public List<GtMaster> getGtMaster(List<String> businessUnits, GtMasterRequestDTO req) {
         Session session = sessionFactory.getCurrentSession();
@@ -321,7 +325,7 @@ public class GtMasterDAO extends BaseDAO {
         }
     }
     
-    private void gtMasterSelect(StringBuilder sql) {
+    public void gtMasterSelect(StringBuilder sql) {
         sql.append("SELECT DISTINCT ");
         sql.append("GT_MASTER.ACCURACY, \n");                                   // 0
         sql.append("GT_MASTER.ASSOCIATED_TO, \n");
@@ -442,247 +446,254 @@ public class GtMasterDAO extends BaseDAO {
         sql.append("GT_MASTER.WHO_MODIFIED");
     }
     
+    public int masterLoad(Object[] item, int startIdx, GtMasterIF obj) {
+        int idx = startIdx;
+        
+        obj.setAccuracy((String)item[idx]);
+        idx++;
+        obj.setAssociatedTo((String)item[idx]);
+        idx++;
+        obj.setAttachmentGrp(((BigDecimal)item[idx]).longValue());
+        idx++;
+        obj.setBusinessUnit((String)item[idx]);
+        idx++;
+        obj.setCalibrationCost(item[idx] != null ? (BigDecimal)item[idx] : null);
+        idx++; // 5
+        obj.setCalDueDate(item[idx] != null ? (Date)item[idx] : null);
+        idx++;
+        obj.setCalGtsn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+        idx++;
+        obj.setCalIntOrExt((String)item[idx]);
+        idx++;
+        obj.setCalStandard((String)item[idx]);
+        idx++;
+        obj.setCalStatus((String)item[idx]);
+        idx++; // 10
+        obj.setCalUses(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+        idx++;
+        obj.setCatalogMtsn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+        idx++;
+        obj.setCategory((String)item[idx]);
+        idx++;
+        obj.setCertificateNum((String)item[idx]);
+        idx++;
+        obj.setCmsNumber((String)item[idx]);
+        idx++; // 15
+        obj.setCommRefNum((String)item[idx]);
+        idx++;
+        obj.setConcatenatedUid((String)item[idx]);
+        idx++;
+        obj.setContractAuthDate(item[idx] != null ? (Date)item[idx] : null);
+        idx++;
+        obj.setContractAuthDoc((String)item[idx]);
+        idx++;
+        obj.setContractPostDate(item[idx] != null ? (Date)item[idx] : null);
+        idx++; // 20
+        obj.setCost(item[idx] != null ? (BigDecimal)item[idx] : null);
+        idx++;
+        obj.setCustodian((String)item[idx]);
+        idx++;
+        obj.setDateConfirmed(item[idx] != null ? (Date)item[idx] : null);
+        idx++;
+        obj.setDateModified(item[idx] != null ? (Date)item[idx] : null);
+        idx++;
+        obj.setDateService(item[idx] != null ? (Date)item[idx] : null);
+        idx++; // 25
+        obj.setDelinqNoticeDate(item[idx] != null ? (Date)item[idx] : null);
+        idx++;
+        obj.setDelinqNoticeSent((String)item[idx]);
+        idx++;
+        obj.setDeptNumber((String)item[idx]);
+        idx++;
+        obj.setDueDate(item[idx] != null ? (Date)item[idx] : null);
+        idx++;
+        obj.setEnvironmentNum((String)item[idx]);
+        idx++; // 30
+        obj.setEscCalibDate(item[idx] != null ? (Date)item[idx] : null);
+        idx++;
+        obj.setEscCalibLoginid((String)item[idx]);
+        idx++;
+        obj.setEscTransDate(item[idx] != null ? (Date)item[idx] : null);
+        idx++;
+        obj.setEscTransLoginid((String)item[idx]);
+        idx++;
+        obj.setExtendedCost(item[idx] != null ? (BigDecimal)item[idx] : null);
+        idx++; // 35
+        obj.setFedSupplyClass((String)item[idx]);
+        idx++;
+        obj.setFedSupplyCode((String)item[idx]);
+        idx++;
+        obj.setFirmwareRevision((String)item[idx]);
+        idx++;
+        obj.setFixedAssetNumber((String)item[idx]);
+        idx++;
+        obj.setFrequency(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+        idx++;  // 40
+        obj.setFrequencyType((String)item[idx]);
+        idx++;
+        obj.setFreqChangeDate(item[idx] != null ? (Date)item[idx] : null);
+        idx++;
+        obj.setGaugeIdentity((String)item[idx]);
+        idx++;
+        obj.setGtype((String)item[idx]);
+        idx++;
+        obj.setGtMasterMtsn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+        idx++; // 45
+        obj.setGtMasterPk(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : 0);
+        idx++;
+        obj.setGtStatusCode((String)item[idx]);
+        idx++;
+        obj.setIndustrialSecClass((String)item[idx]);
+        idx++;
+        obj.setInvDate(item[idx] != null ? (Date)item[idx] : null);
+        idx++;
+        obj.setInvLastAccounted((String)item[idx]);
+        idx++; // 50
+        obj.setInvPostDate(item[idx] != null ? (Date)item[idx] : null);
+        idx++;
+        obj.setInvRefDoc((String)item[idx]);
+        idx++;
+        obj.setInvRefDocDate(item[idx] != null ? (Date)item[idx] : null);
+        idx++;
+        obj.setIsTextRevised((String)item[idx]);
+        idx++;
+        obj.setLastActivityDate(item[idx] != null ? (Date)item[idx] : null);
+        idx++; // 55
+        obj.setLastCalBy((String)item[idx]);
+        idx++;
+        obj.setLastCalDate(item[idx] != null ? (Date)item[idx] : null);
+        idx++;
+        obj.setLastPmBy((String)item[idx]);
+        idx++;
+        obj.setLineNumber(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+        idx++;
+        obj.setLoantype((String)item[idx]);
+        idx++; // 60
+        obj.setLocation((String)item[idx]);
+        idx++;
+        obj.setLocationCmnts((String)item[idx]);
+        idx++;
+        obj.setLocationCode((String)item[idx]);
+        idx++;
+        obj.setManufacturer((String)item[idx]);
+        idx++;
+        obj.setManufacturerSn((String)item[idx]);
+        idx++; // 65
+        obj.setModelNum((String)item[idx]);
+        idx++;
+        obj.setNationalStockroomNumber((String)item[idx]);
+        idx++;
+        obj.setNatoStockroomNumber((String)item[idx]);
+        idx++;
+        obj.setOrigFrequency(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+        idx++;
+        obj.setOtherStockroomNumber((String)item[idx]);
+        idx++; // 70
+        obj.setOwningContract((String)item[idx]);
+        idx++;
+        obj.setOwningDepartment((String)item[idx]);
+        idx++;
+        obj.setOwningOrganization((String)item[idx]);
+        idx++;
+        obj.setPartNumber((String)item[idx]);
+        idx++;
+        obj.setPartRevision((String)item[idx]);
+        idx++; // 75
+        obj.setPassFail((String)item[idx]);
+        idx++;
+        obj.setPmGtsn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+        idx++;
+        obj.setPmStatus((String)item[idx]);
+        idx++;
+        obj.setPoNumber((String)item[idx]);
+        idx++;
+        obj.setPriority(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+        idx++; // 80
+        obj.setPurchaseDate(item[idx] != null ? (Date)item[idx] : null);
+        idx++;
+        obj.setRangeNum((String)item[idx]);
+        idx++;
+        obj.setRawUid((String)item[idx]);
+        idx++;
+        obj.setRecalcCalDue((String)item[idx]);
+        idx++;
+        obj.setRecalcCalStatusDate(item[idx] != null ? (Date)item[idx] : null);
+        idx++; // 85
+        obj.setRStatus((String)item[idx]);
+        idx++;
+        obj.setSiteCode((String)item[idx]);
+        idx++;
+        obj.setSkillLevel((String)item[idx]);
+        idx++;
+        obj.setStatusCodeDate(item[idx] != null ? (Date)item[idx] : null);
+        idx++;
+        obj.setStatusCodeLogin((String)item[idx]);
+        idx++; // 90
+        obj.setStockRoom((String)item[idx]);
+        idx++;
+        obj.setStoredUid((String)item[idx]);
+        idx++;
+        obj.setSubdivided((String)item[idx]);
+        idx++;
+        obj.setTechnician((String)item[idx]);
+        idx++;
+        obj.setTestStationNum((String)item[idx]);
+        idx++; // 95
+        obj.setToolClass((String)item[idx]);
+        idx++;
+        obj.setToolCriticalityCode((String)item[idx]);
+        idx++;
+        obj.setToolFamily((String)item[idx]);
+        idx++;
+        obj.setToolLimitationAttachGrp(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : 0);
+        idx++;
+        obj.setToolLimitationCode((String)item[idx]);
+        idx++; // 100
+        obj.setToolLimitationMtsn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+        idx++;
+        obj.setToolNum((String)item[idx]);
+        idx++;
+        obj.setToolNumCost(item[idx] != null ? (BigDecimal)item[idx] : null);
+        idx++;
+        obj.setToolNumDesc((String)item[idx]);
+        idx++;
+        obj.setToolNumRev(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+        idx++; // 105
+        obj.setToolQuantity(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+        idx++;
+        obj.setTotalNumUses(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+        idx++;
+        obj.setTransOutDisplayMessage((String)item[idx]);
+        idx++;
+        obj.setUidConfirmed((String)item[idx]);
+        idx++;
+        obj.setUnitOfMeasure((String)item[idx]);
+        idx++; // 110
+        obj.setUseAsFreqAdj((String)item[idx]);
+        idx++;
+        obj.setUseAsTstStation((String)item[idx]);
+        idx++;
+        obj.setVNumber((String)item[idx]);
+        idx++;
+        obj.setWearTolerrance((String)item[idx]);
+        idx++;
+        obj.setWeight((String)item[idx]);
+        idx++; // 115
+        obj.setWhoConfirmed((String)item[idx]);
+        idx++;
+        obj.setWhoModified((String)item[idx]);
+        
+        return idx;
+    }
+    
     private GtMasterDTO arrayToGtMasterRecord(Object[] item, List<SelectDTO> selects) {
         GtMasterDTO newRec = new GtMasterDTO();
         
-        int idx = 0;
-        newRec.setAccuracy((String)item[idx]);
-        idx++;
-        newRec.setAssociatedTo((String)item[idx]);
-        idx++;
-        newRec.setAttachmentGrp(((BigDecimal)item[idx]).longValue());
-        idx++;
-        newRec.setBusinessUnit((String)item[idx]);
-        idx++;
-        newRec.setCalibrationCost(item[idx] != null ? (BigDecimal)item[idx] : null);
-        idx++; // 5
-        newRec.setCalDueDate(item[idx] != null ? (Date)item[idx] : null);
-        idx++;
-        newRec.setCalGtsn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
-        idx++;
-        newRec.setCalIntOrExt((String)item[idx]);
-        idx++;
-        newRec.setCalStandard((String)item[idx]);
-        idx++;
-        newRec.setCalStatus((String)item[idx]);
-        idx++; // 10
-        newRec.setCalUses(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
-        idx++;
-        newRec.setCatalogMtsn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
-        idx++;
-        newRec.setCategory((String)item[idx]);
-        idx++;
-        newRec.setCertificateNum((String)item[idx]);
-        idx++;
-        newRec.setCmsNumber((String)item[idx]);
-        idx++; // 15
-        newRec.setCommRefNum((String)item[idx]);
-        idx++;
-        newRec.setConcatenatedUid((String)item[idx]);
-        idx++;
-        newRec.setContractAuthDate(item[idx] != null ? (Date)item[idx] : null);
-        idx++;
-        newRec.setContractAuthDoc((String)item[idx]);
-        idx++;
-        newRec.setContractPostDate(item[idx] != null ? (Date)item[idx] : null);
-        idx++; // 20
-        newRec.setCost(item[idx] != null ? (BigDecimal)item[idx] : null);
-        idx++;
-        newRec.setCustodian((String)item[idx]);
-        idx++;
-        newRec.setDateConfirmed(item[idx] != null ? (Date)item[idx] : null);
-        idx++;
-        newRec.setDateModified(item[idx] != null ? (Date)item[idx] : null);
-        idx++;
-        newRec.setDateService(item[idx] != null ? (Date)item[idx] : null);
-        idx++; // 25
-        newRec.setDelinqNoticeDate(item[idx] != null ? (Date)item[idx] : null);
-        idx++;
-        newRec.setDelinqNoticeSent((String)item[idx]);
-        idx++;
-        newRec.setDeptNumber((String)item[idx]);
-        idx++;
-        newRec.setDueDate(item[idx] != null ? (Date)item[idx] : null);
-        idx++;
-        newRec.setEnvironmentNum((String)item[idx]);
-        idx++; // 30
-        newRec.setEscCalibDate(item[idx] != null ? (Date)item[idx] : null);
-        idx++;
-        newRec.setEscCalibLoginid((String)item[idx]);
-        idx++;
-        newRec.setEscTransDate(item[idx] != null ? (Date)item[idx] : null);
-        idx++;
-        newRec.setEscTransLoginid((String)item[idx]);
-        idx++;
-        newRec.setExtendedCost(item[idx] != null ? (BigDecimal)item[idx] : null);
-        idx++; // 35
-        newRec.setFedSupplyClass((String)item[idx]);
-        idx++;
-        newRec.setFedSupplyCode((String)item[idx]);
-        idx++;
-        newRec.setFirmwareRevision((String)item[idx]);
-        idx++;
-        newRec.setFixedAssetNumber((String)item[idx]);
-        idx++;
-        newRec.setFrequency(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
-        idx++;  // 40
-        newRec.setFrequencyType((String)item[idx]);
-        idx++;
-        newRec.setFreqChangeDate(item[idx] != null ? (Date)item[idx] : null);
-        idx++;
-        newRec.setGaugeIdentity((String)item[idx]);
-        idx++;
-        newRec.setGtype((String)item[idx]);
-        idx++;
-        newRec.setGtMasterMtsn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
-        idx++; // 45
-        newRec.setGtMasterPk(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : 0);
-        idx++;
-        newRec.setGtStatusCode((String)item[idx]);
-        idx++;
-        newRec.setIndustrialSecClass((String)item[idx]);
-        idx++;
-        newRec.setInvDate(item[idx] != null ? (Date)item[idx] : null);
-        idx++;
-        newRec.setInvLastAccounted((String)item[idx]);
-        idx++; // 50
-        newRec.setInvPostDate(item[idx] != null ? (Date)item[idx] : null);
-        idx++;
-        newRec.setInvRefDoc((String)item[idx]);
-        idx++;
-        newRec.setInvRefDocDate(item[idx] != null ? (Date)item[idx] : null);
-        idx++;
-        newRec.setIsTextRevised((String)item[idx]);
-        idx++;
-        newRec.setLastActivityDate(item[idx] != null ? (Date)item[idx] : null);
-        idx++; // 55
-        newRec.setLastCalBy((String)item[idx]);
-        idx++;
-        newRec.setLastCalDate(item[idx] != null ? (Date)item[idx] : null);
-        idx++;
-        newRec.setLastPmBy((String)item[idx]);
-        idx++;
-        newRec.setLineNumber(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
-        idx++;
-        newRec.setLoantype((String)item[idx]);
-        idx++; // 60
-        newRec.setLocation((String)item[idx]);
-        idx++;
-        newRec.setLocationCmnts((String)item[idx]);
-        idx++;
-        newRec.setLocationCode((String)item[idx]);
-        idx++;
-        newRec.setManufacturer((String)item[idx]);
-        idx++;
-        newRec.setManufacturerSn((String)item[idx]);
-        idx++; // 65
-        newRec.setModelNum((String)item[idx]);
-        idx++;
-        newRec.setNationalStockroomNumber((String)item[idx]);
-        idx++;
-        newRec.setNatoStockroomNumber((String)item[idx]);
-        idx++;
-        newRec.setOrigFrequency(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
-        idx++;
-        newRec.setOtherStockroomNumber((String)item[idx]);
-        idx++; // 70
-        newRec.setOwningContract((String)item[idx]);
-        idx++;
-        newRec.setOwningDepartment((String)item[idx]);
-        idx++;
-        newRec.setOwningOrganization((String)item[idx]);
-        idx++;
-        newRec.setPartNumber((String)item[idx]);
-        idx++;
-        newRec.setPartRevision((String)item[idx]);
-        idx++; // 75
-        newRec.setPassFail((String)item[idx]);
-        idx++;
-        newRec.setPmGtsn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
-        idx++;
-        newRec.setPmStatus((String)item[idx]);
-        idx++;
-        newRec.setPoNumber((String)item[idx]);
-        idx++;
-        newRec.setPriority(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
-        idx++; // 80
-        newRec.setPurchaseDate(item[idx] != null ? (Date)item[idx] : null);
-        idx++;
-        newRec.setRangeNum((String)item[idx]);
-        idx++;
-        newRec.setRawUid((String)item[idx]);
-        idx++;
-        newRec.setRecalcCalDue((String)item[idx]);
-        idx++;
-        newRec.setRecalcCalStatusDate(item[idx] != null ? (Date)item[idx] : null);
-        idx++; // 85
-        newRec.setRStatus((String)item[idx]);
-        idx++;
-        newRec.setSiteCode((String)item[idx]);
-        idx++;
-        newRec.setSkillLevel((String)item[idx]);
-        idx++;
-        newRec.setStatusCodeDate(item[idx] != null ? (Date)item[idx] : null);
-        idx++;
-        newRec.setStatusCodeLogin((String)item[idx]);
-        idx++; // 90
-        newRec.setStockRoom((String)item[idx]);
-        idx++;
-        newRec.setStoredUid((String)item[idx]);
-        idx++;
-        newRec.setSubdivided((String)item[idx]);
-        idx++;
-        newRec.setTechnician((String)item[idx]);
-        idx++;
-        newRec.setTestStationNum((String)item[idx]);
-        idx++; // 95
-        newRec.setToolClass((String)item[idx]);
-        idx++;
-        newRec.setToolCriticalityCode((String)item[idx]);
-        idx++;
-        newRec.setToolFamily((String)item[idx]);
-        idx++;
-        newRec.setToolLimitationAttachGrp(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : 0);
-        idx++;
-        newRec.setToolLimitationCode((String)item[idx]);
-        idx++; // 100
-        newRec.setToolLimitationMtsn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
-        idx++;
-        newRec.setToolNum((String)item[idx]);
-        idx++;
-        newRec.setToolNumCost(item[idx] != null ? (BigDecimal)item[idx] : null);
-        idx++;
-        newRec.setToolNumDesc((String)item[idx]);
-        idx++;
-        newRec.setToolNumRev(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
-        idx++; // 105
-        newRec.setToolQuantity(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
-        idx++;
-        newRec.setTotalNumUses(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
-        idx++;
-        newRec.setTransOutDisplayMessage((String)item[idx]);
-        idx++;
-        newRec.setUidConfirmed((String)item[idx]);
-        idx++;
-        newRec.setUnitOfMeasure((String)item[idx]);
-        idx++; // 110
-        newRec.setUseAsFreqAdj((String)item[idx]);
-        idx++;
-        newRec.setUseAsTstStation((String)item[idx]);
-        idx++;
-        newRec.setVNumber((String)item[idx]);
-        idx++;
-        newRec.setWearTolerrance((String)item[idx]);
-        idx++;
-        newRec.setWeight((String)item[idx]);
-        idx++; // 115
-        newRec.setWhoConfirmed((String)item[idx]);
-        idx++;
-        newRec.setWhoModified((String)item[idx]);
+        int i = masterLoad(item, 0, newRec);
         
         List<CustomDataDTO> addFields = new ArrayList<>();
         if ( selects != null && selects.size() > 0 ) {
-            int i = 116;
+            
             for ( SelectDTO s : selects ) {
                 i++;
                 CustomDataDTO data = new CustomDataDTO();

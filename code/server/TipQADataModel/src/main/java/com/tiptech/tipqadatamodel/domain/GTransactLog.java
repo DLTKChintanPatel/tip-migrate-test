@@ -18,13 +18,15 @@ import javax.persistence.Lob;
 public class GTransactLog extends DomainBase {
     
     private long transactId;
-    private String transactDate;
+    private Date transactDate;
     private String loginId;
     private String businessUnit;
     @Column(name = "REQUEST")
     @Lob
     private String request;
-    private Clob response;
+    @Column(name = "REQUEST")
+    @Lob
+    private String response;
     private String operation;
     private String userType;
     private String sourceKey;
@@ -37,11 +39,11 @@ public class GTransactLog extends DomainBase {
         this.transactId = transactId;
     }
 
-    public String getTransactDate() {
+    public Date getTransactDate() {
         return transactDate;
     }
 
-    public void setTransactDate(String transactDate) {
+    public void setTransactDate(Date transactDate) {
         this.transactDate = transactDate;
     }
 
@@ -69,11 +71,11 @@ public class GTransactLog extends DomainBase {
         this.request = request;
     }
 
-    public Clob getResponse() {
+    public String getResponse() {
         return response;
     }
 
-    public void setResponse(Clob response) {
+    public void setResponse(String response) {
         this.response = response;
     }
 

@@ -647,7 +647,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtTstStation.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtTstStationHst.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtStdUsed.hbm.xml"/>
-   <mapping resource="com/tiptech/tipqadatamodel/domain/GtStdUsedHist.hbm.xml"/>   
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtStdUsedHist.hbm.xml"/>
    <mapping resource="com/tiptech/tipqadatamodel/domain/GtVendUse.hbm.xml"/>
    <mapping resource="com/tiptech/tipqadatamodel/domain/GtStdUsed.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtStdUsedHist.hbm.xml"/>
@@ -716,8 +716,14 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrReceiver.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/ChStandardLetter.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/ChProcessReport.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/TmSkillToProc.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/TmSkillToPrereqSkill.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/TmSkillToCourseTemplate.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GInspSkillLevelAudit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/TmMemoText.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GTransactLog.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/TmJobCodeToSkills.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/TmCourseTemplates.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/TmTrainingClass.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/TmTrainingClassHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/TmClassSchedule.hbm.xml"/>
