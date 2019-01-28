@@ -1,4 +1,4 @@
-// LINT_TAG F7D52792689258A3DF14A359F27318DCED01DC2638E39768F44477BB89B6D44F
+// LINT_TAG ACE8DCD35AAA91C2FFB1E97E9103355940414EEE90544377F8701D8121976A5B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,12 +13,17 @@ import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.GetSkillTrainingGridDataResponseDTO;
+import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelRequestDTO;
+import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelResponseDTO;
+import com.tiptech.tipqaservices.dto.GetTmJobCodeListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetTmJobCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.InspSkillLevelQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.TmSkillLevelSaveUpdateDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.TmEscalationRequestDTO;
 import com.tiptech.tipqaservices.dto.TmEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.TmEscalationUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveJobCodeToSkillRelRequestDTO;
 import com.tiptech.tipqaservices.service.TrainingManagementService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -148,6 +153,54 @@ public class TrainingManagementController {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tm/getTmJobCodeList", method = RequestMethod.PUT)
+    public GetTmJobCodeListResponseDTO getTmJobCodeList(@RequestBody GetTmJobCodeListRequestDTO request) {
+        GetTmJobCodeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = trainingManagementService.getTmJobCodeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetTmJobCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tm/getTmJobCodeToSkillRelationList", method = RequestMethod.PUT)
+    public GetJobCodeToSkillRelResponseDTO getTmJobCodeToSkillRelationList(@RequestBody GetJobCodeToSkillRelRequestDTO request) {
+        GetJobCodeToSkillRelResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = trainingManagementService.getTmJobCodeToSkillRelationList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetJobCodeToSkillRelResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tm/updateSaveTmJobCodeToSkillRelation", method = RequestMethod.PUT)
+    public GetJobCodeToSkillRelResponseDTO updateSaveTmJobCodeToSkillRelation(@RequestBody SaveJobCodeToSkillRelRequestDTO request) {
+        GetJobCodeToSkillRelResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = trainingManagementService.updateSaveTmJobCodeToSkillRelation(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetJobCodeToSkillRelResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
         }
         return response;
     }
