@@ -1,4 +1,4 @@
-// LINT_TAG 96B6D2A588F9A7F1686A036F4E0E53B2D0A62257F7F4F2FADFE22322C9E23D0E
+// LINT_TAG BA3F5EF5781376C7ED4C05735B79FE72AAACBB7D97DB60E69578401DDE4D10C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,12 +11,14 @@ import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveAccessControlModuleDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveResponceDTO;
 import com.tiptech.tipqadatamodel.dto.ModuleSetupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPwadminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveComplaintHandlingModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCorrectiveActionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
@@ -116,6 +118,22 @@ public class AccessService {
         response.setCaPwadmin(securityDAO.saveOrUpdateCorrectiveActionModule(request.getCaPwadmin()));
         return response;
     }
+    
+    public ChPwadminResponseDTO getComplaintHandlingModuleData(ModuleSetupRequestDTO request) {
+        ChPwadminResponseDTO response = new ChPwadminResponseDTO();
+        response.setChPwadmin(
+                securityDAO.getComplaintHandlingModuleData(request.getSecurityGroup(), 
+                request.getBusinessUnit()));
+        return response;
+    }
+    
+    public ChPwadminResponseDTO saveOrUpdateComplaintHandlingModule(SaveComplaintHandlingModuleDTO request) {
+        ChPwadminResponseDTO response = new ChPwadminResponseDTO();
+        response.setChPwadmin(
+                securityDAO.saveOrUpdateComplaintHandlingModule(request.getChPwadmin()));
+        return response;
+    }
+
 
     public MenuItemAccessSaveResponceDTO saveOrUpdateModuleAccess(SaveModuleAccessRequestDTO request) {
         List<AcModuleAccess> acModuleAccessList = request.getAcModuleAccessList();

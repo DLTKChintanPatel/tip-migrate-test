@@ -1,4 +1,4 @@
-// LINT_TAG B8D896DEDE71EE7FF153E25E1D215D9B8ACD51D066431E45666BD48EE3908102
+// LINT_TAG 7CC601AFE1CDC920178E29BCC02C2BAA564934AE91A790F46C3A0AF16B10D0F2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
+import com.tiptech.tipqadatamodel.domain.ChPwadmin;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
@@ -507,6 +508,42 @@ public class SecurityDAO extends BaseDAO {
 
         return caPwadmin;
     }
+    
+     public ChPwadmin getComplaintHandlingModuleData(String securityGroup, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(ChPwadmin.class);
+        cr.add(Restrictions.eq("securityGroup", securityGroup));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        ChPwadmin chPwadmin = (ChPwadmin) cr.uniqueResult();
+        return chPwadmin;
+    }
+
+    public ChPwadmin saveOrUpdateComplaintHandlingModule(ChPwadmin chPwadmin) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout( 1000 );
+            if(chPwadmin.getChPwadminPk()== 0){
+                session.save(chPwadmin);
+                chPwadmin.setChPwadminPk(chPwadmin.getChPwadminPk() + 1);
+            } else {
+                session.update( chPwadmin );
+            }
+            transaction.commit();
+            session.close();
+        } catch ( Exception e ) {
+            if ( transaction != null ) {
+                transaction.rollback();
+            }
+
+            session.close();
+            throw e;
+        }
+
+        return chPwadmin;
+    }
+    
     //# Module Setup Methods Ends
     
     public List getAllowTypes(String businessUnit, List<String> businessUnitList, List<String> securityGroupList, String typeField, String typeSecurityTable, String allowDenyField, String allowTypeField){
