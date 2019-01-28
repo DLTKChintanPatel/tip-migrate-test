@@ -1,4 +1,4 @@
-// LINT_TAG 2ECBC6ECFFCE7185B5E01FB980B5CE689758387645B50546B1DCDC0B84FEB1EE
+// LINT_TAG B9FE41956051286AFB50E060CAF92B9CB6102BFA7AF00767B667077BDF9BE1B
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -938,7 +938,7 @@ class IpInspectResultController extends IpInspectController {
             this.faiComplete = true;
             this.faiPartType = "D";
             this.faiFaiType = "F";
-            if ( this.inspectionData.ipRec.lotQty == 1 &&
+            if ( this.inspectionData.ipRec.lotQty == 1 &&  
                   this.inspectionData.serialList != null &&
                   this.inspectionData.serialList.length == 1
             ) {
@@ -950,6 +950,8 @@ class IpInspectResultController extends IpInspectController {
             this.submitSpcData().then(() => {
                 this.saveCompletion();
             }).catch((err) => {
+                let warningMessage = this.vari[0][err] ? this.vari[0][err] : err;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }); 
         }
     }
@@ -958,9 +960,8 @@ class IpInspectResultController extends IpInspectController {
         return new Promise((resolve, reject) => {
             let spcCritSn = [];
             let spcCritSnCount = new Map();
-            let promises = []
+            let promises = [];
             for (let result of this.specificCriteriaDTOList) {
-                $log.info('XXX specific criteria', result);
                 if (result.spcCritSn) {
                     if (!spcCritSn.includes(result.spcCritSn)) {
                         spcCritSn.push(result.spcCritSn);
@@ -975,10 +976,8 @@ class IpInspectResultController extends IpInspectController {
                 let sessionMap = new Map();
                 promises = [];
                 for (let session of sessions) {
-                    $log.info('XXX session', session);
                     sessionMap.set(session.spcCritSn, session.sessionSn);
                 }
-                $log.info('XXX specificCriteriaDTOList', this.specificCriteriaDTOList);
                 let iterate = (i) => {
                     if(i < this.specificCriteriaDTOList.length) {
                         let result = this.specificCriteriaDTOList[i];
@@ -1006,7 +1005,6 @@ class IpInspectResultController extends IpInspectController {
 
     initializeSpcSession(result) {
         return new Promise((resolve, reject) => {
-            $log.info('XXX ipRec', this.inspectionData.ipRec);
             let params = {
                 spcSession: {
                     workOrder: this.inspectionData.ipRec.workOrder,
@@ -1022,12 +1020,8 @@ class IpInspectResultController extends IpInspectController {
                 isNew: true
             };
             this.ipInspectResultService.saveOrUpdateSpcSession(params).then(data => {
-                $log.info('XXX saveOrUpdateSpcSession', data);
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        reject(warningMessage);
-                    });
+                    reject(data.message);
                 } else {
                     resolve({ spcCritSn: result.spcCritSn, sessionSn: data.spcSession.sessionSn });
                 }
@@ -1037,7 +1031,7 @@ class IpInspectResultController extends IpInspectController {
 
     actuallySubmitSpcData(critSn, sessionSn, measure, countLeft) {
         return new Promise((resolve, reject) => {
-            this.getSpcSetup().then(success => {
+            this.getSpcSetup().then(() => {
                 let params = {
                     sessionSn: sessionSn,
                     critSn: critSn,
@@ -1047,10 +1041,7 @@ class IpInspectResultController extends IpInspectController {
                 }
                 this.ipInspectResultService.registerSpcNumResult(params).then(data => {
                     if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            reject(warningMessage);
-                        });
+                        reject(data.message);
                     } else {
                         if (data.wecoResult) {
                             let rulesViolated = [];
@@ -1088,10 +1079,7 @@ class IpInspectResultController extends IpInspectController {
                                     }
                                     this.loginIdQueryService.getLoginIdQueryResult(params).then(data_ => {
                                         if (data_.message) {
-                                            let warningMessage_ = this.vari[0][data_.message] ? this.vari[0][data_.message] : data_.message;
-                                            this.messageDialogBoxService.show(warningMessage_, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                                reject(warningMessage_);
-                                            });
+                                            reject(data_.message);
                                             return;
                                         } else {
                                             if (data_.loginIdList && data_.loginIdList.length > 0) {
@@ -1129,13 +1117,11 @@ class IpInspectResultController extends IpInspectController {
                                 resolve([]);
                             }
                         } else {
-                            this.messageDialogBoxService.show(this.vari[0].SPC_NO_CRITERIA, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                reject(this.vari[0].SPC_NO_CRITERIA);
-                            });
+                            reject('SPC_NO_CRITERIA');
                         }
                     }
-                });
-            });
+                }).catch(err => reject(err));
+            }).catch(err => reject(err));
         });
     }
 
@@ -1147,17 +1133,12 @@ class IpInspectResultController extends IpInspectController {
                 let params = { businessUnit: this.userData.businessUnit };
                 this.ipInspectResultService.listSpcSetups(params).then(data => {
                     if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            resolve(false);
-                        });
+                        reject(data.message);
                     } else if (data.spcSetupList.length > 0) {
                         this.spcSetup = data.spcSetupList[0];
                          resolve(true);
                     } else {
-                        this.messageDialogBoxService.show(this.vari[0].NO_SPC_SETUP_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            resolve(false);
-                        });
+                        reject('NO_SPC_SETUP_AVAILABLE');
                     }
                 }).catch(err => reject(err));
             }
