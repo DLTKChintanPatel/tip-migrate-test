@@ -8837,7 +8837,10 @@ SKILL_REQUIRED = Skill Required
 DESIGNATION_ACHIEVED = Designation Achieved
 DOCUMENT_ACHIEVED = Document Achieved
 PERSONNEL_LIST = Personnel List
-SKILLS_RELATION = Skills RelationINSTRUCTOR_COMMENTS = Instructor CommentsFIND_COMPLAINT = Find ComplaintDATE_CURRENT_PM_DUE = Date Current PM Due
+SKILLS_RELATION = Skills Relation
+INSTRUCTOR_COMMENTS = Instructor Comments
+FIND_COMPLAINT = Find Complaint
+DATE_CURRENT_PM_DUE = Date Current PM Due
 DATE_NEXT_DUE = Date Next Due
 CALIBRATE_W_ADJUST = Calibrated with Adjustments
 GT_PM_SN = GT_PM_SN
