@@ -126,7 +126,17 @@ class GTMasterPropertyRecordController extends GTMasterController {
 
     fedSupllyClassificationFindFormGridClickOK(selectRow) {
         this.record.fedSupplyClass = selectRow[0].fedSupplyClass;
-        angular.element('#fedSupplyCodeFindFormQuery').modal('hide');
+        angular.element('#fedSupllyClassificationFindFormQuery').modal('hide');
+    }
+
+    openassetClassifictaionFindForm() {
+        angular.element('#assetClassifictaionFindFormQuery').modal('show');
+        openassetClassifictaionFindForm(this);
+    }
+
+    assetClassifictaionFindFormGridClickOK(selectRow) {
+        this.record.toolClass = selectRow[0].toolClass;
+        angular.element('#assetClassifictaionFindFormQuery').modal('hide');
     }
 
 }
