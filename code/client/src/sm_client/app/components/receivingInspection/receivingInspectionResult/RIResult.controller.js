@@ -1,4 +1,4 @@
-// LINT_TAG 5F489346CE1F55CF2D024B80C9D4C657C1C6AE9E50B9E622DBDE2ABEEABE88B9
+// LINT_TAG 78CCAE6EC5E42FA3F14E769498B7ECA3D687D557BA5A6714CB1061A3BE2A8AF3
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -318,7 +318,7 @@ class RIResultController extends ReceivingInspectionController {
                             reject(warningMessage);
                         });
                     } else {
-                        resolve({ critSn: result.spcCritSn, sessionSn: data.spcSession.sessionSn });
+                        resolve({ spcCritSn: result.spcCritSn, sessionSn: data.spcSession.sessionSn });
                     }
                 });
             });

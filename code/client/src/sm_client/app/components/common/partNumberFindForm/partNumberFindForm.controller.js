@@ -1,4 +1,4 @@
-// LINT_TAG F4168DAD27A512E1192E4CFD144BCA740C05944B3869155310B9F130923C1CA2
+// LINT_TAG 2E8566AB36B5B0C0A2CB67D5E5EF3FC99258C0F3552AE48E48884894EC3F55AA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -251,7 +251,7 @@ class PartNumberFindFormController {
 
 export function openPartNumberFindForm ( pageScope, selectionModeSingle ) {
     if(pageScope.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T'){
-        angular.element( '#partNumberQuery' ).modal( 'show' );
+       // angular.element( '#partNumberQuery' ).modal( 'show' );
     
         angular.element( '#fpnumQuery' ).trigger( 'click' );
         parentScope = pageScope;
@@ -271,7 +271,7 @@ export function openPartNumberFindForm ( pageScope, selectionModeSingle ) {
             pnff.partNumberQueryListGridData= parentScope.pnData;
             // pnff.findPartNumbers();
         } else{
-            pnff.initialize();
+            //pnff.initialize();
         } 
 
         // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
@@ -280,4 +280,6 @@ export function openPartNumberFindForm ( pageScope, selectionModeSingle ) {
         }
 }
 
+ 
+// export default PartNumberFindFormController;
 export default PartNumberFindFormController;

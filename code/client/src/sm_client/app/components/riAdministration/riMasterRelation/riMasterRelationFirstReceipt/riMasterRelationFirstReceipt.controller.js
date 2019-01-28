@@ -1,4 +1,4 @@
-// LINT_TAG 3E68027364E9EDB73B51B318C637A28874AEA6F291F47AD31F44D43F8DBEBCE7
+// LINT_TAG F40FFD7B2EFFCA6B1D120354EF949EB2B367C212927DBC848C8CF89D60EE43DC
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -135,7 +135,7 @@ class RiMasterRelationFirstReceiptController extends RiMasterRelationController 
     }
 
     cleanup ( eventType, event ) {
-        // return this.cleanupHandlerEvent ( eventType, event ) ;
+        return this.cleanupHandlerEvent ( eventType, event ) ;
     }
 
     

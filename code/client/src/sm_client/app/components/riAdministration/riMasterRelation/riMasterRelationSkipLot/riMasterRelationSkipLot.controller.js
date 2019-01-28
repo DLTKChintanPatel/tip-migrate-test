@@ -1,4 +1,4 @@
-// LINT_TAG FAC2DFA3569591372BB49018AF2B6A45D38430B5EDD2689B6AF79024DE744671
+// LINT_TAG 6D23408BA2A34889DAF0973EC4CFD3F8BC33BE4B97A474A6F77DB1C524BE2348
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -133,7 +133,7 @@ class RiMasterRelationSkipLotController extends RiMasterRelationController {
     }
 
     cleanup ( eventType, event ) {
-        // return this.cleanupHandlerEvent ( eventType, event ) ;
+        return this.cleanupHandlerEvent ( eventType, event ) ;
     }
     
 }

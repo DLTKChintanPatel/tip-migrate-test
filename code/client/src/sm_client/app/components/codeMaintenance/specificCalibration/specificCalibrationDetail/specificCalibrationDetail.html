@@ -59,7 +59,7 @@
         <div class="col-sm-6 form-group has-feedback">
             <label>{{vm.vari[0].COMPONENT_PART_NUMBER}}</label>
             <input type="text" class="form-control  has-feedback" ng-model="vm.critRecord.componentPartNumber" ng-disabled=""><span
-                ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                 class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
             </span>
@@ -481,6 +481,8 @@
         </div>
     </div>
 </div>
+
+<tippartfamilyfindform lang="vm.vari[0]" pagescope="vm"></tippartfamilyfindform>
 
 <!-- Warning Modal -->
 <div class="modal2 fade" id="specificCalibrationDetailWarningModal" tabindex="-1" role="dialog" data-backdrop="static"

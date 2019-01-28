@@ -1,4 +1,4 @@
-// LINT_TAG 5618BED37BFA344619EDAD991A3152D045A04883B09EC3E1BC33281E1D98527C
+// LINT_TAG 44A7D9ECFB455EB6E4CB1E1C64231933AAD6613F5E179A961200F7FEC4B065FA
 'use strict';
 import template from './chVoidComplaintList.html!text';
 import controller from './chVoidComplaintList.controller';

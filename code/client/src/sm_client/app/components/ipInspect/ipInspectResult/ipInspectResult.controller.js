@@ -1,4 +1,4 @@
-// LINT_TAG 90F4BC2EB3EE8AEB2C66EC00340867F00867ECAE0669EEBBEF44DFE7343F4EB2
+// LINT_TAG 2ECBC6ECFFCE7185B5E01FB980B5CE689758387645B50546B1DCDC0B84FEB1EE
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -975,8 +975,10 @@ class IpInspectResultController extends IpInspectController {
                 let sessionMap = new Map();
                 promises = [];
                 for (let session of sessions) {
+                    $log.info('XXX session', session);
                     sessionMap.set(session.spcCritSn, session.sessionSn);
                 }
+                $log.info('XXX specificCriteriaDTOList', this.specificCriteriaDTOList);
                 let iterate = (i) => {
                     if(i < this.specificCriteriaDTOList.length) {
                         let result = this.specificCriteriaDTOList[i];
@@ -1004,35 +1006,31 @@ class IpInspectResultController extends IpInspectController {
 
     initializeSpcSession(result) {
         return new Promise((resolve, reject) => {
-            let spcCriteriaParams = {
-                critSn: result.spcCritSn,
+            $log.info('XXX ipRec', this.inspectionData.ipRec);
+            let params = {
+                spcSession: {
+                    workOrder: this.inspectionData.ipRec.workOrder,
+                    operationCode: this.inspectionData.ipRec.operationCode,
+                    partNumber: this.inspectionData.ipRec.partNumber,
+                    partRevision: this.inspectionData.ipRec.partRevision,
+                    machine: 'FROMIP',
+                    businessUnit: this.inspectionData.ipRec.businessUnit,
+                    modLinkSn: this.inspectionData.ipRec.ipsn,
+                    modLinkFrom: 'IP'
+                },
                 businessUnit: this.inspectionData.ipRec.businessUnit,
-            }
-            this.ipInspectResultService.getSpcCriteria(spcCriteriaParams).then(spcCriteriaData => {
-                let params = {
-                    spcSession: {
-                        workOrder: this.inspectionData.ipRec.workOrder,
-                        operationCode: spcCriteriaData.spcCriteriaList.length > 0 ? spcCriteriaData.spcCriteriaList[0].operationCode : null,
-                        partNumber: this.inspectionData.ipRec.partNumber,
-                        partRevision: this.inspectionData.ipRec.partRevision,
-                        machine: 'FROMIP',
-                        businessUnit: this.inspectionData.ipRec.businessUnit,
-                        modLinkSn: this.inspectionData.ipRec.ipsn,
-                        modLinkFrom: 'IP'
-                    },
-                    businessUnit: this.userData.businessUnit,
-                    isNew: true
-                };
-                this.ipInspectResultService.saveOrUpdateSpcSession(params).then(data => {
-                    if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            reject(warningMessage);
-                        });
-                    } else {
-                        resolve({ spcCritSn: result.spcCritSn, sessionSn: data.spcSession.sessionSn });
-                    }
-                });
+                isNew: true
+            };
+            this.ipInspectResultService.saveOrUpdateSpcSession(params).then(data => {
+                $log.info('XXX saveOrUpdateSpcSession', data);
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        reject(warningMessage);
+                    });
+                } else {
+                    resolve({ spcCritSn: result.spcCritSn, sessionSn: data.spcSession.sessionSn });
+                }
             });
         });
     }
@@ -1045,7 +1043,7 @@ class IpInspectResultController extends IpInspectController {
                     critSn: critSn,
                     measure: measure,
                     endSubgroup: countLeft <= 1,
-                    businessUnit: this.domain.riIdentRec.businessUnit,
+                    businessUnit: this.inspectionData.ipRec.businessUnit,
                 }
                 this.ipInspectResultService.registerSpcNumResult(params).then(data => {
                     if (data.message) {

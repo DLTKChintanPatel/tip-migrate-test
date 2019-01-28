@@ -1,4 +1,4 @@
-// LINT_TAG 99292EBC9F713B7CE5CF7EF2FAAE07DFEBC53612FB6E789106B4CF0ED5E7AE3B
+// LINT_TAG 74CF907009F5A95371283689039C4F416A0200939155A906ADE48DE1C017A46D
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -707,9 +707,6 @@ class ChEvaluationController extends ComplaintHandlingController {
         if ( this.focusId == "commentsText" ) {
             this.userClickedOkayForChDescWarning.push( this.currentLineIndex );
             this.lookUpUIElementById.commentsText.drawRedBorder = false;
-        } else if ( this.focusId == "eventProblemDescription" ) {
-            this.userClickedOkayForEventProblemWarning.push( this.currentLineIndex );
-            this.lookUpUIElementById.eventProblemDescription.drawRedBorder = false;
         }
 
         angular.element( '#warningMessYesNoChDiscrep' ).modal( 'hide' );
@@ -726,11 +723,6 @@ class ChEvaluationController extends ComplaintHandlingController {
             let index = this.userClickedOkayForChDescWarning.indexOf( this.currentLineIndex );
             if ( index > -1 ) {
                 this.userClickedOkayForChDescWarning.splice( index, 1 );
-            }
-        } else if ( this.focusId == "eventProblemDescription" ) {
-            let index = this.userClickedOkayForEventProblemWarning.indexOf( this.currentLineIndex );
-            if ( index > -1 ) {
-                this.userClickedOkayForEventProblemWarning.splice( index, 1 );
             }
         }
 
@@ -1402,7 +1394,7 @@ class ChEvaluationController extends ComplaintHandlingController {
             let memoTextReqDto = {
                 "moduleType":   "CH",
                 "rStatus":      "A",
-                "mtsn":         this.chData.chEvaluation[lineIndex].evaluationMtsn,
+                "mtsn":         this.chData.chEvaluation[lineIndex].evaluationMtsn ? this.chData.chEvaluation[lineIndex].evaluationMtsn : 0,
                 "businessUnit": this.userData.businessUnit
             };
             if (this.chData.chEvaluation[lineIndex].isTextRevised !== 'T') {

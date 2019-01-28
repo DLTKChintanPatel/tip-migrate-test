@@ -1,4 +1,4 @@
-// LINT_TAG F7B6E66726608E70B7AB40FF80FB146E6E38CBC0B30E5A028DE79AEAC3BF6712
+// LINT_TAG 2508F1C712F696594A257776498E34863718B9ED0944A931CAE3AF1CB89BC541
 /**
  * Base controller class
  */
@@ -1293,6 +1293,22 @@ class ComponentController {
             return false;
         }
         return true;
+    }
+
+    removeHeadAndBodyTagsFromHTML ( memoText ) {
+        if(memoText){
+            let htmlText = memoText;
+            $log.info( 'Original text :' + htmlText );
+            let wrapped = $( "<div>" + htmlText + "</div>" );
+            wrapped.find( "meta" ).remove();
+            wrapped.find( "title" ).remove();
+            memoText = wrapped.html();
+            $log.info( 'Modified text with Head and Body removed :' + memoText );
+            return memoText;
+        }
+        else{
+            return memoText;
+        }
     }
 }
 //ComponentController.controller.$inject = [$timeout];
