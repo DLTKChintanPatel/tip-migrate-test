@@ -1,4 +1,4 @@
-// LINT_TAG E43CA9CFAA13954C2DA77FA0E965E5F3BB3FA1BEF98250573BB88504E0D54EC3
+// LINT_TAG BCA80F4CBFE8DE67B61921C1A4724F5CFFB147E85FA740094076A1ADA4CF5D1C
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -73,7 +73,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             this.initializeUILayout();
         });
         $scope.$on('RI_SETUP_LOADED', () => {
-            this.initializeUILayout();
+                this.saveConfiguration();
+           
+            //this.initializeUILayout();
         });
         $scope.$on('CANCEL_RI_PARAMETERS_CHANGES', () => {
             this.initializeUILayout();
@@ -247,43 +249,33 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
         }
     }
-    /*
+
     saveConfiguration() {
-        //First save NC Type then use new revision of NC type to go with UI layout
-        //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
-        this.saveNcType().then(success => {
-            if (success) {
-                this.updateRecordsToElementsRelation();
-                let ncType = this.ncType.typeCode;
-                let typeRev = this.ncType.typeRev;
-                let criticalView = this.getViewWithoutDataSources(this.criticalView);
-                let quantityView = this.getViewWithoutDataSources(this.quantityView);
-                let standardView = this.getViewWithoutDataSources(this.standardView);
-                let partView = this.getViewWithoutDataSources(this.partView);
-                let NCDrawerView = this.getViewWithoutDataSources(this.NCDrawerView);
 
-                let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": NCDrawerView };
-                let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+        let RIDrawerView = this.getViewWithoutDataSources(this.RIDrawerView);
+        let revisionView = this.getViewWithoutDataSources(this.revisionView);
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
 
-                let params = {
-                    "loginId": this.userData.loginId,
-                    "screenName": this.name,
-                    "typeCode": ncType,
-                    "typeRev": typeRev,
-                    "businessUnit": this.userData.businessUnit,
-                    "layoutObject": uiLayoutString
-                };
-                $log.info("UI Layout save obj:", params);
-                super.saveUILayout(params).then(result => {
-                    if (result.message) {
-                        this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                        angular.element('#warningMessNcIdent').modal('show');
-                    }
-                });
+        let uiLayout = { "RIDrawerView": RIDrawerView, "revisionView": revisionView, "criticalView": criticalView };
+        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+
+        let params = {
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": 'RI',
+            "typeRev": this.isFromRiUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element('#warningMessRiIdent').modal('show');
             }
+            initializeUILayout();
         });
     }
-    */
 
     initUISortingOptions() {
         let self = this;
@@ -389,6 +381,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         let uiLayoutString = angular.toJson(uiLayout);
         self.riParametersDomain.identificationUILayout = uiLayoutString;
         self.riParametersDomain.identificationUILayoutChanged = true;
+        self.riParametersDomain.recordIsEdited = true;
     }
 
     listGetDeliveryDateDetailGridConfig(self) {
