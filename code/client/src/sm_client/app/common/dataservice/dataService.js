@@ -1,4 +1,4 @@
-// LINT_TAG 2087CA302B084E46749E9EC0D652842FF6E2CD6C8FA0D613608E982E810CD294
+// LINT_TAG 32B0C84074E5C7A3BA38525E379C5B9E5DC228CC473AB67173F45EB72E47E444
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6071,6 +6071,11 @@ class DataService {
 
     updateTmEscalation(params) {
         return this.doPut('tm/updateTmEscalation', params);
+    }
+
+    
+    saveUpdateClassScheduling(params) {
+        return this.doPut('tm/saveOrUpdateClassScheduling', params);
     }
 
     static factory($q, $http, restService) {
