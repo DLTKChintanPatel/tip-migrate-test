@@ -2,6 +2,9 @@
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
+import { openProcedureCodeFindForm } from '../../../common/procedureCodeFindForm/procedureCodeFindForm.controller';
+import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
+import {openSupplierFindForm} from './../../../common/supplierFindForm/supplierFindForm.controller';
 
 class GTMasterCalibrationController extends GTMasterController {
     constructor(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, gtmasterservice) {
@@ -66,19 +69,18 @@ class GTMasterCalibrationController extends GTMasterController {
         //     $log.info( 'recordChanged' );
         // } );
     } 
-    clearQuery(){
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
         let params = {
             category: this.domain.queryData.category,
             categoryDesc: this.domain.queryData.categoryDesc,
             status: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
-           
+            businessUnit: this.userData.businessUnit
         };
         this.listGTMaster( params )
             .then( data => {
@@ -97,6 +99,37 @@ class GTMasterCalibrationController extends GTMasterController {
 
     listGTMaster( params ) {
         return this.dataService.listGTMaster(params).then(result => result.data);
+    }
+
+    openProcedureCodeFindForm() {
+       angular.element('#ProcedureCodeQuery').modal('show');
+        openProcedureCodeFindForm(this);
+    }
+
+    procedureCodeFindFormGridClickOK(selectedRow) {
+        this.record.commRefNum = selectedRow[0].commRefNum;
+        angular.element('#ProcedureCodeQuery').modal('hide');
+    }
+
+    openAssetFamilyFindForm() {
+        angular.element('#assetFamilyQuery').modal('show');
+        openAssetFamilyFindForm(this);
+    }
+
+    assetFamilyFindFormGridClickOK(selectedRow) {
+        this.record.toolFamily = selectedRow[0].toolFamily;
+        angular.element('#assetFamilyQuery').modal('hide');
+    }
+    openSupplierFindForm() {
+     angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this);
+    }
+
+    supplierFindFormGridClickOK(selectedRow) {
+        if (selectedRow != null) {
+            this.record.vnumber = selectedRow[0].supplierNumber;
+        }
+        angular.element('#supplierQuery').modal('hide');
     }
 }
 

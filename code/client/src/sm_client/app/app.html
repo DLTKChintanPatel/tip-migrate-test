@@ -447,7 +447,7 @@
                         <div class="col-md-6">
                             <h2> {{vm.megaMenuItem.megaMenu.heading}} </h2>
                         </div>
-                        <div class="col-md-6" ng-if="vm.megaMenuItem.megaMenu.moduleName == 'GT'">
+                        <div class="col-md-6" ng-if="vm.isGtMenu">
                             <label>{{vm.vari[0].SELECTED_TOOL_TYPE}}</label>
                             <select ng-model="vm.selectedStockRoom" class="form-control" ng-options="option as (vm.vari[0].GT_TYPE + ' - '+ option.gtype + '; ' +vm.vari[0].STOCK_ROOM + ' - '+ option.stockRoom) for option in vm.gtStockRoomList track by option.gtsnGroup" ng-change="vm.loadMenuItemAccessByStockRoom()"></select>
                         </div>

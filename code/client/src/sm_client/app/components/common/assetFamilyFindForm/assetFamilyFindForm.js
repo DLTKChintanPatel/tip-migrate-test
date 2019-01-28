@@ -14,6 +14,6 @@ import TipqaUi from '../../common/tipqaUi/tipqaUi';
 let assetFamilyFindFormModule = angular.module('workcenterfindform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'
 ])
-.directive('tipworkcenterfindform', assetFamilyFindFormComponent);
+.directive('tipassetFamilyfindform', assetFamilyFindFormComponent);
 
 export default assetFamilyFindFormModule;

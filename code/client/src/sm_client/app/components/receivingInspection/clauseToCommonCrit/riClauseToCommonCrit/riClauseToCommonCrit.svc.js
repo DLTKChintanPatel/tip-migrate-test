@@ -1,4 +1,4 @@
-// LINT_TAG 184E9DBC1787F9A897B73794FFB8E696FACA9E73C9E8B8717D33EB6D194E524E
+// LINT_TAG 82BB2A61C1B0A3EECD804B623E543AFD4145B9F033676FF5C2E855AB44187BCA
 'use strict';
 import $log from 'hlog';
 
@@ -18,41 +18,48 @@ class RiClauseToCommonCritService
             {
                 alignment: 'center',
                 dataField: 'critDesc',
-                caption: lang.DESCRIPTION
+                caption: lang.DESCRIPTION,
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'critCodeOrder',
                 caption: lang.DISPLAY_ORDER,
                 sortOrder: 'asc',
+                allowEditing: false,
                 visible: false
             }, 
             {            
                  alignment: 'center',
                  dataField: 'appliesToCertify',
-                 caption: lang.CERTIFIED
+                 caption: lang.CERTIFIED,
+                 allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT
+                caption: lang.ORIGINATING_BUSINESS_UNIT,
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                caption: lang.BUSINESS_UNIT,
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'dateRevised',
                 caption: lang.DATE_REVISED,
                 dataType: 'date',
-                format: 'M/d/yyyy'
+                format: 'M/d/yyyy',
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'revisedBy',
-                caption: lang.REVISED_BY
+                caption: lang.REVISED_BY,
+                allowEditing: false
             }
         ];
         return columns;

@@ -1,4 +1,4 @@
-// LINT_TAG 4849E82FF3CC1C9A78ADEDA02F52BA791B51A3FA9D18A50912D0D9E5EBE84A8E
+// LINT_TAG 47C9997FD254C045170CAEA2D42C87D125F78095B73F1F3BDA2EDAC7872EB57F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2190,6 +2190,10 @@ class DataService {
 
     saveCaCoForNc(params) {
         return this.doPut('ch/saveChCca', params);
+    }
+
+    saveChEvaluation(params) {
+        return this.doPut('ch/saveEvaluation', params);
     }
 
     // sortNcApprovals(params) {
@@ -6071,7 +6075,7 @@ class DataService {
         return this.doPut('find/getComplaintList', params);
     }
 
-	//TM Escalation
+    //TM Escalation
     getTmEscalationList(params) {
         return this.doPut('tm/getTmEscalationList', params);
     }
@@ -6081,16 +6085,36 @@ class DataService {
     }
 
     // tm
-    getTmSkillLevelQueryResult(params){
+    getTmSkillLevelQueryResult(params) {
         return this.doPut('/tm/getTmSkillLevelQueryResult', params);
     }
 
-    getSkillTrainingGridData(params){
+    getSkillTrainingGridData(params) {
         return this.doPut('/tm/getSkillTrainingGridData', params);
     }
 
-    saveUpdateDeleteSkillLevelRecord(params){
+    saveUpdateDeleteSkillLevelRecord(params) {
         return this.doPut('/tm/saveUpdateDeleteTmSkillLevel', params);
+    }
+
+    saveOrUpdateCorrectiveActionModule(params) {
+        return this.doPut('savecorrectiveactionmoduledata', params);
+    }
+
+    getTmJobCodeList(params) {
+        return this.doPut('tm/getTmJobCodeList', params);
+    }
+
+    getTmJobCodeToSkillRelationList(params) {
+        return this.doPut('tm/getTmJobCodeToSkillRelationList', params);
+    }
+
+    updateSaveTmJobCodeToSkillRelation(params) {
+        return this.doPut('tm/updateSaveTmJobCodeToSkillRelation', params);
+    }
+
+    saveOrUpdateComplaintHandlingModule(params) {
+        return this.doPut('savecomplainthandlingmoduledata', params);
     }
 
     static factory($q, $http, restService) {

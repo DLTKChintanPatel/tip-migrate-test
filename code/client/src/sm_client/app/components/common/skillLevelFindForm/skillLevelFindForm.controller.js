@@ -1,12 +1,12 @@
-// LINT_TAG FA0D069C8EFE75934A8CBA6E8C8F02644F433B7761EFECB1743AB9AB3D451556
+// LINT_TAG 4B540801AFFFFB12152DAEC65AF03552743B227E700698629F33AC1CD91CFC0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var moduleType = "";
-
 //possible module types (RI, IP, GT, AM, SN, TM, NC, CA)
+var multipleSelect = false;
 
 class SkillLevelFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
@@ -70,7 +70,12 @@ class SkillLevelFindFormController{
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
-            superOnContentReady(e);  
+            superOnContentReady(e);
+            if (multipleSelect) {
+                getGridInstance(this.skillLevelListGridContainer).option('selection.mode', 'multiple');
+            } else {
+                getGridInstance(this.skillLevelListGridContainer).option('selection.mode', 'single');
+            }
             var dataGrid = getGridInstance(this.skillLevelListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -159,7 +164,12 @@ class SkillLevelFindFormController{
     }
 
     skillLevelGridClickOK(){
-        parentScope.skillLevelFindFormGridClickOK(this.skillLevelRowData);
+        if (multipleSelect) {
+            let getSelectedRowsData = gridGetSelectedRowKeys(this.skillLevelListGridContainer)
+            parentScope.skillLevelFindFormMultipleGridClickOK(getSelectedRowsData);
+        } else {
+            parentScope.skillLevelFindFormGridClickOK(this.skillLevelRowData);
+        }
         angular.element("#skillLevelQuery").modal("hide")
     }
 
@@ -174,10 +184,11 @@ class SkillLevelFindFormController{
     }
 }
 
-export function openSkillLevelFindForm(pageScope, type){
+export function openSkillLevelFindForm(pageScope, type, isMultipleSelect) {
     angular.element('#skillLevelQueryTab').trigger('click');
     parentScope = pageScope;
     moduleType = type;
+    multipleSelect = isMultipleSelect;
 }
 
 export default SkillLevelFindFormController;
