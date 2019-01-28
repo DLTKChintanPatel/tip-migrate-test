@@ -1,4 +1,4 @@
-// LINT_TAG ACD909398117E230D5CF8C40269C1823A00C069108EB07E6EE8623EF9AAEE4E7
+// LINT_TAG B978E4DA7555AFADC30A18E67C6F1D19897C2B8CB64A6A9E757171B53ADE2B44
 'use strict';
 import TmClassSchedulingController from '../tmClassScheduling.controller'
 // import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -18,9 +18,7 @@ class TmClassController extends TmClassSchedulingController {
         this.record = {};
         if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
             this.record = angular.copy(this.domain.currentSelectedRecord);
-            this.record.plannedStartDate = this.frmtDateToDate( this.record.plannedStartDate );
-            this.record.plannedEndDate = this.frmtDateToDate( this.record.plannedEndDate );
-            this.record.dateModified = this.frmtDateToDate( this.record.dateModified );
+            this.convertDate(this.record);
         }
 
         if(this.domain.recordEdited){
@@ -58,6 +56,7 @@ class TmClassController extends TmClassSchedulingController {
 
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
+            self.convertDate(self.record);
         } );
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
@@ -67,6 +66,7 @@ class TmClassController extends TmClassSchedulingController {
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
+            self.convertDate(self.record);
         } );
         
         $scope.$on( '$stateChangeStart', function ( event ) {
@@ -106,6 +106,12 @@ class TmClassController extends TmClassSchedulingController {
         };
 
         this.setupAttachBars( this.instructorCommentsAttachSettings );
+    }
+
+    convertDate(record){
+        this.record.plannedStartDate = this.frmtDateToDate( record.plannedStartDate );
+        this.record.plannedEndDate = this.frmtDateToDate( record.plannedEndDate );
+        this.record.dateModified = this.frmtDateToDate( record.dateModified );
     }
 
     openLoginIdForm(contact){

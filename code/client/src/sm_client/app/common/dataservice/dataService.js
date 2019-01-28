@@ -1,4 +1,4 @@
-// LINT_TAG 47C9997FD254C045170CAEA2D42C87D125F78095B73F1F3BDA2EDAC7872EB57F
+// LINT_TAG 32B0C84074E5C7A3BA38525E379C5B9E5DC228CC473AB67173F45EB72E47E444
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5116,7 +5116,7 @@ class DataService {
         return this.doPut('audit/getAmCommonCriteriaHist', params);
     }
 
-    saveDmCategoryData(params) {
+   saveDmCategoryData(params) {
         return this.doPut('dm/updateDMCategory', params);
     }
     saveKeywodFormView(params) {
@@ -5698,7 +5698,7 @@ class DataService {
     }
 
     saveOrUpdateSpcSession(params) {
-        return this.doPut('spc/updateSaveSession', params);
+        return this.doPut('spc/updateSaveSession',  params);
     }
 
     registerSpcNumResult(params) {
@@ -6027,7 +6027,7 @@ class DataService {
         return this.doPut('cm/InspToLotQtySaveOrUpdate', params);
     }
 
-    getCaHumanFactoryCategoryListByQuery(params) {
+	getCaHumanFactoryCategoryListByQuery(params) {
         return this.doPut('ca/getCaHumanFactoryCategoryListByQuery', params);
     }
 
@@ -6075,7 +6075,7 @@ class DataService {
         return this.doPut('find/getComplaintList', params);
     }
 
-    //TM Escalation
+	//TM Escalation
     getTmEscalationList(params) {
         return this.doPut('tm/getTmEscalationList', params);
     }
@@ -6115,6 +6115,11 @@ class DataService {
 
     saveOrUpdateComplaintHandlingModule(params) {
         return this.doPut('savecomplainthandlingmoduledata', params);
+    }
+
+    
+    saveUpdateClassScheduling(params) {
+        return this.doPut('tm/saveOrUpdateClassScheduling', params);
     }
 
     static factory($q, $http, restService) {
