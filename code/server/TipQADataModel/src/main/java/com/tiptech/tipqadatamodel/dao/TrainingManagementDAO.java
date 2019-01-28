@@ -1,4 +1,4 @@
-// LINT_TAG 77366DCED2B205D61375B80429EC94C704DB958ABE7A8A8909E16C122DB623DE
+// LINT_TAG 51885BAF151B10C49475FD3FDD99DEE247459E8613AD46C7CFCA8CE69563BA3E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
@@ -8,14 +8,17 @@ import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
 import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.TmJobCodeToSkillLevelRelationDetailsDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
@@ -522,5 +525,81 @@ public class TrainingManagementDAO extends BaseDAO {
 
         Object[] element = (Object[]) query.uniqueResult();
         return new TmJobCodeToSkillLevelRelationDetailsDTO(element);
+    }
+    
+    public List<TmCourseTemplates> queryTmCourseTemplates(List<String> buList, QueryOptionsDTO qOptions, String rStatus) {
+        StringBuilder sql = new StringBuilder(6144);
+        sql.append("SELECT ");
+        sql.append("TM_COURSE_TEMPLATES.ACTUAL_COST, \n");
+        sql.append("TM_COURSE_TEMPLATES.ATTACHMENT_GRP, \n");
+        sql.append("TM_COURSE_TEMPLATES.BUDGET_APPROVED, \n");
+        sql.append("TM_COURSE_TEMPLATES.BUSINESS_UNIT, \n");
+        sql.append("TM_COURSE_TEMPLATES.CERTIFICATE_REQ, \n");
+        sql.append("TM_COURSE_TEMPLATES.COURSE_BUDGET, \n");
+        sql.append("TM_COURSE_TEMPLATES.COURSE_DESC, \n");
+        sql.append("TM_COURSE_TEMPLATES.COURSE_DURATION, \n");
+        sql.append("TM_COURSE_TEMPLATES.COURSE_DURATION_TYPE, \n");
+        sql.append("TM_COURSE_TEMPLATES.COURSE_ID, \n");
+        sql.append("TM_COURSE_TEMPLATES.CT_MTSN, \n");
+        sql.append("TM_COURSE_TEMPLATES.DATE_MODIFIED, \n");
+        sql.append("TM_COURSE_TEMPLATES.END_TIME, \n");
+        sql.append("TM_COURSE_TEMPLATES.FOLLOWUP_SURVEY_REQ, \n");
+        sql.append("TM_COURSE_TEMPLATES.GRADE_PARAMS, \n");
+        sql.append("TM_COURSE_TEMPLATES.GRADE_REQ, \n");
+        sql.append("TM_COURSE_TEMPLATES.INSTRUCTOR_ID, \n");
+        sql.append("TM_COURSE_TEMPLATES.MAX_ATTENDEES, \n");
+        sql.append("TM_COURSE_TEMPLATES.MIN_ATTENDEES, \n");
+        sql.append("TM_COURSE_TEMPLATES.REFRESHER_COURSE_ONLY, \n");
+        sql.append("TM_COURSE_TEMPLATES.ROOM_SETUP, \n");
+        sql.append("TM_COURSE_TEMPLATES.R_STATUS, \n");
+        sql.append("TM_COURSE_TEMPLATES.SKILL_LEVEL, \n");
+        sql.append("TM_COURSE_TEMPLATES.START_TIME, \n");
+        sql.append("TM_COURSE_TEMPLATES.SURVEY_FREQ, \n");
+        sql.append("TM_COURSE_TEMPLATES.SURVEY_REQ, \n");
+        sql.append("TM_COURSE_TEMPLATES.TESTING_REQ, \n");
+        sql.append("TM_COURSE_TEMPLATES.TM_COURSE_TEMPLATES_PK, \n");
+        sql.append("TM_COURSE_TEMPLATES.TRAINING_LOCATION, \n");
+        sql.append("TM_COURSE_TEMPLATES.TRAINING_METHOD, \n");
+        sql.append("TM_COURSE_TEMPLATES.WHO_MODIFIED \n");
+        
+        sql.append("FROM TM_COURSE_TEMPLATES \n");
+        
+        for(String join : qOptions.getJoins()) {
+            sql.append(join);
+            sql.append("\n");
+        }
+        
+        sql.append("WHERE R_STATUS = :rs \n");
+        sql.append("AND BUSINESS_UNIT = :busUnit \n");
+        
+        for(String crit : qOptions.getCriteria()) {
+            sql.append(crit);
+            sql.append("\n");
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), TmCourseTemplates.class);
+
+        query.setParameter("rs", rStatus);
+        query.setParameter("busUnit", buList.get(0));
+        if(StringHelper.stringListHasSubstring(qOptions.getCriteria(), "buList")) {
+            query.setParameterList("buList", buList);
+        }
+        
+        Map<String, List> vars = qOptions.getLists();
+        for(String key : vars.keySet()) {
+            query.setParameterList(key, vars.get(key));
+        }
+        Map<String, Date> dates = qOptions.getDates();
+        for(String key : dates.keySet()) {
+            query.setParameter(key, dates.get(key));
+        }
+        
+        List<TmCourseTemplates> result = (List<TmCourseTemplates>) query.list();
+        if (result == null) {
+            result = new ArrayList<>();
+        }
+        
+        return result;
     }
 }

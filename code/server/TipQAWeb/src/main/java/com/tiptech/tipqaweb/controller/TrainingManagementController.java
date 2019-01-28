@@ -1,4 +1,4 @@
-// LINT_TAG ACE8DCD35AAA91C2FFB1E97E9103355940414EEE90544377F8701D8121976A5B
+// LINT_TAG C020D3231ED12E6836E34EE5993990B4F62D4C40CCF5991304979BBA5722DDEF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.FindFormSkillLevelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveClassSchedulingRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListResponseDTO;
@@ -19,6 +20,7 @@ import com.tiptech.tipqaservices.dto.GetTmJobCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTmJobCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.InspSkillLevelQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
+import com.tiptech.tipqaservices.dto.TmCourseTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.TmSkillLevelSaveUpdateDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.TmEscalationRequestDTO;
 import com.tiptech.tipqaservices.dto.TmEscalationResponseDTO;
@@ -201,6 +203,21 @@ public class TrainingManagementController {
             response = new GetJobCodeToSkillRelResponseDTO();
             response.setMessage(e.getMessage());
             return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "tm/queryCourseTemplate", method = RequestMethod.PUT)
+    public TmCourseTemplateResponseDTO queryCourseTemplate(@RequestBody QueryRequestDTO req) {
+        TmCourseTemplateResponseDTO response = null;
+        try{
+            if(req != null && req.validate()) {
+                response = trainingManagementService.queryCourseTemplate(req);
+            }
+        } catch(Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new TmCourseTemplateResponseDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }

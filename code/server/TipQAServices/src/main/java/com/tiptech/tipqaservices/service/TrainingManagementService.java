@@ -1,4 +1,4 @@
-// LINT_TAG 398CC38D903FEA1576416138D77B9613BE57CBCBCBB3EFFF9745A1ECD1AAF533
+// LINT_TAG 71B03A385399C308C299D79A4EAD5C1E9EEFA55BF956D62C31193953C4CE4FEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,8 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.GetSkillTrainingGridDataResponseDTO;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveClassSchedulingRequestDTO;
 import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
@@ -36,6 +38,7 @@ import com.tiptech.tipqaservices.dto.GetTmJobCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTmJobCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.InspSkillLevelQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
+import com.tiptech.tipqaservices.dto.TmCourseTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.TmSkillLevelSaveUpdateDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.TmEscalationRequestDTO;
 import com.tiptech.tipqaservices.dto.TmEscalationResponseDTO;
@@ -45,6 +48,7 @@ import com.tiptech.tipqaservices.dto.SaveJobCodeToSkillRelRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -65,25 +69,28 @@ public class TrainingManagementService {
     final static Logger logger = LogManager.getLogger(TrainingManagementService.class);
     
     @Autowired
-    private GInspSkillLevelDAO inspSkillLevelDAO;
-    
-    @Autowired
-    private TrainingManagementDAO trainingManagementDAO;
-    
-    @Autowired
     private BusinessUnitService businessUnitService;
     
     @Autowired
     private DateUtils dateUtils;
     
     @Autowired
-    private UserInfo userInfo;
+    private GInspSkillLevelDAO inspSkillLevelDAO;
     
     @Autowired
     private MemoService memoService;
     
     @Autowired
+    private QueryService queryService;
+
+    @Autowired
     private TmCodeMaintDAO tmCodeMaintDAO;
+    
+    @Autowired
+    private TrainingManagementDAO trainingManagementDAO;
+    
+    @Autowired
+    private UserInfo userInfo;
     
     public InspectionSkillLevelResponseDTO getInspSkillLevelQueryResult(InspSkillLevelQueryRequestDTO req){
         InspectionSkillLevelResponseDTO response = new InspectionSkillLevelResponseDTO();
@@ -555,6 +562,26 @@ public class TrainingManagementService {
             }
         }
         response.setJobCodeToSkillRelationList(updatedRelations);
+        return response;
+    }
+    
+    public TmCourseTemplateResponseDTO queryCourseTemplate(QueryRequestDTO req) throws Throwable {
+        TmCourseTemplateResponseDTO response = new TmCourseTemplateResponseDTO();
+        
+        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+
+        QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
+        
+        String rs = null;
+        if(StringUtils.isEmpty(req.getrStatus())) {
+            rs = "A";
+        } else {
+            rs = req.getrStatus();
+        }
+        
+        List<TmCourseTemplates> tlist = trainingManagementDAO.queryTmCourseTemplates(buList, qOptions, rs);
+        
+        response.setCourseTemplates(tlist);
         return response;
     }
 }
