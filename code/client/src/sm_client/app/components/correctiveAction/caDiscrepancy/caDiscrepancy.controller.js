@@ -1,4 +1,4 @@
-// LINT_TAG 379E82917CB20477382D298EBDBC71D118452DD9B29ED6E76A160E5FD6D5D647
+// LINT_TAG B270CBF032E536F02DC2B949D81CB850B48C32AEE6C92D97863AF80D96798418
 
 'use strict';
 import $log from 'hlog';
@@ -1377,7 +1377,9 @@ class caDiscrepancyController extends CorrectiveActionController {
                 } else if (this.caRecord) {
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
                     let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && (this.domain.getIsCaCreating() || !this.caData.recordAlreadyLocked));
-                    this.canEditThisStatus = (userCanEdit && (this.caRecord.caStatus == "NEW" || this.caRecord.caStatus == "NA"));
+                    let canEditWithoutReverse = (this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev) ||
+                                                (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls);
+                    this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "NEW" || this.caRecord.caStatus == "NA" || canEditWithoutReverse);
                     if (!userCanEdit || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
                         this.setScreenViewOnly();
                     }
