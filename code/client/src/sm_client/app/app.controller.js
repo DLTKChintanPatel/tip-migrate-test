@@ -1,4 +1,4 @@
-// LINT_TAG 5C2425A81D79467F9F2E8EF616B61D7D6F3CBB5664895D3A184045D820AAC973
+// LINT_TAG 76BFE66F4881AB8F337FBD83649FC6742A003AB46CE951F9F38DCDD5A24E9CF2
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2383,6 +2383,24 @@ class AppController extends ComponentController {
                         "menuName": lang.ADMINISTRATION,
                          "ul": [
                             {
+                                name: lang.GENERAL,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTmEscalation598'),
+                                        "name": lang.ESCALATION,
+                                        "url": "app.tmescalation.tmescalationquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTmEscalation598"] ? this.userData.menuAccessMap["TMfrmTmEscalation598"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTMJobToSkills598'),
+                                        "name": lang.JOB_TO_SKILLS_RELATION,
+                                        "url": "app.trainingmanagement.tmjobtoskill.tmjobtoskillquery",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTMJobToSkills598"] ? this.userData.menuAccessMap["TMfrmTMJobToSkills598"].accessType : "N"
+                                    },
+                                ]
+                            },
+                            {
+                                name: lang.CODE_MAINTENANCE,
                                 "li": [
                                     {
                                         "isVisible": this.userCanViewPage('TMfrmTMJobCode575'),
@@ -2434,17 +2452,6 @@ class AppController extends ComponentController {
                                     },
                                 ]
                             },
-                            {
-                                "name": lang.GENERAL,
-                                "li": [
-                                    {
-                                        "isVisible": this.userCanViewPage('TMfrmTmEscalation598'),
-                                        "name": lang.ESCALATION,
-                                        "url": "app.tmescalation.tmescalationquery",
-                                        "accessType": this.userData.menuAccessMap["TMfrmTmEscalation598"] ? this.userData.menuAccessMap["TMfrmTmEscalation598"].accessType : "N"
-                            }
-                        ]
-                            }
                         ]
                     },
                     {

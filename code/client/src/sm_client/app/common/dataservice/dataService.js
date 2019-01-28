@@ -1,4 +1,4 @@
-// LINT_TAG AED87F7D9215D42B1C2783BFB749B21CC16371631B91C5FC3E4CAE267940513
+// LINT_TAG 1ED5097A9D6A919E514AD56A4EDD50E2B8B4CB65F345BFF02147BCA56EA0D206
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6099,6 +6099,18 @@ class DataService {
 
     saveOrUpdateCorrectiveActionModule(params) {
         return this.doPut('savecorrectiveactionmoduledata', params);
+    }
+
+    getTmJobCodeList(params) {
+        return this.doPut('tm/getTmJobCodeList', params);
+    }
+
+    getTmJobCodeToSkillRelationList(params) {
+        return this.doPut('tm/getTmJobCodeToSkillRelationList', params);
+    }
+
+    updateSaveTmJobCodeToSkillRelation(params) {
+        return this.doPut('tm/updateSaveTmJobCodeToSkillRelation', params);
     }
 
     static factory($q, $http, restService) {
