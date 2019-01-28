@@ -1,4 +1,4 @@
-// LINT_TAG B93A651D65CC994C38C009E03061C83EDD6B0B7D783780F79CCF097BE2CA077C
+// LINT_TAG 3E7A3FCC243C15DD2EA657052C66D15EF09664B495BCE1E17B58947C8C23F6A4
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -13,8 +13,10 @@ import specificCalibrationDetailService from './specificCalibrationDetail.svc';
 import TipqaUi from '../../../common/tipqaUi/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 
+import partNumberFindFormModule from '../../../common/partNumberFindForm/partNumberFindForm'
+
 let SpecificCalibrationDetail = angular.module( 'specificcalibrationdetail', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', partNumberFindFormModule.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

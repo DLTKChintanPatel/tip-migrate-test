@@ -1,4 +1,5 @@
-// LINT_TAG DFE9130F26B3E8821CFCF00DCC1E52A3EA63EB62051B24B9F8111AED96CB266F
+// LINT_TAG 86193D2078CEC1C795C49BCAAFD7339AA5AA0C8244269DF0F0233BB023384D64
+
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -8,6 +9,8 @@ import menuItemAccessDetailsService from './menuItemAccessDetails.svc';
 import accessControlModule from '../../../common/moduleSetup/accessControlModule/accessControlModule';
 import nonConformanceModule from '../../../common/moduleSetup/nonConformanceModule/nonConformanceModule';
 import receivingInspectionModule from '../../../common/moduleSetup/receivingInspectionModule/receivingInspectionModule';
+import correctiveActionModule from '../../../common/moduleSetup/correctiveActionModule/correctiveActionModule';
+import complaintHandlingModule from '../../../common/moduleSetup/complaintHandlingModule/complaintHandlingModule';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
@@ -20,7 +23,9 @@ let menuItemAccessDetails = angular.module('menuItemAccessDetails', [
         'ui.bootstrap', 'dx', 'ngSanitize', 'ui.sortable',
         accessControlModule.name,
         nonConformanceModule.name,
-        receivingInspectionModule.name
+        receivingInspectionModule.name,
+        correctiveActionModule.name,
+        complaintHandlingModule.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

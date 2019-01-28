@@ -2,6 +2,9 @@
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
+import {openFedSupllyClassificationFindForm} from './../../../common/fedSupllyClassificationFindForm/fedSupllyClassificationFindForm.controller';
+import {openFedSupplyCodeFindForm} from './../../../common/fedSupllyCodeFindForm/fedSupllyCodeFindForm.controller';
+import {openassetClassifictaionFindForm} from './../../../common/assetClasificationFindForm/assetClasificationFindForm.controller';
 
 class GTMasterPropertyRecordController extends GTMasterController {
     constructor(gtMasterPropertyRecordService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, gtmasterservice) {
@@ -105,6 +108,37 @@ class GTMasterPropertyRecordController extends GTMasterController {
     // listGTMaster( params ) {
     //     return this.dataService.listGTMaster(params).then(result => result.data);
     // }
+
+    openFedSupplyCodeFindForm() {
+        angular.element('#fedSupplyCodeFindFormQuery').modal('show');
+        openFedSupplyCodeFindForm(this);
+    }
+
+    fedSupplyCodeFindFormGridClickOK(selectRow) {
+        this.record.fedSupplyCode = selectRow[0].fedSupplyCode;
+        angular.element('#fedSupplyCodeFindFormQuery').modal('hide');
+    }
+
+    openFedSupllyClassificationFindForm() {
+        angular.element('#fedSupllyClassificationFindFormQuery').modal('show');
+        openFedSupllyClassificationFindForm(this);
+    }
+
+    fedSupllyClassificationFindFormGridClickOK(selectRow) {
+        this.record.fedSupplyClass = selectRow[0].fedSupplyClass;
+        angular.element('#fedSupllyClassificationFindFormQuery').modal('hide');
+    }
+
+    openassetClassifictaionFindForm() {
+        angular.element('#assetClassifictaionFindFormQuery').modal('show');
+        openassetClassifictaionFindForm(this);
+    }
+
+    assetClassifictaionFindFormGridClickOK(selectRow) {
+        this.record.toolClass = selectRow[0].toolClass;
+        angular.element('#assetClassifictaionFindFormQuery').modal('hide');
+    }
+
 }
 
 export default GTMasterPropertyRecordController;

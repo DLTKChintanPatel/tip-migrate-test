@@ -2,7 +2,9 @@
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
-
+import { openCriticalityCodeFindForm } from '../../../common/criticalityCodeFindForm/criticalityCodeFindForm.controller';
+import { openLocationFindForm } from '../../../common/locationFindForm/locationFindForm.controller';
+import { openAssetLimitaionFindForm } from '../../../common/assetLimitaionFindForm/assetLimitaionFindForm.controller';
 /* grid column*/
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
@@ -98,9 +100,7 @@ class GTMasterToolStatusController extends GTMasterController {
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 angular.element('#warningMessGTMasterIdentification').modal('show');
             }
-            // transitionTo() promise will be rejected with
-            // a 'transition prevented' error
-        } );
+        });
     }
     /* grid column*/
     updateGridRow(){
@@ -212,6 +212,36 @@ class GTMasterToolStatusController extends GTMasterController {
     // listGTMaster( params ) {
     //     return this.dataService.listGTMaster(params).then(result => result.data);
     // }
+
+    openCriticalityCodeFindForm() {
+        angular.element('#criticalityCodeQuery').modal('show');
+        openCriticalityCodeFindForm(this)
+    }
+
+    criticalityCodeFindFormGridClickOK(selectedRow) {
+        this.record.toolCriticalityCode = selectedRow[0].toolCriticalityCode;
+        angular.element('#criticalityCodeQuery').modal('hide');
+    }
+
+    openLocationFindForm() {
+        angular.element( '#locationQuery' ).modal( 'show' );
+        openLocationFindForm( this, null ); // Need to discuss for this param//enums.MODULE_NAME_NC
+    }
+
+    locationFindFormGridClickOK(selectedRow) {
+        this.record.location = selectedRow[0].locateCode;
+        angular.element( '#locationQuery' ).modal( 'hide' );
+    }
+
+    assetLimitaionQuery() {
+        angular.element('#assetLimitaionQuery').modal('show');
+        openAssetLimitaionFindForm(this);
+    }
+
+    assetLimitaionFindFormGridClickOK(selectedRow) {
+        this.record.toolLimitationCode = selectedRow[0].toolLimitationCode;
+        angular.element('#assetLimitaionQuery').modal('hide');
+    }
 }
 
 export default GTMasterToolStatusController;

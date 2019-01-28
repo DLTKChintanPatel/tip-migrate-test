@@ -1,3 +1,4 @@
+// LINT_TAG EEEF0C805B38284F187C663C1EC74E71EEAB772F9055A584633B290D26FD0FB4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -31,7 +32,7 @@ class AssetLimitaionFindFormController{
         return false
     }
 
-    findAssetLimitaion(){
+    findAssetLimitaion() {
         angular.element('#assetLimitaionListTab').trigger('click');
         this.assetLimitaionListGridData = [];
         let params ={
@@ -51,7 +52,7 @@ class AssetLimitaionFindFormController{
         });
     }
 
-    getAssetLimitaionListGridConfig(){
+    getAssetLimitaionListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getAssetLimitaionListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
@@ -78,7 +79,7 @@ class AssetLimitaionFindFormController{
         return gridConfig; 
     }
 
-    getAssetLimitaionListGridColumns(lang){
+    getAssetLimitaionListGridColumns(lang) {
         this.columns = [
             {            
                 alignment: 'center',
@@ -95,24 +96,23 @@ class AssetLimitaionFindFormController{
                  alignment: 'center',
                  dataField: 'businessUnit',
                  caption: lang.BUSINESS_UNIT
- 
             }
         ]
 
         return this.columns;
     }
 
-    assetLimitaionGridClickOK(){
-        let dataGrid = getGridInstance(this.loginIdListGridContainer);
+    assetLimitaionGridClickOK() {
+        let dataGrid = getGridInstance(this.assetLimitaionListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.assetLimitaionFindFormGridClickOK(selectedRows);
     }
 
-    assetLimitaionGridClickCancel(){
+    assetLimitaionGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
+    clearFields() {
         this.findForm ={}
         this.findForm.routingReleased = true;
         this.assetLimitaionRowData = {}
@@ -120,9 +120,10 @@ class AssetLimitaionFindFormController{
 }
 
 export function openAssetLimitaionFindForm(pageScope, type){
-    angular.element('#findAssetLimitaionQueryResultTab').trigger('click');
+    angular.element('#assetLimitaionQueryTab').trigger('click');
     parentScope = pageScope;
     moduleType = type;
+    openTab(event, 'findAssetLimitaionQuery')
 }
 
 export default AssetLimitaionFindFormController;

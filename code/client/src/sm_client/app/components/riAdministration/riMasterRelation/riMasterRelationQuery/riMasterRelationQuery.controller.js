@@ -1,4 +1,4 @@
-// LINT_TAG 65B76EC57670E23CC93FA8BE5C69D880470094982A1F3D86D813F080079F6388
+// LINT_TAG D5345605A2D10A2FCC0F2516EA101286C12F5D4627571E1DA7A24C3ED6E20547
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -51,7 +51,7 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
             this.initializeVariables();
         }
 
-        this.domain.setCurrentGridResults(this.domain.currentGridResults);
+        this.domain.setCurrentGridResults(this.domain.riMasterRelGridData);
 
     }
 

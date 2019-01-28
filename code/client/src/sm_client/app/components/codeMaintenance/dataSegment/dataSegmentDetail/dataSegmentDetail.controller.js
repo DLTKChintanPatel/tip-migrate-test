@@ -1,4 +1,4 @@
-// LINT_TAG B4D1840660A6962622D686187EB8EA557D797FC8C5D2EF8CF38E9710FF4F6403
+// LINT_TAG CF1FEED7AD4BD65165D7EA1494A5CA089FDB1DA1C6A8D6C8718F29D1BC948D1F
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -105,6 +105,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.segmentRecord.appliesToOperation = "F";
         this.segmentRecord.appliesToNc = "F";
         this.segmentRecord.appliesToRi = "F";
+        this.segmentRecord.appliesToIp = "F";
         this.screenIsViewOnly = false;
     }
 
@@ -163,6 +164,7 @@ class DataSegmentDetailController extends DataSegmentController {
         newElement.appliesToOperation = this.segmentRecord.appliesToOperation;
         newElement.appliesToNc = this.segmentRecord.appliesToNc;
         newElement.appliesToRi = this.segmentRecord.appliesToRi;
+        newElement.appliesToIp = this.segmentRecord.appliesToIp;
         //Prepare data to send to server-- start
         let params = angular.copy( newElement );
         //create clob---Start

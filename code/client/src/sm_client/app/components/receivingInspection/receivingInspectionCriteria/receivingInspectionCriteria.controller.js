@@ -1,4 +1,4 @@
-// LINT_TAG B5436299681597F56C754092AD77E304104381853F3118039FFBCF18E48FFC6
+// LINT_TAG 5D65C32D7365810E4CC35AB5293FC3AE587B9A6BDE16DA3E907EF68583F1CBCD
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -326,12 +326,12 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "allowUpdating": !self.fieldReadOnly,
         };
         gridConfig.paging = {
-            "pageSize": 5
+            "pageSize": 10
         };
         gridConfig.bindingOptions = {
             dataSource: 'vm.results'
         };
-        gridConfig.height = 250;
+        gridConfig.height = 300;
 
         // Drop Down
         let superCustomizeColumns = gridConfig.customizeColumns;
