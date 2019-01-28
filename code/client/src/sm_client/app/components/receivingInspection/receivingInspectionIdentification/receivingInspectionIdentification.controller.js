@@ -1,4 +1,4 @@
-// LINT_TAG 2EB2D927DE243B276B1CF15970FF890D3A86156D25E379D7AB28F5188ABE1F02
+// LINT_TAG E43CA9CFAA13954C2DA77FA0E965E5F3BB3FA1BEF98250573BB88504E0D54EC3
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -247,6 +247,43 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
         }
     }
+    /*
+    saveConfiguration() {
+        //First save NC Type then use new revision of NC type to go with UI layout
+        //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
+        this.saveNcType().then(success => {
+            if (success) {
+                this.updateRecordsToElementsRelation();
+                let ncType = this.ncType.typeCode;
+                let typeRev = this.ncType.typeRev;
+                let criticalView = this.getViewWithoutDataSources(this.criticalView);
+                let quantityView = this.getViewWithoutDataSources(this.quantityView);
+                let standardView = this.getViewWithoutDataSources(this.standardView);
+                let partView = this.getViewWithoutDataSources(this.partView);
+                let NCDrawerView = this.getViewWithoutDataSources(this.NCDrawerView);
+
+                let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": NCDrawerView };
+                let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+
+                let params = {
+                    "loginId": this.userData.loginId,
+                    "screenName": this.name,
+                    "typeCode": ncType,
+                    "typeRev": typeRev,
+                    "businessUnit": this.userData.businessUnit,
+                    "layoutObject": uiLayoutString
+                };
+                $log.info("UI Layout save obj:", params);
+                super.saveUILayout(params).then(result => {
+                    if (result.message) {
+                        this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                        angular.element('#warningMessNcIdent').modal('show');
+                    }
+                });
+            }
+        });
+    }
+    */
 
     initUISortingOptions() {
         let self = this;
