@@ -1,4 +1,4 @@
-// LINT_TAG 42B00EE55012F1A33384DA623B1AC16D6DDEF0D7FB9D1B5CCE5FEFD59E91D99
+// LINT_TAG 86193D2078CEC1C795C49BCAAFD7339AA5AA0C8244269DF0F0233BB023384D64
 
 'use strict';
 import angular from 'angular';
@@ -10,6 +10,7 @@ import accessControlModule from '../../../common/moduleSetup/accessControlModule
 import nonConformanceModule from '../../../common/moduleSetup/nonConformanceModule/nonConformanceModule';
 import receivingInspectionModule from '../../../common/moduleSetup/receivingInspectionModule/receivingInspectionModule';
 import correctiveActionModule from '../../../common/moduleSetup/correctiveActionModule/correctiveActionModule';
+import complaintHandlingModule from '../../../common/moduleSetup/complaintHandlingModule/complaintHandlingModule';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
@@ -23,7 +24,8 @@ let menuItemAccessDetails = angular.module('menuItemAccessDetails', [
         accessControlModule.name,
         nonConformanceModule.name,
         receivingInspectionModule.name,
-        correctiveActionModule.name
+        correctiveActionModule.name,
+        complaintHandlingModule.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

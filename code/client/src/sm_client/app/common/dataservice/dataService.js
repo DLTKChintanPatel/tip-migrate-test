@@ -1,4 +1,4 @@
-// LINT_TAG 1ED5097A9D6A919E514AD56A4EDD50E2B8B4CB65F345BFF02147BCA56EA0D206
+// LINT_TAG 47C9997FD254C045170CAEA2D42C87D125F78095B73F1F3BDA2EDAC7872EB57F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6075,7 +6075,7 @@ class DataService {
         return this.doPut('find/getComplaintList', params);
     }
 
-	//TM Escalation
+    //TM Escalation
     getTmEscalationList(params) {
         return this.doPut('tm/getTmEscalationList', params);
     }
@@ -6085,15 +6085,15 @@ class DataService {
     }
 
     // tm
-    getTmSkillLevelQueryResult(params){
+    getTmSkillLevelQueryResult(params) {
         return this.doPut('/tm/getTmSkillLevelQueryResult', params);
     }
 
-    getSkillTrainingGridData(params){
+    getSkillTrainingGridData(params) {
         return this.doPut('/tm/getSkillTrainingGridData', params);
     }
 
-    saveUpdateDeleteSkillLevelRecord(params){
+    saveUpdateDeleteSkillLevelRecord(params) {
         return this.doPut('/tm/saveUpdateDeleteTmSkillLevel', params);
     }
 
@@ -6111,6 +6111,10 @@ class DataService {
 
     updateSaveTmJobCodeToSkillRelation(params) {
         return this.doPut('tm/updateSaveTmJobCodeToSkillRelation', params);
+    }
+
+    saveOrUpdateComplaintHandlingModule(params) {
+        return this.doPut('savecomplainthandlingmoduledata', params);
     }
 
     static factory($q, $http, restService) {
