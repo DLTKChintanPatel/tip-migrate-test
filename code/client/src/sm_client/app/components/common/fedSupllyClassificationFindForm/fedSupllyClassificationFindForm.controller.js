@@ -14,7 +14,7 @@ class FedSupllyClassificationFindFormController {
         this.name = 'fedSupllyClassificationFindForm';
         this.dataService = dataService;
         this.scope = $scope;
-        this.fedSupllyClassificationListGridContainer = 'fedSupllyClassificationListGridContainer'
+        this.fedSupllyClassificationListGridContainer = 'fedSupllyClassificationListGridContainer';
         this.enums = new Enums();
         this.$scope = $scope;
         this.$compile = $compile;
@@ -37,21 +37,21 @@ class FedSupllyClassificationFindFormController {
         return false
     }
 
-    findFedSupllyClassificationCodes() {
-        angular.element('#findfedSupllyClassificationQueryTab').trigger('click');
+    findfedSupllyClassificationCodes() {
+        angular.element('#findfedSupllyClassificationList').trigger('click');
         this.fedSupllyClassificationListGridData = [];
         let params = {
             fedSupplyClass: this.findForm.fedSupplyClass,
             fedSupplyClassDesc: this.findForm.fedSupplyClassDesc,
+            businessUnit: this.userData.businessUnit,
         }
-        this.dataService.listFederalSupplyCode(params).then(data => {
+        this.dataService.listFederalSupplyClassification(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#fedSupllyClassificationFindFormQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
-            }
-            else {
-                this.fedSupllyClassificationListGridData = data.data.gtFedSupllyClassificationList;
+            } else {
+                this.fedSupllyClassificationListGridData = data.data.gtFedSupplyClassList;
                 if (!this.fedSupllyClassificationListGridData || !(this.fedSupllyClassificationListGridData.length > 0)) {
                     this.isOKDisabled = true
                 }
@@ -72,11 +72,6 @@ class FedSupllyClassificationFindFormController {
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-            if (multiSelect) {
-                getGridInstance(this.fedSupllyClassificationListGridContainer).option('selection.mode', 'multiple');
-            } else {
-                getGridInstance(this.fedSupllyClassificationListGridContainer).option('selection.mode', 'single');
-            }
             var dataGrid = getGridInstance(this.fedSupllyClassificationListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -112,7 +107,7 @@ class FedSupllyClassificationFindFormController {
         return columns;
     }
 
-    clickFedSupllyClassificationOkFunction() {
+    clickfedSupllyClassificationOkFunction() {
         let dataGrid = getGridInstance(this.fedSupllyClassificationListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.fedSupllyClassificationFindFormGridClickOK(selectedRows);

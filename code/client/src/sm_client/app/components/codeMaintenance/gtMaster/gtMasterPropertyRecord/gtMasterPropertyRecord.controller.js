@@ -4,6 +4,7 @@ import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
 import {openFedSupllyClassificationFindForm} from './../../../common/fedSupllyClassificationFindForm/fedSupllyClassificationFindForm.controller';
 import {openFedSupplyCodeFindForm} from './../../../common/fedSupllyCodeFindForm/fedSupllyCodeFindForm.controller';
+import {openassetClassifictaionFindForm} from './../../../common/assetClasificationFindForm/assetClasificationFindForm.controller';
 
 class GTMasterPropertyRecordController extends GTMasterController {
     constructor(gtMasterPropertyRecordService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, gtmasterservice) {
@@ -115,7 +116,7 @@ class GTMasterPropertyRecordController extends GTMasterController {
 
     fedSupplyCodeFindFormGridClickOK(selectRow) {
         this.record.fedSupplyCode = selectRow[0].fedSupplyCode;
-        angular.element('#fedSupplyCodeFindFormQuery').modal('show');
+        angular.element('#fedSupplyCodeFindFormQuery').modal('hide');
     }
 
     openFedSupllyClassificationFindForm() {
@@ -125,7 +126,7 @@ class GTMasterPropertyRecordController extends GTMasterController {
 
     fedSupllyClassificationFindFormGridClickOK(selectRow) {
         this.record.fedSupplyClass = selectRow[0].fedSupplyClass;
-        angular.element('#fedSupplyCodeFindFormQuery').modal('show');
+        angular.element('#fedSupplyCodeFindFormQuery').modal('hide');
     }
 
 }

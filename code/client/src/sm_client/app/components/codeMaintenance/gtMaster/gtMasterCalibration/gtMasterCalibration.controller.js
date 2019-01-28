@@ -4,6 +4,7 @@ import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
 import { openProcedureCodeFindForm } from '../../../common/procedureCodeFindForm/procedureCodeFindForm.controller';
 import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
+import {openSupplierFindForm} from './../../../common/supplierFindForm/supplierFindForm.controller';
 
 class GTMasterCalibrationController extends GTMasterController {
     constructor(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, gtmasterservice) {
@@ -118,6 +119,17 @@ class GTMasterCalibrationController extends GTMasterController {
     assetFamilyFindFormGridClickOK(selectedRow) {
         this.record.toolFamily = selectedRow[0].toolFamily;
         angular.element('#assetFamilyQuery').modal('hide');
+    }
+    openSupplierFindForm() {
+     angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this);
+    }
+
+    supplierFindFormGridClickOK(selectedRow) {
+        if (selectedRow != null) {
+            this.record.vnumber = selectedRow[0].supplierNumber;
+        }
+        angular.element('#supplierQuery').modal('hide');
     }
 }
 
