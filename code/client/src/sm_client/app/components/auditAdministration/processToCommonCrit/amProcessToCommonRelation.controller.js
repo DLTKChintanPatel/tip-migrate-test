@@ -1,4 +1,4 @@
-// LINT_TAG CFE8BF63BA5637497E62651F08B8DC9A83335FFB645C42902BD526625916ADB1
+// LINT_TAG C717D01AFDCCAF3F7160BFF5BE978BE15A7BCF0ACC317438C0F6B0395A95824A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -67,6 +67,14 @@ class ProcessToCommonRelation extends ComponentController {
             this.domain.currentRecordIndex = this.domain.processList.length - 1;
             this.setRecord( this.domain.processList[this.domain.currentRecordIndex], this.Scope );
         }
+    }
+
+    allowPrev() {
+        return this.domain.processList && this.domain.processList.length && this.domain.currentRecordIndex > 0;
+    }
+
+    allowNext() {
+        return this.domain.processList && this.domain.processList.length && this.domain.currentRecordIndex < (this.domain.processList.length - 1);
     }
 }
 
