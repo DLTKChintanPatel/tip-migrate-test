@@ -1,4 +1,4 @@
-// LINT_TAG 9173D7F6E51AF5445ED12B13EE8C0970145281E814DE8A97B30238771F2FF2A6
+// LINT_TAG D3D87A809972AE31E4D4C2266F6E14966E66C22CABD45EFB5DF0CD0743329FE1
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,6 +14,7 @@ import amPartGroupToCommonRelationService from './amPartGroupToCommonRelation.sv
 import amPartGroupList from './amPartGroupList/amPartGroupList';
 import amPartGroupQuery from './amPartGroupQuery/amPartGroupQuery';
 import amPartGroupToCommonCrit from './amPartGroupToCommonCrit/amPartGroupToCommonCrit';
+import commonCriteriaFindForm from '../../common/commonCriteriaFindForm/commonCriteriaFindForm';
 
 import 'angular-ui-sortable';
 
@@ -22,7 +23,8 @@ let amPartGroupToCommonRelation = angular.module( 'app.ampartgrouptocommonrelati
     'ui.bootstrap',
     amPartGroupQuery.name,
     amPartGroupList.name,
-    amPartGroupToCommonCrit.name
+    amPartGroupToCommonCrit.name,
+    commonCriteriaFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
