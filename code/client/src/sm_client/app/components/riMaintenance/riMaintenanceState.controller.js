@@ -1,4 +1,4 @@
-// LINT_TAG 765BF3A317B5223F642033BA63D9D2C34DF94B5A8D879D11A3671C840F6F11BB
+// LINT_TAG 7DE87C0F47DC20B1892D2A09A6C949C751136F5AA9905B92126294CE58379132
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller'
@@ -187,10 +187,11 @@ class RiMaintenanceStateController extends RiMaintenanceController {
                     if(data.message) {
                         this.handleSaveError(data);
                     } else {
-                        this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
+                        // this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
                         this.domain.recordNew = false;
                         this.domain.clearTabs();
-                        this.segmentScope.$broadcast('SAVE_RI_MAINTENANCE_CHANGES');
+                        this.initializeRiRecordWithData( data );
+                        // this.segmentScope.$broadcast('SAVE_RI_MAINTENANCE_CHANGES');
                     }
                 });
             } else {
@@ -198,10 +199,11 @@ class RiMaintenanceStateController extends RiMaintenanceController {
                     if(data.message) {
                         this.handleSaveError(data);
                     } else {
-                        this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
+                        // this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
                         this.domain.recordNew = false;
                         this.domain.clearTabs();
-                        this.segmentScope.$broadcast('SAVE_RI_MAINTENANCE_CHANGES');
+                        this.initializeRiRecordWithData( data );
+                        // this.segmentScope.$broadcast('SAVE_RI_MAINTENANCE_CHANGES');
                     }
                 });
             }

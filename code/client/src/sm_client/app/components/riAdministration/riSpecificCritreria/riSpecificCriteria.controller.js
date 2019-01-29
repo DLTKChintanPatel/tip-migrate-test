@@ -1,4 +1,4 @@
-// LINT_TAG 380170750566A4166B1C26CC27DE289538C796A650E52DF4CF12370CDEC7492C
+// LINT_TAG D84DB93B45EB61FAA44CADB8488DDE838812759E040EE2A1ADA163348D153A58
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -363,7 +363,7 @@ class RiSpecificCriteriaController extends ComponentController {
     }
 
     softWarningMessageClickNo () {
-        switch ( this.warningMewarningYesNoMessagessage ) {
+        switch ( this.warningYesNoMessage ) {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 break;
             case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA:
