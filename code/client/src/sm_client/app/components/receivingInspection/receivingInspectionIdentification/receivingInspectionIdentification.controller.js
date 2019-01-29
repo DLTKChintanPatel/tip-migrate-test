@@ -1,4 +1,4 @@
-// LINT_TAG BCA80F4CBFE8DE67B61921C1A4724F5CFFB147E85FA740094076A1ADA4CF5D1C
+// LINT_TAG 501E8B274000BAFDC6AE7A58EFF9DBABE4D95CEA465461842FEF928E2AE346D6
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -273,7 +273,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
                 angular.element('#warningMessRiIdent').modal('show');
             }
-            initializeUILayout();
+            this.initializeUILayout();
         });
     }
 
