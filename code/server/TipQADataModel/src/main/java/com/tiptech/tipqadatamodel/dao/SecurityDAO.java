@@ -1,4 +1,4 @@
-// LINT_TAG 3A9E3168012FA00216AABC2132A86A278DBD777C0699674C80C00F2975A357DE
+// LINT_TAG 43F44F8174D417A1C7331CBE474E5FBBE8421A594B109AC033339F5F1112C87F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -444,10 +444,17 @@ public class SecurityDAO extends BaseDAO {
 
     public RiPwadmin getReceivingInspectionModuleData(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiPwadmin.class);
-        cr.add(Restrictions.eq("securityGroup", securityGroup));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        RiPwadmin riPwadmin = (RiPwadmin) cr.uniqueResult();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiPwadmin> criteria = builder.createQuery(RiPwadmin.class);
+        Root<RiPwadmin> root = criteria.from(RiPwadmin.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+        
+        predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        RiPwadmin riPwadmin = (RiPwadmin) session.createQuery(criteria).uniqueResult();
+
         return riPwadmin;
     }
 
@@ -479,11 +486,15 @@ public class SecurityDAO extends BaseDAO {
 
     public CaPwadmin getCorrectiveActionModuleData(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(CaPwadmin.class);
-        cr.add(Restrictions.eq("securityGroup", securityGroup));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        CaPwadmin riPwadmin = (CaPwadmin) cr.uniqueResult();
-        return riPwadmin;
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaPwadmin> criteria = builder.createQuery(CaPwadmin.class);
+        Root<CaPwadmin> root = criteria.from(CaPwadmin.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+        
+        predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return (CaPwadmin) session.createQuery(criteria).uniqueResult();
     }
 
     public CaPwadmin saveOrUpdateCorrectiveActionModule(CaPwadmin caPwadmin) {
@@ -514,11 +525,15 @@ public class SecurityDAO extends BaseDAO {
 
     public ChPwadmin getComplaintHandlingModuleData(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(ChPwadmin.class);
-        cr.add(Restrictions.eq("securityGroup", securityGroup));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        ChPwadmin chPwadmin = (ChPwadmin) cr.uniqueResult();
-        return chPwadmin;
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChPwadmin> criteria = builder.createQuery(ChPwadmin.class);
+        Root<ChPwadmin> root = criteria.from(ChPwadmin.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+        
+        predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return (ChPwadmin) session.createQuery(criteria).uniqueResult();
     }
 
     public ChPwadmin saveOrUpdateComplaintHandlingModule(ChPwadmin chPwadmin) {
@@ -549,11 +564,15 @@ public class SecurityDAO extends BaseDAO {
 
     public AmPwadmin getAuditManagementModuleData(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmPwadmin.class);
-        cr.add(Restrictions.eq("securityGroup", securityGroup));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        AmPwadmin amPwadmin = (AmPwadmin) cr.uniqueResult();
-        return amPwadmin;
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AmPwadmin> criteria = builder.createQuery(AmPwadmin.class);
+        Root<AmPwadmin> root = criteria.from(AmPwadmin.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+        
+        predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return (AmPwadmin) session.createQuery(criteria).uniqueResult();
     }
 
     public AmPwadmin saveOrUpdateAuditManagementModule(AmPwadmin amPwadmin) {
