@@ -1,4 +1,4 @@
-// LINT_TAG 380A4016A449C19BC0BA626E8D1D2D178436EEE63263157248CC025C7EEA1E0F
+// LINT_TAG 6618BFF542A5B857720A0DD2CDAF09765137FD880B2D6C0D31776C8075FC9197
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2038,7 +2038,7 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public AssetLimitationResponseListDTO getAssetLimitation(AssetLimitationRequestDTO req) throws IllegalArgumentException, IllegalAccessException {
+    public AssetLimitationResponseListDTO getAssetLimitation(AssetLimitationRequestDTO req) throws IllegalArgumentException, IllegalAccessException, NoSuchFieldException, Exception{
       
         AssetLimitationResponseListDTO response = new AssetLimitationResponseListDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -2055,6 +2055,7 @@ public class CommonCodeMaintService {
             assetLimitationList.add(assetLimitationResponseDTO);
         }
         response.setGtToolLimitationsList(assetLimitationList);
+        //AspectUtils.getFieldNamesAndValues(req, response);
         return response;
     }
 

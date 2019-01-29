@@ -1,4 +1,4 @@
-// LINT_TAG A5B773877C40AB4081125C3BE6112E4AF8178EF0FBE78CD14DBD29B4B1E8FECC
+// LINT_TAG E3AF44404E294AAE141CEAA11E4A2E36A78DA66350551E307DC8F3CCD49AADE3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
+import com.tiptech.tipqadatamodel.aspect.AspectUtils;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierResponseDTO;
@@ -1638,7 +1639,7 @@ public class CommonCodeMaintController {
     }
 
     @RequestMapping(value = "/cm/assetLimitation", method = RequestMethod.PUT)
-    public AssetLimitationResponseListDTO getAssetLimitation(@RequestBody AssetLimitationRequestDTO req) throws IllegalArgumentException, IllegalAccessException {
+    public AssetLimitationResponseListDTO getAssetLimitation(@RequestBody AssetLimitationRequestDTO req) throws IllegalArgumentException, IllegalAccessException, Exception {
         AssetLimitationResponseListDTO response = null;
         try {
             if (req != null && req.validate()) {
@@ -1650,7 +1651,7 @@ public class CommonCodeMaintController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-//          AspectUtils.getFieldNamesAndValues(req, response);
+             AspectUtils.getFieldNamesAndValues(req, response);
         return response;
         
     }
