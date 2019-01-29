@@ -3,7 +3,7 @@ var parentScope = {};
 var currentScope = {};
 
 import lodash from "lodash";
-class complaintHandlingModuleController {
+class ComplaintHandlingModuleController {
     constructor($stateParams, $state, $q, $scope, dataService) {
         this.name = 'complaintHandlingModule';
         this.dataService = dataService;
@@ -102,4 +102,4 @@ export function openComplaintHandlingModule(pageScope) {
     currentScope.initializeData();
 }
 
-export default complaintHandlingModuleController;
+export default ComplaintHandlingModuleController;

@@ -3,7 +3,7 @@ var parentScope = {};
 var currentScope = {};
 
 import lodash from "lodash";
-class auditManagementModuleController {
+class AuditManagementModuleController {
     constructor($stateParams, $state, $q, $scope, dataService) {
         this.name = 'auditManagementModule';
         this.dataService = dataService;
@@ -98,4 +98,4 @@ export function openAuditManagementModule(pageScope) {
     currentScope.initializeData();
 }
 
-export default auditManagementModuleController;
+export default AuditManagementModuleController;
