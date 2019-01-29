@@ -1,4 +1,4 @@
-// LINT_TAG E201FC692A559D451BAAF29993F800A2A1D81A02E6AEC8DFDEF25611892CABBF
+// LINT_TAG 65CB4E285A74F57EA37BEE1DA2AE307C9AC6B48CEE1B2FF373DB1100DF630B14
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,11 +11,9 @@ import com.tiptech.tipqadatamodel.domain.GInspSkillLevelAudit;
 import com.tiptech.tipqadatamodel.domain.TmSkillToCourseTemplate;
 import com.tiptech.tipqadatamodel.domain.TmSkillToPrereqSkill;
 import com.tiptech.tipqadatamodel.domain.TmSkillToProc;
-import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.List;
-import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -107,6 +105,15 @@ public class GInspSkillLevelDAO {
         Criteria cr = session.createCriteria(GInspSkillLevel.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("skillLevel", skillLevel));
+        GInspSkillLevel response = (GInspSkillLevel) cr.uniqueResult();  
+        return response;
+    }
+    public GInspSkillLevel checkActiveSkillLevel(String skillLevel, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GInspSkillLevel.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("skillLevel", skillLevel));
+        cr.add(Restrictions.eq("RStatus", "A"));
         GInspSkillLevel response = (GInspSkillLevel) cr.uniqueResult();  
         return response;
     }
