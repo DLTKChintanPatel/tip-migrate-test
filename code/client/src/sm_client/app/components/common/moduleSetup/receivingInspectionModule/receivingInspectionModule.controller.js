@@ -4,7 +4,7 @@ var parentScope = {};
 var currentScope = {};
 
 import lodash from "lodash";
-class receivingInspectionModuleController {
+class ReceivingInspectionModuleController {
     constructor($stateParams, $state, $q, $scope, dataService) {
         this.name = 'receivingInspectionModule';
         this.dataService = dataService;
@@ -122,4 +122,4 @@ export function openReceivingInspectionModule(pageScope) {
     currentScope.initializeData();
 }
 
-export default receivingInspectionModuleController;
+export default ReceivingInspectionModuleController;

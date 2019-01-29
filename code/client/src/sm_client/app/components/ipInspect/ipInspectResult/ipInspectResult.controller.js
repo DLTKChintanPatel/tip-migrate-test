@@ -1,4 +1,4 @@
-// LINT_TAG B9FE41956051286AFB50E060CAF92B9CB6102BFA7AF00767B667077BDF9BE1B
+// LINT_TAG C4F02E34CB80EC49531449D325652C94BC3413590A71D84800F6165046541729
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -694,10 +694,12 @@ class IpInspectResultController extends IpInspectController {
 
     canSplitRecord () {
         let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
-        let selectedRows = dataGrid.getSelectedRowsData();
-        if ( selectedRows && selectedRows[0] && selectedRows[0].mrpStatus === "O" && selectedRows[0].quantity > 1 ) {
-            return true;
-        }
+//        if(dataGrid) {
+            let selectedRows = dataGrid.getSelectedRowsData();
+            if ( selectedRows && selectedRows[0] && selectedRows[0].mrpStatus === "O" && selectedRows[0].quantity > 1 ) {
+                return true;
+            }
+//        }
         return false;
     }
 
