@@ -1,4 +1,4 @@
-// LINT_TAG D2EEEC53634463BE9BA111C5135C25719E43F53E22873CC7799BE55266E4BDDE
+// LINT_TAG 62F29177BC00CC88E000C6AD3113A6BC6B06F26A95F87CBA87F1D324AF597236
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsDetailsController from './spcPastResultsDetails.controller';
@@ -30,8 +30,8 @@ class SpcPastResultsDetailsStandaloneController extends SpcPastResultsDetailsCon
                         } else {
                             this.domain.gridData = data.spcSubgroupList;
                             this.domain.originalData = angular.copy(data.spcSubgroupList);
-                            this.domain.currentRecordIndex = 0;
-                            this.domain.currentSelectedRecord = {};
+                            this.domain.currentRecordIndex = this.domain.gridData.length > 0 ? this.domain.gridData.length - 1 : 0;
+                            this.domain.currentSelectedRecord = this.domain.gridData[this.domain.currentRecordIndex];
                             this.domain.points = pointsData.spcPointList;
                             this.domain.createMapSource();
                             resolve(true);
@@ -40,6 +40,60 @@ class SpcPastResultsDetailsStandaloneController extends SpcPastResultsDetailsCon
                 }
             });
         });
+    }
+
+    allowPrevRecord() {
+        return this.domain.gridData && this.domain.gridData.length > 1 && this.domain.currentRecordIndex > 0;
+    }
+
+    prevRecord() {
+        if (this.allowPrevRecord()) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.gridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    allowNextRecord() {
+        return this.domain.gridData && this.domain.gridData.length > 1 && this.domain.currentRecordIndex < this.domain.gridData.length - 1;
+    }
+
+    nextRecord() {
+        if (this.allowNextRecord()) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.gridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    allowFirstRecord() {
+        return this.domain.gridData && this.domain.gridData.length > 1 && this.domain.currentRecordIndex > 0;
+    }
+
+    firstRecord() {
+        if (this.allowFirstRecord()) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.gridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    allowLastRecord() {
+        return this.domain.gridData && this.domain.gridData.length > 1 && this.domain.currentRecordIndex < this.domain.gridData.length - 1;
+    }
+
+    lastRecord() {
+        if (this.allowLastRecord()) {
+            this.domain.currentRecordIndex = this.domain.gridData.length - 1;
+            this.setRecord(this.domain.gridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    setRecord(record) {
+        this.domain.currentSelectedRecord = record;
+        if(Object.keys(this.domain.currentSelectedRecord).length === 0 && this.domain.currentSelectedRecord.constructor === Object) {
+            this.domain.sessionAvailable = false;
+        } else {
+            this.domain.sessionAvailable = true;
+        }
+        this.scope.$broadcast('SPC_PAST_RESULTS_RECORD_CHANGED');
     }
 }
 
@@ -50,6 +104,8 @@ export function openStandaloneSpcPastResultsDetails(params) {
                 standaloneController.loadData(params).then((success1) => {
                     if(success1) {
                         angular.element('#standaloneSpcPartResultsDetails').modal('show');
+                        standaloneController.clearValues();
+                        standaloneController.loadChartData();
                         standaloneController.setupCharts();
                     }
                 });

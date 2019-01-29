@@ -1,4 +1,4 @@
-// LINT_TAG 57F058D05038F1E64DF3A4BE97FA9CF79694348D85E084B2118AE7FBCB1778E2
+// LINT_TAG 564F42BC3C47A71FCDA36E49BE612F8200A12DA063A9ADDB0A0B435FB9487797
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -660,6 +660,28 @@ class RIResultController extends ReceivingInspectionController {
         this.doFocus();
     }
 
+    viewSpcPastResults() {
+        if (this.domain.riIdentRec.riRecord.inspStatus == 'C') {
+            this.actuallyViewSpcPastResults();
+        } else {
+            this.warningMessage = this.vari[0].INSPECTION_NOT_COMPLETE_SPC_WILL_NOT_INCLUDE_DATA;
+            this.modalContinue = () => {
+                this.modalContinue = () => null;
+                this.modalNo = () => null;
+                this.actuallyViewSpcPastResults();
+            };
+            angular.element('#warningMessageYesNo').modal('show');
+        }
+    }
+
+    actuallyViewSpcPastResults() {
+        let params = {
+            partNumber:   this.domain.riIdentRec.riRecord.partNumber,
+            machine:      'FROMRI',
+            businessUnit: this.domain.riIdentRec.riRecord.businessUnit
+        };
+        openStandaloneSpcPastResultsDetails(params);
+    }
 }
 
 export default RIResultController;

@@ -1,4 +1,4 @@
-// LINT_TAG C4F02E34CB80EC49531449D325652C94BC3413590A71D84800F6165046541729
+// LINT_TAG B8E67DE601158E755D2B60D2C623AA3DFC7F2AA3CE9400C2BD4990742F79D3C8
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -7,7 +7,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetSelect
 import lodash from 'lodash';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
-import { openStandaloneSpcPastResultsDetails } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.controller';
+import { openStandaloneSpcPastResultsDetails } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
 import { runClockOff } from '../../common/sfeClock/sfeClock.controller';
 
 class IpInspectResultController extends IpInspectController {
@@ -2927,7 +2927,7 @@ class IpInspectResultController extends IpInspectController {
         let params = {
             partNumber:   this.inspectionData.ipRec.partNumber,
             machine:      'FROMIP',
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.inspectionData.ipRec.businessUnit
         };
         openStandaloneSpcPastResultsDetails(params);
     }
