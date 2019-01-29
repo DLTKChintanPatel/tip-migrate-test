@@ -1,4 +1,4 @@
-// LINT_TAG 274FFC40BB630C7E366336D5AE9B9B215ABC16D7649D0F73FC19FB3DE06923AB
+// LINT_TAG B2B2EB0265CA1B9D130ECA3EDB462AAB9210727F6527ACCCB12C6F93EE0A0BAA
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
@@ -37,7 +37,7 @@ class TmSchedulingController extends TmClassSchedulingController {
             self_.vari = self.dataService.returnLanguage();
         } );
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            self_.loadLocationCodeBinLocationList();
+            self_.loadClassSchedulingList();
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             self_.saveData();
@@ -58,7 +58,7 @@ class TmSchedulingController extends TmClassSchedulingController {
 
     loadData () {
         this.gridcanedit = this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.locateCode && !this.domain.viewOnly && this.domain.currentSelectedRecord.RStatus == 'A' && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
-        this.loadLocationCodeBinLocationList();
+        this.loadClassSchedulingList();
         this.tmClassSchedulingListGridConfig = this.tmClassSchedulingSetGridConfig( this );
     }
 
@@ -183,31 +183,14 @@ class TmSchedulingController extends TmClassSchedulingController {
         return gridConfig;
     }
 
-    loadLocationCodeBinLocationList () {
+    loadClassSchedulingList () {
         this.screenIsViewOnly = false;
+        this.tmClassSchedulingListData = angular.copy( this.domain.currentSelectedRecord.tmSchedulingDTO );
+        this.originalClassSchedulingData = angular.copy( this.tmClassSchedulingListData );
         if ( !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus == "I" || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit ||  this.domain.viewOnly ) {
             this.screenIsViewOnly = true;
             this.domain.deleteDisable = true;
             this.domain.saveDataDisable = true;
-        }
-        if ( this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.locateCode ) {
-            let params = {
-                "tmClassScheduling": this.domain.currentSelectedRecord.locateCode,
-                "businessUnit":  this.domain.currentSelectedRecord.businessUnit
-            };
-            this.listLocationCodeBinLocations( params ).then( data =>{
-                if ( data.message ) {
-                    this.warningMessage = data.message;
-                    angular.element( "#tmClassSchedulingWarningModal" ).modal( "show" );
-                } else {
-                    if ( data.locToBinLocRel ) {
-                        this.tmClassSchedulingListData = data.locToBinLocRel;
-                    } else {
-                        this.tmClassSchedulingListData = [];
-                    }
-                    this.originalBinRelationData = angular.copy( this.tmClassSchedulingListData );
-                }
-            } );
         }
     }
 
@@ -231,7 +214,6 @@ class TmSchedulingController extends TmClassSchedulingController {
     }
 
     createNewRelation () {
-        if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.locateCode) {
             let entry = {
                 locateCode: this.domain.currentSelectedRecord.locateCode,
                 binLocationCode: '',
@@ -243,7 +225,6 @@ class TmSchedulingController extends TmClassSchedulingController {
             this.domain.recordIsEdited();
             let dataGrid = getGridInstance( this.tmClassSchedulingListGridContainer );
             dataGrid.selectRowsByIndexes( this.tmClassSchedulingListData.length - 1 );
-        }
     }
 
     saveData () {
@@ -253,25 +234,24 @@ class TmSchedulingController extends TmClassSchedulingController {
                 let locList = [];
                 locList.push(keyData);
                 let params = {
-                    "isDeleting": false,
-                    "tmClassScheduling": this.domain.currentSelectedRecord,
-                    "locToBinLocRel": locList,
-                    "businessUnit": this.userData.businessUnit
+                    "tmClassScheduleDTO": this.domain.currentSelectedRecord,
+                    "businessUnit": this.userData.businessUnit,
+                    "isClassUpdated": false
                 };
                 let repeatCount = 0;
                 for(var i = 0; i < this.tmClassSchedulingListData.length; i++){
-                    if(this.tmClassSchedulingListData[i].binLocationCode == keyData.binLocationCode){
+                    if(this.tmClassSchedulingListData[i].personnelId == keyData.personnelId){
                         repeatCount++;
                     }
                 }
                 if(repeatCount <= 1){ 
-                    this.saveUpdateLocationCodeBinLocation(params).then(data => {
+                    this.saveUpdateClassScheduling(params).then(data => {
                         if (data.message) {
                             this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                             angular.element("#tmClassSchedulingWarningModal").modal("show");
                         } else {
-                            this.tmClassSchedulingListData = data.locToBinLocRel;
-                            this.originalBinRelationData = angular.copy(this.tmClassSchedulingListData);
+                            this.tmClassSchedulingListData = data.tmClassScheduleDTO.tmSchedulingDTO;
+                            this.originalClassSchedulingData = angular.copy(this.tmClassSchedulingListData);
                             this.domain.recordEdited = false;
                             this.domain.saveDataDisable = true;
                             this.selectedRelationKey = null;
@@ -312,13 +292,13 @@ class TmSchedulingController extends TmClassSchedulingController {
                 "locToBinLocRel": locList,
                 "businessUnit": this.userData.businessUnit
             };
-            this.saveUpdateLocationCodeBinLocation(params).then(data => {
+            this.saveUpdateClassScheduling(params).then(data => {
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element("#tmClassSchedulingWarningModal").modal("show");
                 }else{
                         this.tmClassSchedulingListData = data.locToBinLocRel;
-                        this.originalBinRelationData = angular.copy(this.tmClassSchedulingListData);
+                        this.originalClassSchedulingData = angular.copy(this.tmClassSchedulingListData);
                         this.domain.recordEdited = false;
                         this.domain.saveDataDisable = true;
                         this.selectedRelationKey = null;
@@ -333,7 +313,7 @@ class TmSchedulingController extends TmClassSchedulingController {
     }
 
     cancelRelationData () {
-        this.tmClassSchedulingListData = angular.copy(this.originalBinRelationData);
+        this.tmClassSchedulingListData = angular.copy(this.originalClassSchedulingData);
         this.domain.recordEdited = false;
         this.domain.saveDataDisable = true;
         this.selectedRelationKey = null;
@@ -354,8 +334,8 @@ class TmSchedulingController extends TmClassSchedulingController {
         return this.dataService.listLocationCodeBinLocations(params).then(result => result.data);
     }
 
-    saveUpdateLocationCodeBinLocation(params){
-        return this.dataService.saveUpdateLocationCodeBinLocation(params).then(result => result.data);
+    saveUpdateClassScheduling(params) {
+        return this.dataService.saveUpdateClassScheduling(params).then(result => result.data);
     }
     
     getLocationCodeBinLocationGridColumns(lang) {

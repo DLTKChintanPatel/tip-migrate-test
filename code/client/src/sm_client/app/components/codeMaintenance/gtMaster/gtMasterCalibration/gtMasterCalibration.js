@@ -5,9 +5,12 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import gtMasterCalibrationComponent from './gtMasterCalibration.component';
 import gtMasterCalibrationService from './gtMasterCalibration.svc';
+import ProcedureCodeFindForm from '../../../common/procedureCodeFindForm/procedureCodeFindForm';
+import AssetFamilyFindForm  from '../../../common/assetFamilyFindForm/assetFamilyFindForm';
+import openSupplierFindForm from './../../../common/supplierFindForm/supplierFindForm';
 
 let gtMasterCalibration = angular.module('gtMasterCalibration', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', ProcedureCodeFindForm.name, AssetFamilyFindForm.name, openSupplierFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

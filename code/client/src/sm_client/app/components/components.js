@@ -1,4 +1,4 @@
-// LINT_TAG A6B3231C390754E9C9874FB58AAE28196FAFABA87A5741D96A30B4835AB599AA
+// LINT_TAG 70AEEAC28C810F29A02592972FE7AFA404D4F8E59553E01D3EB566725A1E3274
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -84,6 +84,9 @@ import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalR
 import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
 import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
+import './trainingManagement/tmProcess/tmPersonnelMaster/tmPersonnelMaster';
+import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
+import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 import './codeMaintenance/specificCalibration/specificCalibration';
@@ -137,6 +140,8 @@ import chProcessReportType from './complaintHandling/chAdministration/chModuleSe
 import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
 import chVoidComplaint from './complaintHandling/chAdministration/chGeneral/chVoidComplaint/chVoidComplaint';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
+import './gtProcess/gtProcess';
+
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
 export default angular.module( 'app.components', [
@@ -265,8 +270,12 @@ export default angular.module( 'app.components', [
     'app.cahumanfactorycategory',
     chProcessReportType.name,
     'app.tmclassscheduling',
+    'app.tmpersonnelmaster',
+    'app.tmskilllevel',
+    'app.tmpersonneltoskillrelation',
     chEscalation.name,
     chVoidComplaint.name,
-    'app.dmheaderpage'
+    'app.dmheaderpage',
+    'app.gtprocess'
 ] )
     .controller( 'ComponentController', ComponentController );

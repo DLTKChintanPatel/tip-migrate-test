@@ -1,4 +1,4 @@
-// LINT_TAG 201B3F0A67003942C7276D10E8804D5E3FA3EB0A1C7B40702412573335F740E3
+// LINT_TAG C4647B4C2F4C9F3F2D5C7DD793FEE2F5F8B9058FCCE4B9B210F8C335068DFBE7
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -36,6 +36,9 @@ import {
 import {
     showInfoDrilldown
 } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import { 
+    openSupplierFindForm 
+} from '../../common/supplierFindForm/supplierFindForm.controller';
 
 import {openRISerialNumberModal} from '../../receivingInspection/receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
 import {openRITraceabilityModal} from '../../receivingInspection/receivingInspectionModals/RITraceability/RITraceability.controller';
@@ -174,6 +177,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
             this.assignUILayoutDataSources(this.revisionView);
             let combinedArrayOfAllSection = [this.RIDrawerView, this.criticalView, this.revisionView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            this.validateSupplierAndGetSiteCodes();
             if (this.isFromRiUIConfig) {
                 this.uiConfigSetup(); //Only for Ri Setup
             } else {
@@ -262,7 +266,9 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     }
 
     loadUILayout() {
-        this.siteCodeList = this.domain.modifiedRiIdentRec.riRecord? this.getSiteCode(this.domain.modifiedRiIdentRec.riRecord.supplier): [];
+        if(this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
+            this.domain.modifiedRiIdentRec.riRecord.siteCodeList = this.getSiteCode(this.domain.modifiedRiIdentRec.riRecord.supplier);
+        }
         let self = this;
         this.getDefaultUIConfig();
         if (self.isFromRiUIConfig && self.riParametersDomain.identificationUILayoutChanged) {
@@ -533,7 +539,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
             },
             {
                 "id": "supplier",
-                "elementType": "input",
+                "elementType": "searchableinput",
                 "displayLabelID": "SUPPLIER",
                 "isVisible": true,
                 "isReadOnly": this.domain.isFieldsReadOnly,
@@ -542,13 +548,14 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
                 "maxlength": 255,
                 "bindValue": "supplier",
-                "ngChangeEventName": "valueChanged",
+                "ngChangeEventName": "supplierEditUpdated",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": true,
                 "isNullIconVisible": true,
                 "isValidationIconVisible": true,
                 "isDrilldown": true,
+                "ngClickEventName": "openRiSupplierFindForm",
                 "drilldownClickEventName": "supplierDrillDownOpen"
             },
             {
@@ -586,7 +593,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "dropdownselection": this.siteCodeList,
+                "dropdownselection": 'siteCodeList',
             },
             {
                 "id": "inspPriority",
@@ -1858,9 +1865,48 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         ];
     }
 
+    supplierEditUpdated() {
+        this.updateSiteCode();
+        this.valueChanged();
+    }
+
     valueChanged() {
         this.domain.isIdentificationTabEdited = true;
         super.valueChanged();
+    }
+
+    updateSiteCode() {
+        if(this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
+            this.domain.modifiedRiIdentRec.riRecord.siteCodeList = [];
+            this.validateSupplierAndGetSiteCodes();
+        }
+    }
+
+    validateSupplierAndGetSiteCodes() {
+        if (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.supplier) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier": this.domain.modifiedRiIdentRec.riRecord.supplier
+            };
+            this.dataService.getSupplierName(params).then(data => {
+                this.domain.modifiedRiIdentRec.riRecord.siteCodeList = data.data.siteCodeList;
+                if (this.domain.modifiedRiIdentRec.riRecord.siteCodeList && this.domain.modifiedRiIdentRec.riRecord.siteCode && this.domain.modifiedRiIdentRec.riRecord.siteCodeList.indexOf(this.domain.modifiedRiIdentRec.riRecord.siteCode) < 0) {
+                    this.domain.modifiedRiIdentRec.riRecord.siteCode = "";
+                }
+            });
+        }
+    }
+
+    openRiSupplierFindForm() {
+        if (!this.domain.isFieldsReadOnly) {
+            angular.element('#supplierQuery').modal('show');
+            openSupplierFindForm(this);
+        }
+    }
+
+    supplierFindFormGridClickOK(supplierRowData) {
+        //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
+        this.domain.modifiedRiIdentRec.riRecord.supplier = supplierRowData.supplierNumber;
     }
 
     handlePartNumberUpdate () {

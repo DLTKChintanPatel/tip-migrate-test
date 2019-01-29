@@ -1,4 +1,4 @@
-// LINT_TAG C2E1F454B81C7A072E3C469601A3341EEFF75241DAEF9FF4CFE2F89665A664F4
+// LINT_TAG BCA80F4CBFE8DE67B61921C1A4724F5CFFB147E85FA740094076A1ADA4CF5D1C
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -73,7 +73,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             this.initializeUILayout();
         });
         $scope.$on('RI_SETUP_LOADED', () => {
-            this.initializeUILayout();
+                this.saveConfiguration();
+           
+            //this.initializeUILayout();
         });
         $scope.$on('CANCEL_RI_PARAMETERS_CHANGES', () => {
             this.initializeUILayout();
@@ -248,6 +250,33 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         }
     }
 
+    saveConfiguration() {
+
+        let RIDrawerView = this.getViewWithoutDataSources(this.RIDrawerView);
+        let revisionView = this.getViewWithoutDataSources(this.revisionView);
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
+
+        let uiLayout = { "RIDrawerView": RIDrawerView, "revisionView": revisionView, "criticalView": criticalView };
+        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+
+        let params = {
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": 'RI',
+            "typeRev": this.isFromRiUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element('#warningMessRiIdent').modal('show');
+            }
+            initializeUILayout();
+        });
+    }
+
     initUISortingOptions() {
         let self = this;
         this.sortableOptionsRIDrawer = {
@@ -325,7 +354,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 this.updating = false;
             }
         };
-        if (this.userData.isWebAdmin == false || !this.isFromRiUIConfig || !this.riParametersDomain.recordIsEdited) {
+        if (this.userData.isWebAdmin == false || !this.isFromRiUIConfig || this.riParametersDomain.recordIsEdited) {
             this.sortableOptionsRIDrawer = {
                 "disabled": true,
             };
@@ -352,6 +381,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         let uiLayoutString = angular.toJson(uiLayout);
         self.riParametersDomain.identificationUILayout = uiLayoutString;
         self.riParametersDomain.identificationUILayoutChanged = true;
+        self.riParametersDomain.recordIsEdited = true;
     }
 
     listGetDeliveryDateDetailGridConfig(self) {

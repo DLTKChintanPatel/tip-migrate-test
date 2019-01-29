@@ -1,4 +1,4 @@
-// LINT_TAG 45D6FAA34D8AC37704C0765DB2D480BBA2120F457148DE4E7161B2C0068457DE
+// LINT_TAG 5C05744E20265063842E2EA6B5E297888943356CC5D595BB6832216736B040D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -37,20 +37,20 @@ class FedSupplyCodeFindFormController {
         return false
     }
 
-    findFedSupplyCodeCodes() {
-        angular.element('#findFedSupplyCodeQueryTab').trigger('click');
+    findfedSupplyCodeCodes() {
+        angular.element('#findfedSupplyCodeQueryResultList').trigger('click');
         this.fedSupplyCodeListGridData = [];
         let params = {
             fedSupplyCode: this.findForm.fedSupplyCode,
             fedSupplyCodeDesc: this.findForm.fedSupplyCodeDesc,
+            businessUnit: this.userData.businessUnit,
         }
         this.dataService.listFederalSupplyCode(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#fedSupplyCodeFindFormQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
-            }
-            else {
+            } else {
                 this.fedSupplyCodeListGridData = data.data.gtFedSupplyCodeList;
                 if (!this.fedSupplyCodeListGridData || !(this.fedSupplyCodeListGridData.length > 0)) {
                     this.isOKDisabled = true
@@ -112,11 +112,10 @@ class FedSupplyCodeFindFormController {
         return columns;
     }
 
-    clickFedSupplyCodeOkFunction() {
+    clickfedSupplyCodeOkFunction() {
         let dataGrid = getGridInstance(this.fedSupplyCodeListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.fedSupplyCodeFindFormGridClickOK(selectedRows);
-
     }
 
     fedSupplyCodeGridClickCancel() {

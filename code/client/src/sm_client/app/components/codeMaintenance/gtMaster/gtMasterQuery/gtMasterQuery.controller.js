@@ -18,7 +18,7 @@ class GTMasterQueryController extends GTMasterController {
             $log.info( 'recordChanged' );
         } );
     } 
-    clearQuery(){
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
     }
@@ -50,7 +50,7 @@ class GTMasterQueryController extends GTMasterController {
     listGTMaster( params ) {
         return this.dataService.listGTMaster(params).then(result => result.data);
     }
-    navToListTab(){
+    navToListTab() {
         this.$state.go('app.gtmaster.gtmastergridview'); 
     }
 }

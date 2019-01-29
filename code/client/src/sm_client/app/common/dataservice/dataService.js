@@ -2200,6 +2200,10 @@ class DataService {
         return this.doPut('ch/saveChCca', params);
     }
 
+    saveChEvaluation(params) {
+        return this.doPut('ch/saveEvaluation', params);
+    }
+
     // sortNcApprovals(params) {
     //     return this.doPut('nc/sortApprovals', params);
     // }
@@ -5511,6 +5515,9 @@ class DataService {
     getGtMenuItemAccess(params) {
         return this.doPut("getGtMenuItemAccess", params);
     }
+    getGtPwadmin(params) {
+        return this.doPut("gt/getGtPwadmin", params);
+    }
     listGTMaster(params) {
         return this.doPut("gt/getGtMaster", params);
     }
@@ -5940,6 +5947,10 @@ class DataService {
         return this.doPut('ip/updateIpDefaultCriteria', params);
     }
 
+    reverseInspectionRecord(params) {
+        return this.doPut("/ip/reverseInspectionRecord", params);
+    }
+
     getCaListForEsca(params) {
         return this.doPut('caGeneral/getCaListForEsca', params);
     }
@@ -6082,6 +6093,48 @@ class DataService {
 
     updateTmEscalation(params) {
         return this.doPut('tm/updateTmEscalation', params);
+    }
+
+    // tm
+    getTmSkillLevelQueryResult(params) {
+        return this.doPut('/tm/getTmSkillLevelQueryResult', params);
+    }
+
+    getSkillTrainingGridData(params) {
+        return this.doPut('/tm/getSkillTrainingGridData', params);
+    }
+
+    saveUpdateDeleteSkillLevelRecord(params) {
+        return this.doPut('/tm/saveUpdateDeleteTmSkillLevel', params);
+    }
+
+    saveOrUpdateCorrectiveActionModule(params) {
+        return this.doPut('savecorrectiveactionmoduledata', params);
+    }
+
+    getTmJobCodeList(params) {
+        return this.doPut('tm/getTmJobCodeList', params);
+    }
+
+    getTmJobCodeToSkillRelationList(params) {
+        return this.doPut('tm/getTmJobCodeToSkillRelationList', params);
+    }
+
+    updateSaveTmJobCodeToSkillRelation(params) {
+        return this.doPut('tm/updateSaveTmJobCodeToSkillRelation', params);
+    }
+
+    saveOrUpdateComplaintHandlingModule(params) {
+        return this.doPut('savecomplainthandlingmoduledata', params);
+    }
+    
+    saveOrUpdateAuditManagementModule(params) {
+        return this.doPut('saveauditmanagementmoduledata', params);
+    }
+
+    
+    saveUpdateClassScheduling(params) {
+        return this.doPut('tm/saveOrUpdateClassScheduling', params);
     }
 
     static factory($q, $http, restService) {

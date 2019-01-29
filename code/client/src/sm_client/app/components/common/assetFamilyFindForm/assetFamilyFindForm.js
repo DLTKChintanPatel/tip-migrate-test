@@ -1,3 +1,4 @@
+// LINT_TAG 3768306E9B58E437672EDC9AF9B4FCB67EAD848D4DA2AC19547DE770935255A8
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -13,6 +14,6 @@ import TipqaUi from '../../common/tipqaUi/tipqaUi';
 let assetFamilyFindFormModule = angular.module('workcenterfindform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'
 ])
-.directive('tipworkcenterfindform', assetFamilyFindFormComponent);
+.directive('tipassetFamilyfindform', assetFamilyFindFormComponent);
 
 export default assetFamilyFindFormModule;

@@ -1,4 +1,4 @@
-// LINT_TAG 45D6FAA34D8AC37704C0765DB2D480BBA2120F457148DE4E7161B2C0068457DE
+// LINT_TAG FC8103195BDFA40CF3584BAA1A1AACCAD8B156E8B0DA1182F6A702DC534DD8C2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -38,7 +38,7 @@ class CriticalityCodeFindFormController {
     }
 
     findCriticalityCodeCodes() {
-        angular.element('#findCriticalityCodeQueryResult').trigger('click');
+        angular.element('#findCritResult').trigger('click');
         this.criticalityCodeListGridData = [];
         let params = {
             toolCriticalityCode: this.findForm.toolCriticalityCode,
@@ -98,12 +98,6 @@ class CriticalityCodeFindFormController {
                 alignment: 'center',
                 dataField: 'criticalityCode',
                 caption: 'Login Id',
-                cellTemplate: (container, options) => {
-                    if (options.data.criticalityCode) {
-                        container.append(`${options.data.criticalityCode} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCriticalityCode(${options.rowIndex})"></i>`)(this.$scope));
-                    }
-                }
             },
             {
                 alignment: 'center',
@@ -205,6 +199,7 @@ export function openCriticalityCodeFindForm(pageScope, selectionModeMultiple) {
     } else {
         multiSelect = false;
     }
+    openTab(event, 'findCriticalityCodeQuery');
 
 }
 
