@@ -2463,9 +2463,11 @@ public class ReceivingInspectionService {
         if(riRecord.getLotQty().compareTo(BigDecimal.ONE) < 0) {
             response.setMessage("LOT_QUANTITY_CANNOT_BE_ZERO");
             return response;
-        } else if(riRecord.getLotQty().compareTo(riRecord.getQtyOpen().add(riRecord.getQtyAccepted()).add(riRecord.getQtyRejected()).add(riRecord.getQtyScrap()).add(riRecord.getQtyMrb()).add(riRecord.getQtyDestroyed())) != 0) {
-            response.setMessage("SUM_OF_QUANTITIES_MUST_EQUAL_LOT_QUANTITY");
-            return response;            
+            
+            //njp: 1/29/19 - From maintenance perspective this validation is not true hence removed
+//        } else if(riRecord.getLotQty().compareTo(riRecord.getQtyOpen().add(riRecord.getQtyAccepted()).add(riRecord.getQtyRejected()).add(riRecord.getQtyScrap()).add(riRecord.getQtyMrb()).add(riRecord.getQtyDestroyed())) != 0) {
+//            response.setMessage("SUM_OF_QUANTITIES_MUST_EQUAL_LOT_QUANTITY");
+//            return response;            
         } else if(isNullorEmpty(riRecord.getReceiverNum()) || "".equals(riRecord.getReceiverNum().trim())) {
             response.setMessage("PLEASE_ENTER_A_RECEIVER_NUMBER");
             return response;
