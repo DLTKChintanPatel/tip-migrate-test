@@ -4,7 +4,7 @@ var parentScope = {};
 var currentScope = {};
 
 import lodash from "lodash";
-class correctiveActionModuleController {
+class CorrectiveActionModuleController {
     constructor($stateParams, $state, $q, $scope, dataService) {
         this.name = 'correctiveActionModule';
         this.dataService = dataService;
@@ -139,4 +139,4 @@ export function openCorrectiveActionModule(pageScope) {
     currentScope.initializeData();
 }
 
-export default correctiveActionModuleController;
+export default CorrectiveActionModuleController;
