@@ -1,3 +1,4 @@
+// LINT_TAG 5EB4881642F98FDA8BEFD108B3DEC4B89935E0363724E4462D9AE67879CC5575
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,10 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GTransactLog;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.service.UserInfo;
-import java.lang.reflect.Field;
-import java.sql.Clob;
 import java.util.Date;
-import net.sf.saxon.functions.CurrentDateTime;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
