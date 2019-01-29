@@ -1,4 +1,4 @@
-// LINT_TAG 32B0C84074E5C7A3BA38525E379C5B9E5DC228CC473AB67173F45EB72E47E444
+// LINT_TAG 575FB9158620B2AF428D0398AE3A51B55B5919A378C516B06D390CAF8CD02E57
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6115,6 +6115,10 @@ class DataService {
 
     saveOrUpdateComplaintHandlingModule(params) {
         return this.doPut('savecomplainthandlingmoduledata', params);
+    }
+    
+    saveOrUpdateAuditManagementModule(params) {
+        return this.doPut('saveauditmanagementmoduledata', params);
     }
 
     
