@@ -1,4 +1,4 @@
-// LINT_TAG C9AA984F69A740880114EA5F815157094F3C55C055238E3C5702A1D7A31C3838
+// LINT_TAG 98C69BBF1B0F3ADACA4A5DDFC67671FA4586E8C6E96876F2A2F46837A095F7F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,6 @@ package com.tiptech.tipqadatamodel.aspect;
 
 import java.util.Arrays;
 import org.aspectj.lang.ProceedingJoinPoint;
-import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.aspectj.lang.annotation.Pointcut;
@@ -56,7 +55,7 @@ public class LoggingDAOAspect {
 //    }
 //
 
-   @Around("execution(* com.tiptech.tipqadatamodel.dao.BusinessUnitDAO.getLoginAlias(..))")
+   //@Around("execution(* com.tiptech.tipqadatamodel.dao.BusinessUnitDAO.getLoginAlias(..))")
    public Object loggingDAOAdviceAround(ProceedingJoinPoint joinPoint) throws Throwable {
        
        Object result = null;
