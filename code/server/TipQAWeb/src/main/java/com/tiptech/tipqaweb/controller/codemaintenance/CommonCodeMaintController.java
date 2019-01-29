@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
+import com.tiptech.tipqadatamodel.aspect.AspectUtils;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierResponseDTO;
@@ -1638,7 +1639,7 @@ public class CommonCodeMaintController {
     }
 
     @RequestMapping(value = "/cm/assetLimitation", method = RequestMethod.PUT)
-    public AssetLimitationResponseListDTO getAssetLimitation(@RequestBody AssetLimitationRequestDTO req) throws IllegalArgumentException, IllegalAccessException {
+    public AssetLimitationResponseListDTO getAssetLimitation(@RequestBody AssetLimitationRequestDTO req) throws IllegalArgumentException, IllegalAccessException, Exception {
         AssetLimitationResponseListDTO response = null;
         try {
             if (req != null && req.validate()) {
@@ -1650,7 +1651,7 @@ public class CommonCodeMaintController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-//          AspectUtils.getFieldNamesAndValues(req, response);
+             AspectUtils.getFieldNamesAndValues(req, response);
         return response;
         
     }

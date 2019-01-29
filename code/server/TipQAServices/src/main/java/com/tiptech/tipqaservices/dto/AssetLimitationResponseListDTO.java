@@ -23,6 +23,13 @@ public class AssetLimitationResponseListDTO extends BaseDTO {
     public void setGtToolLimitationsList(List<AssetLimitationResponseDTO> gtToolLimitationsList) {
         this.gtToolLimitationsList = gtToolLimitationsList;
     }
+
+    @Override
+    public String toString() {
+        return "AssetLimitationResponseListDTO{" + "gtToolLimitationsList=" + gtToolLimitationsList + '}';
+    }
+    
+    
     
     
 }
