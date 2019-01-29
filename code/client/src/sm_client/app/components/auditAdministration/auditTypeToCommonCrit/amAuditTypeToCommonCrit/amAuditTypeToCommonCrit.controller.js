@@ -1,4 +1,4 @@
-// LINT_TAG 501A80EE02F7DA8DD0DDA1A555303C3B36C2C0F4E9CD5C7830B488160142A1A1
+// LINT_TAG CCFF303E889661A579FAA017D7FA3F8E7E48B4A3A574723B9BBBDE028BD399DD
 'use strict';
 import $log from 'hlog';
 import AuditTypeToCommonRelationController from '../amAuditTypeToCommonRelation.controller';
@@ -135,11 +135,15 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
             $log.info('onRowClick', e);
             if (!this.relationDataEdited) {
                 this.currentSelectedRecord = e.data;
-                if (e.rowType != 'data')
-                    return;
-                e.rowElement.addClass('myRow').data('keyValue', e.key);
             }
             this.changeSelectedRow();
+        }
+        
+        gridConfig['onRowPrepared'] = (e) => {
+            $log.info('rowPrepared', e);
+            if (e.rowType != 'data')
+                return;
+            e.rowElement.addClass('myRow').data('keyValue', e.key);
         }
 
         let superCustomizeColumns = gridConfig.customizeColumns;
