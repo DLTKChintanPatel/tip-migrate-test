@@ -1,19 +1,25 @@
-// LINT_TAG 8AAF6A36E3EFC98AF26DEF7B6D44F21937DF20E758895683F5F5911CABD3A910
+// LINT_TAG A4DF0C49DDC7A1BDA1EA281A35913F0BA63F03B17C983625574CDE3875C7897B
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AmPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveAccessControlModuleDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveResponceDTO;
 import com.tiptech.tipqadatamodel.dto.ModuleSetupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPwadminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveAuditManagementModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveComplaintHandlingModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveCorrectiveActionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceivingInspectionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -38,50 +44,49 @@ import org.springframework.web.bind.annotation.RestController;
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-
 @RestController(value = "AccessController")
 public class AccessController {
-    
+
     final static Logger logger = LogManager.getLogger(AccessController.class);
-    
+
     @Autowired
     private AccessService accessService;
-    
+
     @Autowired
     private UserService userService;
-    
+
     @RequestMapping(value = "/getsecuritygrouplist", method = RequestMethod.PUT)
     public SecurityGroupListResponseDTO getSecurityGroupList(@RequestBody SecurityGroupListRequestDTO request) {
         SecurityGroupListResponseDTO response = null;
-        
-        try{
+
+        try {
             response = accessService.getSecurityGroupList(request);
-        } catch(Exception e) {
+        } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SecurityGroupListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        
+
         return response;
     }
-    
+
     @RequestMapping(value = "/getmenuitemaccesslist", method = RequestMethod.PUT)
     public AcMenuItemListResponseDTO getSecurityGroupList(@RequestBody MenuItemAccessRequestDTO request) {
         AcMenuItemListResponseDTO response = null;
-        
-        try{
+
+        try {
             response = accessService.getMenuItemAccessList(request);
-        } catch(Exception e) {
+        } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AcMenuItemListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        
+
         return response;
     }
-    
+
     @RequestMapping(value = "/saveaccesscontrolmoduledata", method = RequestMethod.PUT)
     public AccessControlModuleResponseDTO saveOrUpdateAccessControlModule(@RequestBody SaveAccessControlModuleDTO request) {
         AccessControlModuleResponseDTO response = null;
@@ -99,25 +104,25 @@ public class AccessController {
     @RequestMapping(value = "/savemenuitemaccesslist", method = RequestMethod.PUT)
     public MenuItemAccessSaveResponceDTO saveOrUpdateModuleAccess(@RequestBody SaveModuleAccessRequestDTO request) {
         MenuItemAccessSaveResponceDTO response = null;
-        
-        try{
+
+        try {
             response = accessService.saveOrUpdateModuleAccess(request);
-        } catch(Exception e) {
+        } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new MenuItemAccessSaveResponceDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        
+
         return response;
     }
-    
+
     @RequestMapping(value = "/getmodulesetupdata", method = RequestMethod.PUT)
     public BaseDTO getModuleSetupData(@RequestBody ModuleSetupRequestDTO request) {
         BaseDTO response = null;
-        
-        try{
-            switch(request.getModuleType()){
+
+        try {
+            switch (request.getModuleType()) {
                 case "AC":
                     response = accessService.getAccessControlModuleData(request);
                     break;
@@ -127,18 +132,28 @@ public class AccessController {
                 case "RI":
                     response = accessService.getReceivingInspectionModuleData(request);
                     break;
-                default: break;
+                case "CA":
+                    response = accessService.getCorrectiveActionData(request);
+                    break;
+                case "CH":
+                    response = accessService.getComplaintHandlingModuleData(request);
+                    break;
+                case "AM":
+                    response = accessService.getAuditManagementModuleData(request);
+                    break;
+                default:
+                    break;
             }
-        } catch(Exception e) {
+        } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        
+
         return response;
     }
-    
+
     @RequestMapping(value = "/savenonconformancemoduledata", method = RequestMethod.PUT)
     public ncPwAdminResponseDTO saveOrUpdateNonConformanceModule(@RequestBody SaveNonConformanceModuleDTO request) {
         ncPwAdminResponseDTO response = null;
@@ -154,7 +169,7 @@ public class AccessController {
     }
 
     @RequestMapping(value = "/savereceivinginspectionmoduledata", method = RequestMethod.PUT)
-    public RiPwadminResponseDTO saveOrUpdateNonConformanceModule(
+    public RiPwadminResponseDTO saveOrUpdateReceivingInspectionModule(
             @RequestBody SaveReceivingInspectionModuleDTO request) {
         RiPwadminResponseDTO response = null;
         try {
@@ -167,7 +182,52 @@ public class AccessController {
         }
         return response;
     }
-    
+
+    @RequestMapping(value = "/savecorrectiveactionmoduledata", method = RequestMethod.PUT)
+    public caPwAdminResponseDTO saveOrUpdateCorrectiveActionModule(
+            @RequestBody SaveCorrectiveActionModuleDTO request) {
+        caPwAdminResponseDTO response = null;
+        try {
+            response = accessService.saveOrUpdateCorrectiveActionModule(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new caPwAdminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/savecomplainthandlingmoduledata", method = RequestMethod.PUT)
+    public ChPwadminResponseDTO saveOrUpdateComplaintHandlingmoduleModule(
+            @RequestBody SaveComplaintHandlingModuleDTO request) {
+        ChPwadminResponseDTO response = null;
+        try {
+            response = accessService.saveOrUpdateComplaintHandlingModule(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ChPwadminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/saveauditmanagementmoduledata", method = RequestMethod.PUT)
+    public AmPwadminResponseDTO saveOrUpdateAuditManagementModule(
+            @RequestBody SaveAuditManagementModuleDTO request) {
+        AmPwadminResponseDTO response = null;
+        try {
+            response = accessService.saveOrUpdateAuditManagementModule(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AmPwadminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+}
+
     @RequestMapping(value = "/getAllowedModules", method = RequestMethod.PUT)
     AllowedModulesResponseDTO getAllowedModules(@RequestBody AllowedModulesRequestDTO request) {
         AllowedModulesResponseDTO response = null;
@@ -183,7 +243,7 @@ public class AccessController {
 
         return response;
     }
-    
+
     @RequestMapping(value = "/ac/pwAdmin", method = RequestMethod.PUT)
     public @ResponseBody
     AcPwadminResponseDTO getAcPwadmin(@RequestBody pwAdminRequestDTO request) {
@@ -199,9 +259,10 @@ public class AccessController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/getGtMenuItemAccess", method = RequestMethod.PUT)
-    public @ResponseBody MenuItemAccessMapRespDTO getGtMenuItemAccess(@RequestBody GtMenuItemAccessRequestDTO request) {
+    public @ResponseBody
+    MenuItemAccessMapRespDTO getGtMenuItemAccess(@RequestBody GtMenuItemAccessRequestDTO request) {
         MenuItemAccessMapRespDTO response = null;
         try {
             if (request != null && request.validate()) {
@@ -214,5 +275,5 @@ public class AccessController {
         }
         return response;
     }
-    
+
 }

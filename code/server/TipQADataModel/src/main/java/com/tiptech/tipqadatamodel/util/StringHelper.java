@@ -1,4 +1,4 @@
-// LINT_TAG 8412432A742F9CFAF91753570253D24EF411C4E1D3F02EDCE175C0C02E10F84C
+// LINT_TAG A666B56082483F9187D1CA20C47A7C9CAC23042506015D90228F156210DAB8A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -107,6 +107,14 @@ public final class StringHelper {
             }
         }
         return build.toString();
+    }
+    
+    public static String stringToSQLString(String in) {
+        StringBuilder out = new StringBuilder(1024);
+        out.append("'");
+        out.append(in.replace("'", "''"));
+        out.append("'");
+        return out.toString();
     }
     
     public static String toInitialCaps(String aValue) {

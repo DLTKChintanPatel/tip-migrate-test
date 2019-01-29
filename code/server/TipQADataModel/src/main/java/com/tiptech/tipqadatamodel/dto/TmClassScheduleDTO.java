@@ -1,8 +1,11 @@
+// LINT_TAG C8EB7929B4F95FEFF541E8A430C93622DCF0C0F25AA87234F9E5BC8789B86530
 
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -38,6 +41,7 @@ public class TmClassScheduleDTO {
     private Long tcMtsn;
     private long attachmentGrp;
     private String businessUnit;
+    @JsonProperty("RStatus")
     private String RStatus;
     private long revision;
     private String whoModified;
@@ -51,48 +55,13 @@ public class TmClassScheduleDTO {
     private String refresherCourseOnly;
     private String gradeParams;
     private String updatePersonnelToSkillRel;
-    
     //TmCourseTemplates
     private String courseDesc;
-    
     //GInspSkillLevel
     private String skillDesc;
-    //TmClassSchedule
-    private long tmClassSchedulePk;
-    private long classScheduleSn;
-    //private long trainingClassSn;
-    private String personnelId;
-    private Date dateAdded;
-    private String scheduled;
-    private String confirmed;
-    private String attendance;
-    private String reasonForAbsence;
-    private Long csMtsn;
-    //private long attachmentGrp;
-    //private String businessUnit;
-    private String reasonModified;
-   // private long revision;
-    //private String whoModified;
-    //private Date dateModified;
-    private String testScore;
-    private Date dateTested;
-    private Date dateClassTaken;
-    private String testResults;
     
-    //TmPersonnel
-    private String loginid;
-    private String firstname;
-    private String lastname;
-    
-    //TmPersonnelBum
-    private String supervisor;
-    
-    //
-    private Date dateSkillObtained;
-    private Date dateSkillExpires;
-    private Date dateExtended;
-    
-    
+    private List<TmSchedulingDTO> tmSchedulingDTO;
+
     public long getTmTrainingClassPk() {
         return tmTrainingClassPk;
     }
@@ -428,174 +397,13 @@ public class TmClassScheduleDTO {
     public void setSkillDesc(String skillDesc) {
         this.skillDesc = skillDesc;
     }
-    
-    public long getTmClassSchedulePk() {
-        return tmClassSchedulePk;
+
+    public List<TmSchedulingDTO> getTmSchedulingDTO() {
+        return tmSchedulingDTO;
     }
 
-    public void setTmClassSchedulePk(long tmClassSchedulePk) {
-        this.tmClassSchedulePk = tmClassSchedulePk;
+    public void setTmSchedulingDTO(List<TmSchedulingDTO> tmSchedulingDTO) {
+        this.tmSchedulingDTO = tmSchedulingDTO;
     }
-
-    public long getClassScheduleSn() {
-        return classScheduleSn;
-    }
-
-    public void setClassScheduleSn(long classScheduleSn) {
-        this.classScheduleSn = classScheduleSn;
-    }
-
-    public String getPersonnelId() {
-        return personnelId;
-    }
-
-    public void setPersonnelId(String personnelId) {
-        this.personnelId = personnelId;
-    }
-
-    public Date getDateAdded() {
-        return dateAdded;
-    }
-
-    public void setDateAdded(Date dateAdded) {
-        this.dateAdded = dateAdded;
-    }
-
-    public String getScheduled() {
-        return scheduled;
-    }
-
-    public void setScheduled(String scheduled) {
-        this.scheduled = scheduled;
-    }
-
-    public String getConfirmed() {
-        return confirmed;
-    }
-
-    public void setConfirmed(String confirmed) {
-        this.confirmed = confirmed;
-    }
-
-    public String getAttendance() {
-        return attendance;
-    }
-
-    public void setAttendance(String attendance) {
-        this.attendance = attendance;
-    }
-
-    public String getReasonForAbsence() {
-        return reasonForAbsence;
-    }
-
-    public void setReasonForAbsence(String reasonForAbsence) {
-        this.reasonForAbsence = reasonForAbsence;
-    }
-
-    public Long getCsMtsn() {
-        return csMtsn;
-    }
-
-    public void setCsMtsn(Long csMtsn) {
-        this.csMtsn = csMtsn;
-    }
-
-    public String getReasonModified() {
-        return reasonModified;
-    }
-
-    public void setReasonModified(String reasonModified) {
-        this.reasonModified = reasonModified;
-    }
-
-    public String getTestScore() {
-        return testScore;
-    }
-
-    public void setTestScore(String testScore) {
-        this.testScore = testScore;
-    }
-
-    public Date getDateTested() {
-        return dateTested;
-    }
-
-    public void setDateTested(Date dateTested) {
-        this.dateTested = dateTested;
-    }
-
-    public Date getDateClassTaken() {
-        return dateClassTaken;
-    }
-
-    public void setDateClassTaken(Date dateClassTaken) {
-        this.dateClassTaken = dateClassTaken;
-    }
-
-    public String getTestResults() {
-        return testResults;
-    }
-
-    public void setTestResults(String testResults) {
-        this.testResults = testResults;
-    }
-
-    public String getLoginid() {
-        return loginid;
-    }
-
-    public void setLoginid(String loginid) {
-        this.loginid = loginid;
-    }
-
-    public String getFirstname() {
-        return firstname;
-    }
-
-    public void setFirstname(String firstname) {
-        this.firstname = firstname;
-    }
-
-    public String getLastname() {
-        return lastname;
-    }
-
-    public void setLastname(String lastname) {
-        this.lastname = lastname;
-    }
-
-    public String getSupervisor() {
-        return supervisor;
-    }
-
-    public void setSupervisor(String supervisor) {
-        this.supervisor = supervisor;
-    }
-
-    public Date getDateSkillObtained() {
-        return dateSkillObtained;
-    }
-
-    public void setDateSkillObtained(Date dateSkillObtained) {
-        this.dateSkillObtained = dateSkillObtained;
-    }
-
-    public Date getDateSkillExpires() {
-        return dateSkillExpires;
-    }
-
-    public void setDateSkillExpires(Date dateSkillExpires) {
-        this.dateSkillExpires = dateSkillExpires;
-    }
-
-    public Date getDateExtended() {
-        return dateExtended;
-    }
-
-    public void setDateExtended(Date dateExtended) {
-        this.dateExtended = dateExtended;
-    }
-    
     
 }

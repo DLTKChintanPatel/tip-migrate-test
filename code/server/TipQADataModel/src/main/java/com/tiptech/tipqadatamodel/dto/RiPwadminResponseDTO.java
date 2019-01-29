@@ -1,4 +1,4 @@
-// LINT_TAG 6AE41296E16111B326162A013E97C42DE849238F9881D22C158D8A2E5A739857
+// LINT_TAG 82B2094A511B203E3F47C174B8DB2753DF9D12AE3A12F5837557EFB4991E2750
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,8 +19,8 @@ public class RiPwadminResponseDTO extends BaseDTO{
         return riPwadmin;
     }
 
-    public void setRiPwadmin(RiPwadmin ncPwAdmin) {
-        this.riPwadmin = ncPwAdmin;
+    public void setRiPwadmin(RiPwadmin riPwadmin) {
+        this.riPwadmin = riPwadmin;
     }
 
     public String getMessage() {

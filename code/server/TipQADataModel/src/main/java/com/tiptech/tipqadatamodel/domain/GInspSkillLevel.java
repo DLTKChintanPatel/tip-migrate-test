@@ -53,6 +53,12 @@ public class GInspSkillLevel  extends DomainBase {
      private String RStatus;
      //NonDbField
      private String prereqSkill;
+     private String isAttachmentRevised;
+     private String isCommentTextRevised;
+     private String commentText;
+     private String isTrainingTextRevised;
+     private String trainingText;
+     
 
     public GInspSkillLevel() {
     }
@@ -100,6 +106,9 @@ public class GInspSkillLevel  extends DomainBase {
         if(element.length == 40){
             this.prereqSkill = (String)element[39];
         }
+        this.isAttachmentRevised = "F";
+        this.isCommentTextRevised = "F";
+        this.isTrainingTextRevised = "F";
     }
 
 	
@@ -447,6 +456,46 @@ public class GInspSkillLevel  extends DomainBase {
 
     public void setPrereqSkill(String prereqSkill) {
         this.prereqSkill = prereqSkill;
+    }
+
+    public String getIsAttachmentRevised() {
+        return isAttachmentRevised;
+    }
+
+    public void setIsAttachmentRevised(String isAttachmentRevised) {
+        this.isAttachmentRevised = isAttachmentRevised;
+    }
+
+    public String getIsCommentTextRevised() {
+        return isCommentTextRevised;
+    }
+
+    public void setIsCommentTextRevised(String isCommentTextRevised) {
+        this.isCommentTextRevised = isCommentTextRevised;
+    }
+
+    public String getCommentText() {
+        return commentText;
+    }
+
+    public void setCommentText(String commentText) {
+        this.commentText = commentText;
+    }
+
+    public String getIsTrainingTextRevised() {
+        return isTrainingTextRevised;
+    }
+
+    public void setIsTrainingTextRevised(String isTrainingTextRevised) {
+        this.isTrainingTextRevised = isTrainingTextRevised;
+    }
+
+    public String getTrainingText() {
+        return trainingText;
+    }
+
+    public void setTrainingText(String trainingText) {
+        this.trainingText = trainingText;
     }
 
 

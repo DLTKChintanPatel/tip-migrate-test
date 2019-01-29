@@ -1,4 +1,4 @@
-// LINT_TAG 475B7D6A5528DA1586C0C94FD763E8CC91BC149D3E67AA8F2911ADF05D1F45B4
+// LINT_TAG E3AF44404E294AAE141CEAA11E4A2E36A78DA66350551E307DC8F3CCD49AADE3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -280,7 +280,11 @@ import com.tiptech.tipqaservices.dto.GtMasterUsageResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterUsageResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtPreventMaintenanceResponseDTO;
 import com.tiptech.tipqaservices.dto.GtPreventMaintenanceResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtProcessAllowedListDTO;
+import com.tiptech.tipqaservices.dto.GtProcessResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtProgramToLoginResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtPwadminRequestDTO;
+import com.tiptech.tipqaservices.dto.GtPwadminResponseDTO;
 import com.tiptech.tipqaservices.dto.GtRepairCdResponseDTO;
 import com.tiptech.tipqaservices.dto.GtRepairCdResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtRepairResponseDTO;
@@ -347,6 +351,27 @@ public class CommonCodeMaintController {
 
     @Autowired
     private FactoryService factoryService;
+    
+    @RequestMapping(value = "gt/getGtPwadmin", method = RequestMethod.PUT)
+    public GtPwadminResponseDTO getGtPwadmin(@RequestBody GtPwadminRequestDTO req) {
+        GtPwadminResponseDTO response = null;
+        try {
+            if(req == null) {
+                response = new GtPwadminResponseDTO();
+                response.setMessage("No requrest information passed.");
+                return response;
+            }
+            if(req.validate()) {
+                response = commonCodeMaintService.getGtPwadmin(req);
+            }
+        } catch (Throwable e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtPwadminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 
     @RequestMapping(value = "/cm/listFactoryCodes", method = RequestMethod.PUT)
     public FactoryCodeListResponseDTO listFactoryCodes(@RequestBody ListFactoryCodeRequestDTO req) {
@@ -1614,7 +1639,7 @@ public class CommonCodeMaintController {
     }
 
     @RequestMapping(value = "/cm/assetLimitation", method = RequestMethod.PUT)
-    public AssetLimitationResponseListDTO getAssetLimitation(@RequestBody AssetLimitationRequestDTO req) throws IllegalArgumentException, IllegalAccessException {
+    public AssetLimitationResponseListDTO getAssetLimitation(@RequestBody AssetLimitationRequestDTO req) throws IllegalArgumentException, IllegalAccessException, Exception {
         AssetLimitationResponseListDTO response = null;
         try {
             if (req != null && req.validate()) {
@@ -1626,7 +1651,7 @@ public class CommonCodeMaintController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-//          AspectUtils.getFieldNamesAndValues(req, response);
+             AspectUtils.getFieldNamesAndValues(req, response);
         return response;
         
     }
@@ -2472,6 +2497,22 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/gt/queryGtProcess", method = RequestMethod.PUT)
+    public GtProcessResponseListDTO queryGtProcess(@RequestBody QueryRequestDTO req) {
+        GtProcessResponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.queryGtProcess(req);
+            }
+        } catch (Throwable e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtProcessResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 
     @RequestMapping(value = "/gt/saveOrUpdateGtmaster", method = RequestMethod.PUT)
     public GtMasterResponseDTO saveOrupdateGtmaster(@RequestBody GtMasterRequestDTO request) {
@@ -2818,6 +2859,21 @@ public class CommonCodeMaintController {
         return response;
 
     }
+    
+    @RequestMapping(value = "/gt/getAllowedPairs", method = RequestMethod.PUT)
+    public GtProcessAllowedListDTO getAllowedPairs() {
+        GtProcessAllowedListDTO response = null;
+        try {
+            response = commonCodeMaintService.getAllowedPairs();
+        } catch (Throwable e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtProcessAllowedListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/cm/deleteGtCommCrit", method = RequestMethod.PUT)
     public GtCommCritResponseDTO deleteGtCommCrit(@RequestBody GtCommCritRequestDTO req) {
          GtCommCritResponseDTO response = null;

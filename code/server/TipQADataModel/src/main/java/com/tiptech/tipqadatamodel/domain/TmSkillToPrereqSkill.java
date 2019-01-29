@@ -15,8 +15,19 @@ public class TmSkillToPrereqSkill  extends DomainBase {
      private String businessUnit;
      private String prereqSkill;
      private String origBusinessUnit;
+     // Non Db Field
+     private String skillLevelDesc;
 
     public TmSkillToPrereqSkill() {
+    }
+    
+    public TmSkillToPrereqSkill(Object[] element) {
+        this.skillLevel = (String)element[0];
+        this.businessUnit = (String) element[1];
+        this.prereqSkill = (String) element[2];
+        this.origBusinessUnit = (String) element[3];
+        this.tmSkillToPrereqSkillPk = (element[4] != null)? ((Number)element[4]).longValue(): 0;
+        this.skillLevelDesc = (String) element[5];
     }
 
     public TmSkillToPrereqSkill(long tmSkillToPrereqSkillPk, String skillLevel, String businessUnit, String prereqSkill, String origBusinessUnit) {
@@ -61,6 +72,14 @@ public class TmSkillToPrereqSkill  extends DomainBase {
     
     public void setOrigBusinessUnit(String origBusinessUnit) {
         this.origBusinessUnit = origBusinessUnit;
+    }
+
+    public String getSkillLevelDesc() {
+        return skillLevelDesc;
+    }
+
+    public void setSkillLevelDesc(String skillLevelDesc) {
+        this.skillLevelDesc = skillLevelDesc;
     }
 
 
