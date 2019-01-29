@@ -1,4 +1,4 @@
-// LINT_TAG 4BA786139415EB615302EBFA684A43648C6739ED0EBB20853B20BA70699D4134
+// LINT_TAG 33EF3308DA646D25D7AD6E37608B9FF3BEA0549B5AEF93B61B8F25E2FF23A9F7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3133,7 +3133,8 @@ public class ReceivingInspectionService {
         riSetup.setBusinessUnit(businessUnit);
         setRiSetupDefaults(riSetup);
         setRiSetupRequired(riSetup);
-
+        riSetup.setRevisedBy(userInfo.getLoginId());
+        riSetup.setRevisionDate(dateUtils.getCurrentDBDate());
         sn++;
         riSetup.setRisetupSn(sn);
         //
