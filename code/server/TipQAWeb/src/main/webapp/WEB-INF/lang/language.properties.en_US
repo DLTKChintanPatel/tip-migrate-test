@@ -2085,7 +2085,6 @@ PO_OR_WO_NUMBER = PO or WO Number
 PO_PERCENT_EARLY = PO % Early
 PO_PERCENT_LATE = PO % Late
 PO_PERCENT_OUTSTANDING = PO % Outstanding
-PO_PRIORITY_RATING = Po Priority Rating
 PO_QUANTITY_EARLY = PO Quantity Early
 PO_QUANTITY_LATE = PO Quantity Late
 PO_QUANTITY_ORDERED = PO Quantity Ordered
@@ -3476,7 +3475,7 @@ ALTERNATE_REJECTION_DOCUMENT = Alternate Rejection Document
 HAS_INSPECTORS_REMARK_ATTACHMENT = Has Inspector Remark Attachment
 PO_CONTRACT_HEADER = PO Contract Header
 PO_CONTRACT_LINE_ITEM = PO Contract Line Item
-PO_PRIORITY_RATING = Po Priority Rating
+PO_PRIORITY_RATING = PO Priority Rating
 SALES_ORDER_NUMBER = Sales Order Number
 SALES_ORDER_LINE_NUMBER Sales Order Line Number
 SKIPPABLE = Skippable
