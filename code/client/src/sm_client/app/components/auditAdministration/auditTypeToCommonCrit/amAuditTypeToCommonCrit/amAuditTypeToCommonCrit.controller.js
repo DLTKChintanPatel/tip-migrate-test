@@ -1,4 +1,4 @@
-// LINT_TAG CD2978ED5F62E795F3BEEC96CDBD87E9D82CEA7BEAB1B632F7B1DBA06BB7B87B
+// LINT_TAG 78D28D28E939977051B49223B38DEA50D20572B14CAB4D4E1CCC679187235098
 'use strict';
 import $log from 'hlog';
 import AuditTypeToCommonRelationController from '../amAuditTypeToCommonRelation.controller';
@@ -446,6 +446,7 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
     rowCancelChanges() {
         this.amAuditTypeToCommonCritListGridData = angular.copy(this.originalGridData);
         this.relationDataEdited = false;
+        this.relationNewRecord = false;
         this.refreshMapSource();
 
         if (this.amAuditTypeToCommonCritListGridData.length) {

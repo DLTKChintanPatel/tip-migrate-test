@@ -1,4 +1,4 @@
-// LINT_TAG 77C370CAC516513949FC2CFACF15028E5884F87BBE1A2005B248537822DDFF91
+// LINT_TAG EE55FF441A8A8B32EA2F9866C3742E96216633C8829FF9A6A3303BE9ACA1ABAB
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../amCommodityToCommonRelation.controller';
@@ -451,6 +451,7 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
 
     rowCancelChanges() {
         this.relationDataEdited = false;
+        this.relationNewRecord = false;
         this.amCommodityToCommonCritListGridData = angular.copy(this.originalGridData);
         this.refreshMapSource();
 

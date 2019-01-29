@@ -1,4 +1,4 @@
-// LINT_TAG 25CCA3AE65938E1F40EDEBAB64EB24358A36A4923C9200346F79E0D52438E84F
+// LINT_TAG A16CE4BE62760060F83D9A9649713C72BAF4FA6E2E9DAC6A7AF80F4904ABBA31
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelation from '../amProcessToCommonRelation.controller';
@@ -455,6 +455,7 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
     rowCancelChanges() {
         this.amProcessToCommonCritListGridData = angular.copy(this.originalGridData);
         this.relationDataEdited = false;
+        this.relationNewRecord = false;
         this.refreshMapSource();
 
         if (this.amProcessToCommonCritListGridData.length) {

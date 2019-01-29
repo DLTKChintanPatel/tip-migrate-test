@@ -1,4 +1,4 @@
-// LINT_TAG FFD4331B14ED85FDFCD2763C76A9C3B4999694C96858170BA8655C6804CCCA56
+// LINT_TAG 3047270D2A1B4492227C1254EFB109F541160990CBFC22BBCC7257A8CDC2E8A9
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../amPartGroupToCommonRelation.controller';
@@ -443,6 +443,7 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
     rowCancelChanges() {
         this.amPartGroupToCommonCritListGridData = angular.copy(this.originalGridData);
         this.relationDataEdited = false;
+        this.relationNewRecord = false;
         this.refreshMapSource();
 
         if (this.amPartGroupToCommonCritListGridData.length) {
