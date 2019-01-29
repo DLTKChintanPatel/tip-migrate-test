@@ -1,4 +1,4 @@
-// LINT_TAG 2087CA302B084E46749E9EC0D652842FF6E2CD6C8FA0D613608E982E810CD294
+// LINT_TAG 5177F46E24BC214B3E307EA8B4D94D3F5189AFA209DFCBBCB82B27B4BB90877D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1283,6 +1283,14 @@ class DataService {
 
     validateIpSpecCritList(params) {
         return this.doPut('ipMaintenance/validateIpSpecCritList', params);
+    }
+
+    validateRiSpecCritList(params) {
+        return this.doPut('ri/validateRiSpecCritList', params);
+    }
+
+    createMultipleRiCriteriaFromCopyWiz(params) {
+        return this.doPut('ri/createMultipleRiCriteriaFromCopyWiz', params);
     }
 
     getIpCriteriaHistory(params) {
@@ -4796,6 +4804,9 @@ class DataService {
         return this.doPut("ri/getRiCriteriaList", params);
     }
 
+    getRiSpecCriteriaList(params) {
+        return this.doPut("ri/getRiSpecCriteriaList", params);
+    }
     getRiCommonCriteriaList(params){
         return this.doPut("/ri/commonCriteriaQuery", params);
     }
