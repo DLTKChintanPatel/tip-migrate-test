@@ -98,17 +98,6 @@ class AssetFamilyFindFormController {
                 alignment: 'center',
                 dataField: 'assetFamily',
                 caption: 'Login Id',
-                cellTemplate: (container, options) => {
-                    if (options.data.assetFamily) {
-                        container.append(`${options.data.assetFamily} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssetFamily(${options.rowIndex})"></i>`)(this.$scope));
-                    }
-                }
-            },
-            {
-                alignment: 'center',
-                dataField: '',
-                caption: 'Tool Family'
             },
             {
                 alignment: 'center',
@@ -185,18 +174,9 @@ class AssetFamilyFindFormController {
 }
 
 export function openAssetFamilyFindForm(pageScope, selectionModeMultiple) {
-    angular.element('#findlogQuery').trigger('click');
+    angular.element('#assetFamilyTab').trigger('click');
     parentScope = pageScope;
-
-    if (selectionModeMultiple) {
-        if (selectionModeMultiple == true) {
-            multiSelect = true;
-        } else {
-            multiSelect = false;
-        }
-    } else {
-        multiSelect = false;
-    }
+    openTab(event, 'findAssetFamilyQuery')
 
 }
 

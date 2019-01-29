@@ -1,4 +1,4 @@
-// LINT_TAG 1384E114603E0179A8326682E847106D13B8C3CF353E60304C7B27532D80547D
+// LINT_TAG 80497948FD32F5E1E0C854F9E4686962426C2AC0482A8F82C009E4DF36CDDD81
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -40,7 +40,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         this.queryArg = {
             queryType: 'RI',
             accessName: '',
-            useDefault: false,
+            useDefault: true,
             loadFunction: this.loadRIListGrid,
             autoLoad: true,
             ctx: this

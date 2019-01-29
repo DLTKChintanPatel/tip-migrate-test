@@ -7,7 +7,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
-import fedSupplyCodeFindFormComponent from './fedSupplyCodeFindForm.component';
+import fedSupplyCodeFindFormComponent from './fedSupllyCodeFindForm.component';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let fedSupplyCodeFindFormModule = angular.module('tipfedsupplycodefindform', [

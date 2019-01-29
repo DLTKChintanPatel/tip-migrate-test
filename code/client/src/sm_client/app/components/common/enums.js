@@ -1,4 +1,4 @@
-// LINT_TAG 6CACAC6BE8351B207C5EC200EC5732D4B96B4B03441A06141617A45A15AE5AD9
+// LINT_TAG 64DD591B229929219310F55B21AA0C7F09DD1B6E6A64955749463397CE9ACD0C
 'use strict';
 
 class Enums {
@@ -825,6 +825,13 @@ class Enums {
         //TM Escalation
         this.TM_ESCALATION_GRID_CONTAINER = 'tmEscalationGridContainer';
         this.TM_ESCALATION_GRID_GENERIC_NAME = 'tmEscalationGridGenericName';
+        // Tm Job Code List
+        this.TM_JOB_TO_SKILL_LIST_GRID_CONTAINER ='tmJobCodeListGridContainer';
+        this.TM_JOB_TO_SKILL_LIST_GENERIC_NAME ='tmJobCodeListGridGenericName';
+
+        // Tm Job Code Relation List
+        this.TM_JOB_TO_SKILL_RELATION_GRID_CONTAINER = 'tmJobCodeToSkillRelListGridContainer';
+        this.TM_JOB_TO_SKILL_RELATION_GRID_GENERIC_NAME = 'tmJobCodeToSkillRelListGridGenericName';
     }
 }
 

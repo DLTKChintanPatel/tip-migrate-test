@@ -1,4 +1,4 @@
-// LINT_TAG 4E6DDE41EE78C78671E4F20F39027C52F1B0C3683FBFF47B1D08353846EA0A25
+// LINT_TAG B6A63412CB4D464B2629D4795FA5CF9C03759392E694E186BB09578021EA7A71
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -40,7 +40,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         this.queryArg = {
             queryType: 'RI',
             accessName: '',
-            useDefault: false,
+            useDefault: true,
             loadFunction: this.loadRIListGrid,
             autoLoad: true,
             ctx: this

@@ -1,4 +1,4 @@
-// LINT_TAG D9B04AD418A174F04D340D97FC8B858110FD36FAFE08D9FCAF8C2810AC46FADD
+// LINT_TAG D9D95A86E6B7C596F8E12B1CAC5D50BAE72E524AD298EB3B5810C144C13411A
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsDetailsNonStandaloneController from '../spcPastResults.controller'
@@ -196,11 +196,11 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
             let histogramBinSize = (centerMax - centerMin) / centerBinCount;
             this.histogramXMin = centerMin - (histogramBinSize / 2);
             this.histogramXMax = centerMax + (histogramBinSize / 2);
-            this.histogramBins.push({ x: this.histogramXMin - (histogramBinSize / 2), y: 0 });
+            this.histogramBins.push({ x: this.histogramXMin, y: 0 });
             for (let i = 0; i < centerBinCount; i++) {
                 this.histogramBins.push({ x: centerMin + (histogramBinSize * (i + 0.5)), y: 0 });
             }
-            this.histogramBins.push({ x: this.histogramXMax + (histogramBinSize / 2), y: 0 });
+            this.histogramBins.push({ x: this.histogramXMax, y: 0 });
             for (let i = 0; i < this.pointData.length; i++) {
                 let y = this.pointData[i].measure;
                 if (y < centerMin) {

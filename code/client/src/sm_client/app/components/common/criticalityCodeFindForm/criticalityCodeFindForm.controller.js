@@ -38,7 +38,7 @@ class CriticalityCodeFindFormController {
     }
 
     findCriticalityCodeCodes() {
-        angular.element('#findCriticalityCodeQueryResult').trigger('click');
+        angular.element('#findCritResult').trigger('click');
         this.criticalityCodeListGridData = [];
         let params = {
             toolCriticalityCode: this.findForm.toolCriticalityCode,
@@ -98,12 +98,6 @@ class CriticalityCodeFindFormController {
                 alignment: 'center',
                 dataField: 'criticalityCode',
                 caption: 'Login Id',
-                cellTemplate: (container, options) => {
-                    if (options.data.criticalityCode) {
-                        container.append(`${options.data.criticalityCode} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCriticalityCode(${options.rowIndex})"></i>`)(this.$scope));
-                    }
-                }
             },
             {
                 alignment: 'center',
@@ -205,6 +199,7 @@ export function openCriticalityCodeFindForm(pageScope, selectionModeMultiple) {
     } else {
         multiSelect = false;
     }
+    openTab(event, 'findCriticalityCodeQuery');
 
 }
 

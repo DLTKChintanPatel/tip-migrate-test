@@ -1,4 +1,4 @@
-// LINT_TAG AED87F7D9215D42B1C2783BFB749B21CC16371631B91C5FC3E4CAE267940513
+// LINT_TAG 575FB9158620B2AF428D0398AE3A51B55B5919A378C516B06D390CAF8CD02E57
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5116,7 +5116,7 @@ class DataService {
         return this.doPut('audit/getAmCommonCriteriaHist', params);
     }
 
-    saveDmCategoryData(params) {
+   saveDmCategoryData(params) {
         return this.doPut('dm/updateDMCategory', params);
     }
     saveKeywodFormView(params) {
@@ -5698,7 +5698,7 @@ class DataService {
     }
 
     saveOrUpdateSpcSession(params) {
-        return this.doPut('spc/updateSaveSession', params);
+        return this.doPut('spc/updateSaveSession',  params);
     }
 
     registerSpcNumResult(params) {
@@ -6027,7 +6027,7 @@ class DataService {
         return this.doPut('cm/InspToLotQtySaveOrUpdate', params);
     }
 
-    getCaHumanFactoryCategoryListByQuery(params) {
+	getCaHumanFactoryCategoryListByQuery(params) {
         return this.doPut('ca/getCaHumanFactoryCategoryListByQuery', params);
     }
 
@@ -6085,20 +6085,45 @@ class DataService {
     }
 
     // tm
-    getTmSkillLevelQueryResult(params){
+    getTmSkillLevelQueryResult(params) {
         return this.doPut('/tm/getTmSkillLevelQueryResult', params);
     }
 
-    getSkillTrainingGridData(params){
+    getSkillTrainingGridData(params) {
         return this.doPut('/tm/getSkillTrainingGridData', params);
     }
 
-    saveUpdateDeleteSkillLevelRecord(params){
+    saveUpdateDeleteSkillLevelRecord(params) {
         return this.doPut('/tm/saveUpdateDeleteTmSkillLevel', params);
     }
 
     saveOrUpdateCorrectiveActionModule(params) {
         return this.doPut('savecorrectiveactionmoduledata', params);
+    }
+
+    getTmJobCodeList(params) {
+        return this.doPut('tm/getTmJobCodeList', params);
+    }
+
+    getTmJobCodeToSkillRelationList(params) {
+        return this.doPut('tm/getTmJobCodeToSkillRelationList', params);
+    }
+
+    updateSaveTmJobCodeToSkillRelation(params) {
+        return this.doPut('tm/updateSaveTmJobCodeToSkillRelation', params);
+    }
+
+    saveOrUpdateComplaintHandlingModule(params) {
+        return this.doPut('savecomplainthandlingmoduledata', params);
+    }
+    
+    saveOrUpdateAuditManagementModule(params) {
+        return this.doPut('saveauditmanagementmoduledata', params);
+    }
+
+    
+    saveUpdateClassScheduling(params) {
+        return this.doPut('tm/saveOrUpdateClassScheduling', params);
     }
 
     static factory($q, $http, restService) {

@@ -43,29 +43,18 @@ var multiSelect = false;
     }
 
     //findLoginIdCodes(){
-	findProcedureCodeCodes(){
-        //angular.element('#findlogResult').trigger('click');
+	findProcedureCodeCodes() {
 		angular.element('#findProcResult').trigger('click');
-        //this.loginIdListGridData = [];
 		this.procedureCodeListGridData = [];
-        let params ={
-            // loginId: this.findForm.loginId,
-            // departmentNumber: this.findForm.departmentNumber,
-            // firstName: this.findForm.firstName,
-            // lastName: this.findForm.lastName,
-            // inspectionStamp: this.findForm.inspectionStamp,
-            // countryCode: this.findForm.countryCode,
-            // supervisor: this.findForm.supervisor,
-            // securityGroup: this.findForm.securityGroup,
+        let params = {
             businessUnit: 'ORA',
-			status:'A'
-        }
-        //this.dataService.getLoginIdList(params).then(data =>{
-			//this.dataService.getProcedureCodeList(params).then(data =>{
-                this.dataService.listProcedureCode(params).then(data =>{
+            status:'A',
+            commRefNum: this.findForm.commRefNum,
+            commDesc:   this.findForm.commDesc,
+        };
+            this.dataService.listProcedureCode(params).then(data =>{
             if(data.data.message){
                 this.warningMessage = data.data.message;
-                //angular.element('#loginIdQuery').modal('hide');
 				angular.element('#ProcedureCodeQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
             }
@@ -215,10 +204,8 @@ var multiSelect = false;
 
     //clickLoginIdOkFunction(){
 	clickProcedureCodeOkFunction(){
-        //let dataGrid = getGridInstance(this.loginIdListGridContainer);
 		let dataGrid = getGridInstance(this.procedureCodeListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        //parentScope.loginIdFindFormGridClickOK(selectedRows);
 		parentScope.procedureCodeFindFormGridClickOK(selectedRows);
         
     }
