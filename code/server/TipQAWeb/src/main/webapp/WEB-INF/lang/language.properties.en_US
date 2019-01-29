@@ -8886,3 +8886,6 @@ TEST_REQ_GROUP = - Testing Requirements -
 COURSE_TEMP_GROUP = - Course Template -
 HOUR = Hour
 WEEK = Week
+DATE_HIRED = Date Hired
+DATE_ASSIGNED = Date Assigned
+INSTRUCTOR = Instructor 
