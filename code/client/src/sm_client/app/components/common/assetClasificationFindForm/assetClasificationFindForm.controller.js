@@ -99,7 +99,7 @@ class AssetClassifictaionFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'toolClass',
-                "caption": lang.ASSET_CLASSIFICATIONKS
+                "caption": lang.ASSET_CLASSIFICATION
             },
             {
                 "alignment": 'center',
@@ -178,8 +178,8 @@ class AssetClassifictaionFindFormController {
     }
 }
 
-export function openassetClassifictaionFindForm(pageScope, selectionModeMultiple) {
-    angular.element('#findlogQueryList').trigger('click');
+export function openAssetClassifictaionFindForm(pageScope, selectionModeMultiple) {
+    angular.element('#assetClassifictaionQuery').trigger('click');
     parentScope = pageScope;
 
     if (selectionModeMultiple) {
@@ -191,6 +191,7 @@ export function openassetClassifictaionFindForm(pageScope, selectionModeMultiple
     } else {
         multiSelect = false;
     }
+    // openTab(event, 'findassetClassifictaionQuery');
 }
 
 export default AssetClassifictaionFindFormController;

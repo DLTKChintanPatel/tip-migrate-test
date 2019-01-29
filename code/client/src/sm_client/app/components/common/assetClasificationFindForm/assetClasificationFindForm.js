@@ -9,7 +9,7 @@ import Grid from '../../grid/grid';
 import assetClasificationFindFormComponent from './assetClasificationFindForm.component';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
-let assetClassifictaionFindFormModule = angular.module('tipfassetClassifictaionfindform', [
+let assetClassifictaionFindFormModule = angular.module('tipassetClassifictaionfindform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform'
 ])
     .directive('tipassetClasificationfindform', assetClasificationFindFormComponent);

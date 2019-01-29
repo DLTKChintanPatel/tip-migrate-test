@@ -174,9 +174,9 @@ class AssetFamilyFindFormController {
 }
 
 export function openAssetFamilyFindForm(pageScope, selectionModeMultiple) {
-    angular.element('#assetFamilyTab').trigger('click');
+    angular.element('#assetFamilyQuery').trigger('click');
     parentScope = pageScope;
-    openTab(event, 'findAssetFamilyQuery')
+    openTab(event, 'findAssetFamilyQuery');
 
 }
 
