@@ -1,4 +1,4 @@
-// LINT_TAG A2B713050F304E68BC4665718F5AF2B93E38E2D9779F831DFE35F47489B3A3D4
+// LINT_TAG D2EEEC53634463BE9BA111C5135C25719E43F53E22873CC7799BE55266E4BDDE
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsDetailsController from './spcPastResultsDetails.controller';
@@ -45,10 +45,14 @@ class SpcPastResultsDetailsStandaloneController extends SpcPastResultsDetailsCon
 
 export function openStandaloneSpcPastResultsDetails(params) {
     if(standaloneController) {
-        standaloneController.loadData(params).then((success) => {
+        standaloneController.getSetup().then(success => {
             if(success) {
-                angular.element('#standaloneSpcPartResultsDetails').modal('show');
-                standaloneController.setupCharts();
+                standaloneController.loadData(params).then((success1) => {
+                    if(success1) {
+                        angular.element('#standaloneSpcPartResultsDetails').modal('show');
+                        standaloneController.setupCharts();
+                    }
+                });
             }
         });
     }
