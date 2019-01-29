@@ -1,4 +1,4 @@
-// LINT_TAG CCFF303E889661A579FAA017D7FA3F8E7E48B4A3A574723B9BBBDE028BD399DD
+// LINT_TAG CD2978ED5F62E795F3BEEC96CDBD87E9D82CEA7BEAB1B632F7B1DBA06BB7B87B
 'use strict';
 import $log from 'hlog';
 import AuditTypeToCommonRelationController from '../amAuditTypeToCommonRelation.controller';
@@ -182,10 +182,16 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.dataField == "critCode") {
-                e.editorOptions.onValueChanged = function (args) {
+                e.editorOptions.onValueChanged = (args) => {
                     $log.info('onValueChanged', args);
-                    e.row.data.critCode = args.value;
-                    self.relationDataEdited = true;
+                    const currentCritCodes = this.amAuditTypeToCommonCritListGridData.map(crit => crit.critCode);
+                    if(currentCritCodes.includes(args.value)){
+                        this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                        angular.element('#auditTypeCritWarningModal').modal('show');
+                    } else {
+                        e.row.data.critCode = args.value;
+                        self.relationDataEdited = true;
+                    }
                 };
             }
         };
@@ -266,6 +272,9 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
     openCommonCritGridFindForm(index) {
         let dataGrid = getGridInstance(this.amAuditTypeToCommonCritListGridContainer);
         this.locationGridKey = dataGrid.getKeyByRowIndex(index);
+        if ((this.relationDataEdited || this.relationNewRecord) && this.currentSelectedRecord != this.locationGridKey) {
+            return;
+        }
         this.gridDataCopyBeforeInserting = angular.copy(this.amAuditTypeToCommonCritListGridData);
         this.oldRecord = this.locationGridKey;
 
