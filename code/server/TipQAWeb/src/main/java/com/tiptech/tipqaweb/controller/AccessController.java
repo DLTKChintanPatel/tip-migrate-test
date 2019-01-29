@@ -1,8 +1,9 @@
-// LINT_TAG CA2198C02BBB36FC65505240408B55205F3CD1E3DC2B0BF9EC3EB31D145DB55D
+// LINT_TAG 68E54F58BB6DA8286F09AB6CEFA66171232AFA74705A0924F4835D5755E7EF5C
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AmPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessRequestDTO;
@@ -10,6 +11,7 @@ import com.tiptech.tipqadatamodel.dto.SaveAccessControlModuleDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveResponceDTO;
 import com.tiptech.tipqadatamodel.dto.ModuleSetupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPwadminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveAuditManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveComplaintHandlingModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCorrectiveActionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
@@ -136,6 +138,9 @@ public class AccessController {
                 case "CH":
                     response = accessService.getComplaintHandlingModuleData(request);
                     break;
+                case "AM":
+                    response = accessService.getAuditManagementModuleData(request);
+                    break;
                 default:
                     break;
             }
@@ -194,7 +199,7 @@ public class AccessController {
     }
 
     @RequestMapping(value = "/savecomplainthandlingmoduledata", method = RequestMethod.PUT)
-    public ChPwadminResponseDTO saveOrUpdateNonConformanceModule(
+    public ChPwadminResponseDTO saveOrUpdateComplaintHandlingmoduleModule(
             @RequestBody SaveComplaintHandlingModuleDTO request) {
         ChPwadminResponseDTO response = null;
         try {
@@ -207,6 +212,21 @@ public class AccessController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/saveauditmanagementmoduledata", method = RequestMethod.PUT)
+    public AmPwadminResponseDTO saveOrUpdateAuditManagementModule(
+            @RequestBody SaveAuditManagementModuleDTO request) {
+        AmPwadminResponseDTO response = null;
+        try {
+            response = accessService.saveOrUpdateAuditManagementModule(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AmPwadminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+}
 
     @RequestMapping(value = "/getAllowedModules", method = RequestMethod.PUT)
     AllowedModulesResponseDTO getAllowedModules(@RequestBody AllowedModulesRequestDTO request) {

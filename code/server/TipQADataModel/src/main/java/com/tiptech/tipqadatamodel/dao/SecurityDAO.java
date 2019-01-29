@@ -1,4 +1,4 @@
-// LINT_TAG 7CC601AFE1CDC920178E29BCC02C2BAA564934AE91A790F46C3A0AF16B10D0F2
+// LINT_TAG 43F44F8174D417A1C7331CBE474E5FBBE8421A594B109AC033339F5F1112C87F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
+import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
@@ -54,6 +55,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "SecurityDAO")
 @Transactional
 public class SecurityDAO extends BaseDAO {
+
     @Autowired
     AccessControlDAO accessControlDAO;
 
@@ -62,7 +64,7 @@ public class SecurityDAO extends BaseDAO {
         Criteria cr = session.createCriteria(SnPwadmin.class);
         cr.add(Restrictions.in("securityGroup", securityGroupList));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<SnPwadmin>  snPwadminList =  cr.list();
+        List<SnPwadmin> snPwadminList = cr.list();
         return snPwadminList;
     }
 
@@ -77,7 +79,7 @@ public class SecurityDAO extends BaseDAO {
         Criteria cr = session.createCriteria(IpPwadmin.class);
         cr.add(Restrictions.in("securityGroup", securityGroupList));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<IpPwadmin>  IpPwadminList = cr.list();
+        List<IpPwadmin> IpPwadminList = cr.list();
         return IpPwadminList;
     }
 
@@ -92,7 +94,7 @@ public class SecurityDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         return getPwadmin(session, securityGroupList, businessUnit, classType);
     }
-    
+
     public <T> T getPwadmin(Session session, List securityGroupList, String businessUnit, Class<T> classType) throws Exception {
         Criteria cr = session.createCriteria(classType);
         cr.add(Restrictions.in("securityGroup", securityGroupList));
@@ -101,7 +103,7 @@ public class SecurityDAO extends BaseDAO {
         T consolidatedAdmin = PropertyHelper.consolidateSecurityProperties(pwAdminObjList, classType);
         return consolidatedAdmin;
     }
-    
+
     public List<Long> getAcGtsnList(Session session, String businessUnit, String gtype, String stockRoom, List<String> securityGroupList) {
         StringBuilder sql = new StringBuilder(256);
         sql.append("SELECT AC_GTSN FROM AC_GT_ACCESS \n");
@@ -109,31 +111,31 @@ public class SecurityDAO extends BaseDAO {
         sql.append("AND AC_GT_ACCESS.STOCK_ROOM = :stockRoom \n");
         sql.append("AND AC_GT_ACCESS.BUSINESS_UNIT = :busUnit \n");
         sql.append("AND AC_GT_ACCESS.SECURITY_GROUP IN ( :groups ) ");
-        
+
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("gtype", gtype);
         query.setParameter("stockRoom", stockRoom);
         query.setParameter("busUnit", businessUnit);
         query.setParameterList("groups", securityGroupList);
-        
+
         List<Long> acGtsnList = new ArrayList<>();
         List<BigDecimal> tlist = (List<BigDecimal>) query.list();
-        if(tlist != null) {
-            for(BigDecimal bd : tlist) {
+        if (tlist != null) {
+            for (BigDecimal bd : tlist) {
                 acGtsnList.add(bd.longValueExact());
             }
         }
-        
+
         return acGtsnList;
     }
-    
+
     public GtPwadmin getGtPwadmin(Session session, String businessUnit, String gtype, String stockRoom, List securityGroupList) throws Exception {
         List<Long> acGtsnList = getAcGtsnList(session, businessUnit, gtype, stockRoom, securityGroupList);
-        
-        if(acGtsnList.isEmpty()) {
+
+        if (acGtsnList.isEmpty()) {
             return null;
         }
-        
+
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GtPwadmin> criteria = builder.createQuery(GtPwadmin.class);
         Root<GtPwadmin> root = criteria.from(GtPwadmin.class);
@@ -142,11 +144,11 @@ public class SecurityDAO extends BaseDAO {
 
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         predicates.add(builder.in(root.get("acGtsn")).value(acGtsnList));
-        
+
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        
+
         List<GtPwadmin> pwList = session.createQuery(criteria).getResultList();
-        
+
         GtPwadmin consolidatedAdmin = PropertyHelper.consolidateSecurityProperties(pwList, GtPwadmin.class);
         return consolidatedAdmin;
     }
@@ -176,6 +178,7 @@ public class SecurityDAO extends BaseDAO {
         List securityGroups = query.list();
         return securityGroups;
     }
+
     public List<AcSecurityGroup> getSecurityGroups(String businessUnit) {
         StringBuilder sb = new StringBuilder(2000);
         sb.append(" select asg.AC_SECURITY_GROUP_PK,asg.SECURITY_GROUP,asg.BUSINESS_UNIT,asg.SECURITY_DESC,asg.ITAR_ALLOW_FIND_PART_FORM,");
@@ -214,18 +217,19 @@ public class SecurityDAO extends BaseDAO {
     }
 
     /**
-     * getMenuAccess retrieves all menu item access settings for all menu items in the
-     * passed in business unit and list of security groups.
-     * The output will not contain any menu item access that is not Edit "E" or View "V".
-     * The output only contains menu items for Forms "F" and tabs "T" (form and tab-level security)
+     * getMenuAccess retrieves all menu item access settings for all menu items
+     * in the passed in business unit and list of security groups. The output
+     * will not contain any menu item access that is not Edit "E" or View "V".
+     * The output only contains menu items for Forms "F" and tabs "T" (form and
+     * tab-level security)
      *
      * @param securityGroupList
      * @param businessUnit
      * @return MenuAccessDataDTO raw menu item access settings.
      */
     public MenuAccessDataDTO getMenuAccess(List securityGroupList, String businessUnit, List<String> modules, List<Long> gtsnGroup) {
-        if(modules == null || modules.isEmpty()) {
-            modules = new ArrayList<>(Arrays.asList("GT", "CH", "DM", "SR", "PS", "AM", "IP", "CA", "NC", "RI","SFE", "SN", "MD", "AC", "SPC", "TM"));
+        if (modules == null || modules.isEmpty()) {
+            modules = new ArrayList<>(Arrays.asList("GT", "CH", "DM", "SR", "PS", "AM", "IP", "CA", "NC", "RI", "SFE", "SN", "MD", "AC", "SPC", "TM"));
         }
         StringBuilder sb = new StringBuilder(2000);
         sb.append("SELECT MA.ACCESS_TYPE, MNU.MENU_ITEM, MA.MODULE_TYPE, MNU.PARENT_MENU_ID ");
@@ -238,7 +242,7 @@ public class SecurityDAO extends BaseDAO {
         sb.append("AND (MA.ACCESS_TYPE in ('E','V')) ");
         //Add new modules as we go long in WEB
         sb.append("AND (MA.MODULE_TYPE in (:MODULES)) ");
-        if(gtsnGroup != null && !gtsnGroup.isEmpty()) {
+        if (gtsnGroup != null && !gtsnGroup.isEmpty()) {
             sb.append("AND MA.AC_GTSN in (:GTSN) ");
         }
         sb.append("AND (MNU.MENU_ITEM IS NOT NULL) ");
@@ -249,7 +253,7 @@ public class SecurityDAO extends BaseDAO {
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameterList("SECURITYGROUP", securityGroupList);
         query.setParameterList("MODULES", modules);
-        if(gtsnGroup != null && !gtsnGroup.isEmpty()) {
+        if (gtsnGroup != null && !gtsnGroup.isEmpty()) {
             query.setParameterList("GTSN", gtsnGroup);
         }
         List menuAccessList = query.list();
@@ -292,7 +296,7 @@ public class SecurityDAO extends BaseDAO {
             menuItemDTO.setAccessType((String) row[0]);
             BigDecimal bd;
 
-            if(row[1] != null){
+            if (row[1] != null) {
                 bd = ((BigDecimal) row[1]);
                 menuItemDTO.setAcModuleAccessPk(bd.longValue());
             } else {
@@ -304,15 +308,15 @@ public class SecurityDAO extends BaseDAO {
             menuItemDTO.setMenuItem((String) row[3]);
             menuItemDTO.setMenuItemDesc((String) row[4]);
             menuItemDTO.setMenuItemDesc(StringHelper.removeSymbolsAndReplaceSpaceWithUnderScore(menuItemDTO.getMenuItemDesc()));
-            System.err.println("THE VALUE FOR KEY "+menuItemDTO.getMenuItemDesc()+ "in language file is : "+ PropertyUtil.getString(menuItemDTO.getMenuItemDesc()));
+            System.err.println("THE VALUE FOR KEY " + menuItemDTO.getMenuItemDesc() + "in language file is : " + PropertyUtil.getString(menuItemDTO.getMenuItemDesc()));
             menuItemDTO.setMenuType((String) row[5]);
             menuItemDTO.setModuleType((String) row[6]);
             bd = ((BigDecimal) row[7]);
             menuItemDTO.setParentMenuId(bd.longValue());
-            menuItemDTO.setSecurityGroup((String)row[8]);
+            menuItemDTO.setSecurityGroup((String) row[8]);
             menuItemDTO.setBusinessUnit((String) row[9]);
-            if(row[10] != null){
-                 bd = ((BigDecimal) row[10]);
+            if (row[10] != null) {
+                bd = ((BigDecimal) row[10]);
                 menuItemDTO.setAcGtsn(bd.longValue());
             } else {
                 menuItemDTO.setAcGtsn(0);
@@ -325,20 +329,19 @@ public class SecurityDAO extends BaseDAO {
         return menuItemList;
     }
 
-    public List<MenuItemAccessSaveDTO> saveOrUpdateModuleAccess(List<AcModuleAccess> acModuleAccessList){
+    public List<MenuItemAccessSaveDTO> saveOrUpdateModuleAccess(List<AcModuleAccess> acModuleAccessList) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
         List<MenuItemAccessSaveDTO> menuItemChanges = new ArrayList<MenuItemAccessSaveDTO>();
         try {
             transaction = session.beginTransaction();
-            transaction.setTimeout( 1000 );
-            for(AcModuleAccess acModuleAccess:acModuleAccessList){
+            transaction.setTimeout(1000);
+            for (AcModuleAccess acModuleAccess : acModuleAccessList) {
                 MenuItemAccessSaveDTO newMenuItem = new MenuItemAccessSaveDTO();
-                if(acModuleAccess.getAcModuleAccessPk() == 0){
+                if (acModuleAccess.getAcModuleAccessPk() == 0) {
                     session.save(acModuleAccess);
                     newMenuItem.setAcModuleAccessPk(acModuleAccess.getAcModuleAccessPk() + 1);
-                }
-                else {
+                } else {
                     session.update(acModuleAccess);
                     newMenuItem.setAcModuleAccessPk(acModuleAccess.getAcModuleAccessPk());
                 }
@@ -350,8 +353,8 @@ public class SecurityDAO extends BaseDAO {
             }
             transaction.commit();
             session.close();
-        } catch ( Exception e ) {
-            if ( transaction != null ) {
+        } catch (Exception e) {
+            if (transaction != null) {
                 transaction.rollback();
             }
             session.close();
@@ -361,12 +364,12 @@ public class SecurityDAO extends BaseDAO {
         return menuItemChanges;
     }
 
-    public List<AcIdSupplierRel>  getAcidSupplierRel(String loginId, String businessUnit) {
+    public List<AcIdSupplierRel> getAcidSupplierRel(String loginId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIdSupplierRel.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("loginid", loginId));
-        List acIdSupplierRel =  cr.list();
+        List acIdSupplierRel = cr.list();
         return acIdSupplierRel;
     }
 
@@ -386,13 +389,13 @@ public class SecurityDAO extends BaseDAO {
         boolean isSuccess = false;
         try {
             transaction = session.beginTransaction();
-            transaction.setTimeout( 1000 );
-            session.update( acPwAdmin );
+            transaction.setTimeout(1000);
+            session.update(acPwAdmin);
             transaction.commit();
             session.close();
             isSuccess = true;
-        } catch ( Exception e ) {
-            if ( transaction != null ) {
+        } catch (Exception e) {
+            if (transaction != null) {
                 transaction.rollback();
             }
 
@@ -418,17 +421,17 @@ public class SecurityDAO extends BaseDAO {
         Session session = sessionFactory.openSession();
         try {
             transaction = session.beginTransaction();
-            transaction.setTimeout( 1000 );
-            if(ncPwAdmin.getNcPwadminPk() == 0){
+            transaction.setTimeout(1000);
+            if (ncPwAdmin.getNcPwadminPk() == 0) {
                 session.save(ncPwAdmin);
                 ncPwAdmin.setNcPwadminPk(ncPwAdmin.getNcPwadminPk() + 1);
             } else {
-                session.update( ncPwAdmin );
+                session.update(ncPwAdmin);
             }
             transaction.commit();
             session.close();
-        } catch ( Exception e ) {
-            if ( transaction != null ) {
+        } catch (Exception e) {
+            if (transaction != null) {
                 transaction.rollback();
             }
 
@@ -441,10 +444,17 @@ public class SecurityDAO extends BaseDAO {
 
     public RiPwadmin getReceivingInspectionModuleData(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiPwadmin.class);
-        cr.add(Restrictions.eq("securityGroup", securityGroup));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        RiPwadmin riPwadmin = (RiPwadmin) cr.uniqueResult();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiPwadmin> criteria = builder.createQuery(RiPwadmin.class);
+        Root<RiPwadmin> root = criteria.from(RiPwadmin.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+        
+        predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        RiPwadmin riPwadmin = (RiPwadmin) session.createQuery(criteria).uniqueResult();
+
         return riPwadmin;
     }
 
@@ -453,17 +463,17 @@ public class SecurityDAO extends BaseDAO {
         Session session = sessionFactory.openSession();
         try {
             transaction = session.beginTransaction();
-            transaction.setTimeout( 1000 );
-            if(riPwadmin.getRiPwadminPk()== 0){
+            transaction.setTimeout(1000);
+            if (riPwadmin.getRiPwadminPk() == 0) {
                 session.save(riPwadmin);
                 riPwadmin.setRiPwadminPk(riPwadmin.getRiPwadminPk() + 1);
             } else {
-                session.update( riPwadmin );
+                session.update(riPwadmin);
             }
             transaction.commit();
             session.close();
-        } catch ( Exception e ) {
-            if ( transaction != null ) {
+        } catch (Exception e) {
+            if (transaction != null) {
                 transaction.rollback();
             }
 
@@ -473,14 +483,18 @@ public class SecurityDAO extends BaseDAO {
 
         return riPwadmin;
     }
-    
+
     public CaPwadmin getCorrectiveActionModuleData(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(CaPwadmin.class);
-        cr.add(Restrictions.eq("securityGroup", securityGroup));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        CaPwadmin riPwadmin = (CaPwadmin) cr.uniqueResult();
-        return riPwadmin;
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaPwadmin> criteria = builder.createQuery(CaPwadmin.class);
+        Root<CaPwadmin> root = criteria.from(CaPwadmin.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+        
+        predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return (CaPwadmin) session.createQuery(criteria).uniqueResult();
     }
 
     public CaPwadmin saveOrUpdateCorrectiveActionModule(CaPwadmin caPwadmin) {
@@ -488,17 +502,17 @@ public class SecurityDAO extends BaseDAO {
         Session session = sessionFactory.openSession();
         try {
             transaction = session.beginTransaction();
-            transaction.setTimeout( 1000 );
-            if(caPwadmin.getCaPwadminPk()== 0){
+            transaction.setTimeout(1000);
+            if (caPwadmin.getCaPwadminPk() == 0) {
                 session.save(caPwadmin);
                 caPwadmin.setCaPwadminPk(caPwadmin.getCaPwadminPk() + 1);
             } else {
-                session.update( caPwadmin );
+                session.update(caPwadmin);
             }
             transaction.commit();
             session.close();
-        } catch ( Exception e ) {
-            if ( transaction != null ) {
+        } catch (Exception e) {
+            if (transaction != null) {
                 transaction.rollback();
             }
 
@@ -508,14 +522,18 @@ public class SecurityDAO extends BaseDAO {
 
         return caPwadmin;
     }
-    
-     public ChPwadmin getComplaintHandlingModuleData(String securityGroup, String businessUnit) {
+
+    public ChPwadmin getComplaintHandlingModuleData(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(ChPwadmin.class);
-        cr.add(Restrictions.eq("securityGroup", securityGroup));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        ChPwadmin chPwadmin = (ChPwadmin) cr.uniqueResult();
-        return chPwadmin;
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChPwadmin> criteria = builder.createQuery(ChPwadmin.class);
+        Root<ChPwadmin> root = criteria.from(ChPwadmin.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+        
+        predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return (ChPwadmin) session.createQuery(criteria).uniqueResult();
     }
 
     public ChPwadmin saveOrUpdateComplaintHandlingModule(ChPwadmin chPwadmin) {
@@ -523,17 +541,17 @@ public class SecurityDAO extends BaseDAO {
         Session session = sessionFactory.openSession();
         try {
             transaction = session.beginTransaction();
-            transaction.setTimeout( 1000 );
-            if(chPwadmin.getChPwadminPk()== 0){
+            transaction.setTimeout(1000);
+            if (chPwadmin.getChPwadminPk() == 0) {
                 session.save(chPwadmin);
                 chPwadmin.setChPwadminPk(chPwadmin.getChPwadminPk() + 1);
             } else {
-                session.update( chPwadmin );
+                session.update(chPwadmin);
             }
             transaction.commit();
             session.close();
-        } catch ( Exception e ) {
-            if ( transaction != null ) {
+        } catch (Exception e) {
+            if (transaction != null) {
                 transaction.rollback();
             }
 
@@ -543,14 +561,52 @@ public class SecurityDAO extends BaseDAO {
 
         return chPwadmin;
     }
-    
+
+    public AmPwadmin getAuditManagementModuleData(String securityGroup, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AmPwadmin> criteria = builder.createQuery(AmPwadmin.class);
+        Root<AmPwadmin> root = criteria.from(AmPwadmin.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+        
+        predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return (AmPwadmin) session.createQuery(criteria).uniqueResult();
+    }
+
+    public AmPwadmin saveOrUpdateAuditManagementModule(AmPwadmin amPwadmin) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            if (amPwadmin.getAmPwadminPk() == 0) {
+                session.save(amPwadmin);
+                amPwadmin.setAmPwadminPk(amPwadmin.getAmPwadminPk() + 1);
+            } else {
+                session.update(amPwadmin);
+            }
+            transaction.commit();
+            session.close();
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+
+            session.close();
+            throw e;
+        }
+
+        return amPwadmin;
+    }
+
     //# Module Setup Methods Ends
-    
-    public List getAllowTypes(String businessUnit, List<String> businessUnitList, List<String> securityGroupList, String typeField, String typeSecurityTable, String allowDenyField, String allowTypeField){
+    public List getAllowTypes(String businessUnit, List<String> businessUnitList, List<String> securityGroupList, String typeField, String typeSecurityTable, String allowDenyField, String allowTypeField) {
         StringBuilder businessUnitListStr = new StringBuilder();
-        for (int i=0; i<businessUnitList.size(); i++){
+        for (int i = 0; i < businessUnitList.size(); i++) {
             businessUnitListStr.append(" '").append(businessUnitList.get(i)).append("'");
-            if (i<businessUnitList.size()-1){
+            if (i < businessUnitList.size() - 1) {
                 businessUnitListStr.append(",");
             }
         }
@@ -568,7 +624,7 @@ public class SecurityDAO extends BaseDAO {
         //Build up block of SQL based on securityGroupList:
         StringBuilder securityBlock = new StringBuilder();
         securityBlock.append("         and (");
-        for (int i=0; i<securityGroupList.size(); i++){
+        for (int i = 0; i < securityGroupList.size(); i++) {
             String securityGroup = securityGroupList.get(i);
             securityBlock.append(typeField).append(" in ( \n");
             securityBlock.append("          select ").append(typeField).append(" \n");
@@ -576,7 +632,7 @@ public class SecurityDAO extends BaseDAO {
             securityBlock.append("          where SECURITY_GROUP = '").append(securityGroup).append("' \n");
             securityBlock.append("          and (").append(allowTypeField).append("='T') \n");
             securityBlock.append("          and (BUSINESS_UNIT=:BUSINESS_UNIT))");
-            if (i<(securityGroupList.size()-1)) {
+            if (i < (securityGroupList.size() - 1)) {
                 securityBlock.append("      or ");
             }
         }
@@ -591,11 +647,11 @@ public class SecurityDAO extends BaseDAO {
         return allowTypes;
     }
 
-    public List getDenyTypes(String businessUnit, List<String> businessUnitList, List<String> securityGroupList, String typeField, String typeTable, String securityField, String securityTable, String allowField, String allowDenyField){
+    public List getDenyTypes(String businessUnit, List<String> businessUnitList, List<String> securityGroupList, String typeField, String typeTable, String securityField, String securityTable, String allowField, String allowDenyField) {
         StringBuilder businessUnitListStr = new StringBuilder();
-        for (int i=0; i<businessUnitList.size(); i++){
+        for (int i = 0; i < businessUnitList.size(); i++) {
             businessUnitListStr.append(" '").append(businessUnitList.get(i)).append("'");
-            if (i < (businessUnitList.size()-1)){
+            if (i < (businessUnitList.size() - 1)) {
                 businessUnitListStr.append(",");
             }
         }
@@ -606,7 +662,7 @@ public class SecurityDAO extends BaseDAO {
         //Now build up block of SQL related to each security group:
         StringBuilder securityBlock = new StringBuilder();
         securityBlock.append("and (\n");
-        for (int i=0; i<securityGroupList.size(); i++){
+        for (int i = 0; i < securityGroupList.size(); i++) {
             String securityGroup = securityGroupList.get(i);
             securityBlock.append(typeField).append(" not in (\n");
             securityBlock.append(" select ").append(securityField).append("\n");
@@ -624,7 +680,7 @@ public class SecurityDAO extends BaseDAO {
             securityBlock.append("         from AC_SECURITY_GROUP\n");
             securityBlock.append("         where (SECURITY_GROUP = '").append(securityGroup).append("')\n");
             securityBlock.append("         and BUSINESS_UNIT = :BUSINESS_UNIT)");
-            if (i<securityGroupList.size()-1){
+            if (i < securityGroupList.size() - 1) {
                 securityBlock.append("      or ");
             }
             //TODO check if parens should match indent (they don't now)
@@ -639,7 +695,7 @@ public class SecurityDAO extends BaseDAO {
         return denyTypes;
     }
 
-    public List<String> getUserNCTypesView (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+    public List<String> getUserNCTypesView(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
         List<String> userNCTypesViewList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "NC_TYPE", "G_SEC_TO_NC_TYPE", "ALLOW_DENY_NC_TYPE", "ALLOW_VIEW");
         List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE_CODE", "NC_TYPE_HIST", "NC_TYPE", "G_SEC_TO_NC_TYPE", "ALLOW_VIEW", "ALLOW_DENY_NC_TYPE");
         temp.removeAll(userNCTypesViewList);//Remove duplicate entries.
@@ -647,7 +703,7 @@ public class SecurityDAO extends BaseDAO {
         return userNCTypesViewList;
     }
 
-    public List<String> getUserNCTypesCreate (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+    public List<String> getUserNCTypesCreate(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
         List<String> userNCTypesCreateList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "NC_TYPE", "G_SEC_TO_NC_TYPE", "ALLOW_DENY_NC_TYPE", "ALLOW_CREATE");
         List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE_CODE", "NC_TYPE_HIST", "NC_TYPE", "G_SEC_TO_NC_TYPE", "ALLOW_CREATE", "ALLOW_DENY_NC_TYPE");
         temp.removeAll(userNCTypesCreateList);//Remove duplicate entries.
@@ -655,7 +711,7 @@ public class SecurityDAO extends BaseDAO {
         return userNCTypesCreateList;
     }
 
-    public List getUserNCTypesEdit (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+    public List getUserNCTypesEdit(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
         List<String> userNCTypesEditList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "NC_TYPE", "G_SEC_TO_NC_TYPE", "ALLOW_DENY_NC_TYPE", "ALLOW_EDIT");
         List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE_CODE", "NC_TYPE_HIST", "NC_TYPE", "G_SEC_TO_NC_TYPE", "ALLOW_EDIT", "ALLOW_DENY_NC_TYPE");
         temp.removeAll(userNCTypesEditList);//Remove duplicate entries.
@@ -663,15 +719,15 @@ public class SecurityDAO extends BaseDAO {
         return userNCTypesEditList;
     }
 
-    public List getUserNCTypesClose (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+    public List getUserNCTypesClose(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
         List<String> userNCTypesCloseList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "NC_TYPE", "G_SEC_TO_NC_TYPE", "ALLOW_DENY_NC_TYPE", "ALLOW_CLOSE");
         List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE_CODE", "NC_TYPE_HIST", "NC_TYPE", "G_SEC_TO_NC_TYPE", "ALLOW_CLOSE", "ALLOW_DENY_NC_TYPE");
         temp.removeAll(userNCTypesCloseList);//Remove duplicate entries.
         userNCTypesCloseList.addAll(temp);//Join lists together.
         return userNCTypesCloseList;
     }
-    
-    public List<String> getUserCHTypesView (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+
+    public List<String> getUserCHTypesView(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
         List<String> userCHTypesViewList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CH_TYPE", "G_SEC_TO_CH_TYPE", "ALLOW_DENY_CH_TYPE", "ALLOW_VIEW");
         List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "CH_TYPE", "CH_TYPE", "CH_TYPE", "G_SEC_TO_CH_TYPE", "ALLOW_VIEW", "ALLOW_DENY_CH_TYPE");
         temp.removeAll(userCHTypesViewList);//Remove duplicate entries.
@@ -679,7 +735,7 @@ public class SecurityDAO extends BaseDAO {
         return userCHTypesViewList;
     }
 
-    public List<String> getUserCHTypesCreate (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+    public List<String> getUserCHTypesCreate(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
         List<String> userCHTypesCreateList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CH_TYPE", "G_SEC_TO_CH_TYPE", "ALLOW_DENY_CH_TYPE", "ALLOW_CREATE");
         List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "CH_TYPE", "CH_TYPE", "CH_TYPE", "G_SEC_TO_CH_TYPE", "ALLOW_CREATE", "ALLOW_DENY_CH_TYPE");
         temp.removeAll(userCHTypesCreateList);//Remove duplicate entries.
@@ -687,7 +743,7 @@ public class SecurityDAO extends BaseDAO {
         return userCHTypesCreateList;
     }
 
-    public List getUserCHTypesEdit (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+    public List getUserCHTypesEdit(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
         List<String> userCHTypesEditList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CH_TYPE", "G_SEC_TO_CH_TYPE", "ALLOW_DENY_CH_TYPE", "ALLOW_EDIT");
         List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "CH_TYPE", "CH_TYPE", "CH_TYPE", "G_SEC_TO_CH_TYPE", "ALLOW_EDIT", "ALLOW_DENY_CH_TYPE");
         temp.removeAll(userCHTypesEditList);//Remove duplicate entries.
@@ -695,7 +751,7 @@ public class SecurityDAO extends BaseDAO {
         return userCHTypesEditList;
     }
 
-    public List getUserCHTypesClose (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+    public List getUserCHTypesClose(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
         List<String> userCHTypesCloseList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CH_TYPE", "G_SEC_TO_CH_TYPE", "ALLOW_DENY_CH_TYPE", "ALLOW_CLOSE");
         List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "CH_TYPE", "CH_TYPE", "CH_TYPE", "G_SEC_TO_CH_TYPE", "ALLOW_CLOSE", "ALLOW_DENY_CH_TYPE");
         temp.removeAll(userCHTypesCloseList);//Remove duplicate entries.
@@ -703,7 +759,7 @@ public class SecurityDAO extends BaseDAO {
         return userCHTypesCloseList;
     }
 
-    public List getUserCATypesView (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+    public List getUserCATypesView(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
         List<String> userCATypesViewList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CA_TYPE", "G_SEC_TO_CA_TYPE", "ALLOW_DENY_CA_TYPE", "ALLOW_VIEW");
         List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "CA_TYPE_HIST", "CA_TYPE", "G_SEC_TO_CA_TYPE", "ALLOW_VIEW", "ALLOW_DENY_CA_TYPE");
         temp.removeAll(userCATypesViewList);//Remove duplicate entries.
@@ -711,7 +767,7 @@ public class SecurityDAO extends BaseDAO {
         return userCATypesViewList;
     }
 
-    public List getUserCATypesCreate (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+    public List getUserCATypesCreate(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
         List<String> userCATypesCreateList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CA_TYPE", "G_SEC_TO_CA_TYPE", "ALLOW_DENY_CA_TYPE", "ALLOW_CREATE");
         List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "CA_TYPE_HIST", "CA_TYPE", "G_SEC_TO_CA_TYPE", "ALLOW_CREATE", "ALLOW_DENY_CA_TYPE");
         temp.removeAll(userCATypesCreateList);//Remove duplicate entries.
@@ -719,7 +775,7 @@ public class SecurityDAO extends BaseDAO {
         return userCATypesCreateList;
     }
 
-    public List getUserCATypesEdit (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+    public List getUserCATypesEdit(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
         List<String> userCATypesEditList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CA_TYPE", "G_SEC_TO_CA_TYPE", "ALLOW_DENY_CA_TYPE", "ALLOW_EDIT");
         List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "CA_TYPE_HIST", "CA_TYPE", "G_SEC_TO_CA_TYPE", "ALLOW_EDIT", "ALLOW_DENY_CA_TYPE");
         temp.removeAll(userCATypesEditList);//Remove duplicate entries.
@@ -727,7 +783,7 @@ public class SecurityDAO extends BaseDAO {
         return userCATypesEditList;
     }
 
-    public List getUserCATypesClose (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+    public List getUserCATypesClose(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
         List<String> userCATypesCloseList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CA_TYPE", "G_SEC_TO_CA_TYPE", "ALLOW_DENY_CA_TYPE", "ALLOW_CLOSE");
         List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "CA_TYPE_HIST", "CA_TYPE", "G_SEC_TO_CA_TYPE", "ALLOW_CLOSE", "ALLOW_DENY_CA_TYPE");
         temp.removeAll(userCATypesCloseList);//Remove duplicate entries.
@@ -735,7 +791,7 @@ public class SecurityDAO extends BaseDAO {
         return userCATypesCloseList;
     }
 
-    public List getUserDMTypesView (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+    public List getUserDMTypesView(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
         List<String> userDMTypesViewList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "DM_TYPE_CODE", "G_SEC_TO_DM_TYPE", "ALLOW_DENY_DM_TYPE", "ALLOW_VIEW");
         List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "DM_TYPE_CODE", "DM_TYPE_HIST", "DM_TYPE_CODE", "G_SEC_TO_DM_TYPE", "ALLOW_VIEW", "ALLOW_DENY_DM_TYPE");
         temp.removeAll(userDMTypesViewList);//Remove duplicate entries.
@@ -743,7 +799,7 @@ public class SecurityDAO extends BaseDAO {
         return userDMTypesViewList;
     }
 
-    public List getUserDMTypesCreate (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+    public List getUserDMTypesCreate(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
         List<String> userDMTypesCreateList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "DM_TYPE_CODE", "G_SEC_TO_DM_TYPE", "ALLOW_DENY_DM_TYPE", "ALLOW_CREATE");
         List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "DM_TYPE_CODE", "DM_TYPE_HIST", "DM_TYPE_CODE", "G_SEC_TO_DM_TYPE", "ALLOW_CREATE", "ALLOW_DENY_DM_TYPE");
         temp.removeAll(userDMTypesCreateList);//Remove duplicate entries.
@@ -751,7 +807,7 @@ public class SecurityDAO extends BaseDAO {
         return userDMTypesCreateList;
     }
 
-    public List getUserDMTypesEdit (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+    public List getUserDMTypesEdit(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
         List<String> userDMTypesEditList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "DM_TYPE_CODE", "G_SEC_TO_DM_TYPE", "ALLOW_DENY_DM_TYPE", "ALLOW_EDIT");
         List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "DM_TYPE_CODE", "DM_TYPE_HIST", "DM_TYPE_CODE", "G_SEC_TO_DM_TYPE", "ALLOW_EDIT", "ALLOW_DENY_DM_TYPE");
         temp.removeAll(userDMTypesEditList);//Remove duplicate entries.
@@ -759,7 +815,7 @@ public class SecurityDAO extends BaseDAO {
         return userDMTypesEditList;
     }
 
-    public List<String> getUserAMTypesView (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+    public List<String> getUserAMTypesView(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
         List<String> userAMTypesViewList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "AUDIT_TYPE_CODE", "G_SEC_TO_AM_TYPE", "ALLOW_DENY_AM_TYPE", "ALLOW_VIEW");
         List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "AUDIT_TYPE_CODE", "AM_TYPE", "AUDIT_TYPE_CODE", "G_SEC_TO_AM_TYPE", "ALLOW_VIEW", "ALLOW_DENY_AM_TYPE");
         temp.removeAll(userAMTypesViewList);//Remove duplicate entries.
@@ -767,7 +823,7 @@ public class SecurityDAO extends BaseDAO {
         return userAMTypesViewList;
     }
 
-    public List<String> getUserAMTypesCreate (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+    public List<String> getUserAMTypesCreate(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
         List<String> userNCTypesCreateList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "AUDIT_TYPE_CODE", "G_SEC_TO_AM_TYPE", "ALLOW_DENY_AM_TYPE", "ALLOW_CREATE");
         List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "AUDIT_TYPE_CODE", "AM_TYPE", "AUDIT_TYPE_CODE", "G_SEC_TO_AM_TYPE", "ALLOW_CREATE", "ALLOW_DENY_AM_TYPE");
         temp.removeAll(userNCTypesCreateList);//Remove duplicate entries.
@@ -775,7 +831,7 @@ public class SecurityDAO extends BaseDAO {
         return userNCTypesCreateList;
     }
 
-    public List getUserAMTypesEdit (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+    public List getUserAMTypesEdit(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
         List<String> userNCTypesEditList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "AUDIT_TYPE_CODE", "G_SEC_TO_AM_TYPE", "ALLOW_DENY_AM_TYPE", "ALLOW_EDIT");
         List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "AUDIT_TYPE_CODE", "AM_TYPE", "AUDIT_TYPE_CODE", "G_SEC_TO_AM_TYPE", "ALLOW_EDIT", "ALLOW_DENY_AM_TYPE");
         temp.removeAll(userNCTypesEditList);//Remove duplicate entries.
@@ -783,11 +839,11 @@ public class SecurityDAO extends BaseDAO {
         return userNCTypesEditList;
     }
 
-    public List<GridConfigAccessDTO> getGridConfigPermission(String loginId, String businessUnit){
+    public List<GridConfigAccessDTO> getGridConfigPermission(String loginId, String businessUnit) {
         StringBuilder sb = new StringBuilder(2000);
-        sb.append("select SECURITY_GROUP, ALLOW_MAINTAIN_PUBLIC_GRIDS from AC_ID_SECGRP_REL\n" +
-                "  where BUSINESS_UNIT = :BUSINESS_UNIT \n" +
-                "  AND LOGINID = :LOGINID");
+        sb.append("select SECURITY_GROUP, ALLOW_MAINTAIN_PUBLIC_GRIDS from AC_ID_SECGRP_REL\n"
+                + "  where BUSINESS_UNIT = :BUSINESS_UNIT \n"
+                + "  AND LOGINID = :LOGINID");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
@@ -797,19 +853,18 @@ public class SecurityDAO extends BaseDAO {
         for (Object[] o : queryResponse) {
             GridConfigAccessDTO gridConfigAccess = new GridConfigAccessDTO();
             gridConfigAccess.setSecurityGroup((String) o[0]);
-            gridConfigAccess.setAlllowMaintainPublicGrid(((String) o[1]).equals("T")? true: false);
+            gridConfigAccess.setAlllowMaintainPublicGrid(((String) o[1]).equals("T") ? true : false);
             response.add(gridConfigAccess);
         }
         return response;
     }
 
-    
     public AcSecurityGroup getSecurityGroup(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcSecurityGroup.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("securityGroup", securityGroup));
-        AcSecurityGroup  acSecurityGroup =  (AcSecurityGroup)cr.uniqueResult();
+        AcSecurityGroup acSecurityGroup = (AcSecurityGroup) cr.uniqueResult();
         return acSecurityGroup;
     }
 
@@ -817,78 +872,78 @@ public class SecurityDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcSecurityGroup.class);
         cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
-        if(!StringHelper.isNullorEmpty(request.getSecurityGroup())) {
-            if(request.getSecurityGroup().contains("%") || request.getSecurityGroup().contains("_")){
+        if (!StringHelper.isNullorEmpty(request.getSecurityGroup())) {
+            if (request.getSecurityGroup().contains("%") || request.getSecurityGroup().contains("_")) {
                 cr.add(Restrictions.like("securityGroup", request.getSecurityGroup()));
-            }else{
+            } else {
                 cr.add(Restrictions.eq("securityGroup", request.getSecurityGroup()));
             }
         }
-        if(!StringHelper.isNullorEmpty(request.getSecurityDesc())) {
-            if(request.getSecurityDesc().contains("%") || request.getSecurityDesc().contains("_")){
+        if (!StringHelper.isNullorEmpty(request.getSecurityDesc())) {
+            if (request.getSecurityDesc().contains("%") || request.getSecurityDesc().contains("_")) {
                 cr.add(Restrictions.like("securityDesc", request.getSecurityDesc()));
-            }else{
+            } else {
                 cr.add(Restrictions.eq("securityDesc", request.getSecurityDesc()));
             }
         }
-        if(!StringHelper.isNullorEmpty(request.getAllowCombAccessToTooltypes())){
+        if (!StringHelper.isNullorEmpty(request.getAllowCombAccessToTooltypes())) {
             cr.add(Restrictions.eq("allowCombAccessToTooltypes", request.getAllowCombAccessToTooltypes()));
         }
-        if(!StringHelper.isNullorEmpty(request.getItarAllowFindPartForm())){
+        if (!StringHelper.isNullorEmpty(request.getItarAllowFindPartForm())) {
             cr.add(Restrictions.eq("itarAllowFindPartForm", request.getItarAllowFindPartForm()));
         }
-        if(!StringHelper.isNullorEmpty(request.getItarAllowFindProcessForm())){
+        if (!StringHelper.isNullorEmpty(request.getItarAllowFindProcessForm())) {
             cr.add(Restrictions.eq("itarAllowFindProcessForm", request.getItarAllowFindProcessForm()));
         }
-        if(!StringHelper.isNullorEmpty(request.getAllowDashboardConfig())){
+        if (!StringHelper.isNullorEmpty(request.getAllowDashboardConfig())) {
             cr.add(Restrictions.eq("allowDashboardConfig", request.getAllowDashboardConfig()));
         }
-        if(!StringHelper.isNullorEmpty(request.getAllowProprietaryAttachments())){
+        if (!StringHelper.isNullorEmpty(request.getAllowProprietaryAttachments())) {
             cr.add(Restrictions.eq("allowProprietaryAttachments", request.getAllowProprietaryAttachments()));
         }
-        if(!StringHelper.isNullorEmpty(request.getAllowEnterpriseIdChange())){
+        if (!StringHelper.isNullorEmpty(request.getAllowEnterpriseIdChange())) {
             cr.add(Restrictions.eq("allowEnterpriseIdChange", request.getAllowEnterpriseIdChange()));
         }
-        if(!StringHelper.isNullorEmpty(request.getAllowToReprintSerialnum())){
+        if (!StringHelper.isNullorEmpty(request.getAllowToReprintSerialnum())) {
             cr.add(Restrictions.eq("allowToReprintSerialnum", request.getAllowToReprintSerialnum()));
         }
-        if(!StringHelper.isNullorEmpty(request.getAllowViewArchive())){
+        if (!StringHelper.isNullorEmpty(request.getAllowViewArchive())) {
             cr.add(Restrictions.eq("allowViewArchive", request.getAllowViewArchive()));
         }
-        if(!StringHelper.isNullorEmpty(request.getAllowQueryLbuCodeMaint())){
+        if (!StringHelper.isNullorEmpty(request.getAllowQueryLbuCodeMaint())) {
             cr.add(Restrictions.eq("allowQueryLbuCodeMaint", request.getAllowQueryLbuCodeMaint()));
         }
-        if(!StringHelper.isNullorEmpty(request.getEnablePartControl())){
+        if (!StringHelper.isNullorEmpty(request.getEnablePartControl())) {
             cr.add(Restrictions.eq("enablePartControl", request.getEnablePartControl()));
         }
-        if(!StringHelper.isNullorEmpty(request.getAllowPartHoldRelease())){
+        if (!StringHelper.isNullorEmpty(request.getAllowPartHoldRelease())) {
             cr.add(Restrictions.eq("allowPartHoldRelease", request.getAllowPartHoldRelease()));
         }
-        if(!StringHelper.isNullorEmpty(request.getAllowWoCloseVerification())){
+        if (!StringHelper.isNullorEmpty(request.getAllowWoCloseVerification())) {
             cr.add(Restrictions.eq("allowWoCloseVerification", request.getAllowWoCloseVerification()));
         }
-        if(!StringHelper.isNullorEmpty(request.getLimitUserToCurrOp())){
+        if (!StringHelper.isNullorEmpty(request.getLimitUserToCurrOp())) {
             cr.add(Restrictions.eq("limitUserToCurrOp", request.getLimitUserToCurrOp()));
         }
-        if(!StringHelper.isNullorEmpty(request.getAllowAmUseCriteriaStatus())){
+        if (!StringHelper.isNullorEmpty(request.getAllowAmUseCriteriaStatus())) {
             cr.add(Restrictions.eq("allowAmUseCriteriaStatus", request.getAllowAmUseCriteriaStatus()));
         }
-        if(!StringHelper.isNullorEmpty(request.getAllowGtUseCriteriaStatus())){
+        if (!StringHelper.isNullorEmpty(request.getAllowGtUseCriteriaStatus())) {
             cr.add(Restrictions.eq("allowGtUseCriteriaStatus", request.getAllowGtUseCriteriaStatus()));
         }
-        if(!StringHelper.isNullorEmpty(request.getAllowIpUseCriteriaStatus())){
+        if (!StringHelper.isNullorEmpty(request.getAllowIpUseCriteriaStatus())) {
             cr.add(Restrictions.eq("allowIpUseCriteriaStatus", request.getAllowIpUseCriteriaStatus()));
         }
-        if(!StringHelper.isNullorEmpty(request.getAllowRiUseCriteriaStatus())){
+        if (!StringHelper.isNullorEmpty(request.getAllowRiUseCriteriaStatus())) {
             cr.add(Restrictions.eq("allowRiUseCriteriaStatus", request.getAllowRiUseCriteriaStatus()));
         }
-        if(!StringHelper.isNullorEmpty(request.getAllowModifyAltOperation())){
+        if (!StringHelper.isNullorEmpty(request.getAllowModifyAltOperation())) {
             cr.add(Restrictions.eq("allowModifyAltOperation", request.getAllowModifyAltOperation()));
         }
-        if(!StringHelper.isNullorEmpty(request.getRStatus())) {
+        if (!StringHelper.isNullorEmpty(request.getRStatus())) {
             cr.add(Restrictions.eq("RStatus", request.getRStatus()));
         }
-        if(!StringHelper.isNullorEmpty(request.getApprovalGroup())) {
+        if (!StringHelper.isNullorEmpty(request.getApprovalGroup())) {
             DetachedCriteria detachedCr = DetachedCriteria.forClass(GSecToApprGrp.class);
             detachedCr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
             detachedCr.add(Restrictions.eq("approvalGroup", request.getApprovalGroup()));
@@ -896,23 +951,22 @@ public class SecurityDAO extends BaseDAO {
             cr.add(Subqueries.propertyIn("securityGroup", detachedCr));
         }
 
-        if(!StringHelper.isNullorEmpty(request.getToolType()) || !StringHelper.isNullorEmpty(request.getStockRoom())) {
+        if (!StringHelper.isNullorEmpty(request.getToolType()) || !StringHelper.isNullorEmpty(request.getStockRoom())) {
             DetachedCriteria detachedCr = DetachedCriteria.forClass(AcGtAccess.class);
             detachedCr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
-            if(!StringHelper.isNullorEmpty(request.getToolType())) {
+            if (!StringHelper.isNullorEmpty(request.getToolType())) {
                 detachedCr.add(Restrictions.eq("gtype", request.getToolType()));
             }
-            if(!StringHelper.isNullorEmpty(request.getStockRoom())) {
+            if (!StringHelper.isNullorEmpty(request.getStockRoom())) {
                 detachedCr.add(Restrictions.eq("stockRoom", request.getStockRoom()));
             }
             detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("securityGroup")));
             cr.add(Subqueries.propertyIn("securityGroup", detachedCr));
         }
 
-        List<AcSecurityGroup>  acSecurityGroups =  cr.list();
+        List<AcSecurityGroup> acSecurityGroups = cr.list();
         return acSecurityGroups;
     }
-
 
     public GSecToApprGrp getSecGrpToApprRel(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -926,14 +980,14 @@ public class SecurityDAO extends BaseDAO {
     public <T> List<T> getActiveTypeList(List<String> businessUnitList, Class<T> classType) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(classType);
-        if(classType.getCanonicalName().equals("com.tiptech.tipqadatamodel.domain.ChType") || classType.getCanonicalName().equals("com.tiptech.tipqadatamodel.domain.AmType") ){
+        if (classType.getCanonicalName().equals("com.tiptech.tipqadatamodel.domain.ChType") || classType.getCanonicalName().equals("com.tiptech.tipqadatamodel.domain.AmType")) {
             cr.add(Restrictions.in("RStatus", "A"));
         }
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<T> objectList = (List<T>) cr.list();
         return objectList;
     }
-   
+
     public <T> List<T> getSecGrpRelList(String securityGroup, String businessUnit, Class<T> classType) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(classType);
@@ -942,7 +996,7 @@ public class SecurityDAO extends BaseDAO {
         List<T> securityGroupRelObjList = (List<T>) cr.list();
         return securityGroupRelObjList;
     }
-   
+
     public AcIdSecgrpRel getAcIdSecgrpRel(String businessUnit, String loginid) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIdSecgrpRel.class);
@@ -953,9 +1007,9 @@ public class SecurityDAO extends BaseDAO {
         return acIdSecgrpRel;
     }
 
-   public List<SecGroupLoginRelDTO> getSecGrpToLoginIdList(String securityGroup, String businessUnit) {
-       List<SecGroupLoginRelDTO> response = new ArrayList<>();
-       StringBuilder sb = new StringBuilder(2000);
+    public List<SecGroupLoginRelDTO> getSecGrpToLoginIdList(String securityGroup, String businessUnit) {
+        List<SecGroupLoginRelDTO> response = new ArrayList<>();
+        StringBuilder sb = new StringBuilder(2000);
         sb.append(" SELECT ID.LOGINID, AB.DEPT_NUM, ID.FIRSTNAME, ID.LASTNAME, AB.SUPERVISOR, ID.INSP_STAMP_ID \n"
                 + " FROM AC_ID_SECGRP_REL AC, AC_IDS ID, AC_IDS_BUM AB \n"
                 + " WHERE     (AC.LOGINID = ID.LOGINID) \n"
@@ -966,22 +1020,22 @@ public class SecurityDAO extends BaseDAO {
                 + " AND (AC.BUSINESS_UNIT = :businessUnit) \n"
                 + " ORDER BY ID.LOGINID ");
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery( sb.toString() );
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("securityGroup", securityGroup);
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> qlist = query.list();
-        for ( Object item[] : qlist ) {
+        for (Object item[] : qlist) {
             SecGroupLoginRelDTO dto = new SecGroupLoginRelDTO();
-            dto.setLoginId((String) item[0] );
-            dto.setDepartNum((String) item[1] );
-            dto.setFirstName((String) item[2] );
-            dto.setLastName((String) item[3] );
-            dto.setSupervisor((String) item[4] );
-            dto.setInspStampId((String) item[5] );
-            response.add( dto );
+            dto.setLoginId((String) item[0]);
+            dto.setDepartNum((String) item[1]);
+            dto.setFirstName((String) item[2]);
+            dto.setLastName((String) item[3]);
+            dto.setSupervisor((String) item[4]);
+            dto.setInspStampId((String) item[5]);
+            response.add(dto);
         }
         return response;
-   }
+    }
 
     public List<String> getAllowedModules(String loginid, String businessUnit) {
         AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(loginid, businessUnit);
@@ -1025,12 +1079,12 @@ public class SecurityDAO extends BaseDAO {
 
         return modulePropertyMap;
     }
-    
+
     public List<GtAllowPairDTO> getGtAllowedPairs(String businessUnit, List<String> groupList) {
         Session session = sessionFactory.getCurrentSession();
         return getGtAllowedPairs(session, businessUnit, groupList);
     }
-    
+
     public List<GtAllowPairDTO> getGtAllowedPairs(Session session, String businessUnit, List<String> groupList) {
         StringBuilder sql = new StringBuilder(256);
         sql.append("SELECT DISTINCT GTYPE, STOCK_ROOM \n");
@@ -1038,23 +1092,23 @@ public class SecurityDAO extends BaseDAO {
         sql.append("WHERE BUSINESS_UNIT = :businessUnit \n");
         sql.append("AND SECURITY_GROUP IN ( :groupList ) \n");
         sql.append("ORDER BY GTYPE, STOCK_ROOM \n");
-        
-        NativeQuery query = session.createNativeQuery( sql.toString() );
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("groupList", groupList);
         query.setParameter("businessUnit", businessUnit);
-        
+
         List<Object[]> qlist = query.list();
-        
+
         List<GtAllowPairDTO> response = new ArrayList<>();
-        
-        for ( Object item[] : qlist ) {
+
+        for (Object item[] : qlist) {
             GtAllowPairDTO dto = new GtAllowPairDTO();
-            dto.setGtype((String)item[0]);
-            dto.setStockRoom((String)item[1]);
-            
+            dto.setGtype((String) item[0]);
+            dto.setStockRoom((String) item[1]);
+
             response.add(dto);
         }
-        
+
         return response;
     }
 }
