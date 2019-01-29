@@ -1,4 +1,4 @@
-// LINT_TAG 4856FD5375EC98820707081D618BA4889B8391FBDC0988CB49FABFDB483105B0
+// LINT_TAG 97DB0572B4BB2A5013CBCC1DBDC1127856CD782EC9B3FD4EE8358EAD149A6D46
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -499,7 +499,7 @@ public class TrainingManagementService {
             tmSchedulingDTOList = tmClassScheduleDTO.getTmSchedulingDTO();
             for(TmSchedulingDTO result: tmSchedulingDTOList){
                 TmClassSchedule  tmClassSchedule = new TmClassSchedule();
-                PropertyHelper.copyProperties(result, tmClassSchedule, PropertyHelper.getNullPropertyNames(result));
+                PropertyHelper.copyProperties(result, tmClassSchedule, getNullPropertyNames(result));
            
                 if(req.isIsNew()){
                     tmClassSchedule.setRevision(1);
@@ -514,7 +514,7 @@ public class TrainingManagementService {
         }
                     
         TmClassListRequestDTO request = new TmClassListRequestDTO();
-        PropertyHelper.copyProperties(tmClassScheduleDTO, request, PropertyHelper.getNullPropertyNames(tmClassScheduleDTO));
+        PropertyHelper.copyProperties(tmClassScheduleDTO, request, getNullPropertyNames(tmClassScheduleDTO));
         response = getTmClassSchedulingList(request);
                 
         return response;
