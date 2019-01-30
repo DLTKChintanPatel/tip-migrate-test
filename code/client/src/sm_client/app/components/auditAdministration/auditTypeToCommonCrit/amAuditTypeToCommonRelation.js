@@ -1,4 +1,4 @@
-// LINT_TAG 4AC3E85D790A0B35CC51CCBCBCA299948E1A74BD220F2BF1952AF61CBA3D16F6
+// LINT_TAG E13912142D50528FDC30E830641F0D5515570D6B5E8490C625F43360B8FBDFA2
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,6 +14,7 @@ import amAuditTypeToCommonRelationService from './amAuditTypeToCommonRelation.sv
 import amAuditTypeList from './amAuditTypeList/amAuditTypeList';
 import amAuditTypeQuery from './amAuditTypeQuery/amAuditTypeQuery';
 import amAuditTypeToCommonCrit from './amAuditTypeToCommonCrit/amAuditTypeToCommonCrit';
+import commonCriteriaFindForm from '../../common/commonCriteriaFindForm/commonCriteriaFindForm';
 
 import 'angular-ui-sortable';
 
@@ -22,7 +23,8 @@ let amAuditTypeToCommonRelation = angular.module( 'app.amaudittypetocommonrelati
     'ui.bootstrap',
     amAuditTypeQuery.name,
     amAuditTypeList.name,
-    amAuditTypeToCommonCrit.name
+    amAuditTypeToCommonCrit.name,
+    commonCriteriaFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
