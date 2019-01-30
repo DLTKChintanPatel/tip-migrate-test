@@ -1,4 +1,4 @@
-// LINT_TAG 907DD83A8F3F7C53D8F13A317207993EE1886D625322DDD3F6B442BFC6E69174
+// LINT_TAG DDE133368F7447EE3D1090297E3ACFD1AA8E14900E0020C866F607F67FC94B39
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -18,6 +18,7 @@ import { openReceivingInspectionModule } from '../../../common/moduleSetup/recei
 import { openCorrectiveActionModule } from '../../../common/moduleSetup/correctiveActionModule/correctiveActionModule.controller';
 import { openComplaintHandlingModule } from '../../../common/moduleSetup/complaintHandlingModule/complaintHandlingModule.controller';
 import { openAuditManagementModule } from '../../../common/moduleSetup/auditManagementModule/auditManagementModule.controller';
+import { openDocumentManagementModule } from '../../../common/moduleSetup/documentManagementModule/documentManagementModule.controller';
 
 class MenuItemAccessDetailsController extends MenuItemAccessController {
     constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -403,6 +404,9 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
                 break;
             case "AM":
                 openAuditManagementModule(this);
+                break;
+            case "DM":
+                openDocumentManagementModule(this);
                 break;
         }
     }
