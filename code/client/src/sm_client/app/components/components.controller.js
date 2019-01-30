@@ -1,4 +1,4 @@
-// LINT_TAG 19BBF5B4ED40CD3BFCA0F2006C1410F7F3BD3377BBEF33F4FB9166230FBF6471
+// LINT_TAG 387979EA289EAFF56E9C2D3D89FC94C1096B43F209559E59CAA9A01D7CD7AA4F
 /**
  * Base controller class
  */
@@ -1232,7 +1232,9 @@ class ComponentController {
             valueType: 'html',
             toolbar: {
                 items: [
-                    "undo", "redo", "separator",
+                    "undo", 
+                    "redo", 
+                    "separator",
                     {
                         formatName: "size",
                         formatValues: ["8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt"] },
@@ -1240,16 +1242,34 @@ class ComponentController {
                         formatName: "font",
                         formatValues: ["Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana"]
                     },
-                    "separator", "bold", "italic", "strike", "underline", "separator",
-                    "alignLeft", "alignCenter", "alignRight", "alignJustify", "separator",
+                    "separator", 
+                    "bold", 
+                    "italic", 
+                    "strike", 
+                    "underline", 
+                    "separator",
+                    "alignLeft", 
+                    "alignCenter", 
+                    "alignRight", 
+                    "alignJustify", 
+                    "separator",
                     {
                         formatName: "header",
                         formatValues: [1, 2, 3, 4, 5, false]
-                    }, "separator",
-                    "orderedList", "bulletList", "separator",
-                    "color", "background", "separator",
-                    "link", "image", "separator",
-                    "clear", "codeBlock", "blockquote"
+                    }, 
+                    "separator",
+                    "orderedList", 
+                    "bulletList", 
+                    "separator",
+                    "color", 
+                    // "background", 
+                    "separator",
+                    // "link", 
+                    // "image", 
+                    "separator",
+                    "clear", 
+                    // "codeBlock", 
+                    // "blockquote"
                 ]
             }
         }
