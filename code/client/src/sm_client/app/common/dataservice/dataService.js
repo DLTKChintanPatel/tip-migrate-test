@@ -1,4 +1,4 @@
-// LINT_TAG 5177F46E24BC214B3E307EA8B4D94D3F5189AFA209DFCBBCB82B27B4BB90877D
+// LINT_TAG 7E9344F364ABBCBCA54FBBD15948274DF2266296930424EE8759D254D75AF619
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4981,11 +4981,11 @@ class DataService {
 
 
     saveUpdateCustomerPartRel(params) {
-        return this.doPut("saveUpdateCustomerPartRel", params);
+        return this.doPut("cm/saveUpdateCustomerPartRel", params);
     }
 
     deleteCustomerPartRel(params) {
-        return this.doPut("deleteCustomerPartRel", params);
+        return this.doPut("cm/deleteCustomerPartRel", params);
     }
 
     inactivateCustomer(params) {
@@ -6135,6 +6135,10 @@ class DataService {
     
     saveUpdateClassScheduling(params) {
         return this.doPut('tm/saveOrUpdateClassScheduling', params);
+    }
+
+    getPersonnelMasterList(params) {
+        return this.doPut('tm/getTmPersonnelMasterQueryList', params);
     }
 
     static factory($q, $http, restService) {

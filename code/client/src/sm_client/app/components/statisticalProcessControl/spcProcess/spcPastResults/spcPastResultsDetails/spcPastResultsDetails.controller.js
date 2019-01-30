@@ -1,4 +1,4 @@
-// LINT_TAG D9D95A86E6B7C596F8E12B1CAC5D50BAE72E524AD298EB3B5810C144C13411A
+// LINT_TAG CE870C70206EB551BA689DD746992E97D6163D1A79B9C4708FCCCB7DE6D1D1F4
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsDetailsNonStandaloneController from '../spcPastResults.controller'
@@ -88,12 +88,20 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
         this.subgroupData = [];
         this.pointData = [];
         for(let i = 0; i < this.domain.originalData.length; i++) {
-            if(this.domain.originalData[i].critSn === this.domain.currentSelectedRecord.critSn) {
+            if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.critSn) {
+                if(this.domain.originalData[i].critSn === this.domain.currentSelectedRecord.critSn) {
+                    this.subgroupData.push(this.domain.originalData[i]);
+                }
+            } else {
                 this.subgroupData.push(this.domain.originalData[i]);
             }
         }
         for(let i = 0; i < this.domain.points.length; i++) {
-            if(this.domain.points[i].critSn === this.domain.currentSelectedRecord.critSn) {
+            if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.critSn) {
+                if(this.domain.points[i].critSn === this.domain.currentSelectedRecord.critSn) {
+                    this.pointData.push(this.domain.points[i]);
+                }
+            } else {
                 this.pointData.push(this.domain.points[i]);
             }
         }
@@ -876,17 +884,6 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
 
     toggleRunChartExpand() {
         this.runChartIsExpanded = !this.runChartIsExpanded;
-    }
-}
-
-export function openStandaloneSpcPastResultsDetails(params) {
-    if(standaloneController) {
-        standaloneController.loadData(params).then((success) => {
-            if(success) {
-                angular.element('#standaloneSpcPartResultsDetails').modal('show');
-                standaloneController.setupCharts();
-            }
-        });
     }
 }
 

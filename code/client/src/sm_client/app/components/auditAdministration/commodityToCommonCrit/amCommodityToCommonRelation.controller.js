@@ -1,4 +1,4 @@
-// LINT_TAG 7170543BE91FC079648D2B8B62B01C135F45FDEAFE4F0274626AF3A7A2766DDE
+// LINT_TAG 725E2C8B0A42920C51EFDF6D5D2A5332E712212F22C862D97BC32427ADF388C7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -69,6 +69,14 @@ class CommodityToCommonRelation extends ComponentController {
             this.domain.currentRecordIndex = this.domain.commodityListForUI.length - 1;
             this.setRecord( this.domain.commodityListForUI[this.domain.currentRecordIndex], this.Scope );
         }
+    }
+
+    allowPrev() {
+        return this.domain.commodityListForUI && this.domain.commodityListForUI.length && this.domain.currentRecordIndex > 0;
+    }
+
+    allowNext() {
+        return this.domain.commodityListForUI && this.domain.commodityListForUI.length && this.domain.currentRecordIndex < (this.domain.commodityListForUI.length - 1);
     }
 }
 

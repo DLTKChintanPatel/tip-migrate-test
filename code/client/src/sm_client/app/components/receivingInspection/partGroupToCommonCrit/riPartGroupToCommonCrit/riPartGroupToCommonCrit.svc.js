@@ -1,4 +1,4 @@
-// LINT_TAG EFF6D9CAB0922CDB67F41F1C58A4530138E25498812C65FE70409EC429B6B8FB
+// LINT_TAG BFADC30D36173D0F9F0EBA94482C33F43057740ED4E2F64D56E9639518282424
 'use strict';
 import $log from 'hlog';
 
@@ -18,36 +18,42 @@ class RiPartGroupToCommonCritService
             {
                 alignment: 'center',
                 dataField: 'critDesc',
-                caption: lang.DESCRIPTION
+                caption: lang.DESCRIPTION,
+                allowEditing: false
             }, 
             {
                 alignment: 'center',
                 dataField: 'critCodeOrder',
                 caption: lang.DISPLAY_ORDER,
                 sortOrder: 'asc',
-                visible: false
+                visible: false,
+                allowEditing: false
             }, 
             {
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT
+                caption: lang.ORIGINATING_BUSINESS_UNIT,
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                caption: lang.BUSINESS_UNIT,
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'dateRevised',
                 caption: lang.DATE_REVISED,
                 dataType: 'date',
-                format: 'M/d/yyyy'
+                format: 'M/d/yyyy',
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'revisedBy',
-                caption: lang.REVISED_BY
+                caption: lang.REVISED_BY,
+                allowEditing: false
             }
         ];
         return columns

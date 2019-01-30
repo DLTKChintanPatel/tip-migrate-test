@@ -1,11 +1,11 @@
-// LINT_TAG FCD7977B78EA76FDBED5FD708AE7FFBFEC6A42DE5E1F040E7E21AC93DCBBD905
+// LINT_TAG 4B0424A53B82B76B1597AC37AD07754658D8907B37A00F838E1913B93308B741
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class CustomerMasterController extends CodeMaintenanceController {
-    constructor(customermasterservice, dataService, $state, customermasterdomain, $stateParams, $q, $scope) {
-        super('customerMaster', dataService, customermasterdomain, $state, $stateParams, $q, $scope);
+    constructor(customermasterservice, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $compile, $timeout) {
+        super('customerMaster', dataService, customermasterdomain, $state, $stateParams, $q, $scope, $timeout);
         this.domain = customermasterdomain;
         this.Scope = $scope.vm;
         this.customerScope = $scope;

@@ -1,4 +1,4 @@
-// LINT_TAG 3DD835A93114FEFED491BAEFDED064BC4A42CBCE49B36B32167C266FD73B6875
+// LINT_TAG 569398181352CE7D643317B497677CBD38DFC6AF15A7514226C3C2E00B34D296
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,6 +14,7 @@ import riCommodityToCommonRelationService from './riCommodityToCommonRelation.sv
 import riCommodityQuery from './riCommodityQuery/riCommodityQuery';
 import riCommodityCodeList from './riCommodityCodeList/riCommodityCodeList';
 import riCommodityToCommonCrit from './riCommodityToCommonCrit/riCommodityToCommonCrit';
+import commonCriteriaFindForm from '../../common/commonCriteriaFindForm/commonCriteriaFindForm';
 
 import 'angular-ui-sortable';
 
@@ -22,7 +23,8 @@ let riCommodityToCommonRelation = angular.module( 'app.ricommoditytocommonrelati
     'ui.bootstrap',
     riCommodityQuery.name,
     riCommodityCodeList.name,
-    riCommodityToCommonCrit.name
+    riCommodityToCommonCrit.name,
+    commonCriteriaFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

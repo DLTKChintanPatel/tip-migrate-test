@@ -1,4 +1,4 @@
-// LINT_TAG 241598C1A32968A822E30EA29EAE2DE06978DA64C140FE2899FD5E4071DE5B67
+// LINT_TAG 78D28D28E939977051B49223B38DEA50D20572B14CAB4D4E1CCC679187235098
 'use strict';
 import $log from 'hlog';
 import AuditTypeToCommonRelationController from '../amAuditTypeToCommonRelation.controller';
@@ -53,6 +53,8 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
 
     loadCommonCritList(){
         let currentAuditTypeCode = this.domain.getCurrentAuditTypeCodeData();
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
         if(currentAuditTypeCode){
             let params ={
                 auditTypeCode: currentAuditTypeCode.auditTypeCode,
@@ -93,6 +95,10 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
         }
+        gridConfig.editing = {
+            "mode": 'cell',
+            "allowUpdating": !self.isScreenReadOnly,
+        };
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
             superOnContentReady(e);   
@@ -125,17 +131,14 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
                 });
             }
         }
-        gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);
-            if (!this.currentSelectedRecord) {
-                this.currentSelectedRecord = e.selectedRowsData[0];
-            } else if (this.relationDataEdited) {
-                this.changeSelectedRow();
-            }
-        }
-        gridConfig['onRowClick'] = (e) => {
+        gridConfig['onRowClick'] = (e) => {    
             $log.info('onRowClick', e);
+            if (!this.relationDataEdited) {
+                this.currentSelectedRecord = e.data;
+            }
+            this.changeSelectedRow();
         }
+        
         gridConfig['onRowPrepared'] = (e) => {
             $log.info('rowPrepared', e);
             if (e.rowType != 'data')
@@ -157,12 +160,40 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                 }
             });
+        };
+        gridConfig.onEditingStart = (row) => {
+            if (this.currentSelectedRecord != row.data && this.relationDataEdited) {
+                row.cancel = true;
+            } else if (row.data.businessUnit != this.userData.businessUnit) {
+                row.cancel = true;
+            } else {
+                this.currentSelectedRecord = row.data;
+                this.oldData = angular.copy(this.currentSelectedRecord);
+                this.changeSelectedRow();
+                row.cancel = false;
+            }
+        };
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
+            if (e.dataField == "critCode") {
+                e.editorOptions.onValueChanged = (args) => {
+                    $log.info('onValueChanged', args);
+                    const currentCritCodes = this.amAuditTypeToCommonCritListGridData.map(crit => crit.critCode);
+                    if(currentCritCodes.includes(args.value)){
+                        this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                        angular.element('#auditTypeCritWarningModal').modal('show');
+                    } else {
+                        e.row.data.critCode = args.value;
+                        self.relationDataEdited = true;
+                    }
+                };
+            }
         };
         return gridConfig;   
     }
@@ -241,6 +272,9 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
     openCommonCritGridFindForm(index) {
         let dataGrid = getGridInstance(this.amAuditTypeToCommonCritListGridContainer);
         this.locationGridKey = dataGrid.getKeyByRowIndex(index);
+        if ((this.relationDataEdited || this.relationNewRecord) && this.currentSelectedRecord != this.locationGridKey) {
+            return;
+        }
         this.gridDataCopyBeforeInserting = angular.copy(this.amAuditTypeToCommonCritListGridData);
         this.oldRecord = this.locationGridKey;
 
@@ -263,10 +297,11 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
                 this.locationGridKey.critCode = selectedCriterias[0].critCode;
                 this.locationGridKey.critDesc = selectedCriterias[0].critDesc;
                 this.locationGridKey.critCodeOrder = selectedCriterias[0].critCodeOrder;
-                this.locationGridKey.businessUnit = selectedCriterias[0].businessUnit;
+                this.locationGridKey.businessUnit = this.userData.businessUnit;
                 this.locationGridKey.origBusinessUnit = selectedCriterias[0].businessUnit;
                 this.locationGridKey.rStatus = 'A';
                 this.locationGridKey.auditTypeCode = this.domain.getCurrentAuditTypeCodeData().auditTypeCode;
+                this.relationDataEdited = true;
             } else {
                 const newCriterias = [];
                 for(let i=0;i<selectedCriterias.length ; i++){
@@ -397,7 +432,7 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
             critDesc: '',
             passFailedRequired: false,
             businessUnit: this.userData.businessUnit,
-            origBusinessUnit: '',
+            origBusinessUnit: this.userData.businessUnit,
             auditTypeCode: this.domain.getCurrentAuditTypeCodeData().auditTypeCode,
         };
         this.amAuditTypeToCommonCritListGridData.push(newAuditTypeToCommonCrit);
@@ -411,6 +446,7 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
     rowCancelChanges() {
         this.amAuditTypeToCommonCritListGridData = angular.copy(this.originalGridData);
         this.relationDataEdited = false;
+        this.relationNewRecord = false;
         this.refreshMapSource();
 
         if (this.amAuditTypeToCommonCritListGridData.length) {
