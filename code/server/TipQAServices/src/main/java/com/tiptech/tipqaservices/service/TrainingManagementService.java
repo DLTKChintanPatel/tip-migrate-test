@@ -1,4 +1,4 @@
-// LINT_TAG 97DB0572B4BB2A5013CBCC1DBDC1127856CD782EC9B3FD4EE8358EAD149A6D46
+// LINT_TAG F326E4F70DB852CD51F72B73009686EC27AE979B9B5ECCE9CFC812CC14D95E1A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,9 +30,13 @@ import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassScheduleDTO;
+import com.tiptech.tipqadatamodel.dto.TmCourseTemplateDTO;
 import com.tiptech.tipqadatamodel.dto.TmSchedulingDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.dto.TmJobCodeToSkillLevelRelationDetailsDTO;
+import com.tiptech.tipqadatamodel.dto.TmPersonnelDTO;
+import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListResponseDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelRequestDTO;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelResponseDTO;
@@ -51,6 +55,9 @@ import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.commons.lang3.StringUtils;
+
+import com.tiptech.tipqaservices.dto.TmCourseTemplateSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.TmCourseTemplateSaveUpdateResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -605,6 +612,32 @@ public class TrainingManagementService {
         List<TmCourseTemplates> tlist = trainingManagementDAO.queryTmCourseTemplates(buList, qOptions, rs);
         
         response.setCourseTemplates(tlist);
+        return response;
+    }
+    
+    public TmPersonnelMasterQueryListResponseDTO getPersonnelMasterQueryResultList(TmPersonnelMasterQueryListRequestDTO req) {
+        TmPersonnelMasterQueryListResponseDTO response = new TmPersonnelMasterQueryListResponseDTO();
+        //List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<TmPersonnelDTO> tmPersonnelDTO =  trainingManagementDAO.getPersonnelMasterQueryResult(req);
+        response.setTmPersonnelDTO(tmPersonnelDTO);
+        return response;
+    }
+
+    public TmCourseTemplateSaveUpdateResponseDTO saveUpdateTmCourseTemplate(TmCourseTemplateSaveUpdateRequestDTO request) throws Exception {
+        TmCourseTemplateSaveUpdateResponseDTO response = new TmCourseTemplateSaveUpdateResponseDTO();
+
+        TmCourseTemplates tmCourseTemplate = request.getTmCourseTemplate();
+        tmCourseTemplate.setBusinessUnit(request.getBusinessUnit());
+
+//        if (tmCourseTemplate != null && request.getTmCourseTemplate().getTmCourseTemplatesPk() != 0) {
+//            trainingManagementDAO.getTmCourseTemplate(tmCourseTemplate.getCourseId(), request.getBusinessUnit());
+//        }
+
+        trainingManagementDAO.saveUpdateTmCourseTemplate(tmCourseTemplate);
+        tmCourseTemplate = trainingManagementDAO.getTmCourseTemplate(tmCourseTemplate.getCourseId(), request.getBusinessUnit());
+        response.setTmCourseTemplate(new TmCourseTemplateDTO(tmCourseTemplate));
+        response.getTmCourseTemplate().setSkillLevelDesc(trainingManagementDAO.getSkillDesc(tmCourseTemplate.getSkillLevel()));
+
         return response;
     }
 }

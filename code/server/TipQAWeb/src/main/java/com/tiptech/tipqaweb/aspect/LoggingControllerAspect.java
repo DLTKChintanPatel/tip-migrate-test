@@ -26,6 +26,7 @@ public class LoggingControllerAspect {
     
     @Around("@annotation(com.tiptech.tipqaweb.aspect.Loggable)")
     public void loggingControllerAdviceAroundLoggable(ProceedingJoinPoint joinPoint) throws Throwable {
+         //@RequestMapping(value="/some/path", method=RequestMethod.POST)
         System.out.println("####### loggingControllerAdviceAroundLoggable() start ####### ");
         
         System.out.println("####### target method : " + joinPoint.getSignature().getName());

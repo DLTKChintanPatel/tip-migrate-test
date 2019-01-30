@@ -1,4 +1,4 @@
-// LINT_TAG 4BA786139415EB615302EBFA684A43648C6739ED0EBB20853B20BA70699D4134
+// LINT_TAG C6FB165456CDC544C314E04657CFDF699ED9FCFD64321EC130D7FD1EA8FD6E93
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1914,7 +1914,8 @@ public class ReceivingInspectionService {
             }
 
             // serial number check
-            if(StringUtils.isEmpty(rec.getSerialNum()) && ("T".equals(riRecord.getIsSerialized()) || "T".equals(riRecord.getIsLotSerial()))) {
+//            if(StringUtils.isEmpty(rec.getSerialNum()) && ("T".equals(riRecord.getIsSerialized()) || "T".equals(riRecord.getIsLotSerial()))) {
+            if(StringUtils.isEmpty(rec.getSerialNum()) && "T".equals(riRecord.getIsSerialized())) {  //Check only if serialized receipt
                 resultPair = new ResultAndMessage();
                 resultPair.setIsSuccessful(true);
                 String temp = riSetup.getRequireSerialMeasurements();
@@ -2511,9 +2512,11 @@ public class ReceivingInspectionService {
         if(riRecord.getLotQty().compareTo(BigDecimal.ONE) < 0) {
             response.setMessage("LOT_QUANTITY_CANNOT_BE_ZERO");
             return response;
-        } else if(riRecord.getLotQty().compareTo(riRecord.getQtyOpen().add(riRecord.getQtyAccepted()).add(riRecord.getQtyRejected()).add(riRecord.getQtyScrap()).add(riRecord.getQtyMrb()).add(riRecord.getQtyDestroyed())) != 0) {
-            response.setMessage("SUM_OF_QUANTITIES_MUST_EQUAL_LOT_QUANTITY");
-            return response;            
+            
+            //njp: 1/29/19 - From maintenance perspective this validation is not true hence removed
+//        } else if(riRecord.getLotQty().compareTo(riRecord.getQtyOpen().add(riRecord.getQtyAccepted()).add(riRecord.getQtyRejected()).add(riRecord.getQtyScrap()).add(riRecord.getQtyMrb()).add(riRecord.getQtyDestroyed())) != 0) {
+//            response.setMessage("SUM_OF_QUANTITIES_MUST_EQUAL_LOT_QUANTITY");
+//            return response;            
         } else if(isNullorEmpty(riRecord.getReceiverNum()) || "".equals(riRecord.getReceiverNum().trim())) {
             response.setMessage("PLEASE_ENTER_A_RECEIVER_NUMBER");
             return response;
@@ -3131,7 +3134,8 @@ public class ReceivingInspectionService {
         riSetup.setBusinessUnit(businessUnit);
         setRiSetupDefaults(riSetup);
         setRiSetupRequired(riSetup);
-
+        riSetup.setRevisedBy(userInfo.getLoginId());
+        riSetup.setRevisionDate(dateUtils.getCurrentDBDate());
         sn++;
         riSetup.setRisetupSn(sn);
         //

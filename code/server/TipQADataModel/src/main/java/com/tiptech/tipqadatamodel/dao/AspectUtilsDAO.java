@@ -19,15 +19,20 @@ import org.springframework.transaction.annotation.Transactional;
  * @author SriHarsha
  */
 @Repository(value = "AspectUtilsDAO")
-@Transactional
+//@Transactional
 public class AspectUtilsDAO {
-    
+
+
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     public void saveOrUpdate(GTransactLog gTransactLog) throws Exception {
         Transaction tx = null;
-         Session session = sessionFactory.openSession();
+//        Session session = sessionFactory.getCurrentSession();
+//        session.close();
+
+        Session session = sessionFactory.openSession();
+        
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
@@ -38,6 +43,7 @@ public class AspectUtilsDAO {
             tx.commit();
             session.close();
         } catch (Exception e) {
+            e.printStackTrace();
             if (tx != null) {
                 tx.rollback();
             }
@@ -45,5 +51,5 @@ public class AspectUtilsDAO {
             throw e;
         }
     }
-    
+
 }

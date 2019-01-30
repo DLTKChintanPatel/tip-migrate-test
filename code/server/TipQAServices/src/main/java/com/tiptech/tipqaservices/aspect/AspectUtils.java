@@ -1,4 +1,4 @@
-// LINT_TAG FBC7B236F27DD34D4CCAD2410141697A167DFFDD885A45E6D9DF424F9C3A7F2D
+// LINT_TAG B1681B8CC213B4D151D2C2E1158E6177512CCA0E4ED434A2CF6E6D62FF909BEB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,15 +6,12 @@
  */
 package com.tiptech.tipqaservices.aspect;
 
+import com.tiptech.tipqadatamodel.dao.AspectUtilsDAO;
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqaservices.service.UserInfo;
+import java.lang.reflect.Field;
 import java.util.Date;
-import org.apache.maven.shared.utils.StringUtils;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -22,81 +19,72 @@ import org.springframework.stereotype.Component;
  *
  * @author SriHarsha
  */
-@Component
+@Component(value = "AspectUtils")
+//@Scope("singleton")
+
 public class AspectUtils {
+
     @Autowired
     DateUtils dateUtils;
-    
-    @Autowired
-    private UserInfo userInfo;
-    
-    @Autowired
-    private SessionFactory sessionFactory;
-        
-    private AspectUtils() {
-    }
-    
-    public void LogAspectRecordToDB(BaseDTO req, BaseDTO res) throws IllegalArgumentException, IllegalAccessException, NoSuchFieldException {
-        
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        
-////        Class<? extends BaseDTO> cls = req.getClass();
-////        Field[] fields = cls.getDeclaredFields();
-////        
-////        Class<? extends BaseDTO> rls = res.getClass();
-////        Field[] resfields = rls.getDeclaredFields();
-//        
-//        //String cls = req.getClass().getName();
-//        System.out.println("class is"+cls);
 
+    @Autowired
+    private  AspectUtilsDAO aspectUtilsDAO;
+    
+//    @Autowired
+//    private SessionFactory sessionFactory;
+
+    public AspectUtils() {
+    }
+
+    public void getFieldNamesAndValues(BaseDTO req, BaseDTO res, String Operation) throws IllegalArgumentException, IllegalAccessException, NoSuchFieldException, Exception {
+
+        Class<? extends BaseDTO> cls = req.getClass();
+        Field[] fields = cls.getDeclaredFields();
+
+        Class<? extends BaseDTO> rls = res.getClass();
+        Field[] resfields = rls.getDeclaredFields();
+
+        System.out.println("class is" + cls);
         GTransactLog gTransactLog = new GTransactLog();
-        //transactionId will be set by db - identity/sequence
-        //gTransactLog.setTransactId(12);
+
+        //Field bu = cls.getField("businessUnit");
+        gTransactLog.setBusinessUnit("ab");
+        gTransactLog.setRequest(stringToClob(req.toString()));
+        gTransactLog.setResponse(stringToClob(res.toString()));
+
+        gTransactLog.setTransactId(12);
+        //String loginid = request.getLoginId();
+        //String whoModified = userInfo.getLoginId();
+        gTransactLog.setLoginId("sri");
+        DateUtils dateUtils = new DateUtils();
         Date dt = dateUtils.getDateTime();
         gTransactLog.setTransactDate(dt);
-        gTransactLog.setLoginId(userInfo.getLoginId());
-        gTransactLog.setBusinessUnit(userInfo.getBusinessUnit());
-        gTransactLog.setRequest(req.toString());
-        gTransactLog.setResponse(res.toString());
+        System.out.println("Date of Trancation" + dt);
         gTransactLog.setOperation("save");
-        gTransactLog.setUserType(StringUtils.isNotEmpty(userInfo.getRestrictSupplier()) ? "Supplier" : "Internal");
-        //gTransactLog.setSourceKey("1");  //leave null fo rnow
-        
+        gTransactLog.setSourceKey("df");
+        gTransactLog.setUserType("Test");
+            // Session session = sessionFactory.openSession();
+//        AspectUtilsDAO au = new AspectUtilsDAO();
+        aspectUtilsDAO.saveOrUpdate(gTransactLog);
         //Map<String, Object> map = new HashMap<String, Object>();
         System.out.println(req.toString());
-        
-         try {
-            tx = session.beginTransaction();
-            session.save(gTransactLog);            
-            tx.commit();
-            session.close();
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
-        }
-//
-////        Field[] fields = cls.getDeclaredFields();
-//        for (int i = 0; i < fields.length; i++) {
-//            String name = fields[i].getName();
-//            fields[i].setAccessible(true);
-//           
-//            System.out.println("Filed name========" + name);
-//            if(name.equals("getBusinessUnit()"))
-//            {
-//               Object value = fields[i].get(req);  
-//            }
-//            //if (publicOnly) {
-//            //if(Modifier.isPublic(fields[i].getModifiers())) {
-//            Object value = fields[i].get(req);
-//            System.out.println("Values========" + value);
-//            //map.put(name, value);
-//            // }
-//        }
+        //Field[] fields = cls.getDeclaredFields();
+        for (int i = 0; i < fields.length; i++) {
+            String name = fields[i].getName();
+            fields[i].setAccessible(true);
 
+            System.out.println("Filed name========" + name);
+            Object value = null;
+            if ("getBusinessUnit()".equals(name)) {
+                value = fields[i].get(req);
+            }
+            //if (publicOnly) {
+            //if(Modifier.isPublic(fields[i].getModifiers())) {
+            value = fields[i].get(req);
+            System.out.println("Values========" + value);
+            //map.put(name, value);
+            // }
+        }
         // else {
         // fields[i].setAccessible(true);
         //Object value = fields[i].get(req);
@@ -106,4 +94,15 @@ public class AspectUtils {
         //return map;
 
     }
+private java.sql.Clob stringToClob(String source)
+{
+    try
+    {
+        return new javax.sql.rowset.serial.SerialClob(source.toCharArray());
+    }
+    catch (Exception e)
+    {
+        return null;
+    }
+}
 }

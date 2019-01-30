@@ -1,4 +1,4 @@
-// LINT_TAG AD9EBC7936A9F30EEB8B4E0F0E90702648E700A1B9218EB0B555C5D586F6069E
+// LINT_TAG AA01C61CC65CD26F3FD1E65EFBB66FA2C54A880A1B4B8A56564B7ECEB2A65622
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
@@ -73,7 +73,7 @@ public class LoginController {
     }
 
     private void setSessionTimeout(UserLoginResponseDTO userLogin, HttpServletRequest request) {
-        if (!isNull(userLogin.getSetupObj()) && userLogin.getSetupObj().getInactiveUserLogout().equals("T") && userLogin.getSetupObj().getInactiveUserTime() > 0) {
+        if (!isNull(userLogin.getSetupObj()) && userLogin.getSetupObj().getInactiveUserTime() > 0) {
             HttpSession session = request.getSession(false);
             if (session != null) {
                 session.setMaxInactiveInterval(userLogin.getSetupObj().getInactiveUserTime() * 60);
