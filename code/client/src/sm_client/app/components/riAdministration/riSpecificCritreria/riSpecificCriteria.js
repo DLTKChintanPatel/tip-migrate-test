@@ -1,4 +1,4 @@
-// LINT_TAG 3CA6CAB8A8053C10F3B3674389170718D5BCC9BBBA7AA8BF6A1CB5E438B23948
+// LINT_TAG 71B12F237CC87CA59C8BE7D506FA9AD4DED0774E7AF60D9E42C9A53FDE4ED17B
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -17,13 +17,14 @@ import riSpecificCriteriaDomain from './riSpecificCriteria.domain';
 import supplierCodeFindForm from '../../common/supplierFindForm/supplierFindForm';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 import CustomerFindForm from '../../common/customerFindForm/customerFindForm';
+import skillLevelFindForm from '../../common/skillLevelFindForm/skillLevelFindForm';
 
 import 'angular-ui-sortable';
 
 let riSpecificCriteria = angular.module('app.rispecificcriteria', [
     'ui.router',
     'ui.bootstrap',
-    'partnumberfindform','customerfindform',
+    'partnumberfindform','customerfindform', 'skilllevelfindform',
     riSpecificCriteriaQuery.name,
     riSpecificCriteriaDetails.name,
     riSpecificCriteriaList.name,

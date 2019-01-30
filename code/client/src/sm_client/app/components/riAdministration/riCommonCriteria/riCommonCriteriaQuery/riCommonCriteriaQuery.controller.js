@@ -1,4 +1,4 @@
-// LINT_TAG 6E59408A9F7D4DC83B1D9A65E0FE1E6D459A42D21030203DC65D0F282585A3D7
+// LINT_TAG C8B463E36D95156FEF565CF5E68D08926F5CAB409B52B15D02640447D008661D
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -23,7 +23,7 @@ class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
         }
         this.userData = this.dataService.getUser().getUserData();
         var self = this;
-
+        this.accountabilityArray = ["","C","P"];
         $scope.$on( 'tip:logout', () => {
             $log.info("riCommonCriteriaQuery tip:logout");
             self.removeOrAddListeners(false);
@@ -51,8 +51,6 @@ class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
     }
 
     initializeVariables(){
-        this.accountabilityArray = ["","C","P"];
-
         this.activeDeactive = true;
         this.domain.queryObject.includeChildBu = false;
         this.domain.queryObject.revisionRequired = undefined;

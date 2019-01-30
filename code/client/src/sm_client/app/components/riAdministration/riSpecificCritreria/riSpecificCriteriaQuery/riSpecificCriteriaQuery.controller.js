@@ -1,4 +1,4 @@
-// LINT_TAG 391258D392836B6E6D4102A8574994E5867FE78E8D7F191CAAFBD98EDBBB2BFB
+// LINT_TAG 76104E6D45A746BF67A5B8F5319DBECFC576C0D1F5AE6A6AF82F930AAD623A6D
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -7,6 +7,7 @@ import { openOperationFindForm } from '../../../common/operationFindForm/operati
 import { openProcessCodeFindForm } from '../../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
+import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
@@ -23,7 +24,8 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
         }
         this.userData = this.dataService.getUser().getUserData();
         var self = this;
-
+        // this.critStatusArray =['','A','W','N'];
+        this.accountabilityArray = ["","C","P"];
         $scope.$on( 'tip:logout', () => {
             $log.info("riSpecificCriteriaQuery tip:logout");
             self.removeOrAddListeners(false);
@@ -48,16 +50,14 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
     }
 
     initializeVariables(){
-        // this.operationMethodList ={
-        //     "": this.vari[0].BLANK,
-        //     "I": this.vari[0].IN_PROCESS_INSPECTION,
-        //     "S": this.vari[0].SIMPLE_TEST_INSPECTION,
-        //     "N": this.vari[0].NORMAL_MANUFACTURING,
-        // };
-        this.critStatusArray =['','A','W','N'];
         this.activeDeactive = true;
         this.domain.queryObject.revisionRequired = undefined;
-
+        this.domain.queryObject.supplierNumber = "";
+        this.domain.queryObject.siteCode = "";
+        this.domain.queryObject.manufacturer = "";
+        this.domain.queryObject.poNumber = "";
+        this.domain.queryObject.poLine = null;
+        this.domain.queryObject.accountability = "";
         this.domain.queryObject.critCode ="";
         this.domain.queryObject.operationCode = "";
         this.domain.queryObject.stepOrderSub = undefined;
@@ -86,6 +86,12 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
         let params ={
             rStatus: "A",    
             critCode: this.domain.queryObject.critCode,
+            supplier: this.domain.queryObject.supplierNumber,
+            siteCode: this.domain.queryObject.siteCode,
+            manufacturer: this.domain.queryObject.manufacturer,
+            poNumber: this.domain.queryObject.poNumber,
+            poLine: this.domain.queryObject.poLine,
+            accountability: this.domain.queryObject.accountability,
             operationCode: this.domain.queryObject.operationCode,
             stepOrderSub: this.domain.queryObject.stepOrderSub,
             partNumber: this.domain.queryObject.partNumber,
@@ -168,6 +174,15 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
     customerFindFormGridClickOK ( selectedRow ) {
         angular.element( '#customerQuery' ).modal( 'hide' );
         this.domain.queryObject.customer = selectedRow[0].customer;
+    }
+
+    openSupplierFindModal(){
+        angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this);
+    }
+
+    supplierFindFormGridClickOK(supplierRowData){
+        this.domain.queryObject.supplierNumber = supplierRowData.supplierNumber
     }
     
   
