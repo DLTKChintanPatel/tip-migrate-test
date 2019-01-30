@@ -1,4 +1,4 @@
-// LINT_TAG A1468DF196F594CB7BCE8604B85E1645093A7D8DE26A50EF135F875661A7A4A6
+// LINT_TAG D3AAF1E20CD55C33580F355ED0739504708977936E6792371034B5D579FEEFAA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ public class LoggingControllerAspect {
     
     @Around("@annotation(com.tiptech.tipqaweb.aspect.Loggable)")
     public void loggingControllerAdviceAroundLoggable(ProceedingJoinPoint joinPoint) throws Throwable {
+         //@RequestMapping(value="/some/path", method=RequestMethod.POST)
         System.out.println("####### loggingControllerAdviceAroundLoggable() start ####### ");
         
         System.out.println("####### target method : " + joinPoint.getSignature().getName());

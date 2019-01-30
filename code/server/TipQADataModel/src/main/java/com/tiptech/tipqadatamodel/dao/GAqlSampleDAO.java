@@ -1,4 +1,4 @@
-// LINT_TAG 39AE59F3205A2EEBD554968DB3923E18DDD1EA9A8FF4F5EE6E07A19E1A8652B9
+// LINT_TAG 4E716B8D0FB9E97FE7A7C4DA5676528A9CD65C4D6B2AC97B72A1CA9961CA010C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,7 +70,7 @@ public class GAqlSampleDAO extends BaseDAO{
         predicates.add(builder.equal(root.get("sampleCode"), sampleCode));
         predicates.add(builder.equal(root.get("rStatus"), "A"));
         if(StringUtils.isNotEmpty(planType)) {
-            predicates.add(builder.equal(root.get("planType"), planType));
+            predicates.add(builder.equal(root.get("samplePlanType"), planType));
         }
         if(aql != null) {
             predicates.add(builder.equal(root.get("aql"), aql));

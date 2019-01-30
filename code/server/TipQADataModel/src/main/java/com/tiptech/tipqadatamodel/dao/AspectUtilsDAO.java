@@ -1,3 +1,4 @@
+// LINT_TAG 81F313F1F6315EBFC564101C42C8A10F4EFCB9166AFEA950D743CB8D5FAE06CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +7,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
-import com.tiptech.tipqadatamodel.util.DateUtils;
-import java.util.Date;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -20,17 +19,20 @@ import org.springframework.transaction.annotation.Transactional;
  * @author SriHarsha
  */
 @Repository(value = "AspectUtilsDAO")
-@Transactional
+//@Transactional
 public class AspectUtilsDAO {
-    @Autowired
-    private DateUtils dateUtils;
-    
+
+
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     public void saveOrUpdate(GTransactLog gTransactLog) throws Exception {
         Transaction tx = null;
-         Session session = sessionFactory.openSession();
+//        Session session = sessionFactory.getCurrentSession();
+//        session.close();
+
+        Session session = sessionFactory.openSession();
+        
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
@@ -41,6 +43,7 @@ public class AspectUtilsDAO {
             tx.commit();
             session.close();
         } catch (Exception e) {
+            e.printStackTrace();
             if (tx != null) {
                 tx.rollback();
             }
@@ -48,5 +51,5 @@ public class AspectUtilsDAO {
             throw e;
         }
     }
-    
+
 }

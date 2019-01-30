@@ -1,4 +1,4 @@
-// LINT_TAG 64B583F1540F13260B2BE3EFB47740BCCE71CACF7E0B9F690EE3AFADAFF95CDF
+// LINT_TAG 33EF3308DA646D25D7AD6E37608B9FF3BEA0549B5AEF93B61B8F25E2FF23A9F7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -83,8 +83,12 @@ import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityWithNamesDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
+import com.tiptech.tipqadatamodel.dto.SaveMultipleRiSpecCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateRiSpecCritRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 //import com.tiptech.tipqadatamodel.interfaces.MasterKeySelectIF;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -2257,6 +2261,50 @@ public class ReceivingInspectionService {
         response.setRiCriteriaRecords(result);
         return response;
     }
+    
+    public ValidateRiSpecCritRequestDTO validateRiSpecCritList(ValidateRiSpecCritRequestDTO request){
+        ValidateRiSpecCritRequestDTO response = new ValidateRiSpecCritRequestDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<RiCriteria> riCritList = new ArrayList<>();
+        boolean duplicateFound = false;
+        if(request.getRiCritList() != null && !(request.getRiCritList().isEmpty()) && !isNullorEmpty(request.getBusinessUnit())){
+            for(RiCriteria riCritRecord: request.getRiCritList()){
+                List<RiCriteria> critList = riCriteriaDAO.getRiSpecificCriteriaList(riCritRecord.getCritCode(), riCritRecord.getCritDate(), riCritRecord.getDateExpires(), riCritRecord.getPartNumber(), riCritRecord.getPartRevision(), riCritRecord.getSupplier(), riCritRecord.getSiteCode(), riCritRecord.getManufacturer(), riCritRecord.getPoNumber(), riCritRecord.getPoLine(), riCritRecord.getCustomerNumber(), "", "", "", "", buList);
+                if(!isNull(critList) &&  critList.size() > 0){
+                    riCritRecord.setError("T");
+                    duplicateFound = true;
+                }
+                else{
+                    riCritRecord.setError("F");
+                }
+                riCritList.add(riCritRecord);
+            }
+            if(duplicateFound){
+                response.setMessage("RI_CRIT_EXIST");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            }
+            response.setRiCritList(riCritList);
+        }
+        return response;
+    }
+    
+    public SaveMultipleRiSpecCritRequestDTO createMultipleRiCriteriaFromCopyWiz(SaveMultipleRiSpecCritRequestDTO request) throws Exception{
+        SaveMultipleRiSpecCritRequestDTO response = new SaveMultipleRiSpecCritRequestDTO();
+        List<RiCriteria> riCritList = new ArrayList<>();
+        if(request.getRiCritList()!= null && !(request.getRiCritList().isEmpty()) && !isNullorEmpty(request.getBusinessUnit())){
+            for(RiCriteria riCritRecord: request.getRiCritList()){
+                riCritRecord.setRiCriteriaPk(0);
+                riCritRecord.setBusinessUnit(request.getBusinessUnit());
+                riCritRecord.setCritRev(new Long(1));
+                riCritRecord.setIsInstTextRevised("F");
+                //riCritRecord.setIsReviewTextRevised("F");
+                riCriteriaDAO.saveUpdateRiSpecCriteria(riCritRecord, true);
+                riCritList.add(riCritRecord);
+            }
+            response.setRiCritList(riCritList);
+        }
+        return response;
+    }
 
     public List<ReceivingInspectionDTO> getReceivingInspectionRecords(ReceivingInspectionRequestDTO dto) throws Exception {
         if(isNull(dto) || isNull(dto.getActivateSupplierBySiteCode())) {
@@ -2463,9 +2511,11 @@ public class ReceivingInspectionService {
         if(riRecord.getLotQty().compareTo(BigDecimal.ONE) < 0) {
             response.setMessage("LOT_QUANTITY_CANNOT_BE_ZERO");
             return response;
-        } else if(riRecord.getLotQty().compareTo(riRecord.getQtyOpen().add(riRecord.getQtyAccepted()).add(riRecord.getQtyRejected()).add(riRecord.getQtyScrap()).add(riRecord.getQtyMrb()).add(riRecord.getQtyDestroyed())) != 0) {
-            response.setMessage("SUM_OF_QUANTITIES_MUST_EQUAL_LOT_QUANTITY");
-            return response;            
+            
+            //njp: 1/29/19 - From maintenance perspective this validation is not true hence removed
+//        } else if(riRecord.getLotQty().compareTo(riRecord.getQtyOpen().add(riRecord.getQtyAccepted()).add(riRecord.getQtyRejected()).add(riRecord.getQtyScrap()).add(riRecord.getQtyMrb()).add(riRecord.getQtyDestroyed())) != 0) {
+//            response.setMessage("SUM_OF_QUANTITIES_MUST_EQUAL_LOT_QUANTITY");
+//            return response;            
         } else if(isNullorEmpty(riRecord.getReceiverNum()) || "".equals(riRecord.getReceiverNum().trim())) {
             response.setMessage("PLEASE_ENTER_A_RECEIVER_NUMBER");
             return response;
@@ -3083,7 +3133,8 @@ public class ReceivingInspectionService {
         riSetup.setBusinessUnit(businessUnit);
         setRiSetupDefaults(riSetup);
         setRiSetupRequired(riSetup);
-
+        riSetup.setRevisedBy(userInfo.getLoginId());
+        riSetup.setRevisionDate(dateUtils.getCurrentDBDate());
         sn++;
         riSetup.setRisetupSn(sn);
         //
@@ -4530,6 +4581,15 @@ public class ReceivingInspectionService {
         srReceiverDAO.updateSaveSrReceiver(newRecord, request.isIsNew());
         SrReceiver newerRecord = srReceiverDAO.getSrReceiver(newRecord.getSrReceiverId(), newRecord.getBusinessUnit());
         response.setSrReceiverRecord(newerRecord);
+        return response;
+    }
+    
+    public RiSpecCriteriaListResponseDTO getRiSpecCriteriaList(RiSpecCriteriaRequestDTO req) {
+        RiSpecCriteriaListResponseDTO response = new RiSpecCriteriaListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<RiCriteria> critList = new ArrayList<>();
+        critList = riCriteriaDAO.getRiSpecificCriteriaList(req.getCritCode(), null, null, req.getPartNumber(), req.getPartRevision(), req.getSupplier(), req.getSiteCode(), req.getManufacturer(), req.getPoNumber(), req.getPoLine(), null, "A", null, null, null, businessUnits);
+        response.setRiCriteriaRecords(critList);
         return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 4856FD5375EC98820707081D618BA4889B8391FBDC0988CB49FABFDB483105B0
+// LINT_TAG 97DB0572B4BB2A5013CBCC1DBDC1127856CD782EC9B3FD4EE8358EAD149A6D46
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,9 @@ import com.tiptech.tipqadatamodel.dto.TmClassScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.TmSchedulingDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.dto.TmJobCodeToSkillLevelRelationDetailsDTO;
+import com.tiptech.tipqadatamodel.dto.TmPersonnelDTO;
+import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListResponseDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelRequestDTO;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelResponseDTO;
@@ -499,7 +502,7 @@ public class TrainingManagementService {
             tmSchedulingDTOList = tmClassScheduleDTO.getTmSchedulingDTO();
             for(TmSchedulingDTO result: tmSchedulingDTOList){
                 TmClassSchedule  tmClassSchedule = new TmClassSchedule();
-                PropertyHelper.copyProperties(result, tmClassSchedule, PropertyHelper.getNullPropertyNames(result));
+                PropertyHelper.copyProperties(result, tmClassSchedule, getNullPropertyNames(result));
            
                 if(req.isIsNew()){
                     tmClassSchedule.setRevision(1);
@@ -514,7 +517,7 @@ public class TrainingManagementService {
         }
                     
         TmClassListRequestDTO request = new TmClassListRequestDTO();
-        PropertyHelper.copyProperties(tmClassScheduleDTO, request, PropertyHelper.getNullPropertyNames(tmClassScheduleDTO));
+        PropertyHelper.copyProperties(tmClassScheduleDTO, request, getNullPropertyNames(tmClassScheduleDTO));
         response = getTmClassSchedulingList(request);
                 
         return response;
@@ -605,6 +608,14 @@ public class TrainingManagementService {
         List<TmCourseTemplates> tlist = trainingManagementDAO.queryTmCourseTemplates(buList, qOptions, rs);
         
         response.setCourseTemplates(tlist);
+        return response;
+    }
+    
+    public TmPersonnelMasterQueryListResponseDTO getPersonnelMasterQueryResultList(TmPersonnelMasterQueryListRequestDTO req) {
+        TmPersonnelMasterQueryListResponseDTO response = new TmPersonnelMasterQueryListResponseDTO();
+        //List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<TmPersonnelDTO> tmPersonnelDTO =  trainingManagementDAO.getPersonnelMasterQueryResult(req);
+        response.setTmPersonnelDTO(tmPersonnelDTO);
         return response;
     }
 }
