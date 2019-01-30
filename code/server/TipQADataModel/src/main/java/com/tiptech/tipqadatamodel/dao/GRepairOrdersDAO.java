@@ -1,14 +1,18 @@
+// LINT_TAG CEC4590C9C92CBB05C72814B911AAE1198BECDE680BC84CF9D285A60CD2597C7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -96,5 +100,135 @@ public class GRepairOrdersDAO extends BaseDAO {
         }
 
         return response;
+    }
+    
+    public List<GRepairOrders> getRepairOrderList(GRepairOrders req, String RStatus, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GRepairOrders.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        
+        if(!StringHelper.isNullorEmpty(RStatus)){
+            cr.add(Restrictions.eq("RStatus", RStatus));
+        }else{
+            cr.add(Restrictions.eq("RStatus", "A"));
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getRepairNumber())){
+            if(req.getRepairNumber().contains("%") || req.getRepairNumber().contains("_")){
+                cr.add(Restrictions.like("repairNumber", req.getRepairNumber()));
+            }else{
+                cr.add(Restrictions.eq("repairNumber", req.getRepairNumber()));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getPartNumber())){
+            if(req.getPartNumber().contains("%") || req.getPartNumber().contains("_")){
+                cr.add(Restrictions.like("partNumber", req.getPartNumber()));
+            }else{
+                cr.add(Restrictions.eq("partNumber", req.getPartNumber()));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getPartRevision())){
+            if(req.getPartRevision().contains("%") || req.getPartRevision().contains("_")){
+                cr.add(Restrictions.like("partRevision", req.getPartRevision()));
+            }else{
+                cr.add(Restrictions.eq("partRevision", req.getPartRevision()));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getSerialNumber())){
+            if(req.getSerialNumber().contains("%") || req.getSerialNumber().contains("_")){
+                cr.add(Restrictions.like("serialNumber", req.getSerialNumber()));
+            }else{
+                cr.add(Restrictions.eq("serialNumber", req.getSerialNumber()));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getProblemDescription())){
+            if(req.getProblemDescription().contains("%") || req.getProblemDescription().contains("_")){
+                cr.add(Restrictions.like("problemDescription", req.getProblemDescription()));
+            }else{
+                cr.add(Restrictions.eq("problemDescription", req.getProblemDescription()));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getCustomerNumber())){
+            if(req.getCustomerNumber().contains("%") || req.getCustomerNumber().contains("_")){
+                cr.add(Restrictions.like("customerNumber", req.getCustomerNumber()));
+            }else{
+                cr.add(Restrictions.eq("customerNumber", req.getCustomerNumber()));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getServiceRequestNumber())){
+            if(req.getServiceRequestNumber().contains("%") || req.getServiceRequestNumber().contains("_")){
+                cr.add(Restrictions.like("serviceRequestNumber", req.getServiceRequestNumber()));
+            }else{
+                cr.add(Restrictions.eq("serviceRequestNumber", req.getServiceRequestNumber()));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getRequestType())){
+            if(req.getRequestType().contains("%") || req.getRequestType().contains("_")){
+                cr.add(Restrictions.like("requestType", req.getRequestType()));
+            }else{
+                cr.add(Restrictions.eq("requestType", req.getRequestType()));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getUnitOfMeasure())){
+            if(req.getUnitOfMeasure().contains("%") || req.getUnitOfMeasure().contains("_")){
+                cr.add(Restrictions.like("unitOfMeasure", req.getUnitOfMeasure()));
+            }else{
+                cr.add(Restrictions.eq("unitOfMeasure", req.getUnitOfMeasure()));
+            }
+        }
+        
+        if( req.getDateCreated() != null ){
+            cr.add(Restrictions.eq("dateCreated", req.getDateCreated()));
+        }
+        
+        if( req.getDateClosed() != null ){
+            cr.add(Restrictions.eq("dateClosed", req.getDateClosed()));
+        }
+        
+        if( req.getResolveByDate() != null ){
+            cr.add(Restrictions.eq("resolveByDate", req.getResolveByDate()));
+        }
+        
+        if( req.getPromiseDate() != null ){
+            cr.add(Restrictions.eq("promiseDate", req.getPromiseDate()));
+        }
+        
+        if( req.getQuantity() != null ){
+            cr.add(Restrictions.eq("quantity", req.getQuantity()));
+        }
+        
+        if( req.getQtyReceived() != null ){
+            cr.add(Restrictions.eq("qtyReceived", req.getQtyReceived()));
+        }
+        
+        if( req.getQtyShipped() != null ){
+            cr.add(Restrictions.eq("qtyShipped", req.getQtyShipped()));
+        }
+        
+        if( req.getQtyInWip() != null ){
+            cr.add(Restrictions.eq("qtyInWip", req.getQtyInWip()));
+        }
+     
+        List<GRepairOrders> repairOrders = cr.list();
+        
+        return repairOrders;
+    }
+    
+    public GRepairOrders getRepairOrders (String value, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GRepairOrders.class);
+        cr.add(Restrictions.eq("repairNumber", value));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+
+        GRepairOrders repairOrder = (GRepairOrders) cr.uniqueResult();   
+        return repairOrder;        
     }
 }

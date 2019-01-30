@@ -1,4 +1,4 @@
-// LINT_TAG AD1E402B44688CDB73D676386B47462DA80BACA8A6A02E1A2911888CBAA4ADA7
+// LINT_TAG C55A1FAEB4A879B1A0A268C9B5316D8F6E08C189B1F02ACC0152D1F570D55A16
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,13 +7,14 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.QOperation;
+import java.io.Serializable;
 import java.util.List;
 
 /**
  *
  * @author Paul
  */
-public class QuerySpecificDTO {
+public class QuerySpecificDTO implements Serializable {
 
     private String name;
     private QOperation op;

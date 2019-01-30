@@ -1,4 +1,4 @@
-// LINT_TAG 6618BFF542A5B857720A0DD2CDAF09765137FD880B2D6C0D31776C8075FC9197
+// LINT_TAG 1D71F3A567A5475B04E329C7AF0869816CCB8778554777672C3E10C2F6C48EA4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,6 +42,7 @@ import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriahstDAO;
 import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GRepairOrdersDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLettersDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
 import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
@@ -145,6 +146,7 @@ import com.tiptech.tipqadatamodel.domain.GOperationStatusHist;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GRepairOrders;
 import com.tiptech.tipqadatamodel.domain.GSampleLetters;
 import com.tiptech.tipqadatamodel.domain.GSampleLettersExt;
 import com.tiptech.tipqadatamodel.domain.GSampleLevels;
@@ -366,6 +368,10 @@ import com.tiptech.tipqadatamodel.dto.ProjectUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.dto.RepairOrderListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RepairOrderListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RepairOrderUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RepairOrderUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodToSampleSizeSaveOrUpdateRequestDTO;
@@ -825,6 +831,9 @@ public class CommonCodeMaintService {
     @Autowired
     private WorkOrderDAO workOrderDAO;
 
+    @Autowired
+    private GRepairOrdersDAO gRepairOrdersDAO;
+    
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
         GtPwadminResponseDTO response = new GtPwadminResponseDTO();
@@ -3336,7 +3345,7 @@ public class CommonCodeMaintService {
 
     }
 
-    private String buildGtTypeRoomLimits(List<GtAllowPairDTO> list) {
+    public String buildGtTypeRoomLimits(List<GtAllowPairDTO> list) {
         if(list == null || list.isEmpty()) {
             return "";
         } else {
@@ -4898,6 +4907,30 @@ public class CommonCodeMaintService {
         List<GtAllowPairDTO> result = securityDao.getGtAllowedPairs(session, userInfo.getBusinessUnit(), userInfo.getSecurityGroups());
 
         response.setRecords(result);
+
+        return response;
+    }
+    
+    public RepairOrderListResponseDTO getRepairOrderList(RepairOrderListRequestDTO request) throws Exception {
+        RepairOrderListResponseDTO response = new RepairOrderListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setRepairOrderList(gRepairOrdersDAO.getRepairOrderList(request.getRepairOrder(), request.getrStatus(), businessUnits));
+        return response;
+    }
+
+    public RepairOrderUpdateResponseDTO updateSaveRepairOrder(RepairOrderUpdateRequestDTO request) throws Exception {
+        RepairOrderUpdateResponseDTO response = new RepairOrderUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GRepairOrders repairOrder = gRepairOrdersDAO.getRepairOrders(request.getRepairOrderRecord().getRepairNumber(), businessUnits);
+        if(repairOrder != null && request.isIsNew()) {
+            response.setMessage("DUPLICATE_REPAIR_ORDER");
+        } else {
+            if(request.isIsNew()){
+                request.getRepairOrderRecord().setRStatus("A");
+            }
+            gRepairOrdersDAO.saveOrUpdate(request.getRepairOrderRecord());
+            response.setRepairOrderRecord(gRepairOrdersDAO.getRepairOrders(request.getRepairOrderRecord().getRepairNumber(), businessUnits));
+        }
 
         return response;
     }
