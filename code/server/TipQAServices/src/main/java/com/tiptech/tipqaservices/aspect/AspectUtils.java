@@ -1,4 +1,4 @@
-// LINT_TAG FBC7B236F27DD34D4CCAD2410141697A167DFFDD885A45E6D9DF424F9C3A7F2D
+// LINT_TAG B1681B8CC213B4D151D2C2E1158E6177512CCA0E4ED434A2CF6E6D62FF909BEB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,16 +11,9 @@ import com.tiptech.tipqadatamodel.domain.GTransactLog;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import java.lang.reflect.Field;
-import java.sql.Clob;
 import java.util.Date;
-import net.sf.saxon.functions.CurrentDateTime;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
@@ -54,7 +47,7 @@ public class AspectUtils {
         System.out.println("class is" + cls);
         GTransactLog gTransactLog = new GTransactLog();
 
-        Field bu = cls.getField("businessUnit");
+        //Field bu = cls.getField("businessUnit");
         gTransactLog.setBusinessUnit("ab");
         gTransactLog.setRequest(stringToClob(req.toString()));
         gTransactLog.setResponse(stringToClob(res.toString()));
@@ -81,12 +74,13 @@ public class AspectUtils {
             fields[i].setAccessible(true);
 
             System.out.println("Filed name========" + name);
-            if (name.equals("getBusinessUnit()")) {
-                Object value = fields[i].get(req);
+            Object value = null;
+            if ("getBusinessUnit()".equals(name)) {
+                value = fields[i].get(req);
             }
             //if (publicOnly) {
             //if(Modifier.isPublic(fields[i].getModifiers())) {
-            Object value = fields[i].get(req);
+            value = fields[i].get(req);
             System.out.println("Values========" + value);
             //map.put(name, value);
             // }
