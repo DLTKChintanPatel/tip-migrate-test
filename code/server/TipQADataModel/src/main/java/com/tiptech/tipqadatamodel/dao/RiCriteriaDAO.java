@@ -1,4 +1,4 @@
-// LINT_TAG BE2BAB581B64ABEC2E682575FB349310379D13502E3983D402CA086BF7B5BF17
+// LINT_TAG B86D429F2D728B07CB63AED72873BC8C02C0D8222069B56F2CEADEF2B1F991A9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
@@ -189,7 +189,7 @@ public class RiCriteriaDAO extends BaseDAO{
             if(revisedDateTo != null){
                 predicates.add(builder.lessThanOrEqualTo(root.<Date>get("critDate"), revisedDateTo));
             }
-            
+            predicates.add(builder.notEqual(root.get("critCode"), "DFLT"));
             /** Build Predicate List Ends */
             criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
             responseList = session.createQuery(criteria).getResultList();
