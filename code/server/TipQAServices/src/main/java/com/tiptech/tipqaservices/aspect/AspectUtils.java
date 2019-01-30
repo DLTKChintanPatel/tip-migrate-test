@@ -1,4 +1,4 @@
-// LINT_TAG B1681B8CC213B4D151D2C2E1158E6177512CCA0E4ED434A2CF6E6D62FF909BEB
+// LINT_TAG 96EDF4A18C07186779FE0ED3FE042DD7BE0CE3D56A1AC2BA24D222271945B7CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,7 @@
  */
 package com.tiptech.tipqaservices.aspect;
 
-import com.tiptech.tipqadatamodel.dao.AspectUtilsDAO;
+//import com.tiptech.tipqadatamodel.dao.AspectUtilsDAO;
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -27,8 +27,8 @@ public class AspectUtils {
     @Autowired
     DateUtils dateUtils;
 
-    @Autowired
-    private  AspectUtilsDAO aspectUtilsDAO;
+//    @Autowired
+//    private  AspectUtilsDAO aspectUtilsDAO;
     
 //    @Autowired
 //    private SessionFactory sessionFactory;
@@ -49,8 +49,8 @@ public class AspectUtils {
 
         //Field bu = cls.getField("businessUnit");
         gTransactLog.setBusinessUnit("ab");
-        gTransactLog.setRequest(stringToClob(req.toString()));
-        gTransactLog.setResponse(stringToClob(res.toString()));
+        //gTransactLog.setRequest(stringToClob(req.toString()));
+        //gTransactLog.setResponse(stringToClob(res.toString()));
 
         gTransactLog.setTransactId(12);
         //String loginid = request.getLoginId();
@@ -65,7 +65,7 @@ public class AspectUtils {
         gTransactLog.setUserType("Test");
             // Session session = sessionFactory.openSession();
 //        AspectUtilsDAO au = new AspectUtilsDAO();
-        aspectUtilsDAO.saveOrUpdate(gTransactLog);
+        //aspectUtilsDAO.saveOrUpdate(gTransactLog);
         //Map<String, Object> map = new HashMap<String, Object>();
         System.out.println(req.toString());
         //Field[] fields = cls.getDeclaredFields();
@@ -94,15 +94,16 @@ public class AspectUtils {
         //return map;
 
     }
-private java.sql.Clob stringToClob(String source)
-{
-    try
-    {
-        return new javax.sql.rowset.serial.SerialClob(source.toCharArray());
-    }
-    catch (Exception e)
-    {
-        return null;
-    }
-}
+//private java.sql.Clob stringToClob(String source)
+//{
+//    try
+//    {
+//        return new javax.sql.rowset.serial.SerialClob(source.toCharArray());
+//    }
+//    catch (Exception e)
+//    {
+//        return null;
+//    }
+//}
+    
 }
