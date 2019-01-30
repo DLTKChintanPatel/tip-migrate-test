@@ -1,4 +1,4 @@
-// LINT_TAG 5177F46E24BC214B3E307EA8B4D94D3F5189AFA209DFCBBCB82B27B4BB90877D
+// LINT_TAG A86253125F4C03BA6C2DBD84EDD8B4AB0D30675CFF7B246E56C2DF6398009D02
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4802,6 +4802,14 @@ class DataService {
 
     updateRiIdentificationRecord(params) {
         return this.doPut("ri/updateRiIdentRecord", params);
+    }
+
+    saveUpdateRepairOrder(params) {
+        return this.doPut("cm/updateSaveRepairOrder", params);
+    }
+
+    getRepairOrderList(params) {
+        return this.doPut("cm/getRepairOrderList", params);
     }
 
     getRiCriteriaList(params) {

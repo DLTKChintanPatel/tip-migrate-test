@@ -1,4 +1,4 @@
-// LINT_TAG 76BFE66F4881AB8F337FBD83649FC6742A003AB46CE951F9F38DCDD5A24E9CF2
+// LINT_TAG 9AC37B1058E4766A420228003843A00921B6BBB860251275F5751D46551B53E7
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3647,6 +3647,12 @@ class AppController extends ComponentController {
                                         "name": lang.PROJECT,
                                         "url": "app.codemaintenance.project.projectquery",
                                         "accessType": this.userData.menuAccessMap.MDfrmProject953 ? this.userData.menuAccessMap.MDfrmProject953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmStandardText953'),
+                                        "name": lang.REPAIR_ORDER,
+                                        "url": "app.codemaintenance.repairorder.repairorderquery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmStandardText953 ? this.userData.menuAccessMap.MDfrmStandardText953.accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('MDfrmStandardText953'),
