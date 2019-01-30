@@ -1,4 +1,4 @@
-// LINT_TAG 79B88E86B170728A751EBF4B645B4D59225D2B333AD39CD01BEBDE9446882D45
+// LINT_TAG 9293A688C87A29805B989E2D24179CBB5739A50D622B2DACA7C4F5C2BCD1E844
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -105,6 +105,7 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc{
      private String isApprovedByModified;
      private String isInstTextRevised;
      private String instText;
+     private String error;
      
     public RiCriteria() {
     }
@@ -207,6 +208,14 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc{
        this.customerNumber = customerNumber;
        this.hostOrganization = hostOrganization;
        this.defectLocation = defectLocation;
+    }
+
+    public String getError() {
+        return error;
+    }
+
+    public void setError(String error) {
+        this.error = error;
     }
     
     public Long getMinimumDecimalPrecision() {
