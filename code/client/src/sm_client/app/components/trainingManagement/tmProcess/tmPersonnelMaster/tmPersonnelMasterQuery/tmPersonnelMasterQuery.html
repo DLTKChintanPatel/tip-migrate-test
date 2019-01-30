@@ -49,9 +49,8 @@
     <div class="row">
         <div class="col-md-5 col-sm-10">
             <div class="equal-margin">
-                <!-- TODO -->
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPERVISOR}}">{{vm.vari[0].SUPERVISOR}}</label>
-                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.">
+                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.supervisor">
             </div>
         </div>
     </div>
@@ -76,9 +75,8 @@
             <div class="row">
                 <div class="col-md-5 col-sm-10">
                     <div class="equal-margin">
-                         <!-- TODO -->
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].JOB_CODE}}">{{vm.vari[0].JOB_CODE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.queryData.">
+                        <input type="text" class="form-control" ng-model="vm.domain.queryData.jobCode">
                     </div>
                 </div>
             </div>
@@ -95,27 +93,24 @@
             <fieldset class="scheduler-border">
                 <div class="row">
                     <div class="pull-left">
-                        <!-- TODO -->
                         <label>{{vm.vari[0].INSTRUCTOR}}</label>
                         <div id="refresherCourseOnlyChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
-                            ng-model="vm.domain.queryData."></div>
+                            ng-model="vm.domain.queryData.instructor"></div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-5 col-sm-10">
                         <div class="equal-margin">
-                            <!-- TODO -->
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSPECTION_TYPE}}">{{vm.vari[0].INSPECTION_TYPE}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.queryData.">
+                            <input type="text" class="form-control" ng-model="vm.domain.queryData.instructorType">
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-5 col-sm-10">
                         <div class="equal-margin">
-                            <!-- TODO -->
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.queryData.">
+                            <input type="text" class="form-control" ng-model="vm.domain.queryData.supplier">
                         </div>
                     </div>
                 </div>
@@ -133,18 +128,16 @@
     <div class="row">
         <div class="col-md-7 col-sm-11">
             <div class="equal-margin">
-                 <!-- TODO -->
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.queryData.">
+                <input type="text" class="form-control" ng-model="vm.domain.queryData.locationCode">
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-5 col-sm-10">
             <div class="equal-margin">
-                 <!-- TODO -->
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_SHIFT}}">{{vm.vari[0].WORK_SHIFT}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.queryData.">
+                <input type="text" class="form-control" ng-model="vm.domain.queryData.workShift">
             </div>
         </div>
     </div>
@@ -167,9 +160,8 @@
     <div class="row">
         <div class="col-md-2 col-sm-4">
             <div class="equal-margin">
-                 <!-- TODO -->
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ACCESS_TO_BUSINESS_UNIT}}">{{vm.vari[0].ACCESS_TO_BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.queryData.">
+                <input type="text" class="form-control" ng-model="vm.domain.queryData.allowBuAccess">
             </div>
         </div>
     </div>
@@ -187,5 +179,3 @@
         </div>
     </div>
 </div>
-
-<tipskilllevelfindform lang="vm.vari[0]" pagescope="vm"></tipskilllevelfindform>

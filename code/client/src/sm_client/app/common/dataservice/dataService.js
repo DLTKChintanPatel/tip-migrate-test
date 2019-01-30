@@ -1,4 +1,4 @@
-// LINT_TAG 575FB9158620B2AF428D0398AE3A51B55B5919A378C516B06D390CAF8CD02E57
+// LINT_TAG B5F61CC1DF077226275C4AF1AFE909749FA1F38AC94A9D69A9F061D5FD3ECE40
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6124,6 +6124,10 @@ class DataService {
     
     saveUpdateClassScheduling(params) {
         return this.doPut('tm/saveOrUpdateClassScheduling', params);
+    }
+
+    getPersonnelMasterList(params) {
+        return this.doPut('tm/getTmPersonnelMasterQueryList', params);
     }
 
     static factory($q, $http, restService) {

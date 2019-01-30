@@ -1,8 +1,7 @@
-// LINT_TAG 7EA84E7DCFA83237BA8B3197DE2FDE16E8E865EC825E913ED638ADCCC4AB4815
+// LINT_TAG 561187D9E8C0088B8CF6A717891C92FE33A4CB4492A9D072EE2FE8D60454663F
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
-import { openSkillLevelFindForm } from '../../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
 class TmPersonnelMasterQueryController extends TmPersonnelMasterController {
     constructor ( tmPersonnelMasterQueryService, dataService, $state, tmpersonnelmasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
@@ -32,18 +31,20 @@ class TmPersonnelMasterQueryController extends TmPersonnelMasterController {
         //let params = angular.copy(this.domain.queryData);
         params.RStatus =  this.domain.active == true ? "A" : "I";
         params.businessUnit = this.userData.businessUnit;
-        this.listClassSchedule( params )
+        this.listPersonnelMaster( params )
             .then( data => {
                 $log.info( 'listLocationCodes: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessLocationCodeQuery').modal('show');
                 } else {
-                    this.domain.originalGridData = data.tmBusinessUnitScheduleDTO;
+                    this.domain.originalGridData = data.tmPersonnelDTO;
                     if(this.domain.originalGridData){
                         for(var i = 0; i < this.domain.originalGridData.size; i++){
-                            this.domain.originalGridData[i].plannedStartDate = this.frmtDateToDate( this.domain.originalGridData[i].plannedStartDate );
+                            this.domain.originalGridData[i].dateHired = this.frmtDateToDate( this.domain.originalGridData[i].dateHired );
                             this.domain.originalGridData[i].plannedEndDate = this.frmtDateToDate( this.domain.originalGridData[i].plannedEndDate );
+                            this.domain.originalGridData[i].dateAssessed = this.frmtDateToDate( this.domain.originalGridData[i].dateAssessed );
+                            this.domain.originalGridData[i].nextAssessmentDate = this.frmtDateToDate( this.domain.originalGridData[i].nextAssessmentDate );
                             this.domain.originalGridData[i].dateModified = this.frmtDateToDate( this.domain.originalGridData[i].dateModified );
                         }
                     }
@@ -54,20 +55,8 @@ class TmPersonnelMasterQueryController extends TmPersonnelMasterController {
             } );
     }
 
-    listClassSchedule( params ) {
-        return this.dataService.getClassSchedulingList(params).then(result => result.data);
-    }
-
-    //Find Forms
-
-    findSkillLevel(){
-        openSkillLevelFindForm(this)
-        angular.element("#skillLevelQuery").modal("show");
-    }
-
-    skillLevelFindFormGridClickOK(result){
-        this.domain.queryData.skillLevel = result.skillLevel;
-        angular.element("#skillLevelQuery").modal("hide");
+    listPersonnelMaster( params ) {
+        return this.dataService.getPersonnelMasterList(params).then(result => result.data);
     }
 
 }

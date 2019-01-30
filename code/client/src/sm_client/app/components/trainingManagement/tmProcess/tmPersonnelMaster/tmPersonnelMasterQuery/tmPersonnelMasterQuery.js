@@ -1,14 +1,13 @@
-// LINT_TAG 24495387F870C9016C4ADCA87488BF1DF9AEFF31C99ADBB09CED4DC7E99A21C
+// LINT_TAG 772154F8BC3B3F9C99C19B78F0194C62ADC0AE4A8818EC8DD98EDE39758F04A1
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import tmPersonnelMasterQueryComponent from './tmPersonnelMasterQuery.component';
 import tmPersonnelMasterQueryService from './tmPersonnelMasterQuery.svc';
-import skillLevelFindForm from '../../../../common/skillLevelFindForm/skillLevelFindForm';
 
 let tmPersonnelMasterQuery = angular.module('tmPersonnelMasterQuery', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', skillLevelFindForm.name
+	'ui.router','dx','ngSanitize','app.common', 'grid'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
