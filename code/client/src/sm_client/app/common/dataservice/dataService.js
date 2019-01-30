@@ -1,4 +1,4 @@
-// LINT_TAG FDC2D2D699EB75B83344C552FAD6117F8B94452151AA34A9C8E19D02EDE5A531
+// LINT_TAG F1501E1F3F3FDC001CE6C08E0362247030FE5D2B1CD14BB62888F36922867EFC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6148,6 +6148,11 @@ class DataService {
     saveUpdateTmCourseTemplate(params) {
         return this.doPut('tm/saveUpdateTmCourseTemplate', params);
     }
+    
+    saveOrUpdateDocumentManagementModule(params) {
+        return this.doPut('savedocumentmanagementmoduledata', params);
+    }
+
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
