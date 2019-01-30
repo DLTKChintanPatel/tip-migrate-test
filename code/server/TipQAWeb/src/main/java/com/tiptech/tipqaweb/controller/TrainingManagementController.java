@@ -1,4 +1,4 @@
-// LINT_TAG C020D3231ED12E6836E34EE5993990B4F62D4C40CCF5991304979BBA5722DDEF
+// LINT_TAG 9FA17E09478C5E9482DAFB3D9E7E3D80EC93925E3AEAAB1A21FEADB7500CBCD7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,8 @@ import com.tiptech.tipqaservices.dto.TmEscalationRequestDTO;
 import com.tiptech.tipqaservices.dto.TmEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.TmEscalationUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveJobCodeToSkillRelRequestDTO;
+import com.tiptech.tipqaservices.dto.TmCourseTemplateSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.TmCourseTemplateSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.service.TrainingManagementService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -220,6 +222,22 @@ public class TrainingManagementController {
             logger.error(e.getMessage(), e);
             response = new TmCourseTemplateResponseDTO();
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/tm/saveUpdateTmCourseTemplate", method = RequestMethod.PUT)
+    public TmCourseTemplateSaveUpdateResponseDTO saveUpdateTmCourseTemplate(@RequestBody TmCourseTemplateSaveUpdateRequestDTO request) {
+        TmCourseTemplateSaveUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = trainingManagementService.saveUpdateTmCourseTemplate(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TmCourseTemplateSaveUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
         }
         return response;
     }
