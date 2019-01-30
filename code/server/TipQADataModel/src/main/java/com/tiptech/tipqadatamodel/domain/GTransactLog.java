@@ -23,10 +23,10 @@ public class GTransactLog extends DomainBase {
     private String businessUnit;
     @Column(name = "REQUEST")
     @Lob
-    private String request;
+    private Clob request;
     @Column(name = "REQUEST")
     @Lob
-    private String response;
+    private Clob response;
     private String operation;
     private String userType;
     private String sourceKey;
@@ -63,19 +63,19 @@ public class GTransactLog extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
-    public String getRequest() {
+    public Clob getRequest() {
         return request;
     }
 
-    public void setRequest(String request) {
+    public void setRequest(Clob request) {
         this.request = request;
     }
 
-    public String getResponse() {
+    public Clob getResponse() {
         return response;
     }
 
-    public void setResponse(String response) {
+    public void setResponse(Clob response) {
         this.response = response;
     }
 

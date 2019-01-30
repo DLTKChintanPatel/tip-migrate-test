@@ -6,7 +6,7 @@
  */
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
-import com.tiptech.tipqadatamodel.aspect.AspectUtils;
+
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierResponseDTO;
@@ -200,6 +200,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.aspect.AspectUtils;
 import com.tiptech.tipqaservices.dto.ActionCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ActionCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseDTO;
@@ -351,6 +352,8 @@ public class CommonCodeMaintController {
 
     @Autowired
     private FactoryService factoryService;
+    @Autowired
+    private AspectUtils aspectUtils;
     
     @RequestMapping(value = "gt/getGtPwadmin", method = RequestMethod.PUT)
     public GtPwadminResponseDTO getGtPwadmin(@RequestBody GtPwadminRequestDTO req) {
@@ -1641,17 +1644,20 @@ public class CommonCodeMaintController {
     @RequestMapping(value = "/cm/assetLimitation", method = RequestMethod.PUT)
     public AssetLimitationResponseListDTO getAssetLimitation(@RequestBody AssetLimitationRequestDTO req) throws IllegalArgumentException, IllegalAccessException, Exception {
         AssetLimitationResponseListDTO response = null;
+      //  AspectUtils aut=new AspectUtils();
         try {
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.getAssetLimitation(req);
+               
             }
+             aspectUtils.getFieldNamesAndValues(req, response,"");
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetLimitationResponseListDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-             AspectUtils.getFieldNamesAndValues(req, response);
+             
         return response;
         
     }
