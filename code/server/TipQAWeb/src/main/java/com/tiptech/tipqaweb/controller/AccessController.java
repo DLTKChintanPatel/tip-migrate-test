@@ -1,4 +1,4 @@
-// LINT_TAG A4DF0C49DDC7A1BDA1EA281A35913F0BA63F03B17C983625574CDE3875C7897B
+// LINT_TAG D2EA9DAF8665BAC7E11800C07E47A81B6E75EEF599AA1F345420226F83AAE16B
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -14,12 +14,14 @@ import com.tiptech.tipqadatamodel.dto.RiPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveAuditManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveComplaintHandlingModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCorrectiveActionModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveDocumentManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceivingInspectionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -141,6 +143,9 @@ public class AccessController {
                 case "AM":
                     response = accessService.getAuditManagementModuleData(request);
                     break;
+                case "DM":
+                    response = accessService.getDocumentManagementModuleData(request);
+                    break;
                 default:
                     break;
             }
@@ -226,7 +231,22 @@ public class AccessController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
-}
+    }
+
+    @RequestMapping(value = "/saveauditmanagementgmoduledata", method = RequestMethod.PUT)
+    public dmPwAdminResponseDTO saveOrUpdateDocumentManagementModule(
+            @RequestBody SaveDocumentManagementModuleDTO request) {
+        dmPwAdminResponseDTO response = null;
+        try {
+            response = accessService.saveOrUpdateDocumentManagementModule(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new dmPwAdminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 
     @RequestMapping(value = "/getAllowedModules", method = RequestMethod.PUT)
     AllowedModulesResponseDTO getAllowedModules(@RequestBody AllowedModulesRequestDTO request) {

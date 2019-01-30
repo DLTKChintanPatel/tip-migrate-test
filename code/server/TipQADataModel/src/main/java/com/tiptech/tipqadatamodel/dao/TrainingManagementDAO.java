@@ -1,6 +1,7 @@
-// LINT_TAG BA3EFEF54A4A546257D99653DB762778AF625E8A117CE7EDDAB0AE641277BC17
+// LINT_TAG DEAB58AEB5DB852AFC2BD5227AB02C44F373E19CD7DD3D66E0D442C9FDDFD9FA
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmpHist;
 import com.tiptech.tipqadatamodel.domain.TmClassSchedule;
@@ -16,13 +17,11 @@ import com.tiptech.tipqadatamodel.dto.TmClassScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.TmJobCodeToSkillLevelRelationDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.TmSchedulingDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
-import java.sql.Clob;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -617,6 +616,25 @@ public class TrainingManagementDAO extends BaseDAO {
         
         return result;
     }
+
+    public void saveUpdateTmCourseTemplate(TmCourseTemplates tmCourseTemplate) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(tmCourseTemplate);
+            tx.commit();
+            session.close();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        } finally {
+            session.close();
+        }
+    }
     
     public TmClassSchedule getTmClassSchedule (long classScheduleSn,long trainingClassSn, String personnelId, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
@@ -703,5 +721,22 @@ public class TrainingManagementDAO extends BaseDAO {
             response.add(record);
         }
         return response;
+    }
+
+    public String getSkillDesc(String skillLevel) {
+        if ("".equals(skillLevel)) {
+            return null;
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GInspSkillLevel.class);
+        cr.add(Restrictions.eq("skillLevel", skillLevel));
+        GInspSkillLevel gInspSkillLevel = (GInspSkillLevel)cr.uniqueResult();
+
+        if (gInspSkillLevel == null) {
+            return null;
+        }
+
+        return gInspSkillLevel.getSkillDesc();
     }
 }

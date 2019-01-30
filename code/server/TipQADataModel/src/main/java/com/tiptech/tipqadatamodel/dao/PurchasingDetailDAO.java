@@ -1,4 +1,4 @@
-// LINT_TAG C85C6FB56FA2B9F0EA57A637D0B2A6FCB91394072191D94D726B70C048AB2A0C
+// LINT_TAG 20B7535AF67FCA4091CA05E167DEA56DF921722241DED47136A00594C7AF9F8D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -980,8 +980,8 @@ public class PurchasingDetailDAO extends BaseDAO {
             if (!StringHelper.isNullorEmpty(request.getPoNumber())) {
                 query.setParameter("poNumber", request.getPoNumber());
             }
-            if (request.getPoLine() >= 0L) {
-                query.setParameter("poLine", request.getPoLine());
+            if ( poLineObj != null && poLineObj >= 0L) {
+                query.setParameter("poLine", poLineObj);
             }
             if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
                 query.setParameter("partNumber", request.getPartNumber());
