@@ -1,4 +1,4 @@
-// LINT_TAG 6618BFF542A5B857720A0DD2CDAF09765137FD880B2D6C0D31776C8075FC9197
+// LINT_TAG 11E556F33212A3B978D9F1AC6BDEBDF454A178950B54FB167C359069BFAAC96
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3336,7 +3336,7 @@ public class CommonCodeMaintService {
 
     }
 
-    private String buildGtTypeRoomLimits(List<GtAllowPairDTO> list) {
+    public String buildGtTypeRoomLimits(List<GtAllowPairDTO> list) {
         if(list == null || list.isEmpty()) {
             return "";
         } else {

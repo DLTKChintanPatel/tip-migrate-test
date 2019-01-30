@@ -1,4 +1,4 @@
-// LINT_TAG EE461B07D1A8399CA6734196F29DCA51CDC17702E45B283ACDF1FC1C3815ACC6
+// LINT_TAG 28230E82EE1C832C0FBE98AB5DF8993B2FCE497F43FF850720E088CEEA7EB69F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -427,7 +427,75 @@ public class QueryService {
         }
         return result;
     }
+    
+    public String processSpecific(String colName, QueryOptionsDTO dto, QuerySpecificDTO spec, String extkey, String queryType, Date today) throws Throwable {
+        QOperation op = spec.getOp();
+        Map<String,List> variables = dto.getLists();
+        String template = op.getTemplate();
+        List value = spec.getValues();
+        Map<String,Date> dates = dto.getDates();
+        String opGroup = op.getqOpGroupName();
+        
+        String key = null;
+        if("T".equals(op.getValueAllowed()) && "listtext".equals(op.getValueType())
+                || "choicemulti".equals(op.getValueType())) {
+            key = "QB" + extkey;
+            if(variables == null) {
+                variables = new HashMap<>();
+                dto.setLists(variables);
+            }
+            variables.put(key, value);
+        }
+        
+        StringBuilder newCrit = new StringBuilder(200);
+        newCrit.append(" ").append(spec.isFirst() ? "" : spec.getRelation()).append(" ");
+        template = template.replace("col", colName);
+        String temp = "";
+        String temp2 = "";
 
+        if(value != null && value.size() > 0) {
+            if(key != null) {
+                temp = ":" + key;
+            } else {
+                switch(opGroup) {
+                    case "text":
+                        temp = ((String)value.get(0)).replace("'", "''");
+                        break;
+                    case "number":
+                        temp = value.get(0).toString();
+                        if(value.size() > 1) {
+                            temp2 = value.get(1).toString();
+                        }
+                        break;
+                    case "date":
+                        if(dates == null) {
+                            dates = new HashMap<>();
+                            dto.setDates(dates);
+                        }
+                        List<String> dateres = processDate(dates, op, value, today, "QB"+extkey+"-", 1);
+                        switch(dateres.size()) {
+                            case 2:
+                                temp2 = dateres.get(1);
+                            case 1:
+                                temp = dateres.get(0);
+                            default:
+                                break;
+                        }
+
+                        break;
+                    default:
+                        temp = ((String)value.get(0)).replace("'", "''");
+                        break;
+                } // end of switch on opGroup 
+            }
+            template = template.replace("snip2", temp2);
+            template = template.replace("snip", temp);
+        }
+        newCrit.append(template);
+        newCrit.append(" ");
+        return newCrit.toString();
+    }
+    
     private int processCriteria(QueryOptionsDTO dto, QueryCriteria crit, JoinManager joins, int varCnt, String queryType,
             Date today, String relation, boolean isFirst) throws Throwable {
         logger.debug("process.columnValue: " + crit.getColumnValue());
@@ -1165,6 +1233,15 @@ public class QueryService {
         queryDAO.deleteTypeField(typeField);
 
         return response;
+    }
+    
+    public String queryNOP(String relation) {
+        if ( "AND".equals(relation) ) {
+            return " (1 = 1) "; // don't cause AND to fail
+        } else if( "OR".equals(relation)) {
+            return " (1 <> 1) "; // don't cause OR to succeed
+        }
+        return " NULL "; // this will blow up the query, but you shouldn't get here
     }
     
     public void textSpecial(List<String> columns, StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables, String key) {

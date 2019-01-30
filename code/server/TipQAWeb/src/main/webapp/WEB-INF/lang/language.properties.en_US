@@ -8934,3 +8934,8 @@ SUPERVISOR_NAME = Supervisor Name
 DATE_NEXT_ASSESSMENT = Date Next Assessment
 DEVELOPMENT_PLAN_CREATED = Development Plan Created
 VALID_DRIVER_LICENSE = Valid Driver's License
+ASSET_TRANS_GROUP = - Asset Transactions -
+EMPLOYEE_CHECK_GROUP = - Employee Check Out/In -
+SUPPLIER_CHECK_GROUP = - Supplier Check Out/In -
+TRANSFERS_GROUP = - Transfers -
+
