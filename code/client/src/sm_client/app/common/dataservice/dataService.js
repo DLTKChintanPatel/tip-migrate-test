@@ -1,4 +1,4 @@
-// LINT_TAG B5F61CC1DF077226275C4AF1AFE909749FA1F38AC94A9D69A9F061D5FD3ECE40
+// LINT_TAG 7E9344F364ABBCBCA54FBBD15948274DF2266296930424EE8759D254D75AF619
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4981,11 +4981,11 @@ class DataService {
 
 
     saveUpdateCustomerPartRel(params) {
-        return this.doPut("saveUpdateCustomerPartRel", params);
+        return this.doPut("cm/saveUpdateCustomerPartRel", params);
     }
 
     deleteCustomerPartRel(params) {
-        return this.doPut("deleteCustomerPartRel", params);
+        return this.doPut("cm/deleteCustomerPartRel", params);
     }
 
     inactivateCustomer(params) {
