@@ -1,4 +1,4 @@
-// LINT_TAG 773FB96C38C78E65A23D9CF82209C186B38158B68BB0B5301B5C3EC60BB02F92
+// LINT_TAG 8BF56CB3D14161D14591FE6936EF1848772E54E4E621A789BFAE77F52A3CA17
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4804,6 +4804,14 @@ class DataService {
         return this.doPut("ri/updateRiIdentRecord", params);
     }
 
+    saveUpdateRepairOrder(params) {
+        return this.doPut("cm/updateSaveRepairOrder", params);
+    }
+
+    getRepairOrderList(params) {
+        return this.doPut("cm/getRepairOrderList", params);
+    }
+
     getRiCriteriaList(params) {
         return this.doPut("ri/getRiCriteriaList", params);
     }
@@ -6143,6 +6151,19 @@ class DataService {
     getPersonnelMasterList(params) {
         return this.doPut('tm/getTmPersonnelMasterQueryList', params);
     }
+
+    queryTmCourseTemplate(params) {
+        return this.doPut('tm/queryCourseTemplate', params);
+    }
+
+    saveUpdateTmCourseTemplate(params) {
+        return this.doPut('tm/saveUpdateTmCourseTemplate', params);
+    }
+    
+    saveOrUpdateDocumentManagementModule(params) {
+        return this.doPut('savedocumentmanagementmoduledata', params);
+    }
+
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

@@ -3,7 +3,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title text-center">{{vm.vari[0].SET_INSPECTION_PARAMETERS}}</h4>
-                <h5 class="red-color text-center">**{{vm.modalHeader}}**</h5>
+                <h5 class="{{ vm.inspectionParams.iitype == 'L' ? 'text-center' : 'red-color text-center'}}">**{{vm.modalHeader}}**</h5>
             </div>
             <div id="RIInitiationParentId" class="modal-body">
                 <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">

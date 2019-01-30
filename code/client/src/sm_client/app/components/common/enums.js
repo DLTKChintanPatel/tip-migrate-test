@@ -1,4 +1,4 @@
-// LINT_TAG 64DD591B229929219310F55B21AA0C7F09DD1B6E6A64955749463397CE9ACD0C
+// LINT_TAG 50003A7C8717514895D4D51406FFC3A230181C7C91C95DDF91AAAB925446A529
 'use strict';
 
 class Enums {
@@ -832,6 +832,10 @@ class Enums {
         // Tm Job Code Relation List
         this.TM_JOB_TO_SKILL_RELATION_GRID_CONTAINER = 'tmJobCodeToSkillRelListGridContainer';
         this.TM_JOB_TO_SKILL_RELATION_GRID_GENERIC_NAME = 'tmJobCodeToSkillRelListGridGenericName';
+
+        // TM Course Template
+        this.TM_COURSE_TEMPLATE_LIST_GRID_CONTAINER = 'tmCourseTemplateListGridContainer';
+        this.TM_COURSE_TEMPLATE_LIST_GENERIC_NAME = 'tmCourseTemplateListGenericName';
     }
 }
 
