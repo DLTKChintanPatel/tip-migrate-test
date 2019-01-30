@@ -1,4 +1,4 @@
-// LINT_TAG 9978AD83D575BD580735FD4EB87A7535C0780598560895A9DD85923A75E38023
+// LINT_TAG F8C496FAF73AAD660F9D45F68FC5EDD482F6CFECAB71595094BD659984DA1BFA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,12 +22,14 @@ import com.tiptech.tipqadatamodel.dto.RiPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveAuditManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveComplaintHandlingModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCorrectiveActionModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveDocumentManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceivingInspectionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqaservices.dto.AcPwadminResponseDTO;
@@ -148,6 +150,21 @@ public class AccessService {
         AmPwadminResponseDTO response = new AmPwadminResponseDTO();
         response.setAmPwadmin(
                 securityDAO.saveOrUpdateAuditManagementModule(request.getAmPwadmin()));
+        return response;
+    }
+
+    public dmPwAdminResponseDTO getDocumentManagementModuleData(ModuleSetupRequestDTO request) {
+        dmPwAdminResponseDTO response = new dmPwAdminResponseDTO();
+        response.setDmPwadmin(
+                securityDAO.getDocumentManagementModuleData(request.getSecurityGroup(),
+                        request.getBusinessUnit()));
+        return response;
+    }
+
+    public dmPwAdminResponseDTO saveOrUpdateDocumentManagementModule(SaveDocumentManagementModuleDTO request) {
+        dmPwAdminResponseDTO response = new dmPwAdminResponseDTO();
+        response.setDmPwadmin(
+                securityDAO.saveOrUpdateDocumentManagementModule(request.getDmPwadmin()));
         return response;
     }
 
