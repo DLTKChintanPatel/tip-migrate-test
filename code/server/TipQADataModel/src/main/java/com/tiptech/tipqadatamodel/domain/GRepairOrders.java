@@ -1,8 +1,13 @@
-// LINT_TAG D8B02F440F315C31861ADADFDEC9D8A30F44E7C80A792E9ECADA2B1D69A3ABFE
+// LINT_TAG 1620F6F9F2A3DC7918D470EDD316587AB661DA3BBA507BCCBB5EB8F742FF3DE4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -21,20 +26,33 @@ public class GRepairOrders  extends DomainBase {
      private String customerNumber;
      private String serviceRequestNumber;
      private String requestType;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateCreated;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateClosed;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date resolveByDate;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date promiseDate;
      private String unitOfMeasure;
      private BigDecimal quantity;
      private BigDecimal qtyReceived;
      private BigDecimal qtyShipped;
      private BigDecimal qtyInWip;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String hostMrpType;
      private String hostOrganization;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date hostLastImportDate;
+    @JsonProperty("RStatus")
      private String RStatus;
      private String businessUnit;
 

@@ -1,4 +1,4 @@
-// LINT_TAG E3AF44404E294AAE141CEAA11E4A2E36A78DA66350551E307DC8F3CCD49AADE3
+// LINT_TAG 2F967AD2C74061A7F62D04F1DC236E0E787CB266067D6A3AC99CAB655FEEE788
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -167,6 +167,10 @@ import com.tiptech.tipqadatamodel.dto.ProcessCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RepairOrderListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RepairOrderListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RepairOrderUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RepairOrderUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodToSampleSizeSaveOrUpdateRequestDTO;
@@ -3457,5 +3461,37 @@ public class CommonCodeMaintController {
     public String saveCSVToDatabase(String fileName){
         //commonCodeMaintService.saveCSVToDatabase(fileName);
         return "Success";
+    }
+    
+    @RequestMapping(value = "/cm/getRepairOrderList", method = RequestMethod.PUT)
+    public RepairOrderListResponseDTO getRepairOrderList(@RequestBody RepairOrderListRequestDTO request) {
+        RepairOrderListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getRepairOrderList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RepairOrderListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/updateSaveRepairOrder", method = RequestMethod.PUT)
+    public RepairOrderUpdateResponseDTO updateSaveRepairOrder(@RequestBody RepairOrderUpdateRequestDTO request) {
+        RepairOrderUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveRepairOrder(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RepairOrderUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
     }
 }
