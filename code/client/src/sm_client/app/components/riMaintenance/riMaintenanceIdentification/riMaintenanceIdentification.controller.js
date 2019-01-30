@@ -1,4 +1,4 @@
-// LINT_TAG C4647B4C2F4C9F3F2D5C7DD793FEE2F5F8B9058FCCE4B9B210F8C335068DFBE7
+// LINT_TAG 7FCD3637223A47A476986E574EFE913392E42FEFE118AD3484D1F23FE77AB895
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -498,7 +498,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "isDrilldown": true,
-                //"drilldownClickEventName": "partNumberDrillDownOpen",
+                "drilldownClickEventName": "partNumberDrillDownOpen",
                 "ngClickEventName": "openPartFind"
             },
             {
@@ -2050,7 +2050,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
 
     partNumberDrillDownOpen() {
         // TODO: replace UNKNOWN with the correct value
-        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.partNumber, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.UNKNOWN);
+        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.partNumber, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
     }
 
     supplierDrillDownOpen() {

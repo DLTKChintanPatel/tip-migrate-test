@@ -1,4 +1,4 @@
-// LINT_TAG E8EE0402ED04F5869BB3E21C44662D7C36DE4412E315EF0855108E1CCA7F6B7F
+// LINT_TAG EC215AD54DC61A642C7E6F9F12A399C5D5CE45A2388AA1DE1381FB556F90ABD5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -67,6 +67,14 @@ class PartGroupToCommonRelation extends ComponentController {
             this.domain.currentRecordIndex = this.domain.partGroupList.length - 1;
             this.setRecord( this.domain.partGroupList[this.domain.currentRecordIndex], this.Scope );
         }
+    }
+
+    allowPrev() {
+        return this.domain.partGroupList && this.domain.partGroupList.length && this.domain.currentRecordIndex > 0;
+    }
+
+    allowNext() {
+        return this.domain.partGroupList && this.domain.partGroupList.length && this.domain.currentRecordIndex < (this.domain.partGroupList.length - 1);
     }
 }
 

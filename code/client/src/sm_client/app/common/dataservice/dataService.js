@@ -4989,11 +4989,11 @@ class DataService {
 
 
     saveUpdateCustomerPartRel(params) {
-        return this.doPut("saveUpdateCustomerPartRel", params);
+        return this.doPut("cm/saveUpdateCustomerPartRel", params);
     }
 
     deleteCustomerPartRel(params) {
-        return this.doPut("deleteCustomerPartRel", params);
+        return this.doPut("cm/deleteCustomerPartRel", params);
     }
 
     inactivateCustomer(params) {
@@ -6144,6 +6144,23 @@ class DataService {
     saveUpdateClassScheduling(params) {
         return this.doPut('tm/saveOrUpdateClassScheduling', params);
     }
+
+    getPersonnelMasterList(params) {
+        return this.doPut('tm/getTmPersonnelMasterQueryList', params);
+    }
+
+    queryTmCourseTemplate(params) {
+        return this.doPut('tm/queryCourseTemplate', params);
+    }
+
+    saveUpdateTmCourseTemplate(params) {
+        return this.doPut('tm/saveUpdateTmCourseTemplate', params);
+    }
+    
+    saveOrUpdateDocumentManagementModule(params) {
+        return this.doPut('savedocumentmanagementmoduledata', params);
+    }
+
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

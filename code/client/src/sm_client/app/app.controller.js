@@ -2403,6 +2403,12 @@ class AppController extends ComponentController {
                                         "url": "app.trainingmanagement.tmjobtoskill.tmjobtoskillquery",
                                         "accessType": this.userData.menuAccessMap["TMfrmTMJobToSkills598"] ? this.userData.menuAccessMap["TMfrmTMJobToSkills598"].accessType : "N"
                                     },
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTMCourseTemplate598'),
+                                        "name": lang.COURSE_TEMPLATE,
+                                        "url": "app.tmcoursetemplate.tmcoursetemplatelist",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTMCourseTemplate598"] ? this.userData.menuAccessMap["TMfrmTMCourseTemplate598"].accessType : "N"
+                                    },
                                 ]
                             },
                             {

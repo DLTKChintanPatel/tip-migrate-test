@@ -1,4 +1,4 @@
-// LINT_TAG 44C9AA60F23172B7BFDE2666A820403C15E02BAD07B7D43266F8072A1E682DB1
+// LINT_TAG 364F38383FB1500C42B69D2B7947A0F78755F5915F8D20AF4A70FE76FAB50DF9
 'use strict';
 import $log from 'hlog';
 import contractToProgramRelationController from '../contractToProgramRelation.controller';
@@ -23,7 +23,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.contractProgramData && this.domain.contractProgramData.length > 0) {
+        if (this.domain.contractProgramData && this.domain.contractProgramData.length > 0 && this.domain.selectedContract.contract == this.domain.contractProgramData[0].contract) {
             this.contractToProgramRelationGridData = this.domain.contractProgramData;
         } else if (this.domain.selectedContract) {
             this.loadContractToProgramData();

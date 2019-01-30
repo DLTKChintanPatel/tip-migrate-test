@@ -1,4 +1,4 @@
-// LINT_TAG 5D65C32D7365810E4CC35AB5293FC3AE587B9A6BDE16DA3E907EF68583F1CBCD
+// LINT_TAG E6D9C6CA8607D5A290871D54D6FE1EC16A8DAB91321C8429BCCC21DFB6312FAC
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -641,6 +641,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             if (data2.message) {
                                 this.showWarningMessages(data2.message);
                             } else {
+                                data2.riCriteriaRecords = data2.riCriteriaRecords? data2.riCriteriaRecords : [];
                                 data2.riCriteriaRecords.forEach(row => {
                                     row.passQty = 0;
                                     row.failQty = 0;
@@ -1702,6 +1703,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         reject(response);
                     } else {
                         this.userAcceptedWarnings.push(this.domain.focusId);
+                        this.domain.savedDataConfirmMsgs.splice(0, 1); //Delete first record
                         this.showNextCriteriaWarningMessage(rowData).then(res => resolve(res).catch(err => reject(err)));
                     }
                 });

@@ -1,4 +1,4 @@
-// LINT_TAG 2508F1C712F696594A257776498E34863718B9ED0944A931CAE3AF1CB89BC541
+// LINT_TAG 387979EA289EAFF56E9C2D3D89FC94C1096B43F209559E59CAA9A01D7CD7AA4F
 /**
  * Base controller class
  */
@@ -1224,6 +1224,56 @@ class ComponentController {
             };
             showInfoDrilldown(this, caption, params);
         }
+    }
+
+    getDefaultHtmlEditorConfig() {
+        let editorConfig = {
+            height: 500,
+            valueType: 'html',
+            toolbar: {
+                items: [
+                    "undo", 
+                    "redo", 
+                    "separator",
+                    {
+                        formatName: "size",
+                        formatValues: ["8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt"] },
+                    {
+                        formatName: "font",
+                        formatValues: ["Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana"]
+                    },
+                    "separator", 
+                    "bold", 
+                    "italic", 
+                    "strike", 
+                    "underline", 
+                    "separator",
+                    "alignLeft", 
+                    "alignCenter", 
+                    "alignRight", 
+                    "alignJustify", 
+                    "separator",
+                    {
+                        formatName: "header",
+                        formatValues: [1, 2, 3, 4, 5, false]
+                    }, 
+                    "separator",
+                    "orderedList", 
+                    "bulletList", 
+                    "separator",
+                    "color", 
+                    // "background", 
+                    "separator",
+                    // "link", 
+                    // "image", 
+                    "separator",
+                    "clear", 
+                    // "codeBlock", 
+                    // "blockquote"
+                ]
+            }
+        }
+        return editorConfig;
     }
 
     createGUserSettingsDTO(settingType, genericName, specificName) {

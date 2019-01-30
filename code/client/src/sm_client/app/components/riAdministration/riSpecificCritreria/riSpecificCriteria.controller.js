@@ -1,4 +1,4 @@
-// LINT_TAG D728AD22A25E11178CF5D78B3CF4DC1C2406FEB4AF9E257D1AC9CE6B50657036
+// LINT_TAG FD7B92B9C41C36540841FFE5CF5E50B84E0A0BE62D891CF1439735CF40D11A1D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -144,14 +144,14 @@ class RiSpecificCriteriaController extends ComponentController {
         this.domain.headerData.supplier = supplierRowData.supplierNumber
     }
 
-    
+
     validateSupplierAndGetSiteCodes(){
         //Some how siteCode was getting cleared on this server request
         let siteCode = this.domain.headerData.siteCode;
         let params ={
             businessUnit: this.userData.businessUnit,
             supplier: this.domain.headerData.supplier
-        }
+    }
         this.dataService.getSupplierName(params).then(data=>{
             let siteCodeList = data.data.siteCodeList;
             this.domain.headerData.supplier = data.data.supplierName
@@ -362,7 +362,7 @@ class RiSpecificCriteriaController extends ComponentController {
     }
 
     softWarningMessageClickNo () {
-        switch ( this.warningMewarningYesNoMessagessage ) {
+        switch ( this.warningYesNoMessage ) {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 break;
             case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA:
