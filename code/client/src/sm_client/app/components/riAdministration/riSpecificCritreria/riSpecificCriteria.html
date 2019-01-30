@@ -24,38 +24,38 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-3 col-sm-3 has-feedback">
-            <label>{{ vm.vari[0].OPERATION_CODE}}</label>
-            <input type="text" id="operationCode" ng-model="vm.domain.headerData.operationCode" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openOperationFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-        </div>
-        <div class="col-md-3 col-sm-3">
-            <label>{{ vm.vari[0].STEP_ORDER}}</label>
-            <input type="number" ng-model="vm.domain.headerData.stepOrder" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable">
-        </div>
-        <div class="col-md-3 col-sm-3">
-            <label>{{ vm.vari[0].SUB_STEP_ORDER}}</label>
-            <input type="number" ng-model="vm.domain.headerData.stepOrderSub" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable">
-        </div>
-        <div class="col-md-3 col-sm-3 has-feedback">
-            <label>{{ vm.vari[0].CUSTOMER}}</label>
-            <input type="text" ng-model="vm.domain.headerData.customerNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-        </div>
-    </div>
-    <div class="row margin-btn-rows">
-        <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].PART_NUMBER}}</label>
             <input id="partNumber" type="text" ng-model="vm.domain.headerData.partNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-3 col-sm-3">
             <label>{{ vm.vari[0].PART_REVISION}}</label>
-            <input type="text" ng-model="vm.domain.headerData.partRevision" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.ipSetup.ignorePartRev =='T' || vm.domain.headerDisable" capitalize="true">
+            <input type="text" ng-model="vm.domain.headerData.partRevision" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable">
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
-            <label>{{ vm.vari[0].PROCESS_CODE}}</label>
-            <input id="processCode" type="text" ng-model="vm.domain.headerData.processCode" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <label>{{ vm.vari[0].SUPPLIER}}</label>
+            <input id="supplier" type="text" ng-model="vm.domain.headerData.supplier" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+        </div>
+        <div class="col-md-3 col-sm-3 has-feedback">
+            <label>{{ vm.vari[0].SITE_CODE}}</label>
+            <input type="text" ng-model="vm.domain.headerData.siteCode" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true">
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-3 col-sm-3 has-feedback">
+            <label>{{ vm.vari[0].MANUFACTURER}}</label>
+            <input id="manufacturer" type="text" ng-model="vm.domain.headerData.manufacturer" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true">
         </div>
         <div class="col-md-3 col-sm-3">
-            <label>{{ vm.vari[0].CRITERIA_STATUS}}</label>
-            <input type="text" ng-model="vm.domain.headerData.critStatus" class="form-control" ng-disabled="true">
+            <label>{{ vm.vari[0].PO_NUMBER}}</label>
+            <input type="text" ng-model="vm.domain.headerData.poNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true">
+        </div>
+        <div class="col-md-3 col-sm-3 has-feedback">
+            <label>{{ vm.vari[0].PO_LINE_NUMBER}}</label>
+            <input id="poLine" type="number" ng-model="vm.domain.headerData.poLine" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true">
+        </div>
+        <div class="col-md-3 col-sm-3">
+            <label>{{ vm.vari[0].CUSTOMER}}</label>
+            <input type="text" ng-model="vm.domain.headerData.customerNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" ng-disabled="true">
         </div>
     </div>
 </div>
@@ -90,17 +90,14 @@
     <ui-view></ui-view>
 </div>
 
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipoperationfindform>
-
-<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"  style="z-index: 1070;"></tipprocesscodefindform>
-
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tippartnumberfindform>
 
 <tipcustomerfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcustomerfindform>
 
+<tipsupplierfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipsupplierfindform>
 
 <!-- Warning Modal -->
-<div class="modal2 fade" id="riSpecCriteriaParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2 fade" id="specCriteriaParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -114,7 +111,7 @@
 </div>
 
 <!-- Yes/No Modal -->
-<div class="modal2 fade" id="riSpecCriteriaYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2 fade" id="specCriteriaYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -137,22 +134,22 @@
             </div>
             <div class="modal-body" >
                 <ul class="nav nav-tabs" role="tablist">
-                    <li id="critQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'critQuery')">
+                    <li id="critQueryTab" role="presentation" class="active" onclick="openTab(event, 'critQuery')">
                         <a id="fndContQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
-                    <li id="critQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'critQueryResult')">
+                    <li id="critQueryResultTab" role="presentation" onclick="openTab(event, 'critQueryResult')">
                         <a id="fndContResult" ng-attr-title="{{vm.vari[0].QUERY_RESULT_COPY_FROM}}" class="inner_tab wrap-lablel " ng-click="vm.refreshQueryResultGrid()" aria-controls="">
                             {{vm.vari[0].QUERY_RESULT_COPY_FROM}}
                         </a>
                     </li>
-                    <li id="newHeaderTab" role="presentation" class="tablinks" onclick="openTab(event, 'newHeader')">
+                    <li id="newHeaderTab" role="presentation" onclick="openTab(event, 'newHeader')">
                         <a id="fndContResult" ng-attr-title="{{vm.vari[0].NEW_HEADER_ENTRY_COPY_TO}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].NEW_HEADER_ENTRY_COPY_TO}}
                         </a>
                     </li>
-                    <li id="copyCriteriaResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'copyCriteriaResult')">
+                    <li id="copyCriteriaResultTab" role="presentation" onclick="openTab(event, 'copyCriteriaResult')">
                         <a id="fndContResult" ng-attr-title="{{vm.vari[0].COPY_CRITERIA_RESULTS}}" class="inner_tab wrap-lablel " ng-click="vm.refreshCopyCritResultGrids()" aria-controls="">
                             {{vm.vari[0].COPY_CRITERIA_RESULTS}}
                         </a>
@@ -170,48 +167,62 @@
                     </br>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label >{{vm.vari[0].OPERATION_CODE }}</label>
+                            <label >{{vm.vari[0].CRITERIA_CODE }}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.operationCode" capitalize="true" />
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-3">
-                            <label >{{vm.vari[0].STEP_ORDER}}</label>
-                        </div>
-                        <div class="col-sm-3">
-                            <input type="number" class="form-control input-sm " ng-model="vm.copyWizQuery.stepOrder" />
-                        </div>
-                        <div class="col-sm-2">
-                            <label >{{vm.vari[0].SUB_STEP_ORDER}}</label>
-                        </div>
-                        <div class="col-sm-3">
-                            <input type="number" class="form-control input-sm " ng-model="vm.copyWizQuery.stepOrderSub" />
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.critCode" capitalize="true" />
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label >{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
-                        <div class="col-sm-6">
+                        <div class="col-sm-4">
                             <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partNumber" capitalize="true" />
                         </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-3">
+                        <div class="col-sm-2">
                             <label >{{vm.vari[0].PART_REVISION}}</label>
                         </div>
-                        <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partRevision" capitalize="true"/>
+                        <div class="col-sm-2">
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partRevision" />
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label >{{vm.vari[0].PROCESS_CODE}}</label>
+                            <label >{{vm.vari[0].SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.processCode" capitalize="true"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.supplier" capitalize="true" />
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].SITE_CODE}}</label>
+                        </div>
+                        <div class="col-sm-6">
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.siteCode" capitalize="true"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].MANUFACTURER}}</label>
+                        </div>
+                        <div class="col-sm-6">
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.manufacturer" capitalize="true"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].PO_NUMBER}}</label>
+                        </div>
+                        <div class="col-sm-4">
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.poNumber" capitalize="true" />
+                        </div>
+                        <div class="col-sm-2">
+                            <label >{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                        </div>
+                        <div class="col-sm-2">
+                            <input type="number" class="form-control input-sm " ng-model="vm.copyWizQuery.poLine" />
                         </div>
                     </div>
                 </div>
@@ -255,48 +266,54 @@
                     </br>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label >{{vm.vari[0].OPERATION_CODE }}</label>
-                        </div>
-                        <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.operationCode"  capitalize="true"/>
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-3">
-                            <label >{{vm.vari[0].STEP_ORDER}}</label>
-                        </div>
-                        <div class="col-sm-3">
-                            <input type="number" class="form-control input-sm " ng-model="vm.newHeaderObj.stepOrder" />
-                        </div>
-                        <div class="col-sm-2">
-                            <label >{{vm.vari[0].SUB_STEP_ORDER}}</label>
-                        </div>
-                        <div class="col-sm-3">
-                            <input type="number" class="form-control input-sm " ng-model="vm.newHeaderObj.stepOrderSub" />
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-3">
                             <label >{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
-                        <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partNumber"  capitalize="true"/>
+                        <div class="col-sm-4">
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partNumber" capitalize="true" />
                         </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-3">
+                        <div class="col-sm-2">
                             <label >{{vm.vari[0].PART_REVISION}}</label>
                         </div>
-                        <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-disabled="vm.domain.ipSetup.ignorePartRev =='T'" ng-model="vm.newHeaderObj.partRevision"  capitalize="true" />
+                        <div class="col-sm-2">
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partRevision" />
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label >{{vm.vari[0].PROCESS_CODE}}</label>
+                            <label >{{vm.vari[0].SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.processCode" capitalize="true" />
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.supplier" capitalize="true" />
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].SITE_CODE}}</label>
+                        </div>
+                        <div class="col-sm-6">
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.siteCode" capitalize="true"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].MANUFACTURER}}</label>
+                        </div>
+                        <div class="col-sm-6">
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.manufacturer" capitalize="true"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].PO_NUMBER}}</label>
+                        </div>
+                        <div class="col-sm-4">
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.poNumber" capitalize="true" />
+                        </div>
+                        <div class="col-sm-2">
+                            <label >{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                        </div>
+                        <div class="col-sm-2">
+                            <input type="number" class="form-control input-sm " ng-model="vm.newHeaderObj.poLine" />
                         </div>
                     </div>
                 </div>

@@ -7,8 +7,20 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <div class="pull-right">
-                            <button type="button" class="btn btn-default" id="standaloneClose" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                        <div class="row pull-right">
+                            <div class="col-sm-3 text-right">
+                                <label>{{vm.vari[0].CRITERIA_CODE}}</label>
+                            </div>
+                            <div class="col-sm-3">
+                                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.critCode" readonly>
+                            </div>
+                            <div class="col-sm-6">
+                                <button class="btn" title="Beginning" ng-disabled="!vm.allowFirstRecord()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                                <button class="btn" title="Back" ng-disabled="!vm.allowPrevRecord()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                                <button class="btn" title="Forward" ng-disabled="!vm.allowNextRecord()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                                <button class="btn" title="End" ng-disabled="!vm.allowLastRecord()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                                <button type="button" class="btn btn-default" id="standaloneClose" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                            </div>
                         </div>
                     </div>
                 </div>
