@@ -1,3 +1,4 @@
+// LINT_TAG 540BF1571A48593F7B481274B23AFED5C8398D06D1D5CA1C2072EC6EA6F15B28
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
@@ -24,18 +25,18 @@ public class BaseDTO {
         return message;
     }
 
-//    public void setMessage(String message) {
-//        this.message = message;
-//    }
-//    
-//    public boolean validate() throws Exception {
-//        /**
-//         * TODO :
-//         * Consider an Interface instead of a base class
-//         * The variable message and the associated getters and setters 
-//         * makes sense for a Response DTO and not for a request DTO.
-//         */
-//        return true;
-//    }
+    public void setMessage(String message) {
+        this.message = message;
+    }
+    
+    public boolean validate() throws Exception {
+        /**
+         * TODO :
+         * Consider an Interface instead of a base class
+         * The variable message and the associated getters and setters 
+         * makes sense for a Response DTO and not for a request DTO.
+         */
+        return true;
+    }
     
 }
