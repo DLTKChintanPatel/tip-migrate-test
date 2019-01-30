@@ -1,4 +1,4 @@
-// LINT_TAG B6352D0D5B291F2F16FDB29D250B52D38432313C6E433D245F7816C370651F9A
+// LINT_TAG 589A8EE0A930FFD95EBF8AD5A4FDAEAE47161E5B4F0C34EE987BFE61861682EC
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller'
@@ -142,110 +142,110 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
             {
                 alignment: 'center',
                 dataField: 'trainingClassSn',
-                caption: lang.CLASS_ID 
+                caption: lang.PERSONNEL_NUMBER 
             },
             {
                 alignment: 'center',
-                dataField: 'trainingClassDesc',
-                caption: lang.CLASS_DESC
+                dataField: '',
+                caption: lang.PERSONNEL_ID
             },
             {
                 alignment: 'center',
                 dataField: 'courseId',
-                caption: lang.COURSE_ID
+                caption: lang.BUSINESS_UNIT
             },
             {
                 alignment: 'center',
                 dataField: 'skillLevel',
-                caption: lang.SKILL_LEVEL
+                caption: lang.FIRST_NAME
             },
             {
                 alignment: 'center',
                 dataField: 'courseDurationType',
-                caption: lang.DURATION_TYPE
+                caption: lang.MIDDLE_INITIAL
             },
             {
                 alignment: 'center',
                 dataField: 'courseDuration',
-                caption: lang.DURATION_ONLY
+                caption: lang.LAST_NAME
             },
             {
                 alignment: 'center',
                 dataField: 'trainingMethod',
-                caption: lang.TRAINING_METHOD
+                caption: lang.LOGIN_ID
             },
             {
                 alignment: 'center',
                 dataField: 'roomSetup',
-                caption: lang.ROOM_SETUP
+                caption: lang.PHONE_NUMBER
             },
             {
                 alignment: 'center',
                 dataField: 'trainingLocation',
-                caption: lang.TRAINING_LOCATION
+                caption: lang.PHONE_EXTENSION
             },
             {
                 alignment: 'center',
                 dataField: 'instructorId',
-                caption: lang.INSTRUCTOR_ID
+                caption: lang.EMAIL
             },
             {
                 alignment: 'center',
                 dataField: 'plannedStartDate',
                 dataType: 'date',
-                caption: lang.PLANNED_START_DATE
+                caption: lang.DEPARTMENT_NUMBER
             },
             {
                 alignment: 'center',
                 dataField: 'plannedEndDate',
                 dataType: 'date',
-                caption: lang.PLANNED_END_DATE
+                caption: lang.INSPECTION_STAMP
             },
             {
                 alignment: 'center',
                 dataField: 'startTime',
-                caption: lang.START_TIME
+                caption: lang.SUPERVISOR
             },
             {
                 alignment: 'center',
                 dataField: 'endTime',
-                caption: lang.END_TIME
+                caption: lang.SUPERVISOR_NAME
             },
             {
                 alignment: 'center',
                 dataField: 'minAttendees',
-                caption: lang.MIN_ATTENDEES 
+                caption: lang.DATE_HIRED 
             },
             {
                 alignment: 'center',
                 dataField: 'maxAttendees',
-                caption: lang.MAX_ATTENDEES
+                caption: lang.DATE_ASSIGNED
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                caption: lang.DATE_NEXT_ASSESSMENT
             },
             {
                 alignment: 'center',
                 dataField: 'RStatus',
-                caption: lang.RECORD_STATUS
+                caption: lang.JOB_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'revision',
-                caption: lang.REVISION
+                caption: lang.LOCATION_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                caption: lang.PERSONNEL_CLASS
             },
             {
                 alignment: 'center',
                 dataField: 'dateModified',
                 dataType: 'date',
-                caption: lang.DATE_REVISED
+                caption: lang.PERSONNEL_TYPE
             },
             {
                 alignment: 'center',
@@ -255,7 +255,7 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
                     let cellvalue = (data.testingReq == 'T' || data.testingReq == true)? true: false;
                     return cellvalue;
                 },
-                caption: lang.TESTING_REQUIRED
+                caption: lang.DEVELOPMENT_PLAN_CREATED
             },
             {
                 alignment: 'center',
@@ -265,22 +265,12 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
                     let cellvalue = (data.certificateReq == 'T' || data.certificateReq == true)? true: false;
                     return cellvalue;
                 },
-                caption: lang.CERTIFICATE_REQUIRED
-            },
-            {
-                alignment: 'center',
-                dataField: 'gradeReq',
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.gradeReq == 'T' || data.gradeReq == true)? true: false;
-                    return cellvalue;
-                },
-                caption: lang.GRADE_REQUIRED
+                caption: lang.VALID_DRIVER_LICENSE
             },
             {
                 alignment: 'center',
                 dataField: 'gradeParams',
-                caption: lang.GRADE_PARAMETERS
+                caption: lang.WORK_CENTER
             },
             {
                 alignment: 'center',

@@ -1,4 +1,4 @@
-// LINT_TAG ACE479CD3FE66C4B64114206DD382133E743C29194971DC63E955A008492B28E
+// LINT_TAG 5033E5B68F1E89AEEEB2B55C685B66504154063389F23060EF11BA5661B1DF0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -311,51 +311,53 @@ class RiMaintenanceController extends ComponentController {
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#warningMessRiIdent').modal('show');
             } else {
-                data.riRecord.dateRec = data.riRecord.dateRec ? new Date(data.riRecord.dateRec) : null;
-                data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
-                data.riRecord.dateCompleted = data.riRecord.dateCompleted ? new Date(data.riRecord.dateCompleted) : null;
-                data.riRecord.dueDate = data.riRecord.dueDate ? new Date(data.riRecord.dueDate) : null;
-                data.riRecord.srcDateInserted = data.riRecord.srcDateInserted ? new Date(data.riRecord.srcDateInserted) : null;
-                data.riRecord.dateSourceInspDue = data.riRecord.dateSourceInspDue ? new Date(data.riRecord.dateSourceInspDue) : null;
-
-                data.trace = {
-                    serialFromHost: false,
-                    lotFromHost: false,
-                    dateFromHost: false,
-                    heatFromHost: false,
-                    traceFromHost: false,
-                    systemLotFromHost: false,
-                    defaultDateCode: null,
-                    defaultLotCode: null,
-                    defaultHeatCode: null
-                };
-
-                if(data.riRecord.traceFromHost) {
-                    for(let part of data.riRecord.traceFromHost.split(',')) {
-                        if(part == 'SERIAL') {
-                            data.trace.serialFromHost = true;
-                        } else if(part == 'LOT') {
-                            data.trace.lotFromHost = true;
-                        } else if(part == 'DATE') {
-                            data.trace.dateFromHost = true;
-                        } else if(part == 'HEAT') {
-                            data.trace.heatFromHost = true;
-                        } else if(part == 'TRACE') {
-                            data.trace.traceFromHost = true;
-                        } else if(part == 'SYSTEM_LOT') {
-                            data.trace.systemLotFromHost = true;
-                        }
-                    }
-                }
-
-                this.domain.riIdentRec = data;
-                this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
-                this.loadRiComment();
-                this.scope.$broadcast('RI_MAINTENANCE_RECORD_CHANGED');
+                this.initializeRiRecordWithData(data);
             }
         });
     }
 
+    initializeRiRecordWithData(data) {
+        data.riRecord.dateRec = data.riRecord.dateRec ? new Date(data.riRecord.dateRec) : null;
+        data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
+        data.riRecord.dateCompleted = data.riRecord.dateCompleted ? new Date(data.riRecord.dateCompleted) : null;
+        data.riRecord.dueDate = data.riRecord.dueDate ? new Date(data.riRecord.dueDate) : null;
+        data.riRecord.srcDateInserted = data.riRecord.srcDateInserted ? new Date(data.riRecord.srcDateInserted) : null;
+        data.riRecord.dateSourceInspDue = data.riRecord.dateSourceInspDue ? new Date(data.riRecord.dateSourceInspDue) : null;
+
+        data.trace = {
+            serialFromHost: false,
+            lotFromHost: false,
+            dateFromHost: false,
+            heatFromHost: false,
+            traceFromHost: false,
+            systemLotFromHost: false,
+            defaultDateCode: null,
+            defaultLotCode: null,
+            defaultHeatCode: null
+        };
+
+        if(data.riRecord.traceFromHost) {
+            for(let part of data.riRecord.traceFromHost.split(',')) {
+                if(part == 'SERIAL') {
+                    data.trace.serialFromHost = true;
+                } else if(part == 'LOT') {
+                    data.trace.lotFromHost = true;
+                } else if(part == 'DATE') {
+                    data.trace.dateFromHost = true;
+                } else if(part == 'HEAT') {
+                    data.trace.heatFromHost = true;
+                } else if(part == 'TRACE') {
+                    data.trace.traceFromHost = true;
+                } else if(part == 'SYSTEM_LOT') {
+                    data.trace.systemLotFromHost = true;
+                }
+            }
+        }
+        this.domain.riIdentRec = data;
+        this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
+        this.loadRiComment();
+        this.scope.$broadcast('RI_MAINTENANCE_RECORD_CHANGED');
+    }
 
     loadRiComment() {
         let memoTextReqDto = {

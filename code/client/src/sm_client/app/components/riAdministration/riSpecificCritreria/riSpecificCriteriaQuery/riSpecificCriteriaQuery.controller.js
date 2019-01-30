@@ -1,4 +1,4 @@
-// LINT_TAG C2E78C4B13D95632ADED79587A158BA01434F28E406EA9B4073762E47FC435FF
+// LINT_TAG 391258D392836B6E6D4102A8574994E5867FE78E8D7F191CAAFBD98EDBBB2BFB
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -84,6 +84,7 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
 
     performQuery(){
         let params ={
+            rStatus: "A",    
             critCode: this.domain.queryObject.critCode,
             operationCode: this.domain.queryObject.operationCode,
             stepOrderSub: this.domain.queryObject.stepOrderSub,

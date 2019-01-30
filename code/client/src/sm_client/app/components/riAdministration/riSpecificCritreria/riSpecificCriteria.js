@@ -1,4 +1,4 @@
-// LINT_TAG D01F5C1DC6C3A6226698A88E62048A41FB262721075F776B96506034B37ED7D8
+// LINT_TAG 3CA6CAB8A8053C10F3B3674389170718D5BCC9BBBA7AA8BF6A1CB5E438B23948
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,8 +14,7 @@ import riSpecificCriteriaDetails from './riSpecificCriteriaDetails/riSpecificCri
 import riSpecificCriteriaList from './riSpecificCriteriaList/riSpecificCriteriaList';
 import riSpecificCriteriaUsage from './riSpecificCriteriaUsage/riSpecificCriteriaUsage';
 import riSpecificCriteriaDomain from './riSpecificCriteria.domain';
-import operationFindForm from '../../common/operationFindForm/operationFindForm';
-import processCodeFindForm from '../../common/processCodeFindForm/processCodeFindForm';
+import supplierCodeFindForm from '../../common/supplierFindForm/supplierFindForm';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 import CustomerFindForm from '../../common/customerFindForm/customerFindForm';
 
@@ -24,12 +23,12 @@ import 'angular-ui-sortable';
 let riSpecificCriteria = angular.module('app.rispecificcriteria', [
     'ui.router',
     'ui.bootstrap',
-    'operationfindform','processcodefindform',
     'partnumberfindform','customerfindform',
     riSpecificCriteriaQuery.name,
     riSpecificCriteriaDetails.name,
     riSpecificCriteriaList.name,
-    riSpecificCriteriaUsage.name
+    riSpecificCriteriaUsage.name,
+    supplierCodeFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
