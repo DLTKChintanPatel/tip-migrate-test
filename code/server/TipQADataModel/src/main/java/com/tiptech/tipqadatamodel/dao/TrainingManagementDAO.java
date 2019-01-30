@@ -1,4 +1,4 @@
-// LINT_TAG 81C5A7FB57F106485FCCFB6FA5DF602FC552581902B2E83760C8469DEB9A79D0
+// LINT_TAG BA3EFEF54A4A546257D99653DB762778AF625E8A117CE7EDDAB0AE641277BC17
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
@@ -14,11 +14,15 @@ import com.tiptech.tipqadatamodel.domain.TmTrainingClassHist;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.TmJobCodeToSkillLevelRelationDetailsDTO;
+import com.tiptech.tipqadatamodel.dto.TmPersonnelDTO;
+import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.TmSchedulingDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -624,5 +628,80 @@ public class TrainingManagementDAO extends BaseDAO {
 
         TmClassSchedule tmClassSchedule = (TmClassSchedule) cr.uniqueResult();   
         return tmClassSchedule;        
+    }
+    
+    public List<TmPersonnelDTO> getPersonnelMasterQueryResult(TmPersonnelMasterQueryListRequestDTO req) {
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" SELECT TM_PERSONNEL.*,"+ 
+            "TM_PERSONNEL_BUM.BUSINESS_UNIT,\n" +
+            "TM_PERSONNEL_BUM.ALLOW_BU_ACCESS,\n" +
+            "TM_PERSONNEL_BUM.SUPERVISOR,\n" +
+            "TM_PERSONNEL_BUM.DEPT_NUM,\n" +
+            "TM_PERSONNEL_BUM.JOB_CODE,\n" +
+            "TM_PERSONNEL_BUM.LOCATION_CODE,\n" +
+            "TM_PERSONNEL_BUM.WORK_SHIFT,\n" +
+            "TM_PERSONNEL_BUM.INSTRUCTOR,\n" +
+            "TM_PERSONNEL_BUM.INSTRUCTOR_TYPE,\n" +
+            "TM_PERSONNEL_BUM.SUPPLIER,"+ 
+            "AC_IDS1.FIRSTNAME || '  ' || AC_IDS1.LASTNAME AS SUPERVISOR_FULLNAME ");
+        sb.append("  FROM TM_PERSONNEL TM_PERSONNEL,\n" +
+            "TM_PERSONNEL_BUM  TM_PERSONNEL_BUM,\n" +
+            "AC_IDS AC_IDS1 \n");
+        sb.append("WHERE     (TM_PERSONNEL.PISN = TM_PERSONNEL_BUM.PISN(+))\n" +
+            "AND (TM_PERSONNEL_BUM.SUPERVISOR = AC_IDS1.LOGINID(+))\n" +
+            "AND (TM_PERSONNEL_BUM.BUSINESS_UNIT = 'PRD')\n" +
+            "AND TM_PERSONNEL.R_STATUS = 'A'\n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        List<TmPersonnelDTO> response = new ArrayList<>();
+        List<Object[]> result = query.list();
+
+        for (Object[] element : result) {
+            TmPersonnelDTO record = new TmPersonnelDTO();
+            
+            record.setPisn(element[0] != null ? ((Number) element[0]).longValue() : 0);
+            record.setPersonnelId((String) element[1]);
+            record.setLoginid((String) element[2]);
+            record.setRStatus((String) element[3]);
+            record.setFirstname((String) element[4]);
+            record.setFirstInitial((String) element[5]);
+            record.setLastname((String) element[6]);
+            record.setPhone((String) element[7]);
+            record.setPhoneExtension((String) element[8]);
+            record.setEmail((String) element[9]);
+            record.setPersonnelType((String) element[10]);
+            record.setPersonnelClass((String) element[11]);
+            record.setDateHired((Date) element[12]);
+            record.setDateAssigned((Date) element[13]);
+            record.setValidDl((String) element[14]);
+            record.setDevPlanCreated((String) element[15]);
+            record.setInspStampId((String) element[16]);
+            record.setWorkCenter((String) element[17]);
+            record.setAssessedBy((String) element[18]);
+            record.setDateAssessed((Date) element[19]);
+            record.setNextAssessmentDate((Date) element[20]);
+            record.setRevision(element[21] != null ? ((Number) element[21]).longValue() : 0);
+            record.setWhoModified((String) element[22]);
+            record.setDateModified((Date) element[23]);
+            if(!isNull(element[24])){
+                record.setCommentsText((String)element[24].toString());
+            }
+            record.setTmPersonnelPk(element[25] != null ? ((Number) element[25]).longValue() : 0); 
+            record.setBusinessUnit((String) element[26]);
+            record.setAllowBuAccess((String) element[27]);
+            record.setSupervisor((String) element[28]);
+            record.setDeptNum((String) element[29]);
+            record.setJobCode((String) element[30]);
+            record.setLocationCode((String) element[31]);
+            record.setWorkShift((String) element[32]);
+            record.setInstructor((String) element[33]);
+            record.setInstructorType((String) element[34]);
+            record.setSupplier((String) element[35]);
+           
+            response.add(record);
+        }
+        return response;
     }
 }

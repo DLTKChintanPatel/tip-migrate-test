@@ -1,4 +1,4 @@
-// LINT_TAG BA3F5EF5781376C7ED4C05735B79FE72AAACBB7D97DB60E69578401DDE4D10C5
+// LINT_TAG 9978AD83D575BD580735FD4EB87A7535C0780598560895A9DD85923A75E38023
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AmPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveAccessControlModuleDTO;
@@ -18,6 +19,7 @@ import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveResponceDTO;
 import com.tiptech.tipqadatamodel.dto.ModuleSetupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPwadminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveAuditManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveComplaintHandlingModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCorrectiveActionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
@@ -118,15 +120,15 @@ public class AccessService {
         response.setCaPwadmin(securityDAO.saveOrUpdateCorrectiveActionModule(request.getCaPwadmin()));
         return response;
     }
-    
+
     public ChPwadminResponseDTO getComplaintHandlingModuleData(ModuleSetupRequestDTO request) {
         ChPwadminResponseDTO response = new ChPwadminResponseDTO();
         response.setChPwadmin(
-                securityDAO.getComplaintHandlingModuleData(request.getSecurityGroup(), 
-                request.getBusinessUnit()));
+                securityDAO.getComplaintHandlingModuleData(request.getSecurityGroup(),
+                        request.getBusinessUnit()));
         return response;
     }
-    
+
     public ChPwadminResponseDTO saveOrUpdateComplaintHandlingModule(SaveComplaintHandlingModuleDTO request) {
         ChPwadminResponseDTO response = new ChPwadminResponseDTO();
         response.setChPwadmin(
@@ -134,6 +136,20 @@ public class AccessService {
         return response;
     }
 
+    public AmPwadminResponseDTO getAuditManagementModuleData(ModuleSetupRequestDTO request) {
+        AmPwadminResponseDTO response = new AmPwadminResponseDTO();
+        response.setAmPwadmin(
+                securityDAO.getAuditManagementModuleData(request.getSecurityGroup(),
+                        request.getBusinessUnit()));
+        return response;
+    }
+
+    public AmPwadminResponseDTO saveOrUpdateAuditManagementModule(SaveAuditManagementModuleDTO request) {
+        AmPwadminResponseDTO response = new AmPwadminResponseDTO();
+        response.setAmPwadmin(
+                securityDAO.saveOrUpdateAuditManagementModule(request.getAmPwadmin()));
+        return response;
+    }
 
     public MenuItemAccessSaveResponceDTO saveOrUpdateModuleAccess(SaveModuleAccessRequestDTO request) {
         List<AcModuleAccess> acModuleAccessList = request.getAcModuleAccessList();

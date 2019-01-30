@@ -1,3 +1,4 @@
+// LINT_TAG D596C89AA27417F4500187A95991ADFE0F878D388B79F2D9C6A3627CA606B04A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,16 +11,10 @@ import com.tiptech.tipqadatamodel.domain.GTransactLog;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import java.lang.reflect.Field;
-import java.sql.Clob;
 import java.util.Date;
-import net.sf.saxon.functions.CurrentDateTime;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
@@ -33,8 +28,8 @@ public class AspectUtils {
     @Autowired
     DateUtils dateUtils;
 
-    @Autowired
-    private AspectUtilsDAO aspectUtilsDAO;
+//    @Autowired
+//    private AspectUtilsDAO aspectUtilsDAO;
 
     private AspectUtils() {
     }
@@ -77,9 +72,9 @@ public class AspectUtils {
             fields[i].setAccessible(true);
 
             System.out.println("Filed name========" + name);
-            if (name.equals("getBusinessUnit()")) {
-                Object value = fields[i].get(req);
-            }
+//            if (name.equals("getBusinessUnit()")) {
+//                Object value = fields[i].get(req);
+//            }
             //if (publicOnly) {
             //if(Modifier.isPublic(fields[i].getModifiers())) {
             Object value = fields[i].get(req);

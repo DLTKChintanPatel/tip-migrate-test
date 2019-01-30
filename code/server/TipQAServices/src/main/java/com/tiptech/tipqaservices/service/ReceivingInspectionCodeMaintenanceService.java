@@ -1,4 +1,4 @@
-// LINT_TAG 85A81D1ACBF6CE59E63DC38181B7500D8B9CFFE310148085F647902D7F841F5F
+// LINT_TAG E8B2A3FB7EE2F1D5A93DEDA8035FCBC5BFDD4182874731393A6C61940B64BACE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -281,7 +281,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
             
             //spc criteria creation 
-            if(riCriteria.getSpcCritSn() == -1) {
+            if(riCriteria.getSpcCritSn() == null) {
                 SpcCommCrit spcCriteria = new SpcCommCrit();
                 String[] excluded = {"spcCommCritPk", "critSn", "instMtsn", "attachmentGrp", "critRev"};
                 copyProperties(riCriteria, spcCriteria, excluded);

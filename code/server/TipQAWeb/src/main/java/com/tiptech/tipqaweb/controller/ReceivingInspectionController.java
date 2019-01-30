@@ -1,4 +1,4 @@
-// LINT_TAG C20055282A98AAC78570DFFB505DEBC65B8DDEE0629C9A04B994D035622B0D5
+// LINT_TAG 3C06E772BB5A05BC674E096DB010A93424E3382F6FBD62BEACA6FB6D7A409522
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -8,7 +8,11 @@ import com.tiptech.tipqadatamodel.dto.RiMaintainLocByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.SaveMultipleRiSpecCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.RIBlankCritInsertRequestDTO;
 import com.tiptech.tipqaservices.dto.RIBlankCritModRequestDTO;
@@ -139,6 +143,23 @@ public class ReceivingInspectionController {
         }
         return response;
     }
+    
+    
+    //made a new criteria list call because other criteria call is doing way more then just returning a criteria list
+    @RequestMapping(value = "ri/getRiSpecCriteriaList", method = RequestMethod.PUT)
+    public RiSpecCriteriaListResponseDTO getRiSpecCriteriaList(@RequestBody RiSpecCriteriaRequestDTO req) { 
+        RiSpecCriteriaListResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.getRiSpecCriteriaList(req);
+            }
+        } catch (Throwable e) {
+            response = new RiSpecCriteriaListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 
     @RequestMapping(value = "ri/saveRiCriteriaList", method = RequestMethod.PUT)
     public RICriteriaListResponseDTO saveRiCriteriaList(@RequestBody RIInspectSaveRequestDTO req) {
@@ -150,6 +171,36 @@ public class ReceivingInspectionController {
         } catch (Throwable e) {
             response = new RICriteriaListResponseDTO();
             logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/validateRiSpecCritList", method = RequestMethod.PUT)
+    public ValidateRiSpecCritRequestDTO validateRiSpecCritList(@RequestBody ValidateRiSpecCritRequestDTO request){
+        ValidateRiSpecCritRequestDTO response = null;
+        try {
+            if ( request != null && request.validate() ) {
+                response = receivingInspectionService.validateRiSpecCritList(request);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new ValidateRiSpecCritRequestDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/createMultipleRiCriteriaFromCopyWiz", method = RequestMethod.PUT)
+    public SaveMultipleRiSpecCritRequestDTO createMultipleRiCriteriaFromCopyWiz(@RequestBody SaveMultipleRiSpecCritRequestDTO request){
+        SaveMultipleRiSpecCritRequestDTO response = null;
+        try {
+            if ( request != null && request.validate() ) {
+                response = receivingInspectionService.createMultipleRiCriteriaFromCopyWiz(request);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SaveMultipleRiSpecCritRequestDTO();
             response.setMessage(e.getMessage());
         }
         return response;
