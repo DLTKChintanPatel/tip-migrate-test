@@ -1,4 +1,4 @@
-// LINT_TAG 7E9344F364ABBCBCA54FBBD15948274DF2266296930424EE8759D254D75AF619
+// LINT_TAG FDC2D2D699EB75B83344C552FAD6117F8B94452151AA34A9C8E19D02EDE5A531
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6139,6 +6139,14 @@ class DataService {
 
     getPersonnelMasterList(params) {
         return this.doPut('tm/getTmPersonnelMasterQueryList', params);
+    }
+
+    queryTmCourseTemplate(params) {
+        return this.doPut('tm/queryCourseTemplate', params);
+    }
+
+    saveUpdateTmCourseTemplate(params) {
+        return this.doPut('tm/saveUpdateTmCourseTemplate', params);
     }
 
     static factory($q, $http, restService) {

@@ -1,4 +1,4 @@
-// LINT_TAG 82D2233C5EA2CBD1B0018CB5ACD38FC9C9C5A85AA53D5E935CDA117EDB6DBC03
+// LINT_TAG E0280BA9F8A5F9043B7BE76EECA246FCAE166F699E62F72CC3C610F011971341
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -21,6 +21,7 @@ import tmTrainingType from './tmAdministration/tmCodeMaintenance/tmTrainingType/
 import tmSetup from './tmAdministration/tmSetup/tmSetup';
 import tmEscalation from './tmAdministration/tmGeneral/tmEscalation/tmEscalation';
 import tmJobToSkill from './tmAdministration/tmGeneral/tmJobToSkill/tmJobToSkill';
+import tmCourseTemplate from './tmCourseTemplate/tmCourseTemplate';
 
 let trainingManagementComponent = function () {
     return {
@@ -45,6 +46,7 @@ let trainingManagement = angular.module( 'app.trainingmanagement', [
     tmRoomSetup.name,
     tmTrainingType.name,
     tmSetup.name,
+    tmCourseTemplate.name,
     tmJobToSkill.name,
     tmEscalation.name
 ] )

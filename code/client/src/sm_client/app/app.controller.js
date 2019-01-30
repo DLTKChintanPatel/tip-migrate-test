@@ -1,4 +1,4 @@
-// LINT_TAG 76BFE66F4881AB8F337FBD83649FC6742A003AB46CE951F9F38DCDD5A24E9CF2
+// LINT_TAG CB855F77779D8A638312E9F8F736054CC548CB4FD93D04A73AA5F7BA4F918CA4
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2402,6 +2402,12 @@ class AppController extends ComponentController {
                                         "name": lang.JOB_TO_SKILLS_RELATION,
                                         "url": "app.trainingmanagement.tmjobtoskill.tmjobtoskillquery",
                                         "accessType": this.userData.menuAccessMap["TMfrmTMJobToSkills598"] ? this.userData.menuAccessMap["TMfrmTMJobToSkills598"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTMCourseTemplate598'),
+                                        "name": lang.COURSE_TEMPLATE,
+                                        "url": "app.tmcoursetemplate.tmcoursetemplatelist",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTMCourseTemplate598"] ? this.userData.menuAccessMap["TMfrmTMCourseTemplate598"].accessType : "N"
                                     },
                                 ]
                             },
