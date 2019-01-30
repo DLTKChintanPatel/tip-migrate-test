@@ -12,6 +12,8 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveClassSchedulingRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.GetSkillTrainingGridDataResponseDTO;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelRequestDTO;
@@ -218,6 +220,22 @@ public class TrainingManagementController {
             logger.error(e.getMessage(), e);
             response = new TmCourseTemplateResponseDTO();
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tm/getTmPersonnelMasterQueryList", method = RequestMethod.PUT)
+    public TmPersonnelMasterQueryListResponseDTO getTmPersonnelMasterQueryList(@RequestBody TmPersonnelMasterQueryListRequestDTO request) {
+        TmPersonnelMasterQueryListResponseDTO response = null;
+        try {
+            //if (request != null && request.validate()) {
+                response = trainingManagementService.getPersonnelMasterQueryResultList(request);
+            //}
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TmPersonnelMasterQueryListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
         }
         return response;
     }
