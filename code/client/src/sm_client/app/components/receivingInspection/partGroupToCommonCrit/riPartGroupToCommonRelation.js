@@ -1,4 +1,4 @@
-// LINT_TAG BB56AAFCCFA7DCEF2B7FFB5994B209ECD0D6BE94377FB3ED774F773D329AF7F3
+// LINT_TAG DB12D3DEF06193BDA40830A9D67EE30DA0555A5B7039A2FAA973EBFB7F83E2B8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,6 +14,7 @@ import riPartGroupToCommonRelationService from './riPartGroupToCommonRelation.sv
 import riPartGroupList from './riPartGroupList/riPartGroupList';
 import riPartGroupQuery from './riPartGroupQuery/riPartGroupQuery';
 import riPartGroupToCommonCrit from './riPartGroupToCommonCrit/riPartGroupToCommonCrit';
+import commonCriteriaFindForm from '../../common/commonCriteriaFindForm/commonCriteriaFindForm';
 
 import 'angular-ui-sortable';
 
@@ -22,7 +23,8 @@ let riPartGroupToCommonRelation = angular.module( 'app.ripartgrouptocommonrelati
     'ui.bootstrap',
     riPartGroupQuery.name,
     riPartGroupList.name,
-    riPartGroupToCommonCrit.name
+    riPartGroupToCommonCrit.name,
+    commonCriteriaFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
