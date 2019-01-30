@@ -1,4 +1,4 @@
-// LINT_TAG DA26CB7A61B36A9B79FFA164858B1F37E2493CB9C502CEBDC1CF426DFE1238CD
+// LINT_TAG 33C5E0437714A8C0DA667097BFA0AB08AE3CC74576B138B9C565AAB6A215BBAE
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../riCommodityToCommonRelation.controller';
@@ -52,6 +52,8 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
     }
 
     loadCommonCritList(){
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
         let currentCommodityCode = this.domain.getCurrentCommodityCodeData();
         if(currentCommodityCode && $('#commodityCode').val()){
             let params ={
@@ -90,6 +92,10 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results'
         }
+        gridConfig.editing = {
+            "mode": 'cell',
+            "allowUpdating": !self.isScreenReadOnly,
+        };
 
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
@@ -122,16 +128,12 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
                 });
             }
         }
-        gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);
-            if (!this.currentSelectedRecord) {
-                this.currentSelectedRecord = e.selectedRowsData[0];
-            } else if (this.relationDataEdited) {
-                this.changeSelectedRow();
-            }
-        }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
+            if (!this.relationDataEdited) {
+                this.currentSelectedRecord = e.data;
+            }
+            this.changeSelectedRow();
         }
         gridConfig['onRowPrepared'] = (e) => {
             $log.info('rowPrepared', e);
@@ -154,12 +156,40 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                 }
             });
+        };
+        gridConfig.onEditingStart = (row) => {
+            if (this.currentSelectedRecord != row.data && this.relationDataEdited) {
+                row.cancel = true;
+            } else if (row.data.businessUnit != this.userData.businessUnit) {
+                row.cancel = true;
+            } else {
+                this.currentSelectedRecord = row.data;
+                this.oldData = angular.copy(this.currentSelectedRecord);
+                this.changeSelectedRow();
+                row.cancel = false;
+            }
+        };
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
+            if (e.dataField == "critCode") {
+                e.editorOptions.onValueChanged = (args) => {
+                    $log.info('onValueChanged', args);
+                    const currentCritCodes = this.riCommodityToCommonCritListGridData.map(crit => crit.critCode);
+                    if (currentCritCodes.includes(args.value)) {
+                        this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                        angular.element('#commodityCritWarningModal').modal('show');
+                    } else {
+                        e.row.data.critCode = args.value;
+                        self.relationDataEdited = true;
+                    }
+                };
+            }
         };
         return gridConfig;   
     }
@@ -222,6 +252,9 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
     openCommonCritGridFindForm(index) {
         let dataGrid = getGridInstance(this.riCommodityToCommonCritListGridContainer);
         this.locationGridKey = dataGrid.getKeyByRowIndex(index);
+        if ((this.relationDataEdited || this.relationNewRecord) && this.currentSelectedRecord != this.locationGridKey) {
+            return;
+        }
         this.gridDataCopyBeforeInserting = angular.copy(this.riCommodityToCommonCritListGridData);
         this.oldRecord = this.locationGridKey;
 
@@ -244,11 +277,12 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
                 this.locationGridKey.critCode = selectedCriterias[0].critCode;
                 this.locationGridKey.critDesc = selectedCriterias[0].critDesc;
                 this.locationGridKey.critCodeOrder = selectedCriterias[0].critCodeOrder;
-                this.locationGridKey.businessUnit = selectedCriterias[0].businessUnit;
+                this.locationGridKey.businessUnit = this.userData.businessUnit;
                 this.locationGridKey.origBusinessUnit = selectedCriterias[0].businessUnit;
                 this.locationGridKey.rStatus = 'A';
                 this.locationGridKey.commRefNum = this.domain.getCurrentCommodityCodeData().commRefNum;
                 this.relationNewRecord = true;
+                this.relationDataEdited = true;
             } else {
                 const newCriterias = [];
                 for(let i=0;i<selectedCriterias.length ; i++){
@@ -395,7 +429,7 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
             critCode: '',
             critDesc: '',
             critCodeOrder: '',
-            origBusinessUnit: '',
+            origBusinessUnit: this.userData.businessUnit,
             businessUnit: this.userData.businessUnit,
             commRefNum: this.domain.getCurrentCommodityCodeData().commRefNum,
             rStatus: "A"
@@ -411,6 +445,7 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
 
     rowCancelChanges() {
         this.relationDataEdited = false;
+        this.relationNewRecord = false;
         this.riCommodityToCommonCritListGridData = this.originalGridData;
         this.refreshMapSource();
 
