@@ -8978,3 +8978,4 @@ ALLOW_REMOVING_PERSONNEL_FROM_CLASS_SCHEDULING = Allow Removing Personnel from C
 ALLOW_EDITING_OF_SCHEDULED_CONFIRM_AND_ATTENDANCE_FIELDS = Allow Editing of "Scheduled", "Confirm", and "Attendance" fields
 ALLOW_EDITING_OF_REASON_FOR_ABSENCE_FIELD = Allow Editing of "Reason for Absence" field
 ALLOW_USER_TO_OVERRIDE_SKILL_LEVEL_VALIDATION_SO_THEY_CAN_EDIT_THE_DATE_OBTAINED_AND_DATE_EXPIRES_FIELDS_IF_NOT_ALL_TRAINING_CLASSES_HAVE_BEEN_SATISFIED = Allow user to override Skill Level Validation so they can edit the Date Obtained and Date Expires fields if not all training classes have been satisfied
+SI_QUANTITY_IS_LARGER_THEN_AVALIABLE = The total Source Inspection Quantity is greater than the Purchase Order / Release Number / Line Number quantity. Do you wish to continue?
