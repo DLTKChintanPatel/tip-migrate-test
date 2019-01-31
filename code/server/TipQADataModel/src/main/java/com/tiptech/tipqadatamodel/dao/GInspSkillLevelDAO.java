@@ -114,6 +114,15 @@ public class GInspSkillLevelDAO {
         GInspSkillLevel response = (GInspSkillLevel) cr.uniqueResult();  
         return response;
     }
+    public GInspSkillLevel checkActiveSkillLevel(String skillLevel, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GInspSkillLevel.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("skillLevel", skillLevel));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        GInspSkillLevel response = (GInspSkillLevel) cr.uniqueResult();  
+        return response;
+    }
     
     public List<GInspSkillLevel> getSkillLevelQueryResult ( List<String> businessUnits, String preSkillLevel, String skillLevel, String skillDesc, String appliesToAm, String appliesToCa, String appliesToGt, String appliesToIp, String appliesToRi, String appliesToSn, String appliesToTm, String appliesToNc, String rStatus ) {
         StringBuilder sb = new StringBuilder( 1024 );

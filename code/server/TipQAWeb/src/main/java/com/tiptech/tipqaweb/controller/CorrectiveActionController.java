@@ -1,4 +1,4 @@
-// LINT_TAG A17C0BBF253034DCA160F4931E59C5FF30D4712D492C494F3EE5A3C8FA55487C
+// LINT_TAG 1D7FF05741670A26356120B820A11D4A6F22C9F0AE53B7522C38DF02797363E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,6 +67,9 @@ import com.tiptech.tipqaservices.dto.CaTypesForAmRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCleanupRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCaEscalationDataRequestDTO;
 import com.tiptech.tipqaservices.dto.CaActionHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListRequestDTO;
@@ -1130,7 +1133,7 @@ public class CorrectiveActionController {
     
     @RequestMapping(value = "/ca/getCaHumanFactoryCategoryListByQuery", method = RequestMethod.PUT)
     public @ResponseBody
-    CaHumanFactoryCategoryListResponseDTO getCaCategoryList(@RequestBody CaHumanFactoryCategoryListRequestDTO req) {
+    CaHumanFactoryCategoryListResponseDTO getCaHumanFactoryCategoryListByQuery(@RequestBody CaHumanFactoryCategoryListRequestDTO req) {
         CaHumanFactoryCategoryListResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
@@ -1146,11 +1149,44 @@ public class CorrectiveActionController {
     }
     
     @RequestMapping(value = "ca/updateCaHumanFactoryCategory", method = RequestMethod.PUT)
-    public ResultDTO updateDMCategory(@RequestBody CAHumanFactoryCategorySaveUpdateRequestDTO req) {
+    public ResultDTO updateCaHumanFactoryCategory(@RequestBody CAHumanFactoryCategorySaveUpdateRequestDTO req) {
         ResultDTO response = new ResultDTO();
         try {
             if (req != null && req.validate()) {
                 response = correctiveActionService.saveUpdateCaHumanFactoryCategoryData(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new ResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/getRiskAssessmentLevelListByQuery", method = RequestMethod.PUT)
+    public @ResponseBody
+    RiskAssessmentLevelListResponseDTO getRiskAssessmentLevelListByQuery(@RequestBody RiskAssessmentLevelListRequestDTO req) {
+        RiskAssessmentLevelListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = correctiveActionService.getRiskAssessmentLevels(req);
+            }
+        } catch (Exception e) {
+            response = new RiskAssessmentLevelListResponseDTO();
+            //System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/updateRiskAssessmentLevel", method = RequestMethod.PUT)
+    public ResultDTO updateRiskAssessmentLevel(@RequestBody RiskAssessmentLevelSaveUpdateRequestDTO req) {
+        ResultDTO response = new ResultDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = correctiveActionService.saveUpdateRiskAssessmentLevelData(req);
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);

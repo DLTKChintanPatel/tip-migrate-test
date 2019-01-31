@@ -1,4 +1,4 @@
-// LINT_TAG 918E93A2B974E42CE34018A93E0B72E9A0C930482D9D098DAEF041F425974CC1
+// LINT_TAG 29F49174AE7750F1790DA51D73154C96FCE86B25DEAA3C8291EF6B0BE7A0D1FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -457,7 +457,7 @@ public class CustomerDAO {
 
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM G_CUSTOMER_PARTS \n"
-                + "WHERE G_CUSTOMER_PARTS_PK = :G_CUSTOMER_SITES_PK");
+                + "WHERE G_CUSTOMER_PARTS_PK = :G_CUSTOMER_PARTS_PK");
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("G_CUSTOMER_PARTS_PK", GCustomerPartsPk);
         query.executeUpdate();

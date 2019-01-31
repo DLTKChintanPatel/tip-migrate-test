@@ -1,4 +1,4 @@
-// LINT_TAG F99791068B93D009035847AFF311EDE6516BB613E01264C9DC567B5EDB43407E
+// LINT_TAG E8B2A3FB7EE2F1D5A93DEDA8035FCBC5BFDD4182874731393A6C61940B64BACE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -281,7 +281,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
             
             //spc criteria creation 
-            if(riCriteria.getSpcCritSn() == -1) {
+            if(riCriteria.getSpcCritSn() == null) {
                 SpcCommCrit spcCriteria = new SpcCommCrit();
                 String[] excluded = {"spcCommCritPk", "critSn", "instMtsn", "attachmentGrp", "critRev"};
                 copyProperties(riCriteria, spcCriteria, excluded);
@@ -867,6 +867,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, temp.getCritCode());
             if(comCrit != null) {
                 mergedRecord.setAppliesToCertify(comCrit.getAppliesToCertify());
+                mergedRecord.setCritDesc(comCrit.getCritDesc());
                 RiClauseToCritExt clauseToCritExt = criteriaDAO.getRiClauseToCritExt(businessUnitList, temp.getRiClauseToCritPk());
                 if(clauseToCritExt != null) {
                     mergedRecord.setRevisedBy(clauseToCritExt.getRevisedBy());

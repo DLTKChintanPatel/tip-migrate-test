@@ -1,4 +1,4 @@
-// LINT_TAG DE4E54013B2D3F0031D3E9EE69D307E11C493217EDEFD6BD47127179BB69850A
+// LINT_TAG 3894DCCD49A9B9D136A3729909DCC755DA7796A1DDB448FAAEF25081CB0278B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,6 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.sql.Clob;
 import java.util.Date;
-import javax.persistence.Column;
-import javax.persistence.Lob;
 
 /**
  *
@@ -21,12 +19,8 @@ public class GTransactLog extends DomainBase {
     private Date transactDate;
     private String loginId;
     private String businessUnit;
-    @Column(name = "REQUEST")
-    @Lob
-    private String request;
-    @Column(name = "REQUEST")
-    @Lob
-    private String response;
+    private Clob request;
+    private Clob response;
     private String operation;
     private String userType;
     private String sourceKey;
@@ -63,19 +57,19 @@ public class GTransactLog extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
-    public String getRequest() {
+    public Clob getRequest() {
         return request;
     }
 
-    public void setRequest(String request) {
+    public void setRequest(Clob request) {
         this.request = request;
     }
 
-    public String getResponse() {
+    public Clob getResponse() {
         return response;
     }
 
-    public void setResponse(String response) {
+    public void setResponse(Clob response) {
         this.response = response;
     }
 
@@ -102,6 +96,5 @@ public class GTransactLog extends DomainBase {
     public void setSourceKey(String sourceKey) {
         this.sourceKey = sourceKey;
     }
-
     
 }

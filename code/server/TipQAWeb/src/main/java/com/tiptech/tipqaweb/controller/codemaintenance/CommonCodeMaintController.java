@@ -1,4 +1,4 @@
-// LINT_TAG 475B7D6A5528DA1586C0C94FD763E8CC91BC149D3E67AA8F2911ADF05D1F45B4
+// LINT_TAG AF61975BA2E1E260934336E3002FC22FD9114130267EEE75FB9E3504761E30CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,7 @@
  */
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
-import com.tiptech.tipqadatamodel.aspect.AspectUtils;
+
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierResponseDTO;
@@ -167,6 +167,10 @@ import com.tiptech.tipqadatamodel.dto.ProcessCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RepairOrderListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RepairOrderListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RepairOrderUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RepairOrderUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodToSampleSizeSaveOrUpdateRequestDTO;
@@ -200,6 +204,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.aspect.AspectUtils;
 import com.tiptech.tipqaservices.dto.ActionCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ActionCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseDTO;
@@ -280,7 +285,11 @@ import com.tiptech.tipqaservices.dto.GtMasterUsageResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterUsageResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtPreventMaintenanceResponseDTO;
 import com.tiptech.tipqaservices.dto.GtPreventMaintenanceResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtProcessAllowedListDTO;
+import com.tiptech.tipqaservices.dto.GtProcessResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtProgramToLoginResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtPwadminRequestDTO;
+import com.tiptech.tipqaservices.dto.GtPwadminResponseDTO;
 import com.tiptech.tipqaservices.dto.GtRepairCdResponseDTO;
 import com.tiptech.tipqaservices.dto.GtRepairCdResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtRepairResponseDTO;
@@ -347,6 +356,29 @@ public class CommonCodeMaintController {
 
     @Autowired
     private FactoryService factoryService;
+    @Autowired
+    private AspectUtils aspectUtils;
+    
+    @RequestMapping(value = "gt/getGtPwadmin", method = RequestMethod.PUT)
+    public GtPwadminResponseDTO getGtPwadmin(@RequestBody GtPwadminRequestDTO req) {
+        GtPwadminResponseDTO response = null;
+        try {
+            if(req == null) {
+                response = new GtPwadminResponseDTO();
+                response.setMessage("No requrest information passed.");
+                return response;
+            }
+            if(req.validate()) {
+                response = commonCodeMaintService.getGtPwadmin(req);
+            }
+        } catch (Throwable e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtPwadminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 
     @RequestMapping(value = "/cm/listFactoryCodes", method = RequestMethod.PUT)
     public FactoryCodeListResponseDTO listFactoryCodes(@RequestBody ListFactoryCodeRequestDTO req) {
@@ -1614,19 +1646,22 @@ public class CommonCodeMaintController {
     }
 
     @RequestMapping(value = "/cm/assetLimitation", method = RequestMethod.PUT)
-    public AssetLimitationResponseListDTO getAssetLimitation(@RequestBody AssetLimitationRequestDTO req) throws IllegalArgumentException, IllegalAccessException {
+    public AssetLimitationResponseListDTO getAssetLimitation(@RequestBody AssetLimitationRequestDTO req) throws IllegalArgumentException, IllegalAccessException, Exception {
         AssetLimitationResponseListDTO response = null;
+      //  AspectUtils aut=new AspectUtils();
         try {
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.getAssetLimitation(req);
+               
             }
+             aspectUtils.getFieldNamesAndValues(req, response,"");
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetLimitationResponseListDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-//          AspectUtils.getFieldNamesAndValues(req, response);
+             
         return response;
         
     }
@@ -2472,6 +2507,22 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/gt/queryGtProcess", method = RequestMethod.PUT)
+    public GtProcessResponseListDTO queryGtProcess(@RequestBody QueryRequestDTO req) {
+        GtProcessResponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.queryGtProcess(req);
+            }
+        } catch (Throwable e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtProcessResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 
     @RequestMapping(value = "/gt/saveOrUpdateGtmaster", method = RequestMethod.PUT)
     public GtMasterResponseDTO saveOrupdateGtmaster(@RequestBody GtMasterRequestDTO request) {
@@ -2818,6 +2869,21 @@ public class CommonCodeMaintController {
         return response;
 
     }
+    
+    @RequestMapping(value = "/gt/getAllowedPairs", method = RequestMethod.PUT)
+    public GtProcessAllowedListDTO getAllowedPairs() {
+        GtProcessAllowedListDTO response = null;
+        try {
+            response = commonCodeMaintService.getAllowedPairs();
+        } catch (Throwable e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtProcessAllowedListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/cm/deleteGtCommCrit", method = RequestMethod.PUT)
     public GtCommCritResponseDTO deleteGtCommCrit(@RequestBody GtCommCritRequestDTO req) {
          GtCommCritResponseDTO response = null;
@@ -3401,5 +3467,37 @@ public class CommonCodeMaintController {
     public String saveCSVToDatabase(String fileName){
         //commonCodeMaintService.saveCSVToDatabase(fileName);
         return "Success";
+    }
+    
+    @RequestMapping(value = "/cm/getRepairOrderList", method = RequestMethod.PUT)
+    public RepairOrderListResponseDTO getRepairOrderList(@RequestBody RepairOrderListRequestDTO request) {
+        RepairOrderListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getRepairOrderList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RepairOrderListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/updateSaveRepairOrder", method = RequestMethod.PUT)
+    public RepairOrderUpdateResponseDTO updateSaveRepairOrder(@RequestBody RepairOrderUpdateRequestDTO request) {
+        RepairOrderUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveRepairOrder(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RepairOrderUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
     }
 }
