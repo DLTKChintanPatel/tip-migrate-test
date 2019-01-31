@@ -84,8 +84,11 @@
                 <div class="row" style="font-size: 20px;">
                     <span>{{vm.vari[0].CREATE_IP_INSPECTION}}</span>
                 </div>
-                <div class="row" style="font-size: 20px;" ng-if="vm.banner">
+                <div class="row" style="font-size: 20px;" ng-if="vm.banner && vm.newRec.iptype != 'L'">
                     <span class="red-color ">{{vm.banner}}</span>
+                </div>
+                <div class="row" style="font-size: 20px;" ng-if="vm.banner && vm.newRec.iptype == 'L'">
+                    <span>{{vm.banner}}</span>
                 </div>
                 <div class="row" ng-if="vm.ipCreateFormValidate">
                     <span class="red-color ">{{vm.createMessage}}</span>

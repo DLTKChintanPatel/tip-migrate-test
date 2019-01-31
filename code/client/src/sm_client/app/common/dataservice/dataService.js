@@ -1,4 +1,4 @@
-// LINT_TAG B5F61CC1DF077226275C4AF1AFE909749FA1F38AC94A9D69A9F061D5FD3ECE40
+// LINT_TAG 8BF56CB3D14161D14591FE6936EF1848772E54E4E621A789BFAE77F52A3CA17
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4804,6 +4804,14 @@ class DataService {
         return this.doPut("ri/updateRiIdentRecord", params);
     }
 
+    saveUpdateRepairOrder(params) {
+        return this.doPut("cm/updateSaveRepairOrder", params);
+    }
+
+    getRepairOrderList(params) {
+        return this.doPut("cm/getRepairOrderList", params);
+    }
+
     getRiCriteriaList(params) {
         return this.doPut("ri/getRiCriteriaList", params);
     }
@@ -4981,11 +4989,11 @@ class DataService {
 
 
     saveUpdateCustomerPartRel(params) {
-        return this.doPut("saveUpdateCustomerPartRel", params);
+        return this.doPut("cm/saveUpdateCustomerPartRel", params);
     }
 
     deleteCustomerPartRel(params) {
-        return this.doPut("deleteCustomerPartRel", params);
+        return this.doPut("cm/deleteCustomerPartRel", params);
     }
 
     inactivateCustomer(params) {
@@ -5524,6 +5532,9 @@ class DataService {
     queryGtMaster(params) {
         return this.doPut("gt/queryGtMaster", params);
     }
+    queryGtProcessList(params) {
+        return this.doPut("gt/queryGtProcess", params);
+    }
     getgtMasterRevisiomHistory(params) {
         return this.doPut("gt/getGtMasterHist", params);
     }
@@ -6046,6 +6057,14 @@ class DataService {
         return this.doPut('ca/updateCaHumanFactoryCategory', params);
     }
 
+	getRiskAssessmentLevelListByQuery(params) {
+        return this.doPut('ca/getRiskAssessmentLevelListByQuery', params);
+    }
+
+    saveRiskAssessmentLevelData(params) {
+        return this.doPut('ca/updateRiskAssessmentLevel', params);
+    }
+
     getChLetterTypeList(params) {
         return this.doPut('ch/getChLetterTypeList', params);
     }
@@ -6140,6 +6159,19 @@ class DataService {
     getPersonnelMasterList(params) {
         return this.doPut('tm/getTmPersonnelMasterQueryList', params);
     }
+
+    queryTmCourseTemplate(params) {
+        return this.doPut('tm/queryCourseTemplate', params);
+    }
+
+    saveUpdateTmCourseTemplate(params) {
+        return this.doPut('tm/saveUpdateTmCourseTemplate', params);
+    }
+    
+    saveOrUpdateDocumentManagementModule(params) {
+        return this.doPut('savedocumentmanagementmoduledata', params);
+    }
+
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

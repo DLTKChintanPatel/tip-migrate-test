@@ -1,4 +1,4 @@
-// LINT_TAG 9E0B53D7D5C4280999EBD05CCB5F06A9187264825EA6A818F16B87D1793D06
+// LINT_TAG D827C4BCF9187D60CBF8C22F3B7597269F2DF7767F9E0901E54AC4E86ABFEE58
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,6 +14,7 @@ import amCommodityToCommonRelationService from './amCommodityToCommonRelation.sv
 import amCommodityQuery from './amCommodityQuery/amCommodityQuery';
 import amCommodityCodeList from './amCommodityCodeList/amCommodityCodeList';
 import amCommodityToCommonCrit from './amCommodityToCommonCrit/amCommodityToCommonCrit';
+import commonCriteriaFindForm from '../../common/commonCriteriaFindForm/commonCriteriaFindForm';
 
 import 'angular-ui-sortable';
 
@@ -22,7 +23,8 @@ let amCommodityToCommonRelation = angular.module( 'app.amcommoditytocommonrelati
     'ui.bootstrap',
     amCommodityQuery.name,
     amCommodityCodeList.name,
-    amCommodityToCommonCrit.name
+    amCommodityToCommonCrit.name,
+    commonCriteriaFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

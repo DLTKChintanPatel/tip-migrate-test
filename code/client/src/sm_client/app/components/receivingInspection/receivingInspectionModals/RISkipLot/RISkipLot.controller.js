@@ -1,4 +1,4 @@
-// LINT_TAG 9C18D6DD271C7CF2E71FD0928A84F8273E04D45743602F86B2CAB3A0E36062B5
+// LINT_TAG B46457454888F06D72B903DC85FD6921F3F932666CF68E3AA03C6DDA70DCA635
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -92,8 +92,8 @@ class RISkipLotController extends ReceivingInspectionController {
     initializeUILayout() {
         this.remarkWarned = false;
         this.printWarned = false;
-        this.
-        this.getLocalDates()
+        this.getLocalDates();
+        
         if (this.objectIsEmpty(this.domain.modifiedRiIdentRec) && !this.objectIsEmpty(this.domain.currentSelectedRI)) {
             let params = {};
             params.risn = this.domain.currentSelectedRI.risn;
