@@ -1,4 +1,4 @@
-// LINT_TAG 59EC9D594C9B010AB7D7E08E5EB61D4464DF3E71FFBBB225CA17ABD8A821F41E
+// LINT_TAG 4E88F84556ED9D9C8B950721DDBB3C3062B6CF3D4152183A9E7843E6428F63AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -622,6 +622,9 @@ public class CommonCodeMaintService {
     private GActionCodeDAO gActionCodeDAO;
 
     @Autowired
+    private GageAndToolService gageAndToolService;
+
+    @Autowired
     private GAqlSampleDAO gAqlSampleDAO;
 
     @Autowired
@@ -833,7 +836,7 @@ public class CommonCodeMaintService {
 
     @Autowired
     private GRepairOrdersDAO gRepairOrdersDAO;
-    
+
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
         GtPwadminResponseDTO response = new GtPwadminResponseDTO();
@@ -2047,8 +2050,8 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public AssetLimitationResponseListDTO getAssetLimitation(AssetLimitationRequestDTO req) throws IllegalArgumentException, IllegalAccessException, NoSuchFieldException, Exception{
-      
+    public AssetLimitationResponseListDTO getAssetLimitation(AssetLimitationRequestDTO req) throws IllegalArgumentException, IllegalAccessException, NoSuchFieldException, Exception {
+
         AssetLimitationResponseListDTO response = new AssetLimitationResponseListDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtToolLimitations> assetLimitation = gtToolLimitationsDAO.getAssetLimitation(businessUnits, req);
@@ -3345,29 +3348,6 @@ public class CommonCodeMaintService {
 
     }
 
-    public String buildGtTypeRoomLimits(List<GtAllowPairDTO> list) {
-        if(list == null || list.isEmpty()) {
-            return "";
-        } else {
-            StringBuilder sb = new StringBuilder(1024);
-            sb.append("AND ( \n");
-
-            boolean first = true;
-            for(GtAllowPairDTO pair : list) {
-                if(first) {
-                    sb.append("  ");
-                    first = false;
-                } else {
-                    sb.append("  OR ");
-                }
-                sb.append("(GT_MASTER.GTYPE = ").append(StringHelper.stringToSQLString(pair.getGtype()));
-                sb.append(" AND GT_MASTER.STOCK_ROOM = ").append(StringHelper.stringToSQLString(pair.getStockRoom())).append(") \n");
-            }
-            sb.append(") \n");
-            return sb.toString();
-        }
-    }
-
     private void critType(StringBuilder sql, QuerySpecificDTO curr) {
         List vals = curr.getValues();
         String temp = vals.get(0).toString();
@@ -3519,7 +3499,7 @@ public class CommonCodeMaintService {
         if(StringUtils.isNotEmpty(req.getSkippable())) {
             sb.append("AND (GT_MASTER.STOCK_ROOM = ").append(StringHelper.stringToSQLString(req.getSkippable())).append(") \n");
         }
-        String temp = buildGtTypeRoomLimits(pairs);
+        String temp = gageAndToolService.buildGtTypeRoomLimits(pairs);
         if(StringUtils.isNotEmpty(temp)) {
             qOptions.getCriteria().add(temp);
         }
@@ -4875,29 +4855,23 @@ public class CommonCodeMaintService {
     }
 
     public List<String> getAllTablesName() {
-       
+
         List<String> list = tablesNameDAO.getAllTablesName();
         //generate csv file for the list of tables
-       /*
-        try{
-        for(String tableName:list){
-            tablesNameDAO.writeCSVFile(tableName);
-            tablesNameDAO.readCSVFile(tableName);
-            //stop after first iteration for demo purpose
-            break;
-            }
-        }catch(Exception e){
-            e.printStackTrace();
-        } */
-       tablesNameDAO.saveDataToDatabase("D:\\pankaj\\Personal\\GT_COMM_TO_CRIT.csv");
-       
+        /*
+         * try{ for(String tableName:list){
+         * tablesNameDAO.writeCSVFile(tableName);
+         * tablesNameDAO.readCSVFile(tableName); //stop after first iteration
+         * for demo purpose break; } }catch(Exception e){ e.printStackTrace(); } */
+        tablesNameDAO.saveDataToDatabase("D:\\pankaj\\Personal\\GT_COMM_TO_CRIT.csv");
+
         return list;
     }
 //    public String saveCSVToDatabase(String fileName){
 //        tablesNameDAO.saveDataToDatabase(fileName);
 //        return "Success";
 //    }
-    
+
     @Transactional
     public GtProcessAllowedListDTO getAllowedPairs() {
         GtProcessAllowedListDTO response = new GtProcessAllowedListDTO();
@@ -4910,7 +4884,7 @@ public class CommonCodeMaintService {
 
         return response;
     }
-    
+
     public RepairOrderListResponseDTO getRepairOrderList(RepairOrderListRequestDTO request) throws Exception {
         RepairOrderListResponseDTO response = new RepairOrderListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
@@ -4925,7 +4899,7 @@ public class CommonCodeMaintService {
         if(repairOrder != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_REPAIR_ORDER");
         } else {
-            if(request.isIsNew()){
+            if(request.isIsNew()) {
                 request.getRepairOrderRecord().setRStatus("A");
             }
             gRepairOrdersDAO.saveOrUpdate(request.getRepairOrderRecord());
