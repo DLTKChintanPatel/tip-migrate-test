@@ -1,4 +1,4 @@
-// LINT_TAG E201FC692A559D451BAAF29993F800A2A1D81A02E6AEC8DFDEF25611892CABBF
+// LINT_TAG 79688F65B4F14F0015BC0E4BBFB4456E475F353DBF44816B3B6C392FB67BA155
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,14 +8,18 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevelAudit;
+import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.GSkillsToEmpHist;
 import com.tiptech.tipqadatamodel.domain.TmSkillToCourseTemplate;
 import com.tiptech.tipqadatamodel.domain.TmSkillToPrereqSkill;
 import com.tiptech.tipqadatamodel.domain.TmSkillToProc;
-import com.tiptech.tipqadatamodel.domain.TmTrainingType;
+import com.tiptech.tipqadatamodel.dto.SkillRelationRecord;
+import com.tiptech.tipqadatamodel.dto.SkillRelationRecordsListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SkillToEmpTestRecord;
+import com.tiptech.tipqadatamodel.dto.SkillsTestResultsResponseDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.List;
-import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -293,7 +297,7 @@ public class GInspSkillLevelDAO {
                     " WHERE (p.SKILL_LEVEL = :skillLevel) AND (p.BUSINESS_UNIT = :businessUnit)");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
-        query.setParameter("businessUnitList", businessUnitList);
+        query.setParameterList("businessUnitList", businessUnitList);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("skillLevel", skillLevel);
         List<Object[]> resList = query.list();  
@@ -364,43 +368,10 @@ public class GInspSkillLevelDAO {
     public List<TmSkillToCourseTemplate> getTmSkillToCourseTemplateList(String skillLevel, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(TmSkillToCourseTemplate.class);
-        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("skillLevel", skillLevel));
         List<TmSkillToCourseTemplate> response = cr.list();  
         return response;
-    }
-    
-    public boolean saveUpdateDeleteInspSkillLevelRecord(GInspSkillLevel gInspSkillLevel, boolean isNew){
-        Transaction transaction = null;
-        Session session = sessionFactory.openSession();
-        boolean isSuccess = false;
-        try{
-            transaction = session.beginTransaction();
-            transaction.setTimeout(1000);
-            if(isNew) {
-                session.save(gInspSkillLevel);
-            } else {
-                session.update(gInspSkillLevel);
-            }
-            GInspSkillLevelAudit gInspSkillLevelAudit = new GInspSkillLevelAudit();
-            org.springframework.beans.BeanUtils.copyProperties(gInspSkillLevel, gInspSkillLevelAudit);
-            gInspSkillLevelAudit.setGInspSkillLevelAuditPk(0);
-//            session.save(gInspSkillLevelAudit);
-
-            session.flush();
-            transaction.commit();
-            session.close();
-            isSuccess = true;
-        } catch(Exception e) {
-            if(transaction != null) {
-                transaction.rollback();
-            }
-            session.close();
-            isSuccess = false;
-            throw e;
-        }
-        
-        return isSuccess;
     }
     
     public boolean deleteSkillToCourseTemp(TmSkillToCourseTemplate tmSkillToCourseTemplate){
@@ -458,5 +429,194 @@ public class GInspSkillLevelDAO {
         return isSuccess;
     }
 
+    public boolean saveUpdateDeleteInspSkillLevelRecord(GInspSkillLevel gInspSkillLevel, boolean isNew){
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try{
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            if(isNew) {
+                session.save(gInspSkillLevel);
+            } else {
+                session.update(gInspSkillLevel);
+            }
+            GInspSkillLevelAudit gInspSkillLevelAudit = new GInspSkillLevelAudit();
+            org.springframework.beans.BeanUtils.copyProperties(gInspSkillLevel, gInspSkillLevelAudit);
+            gInspSkillLevelAudit.setGInspSkillLevelAuditPk(0);
+//            session.save(gInspSkillLevelAudit);
+
+            session.flush();
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch(Exception e) {
+            if(transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        
+        return isSuccess;
+    }
     
+    public List<GInspSkillLevelAudit> getInspSkillLevelHistoryList(String skillLevel, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GInspSkillLevelAudit.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("skillLevel", skillLevel));
+        List<GInspSkillLevelAudit> response = cr.list();  
+        return response;
+    }
+    
+    public SkillRelationRecordsListResponseDTO getSkillRelationList(long pisn, String masterBusinessUnit, String businessUnit){
+         StringBuilder sb = new StringBuilder( 1024 );
+         sb.append("SELECT G_SKILLS_TO_EMP.*,\n" +
+                    "         G_INSP_SKILL_LEVEL.SKILL_DESC,\n" +
+                    "         G_INSP_SKILL_LEVEL.APPLIES_TO_AM,\n" +
+                    "         G_INSP_SKILL_LEVEL.APPLIES_TO_CA,\n" +
+                    "         G_INSP_SKILL_LEVEL.APPLIES_TO_GT,\n" +
+                    "         G_INSP_SKILL_LEVEL.APPLIES_TO_IP,\n" +
+                    "         G_INSP_SKILL_LEVEL.APPLIES_TO_RI,\n" +
+                    "         G_INSP_SKILL_LEVEL.APPLIES_TO_SN,\n" +
+                    "         G_INSP_SKILL_LEVEL.APPLIES_TO_TM,\n" +
+                    "         G_INSP_SKILL_LEVEL.APPLIES_TO_NC,\n" +
+                    "         G_INSP_SKILL_LEVEL.FREQUENCY_TYPE ,\n" +
+                    "         G_INSP_SKILL_LEVEL.TESTING_REQ, \n" +
+                    "         G_INSP_SKILL_LEVEL.CLASSES_REQ, \n" +
+                    "         G_INSP_SKILL_LEVEL.GRADE_REQ, \n" +
+                    "         G_INSP_SKILL_LEVEL.CERTIFICATE_REQ \n" +
+                    "    FROM G_SKILLS_TO_EMP G_SKILLS_TO_EMP\n" +
+                    "         LEFT JOIN G_INSP_SKILL_LEVEL G_INSP_SKILL_LEVEL\n" +
+                    "             ON     (G_SKILLS_TO_EMP.SKILL_LEVEL =\n" +
+                    "                         G_INSP_SKILL_LEVEL.SKILL_LEVEL)\n" +
+                    "                AND (G_INSP_SKILL_LEVEL.BUSINESS_UNIT IN\n" +
+                    "                         (G_SKILLS_TO_EMP.BUSINESS_UNIT, :masterBusinessUnit))\n" +
+                    "   WHERE     (G_SKILLS_TO_EMP.PISN = :pisn )\n" +
+                    "         AND G_SKILLS_TO_EMP.BUSINESS_UNIT = :businessUnit \n" +
+                    "         AND (G_SKILLS_TO_EMP.R_STATUS = 'A')\n" +
+                    "ORDER BY G_SKILLS_TO_EMP.SKILL_REQ DESC, G_SKILLS_TO_EMP.DATE_MODIFIED DESC");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("masterBusinessUnit", masterBusinessUnit);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("pisn", pisn);
+        List<Object[]> resList = query.list();  
+        List<SkillRelationRecord> recordList = new ArrayList<>();
+        for(Object[] element: resList){
+            SkillRelationRecord receord = new SkillRelationRecord(element);
+            recordList.add(receord);
+        }
+        SkillRelationRecordsListResponseDTO response = new SkillRelationRecordsListResponseDTO();
+        response.setSkillRealtionList(recordList);
+        return response;
+    }
+    
+    public List<GSkillsToEmp> getTmPersonnelToSkillRelList(long pisn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GSkillsToEmp.class);
+        cr.add(Restrictions.eq("pisn", pisn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<GSkillsToEmp> response = cr.list();  
+        return response;
+    }
+    
+    public boolean deletePersonnelToSkillRelRecord(GSkillsToEmp gSkillsToEmp){
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try{
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            session.delete(gSkillsToEmp);
+
+            session.flush();
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch(Exception e) {
+            if(transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        
+        return isSuccess;
+    }
+    
+    public boolean saveOrUpdatePersonnelToSkillLevel(GSkillsToEmp gSkillsToEmp, boolean isNew){
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try{
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            GSkillsToEmpHist gSkillsToEmpHist = new GSkillsToEmpHist();
+            org.springframework.beans.BeanUtils.copyProperties(gSkillsToEmp, gSkillsToEmpHist);
+
+            if(isNew){
+                session.save(gSkillsToEmp);
+            }
+            else{
+                session.update(gSkillsToEmp);
+            }
+            session.save(gSkillsToEmpHist);
+            
+            session.flush();
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch(Exception e) {
+            if(transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        
+        return isSuccess;
+    }
+    
+    public SkillsTestResultsResponseDTO getSkillToTestResultList(long pisn, String businessUnit, String skillLevel){
+         StringBuilder sb = new StringBuilder( 1024 );
+         sb.append("SELECT T.*, C.COURSE_DESC AS DESCRIPTION, S.TRAINING_CLASS_SN AS CLASS_ID\n" +
+                        "    FROM G_SKILLS_TO_EMP_TEST T\n" +
+                        "         LEFT JOIN TM_COURSE_TEMPLATES C\n" +
+                        "             ON T.COURSE_ID = C.COURSE_ID AND T.BUSINESS_UNIT = C.BUSINESS_UNIT\n" +
+                        "         LEFT JOIN TM_CLASS_SCHEDULE S\n" +
+                        "             ON     S.CLASS_SCHEDULE_SN = T.CLASS_SCHEDULE_SN\n" +
+                        "                AND S.BUSINESS_UNIT = T.BUSINESS_UNIT\n" +
+                        "   WHERE T.SKILL_LEVEL = :skillLevel AND T.PISN = :pisn AND T.BUSINESS_UNIT = :businessUnit \n" +
+                        "ORDER BY T.DATE_TEST_RESULT_ENTERED DESC");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("pisn", pisn);
+        query.setParameter("skillLevel", skillLevel);
+        List<Object[]> resList = query.list();  
+        List<SkillToEmpTestRecord> recordList = new ArrayList<>();
+        for(Object[] element: resList){
+            SkillToEmpTestRecord receord = new SkillToEmpTestRecord(element);
+            recordList.add(receord);
+        }
+        SkillsTestResultsResponseDTO response = new SkillsTestResultsResponseDTO();
+        response.setSkillTestResultList(recordList);
+        return response;
+    }
+    
+    public List<GSkillsToEmpHist> getSkillstoEmpRelHist(long pisn, String businessUnit, String skillLevel){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GSkillsToEmpHist.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("skillLevel", skillLevel));
+        cr.add(Restrictions.eq("pisn", pisn));
+        List<GSkillsToEmpHist> response = cr.list();  
+        return response;
+    }
+
 }
