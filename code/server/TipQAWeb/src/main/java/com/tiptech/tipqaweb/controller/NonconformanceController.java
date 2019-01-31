@@ -1,4 +1,4 @@
-// LINT_TAG 454133DE9E9B8E9918E4ED0EC17B2DB5F183DCDC68C75726563337A78E637AA5
+// LINT_TAG 356B4E29BEAA9A54297393D98447AF8F92C12603A2E591B389637CF161E08272
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -98,6 +98,7 @@ import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.StandardClosureService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.ValidationService;
+//import com.tiptech.tipqaweb.aspect.Loggable;
 import java.util.ArrayList;
 import java.util.List;
 import javax.servlet.ServletContext;
@@ -699,6 +700,7 @@ public class NonconformanceController {
         return response;
     }
     
+    //@Loggable
     @RequestMapping(value = "/nc/get", method = RequestMethod.PUT)
     public @ResponseBody
     NonconformanceDTO getNcRecord(@RequestBody NonconformanceGetRequestDTO aRequest) {

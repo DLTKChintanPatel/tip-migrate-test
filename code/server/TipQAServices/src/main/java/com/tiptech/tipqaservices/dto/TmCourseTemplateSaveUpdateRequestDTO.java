@@ -1,11 +1,13 @@
-// LINT_TAG 34878A9EC76194C7505695FAE387B03E03EE9F0278109E5A21CF5877A35D0C54
+// LINT_TAG DBD0D8135058AC49EFC35A2817833EA34385C007E15C710BE3162F8A2BDA0AFF
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 public class TmCourseTemplateSaveUpdateRequestDTO extends BaseRequestDTO {
-    TmCourseTemplates tmCourseTemplate;
+    private TmCourseTemplates tmCourseTemplate;
+    private Boolean memoTextEdited;
+    private String memoText;
 
     public TmCourseTemplates getTmCourseTemplate() {
         return tmCourseTemplate;
@@ -13,5 +15,21 @@ public class TmCourseTemplateSaveUpdateRequestDTO extends BaseRequestDTO {
 
     public void setTmCourseTemplate(TmCourseTemplates tmCourseTemplate) {
         this.tmCourseTemplate = tmCourseTemplate;
+    }
+
+    public Boolean isMemoTextEdited() {
+        return memoTextEdited;
+    }
+
+    public void setMemoTextEdited(Boolean memoTextEdited) {
+        this.memoTextEdited = memoTextEdited;
+    }
+
+    public String getMemoText() {
+        return memoText;
+    }
+
+    public void setMemoText(String memoText) {
+        this.memoText = memoText;
     }
 }

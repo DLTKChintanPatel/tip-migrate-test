@@ -1,4 +1,4 @@
-// LINT_TAG F8C496FAF73AAD660F9D45F68FC5EDD482F6CFECAB71595094BD659984DA1BFA
+// LINT_TAG B12EC7A99C73B5EF160710235B2E420007ECE034EB05325D70D089C6DD8E13F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
+import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmPwadminResponseDTO;
@@ -23,11 +24,14 @@ import com.tiptech.tipqadatamodel.dto.SaveAuditManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveComplaintHandlingModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCorrectiveActionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDocumentManagementModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveInProcessInspectionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceivingInspectionModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveTrainingManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
@@ -37,6 +41,7 @@ import java.util.List;
 
 import com.tiptech.tipqaservices.dto.AllowedModulesRequestDTO;
 import com.tiptech.tipqaservices.dto.AllowedModulesResponseDTO;
+import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -165,6 +170,42 @@ public class AccessService {
         dmPwAdminResponseDTO response = new dmPwAdminResponseDTO();
         response.setDmPwadmin(
                 securityDAO.saveOrUpdateDocumentManagementModule(request.getDmPwadmin()));
+        return response;
+    }
+
+    
+    public TmPwAdminResponseDTO getTrainingManagementModuleData(ModuleSetupRequestDTO request) {
+        TmPwAdminResponseDTO response = new TmPwAdminResponseDTO();
+        response.setTmPwAdmin(securityDAO.getTrainingManagementModuleData(request.getSecurityGroup(), request.getBusinessUnit()));
+        return response;
+    }
+    
+    public TmPwAdminResponseDTO saveOrUpdateTrainingManagementModule(SaveTrainingManagementModuleDTO request){
+        TmPwAdminResponseDTO response = new TmPwAdminResponseDTO();
+        securityDAO.saveOrUpdate(request.getTmPwAdmin());
+        response.setTmPwAdmin(securityDAO.getTrainingManagementModuleData(request.getTmPwAdmin().getSecurityGroup(), request.getTmPwAdmin().getBusinessUnit()));
+        return response;
+    }
+    
+    public IpPwAdminResponseDTO getInProcessInspectionModuleData(ModuleSetupRequestDTO request) {
+        IpPwAdminResponseDTO response = new IpPwAdminResponseDTO();
+        response.setIpPwadmin(
+                securityDAO.getInProcessInspectionModuleData(request.getSecurityGroup(), 
+                request.getBusinessUnit()));
+        return response;
+    }
+    
+    public IpPwAdminResponseDTO saveOrUpdateInProcessInspectionModule(
+            SaveInProcessInspectionModuleDTO request) {
+        
+        IpPwadmin ipPwadmin = request.getIpPwadmin();
+        securityDAO.saveOrUpdate(ipPwadmin);
+        ipPwadmin = securityDAO.getInProcessInspectionModuleData(
+                ipPwadmin.getSecurityGroup(),
+                ipPwadmin.getBusinessUnit());
+
+        IpPwAdminResponseDTO response = new IpPwAdminResponseDTO();
+        response.setIpPwadmin(ipPwadmin);
         return response;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 6618BFF542A5B857720A0DD2CDAF09765137FD880B2D6C0D31776C8075FC9197
+// LINT_TAG 4E88F84556ED9D9C8B950721DDBB3C3062B6CF3D4152183A9E7843E6428F63AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,6 +42,7 @@ import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriahstDAO;
 import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GRepairOrdersDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLettersDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
 import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
@@ -145,6 +146,7 @@ import com.tiptech.tipqadatamodel.domain.GOperationStatusHist;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GRepairOrders;
 import com.tiptech.tipqadatamodel.domain.GSampleLetters;
 import com.tiptech.tipqadatamodel.domain.GSampleLettersExt;
 import com.tiptech.tipqadatamodel.domain.GSampleLevels;
@@ -366,6 +368,10 @@ import com.tiptech.tipqadatamodel.dto.ProjectUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.dto.RepairOrderListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RepairOrderListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RepairOrderUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RepairOrderUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodToSampleSizeSaveOrUpdateRequestDTO;
@@ -616,6 +622,9 @@ public class CommonCodeMaintService {
     private GActionCodeDAO gActionCodeDAO;
 
     @Autowired
+    private GageAndToolService gageAndToolService;
+
+    @Autowired
     private GAqlSampleDAO gAqlSampleDAO;
 
     @Autowired
@@ -824,6 +833,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private WorkOrderDAO workOrderDAO;
+
+    @Autowired
+    private GRepairOrdersDAO gRepairOrdersDAO;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -2038,8 +2050,8 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public AssetLimitationResponseListDTO getAssetLimitation(AssetLimitationRequestDTO req) throws IllegalArgumentException, IllegalAccessException, NoSuchFieldException, Exception{
-      
+    public AssetLimitationResponseListDTO getAssetLimitation(AssetLimitationRequestDTO req) throws IllegalArgumentException, IllegalAccessException, NoSuchFieldException, Exception {
+
         AssetLimitationResponseListDTO response = new AssetLimitationResponseListDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtToolLimitations> assetLimitation = gtToolLimitationsDAO.getAssetLimitation(businessUnits, req);
@@ -3336,29 +3348,6 @@ public class CommonCodeMaintService {
 
     }
 
-    private String buildGtTypeRoomLimits(List<GtAllowPairDTO> list) {
-        if(list == null || list.isEmpty()) {
-            return "";
-        } else {
-            StringBuilder sb = new StringBuilder(1024);
-            sb.append("AND ( \n");
-
-            boolean first = true;
-            for(GtAllowPairDTO pair : list) {
-                if(first) {
-                    sb.append("  ");
-                    first = false;
-                } else {
-                    sb.append("  OR ");
-                }
-                sb.append("(GT_MASTER.GTYPE = ").append(StringHelper.stringToSQLString(pair.getGtype()));
-                sb.append(" AND GT_MASTER.STOCK_ROOM = ").append(StringHelper.stringToSQLString(pair.getStockRoom())).append(") \n");
-            }
-            sb.append(") \n");
-            return sb.toString();
-        }
-    }
-
     private void critType(StringBuilder sql, QuerySpecificDTO curr) {
         List vals = curr.getValues();
         String temp = vals.get(0).toString();
@@ -3510,7 +3499,7 @@ public class CommonCodeMaintService {
         if(StringUtils.isNotEmpty(req.getSkippable())) {
             sb.append("AND (GT_MASTER.STOCK_ROOM = ").append(StringHelper.stringToSQLString(req.getSkippable())).append(") \n");
         }
-        String temp = buildGtTypeRoomLimits(pairs);
+        String temp = gageAndToolService.buildGtTypeRoomLimits(pairs);
         if(StringUtils.isNotEmpty(temp)) {
             qOptions.getCriteria().add(temp);
         }
@@ -4866,29 +4855,23 @@ public class CommonCodeMaintService {
     }
 
     public List<String> getAllTablesName() {
-       
+
         List<String> list = tablesNameDAO.getAllTablesName();
         //generate csv file for the list of tables
-       /*
-        try{
-        for(String tableName:list){
-            tablesNameDAO.writeCSVFile(tableName);
-            tablesNameDAO.readCSVFile(tableName);
-            //stop after first iteration for demo purpose
-            break;
-            }
-        }catch(Exception e){
-            e.printStackTrace();
-        } */
-       tablesNameDAO.saveDataToDatabase("D:\\pankaj\\Personal\\GT_COMM_TO_CRIT.csv");
-       
+        /*
+         * try{ for(String tableName:list){
+         * tablesNameDAO.writeCSVFile(tableName);
+         * tablesNameDAO.readCSVFile(tableName); //stop after first iteration
+         * for demo purpose break; } }catch(Exception e){ e.printStackTrace(); } */
+        tablesNameDAO.saveDataToDatabase("D:\\pankaj\\Personal\\GT_COMM_TO_CRIT.csv");
+
         return list;
     }
 //    public String saveCSVToDatabase(String fileName){
 //        tablesNameDAO.saveDataToDatabase(fileName);
 //        return "Success";
 //    }
-    
+
     @Transactional
     public GtProcessAllowedListDTO getAllowedPairs() {
         GtProcessAllowedListDTO response = new GtProcessAllowedListDTO();
@@ -4898,6 +4881,30 @@ public class CommonCodeMaintService {
         List<GtAllowPairDTO> result = securityDao.getGtAllowedPairs(session, userInfo.getBusinessUnit(), userInfo.getSecurityGroups());
 
         response.setRecords(result);
+
+        return response;
+    }
+
+    public RepairOrderListResponseDTO getRepairOrderList(RepairOrderListRequestDTO request) throws Exception {
+        RepairOrderListResponseDTO response = new RepairOrderListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setRepairOrderList(gRepairOrdersDAO.getRepairOrderList(request.getRepairOrder(), request.getrStatus(), businessUnits));
+        return response;
+    }
+
+    public RepairOrderUpdateResponseDTO updateSaveRepairOrder(RepairOrderUpdateRequestDTO request) throws Exception {
+        RepairOrderUpdateResponseDTO response = new RepairOrderUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GRepairOrders repairOrder = gRepairOrdersDAO.getRepairOrders(request.getRepairOrderRecord().getRepairNumber(), businessUnits);
+        if(repairOrder != null && request.isIsNew()) {
+            response.setMessage("DUPLICATE_REPAIR_ORDER");
+        } else {
+            if(request.isIsNew()) {
+                request.getRepairOrderRecord().setRStatus("A");
+            }
+            gRepairOrdersDAO.saveOrUpdate(request.getRepairOrderRecord());
+            response.setRepairOrderRecord(gRepairOrdersDAO.getRepairOrders(request.getRepairOrderRecord().getRepairNumber(), businessUnits));
+        }
 
         return response;
     }

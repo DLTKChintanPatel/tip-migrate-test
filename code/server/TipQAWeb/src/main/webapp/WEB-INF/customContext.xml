@@ -16,7 +16,7 @@
        xmlns:tx="http://www.springframework.org/schema/tx">
     
     <aop:aspectj-autoproxy />
-    <bean id="loggingControllerAspect" class="com.tiptech.tipqaweb.aspect.LoggingControllerAspect" />
+    <bean id="loggingAspect" class="com.tiptech.tipqaweb.aspect.LoggingAspect" />
 
     <bean id="dataSource" class="org.springframework.jndi.JndiObjectFactoryBean">
 	<property name="jndiName" value="java:comp/env/jdbc/tipqa"/>

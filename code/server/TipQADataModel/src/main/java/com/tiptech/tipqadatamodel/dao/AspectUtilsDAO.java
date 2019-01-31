@@ -1,4 +1,4 @@
-// LINT_TAG 81F313F1F6315EBFC564101C42C8A10F4EFCB9166AFEA950D743CB8D5FAE06CD
+// LINT_TAG 77D6A23F598DC42F6907EA536AF0E1DAC707E6F4ACB1331731BCE5092BDCD14
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,37 +19,62 @@ import org.springframework.transaction.annotation.Transactional;
  * @author SriHarsha
  */
 @Repository(value = "AspectUtilsDAO")
-//@Transactional
+@Transactional
 public class AspectUtilsDAO {
 
 
     @Autowired
     private SessionFactory sessionFactory;
 
-    public void saveOrUpdate(GTransactLog gTransactLog) throws Exception {
+    public Boolean save(GTransactLog gTransactLog) throws Exception {
+        Boolean result = false;
         Transaction tx = null;
-//        Session session = sessionFactory.getCurrentSession();
-//        session.close();
-
         Session session = sessionFactory.openSession();
-        
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-//            Date dt = dateUtils.getDateTime();
-//            gTransactLog.setTransactDate(dt);
             session.save(gTransactLog);
-
             tx.commit();
-            session.close();
+            result = true;
         } catch (Exception e) {
             e.printStackTrace();
             if (tx != null) {
                 tx.rollback();
             }
-            session.close();
             throw e;
+        } finally {
+            session.close();
         }
-    }
 
+        return result;
+    }
+    
+//    @Transactional
+//    public void insertLog(GTransactLog gTransactLog) {
+//        Session session = sessionFactory.getCurrentSession();
+//        StringBuilder sb = new StringBuilder(200);
+//        sb.append("INSERT INTO G_TRANSACT_LOG (TRANSACT_ID, TRANSACT_DATE, LOGINID, BUSINESS_UNIT, REQUEST, RESPONSE, OPERATION, USER_TYPE) ");
+//        sb.append("VALUES (:TRANSACT_ID, :TRANSACT_DATE, :LOGINID, :BUSINESS_UNIT, :REQUEST, :RESPONSE, :OPERATION, :USER_TYPE) ");
+//        
+//        NativeQuery query = session.createNativeQuery(sb.toString());
+//        query.setParameter("TRANSACT_ID", 1);
+//        query.setParameter("TRANSACT_DATE", gTransactLog.getTransactDate());
+//        query.setParameter("LOGINID", gTransactLog.getLoginId());
+//        query.setParameter("BUSINESS_UNIT", gTransactLog.getBusinessUnit());
+//
+////        Clob clob; 
+////        clob = org.hibernate.Hibernate.getLobCreator(session).createClob(gTransactLog.getRequest());
+////        query.setParameter("REQUEST", clob);
+////        clob = org.hibernate.Hibernate.getLobCreator(session).createClob(gTransactLog.getResponse());
+////        query.setParameter("RESPONSE", clob);
+//
+//        query.setParameter("REQUEST", gTransactLog.getRequest());
+//        query.setParameter("RESPONSE", gTransactLog.getResponse());
+//
+//        query.setParameter("OPERATION", gTransactLog.getOperation());
+//        query.setParameter("USER_TYPE", gTransactLog.getUserType());
+//        query.executeUpdate();
+//    }   
+//
+    
 }

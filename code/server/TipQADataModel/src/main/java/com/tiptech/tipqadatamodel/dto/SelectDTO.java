@@ -1,11 +1,13 @@
-// LINT_TAG AED43064B0A1993B4B30AB9B0DEDF88F4187D48EAB459A9ADE60D639A74FF5BE
+// LINT_TAG DF053ACE43CE218EA75F53D780DEB70E55312F461F2FD709D4C2B123DE01B92E
 package com.tiptech.tipqadatamodel.dto;
+
+import java.io.Serializable;
 
 /**
  *
  * @author Paul
  */
-public class SelectDTO {
+public class SelectDTO implements Serializable {
 
     private String dbField;
     private String selectAs;

@@ -1,8 +1,9 @@
-// LINT_TAG E762C452593BFCEED1903DFD499926EB122AF42E48F1046D074E243155A5B0EC
+// LINT_TAG 7059497ACA97C585A497FBE980B6C6127C68D74C16373F8A77B1750937D95522
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Date;
 
 /**
@@ -11,35 +12,39 @@ import java.util.Date;
 public class GSkillsToEmp  extends DomainBase {
 
 
-     private long GSkillsToEmpPk;
-     private String skillLevel;
-     private String loginid;
-     private String businessUnit;
-     private Date dateSkillObtained;
-     private Date dateSkillExpires;
-     private String RStatus;
-     private long revision;
-     private Date dateExtended;
-     private String reasonModified;
-     private Date dateModified;
-     private String whoModified;
-     private String testScore;
-     private Date dateTested;
-     private String testResult;
-     private Long skillRelMtsn;
-     private long attachmentGrp;
-     private Date nextEscDate;
-     private String lastEscLoginid;
-     private Long pisn;
-     private String skillReq;
-     private String courseOfStudy;
-     private String schoolName;
-     private String dateAttended;
-     private String documentAchieved;
-     private String designationAchieved;
-     private Long escsn;
-     private String origBusinessUnit;
-
+     protected long GSkillsToEmpPk;
+     protected String skillLevel;
+     protected String loginid;
+     protected String businessUnit;
+     protected Date dateSkillObtained;
+     protected Date dateSkillExpires;
+     @JsonProperty("rStatus")
+     protected String RStatus;
+     protected long revision;
+     protected Date dateExtended;
+     protected String reasonModified;
+     protected Date dateModified;
+     protected String whoModified;
+     protected String testScore;
+     protected Date dateTested;
+     protected String testResult;
+     protected Long skillRelMtsn;
+     protected long attachmentGrp;
+     protected Date nextEscDate;
+     protected String lastEscLoginid;
+     protected Long pisn;
+     protected String skillReq;
+     protected String courseOfStudy;
+     protected String schoolName;
+     protected String dateAttended;
+     protected String documentAchieved;
+     protected String designationAchieved;
+     protected Long escsn;
+     protected String origBusinessUnit;
+     //non dbfields
+     protected String commentText;
+     protected String isCommentTextRevised;
+     
     public GSkillsToEmp() {
     }
 
@@ -280,6 +285,22 @@ public class GSkillsToEmp  extends DomainBase {
     
     public void setOrigBusinessUnit(String origBusinessUnit) {
         this.origBusinessUnit = origBusinessUnit;
+    }
+
+    public String getCommentText() {
+        return commentText;
+    }
+
+    public void setCommentText(String commentText) {
+        this.commentText = commentText;
+    }
+
+    public String getIsCommentTextRevised() {
+        return isCommentTextRevised;
+    }
+
+    public void setIsCommentTextRevised(String isCommentTextRevised) {
+        this.isCommentTextRevised = isCommentTextRevised;
     }
 
 

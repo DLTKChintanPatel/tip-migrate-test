@@ -1,4 +1,4 @@
-// LINT_TAG B9FD2A3E5EE7AF760575B4E2506E612F48EC43DFEC381B0C0D717CB94DA2E7EA
+// LINT_TAG B8EDB9BFF0D36FC71C874877160A018A1B5F4676639C69C147D868F34C66EE21
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -119,6 +119,9 @@ import com.tiptech.tipqaservices.dto.CaTypesForAmRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCaEscalationDataRequestDTO;
 import com.tiptech.tipqaservices.dto.CaActionHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListRequestDTO;
@@ -2397,6 +2400,36 @@ public class CorrectiveActionService {
         CaHumanFactorCategory caHumanFactorCategory = new CaHumanFactorCategory();
         PropertyHelper.copyProperties(request, caHumanFactorCategory);
         boolean isSuccess = caHumanFactorCategoryDAO.updateHumanFactoryCategoryRecord(caHumanFactorCategory);
+
+        response.setSuccess(isSuccess);
+
+        return response;
+    }
+
+    public RiskAssessmentLevelListResponseDTO getRiskAssessmentLevels(RiskAssessmentLevelListRequestDTO request) {
+        RiskAssessmentLevelListResponseDTO response = new RiskAssessmentLevelListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<GRiskAssessmentLevel> riskAssessmentLevelList = gRiskAssessmentLevelDAO.getRiskAssessmentLevelsByQuery(request, businessUnitList);
+        response.setRiskAssessmentLevelList(riskAssessmentLevelList);
+        return response;
+    }
+
+    public ResultDTO saveUpdateRiskAssessmentLevelData(RiskAssessmentLevelSaveUpdateRequestDTO request) throws Exception {
+        ResultDTO response = new ResultDTO();
+
+        //Save or Update
+        if (request.getGRiskAssessmentLevelPk() == 0) {
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            GRiskAssessmentLevel riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(request.getRiskAssessmentLevel(), businessUnitList);
+            if (riskAssessmentLevel != null) {
+                response.setMessage("DUPLICATE_RISK_ASSESSMENT_LEVEL_EXISTS");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        }
+        GRiskAssessmentLevel riskAssessmentLevel = new GRiskAssessmentLevel();
+        PropertyHelper.copyProperties(request, riskAssessmentLevel);
+        boolean isSuccess = gRiskAssessmentLevelDAO.updateRiskAssessmentLevelRecord(riskAssessmentLevel);
 
         response.setSuccess(isSuccess);
 
