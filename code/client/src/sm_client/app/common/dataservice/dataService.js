@@ -1,4 +1,4 @@
-// LINT_TAG F1501E1F3F3FDC001CE6C08E0362247030FE5D2B1CD14BB62888F36922867EFC
+// LINT_TAG 9FEBF1115135706414514AEF1896F2157CD117D54CAF23F835F048B17D1B558C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6044,6 +6044,14 @@ class DataService {
 
     saveCaHumanFactoryCategoryData(params) {
         return this.doPut('ca/updateCaHumanFactoryCategory', params);
+    }
+
+	getRiskAssessmentLevelListByQuery(params) {
+        return this.doPut('ca/getRiskAssessmentLevelListByQuery', params);
+    }
+
+    saveRiskAssessmentLevelData(params) {
+        return this.doPut('ca/updateRiskAssessmentLevel', params);
     }
 
     getChLetterTypeList(params) {
