@@ -1,4 +1,4 @@
-// LINT_TAG 84E8DFCFA52138E5BC368AA9874D73530800682D8CB4A757E5047BEB337A6A67
+// LINT_TAG D9C17E7B49A1BF262F1229AB2D62A12DC1E12A49010B2B218C6AD1F6C413B230
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,8 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqaservices.dto.GtAssetTransactionsResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
 import com.tiptech.tipqaservices.service.GageAndToolService;
 import org.apache.logging.log4j.LogManager;
@@ -34,7 +36,7 @@ public class GageAndToolController {
             if (req != null && req.validate()) {
                 response = gageAndToolService.getToolTypeToStockRoomLocation(req);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response = new GtStockRoomListResponse();
@@ -43,4 +45,19 @@ public class GageAndToolController {
         return response;
     }
 
+    @RequestMapping(value = "gt/queryAssetTrans", method = RequestMethod.PUT)
+    public @ResponseBody GtAssetTransactionsResponseDTO queryAssetTrans(@RequestBody QueryRequestDTO req){
+        GtAssetTransactionsResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = gageAndToolService.queryAssetTrans(req);
+            }
+        } catch (Throwable e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new GtAssetTransactionsResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
 }

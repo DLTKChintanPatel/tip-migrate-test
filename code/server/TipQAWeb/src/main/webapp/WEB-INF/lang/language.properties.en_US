@@ -8951,3 +8951,13 @@ ALLOW_SUPERSEDED_DOCUMENTS_TO_BE_PRINTED_PREVIEWED = Allow Superseded Documents 
 COURSE = Course
 DUPLICATE_RISK_ASSESSMENT_LEVEL_EXISTS = A duplicate Risk Assessment Level already exists in the database.
 PLEASE_ENTER_RISK_ASSESSMENT_LEVEL = Please enter a Risk Assessment Level before continuing
+COPY_CRITERIA_WIZARD = Copy Criteria Wizard 
+DUPLICATE_REPAIR_ORDER = A duplicate Repair Order record exists. Please re-enter
+ENTER_VALID_REPAIR_NUMBER = Please Enter Valid Repair Number
+PROBLEM_DESCRIPTION = Problem Description
+CUSTOMER_NUMBER = Customer Number
+SERVICE_REQUEST_NUMBER = Service Request Number
+QUANTITY_IN_WIP = Quantity in WIPASSET_TRANS_GROUP = - Asset Transactions -
+EMPLOYEE_CHECK_GROUP = - Employee Check Out/In -
+SUPPLIER_CHECK_GROUP = - Supplier Check Out/In -
+TRANSFERS_GROUP = - Transfers -
