@@ -1,4 +1,4 @@
-// LINT_TAG C32FDAA352350B00FA8B22167F25FAF9A7B26D0E5A6E7CA64B586015A738BA4E
+// LINT_TAG 3545614C04867827D90184D3996B25746C7A8249D67EFC60B30C4FBC142CA6AE
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -297,7 +297,7 @@ class RiCommonCriteriaListController extends RiMasterRelationController {
 
     
     navigateToDetailPage(){
-        // this.$state.go( 'app.ricommoncriteria.ricommoncriteriadetail' ); 
+        this.$state.go( 'app.rimasterrelation.rimasterrelationsampling' ); 
     }
   
 }

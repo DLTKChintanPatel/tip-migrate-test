@@ -1,4 +1,4 @@
-// LINT_TAG 880DB83D5D37A26BB01F256E5F4FABD0FECDB326853652EE4A8DE61914AA16C2
+// LINT_TAG B9DF0E977A04E63EEDD37832EB386ADFE1F32FC4736BDE6B2A67D8F323992B45
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -211,13 +211,16 @@ class RiFaiInspectController extends RiFaiController {
     }
 
     changeSelectedRow () {
+        let self = this;
         this.setCurrentRecordFromSelected();
         this.setSelections();
         this.noReview = this.domain.currentRecord.faiComplete == 'T' ? false : true;
         this.getFaiScope();
-        this.domain.currentModified = false;
-        this.domain.isNewRecord = false;
         this.faiScopeAttachSettings.attachmentGrp = this.domain.currentRecord.faiScopeAttachGrp;
+        setTimeout(function () {
+            self.domain.currentModified = false;
+            self.domain.isNewRecord = false;
+        }, 250);
     }
 
     saveFaiScopeAttachments ( attachmentGrp ) {

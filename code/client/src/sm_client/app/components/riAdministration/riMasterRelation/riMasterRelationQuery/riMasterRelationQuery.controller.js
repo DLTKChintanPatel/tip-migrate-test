@@ -1,11 +1,10 @@
-// LINT_TAG D5345605A2D10A2FCC0F2516EA101286C12F5D4627571E1DA7A24C3ED6E20547
+// LINT_TAG F83ADF62440A5F73E9E915D55C4EE2BAD63E7C0655C0C65FD6D0C50568EE01BE
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
 import GridController from '../../../grid/grid.controller';
 import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
-import { openPartFamilyFindForm } from '../../../common/partFamilyFindForm/partFamilyFindForm.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openManufacturerFindForm } from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
@@ -164,14 +163,19 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
     }
 
     openPartFindForQuery () {
+        this.findPartFamily = false;
         openPartNumberFindForm( this, true );
     }
 
     partNumberFindFormGridClickOK ( rowData ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
         if(rowData && rowData[0].partNumber){
-            this.domain.queryObject.partNumber = rowData[0].partNumber;
-            this.domain.queryObject.partCriticalityCode = rowData[0].partCriticalityCode;
+            if(this.findPartFamily) {
+                this.domain.queryObject.partFamily = rowData[0].partNumber;
+            } else {
+                this.domain.queryObject.partNumber = rowData[0].partNumber;
+                this.domain.queryObject.partCriticalityCode = rowData[0].partCriticalityCode;
+            }
         }
     }
 
@@ -190,13 +194,12 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
     }
 
     openPartFamilyFindFormModalForQuery() {
-        angular.element('#partFamilyQuery').modal('show');
-        openPartFamilyFindForm(this);
+        this.findPartFamily = true;
+        openPartNumberFindForm( this, true );
     }
-    partFamilyFindFormGridClickOK(data) {
-        this.domain.queryObject.partFamily = data[0].partFamily;
-        angular.element('#partFamilyQuery').modal('hide');
-    }
+    // partFamilyFindFormGridClickOK(data) {
+    //     angular.element('#partFamilyQuery').modal('hide');
+    // }
 
     openSupplierFindFormModalForQuery() {
         if (!this.isRiMasterViewOnly()) {
