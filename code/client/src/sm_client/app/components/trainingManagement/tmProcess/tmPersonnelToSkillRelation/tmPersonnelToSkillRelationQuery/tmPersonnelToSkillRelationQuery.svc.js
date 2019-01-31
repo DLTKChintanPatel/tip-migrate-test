@@ -1,4 +1,4 @@
-// LINT_TAG 69C70F6D883C821AB38A9224CF3853543FCE8899EE31FC30B3D435EEAB949F41
+// LINT_TAG 47612186BEDD3737310DC290853E5C1DA9AFC52D7F80889528365633DD689E68
 'use strict';
 
 class tmPersonnelToSkillRelationQueryService {
@@ -6,8 +6,8 @@ class tmPersonnelToSkillRelationQueryService {
         this.dataService = dataService;
     }
 
-    getPersonnelToSkillRelationQueryResult(request){
-        return this.dataService.getPersonnelToSkillRelationQueryResult(request).then(result => result.data);
+    getPersonnelToSkillRelQueryResult(request){
+        return this.dataService.getPersonnelToSkillRelQueryResult(request).then(result => result.data);
     }
 
     static factory ( dataService ) {

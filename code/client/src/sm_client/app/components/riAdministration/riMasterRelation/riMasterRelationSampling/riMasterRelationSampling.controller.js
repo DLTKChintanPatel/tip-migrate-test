@@ -1,4 +1,4 @@
-// LINT_TAG D09D4C56F30890D66DB97FF4029BB8D097E8E2A0AC0BA330041EFA9D4EE4C995
+// LINT_TAG 11852CD1F4E1E21FC1378312DA8D4A7D2D175D053CD66629DF3B914E3FF3EED9
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -228,7 +228,7 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
                             store: self_.gAutoLevelList,
                             filter: rowData ? ["sampleType", "=", rowData.planCode] : null
                         };
-                        self_.columnValueChanged(e, "currLevel");
+                        // self_.columnValueChanged(e, "currLevel");
                 }
             }
         };
@@ -283,7 +283,7 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
             }
         };
         gridConfig.onRowUpdating = ( e ) => {
-            if ( e.newData.currLevel ) {
+            if ( e.oldData.currLevel ) {
                 e.newData.prevLevel = e.oldData.currLevel ? e.oldData.currLevel : null;
             }
         };

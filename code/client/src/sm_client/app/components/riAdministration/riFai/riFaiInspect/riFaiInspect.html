@@ -13,8 +13,7 @@
             <div class="col-md-4 col-sm-8">
                 <div class="pull-left">
                     <label>{{vm.vari[0].REACTIVATE_FAI}}</label>
-                    <select class="form-control" ng-model="vm.domain.currentRecord.forceFiOnNextR" ng-change="vm.valChanged()"
-                        ng-options=' x for x in ["","D","A"]' style="width:auto; display:inline" ng-disabled="vm.userViewOnly"></select>
+                    <input type="checkbox" id="chargeVChkBox" ng-model="vm.domain.currentRecord.forceFiOnNextR" ng-change="vm.valChanged()" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.userViewOnly"/>
                 </div>
             </div>
         </div>
@@ -100,8 +99,7 @@
                     <div class="col-md-12">
                         <div class="pull-left">
                             <label>{{vm.vari[0].FIRST_ARTICLE_INSPECTION_COMPLETE}}</label>
-                            <div id="chargeVChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                                ng-model="vm.domain.currentRecord.faiComplete" ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly"></div>
+                            <input type="checkbox" id="faiCompleteChkBox" ng-model="vm.domain.currentRecord.faiComplete" ng-change="vm.valChanged()" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.userViewOnly"/>
                         </div>
                     </div>
                 </div>
@@ -127,8 +125,7 @@
                     <div class="col-md-12">
                         <div class="pull-left">
                             <label>{{vm.vari[0].HARD_COPY_PRINTOUT_ON_FILE}}</label>
-                            <div id="chargeVChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                                ng-model="vm.domain.currentRecord.hardCopy" ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly"></div>
+                            <input type="checkbox" id="hardCopyChkBox" ng-model="vm.domain.currentRecord.hardCopy" ng-change="vm.valChanged()" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.userViewOnly"/>
                         </div>
                     </div>
                 </div>

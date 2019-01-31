@@ -34,7 +34,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6 has-feedback">
-                    <input type="text" class="form-control " ng-model="vm.domain.queryObject.supplier" ng-blur="vm.getSupplier()"><span ng-click="vm.openSupplierFindFormModalForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control " ng-model="vm.domain.queryObject.supplier" ng-blur="vm.getSupplier()" capitalize="true"><span ng-click="vm.openSupplierFindFormModalForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -52,7 +52,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].MANUFACTURER}}">{{vm.vari[0].MANUFACTURER}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6 has-feedback">
-                    <input type="text" class="form-control " ng-model="vm.domain.queryObject.manufacturer"><span ng-click="vm.openManufacturerFindFormModalForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control " ng-model="vm.domain.queryObject.manufacturer" capitalize="true"><span ng-click="vm.openManufacturerFindFormModalForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -60,7 +60,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_FAMILY}}">{{vm.vari[0].PART_FAMILY}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6 has-feedback">
-                    <input type="text" class="form-control " ng-model="vm.domain.queryObject.partFamily"><span ng-click="vm.openPartFamilyFindFormModalForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control " ng-model="vm.domain.queryObject.partFamily" capitalize="true"><span ng-click="vm.openPartFamilyFindFormModalForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">

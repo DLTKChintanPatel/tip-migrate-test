@@ -1,4 +1,4 @@
-// LINT_TAG 7213657D3C6BF8B982EDDD8EECCB891E882F420B7BF9FB3D71049A815B173C38
+// LINT_TAG 85022B04D0CA7AD94CD7B16432E0E3319592DDBBEE11F9A84EBEED87049E26E3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6130,6 +6130,34 @@ class DataService {
         return this.doPut('/tm/saveUpdateDeleteTmSkillLevel', params);
     }
 
+    getSkillLevelHistoryList(params){
+        return this.doPut('/tm/getSkillLevelHistoryList', params);
+    }
+
+    getPersonnelToSkillRelQueryResult(params){
+        return this.doPut('/tm/getPersonnelToSkillRelQueryResult', params);
+    }
+
+    getSkillLevelListByPersonnel(params){
+        return this.doPut('/tm/getSkillLevelListByPersonnel', params);
+    }
+
+    saveUpdateDeletePersonnelToSkillRel(params){
+        return this.doPut('/tm/saveUpdateDeletePersonnelToSkillRel', params);
+    }
+
+    getSkillToEmpTestList(params){
+        return this.doPut('/tm/getSkillToEmpTestList', params);
+    }
+
+    getTmPwadmin(params){
+        return this.doPut('/tm/tmPwadmin', params);
+    }
+
+    getTmEmptToSkillHistoryList(params){
+        return this.doPut('/tm/tmEmptToSkillHistoryList', params);
+    }
+
     saveOrUpdateCorrectiveActionModule(params) {
         return this.doPut('savecorrectiveactionmoduledata', params);
     }
@@ -6177,6 +6205,10 @@ class DataService {
 
     saveOrUpdateTrainingManagementModule(params){
         return this.doPut('savetrainingmanagementmoduledata', params);
+    }
+
+    saveOrUpdateInProcessInspectionModule(params) {
+        return this.doPut('saveinprocessinspectionmoduledata', params);
     }
 
     static factory($q, $http, restService) {

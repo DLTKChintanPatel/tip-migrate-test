@@ -1,4 +1,4 @@
-// LINT_TAG CB2B63FD019020738C2F75ADE4684A0E36C434141F1EFF2F88E9349F655FC7ED
+// LINT_TAG 6A48D50401D0A75F3A6AF26E125E912498EAEC3D2133A42DB5E392597B9119CD
 'use strict';
 import $log from 'hlog';
 
@@ -19,30 +19,23 @@ class TmPersonalToSkillRelationDomain {
         // this.showIpTypeHistory = false;
         this.queryObject = {};
         this.mapSource = [];  
-        this.tmSkillLevelGridData = [];
+        this.tmPersonnelToSkillRelGridData = [];
         this.selectedListRow = null;
         this.originalRecord = null;
         this.currentTmPersonalToSkillRelationRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
-        this.riSetup = null;
+        this.tmPwadmin = null;
     }
 
     clear () {
         this.mapSource = [];  
-        this.tmSkillLevelGridData = []
+        this.tmPersonnelToSkillRelGridData = []
         this.selectedListRow = null;
         this.originalRecord = null;
         this.currentTmPersonalToSkillRelationRecordIndex = 0
         this.currentRecordIndex = 0
         this.currentGridResults = []
-    }
-
-    headerFlagsReset(){
-        this.partNumberDisabled = false;
-        this.supplierSiteCodeDisabled = false;
-        this.partFamilyDisabled = false;
-        this.manufacturerDisabled = false;
     }
 
     getSelectedListRow(){

@@ -1,4 +1,4 @@
-// LINT_TAG AFAA636DD06D8F8F07CD2DCCB597FE88804270BEBC000DBDB430A0453A917E66
+// LINT_TAG 54C4F80C656432B3A7FEFCD23138FF7C65725EF72B47A49F8AFE9E732A26BD55
 'use strict';
 
 class Enums {
@@ -612,6 +612,18 @@ class Enums {
         this.PRE_REQ_SKILL_LIST_GENERIC_NAME = "preqSkillsReqListGenericName";
         this.COUTRSE_TEMP_LIST_GRID_CONTAINER = "courseTempListGridContainer";
         this.COURSE_TEMP_LIST_GENERIC_NAME = "courseTempListGenericName";
+        this.TM_PERSONNEL_TO_SKILL_REL_GRID_CONTAINER = "tmPersonnelToSkilRelGridContainer";
+        this.TM_PERSONNEL_TO_SKILL_REL_LIST_GENERIC_NAME = "tmPersonnelToSkilRelGridGenericName";
+        this.TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER = "tmSkillLevelHistoryListGridContainer";
+        this.TM_SKILL_LEVEL_HISTORY_LIST_GENERIC_NAME = "tmSkillLevelHistoryListGenericName";
+        this.TM_SKILL_RELATION_BY_PERSONNEL_GRID_CONTAINER = "tmSkillRelationByPersonnelGridContainer";
+        this.TM_SKILL_RELATION_BY_PERSONNEL_GRID_GENERIC_NAME = "tmSkillRelationByPersonnelGridGenericName";
+        this.TM_TEST_RESULT_GRID_CONTAINER = "tmTestResultListGridContainer";
+        this.TM_TEST_RESULT_GRID_GENERIC_NAME = "tmTestResultListGenericName";
+        this.TM_EMP_TO_SKILL_HIST_GRID_CONTAINER = "tmEmpToSkillHistListGridContainer";
+        this.TM_EMP_TO_SKILL_HIST_GRID_GENERIC_NAME = "tmEmpToSkillHistListGenericName"
+
+
         
         // RI Maintenance
         this.RI_MAINTENANCE_LIST_GRID_CONTAINER = "riMaintenanceGridContainer";
