@@ -1,4 +1,4 @@
-// LINT_TAG 3AEA2907A579AB53E81096D138A2F824CE376D479306935440940DE7E77C1D81
+// LINT_TAG 19EB14893FB81AB3918EEB13BDA32A0C701FBF799B0AB1DA9D6EBE62D153F7F2
 'use strict';
 import template from './tmCourseTemplateList.html!text';
 import controller from './tmCourseTemplateList.controller';

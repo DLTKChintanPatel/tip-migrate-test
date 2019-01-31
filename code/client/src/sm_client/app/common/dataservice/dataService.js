@@ -1,4 +1,4 @@
-// LINT_TAG 9FEBF1115135706414514AEF1896F2157CD117D54CAF23F835F048B17D1B558C
+// LINT_TAG 8BF56CB3D14161D14591FE6936EF1848772E54E4E621A789BFAE77F52A3CA17
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4804,6 +4804,14 @@ class DataService {
         return this.doPut("ri/updateRiIdentRecord", params);
     }
 
+    saveUpdateRepairOrder(params) {
+        return this.doPut("cm/updateSaveRepairOrder", params);
+    }
+
+    getRepairOrderList(params) {
+        return this.doPut("cm/getRepairOrderList", params);
+    }
+
     getRiCriteriaList(params) {
         return this.doPut("ri/getRiCriteriaList", params);
     }
@@ -5523,6 +5531,9 @@ class DataService {
     }
     queryGtMaster(params) {
         return this.doPut("gt/queryGtMaster", params);
+    }
+    queryGtProcessList(params) {
+        return this.doPut("gt/queryGtProcess", params);
     }
     getgtMasterRevisiomHistory(params) {
         return this.doPut("gt/getGtMasterHist", params);

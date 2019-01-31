@@ -1,4 +1,4 @@
-// LINT_TAG FD7B92B9C41C36540841FFE5CF5E50B84E0A0BE62D891CF1439735CF40D11A1D
+// LINT_TAG 8B3A18DEC9E0F3494CDEA06E6D08484A02C3DB0DBF52140BF0174DE164C57E73
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -8,6 +8,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
+import { openSkillLevelFindForm } from '../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
 class RiSpecificCriteriaController extends ComponentController {
     constructor ( name, dataService, rispecificcriteriadomain, $state, $stateParams, $q, $scope, $timeout ) {
@@ -135,7 +136,7 @@ class RiSpecificCriteriaController extends ComponentController {
         }
     }
 
-    openSupplierFindForm(){
+    openSupplierFind(){
         angular.element('#supplierQuery').modal('show');
         openSupplierFindForm(this);
     }
@@ -147,14 +148,13 @@ class RiSpecificCriteriaController extends ComponentController {
 
     validateSupplierAndGetSiteCodes(){
         //Some how siteCode was getting cleared on this server request
-        let siteCode = this.domain.headerData.siteCode;
+        this.siteCodeList = [];
         let params ={
             businessUnit: this.userData.businessUnit,
             supplier: this.domain.headerData.supplier
-    }
+        }
         this.dataService.getSupplierName(params).then(data=>{
-            let siteCodeList = data.data.siteCodeList;
-            this.domain.headerData.supplier = data.data.supplierName
+            this.siteCodeList = data.data.siteCodeList;
         })  
     }
 
@@ -247,13 +247,20 @@ class RiSpecificCriteriaController extends ComponentController {
         return objToBeMergedWith;
     }
 
+    deleteWarning(){
+        this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        angular.element( "#specCriteriaYesNoParentWarningModal" ).modal( "show" );
+        this.softWarningMessageClickYes = this.deleteRecord;
+    }
+
     deleteRecord () {
         if ( this.domain.selectedListRow && this.domain.selectedListRow.critSn > 0 ) {
             let params = {
-                "critSn":       this.domain.selectedListRow.critSn,
-                "businessUnit": this.domain.selectedListRow.businessUnit
+                "critRecord":           this.domain.selectedListRow,
+                "businessUnit":         this.userData.businessUnit,
+                "isDeleting":           true
             };
-            this.dataService.deleteIpCriteria( params ).then( data =>{
+            this.dataService.saveRiCriteriaRecord( params ).then( data =>{
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
                     angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
@@ -1103,6 +1110,19 @@ class RiSpecificCriteriaController extends ComponentController {
        ];
        return columns;
    }
+
+    openSkillLevelFindFormModal () {
+        angular.element( '#skillLevelQuery' ).modal( 'show' );
+        openSkillLevelFindForm( this, "RI" );
+    }
+
+    skillLevelFindFormGridClickOK ( rowData ) {
+        angular.element( '#skillLevelQuery' ).modal( 'hide' );
+        if(rowData){
+            this.domain.queryObject.skillLevel = rowData.skillLevel;
+        }
+    }
+
 }
 
 export default RiSpecificCriteriaController;
