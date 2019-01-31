@@ -1,4 +1,4 @@
-// LINT_TAG 7E28F4F007EFA3455DA3E6BD841633BB6E53F8D4F37B947791AA104BC3AEE40E
+// LINT_TAG 18B57596050BF125986B66EA8FE49532FE44C92D81BE61282803BD4B816917A8
 
 'use strict';
 
@@ -20,7 +20,6 @@ class TmCourseTemplateListController extends TmCourseTemplateController {
         this.vari = this.dataService.returnLanguage();
         this.tmCourseTemplateGridContainer = this.enums.TM_COURSE_TEMPLATE_LIST_GRID_CONTAINER;
         this.tmCourseTemplateGenericName = this.enums.TM_COURSE_TEMPLATE_LIST_GENERIC_NAME;
-        this.domain.tmCourseTemplateListData = [];
         this.tmCourseTemplateGridConfig = this.getListGridConfig(this);
 
         this.domain.isScreenReadOnly = $stateParams && $stateParams.accessType && $stateParams.accessType == "E";
@@ -40,7 +39,7 @@ class TmCourseTemplateListController extends TmCourseTemplateController {
         });
 
         let self = this;
-        this.queryArg = {
+        this.domain.queryArg = {
             queryType: 'TM_CTP',
             accessName: '',
             useDefault: false,
@@ -51,7 +50,7 @@ class TmCourseTemplateListController extends TmCourseTemplateController {
 
         $scope.$on('SEND_QB_PREP', function (event, arg) {
             $log.info("Broadcast for prep_querybuilder");
-            $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
+            $scope.$broadcast("PREP_QUERYBUILDER", self.domain.queryArg);
         });
     }
 
@@ -71,6 +70,8 @@ class TmCourseTemplateListController extends TmCourseTemplateController {
             } else {
                 self.domain.clear();
                 self.domain.tmCourseTemplateListData = data.courseTemplates;
+                self.domain.originalGridData = angular.copy(data.courseTemplates);
+
                 if (data.courseTemplates.length) {
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = self.domain.tmCourseTemplateListData[self.domain.currentRecordIndex];

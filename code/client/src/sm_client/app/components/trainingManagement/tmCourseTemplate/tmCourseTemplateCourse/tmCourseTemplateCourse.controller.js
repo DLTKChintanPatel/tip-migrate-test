@@ -1,7 +1,8 @@
-// LINT_TAG 5CB045BE06C16EEBB215CB7927D33CD7A07CCFFDDCEFBCB7FCC71E5E6E58B8BA
+// LINT_TAG FB98D0F88E08A13B7D823939E9D2E17A9B4496DAF554181BDCC08AD09C4C69FA
 
 'use strict';
 import TmCourseTemplateController from '../tmCourseTemplate.controller';
+import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
 class TmCourseTemplateCourseController extends TmCourseTemplateController {
     constructor ( dataService, tmCourseTemplateDomain, tmCourseTemplateService, tmCourseTemplateCourseService, $state, $stateParams, $q, $scope, messageDialogBoxService) {
@@ -16,6 +17,10 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
         this.vari = this.dataService.returnLanguage();
 
         this.domain.isScreenReadOnly = $stateParams && $stateParams.accessType && $stateParams.accessType == "E";
+
+        this.loadInstructionMemoText();
+        this.getTrainingMethodList();
+        this.getRoomSetupList();
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "tmCourseTemplateCourse tip:logout" );
@@ -34,23 +39,103 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
         let self = this;
     }
 
+    initAttachmentBars () {
+        this.coursePurposeAttachmentSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "TM",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
+            "useDmTemplate":       true
+        };
+
+        this.setupAttachBars( this.coursePurposeAttachmentSettings );
+    }
+
+    loadInstructionMemoText () {
+        $('#coursePurposeMemo').attr('contenteditable', !this.isScreenReadOnly);
+        var deferred = this.$q.defer();
+        // crit instruction
+        let memoTextReqDto = {
+            "moduleType":   "TM",
+            "rStatus":      "A",
+            "mtsn":         this.domain.currentSelectedRecord.ctMtsn,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
+        };
+
+        if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            return this.dataService
+                .getMemoText( memoTextReqDto )
+                .then(result => result.data)
+                .then( data => {
+                    if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
+                        this.memoText = data.memoHtml;
+                    } else {
+                        this.memoText = '';
+                    }
+                    this.dataLoading = false;
+                    deferred.resolve();
+                } );
+        } else {
+            this.memoText = '';
+            this.memoTextEdited = false;
+            deferred.resolve();
+        }
+
+        return deferred.promise;
+    }
+
+    getTrainingMethodList() {
+        this.dataService
+            .getTmTrainingMethodList({businessUnit: this.userData.businessUnit})
+            .then(result => result.data)
+            .then(data => {
+                this.domain.trainingMethodList = data.trainingMethodList.map(item => item.trainingMethod) || [];
+            });
+    }
+
+    getRoomSetupList() {
+        this.dataService
+            .getTmRoomSetupList({businessUnit: this.userData.businessUnit})
+            .then(result => result.data)
+            .then(data => {
+                this.domain.roomSetupList = data.roomSetupList.map(item => item.roomSetup) || [];
+            });
+    }
+
+    getFollowupFrequencyList() {
+        this.dataService
+            .getTmSurveyFollowUpFreqList({businessUnit: this.userData.businessUnit})
+            .then(result => result.data)
+            .then(data => {
+                this.domain.followUpFrequencyList = data.surveyFollowUpList.map(item => item.surveyFreq) || [];
+            });
+    }
+
+    openSkillLevelFind() {
+        angular.element("#skillLevelQuery").modal("show");
+        openSkillLevelFindForm(this);
+    }
+
+    skillLevelFindFormGridClickOK(selectedRowData){
+        if(selectedRowData){
+            this.domain.currentSelectedRecord.skillLevel = selectedRowData.skillLevel;
+            this.dataChanged();
+        }
+    }
+
     dataChanged() {
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
     }
 
-    cancelData() {
-        this.domain.currentSelectedRecord = Object.assign(this.domain.currentSelectedRecord, this.domain.originalRecord);
-        this.domain.recordEdited = false;
-        this.domain.saveDataDisable = true;
-    }
-
-    createNew() {
-        this.domain.currentSelectedRecord = {
-            tmCourseTemplatesPk: 0,
-        };
-        this.domain.newRecord = true;
-        this.domain.recordEdited = true;
+    memoTextUpdated() {
+        this.domain.memoTextEdited = true;
+        this.dataChanged();
     }
 }
 
