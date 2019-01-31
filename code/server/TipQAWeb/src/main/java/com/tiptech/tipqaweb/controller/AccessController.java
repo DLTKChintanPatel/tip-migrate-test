@@ -1,4 +1,4 @@
-// LINT_TAG CA87DBE3BDB23B6828DC7C61FF3D09A408B2B6F0370F7C35FDF9990A6149153F
+// LINT_TAG 6050C736C8B69FD544C2AD297EC39301DD8CECC2F0DF1548A4CFA4A7B0C348A0
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.SaveAuditManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveComplaintHandlingModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCorrectiveActionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDocumentManagementModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveInProcessInspectionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceivingInspectionModuleDTO;
@@ -31,6 +32,7 @@ import com.tiptech.tipqaservices.dto.AcPwadminResponseDTO;
 import com.tiptech.tipqaservices.dto.AllowedModulesRequestDTO;
 import com.tiptech.tipqaservices.dto.AllowedModulesResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMenuItemAccessRequestDTO;
+import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
 import com.tiptech.tipqaservices.service.AccessService;
 import com.tiptech.tipqaservices.service.UserService;
@@ -151,6 +153,9 @@ public class AccessController {
                 case "TM":
                     response = accessService.getTrainingManagementModuleData(request);
                     break;
+                case "IP":
+                    response = accessService.getInProcessInspectionModuleData(request);
+                    break;
                 default:
                     break;
             }
@@ -222,13 +227,13 @@ public class AccessController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/savetrainingmanagementmoduledata", method = RequestMethod.PUT)
-    public TmPwAdminResponseDTO saveOrUpdateTrainingManagementModule(@RequestBody SaveTrainingManagementModuleDTO request){
+    public TmPwAdminResponseDTO saveOrUpdateTrainingManagementModule(@RequestBody SaveTrainingManagementModuleDTO request) {
         TmPwAdminResponseDTO response = null;
-        try{
+        try {
             response = accessService.saveOrUpdateTrainingManagementModule(request);
-        }catch(Exception e){
+        } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new TmPwAdminResponseDTO();
             response.setMessage(e.getMessage());
@@ -252,7 +257,7 @@ public class AccessController {
         return response;
     }
 
-    @RequestMapping(value = "/saveauditmanagementgmoduledata", method = RequestMethod.PUT)
+    @RequestMapping(value = "/savedocumentmanagementmoduledata", method = RequestMethod.PUT)
     public dmPwAdminResponseDTO saveOrUpdateDocumentManagementModule(
             @RequestBody SaveDocumentManagementModuleDTO request) {
         dmPwAdminResponseDTO response = null;
@@ -261,6 +266,21 @@ public class AccessController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new dmPwAdminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/saveinprocessinspectionmoduledata", method = RequestMethod.PUT)
+    public IpPwAdminResponseDTO saveOrUpdateInProcessInspectionModule(
+            @RequestBody SaveInProcessInspectionModuleDTO request) {
+        IpPwAdminResponseDTO response = null;
+        try {
+            response = accessService.saveOrUpdateInProcessInspectionModule(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new IpPwAdminResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

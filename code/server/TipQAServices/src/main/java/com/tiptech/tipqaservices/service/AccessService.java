@@ -1,4 +1,4 @@
-// LINT_TAG EBCD4CEA13BAF9630258E5A0B8A838A6BED3A7CBBCAF0302CCCAF373A2F1EB97
+// LINT_TAG B12EC7A99C73B5EF160710235B2E420007ECE034EB05325D70D089C6DD8E13F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
+import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmPwadminResponseDTO;
@@ -23,6 +24,7 @@ import com.tiptech.tipqadatamodel.dto.SaveAuditManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveComplaintHandlingModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCorrectiveActionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDocumentManagementModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveInProcessInspectionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceivingInspectionModuleDTO;
@@ -39,6 +41,7 @@ import java.util.List;
 
 import com.tiptech.tipqaservices.dto.AllowedModulesRequestDTO;
 import com.tiptech.tipqaservices.dto.AllowedModulesResponseDTO;
+import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -181,6 +184,28 @@ public class AccessService {
         TmPwAdminResponseDTO response = new TmPwAdminResponseDTO();
         securityDAO.saveOrUpdate(request.getTmPwAdmin());
         response.setTmPwAdmin(securityDAO.getTrainingManagementModuleData(request.getTmPwAdmin().getSecurityGroup(), request.getTmPwAdmin().getBusinessUnit()));
+        return response;
+    }
+    
+    public IpPwAdminResponseDTO getInProcessInspectionModuleData(ModuleSetupRequestDTO request) {
+        IpPwAdminResponseDTO response = new IpPwAdminResponseDTO();
+        response.setIpPwadmin(
+                securityDAO.getInProcessInspectionModuleData(request.getSecurityGroup(), 
+                request.getBusinessUnit()));
+        return response;
+    }
+    
+    public IpPwAdminResponseDTO saveOrUpdateInProcessInspectionModule(
+            SaveInProcessInspectionModuleDTO request) {
+        
+        IpPwadmin ipPwadmin = request.getIpPwadmin();
+        securityDAO.saveOrUpdate(ipPwadmin);
+        ipPwadmin = securityDAO.getInProcessInspectionModuleData(
+                ipPwadmin.getSecurityGroup(),
+                ipPwadmin.getBusinessUnit());
+
+        IpPwAdminResponseDTO response = new IpPwAdminResponseDTO();
+        response.setIpPwadmin(ipPwadmin);
         return response;
     }
 
