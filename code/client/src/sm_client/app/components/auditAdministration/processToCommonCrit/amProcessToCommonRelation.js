@@ -1,4 +1,4 @@
-// LINT_TAG F0E5C07596967CEF582EB0265424109768CEEFCD58DC584E892A34152F6B9AE
+// LINT_TAG C1A3AD884EF4D6B9557F22FC46CC1361813097DE88CA426ECE54E7B417BC20A9
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,6 +14,7 @@ import amProcessToCommonRelationService from './amProcessToCommonRelation.svc';
 import amProcessCodeList from './amProcessCodeList/amProcessCodeList';
 import amProcessQuery from './amProcessQuery/amProcessQuery';
 import amProcessToCommonCrit from './amProcessToCommonCrit/amProcessToCommonCrit';
+import commonCriteriaFindForm from '../../common/commonCriteriaFindForm/commonCriteriaFindForm';
 
 import 'angular-ui-sortable';
 
@@ -22,7 +23,8 @@ let amProcessToCommonRelation = angular.module( 'app.amprocesstocommonrelation',
     'ui.bootstrap',
     amProcessQuery.name,
     amProcessCodeList.name,
-    amProcessToCommonCrit.name
+    amProcessToCommonCrit.name,
+    commonCriteriaFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

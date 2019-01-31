@@ -1,4 +1,4 @@
-// LINT_TAG C2C7A51AC43026DD44D5A656CBA2370BED3F9106A303A57560F52CC48DF1C625
+// LINT_TAG C5C87A2BF999B5DD2345A478F4543715144D97E750C733CBC0B44C64F2B7B540
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -84,6 +84,7 @@ import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalR
 import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
 import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
+import './trainingManagement/tmProcess/tmPersonnelMaster/tmPersonnelMaster';
 import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
 import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
@@ -134,11 +135,14 @@ import './codeMaintenance/gtEscalation/gtEscalation';
 import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 import './correctiveAction/caAdministration/caCodeMaintenance/caCategory/caCategory';
 import './correctiveAction/caAdministration/caCodeMaintenance/caHumanFactoryCategory/caHumanFactoryCategory';
+import './correctiveAction/caAdministration/caCodeMaintenance/caRiskAssessmentLevel/caRiskAssessmentLevel';
 import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
 import chProcessReportType from './complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType';
 import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
 import chVoidComplaint from './complaintHandling/chAdministration/chGeneral/chVoidComplaint/chVoidComplaint';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
+import './gtProcess/gtProcess';
+
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
 export default angular.module( 'app.components', [
@@ -265,12 +269,15 @@ export default angular.module( 'app.components', [
     'app.cacategory',
     'app.chlettertype',
     'app.cahumanfactorycategory',
+    'app.cariskassessmentlevel',
     chProcessReportType.name,
     'app.tmclassscheduling',
+    'app.tmpersonnelmaster',
     'app.tmskilllevel',
     'app.tmpersonneltoskillrelation',
     chEscalation.name,
     chVoidComplaint.name,
-    'app.dmheaderpage'
+    'app.dmheaderpage',
+    'app.gtprocess'
 ] )
     .controller( 'ComponentController', ComponentController );

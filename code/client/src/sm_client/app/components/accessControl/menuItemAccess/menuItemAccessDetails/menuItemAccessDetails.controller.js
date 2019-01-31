@@ -1,4 +1,4 @@
-// LINT_TAG CC71705AFE74E55FCF074136AA5E3A14080BFA4067F1CE5B13C6DB5DD03B81B8
+// LINT_TAG ACC4111253735B458250E6B801B9D7B50BD7D6309B96B544CF3081C5ACF1441D
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -12,9 +12,14 @@ import {
     initGridStateStoring
 } from '../../../grid/grid.controller';
 import lodash from 'lodash';
-import {openAccessControlModule} from '../../../common/moduleSetup/accessControlModule/accessControlModule.controller';
+import { openAccessControlModule } from '../../../common/moduleSetup/accessControlModule/accessControlModule.controller';
 import { openNonConformanceModule } from "../../../common/moduleSetup/nonConformanceModule/nonConformanceModule.controller";
-import {openReceivingInspectionModule} from '../../../common/moduleSetup/receivingInspectionModule/receivingInspectionModule.controller';
+import { openReceivingInspectionModule } from '../../../common/moduleSetup/receivingInspectionModule/receivingInspectionModule.controller';
+import { openCorrectiveActionModule } from '../../../common/moduleSetup/correctiveActionModule/correctiveActionModule.controller';
+import { openComplaintHandlingModule } from '../../../common/moduleSetup/complaintHandlingModule/complaintHandlingModule.controller';
+import { openAuditManagementModule } from '../../../common/moduleSetup/auditManagementModule/auditManagementModule.controller';
+import { openDocumentManagementModule } from '../../../common/moduleSetup/documentManagementModule/documentManagementModule.controller';
+import { openTrainingManagementModule } from '../../../common/moduleSetup/trainingManagementModule/trainingManagementModule.controller';
 
 class MenuItemAccessDetailsController extends MenuItemAccessController {
     constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -69,7 +74,7 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         let confirmMessage = this.vari[0].CANCEL_CURRENT_CHANGES;
         this.messageDialogBoxService.show(confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.cancelAccessTypeChanges();
                 }
             });
@@ -315,7 +320,7 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
     }
 
     traversingTree(node, childList, hierarchyList, menuItemByMenuId, visited) {
-        if(visited[node.menuId]){
+        if (visited[node.menuId]) {
             return;
         }
         visited[node.menuId] = true;
@@ -392,6 +397,23 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             case "RI":
                 openReceivingInspectionModule(this);
                 break;
+            case "CA":
+                openCorrectiveActionModule(this);
+                break;
+            case "CH":
+                openComplaintHandlingModule(this);
+                break;
+            case "AM":
+                openAuditManagementModule(this);
+                break;
+            case "DM":
+                openDocumentManagementModule(this);
+                break;
+	    case "TM":
+                {
+                    openTrainingManagementModule(this);
+                    break;
+                }
         }
     }
 

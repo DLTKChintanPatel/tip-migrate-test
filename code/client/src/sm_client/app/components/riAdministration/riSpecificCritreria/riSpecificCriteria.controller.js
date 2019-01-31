@@ -1,14 +1,14 @@
-// LINT_TAG DED2D7AA9B3EB6E1160E04FDF9EBE65CECA0B19FF3FFACB1617CE9594A22956
+// LINT_TAG 8B3A18DEC9E0F3494CDEA06E6D08484A02C3DB0DBF52140BF0174DE164C57E73
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
 
-import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
-import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
+import { openSkillLevelFindForm } from '../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
 class RiSpecificCriteriaController extends ComponentController {
     constructor ( name, dataService, rispecificcriteriadomain, $state, $stateParams, $q, $scope, $timeout ) {
@@ -136,27 +136,26 @@ class RiSpecificCriteriaController extends ComponentController {
         }
     }
 
-    openOperationFind () {
-        let findFormParams = {};
-        findFormParams.appliesTo = [];
-        findFormParams.appliesTo.push( "APPLIES_TO_IP" );
-        openOperationFindForm( this, findFormParams );
-        angular.element( '#operationQuery' ).modal( 'show' );
+    openSupplierFind(){
+        angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this);
     }
 
-    selectOperationFind ( rowData ) {
-        angular.element( '#operationQuery' ).modal( 'hide' );
-        this.domain.headerData.operationCode = rowData[0].operationCode;
+    supplierFindFormGridClickOK(supplierRowData){
+        this.domain.headerData.supplier = supplierRowData.supplierNumber
     }
 
-    openProcessCodeFindForm () {
-        angular.element( '#processCodeQuery' ).modal( 'show' );
-        openProcessCodeFindForm( this );
-    }
 
-    processCodeFindFormGridClickOK ( selectedRow ) {
-        angular.element( '#processCodeQuery' ).modal( 'hide' );
-        this.domain.headerData.processCode = selectedRow[0].processCode;
+    validateSupplierAndGetSiteCodes(){
+        //Some how siteCode was getting cleared on this server request
+        this.siteCodeList = [];
+        let params ={
+            businessUnit: this.userData.businessUnit,
+            supplier: this.domain.headerData.supplier
+        }
+        this.dataService.getSupplierName(params).then(data=>{
+            this.siteCodeList = data.data.siteCodeList;
+        })  
     }
 
     openPartFind () {
@@ -248,13 +247,20 @@ class RiSpecificCriteriaController extends ComponentController {
         return objToBeMergedWith;
     }
 
+    deleteWarning(){
+        this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        angular.element( "#specCriteriaYesNoParentWarningModal" ).modal( "show" );
+        this.softWarningMessageClickYes = this.deleteRecord;
+    }
+
     deleteRecord () {
         if ( this.domain.selectedListRow && this.domain.selectedListRow.critSn > 0 ) {
             let params = {
-                "critSn":       this.domain.selectedListRow.critSn,
-                "businessUnit": this.domain.selectedListRow.businessUnit
+                "critRecord":           this.domain.selectedListRow,
+                "businessUnit":         this.userData.businessUnit,
+                "isDeleting":           true
             };
-            this.dataService.deleteIpCriteria( params ).then( data =>{
+            this.dataService.saveRiCriteriaRecord( params ).then( data =>{
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
                     angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
@@ -363,7 +369,7 @@ class RiSpecificCriteriaController extends ComponentController {
     }
 
     softWarningMessageClickNo () {
-        switch ( this.warningMewarningYesNoMessagessage ) {
+        switch ( this.warningYesNoMessage ) {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 break;
             case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA:
@@ -544,20 +550,22 @@ class RiSpecificCriteriaController extends ComponentController {
         $("#critQueryResultTab").hide();
         $("#newHeaderTab").hide();
         $("#copyCriteriaResultTab").hide();
-        angular.element("#critQueryTab").trigger("click")
+        angular.element("#critQueryTab").tab('show')
     }
 
     queryCriteria(){
         let params ={
-            operationCode: this.copyWizQuery.operationCode ? this.copyWizQuery.operationCode.toUpperCase() : "",
-            stepOrderSub: this.copyWizQuery.stepOrderSub,
+            critCode: this.copyWizQuery.critCode ? this.copyWizQuery.critCode.toUpperCase() : "",
             partNumber: this.copyWizQuery.partNumber ? this.copyWizQuery.partNumber.toUpperCase() : "",
-            stepOrder: this.copyWizQuery.stepOrder,
-            processCode: this.copyWizQuery.processCode ? this.copyWizQuery.processCode.toUpperCase(): "",
             partRevision: this.copyWizQuery.partRevision ? this.copyWizQuery.partRevision.toUpperCase(): "",
+            supplier: this.copyWizQuery.supplier ? this.copyWizQuery.supplier.toUpperCase() : "",
+            siteCode: this.copyWizQuery.siteCode ? this.copyWizQuery.siteCode.toUpperCase() : "",
+            manufacturer: this.copyWizQuery.manufacturer ? this.copyWizQuery.manufacturer.toUpperCase() : "",
+            poNumber: this.copyWizQuery.poNumber ? this.copyWizQuery.poNumber.toUpperCase() : "",
+            poLine: this.copyWizQuery.poLine,
             businessUnit: this.userData.businessUnit
         }
-        this.dataService.getSpecificCriteriaList(params).then(data =>{
+        this.dataService.getRiSpecCriteriaList(params).then(data =>{
             if(data.data.message){
                 this.warningMessage = data.data.message;
                 angular.element("#specCriteriaParentWarningModal").modal("show")
@@ -568,8 +576,8 @@ class RiSpecificCriteriaController extends ComponentController {
                 this.newHeaderObj = {}
                 this.selectedCritCopyFromList = []
                 this.isCritCreated = false;
-                this.specCritWizList = data.data.ipCriteriaList?  data.data.ipCriteriaList : [];
-                angular.element("#critQueryResultTab").trigger('click');
+                this.specCritWizList = data.data.riCriteriaRecords?  data.data.riCriteriaRecords : [];
+                angular.element("#critQueryResultTab").tab('show')
                 this.refreshQueryResultGrid()
             }
         })
@@ -651,7 +659,7 @@ class RiSpecificCriteriaController extends ComponentController {
     openNewHeader(){
         if(this.selectedCritCopyFromList && this.selectedCritCopyFromList.length > 0){
             $("#newHeaderTab").show();
-            angular.element("#newHeaderTab").trigger('click')
+            angular.element("#newHeaderTab").tab('show')
         }
         else{
             this.warningMessage = this.vari[0].SELECT_ATLEAST_ONE_CRITERIA_TO_PROCEED;
@@ -675,10 +683,10 @@ class RiSpecificCriteriaController extends ComponentController {
     }
 
     validateNewHeaderEntry(){
-        if ( !this.newHeaderObj || ( this.isEmptyOrNull( this.newHeaderObj.partNumber ) && this.isEmptyOrNull( this.newHeaderObj.operationCode )
+        if ( !this.newHeaderObj || ( this.isEmptyOrNull( this.newHeaderObj.partNumber ) && this.isEmptyOrNull( this.newHeaderObj.supplier )
             && this.isEmptyOrNull( this.newHeaderObj.partRevision ) &&
-            this.isEmptyOrNull( this.newHeaderObj.processCode ) && this.isEmptyOrNull( this.newHeaderObj.stepOrder ) &&
-            this.isEmptyOrNull( this.newHeaderObj.stepOrderSub ) ) ) {
+            this.isEmptyOrNull( this.newHeaderObj.siteCode ) && this.isEmptyOrNull( this.newHeaderObj.manufacturer ) &&
+            this.isEmptyOrNull( this.newHeaderObj.poLine ) && this.isEmptyOrNull( this.newHeaderObj.poNumber ) ) ) {
             return false;
         }
         return true;
@@ -687,24 +695,24 @@ class RiSpecificCriteriaController extends ComponentController {
     validateNewCritEntries(){
         this.mergeNewHeaderWithSelectedCritRows();
         let params={
-            ipCritList: this.selectedCritCopyFromList,
+            riCritList: this.selectedCritCopyFromList,
             businessUnit: this.userData.businessUnit
         }
-        this.dataService.validateIpSpecCritList(params).then(data =>{
-            if(data.data.message && data.data.message != "IP_CRIT_EXIST"){
+        this.dataService.validateRiSpecCritList(params).then(data =>{
+            if(data.data.message && data.data.message != "RI_CRIT_EXIST"){
                 this.warningMessage = data.data.message
                 angular.element("#specCriteriaParentWarningModal").modal("show")
             }
             else {
-                if(data.data.message == "IP_CRIT_EXIST"){
+                if(data.data.message == "RI_CRIT_EXIST"){
                     this.showError = true;
                 }
                 else if(!data.data.message){
                     this.showError = false;
                 }
-                this.newSpecCritList = data.data.ipCritList
+                this.newSpecCritList = data.data.riCritList
                 this.newSpecCritGridConfig = this.getNewSpecCritWizListGridConfig();
-                angular.element("#copyCriteriaResultTab").trigger('click')
+                angular.element("#copyCriteriaResultTab").tab('show')
                 
             }
         })
@@ -716,11 +724,12 @@ class RiSpecificCriteriaController extends ComponentController {
         if(this.selectedCritCopyFromList){
             for(let i = 0;i<this.selectedCritCopyFromList.length;i++){
                 this.selectedCritCopyFromList[i].partNumber = this.newHeaderObj.partNumber ? this.newHeaderObj.partNumber :this.selectedCritCopyFromList[i].partNumber;
-                this.selectedCritCopyFromList[i].operationCode = this.newHeaderObj.operationCode ? this.newHeaderObj.operationCode: this.selectedCritCopyFromList[i].operationCode;
                 this.selectedCritCopyFromList[i].partRevision = this.newHeaderObj.partRevision? this.newHeaderObj.partRevision: this.selectedCritCopyFromList[i].partRevision
-                this.selectedCritCopyFromList[i].stepOrder = this.newHeaderObj.stepOrder? this.newHeaderObj.stepOrder: this.selectedCritCopyFromList[i].stepOrder
-                this.selectedCritCopyFromList[i].stepOrderSub = this.newHeaderObj.stepOrderSub? this.newHeaderObj.stepOrderSub: this.selectedCritCopyFromList[i].stepOrderSub
-                this.selectedCritCopyFromList[i].processCode = this.newHeaderObj.processCode? this.newHeaderObj.processCode: this.selectedCritCopyFromList[i].processCode 
+                this.selectedCritCopyFromList[i].supplier = this.newHeaderObj.supplier? this.newHeaderObj.supplier: this.selectedCritCopyFromList[i].supplier
+                this.selectedCritCopyFromList[i].siteCode = this.newHeaderObj.siteCode? this.newHeaderObj.siteCode: this.selectedCritCopyFromList[i].siteCode
+                this.selectedCritCopyFromList[i].manufacturer = this.newHeaderObj.manufacturer? this.newHeaderObj.manufacturer: this.selectedCritCopyFromList[i].manufacturer 
+                this.selectedCritCopyFromList[i].poNumber = this.newHeaderObj.poNumber? this.newHeaderObj.poNumber: this.selectedCritCopyFromList[i].poNumber 
+                this.selectedCritCopyFromList[i].poLine = this.newHeaderObj.poLine? this.newHeaderObj.poLine: this.selectedCritCopyFromList[i].poLine 
                 this.selectedCritCopyFromList[i].critRev = 1
                 this.selectedCritCopyFromList[i].dateApproved = null;
                 this.selectedCritCopyFromList[i].dateCompleted = null;
@@ -734,10 +743,10 @@ class RiSpecificCriteriaController extends ComponentController {
 
     createCritFromWizard(){
         let params ={
-            ipCritList: this.newSpecCritList,
+            riCritList: this.newSpecCritList,
             businessUnit: this.userData.businessUnit
         }
-        this.dataService.createMultipleIpCriteriaFromCopyWiz(params).then(data => {
+        this.dataService.createMultipleRiCriteriaFromCopyWiz(params).then(data => {
             if(data.data.message){
                 this.warningMessage = data.data.message
                 angular.element("#specCriteriaParentWarningModal").modal("show");
@@ -1101,6 +1110,19 @@ class RiSpecificCriteriaController extends ComponentController {
        ];
        return columns;
    }
+
+    openSkillLevelFindFormModal () {
+        angular.element( '#skillLevelQuery' ).modal( 'show' );
+        openSkillLevelFindForm( this, "RI" );
+    }
+
+    skillLevelFindFormGridClickOK ( rowData ) {
+        angular.element( '#skillLevelQuery' ).modal( 'hide' );
+        if(rowData){
+            this.domain.queryObject.skillLevel = rowData.skillLevel;
+        }
+    }
+
 }
 
 export default RiSpecificCriteriaController;

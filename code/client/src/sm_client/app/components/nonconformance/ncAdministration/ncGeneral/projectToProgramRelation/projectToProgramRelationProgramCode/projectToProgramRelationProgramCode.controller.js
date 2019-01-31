@@ -1,4 +1,4 @@
-// LINT_TAG 99035E06A3EEE1C1A61AD07FBC3715C353EEB1F7DB6CB0A4D28517EEEA7D3EA1
+// LINT_TAG 87D059C04BFD9915F88E3D35852D9B17A5FFED7496AE02FB0CF679549DAB563A
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
@@ -20,10 +20,10 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
         this.projectToProgramRelationGridData = [];
         this.gridDataCopyBeforeInserting = [];
         this.oldRecord = {};
-        this.gridListContainer = 'gridListContainer';
+        this.gridListContainer = this.enums.MD_PROJECT_CODE_TO_PROGRAM_RELATION_GRID_CONTAINER;
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.projectProgramData && this.domain.projectProgramData.length > 0) {
+        if (this.domain.projectProgramData && this.domain.projectProgramData.length > 0 && this.domain.selectedProject.project == this.domain.projectProgramData[0].project) {
             this.projectToProgramRelationGridData = this.domain.projectProgramData;
         } else if (this.domain.selectedProject) {
             this.loadProjectToProgramData();
@@ -33,7 +33,6 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
         this.relationNewRecord = false;
         this.disableDeleteButton = false;
         this.multiSelectProgramFindForm = false;
-        this.newRec = 0;
         this.continueModel = [];
 
         if (!this.vari) {
@@ -45,8 +44,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
         $scope.$on('PROJECT_CHANGED', function (event, arg) {
             self.projectToProgramRelationGridData = self.domain.projectProgramData;
             if (self.projectToProgramRelationGridData && self.projectToProgramRelationGridData.length > 0) {
-                self.selectedRelationIndex = 0;
-                self.selectedRelation = self.projectToProgramRelationGridData[self.selectedRelationIndex];
+                self.selectedRelation = self.projectToProgramRelationGridData[0];
                 let dataGrid = getGridInstance(self.gridListContainer);
                 dataGrid.selectRows(self.selectedRelation, false);
             }
@@ -95,6 +93,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
                         this.domain.projectProgramData = [];
                     }
                     this.projectToProgramRelationGridData = this.domain.projectProgramData;
+                    this.selectedRelation = this.projectToProgramRelationGridData[0] ? this.projectToProgramRelationGridData[0] : {};
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
@@ -110,11 +109,9 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
             gprojectProgramRelPk: 0
         }
         this.projectToProgramRelationGridData.push(params);
-        this.selectedRelationIndex = this.projectToProgramRelationGridData.length - 1;
-        this.selectedRelation = this.projectToProgramRelationGridData[this.selectedRelationIndex];
-        this.newRec = this.selectedRelationIndex;
+        this.selectedRelation = params;
         let dataGrid = getGridInstance(this.gridListContainer);
-        dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
+        dataGrid.selectRows(this.selectedRelation, false);
     }
 
     deleteProgramCodeRelation() {
@@ -136,19 +133,8 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
                 this.warningMessage = data.data.message;
                 angular.element('#projectToProgramRelWarningModal').modal('show');
             } else {
-                this.projectToProgramRelationGridData.splice(this.selectedRelationIndex, 1);
-                if (this.projectToProgramRelationGridData.length > 0) {
-                    if (this.selectedRelationIndex == 0) {
-                        this.selectedRelation = this.projectToProgramRelationGridData[this.selectedRelationIndex];
-                    } else {
-                        this.selectedRelationIndex--;
-                        this.newRec = this.selectedRelationIndex;
-                        this.selectedRelation = this.projectToProgramRelationGridData[this.selectedRelationIndex];
-                    }
-                    let dataGrid = getGridInstance(this.gridListContainer);
-                    dataGrid.selectRows(this.selectedRelation, false);
-                }
                 this.projectToProgramRelationGridData = data.data.projectProgramData;
+                this.selectedRelation = this.projectToProgramRelationGridData[0] ? this.projectToProgramRelationGridData[0] : {};
                 getGridInstance(this.gridListContainer).refresh();
             }
         });
@@ -168,6 +154,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
     }
 
     rowCancelChanges() {
+        this.selectedRelationIndex = this.projectToProgramRelationGridData.indexOf(this.selectedRelation);
         if (this.relationNewRecord == true) {
             this.projectToProgramRelationGridData.splice(this.selectedRelationIndex, 1);
             if (this.projectToProgramRelationGridData.length > 0) {
@@ -175,7 +162,6 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
                     this.selectedRelation = this.projectToProgramRelationGridData[this.selectedRelationIndex];
                 } else {
                     this.selectedRelationIndex--;
-                    this.newRec = this.selectedRelationIndex;
                     this.selectedRelation = this.projectToProgramRelationGridData[this.selectedRelationIndex];
                 }
                 let dataGrid = getGridInstance(this.gridListContainer);
@@ -202,32 +188,32 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
         };
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            let dataGrid = getGridInstance(self.gridListContainer);
             var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && !self.newRec) {
+            let lastSelectedRow = self.selectedRelation;
+            if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                 e.component.selectRowsByIndexes(0);
-                self.selectedRelationIndex = 0;
-                self.selectedRelation = self.projectToProgramRelationGridData[self.selectedRelationIndex];
-            } else {
-                e.component.selectRowsByIndexes(self.newRec);
+                self.selectedRelation = dataGrid.getKeyByRowIndex(0);
+            } else if (lastSelectedRow) {
+                dataGrid.selectRows(self.selectedRelation, false);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
             if (self.relationDataEdited == false) {
-                self.selectedRelationIndex = self.projectToProgramRelationGridData.indexOf(e.selectedRowsData[0]);
-                self.selectedRelation = self.projectToProgramRelationGridData[self.selectedRelationIndex];
-            } else {
-                e.component.selectRowsByIndexes(self.selectedRelationIndex);
+                self.selectedRelation = e.data;
             }
-            if ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
+            let dataGrid = getGridInstance(self.gridListContainer);
+            dataGrid.selectRows(self.selectedRelation, false);
+            if ((self.selectedRelation.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
             } else {
                 self.disableDeleteButton = false;
             }
 
-        };
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
         };
 
         gridConfig.onCellClick = (e) => {
@@ -239,23 +225,25 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
                 e.component.columnOption("programCode", "allowEditing", true);
             }
             if (self.relationDataEdited == false) {
-                self.newRec = self.projectToProgramRelationGridData.indexOf(e.data);
-                e.component.selectRowsByIndexes(self.newRec);
+                self.selectedRelationCopy = angular.copy(e.data)
             } else {
                 e.cancel = true;
             }
-            self.selectedRelationCopy = angular.copy(self.selectedRelation);
 
         }
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             var index = self.projectToProgramRelationGridData.indexOf(e.data);
-            if (self.relationDataEdited == true && index != self.selectedRelationIndex) {
+            if (self.relationDataEdited == true && e.data != self.selectedRelation) {
                 e.cancel = true;
+            } else {
+                self.selectedRelation = e.data;
+                let dataGrid = getGridInstance(self.gridListContainer);
+                dataGrid.selectRows(self.selectedRelation, false);
+                self.oldRecord.gprojectProgramRelPk = e.data.gprojectProgramRelPk;
+                self.gridDataCopyBeforeInserting = angular.copy(self.projectToProgramRelationGridData);
             }
-            self.oldRecord.gprojectProgramRelPk = e.data.gprojectProgramRelPk;
-            self.gridDataCopyBeforeInserting = angular.copy(self.projectToProgramRelationGridData);
         };
 
         let superCustomizeColumns = gridConfig.customizeColumns;
@@ -307,6 +295,9 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
 
         let datagrid = getGridInstance(this.gridListContainer);
         this.ProgramGridkey = datagrid.getKeyByRowIndex(index);
+        if (this.relationDataEdited && this.ProgramGridkey != this.selectedRelation) {
+            return;
+        }
         this.gridDataCopyBeforeInserting = angular.copy(this.projectToProgramRelationGridData);
         this.oldRecord = this.ProgramGridkey;
 
@@ -337,7 +328,6 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
             this.ProgramGridkey.businessUnit = data[0].businessUnit;
             this.ProgramGridkey.origBusinessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
-            this.relationNewRecord = true;
         }
 
     }
@@ -346,7 +336,6 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
     saveProjectToProgramRel(data) {
         this.relationDataEdited = false;
         this.relationNewRecord = false;
-        this.newRec = this.selectedRelationIndex;
 
         let params = {
             "gProjectProgramRel": [],
@@ -418,6 +407,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
                         this.multiSelectProgramFindForm = false;
                     }
                     this.projectToProgramRelationGridData = result.data.projectProgramData;
+                    this.selectedRelation = this.projectToProgramRelationGridData[0] ? this.projectToProgramRelationGridData[0] : {};
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });

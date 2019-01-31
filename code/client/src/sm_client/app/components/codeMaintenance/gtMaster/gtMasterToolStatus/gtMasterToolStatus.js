@@ -5,9 +5,11 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import gtMasterToolStatusComponent from './gtMasterToolStatus.component';
 import gtMasterToolStatusService from './gtMasterToolStatus.svc';
-
+import CriticalityCodeFindForm from '../../../common/criticalityCodeFindForm/criticalityCodeFindForm';
+import AssetLimitaionFindForm from '../../../common/assetLimitaionFindForm/assetLimitaionFindForm';
+import LocationFindForm from '../../../common/locationFindForm/locationFindForm';
 let gtMasterToolStatus = angular.module('gtMasterToolStatus', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', CriticalityCodeFindForm.name, AssetLimitaionFindForm.name, LocationFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

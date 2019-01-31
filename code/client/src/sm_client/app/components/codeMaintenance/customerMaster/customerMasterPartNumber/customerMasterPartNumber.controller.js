@@ -1,4 +1,4 @@
-// LINT_TAG 34EB812D68A943BDA104EF74BA88C00D5E91E810EFC0CFB488A0086B8E1A4451
+// LINT_TAG 65D42328EB2D0DB7E285E5903FDFD16025EA562EB531386D1ADF745AF6A13C9F
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller'
@@ -6,9 +6,9 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance } from '../../../grid/grid.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 
-class CustomerMasterFormViewController extends CustomerMasterController {
+class CustomerMasterPartNumberController extends CustomerMasterController {
     constructor(customerMasterPartNumberService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $compile, $timeout, customermasterservice) {
-        super(customerMasterPartNumberService, dataService, $state, customermasterdomain, $stateParams, $q, $scope)
+        super(customerMasterPartNumberService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $compile, $timeout)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -22,6 +22,7 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         this.vari = this.dataService.returnLanguage();
         this.partNumberDataEdited = false;
         this.partNumberDataObj = {};
+        this.oldRecord = {};
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
         this.setScreenData();
@@ -61,6 +62,7 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         } else {
             this.partNumberDataObj = {};
         }
+        this.gridDataCopyBeforeInserting = angular.copy(this.partNumberDataObj);
         this.partNumberDataEdited = false;
         this.partNumberNewRecord = false;
     }
@@ -82,22 +84,14 @@ class CustomerMasterFormViewController extends CustomerMasterController {
     }
 
     rowCancelChanges() {
-        if (this.partNumberNewRecord == true) {
-            this.partNumberDataObj.splice(this.selectedPartNumberIndex, 1);
-            if (this.partNumberDataObj.length > 0) {
-                if (this.selectedPartNumberIndex == 0) {
-                    this.selectedPartNumber = this.partNumberDataObj[this.selectedPartNumberIndex];
-                } else {
-                    this.selectedPartNumberIndex--;
-                    this.newRec = this.selectedPartNumberIndex;
-                    this.selectedPartNumber = this.partNumberDataObj[this.selectedPartNumberIndex];
-                }
-                let dataGrid = getGridInstance(this.gridListContainer);
-                dataGrid.selectRows(this.selectedPartNumber, false);
-            }
+        this.partNumberDataObj = angular.copy(this.gridDataCopyBeforeInserting);
+        if (this.partNumberDataObj.length > 0) {
+            this.selectedPartNumberIndex = 0;
+            let dataGrid = getGridInstance(this.gridListContainer);
+            dataGrid.selectRowsByIndexes(this.selectedPartNumberIndex);
+            this.selectedPartNumber = dataGrid.getSelectedRowsData()[0];
         } else {
-            this.selectedPartNumber = this.selectedPartNumberCopy;
-            this.partNumberDataObj[this.selectedPartNumberIndex] = this.selectedPartNumberCopy;
+            this.selectedPartNumber = {};
         }
 
         this.partNumberDataEdited = false;
@@ -116,8 +110,6 @@ class CustomerMasterFormViewController extends CustomerMasterController {
     }
 
     savePartNumberRel(data) {
-        this.partNumberDataEdited = false;
-        this.partNumberNewRecord = false;
         this.newRec = this.selectedPartNumberIndex;
 
         let params = {
@@ -126,7 +118,7 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         for (var i = 0; i < data.length; i++) {
             if(data[i].partNumber){
                 var exists = false;
-                for (var j = 0; j < this.partNumberDataObj.length; j++) {
+                for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
                     exists = false;
     
                     if (this.gridDataCopyBeforeInserting[j].partNumber && (this.gridDataCopyBeforeInserting[j].partNumber == data[i].partNumber)) {
@@ -174,7 +166,10 @@ class CustomerMasterFormViewController extends CustomerMasterController {
                 } else {
                     this.domain.selectedCustomerPartRel =  result.data.customerPartNumberRel;
                     this.partNumberDataObj = this.domain.selectedCustomerPartRel;
+                    this.gridDataCopyBeforeInserting = angular.copy(this.partNumberDataObj);
                     getGridInstance(this.gridListContainer).refresh();
+                    this.partNumberDataEdited = false;
+                    this.partNumberNewRecord = false;
                 }
             });
         }
@@ -191,7 +186,7 @@ class CustomerMasterFormViewController extends CustomerMasterController {
 
     deleteRelation() {
         let params = {
-            "gCustomerPartsPk": this.selectedPartNumber.gCustomerPartsPk,
+            "gcustomerPartsPk": this.selectedPartNumber.gcustomerPartsPk,
             "customerNumber": this.selectedPartNumber.customerNumber,
             "businessUnit" : this.selectedPartNumber.businessUnit
         };
@@ -212,6 +207,7 @@ class CustomerMasterFormViewController extends CustomerMasterController {
                     let dataGrid = getGridInstance(this.gridListContainer);
                     dataGrid.selectRows(this.selectedPartNumber, false);
                 }
+                this.gridDataCopyBeforeInserting = angular.copy(this.partNumberDataObj);
                 this.domain.selectedCustomerPartRel =  result.data.customerPartNumberRel;
                 this.partNumberDataObj = this.domain.selectedCustomerPartRel;
                 getGridInstance(this.gridListContainer).refresh();
@@ -227,52 +223,50 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": true,
+            "allowUpdating": !self.domain.viewOnly,
         };
+        let superOnContentReady = gridConfig['onContentReady'];
         gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);   
             $log.info('onContentReady', e);
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && !self.newRec) {
+            let dataGrid = getGridInstance(self.gridListContainer);
+            let lastSelectedRow = self.selectedPartNumber;
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                 e.component.selectRowsByIndexes(0);
-                self.selectedPartNumberIndex = 0;
-                self.selectedPartNumber = self.partNumberDataObj[self.selectedPartNumberIndex];
-            } else {
-                e.component.selectRowsByIndexes(self.newRec);
+            } else if (lastSelectedRow) {
+                self.changeSelectedRow();
             }
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            if (self.partNumberDataEdited == false) {
-                self.selectedPartNumberIndex = self.partNumberDataObj.indexOf(e.selectedRowsData[0]);
-                self.selectedPartNumber = self.partNumberDataObj[self.selectedPartNumberIndex];
-            } else {
-                e.component.selectRowsByIndexes(self.selectedPartNumberIndex);
-            }
 
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
+            if (!this.partNumberDataEdited) {
+                this.selectedPartNumber = e.data;
+            }
+            this.changeSelectedRow();
         };
 
         gridConfig.onCellClick = (e) => {
-            if (self.partNumberDataEdited == false) {
-                self.newRec = self.partNumberDataObj.indexOf(e.data);
-                e.component.selectRowsByIndexes(self.newRec);
-            } else {
-                e.cancel = true;
-            }
-            self.selectedPartNumberCopy = angular.copy(self.selectedPartNumber);
 
         }
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            var index = self.partNumberDataObj.indexOf(e.data);
-            if (self.partNumberDataEdited == true && index != self.selectedPartNumberIndex) {
+            if (self.partNumberDataEdited == true && this.selectedPartNumber.gcustomerPartsPk != e.data.gcustomerPartsPk) {
                 e.cancel = true;
+            } else if (e.data.businessUnit != this.userData.businessUnit) {
+                e.cancel = true;
+            } else if(!self.partNumberDataEdited){
+                self.selectedPartNumber = e.data;
+                self.oldRecord.gcustomerPartsPk = e.data.gcustomerPartsPk;
+                self.gridDataCopyBeforeInserting = angular.copy(self.partNumberDataObj);
+                self.changeSelectedRow();
+                e.cancel = false;
             }
-            self.oldRecord.gCustomerPartsPk = e.data.gCustomerPartsPk;
-            self.gridDataCopyBeforeInserting = angular.copy(self.partNumberDataObj);
         };
 
         let superCustomizeColumns = gridConfig.customizeColumns;
@@ -289,7 +283,9 @@ class CustomerMasterFormViewController extends CustomerMasterController {
                         } else {
                             container.append(`${""} `);
                         }
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.lookupPartNumber(${options.rowIndex})"></i>`)(self.scope));
+                        if(options.data.businessUnit == self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.lookupPartNumber(${options.rowIndex})"></i>`)(self.scope));
+                        }
                     };
                     col.validationRules = [
                         {
@@ -418,6 +414,7 @@ class CustomerMasterFormViewController extends CustomerMasterController {
     //Find Form Start
     lookupPartNumber(rowIndex) {
         $log.info("lookupPartNumber");
+        angular.element('#partNumberQuery').modal('show');
         openPartNumberFindForm(this, true)
     }
     partNumberFindFormGridClickOK(rows) {
@@ -426,6 +423,11 @@ class CustomerMasterFormViewController extends CustomerMasterController {
     }
     // Find FormEnd
 
+    changeSelectedRow(){
+        let dataGrid = getGridInstance(this.gridListContainer);
+        dataGrid.selectRows(this.selectedPartNumber, false);
+    }
+
 }
 
-export default CustomerMasterFormViewController;
+export default CustomerMasterPartNumberController;

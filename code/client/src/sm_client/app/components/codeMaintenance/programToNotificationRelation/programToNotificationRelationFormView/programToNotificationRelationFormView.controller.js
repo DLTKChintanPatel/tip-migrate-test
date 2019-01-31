@@ -1,4 +1,4 @@
-// LINT_TAG 5531D8D94E444CFD1548624640F4A824AD7968946904A535EC043C594BEAA15F
+// LINT_TAG AE7A8C06C71CAC0966A44289F2D2617E3B63117F4FC1E10E980888479B7DE16
 'use strict';
 import $log from 'hlog';
 import programToNotificationRelationController from '../programToNotificationRelation.controller';
@@ -199,24 +199,24 @@ class programToNotificationRelationFormViewController extends programToNotificat
                     programCode:this.domain.selectedProgram.programCode,
                     businessUnit: this.domain.selectedProgram.businessUnit
                 };
-                return this.dataService.getProgramToNotificationList(params).then(data=>{
-                    if (data.data.message) {
-                        this.warningMessage = this.getVariMessage(data.data.message);
+                return this.dataService.getProgramToNotificationList(params).then(data1=>{
+                    if (data1.data.message) {
+                        this.warningMessage = this.getVariMessage(data1.data.message);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        let param={
+                        let param1={
                             businessUnit:this.domain.selectedProgram.businessUnit
                         };
-                        return this.dataService.getLoginIdList(param).then(res=>{
-                            if(!data.data.message){
-                                for(var i=0;i<data.data.gtProgramToLoginList.length;i++)
+                        return this.dataService.getLoginIdList(param1).then(res=>{
+                            if(!res.data.message){
+                                for(var i=0;i<data1.data.gtProgramToLoginList.length;i++)
                                 {
                                     for (var j=0;j<res.data.loginIdList.length;j++)
                                     {
-                                        if(data.data.gtProgramToLoginList[i].loginid==res.data.loginIdList[j].loginId)
+                                        if(data1.data.gtProgramToLoginList[i].loginid==res.data.loginIdList[j].loginId)
                                         {
                                             //this.programToNotificationRelationGridData.push(res.data.loginIdList);
-                                            var alist=angular.merge(data.data.gtProgramToLoginList[i],res.data.loginIdList[j]);
+                                            var alist=angular.merge(data1.data.gtProgramToLoginList[i],res.data.loginIdList[j]);
                                             this.programToNotificationRelationGridData.push(alist);
                                             //data.data.gtProgramToLoginList[i]=data.data.gtProgramToLoginList[i].concat(res.data.loginIdList[j]);
                                             //this.programToNotificationRelationGridData = data.data.gtProgramToLoginList[i].concat(res.data.loginIdList[j]);

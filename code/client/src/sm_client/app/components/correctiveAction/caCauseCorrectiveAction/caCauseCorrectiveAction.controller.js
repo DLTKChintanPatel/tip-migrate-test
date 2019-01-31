@@ -1,4 +1,4 @@
-// LINT_TAG 946659751DD3042A162B775964AD8B066B501EB9312ECB2B88D80448EC6F6AE8
+// LINT_TAG 4D5D91A85CDEB062FAE2DB974E95D4FD103E3AE8636FBBC31EDB2320AC117856
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1390,7 +1390,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 } else if (this.caRecord) {
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
                     let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked);
-                    this.canEditThisStatus = (userCanEdit && this.caRecord.caStatus == "WCA");
+                    let canEditWithoutReverse = (this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev) ||
+                                                (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls);
+                    this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WCA" || canEditWithoutReverse);
                     if (!userCanEdit || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
                         this.setScreenViewOnly();
                     }

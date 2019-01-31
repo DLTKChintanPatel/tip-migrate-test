@@ -1,4 +1,4 @@
-// LINT_TAG 78CCAE6EC5E42FA3F14E769498B7ECA3D687D557BA5A6714CB1061A3BE2A8AF3
+// LINT_TAG 564F42BC3C47A71FCDA36E49BE612F8200A12DA063A9ADDB0A0B435FB9487797
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -239,6 +239,8 @@ class RIResultController extends ReceivingInspectionController {
                 this.isInspectionComplete = true;
                 this.saveRiResult();
             }).catch((err) => {
+                let warningMessage = this.vari[0][err] ? this.vari[0][err] : err;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
         }
     }
@@ -247,7 +249,7 @@ class RIResultController extends ReceivingInspectionController {
         return new Promise((resolve, reject) => {
             let spcCritSn = [];
             let spcCritSnCount = new Map();
-            let promises = []
+            let promises = [];
             for (let result of this.domain.actualCriteriaGridData) {
                 if (result.spcCritSn) {
                     if (!spcCritSn.includes(result.spcCritSn)) {
@@ -313,12 +315,9 @@ class RIResultController extends ReceivingInspectionController {
                 };
                 this.receivingInspectionService.saveOrUpdateSpcSession(params).then(data => {
                     if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            reject(warningMessage);
-                        });
+                        reject(data.message);
                     } else {
-                        resolve({ critSn: result.spcCritSn, sessionSn: data.spcSession.sessionSn });
+                        resolve({ spcCritSn: result.spcCritSn, sessionSn: data.spcSession.sessionSn });
                     }
                 });
             });
@@ -327,7 +326,7 @@ class RIResultController extends ReceivingInspectionController {
 
     actuallySubmitSpcData(critSn, sessionSn, measure, countLeft) {
         return new Promise((resolve, reject) => {
-            this.getSpcSetup().then(success => {
+            this.getSpcSetup().then(() => {
                 let params = {
                     sessionSn: sessionSn,
                     critSn: critSn,
@@ -337,10 +336,7 @@ class RIResultController extends ReceivingInspectionController {
                 }
                 this.receivingInspectionService.registerSpcNumResult(params).then(data => {
                     if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            reject(warningMessage);
-                        });
+                        reject(data.message);
                     } else {
                         if (data.wecoResult) {
                             let rulesViolated = [];
@@ -378,10 +374,7 @@ class RIResultController extends ReceivingInspectionController {
                                     }
                                     this.loginIdQueryService.getLoginIdQueryResult(params).then(data_ => {
                                         if (data_.message) {
-                                            let warningMessage_ = this.vari[0][data_.message] ? this.vari[0][data_.message] : data_.message;
-                                            this.messageDialogBoxService.show(warningMessage_, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                                reject(warningMessage_);
-                                            });
+                                            reject(data_.message);
                                             return;
                                         } else {
                                             if (data_.loginIdList && data_.loginIdList.length > 0) {
@@ -419,13 +412,11 @@ class RIResultController extends ReceivingInspectionController {
                                 resolve([]);
                             }
                         } else {
-                            this.messageDialogBoxService.show(this.vari[0].SPC_NO_CRITERIA, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                reject(this.vari[0].SPC_NO_CRITERIA);
-                            });
+                            reject('SPC_NO_CRITERIA');
                         }
                     }
                 });
-            });
+            }).catch(err => reject(err));
         });
     }
 
@@ -437,17 +428,12 @@ class RIResultController extends ReceivingInspectionController {
                 let params = { businessUnit: this.userData.businessUnit };
                 this.receivingInspectionService.listSpcSetups(params).then(data => {
                     if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            resolve(false);
-                        });
+                        reject(data.message);
                     } else if (data.spcSetupList.length > 0) {
                         this.spcSetup = data.spcSetupList[0];
                         resolve(true);
                     } else {
-                        this.messageDialogBoxService.show(this.vari[0].NO_SPC_SETUP_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            resolve(false);
-                        });
+                        reject('NO_SPC_SETUP_AVAILABLE');
                     }
                 }).catch(err => reject(err));
             }
@@ -674,6 +660,28 @@ class RIResultController extends ReceivingInspectionController {
         this.doFocus();
     }
 
+    viewSpcPastResults() {
+        if (this.domain.riIdentRec.riRecord.inspStatus == 'C') {
+            this.actuallyViewSpcPastResults();
+        } else {
+            this.warningMessage = this.vari[0].INSPECTION_NOT_COMPLETE_SPC_WILL_NOT_INCLUDE_DATA;
+            this.modalContinue = () => {
+                this.modalContinue = () => null;
+                this.modalNo = () => null;
+                this.actuallyViewSpcPastResults();
+            };
+            angular.element('#warningMessageYesNo').modal('show');
+        }
+    }
+
+    actuallyViewSpcPastResults() {
+        let params = {
+            partNumber:   this.domain.riIdentRec.riRecord.partNumber,
+            machine:      'FROMRI',
+            businessUnit: this.domain.riIdentRec.riRecord.businessUnit
+        };
+        openStandaloneSpcPastResultsDetails(params);
+    }
 }
 
 export default RIResultController;

@@ -1,4 +1,4 @@
-// LINT_TAG 6EDB8BDA676D8E77A37821080022C90A4CE4B28F36F98288FCC2DE42B1305A23
+// LINT_TAG 611AC7FFD4BCF3A6406AC056D2DC5A83B653650C19A802AD73D741ACC25F6A32
 'use strict';
 import $log from 'hlog';
 import ClauseToCommonRelation from '../riClauseToCommonRelation.controller';
@@ -66,7 +66,7 @@ class RiClauseIdListController extends ClauseToCommonRelation {
             }   
             this.mapSource.filter(filter ? filter: null);
             this.mapSource.sort(sortOptions ? sortOptions:null);
-            this.riclausetocommonrelationdomain.clauseList = this.mapSource.store()._array;
+            this.riclausetocommonrelationdomain.clauseListForUI = this.mapSource.store()._array;
             // dataGrid.filter(filter);
             let self_ = this
             if (filter || sortOptions){
@@ -74,7 +74,7 @@ class RiClauseIdListController extends ClauseToCommonRelation {
                 .done(function (items) {
                     $log.info('My filtered datasource', items);
                     
-                    self_.riclausetocommonrelationdomain.clauseList= items;
+                    self_.riclausetocommonrelationdomain.clauseListForUI= items;
                 });
             }
 

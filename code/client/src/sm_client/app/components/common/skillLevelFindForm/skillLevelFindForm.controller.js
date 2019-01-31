@@ -5,9 +5,8 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var moduleType = "";
-var mutipleSelect = false;
-
 //possible module types (RI, IP, GT, AM, SN, TM, NC, CA)
+var multipleSelect = false;
 
 class SkillLevelFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
@@ -71,25 +70,25 @@ class SkillLevelFindFormController{
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
-            superOnContentReady(e);  
+            superOnContentReady(e);
+           if (multipleSelect) {
+               getGridInstance(this.skillLevelListGridContainer).option('selection.mode', 'multiple');
+           } else {
+               getGridInstance(this.skillLevelListGridContainer).option('selection.mode', 'single');
+           }
 
-            if ( mutipleSelect ) {
-                getGridInstance( this.skillLevelListGridContainer ).option( 'selection.mode', 'multiple' );
-            } else{
-                getGridInstance( this.skillLevelListGridContainer ).option( 'selection.mode', 'single' );
-            }
             var dataGrid = getGridInstance(this.skillLevelListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-                if(!mutipleSelect){
+                if(!multipleSelect){
                     this.skillLevelRowData = e.component.getSelectedRowsData(0)[0];
                 }
             }     
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if(!mutipleSelect){
+            if(!multipleSelect){
                 this.skillLevelRowData = e.data;
             }
             
@@ -171,7 +170,7 @@ class SkillLevelFindFormController{
     }
 
     skillLevelGridClickOK(){
-        if(!mutipleSelect){
+        if(!multipleSelect){
             parentScope.skillLevelFindFormGridClickOK(this.skillLevelRowData);
         }
         else{
@@ -200,13 +199,13 @@ export function openSkillLevelFindForm(pageScope, type, selectionModeMultiple){
     moduleType = type;
     if ( selectionModeMultiple ) {
         if ( selectionModeMultiple == true ) {
-            mutipleSelect = true;
+            multipleSelect = true;
         }
         else {
-            mutipleSelect = false;
+            multipleSelect = false;
         }
     } else {
-        mutipleSelect = false;
+        multipleSelect = false;
     }
 }
 

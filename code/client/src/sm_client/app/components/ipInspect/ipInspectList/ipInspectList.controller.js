@@ -1,4 +1,4 @@
-// LINT_TAG ED90E9F94A72CCD27A5CA9F8D91173C69BE77457CCEBCED5E4B19A92342B4BE8
+// LINT_TAG 98C8FB3D28E5983661F075F7AFAD497550902A515AB5EFEA48E8B0A974A0E571
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -43,7 +43,7 @@ class IpInspectListController extends IpInspectController {
             this.queryArg = {
                 queryType: 'IP',
                 accessName: '',
-                useDefault: false,
+                useDefault: true,
                 loadFunction: this.loadIPListGrid,
                 autoLoad: true,
                 ctx: this

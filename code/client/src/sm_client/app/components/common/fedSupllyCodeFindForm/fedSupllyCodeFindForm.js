@@ -1,4 +1,4 @@
-// LINT_TAG 41DD9CC579A2FC22050458B75FD8FA5F52A2130B1D2C2B72D8486750765F5B98
+// LINT_TAG 6925E9EFB53BE425530E263152A3ADEBF2C6BE34D011A3CA16B414CFD4DB1B01
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -7,7 +7,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
-import fedSupplyCodeFindFormComponent from './fedSupplyCodeFindForm.component';
+import fedSupplyCodeFindFormComponent from './fedSupllyCodeFindForm.component';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let fedSupplyCodeFindFormModule = angular.module('tipfedsupplycodefindform', [

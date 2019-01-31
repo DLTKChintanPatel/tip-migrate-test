@@ -1,4 +1,4 @@
-// LINT_TAG 8B0CB952A5DA8FDF81DE5865DC5BB1844957C025474984CBC180D4D5FF4883C5
+// LINT_TAG FABA16F4BBE04A29B27D8B799E7CBB960723908ECAA435544DEAB3E53BBB9D8D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -76,29 +76,45 @@ class SpcPastResultsController extends ComponentController {
         });
     }
 
+    allowPrevRecord() {
+        return this.domain.gridDataResults && this.domain.gridDataResults.length > 1 && this.domain.currentRecordIndex > 0;
+    }
+
     prevRecord() {
-        if (this.domain.gridDataResults && this.domain.gridDataResults.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.allowPrevRecord()) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
         }
     }
 
+    allowNextRecord() {
+        return this.domain.gridDataResults && this.domain.gridDataResults.length > 1 && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
+    }
+
     nextRecord() {
-        if (this.domain.gridDataResults && this.domain.gridDataResults.length > 1 && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1) {
+        if (this.allowNextRecord()) {
             this.domain.currentRecordIndex++;
             this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
         }
     }
 
+    allowFirstRecord() {
+        return this.domain.gridDataResults && this.domain.gridDataResults.length > 1 && this.domain.currentRecordIndex > 0;
+    }
+
     firstRecord() {
-        if (this.domain.gridDataResults && this.domain.gridDataResults.length > 1) {
+        if (this.allowFirstRecord()) {
             this.domain.currentRecordIndex = 0;
             this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
         }
     }
 
+    allowLastRecord() {
+        return this.domain.gridDataResults && this.domain.gridDataResults.length > 1 && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
+    }
+
     lastRecord() {
-        if (this.domain.gridDataResults && this.domain.gridDataResults.length > 1) {
+        if (this.allowLastRecord()) {
             this.domain.currentRecordIndex = this.domain.gridDataResults.length - 1;
             this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
         }
@@ -111,7 +127,7 @@ class SpcPastResultsController extends ComponentController {
         } else {
             this.domain.sessionAvailable = true;
         }
-        this.Scope.$broadcast('SPC_PAST_RESULTS_RECORD_CHANGED');
+        this.scope.$broadcast('SPC_PAST_RESULTS_RECORD_CHANGED');
     }
 
     createCa() {

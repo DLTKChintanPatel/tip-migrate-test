@@ -1,4 +1,4 @@
-// LINT_TAG 594509F85C883271C50A6CAE63F7306306B46388AE4B213BF04A9FF183C6621D
+// LINT_TAG EB2C13800D55ADB479751163E2B0F9CB18D7DE196E66F4CD7F938CCEAB38C4A8
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -15,9 +15,10 @@ import warehouseFindForm from '../../common/warehouseFindForm/warehouseFindForm'
 import locationFindForm from '../../common/locationFindForm/locationFindForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import tipqauicomponent from '../../common/tipqaui/tipqaUi';
+import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
 
 let riMaintenanceIdentification = angular.module('riMaintenanceIdentification', [
-    'ui.router','dx','ngSanitize','app.common', 'grid',
+    'ui.router','dx','ngSanitize','app.common', 'grid', 'supplierfindform',
     partNumberFindForm.name,
     partCriticalityFindForm.name,
     projectFindForm.name,

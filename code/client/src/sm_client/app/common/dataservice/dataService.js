@@ -1285,6 +1285,14 @@ class DataService {
         return this.doPut('ipMaintenance/validateIpSpecCritList', params);
     }
 
+    validateRiSpecCritList(params) {
+        return this.doPut('ri/validateRiSpecCritList', params);
+    }
+
+    createMultipleRiCriteriaFromCopyWiz(params) {
+        return this.doPut('ri/createMultipleRiCriteriaFromCopyWiz', params);
+    }
+
     getIpCriteriaHistory(params) {
         return this.doPut('ipMaintenance/getIpCriteriaHistory', params);
     }
@@ -2190,6 +2198,10 @@ class DataService {
 
     saveCaCoForNc(params) {
         return this.doPut('ch/saveChCca', params);
+    }
+
+    saveChEvaluation(params) {
+        return this.doPut('ch/saveEvaluation', params);
     }
 
     // sortNcApprovals(params) {
@@ -4792,10 +4804,21 @@ class DataService {
         return this.doPut("ri/updateRiIdentRecord", params);
     }
 
+    saveUpdateRepairOrder(params) {
+        return this.doPut("cm/updateSaveRepairOrder", params);
+    }
+
+    getRepairOrderList(params) {
+        return this.doPut("cm/getRepairOrderList", params);
+    }
+
     getRiCriteriaList(params) {
         return this.doPut("ri/getRiCriteriaList", params);
     }
 
+    getRiSpecCriteriaList(params) {
+        return this.doPut("ri/getRiSpecCriteriaList", params);
+    }
     getRiCommonCriteriaList(params){
         return this.doPut("/ri/commonCriteriaQuery", params);
     }
@@ -4966,11 +4989,11 @@ class DataService {
 
 
     saveUpdateCustomerPartRel(params) {
-        return this.doPut("saveUpdateCustomerPartRel", params);
+        return this.doPut("cm/saveUpdateCustomerPartRel", params);
     }
 
     deleteCustomerPartRel(params) {
-        return this.doPut("deleteCustomerPartRel", params);
+        return this.doPut("cm/deleteCustomerPartRel", params);
     }
 
     inactivateCustomer(params) {
@@ -5500,11 +5523,17 @@ class DataService {
     getGtMenuItemAccess(params) {
         return this.doPut("getGtMenuItemAccess", params);
     }
+    getGtPwadmin(params) {
+        return this.doPut("gt/getGtPwadmin", params);
+    }
     listGTMaster(params) {
         return this.doPut("gt/getGtMaster", params);
     }
     queryGtMaster(params) {
         return this.doPut("gt/queryGtMaster", params);
+    }
+    queryGtProcessList(params) {
+        return this.doPut("gt/queryGtProcess", params);
     }
     getgtMasterRevisiomHistory(params) {
         return this.doPut("gt/getGtMasterHist", params);
@@ -6028,6 +6057,14 @@ class DataService {
         return this.doPut('ca/updateCaHumanFactoryCategory', params);
     }
 
+	getRiskAssessmentLevelListByQuery(params) {
+        return this.doPut('ca/getRiskAssessmentLevelListByQuery', params);
+    }
+
+    saveRiskAssessmentLevelData(params) {
+        return this.doPut('ca/updateRiskAssessmentLevel', params);
+    }
+
     getChLetterTypeList(params) {
         return this.doPut('ch/getChLetterTypeList', params);
     }
@@ -6078,15 +6115,15 @@ class DataService {
     }
 
     // tm
-    getTmSkillLevelQueryResult(params){
+    getTmSkillLevelQueryResult(params) {
         return this.doPut('/tm/getTmSkillLevelQueryResult', params);
     }
 
-    getSkillTrainingGridData(params){
+    getSkillTrainingGridData(params) {
         return this.doPut('/tm/getSkillTrainingGridData', params);
     }
 
-    saveUpdateDeleteSkillLevelRecord(params){
+    saveUpdateDeleteSkillLevelRecord(params) {
         return this.doPut('/tm/saveUpdateDeleteTmSkillLevel', params);
     }
 
@@ -6116,6 +6153,55 @@ class DataService {
 
     getTmEmptToSkillHistoryList(params){
         return this.doPut('/tm/tmEmptToSkillHistoryList', params);
+    }
+
+    saveOrUpdateCorrectiveActionModule(params) {
+        return this.doPut('savecorrectiveactionmoduledata', params);
+    }
+
+    getTmJobCodeList(params) {
+        return this.doPut('tm/getTmJobCodeList', params);
+    }
+
+    getTmJobCodeToSkillRelationList(params) {
+        return this.doPut('tm/getTmJobCodeToSkillRelationList', params);
+    }
+
+    updateSaveTmJobCodeToSkillRelation(params) {
+        return this.doPut('tm/updateSaveTmJobCodeToSkillRelation', params);
+    }
+
+    saveOrUpdateComplaintHandlingModule(params) {
+        return this.doPut('savecomplainthandlingmoduledata', params);
+    }
+    
+    saveOrUpdateAuditManagementModule(params) {
+        return this.doPut('saveauditmanagementmoduledata', params);
+    }
+
+    
+    saveUpdateClassScheduling(params) {
+        return this.doPut('tm/saveOrUpdateClassScheduling', params);
+    }
+
+    getPersonnelMasterList(params) {
+        return this.doPut('tm/getTmPersonnelMasterQueryList', params);
+    }
+
+    queryTmCourseTemplate(params) {
+        return this.doPut('tm/queryCourseTemplate', params);
+    }
+
+    saveUpdateTmCourseTemplate(params) {
+        return this.doPut('tm/saveUpdateTmCourseTemplate', params);
+    }
+    
+    saveOrUpdateDocumentManagementModule(params) {
+        return this.doPut('savedocumentmanagementmoduledata', params);
+    }
+
+    saveOrUpdateTrainingManagementModule(params){
+        return this.doPut('savetrainingmanagementmoduledata', params);
     }
 
     static factory($q, $http, restService) {

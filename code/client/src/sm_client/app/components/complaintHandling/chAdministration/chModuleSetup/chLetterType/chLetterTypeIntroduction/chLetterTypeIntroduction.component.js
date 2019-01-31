@@ -1,4 +1,4 @@
-// LINT_TAG EEE747288C7278F0289EC33783F7883E5DAF2FE2CB47D04AA4B873BC89C4B1EC
+// LINT_TAG 85459F03CF19C2ED11624A9B4CFE8BA789D1CA8F99E33327DC8A4CDE99718885
 'use strict';
 import template from './chLetterTypeIntroduction.html!text';
 import controller from './chLetterTypeIntroduction.controller';

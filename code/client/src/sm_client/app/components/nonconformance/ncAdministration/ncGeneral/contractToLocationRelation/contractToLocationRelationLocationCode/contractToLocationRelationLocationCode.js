@@ -1,4 +1,4 @@
-// LINT_TAG ADFF470660607C7739D97E6CFC6D2293DF92F06262A65E2B380046FCEB84C3FB
+// LINT_TAG FE5E909AC396DFB65E100FD473C014CCE38CEC2640D14647A6FA3CAAFB1C97FA
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,7 +10,8 @@ import LocationFindForm from '../../../../../common/locationFindForm/locationFin
 
 let contracttolocationrelationlocationcode = angular.module( 'contracttolocationrelationlocationcode', [
     'ui.router',
-    'ui.bootstrap'
+    'ui.bootstrap',
+    LocationFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

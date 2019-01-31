@@ -1,4 +1,4 @@
-// LINT_TAG C1BE69314BCA15B88DE450BDB41F45D675635B91913B9FC29CEC344EC1FB2F8
+// LINT_TAG 9F449D8B61AFFCC696711169D1EDA18AF6DC7834AD75DC1BD0678464F7ED9C27
 'use strict';
 import $log from 'hlog';
 
@@ -18,36 +18,42 @@ class AmPartGroupToCommonCritService
             {
                 alignment: 'center',
                 dataField: 'critDesc',
-                caption: lang.DESCRIPTION
+                caption: lang.DESCRIPTION,
+                allowEditing: false
             }, 
             {
                 alignment: 'center',
                 dataField: 'critCodeOrder',
                 caption: lang.DISPLAY_ORDER,
                 sortOrder: 'asc',
-                visible: false
+                visible: false,
+                allowEditing: false
             }, 
             {
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT
+                caption: lang.ORIGINATING_BUSINESS_UNIT,
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                caption: lang.BUSINESS_UNIT,
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'dateModified',
                 caption: lang.DATE_REVISED,
                 dataType: 'date',
-                format: 'M/d/yyyy'
+                format: 'M/d/yyyy',
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                caption: lang.REVISED_BY,
+                allowEditing: false
             }
         ];
         return columns

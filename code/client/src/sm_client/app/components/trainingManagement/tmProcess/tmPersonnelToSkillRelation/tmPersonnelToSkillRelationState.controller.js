@@ -1,3 +1,4 @@
+// LINT_TAG 2DBF9F4422650A6930DCB709D5F9A41DB3DC05CEE52BECDFD936167B902D14CE
 'use strict';
 import $log from 'hlog';
 import TmPersonalToSkillRelationController from './tmPersonnelToSkillRelation.controller';

@@ -131,6 +131,9 @@ class Enums {
         this.GT_MASTER_LIST_GRID_CONTAINER = 'gtMasterListGridContainer';
         this.GT_MASTER_LIST_GENERIC_NAME = 'gtMasterList';
 
+        this.GT_PROCESS_LIST_GRID_CONTAINER = 'gtProcessListGridContainer';
+        this.GT_PROCESS_LIST_GENERIC_NAME = 'gtProcessList';
+
         //SN
         this.SN_RANGE_GRID_CONTAINER = 'snRangeGridContainer';
         this.SN_RANGE_GENERIC_NAME = 'snRangeGenericName';
@@ -178,6 +181,82 @@ class Enums {
             {
                 "key":     "NO",
                 "display": "NEXT_OP_CODE"
+            }
+        ];
+
+        this.gtProcessChoice = [
+            {
+                "key":     "C",
+                "display": "CALIBRATION_STATUS"
+            },
+            {
+                "key":     "P",
+                "display": "PREVENTIVE_MAINTENANCE_STATUS"
+            }
+        ];
+
+        this.gtCalibrationChoice = [
+            {
+                "key":     "W",
+                "display": "WAITING_CALIBRATION"
+            },
+            {
+                "key":     "S",
+                "display": "STARTED_CALIBRATION"
+            },
+            {
+                "key":     "C",
+                "display": "COMPLETED_CALIBRATION"
+            }
+        ];
+
+        this.gtPmChoice = [
+            {
+                "key":     "W",
+                "display": "WAITING_PM"
+            },
+            {
+                "key":     "S",
+                "display": "STARTED_PM"
+            },
+            {
+                "key":     "C",
+                "display": "COMPLETED_PM"
+            }
+        ];
+
+        this.gtPmType = [
+            {
+                "key":     "New Article",
+                "display": "NEW_ARTICLE"
+            },
+            {
+                "key":     "Weekly",
+                "display": "WEEKLY"
+            },
+            {
+                "key":     "Monthly",
+                "display": "MONTHLY"
+            },
+            {
+                "key":     "Quarterly",
+                "display": "QUARTERLY"
+            },
+            {
+                "key":     "Semi-Annual",
+                "display": "SEMI_ANNUAL"
+            },
+            {
+                "key":     "Annual",
+                "display": "ANNUAL"
+            },
+            {
+                "key":     "Uses",
+                "display": "USES"
+            },
+            {
+                "key":     "Interval",
+                "display": "INTERVAL"
             }
         ];
 
@@ -758,6 +837,22 @@ class Enums {
         //TM Escalation
         this.TM_ESCALATION_GRID_CONTAINER = 'tmEscalationGridContainer';
         this.TM_ESCALATION_GRID_GENERIC_NAME = 'tmEscalationGridGenericName';
+        // Tm Job Code List
+        this.TM_JOB_TO_SKILL_LIST_GRID_CONTAINER ='tmJobCodeListGridContainer';
+        this.TM_JOB_TO_SKILL_LIST_GENERIC_NAME ='tmJobCodeListGridGenericName';
+
+        // Tm Job Code Relation List
+        this.TM_JOB_TO_SKILL_RELATION_GRID_CONTAINER = 'tmJobCodeToSkillRelListGridContainer';
+        this.TM_JOB_TO_SKILL_RELATION_GRID_GENERIC_NAME = 'tmJobCodeToSkillRelListGridGenericName';
+
+        // TM Course Template
+        this.TM_COURSE_TEMPLATE_LIST_GRID_CONTAINER = 'tmCourseTemplateListGridContainer';
+        this.TM_COURSE_TEMPLATE_LIST_GENERIC_NAME = 'tmCourseTemplateListGenericName';
+
+        this.MD_DEFECT_CODE_TO_DEFECT_RELATION_GRID_CONTAINER = 'mdDefectCodeToDefectRelationGridListContainer';
+        this.MD_FACTORY_CODE_TO_DEFECT_RELATION_GRID_CONTAINER = 'mdFactoryCodeToDefectRelationGridListContainer';
+        this.MD_PROJECT_CODE_TO_PROGRAM_RELATION_GRID_CONTAINER = 'mdProjectCodeToProgramRelationGridListContainer';
+        this.MD_CONTRACT_CODE_TO_LOCATION_RELATION_GRID_CONTAINER = 'mdContractCodeToLocationRelationGridListContainer';
     }
 }
 

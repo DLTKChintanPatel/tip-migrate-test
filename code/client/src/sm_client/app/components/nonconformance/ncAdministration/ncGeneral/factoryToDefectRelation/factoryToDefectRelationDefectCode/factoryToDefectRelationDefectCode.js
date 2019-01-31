@@ -1,4 +1,4 @@
-// LINT_TAG 6E1D482C6CEE5184B894F1D33254CB651AC402D6F74D706E87F33662C80854A9
+// LINT_TAG D1E96C71BBC0E4F823685A90D9066E6FEF82C82C2C09886E9CA7277D8DE52FF8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,7 +10,8 @@ import DefectCodeFindForm from '../../../../../common/defectCodeFindForm/defectC
 
 let factorytodefectrelationdefectcode = angular.module( 'factorytodefectrelationdefectcode', [
     'ui.router',
-    'ui.bootstrap'
+    'ui.bootstrap',
+    DefectCodeFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

@@ -1,4 +1,4 @@
-// LINT_TAG 8087F32B5FEC7A71B394F304C1AA01F35E59E635538147DFAE02702754C6709
+// LINT_TAG E2CD7FA76C1CA080C0D8E74478F87836CE8547CB9F9C6F499D139DF43F2A8BB4
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -56,23 +56,24 @@ class TmClassSchedulingController extends ComponentController {
     saveData(record){
             let params = {
                 isNew: this.domain.newRecord,
-                locCode: record,
-                businessUnit: this.userData.businessUnit
+                tmClassScheduleDTO: record,
+                businessUnit: this.userData.businessUnit,
+                isClassUpdated: true
             };
 
-            this.saveUpdateLocationCode( params )
+            this.saveUpdateClassScheduling( params )
                 .then( data => {
-                    $log.info( 'saveUpdateLocationCode: ', data );
+                    $log.info( 'saveUpdateClassScheduling: ', data );
                     if ( data.message ) {
                         this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        angular.element("#warningMessLocationCode").modal("show");
+                        angular.element("#warningMessTmClassScheduling").modal("show");
                     } else {
-                        this.domain.currentSelectedRecord = data.locCode;
+                        this.domain.currentSelectedRecord = data.tmClassScheduleDTO[0];
                         if ( this.domain.newRecord == true ) {
-                            this.domain.originalGridData.push( data.locCode );
+                            this.domain.originalGridData.push( data.tmClassScheduleDTO[0] );
                             this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
                         } else {
-                            this.domain.originalGridData[this.domain.currentRecordIndex] = data.locCode;
+                            this.domain.originalGridData[this.domain.currentRecordIndex] = data.tmClassScheduleDTO[0];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('RECORD_CHANGED');
@@ -111,17 +112,18 @@ class TmClassSchedulingController extends ComponentController {
 
         let params = {
             isNew: false,
-            locCode: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            tmClassScheduleDTO: this.domain.currentSelectedRecord,
+            businessUnit: this.userData.businessUnit,
+            isClassUpdated: true
         }
-        params.locCode.RStatus = "I";
+        params.tmClassScheduleDTO.RStatus = "I";
 
-        this.saveUpdateLocationCode( params )
+        this.saveUpdateClassScheduling( params )
             .then( data => {
-                $log.info( 'saveUpdateLocationCode: ', data );
+                $log.info( 'saveUpdateClassScheduling: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessLocationCode').modal('show');
+                    angular.element('#warningMessTmClassScheduling').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){
@@ -146,17 +148,18 @@ class TmClassSchedulingController extends ComponentController {
 
         let params = {
             isNew: false,
-            locCode: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
+            tmClassScheduleDTO: this.domain.currentSelectedRecord,
+            businessUnit: this.userData.businessUnit,
+            isClassUpdated: true
         }
-        params.locCode.RStatus = "A";
+        params.tmClassScheduleDTO.RStatus = "A";
 
-        this.saveUpdateLocationCode( params )
+        this.saveUpdateClassScheduling( params )
             .then( data => {
-                $log.info( 'saveUpdateLocationCode: ', data );
+                $log.info( 'saveUpdateClassScheduling: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessLocationCode').modal('show');
+                    angular.element('#warningMessTmClassScheduling').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){
@@ -243,8 +246,8 @@ class TmClassSchedulingController extends ComponentController {
         }
     }
 
-    saveUpdateLocationCode(params) {
-        return this.dataService.saveUpdateLocationCode(params).then(result => result.data);
+    saveUpdateClassScheduling(params) {
+        return this.dataService.saveUpdateClassScheduling(params).then(result => result.data);
     }
 }
 

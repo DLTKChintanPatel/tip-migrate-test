@@ -1,4 +1,4 @@
-// LINT_TAG 493C77F4FA386CD1B4D2038ADCD38B2B5C2DD97208D7B06F651A1037A16249C4
+// LINT_TAG B201F0C3A2F2BDFACDBD4B4419A80B3D8CA096E0B82861C0C6FEDE0DC6BFC2D0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -67,6 +67,14 @@ class AuditTypeToCommonRelation extends ComponentController {
             this.domain.currentRecordIndex = this.domain.auditTypeList.length - 1;
             this.setRecord( this.domain.auditTypeList[this.domain.currentRecordIndex], this.Scope );
         }
+    }
+
+    allowPrev(){
+        return this.domain.auditTypeList && this.domain.auditTypeList.length && this.domain.currentRecordIndex > 0;
+    }
+
+    allowNext(){
+        return this.domain.auditTypeList && this.domain.auditTypeList.length && this.domain.currentRecordIndex < (this.domain.auditTypeList.length - 1) ;
     }
 }
 

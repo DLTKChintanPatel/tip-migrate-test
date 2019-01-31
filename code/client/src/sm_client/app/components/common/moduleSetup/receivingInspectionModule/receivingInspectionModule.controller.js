@@ -1,10 +1,10 @@
-// LINT_TAG 31084142A99E563FF554BD2B9DA000EF40F033A7D79D58119BF6DC72AFCDC806
+// LINT_TAG E969B0A55E6B8E60B4CBCA3638E8541B01B4AA5C63942F440284A2467EF9B0A8
 'use strict';
 var parentScope = {};
 var currentScope = {};
 
 import lodash from "lodash";
-class receivingInspectionModuleController {
+class ReceivingInspectionModuleController {
     constructor($stateParams, $state, $q, $scope, dataService) {
         this.name = 'receivingInspectionModule';
         this.dataService = dataService;
@@ -122,4 +122,4 @@ export function openReceivingInspectionModule(pageScope) {
     currentScope.initializeData();
 }
 
-export default receivingInspectionModuleController;
+export default ReceivingInspectionModuleController;

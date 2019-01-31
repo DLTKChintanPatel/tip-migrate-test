@@ -1,4 +1,4 @@
-// LINT_TAG 124C4BA5D20682E26F0EE77B996B68C6479BC38D4A5AAAD9B1D1FE9B69A3BF59
+// LINT_TAG E105EB055724A0F6943F39697E0E52384F7F3C266BBE6FDFDA9A2B463F07EA8A
 'use strict';
 import $log from 'hlog';
 import ClauseToCommonRelation from '../riClauseToCommonRelation.controller';
@@ -28,6 +28,7 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
         this.riClauseToCommonCritListGridData = [];
         this.commonCritListGridData = [];
         this.relatedCriteriaCodeList = [];
+        this.oldRecord = {};
         this.refreshMapSource();
         this.riClauseToCommonCritListGridConfig = this.getClauseToCommonCritGridConfig();
         this.gridcanupdate = !this.isScreenReadOnly;
@@ -70,6 +71,7 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
                     this.relationDataEdited = false;
                     if (this.riClauseToCommonCritListGridData.length) {
                         this.currentSelectedRecord = this.riClauseToCommonCritListGridData[0];
+                        this.selectedRelationIndex = 0;
                         this.changeSelectedRow();
                     }
                 }
@@ -86,7 +88,10 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
             pageSize: 10
         }
         gridConfig['height'] = 500
-
+        gridConfig.editing = {
+            "mode": 'cell',
+            "allowUpdating": 'vm.gridcanedit',
+        };
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results'
         }
@@ -96,8 +101,8 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
             superOnContentReady(e);  
             $log.info('onContentReady', e);
             let dataGrid = getGridInstance(this.riClauseToCommonCritListGridContainer);
-            let lastSelectedRow = self.currentSelectedRecord;
             let keys = dataGrid.getSelectedRowKeys();
+            let lastSelectedRow = self.currentSelectedRecord;
             if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                 e.component.selectRowsByIndexes(0);
             } else if (lastSelectedRow) {
@@ -122,17 +127,27 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
                 });
             }
         }
-        gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);
-            if (!this.currentSelectedRecord) {
-                this.currentSelectedRecord = e.selectedRowsData[0];
-            } else if (this.relationDataEdited) {
+         gridConfig['onRowClick'] = (e) => {
+             $log.info('onRowClick', e);
+             if (!this.relationDataEdited) {
+                 this.currentSelectedRecord = e.data;
+             }
+             this.changeSelectedRow();
+         }
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+            if (this.currentSelectedRecord != e.data && this.relationDataEdited) {
+                e.cancel = true;
+            } else if (e.data.businessUnit != this.userData.businessUnit) {
+                e.cancel = true;
+            } else {
+                this.currentSelectedRecord = e.data;
                 this.changeSelectedRow();
+                e.cancel = false;
+                this.oldRecord.amCommToCritPk = e.data.amCommToCritPk;
+                this.gridDataCopyBeforeInserting = angular.copy(this.riClauseToCommonCritListGridData);
             }
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-        }
+        };
         gridConfig['onRowPrepared'] = (e) => {
             $log.info('rowPrepared', e);
             if (e.rowType != 'data')
@@ -154,12 +169,42 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                 }
             });
+        };
+        gridConfig.onCellClick = (e) => {
+            if ((self.isScreenReadOnly) || (e.data && e.data.businessUnit != self.userData.businessUnit)) {
+                e.component.columnOption("critCode", "allowEditing", false);
+            } else {
+                e.component.columnOption("critCode", "allowEditing", true);
+            }
+            // if (self.relationDataEdited == false) {
+            //     self.selectedRelationIndex = self.riClauseToCommonCritListGridData.indexOf(e.data);
+            //     e.component.selectRowsByIndexes(self.selectedRelationIndex);
+            // } else {
+            //     e.cancel = true;
+            // }
+        }
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
+
+            if (e.dataField == "critCode") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    const currentCritCodes = self.riClauseToCommonCritListGridData.map(crit => crit.critCode);
+                    if (currentCritCodes.includes(args.value)) {
+                        self.warningMessage = self.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                        angular.element('#clauseCritWarningModal').modal('show');
+                    } else {
+                        e.row.data.critCode = args.value;
+                        self.relationDataEdited = true;
+                    }
+                };
+            }
         };
         return gridConfig;   
     }
@@ -222,6 +267,9 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
     openCommonCritGridFindForm(index) {
         let dataGrid = getGridInstance(this.riClauseToCommonCritListGridContainer);
         this.locationGridKey = dataGrid.getKeyByRowIndex(index);
+        if ((this.relationDataEdited || this.relationNewRecord) && this.currentSelectedRecord != this.locationGridKey) {
+            return;
+        }
         this.gridDataCopyBeforeInserting = angular.copy(this.riClauseToCommonCritListGridData);
         this.oldRecord = this.locationGridKey;
 
@@ -244,11 +292,12 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
                 this.locationGridKey.critCode = selectedCriterias[0].critCode;
                 this.locationGridKey.critDesc = selectedCriterias[0].critDesc;
                 this.locationGridKey.critCodeOrder = selectedCriterias[0].critCodeOrder;
-                this.locationGridKey.businessUnit = selectedCriterias[0].businessUnit;
+                this.locationGridKey.businessUnit = this.userData.businessUnit;
                 this.locationGridKey.origBusinessUnit = selectedCriterias[0].businessUnit;
                 this.locationGridKey.rStatus = 'A';
                 this.locationGridKey.clauseCode = this.domain.getCurrentClauseCodeData().clauseCode;
                 this.relationNewRecord = true;
+                this.relationDataEdited = true;
             } else {
                 const newCriterias = [];
                 for(let i=0;i<selectedCriterias.length ; i++){
@@ -302,7 +351,7 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
         }
         this.riClauseToCommonCritService.saveClauseToCommonCritData(params).then(data =>{
             if(data.message){
-                this.warningMessage = data.message
+                this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#clauseCritWarningModal').modal('show');
             }
             else{
@@ -390,7 +439,8 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
             critCode: '',
             critDesc: '',
             critCodeOrder: '',
-            origBusinessUnit: '',
+            origBusinessUnit: this.userData.businessUnit,
+            amCommToCritPk: 0,
             businessUnit: this.userData.businessUnit,
             clauseCode: this.domain.getCurrentClauseCodeData().clauseCode,
             rStatus: "A"
@@ -399,6 +449,7 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
         this.riClauseToCommonCritListGridData.push(newClauseToCommonCrit);
         this.refreshMapSource();
         this.currentSelectedRecord = newClauseToCommonCrit;
+        this.selectedRelationIndex = this.riClauseToCommonCritListGridData.length - 1;
         this.changeSelectedRow();
         this.relationDataEdited = true;
         this.relationNewRecord = true;
@@ -406,10 +457,12 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
 
     rowCancelChanges() {
         this.relationDataEdited = false;
-        this.riClauseToCommonCritListGridData = this.originalGridData;
+        this.relationNewRecord = false;
+        this.riClauseToCommonCritListGridData = angular.copy(this.originalGridData);
         this.refreshMapSource();
 
         if (this.riClauseToCommonCritListGridData.length) {
+            this.selectedRelationIndex = 0;
             this.currentSelectedRecord = this.riClauseToCommonCritListGridData[0];
             this.changeSelectedRow();
         }
