@@ -1,10 +1,11 @@
-// LINT_TAG FA0D069C8EFE75934A8CBA6E8C8F02644F433B7761EFECB1743AB9AB3D451556
+// LINT_TAG F8EE6BEEF4EFE7012805897864710D5729631E6FCFB896D10E26F8C93D153078
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var moduleType = "";
+var mutipleSelect = false;
 
 //possible module types (RI, IP, GT, AM, SN, TM, NC, CA)
 
@@ -71,16 +72,27 @@ class SkillLevelFindFormController{
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
             superOnContentReady(e);  
+
+            if ( mutipleSelect ) {
+                getGridInstance( this.skillLevelListGridContainer ).option( 'selection.mode', 'multiple' );
+            } else{
+                getGridInstance( this.skillLevelListGridContainer ).option( 'selection.mode', 'single' );
+            }
             var dataGrid = getGridInstance(this.skillLevelListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-                this.skillLevelRowData = e.component.getSelectedRowsData(0)[0];
+                if(!mutipleSelect){
+                    this.skillLevelRowData = e.component.getSelectedRowsData(0)[0];
+                }
             }     
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.skillLevelRowData = e.data;
+            if(!mutipleSelect){
+                this.skillLevelRowData = e.data;
+            }
+            
         }
         return gridConfig; 
     }
@@ -159,7 +171,15 @@ class SkillLevelFindFormController{
     }
 
     skillLevelGridClickOK(){
-        parentScope.skillLevelFindFormGridClickOK(this.skillLevelRowData);
+        if(!mutipleSelect){
+            parentScope.skillLevelFindFormGridClickOK(this.skillLevelRowData);
+        }
+        else{
+            let dataGrid = getGridInstance( this.skillLevelListGridContainer );
+            let selectedRows = dataGrid.getSelectedRowsData();
+            parentScope.skillLevelFindFormGridMutipleClickOK(selectedRows);
+        }
+
         angular.element("#skillLevelQuery").modal("hide")
     }
 
@@ -174,10 +194,20 @@ class SkillLevelFindFormController{
     }
 }
 
-export function openSkillLevelFindForm(pageScope, type){
+export function openSkillLevelFindForm(pageScope, type, selectionModeMultiple){
     angular.element('#skillLevelQueryTab').trigger('click');
     parentScope = pageScope;
     moduleType = type;
+    if ( selectionModeMultiple ) {
+        if ( selectionModeMultiple == true ) {
+            mutipleSelect = true;
+        }
+        else {
+            mutipleSelect = false;
+        }
+    } else {
+        mutipleSelect = false;
+    }
 }
 
 export default SkillLevelFindFormController;

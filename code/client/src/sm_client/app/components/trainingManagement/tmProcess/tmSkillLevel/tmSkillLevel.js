@@ -1,4 +1,4 @@
-// LINT_TAG BE51FB2F6FD913EAB144FB9018D3806584C893EB467FF6E1FE4D0185BDFFCB04
+// LINT_TAG 204FEFDD4517E9A1C9720A7C5315415ADC7AF69DB12DFE360FE93D3477CB513A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,10 +11,15 @@ import tmSkillLevelList from './tmSkillLevelList/tmSkillLevelList';
 import tmSkillLevelDetail from './tmSkillLevelDetail/tmSkillLevelDetail';
 import tmSkillLevelTraining from './tmSkillLevelTraining/tmSkillLevelTraining';
 import tmSkillLevelDomain from './tmSkillLevel.domain';
+import Grid from '../../../grid/grid';
+import * as dx from 'DevExpress';
+
 
 import 'angular-ui-sortable';
 
 let tmSkillLevel = angular.module('app.tmskilllevel', [
+    'dx',
+    'grid',
     'ui.router',
     'ui.bootstrap',
     tmSkillLevelQuery.name,

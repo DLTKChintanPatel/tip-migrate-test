@@ -1,4 +1,4 @@
-// LINT_TAG 5FD4E55A9959171D28B461119B570469D892154A6AFE63791BF217A213431ABD
+// LINT_TAG 131A3479554B8C72C9A858E9B113DA21302326867385C817FB3E296AEF932A09
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -283,7 +283,7 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
             }
         };
         gridConfig.onRowUpdating = ( e ) => {
-            if ( e.newData.currLevel ) {
+            if ( e.oldData.currLevel ) {
                 e.newData.prevLevel = e.oldData.currLevel ? e.oldData.currLevel : null;
             }
         };

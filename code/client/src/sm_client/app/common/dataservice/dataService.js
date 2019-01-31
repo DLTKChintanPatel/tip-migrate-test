@@ -1,4 +1,4 @@
-// LINT_TAG B896FFB4578CC70AE97D06AEC779BF119D3A5858AB02E16345DA7BFD4AD9391B
+// LINT_TAG A97A9C6C078B84DB013ED6D362CC74A894BBAD9EECF24501D2327CDD2FFA427C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6088,6 +6088,34 @@ class DataService {
 
     saveUpdateDeleteSkillLevelRecord(params){
         return this.doPut('/tm/saveUpdateDeleteTmSkillLevel', params);
+    }
+
+    getSkillLevelHistoryList(params){
+        return this.doPut('/tm/getSkillLevelHistoryList', params);
+    }
+
+    getPersonnelToSkillRelQueryResult(params){
+        return this.doPut('/tm/getPersonnelToSkillRelQueryResult', params);
+    }
+
+    getSkillLevelListByPersonnel(params){
+        return this.doPut('/tm/getSkillLevelListByPersonnel', params);
+    }
+
+    saveUpdateDeletePersonnelToSkillRel(params){
+        return this.doPut('/tm/saveUpdateDeletePersonnelToSkillRel', params);
+    }
+
+    getSkillToEmpTestList(params){
+        return this.doPut('/tm/getSkillToEmpTestList', params);
+    }
+
+    getTmPwadmin(params){
+        return this.doPut('/tm/tmPwadmin', params);
+    }
+
+    getTmEmptToSkillHistoryList(params){
+        return this.doPut('/tm/tmEmptToSkillHistoryList', params);
     }
 
     static factory($q, $http, restService) {
