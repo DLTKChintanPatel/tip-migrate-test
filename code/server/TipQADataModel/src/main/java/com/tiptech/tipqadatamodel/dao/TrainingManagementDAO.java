@@ -1,4 +1,4 @@
-// LINT_TAG 2B02BC2E444A319DDAF041CBCF6C46CB0A74174B734CFC5CBEC0B0A6D8313620
+// LINT_TAG CD5944B6C086FB39FF72EA51C15AFED6DD144A7C446FF2F7EE4DCD65C23DDE39
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -723,7 +723,7 @@ public class TrainingManagementDAO extends BaseDAO {
         return response;
     }
 
-    public String getSkillDesc(String skillLevel) {
+    public GInspSkillLevel getSkillLevel(String skillLevel) {
         if ("".equals(skillLevel)) {
             return null;
         }
@@ -737,6 +737,6 @@ public class TrainingManagementDAO extends BaseDAO {
             return null;
         }
 
-        return gInspSkillLevel.getSkillDesc();
+        return gInspSkillLevel;
     }
 }

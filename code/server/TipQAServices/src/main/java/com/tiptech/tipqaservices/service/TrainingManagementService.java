@@ -1,4 +1,4 @@
-// LINT_TAG 6F9630CF8C2871DEA1F3125FD2ED341A2A7BE0C50D0C5ACDD27B27B9967AC432
+// LINT_TAG 43491896196FA5874C47CF7FB23272C7969A1DED16C4660F5A9A5740BC49F6E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -628,15 +628,23 @@ public class TrainingManagementService {
 
         TmCourseTemplates tmCourseTemplate = request.getTmCourseTemplate();
         tmCourseTemplate.setBusinessUnit(request.getBusinessUnit());
+        tmCourseTemplate.setWhoModified(userInfo.getLoginId());
+        tmCourseTemplate.setDateModified(dateUtils.getCurrentDBDate());
 
-//        if (tmCourseTemplate != null && request.getTmCourseTemplate().getTmCourseTemplatesPk() != 0) {
-//            trainingManagementDAO.getTmCourseTemplate(tmCourseTemplate.getCourseId(), request.getBusinessUnit());
-//        }
+        GInspSkillLevel skillLevel = trainingManagementDAO.getSkillLevel(tmCourseTemplate.getSkillLevel());
+
+        if(skillLevel == null) {
+            throw new Exception("THE_SKILL_LEVEL_ENTERED_IS_NOT_VALID");
+        }
+
+        if (request.isMemoTextEdited()) {
+            tmCourseTemplate.setCtMtsn(memoService.saveMemoHtml("TM", request.getBusinessUnit(), request.getMemoText(), tmCourseTemplate.getCtMtsn()));
+        }
 
         trainingManagementDAO.saveUpdateTmCourseTemplate(tmCourseTemplate);
         tmCourseTemplate = trainingManagementDAO.getTmCourseTemplate(tmCourseTemplate.getCourseId(), request.getBusinessUnit());
         response.setTmCourseTemplate(new TmCourseTemplateDTO(tmCourseTemplate));
-        response.getTmCourseTemplate().setSkillLevelDesc(trainingManagementDAO.getSkillDesc(tmCourseTemplate.getSkillLevel()));
+        response.getTmCourseTemplate().setSkillLevelDesc(skillLevel.getSkillDesc());
 
         return response;
     }
