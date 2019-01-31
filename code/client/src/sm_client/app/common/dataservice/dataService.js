@@ -6204,6 +6204,10 @@ class DataService {
         return this.doPut('savetrainingmanagementmoduledata', params);
     }
 
+    saveOrUpdateInProcessInspectionModule(params) {
+        return this.doPut('saveinprocessinspectionmoduledata', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
