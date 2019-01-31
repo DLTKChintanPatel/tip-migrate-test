@@ -2211,18 +2211,6 @@ class AppController extends ComponentController {
                                         "name": lang.KEYWORD,
                                         "url": "app.keyword.keywordquery", 
                                         "accessType": this.userData.menuAccessMap["DMfrmGKeyword649"] ? this.userData.menuAccessMap["DMfrmGKeyword649"].accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('DMfrmDmCategoryCode649'),
-                                        "name": lang.DM_CATEGORY,
-                                        "url": "app.dashboard", //dummy one
-                                        "accessType": this.userData.menuAccessMap["DMfrmDmCategoryCode649"] ? this.userData.menuAccessMap["DMfrmDmCategoryCode649"].accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('DMfrmGKeyword649'),
-                                        "name": lang.KEYWORD,
-                                        "url": "app.dashboard", //dummy one
-                                        "accessType": this.userData.menuAccessMap["DMfrmGKeyword649"] ? this.userData.menuAccessMap["DMfrmGKeyword649"].accessType : "N"
                                     }
                                  ]
                             },
