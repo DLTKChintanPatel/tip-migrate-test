@@ -1,4 +1,4 @@
-// LINT_TAG D7DF0C185D753A83D8DAE61A267FE3976EB8EEA1BCC990CBD24FF5BCB62B45F0
+// LINT_TAG 58C6D53AFFE6231BB5290187E349DA6BDDEEAFE1F8306DADD9EA32F833670707
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.RiPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
+import com.tiptech.tipqadatamodel.domain.TmPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.GtAllowPairDTO;
@@ -600,6 +601,19 @@ public class SecurityDAO extends BaseDAO {
         }
 
         return amPwadmin;
+    }
+    
+    public TmPwadmin getTrainingManagementModuleData(String securityGroup, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TmPwadmin> criteria = builder.createQuery(TmPwadmin.class);
+        Root<TmPwadmin> root = criteria.from(TmPwadmin.class);
+        criteria.select(root).where(
+            builder.equal(root.get("securityGroup"), securityGroup),
+            builder.equal(root.get("businessUnit"), businessUnit)
+        );
+        TmPwadmin tmPwadmin = session.createQuery(criteria).uniqueResult();
+        return tmPwadmin;
     }
 
     public DmPwadmin getDocumentManagementModuleData(String securityGroup, String businessUnit) {

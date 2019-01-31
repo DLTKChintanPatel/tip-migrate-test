@@ -1,4 +1,4 @@
-// LINT_TAG CA38949F3C40E9D00E6219E10D46AD846D7E8F83F0040A0FD02160B3912BDB42
+// LINT_TAG CA87DBE3BDB23B6828DC7C61FF3D09A408B2B6F0370F7C35FDF9990A6149153F
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -18,10 +18,12 @@ import com.tiptech.tipqadatamodel.dto.SaveDocumentManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceivingInspectionModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveTrainingManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -146,6 +148,9 @@ public class AccessController {
                 case "DM":
                     response = accessService.getDocumentManagementModuleData(request);
                     break;
+                case "TM":
+                    response = accessService.getTrainingManagementModuleData(request);
+                    break;
                 default:
                     break;
             }
@@ -212,6 +217,20 @@ public class AccessController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ChPwadminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/savetrainingmanagementmoduledata", method = RequestMethod.PUT)
+    public TmPwAdminResponseDTO saveOrUpdateTrainingManagementModule(@RequestBody SaveTrainingManagementModuleDTO request){
+        TmPwAdminResponseDTO response = null;
+        try{
+            response = accessService.saveOrUpdateTrainingManagementModule(request);
+        }catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new TmPwAdminResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

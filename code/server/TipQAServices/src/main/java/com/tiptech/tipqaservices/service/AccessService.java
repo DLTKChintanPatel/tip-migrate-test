@@ -1,4 +1,4 @@
-// LINT_TAG 41DB14E722842485BF503E2CBC323FE77BA39D441397E381839AAB44186FC9
+// LINT_TAG EBCD4CEA13BAF9630258E5A0B8A838A6BED3A7CBBCAF0302CCCAF373A2F1EB97
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,8 +26,10 @@ import com.tiptech.tipqadatamodel.dto.SaveDocumentManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceivingInspectionModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveTrainingManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
@@ -165,6 +167,20 @@ public class AccessService {
         dmPwAdminResponseDTO response = new dmPwAdminResponseDTO();
         response.setDmPwadmin(
                 securityDAO.saveOrUpdateDocumentManagementModule(request.getDmPwadmin()));
+        return response;
+    }
+
+    
+    public TmPwAdminResponseDTO getTrainingManagementModuleData(ModuleSetupRequestDTO request) {
+        TmPwAdminResponseDTO response = new TmPwAdminResponseDTO();
+        response.setTmPwAdmin(securityDAO.getTrainingManagementModuleData(request.getSecurityGroup(), request.getBusinessUnit()));
+        return response;
+    }
+    
+    public TmPwAdminResponseDTO saveOrUpdateTrainingManagementModule(SaveTrainingManagementModuleDTO request){
+        TmPwAdminResponseDTO response = new TmPwAdminResponseDTO();
+        securityDAO.saveOrUpdate(request.getTmPwAdmin());
+        response.setTmPwAdmin(securityDAO.getTrainingManagementModuleData(request.getTmPwAdmin().getSecurityGroup(), request.getTmPwAdmin().getBusinessUnit()));
         return response;
     }
 
