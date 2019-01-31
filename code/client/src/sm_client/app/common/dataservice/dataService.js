@@ -1,4 +1,4 @@
-// LINT_TAG 8BF56CB3D14161D14591FE6936EF1848772E54E4E621A789BFAE77F52A3CA17
+// LINT_TAG 20AEE9CD96B147E6C079C023C0161B9C9CB1B21B4F8816F8BE4AE37A990B497D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6172,6 +6172,9 @@ class DataService {
         return this.doPut('savedocumentmanagementmoduledata', params);
     }
 
+    saveOrUpdateTrainingManagementModule(params){
+        return this.doPut('savetrainingmanagementmoduledata', params);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
