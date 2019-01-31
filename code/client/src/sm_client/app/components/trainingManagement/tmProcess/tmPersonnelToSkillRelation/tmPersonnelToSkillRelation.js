@@ -1,4 +1,4 @@
-// LINT_TAG 4BFDC066075BB5557B5609D121D0AAE2E77F5D0E303B3A3B7C9E000BFF3421BA
+// LINT_TAG 87AFD233694DDB91853902A5DC141B934465A150558BCE9425E104D9A2AEB283
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -7,8 +7,8 @@ import tmPersonnelToSkillRelationComponent from './tmPersonnelToSkillRelation.co
 import 'angular-sanitize';
 import tmPersonnelToSkillRelationService from './tmPersonnelToSkillRelation.svc';
 import tmPersonnelToSkillRelationQuery from './tmPersonnelToSkillRelationQuery/tmPersonnelToSkillRelationQuery';
-// import tmPersonnelToSkillRelationList from './tmPersonnelToSkillRelationList/tmPersonnelToSkillRelationList';
-// import tmPersonnelToSkillRelationDetail from './tmPersonnelToSkillRelationDetail/tmPersonnelToSkillRelationDetail';
+import tmPersonnelToSkillRelationList from './tmPersonnelToSkillRelationList/tmPersonnelToSkillRelationList';
+import tmSkillRelationList from './tmSkillRelationList/tmSkillRelationList';
 // import tmPersonnelToSkillRelationTraining from './tmPersonnelToSkillRelationTraining/tmPersonnelToSkillRelationTraining';
 import tmPersonnelToSkillRelationDomain from './tmPersonnelToSkillRelation.domain';
 
@@ -18,9 +18,8 @@ let tmPersonnelToSkillRelation = angular.module('app.tmpersonneltoskillrelation'
     'ui.router',
     'ui.bootstrap',
     tmPersonnelToSkillRelationQuery.name,
-    // tmPersonnelToSkillRelationList.name,
-    // tmPersonnelToSkillRelationDetail.name,
-    // tmPersonnelToSkillRelationTraining.name
+    tmPersonnelToSkillRelationList.name,
+    tmSkillRelationList.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

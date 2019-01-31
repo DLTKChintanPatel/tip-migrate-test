@@ -283,7 +283,7 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
             }
         };
         gridConfig.onRowUpdating = ( e ) => {
-            if ( e.newData.currLevel ) {
+            if ( e.oldData.currLevel ) {
                 e.newData.prevLevel = e.oldData.currLevel ? e.oldData.currLevel : null;
             }
         };

@@ -1,4 +1,4 @@
-// LINT_TAG CB9E1BF8714B7D9CAA6AEEA92358B7D992FE426A3344944B2E5971B97AB5EF46
+// LINT_TAG E9B7F64E7E8355EC91B38F9549E42EEC19D5FFD246783AD6578D9D7409199918
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelationController from '../tmPersonnelToSkillRelation.controller';
@@ -40,7 +40,7 @@ class TmPersonneltoSkillRelationQueryController extends TmPersonnelToSkillRelati
             this.initializeVariables();
         }
 
-        this.domain.setCurrentGridResults(this.domain.tmSkillLevelGridData);
+        this.domain.setCurrentGridResults(this.domain.tmPersonnelToSkillRelGridData);
 
     }
 
@@ -85,10 +85,10 @@ class TmPersonneltoSkillRelationQueryController extends TmPersonnelToSkillRelati
             lastName: this.domain.queryObject.lastName,
             deptNumber: this.domain.queryObject.deptNumber,
             supervisor: this.domain.queryObject.supervisor,
-            dateSkillObtained: this.domain.queryObject.dateSkillObtained,
-            dateSkillExpires: this.domain.queryObject.dateSkillExpires,
             designationAchieved: this.domain.queryObject.designationAchieved,
             documentAchieved: this.domain.queryObject.documentAchieved,
+            dateSkillExpires: this.domain.queryObject.dateSkillExpires ? this.dateToFrmtDate(this.domain.queryObject.dateSkillExpires) : this.domain.queryObject.dateSkillExpires,
+            dateSkillObtained: this.domain.queryObject.dateSkillObtained ? this.dateToFrmtDate(this.domain.queryObject.dateSkillObtained) : this.domain.queryObject.dateSkillObtained,
             skillRequired: this.domain.queryObject.skillRequired ? (this.domain.queryObject.skillRequired == true ? "T" : "F") :  this.domain.queryObject.skillRequired == false? 'F': this.domain.queryObject.skillRequired,
             appliesToAm: this.domain.queryObject.appliesToAm ? (this.domain.queryObject.appliesToAm == true ? "T" : "F") :  this.domain.queryObject.appliesToAm == false? 'F': this.domain.queryObject.appliesToAm,
             appliesToNc: this.domain.queryObject.appliesToNc ? (this.domain.queryObject.appliesToNc == true ? "T" : "F") :  this.domain.queryObject.appliesToNc == false? 'F': this.domain.queryObject.appliesToNc,
@@ -99,7 +99,7 @@ class TmPersonneltoSkillRelationQueryController extends TmPersonnelToSkillRelati
             appliesToIp: this.domain.queryObject.appliesToIp ? (this.domain.queryObject.appliesToIp == true ? "T" : "F") :  this.domain.queryObject.appliesToIp == false? 'F': this.domain.queryObject.appliesToIp,
             appliesToTm: this.domain.queryObject.appliesToTm ? (this.domain.queryObject.appliesToTm == true ? "T" : "F") :  this.domain.queryObject.appliesToTm == false? 'F': this.domain.queryObject.appliesToTm,
         }
-        this.tmPersonnelToSkillRelationQueryService.getPersonnelToSkillRelationQueryResult(params).then(data =>{
+        this.tmPersonnelToSkillRelationQueryService.getPersonnelToSkillRelQueryResult(params).then(data =>{
             if(data.message){
                 this.warningMessage = data.message;
                 angular.element("#tmPersonnelToSkillRelationQueryWarningModal").modal("show")
@@ -107,10 +107,10 @@ class TmPersonneltoSkillRelationQueryController extends TmPersonnelToSkillRelati
             else{
                 this.domain.clear();
                 // this.domain.headerFlagsReset();
-                this.domain.tmSkillLevelGridData = data.gInspSkillLevel;
+                this.domain.tmPersonnelToSkillRelGridData = data.personnelToSkillRelList;
                 this.domain.newQueryExecuted = true;
                 this.domain.modifiedCritRecord = null;
-                // this.$state.go( 'app.trainingmanagement.tmskilllevel.tmskilllevellist' );
+                this.$state.go( 'app.trainingmanagement.tmpersonneltoskillrelation.tmpersonneltoskillrelationlist' );
             }
         })
     }

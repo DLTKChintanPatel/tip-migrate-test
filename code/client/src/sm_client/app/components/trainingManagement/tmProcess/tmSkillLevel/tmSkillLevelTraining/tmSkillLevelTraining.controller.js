@@ -1,4 +1,4 @@
-// LINT_TAG F33C438D1A4DA4799B0F40ECBC54CC530663153DC46FADADAA9AB00C8B7560F0
+// LINT_TAG EC6C62658FCF6D06F7BA9C3221BFF28BD1744932A46D583A97AFFEA699AF6510
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -293,7 +293,7 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         this.dataChangedInApplicableProcGrid();
     }
 
-    deleteDataApplicableProc () {
+    deleteRowAppcProc( ) {
         let dataGrid = getGridInstance( this.applicableProcListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows ) {
@@ -302,8 +302,9 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
             angular.forEach( rowKeys, ( row ) => {
                 $log.info( 'clickDelete row', row );
                 let rIndex = gridGetRowIndexByKey( self.applicableProcListGridContainer, row );
-                gridDeleteRow( self.applicableProcListGridContainer, rIndex );
+                self.domain.applicableProcList.splice(rIndex, 1 );
             } );
+            self.dataChangedInApplicableProcGrid();
         }
     }
 
@@ -470,7 +471,7 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         this.dataChangedInPrereqSkillGrid();
     }
 
-    deleteDataPrereqSkill() {
+    deleteRowPrereqSkill( ) {
         let dataGrid = getGridInstance( this.preqSkillsReqListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows ) {
@@ -479,8 +480,9 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
             angular.forEach( rowKeys, ( row ) => {
                 $log.info( 'clickDelete row', row );
                 let rIndex = gridGetRowIndexByKey( self.preqSkillsReqListGridContainer, row );
-                gridDeleteRow( self.preqSkillsReqListGridContainer, rIndex );
+                self.domain.preqSkillsReqList.splice(rIndex, 1 );
             } );
+            self.dataChangedInPrereqSkillGrid();
         }
     }
 
@@ -629,7 +631,7 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         this.dataChangedInCourseTemplateGrid();
     }
 
-    deleteDataCourseTemp() {
+    deleteRowCourseTemp( ) {
         let dataGrid = getGridInstance( this.courseTempListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows ) {
@@ -638,8 +640,9 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
             angular.forEach( rowKeys, ( row ) => {
                 $log.info( 'clickDelete row', row );
                 let rIndex = gridGetRowIndexByKey( self.courseTempListGridContainer, row );
-                gridDeleteRow( self.courseTempListGridContainer, rIndex );
+                self.domain.courseTempList.splice(rIndex, 1 );
             } );
+            self.dataChangedInCourseTemplateGrid();
         }
     }
 
@@ -656,6 +659,18 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         if ( !this.isTmSkillLevelViewOnly() ) {
             this.domain.isGridDataModifiedCourseTempGrid = true;
             this.dataModified();
+        }
+    }
+
+    // Common delete call
+    deleteWarn (container, deleteFunction) {
+        let dataGrid = getGridInstance( container );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if ( selectedRows && selectedRows[0]) {
+            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_QUESTION
+            this.softWarningMessageClickYes = deleteFunction;
+            this.softWarningMessageClickNo = null;
+            angular.element("#tmSkillLevelTrainingYesNoParentWarningModal").modal("show");
         }
     }
 
