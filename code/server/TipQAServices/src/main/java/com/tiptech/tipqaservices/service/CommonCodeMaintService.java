@@ -1,4 +1,4 @@
-// LINT_TAG 4E88F84556ED9D9C8B950721DDBB3C3062B6CF3D4152183A9E7843E6428F63AA
+// LINT_TAG C4CAADE32891C5D4E55A7D71D9C5F5F2C9E1D2C8A77AAAC839BE529121CBB6BA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3370,16 +3370,13 @@ public class CommonCodeMaintService {
     }
 
     private void specialHandlingJoins(QueryOptionsDTO qOptions) {
-        List<String> joins = qOptions.getJoins();
         List<QuerySpecificDTO> specs = qOptions.getSpecialRequests();
         for(QuerySpecificDTO entry : specs) {
 
             switch(entry.getName()) {
                 case "SHAND_CRITERIA_TYPE":
-                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN GT_CAL_RESULT ")) {
-                        String join = "LEFT JOIN GT_CAL_RESULT ON GT_CAL_RESULT.GTSN = GT_CAL_RECORD.GTSN AND GT_CAL_RESULT.BUSINESS_UNIT = GT_CAL_RECORD.BUSINESS_UNIT";
-                        joins.add(join);
-                    }
+                    qOptions.addJoin("JOIN GT_CAL_RESULT ",
+                            "LEFT JOIN GT_CAL_RESULT ON GT_CAL_RESULT.GTSN = GT_CAL_RECORD.GTSN AND GT_CAL_RESULT.BUSINESS_UNIT = GT_CAL_RECORD.BUSINESS_UNIT");
                     break;
                 default:
                     break;
@@ -3482,7 +3479,7 @@ public class CommonCodeMaintService {
                     sb.append("AND (GT_CAL_RECORD.PM_COMPLETE = 'T') \n");
                     sb.append("AND (GT_PREVENT_MAINTENANCE_HIST.PM_DUE_DATE IS NOT NULL) \n");
                     String join = "INNER JOIN GT_PREVENT_MAINTENANCE_HIST ON (GT_PREVENT_MAINTENANCE_HIST.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM) \nAND (GT_PREVENT_MAINTENANCE_HIST.GTSN = GT_CAL_RECORD.GTSN) \nAND (GT_CAL_RECORD.BUSINESS_UNIT = GT_PREVENT_MAINTENANCE_HIST.BUSINESS_UNIT) ";
-                    qOptions.getJoins().add(join);
+                    qOptions.addJoin("JOIN GT_PREVENT_MAINTENANCE_HIST ", join);
                     break;
                 default:
                     break;
@@ -3490,7 +3487,10 @@ public class CommonCodeMaintService {
             if(req.getStrList() != null && !req.getStrList().isEmpty()) {
                 sb.append("AND (GT_PREVENT_MAINTENANCE_HIST.PM_TYPE IN ( ");
                 sb.append(StringHelper.stringListToSQLString(req.getStrList()));
-                sb.append(" ) \n");
+                sb.append(" ) ) \n");
+                String join = "INNER JOIN GT_PREVENT_MAINTENANCE_HIST ON (GT_PREVENT_MAINTENANCE_HIST.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM) \nAND (GT_PREVENT_MAINTENANCE_HIST.GTSN = GT_CAL_RECORD.GTSN) \nAND (GT_CAL_RECORD.BUSINESS_UNIT = GT_PREVENT_MAINTENANCE_HIST.BUSINESS_UNIT) ";
+                qOptions.addJoin("JOIN GT_PREVENT_MAINTENANCE_HIST ", join);
+
             }
         }
         if(StringUtils.isNotEmpty(req.getType())) {
@@ -3501,7 +3501,7 @@ public class CommonCodeMaintService {
         }
         String temp = gageAndToolService.buildGtTypeRoomLimits(pairs);
         if(StringUtils.isNotEmpty(temp)) {
-            qOptions.getCriteria().add(temp);
+            sb.append(temp);
         }
 
         List<GtProcessItemDTO> tlist = gtProcessDAO.queryGtProcessList(buList, qOptions, sb.toString());
