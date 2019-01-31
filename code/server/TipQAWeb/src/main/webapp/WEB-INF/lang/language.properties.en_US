@@ -8963,7 +8963,8 @@ ENTER_VALID_REPAIR_NUMBER = Please Enter Valid Repair Number
 PROBLEM_DESCRIPTION = Problem Description
 CUSTOMER_NUMBER = Customer Number
 SERVICE_REQUEST_NUMBER = Service Request Number
-QUANTITY_IN_WIP = Quantity in WIPASSET_TRANS_GROUP = - Asset Transactions -
+QUANTITY_IN_WIP = Quantity in WIP
+ASSET_TRANS_GROUP = - Asset Transactions -
 EMPLOYEE_CHECK_GROUP = - Employee Check Out/In -
 SUPPLIER_CHECK_GROUP = - Supplier Check Out/In -
 TRANSFERS_GROUP = - Transfers -
