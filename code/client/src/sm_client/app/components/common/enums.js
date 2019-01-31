@@ -1,4 +1,4 @@
-// LINT_TAG FA2AD64379E2BBC2D8F7357B6AA893804BB8CDA42680A852B1276C2A18C6388E
+// LINT_TAG ED32D8C441DEC289FA54D57395B17E8B02B93F344D655431014E7B39B94069BA
 'use strict';
 
 class Enums {
@@ -836,6 +836,10 @@ class Enums {
         // TM Course Template
         this.TM_COURSE_TEMPLATE_LIST_GRID_CONTAINER = 'tmCourseTemplateListGridContainer';
         this.TM_COURSE_TEMPLATE_LIST_GENERIC_NAME = 'tmCourseTemplateListGenericName';
+
+        this.MD_DEFECT_CODE_TO_DEFECT_RELATION_GRID_CONTAINER = 'mdDefectCodeToDefectRelationGridListContainer';
+        this.MD_FACTORY_CODE_TO_DEFECT_RELATION_GRID_CONTAINER = 'mdFactoryCodeToDefectRelationGridListContainer';
+        this.MD_PROJECT_CODE_TO_PROGRAM_RELATION_GRID_CONTAINER = 'mdProjectCodeToProgramRelationGridListContainer';
     }
 }
 

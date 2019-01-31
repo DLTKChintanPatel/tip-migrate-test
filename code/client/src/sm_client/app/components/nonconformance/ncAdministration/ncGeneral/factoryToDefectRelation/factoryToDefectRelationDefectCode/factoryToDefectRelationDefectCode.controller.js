@@ -1,4 +1,4 @@
-// LINT_TAG 4EFD19FF3C89E8362B24F97BD35ABB42EDFFE64415F2993B0D1325EE9FB0179B
+// LINT_TAG 340C507E80124D108BC27D2B925F2D70178D364BC0C82B4E8F3FDB5085CD793A
 'use strict';
 import $log from 'hlog';
 import factoryToDefectRelationController from '../factoryToDefectRelation.controller';
@@ -20,10 +20,10 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
         this.factoryToDefectRelationGridData = [];
         this.gridDataCopyBeforeInserting = [];
         this.oldRecord = {};
-        this.gridListContainer = 'gridListContainer';
+        this.gridListContainer = this.enums.MD_FACTORY_CODE_TO_DEFECT_RELATION_GRID_CONTAINER;
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.factoryCodeDefectData && this.domain.factoryCodeDefectData.length > 0) {
+        if (this.domain.factoryCodeDefectData && this.domain.factoryCodeDefectData.length > 0 && this.domain.selectedFactory.factoryCode == this.domain.factoryCodeDefectData[0].factoryCode) {
             this.factoryToDefectRelationGridData = this.domain.factoryCodeDefectData;
         } else if (this.domain.selectedFactory) {
             this.loadFactoryToDefectData();
@@ -33,7 +33,6 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
         this.relationNewRecord = false;
         this.disableDeleteButton = false;
         this.multiSelectDefectCodeFindForm = false;
-        this.newRec = 0;
         this.continueModel = [];
 
         if (!this.vari) {
@@ -45,8 +44,7 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
         $scope.$on('FACTORY_CODE_CHANGED', function (event, arg) {
             self.factoryToDefectRelationGridData = self.domain.factoryCodeDefectData;
             if (self.factoryToDefectRelationGridData && self.factoryToDefectRelationGridData.length > 0) {
-                self.selectedRelationIndex = 0;
-                self.selectedRelation = self.factoryToDefectRelationGridData[self.selectedRelationIndex];
+                self.selectedRelation = self.factoryToDefectRelationGridData[0];
                 let dataGrid = getGridInstance(self.gridListContainer);
                 dataGrid.selectRows(self.selectedRelation, false);
             }
@@ -95,6 +93,7 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
                         this.domain.factoryCodeDefectData = [];
                     }
                     this.factoryToDefectRelationGridData = this.domain.factoryCodeDefectData;
+                    this.selectedRelation = this.factoryToDefectRelationGridData[0] ? this.factoryToDefectRelationGridData[0] : {};
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
@@ -110,11 +109,9 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
             gFctryDfctRelPk: 0
         }
         this.factoryToDefectRelationGridData.push(params);
-        this.selectedRelationIndex = this.factoryToDefectRelationGridData.length - 1;
-        this.selectedRelation = this.factoryToDefectRelationGridData[this.selectedRelationIndex];
-        this.newRec = this.selectedRelationIndex;
+        this.selectedRelation = params;
         let dataGrid = getGridInstance(this.gridListContainer);
-        dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
+        dataGrid.selectRows(this.selectedRelation, false);
     }
 
     deleteDefectCodeRelation() {
@@ -136,19 +133,8 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
                 this.warningMessage = data.data.message;
                 angular.element('#factoryCodeToDefectRelWarningModal').modal('show');
             } else {
-                this.factoryToDefectRelationGridData.splice(this.selectedRelationIndex, 1);
-                if (this.factoryToDefectRelationGridData.length > 0) {
-                    if (this.selectedRelationIndex == 0) {
-                        this.selectedRelation = this.factoryToDefectRelationGridData[this.selectedRelationIndex];
-                    } else {
-                        this.selectedRelationIndex--;
-                        this.newRec = this.selectedRelationIndex;
-                        this.selectedRelation = this.factoryToDefectRelationGridData[this.selectedRelationIndex];
-                    }
-                    let dataGrid = getGridInstance(this.gridListContainer);
-                    dataGrid.selectRows(this.selectedRelation, false);
-                }
                 this.factoryToDefectRelationGridData = data.data.factoryDefectData;
+                this.selectedRelation = this.factoryToDefectRelationGridData[0] ? this.factoryToDefectRelationGridData[0] : {};
                 getGridInstance(this.gridListContainer).refresh();
             }
         });
@@ -168,6 +154,7 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
     }
 
     rowCancelChanges() {
+        this.selectedRelationIndex = this.factoryToDefectRelationGridData.indexOf(this.selectedRelation);
         if (this.relationNewRecord == true) {
             this.factoryToDefectRelationGridData.splice(this.selectedRelationIndex, 1);
             if (this.factoryToDefectRelationGridData.length > 0) {
@@ -175,7 +162,6 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
                     this.selectedRelation = this.factoryToDefectRelationGridData[this.selectedRelationIndex];
                 } else {
                     this.selectedRelationIndex--;
-                    this.newRec = this.selectedRelationIndex;
                     this.selectedRelation = this.factoryToDefectRelationGridData[this.selectedRelationIndex];
                 }
                 let dataGrid = getGridInstance(this.gridListContainer);
@@ -202,32 +188,32 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
         };
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            let dataGrid = getGridInstance(self.gridListContainer);
             var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && !self.newRec) {
+            let lastSelectedRow = self.selectedRelation;
+            if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                 e.component.selectRowsByIndexes(0);
-                self.selectedRelationIndex = 0;
-                self.selectedRelation = self.factoryToDefectRelationGridData[self.selectedRelationIndex];
-            } else {
-                e.component.selectRowsByIndexes(self.newRec);
+                self.selectedRelation = dataGrid.getKeyByRowIndex(0);
+            } else if (lastSelectedRow) {
+                dataGrid.selectRows(self.selectedRelation, false);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
             if (self.relationDataEdited == false) {
-                self.selectedRelationIndex = self.factoryToDefectRelationGridData.indexOf(e.selectedRowsData[0]);
-                self.selectedRelation = self.factoryToDefectRelationGridData[self.selectedRelationIndex];
-            } else {
-                e.component.selectRowsByIndexes(self.selectedRelationIndex);
+                self.selectedRelation = e.data;
             }
-            if ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
+            let dataGrid = getGridInstance(self.gridListContainer);
+            dataGrid.selectRows(self.selectedRelation, false);
+
+            if ((self.selectedRelation.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
             } else {
                 self.disableDeleteButton = false;
             }
-
-        };
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
         };
 
         gridConfig.onCellClick = (e) => {
@@ -239,20 +225,22 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
                 e.component.columnOption("defectCode", "allowEditing", true);
             }
             if (self.relationDataEdited == false) {
-                self.newRec = self.factoryToDefectRelationGridData.indexOf(e.data);
-                e.component.selectRowsByIndexes(self.newRec);
+                self.selectedRelationCopy = angular.copy(e.data);
             } else {
                 e.cancel = true;
             }
-            self.selectedRelationCopy = angular.copy(self.selectedRelation);
 
         }
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             var index = self.factoryToDefectRelationGridData.indexOf(e.data);
-            if (self.relationDataEdited == true && index != self.selectedRelationIndex) {
+            if (self.relationDataEdited == true && e.data != self.selectedRelation) {
                 e.cancel = true;
+            } else {
+                self.selectedRelation = e.data;
+                let dataGrid = getGridInstance(self.gridListContainer);
+                dataGrid.selectRows(self.selectedRelation, false);
             }
             self.oldRecord.gFctryDfctRelPk = e.data.gFctryDfctRelPk;
             self.gridDataCopyBeforeInserting = angular.copy(self.factoryToDefectRelationGridData);
@@ -307,6 +295,9 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
 
         let datagrid = getGridInstance(this.gridListContainer);
         this.LocationGridkey = datagrid.getKeyByRowIndex(index);
+        if (this.relationDataEdited && this.LocationGridkey != this.selectedRelation) {
+            return;
+        }
         this.gridDataCopyBeforeInserting = angular.copy(this.factoryToDefectRelationGridData);
         this.oldRecord = this.LocationGridkey;
 
@@ -339,7 +330,6 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
             this.LocationGridkey.businessUnit = data[0].businessUnit;
             this.LocationGridkey.origBusinessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
-            this.relationNewRecord = true;
         }
 
     }
@@ -348,7 +338,6 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
     saveFactoryToDefectRel(data) {
         this.relationDataEdited = false;
         this.relationNewRecord = false;
-        this.newRec = this.selectedRelationIndex;
 
         let params = {
             "gFctryDfctRel": [],
@@ -420,6 +409,7 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
                         this.multiSelectDefectCodeFindForm = false;
                     }
                     this.factoryToDefectRelationGridData = result.data.factoryDefectData;
+                    this.selectedRelation = this.factoryToDefectRelationGridData[0] ? this.factoryToDefectRelationGridData[0] : {};
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
