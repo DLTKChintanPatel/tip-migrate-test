@@ -1,4 +1,4 @@
-// LINT_TAG F17F33CA60849151108412DEB026296905C79AD1EC392E843439C1ED32C2C649
+// LINT_TAG 87D059C04BFD9915F88E3D35852D9B17A5FFED7496AE02FB0CF679549DAB563A
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
@@ -241,9 +241,9 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
                 self.selectedRelation = e.data;
                 let dataGrid = getGridInstance(self.gridListContainer);
                 dataGrid.selectRows(self.selectedRelation, false);
+                self.oldRecord.gprojectProgramRelPk = e.data.gprojectProgramRelPk;
+                self.gridDataCopyBeforeInserting = angular.copy(self.projectToProgramRelationGridData);
             }
-            self.oldRecord.gprojectProgramRelPk = e.data.gprojectProgramRelPk;
-            self.gridDataCopyBeforeInserting = angular.copy(self.projectToProgramRelationGridData);
         };
 
         let superCustomizeColumns = gridConfig.customizeColumns;

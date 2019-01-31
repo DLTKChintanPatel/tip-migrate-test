@@ -1,4 +1,4 @@
-// LINT_TAG 9610BE6FDA3F10B12B31ED0379DDE9C5792D32AE685B52065AB5B313D450FC71
+// LINT_TAG BCE3D381767259EE8DAE71814E50DACB019D6CEDF256A8E3F7BF91097AD13F11
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
@@ -238,9 +238,9 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
                 self.selectedRelation = e.data;
                 let dataGrid = getGridInstance(self.gridListContainer);
                 dataGrid.selectRows(self.selectedRelation, false);
+                self.oldRecord.gdefectLocRelPk = e.data.gdefectLocRelPk;
+                self.gridDataCopyBeforeInserting = angular.copy(self.defectLocationToDefectRelationGridData);
             }
-            self.oldRecord.gdefectLocRelPk = e.data.gdefectLocRelPk;
-            self.gridDataCopyBeforeInserting = angular.copy(self.defectLocationToDefectRelationGridData);
         };
 
         let superCustomizeColumns = gridConfig.customizeColumns;

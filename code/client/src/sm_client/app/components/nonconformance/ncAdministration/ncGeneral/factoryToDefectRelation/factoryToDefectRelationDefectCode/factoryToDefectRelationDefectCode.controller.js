@@ -1,4 +1,4 @@
-// LINT_TAG 340C507E80124D108BC27D2B925F2D70178D364BC0C82B4E8F3FDB5085CD793A
+// LINT_TAG 9974C989EC46FCBC7715302CF4197AAF40831E559184EA2F5E82F4B1B38A4EC2
 'use strict';
 import $log from 'hlog';
 import factoryToDefectRelationController from '../factoryToDefectRelation.controller';
@@ -241,9 +241,9 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
                 self.selectedRelation = e.data;
                 let dataGrid = getGridInstance(self.gridListContainer);
                 dataGrid.selectRows(self.selectedRelation, false);
+                self.oldRecord.gFctryDfctRelPk = e.data.gFctryDfctRelPk;
+                self.gridDataCopyBeforeInserting = angular.copy(self.factoryToDefectRelationGridData);
             }
-            self.oldRecord.gFctryDfctRelPk = e.data.gFctryDfctRelPk;
-            self.gridDataCopyBeforeInserting = angular.copy(self.factoryToDefectRelationGridData);
         };
 
         let superCustomizeColumns = gridConfig.customizeColumns;
