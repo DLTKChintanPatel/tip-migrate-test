@@ -1,4 +1,4 @@
-// LINT_TAG 20AEE9CD96B147E6C079C023C0161B9C9CB1B21B4F8816F8BE4AE37A990B497D
+// LINT_TAG 7213657D3C6BF8B982EDDD8EECCB891E882F420B7BF9FB3D71049A815B173C38
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5534,6 +5534,9 @@ class DataService {
     }
     queryGtProcessList(params) {
         return this.doPut("gt/queryGtProcess", params);
+    }
+    queryGtAssetTrans(params) {
+        return this.doPut("gt/queryAssetTrans", params);
     }
     getgtMasterRevisiomHistory(params) {
         return this.doPut("gt/getGtMasterHist", params);

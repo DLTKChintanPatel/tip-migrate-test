@@ -1,4 +1,4 @@
-// LINT_TAG 3E4BC4D3CE3CDF5D70F194A2D5C75D95043F650E42E96A31314BD08C1EE95F8E
+// LINT_TAG 823D61E54F55D45C33140F5ECB92DC858B0D1CD29C97CDB4BC77D8B61F2E382F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2917,7 +2917,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPageForGt('GTfrmViewToolGTTransactions233'),
                                         "name": lang.ASSET_TRANSACTION,
-                                        "url": "app.assettransaction.assettransactionquery",// app.gageandtool.gtprocess app.gageandtool.gtprocess
+                                        "url": "app.assettransaction.assettransactiongridview",// app.gageandtool.gtprocess app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap["GTfrmViewToolGTTransactions233"] ? this.userData.gtData.gtAccessMap["GTfrmViewToolGTTransactions233"].accessType : "N"
                                     }
                                 ]

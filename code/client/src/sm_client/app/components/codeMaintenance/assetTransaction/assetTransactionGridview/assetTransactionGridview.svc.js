@@ -1,9 +1,14 @@
-// LINT_TAG 7F086424A743B53FF4D783A8CB05AFA12D7F665EB4E6C66FA50C49D34097484B
+// LINT_TAG C9454078806BE366434B316482B15945C0FC7C9EDE7F65C5A0753FC328825C88
 'use strict';
 class assetTransactionGridViewService {
     constructor ( dataService ) {
         this.dataService = dataService;
     }
+
+    queryGtAssetTrans(params) {
+        return this.dataService.queryGtAssetTrans( params ).then( result => result.data );
+    }
+
     static factory ( dataService ) {
         return new assetTransactionGridViewService( dataService );
     }
