@@ -1,4 +1,4 @@
-// LINT_TAG 58C6D53AFFE6231BB5290187E349DA6BDDEEAFE1F8306DADD9EA32F833670707
+// LINT_TAG BA36F315A6C59C0F14F3DB1D996D7BB71560543A9A2073BF7B950854FD33433C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -602,15 +602,15 @@ public class SecurityDAO extends BaseDAO {
 
         return amPwadmin;
     }
-    
+
     public TmPwadmin getTrainingManagementModuleData(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<TmPwadmin> criteria = builder.createQuery(TmPwadmin.class);
         Root<TmPwadmin> root = criteria.from(TmPwadmin.class);
         criteria.select(root).where(
-            builder.equal(root.get("securityGroup"), securityGroup),
-            builder.equal(root.get("businessUnit"), businessUnit)
+                builder.equal(root.get("securityGroup"), securityGroup),
+                builder.equal(root.get("businessUnit"), businessUnit)
         );
         TmPwadmin tmPwadmin = session.createQuery(criteria).uniqueResult();
         return tmPwadmin;
@@ -653,6 +653,19 @@ public class SecurityDAO extends BaseDAO {
         }
 
         return dmPwadmin;
+    }
+
+    public IpPwadmin getInProcessInspectionModuleData(String securityGroup, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<IpPwadmin> criteria = builder.createQuery(IpPwadmin.class);
+        Root<IpPwadmin> root = criteria.from(IpPwadmin.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return (IpPwadmin) session.createQuery(criteria).uniqueResult();
     }
 
     //# Module Setup Methods Ends
