@@ -1,4 +1,4 @@
-// LINT_TAG 9951702DE35F47C7DD1451D2ABC1AF3FD5E5D9C9CAE03EBDF828206E08C8DDDD
+// LINT_TAG AAB7884E2E340316CE63CF151A90C834C959BB67BEE627AB1EB170E3246C9842
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,7 +10,8 @@ import ProgramFindForm from '../../../../../common/programFindForm/programFindFo
 
 let projecttoprogramrelationprogramcode = angular.module( 'projecttoprogramrelationprogramcode', [
     'ui.router',
-    'ui.bootstrap'
+    'ui.bootstrap',
+    ProgramFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
