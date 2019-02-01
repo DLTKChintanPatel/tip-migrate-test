@@ -1,3 +1,4 @@
+// LINT_TAG 23B2884DB12352AB032EFEFB334CF4983AA25DD2E5A7DAE246B05ABE22A81186
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -127,5 +128,15 @@ public class TmSkillLevelSaveUpdateDeleteRequestDTO extends BaseDTO{
         this.tmSkillToCourseTemplateList = tmSkillToCourseTemplateList;
     }
     
-    
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
 }

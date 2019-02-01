@@ -1,4 +1,4 @@
-// LINT_TAG 6AAB65FB9E7C03E5AC52F0D4384C024AEA3B056E79D3EA7224BFF5DFFF630C7C
+// LINT_TAG 520827C124313A0B801AC6F61F2138B37019F836A67FD745424C14328CE9D7C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,9 +86,9 @@ public class CaTaskPlanDAO extends BaseDAO{
         List<Object[]> queryResponse = query.list();
         for(Object item[] : queryResponse){
             CaTaskPlanTemplateLowerDTO task = new CaTaskPlanTemplateLowerDTO();
-            task.setTemplateLLSN((BigDecimal)item[0]);
+            task.setTemplateLlsn((BigDecimal)item[0]);
             task.setBusinessUnit((String)item[1]);
-            task.setTemplateULSN((BigDecimal)item[2]);
+            task.setTemplateUlsn((BigDecimal)item[2]);
             task.setCorrectCode((String)item[3]);
             task.setCorrectLongDesc((String)item[4]);
             task.setTaskPlanMTSN((BigDecimal)item[5]);
@@ -125,7 +125,7 @@ public class CaTaskPlanDAO extends BaseDAO{
         
         for(Object item[] : queryResponse){
                 CaTaskPlanTemplateUpperDTO task = new CaTaskPlanTemplateUpperDTO();
-                task.setTemplateULSN((BigDecimal)item[0]);
+                task.setTemplateUlsn((BigDecimal)item[0]);
                 task.setTemplateName((String)item[1]);
                 task.setTemplateDesc((String)item[2]);
                 task.setBusinessUnit((String)item[3]);
@@ -174,7 +174,7 @@ public class CaTaskPlanDAO extends BaseDAO{
         
         for(Object item[] : queryResponse){
                 CaTaskPlanTemplateUpperDTO task = new CaTaskPlanTemplateUpperDTO();
-                task.setTemplateULSN((BigDecimal)item[0]);
+                task.setTemplateUlsn((BigDecimal)item[0]);
                 task.setTemplateName((String)item[1]);
                 task.setTemplateDesc((String)item[2]);
                 task.setBusinessUnit((String)item[3]);

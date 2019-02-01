@@ -1,4 +1,4 @@
-// LINT_TAG DEA5670EF44DD6A332B54001278F1B80277322E4A09B1C9E91BE47CF1E6067E5
+// LINT_TAG BC66A41B7111661A86784659EDA752C0D16494123E4EA8B506374AE251085752
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,11 +6,13 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+
 /**
  *
  * @author Dhaivat
  */
-public class InspSkillLevelQueryRequestDTO {
+public class InspSkillLevelQueryRequestDTO extends BaseDTO{
     private String skillLevel;
     private String skillDesc;
     private String preSkillLevel;
@@ -129,5 +131,15 @@ public class InspSkillLevelQueryRequestDTO {
         this.appliesToTm = appliesToTm;
     }
     
-    
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
 }

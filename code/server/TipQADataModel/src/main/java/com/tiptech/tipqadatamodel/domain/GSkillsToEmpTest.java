@@ -1,4 +1,4 @@
-// LINT_TAG 1FDEE922817C082FD0CEF067857508B04DA61A820B3389575C4A2155E19DC038
+// LINT_TAG 976E731EC1A7D703CF79D19E2C99FD6B4BA28A93A05CC5B0C2752D2467FDF5F2
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -11,21 +11,21 @@ import java.util.Date;
 public class GSkillsToEmpTest  extends DomainBase {
 
 
-     private long GSkillsToEmpTestPk;
-     private String skillLevel;
-     private long pisn;
-     private String businessUnit;
-     private long classScheduleSn;
-     private String courseId;
-     private Date dateClassTaken;
-     private String instructorId;
-     private Date dateTestResultEntered;
-     private String whoEnteredTestResult;
-     private String testConsumed;
-     private String refresherCourseOnly;
-     private String testScore;
-     private Date dateTested;
-     private String testResults;
+     protected long GSkillsToEmpTestPk;
+     protected String skillLevel;
+     protected long pisn;
+     protected String businessUnit;
+     protected long classScheduleSn;
+     protected String courseId;
+     protected Date dateClassTaken;
+     protected String instructorId;
+     protected Date dateTestResultEntered;
+     protected String whoEnteredTestResult;
+     protected String testConsumed;
+     protected String refresherCourseOnly;
+     protected String testScore;
+     protected Date dateTested;
+     protected String testResults;
 
     public GSkillsToEmpTest() {
     }
