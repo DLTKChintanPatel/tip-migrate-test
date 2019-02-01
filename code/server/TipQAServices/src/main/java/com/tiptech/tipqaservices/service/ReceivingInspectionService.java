@@ -2209,10 +2209,10 @@ public class ReceivingInspectionService {
                     if(rec.getMeasure() != null) {
                         if(riNumResult.getMeasure() == null) {
                             riNumResult.setMeasure(rec.getMeasure());
-                            resultUpdated = true;
+                            numResChanged = true;
                         } else if(riNumResult.getMeasure().compareTo(rec.getMeasure()) != 0) {
                             riNumResult.setMeasure(rec.getMeasure());
-                            resultUpdated = true;
+                            numResChanged = true;
                         }
                     }
                     if(StringUtils.isNotEmpty(rec.getSerialNum())) {
