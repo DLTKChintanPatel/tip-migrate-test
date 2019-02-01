@@ -40,8 +40,9 @@ public class GDmItemMasterRelResponseDTO {
 
         this.dmsn = (BigDecimal) element[0];
         this.partNumber = (String) element[1];
-        this.whoModified = (String) element[2];
-        this.businessUnit = (String) element[3];
+        this.businessUnit = (String) element[2];
+        this.whoModified = (String) element[3];
+       
         this.dateModified = (element[4] != null) ? (Date) element[4] : null;
         this.dmsnBusinessUnit = (String) element[5];
         this.GDmItemMasterRelPk = (BigDecimal) element[6];

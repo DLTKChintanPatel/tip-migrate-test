@@ -31,6 +31,9 @@ public class GDmVendorRelDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
+    @Autowired
+    NativeQueryService nativeQueryService;
+
     public GDmVendorRel getGDmVendorRel(long dmsn, String supplier, String siteCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDmVendorRel.class);
@@ -92,17 +95,13 @@ public class GDmVendorRelDAO {
         }
         return isSuccess;
     }
-    
+
     public List<GDmVendorRelationRequestDTO> getGDmVendorRelList(String businessUnit, long dmsn) {
 
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT DISTINCT GDMV.G_DM_VENDOR_REL_PK,GDMV.DMSN,GDMV.SUPPLIER,GDMV.SITE_CODE ,GDMV.BUSINESS_UNIT,GDMV.WHO_MODIFIED,GDMV.DATE_MODIFIED,GDMV.DMSN_BUSINESS_UNIT,GV.V_NAME,GV.SR_CATEGORY,GV.V_TYPE  FROM G_DM_VENDOR_REL GDMV,G_VENDOR GV WHERE GDMV.SUPPLIER=GV.V_NUMBER AND GDMV.DMSN=:DMSN AND GDMV.DMSN_BUSINESS_UNIT=:DMSN_BUSINESS_UNIT ");
-
-        //Session session = sessionFactory.getCurrentSession();
-        Session session = sessionFactory.withOptions().interceptor(new DmInterceptor()).openSession();
-        
-        Query  nativequerySQLQuery = session.createSQLQuery(sql.toString());
-        //Query  nativequerySQLQuery= session.createQuery(sql.toString(), GDmVendorRel.class);
+        Session session = sessionFactory.getCurrentSession();
+        Query nativequerySQLQuery = session.createSQLQuery(sql.toString());
         List<GDmVendorRelationRequestDTO> result = new ArrayList<>();
         nativequerySQLQuery.setParameter("DMSN", dmsn);
         nativequerySQLQuery.setParameter("DMSN_BUSINESS_UNIT", businessUnit);
@@ -113,8 +112,7 @@ public class GDmVendorRelDAO {
         }
         return result;
     }
-    
-    
+
     public Boolean deleteGDmVendorsRel(GDmVendorRel req) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -128,5 +126,33 @@ public class GDmVendorRelDAO {
         query.setParameter("DMSN", req.getDmsn());
         query.executeUpdate();
         return true;
+    }
+
+    // This method is for testing Custom querys filtering 
+    public List<GDmVendorRelationRequestDTO> getGDmCustomVendorRelList(String businessUnit, long dmsn) {
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT DISTINCT GDMV.G_DM_VENDOR_REL_PK,GDMV.DMSN,GDMV.SUPPLIER,GDMV.SITE_CODE ,GDMV.BUSINESS_UNIT,GDMV.WHO_MODIFIED,GDMV.DATE_MODIFIED,GDMV.DMSN_BUSINESS_UNIT,GV.V_NAME,GV.SR_CATEGORY,GV.V_TYPE  FROM G_DM_VENDOR_REL GDMV,G_VENDOR GV WHERE GDMV.SUPPLIER=GV.V_NUMBER AND GDMV.DMSN=:DMSN AND GDMV.DMSN_BUSINESS_UNIT=:DMSN_BUSINESS_UNIT ");
+
+        Session session = sessionFactory.getCurrentSession();
+        List<Object[]> resultList = new ArrayList<>();
+
+        Query nativequerySQLQuery = session.createSQLQuery(sql.toString());
+        List<GDmVendorRelationRequestDTO> result = new ArrayList<>();
+        nativequerySQLQuery.setParameter("DMSN", dmsn);
+        nativequerySQLQuery.setParameter("DMSN_BUSINESS_UNIT", businessUnit);
+
+        resultList = nativequerySQLQuery.list();
+        List<Object[]> finalResultList = new ArrayList<>();
+        finalResultList = nativeQueryService.forCustomQuerysFilter(true, "HH", resultList); // Here static data we are giving for filtering
+        if (finalResultList.size() > 0) { // This code is temp only And we can reduce this code
+            resultList = finalResultList;
+        }
+
+        for (Object[] element : resultList) {
+            GDmVendorRelationRequestDTO record = new GDmVendorRelationRequestDTO(element);
+            result.add(record);
+        }
+        return result;
     }
 }
