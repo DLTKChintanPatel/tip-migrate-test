@@ -1,4 +1,4 @@
-// LINT_TAG E1AB2F02065FCBD58B0E6017938AECBC4239E821E3F91B701FAEAB06E00B16F0
+// LINT_TAG 39B2885E01A9DFCE5350532D3D2724C3CDE8A5B783AA4B2F4EC71FEC0F86BA64
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -180,7 +180,7 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
                     col.lookup = {
                         "dataSource": [
                             { "key": 'AUTO', "value": 'AUTO' },
-                            { "key": 'Z1.4', "value": 'Z14' },
+                            { "key": 'Z14', "value": 'Z14' },
                             { "key": '1916', "value": '1916' } ],
                         "valueExpr":   'key',
                         "displayExpr": 'value'
@@ -222,11 +222,19 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
             $log.info( 'onEditorPreparing', e );
             if ( e.parentType == 'dataRow' ) {
                 let rowData = e.row.data;
+                let filterValue  = null;
+                if(rowData) {
+                    if(rowData.planCode == "Z14") {
+                        filterValue = ["sampleType", "=", "Z1.4"];
+                    } else {
+                        filterValue = ["sampleType", "=", rowData.planCode];
+                    }
+                }
                 if ( e.dataField == 'currLevel' ) {
                         let self_ = this;
                         e.editorOptions.dataSource = {
                             store: self_.gAutoLevelList,
-                            filter: rowData ? ["sampleType", "=", rowData.planCode] : null
+                            filter: filterValue
                         };
                         // self_.columnValueChanged(e, "currLevel");
                 }

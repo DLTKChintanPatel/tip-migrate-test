@@ -1,4 +1,4 @@
-// LINT_TAG 541D09162B4BA736A68892D940F73B4899415358717A490596033A19266ABBF2
+// LINT_TAG A3EA7E2B58EADA72CD4A4C0B0C1039DBD0AC5F65E56CCA4E27DD35AC22C3A324
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -666,7 +666,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.critRecord.classification = this.rispecificcriteriadomain.ipSetup.dfltClassification ? this.rispecificcriteriadomain.ipSetup.dfltClassification : "";
         this.critRecord.firstarticle = this.rispecificcriteriadomain.ipSetup.dfltFirstarticle == "T" ? "T" : "F";
         this.critRecord.lotByLot = this.rispecificcriteriadomain.ipSetup.dfltLotByLot == "T" ? "T" : "F";
-        this.critRecord.rework = this.rispecificcriteriadomain.ipSetup.dfltRework == "T" ? "T" : "F";
+        this.critRecord.periodicInsp = "F";
+        this.critRecord.sourceInsp = "F";
+        this.critRecord.appliesToCertify = "F";
         this.critRecord.engineering = this.rispecificcriteriadomain.ipSetup.dfltEngineering == "T" ? "T" : "F";
         this.critRecord.partNumber = this.getPartNumberBasedOnState();
         this.critRecord.operationCode = null;

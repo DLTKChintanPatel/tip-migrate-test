@@ -1,4 +1,4 @@
-// LINT_TAG 8B3A18DEC9E0F3494CDEA06E6D08484A02C3DB0DBF52140BF0174DE164C57E73
+// LINT_TAG E7FA4BDE57C7BCD5DBBFA8B9CCCBC272283D033D5E2CD952F7715784EAD5F406
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -62,12 +62,15 @@ class RiSpecificCriteriaController extends ComponentController {
 
     getIpSetup () {
         if ( !this.domain.ipSetup ||  !this.domain.ipSetup.ipsetupSn ) {
-            this.dataService.getIpSetup( {} ).then( data => {
+            let params = {
+                businessUnit: this.userData.businessUnit
+            }
+            this.dataService.getRiSetup( params ).then( data => {
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
                     angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
                 } else {
-                    this.domain.ipSetup = data.data.ipSetup;
+                    this.domain.ipSetup = data.data.riSetup;
                 }
             } );
             this.updateHeaderInfo();
@@ -291,8 +294,8 @@ class RiSpecificCriteriaController extends ComponentController {
         let params = {
             "critRecord":           this.domain.modifiedCritRecord,
             "businessUnit":         this.userData.businessUnit,
-            "isCreating":           ( this.domain.modifiedCritRecord.ipCriteriaPk != 0 && this.domain.modifiedCritRecord.ipCriteriaPk > 0 ) ? false : true,
-            "isUpdating":           this.domain.modifiedCritRecord.ipCriteriaPk > 0 ? true : false,
+            "isCreating":           ( this.domain.modifiedCritRecord.riCriteriaPk != 0 && this.domain.modifiedCritRecord.riCriteriaPk > 0 ) ? false : true,
+            "isUpdating":           this.domain.modifiedCritRecord.riCriteriaPk > 0 ? true : false,
             "userAcceptedWarnings": this.domain.userAcceptedWarnings
         };
         this.dataService.saveRiCriteriaRecord( params ).then( data =>{

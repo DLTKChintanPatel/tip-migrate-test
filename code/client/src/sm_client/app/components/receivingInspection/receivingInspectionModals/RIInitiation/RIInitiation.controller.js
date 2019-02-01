@@ -1,4 +1,4 @@
-// LINT_TAG 405E1106E0A6EA8ABCE78EBCD1C9E73851C483C31D79CCE44B467AB2101BA6F3
+// LINT_TAG BE0774BE038FBCB6CBB164478662418530E652DB9AD0AA5A8856B6A07E7F804C
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -107,7 +107,7 @@ class RIInitiationController extends ReceivingInspectionController {
             });
         }
         this.setInspectParams();
-        this.siteCodeList = this.getSiteCode(this.inspectionParams.supplier);
+        this.updateSiteCode();
         this.getDefaultUIConfig();
         this.initUISortingOptions();
         this.assignUILayoutDataSources(this.criticalView);
@@ -261,7 +261,7 @@ class RIInitiationController extends ReceivingInspectionController {
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "dropdownselection" : this.siteCodeList
+                "dropdownselection" : 'siteCodeList'
             },
             {
                 "id": "iitypeInitiation",
@@ -301,6 +301,29 @@ class RIInitiationController extends ReceivingInspectionController {
                 "isValidationIconVisible": false
             },
         ];
+    }
+
+
+    updateSiteCode() {
+        if(this.inspectionParams && this.inspectionParams) {
+            this.inspectionParams.siteCodeList = [];
+            this.validateSupplierAndGetSiteCodes();
+        }
+    }
+
+    validateSupplierAndGetSiteCodes() {
+        if (this.inspectionParams && this.inspectionParams.supplier) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier": this.inspectionParams.supplier
+            };
+            this.dataService.getSupplierName(params).then(data => {
+                this.inspectionParams.siteCodeList = data.data.siteCodeList;
+                if (this.inspectionParams.siteCodeList && this.inspectionParams.siteCode && this.inspectionParams.siteCodeList.indexOf(this.inspectionParams.siteCode) < 0) {
+                    this.inspectionParams.siteCode = "";
+                }
+            });
+        }
     }
 
     inspectionTypeChanged() {

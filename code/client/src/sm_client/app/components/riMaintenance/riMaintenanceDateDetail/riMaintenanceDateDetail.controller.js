@@ -1,4 +1,4 @@
-// LINT_TAG 72FC17979DAED0FB39D0F95AD7079EEC52EBD5ED16603573F9CFD550D7985A76
+// LINT_TAG 278E59B66A76B53416739018C19795627380CAE09DEDCA26AA06895BFF67BB82
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -8,7 +8,8 @@ import {
     getToolBarConfig,
     initGridStateStoring,
     activatePivotGrid,
-    updatePivotGridConfig
+    updatePivotGridConfig,
+    gridSaveEditData
 } from '../../grid/grid.controller';
 
 import {
@@ -501,39 +502,41 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
     }
 
     saveDateDetailChanges() {
-        if(this.canSaveDateDetail()) {
-            let params = {
-                srReceiverRecord: angular.copy(this.editedDateDetail),
-                isNew: !this.editedDateDetail.srReceiverId,
-                businessUnit: this.userData.businessUnit
-            }
-            params.srReceiverRecord.scheduleDate = params.srReceiverRecord.scheduleDate ? this.dateToFrmtDate(params.srReceiverRecord.scheduleDate) : null;
-            params.srReceiverRecord.dateOrgPromised = params.srReceiverRecord.dateOrgPromised ? this.dateToFrmtDate(params.srReceiverRecord.dateOrgPromised) : null;
-            this.riMaintenanceDateDetailService.updateSaveSrReceiver(params).then(data => {
-                if(data.message) {
-                    this.handleSaveError(data.message);
-                } else if(data.srReceiverRecord) {
-                    if (Object.prototype.toString.call(data.srReceiverRecord.scheduleDate) !== "[object Date]") {
-                        data.srReceiverRecord.scheduleDate = new Date(data.srReceiverRecord.scheduleDate);
-                    }
-                    if (Object.prototype.toString.call(data.srReceiverRecord.dateOrgPromised) !== "[object Date]") {
-                        data.srReceiverRecord.dateOrgPromised = new Date(data.srReceiverRecord.dateOrgPromised);
-                    }
-                    for(let i = 0; i < this.riMaintenanceDateDetailListData.length; i++) {
-                        if(this.riMaintenanceDateDetailListData[i].srReceiverId == data.srReceiverRecord.srReceiverId) {
-                            this.riMaintenanceDateDetailListData.splice(i, 1, data.srReceiverRecord);
-                        }
-                    }
-                    setTimeout(() => {
-                        this.createMapSource();
-                        this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
-                        this.editedDateDetail = null;
-                        this.domain.subrecordIsEdited = false;
-                        this.origDateDetail = null;
-                    }, 0);
+        gridSaveEditData(this.riMaintenanceDateDetailListGridContainer).then(() => {
+            if(this.canSaveDateDetail()) {
+                let params = {
+                    srReceiverRecord: angular.copy(this.editedDateDetail),
+                    isNew: !this.editedDateDetail.srReceiverId,
+                    businessUnit: this.userData.businessUnit
                 }
-            });
-        }
+                params.srReceiverRecord.scheduleDate = params.srReceiverRecord.scheduleDate ? this.dateToFrmtDate(params.srReceiverRecord.scheduleDate) : null;
+                params.srReceiverRecord.dateOrgPromised = params.srReceiverRecord.dateOrgPromised ? this.dateToFrmtDate(params.srReceiverRecord.dateOrgPromised) : null;
+                this.riMaintenanceDateDetailService.updateSaveSrReceiver(params).then(data => {
+                    if(data.message) {
+                        this.handleSaveError(data.message);
+                    } else if(data.srReceiverRecord) {
+                        if (Object.prototype.toString.call(data.srReceiverRecord.scheduleDate) !== "[object Date]") {
+                            data.srReceiverRecord.scheduleDate = new Date(data.srReceiverRecord.scheduleDate);
+                        }
+                        if (Object.prototype.toString.call(data.srReceiverRecord.dateOrgPromised) !== "[object Date]") {
+                            data.srReceiverRecord.dateOrgPromised = new Date(data.srReceiverRecord.dateOrgPromised);
+                        }
+                        for(let i = 0; i < this.riMaintenanceDateDetailListData.length; i++) {
+                            if(this.riMaintenanceDateDetailListData[i].srReceiverId == data.srReceiverRecord.srReceiverId) {
+                                this.riMaintenanceDateDetailListData.splice(i, 1, data.srReceiverRecord);
+                            }
+                        }
+                        setTimeout(() => {
+                            this.createMapSource();
+                            this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
+                            this.editedDateDetail = null;
+                            this.domain.subrecordIsEdited = false;
+                            this.origDateDetail = null;
+                        }, 0);
+                    }
+                });
+            }
+        }); 
     }
 
     handleSaveError(message) {
