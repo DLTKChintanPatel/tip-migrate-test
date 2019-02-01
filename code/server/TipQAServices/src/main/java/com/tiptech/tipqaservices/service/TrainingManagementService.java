@@ -1,4 +1,4 @@
-// LINT_TAG E6517281E861D8875B433045FC977CBCBD22917CDF80B874B1702A9974E15D25
+// LINT_TAG C0EE4D3E1E24DE615C80242746E28AAF693DE9D51B37372C272C9D6FB5A5D105
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,7 @@ import com.tiptech.tipqadatamodel.dto.TmJobCodeToSkillLevelRelationDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TmpersonnelJobDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.EmployeeToSkillRelationHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelRequestDTO;
@@ -804,9 +805,18 @@ public class TrainingManagementService {
     
     public TmPersonnelMasterQueryListResponseDTO getPersonnelMasterQueryResultList(TmPersonnelMasterQueryListRequestDTO req) {
         TmPersonnelMasterQueryListResponseDTO response = new TmPersonnelMasterQueryListResponseDTO();
-        //List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        List<TmPersonnelDTO> tmPersonnelDTO =  trainingManagementDAO.getPersonnelMasterQueryResult(req);
-        response.setTmPersonnelDTO(tmPersonnelDTO);
+        List<TmPersonnelDTO> tmPersonnelDTOList =  trainingManagementDAO.getPersonnelMasterQueryResult(req);
+        if(tmPersonnelDTOList.size() > 0){
+            List<TmPersonnelDTO> resultList = new ArrayList<>();
+            for(TmPersonnelDTO tmPersonnelDTO: tmPersonnelDTOList){
+                List<TmpersonnelJobDTO> tmpersonnelJobDTOList = trainingManagementDAO.getTmPersonnelBumJob(tmPersonnelDTO.getPisn(), tmPersonnelDTO.getBusinessUnit());
+                    tmPersonnelDTO.setTmpersonnelJobDTO(tmpersonnelJobDTOList);
+                    resultList.add(tmPersonnelDTO);
+            }
+                response.setTmPersonnelDTO(resultList);
+                return response;
+        }
+        response.setTmPersonnelDTO(tmPersonnelDTOList);
         return response;
     }
 
