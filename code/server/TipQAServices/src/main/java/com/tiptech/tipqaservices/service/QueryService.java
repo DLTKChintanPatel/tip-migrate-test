@@ -1,4 +1,4 @@
-// LINT_TAG C9CD791636AD90882D9882D8E1B16CD264A3A4ED4149E5D0DCE9F920E0B39093
+// LINT_TAG B411F697D3CE5F62AD2ECE83D09FBFBDC78F1D2ACF9ACDE0CE179B4A197E6C6B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -472,7 +472,7 @@ public class QueryService {
                             dates = new HashMap<>();
                             dto.setDates(dates);
                         }
-                        List<String> dateres = processDate(dates, op, value, today, "QB"+extkey+"-", 1);
+                        List<String> dateres = processDate(dates, op, value, today, "QB"+extkey+"_", 1);
                         switch(dateres.size()) {
                             case 2:
                                 temp2 = dateres.get(1);

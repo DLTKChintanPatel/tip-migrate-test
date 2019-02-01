@@ -1,4 +1,4 @@
-// LINT_TAG B4AF4FE237E85EA2FAB877CC8CF968D4972768C065BED47FF809D7910D7C33E1
+// LINT_TAG E0B8AA2EEE87E5543A9C899AF945D6BEBEA23CAA45C6496190B91658FA45ABC8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -745,7 +745,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             ProjectProgramRelDTO obj = new ProjectProgramRelDTO();
             GProgramCode programCodeData = nonconformanceGeneralDAO.getProgramCodeData(projectProgramData.get(i).getProgramCode(), projectProgramData.get(i).getBusinessUnit());
             PropertyHelper.copyProperties(projectProgramData.get(i), obj);
-            obj.setProgramCode(programCodeData.getProgramDesc());
+            obj.setProgramDesc(programCodeData.getProgramDesc());
             res.add(obj);
         }
         response.setProjectProgramData(res);
