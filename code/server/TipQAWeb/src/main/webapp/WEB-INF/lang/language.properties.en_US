@@ -8911,7 +8911,6 @@ DATE_HIRED = Date Hired
 DATE_ASSIGNED = Date Assigned
 INSTRUCTOR = Instructor 
 ALLOW_PROCESS_FROM_WE = Allow Process from WE
-
 AUDIT_MANAGEMENT_SETUP = Audit Management Setup
 GENERAL_AM_SETUP = General AM Setup
 AUDIT_MANAGEMENT_AFTER_DATA_IS_PROCESSED = Audit Management After Data is Processed
@@ -8935,3 +8934,8 @@ SUPERVISOR_NAME = Supervisor Name
 DATE_NEXT_ASSESSMENT = Date Next Assessment
 DEVELOPMENT_PLAN_CREATED = Development Plan Created
 VALID_DRIVER_LICENSE = Valid Driver's License
+INSTRUCTOR_TYPE = Instructor Type
+SUPERVISOR_PERSONNEL_ID  = Supervisor(Personnel ID)
+JOB_CODES = Job Codes
+ASSESSED_BY = Assessed By
+DATE_ASSESSED = Date Assessed

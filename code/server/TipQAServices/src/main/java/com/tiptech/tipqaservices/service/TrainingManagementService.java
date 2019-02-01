@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveClassSchedulingRequestDTO;
 import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
+import com.tiptech.tipqadatamodel.domain.TmPersonnelBumJob;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassScheduleDTO;
@@ -36,6 +37,7 @@ import com.tiptech.tipqadatamodel.dto.TmJobCodeToSkillLevelRelationDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TmpersonnelJobDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelRequestDTO;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelResponseDTO;
@@ -613,9 +615,18 @@ public class TrainingManagementService {
     
     public TmPersonnelMasterQueryListResponseDTO getPersonnelMasterQueryResultList(TmPersonnelMasterQueryListRequestDTO req) {
         TmPersonnelMasterQueryListResponseDTO response = new TmPersonnelMasterQueryListResponseDTO();
-        //List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        List<TmPersonnelDTO> tmPersonnelDTO =  trainingManagementDAO.getPersonnelMasterQueryResult(req);
-        response.setTmPersonnelDTO(tmPersonnelDTO);
+        List<TmPersonnelDTO> tmPersonnelDTOList =  trainingManagementDAO.getPersonnelMasterQueryResult(req);
+        if(tmPersonnelDTOList.size() > 0){
+            List<TmPersonnelDTO> resultList = new ArrayList<>();
+            for(TmPersonnelDTO tmPersonnelDTO: tmPersonnelDTOList){
+                List<TmpersonnelJobDTO> tmpersonnelJobDTOList = trainingManagementDAO.getTmPersonnelBumJob(tmPersonnelDTO.getPisn(), tmPersonnelDTO.getBusinessUnit());
+                    tmPersonnelDTO.setTmpersonnelJobDTO(tmpersonnelJobDTOList);
+                    resultList.add(tmPersonnelDTO);
+            }
+                response.setTmPersonnelDTO(resultList);
+                return response;
+        }
+        response.setTmPersonnelDTO(tmPersonnelDTOList);
         return response;
     }
 }
