@@ -1,4 +1,4 @@
-// LINT_TAG 84E1F38984BA99951D5700E17560DCA88475823CDF8BC80D8D5D67DE99E78503
+// LINT_TAG 5E7C2D10F08744D02738B64E93A94FD8722CA2F0CC0FBD3EB8CFCEA980C10502
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -794,6 +794,7 @@ public class RiMasterDAO extends BaseDAO {
        cr.add(Restrictions.eq("siteCode", siteCode)); 
        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
        RiFirstRcptHist riFirstReceiptHist = (RiFirstRcptHist) cr.uniqueResult();
+       session.evict(riFirstReceiptHist);   //Detach object from hibernate so further update will not persist in database
        return riFirstReceiptHist;
     }
     
@@ -820,6 +821,7 @@ public class RiMasterDAO extends BaseDAO {
        cr.add(Restrictions.eq("siteCode", siteCode)); 
        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
        RiSkipLotHist riSkipLotHist = (RiSkipLotHist) cr.uniqueResult();
+       session.evict(riSkipLotHist); //Detach object from hibernate so further update will not persist in database
        return riSkipLotHist;
     }
     

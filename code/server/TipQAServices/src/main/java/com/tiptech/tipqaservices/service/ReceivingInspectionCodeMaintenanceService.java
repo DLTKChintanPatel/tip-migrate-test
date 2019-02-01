@@ -1,4 +1,4 @@
-// LINT_TAG E8B2A3FB7EE2F1D5A93DEDA8035FCBC5BFDD4182874731393A6C61940B64BACE
+// LINT_TAG F578587B5691A9C57745BD68C2EB0C548BD3A5AAFBA8F59AD2D31A427430AFB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dao.RiCommCritDAO;
 import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.RiFirstArticleDAO;
 import com.tiptech.tipqadatamodel.dao.RiMasterDAO;
+import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.RiClauseToCrit;
@@ -191,6 +192,9 @@ public class ReceivingInspectionCodeMaintenanceService {
     @Autowired
     private ItemDAO itemDAO;
     
+    @Autowired
+    private RiSetupDAO riSetupDao;
+    
     
     public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(RiCommonCritQueryRequestDTO request) {
         RiCommonCritListResponseDTO response = new RiCommonCritListResponseDTO();
@@ -292,9 +296,15 @@ public class ReceivingInspectionCodeMaintenanceService {
                 }
                 riCriteria.setSpcCritSn(spcService.createRiSpcComCriteria(spcCriteria));
             }
-            
+            RiSetup riSetup = riSetupDao.getSiConfig(requestData.getBusinessUnit());
             riCriteria.setCritDate(dateUtils.getCurrentDBDate());
             riCriteria.setWhoModified(userInfo.getLoginId());
+            if("F".equals(riSetup.getReqCritApproval()) || (!isNull(riCriteria.getIsApprovedByModified()) && riCriteria.getIsApprovedByModified().equals("T"))){
+                riCriteria.setDateApproved(dateUtils.getCurrentDBDate());
+                riCriteria.setCritStatus("A");
+                riCriteria.setApprovedBy(userInfo.getLoginId());
+                riCriteria.setIsApprovedByModified("F");
+            }
             if(request.isIsCreating() || request.isIsReactivating()){
                 if(request.isIsReactivating()){
                     riCriteria.setCritRev(maxRevCritHist.getCritRev() + 1);
@@ -305,11 +315,6 @@ public class ReceivingInspectionCodeMaintenanceService {
                 riCommCritDAO.saveRiCommonCriteriaAndHist(riCriteria, true);
             }
             else if(request.isIsUpdating() || request.isIsReactivating()){
-                if(!isNull(riCriteria.getIsApprovedByModified()) && riCriteria.getIsApprovedByModified().equals("T")){
-                    riCriteria.setDateApproved(dateUtils.getCurrentDBDate());
-                    riCriteria.setCritStatus("A");
-                    riCriteria.setIsApprovedByModified("F");
-                }
                 riCommCritDAO.saveRiCommonCriteriaAndHist(riCriteria, false);
             }
             riCriteria.setIsInstTextRevised("F");
@@ -471,7 +476,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                     riCriteria.setCritStatus("A");
                     riCriteria.setIsApprovedByModified("F");
                 }
-                riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, true);
+                riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, false);
             }
             riCriteria.setIsInstTextRevised("F");
             
@@ -1210,9 +1215,11 @@ public class ReceivingInspectionCodeMaintenanceService {
     }
     
     private void updateSkipLotData(RiSkipLotHist maxRevSkipLot, RiMaster recordToBeSaved) throws SQLException{
+        maxRevSkipLot.setDateModified(dateUtils.getCurrentDBDate());
+        recordToBeSaved.setSkipDateMod(dateUtils.getCurrentDBDate());
         if(maxRevSkipLot.getRiSkipLotHistPk() > 0){
             maxRevSkipLot.setRevision(maxRevSkipLot.getRevision() + 1);
-//            maxRevSkipLot.setRiSkipLotHistPk(0);
+            maxRevSkipLot.setRiSkipLotHistPk(0);
         }
         else{
             maxRevSkipLot.setRevision(1);
@@ -1234,15 +1241,16 @@ public class ReceivingInspectionCodeMaintenanceService {
         maxRevSkipLot.setManufacturer(recordToBeSaved.getManufacturer());
         maxRevSkipLot.setBusinessUnit(recordToBeSaved.getBusinessUnit());
         maxRevSkipLot.setWhoModified(userInfo.getLoginId());
-        maxRevSkipLot.setDateModified(dateUtils.getCurrentDBDate());
         recordToBeSaved.setSkipRev(maxRevSkipLot.getRevision());
-        recordToBeSaved.setSkipDateMod(dateUtils.getCurrentDBDate());
         recordToBeSaved.setSkipWhoMod(userInfo.getLoginId());
     }
     
     private void updateFirstRcptData(RiFirstRcptHist maxRevRcptData, RiMaster recordToBeSaved) throws SQLException{
+        maxRevRcptData.setDateModified(dateUtils.getCurrentDBDate());
+        recordToBeSaved.setFrstRcptDateMod(dateUtils.getCurrentDBDate());
         if(maxRevRcptData.getRiFirstRcptHistPk() > 0){
             maxRevRcptData.setRevision(maxRevRcptData.getRevision() + 1);
+            maxRevRcptData.setRiFirstRcptHistPk(0);
         }
         else{
             maxRevRcptData.setRevision(1);
@@ -1253,14 +1261,12 @@ public class ReceivingInspectionCodeMaintenanceService {
         maxRevRcptData.setManufacturer(recordToBeSaved.getManufacturer());
         maxRevRcptData.setBusinessUnit(recordToBeSaved.getBusinessUnit());
         maxRevRcptData.setWhoModified(userInfo.getLoginId());
-        maxRevRcptData.setDateModified(dateUtils.getCurrentDBDate());
         maxRevRcptData.setSiteCode(recordToBeSaved.getSiteCode());
         maxRevRcptData.setUseAsFirstRcpt(recordToBeSaved.getUseAsFirstRcpt());
         maxRevRcptData.setFirstDate(recordToBeSaved.getFirstDate());
         maxRevRcptData.setForceFOnNextR(recordToBeSaved.getForceFOnNextR());
         maxRevRcptData.setSiteCode(recordToBeSaved.getSiteCode());
         recordToBeSaved.setFrstRcptRev(maxRevRcptData.getRevision());
-        recordToBeSaved.setFrstRcptDateMod(dateUtils.getCurrentDBDate());
         recordToBeSaved.setFrstRcptWhoMod(userInfo.getLoginId());
     }
     

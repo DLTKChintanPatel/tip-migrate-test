@@ -1,4 +1,4 @@
-// LINT_TAG 796723EEDCB9CE4692E91D428350264D765E6530C1513C0DC674D399E79913B9
+// LINT_TAG F872C417D82147A2FAC83C337FCE1174B4285414A973EC1D14DF7CE53E72A00D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2298,9 +2298,9 @@ public class ReceivingDAO extends BaseDAO {
                 + "       RI_PRIORITY.ADDED_BY,\n");
 
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            sb.append("       AC_IDS_ADDED_BY.FIRSTNAME || ' ' || AC_IDS_ADDED_BY.LASTNAME,\n");
+            sb.append("       AC_IDS_ADDED_BY.FIRSTNAME || ' ' || AC_IDS_ADDED_BY.LASTNAME, \n");
         } else {
-            sb.append("       ISNULL(AC_IDS_ADDED_BY.FIRSTNAME, '') + ' ' + ISNULL(AC_IDS_ADDED_BY.LASTNAME, '') \n");
+            sb.append("       ISNULL(AC_IDS_ADDED_BY.FIRSTNAME, '') + ' ' + ISNULL(AC_IDS_ADDED_BY.LASTNAME, '') AS ADDED_BY_NAME, \n");
         }
 
         sb.append("       RI_PRIORITY.CLEAR_DATE,\n"
@@ -2310,7 +2310,7 @@ public class ReceivingDAO extends BaseDAO {
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sb.append("       AC_IDS_EDIT_BY.FIRSTNAME || ' ' || AC_IDS_EDIT_BY.LASTNAME,\n");
         } else {
-            sb.append("       ISNULL(AC_IDS_EDIT_BY.FIRSTNAME, '') + ' ' + ISNULL(AC_IDS_EDIT_BY.LASTNAME, '') \n");
+            sb.append("       ISNULL(AC_IDS_EDIT_BY.FIRSTNAME, '') + ' ' + ISNULL(AC_IDS_EDIT_BY.LASTNAME, '') AS EDITED_BY_NAME, \n");
         }
 
         sb.append("       RI_PRIORITY.INSP_PRIORITY,\n"
