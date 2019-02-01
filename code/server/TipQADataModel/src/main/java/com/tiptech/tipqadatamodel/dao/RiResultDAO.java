@@ -1,4 +1,4 @@
-// LINT_TAG 425A3C697AFE1398F0247181ED7A3DDB81D6589A9298B0F3C133A040A51D031A
+// LINT_TAG 4FA1F6C4B0186FF8FD8364B9D3694A284B4DE31079F9C923B3E2295AEEFA0DE0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiNumResult;
@@ -208,7 +208,7 @@ public class RiResultDAO extends BaseDAO {
         }
     }
 
-    public int deleteNumResult(Session session, Long riNumResultPk, String loginId) throws Exception {
+    public int deleteNumResult(Session session, long riNumResultPk, String loginId) throws Exception {
         int res = 0;
         RiNumResult riNumResult = getRiNumResult(session, riNumResultPk);
         if(riNumResult != null) {
