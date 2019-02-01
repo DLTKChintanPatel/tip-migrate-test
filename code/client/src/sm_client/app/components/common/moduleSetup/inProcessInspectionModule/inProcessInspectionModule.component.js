@@ -1,4 +1,4 @@
-// LINT_TAG 26054ED94E2032AB380B67CAA38D4EF1672F93A91E8F797956DC21CF4405CB4D
+// LINT_TAG C5BC1DDCBC3196EECA7BC33DD0C771FFFFECADF65B6A0541A15839651F3B2E54
 'use strict';
 import template from './inProcessInspectionModule.html!text';
 import controller from './inProcessInspectionModule.controller';
