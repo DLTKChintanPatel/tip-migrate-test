@@ -22,7 +22,10 @@ let ncDiscrepancy = angular.module('ncDiscrepancy', [
         $stateProvider
             .state('app.nonconformance.ncdiscrepancy', {
                 url: '/ncdiscrepancy',
-                template: '<ncdiscrepancy></ncdiscrepancy>'
+                template: '<ncdiscrepancy></ncdiscrepancy>',
+                params: {
+                    ncData : null
+                },
             });
     })
 .directive('ncdiscrepancy', ncDiscrepancyComponent)

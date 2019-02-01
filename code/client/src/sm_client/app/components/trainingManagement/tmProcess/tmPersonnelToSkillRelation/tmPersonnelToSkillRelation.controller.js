@@ -20,12 +20,7 @@ class TmPersonnelToSkillRelationController extends ComponentController {
             this.initLanguage( $timeout );
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
-            this.domain.viewOnly = false;
-        }else{
-            this.domain.viewOnly = true;
-        }
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
             self.vari = self.dataService.returnLanguage();

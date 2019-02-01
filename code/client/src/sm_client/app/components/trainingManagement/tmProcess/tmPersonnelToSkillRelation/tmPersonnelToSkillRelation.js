@@ -29,9 +29,7 @@ let tmPersonnelToSkillRelation = angular.module('app.tmpersonneltoskillrelation'
                 abstract: true,
                 url: '/tmpersonneltoskillrelation',
                 template: '<tmpersonneltoskillrelation></tmpersonneltoskillrelation>',
-                params: {
-                    accessType: null,
-                },
+
             });
     })
 .directive('tmpersonneltoskillrelation', tmPersonnelToSkillRelationComponent)

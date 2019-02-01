@@ -217,57 +217,60 @@ class IpInspectIdentController extends IpInspectController {
             self.myType =  self.iptypeparamsdomain.selectedListRow? self.iptypeparamsdomain.selectedListRow : null;
         }
         else{
-            self.myType = self.domain.getIsStateFromIpUIConfig() ? self.domain.ipType : self.domain.inspectDetails.ipTypeObj;
+            self.myType = self.domain.getIsStateFromIpUIConfig() ? self.domain.ipType : self.domain.inspectDetails? self.domain.inspectDetails.ipTypeObj : null;
         }
-        let tcode = self.myType.typeCode;
-        let typeRev = self.myType.typeRev;
-        
-        let loadCustomElementPromise = this.loadCustomElements();
-        Promise.all([loadCustomElementPromise]).then(() => {
-                let params = {
-                    "loginId":      self.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     tcode,
-                    "typeRev": 		   typeRev,
-                    "businessUnit": self.userData.businessUnit
-                };
-            //var self = this;
-            
-            super.loadUILayout( params ).then( result =>{
-                if ( result && angular.isString( result.layoutObject ) ) {
-                    let uiLayoutObj = angular.fromJson( result.layoutObject );
-                    if ( uiLayoutObj ) {
-                        $log.info( "Loading custom layout from server" );
-                        let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.criticalView,  uiLayoutObj.adminDrawerView]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([self.criticalView,  self.adminDrawerView]);
-                        if (uiLayoutObj.criticalView) {
-                            self.criticalView = self.mergeUiLayout(uiLayoutObj.criticalView, self.criticalView, allSavedElements, allDefaultElements);
-                        }
-                        if (uiLayoutObj.adminDrawerView) {
-                            self.adminDrawerView = self.mergeUiLayout(uiLayoutObj.adminDrawerView, self.adminDrawerView, allSavedElements, allDefaultElements);
-                        }
-                    } 
-                    // else {
-                    //     self.defaultUiFields();
-                    // }
-                } else {
-                    // self.defaultUiFields();
-                    $log.info( "using default UI Layout for screen:" + params.screenName );
-                    if ( result && result.message ) {
-                        $log.warn( "Error from server on uiLoad: ", result.message );
-                    }
-                }
+        if(self.myType ){
 
-                self.initUISortingOptions();
-                let combinedArrayOfAllSection = [ self.criticalView, self.adminDrawerView ];
-                self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
-                self.enableDisableShowHideFields( self );
-                self.assignViewDataSources( self.criticalView, self.adminDrawerView );
-                if (this.isFromIpUiConfig && this.userData.isWebAdmin) {
-                    this.uiConfigSetup(); //Only for IpType maintenance
-                }
-            } );
-        });
+            let tcode = self.myType.typeCode;
+            let typeRev = self.myType.typeRev;
+            
+            let loadCustomElementPromise = this.loadCustomElements();
+            Promise.all([loadCustomElementPromise]).then(() => {
+                    let params = {
+                        "loginId":      self.userData.loginId,
+                        "screenName":   this.name,
+                        "typeCode":     tcode,
+                        "typeRev": 		   typeRev,
+                        "businessUnit": self.userData.businessUnit
+                    };
+                //var self = this;
+                
+                super.loadUILayout( params ).then( result =>{
+                    if ( result && angular.isString( result.layoutObject ) ) {
+                        let uiLayoutObj = angular.fromJson( result.layoutObject );
+                        if ( uiLayoutObj ) {
+                            $log.info( "Loading custom layout from server" );
+                            let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.criticalView,  uiLayoutObj.adminDrawerView]);
+                            let allDefaultElements = super.createAndLoadLookUpMap([self.criticalView,  self.adminDrawerView]);
+                            if (uiLayoutObj.criticalView) {
+                                self.criticalView = self.mergeUiLayout(uiLayoutObj.criticalView, self.criticalView, allSavedElements, allDefaultElements);
+                            }
+                            if (uiLayoutObj.adminDrawerView) {
+                                self.adminDrawerView = self.mergeUiLayout(uiLayoutObj.adminDrawerView, self.adminDrawerView, allSavedElements, allDefaultElements);
+                            }
+                        } 
+                        // else {
+                        //     self.defaultUiFields();
+                        // }
+                    } else {
+                        // self.defaultUiFields();
+                        $log.info( "using default UI Layout for screen:" + params.screenName );
+                        if ( result && result.message ) {
+                            $log.warn( "Error from server on uiLoad: ", result.message );
+                        }
+                    }
+
+                    self.initUISortingOptions();
+                    let combinedArrayOfAllSection = [ self.criticalView, self.adminDrawerView ];
+                    self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
+                    self.enableDisableShowHideFields( self );
+                    self.assignViewDataSources( self.criticalView, self.adminDrawerView );
+                    if (this.isFromIpUiConfig && this.userData.isWebAdmin) {
+                        this.uiConfigSetup(); //Only for IpType maintenance
+                    }
+                } );
+            });
+        }
     }
 
     //**Draw red borders around required fields. */
@@ -889,6 +892,7 @@ class IpInspectIdentController extends IpInspectController {
         // special readonly
         self.lookUpUIElementById.ipsn.isReadOnly = true;
         self.lookUpUIElementById.typeCode.isReadOnly = true;
+        self.lookUpUIElementById.inspStatus.isReadOnly = true;
 
         // do conditional
         let elem;

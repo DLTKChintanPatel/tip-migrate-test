@@ -31,6 +31,7 @@ class IpInspectController extends ComponentController {
         this.domain = ipinspectdomain;
         this.ipInspectService = ipinspectservice;
         this.timeout = $timeout;
+        this.$state = $state;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.performNextOperation = null;
@@ -2481,7 +2482,12 @@ class IpInspectController extends ComponentController {
 
     navigateToCreate ( ncData ) {
         let params = { "ncData": ncData };
-        this.$state.go( 'app.shopfloorexecution.sfenonconformance.sfencdiscrepancy', params );
+        if(this.$state.current.name.includes("shopfloorexecution")){
+            this.$state.go( 'app.shopfloorexecution.sfenonconformance.sfencdiscrepancy', params );
+        }
+        else{
+            this.$state.go('app.nonconformance.ncdiscrepancy',params);
+        }
     }
 
     createNewNCFromIP ( ncNumber, inspectionData, nonconformanceListDto, selectedNcType ) {
@@ -2617,7 +2623,12 @@ class IpInspectController extends ComponentController {
                     angular.element( '#ipInspectWarn' ).modal( 'show' );
                 }
                 else{
-                    this.$state.go( "app.shopfloorexecution.sfeipinspect.sfeipinspectident", {},  { "reload": 'app.shopfloorexecution.sfeipinspect.sfeipinspectident' } );
+                    if(this.$state.current.name.includes("shopfloorexecution.sfeipinspect")){
+                        this.$state.go( "app.shopfloorexecution.sfeipinspect.sfeipinspectident", {},  { "reload": 'app.shopfloorexecution.sfeipinspect.sfeipinspectident' } );
+                    }
+                    else if(this.$state.current.name.includes("app.ipinspect")){
+                        this.$state.go( "app.ipinspect.ipinspectident", {},  { "reload": 'app.ipinspect.ipinspectident' } );
+                    }
                 }
             })
         }
