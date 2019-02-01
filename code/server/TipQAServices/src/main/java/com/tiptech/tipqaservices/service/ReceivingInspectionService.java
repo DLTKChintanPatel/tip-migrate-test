@@ -1,4 +1,4 @@
-// LINT_TAG 9D7055ED39F2E3887BF757F1EE5E394EE1F2AD3B9D361C57BFFFB406EACB76A1
+// LINT_TAG 1F42139964E43D929C39763437FE00D599434B769DCBC929FE9A9FD8098462A8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2003,10 +2003,11 @@ public class ReceivingInspectionService {
         RICriteriaRecordDTO first = ((data == null || data.isEmpty()) ? null : data.get(0));
 
         Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
-            tx = session.beginTransaction();
+        Session session = sessionFactory.openSession();
+        tx = session.beginTransaction();
+        try {
             tx.setTimeout(1000);
-
+            
             while(first != null) {
                 first = null;
                 List<RICriteriaRecordDTO> critData = new ArrayList<>();
@@ -2262,6 +2263,8 @@ public class ReceivingInspectionService {
                 tx.rollback();
             }
             throw (e);
+        } finally {
+            session.close();
         }
         //
         response.setRiCriteriaRecords(result);

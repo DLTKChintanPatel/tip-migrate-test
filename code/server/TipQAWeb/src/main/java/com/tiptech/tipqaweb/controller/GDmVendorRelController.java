@@ -84,5 +84,21 @@ public class GDmVendorRelController {
         }
         return gDmVendorRelList;
     }
+    
+    @RequestMapping(value = "/dm/getGDmCustomVendorRelList", method = RequestMethod.PUT) // This method is for testing custom querys for filtering the data
+    public List<GDmVendorRelationRequestDTO> getGDmCustomVendorRelList(@RequestBody GDmVendorRelRequestDTO req) throws Exception {
+        List<GDmVendorRelationRequestDTO> gDmVendorRelList = new ArrayList<>();
+         ResultDTO response = new ResultDTO();
+        try {
+            if (req != null) {
+                gDmVendorRelList = gDmVendorRelDAO.getGDmCustomVendorRelList(req.getBusinessUnit(), req.getDmsn());
+            }
+           
+        } catch (Exception e) { 
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return gDmVendorRelList;
+    }
 
 }
