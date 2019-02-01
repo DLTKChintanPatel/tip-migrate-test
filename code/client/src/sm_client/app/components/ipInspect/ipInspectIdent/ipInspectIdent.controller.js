@@ -911,14 +911,14 @@ class IpInspectIdentController extends IpInspectController {
             }
             elem.isReadOnly = self.myType.lockWorkSupervisorFld === 'T' ? true : false ;
             self.setElementState("workSupervisor", self.myType.lockWorkSupervisorFld, self.myType.workSupervisorValidate, "F");
-            self.addDisableElementToAdminDrawer(self.myType.workSupervisorValidate);
+            self.addDisableElementToAdminDrawer(self.myType.workSupervisorValidate, "workSupervisor");
             // partPlanner
             elem = self.lookUpUIElementById.partPlanner;
             elem.isVisible = true;
             if ( self.myType.plannerValidate == 'D' ) {
                 elem.isVisible = false;
             }
-            this.addDisableElementToAdminDrawer(self.myType.plannerValidate);
+            this.addDisableElementToAdminDrawer(self.myType.plannerValidate, "partPlanner");
 
             // manufacturing process ref
             elem = self.lookUpUIElementById.mfgProcessRef;
@@ -926,7 +926,7 @@ class IpInspectIdentController extends IpInspectController {
             if ( self.myType.manProcessRefValidate == 'D' ) {
                 elem.isVisible = false;
             }
-            this.addDisableElementToAdminDrawer(self.myType.manProcessRefValidate);
+            this.addDisableElementToAdminDrawer(self.myType.manProcessRefValidate, "mfgProcessRef");
             if(self.domain.inspectDetails.ipRec){
                 if ( self.domain.inspectDetails.ipRec.workOrder && self.myType.defaultManProcRefToWo === 'T' ) {
                     self.domain.inspectDetails.ipRec.mfgProcessRef = self.domain.inspectDetails.ipRec.workOrder;
@@ -948,7 +948,7 @@ class IpInspectIdentController extends IpInspectController {
                 elem.isRequired = true;
             }
             self.setElementState("partGroup", "F", self.myType.partgroupValidate, "F");
-            this.addDisableElementToAdminDrawer(self.myType.partgroupValidate);
+            this.addDisableElementToAdminDrawer(self.myType.partgroupValidate,"partGroup");
 
             // host order num
             elem = self.lookUpUIElementById.hostOrderNumber;
@@ -958,7 +958,7 @@ class IpInspectIdentController extends IpInspectController {
                 elem.isVisible = false;
             }
             self.setElementState("hostOrderNumber", "T", self.myType.hostOrderNumValidate, "F");
-            this.addDisableElementToAdminDrawer(self.myType.hostOrderNumValidate);
+            this.addDisableElementToAdminDrawer(self.myType.hostOrderNumValidate, "hostOrderNumber");
 
             // supplier part number
             elem = self.lookUpUIElementById.supplierPartNumber;
@@ -967,7 +967,7 @@ class IpInspectIdentController extends IpInspectController {
             if ( self.myType.supplierPartNumValidate == 'D' ) {
                 elem.isVisible = false;
             }
-            this.addDisableElementToAdminDrawer(self.myType.supplierPartNumValidate);
+            this.addDisableElementToAdminDrawer(self.myType.supplierPartNumValidate, "supplierPartNumber" );
 
             //manufacturing part number
             elem = self.lookUpUIElementById.mfgPartNumber;
@@ -976,7 +976,7 @@ class IpInspectIdentController extends IpInspectController {
             if ( self.myType.manPartNumValidate == 'D' ) {
                 elem.isVisible = false;
             }
-            this.addDisableElementToAdminDrawer(self.myType.manPartNumValidate);
+            this.addDisableElementToAdminDrawer(self.myType.manPartNumValidate, "mfgPartNumber");
 
             //fracas
             elem = self.lookUpUIElementById.fracasIdentifier;
@@ -985,7 +985,7 @@ class IpInspectIdentController extends IpInspectController {
             if ( self.myType.fracasIdValidate == 'D' ) {
                 elem.isVisible = false;
             }
-            this.addDisableElementToAdminDrawer(self.myType.fracasIdValidate);
+            this.addDisableElementToAdminDrawer(self.myType.fracasIdValidate, "fracasIdentifier");
 
             //product group
             elem = self.lookUpUIElementById.productGroup;
@@ -994,7 +994,7 @@ class IpInspectIdentController extends IpInspectController {
             if ( self.myType.productGroupValidate == 'D' ) {
                 elem.isVisible = false;
             }
-            this.addDisableElementToAdminDrawer(self.myType.productGroupValidate);
+            this.addDisableElementToAdminDrawer(self.myType.productGroupValidate, "productGroup");
 
             //product sub group
             elem = self.lookUpUIElementById.productSubgroup;
@@ -1003,7 +1003,7 @@ class IpInspectIdentController extends IpInspectController {
             if ( self.myType.productSubGroupValidate == 'D' ) {
                 elem.isVisible = false;
             }
-            this.addDisableElementToAdminDrawer(self.myType.productSubGroupValidate);
+            this.addDisableElementToAdminDrawer(self.myType.productSubGroupValidate,"productSubgroup");
 
             //sales order
             elem = self.lookUpUIElementById.salesOrderNumber;
@@ -1012,7 +1012,7 @@ class IpInspectIdentController extends IpInspectController {
             if ( self.myType.salesOrdNumValidate == 'D' ) {
                 elem.isVisible = false;
             }
-            this.addDisableElementToAdminDrawer(self.myType.salesOrdNumValidate);
+            this.addDisableElementToAdminDrawer(self.myType.salesOrdNumValidate,"salesOrderNumber");
 
             //sales order line
             elem = self.lookUpUIElementById.salesOrderLineNumber;
@@ -1021,7 +1021,7 @@ class IpInspectIdentController extends IpInspectController {
             if ( self.myType.salesOrdLineNumValidate == 'D' ) {
                 elem.isVisible = false;
             }
-            this.addDisableElementToAdminDrawer(self.myType.salesOrdLineNumValidate);
+            this.addDisableElementToAdminDrawer(self.myType.salesOrdLineNumValidate,"salesOrderLineNumber");
 
             //commodity code ref
             elem = self.lookUpUIElementById.commRefNum;
@@ -1031,7 +1031,7 @@ class IpInspectIdentController extends IpInspectController {
                 elem.isVisible = false;
             }
             self.setElementState("commRefNum", "F", self.myType.commCodeValidate, "F");
-            this.addDisableElementToAdminDrawer(self.myType.commCodeValidate);
+            this.addDisableElementToAdminDrawer(self.myType.commCodeValidate,"commRefNum");
 
             self.setElementState("partNumber", self.myType.editPn, self.myType.pnValidate, "F");
             self.setElementState("partGroup", "F", self.myType.partgroupValidate, "F");
@@ -1074,7 +1074,7 @@ class IpInspectIdentController extends IpInspectController {
         }
     }
 
-    addDisableElementToAdminDrawer(validateValue){
+    addDisableElementToAdminDrawer(validateValue, element){
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
