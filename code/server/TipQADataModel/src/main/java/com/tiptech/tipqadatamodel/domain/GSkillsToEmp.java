@@ -4,6 +4,10 @@ package com.tiptech.tipqadatamodel.domain;
 
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -23,6 +27,8 @@ public class GSkillsToEmp  extends DomainBase {
      protected long revision;
      protected Date dateExtended;
      protected String reasonModified;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      protected Date dateModified;
      protected String whoModified;
      protected String testScore;
