@@ -8961,3 +8961,4 @@ QUANTITY_IN_WIP = Quantity in WIPASSET_TRANS_GROUP = - Asset Transactions -
 EMPLOYEE_CHECK_GROUP = - Employee Check Out/In -
 SUPPLIER_CHECK_GROUP = - Supplier Check Out/In -
 TRANSFERS_GROUP = - Transfers -
+CORRECTIVE_ACTION_PREVENTATIVE_ACTION_DESCRIPTION = Corrective Action/Preventative Action Description
