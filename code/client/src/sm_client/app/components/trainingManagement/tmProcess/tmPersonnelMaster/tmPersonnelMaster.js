@@ -1,4 +1,4 @@
-// LINT_TAG D0AC555270FFB16FA7CC33E5289FB3FD6AF41C25E706B15BA75A61468C2679AA
+// LINT_TAG C61B760A02B2769AE2A8D8991AB488AA855ED583208BF3EEBCA1D85016D6A616
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,7 +9,7 @@ import tmPersonnelMasterService from './tmPersonnelMaster.svc';
 import tmPersonnelMasterQuery from './tmPersonnelMasterQuery/tmPersonnelMasterQuery';
 import tmPersonnelMasterList from './tmPersonnelMasterList/tmPersonnelMasterList';
 import tmBusinessUnit from './tmBusinessUnit/tmBusinessUnit';
-/* import tmScheduling from './tmScheduling/tmScheduling'; */
+import personnelMaster from './personnelMaster/personnelMaster'; 
 import tmPersonnelMasterDomain from './tmPersonnelMaster.domain';
 
 import 'angular-ui-sortable';
@@ -20,7 +20,7 @@ let tmPersonnelMaster = angular.module('app.tmpersonnelmaster', [
     tmPersonnelMasterQuery.name,
     tmPersonnelMasterList.name,
     tmBusinessUnit.name,
-    /* tmScheduling.name */
+    personnelMaster.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -29,9 +29,6 @@ let tmPersonnelMaster = angular.module('app.tmpersonnelmaster', [
             .state('app.trainingmanagement.tmpersonnelmaster', {
                 abstract: true,
                 url: '/tmpersonnelmaster',
-                // params: {
-                //     accessType: null,
-                // },
                 template: '<tmpersonnelmaster></tmpersonnelmaster>'
             });
     })
