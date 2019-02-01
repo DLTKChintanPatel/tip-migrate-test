@@ -1,4 +1,4 @@
-// LINT_TAG 45D6FAA34D8AC37704C0765DB2D480BBA2120F457148DE4E7161B2C0068457DE
+// LINT_TAG A7A9156722AEC05AF4E94759346E548D71594EE66E694884FD2636974786C42A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -99,7 +99,7 @@ class AssetClassifictaionFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'toolClass',
-                "caption": lang.ASSET_CLASSIFICATIONKS
+                "caption": lang.ASSET_CLASSIFICATION
             },
             {
                 "alignment": 'center',
@@ -178,8 +178,8 @@ class AssetClassifictaionFindFormController {
     }
 }
 
-export function openassetClassifictaionFindForm(pageScope, selectionModeMultiple) {
-    angular.element('#findlogQueryList').trigger('click');
+export function openAssetClassifictaionFindForm(pageScope, selectionModeMultiple) {
+    angular.element('#assetClassifictaionQuery').trigger('click');
     parentScope = pageScope;
 
     if (selectionModeMultiple) {
@@ -191,6 +191,7 @@ export function openassetClassifictaionFindForm(pageScope, selectionModeMultiple
     } else {
         multiSelect = false;
     }
+    // openTab(event, 'findassetClassifictaionQuery');
 }
 
 export default AssetClassifictaionFindFormController;

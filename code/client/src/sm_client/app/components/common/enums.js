@@ -1,4 +1,4 @@
-// LINT_TAG FA2AD64379E2BBC2D8F7357B6AA893804BB8CDA42680A852B1276C2A18C6388E
+// LINT_TAG 5C0AB041350D5EC239BE514CAD882DD700922B0D0615B1BE3F956EE6A873306B
 'use strict';
 
 class Enums {
@@ -133,6 +133,9 @@ class Enums {
 
         this.GT_PROCESS_LIST_GRID_CONTAINER = 'gtProcessListGridContainer';
         this.GT_PROCESS_LIST_GENERIC_NAME = 'gtProcessList';
+
+        this.GT_ASSET_TRANS_GRID_CONTAINER = 'gtAssetTransGridContainter';
+        this.GT_ASSET_TRANS_GENERIC_NAME = 'gtAssetTransactionsList';
 
         //SN
         this.SN_RANGE_GRID_CONTAINER = 'snRangeGridContainer';
@@ -609,6 +612,18 @@ class Enums {
         this.PRE_REQ_SKILL_LIST_GENERIC_NAME = "preqSkillsReqListGenericName";
         this.COUTRSE_TEMP_LIST_GRID_CONTAINER = "courseTempListGridContainer";
         this.COURSE_TEMP_LIST_GENERIC_NAME = "courseTempListGenericName";
+        this.TM_PERSONNEL_TO_SKILL_REL_GRID_CONTAINER = "tmPersonnelToSkilRelGridContainer";
+        this.TM_PERSONNEL_TO_SKILL_REL_LIST_GENERIC_NAME = "tmPersonnelToSkilRelGridGenericName";
+        this.TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER = "tmSkillLevelHistoryListGridContainer";
+        this.TM_SKILL_LEVEL_HISTORY_LIST_GENERIC_NAME = "tmSkillLevelHistoryListGenericName";
+        this.TM_SKILL_RELATION_BY_PERSONNEL_GRID_CONTAINER = "tmSkillRelationByPersonnelGridContainer";
+        this.TM_SKILL_RELATION_BY_PERSONNEL_GRID_GENERIC_NAME = "tmSkillRelationByPersonnelGridGenericName";
+        this.TM_TEST_RESULT_GRID_CONTAINER = "tmTestResultListGridContainer";
+        this.TM_TEST_RESULT_GRID_GENERIC_NAME = "tmTestResultListGenericName";
+        this.TM_EMP_TO_SKILL_HIST_GRID_CONTAINER = "tmEmpToSkillHistListGridContainer";
+        this.TM_EMP_TO_SKILL_HIST_GRID_GENERIC_NAME = "tmEmpToSkillHistListGenericName"
+
+
         
         // RI Maintenance
         this.RI_MAINTENANCE_LIST_GRID_CONTAINER = "riMaintenanceGridContainer";
@@ -836,6 +851,11 @@ class Enums {
         // TM Course Template
         this.TM_COURSE_TEMPLATE_LIST_GRID_CONTAINER = 'tmCourseTemplateListGridContainer';
         this.TM_COURSE_TEMPLATE_LIST_GENERIC_NAME = 'tmCourseTemplateListGenericName';
+
+        this.MD_DEFECT_CODE_TO_DEFECT_RELATION_GRID_CONTAINER = 'mdDefectCodeToDefectRelationGridListContainer';
+        this.MD_FACTORY_CODE_TO_DEFECT_RELATION_GRID_CONTAINER = 'mdFactoryCodeToDefectRelationGridListContainer';
+        this.MD_PROJECT_CODE_TO_PROGRAM_RELATION_GRID_CONTAINER = 'mdProjectCodeToProgramRelationGridListContainer';
+        this.MD_CONTRACT_CODE_TO_LOCATION_RELATION_GRID_CONTAINER = 'mdContractCodeToLocationRelationGridListContainer';
     }
 }
 

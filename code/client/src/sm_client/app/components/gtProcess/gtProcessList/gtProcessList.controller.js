@@ -1,4 +1,4 @@
-// LINT_TAG 42DBB3685EDC55319FC4C3CFFE6508311E0CF38B7D0C9663FB84A349323FF7D
+// LINT_TAG 3006E70ECE725F0CBDD2C14984F4F7698D4087BFF0E9FBC06F350F9BC17E61AD
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -77,7 +77,7 @@ class GtProcessListController extends GtProcessController {
             this.buildPmStatusChoices(this);
             this.buildPmTypeChoices(this);
         }
-        this.changeProcessChoice();
+        //this.changeProcessChoice();
     }
 
     buildProcessChoices(self) {
@@ -305,6 +305,7 @@ class GtProcessListController extends GtProcessController {
         params.type = this.userData.gtData.gtype;
         params.skippable = this.userData.gtData.stockRoom;
         this.domain.lastQuery = params;
+        let self = this;
         this.gtProcessListService.queryGtProcessList(params).then( data => {
             $log.info("queryGtProcess", data);
             if ( data.message ) {

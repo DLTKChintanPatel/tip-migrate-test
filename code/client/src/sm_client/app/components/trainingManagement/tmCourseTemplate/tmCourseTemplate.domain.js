@@ -1,4 +1,4 @@
-// LINT_TAG 47D4BE01EA574687E83E8C2D8008E41E2BB41A118B5B897EE9B0BDD5A9B6994C
+// LINT_TAG D378B408AD6B21CD23A61A0B869B208AB5C4623953CEA086FDEED68428412927
 'use strict';
 import $log from 'hlog';
 
@@ -18,9 +18,10 @@ class TmCourseTemplateDomain {
         this.isScreenReadOnly = false;
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = {};
-        this.tmCourseTemplateListGridData = [];
+        this.tmCourseTemplateListData = [];
         this.query = {};
         this.activeRecords = true;
+        this.durationTypeList = ['H', 'D', 'W', 'M', 'Y'];
     }
 
     clearFlags() {

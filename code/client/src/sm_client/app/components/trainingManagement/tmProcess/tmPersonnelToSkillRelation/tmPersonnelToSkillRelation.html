@@ -3,18 +3,41 @@
         <div class="col-md-7 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <label >{{ vm.vari[0].SKILL_LEVEL}}</label>
+                    <label >{{ vm.vari[0].LOGIN_ID}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6 ">
-                    <input type="text" ng-model="vm.domain.selectedListRow.skillLevel" class="form-control" ng-disabled="true">
+                    <input type="text" ng-model="vm.domain.selectedListRow.loginId" class="form-control" ng-disabled="true">
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <label >{{ vm.vari[0].PERSONNEL_ID}}</label>
+                </div>
+                <div class="col-md-3 col-sm-6 ">
+                    <input type="text" ng-model="vm.domain.selectedListRow.personnelId" class="form-control" ng-disabled="true">
                 </div>
             </div>
             <div class="row margin-btn-rows">
+                <div class="col-md-3 col-sm-6">
+                    <label >{{ vm.vari[0].SUPERVISOR}}</label>
+                </div>
+                <div class="col-md-3 col-sm-6 ">
+                    <input type="text" ng-model="vm.domain.selectedListRow.supervisor" class="form-control" ng-disabled="true">
+                </div>
                 <div class="col-md-3 col-sm-6">
                     <label >{{ vm.vari[0].BUSINESS_UNIT}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6 ">
                     <input type="text" ng-model="vm.domain.selectedListRow.businessUnit" class="form-control" ng-disabled="true">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-3 col-sm-6">
+                    <label >{{ vm.vari[0].NAME}}</label>
+                </div>
+                <div class="col-md-3 col-sm-6 ">
+                    <input type="text" ng-model="vm.domain.selectedListRow.firstname" class="form-control" ng-disabled="true">
+                </div>
+                <div class="col-md-3 col-sm-6 ">
+                    <input type="text" ng-model="vm.domain.selectedListRow.lastname" class="form-control" ng-disabled="true">
                 </div>
             </div>
         </div>
@@ -26,11 +49,11 @@
                     <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                     <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                     <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                    <button class="btn" title="New" ng-click="vm.createNewRecord()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType !='E' || vm.domain.selectedListRow.rstatus == 'I'" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <!-- <button class="btn" title="New" ng-click="vm.createNewRecord()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType !='E' || vm.domain.selectedListRow.rstatus == 'I'" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                     <button class="btn" title="Delete" ng-click="vm.deleteWarning()"  ng-disabled="vm.domain.deleteDisable || vm.domain.accessType !='E' ||vm.domain.selectedListRow.rstatus == 'I' || !vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk == 0" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
                     <button class="btn" title="Save" ng-click="vm.saveDataToDb(false, false)" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType !='E' || vm.domain.selectedListRow.rstatus == 'I'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
                     <button class="btn" title="Cancel" ng-click="vm.cancelEdit()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType !='E' || vm.domain.selectedListRow.rstatus == 'I'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
-                    <button class="btn btn-md" title="Reactivate" ng-click="vm.saveDataToDb(false, true)" ng-hide="vm.domain.selectedListRow.rstatus != 'I' || vm.domain.accessType !='E' " >{{vm.vari[0].REACTIVATE}}</button>                      
+                    <button class="btn btn-md" title="Reactivate" ng-click="vm.saveDataToDb(false, true)" ng-hide="vm.domain.selectedListRow.rstatus != 'I' || vm.domain.accessType !='E' " >{{vm.vari[0].REACTIVATE}}</button>                       -->
                 </div>
             </div>
         </div>
@@ -46,13 +69,13 @@
             </a>
         </li>
         <li id="riMasterList" role="presentation" ui-sref-active="active" style="max-width:10em">
-            <a id="tab_2" ng-attr-title="{{vm.vari[0].PERSONNEL_LIST}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmskilllevel.tmskilllevellist" aria-controls="tab_disposition"
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].PERSONNEL_LIST}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmpersonneltoskillrelation.tmpersonneltoskillrelationlist" aria-controls="tab_disposition"
                 role="tab">
                 {{vm.vari[0].PERSONNEL_LIST}}
             </a>
         </li>
         <li id="riMasterSkipLot" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].SKILLS_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmskilllevel.tmskillleveldetail" aria-controls="tab_disposition"
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].SKILLS_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmpersonneltoskillrelation.tmskillrelationlist" aria-controls="tab_disposition"
                 role="tab">
                 {{vm.vari[0].SKILLS_RELATION}}
             </a>
@@ -64,7 +87,7 @@
     
     
 <!-- Warning Modal -->
-<div class="modal2 fade" id="tmSkillLevelParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2 fade" id="tmPersonnelToSkillRelParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -78,7 +101,7 @@
 </div>
 
 <!-- Yes/No Modal -->
-<div class="modal2 fade" id="tmSkillLevelYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2 fade" id="tmPersonnelToSkillRelYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

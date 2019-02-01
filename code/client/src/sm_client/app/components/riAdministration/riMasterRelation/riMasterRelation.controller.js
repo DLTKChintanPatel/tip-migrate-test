@@ -1,4 +1,4 @@
-// LINT_TAG 80F168036CEB0D066F6B03D0624375CE10302765886E379C596800AD3EE55B86
+// LINT_TAG E533A0E5272D44E959703A72614A7FE789164EC75F31AAAF1AD4ADEF97278B6F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -337,6 +337,7 @@ class RiMasterRelationController extends ComponentController {
         this.domain.deleteDisable = false;
         this.domain.recordCreationInProcess = false;
         this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
+        this.domain.dataChanged = false;
         // this.domain.headerFlagsReset();
         // this.domain.selectedListRow.isSkipLotModified = false;
         // this.domain.selectedListRow.isFirstReceiptModified = false;

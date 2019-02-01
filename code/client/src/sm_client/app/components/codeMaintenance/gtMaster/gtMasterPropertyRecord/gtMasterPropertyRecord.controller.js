@@ -1,10 +1,10 @@
-// LINT_TAG B351B496A137A39EFADEA5A41DE442862C04933CF218773C78887B492325FCBF
+// LINT_TAG 1031E3440AAA7E38962A715F40DDBD3353347DB5AFAEC1814E13136C68D7E0A2
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
 import {openFedSupllyClassificationFindForm} from './../../../common/fedSupllyClassificationFindForm/fedSupllyClassificationFindForm.controller';
 import {openFedSupplyCodeFindForm} from './../../../common/fedSupllyCodeFindForm/fedSupllyCodeFindForm.controller';
-import {openassetClassifictaionFindForm} from './../../../common/assetClasificationFindForm/assetClasificationFindForm.controller';
+import {openAssetClassifictaionFindForm} from './../../../common/assetClasificationFindForm/assetClasificationFindForm.controller';
 
 class GTMasterPropertyRecordController extends GTMasterController {
     constructor(gtMasterPropertyRecordService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, gtmasterservice) {
@@ -131,7 +131,7 @@ class GTMasterPropertyRecordController extends GTMasterController {
 
     openassetClassifictaionFindForm() {
         angular.element('#assetClassifictaionFindFormQuery').modal('show');
-        openassetClassifictaionFindForm(this);
+        openAssetClassifictaionFindForm(this);
     }
 
     assetClassifictaionFindFormGridClickOK(selectRow) {

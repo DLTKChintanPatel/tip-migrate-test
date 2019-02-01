@@ -1,4 +1,4 @@
-// LINT_TAG 7380DCE9EDECF0A03AEA3883924A92BB9CCA9505D5E4C3654D4C2C0CDA0EA9CD
+// LINT_TAG D2F915C9D7BBB75B0325759F67BA25B1416115BA43D616CCF86EF7B5C7244F71
 
 'use strict';
 import angular from 'angular';
@@ -13,6 +13,8 @@ import correctiveActionModule from '../../../common/moduleSetup/correctiveAction
 import complaintHandlingModule from '../../../common/moduleSetup/complaintHandlingModule/complaintHandlingModule';
 import auditManagementModule from '../../../common/moduleSetup/auditManagementModule/auditManagementModule';
 import documentManagementModule from '../../../common/moduleSetup/documentManagementModule/documentManagementModule';
+import trainingManagementModule from '../../../common/moduleSetup/trainingManagementModule/trainingManagementModule';
+import inProcessInspectionModule from '../../../common/moduleSetup/inProcessInspectionModule/inProcessInspectionModule';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
@@ -29,7 +31,9 @@ let menuItemAccessDetails = angular.module('menuItemAccessDetails', [
         correctiveActionModule.name,
         complaintHandlingModule.name,
         auditManagementModule.name,
-        documentManagementModule.name
+        documentManagementModule.name,
+        trainingManagementModule.name,
+        inProcessInspectionModule.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

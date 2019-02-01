@@ -1,4 +1,4 @@
-// LINT_TAG C4A3E6257D269C7AC93057AB0980A244D82A20238A2B1B7B5653A9FF6611196B
+// LINT_TAG 36AD790040BFDF2DBF2A20B46EA88371AB745608F5BD0633EA4F4FC1BED72BC6
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -205,7 +205,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     loadUILayout() {
-        this.siteCodeList = this.domain.modifiedRiIdentRec.riRecord? this.getSiteCode(this.domain.modifiedRiIdentRec.riRecord.supplier): [];
+        this.updateSiteCode();
         let self = this;
         this.getDefaultUIConfig();
         if (self.isFromRiUIConfig && self.riParametersDomain.identificationUILayoutChanged) {
@@ -582,7 +582,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "dropdownselection": this.siteCodeList,
+                "dropdownselection": 'siteCodeList',
             },
             {
                 "id": "inspPriority",
@@ -1790,6 +1790,29 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             }
         })
     }
+
+    updateSiteCode() {
+        if(this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
+            this.domain.modifiedRiIdentRec.riRecord.siteCodeList = [];
+            this.validateSupplierAndGetSiteCodes();
+        }
+    }
+
+    validateSupplierAndGetSiteCodes() {
+        if (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.supplier) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier": this.domain.modifiedRiIdentRec.riRecord.supplier
+            };
+            this.dataService.getSupplierName(params).then(data => {
+                this.domain.modifiedRiIdentRec.riRecord.siteCodeList = data.data.siteCodeList;
+                if (this.domain.modifiedRiIdentRec.riRecord.siteCodeList && this.domain.modifiedRiIdentRec.riRecord.siteCode && this.domain.modifiedRiIdentRec.riRecord.siteCodeList.indexOf(this.domain.modifiedRiIdentRec.riRecord.siteCode) < 0) {
+                    this.domain.modifiedRiIdentRec.riRecord.siteCode = "";
+                }
+            });
+        }
+    }
+
 }
 
 export default ReceivingInspectionIdentificationController;

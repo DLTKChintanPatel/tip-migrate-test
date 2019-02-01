@@ -1,4 +1,4 @@
-// LINT_TAG 801F31836B81D1C6D962ACD67334E43EA4C76C36664154C3DE73E8769EC3B27
+// LINT_TAG 16B5FC694ED6DDEA6623B845F16725D73280990EE5146AC7A50062BB5E6B3E1D
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -19,7 +19,8 @@ import { openCorrectiveActionModule } from '../../../common/moduleSetup/correcti
 import { openComplaintHandlingModule } from '../../../common/moduleSetup/complaintHandlingModule/complaintHandlingModule.controller';
 import { openAuditManagementModule } from '../../../common/moduleSetup/auditManagementModule/auditManagementModule.controller';
 import { openDocumentManagementModule } from '../../../common/moduleSetup/documentManagementModule/documentManagementModule.controller';
-
+import { openTrainingManagementModule } from '../../../common/moduleSetup/trainingManagementModule/trainingManagementModule.controller';
+import {openInProcessInspectionModule} from '../../../common/moduleSetup/inProcessInspectionModule/inProcessInspectionModule.controller';
 class MenuItemAccessDetailsController extends MenuItemAccessController {
     constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('menuItemAccessDetails', dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
@@ -408,6 +409,12 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             case "DM":
                 openDocumentManagementModule(this);
                 break;
+            case "TM":
+                openTrainingManagementModule(this);
+                break;
+            case "IP":openInProcessInspectionModule(this);
+                break;
+                
         }
     }
 

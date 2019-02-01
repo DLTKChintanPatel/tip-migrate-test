@@ -1,4 +1,4 @@
-// LINT_TAG EF76A34157F58296A39352D8A5D599156FF65DA5A145257878B17126140462E3
+// LINT_TAG 85022B04D0CA7AD94CD7B16432E0E3319592DDBBEE11F9A84EBEED87049E26E3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5535,6 +5535,9 @@ class DataService {
     queryGtProcessList(params) {
         return this.doPut("gt/queryGtProcess", params);
     }
+    queryGtAssetTrans(params) {
+        return this.doPut("gt/queryAssetTrans", params);
+    }
     getgtMasterRevisiomHistory(params) {
         return this.doPut("gt/getGtMasterHist", params);
     }
@@ -6151,6 +6154,34 @@ class DataService {
         return this.doPut('/tm/saveUpdateDeleteTmSkillLevel', params);
     }
 
+    getSkillLevelHistoryList(params){
+        return this.doPut('/tm/getSkillLevelHistoryList', params);
+    }
+
+    getPersonnelToSkillRelQueryResult(params){
+        return this.doPut('/tm/getPersonnelToSkillRelQueryResult', params);
+    }
+
+    getSkillLevelListByPersonnel(params){
+        return this.doPut('/tm/getSkillLevelListByPersonnel', params);
+    }
+
+    saveUpdateDeletePersonnelToSkillRel(params){
+        return this.doPut('/tm/saveUpdateDeletePersonnelToSkillRel', params);
+    }
+
+    getSkillToEmpTestList(params){
+        return this.doPut('/tm/getSkillToEmpTestList', params);
+    }
+
+    getTmPwadmin(params){
+        return this.doPut('/tm/tmPwadmin', params);
+    }
+
+    getTmEmptToSkillHistoryList(params){
+        return this.doPut('/tm/tmEmptToSkillHistoryList', params);
+    }
+
     saveOrUpdateCorrectiveActionModule(params) {
         return this.doPut('savecorrectiveactionmoduledata', params);
     }
@@ -6196,6 +6227,13 @@ class DataService {
         return this.doPut('savedocumentmanagementmoduledata', params);
     }
 
+    saveOrUpdateTrainingManagementModule(params){
+        return this.doPut('savetrainingmanagementmoduledata', params);
+    }
+
+    saveOrUpdateInProcessInspectionModule(params) {
+        return this.doPut('saveinprocessinspectionmoduledata', params);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

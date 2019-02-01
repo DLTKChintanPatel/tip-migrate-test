@@ -1,4 +1,4 @@
-// LINT_TAG 95387C5F534CD8524FEC2B6A23C79CAB2FFD46D5249981D434E348E71436F549
+// LINT_TAG 3C5E848927208B3CA33A3504907903957508271D7519AF4FCE54031EE77C906F
 'use strict';
 import $log from 'hlog';
 
@@ -25,7 +25,7 @@ class TmSkillLevelDomain {
         this.currentTmSkillLevelRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
-        this.riSetup = null;
+        this.skillLevelHistoryList = []
     }
 
     clear () {
