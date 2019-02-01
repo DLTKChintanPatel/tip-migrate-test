@@ -1,4 +1,4 @@
-// LINT_TAG C5C87A2BF999B5DD2345A478F4543715144D97E750C733CBC0B44C64F2B7B540
+// LINT_TAG 3D0942C2825443DBD79691A972FDD77C8D0224BBE0A203D57BF2BF2328882827
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -18,6 +18,7 @@ import './nonconformance/ncadministration/ncGeneral/factoryToDispositionRelation
 import './nonconformance/ncadministration/ncGeneral/dayOfWeek/dayOfWeek';
 import './nonconformance/ncadministration/ncGeneral/ncEscalation/ncEscalation';
 import './correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation';
+import './correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncadministration/ncReports/ncReports';
@@ -166,6 +167,7 @@ export default angular.module( 'app.components', [
     'dayofweek',
     'app.ncescalation',
     'app.caescalation',
+    'app.cataskplantemplate',
     'app.auditprocess',
     'app.auditscheduling',
     'app.operationcode',

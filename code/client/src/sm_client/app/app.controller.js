@@ -1,4 +1,4 @@
-// LINT_TAG 3E4BC4D3CE3CDF5D70F194A2D5C75D95043F650E42E96A31314BD08C1EE95F8E
+// LINT_TAG 9D1E81AE6A6E72CAFA98D1BEB91C4A08175FB7671D87963A8681ABFCB8DCECAD
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2830,6 +2830,12 @@ class AppController extends ComponentController {
                                         "url": "app.caescalation.caescalationquery",
                                         "accessType": this.userData.menuAccessMap.CAfrmCaEscalation160 ? this.userData.menuAccessMap.CAfrmCaEscalation160.accessType : "N"
                                     },
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmCaTaskPlanTemplates160'),
+                                        "name": lang.TASK_PLAN_TEMPLATE,
+                                        "url": "app.cataskplantemplate.cataskplantemplatequery",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160 ? this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160.accessType : "N"
+                                    }
                                 ]
                             },
                             {

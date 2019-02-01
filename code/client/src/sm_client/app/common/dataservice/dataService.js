@@ -1,4 +1,4 @@
-// LINT_TAG 8BF56CB3D14161D14591FE6936EF1848772E54E4E621A789BFAE77F52A3CA17
+// LINT_TAG EF76A34157F58296A39352D8A5D599156FF65DA5A145257878B17126140462E3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5968,6 +5968,30 @@ class DataService {
 
     saveCaEscalationData(params) {
         return this.doPut('ncGeneral/saveCaEscalationData', params);
+    }
+
+    getCaTaskPlanTemplateNameData(params) {
+        return this.doPut('caGeneral/getCaTaskPlanTemplateNameData', params);
+    }
+
+    getCaTemplateNameList(params) {
+        return this.doPut('caGeneral/getTemplateNameList', params);
+    }
+
+    saveCaTaskPlanCaCodeTemplate(params) {
+        return this.doPut('caGeneral/saveCaTaskPlanCaCodeTemplate', params);
+    }
+
+    deleteCaCodeTemplateData(params) {
+        return this.doPut('caGeneral/deleteCaCodeTemplateData', params);
+    }
+
+    saveCaTaskPlanUpperData(params) {
+        return this.doPut('caGeneral/saveTaskPlanUpperData', params);
+    }
+
+    deleteCaTaskPlanUpperData(params) {
+        return this.doPut('caGeneral/deleteTaskPlanUpperData', params);
     }
 
     updateSaveRiTransact(params) {
