@@ -27,7 +27,6 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveClassSchedulingRequestDTO;
 import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
-import com.tiptech.tipqadatamodel.domain.TmPersonnelBumJob;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassScheduleDTO;
