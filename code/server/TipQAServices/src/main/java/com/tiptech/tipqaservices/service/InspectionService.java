@@ -2448,6 +2448,7 @@ public class InspectionService {
             if ( req.isIsCompleting() ) {
                 ipRecord.setDateCompleted( currentDBDate );
                 ipRecord.setInspStatus( "C" );
+                ipRecord.setWhoModified( userInfo.getLoginId() ); //DDD: 1/31/19 was missing
             }
             
             // if this is completing and fai, then you may need a new ip_first_receipt record
@@ -4106,6 +4107,8 @@ public class InspectionService {
             ipRecord.setRevision(ipRecord.getRevision() + 1);
             ipRecord.setDateModified(dateUtils.getCurrentDBDate());
             ipRecord.setWhoModified(userInfo.getLoginId());
+            ipRecord.setDateInsp(dateUtils.getCurrentDBDate());
+            ipRecord.setDateCompleted(null);
             inspectionDAO.saveIpRecord(ipRecord);
         }
         else if(request.getIpRecordNewStatus().equals("W")){
