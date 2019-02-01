@@ -1,4 +1,4 @@
-// LINT_TAG CF5688ECAD2C58129BCC255BD057A776F2E42E58FD6D3D8D585224097C7DF22D
+// LINT_TAG 9D7055ED39F2E3887BF757F1EE5E394EE1F2AD3B9D361C57BFFFB406EACB76A1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -583,7 +583,12 @@ public class ReceivingInspectionService {
         String letter = null;
         GSampleLetters lastLetter = null;
         for(GSampleLetters item : letList) {
-            BigDecimal refSize = BigDecimal.valueOf(item.getLotSize());
+            BigDecimal refSize = null;
+            if(item.getLotSize() == null) {
+                refSize = BigDecimal.ZERO;
+            } else {
+                refSize = BigDecimal.valueOf(item.getLotSize());
+            }
             if(lotQty.compareTo(refSize) <= 0) {
                 letter = item.getCodeLetter();
                 break;
