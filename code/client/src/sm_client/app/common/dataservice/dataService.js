@@ -1,4 +1,4 @@
-// LINT_TAG 85022B04D0CA7AD94CD7B16432E0E3319592DDBBEE11F9A84EBEED87049E26E3
+// LINT_TAG C3ED4FCFB4453B6DE0446A00DF5B83CEB3BCD88DB4ECEF5AAD4D091934145D1E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -458,7 +458,8 @@ class DataService {
             throw 'getMemo::memoRequestDto missing rStatus';
         }
         if (this.isUndefinedOrNull(memoRequestDto.mtsn)) {
-            throw 'getMemo::memoRequestDto missing mtsn';
+            //throw 'getMemo::memoRequestDto missing mtsn';
+            memoRequestDto.mtsn = 0;
         }
 
         return this.doPut('memo', memoRequestDto, true);
@@ -473,7 +474,8 @@ class DataService {
             throw 'getMemo::memoRequestDto missing moduleType';
         }
         if (this.isUndefinedOrNull(memoRequestDto.mtsn)) {
-            throw 'getMemo::memoRequestDto missing mtsn';
+            //throw 'getMemo::memoRequestDto missing mtsn';
+            memoRequestDto.mtsn = 0;
         }
 
         return this.doPut('memoAudit', memoRequestDto, true);
