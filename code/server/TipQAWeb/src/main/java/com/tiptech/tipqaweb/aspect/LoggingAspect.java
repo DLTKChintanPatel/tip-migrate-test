@@ -6,8 +6,13 @@
  */
 package com.tiptech.tipqaweb.aspect;
 
+import com.tiptech.tipqadatamodel.domain.GTransactLog;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.service.TransactionLogService;
 import com.tiptech.tipqaservices.service.UserInfo;
+import java.sql.Clob;
 import java.util.Arrays;
+import org.apache.maven.shared.utils.StringUtils;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
@@ -19,13 +24,19 @@ import org.springframework.beans.factory.annotation.Autowired;
  */
 
 @Aspect
-public class LoggingControllerAspect {
+public class LoggingAspect {
     
     @Autowired
     private UserInfo userInfo;
     
+    @Autowired
+    TransactionLogService transactionLogService;
+    
+    @Autowired
+    private DateUtils dateUtils;
+
     @Around("@annotation(com.tiptech.tipqaweb.aspect.Loggable)")
-    public void loggingControllerAdviceAroundLoggable(ProceedingJoinPoint joinPoint) throws Throwable {
+    public Object loggingControllerAdviceAroundLoggable(ProceedingJoinPoint joinPoint) throws Throwable {
         System.out.println("####### loggingControllerAdviceAroundLoggable() start ####### ");
         
         System.out.println("####### target method : " + joinPoint.getSignature().getName());
@@ -33,10 +44,29 @@ public class LoggingControllerAspect {
         System.out.println("####### target arguments : " + Arrays.toString(joinPoint.getArgs()));
 		
         System.out.println("####### around before!");
-        joinPoint.proceed(); //continue on the intercepted method
+        Object result = joinPoint.proceed(); //continue on the intercepted method
         System.out.println("####### around after!");
+        
+        String request = joinPoint.getArgs()[0].toString();
+        String response = result.toString();
+        GTransactLog transactLog = new GTransactLog();
+        transactLog.setBusinessUnit(userInfo.getBusinessUnit());
+        transactLog.setLoginId(userInfo.getLoginId());
+        transactLog.setTransactDate(dateUtils.getDateTime());
+        transactLog.setUserType(StringUtils.isNotEmpty(userInfo.getRestrictSupplier()) ? "Supplier" : "Internal");
+        transactLog.setOperation(joinPoint.getTarget().toString() + "." + joinPoint.getSignature().getName());
+        
+        Clob clob; 
+        clob = new javax.sql.rowset.serial.SerialClob(request.toCharArray());
+        transactLog.setRequest(clob);
+        clob = new javax.sql.rowset.serial.SerialClob(response.toCharArray());
+        transactLog.setResponse(clob);
+        transactionLogService.processTransactionLog(transactLog);
+
         System.out.println("####### LoginId = " + userInfo.getLoginId());
         System.out.println("####### loggingControllerAdviceAroundLoggable() end ####### ");
+        
+        return result;
     }
    
    
@@ -56,34 +86,8 @@ public class LoggingControllerAspect {
 //        try {
 //            System.out.println("####### around before!");
 //            result = joinPoint.proceed(); //continue on the intercepted method
-//            
 //            com.tiptech.tipqaservices.dto.UserLoginResponseDTO userLoginResponseDTO = (com.tiptech.tipqaservices.dto.UserLoginResponseDTO) result;
-//            
-//            //STATIC METHOD WHERE YOU WILL PASS REQUEST AND RESPONSE DTO  -BASEDTO
-//            /**
-//             * Public static void AspectUtils.LogAspectRecordsToDB (BaseDTO requestDTO, BaseDTO, responseDTO) throws Exception
-//             * //DataModel project
-//             * 
-//             * PK that connects both Base and ResponseDTO
-//             * Request Response Date Time
-//             * User ID
-//             * Business Unit
-//             * Type -> Value should indicate if this row was a request or a response
-//             * OPERATION
-//             * User Type --> Supplier vs Internal
-//             * 
-//             * 01/23  Action Items:
-//             * Naveen : To create a static method in DataModel project with the signature as above and call it from this example class. That method will just SYSOUT the request and response
-//             * Munish : 
-//             *  1) Create table design where these would be stored and ensure Monte inserts in today afternoon's build
-//             *  2) For SQM access, Please identify the dataservice URL mapping for Audit Management
-//             * 
-//             */
-//            
-//            ;
-//            
 //            System.out.println("####### LoginId = " + userInfo.getLoginId());
-//            
 //            System.out.println("####### result of proceed from the method call = " + userLoginResponseDTO.toString());
 //            System.out.println("####### around after!");
 //        }

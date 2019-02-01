@@ -1,6 +1,7 @@
 // LINT_TAG BA3EFEF54A4A546257D99653DB762778AF625E8A117CE7EDDAB0AE641277BC17
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmpHist;
 import com.tiptech.tipqadatamodel.domain.TmClassSchedule;
@@ -616,6 +617,25 @@ public class TrainingManagementDAO extends BaseDAO {
         
         return result;
     }
+
+    public void saveUpdateTmCourseTemplate(TmCourseTemplates tmCourseTemplate) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(tmCourseTemplate);
+            tx.commit();
+            session.close();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        } finally {
+            session.close();
+        }
+    }
     
     public TmClassSchedule getTmClassSchedule (long classScheduleSn,long trainingClassSn, String personnelId, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
@@ -702,6 +722,23 @@ public class TrainingManagementDAO extends BaseDAO {
             response.add(record);
         }
         return response;
+    }
+
+    public GInspSkillLevel getSkillLevel(String skillLevel) {
+        if ("".equals(skillLevel)) {
+            return null;
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GInspSkillLevel.class);
+        cr.add(Restrictions.eq("skillLevel", skillLevel));
+        GInspSkillLevel gInspSkillLevel = (GInspSkillLevel)cr.uniqueResult();
+
+        if (gInspSkillLevel == null) {
+            return null;
+        }
+
+        return gInspSkillLevel;
     }
     
     public List<TmpersonnelJobDTO> getTmPersonnelBumJob (long pisn, String businessUnit){

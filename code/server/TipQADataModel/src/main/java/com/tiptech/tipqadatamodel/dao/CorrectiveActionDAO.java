@@ -1,4 +1,4 @@
-// LINT_TAG D7009B5A3AE1435658A7E36E7FF350B198BF00F10416A368608D105670F4A3C3
+// LINT_TAG DC9A77D7953066DBC1AC990BACE0FA16C1A277202A99A2C42BF6EF95E6C3790
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.CaLetter;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
+import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateLower;
+import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCaCoHist;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
@@ -2345,4 +2347,134 @@ public class CorrectiveActionDAO extends BaseDAO {
         List<Correct> caRecord = cr.list();
         return caRecord;
     }
+
+
+    public List<CaTaskPlanTemplateUpper> getTemplateNameList(String templateName, String templateDesc, List<String> businessUnit) {
+
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(CaTaskPlanTemplateUpper.class);
+        if(!isNullorEmpty(templateName)) {
+            if(templateName.contains("%") || templateName.contains("_")) {
+                cr.add(Restrictions.like("templateName", templateName));
+            } else {
+                cr.add(Restrictions.eq("templateName", templateName));
+            }
+        }
+        if(!isNullorEmpty(templateDesc)) {
+            if(templateDesc.contains("%") || templateDesc.contains("_")) {
+                cr.add(Restrictions.like("templateDesc", templateDesc));
+            } else {
+                cr.add(Restrictions.eq("templateDesc", templateDesc));
+            }
+        }
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.addOrder(Order.asc("templateName"));
+        List<CaTaskPlanTemplateUpper> templateNameData = cr.list();
+        return templateNameData;
+    }
+
+    public GCaCode getCaCodeData(String correctCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GCaCode.class);
+        cr.add(Restrictions.eq("correctCode", correctCode));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        GCaCode gCaCode = (GCaCode) cr.uniqueResult();
+        return gCaCode;
+    }
+
+    public List<CaTaskPlanTemplateLower> getCaTaskPlanTemplateLowerData(long templateUlsn, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(CaTaskPlanTemplateLower.class);
+        cr.add(Restrictions.eq("templateUlsn", templateUlsn));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.addOrder(Order.asc("taskSequence"));
+        cr.addOrder(Order.asc("correctCode"));
+        List<CaTaskPlanTemplateLower> defectLocationDefectData = cr.list();
+        return defectLocationDefectData;
+    }
+
+    public void saveUpdateDefectLocationDefectData(CaTaskPlanTemplateLower caTaskPlanTemplateLower) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        ZNextId caTaskPlanTemplateLowerNext = null;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if (caTaskPlanTemplateLower.getTemplateLlsn() == 0) {
+                caTaskPlanTemplateLowerNext = getNext("CA_TASK_PLAN_TEMPLATE_LOWER", caTaskPlanTemplateLower.getBusinessUnit(), "TEMPLATE_LLSN");
+                caTaskPlanTemplateLower.setTemplateLlsn(caTaskPlanTemplateLowerNext.getNextId());
+            }
+            session.saveOrUpdate(caTaskPlanTemplateLower);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+
+    public Boolean deleteCaCodeTemplateData(Long caTaskPlanTemplateLowPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM CA_TASK_PLAN_TEMPLATE_LOWER \n"
+                + "WHERE CA_TASK_PLAN_TEMPLATE_LOW_PK = :CA_TASK_PLAN_TEMPLATE_LOW_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("CA_TASK_PLAN_TEMPLATE_LOW_PK", caTaskPlanTemplateLowPk);
+        query.executeUpdate();
+        return true;
+    }
+
+    public void saveTaskPlanUpperData(CaTaskPlanTemplateUpper caTaskPlanTemplateUpper) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(caTaskPlanTemplateUpper);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+
+    public Boolean deleteCaTaskPlanUpperData(Long caTaskPlanTemplateUppPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM CA_TASK_PLAN_TEMPLATE_UPPER \n"
+                + "WHERE CA_TASK_PLAN_TEMPLATE_UPP_PK = :CA_TASK_PLAN_TEMPLATE_UPP_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("CA_TASK_PLAN_TEMPLATE_UPP_PK", caTaskPlanTemplateUppPk);
+        query.executeUpdate();
+        return true;
+    }
+
+    public Boolean deleteAllCaTaskUpperDataFromLower(Long templateUlsn) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM CA_TASK_PLAN_TEMPLATE_LOWER \n"
+                + "WHERE TEMPLATE_ULSN = :TEMPLATE_ULSN");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("TEMPLATE_ULSN", templateUlsn);
+        query.executeUpdate();
+        return true;
+    }
+
 }

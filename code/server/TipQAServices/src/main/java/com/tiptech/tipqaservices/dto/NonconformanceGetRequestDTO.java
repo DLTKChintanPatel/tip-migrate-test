@@ -1,3 +1,4 @@
+// LINT_TAG 63B6F47FC029E6AA0818CD13FD1BE877B5A5FEF51CBFAD6C9AAED00C2401C74A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +9,6 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
-import static java.util.Objects.isNull;
 
 /**
  *
@@ -110,6 +110,11 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
         result = true;
 
         return result;
+    }
+
+    @Override
+    public String toString() {
+        return "NonconformanceGetRequestDTO{" + "ncsn=" + ncsn + ", ncnumber=" + ncnumber + ", ncTypeRev=" + ncTypeRev + ", loginId=" + loginId + ", businessUnit=" + businessUnit + ", isNcViewOnly=" + isNcViewOnly + ", siteCode=" + siteCode + ", supplierNumber=" + supplierNumber + ", securityGroups=" + securityGroups + '}';
     }
 
 }

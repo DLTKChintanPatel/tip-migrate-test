@@ -1,4 +1,4 @@
-// LINT_TAG 5EB00130944AD6A2C8EDB91D0FF4C365502F54F1B3AFD304F06B573800D3B480
+// LINT_TAG 3F53850DC1F71BC99F5B707C47EE3F8F29749F2F3519CA0D819F61213097FBA8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -17,7 +19,7 @@ import java.util.Map;
  *
  * @author pkk
  */
-public class QueryOptionsDTO {
+public class QueryOptionsDTO implements Serializable {
 
     private List<String> joins;
     private List<String> criteria;
@@ -118,6 +120,12 @@ public class QueryOptionsDTO {
 
     public void setSpecialRequests(List<QuerySpecificDTO> specialRequests) {
         this.specialRequests = specialRequests;
+    }
+    
+    public void addJoin(String searchkey, String join) {
+        if(!StringHelper.stringListHasSubstring(joins, searchkey)) {
+            joins.add(join);
+        }
     }
 
 }

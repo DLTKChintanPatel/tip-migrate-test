@@ -1,8 +1,10 @@
-// LINT_TAG AD9EBC7936A9F30EEB8B4E0F0E90702648E700A1B9218EB0B555C5D586F6069E
+// LINT_TAG BAD5E1820F4367AD8B8BB302DF8B8788C6B2EB0DB6722E917417158451A13978
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.domain.GTransactLog;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -12,6 +14,7 @@ import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
 import com.tiptech.tipqaservices.dto.OtherUserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.SQMDashboardPrefsRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectListRequestDTO;
+import com.tiptech.tipqaservices.dto.TransactionLogDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO;
@@ -23,6 +26,7 @@ import com.tiptech.tipqaservices.dto.getBUObjectRequestDTO;
 import com.tiptech.tipqaservices.dto.getLanguageRequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
+import com.tiptech.tipqaservices.service.TransactionLogService;
 import com.tiptech.tipqaservices.service.UserInfo;
 //import com.tiptech.tipqaservices.service.SrAgentService;
 import com.tiptech.tipqaservices.service.UserService;
@@ -30,15 +34,19 @@ import com.tiptech.tipqaweb.aspect.Loggable;
 import com.tiptech.tipqaweb.security.TipUser;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.sql.Clob;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import static java.util.Objects.isNull;
+import java.util.concurrent.ExecutionException;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
+import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationServiceException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -69,11 +77,17 @@ public class LoginController {
     @Autowired
     private UserInfo userInfo;
        
+    @Autowired
+    private DateUtils dateUtils;
+
+    @Autowired
+    private TransactionLogService transactionLogService;
+
     public LoginController() {
     }
 
     private void setSessionTimeout(UserLoginResponseDTO userLogin, HttpServletRequest request) {
-        if (!isNull(userLogin.getSetupObj()) && userLogin.getSetupObj().getInactiveUserLogout().equals("T") && userLogin.getSetupObj().getInactiveUserTime() > 0) {
+        if (!isNull(userLogin.getSetupObj()) && userLogin.getSetupObj().getInactiveUserTime() > 0) {
             HttpSession session = request.getSession(false);
             if (session != null) {
                 session.setMaxInactiveInterval(userLogin.getSetupObj().getInactiveUserTime() * 60);
@@ -517,7 +531,26 @@ public class LoginController {
         }
         return response;
     }
+    
+    
+    //for debugging only!
+    @RequestMapping(value = "/getTransactionLog", method = RequestMethod.PUT)
+    public Boolean getTransactionLog(@RequestBody TransactionLogDTO transactionLogDTO, HttpServletRequest request) throws SQLException, InterruptedException, ExecutionException {        
+        GTransactLog transactLog = new GTransactLog();
+        
+        transactLog.setBusinessUnit(userInfo.getBusinessUnit());
+        transactLog.setLoginId(userInfo.getLoginId());
+        transactLog.setTransactDate(dateUtils.getDateTime());
+        transactLog.setUserType(StringUtils.isNotEmpty(userInfo.getRestrictSupplier()) ? "Supplier" : "Internal");
+        transactLog.setOperation("/getTransactionLog");
+        Clob clob;
+        clob = new javax.sql.rowset.serial.SerialClob(transactionLogDTO.getRequest().toCharArray());
+        transactLog.setRequest(clob);
+        clob = new javax.sql.rowset.serial.SerialClob(transactionLogDTO.getResponse().toCharArray());
+        transactLog.setResponse(clob);
+        
+        transactionLogService.processTransactionLog(transactLog);
+        return true;
+   }
+    
 }
-
-
-

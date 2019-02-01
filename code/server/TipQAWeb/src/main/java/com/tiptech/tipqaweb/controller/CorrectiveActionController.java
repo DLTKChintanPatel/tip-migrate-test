@@ -1,4 +1,4 @@
-// LINT_TAG A17C0BBF253034DCA160F4931E59C5FF30D4712D492C494F3EE5A3C8FA55487C
+// LINT_TAG D43A96002FBAB45E4A17020FDD09839F98FF4B091028F5F28273C187FBB309DA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,12 @@ import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaListingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaTaskPlanCaCodeTemplateDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaTaskPlanCaCodeTemplateSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateNameDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateNameRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateNameResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaTemplateNameListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectListResponseDTO;
@@ -67,7 +73,11 @@ import com.tiptech.tipqaservices.dto.CaTypesForAmRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCleanupRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCaEscalationDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveCaTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqaservices.dto.CaActionHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListResponseDTO;
@@ -82,6 +92,7 @@ import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateListRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTemplateNameListRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
@@ -1130,7 +1141,7 @@ public class CorrectiveActionController {
     
     @RequestMapping(value = "/ca/getCaHumanFactoryCategoryListByQuery", method = RequestMethod.PUT)
     public @ResponseBody
-    CaHumanFactoryCategoryListResponseDTO getCaCategoryList(@RequestBody CaHumanFactoryCategoryListRequestDTO req) {
+    CaHumanFactoryCategoryListResponseDTO getCaHumanFactoryCategoryListByQuery(@RequestBody CaHumanFactoryCategoryListRequestDTO req) {
         CaHumanFactoryCategoryListResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
@@ -1146,7 +1157,7 @@ public class CorrectiveActionController {
     }
     
     @RequestMapping(value = "ca/updateCaHumanFactoryCategory", method = RequestMethod.PUT)
-    public ResultDTO updateDMCategory(@RequestBody CAHumanFactoryCategorySaveUpdateRequestDTO req) {
+    public ResultDTO updateCaHumanFactoryCategory(@RequestBody CAHumanFactoryCategorySaveUpdateRequestDTO req) {
         ResultDTO response = new ResultDTO();
         try {
             if (req != null && req.validate()) {
@@ -1160,4 +1171,127 @@ public class CorrectiveActionController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/ca/getRiskAssessmentLevelListByQuery", method = RequestMethod.PUT)
+    public @ResponseBody
+    RiskAssessmentLevelListResponseDTO getRiskAssessmentLevelListByQuery(@RequestBody RiskAssessmentLevelListRequestDTO req) {
+        RiskAssessmentLevelListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = correctiveActionService.getRiskAssessmentLevels(req);
+            }
+        } catch (Exception e) {
+            response = new RiskAssessmentLevelListResponseDTO();
+            //System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/updateRiskAssessmentLevel", method = RequestMethod.PUT)
+    public ResultDTO updateRiskAssessmentLevel(@RequestBody RiskAssessmentLevelSaveUpdateRequestDTO req) {
+        ResultDTO response = new ResultDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = correctiveActionService.saveUpdateRiskAssessmentLevelData(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new ResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/caGeneral/getTemplateNameList", method = RequestMethod.PUT)
+    public @ResponseBody
+    CaTemplateNameListResponseDTO getTemplateNameList(@RequestBody CaTemplateNameListRequestDTO req) {
+        CaTemplateNameListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = correctiveActionService.getTemplateNameList(req);
+            }
+        } catch (Exception e) {
+            response = new CaTemplateNameListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/caGeneral/getCaTaskPlanTemplateNameData", method = RequestMethod.PUT)
+    public @ResponseBody
+    CaTaskPlanTemplateNameResponseDTO getCaTaskPlanTemplateNameData(@RequestBody CaTaskPlanTemplateNameRequestDTO req) {
+        CaTaskPlanTemplateNameResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = correctiveActionService.getCaTaskPlanTemplateNameData(req);
+            }
+        } catch (Exception e) {
+            response = new CaTaskPlanTemplateNameResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/caGeneral/saveCaTaskPlanCaCodeTemplate", method = RequestMethod.PUT)
+    public @ResponseBody
+    CaTaskPlanTemplateNameResponseDTO saveCaTaskPlanCaCodeTemplate(@RequestBody CaTaskPlanCaCodeTemplateSaveRequestDTO req) {
+        CaTaskPlanTemplateNameResponseDTO response = null;
+        try {
+            if (req.getTaskPlanTemplateLowerData() != null) {
+                response = correctiveActionService.saveCaTaskPlanCaCodeTemplate(req);
+            }
+        } catch (Exception e) {
+            response = new CaTaskPlanTemplateNameResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/caGeneral/deleteCaCodeTemplateData", method = RequestMethod.PUT)
+    public @ResponseBody
+    CaTaskPlanTemplateNameResponseDTO deleteCaCodeTemplateData(@RequestBody CaTaskPlanCaCodeTemplateDeleteRequestDTO req) {
+        CaTaskPlanTemplateNameResponseDTO response = null;
+        try {
+            response = correctiveActionService.deleteCaCodeTemplateData(req);
+        } catch (Exception e) {
+            response = new CaTaskPlanTemplateNameResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/caGeneral/saveTaskPlanUpperData", method = RequestMethod.PUT)
+    public @ResponseBody
+    CaTemplateNameListResponseDTO saveTaskPlanUpperData(@RequestBody SaveCaTaskPlanTemplateUpperDTO req) {
+        CaTemplateNameListResponseDTO response = null;
+        try {
+            if (req.getTemplateName() != null) {
+                response = correctiveActionService.saveTaskPlanUpperData(req);
+            }
+        } catch (Exception e) {
+            response = new CaTemplateNameListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/caGeneral/deleteTaskPlanUpperData", method = RequestMethod.PUT)
+    public @ResponseBody
+    void deleteTaskPlanUpperData(@RequestBody CaTaskPlanTemplateNameDeleteRequestDTO req) {
+        correctiveActionService.deleteTaskPlanUpperData(req);
+    }
+
 }

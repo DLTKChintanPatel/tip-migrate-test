@@ -1,4 +1,4 @@
-// LINT_TAG 608C370FFD184EF44DB4D507FDCB5C6676AE6B62EDB08C6733DED274A03896B5
+// LINT_TAG 629F17D3882CA2DCB6009F114CB5B2EBC20CDB4889A589E5EC2830F47DFE4E8B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -11,12 +11,14 @@ import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
+import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.RiPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
+import com.tiptech.tipqadatamodel.domain.TmPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.GtAllowPairDTO;
@@ -448,11 +450,11 @@ public class SecurityDAO extends BaseDAO {
         CriteriaQuery<RiPwadmin> criteria = builder.createQuery(RiPwadmin.class);
         Root<RiPwadmin> root = criteria.from(RiPwadmin.class);
         final List<Predicate> predicates = new ArrayList<>(2);
-        
+
         predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        
+
         RiPwadmin riPwadmin = (RiPwadmin) session.createQuery(criteria).uniqueResult();
 
         return riPwadmin;
@@ -490,7 +492,7 @@ public class SecurityDAO extends BaseDAO {
         CriteriaQuery<CaPwadmin> criteria = builder.createQuery(CaPwadmin.class);
         Root<CaPwadmin> root = criteria.from(CaPwadmin.class);
         final List<Predicate> predicates = new ArrayList<>(2);
-        
+
         predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
@@ -529,7 +531,7 @@ public class SecurityDAO extends BaseDAO {
         CriteriaQuery<ChPwadmin> criteria = builder.createQuery(ChPwadmin.class);
         Root<ChPwadmin> root = criteria.from(ChPwadmin.class);
         final List<Predicate> predicates = new ArrayList<>(2);
-        
+
         predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
@@ -568,7 +570,7 @@ public class SecurityDAO extends BaseDAO {
         CriteriaQuery<AmPwadmin> criteria = builder.createQuery(AmPwadmin.class);
         Root<AmPwadmin> root = criteria.from(AmPwadmin.class);
         final List<Predicate> predicates = new ArrayList<>(2);
-        
+
         predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
@@ -599,6 +601,71 @@ public class SecurityDAO extends BaseDAO {
         }
 
         return amPwadmin;
+    }
+
+    public TmPwadmin getTrainingManagementModuleData(String securityGroup, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TmPwadmin> criteria = builder.createQuery(TmPwadmin.class);
+        Root<TmPwadmin> root = criteria.from(TmPwadmin.class);
+        criteria.select(root).where(
+                builder.equal(root.get("securityGroup"), securityGroup),
+                builder.equal(root.get("businessUnit"), businessUnit)
+        );
+        TmPwadmin tmPwadmin = session.createQuery(criteria).uniqueResult();
+        return tmPwadmin;
+    }
+
+    public DmPwadmin getDocumentManagementModuleData(String securityGroup, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<DmPwadmin> criteria = builder.createQuery(DmPwadmin.class);
+        Root<DmPwadmin> root = criteria.from(DmPwadmin.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return (DmPwadmin) session.createQuery(criteria).uniqueResult();
+    }
+
+    public DmPwadmin saveOrUpdateDocumentManagementModule(DmPwadmin dmPwadmin) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            if (dmPwadmin.getDmPwadminPk() == 0) {
+                session.save(dmPwadmin);
+                dmPwadmin.setDmPwadminPk(dmPwadmin.getDmPwadminPk() + 1);
+            } else {
+                session.update(dmPwadmin);
+            }
+            transaction.commit();
+            session.close();
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+
+            session.close();
+            throw e;
+        }
+
+        return dmPwadmin;
+    }
+
+    public IpPwadmin getInProcessInspectionModuleData(String securityGroup, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<IpPwadmin> criteria = builder.createQuery(IpPwadmin.class);
+        Root<IpPwadmin> root = criteria.from(IpPwadmin.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return (IpPwadmin) session.createQuery(criteria).uniqueResult();
     }
 
     //# Module Setup Methods Ends

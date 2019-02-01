@@ -1,4 +1,4 @@
-// LINT_TAG 8AEEA4E1095F5AA6F88DCFC6B1A9F29637B4B7D6752C0DCF8AB722DBAC71305C
+// LINT_TAG 8E8B9A86F5F663B30EE8F9BCD66B8A2644F38C342CFBBEAFB41A91FE0B183963
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -909,7 +909,8 @@ public class PurchasingDetailDAO extends BaseDAO {
                 sql.append(" OR (RIC.PO_NUMBER IS NULL)) \n");
             }
             
-            if (request.getPoLine() >= 0L) {
+            Long poLineObj = request.getPoLine();
+            if ( poLineObj != null && poLineObj >= 0L) {
                 sql.append(" AND ((RIC.PO_LINE = :poLine) ");
                 sql.append(" OR (RIC.PO_LINE IS NULL) ) \n");
             }
@@ -979,8 +980,8 @@ public class PurchasingDetailDAO extends BaseDAO {
             if (!StringHelper.isNullorEmpty(request.getPoNumber())) {
                 query.setParameter("poNumber", request.getPoNumber());
             }
-            if (request.getPoLine() >= 0L) {
-                query.setParameter("poLine", request.getPoLine());
+            if ( poLineObj != null && poLineObj >= 0L) {
+                query.setParameter("poLine", poLineObj);
             }
             if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
                 query.setParameter("partNumber", request.getPartNumber());

@@ -1,6 +1,9 @@
-// LINT_TAG 565D31A9B38B7CEE306651A7858FE5E7AE83238F3337E590DA8E288990128E87
+// LINT_TAG E279665961861CC089C95346CB8620B38F0D91A63718560A2E1A42227B0CC194
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 
 
 
@@ -14,6 +17,7 @@ public class GRiskAssessmentLevel  extends DomainBase {
      private String riskAssessmentLevel;
      private String riskAssessmentDescription;
      private Long displayOrder;
+     @JsonProperty("RStatus")
      private String RStatus;
      private String businessUnit;
 

@@ -1,4 +1,4 @@
-// LINT_TAG 33EF3308DA646D25D7AD6E37608B9FF3BEA0549B5AEF93B61B8F25E2FF23A9F7
+// LINT_TAG CF5688ECAD2C58129BCC255BD057A776F2E42E58FD6D3D8D585224097C7DF22D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1914,7 +1914,8 @@ public class ReceivingInspectionService {
             }
 
             // serial number check
-            if(StringUtils.isEmpty(rec.getSerialNum()) && ("T".equals(riRecord.getIsSerialized()) || "T".equals(riRecord.getIsLotSerial()))) {
+//            if(StringUtils.isEmpty(rec.getSerialNum()) && ("T".equals(riRecord.getIsSerialized()) || "T".equals(riRecord.getIsLotSerial()))) {
+            if(StringUtils.isEmpty(rec.getSerialNum()) && "T".equals(riRecord.getIsSerialized())) {  //Check only if serialized receipt
                 resultPair = new ResultAndMessage();
                 resultPair.setIsSuccessful(true);
                 String temp = riSetup.getRequireSerialMeasurements();
