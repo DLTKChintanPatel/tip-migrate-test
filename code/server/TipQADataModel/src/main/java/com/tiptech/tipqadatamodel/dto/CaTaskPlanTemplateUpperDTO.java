@@ -1,3 +1,4 @@
+// LINT_TAG D759FACA26A49189E30F74622DD277A477BA51E6F3563C8914BECAFAA1F9AB6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +18,7 @@ import java.util.Date;
  */
 public class CaTaskPlanTemplateUpperDTO {
     
-    private BigDecimal templateULSN;
+    private BigDecimal templateUlsn;
     private String templateName;
     private String templateDesc;
     private String businessUnit;
@@ -27,12 +28,12 @@ public class CaTaskPlanTemplateUpperDTO {
     private Date dateModified;
       
 
-    public BigDecimal getTemplateULSN(){
-        return templateULSN;
+    public BigDecimal getTemplateUlsn(){
+        return templateUlsn;
     }
 
-    public void setTemplateULSN(BigDecimal templateULSN) {
-        this.templateULSN = templateULSN;
+    public void setTemplateUlsn(BigDecimal templateUlsn) {
+        this.templateUlsn = templateUlsn;
     }
     
     public String getTemplateName(){

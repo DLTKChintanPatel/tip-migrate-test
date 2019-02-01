@@ -1,4 +1,4 @@
-// LINT_TAG CD5944B6C086FB39FF72EA51C15AFED6DD144A7C446FF2F7EE4DCD65C23DDE39
+// LINT_TAG BA3EFEF54A4A546257D99653DB762778AF625E8A117CE7EDDAB0AE641277BC17
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dto.TmPersonnelDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.TmSchedulingDTO;
+import com.tiptech.tipqadatamodel.dto.TmpersonnelJobDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
@@ -739,4 +740,46 @@ public class TrainingManagementDAO extends BaseDAO {
 
         return gInspSkillLevel;
     }
+    
+    public List<TmpersonnelJobDTO> getTmPersonnelBumJob (long pisn, String businessUnit){
+        
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" SELECT TM_PERSONNEL_BUM_JOB.PISN,"+ 
+                "TM_PERSONNEL_BUM_JOB.ORIG_BUSINESS_UNIT,"+
+                "TM_PERSONNEL_BUM_JOB.TM_PERSONNEL_BUM_JOB_PK,"+
+            "TM_JOB_CODE.* \n");
+        sb.append("  FROM TM_PERSONNEL_BUM_JOB TM_PERSONNEL_BUM_JOB,\n" +
+            "TM_JOB_CODE  TM_JOB_CODE\n");
+        sb.append("WHERE  (TM_PERSONNEL_BUM_JOB.PISN = :pisn )\n" +
+            " AND(TM_JOB_CODE.JOB_CODE = TM_PERSONNEL_BUM_JOB.JOB_CODE )\n" +
+            "AND (TM_JOB_CODE.BUSINESS_UNIT = TM_PERSONNEL_BUM_JOB.BUSINESS_UNIT)\n" +
+            "AND (TM_PERSONNEL_BUM_JOB.BUSINESS_UNIT = :businessUnit)\n" +
+            "AND TM_PERSONNEL_BUM_JOB.R_STATUS = 'A'\n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("pisn", pisn);
+        
+        List<TmpersonnelJobDTO> response = new ArrayList<>();
+        List<Object[]> result = query.list();
+
+        for (Object[] element : result) {
+            TmpersonnelJobDTO record = new TmpersonnelJobDTO();
+            
+            record.setPisn(element[0] != null ? ((Number) element[0]).longValue() : 0);
+            record.setOrigBusinessUnit((String) element[1]);
+            record.setTmPersonnelBumJobPk(element[2] != null ? ((Number) element[2]).longValue() : 0);
+            record.setJobCode((String) element[3]);
+            record.setBusinessUnit((String) element[4]);
+            record.setJobCodeDesc((String) element[5]);
+            record.setRStatus((String) element[6]);
+            record.setTmJobCodePk(element[7] != null ? ((Number) element[7]).longValue() : 0);
+           
+            response.add(record);
+        }
+        return response;
+    }
+    
 }
