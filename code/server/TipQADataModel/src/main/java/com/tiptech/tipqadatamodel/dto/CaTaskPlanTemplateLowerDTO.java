@@ -1,3 +1,4 @@
+// LINT_TAG 4762D9753D480775BA903BBC9C14E9073CB4D15F0B6BAA1AEA42BCCD08A7B3D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,13 +19,13 @@ import java.math.BigDecimal;
  * @author rs
  */
 public class CaTaskPlanTemplateLowerDTO {
-    private BigDecimal templateLLSN;
+    private BigDecimal templateLlsn;
     private String businessUnit;
-    private BigDecimal templateULSN;
+    private BigDecimal templateUlsn;
     private String correctCode;
     private String correctLongDesc;
     private BigDecimal taskPlanMTSN;
-    private long attachGRPTaskPlan;
+    private long attachGrpTaskPlan;
     private String whoModified;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
@@ -32,13 +33,18 @@ public class CaTaskPlanTemplateLowerDTO {
     private BigDecimal taskSequence;
     private String assignedTo;
     
+    //CA Memo Text
+    private long caMemoTextPk;
+    private long mtsn;
+    private String RStatus;
+    private String memoText;
 
-    public BigDecimal getTemplateLLSN() {
-        return templateLLSN;
+    public BigDecimal getTemplateLlsn() {
+        return templateLlsn;
     }
 
-    public void setTemplateLLSN(BigDecimal templateLLSN) {
-        this.templateLLSN = templateLLSN;
+    public void setTemplateLlsn(BigDecimal templateLlsn) {
+        this.templateLlsn = templateLlsn;
     }
     
     public String getBusinessUnit() {
@@ -49,12 +55,12 @@ public class CaTaskPlanTemplateLowerDTO {
         this.businessUnit = businessUnit;
     }
     
-    public BigDecimal getTemplateULSN() {
-        return templateULSN;
+    public BigDecimal getTemplateUlsn() {
+        return templateUlsn;
     }
     
-    public void setTemplateULSN(BigDecimal templateULSN){
-        this.templateULSN = templateULSN;
+    public void setTemplateUlsn(BigDecimal templateUlsn){
+        this.templateUlsn = templateUlsn;
     }
     
     public String getCorrectCode(){
@@ -82,11 +88,11 @@ public class CaTaskPlanTemplateLowerDTO {
     }
     
     public long getAttachGRPTaskPlan(){
-        return attachGRPTaskPlan;
+        return attachGrpTaskPlan;
     }
     
-    public void setAttachGRPTaskPlan(long attachGRPTaskPlan){
-        this.attachGRPTaskPlan = attachGRPTaskPlan;
+    public void setAttachGRPTaskPlan(long attachGrpTaskPlan){
+        this.attachGrpTaskPlan = attachGrpTaskPlan;
     }
     
     public String getWhoModified(){
@@ -119,6 +125,38 @@ public class CaTaskPlanTemplateLowerDTO {
     
     public void setAssignedTo(String assignedTo){
         this.assignedTo = assignedTo;
+    }
+
+    public long geCaMemoTextPk() {
+        return caMemoTextPk;
+    }
+
+    public void setCaMemoTextPk(long caMemoTextPk) {
+        this.caMemoTextPk = caMemoTextPk;
+    }
+
+    public long getMtsn() {
+        return mtsn;
+    }
+
+    public void setMtsn(long mtsn) {
+        this.mtsn = mtsn;
+    }
+
+    public String getRStatus() {
+        return RStatus;
+    }
+
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
+    }
+
+    public String getMemoText() {
+        return memoText;
+    }
+
+    public void setMemoText(String memoText) {
+        this.memoText = memoText;
     }
     
     
