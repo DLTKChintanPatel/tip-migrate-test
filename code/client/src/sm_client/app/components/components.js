@@ -1,4 +1,4 @@
-// LINT_TAG 70AEEAC28C810F29A02592972FE7AFA404D4F8E59553E01D3EB566725A1E3274
+// LINT_TAG 3D0942C2825443DBD79691A972FDD77C8D0224BBE0A203D57BF2BF2328882827
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -18,6 +18,7 @@ import './nonconformance/ncadministration/ncGeneral/factoryToDispositionRelation
 import './nonconformance/ncadministration/ncGeneral/dayOfWeek/dayOfWeek';
 import './nonconformance/ncadministration/ncGeneral/ncEscalation/ncEscalation';
 import './correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation';
+import './correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncadministration/ncReports/ncReports';
@@ -135,6 +136,7 @@ import './codeMaintenance/gtEscalation/gtEscalation';
 import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 import './correctiveAction/caAdministration/caCodeMaintenance/caCategory/caCategory';
 import './correctiveAction/caAdministration/caCodeMaintenance/caHumanFactoryCategory/caHumanFactoryCategory';
+import './correctiveAction/caAdministration/caCodeMaintenance/caRiskAssessmentLevel/caRiskAssessmentLevel';
 import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
 import chProcessReportType from './complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType';
 import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
@@ -165,6 +167,7 @@ export default angular.module( 'app.components', [
     'dayofweek',
     'app.ncescalation',
     'app.caescalation',
+    'app.cataskplantemplate',
     'app.auditprocess',
     'app.auditscheduling',
     'app.operationcode',
@@ -268,6 +271,7 @@ export default angular.module( 'app.components', [
     'app.cacategory',
     'app.chlettertype',
     'app.cahumanfactorycategory',
+    'app.cariskassessmentlevel',
     chProcessReportType.name,
     'app.tmclassscheduling',
     'app.tmpersonnelmaster',

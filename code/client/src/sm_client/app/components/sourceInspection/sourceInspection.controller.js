@@ -1,4 +1,4 @@
-// LINT_TAG 327F7691703737FF2AD592915BD2B12DA5622F4DE40D2735A12DFC2C79AB50DC
+// LINT_TAG B5FC547CB9BC22555C5B24C9706625CA0BB13A5E10DB9A2B8FBDDB16782A83E7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -394,7 +394,12 @@ class SourceInspectionController extends ComponentController{
 
     siCreate() {
         if ( this.siValidate() ) {
-            let params = {
+            this.siDbCreate();
+        }
+    }
+
+    siDbCreate(){
+        let params = {
                 supplier: this.supplier,
                 siteCode: this.siteCode,
                 poNumber: angular.uppercase(this.poNumber),
@@ -424,7 +429,6 @@ class SourceInspectionController extends ComponentController{
                     }
                     $log.info('SI CREATE RESULTS: ', this.successCreate);
                 });
-        }
     }
 
     siValidate() {
@@ -457,6 +461,8 @@ class SourceInspectionController extends ComponentController{
         this.validateInspQty();
         if ( this.invalidInput ) {
             isValid = false;
+            this.warningMessage = this.vari[0].SI_QUANTITY_IS_LARGER_THEN_AVALIABLE;
+            angular.element("#modalQtyWarn").modal('show');
         }
         return(isValid);
     }

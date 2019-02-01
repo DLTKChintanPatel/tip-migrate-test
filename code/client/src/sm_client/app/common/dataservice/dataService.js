@@ -1,4 +1,4 @@
-// LINT_TAG B5F61CC1DF077226275C4AF1AFE909749FA1F38AC94A9D69A9F061D5FD3ECE40
+// LINT_TAG 85022B04D0CA7AD94CD7B16432E0E3319592DDBBEE11F9A84EBEED87049E26E3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4804,6 +4804,14 @@ class DataService {
         return this.doPut("ri/updateRiIdentRecord", params);
     }
 
+    saveUpdateRepairOrder(params) {
+        return this.doPut("cm/updateSaveRepairOrder", params);
+    }
+
+    getRepairOrderList(params) {
+        return this.doPut("cm/getRepairOrderList", params);
+    }
+
     getRiCriteriaList(params) {
         return this.doPut("ri/getRiCriteriaList", params);
     }
@@ -4981,11 +4989,11 @@ class DataService {
 
 
     saveUpdateCustomerPartRel(params) {
-        return this.doPut("saveUpdateCustomerPartRel", params);
+        return this.doPut("cm/saveUpdateCustomerPartRel", params);
     }
 
     deleteCustomerPartRel(params) {
-        return this.doPut("deleteCustomerPartRel", params);
+        return this.doPut("cm/deleteCustomerPartRel", params);
     }
 
     inactivateCustomer(params) {
@@ -5524,6 +5532,12 @@ class DataService {
     queryGtMaster(params) {
         return this.doPut("gt/queryGtMaster", params);
     }
+    queryGtProcessList(params) {
+        return this.doPut("gt/queryGtProcess", params);
+    }
+    queryGtAssetTrans(params) {
+        return this.doPut("gt/queryAssetTrans", params);
+    }
     getgtMasterRevisiomHistory(params) {
         return this.doPut("gt/getGtMasterHist", params);
     }
@@ -5959,6 +5973,30 @@ class DataService {
         return this.doPut('ncGeneral/saveCaEscalationData', params);
     }
 
+    getCaTaskPlanTemplateNameData(params) {
+        return this.doPut('caGeneral/getCaTaskPlanTemplateNameData', params);
+    }
+
+    getCaTemplateNameList(params) {
+        return this.doPut('caGeneral/getTemplateNameList', params);
+    }
+
+    saveCaTaskPlanCaCodeTemplate(params) {
+        return this.doPut('caGeneral/saveCaTaskPlanCaCodeTemplate', params);
+    }
+
+    deleteCaCodeTemplateData(params) {
+        return this.doPut('caGeneral/deleteCaCodeTemplateData', params);
+    }
+
+    saveCaTaskPlanUpperData(params) {
+        return this.doPut('caGeneral/saveTaskPlanUpperData', params);
+    }
+
+    deleteCaTaskPlanUpperData(params) {
+        return this.doPut('caGeneral/deleteTaskPlanUpperData', params);
+    }
+
     updateSaveRiTransact(params) {
         return this.doPut('ri/updateSaveRiTransact', params);
     }
@@ -6046,6 +6084,14 @@ class DataService {
         return this.doPut('ca/updateCaHumanFactoryCategory', params);
     }
 
+	getRiskAssessmentLevelListByQuery(params) {
+        return this.doPut('ca/getRiskAssessmentLevelListByQuery', params);
+    }
+
+    saveRiskAssessmentLevelData(params) {
+        return this.doPut('ca/updateRiskAssessmentLevel', params);
+    }
+
     getChLetterTypeList(params) {
         return this.doPut('ch/getChLetterTypeList', params);
     }
@@ -6108,6 +6154,34 @@ class DataService {
         return this.doPut('/tm/saveUpdateDeleteTmSkillLevel', params);
     }
 
+    getSkillLevelHistoryList(params){
+        return this.doPut('/tm/getSkillLevelHistoryList', params);
+    }
+
+    getPersonnelToSkillRelQueryResult(params){
+        return this.doPut('/tm/getPersonnelToSkillRelQueryResult', params);
+    }
+
+    getSkillLevelListByPersonnel(params){
+        return this.doPut('/tm/getSkillLevelListByPersonnel', params);
+    }
+
+    saveUpdateDeletePersonnelToSkillRel(params){
+        return this.doPut('/tm/saveUpdateDeletePersonnelToSkillRel', params);
+    }
+
+    getSkillToEmpTestList(params){
+        return this.doPut('/tm/getSkillToEmpTestList', params);
+    }
+
+    getTmPwadmin(params){
+        return this.doPut('/tm/tmPwadmin', params);
+    }
+
+    getTmEmptToSkillHistoryList(params){
+        return this.doPut('/tm/tmEmptToSkillHistoryList', params);
+    }
+
     saveOrUpdateCorrectiveActionModule(params) {
         return this.doPut('savecorrectiveactionmoduledata', params);
     }
@@ -6139,6 +6213,26 @@ class DataService {
 
     getPersonnelMasterList(params) {
         return this.doPut('tm/getTmPersonnelMasterQueryList', params);
+    }
+
+    queryTmCourseTemplate(params) {
+        return this.doPut('tm/queryCourseTemplate', params);
+    }
+
+    saveUpdateTmCourseTemplate(params) {
+        return this.doPut('tm/saveUpdateTmCourseTemplate', params);
+    }
+    
+    saveOrUpdateDocumentManagementModule(params) {
+        return this.doPut('savedocumentmanagementmoduledata', params);
+    }
+
+    saveOrUpdateTrainingManagementModule(params){
+        return this.doPut('savetrainingmanagementmoduledata', params);
+    }
+
+    saveOrUpdateInProcessInspectionModule(params) {
+        return this.doPut('saveinprocessinspectionmoduledata', params);
     }
 
     static factory($q, $http, restService) {

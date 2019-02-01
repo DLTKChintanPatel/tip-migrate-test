@@ -2,7 +2,7 @@
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;"  ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].SPECIFIC_CRIT_CODE }}</label>
-            <input type="text" id="critCode" ng-disabled="!vm.rispecificcriteriadomain.recordCreationInProcess" ng-model="vm.critRecord.critCode" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+            <input type="text" id="critCode" ng-disabled="!vm.rispecificcriteriadomain.recordCreationInProcess" ng-model="vm.critRecord.critCode" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true"/>
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
@@ -100,7 +100,7 @@
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <div>
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.rework" ></div> {{vm.vari[0].REWORK}}</label> -->
-                            <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.rework" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].REWORK}}</label>
+                            <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.periodicInsp" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].PERIODIC_INSPECTION}}</label>
                         </div>
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
@@ -109,7 +109,21 @@
                             <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.engineering" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].ENGINEERING}}</label>
                         </div>
                     </div>
-                </div>          
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <div>
+                            <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.rework" ></div> {{vm.vari[0].REWORK}}</label> -->
+                            <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.sourceInsp" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].SOURCE_INSPECTION}}</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <div>
+                            <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.engineering" ></div> {{vm.vari[0].ENGINEERING}}</label> -->
+                            <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.appliesToCertify" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].CERTIFIED}}</label>
+                        </div>
+                    </div>
+                </div>              
             </div>
         </div>
         <div class="col-md-6">

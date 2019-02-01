@@ -1,4 +1,4 @@
-// LINT_TAG 907DD83A8F3F7C53D8F13A317207993EE1886D625322DDD3F6B442BFC6E69174
+// LINT_TAG 16B5FC694ED6DDEA6623B845F16725D73280990EE5146AC7A50062BB5E6B3E1D
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -18,7 +18,9 @@ import { openReceivingInspectionModule } from '../../../common/moduleSetup/recei
 import { openCorrectiveActionModule } from '../../../common/moduleSetup/correctiveActionModule/correctiveActionModule.controller';
 import { openComplaintHandlingModule } from '../../../common/moduleSetup/complaintHandlingModule/complaintHandlingModule.controller';
 import { openAuditManagementModule } from '../../../common/moduleSetup/auditManagementModule/auditManagementModule.controller';
-
+import { openDocumentManagementModule } from '../../../common/moduleSetup/documentManagementModule/documentManagementModule.controller';
+import { openTrainingManagementModule } from '../../../common/moduleSetup/trainingManagementModule/trainingManagementModule.controller';
+import {openInProcessInspectionModule} from '../../../common/moduleSetup/inProcessInspectionModule/inProcessInspectionModule.controller';
 class MenuItemAccessDetailsController extends MenuItemAccessController {
     constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('menuItemAccessDetails', dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
@@ -404,6 +406,15 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             case "AM":
                 openAuditManagementModule(this);
                 break;
+            case "DM":
+                openDocumentManagementModule(this);
+                break;
+            case "TM":
+                openTrainingManagementModule(this);
+                break;
+            case "IP":openInProcessInspectionModule(this);
+                break;
+                
         }
     }
 

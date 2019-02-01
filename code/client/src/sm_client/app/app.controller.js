@@ -1,4 +1,4 @@
-// LINT_TAG 76BFE66F4881AB8F337FBD83649FC6742A003AB46CE951F9F38DCDD5A24E9CF2
+// LINT_TAG 823D61E54F55D45C33140F5ECB92DC858B0D1CD29C97CDB4BC77D8B61F2E382F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2211,18 +2211,6 @@ class AppController extends ComponentController {
                                         "name": lang.KEYWORD,
                                         "url": "app.keyword.keywordquery", 
                                         "accessType": this.userData.menuAccessMap["DMfrmGKeyword649"] ? this.userData.menuAccessMap["DMfrmGKeyword649"].accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('DMfrmDmCategoryCode649'),
-                                        "name": lang.DM_CATEGORY,
-                                        "url": "app.dashboard", //dummy one
-                                        "accessType": this.userData.menuAccessMap["DMfrmDmCategoryCode649"] ? this.userData.menuAccessMap["DMfrmDmCategoryCode649"].accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('DMfrmGKeyword649'),
-                                        "name": lang.KEYWORD,
-                                        "url": "app.dashboard", //dummy one
-                                        "accessType": this.userData.menuAccessMap["DMfrmGKeyword649"] ? this.userData.menuAccessMap["DMfrmGKeyword649"].accessType : "N"
                                     }
                                  ]
                             },
@@ -2402,6 +2390,12 @@ class AppController extends ComponentController {
                                         "name": lang.JOB_TO_SKILLS_RELATION,
                                         "url": "app.trainingmanagement.tmjobtoskill.tmjobtoskillquery",
                                         "accessType": this.userData.menuAccessMap["TMfrmTMJobToSkills598"] ? this.userData.menuAccessMap["TMfrmTMJobToSkills598"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('TMfrmTMCourseTemplate598'),
+                                        "name": lang.COURSE_TEMPLATE,
+                                        "url": "app.tmcoursetemplate.tmcoursetemplatelist",
+                                        "accessType": this.userData.menuAccessMap["TMfrmTMCourseTemplate598"] ? this.userData.menuAccessMap["TMfrmTMCourseTemplate598"].accessType : "N"
                                     },
                                 ]
                             },
@@ -2807,6 +2801,12 @@ class AppController extends ComponentController {
                                         "url": "app.cahumanfactorycategory.cahumanfactorycategoryquery",
                                         "accessType": this.userData.menuAccessMap.CAfrmCaHumanFactorCategory168 ? this.userData.menuAccessMap.CAfrmCaHumanFactorCategory168.accessType : "N"
                                     },
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmGRiskAssessmentLevel168'),
+                                        "name": lang.RISK_ASSESSMENT_LEVEL,
+                                        "url": "app.cariskassessmentlevel.cariskassessmentlevelquery",
+                                        "accessType": this.userData.menuAccessMap.CAfrmGRiskAssessmentLevel168 ? this.userData.menuAccessMap.CAfrmGRiskAssessmentLevel168.accessType : "N"
+                                    }
                                 ]
                             },
                             {
@@ -2818,6 +2818,12 @@ class AppController extends ComponentController {
                                         "url": "app.caescalation.caescalationquery",
                                         "accessType": this.userData.menuAccessMap.CAfrmCaEscalation160 ? this.userData.menuAccessMap.CAfrmCaEscalation160.accessType : "N"
                                     },
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmCaTaskPlanTemplates160'),
+                                        "name": lang.TASK_PLAN_TEMPLATE,
+                                        "url": "app.cataskplantemplate.cataskplantemplatequery",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160 ? this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160.accessType : "N"
+                                    }
                                 ]
                             },
                             {
@@ -2917,7 +2923,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPageForGt('GTfrmViewToolGTTransactions233'),
                                         "name": lang.ASSET_TRANSACTION,
-                                        "url": "app.assettransaction.assettransactionquery",// app.gageandtool.gtprocess app.gageandtool.gtprocess
+                                        "url": "app.assettransaction.assettransactiongridview",// app.gageandtool.gtprocess app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap["GTfrmViewToolGTTransactions233"] ? this.userData.gtData.gtAccessMap["GTfrmViewToolGTTransactions233"].accessType : "N"
                                     }
                                 ]
@@ -3647,6 +3653,12 @@ class AppController extends ComponentController {
                                         "name": lang.PROJECT,
                                         "url": "app.codemaintenance.project.projectquery",
                                         "accessType": this.userData.menuAccessMap.MDfrmProject953 ? this.userData.menuAccessMap.MDfrmProject953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('MDfrmStandardText953'),
+                                        "name": lang.REPAIR_ORDER,
+                                        "url": "app.codemaintenance.repairorder.repairorderquery",
+                                        "accessType": this.userData.menuAccessMap.MDfrmStandardText953 ? this.userData.menuAccessMap.MDfrmStandardText953.accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('MDfrmStandardText953'),

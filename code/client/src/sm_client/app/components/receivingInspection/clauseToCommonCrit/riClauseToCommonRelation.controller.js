@@ -1,4 +1,4 @@
-// LINT_TAG 3636C68899B2DF405593D186B396909DC3D003EB31F13890DB7B0BC1D005DEC2
+// LINT_TAG FA3EE7B81F6DE0A9B09B45E42EDD84B57E3365CB53D0528AFA6A8ACC8F132C8D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -69,6 +69,14 @@ class ClauseToCommonRelation extends ComponentController {
             this.domain.currentRecordIndex = this.domain.clauseListForUI.length - 1;
             this.setRecord( this.domain.clauseListForUI[this.domain.currentRecordIndex], this.Scope );
         }
+    }
+
+    allowPrev() {
+        return this.domain.clauseListForUI && this.domain.clauseListForUI.length && this.domain.currentRecordIndex > 0;
+    }
+
+    allowNext() {
+        return this.domain.clauseListForUI && this.domain.clauseListForUI.length && this.domain.currentRecordIndex < (this.domain.clauseListForUI.length - 1);
     }
 }
 

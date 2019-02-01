@@ -1,4 +1,4 @@
-// LINT_TAG 6938F2745A97E6EE2FB258DCE2FFFB4C1E16480BE0CB320F0AD9BDD0D55306B4
+// LINT_TAG 21F828030CD85E6A1165C601ABCA395E33384A051D5B8922C53A3E99FF52A722
 'use strict';
 import $log from 'hlog';
 import AssetTransactionController from '../assetTransaction.controller'
@@ -17,9 +17,18 @@ class AssetTransactionGridViewController extends AssetTransactionController {
         this.assetTransactionService = assettransactionservice;
         this.domain = assettransactiondomain;
 
-        this.gridListContainer = this.enums.GT_MASTER_LIST_GRID_CONTAINER;
-        this.gridListGenericName = this.enums.GT_MASTER_LIST_GENERIC_NAME;
+        this.gridListContainer = this.enums.GT_ASSET_TRANS_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.GT_ASSET_TRANS_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
+
+        this.queryArg = {
+            queryType: 'GT_AT',
+            accessName: '',
+            useDefault: false,
+            loadFunction: this.loadGTAssetTransData,
+            autoLoad: true,
+            ctx: this
+        };
 
         let self = this;
 
@@ -35,6 +44,10 @@ class AssetTransactionGridViewController extends AssetTransactionController {
             self.updateGridRow();
         });
 
+        $scope.$on('SEND_QB_PREP', function (event, arg) {
+            $log.info("Broadcast for prep_querybuilder");
+            $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
+        });
     }
 
     updateGridRow() {
@@ -86,12 +99,31 @@ class AssetTransactionGridViewController extends AssetTransactionController {
         return gridConfig;
     }
 
+    loadGTAssetTransData(params) {
+        params.type = this.userData.gtData.gtype;
+        params.skippable = this.userData.gtData.stockRoom;
+        //this.assetTransactionGridViewService.queryGtAssetTrans(params).then(data => {
+        this.dataService.queryGtAssetTrans(params).then( result => {
+            $log.info("queryGtAssetTrans result: ", result);
+            let data = result.data;
+            if(data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningAssetTransList').modal('show');
+            } else {
+                this.domain.originalGridData = data.records;
+                this.domain.currentRecordIndex = null;
+                this.domain.currentSelectedRecord = null;
+                this.routingListGridData = this.domain.originalGridData;
+            }
+        });
+    }
+
     getListGridColumns(lang) {
         let columns = [
             {
                 alignment: 'center',
                 dataField: 'toolNum',
-                caption: lang.TOOL_NUMBER
+                caption: lang.ASSET_NUMBER
             },
             {
                 alignment: 'center',
@@ -100,8 +132,40 @@ class AssetTransactionGridViewController extends AssetTransactionController {
             },
             {
                 alignment: 'center',
-                dataField: 'toolNumRev',
-                caption: lang.REVISION
+                dataField: 'gtype',
+                caption: lang.ASSET_TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'gtStatusCode',
+                caption: lang.ASSET_STATUS
+            },
+            {
+                alignment: 'center',
+                dataField: 'inToolType',
+                caption: lang.IN_ASSET_TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'outToolType',
+                caption: lang.OUT_ASSET_TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'toolNumStatus',
+                caption: lang.TRANSACTION_STATUS
+            },
+            {
+                alignment: 'center',
+                dataField: 'outDate',
+                dataType:  'datetime',
+                caption: lang.DATE_CHECKED_OUT
+            },
+            {
+                alignment: 'center',
+                dataField: 'inDate',
+                dataType:  'datetime',
+                caption: lang.DATE_CHECKED_IN
             },
             {
                 alignment: 'center',
@@ -111,31 +175,31 @@ class AssetTransactionGridViewController extends AssetTransactionController {
             {
                 alignment: 'center',
                 dataField: 'inEmployee',
-                caption: lang.IN_EMPLOYEE
+                caption: lang.IN_EMP
             },
             {
                 alignment: 'center',
-                dataField: 'category',
-                caption: lang.IN_EMPLOYEE_WORK_SHIFT
+                dataField: 'inEmployeeWorkShift',
+                caption: lang.IN_EMP_WORK_SHIFT
             },
             {
                 alignment: 'center',
                 dataField: 'outEmployee',
-                caption: lang.OUT_EMPLOYEE
+                caption: lang.OUT_EMP
             },
             {
                 alignment: 'center',
-                dataField: 'category',
-                caption: lang.OUT_EMPLOYEE_WORK_SHIFT
+                dataField: 'outEmployeeWorkShift',
+                caption: lang.OUT_EMP_WORK_SHIFT
             },
             {
                 alignment: 'center',
-                dataField: 'category',
-                caption: lang.OUT_EMPLOYEE_SUPERVISOR
+                dataField: 'outEmployeeSupervisor',
+                caption: lang.OUT_EMP_SUPERVISOR
             },
             {
                 alignment: 'center',
-                dataField: 'gaugeIdentity',
+                dataField: 'lastname',
                 caption: lang.LAST_NAME
             },
             {
@@ -145,52 +209,53 @@ class AssetTransactionGridViewController extends AssetTransactionController {
             },
             {
                 alignment: 'center',
+                dataField: 'inStockRoom',
+                caption: lang.IN_STOCK_ROOM
+            },
+            {
+                alignment: 'center',
+                dataField: 'outLocation',
+                caption: lang.OUT_STOCK_ROOM_LOCATION
+            },
+            {
+                alignment: 'center',
+                dataField: 'inLocation',
+                caption: lang.IN_STOCK_ROOM_LOCATION
+            },
+            {
+                alignment: 'center',
+                dataField: 'dueDate',
+                dataType:  'date',
+                caption: lang.DATE_OF_EXPECTED_RETURN
+            },
+            {
+                alignment: 'center',
                 dataField: 'manufacturer',
                 caption: lang.MANUFACTURER
             },
             {
                 alignment: 'center',
-                dataField: 'outDate',
-                caption: lang.DATE_CHECKED_OUT
-            },
-            {
-                alignment: 'center',
-                dataField: 'inDate',
-                caption: lang.DATE_CHECKED_IN
-            },
-            {
-                alignment: 'center',
-                dataField: 'outStockRoom',
-                caption: lang.OUT_STOCK_ROOM_LOCATION
-            },
-            {
-                alignment: 'center',
-                dataField: 'inStockRoom',
-                caption: lang.IN_STOCK_ROOM_LOCATION
-            },
-            {
-                alignment: 'center',
-                dataField: 'frequencyType',
+                dataField: 'workOrder',
                 caption: lang.WORK_ORDER
             },
             {
                 alignment: 'center',
-                dataField: 'category',
+                dataField: 'project',
                 caption: lang.PROJECT
             },
             {
                 alignment: 'center',
-                dataField: 'category',
+                dataField: 'contract',
                 caption: lang.CONTRACT
             },
             {
                 alignment: 'center',
-                dataField: 'category',
+                dataField: 'factoryCode',
                 caption: lang.FACTORY_CODE
             },
             {
                 alignment: 'center',
-                dataField: 'category',
+                dataField: 'workCenter',
                 caption: lang.WORK_CENTER
             },
             {
@@ -205,17 +270,12 @@ class AssetTransactionGridViewController extends AssetTransactionController {
             },
             {
                 alignment: 'center',
-                dataField: 'dueDate',
-                caption: lang.DATE_OF_EXPECTED_RETURN
-            },
-            {
-                alignment: 'center',
-                dataField: 'category',
+                dataField: 'vNumber',
                 caption: lang.SUPPLIER
             },
             {
                 alignment: 'center',
-                dataField: 'category',
+                dataField: 'vName',
                 caption: lang.SUPPLIER_NAME
             },
             {
@@ -230,27 +290,72 @@ class AssetTransactionGridViewController extends AssetTransactionController {
             },
             {
                 alignment: 'center',
-                dataField: 'category',
-                caption: lang.IN_TOOL_TYPE
-            },
-            {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.OUT_TOOL_TYPE
-            },
-            {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.TRANSACTION_STATUS
-            },
-            {
-                alignment: 'center',
                 dataField: 'programCode',
                 caption: lang.PROGRAM_CODE
             },
             {
                 alignment: 'center',
-                dataField: 'category',
+                dataField: 'inPrimaryLocContact',
+                caption: lang.IN_PRIMARY_LOC_CONTACT
+            },
+            {
+                alignment: 'center',
+                dataField: 'inSecondaryLocContact',
+                caption: lang.IN_SECONDARY_LOC_CONTACT
+            },
+            {
+                alignment: 'center',
+                dataField: 'inAlternateLocContact',
+                caption: lang.IN_ALTERNATE_LOC_CONTACT
+            },
+            {
+                alignment: 'center',
+                dataField: 'inPrimaryGtLocContact',
+                caption: lang.IN_PRIMARY_STOCK_ROOM_LOC_CONTACT
+            },
+            {
+                alignment: 'center',
+                dataField: 'inSecondaryGtLocContact',
+                caption: lang.IN_SECONDARY_STOCK_ROOM_LOC_CONTACT
+            },
+            {
+                alignment: 'center',
+                dataField: 'inAlternateGtLocContact',
+                caption: lang.IN_ALTERNATE_STOCK_ROOM_LOC_CONTACT
+            },
+            {
+                alignment: 'center',
+                dataField: 'outPrimaryLocContact',
+                caption: lang.OUT_PRIMARY_LOC_CONTACT
+            },
+            {
+                alignment: 'center',
+                dataField: 'outSecondaryLocContact',
+                caption: lang.OUT_SECONDARY_LOC_CONTACT
+            },
+            {
+                alignment: 'center',
+                dataField: 'outAlternateLocContact',
+                caption: lang.OUT_ALTERNATE_LOC_CONTACT
+            },
+            {
+                alignment: 'center',
+                dataField: 'outPrimaryGtLocContact',
+                caption: lang.OUT_PRIMARY_STOCK_ROOM_LOC_CONTACT
+            },
+            {
+                alignment: 'center',
+                dataField: 'outSecondaryGtLocContact',
+                caption: lang.OUT_SECONDARY_STOCK_ROOM_LOC_CONTACT
+            },
+            {
+                alignment: 'center',
+                dataField: 'outAlternateGtLocContact',
+                caption: lang.OUT_ALTERNATE_STOCK_ROOM_LOC_CONTACT
+            },
+            {
+                alignment: 'center',
+                dataField: 'customerName',
                 caption: lang.CUSTOMER_NAME
             },
             {
@@ -261,283 +366,25 @@ class AssetTransactionGridViewController extends AssetTransactionController {
             {
                 alignment: 'center',
                 dataField: 'contractAuthDoc',
-                caption: lang.AUTHORIZING_DOCUMENT_NUMBER
+                caption: lang.AUTHORIZING_DOCUMENT_NO
             },
             {
                 alignment: 'center',
                 dataField: 'contractAuthDate',
+                dataType:  'date',
                 caption: lang.DATE_OF_AUTHORIZING_DOCUMENT
             },
             {
                 alignment: 'center',
                 dataField: 'contractDate',
+                dataType:  'date',
                 caption: lang.DATE_CONTRACT_POSTED
             },
             {
                 alignment: 'center',
                 dataField: 'receivingDocument',
                 caption: lang.RECEIVING_DOCUMENT
-            },
-            {
-                alignment: 'center',
-                dataField: 'toolNumStatus',
-                caption: lang.TOOL_STATUS
-            },
-            {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.IN_PRIMARY_LOCATION_CONTACT
-            },
-            {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.IN_SECONDARY_LOCATION_CONTACT
-            },
-            {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.IN_ALTERNATE_CONTACT
-            },
-            {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.IN_PRIMARY_STOCK_ROOM_LOCATION_CONTACT
-            },
-            {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.IN_SECONDARY_STOCK_ROOM_LOCATION_CONTACT
-            },
-            {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.PO_NUMBER
-            },
-            {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.IN_ALTERNATE_STOCK_ROOM_LOCATION_CONTACT
-            },
-            {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.OUT_PRIMARY_LOCATION_CONTACT
-            },
-            {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.OUT_SECONDARY_LOCATION_CONTACT
-            },
-            {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.OUT_ALTERNATE_LOCATION_CONTACT
-            },
-            {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.OUT_PRIMARY_STOCK_ROOM_LOCATION_CONTACT
-            },
-            {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.OUT_SECONDARY_STOCK_ROOM_LOCATION_CONTACT
-            },
-            {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.OUT_ALTERNATE_STOCK_ROOM_LOCATION_CONTACT
-            }//,
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.DATE_CONTRACT_POSTED
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.DATE_OF_INVENTORY
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.INVENTORY_AUTHORIZING_DOCUMENT_NUMBER
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.INVENTORY_DATE_OF_AUTHORIZING_DOCUMENT
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.DATE_INVENTORY_POSTED
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.TOOL_CLASSIFICATION
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.UNIT_OF_MEASURE
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.QUANTITY
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.UK_MD_LOAN_TYPE
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'toolLimitationCode',
-            //     caption: lang.TOOL_LIMITATION_CODE
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.OWNING_DEPARTMENT
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'location',
-            //     caption: lang.LOCATION_CODE
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.PLACED_IN_SERVICE
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.CALIBRATION_SUPPLIER
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.SITE_CODE
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.CUSTODIAN
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.CALIBRATION_COST
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.USE_AS_TEST_STATION
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.TEST_STATION_NO
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.ACCOUNTED_FOR_DURING_LAST_INVENTORY
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.DATE_OF_EXPECTED_RETURN
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.SKILL_LEVEL
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.DATE_FREQUENCY_CHANGED
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'toolFamily',
-            //     caption: lang.TOOL_FAMILY
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'toolNumDesc',
-            //     caption: lang.TOOL_NUMBER
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.RECALCULATED_CALIBRATION_DUE_DATE_ON_OUT_TRANSACT
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.RECALCULATED_CALIBRATION_STATUS_DATE
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.PASS_OR_FAIL
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.PRIMARY_LOCATION_CONTACT
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.SECONDARY_LOCATION_CONTACT
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.ALTERNATE_LOCATION_CONTACT
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.TOOL_NUMBER
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.PRIMARY_STOCKROOM_LOCATION_CONTACT
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.SECONDARY_STOCKROOM_LOCATION_CONTACT
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.ALTER_STOCKROOM_LOCATION_CONTACT
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.TOOL_CRITICALITY_CODE
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.PRIORITY
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'category',
-            //     caption: lang.USED_ON
-            // }
+            }
         ]
         return columns;
     }

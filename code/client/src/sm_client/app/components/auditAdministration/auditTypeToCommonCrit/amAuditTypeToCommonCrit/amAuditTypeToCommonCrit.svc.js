@@ -1,4 +1,4 @@
-// LINT_TAG C07A20F1CB4247E5D92190389406CCED02B9865E436836513728B431EA8B6B46
+// LINT_TAG C132A98D279205E0424D23D3E013699484180A18114AE4863EDC975ABA90E51D
 'use strict';
 import $log from 'hlog';
 
@@ -13,41 +13,47 @@ class AmAuditTypeToCommonCritService
             {
                 alignment: 'center',
                 dataField: 'critCode',
-                caption: lang.COMMON_CRITERIA_CODE
+                caption: lang.COMMON_CRITERIA_CODE,
             }, 
             {
                 alignment: 'center',
                 dataField: 'critDesc',
-                caption: lang.DESCRIPTION
+                caption: lang.DESCRIPTION,
+                allowEditing: false,
             }, 
             {
                 alignment: 'center',
                 dataField: 'critCodeOrder',
                 caption: lang.DISPLAY_ORDER,
+                allowEditing: false,
                 sortOrder: 'asc',
                 visible: false
             }, 
             {
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT
+                caption: lang.ORIGINATING_BUSINESS_UNIT,
+                allowEditing: false,
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                caption: lang.BUSINESS_UNIT,
+                allowEditing: false,
             },
             {
                 alignment: 'center',
                 dataField: 'dateModified',
                 caption: lang.DATE_REVISED,
+                allowEditing: false,
                 dataType: 'date',
                 format: 'M/d/yyyy'
             },
             {
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                caption: lang.REVISED_BY,
+                allowEditing: false,
             }
         ];
         return columns
