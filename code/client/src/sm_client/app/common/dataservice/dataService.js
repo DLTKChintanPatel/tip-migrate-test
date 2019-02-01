@@ -1,4 +1,4 @@
-// LINT_TAG A97A9C6C078B84DB013ED6D362CC74A894BBAD9EECF24501D2327CDD2FFA427C
+// LINT_TAG 85022B04D0CA7AD94CD7B16432E0E3319592DDBBEE11F9A84EBEED87049E26E3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5535,6 +5535,9 @@ class DataService {
     queryGtProcessList(params) {
         return this.doPut("gt/queryGtProcess", params);
     }
+    queryGtAssetTrans(params) {
+        return this.doPut("gt/queryAssetTrans", params);
+    }
     getgtMasterRevisiomHistory(params) {
         return this.doPut("gt/getGtMasterHist", params);
     }
@@ -5970,6 +5973,30 @@ class DataService {
         return this.doPut('ncGeneral/saveCaEscalationData', params);
     }
 
+    getCaTaskPlanTemplateNameData(params) {
+        return this.doPut('caGeneral/getCaTaskPlanTemplateNameData', params);
+    }
+
+    getCaTemplateNameList(params) {
+        return this.doPut('caGeneral/getTemplateNameList', params);
+    }
+
+    saveCaTaskPlanCaCodeTemplate(params) {
+        return this.doPut('caGeneral/saveCaTaskPlanCaCodeTemplate', params);
+    }
+
+    deleteCaCodeTemplateData(params) {
+        return this.doPut('caGeneral/deleteCaCodeTemplateData', params);
+    }
+
+    saveCaTaskPlanUpperData(params) {
+        return this.doPut('caGeneral/saveTaskPlanUpperData', params);
+    }
+
+    deleteCaTaskPlanUpperData(params) {
+        return this.doPut('caGeneral/deleteTaskPlanUpperData', params);
+    }
+
     updateSaveRiTransact(params) {
         return this.doPut('ri/updateSaveRiTransact', params);
     }
@@ -6202,6 +6229,10 @@ class DataService {
 
     saveOrUpdateTrainingManagementModule(params){
         return this.doPut('savetrainingmanagementmoduledata', params);
+    }
+
+    saveOrUpdateInProcessInspectionModule(params) {
+        return this.doPut('saveinprocessinspectionmoduledata', params);
     }
 
     static factory($q, $http, restService) {

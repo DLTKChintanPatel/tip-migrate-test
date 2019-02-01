@@ -1,4 +1,4 @@
-// LINT_TAG 85E84E1C311B608F6BE7FFF5AA909D93443AB017069AD737652046072E198010
+// LINT_TAG D5155D8F179057B910D36B4C54B7AF7C215EBA4882E6560FA4BC3839F45BF0B4
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -15,12 +15,12 @@ let tmBusinessUnit = angular.module('tmBusinessUnit', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.trainingmanagement.tmpersonnelmaster.tmclass', {
-                url: '/tmclass',
-                template: '<tmclass></tmclass>'
+            .state('app.trainingmanagement.tmpersonnelmaster.tmbusinessunit', {
+                url: '/tmbusinessunit',
+                template: '<tmbusinessunit></tmbusinessunit>'
             });
     })
-.directive('tmclass', tmBusinessUnitComponent)
+.directive('tmbusinessunit', tmBusinessUnitComponent)
 .factory('tmBusinessUnitService', tmBusinessUnitService.factory);
 
 export default tmBusinessUnit;

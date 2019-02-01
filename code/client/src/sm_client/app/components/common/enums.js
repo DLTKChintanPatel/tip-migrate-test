@@ -1,4 +1,4 @@
-// LINT_TAG F3AD92F602391859E9DCD2445B1631ECEA1246256201278946CA1B4AC44BDAF7
+// LINT_TAG 5C0AB041350D5EC239BE514CAD882DD700922B0D0615B1BE3F956EE6A873306B
 'use strict';
 
 class Enums {
@@ -133,6 +133,9 @@ class Enums {
 
         this.GT_PROCESS_LIST_GRID_CONTAINER = 'gtProcessListGridContainer';
         this.GT_PROCESS_LIST_GENERIC_NAME = 'gtProcessList';
+
+        this.GT_ASSET_TRANS_GRID_CONTAINER = 'gtAssetTransGridContainter';
+        this.GT_ASSET_TRANS_GENERIC_NAME = 'gtAssetTransactionsList';
 
         //SN
         this.SN_RANGE_GRID_CONTAINER = 'snRangeGridContainer';

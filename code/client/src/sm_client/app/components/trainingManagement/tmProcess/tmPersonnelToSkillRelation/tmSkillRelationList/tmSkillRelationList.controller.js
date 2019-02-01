@@ -1,4 +1,4 @@
-// LINT_TAG C32FDAA352350B00FA8B22167F25FAF9A7B26D0E5A6E7CA64B586015A738BA4E
+// LINT_TAG A87E495D2C37982C7ABF2B7E45DAC93D6FAA522B0A9824CE2F9230A91274D52C
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -335,7 +335,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
             "rStatus":                  "A",
             "dateExtended":             null,
             "revision":                 0,
-            "dateExtended":             null,
+            //"dateExtended":             null,
             "reasonModified":           "",
             "dateModified":             null,
             "whoModified":              "",
@@ -601,7 +601,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                         "rStatus":                  "A",
                         "dateExtended":             null,
                         "revision":                 1,
-                        "dateExtended":             null,
+                        //"dateExtended":             null,
                         "reasonModified":           "",
                         "dateModified":             null,
                         "whoModified":              "",

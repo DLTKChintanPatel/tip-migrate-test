@@ -1,4 +1,4 @@
-// LINT_TAG 2884F0E84E22725735755312A9ACB2746D2712791DC58FF535B19E591962661B
+// LINT_TAG DB550B754B4795D5CCBC7B04494165933738A0CA0BAD543277AE442E146B1333
 'use strict';
 import template from './tmSkillRelationList.html!text';
 import controller from './tmSkillRelationList.controller';
