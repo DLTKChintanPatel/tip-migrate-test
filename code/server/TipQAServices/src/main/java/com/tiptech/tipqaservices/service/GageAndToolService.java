@@ -1,4 +1,4 @@
-// LINT_TAG EE856379D570CF669F060C67FB166193641830B5850C75D41A966E38D959CEA6
+// LINT_TAG 476A5496096A2528E389B7981BFBF7FF222BAECFCE8422618680FBF61E7698B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,9 +41,6 @@ import org.springframework.stereotype.Service;
 public class GageAndToolService {
 
     final static Logger logger = LogManager.getLogger(GageAndToolService.class);
-
-    @Autowired
-    private CommonCodeMaintService commonCodeMaintService;
 
     @Autowired
     private GtStockRoomDAO stockRoomDao;
@@ -429,7 +426,7 @@ public class GageAndToolService {
         if(StringUtils.isNotEmpty(req.getSkippable())) {
             sb.append("AND (GT_MASTER.STOCK_ROOM = ").append(StringHelper.stringToSQLString(req.getSkippable())).append(") \n");
         }
-        String temp = commonCodeMaintService.buildGtTypeRoomLimits(pairs);
+        String temp = buildGtTypeRoomLimits(pairs);
         sb.append(temp);
 
         List<String> buList = new ArrayList();
@@ -471,5 +468,27 @@ public class GageAndToolService {
         response.setRecords(interim);
 
         return response;
+    }
+
+    public String buildGtTypeRoomLimits(List<GtAllowPairDTO> list) {
+        if(list == null || list.isEmpty()) {
+            return "";
+        } else {
+            StringBuilder sb = new StringBuilder(1024);
+            sb.append("AND ( \n");
+            boolean first = true;
+            for(GtAllowPairDTO pair : list) {
+                if(first) {
+                    sb.append("  ");
+                    first = false;
+                } else {
+                    sb.append("  OR ");
+                }
+                sb.append("(GT_MASTER.GTYPE = ").append(StringHelper.stringToSQLString(pair.getGtype()));
+                sb.append(" AND GT_MASTER.STOCK_ROOM = ").append(StringHelper.stringToSQLString(pair.getStockRoom())).append(") \n");
+            }
+            sb.append(") \n");
+            return sb.toString();
+        }
     }
 }
