@@ -1,9 +1,9 @@
-// LINT_TAG 16836F11E80511ABE1EFB192CCF737940CF81A5EAD37F934C12252B88D57E8C9
+// LINT_TAG BF7E0DB84147F2F7457F456E9823F4F069D31C4799053919ADF6CAC7063AE9A5
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../../../grid/grid.controller';
 
 class caTaskPlanTemplateListController extends caTaskPlanTemplateController {
     constructor(caTaskPlanTemplateListService, dataService, $state, cataskplantemplatedomain, $stateParams, $q, $scope, $timeout) {
@@ -16,8 +16,9 @@ class caTaskPlanTemplateListController extends caTaskPlanTemplateController {
         this.userData = this.dataService.getUser().getUserData();
 
         this.templateNameListGridData = [];
-         this.gridListContainer = 'gridListContainer';
-         this.gridListConfig = this.getListGridConfigs(this);
+        this.caTaskPlanTemplateListGridContainer = this.enums.CA_TASK_PLAN_TEMPLATE_LIST_GRID_CONTAINER;
+        this.caTaskPlanTemplateListGenericName = this.enums.CA_TASK_PLAN_TEMPLATE_LIST_GENERIC_NAME;
+        this.gridListConfig = this.getListGridConfigs(this);
  
          var self = this;
          $scope.$on('TEMPLATE_NAME_CHANGED', function (event, arg) {
@@ -70,7 +71,7 @@ class caTaskPlanTemplateListController extends caTaskPlanTemplateController {
             "caTaskPlanTemplateUppPk": this.domain.selectedTemplateName.caTaskPlanTemplateUppPk,
             "templateUlsn": this.domain.selectedTemplateName.templateUlsn
         };
-        this.dataService.deleteTaskPlanUpperData(params).then(data => {
+        this.dataService.deleteCaTaskPlanUpperData(params).then(data => {
             for (let i = 0; i < this.domain.templateNameList.length; i++) {
                 if (this.domain.selectedTemplateName.templateName === this.domain.templateNameList[i].templateName) {
                     this.domain.templateNameList.splice(i, 1);
@@ -92,7 +93,7 @@ class caTaskPlanTemplateListController extends caTaskPlanTemplateController {
     }
 
     updateGridRow() {
-        let dataGrid = getGridInstance(this.gridListContainer);
+        let dataGrid = getGridInstance(this.caTaskPlanTemplateListGridContainer);
         dataGrid.selectRows(this.domain.selectedTemplateName, false);
     }
 
@@ -135,6 +136,11 @@ class caTaskPlanTemplateListController extends caTaskPlanTemplateController {
                 self.domain.selectedTemplateName = e.data;
             }
         };
+        gridConfig.stateStoring = initGridStateStoring(self, self.caTaskPlanTemplateListGridContainer, self.caTaskPlanTemplateListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.caTaskPlanTemplateListGridContainer, self.caTaskPlanTemplateListGenericName, self.gridConfigList, self.vari[0]);
+        }
+
         return gridConfig;
     }
 
