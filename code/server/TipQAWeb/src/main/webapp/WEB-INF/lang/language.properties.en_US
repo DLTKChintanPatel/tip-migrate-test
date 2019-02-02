@@ -9009,3 +9009,4 @@ DATE_TEST_RESULT_ENTERED = Date Test Result Entered
 ENTERED_BY = Entered By
 EMP_TO_SKILL_LEVEL_RELATION_HISTORY = Employee To Skill Level Relation History
 PREREQ_SKILL_REQUIRED_OR_EXPIRED = One or more Prerequisite Skills have not been obtained or have expired
+ENTER_VALID_CORRECTIVE_ACTION_CODE = Enter a valid Corrective Action Code
