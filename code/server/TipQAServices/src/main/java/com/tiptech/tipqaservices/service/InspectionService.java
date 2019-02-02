@@ -1,4 +1,4 @@
-// LINT_TAG 5794FBF67229F8D81B06C11739ED4A677E83C3066BB57EFD6E5127CBF75EA4D4
+// LINT_TAG EF7762A45A104AC8B431EDE2CE4FB5633FDAAC0961E5B579AE1EDE8C15B3FE5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2448,6 +2448,7 @@ public class InspectionService {
             if ( req.isIsCompleting() ) {
                 ipRecord.setDateCompleted( currentDBDate );
                 ipRecord.setInspStatus( "C" );
+                ipRecord.setWhoModified( userInfo.getLoginId() ); //DDD: 1/31/19 was missing
             }
             
             // if this is completing and fai, then you may need a new ip_first_receipt record
@@ -4106,6 +4107,8 @@ public class InspectionService {
             ipRecord.setRevision(ipRecord.getRevision() + 1);
             ipRecord.setDateModified(dateUtils.getCurrentDBDate());
             ipRecord.setWhoModified(userInfo.getLoginId());
+            ipRecord.setDateInsp(dateUtils.getCurrentDBDate());
+            ipRecord.setDateCompleted(null);
             inspectionDAO.saveIpRecord(ipRecord);
         }
         else if(request.getIpRecordNewStatus().equals("W")){

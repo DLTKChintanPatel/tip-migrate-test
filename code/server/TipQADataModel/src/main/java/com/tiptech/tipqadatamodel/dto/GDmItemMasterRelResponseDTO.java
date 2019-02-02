@@ -1,4 +1,4 @@
-// LINT_TAG 89480F3F75CE7AF0037EED8F452DD322E96B39AD358AE965F3AA8EB7432A4FE8
+// LINT_TAG 1EFB5B9A5BCC5FF55984C03E1463D20D8B2CA1C3828DFEF2D84C69AED0791C50
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,8 +40,9 @@ public class GDmItemMasterRelResponseDTO {
 
         this.dmsn = (BigDecimal) element[0];
         this.partNumber = (String) element[1];
-        this.whoModified = (String) element[2];
-        this.businessUnit = (String) element[3];
+        this.businessUnit = (String) element[2];
+        this.whoModified = (String) element[3];
+       
         this.dateModified = (element[4] != null) ? (Date) element[4] : null;
         this.dmsnBusinessUnit = (String) element[5];
         this.GDmItemMasterRelPk = (BigDecimal) element[6];

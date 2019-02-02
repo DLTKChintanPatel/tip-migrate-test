@@ -1,8 +1,12 @@
-// LINT_TAG 976E731EC1A7D703CF79D19E2C99FD6B4BA28A93A05CC5B0C2752D2467FDF5F2
+// LINT_TAG 3810C5247C940EA1DADF1763929F73EE771ED5FE33E6AAE82B680F4E7B4959A4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -17,13 +21,19 @@ public class GSkillsToEmpTest  extends DomainBase {
      protected String businessUnit;
      protected long classScheduleSn;
      protected String courseId;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      protected Date dateClassTaken;
      protected String instructorId;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      protected Date dateTestResultEntered;
      protected String whoEnteredTestResult;
      protected String testConsumed;
      protected String refresherCourseOnly;
      protected String testScore;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      protected Date dateTested;
      protected String testResults;
 
