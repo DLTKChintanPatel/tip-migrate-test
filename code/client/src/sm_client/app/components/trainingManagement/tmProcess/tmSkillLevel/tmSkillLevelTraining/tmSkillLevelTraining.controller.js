@@ -5,6 +5,9 @@ import TmSkillLevelController from '../tmSkillLevel.controller';
 import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetRowIndexByKey, gridDeleteRow } from '../../../../grid/grid.controller';
 import { openSkillLevelFindForm }  from '../../../../common/skillLevelFindForm/skillLevelFindForm.controller';
+import { openTrainingTypeFindForm }  from '../../../../common/trainingTypeFindForm/trainingTypeFindForm.controller';
+import { openSkillClassificationFindForm }  from '../../../../common/skillClassificationFindForm/skillClassificationFindForm.controller';
+
 
 class TmSkillLevelTrainingController extends TmSkillLevelController {
     constructor(tmSkillLevelTrainingService, dataService, $state, tmskillleveldomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
@@ -66,7 +69,7 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
 
     loadCommentData () {
         $('#trainingText').attr('contenteditable',!this.isTmSkillLevelViewOnly());
-        this.commentAttachmentSetting.attachmentGrp2 = this.domain.selectedListRow.attachmentGrp2;
+        this.commentAttachmentSetting.attachmentGrp2 = this.domain.selectedListRow ? this.domain.selectedListRow.attachmentGrp2 : 0;
         if(this.domain.selectedListRow && this.domain.selectedListRow.skillTrainMtsn > 0){
             let memoRequestDto = {
                 "moduleType":   "G",
@@ -709,6 +712,36 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
             }
         }
         return false;
+    }
+
+    openTrainingTypeModal(){
+        if(!this.isTmSkillLevelViewOnly()){
+            angular.element("#trainingTypeQuery").modal("show");
+            openTrainingTypeFindForm(this, false);
+        }
+    }
+
+    trainingTypeFindFormGridClickOK(selectedRowData){
+        angular.element("#trainingTypeQuery").modal("hide");
+        if(selectedRowData && selectedRowData.trainingType){
+            this.domain.selectedListRow.trainingType = selectedRowData.trainingType;
+            this.dataModified();
+        }
+    }
+
+    openSkillClassModal(){
+        if(!this.isTmSkillLevelViewOnly()){
+            angular.element("#skillClassificationQuery").modal("show");
+            openSkillClassificationFindForm(this, false);
+        }
+    }
+
+    skillClassificationFindFormGridClickOK(selectedRowData){
+        angular.element("#skillClassificationQuery").modal("hide");
+        if(selectedRowData && selectedRowData.skillClass){
+            this.domain.selectedListRow.skillClass = selectedRowData.skillClass;
+            this.dataModified();
+        }
     }
 
     cleanup ( eventType, event ) {
