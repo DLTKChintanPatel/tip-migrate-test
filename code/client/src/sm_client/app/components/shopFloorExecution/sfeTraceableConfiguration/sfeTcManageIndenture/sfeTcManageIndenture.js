@@ -1,3 +1,4 @@
+// LINT_TAG DB1CD0BFF83BFDAC9477328373C20857C8761E3474500DC82624AF65F7585970
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -21,7 +22,6 @@ import controller from '../../../traceableconfiguration/tcManageIndenture/tcMana
 
 import sfeTcDetail from '../sfeTcDetail/sfeTcDetail'
 
-// import 'orgchart';
 
 let tcManageIndentureComponent = function () {
     return {

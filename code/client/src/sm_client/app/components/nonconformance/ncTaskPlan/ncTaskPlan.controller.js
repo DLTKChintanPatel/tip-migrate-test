@@ -1,10 +1,11 @@
-// LINT_TAG 5F333D9B6BCCBBC48FAAD7CCA3DBBCE0706C2F10B01CC53CBF7850931011D1B6
+// LINT_TAG 6D91530C3912775E4E379C17D0BC1774465C383BEAF33CAAA3005F32F8FC91DC
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class NcTaskPlanController extends NonconformanceController {
     constructor ( ncTaskPlanService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $filter, $compile, $timeout ) {
@@ -210,6 +211,16 @@ class NcTaskPlanController extends NonconformanceController {
                             "displayExpr": 'letter'
                         };
 		                }
+                }
+                if (col.dataField === 'assignTo') {
+                        col.cellTemplate = (container, options) => {
+                            if (options.data.assignTo) {
+                                container.append(`${options.data.assignTo} `);
+                            } else {
+                                container.append(`${""} `);
+                            }
+                            container.append(self1.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self1.ncscope));
+                        };
                 }
             } );
 		    };
@@ -1209,6 +1220,19 @@ class NcTaskPlanController extends NonconformanceController {
         this.zoomElement = element;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
+    }
+    openLoginIdFindForm (rowIndex) {
+        let datagrid = getGridInstance( this.ncTaskPlanGridContainer );
+        this.gridKey = datagrid.getKeyByRowIndex(rowIndex);
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this);
+    }
+
+    loginIdFindFormGridClickOK (rows) {
+        angular.element('#loginIdQuery').modal('hide');
+        if(this.gridKey && rows && rows.length > 0){
+            this.gridKey.assignTo = rows[0].loginId;
+        }
     }
 }
 

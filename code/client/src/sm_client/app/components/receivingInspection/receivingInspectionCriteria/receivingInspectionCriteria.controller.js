@@ -1,4 +1,4 @@
-// LINT_TAG 397249C89876ED655BC8C04CDA453D275704CA69F0A7CAEE9DEC70CCADD9392E
+// LINT_TAG D8CF3175A445E000FCEC9EDACE0FF018AF464EC5E08F957D0F445E67995C30B5
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -773,7 +773,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "risn": this.inspectionData.riRecord.risn,
             "businessUnit": this.inspectionData.riRecord.businessUnit,
             "riCriteriaRecords": [],
-            userAcceptedWarnings: this.userAcceptedWarnings ? this.userAcceptedWarnings : []
+            "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : []
         };
         let saveChecks = {
             "isNewCriteriaRow": false,
