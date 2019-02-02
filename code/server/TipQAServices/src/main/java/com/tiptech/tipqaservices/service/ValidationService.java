@@ -1,4 +1,4 @@
-// LINT_TAG E5FD9286C26CC43AC979114E371339EA676EE415AEC28AEB8118340D6E9B9F65
+// LINT_TAG 1269B5AAAEBDA4EE07FEC0540FED46BC139C4D77F81E9167931F50D7A28B839
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -344,7 +344,7 @@ public class ValidationService {
                 resultPair.setMessage( "YES_NO_VARIABLE" );
             } else if ( StringUtils.equals( aPartRev, aRecord.getPartRevision() ) ) {
                 resultPair.setIsSuccessful( true );
-            } else if ( aPartRev.equals( aRecord.getPartRevision() ) ) {
+            } else if ( aRecord.getPartRevision().equals(aPartRev) ) {
                 resultPair.setIsSuccessful( true );
             } else {
                 resultPair.setIsSuccessful( false );

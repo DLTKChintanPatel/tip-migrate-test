@@ -1,4 +1,4 @@
-// LINT_TAG 71D9A024E82D923EA3E83BAF80BB3D9E6D54EC07E65A7F1A50266D35E012ACF0
+// LINT_TAG B44F31E9DDC172AEED21E8664DF11711CF52A5CB5297252F59E3DCA6DDF9C284
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
@@ -14,7 +14,7 @@ public class RIDeleteCriteriaRequestDTO extends RequestDTO {
     private long risn;
     private boolean deleteCriteria;
     private long riResultPk;
-    private Long riNumResultPk;
+    private long riNumResultPk;
 
     public RIDeleteCriteriaRequestDTO() {
     }
@@ -51,11 +51,11 @@ public class RIDeleteCriteriaRequestDTO extends RequestDTO {
         this.riResultPk = riResultPk;
     }
 
-    public Long getRiNumResultPk() {
+    public long getRiNumResultPk() {
         return riNumResultPk;
     }
 
-    public void setRiNumResultPk(Long riNumResultPk) {
+    public void setRiNumResultPk(long riNumResultPk) {
         this.riNumResultPk = riNumResultPk;
     }
 
@@ -74,7 +74,7 @@ public class RIDeleteCriteriaRequestDTO extends RequestDTO {
             message = addMessage(message, "\nRiResultPk : ");
             message.append(getRiResultPk());
         }
-        if(!this.isDeleteCriteria() && (getRiNumResultPk() == null || getRiNumResultPk() == 0)) {
+        if(!this.isDeleteCriteria() && getRiNumResultPk() == 0) {
             message = addMessage(message, "\nRiNumResultPk : ");
             message.append(getRiNumResultPk());
         }

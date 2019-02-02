@@ -1,0 +1,35 @@
+// LINT_TAG 1E3674B3709EA7650034B4EC1F5F05073688964D6CCE3673C5C8C20D3FDB3117
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import org.springframework.stereotype.Service;
+
+/**
+ *
+ * @author CSD5597
+ */
+@Service(value = "NativeQueryServiceImpl")
+public class NativeQueryServiceImpl implements NativeQueryService {
+
+    @Override
+    public List forCustomQuerysFilter(boolean isTrueOrFalse, String filterParam, List<Object[]> resultList) {
+
+        List<Object[]> returnResultList = new ArrayList<Object[]>();
+        for (Object[] element : resultList) {
+            List list = Arrays.asList(element);
+            if (list.contains(filterParam)) {
+                returnResultList.add(element);
+            }
+        }
+        return returnResultList;
+
+    }
+
+}
