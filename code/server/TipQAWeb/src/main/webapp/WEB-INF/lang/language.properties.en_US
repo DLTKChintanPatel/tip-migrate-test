@@ -9014,3 +9014,4 @@ SUPERVISOR_PERSONNEL_ID  = Supervisor(Personnel ID)
 JOB_CODES = Job Codes
 ASSESSED_BY = Assessed By
 DATE_ASSESSED = Date Assessed
+ENTER_VALID_JOB_CODE = Please Enter Valid Job Code
