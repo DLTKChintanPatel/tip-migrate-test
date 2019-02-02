@@ -1,4 +1,4 @@
-// LINT_TAG DC9A77D7953066DBC1AC990BACE0FA16C1A277202A99A2C42BF6EF95E6C3790
+// LINT_TAG 5C11E1AA67DDE56A8FBDE758C1A69B367EA77087C3AEAB77008F1FB8D5386446
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2393,7 +2393,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         return defectLocationDefectData;
     }
 
-    public void saveUpdateDefectLocationDefectData(CaTaskPlanTemplateLower caTaskPlanTemplateLower) {
+    public void saveUpdateCaTaskPlanCaCodeData(CaTaskPlanTemplateLower caTaskPlanTemplateLower) {
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();

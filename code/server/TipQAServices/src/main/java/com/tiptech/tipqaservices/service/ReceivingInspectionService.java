@@ -1,4 +1,4 @@
-// LINT_TAG 1F42139964E43D929C39763437FE00D599434B769DCBC929FE9A9FD8098462A8
+// LINT_TAG 3B9DD2BF9A4DE38C7FAFADF806209DBDA6E6D4E88800624585E2830DA03B6C2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2209,10 +2209,10 @@ public class ReceivingInspectionService {
                     if(rec.getMeasure() != null) {
                         if(riNumResult.getMeasure() == null) {
                             riNumResult.setMeasure(rec.getMeasure());
-                            resultUpdated = true;
+                            numResChanged = true;
                         } else if(riNumResult.getMeasure().compareTo(rec.getMeasure()) != 0) {
                             riNumResult.setMeasure(rec.getMeasure());
-                            resultUpdated = true;
+                            numResChanged = true;
                         }
                     }
                     if(StringUtils.isNotEmpty(rec.getSerialNum())) {
