@@ -458,7 +458,8 @@ class DataService {
             throw 'getMemo::memoRequestDto missing rStatus';
         }
         if (this.isUndefinedOrNull(memoRequestDto.mtsn)) {
-            throw 'getMemo::memoRequestDto missing mtsn';
+            //throw 'getMemo::memoRequestDto missing mtsn';
+            memoRequestDto.mtsn = 0;
         }
 
         return this.doPut('memo', memoRequestDto, true);
@@ -473,7 +474,8 @@ class DataService {
             throw 'getMemo::memoRequestDto missing moduleType';
         }
         if (this.isUndefinedOrNull(memoRequestDto.mtsn)) {
-            throw 'getMemo::memoRequestDto missing mtsn';
+            //throw 'getMemo::memoRequestDto missing mtsn';
+            memoRequestDto.mtsn = 0;
         }
 
         return this.doPut('memoAudit', memoRequestDto, true);

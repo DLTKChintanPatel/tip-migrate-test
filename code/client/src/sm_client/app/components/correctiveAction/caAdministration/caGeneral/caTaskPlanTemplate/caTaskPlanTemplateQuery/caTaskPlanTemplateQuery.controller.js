@@ -1,4 +1,4 @@
-// LINT_TAG 5D8C7701A0E8B82C188C53DC6715BCB68E9770E5A8B908543F8AACB6F180381F
+// LINT_TAG FE134421FEC77609479FA21C217E18417C483781ACBEC7E358DAE7A5FFF7E0FA
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -43,7 +43,7 @@ class caTaskPlanTemplateQueryController extends caTaskPlanTemplateController {
             templateName: this.queryData.templateName ? this.queryData.templateName.toUpperCase() : "",
             templateDesc: this.queryData.templateDesc ? this.queryData.templateDesc : "",
         }
-        this.dataService.getTemplateNameList(params)
+        this.dataService.getCaTemplateNameList(params)
             .then(data => {
                 $log.info('TemplateNameList: ', data);
                 if (data.data.message) {
@@ -83,7 +83,7 @@ class caTaskPlanTemplateQueryController extends caTaskPlanTemplateController {
             "caTaskPlanTemplateUppPk": this.domain.selectedTemplateName.caTaskPlanTemplateUppPk,
             "templateUlsn": this.domain.selectedTemplateName.templateUlsn
         };
-        this.dataService.deleteTaskPlanUpperData(params).then(data => {
+        this.dataService.deleteCaTaskPlanUpperData(params).then(data => {
             for (let i = 0; i < this.domain.templateNameList.length; i++) {
                 if (this.selectedTemplateName.templateName === this.domain.templateNameList[i].templateName) {
                     this.domain.templateNameList.splice(i, 1);

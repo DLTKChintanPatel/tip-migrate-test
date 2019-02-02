@@ -1,4 +1,4 @@
-// LINT_TAG 2F047C405F6175E482A22C30AFD9212A35661EA34ADE403AE5C98149E51B5FAC
+// LINT_TAG 214EB10D7F9EA6007BC5996FD767CBF3F97FDC0C1EF701EDB358C840A38D4211
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
@@ -9,6 +9,7 @@ class caTaskPlanTemplateDomain{
         AP.set( this, {} );
         this.contractList = {};
         this.templateNameDataEdited = false;
+        this.caCodeDataEdited = false;
     }
     
     
