@@ -1,4 +1,4 @@
-// LINT_TAG 664409F6849631C112BACD020F669B1CB02C09E070888039C808F3177C3894A9
+// LINT_TAG F0D1230DD8018C025BA10F7EF3415F3D1D9DFAE497A1B455F3ED7326D126FE2B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -107,10 +107,6 @@ class QueryBuilderController extends ComponentController {
         this.newQuery = angular.copy(query);
         this.prepareUIFields(this.newQuery);
         this.showList = false;
-    }
-
-    ngEnterEvent() {
-        this.quickFind();
     }
 
     quickFind() {
@@ -364,11 +360,11 @@ class QueryBuilderController extends ComponentController {
                     }
                     // default?
                     if ( item2.qOpGroupName.startsWith("text") ) {
-                        if (item2.displayKey == "TEXT_WHICH_CONTAINS") {
+                        if (item2.displayKey == "WHICH_IS_NOT_BLANK") {
                             this.ogDefaults[item2.qOpGroupName] = item2.id;
                         }
                     } else if ( item2.qOpGroupName.startsWith("date")) {
-                        if (item2.displayKey == "DATE_IS_ON") {
+                        if (item2.displayKey == "WHICH_IS_NOT_BLANK") {
                             this.ogDefaults[item2.qOpGroupName] = item2.id;
                         }
                     } else if ( item2.qOpGroupName.startsWith("num")) {
@@ -457,8 +453,9 @@ class QueryBuilderController extends ComponentController {
             dataSource: this.valsrc,
             width: 'col-xs-12 col-sm-6 col-md-3',
             bindValue: "criteria-1",
-            ngEnterEvent: "quickFind"
+            ngEnterEventName: "quickFind"
         };
+        criteria.ngEnterEvent = (bindValue, id) => { this.quickFind() };
 
         this.quickFindView.push(column);
         this.quickFindView.push(operation);

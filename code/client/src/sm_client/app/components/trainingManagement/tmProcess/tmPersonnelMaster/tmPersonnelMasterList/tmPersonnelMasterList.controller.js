@@ -1,4 +1,4 @@
-// LINT_TAG 589A8EE0A930FFD95EBF8AD5A4FDAEAE47161E5B4F0C34EE987BFE61861682EC
+// LINT_TAG 8CC07C515F8274F6F186EB5B43EA0E0D60AA273CF12822399F3F8C8BF2EAA66
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller'
@@ -141,147 +141,161 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'trainingClassSn',
+                dataField: 'pisn',
                 caption: lang.PERSONNEL_NUMBER 
             },
             {
                 alignment: 'center',
-                dataField: '',
+                dataField: 'personnelId',
                 caption: lang.PERSONNEL_ID
             },
             {
                 alignment: 'center',
-                dataField: 'courseId',
+                dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
             },
             {
                 alignment: 'center',
-                dataField: 'skillLevel',
+                dataField: 'firstname',
                 caption: lang.FIRST_NAME
             },
             {
                 alignment: 'center',
-                dataField: 'courseDurationType',
+                dataField: 'firstInitial',
                 caption: lang.MIDDLE_INITIAL
             },
             {
                 alignment: 'center',
-                dataField: 'courseDuration',
+                dataField: 'lastname',
                 caption: lang.LAST_NAME
             },
             {
                 alignment: 'center',
-                dataField: 'trainingMethod',
+                dataField: 'loginid',
                 caption: lang.LOGIN_ID
             },
             {
                 alignment: 'center',
-                dataField: 'roomSetup',
+                dataField: 'phone',
                 caption: lang.PHONE_NUMBER
             },
             {
                 alignment: 'center',
-                dataField: 'trainingLocation',
+                dataField: 'phoneExtension',
                 caption: lang.PHONE_EXTENSION
             },
             {
                 alignment: 'center',
-                dataField: 'instructorId',
+                dataField: 'email',
                 caption: lang.EMAIL
             },
             {
                 alignment: 'center',
-                dataField: 'plannedStartDate',
-                dataType: 'date',
+                dataField: 'deptNum',
                 caption: lang.DEPARTMENT_NUMBER
             },
             {
                 alignment: 'center',
-                dataField: 'plannedEndDate',
-                dataType: 'date',
+                dataField: 'inspStampId',
                 caption: lang.INSPECTION_STAMP
             },
             {
                 alignment: 'center',
-                dataField: 'startTime',
+                dataField: 'supervisor',
                 caption: lang.SUPERVISOR
             },
             {
                 alignment: 'center',
-                dataField: 'endTime',
+                dataField: 'supervisor',
                 caption: lang.SUPERVISOR_NAME
             },
             {
                 alignment: 'center',
-                dataField: 'minAttendees',
+                dataField: 'dateHired',
+                dataType: 'date',
                 caption: lang.DATE_HIRED 
             },
             {
                 alignment: 'center',
-                dataField: 'maxAttendees',
+                dataField: 'dateAssigned',
+                dataType: 'date',
                 caption: lang.DATE_ASSIGNED
             },
             {
                 alignment: 'center',
-                dataField: 'businessUnit',
+                dataField: 'nextAssessmentDate',
                 caption: lang.DATE_NEXT_ASSESSMENT
             },
             {
                 alignment: 'center',
-                dataField: 'RStatus',
+                dataField: 'jobCode',
                 caption: lang.JOB_CODE
             },
             {
                 alignment: 'center',
-                dataField: 'revision',
+                dataField: 'locationCode',
                 caption: lang.LOCATION_CODE
             },
             {
                 alignment: 'center',
-                dataField: 'whoModified',
+                dataField: 'personnelClass',
                 caption: lang.PERSONNEL_CLASS
             },
             {
                 alignment: 'center',
-                dataField: 'dateModified',
-                dataType: 'date',
+                dataField: 'personnelType',
                 caption: lang.PERSONNEL_TYPE
             },
             {
                 alignment: 'center',
-                dataField: 'testingReq',
+                dataField: 'devPlanCreated',
                 dataType: 'boolean',
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.testingReq == 'T' || data.testingReq == true)? true: false;
+                    let cellvalue = (data.devPlanCreated == 'T' || data.devPlanCreated == true)? true: false;
                     return cellvalue;
                 },
                 caption: lang.DEVELOPMENT_PLAN_CREATED
             },
             {
                 alignment: 'center',
-                dataField: 'certificateReq',
+                dataField: 'validDl',
                 dataType: 'boolean',
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.certificateReq == 'T' || data.certificateReq == true)? true: false;
+                    let cellvalue = (data.validDl == 'T' || data.validDl == true)? true: false;
                     return cellvalue;
                 },
                 caption: lang.VALID_DRIVER_LICENSE
             },
             {
                 alignment: 'center',
-                dataField: 'gradeParams',
+                dataField: 'workCenter',
                 caption: lang.WORK_CENTER
             },
             {
                 alignment: 'center',
-                dataField: 'refresherCourseOnly',
+                dataField: 'workShift',
+                caption: lang.WORK_SHIFT
+            },
+            {
+                alignment: 'center',
+                dataField: 'instructor',
                 dataType: 'boolean',
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.refresherCourseOnly == 'T' || data.refresherCourseOnly == true)? true: false;
+                    let cellvalue = (data.instructor == 'T' || data.instructor == true)? true: false;
                     return cellvalue;
                 },
-                caption: lang.REFRESHER_COURSE_ONLY
-            }
+                caption: lang.INSTRUCTOR
+            },
+            {
+                alignment: 'center',
+                dataField: 'instructorType',
+                caption: lang.INSTRUCTOR_TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'supplier',
+                caption: lang.Supplier
+            },
         ]
         return columns;
     }

@@ -65,7 +65,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.domain.setSiStateData( this.siState );
             this.domain.setSelectedListRow( this.dataService.getNcData().ncRecord );
             this.domain.selectedListRow.isNcViewOnly = false;
-        } else if ( this.$state.previousState.name == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
+        } else if ( this.$state.previousState.name == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" || this.$state.previousState.name == "app.ipinspect.ipinspectresult") {
             this.domain.setNcData( this.$stateParams.ncData );
             this.domain.setSelectedListRow( this.domain.getNcData().ncRecord );
             this.domain.selectedListRow.isNcViewOnly = false;
