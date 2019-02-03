@@ -9019,3 +9019,5 @@ FIND_TRAINING_TYPE = Find Taianing Type
 FIND_SKILL_CLASSIFICATION = Find Skill Classification
 ROW_CAN_NOT_BE_DELETED = The row cannnot be deleted.
 ENTER_VALID_JOB_CODE = Please Enter Valid Job Code
+GENERAL_SR_SETUP = General SR Setup
+SUPPLIERRATING_SETUP = Supplier Rating Setup

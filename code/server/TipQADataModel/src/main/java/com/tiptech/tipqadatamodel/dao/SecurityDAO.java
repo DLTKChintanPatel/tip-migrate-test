@@ -1,4 +1,4 @@
-// LINT_TAG 9FD9C450563A1320FC920F2696F2F63A96E1101004D2C59152862DE31DD6E4A1
+// LINT_TAG E995B4C4DDBB0B450FBBA1D96FC1AFE864206C2A93EE9FFA920D48C7EFAA6C63
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.RiPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
+import com.tiptech.tipqadatamodel.domain.SrPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
@@ -482,7 +483,7 @@ public class SecurityDAO extends BaseDAO {
                 builder.equal(root.get("securityGroup"), securityGroup),
                 builder.equal(root.get("businessUnit"), businessUnit)
         );
-        TmPwadmin tmPwadmin = session.createQuery(criteria).uniqueResult();
+        TmPwadmin tmPwadmin = (TmPwadmin) session.createQuery(criteria).uniqueResult();
         return tmPwadmin;
     }
 
@@ -510,6 +511,19 @@ public class SecurityDAO extends BaseDAO {
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         return (IpPwadmin) session.createQuery(criteria).uniqueResult();
+    }
+
+    public SrPwadmin getSupplierRatingModuleData(String securityGroup, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SrPwadmin> criteria = builder.createQuery(SrPwadmin.class);
+        Root<SrPwadmin> root = criteria.from(SrPwadmin.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+        
+        predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return (SrPwadmin) session.createQuery(criteria).uniqueResult();     
     }
 
     //# Module Setup Methods Ends

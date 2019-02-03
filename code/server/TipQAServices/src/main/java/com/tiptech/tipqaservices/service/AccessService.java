@@ -1,4 +1,4 @@
-// LINT_TAG 703CAB3421D656869227D9F4D132A36F9E2AF8BDC11434ED90FB26680CE43866
+// LINT_TAG C7B1247F43DAAA2001C23DE3AEC2FA686090D6D5EA904D8226117CDD4A83EC9A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,9 +28,11 @@ import com.tiptech.tipqadatamodel.dto.SaveInProcessInspectionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceivingInspectionModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveSupplierRatingModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveTrainingManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SrPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
@@ -178,6 +180,19 @@ public class AccessService {
         return response;
     }
 
+    public SrPwAdminResponseDTO getSupplierRatingModuleData(ModuleSetupRequestDTO request){
+        SrPwAdminResponseDTO response = new SrPwAdminResponseDTO();
+        response.setSrPwadmin(securityDAO.getSupplierRatingModuleData(request.getSecurityGroup(), request.getBusinessUnit()));
+        return response;
+    }
+    
+    public SrPwAdminResponseDTO saveOrUpdateSupplierRatingModule(SaveSupplierRatingModuleDTO request){
+        SrPwAdminResponseDTO response = new SrPwAdminResponseDTO();
+        securityDAO.saveOrUpdate(request.getSrPwadmin());
+        response.setSrPwadmin(securityDAO.getSupplierRatingModuleData(request.getSrPwadmin().getSecurityGroup(), request.getSrPwadmin().getBusinessUnit()));
+        return response;
+    }
+    
     public TmPwAdminResponseDTO getTrainingManagementModuleData(ModuleSetupRequestDTO request) {
         TmPwAdminResponseDTO response = new TmPwAdminResponseDTO();
         response.setTmPwAdmin(securityDAO.getTrainingManagementModuleData(request.getSecurityGroup(), request.getBusinessUnit()));

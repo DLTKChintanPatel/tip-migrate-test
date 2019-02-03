@@ -1,4 +1,4 @@
-// LINT_TAG 4F192CD7558A7CEEC257A50E1EE6A55CEC32DA28056C72D5F56D0A1F991AE6DC
+// LINT_TAG 42CBDFF1EDA274D4F9C31A9C14E7591209EFECBC689EE82B18874E438B3C445E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -19,9 +19,11 @@ import com.tiptech.tipqadatamodel.dto.SaveInProcessInspectionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceivingInspectionModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveSupplierRatingModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveTrainingManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SrPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmPwAdminResponseDTO;
@@ -150,6 +152,9 @@ public class AccessController {
                 case "DM":
                     response = accessService.getDocumentManagementModuleData(request);
                     break;
+                case "SR":
+                    response = accessService.getSupplierRatingModuleData(request);
+                    break;
                 case "TM":
                     response = accessService.getTrainingManagementModuleData(request);
                     break;
@@ -251,6 +256,20 @@ public class AccessController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmPwadminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/savesupplierratingmoduledata", method = RequestMethod.PUT)
+    public SrPwAdminResponseDTO saveOrUpdateSupplierRatingModule(@RequestBody SaveSupplierRatingModuleDTO request) {
+        SrPwAdminResponseDTO response = null;
+        try {
+            response = accessService.saveOrUpdateSupplierRatingModule(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SrPwAdminResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
