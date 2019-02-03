@@ -1,4 +1,4 @@
-// LINT_TAG 4672FB967F1A923B166F069BDC1AE4E5A8577361ACB9F0674BE5F90643A13F15
+// LINT_TAG 8973D778E208CF9EDC3738758AB995C41B1A813FF405AC4F8CAB88AE852BCE9D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ import com.tiptech.tipqadatamodel.domain.ChSerialEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChSerialMaster;
 import com.tiptech.tipqadatamodel.domain.ChSerialProduct;
 import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
+import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.dto.ChApprovalGroupListResponseDTO;
@@ -1772,5 +1773,41 @@ public class ComplaintHandlingDAO extends BaseDAO {
         }
 
         return response;
+    }
+
+    public ChType saveUpdateChType(ChType chType) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(chType);
+            tx.commit();
+            session.close();
+            return chType;
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        } finally {
+            session.close();
+        }
+    }
+
+    public ChType getChType(String chType, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChType> criteria = builder.createQuery(ChType.class);
+        Root<ChType> root = criteria.from(ChType.class);
+        List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("chType"), chType));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        ChType chTypeObject = session.createQuery(criteria).uniqueResult();
+        return chTypeObject;
     }
 }
