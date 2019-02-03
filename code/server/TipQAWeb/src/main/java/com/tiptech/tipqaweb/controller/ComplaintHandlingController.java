@@ -1,4 +1,4 @@
-// LINT_TAG 459FE3B1BA518001FFAE07199330BD637256112590F3A397F5E039CB122049B0
+// LINT_TAG 1FAB4AB97389B446D0885EABB757737264A9C738355A0BD786E1C6F930965B69
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,6 +49,8 @@ import com.tiptech.tipqaservices.dto.ChSerialProductListDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ComplaintCodeForChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintHandlingDTO;
 import com.tiptech.tipqaservices.dto.GetChLetterTypeListResponseDTO;
@@ -464,10 +466,25 @@ public class ComplaintHandlingController {
         ChTypeListResponseDTO response = null;
         try{
             if(request != null && request.validate()) {
-                response = complaintHandlingService.getChTypeListByBU(request);
+                response = complaintHandlingService.getChTypeList(request);
             }
         } catch(Exception e) {
             response = new ChTypeListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/saveUpdateChType", method = RequestMethod.PUT)
+    public ChTypeSaveUpdateResponseDTO saveUpdateChType(@RequestBody ChTypeSaveUpdateRequestDTO request) {
+        ChTypeSaveUpdateResponseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = complaintHandlingService.saveUpdateChType(request);
+            }
+        } catch(Exception e) {
+            response = new ChTypeSaveUpdateResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
