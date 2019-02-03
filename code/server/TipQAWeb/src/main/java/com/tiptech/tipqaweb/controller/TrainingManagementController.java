@@ -12,12 +12,15 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveClassSchedulingRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SavePersonnelJobRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SkillRelationRecordsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SkillsTestResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TmPersonnelJobListDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterSaveUpdateDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.EmployeeToSkillRelationHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GetSkillTrainingGridDataResponseDTO;
@@ -383,6 +386,34 @@ public class TrainingManagementController {
             response = new TmPersonnelMasterQueryListResponseDTO();
             response.setMessage(e.getMessage());
             return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tm/saveOrUpdatePersonnelJobCode", method = RequestMethod.PUT)
+    public TmPersonnelJobListDTO saveOrUpdatePersonnelJobCode(@RequestBody TmPersonnelJobListDTO request) {
+        TmPersonnelJobListDTO response = null;
+        try {
+            response = trainingManagementService.saveOrUpdatePersonnelJobCode(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TmPersonnelJobListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tm/saveOrUpdatePersonnelMaster", method = RequestMethod.PUT)
+    public TmPersonnelMasterSaveUpdateDTO saveOrUpdatePersonnelMaster(@RequestBody TmPersonnelMasterSaveUpdateDTO request) {
+        TmPersonnelMasterSaveUpdateDTO response = null;
+        try {
+            response = trainingManagementService.saveOrUpdatePersonnelMaster(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TmPersonnelMasterSaveUpdateDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

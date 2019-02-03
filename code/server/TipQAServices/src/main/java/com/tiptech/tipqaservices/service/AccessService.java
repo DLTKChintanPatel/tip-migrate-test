@@ -1,4 +1,4 @@
-// LINT_TAG BB311C4A2FDE0BDBE8C70A81DE0433B51762CBA57D2E66D697DB36200D8B53A0
+// LINT_TAG 703CAB3421D656869227D9F4D132A36F9E2AF8BDC11434ED90FB26680CE43866
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -94,7 +94,8 @@ public class AccessService {
 
     public ncPwAdminResponseDTO saveOrUpdateNonConformanceModule(SaveNonConformanceModuleDTO request) {
         ncPwAdminResponseDTO response = new ncPwAdminResponseDTO();
-        response.setNcPwAdmin(securityDAO.saveOrUpdateNonConformanceModule(request.getNcPwadmin()));
+        securityDAO.saveOrUpdate(request.getNcPwadmin());
+        response.setNcPwAdmin(securityDAO.getNonConformanceModuleData(request.getNcPwadmin().getSecurityGroup(), request.getNcPwadmin().getBusinessUnit()));
         return response;
     }
 
@@ -108,8 +109,8 @@ public class AccessService {
 
     public RiPwadminResponseDTO saveOrUpdateReceivingInspectionModule(SaveReceivingInspectionModuleDTO request) {
         RiPwadminResponseDTO response = new RiPwadminResponseDTO();
-        response.setRiPwadmin(
-                securityDAO.saveOrUpdateReceivingInspectionModule(request.getRiPwadmin()));
+        securityDAO.saveOrUpdate(request.getRiPwadmin());
+        response.setRiPwadmin(securityDAO.getReceivingInspectionModuleData(request.getRiPwadmin().getSecurityGroup(), request.getRiPwadmin().getBusinessUnit()));
         return response;
     }
 
@@ -121,10 +122,10 @@ public class AccessService {
         return response;
     }
 
-    public caPwAdminResponseDTO saveOrUpdateCorrectiveActionModule(
-            SaveCorrectiveActionModuleDTO request) {
+    public caPwAdminResponseDTO saveOrUpdateCorrectiveActionModule(SaveCorrectiveActionModuleDTO request) {
         caPwAdminResponseDTO response = new caPwAdminResponseDTO();
-        response.setCaPwadmin(securityDAO.saveOrUpdateCorrectiveActionModule(request.getCaPwadmin()));
+        securityDAO.saveOrUpdate(request.getCaPwadmin());
+        response.setCaPwadmin(securityDAO.getCorrectiveActionModuleData(request.getCaPwadmin().getSecurityGroup(), request.getCaPwadmin().getBusinessUnit()));
         return response;
     }
 
@@ -138,8 +139,8 @@ public class AccessService {
 
     public ChPwadminResponseDTO saveOrUpdateComplaintHandlingModule(SaveComplaintHandlingModuleDTO request) {
         ChPwadminResponseDTO response = new ChPwadminResponseDTO();
-        response.setChPwadmin(
-                securityDAO.saveOrUpdateComplaintHandlingModule(request.getChPwadmin()));
+        securityDAO.saveOrUpdate(request.getChPwadmin());
+        response.setChPwadmin(securityDAO.getComplaintHandlingModuleData(request.getChPwadmin().getSecurityGroup(), request.getChPwadmin().getBusinessUnit()));
         return response;
     }
 
@@ -153,8 +154,10 @@ public class AccessService {
 
     public AmPwadminResponseDTO saveOrUpdateAuditManagementModule(SaveAuditManagementModuleDTO request) {
         AmPwadminResponseDTO response = new AmPwadminResponseDTO();
-        response.setAmPwadmin(
-                securityDAO.saveOrUpdateAuditManagementModule(request.getAmPwadmin()));
+        securityDAO.saveOrUpdate(request.getAmPwadmin());
+        response.setAmPwadmin(securityDAO.getAuditManagementModuleData(
+                request.getAmPwadmin().getSecurityGroup(), 
+                request.getAmPwadmin().getBusinessUnit()));
         return response;
     }
 
@@ -168,12 +171,13 @@ public class AccessService {
 
     public dmPwAdminResponseDTO saveOrUpdateDocumentManagementModule(SaveDocumentManagementModuleDTO request) {
         dmPwAdminResponseDTO response = new dmPwAdminResponseDTO();
-        response.setDmPwadmin(
-                securityDAO.saveOrUpdateDocumentManagementModule(request.getDmPwadmin()));
+        securityDAO.saveOrUpdate(request.getDmPwadmin());
+        response.setDmPwadmin(securityDAO.getDocumentManagementModuleData(
+                request.getDmPwadmin().getSecurityGroup(), 
+                request.getDmPwadmin().getBusinessUnit()));
         return response;
     }
 
-    
     public TmPwAdminResponseDTO getTrainingManagementModuleData(ModuleSetupRequestDTO request) {
         TmPwAdminResponseDTO response = new TmPwAdminResponseDTO();
         response.setTmPwAdmin(securityDAO.getTrainingManagementModuleData(request.getSecurityGroup(), request.getBusinessUnit()));
