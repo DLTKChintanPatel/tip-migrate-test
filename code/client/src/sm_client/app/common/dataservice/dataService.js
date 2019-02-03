@@ -1,4 +1,4 @@
-// LINT_TAG FF1ACE82AC747B70A9F01945F52142EBB6E9A339C50F81B75B30B1986C9679C1
+// LINT_TAG EE438DCADDEB8AE53938394193860741C9308A769EB5A85244652E93BADED087
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6243,6 +6243,10 @@ class DataService {
 
     saveOrUpdatePersonnelMaster(params) {
         return this.doPut('tm/saveOrUpdatePersonnelMaster', params);
+    }
+
+    saveOrUpdateSupplierRatingModule(params){
+        return this.doPut('savesupplierratingmoduledata', params);
     }
     
 

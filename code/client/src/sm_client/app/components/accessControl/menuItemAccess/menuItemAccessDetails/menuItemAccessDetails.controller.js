@@ -1,4 +1,4 @@
-// LINT_TAG 16B5FC694ED6DDEA6623B845F16725D73280990EE5146AC7A50062BB5E6B3E1D
+// LINT_TAG AFFF10C0685ADA1A326FD22595EF8AE0A59C156399EBCDB052F1E92BB1B7B835
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -19,6 +19,7 @@ import { openCorrectiveActionModule } from '../../../common/moduleSetup/correcti
 import { openComplaintHandlingModule } from '../../../common/moduleSetup/complaintHandlingModule/complaintHandlingModule.controller';
 import { openAuditManagementModule } from '../../../common/moduleSetup/auditManagementModule/auditManagementModule.controller';
 import { openDocumentManagementModule } from '../../../common/moduleSetup/documentManagementModule/documentManagementModule.controller';
+import { openSupplierRatingModule } from '../../../common/moduleSetup/supplierRatingModule/supplierRatingModule.controller';
 import { openTrainingManagementModule } from '../../../common/moduleSetup/trainingManagementModule/trainingManagementModule.controller';
 import {openInProcessInspectionModule} from '../../../common/moduleSetup/inProcessInspectionModule/inProcessInspectionModule.controller';
 class MenuItemAccessDetailsController extends MenuItemAccessController {
@@ -408,6 +409,9 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
                 break;
             case "DM":
                 openDocumentManagementModule(this);
+                break;
+            case "SR":
+                openSupplierRatingModule(this);
                 break;
             case "TM":
                 openTrainingManagementModule(this);
