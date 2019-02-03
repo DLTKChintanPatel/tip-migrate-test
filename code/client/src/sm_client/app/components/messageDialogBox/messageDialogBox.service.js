@@ -1,11 +1,11 @@
-// LINT_TAG 8FAD1E29972B66AD56D4EDBD5D0755F275572708151F606194D8E2BB5053B4D
+// LINT_TAG 9F14910E6DA9CAFE6DC6D45A9858BAA77F78842EC8AFF45D3E5DC9CB59270FCC
 'use strict'
 import controller from './messageDialogBox.controller'
 import template from './messageDialogBox.html!text';
 
 class MessageDialogBoxService {
-    constructor($modal, $q) {
-        this.modal = $modal;
+    constructor($uibModal, $q) {
+        this.modal = $uibModal;
         this.q = $q;
     }
 
@@ -31,18 +31,28 @@ class MessageDialogBoxService {
 
         modalInstance.result.then(function(response) {
             deferred.resolve(response);
+            setTimeout(() => {
+                if ($('.modal').hasClass('in')) {
+                    $('body').addClass('modal-open');
+                }
+            }, 100);
           }, function(response) {
             deferred.resolve(response);
+            setTimeout(() => {
+                if ($('.modal').hasClass('in')) {
+                    $('body').addClass('modal-open');
+                }
+            }, 100);
           });
           
           return deferred.promise;
       }
 
-    static factory ($modal, $q) {
-        return new MessageDialogBoxService($modal, $q);
+    static factory ($uibModal, $q) {
+        return new MessageDialogBoxService($uibModal, $q);
     }
 }
 
-MessageDialogBoxService.factory.$inject = [ '$modal', '$q' ];
+MessageDialogBoxService.factory.$inject = [ '$uibModal', '$q' ];
 
 export default MessageDialogBoxService;
