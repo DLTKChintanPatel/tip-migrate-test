@@ -1,4 +1,4 @@
-// LINT_TAG C3ED4FCFB4453B6DE0446A00DF5B83CEB3BCD88DB4ECEF5AAD4D091934145D1E
+// LINT_TAG FF1ACE82AC747B70A9F01945F52142EBB6E9A339C50F81B75B30B1986C9679C1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6236,6 +6236,15 @@ class DataService {
     saveOrUpdateInProcessInspectionModule(params) {
         return this.doPut('saveinprocessinspectionmoduledata', params);
     }
+
+    saveOrUpdatePersonnelJobCode(params) {
+        return this.doPut('tm/saveOrUpdatePersonnelJobCode', params);
+    }
+
+    saveOrUpdatePersonnelMaster(params) {
+        return this.doPut('tm/saveOrUpdatePersonnelMaster', params);
+    }
+    
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

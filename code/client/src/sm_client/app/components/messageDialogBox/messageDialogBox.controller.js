@@ -1,9 +1,9 @@
-// LINT_TAG 342C2E99EFC2399E89C7B3E253D1D126CA4F6E56A0A9B9F6860FFCBC457C834C
+// LINT_TAG F77E1C0B83799684AB28918ADE685AD7DFE9A254C135F7BAFD857F58F7452151
 'use strict'
 import Enums from '../common/enums';
 
 class MessageDialogBoxController {
-    constructor($scope, $modalInstance, dataService, message, modalMode, modalHeader) {
+    constructor($scope, $uibModalInstance, dataService, message, modalMode, modalHeader) {
         this.enum = new Enums();
         this.dataService = dataService;
         this.vari = this.dataService.returnLanguage();
@@ -29,11 +29,11 @@ class MessageDialogBoxController {
         }
 
         this.ok = function(response) {
-            $modalInstance.close(self.enum.MESSAGE_DIALOG_BOX[response]);
+            $uibModalInstance.close(self.enum.MESSAGE_DIALOG_BOX[response]);
         };
 
         this.cancel = function(response) {
-            $modalInstance.dismiss(self.enum.MESSAGE_DIALOG_BOX[response]);
+            $uibModalInstance.dismiss(self.enum.MESSAGE_DIALOG_BOX[response]);
         };
     }
 }

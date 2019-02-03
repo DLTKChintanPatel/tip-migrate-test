@@ -1,4 +1,4 @@
-// LINT_TAG E2CD7FA76C1CA080C0D8E74478F87836CE8547CB9F9C6F499D139DF43F2A8BB4
+// LINT_TAG 4DBF348B59A77A8268F6D9CA7F9DD215D7AFA60D0E99E2DC142EEA54F474DCBE
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -6,10 +6,8 @@ import ComponentController from '../../../components.controller';
 
 
 class TmPersonnelMasterController extends ComponentController {
-    constructor ( name, dataService, tmpersonnelmasterdomain, tmpersonnelmasterservice, $state, $stateParams, $q, $scope, $timeout ) {
-    //constructor(tmpersonnelmasterservice, dataService, $state, tmpersonnelmasterdomain, $stateParams, $q, $scope, $compile) {
-        //super('tmPersonnelMaster', dataService, tmpersonnelmasterdomain, $state, $stateParams, $q, $scope, $compile);
-        super( name, dataService, $state, $q, $scope );
+    constructor ( name, dataService, tmpersonnelmasterdomain, tmpersonnelmasterservice, $state, $stateParams, $q, $scope,$compile, $timeout ) {
+        super( name, dataService, $state, $q, $scope, $compile );
         this.domain = tmpersonnelmasterdomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
@@ -17,6 +15,7 @@ class TmPersonnelMasterController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.tmPersonnelMasterService = tmpersonnelmasterservice;
         this.vari = this.dataService.returnLanguage();
+        this.$compile = $compile;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -56,24 +55,23 @@ class TmPersonnelMasterController extends ComponentController {
     saveData(record){
             let params = {
                 isNew: this.domain.newRecord,
-                tmBusinessUnitScheduleDTO: record,
-                businessUnit: this.userData.businessUnit,
-                isClassUpdated: true
+                tmPersonnelDTO: record,
+                businessUnit: this.userData.businessUnit
             };
 
-            this.saveUpdateClassScheduling( params )
+            this.saveOrUpdatePersonnelMaster( params )
                 .then( data => {
-                    $log.info( 'saveUpdateClassScheduling: ', data );
+                    $log.info( 'saveOrUpdatePersonnelMaster: ', data );
                     if ( data.message ) {
                         this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         angular.element("#warningMessTmClassScheduling").modal("show");
                     } else {
-                        this.domain.currentSelectedRecord = data.tmBusinessUnitScheduleDTO[0];
+                        this.domain.currentSelectedRecord = data.tmPersonnelDTO[0];
                         if ( this.domain.newRecord == true ) {
-                            this.domain.originalGridData.push( data.tmBusinessUnitScheduleDTO[0] );
+                            this.domain.originalGridData.push( data.tmPersonnelDTO[0] );
                             this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
                         } else {
-                            this.domain.originalGridData[this.domain.currentRecordIndex] = data.tmBusinessUnitScheduleDTO[0];
+                            this.domain.originalGridData[this.domain.currentRecordIndex] = data.tmPersonnelDTO[0];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('RECORD_CHANGED');
@@ -112,15 +110,14 @@ class TmPersonnelMasterController extends ComponentController {
 
         let params = {
             isNew: false,
-            tmBusinessUnitScheduleDTO: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit,
-            isClassUpdated: true
+            tmPersonnelDTO: this.domain.currentSelectedRecord,
+            businessUnit: this.userData.businessUnit
         }
-        params.tmBusinessUnitScheduleDTO.RStatus = "I";
+        params.tmPersonnelDTO.RStatus = "I";
 
-        this.saveUpdateClassScheduling( params )
+        this.saveOrUpdatePersonnelMaster( params )
             .then( data => {
-                $log.info( 'saveUpdateClassScheduling: ', data );
+                $log.info( 'saveOrUpdatePersonnelMaster: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessTmClassScheduling').modal('show');
@@ -148,15 +145,14 @@ class TmPersonnelMasterController extends ComponentController {
 
         let params = {
             isNew: false,
-            tmBusinessUnitScheduleDTO: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit,
-            isClassUpdated: true
+            tmPersonnelDTO: this.domain.currentSelectedRecord,
+            businessUnit: this.userData.businessUnit
         }
-        params.tmBusinessUnitScheduleDTO.RStatus = "A";
+        params.tmPersonnelDTO.RStatus = "A";
 
-        this.saveUpdateClassScheduling( params )
+        this.saveOrUpdatePersonnelMaster( params )
             .then( data => {
-                $log.info( 'saveUpdateClassScheduling: ', data );
+                $log.info( 'saveOrUpdatePersonnelMaster: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessTmClassScheduling').modal('show');
@@ -233,7 +229,7 @@ class TmPersonnelMasterController extends ComponentController {
     }
 
     navToFormViewTab(){
-        this.$state.go('app.trainingmanagement.tmpersonnelmaster.tmclass');
+        this.$state.go('app.trainingmanagement.tmpersonnelmaster.personnelmaster');
     }
 
     convertCheckbox(value) {
@@ -246,8 +242,8 @@ class TmPersonnelMasterController extends ComponentController {
         }
     }
 
-    saveUpdateClassScheduling(params) {
-        return this.dataService.saveUpdateClassScheduling(params).then(result => result.data);
+    saveOrUpdatePersonnelMaster(params) {
+        return this.dataService.saveOrUpdatePersonnelMaster(params).then(result => result.data);
     }
 }
 

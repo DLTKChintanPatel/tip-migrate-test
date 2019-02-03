@@ -1,4 +1,4 @@
-// LINT_TAG 78D28D28E939977051B49223B38DEA50D20572B14CAB4D4E1CCC679187235098
+// LINT_TAG 5AD901B18AB1B70F953F7004FBC4BF13E1564E7AD4085B7C80787F51705A1C08
 'use strict';
 import $log from 'hlog';
 import AuditTypeToCommonRelationController from '../amAuditTypeToCommonRelation.controller';
@@ -55,6 +55,7 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
         let currentAuditTypeCode = this.domain.getCurrentAuditTypeCodeData();
         this.relationDataEdited = false;
         this.relationNewRecord = false;
+        this.multiSelectCommonCritFindForm = false;
         if(currentAuditTypeCode){
             let params ={
                 auditTypeCode: currentAuditTypeCode.auditTypeCode,
@@ -64,8 +65,8 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
             }
             this.amAuditTypeToCommonCritService.getAuditTypeToCommonCriteriaList(params).then(data =>{
                 if(data.message){
-                    this.warningMessage = data.message
-                    const modalElem = angular.element('#auditTypeToCommonCritListWarningModal');
+                    this.warningMessage = this.getVariMessage(data.message);
+                    const modalElem = angular.element('#auditTypeCritWarningModal');
                     modalElem.modal('show');
                 }
                 else{
@@ -327,26 +328,27 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
     }
 
     saveAuditTypeToCommonCritList(criteriaList){
-        if(this.amAuditTypeToCommonCritListGridData && this.amAuditTypeToCommonCritListGridData.length > 0){
-            let params = {
-                auditAuditTypeToCommonCritList: criteriaList,
-                auditTypeCode: this.domain.getCurrentAuditTypeCodeData().auditTypeCode,
-                businessUnit: this.userData.businessUnit,
-                parentBusinessUnit: this.userData.masterBusinessUnit,
-                allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-                loginId: this.userData.loginId,
-                activateCriterias: true
-            }
-            this.amAuditTypeToCommonCritService.saveAuditTypeToCommonCritData(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message
-                    angular.element('#auditTypeToCommonCritListWarningModal').modal('show');
-                }
-                else{
-                    this.loadCommonCritList()
-                }
-            })
+        let params = {
+            auditAuditTypeToCommonCritList: criteriaList,
+            auditTypeCode: this.domain.getCurrentAuditTypeCodeData().auditTypeCode,
+            businessUnit: this.userData.businessUnit,
+            parentBusinessUnit: this.userData.masterBusinessUnit,
+            allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+            loginId: this.userData.loginId,
+            activateCriterias: true
         }
+        this.amAuditTypeToCommonCritService.saveAuditTypeToCommonCritData(params).then(data =>{
+            if(data.message){
+                this.warningMessage = this.getVariMessage(data.message);
+                angular.element('#auditTypeCritWarningModal').modal('show');
+                if(this.multiSelectCommonCritFindForm){
+                    this.loadCommonCritList();
+                }
+            }
+            else{
+                this.loadCommonCritList()
+            }
+        });
     }
 
     activateAuditTypeToCommonCritData(){
@@ -378,8 +380,8 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
             }
             this.amAuditTypeToCommonCritService.saveAuditTypeToCommonCritData(params).then(data =>{
                 if(data.message){
-                    this.warningMessage = data.message
-                    angular.element('#auditTypeToCommonCritListWarningModal').modal('show');
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#auditTypeCritWarningModal').modal('show');
                 }
                 else{
                     this.loadCommonCritList()
@@ -413,8 +415,8 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
             }
             this.amAuditTypeToCommonCritService.saveAuditTypeToCommonCritData(params).then(data =>{
                 if(data.message){
-                    this.warningMessage = data.message
-                    angular.element('#auditTypeToCommonCritListWarningModal').modal('show');
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#auditTypeCritWarningModal').modal('show');
                 }
                 else{
                     this.loadCommonCritList()
