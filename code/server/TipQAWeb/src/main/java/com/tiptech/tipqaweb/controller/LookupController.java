@@ -113,6 +113,8 @@ import com.tiptech.tipqaservices.dto.SourceCodeFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormResponseDTO;
+import com.tiptech.tipqaservices.dto.TmCourseTemplateListRequestDTO;
+import com.tiptech.tipqaservices.dto.TmCourseTemplateListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormResponseDTO;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
@@ -1049,6 +1051,21 @@ public class LookupController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ComplaintFindFormResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getTmCourseTemplateList", method = RequestMethod.PUT)
+    public TmCourseTemplateListResponseDTO getTmCourseTemplateListForFindForm(@RequestBody TmCourseTemplateListRequestDTO request) {
+        TmCourseTemplateListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = lookupService.getTmCourseTemplateListForFindForm(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TmCourseTemplateListResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

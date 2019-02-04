@@ -17,5 +17,8 @@ import org.springframework.stereotype.Service;
 public interface NativeQueryService {
 
     List forCustomQuerysFilter(boolean isTrueOrFalse, String filterParam, List<Object[]> resultList);
+    
+    void forCustomQuerysFilter(boolean isTrueOrFalse, String filterParam, List<Object[]> resultList, Integer targetElementIndex);
+
 
 }

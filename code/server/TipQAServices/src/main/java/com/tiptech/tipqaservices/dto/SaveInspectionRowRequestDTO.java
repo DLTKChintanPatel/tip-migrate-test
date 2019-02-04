@@ -296,9 +296,9 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
                 .append("/n hostOrderNumber : ")
                 .append(this.hostOrderNumber)
                 .append("/n ipCrit size : ")
-                .append(this.ipCrit.size())
+                .append(this.ipCrit == null ? "null": this.ipCrit.size())
                 .append("/n serialNumbers size : ")
-                .append(this.serialNumbers.size())
+                .append(this.serialNumbers == null? "null" :this.serialNumbers.size())
                 .append("/n inspBy : ")
                 .append(this.inspBy);
         
