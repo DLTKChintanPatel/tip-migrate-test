@@ -1,4 +1,4 @@
-// LINT_TAG DAC9C36A24ED40147C34687B953DA227E703A382FE9993A81A3E8F39C0D492A1
+// LINT_TAG 1E584D51287B275867EAF47AA8BB40F115EC192A551DEE8EF307DB50B138684C
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -518,7 +518,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
 
     //Find Form Start
     openCaCodeFindForm() {
-        if (!this.domain    .caCodeDataEdited) {
+        if (!this.domain.caCodeDataEdited) {
             angular.element('#caCodeQuery').modal('show');
             this.multiSelectCaCodeFindForm = true;
             openCaCodeFindForm(this, true);
@@ -526,8 +526,8 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
     }
 
     openGridCaCodeFindForm(index) {
-        if (!this.domain.caCodeDataEdited) {
-            let datagrid = getGridInstance(this.caTaskPlanTemplateResultListGridContainer);
+        let datagrid = getGridInstance(this.caTaskPlanTemplateResultListGridContainer);
+        if (!this.domain.caCodeDataEdited || this.selectedCaCode == datagrid.getKeyByRowIndex(index)) {
             this.domain.caCodeDataEdited = true;
             this.selectedCaCodeIndex = index;
             this.LocationGridkey = datagrid.getKeyByRowIndex(index);
