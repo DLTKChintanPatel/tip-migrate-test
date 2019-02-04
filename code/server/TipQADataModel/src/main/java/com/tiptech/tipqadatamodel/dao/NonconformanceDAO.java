@@ -1,4 +1,4 @@
-// LINT_TAG E87CB316B5F7C967D71A0F7CF2937759A5D8D8B17BB09B6F3EC8806C88FCCBE2
+// LINT_TAG A8C342F62F2A173249D18DBEF056CF0E26D9B9BB48CB8E167E65CE310D5AE587
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1576,7 +1576,7 @@ public class NonconformanceDAO extends BaseDAO {
             LogicalExpression orExp = Restrictions.or(nullCode, locCode);
             cr.add(orExp);
         } else {
-            cr.add(Restrictions.isNull("locateCode"));
+            cr.add(Restrictions.or(Restrictions.isNull("locateCode"), Restrictions.eq("locateCode", "")));
         }
         cr.add(Restrictions.in("disposition", dispositionList));
         cr.addOrder(Order.asc("asmntOrder"));

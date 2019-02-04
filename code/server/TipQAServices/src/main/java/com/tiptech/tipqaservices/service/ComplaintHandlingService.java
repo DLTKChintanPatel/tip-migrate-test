@@ -1,4 +1,4 @@
-// LINT_TAG 53B365109F070B3EAAF2EB0A59E4DA0DC3DB87CD1F962F722ADB138E03E0FE5F
+// LINT_TAG 962938EB0980DA64178DF9136A069390BF97F6536EF41BEF006CD6DE67607FB6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -114,6 +114,8 @@ import com.tiptech.tipqaservices.dto.ChSerialProductListDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CheckModifyDTO;
 import com.tiptech.tipqaservices.dto.ComplaintCodeForChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintHandlingDTO;
@@ -2409,13 +2411,19 @@ public class ComplaintHandlingService {
         return tempMessage.trim();
     }
 
-    public ChTypeListResponseDTO getChTypeListByBU(ChTypeListRequestDTO request) {
+    public ChTypeListResponseDTO getChTypeList(ChTypeListRequestDTO request) {
         ChTypeListResponseDTO response = new ChTypeListResponseDTO();
-        List<String> businessUnitList = new ArrayList<>(1);
-        businessUnitList.add(request.getBusinessUnit());
+        List<String> businessUnitList;
+
+        if ("T".equals(request.getAllowQueryLbu())) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = new ArrayList<>(1);
+            businessUnitList.add(request.getBusinessUnit());
+        }
         response.setChTypeList(chTypeDAO.getChTypeList(request.getChType(), "A", businessUnitList));
         return response;
-}
+    }
     
     public ChEscalationListResponseDTO getChEscalationList(ChEscalationListRequestDTO request) {
         ChEscalationListResponseDTO response = new ChEscalationListResponseDTO();
@@ -2504,6 +2512,25 @@ public class ComplaintHandlingService {
                     chRecord.getChWhoResp(), chRecord.getChDeptResp(), chRecord.getChRev(),
                     request.getCommentText(), userInfo.getLoginId(), chRecord.getBusinessUnit());
         }
+        return response;
+    }
+
+    public ChTypeSaveUpdateResponseDTO saveUpdateChType(ChTypeSaveUpdateRequestDTO request) throws Exception {
+        ChTypeSaveUpdateResponseDTO response = new ChTypeSaveUpdateResponseDTO();
+
+        ChType chType = request.getChType();
+        chType.setBusinessUnit(request.getBusinessUnit());
+        chType.setWhoModified(userInfo.getLoginId());
+        chType.setDateRevised(dateUtils.getCurrentDBDate());
+
+        if (request.isMemoTextEdited()) {
+            chType.setCommentsMtsn(memoService.saveMemoHtml("CH", request.getBusinessUnit(), request.getMemoText(), chType.getCommentsMtsn()));
+        }
+
+        complaintHandlingDAO.saveUpdateChType(chType);
+
+        ChType updatedChType = complaintHandlingDAO.getChType(request.getChType().getChType(), request.getBusinessUnit());
+        response.setChType(updatedChType);
         return response;
     }
 }

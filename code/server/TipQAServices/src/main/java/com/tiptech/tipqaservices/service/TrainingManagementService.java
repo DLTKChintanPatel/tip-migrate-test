@@ -1,4 +1,4 @@
-// LINT_TAG 43491896196FA5874C47CF7FB23272C7969A1DED16C4660F5A9A5740BC49F6E7
+// LINT_TAG CDEDCC3FDDDDB34DF8CBB7FB9A7857A72F5EFB5A5143E1DD44AE753DA3D32580
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,10 +7,14 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
+import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
 import com.tiptech.tipqadatamodel.domain.GInspSkillClass;
 import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
+import com.tiptech.tipqadatamodel.domain.GInspSkillLevelAudit;
+import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.TmClassSchedule;
 import com.tiptech.tipqadatamodel.domain.TmSkillToCourseTemplate;
 import com.tiptech.tipqadatamodel.domain.TmSkillToPrereqSkill;
@@ -22,11 +26,21 @@ import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyName
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.GetSkillTrainingGridDataResponseDTO;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
+import com.tiptech.tipqadatamodel.domain.TmJobCode;
+import com.tiptech.tipqadatamodel.domain.TmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveClassSchedulingRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SkillRelationRecordsListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SkillsTestResultsResponseDTO;
 import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
+import com.tiptech.tipqadatamodel.domain.TmPersonnel;
+import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
+import com.tiptech.tipqadatamodel.domain.TmPersonnelBumJob;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassScheduleDTO;
@@ -35,25 +49,39 @@ import com.tiptech.tipqadatamodel.dto.TmSchedulingDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.dto.TmJobCodeToSkillLevelRelationDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelDTO;
+import com.tiptech.tipqadatamodel.dto.TmPersonnelJobListDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterSaveUpdateDTO;
+import com.tiptech.tipqadatamodel.dto.TmpersonnelJobDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.EmployeeToSkillRelationHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelRequestDTO;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTmJobCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTmJobCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.InspSkillLevelQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
+import com.tiptech.tipqaservices.dto.PersonnelToSkillRelationQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.PersonnelToSkillRelationSaveUpdateDelRequestDTO;
+import com.tiptech.tipqaservices.dto.SkillLevelHistoryResponseDTO;
+import com.tiptech.tipqaservices.dto.SkillRelationListByPersonnelCommonRequestDTO;
 import com.tiptech.tipqaservices.dto.TmCourseTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.TmSkillLevelSaveUpdateDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.TmEscalationRequestDTO;
 import com.tiptech.tipqaservices.dto.TmEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.TmEscalationUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.TmPwAdminResponseDTO;
+import java.io.IOException;
+import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import com.tiptech.tipqaservices.dto.SaveJobCodeToSkillRelRequestDTO;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import static java.util.Objects.isNull;
+import java.util.logging.Level;
 import org.apache.commons.lang3.StringUtils;
 
 import com.tiptech.tipqaservices.dto.TmCourseTemplateSaveUpdateRequestDTO;
@@ -97,6 +125,13 @@ public class TrainingManagementService {
 
     @Autowired
     private TrainingManagementDAO trainingManagementDAO;
+    
+    @Autowired
+    private TmPersonnelDAO tmPersonnelDAO;
+    
+    
+    @Autowired
+    private SecurityDAO securityDAO;
     
     @Autowired
     private UserInfo userInfo;
@@ -167,8 +202,8 @@ public class TrainingManagementService {
         if(skillLevelRec != null && isNullorEmpty(request.getMessage()) && !request.isIsDeleting()){
             // TODO: Validate the data based on requirements
 
-            // TODO: Please Check this conditions. I have changed it for resolving lint error "These nested if statements could be combined".
-            if (( request.isIsCreating()  || request.isIsUpdating()) && (!this.validateSkillClassificationAndTrainingType(businessUnitList, requestData.getTrainingType(), requestData.getSkillClass(), request))){
+
+            if ( (request.isIsCreating()  || request.isIsUpdating()) && !this.validateSkillClassificationAndTrainingType(businessUnitList, requestData.getTrainingType(), requestData.getSkillClass(), request)) {
                 return request;
             }
 
@@ -187,13 +222,13 @@ public class TrainingManagementService {
             }
             else if(request.isIsCreating()){         
                 if(!isNull(request.getIsAppicableProcModified()) && request.getIsAppicableProcModified()){
-                    this.saveOrDeleteProcedureRecords(request.getTmSkillToProcList(), requestData.getSkillLevel(), requestData.getBusinessUnit(), request);
+                    this.saveOrDeleteProcedureRecords(request.getTmSkillToProcList(), requestData.getSkillLevel(), requestData.getBusinessUnit());
                 }
                 if(!isNull(request.getIsPreqReqSkillModified()) && request.getIsPreqReqSkillModified()){
-                    this.saveOrDeletePrereqSkillRecords(request.getTmSkillToPrereqSkillList(), requestData.getSkillLevel(), requestData.getBusinessUnit(), businessUnitList, request);
+                    this.saveOrDeletePrereqSkillRecords(request.getTmSkillToPrereqSkillList(), requestData.getSkillLevel(), requestData.getBusinessUnit(), businessUnitList);
                 }
                 if(!isNull(request.getIsCourseIdModified()) && request.getIsCourseIdModified()){
-                    this.saveOrDeleteSkillToCourseTempRecords(request.getTmSkillToCourseTemplateList(), requestData.getSkillLevel(), requestData.getBusinessUnit(), request);
+                    this.saveOrDeleteSkillToCourseTempRecords(request.getTmSkillToCourseTemplateList(), requestData.getSkillLevel(), requestData.getBusinessUnit());
                 }
                 BeanUtils.copyProperties(requestData, skillLevelRec, excluded);
                 skillLevelRec.setDateModified(dateUtils.getCurrentDBDate());
@@ -219,13 +254,13 @@ public class TrainingManagementService {
                         ("T".equalsIgnoreCase(requestData.getIsTrainingTextRevised())));
                 if(canSave){
                     if(!isNull(request.getIsAppicableProcModified()) && request.getIsAppicableProcModified()){
-                        this.saveOrDeleteProcedureRecords(request.getTmSkillToProcList(), requestData.getSkillLevel(), requestData.getBusinessUnit(), request);
+                        this.saveOrDeleteProcedureRecords(request.getTmSkillToProcList(), requestData.getSkillLevel(), requestData.getBusinessUnit());
                     }
                     if(!isNull(request.getIsPreqReqSkillModified()) && request.getIsPreqReqSkillModified()){
-                        this.saveOrDeletePrereqSkillRecords(request.getTmSkillToPrereqSkillList(), requestData.getSkillLevel(), requestData.getBusinessUnit(), businessUnitList, request);
+                        this.saveOrDeletePrereqSkillRecords(request.getTmSkillToPrereqSkillList(), requestData.getSkillLevel(), requestData.getBusinessUnit(), businessUnitList);
                     }
                     if(!isNull(request.getIsCourseIdModified()) && request.getIsCourseIdModified()){
-                        this.saveOrDeleteSkillToCourseTempRecords(request.getTmSkillToCourseTemplateList(), requestData.getSkillLevel(), requestData.getBusinessUnit(), request);
+                        this.saveOrDeleteSkillToCourseTempRecords(request.getTmSkillToCourseTemplateList(), requestData.getSkillLevel(), requestData.getBusinessUnit());
                     }
                     BeanUtils.copyProperties(requestData, skillLevelRec, excluded);
                     skillLevelRec.setDateModified(dateUtils.getCurrentDBDate());
@@ -254,8 +289,8 @@ public class TrainingManagementService {
         return request;   
     }
     
-    private void saveOrDeleteProcedureRecords(List<TmSkillToProc> tmSikllToProcListFromReq, String skillLevel, String businessUnit, TmSkillLevelSaveUpdateDeleteRequestDTO request) throws Exception{
-        request.getBusinessUnit(); // For avoiding lint error "Avoid unused method parameters such as 'request'". Please reconsider the params.
+    private void saveOrDeleteProcedureRecords(List<TmSkillToProc> tmSikllToProcListFromReq, String skillLevel, String businessUnit) throws Exception{
+//        request.getBusinessUnit(); // For avoiding lint error "Avoid unused method parameters such as 'request'". Please reconsider the params.
         List<TmSkillToProc> tmSkillToProcListResponse = new ArrayList<>();
         List<TmSkillToProc> tmSkillToProcList = tmSikllToProcListFromReq;
         List<TmSkillToProc> tmSkillToProcListFromDb = inspSkillLevelDAO.getTmSkillToProcList(skillLevel, businessUnit);
@@ -315,9 +350,7 @@ public class TrainingManagementService {
 //        response.setNcLineDList(tmSkillToProcListResponse);
     }
     
-    private void saveOrDeletePrereqSkillRecords(List<TmSkillToPrereqSkill> tmSikllToPrereqSkillListFromReq, String skillLevel, String businessUnit, List<String> businessUnitList, TmSkillLevelSaveUpdateDeleteRequestDTO request) throws Exception{
-        request.getBusinessUnit(); // For avoiding lint error "Avoid unused method parameters such as 'request'". Please reconsider the params.
-        List<TmSkillToPrereqSkill> tmSkillToProcListResponse = new ArrayList<>();
+    private void saveOrDeletePrereqSkillRecords(List<TmSkillToPrereqSkill> tmSikllToPrereqSkillListFromReq, String skillLevel, String businessUnit, List<String> businessUnitList) throws Exception{
         List<TmSkillToPrereqSkill> tmSkillToPrereqSkillList = tmSikllToPrereqSkillListFromReq;
         List<TmSkillToPrereqSkill> tmSkillToPrereqSkillListFromDb = inspSkillLevelDAO.getTmSkillToPrereqSkillList(skillLevel, businessUnit, businessUnitList);
         if(!isNull(tmSkillToPrereqSkillListFromDb)){
@@ -357,9 +390,9 @@ public class TrainingManagementService {
                 canSave = (PropertyHelper.isModified(fetchedTmSkillToProc, updatesTmSkillToPrereqSkill, false, excludedProperties));
                 tmSkillToProcUpdate = fetchedTmSkillToProc;
             }
-            if (!canSave) {
-                tmSkillToProcListResponse.add(tmSkillToProcUpdate);
-            }
+//            if (!canSave) {
+//                tmSkillToProcListResponse.add(tmSkillToProcUpdate);
+//            }
             if (!canSave) {
                 continue;
             }
@@ -371,13 +404,11 @@ public class TrainingManagementService {
                 BeanUtils.copyProperties(updatesTmSkillToPrereqSkill, tmSkillToProcUpdate, excludedProperties);
                 inspSkillLevelDAO.saveOrUpdatePrereqSkillRecord(tmSkillToProcUpdate, false);
             }
-            tmSkillToProcListResponse.add(tmSkillToProcUpdate);
         }
-//        response.setNcLineDList(tmSkillToProcListResponse);
     }
 
-    private void saveOrDeleteSkillToCourseTempRecords(List<TmSkillToCourseTemplate> tmSkillToCourseTemplateFromReq, String skillLevel, String businessUnit, TmSkillLevelSaveUpdateDeleteRequestDTO request) throws Exception{
-        request.getBusinessUnit(); // For avoiding lint error "Avoid unused method parameters such as 'request'". Please reconsider the params.
+    private void saveOrDeleteSkillToCourseTempRecords(List<TmSkillToCourseTemplate> tmSkillToCourseTemplateFromReq, String skillLevel, String businessUnit) throws Exception{
+//        request.getBusinessUnit(); // For avoiding lint error "Avoid unused method parameters such as 'request'". Please reconsider the params.
         List<TmSkillToCourseTemplate> tmSkillToCourseTemplateList = tmSkillToCourseTemplateFromReq;
         List<TmSkillToCourseTemplate> tmSkillToCourseTemplateListFromDb = inspSkillLevelDAO.getTmSkillToCourseTemplateList(skillLevel, businessUnit);
         if(!isNull(tmSkillToCourseTemplateListFromDb)){
@@ -434,7 +465,7 @@ public class TrainingManagementService {
     
     private boolean validateSkillClassificationAndTrainingType(List<String> businessUnitList, String trainingType, String skillClassification, TmSkillLevelSaveUpdateDeleteRequestDTO request){
         boolean isValid = true;
-        if( !isNullorEmpty(trainingType)){
+        if( isNullorEmpty(trainingType)){
             request.setMessage("INVALID_TRAINING_TYPE");
             isValid = false;
         }
@@ -446,7 +477,7 @@ public class TrainingManagementService {
             }
         }
 
-        if(isValid && !isNullorEmpty(skillClassification)){
+        if(isValid && isNullorEmpty(skillClassification)){
             request.setMessage("INVALID_SKILL_CLASS");
             isValid = false;
         }
@@ -461,7 +492,12 @@ public class TrainingManagementService {
         return isValid;
     }
     
-
+    public SkillLevelHistoryResponseDTO getSkillLevelHistoryList(FindFormSkillLevelRequestDTO request){
+        SkillLevelHistoryResponseDTO response = new SkillLevelHistoryResponseDTO();
+        List<GInspSkillLevelAudit> inspSkillLevelHistoryList =  inspSkillLevelDAO.getInspSkillLevelHistoryList(request.getSkillLevel(), request.getBusinessUnit());
+        response.setSkillLevelHistoryList(inspSkillLevelHistoryList);
+        return response;
+    }
     
     public TmClassListResponseDTO getTmClassSchedulingList(TmClassListRequestDTO req){
         TmClassListResponseDTO response = new TmClassListResponseDTO();
@@ -541,6 +577,165 @@ public class TrainingManagementService {
         request.getEscalation().setDateModified(dateUtils.getCurrentDBDate());
         return trainingManagementDAO.updatetTmEscalation(request.getEscalation());
     }
+    
+    // Personnel TO Skill Relation
+    public PersonnelToSkillRelationQueryResponseDTO getPersonnelToSkillRaltionQueryResult(PersonnelToSkillRelationQueryRequestDTO req){
+        PersonnelToSkillRelationQueryResponseDTO result =  tmPersonnelDAO.getPersonnelToSkillRelQueryResult(req.getBusinessUnit(), req.getLoginId(), req.getPersonnelId(), req.getFirstName(), req.getLastName(), req.getDepartmentNumber(), req.getSupervisor(), req.getSkillLevel(), req.getDateSkillObtained(), req.getDateSkillExpires(), req.getSkillRequired(), req.getDesignatorAchieved(), req.getDocumentAchieved(), req.getAppliesToAm(), req.getAppliesToNc(), req.getAppliesToCa(), req.getAppliesToRi(), req.getAppliesToGt(), req.getAppliesToSn(), req.getAppliesToIp(), req.getAppliesToTm(), req.getrStatus());
+        return result;
+    }
+    
+    public SkillRelationRecordsListResponseDTO getSkillLevelListByPersonnel(SkillRelationListByPersonnelCommonRequestDTO request){
+        SkillRelationRecordsListResponseDTO response = null;
+        String masterBusinessUnit = userInfo.getMasterBusinessUnit();
+        response = inspSkillLevelDAO.getSkillRelationList(request.getPisn(), masterBusinessUnit, request.getBusinessUnit());
+        return response;
+    }
+    
+    public BaseDTO saveOrDeletePersonnelToSkillRelRecords(PersonnelToSkillRelationSaveUpdateDelRequestDTO request) throws Exception{
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<GSkillsToEmp> tmPersonnelToSkillRelList = request.getPersonnelToSkillRelList();
+        List<GSkillsToEmp> tmPersonnelToSkillRelListFromDb = inspSkillLevelDAO.getTmPersonnelToSkillRelList(request.getPisn(), request.getBusinessUnit());
+        if(!isNull(tmPersonnelToSkillRelListFromDb)){
+            tmPersonnelToSkillRelListFromDb.forEach((tmPersonnelToSkillRelFromDb) -> {
+                boolean found = false;
+                for(int i = 0; i < tmPersonnelToSkillRelList.size() && !found; i++) {
+                    found = (tmPersonnelToSkillRelList.get(i).getSkillLevel().equals(tmPersonnelToSkillRelFromDb.getSkillLevel()));
+                }
+                if (!found) {
+                    tmPersonnelToSkillRelFromDb.setRStatus("I");
+                    try {
+                        tmPersonnelToSkillRelFromDb.setDateModified(dateUtils.getCurrentDBDate());
+                    } catch (SQLException ex) {
+                        java.util.logging.Logger.getLogger(TrainingManagementService.class.getName()).log(Level.SEVERE, null, ex);
+                    }
+                    tmPersonnelToSkillRelFromDb.setWhoModified(userInfo.getLoginId());
+                    inspSkillLevelDAO.saveOrUpdatePersonnelToSkillLevel(tmPersonnelToSkillRelFromDb, false);
+                }
+            });
+        }
+        
+        if(!this.validateSkillLevelForPrereqSkills(tmPersonnelToSkillRelList, response, request.getBusinessUnit(), businessUnitList, request.getPisn())){
+            return response;
+        }
+        
+        for(GSkillsToEmp gSkillsToEmp: tmPersonnelToSkillRelList){
+            GSkillsToEmp gSkillsToEmpUpdate = null;
+            GSkillsToEmp fetchedTmSkillsToEmp = null;
+            boolean found = false;
+            for(int i = 0; i < tmPersonnelToSkillRelListFromDb.size() && !found; i++) {
+                if (tmPersonnelToSkillRelListFromDb.get(i).getSkillLevel().equals(gSkillsToEmp.getSkillLevel())) {
+                    fetchedTmSkillsToEmp = tmPersonnelToSkillRelListFromDb.get(i);
+                    found = true;
+                }
+            }
+             boolean isNew = isNull(fetchedTmSkillsToEmp);
+            boolean canSave = false;
+
+            GSkillsToEmp updatesTmSkillToCourseTemp = new GSkillsToEmp();
+            BeanUtils.copyProperties(gSkillsToEmp, updatesTmSkillToCourseTemp ,getNullPropertyNames(gSkillsToEmp));
+
+            if (isNew) {
+                canSave = true;
+                gSkillsToEmpUpdate = updatesTmSkillToCourseTemp;
+                //SET DEFAULT PEOPERTIES
+//                setDeafultNclineFields(nclineUpdate);
+            } else {
+                String[] excludedProperties = {"GSkillsToEmpPk","commentText","isCommentTextRevised"};
+                canSave = (PropertyHelper.isModified(fetchedTmSkillsToEmp, updatesTmSkillToCourseTemp, false, excludedProperties) || "T".equals(updatesTmSkillToCourseTemp.getIsCommentTextRevised()));
+                gSkillsToEmpUpdate = fetchedTmSkillsToEmp;
+            }
+
+            if (!canSave) {
+                continue;
+            }
+
+            if (isNew) {
+                GInspSkillLevel skillLevelRec = inspSkillLevelDAO.checkSkillLevel(gSkillsToEmpUpdate.getSkillLevel(), businessUnitList);
+                if(isNull(skillLevelRec) || "I".equals(skillLevelRec.getRStatus())){
+                    response.setMessage("INVALID_SKILL_LEVEL");
+                    return response;
+                }
+                else{
+                    gSkillsToEmpUpdate.setOrigBusinessUnit(skillLevelRec.getBusinessUnit());
+                }
+
+                this.savePersonnelToSkillRelComments(gSkillsToEmpUpdate);
+                gSkillsToEmpUpdate.setDateModified(dateUtils.getCurrentDBDate());
+                gSkillsToEmpUpdate.setWhoModified(userInfo.getLoginId());
+                gSkillsToEmpUpdate.setRevision(1);
+                inspSkillLevelDAO.saveOrUpdatePersonnelToSkillLevel(gSkillsToEmpUpdate, true);
+            } else {
+                String[] excludedProperties = {"GSkillsToEmpPk"};
+                BeanUtils.copyProperties(updatesTmSkillToCourseTemp, gSkillsToEmpUpdate, excludedProperties);
+                this.savePersonnelToSkillRelComments(gSkillsToEmpUpdate);
+                gSkillsToEmpUpdate.setDateModified(dateUtils.getCurrentDBDate());
+                gSkillsToEmpUpdate.setWhoModified(userInfo.getLoginId());
+                gSkillsToEmpUpdate.setRevision(gSkillsToEmpUpdate.getRevision() + 1);
+                inspSkillLevelDAO.saveOrUpdatePersonnelToSkillLevel(gSkillsToEmpUpdate, false);
+            }
+        }
+        return response;
+    }
+    
+    private void savePersonnelToSkillRelComments(GSkillsToEmp record) throws InvalidParameterException, IOException{
+        if(!isNull(record.getIsCommentTextRevised()) && "T".equals(record.getIsCommentTextRevised())){
+            long instMtsn = memoService.saveMemoHtml("G", record.getBusinessUnit(), record.getCommentText(), record.getSkillRelMtsn());
+            record.setSkillRelMtsn(instMtsn);
+        }
+    }
+    
+    private boolean validateSkillLevelForPrereqSkills(List<GSkillsToEmp> dataListFromReq, BaseDTO response, String businessUnit, List<String> businessUnitList, long pisn) throws SQLException{
+        boolean isValidSkill = true;
+        List<GSkillsToEmp> listFromDb = inspSkillLevelDAO.getTmPersonnelToSkillRelList(pisn, businessUnit);
+        HashMap<String, GSkillsToEmp> skillListMap = new HashMap<>();
+        for(GSkillsToEmp recFromDb: listFromDb){
+            skillListMap.put(recFromDb.getSkillLevel(), recFromDb);
+        }
+        for(int i =0;i<dataListFromReq.size() && isValidSkill;i++){
+            if(!isNull(dataListFromReq.get(i).getDateSkillObtained())){
+                List<TmSkillToPrereqSkill> tmSkillToPrereqSkillList = inspSkillLevelDAO.getTmSkillToPrereqSkillList(dataListFromReq.get(i).getSkillLevel(), dataListFromReq.get(i).getOrigBusinessUnit(), businessUnitList);
+                if(tmSkillToPrereqSkillList != null && !tmSkillToPrereqSkillList.isEmpty()){
+                    for(TmSkillToPrereqSkill skillToPrereq: tmSkillToPrereqSkillList){
+                        if(skillListMap.containsKey(skillToPrereq.getPrereqSkill())){
+                            GSkillsToEmp fromDbRec = skillListMap.get(skillToPrereq.getPrereqSkill());
+                            if(isNull(fromDbRec.getDateSkillObtained()) || ((!isNull(fromDbRec.getDateSkillExpires()) && fromDbRec.getDateSkillExpires().before(dateUtils.getCurrentDBDate())) && (isNull(fromDbRec.getDateExtended()) || fromDbRec.getDateExtended().before(dateUtils.getCurrentDBDate())))){
+                                response.setMessage("(Skill Level: "+dataListFromReq.get(i).getSkillLevel()+", Prereq Skill: "+skillToPrereq.getPrereqSkill()+", Date Obtained: "+fromDbRec.getDateSkillObtained()+", Date Skill Expires: "+fromDbRec.getDateSkillExpires()+", Date Extended: "+fromDbRec.getDateExtended()+")");
+                                isValidSkill = false;
+                                return isValidSkill;
+                            }
+                        }
+                        else{
+                            response.setMessage("(Skill Level: "+dataListFromReq.get(i).getSkillLevel()+")");
+                            isValidSkill = false;
+                            return isValidSkill;
+                        }
+                    }
+                }
+            }
+        }
+        
+        return isValidSkill;
+    }
+    
+    public SkillsTestResultsResponseDTO getSkillToEmpTestList(SkillRelationListByPersonnelCommonRequestDTO request){
+        SkillsTestResultsResponseDTO response = null;
+        response = inspSkillLevelDAO.getSkillToTestResultList(request.getPisn(), request.getBusinessUnit(), request.getSkillLevel());
+        return response;
+    }
+    
+    public TmPwAdminResponseDTO getTmPwadmin(BaseRequestDTO request) throws Exception{
+        TmPwadmin tmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), TmPwadmin.class);
+        TmPwAdminResponseDTO response = new TmPwAdminResponseDTO();
+        response.setTmPwadmin(tmPwadmin);
+        return response;
+    }
+    
+    public EmployeeToSkillRelationHistoryResponseDTO getSkillLevelListByPersonnelHistory(SkillRelationListByPersonnelCommonRequestDTO request){
+        EmployeeToSkillRelationHistoryResponseDTO response = new EmployeeToSkillRelationHistoryResponseDTO();
+        response.setSkillToEmployeeRelHistList(inspSkillLevelDAO.getSkillstoEmpRelHist(request.getPisn(), request.getBusinessUnit(), request.getSkillLevel()));
+        return response;
+    }
 
     public GetTmJobCodeListResponseDTO getTmJobCodeList(GetTmJobCodeListRequestDTO req) {
         GetTmJobCodeListResponseDTO response = new GetTmJobCodeListResponseDTO();
@@ -617,9 +812,18 @@ public class TrainingManagementService {
     
     public TmPersonnelMasterQueryListResponseDTO getPersonnelMasterQueryResultList(TmPersonnelMasterQueryListRequestDTO req) {
         TmPersonnelMasterQueryListResponseDTO response = new TmPersonnelMasterQueryListResponseDTO();
-        //List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        List<TmPersonnelDTO> tmPersonnelDTO =  trainingManagementDAO.getPersonnelMasterQueryResult(req);
-        response.setTmPersonnelDTO(tmPersonnelDTO);
+        List<TmPersonnelDTO> tmPersonnelDTOList =  trainingManagementDAO.getPersonnelMasterQueryResult(req);
+        if(tmPersonnelDTOList.size() > 0){
+            List<TmPersonnelDTO> resultList = new ArrayList<>();
+            for(TmPersonnelDTO tmPersonnelDTO: tmPersonnelDTOList){
+                List<TmpersonnelJobDTO> tmpersonnelJobDTOList = trainingManagementDAO.getTmPersonnelBumJob(tmPersonnelDTO.getPisn(), tmPersonnelDTO.getBusinessUnit());
+                    tmPersonnelDTO.setTmpersonnelJobDTO(tmpersonnelJobDTOList);
+                    resultList.add(tmPersonnelDTO);
+            }
+                response.setTmPersonnelDTO(resultList);
+                return response;
+        }
+        response.setTmPersonnelDTO(tmPersonnelDTOList);
         return response;
     }
 
@@ -646,6 +850,61 @@ public class TrainingManagementService {
         response.setTmCourseTemplate(new TmCourseTemplateDTO(tmCourseTemplate));
         response.getTmCourseTemplate().setSkillLevelDesc(skillLevel.getSkillDesc());
 
+        return response;
+    }
+    
+    public TmPersonnelJobListDTO saveOrUpdatePersonnelJobCode(TmPersonnelJobListDTO req) throws Exception {
+        TmPersonnelJobListDTO response = new TmPersonnelJobListDTO();
+        
+        for(int i = 0; i < req.getTmpersonnelJobDTO().size(); i++) {
+            if(!req.isIsDeleting()) {
+               TmJobCode tmJobCode = trainingManagementDAO.getTmJobCode(req.getTmpersonnelJobDTO().get(i).getJobCode(), req.getTmpersonnelJobDTO().get(i).getBusinessUnit());
+                if(!isNull(tmJobCode)) {
+                    TmPersonnelBumJob tmPersonnelBumJob = new TmPersonnelBumJob();
+                    BeanUtils.copyProperties(req.getTmpersonnelJobDTO().get(i), tmPersonnelBumJob);
+                    trainingManagementDAO.saveUpdateObject(tmPersonnelBumJob);
+                } else {
+                    response.setMessage("ENTER_VALID_JOB_CODE");
+                }
+            } else {
+                TmPersonnelBumJob tmPersonnelBumJob = new TmPersonnelBumJob();
+                BeanUtils.copyProperties(req.getTmpersonnelJobDTO().get(i), tmPersonnelBumJob);
+                trainingManagementDAO.deleteObject(tmPersonnelBumJob);
+            }
+            if(StringHelper.isNullorEmpty(response.getMessage())) {
+                List<TmpersonnelJobDTO> tmpersonnelJobDTOList = trainingManagementDAO.getTmPersonnelBumJob(req.getPisn(), req.getBusinessUnit());
+                response.setTmpersonnelJobDTO(tmpersonnelJobDTOList);
+            }   
+        }
+        
+        return response;
+    }
+    
+    public TmPersonnelMasterSaveUpdateDTO saveOrUpdatePersonnelMaster(TmPersonnelMasterSaveUpdateDTO request) throws Exception {
+        TmPersonnelMasterSaveUpdateDTO response = new TmPersonnelMasterSaveUpdateDTO();
+
+        TmPersonnelDTO tmPersonnelDTO = request.getTmPersonnelDTO().get(0);
+        tmPersonnelDTO.setBusinessUnit(request.getBusinessUnit());
+        tmPersonnelDTO.setWhoModified(userInfo.getLoginId());
+        tmPersonnelDTO.setDateModified(dateUtils.getCurrentDBDate());
+        if(!isNull(tmPersonnelDTO.getRevision())){
+            tmPersonnelDTO.setRevision(tmPersonnelDTO.getRevision() + 1);
+        }else{
+            tmPersonnelDTO.setRevision(1);
+        }
+        
+        TmPersonnel tmPersonnel = new TmPersonnel();
+        BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnel);
+        trainingManagementDAO.saveUpdateObject(tmPersonnel);
+        
+        TmPersonnelBum tmPersonnelBum = new TmPersonnelBum();
+        BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnelBum);
+        trainingManagementDAO.saveUpdateObject(tmPersonnelBum);
+        TmPersonnelMasterQueryListRequestDTO tmPersonnelMasterQueryListRequestDTO = new TmPersonnelMasterQueryListRequestDTO();
+        BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnelMasterQueryListRequestDTO);
+        
+        List<TmPersonnelDTO> tmPersonnelDTOList =  trainingManagementDAO.getPersonnelMasterQueryResult(tmPersonnelMasterQueryListRequestDTO);
+        response.setTmPersonnelDTO(tmPersonnelDTOList);
         return response;
     }
 }

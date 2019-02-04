@@ -1,4 +1,4 @@
-// LINT_TAG CA87DBE3BDB23B6828DC7C61FF3D09A408B2B6F0370F7C35FDF9990A6149153F
+// LINT_TAG C2A9107629DF63839EBD4578D56FD9E2B990EE42CF68C18613B8BE813AB37716
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -15,12 +15,16 @@ import com.tiptech.tipqadatamodel.dto.SaveAuditManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveComplaintHandlingModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCorrectiveActionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDocumentManagementModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveInProcessInspectionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceivingInspectionModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveStatisticalProcessControlModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveSupplierRatingModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveTrainingManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SrPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmPwAdminResponseDTO;
@@ -31,7 +35,11 @@ import com.tiptech.tipqaservices.dto.AcPwadminResponseDTO;
 import com.tiptech.tipqaservices.dto.AllowedModulesRequestDTO;
 import com.tiptech.tipqaservices.dto.AllowedModulesResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMenuItemAccessRequestDTO;
+import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
+import com.tiptech.tipqaservices.dto.SaveSnPwAdminRequestDTO;
+import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
 import com.tiptech.tipqaservices.service.AccessService;
 import com.tiptech.tipqaservices.service.UserService;
 import org.apache.logging.log4j.LogManager;
@@ -148,9 +156,21 @@ public class AccessController {
                 case "DM":
                     response = accessService.getDocumentManagementModuleData(request);
                     break;
+                case "SR":
+                    response = accessService.getSupplierRatingModuleData(request);
+                    break;
                 case "TM":
                     response = accessService.getTrainingManagementModuleData(request);
                     break;
+                case "IP":
+                    response = accessService.getInProcessInspectionModuleData(request);
+                    break;
+                case "SN":
+                    response = accessService.getSerialNumberModuleSetup(request);
+                    break;
+                case "SPC": 
+                    response = accessService.getStatisticalProcessControlModuleData(request);
+                    break;    
                 default:
                     break;
             }
@@ -222,13 +242,13 @@ public class AccessController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/savetrainingmanagementmoduledata", method = RequestMethod.PUT)
-    public TmPwAdminResponseDTO saveOrUpdateTrainingManagementModule(@RequestBody SaveTrainingManagementModuleDTO request){
+    public TmPwAdminResponseDTO saveOrUpdateTrainingManagementModule(@RequestBody SaveTrainingManagementModuleDTO request) {
         TmPwAdminResponseDTO response = null;
-        try{
+        try {
             response = accessService.saveOrUpdateTrainingManagementModule(request);
-        }catch(Exception e){
+        } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new TmPwAdminResponseDTO();
             response.setMessage(e.getMessage());
@@ -251,8 +271,22 @@ public class AccessController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/savesupplierratingmoduledata", method = RequestMethod.PUT)
+    public SrPwAdminResponseDTO saveOrUpdateSupplierRatingModule(@RequestBody SaveSupplierRatingModuleDTO request) {
+        SrPwAdminResponseDTO response = null;
+        try {
+            response = accessService.saveOrUpdateSupplierRatingModule(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SrPwAdminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 
-    @RequestMapping(value = "/saveauditmanagementgmoduledata", method = RequestMethod.PUT)
+    @RequestMapping(value = "/savedocumentmanagementmoduledata", method = RequestMethod.PUT)
     public dmPwAdminResponseDTO saveOrUpdateDocumentManagementModule(
             @RequestBody SaveDocumentManagementModuleDTO request) {
         dmPwAdminResponseDTO response = null;
@@ -261,6 +295,53 @@ public class AccessController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new dmPwAdminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/saveinprocessinspectionmoduledata", method = RequestMethod.PUT)
+    public IpPwAdminResponseDTO saveOrUpdateInProcessInspectionModule(
+            @RequestBody SaveInProcessInspectionModuleDTO request) {
+        IpPwAdminResponseDTO response = null;
+        try {
+            response = accessService.saveOrUpdateInProcessInspectionModule(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new IpPwAdminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/saveserialnumbermoduledata", method = RequestMethod.PUT)
+    public SnPwAdminResponseDTO saveOrUpdateInProcessInspectionModule(
+            @RequestBody SaveSnPwAdminRequestDTO request) {
+        SnPwAdminResponseDTO response = null;
+        try {
+            if(request.validate()){
+                response = accessService.saveOrUpdateSerialNumberModuleSetup(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SnPwAdminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/savestatisticalprocesscontrolmoduledata", method = RequestMethod.PUT)
+    public SpcPwAdminResponseDTO saveOrUpdateStatisticalProcessControlModule(
+            @RequestBody SaveStatisticalProcessControlModuleDTO request) {
+        SpcPwAdminResponseDTO response = null;
+        try {
+            response = accessService.saveOrUpdateStatisticalProcessControlModule(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SpcPwAdminResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

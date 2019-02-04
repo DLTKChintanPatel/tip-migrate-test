@@ -1,9 +1,10 @@
-// LINT_TAG B8EDB9BFF0D36FC71C874877160A018A1B5F4676639C69C147D868F34C66EE21
+// LINT_TAG 8DB665B924C7595DB70411349A332BC23A771858E82E22C31E2D677E81FFD514
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
+import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.CaCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.CaHumanFactorCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.CaLinkedDocumentsDAO;
@@ -38,6 +39,8 @@ import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaStdLines;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
+import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateLower;
+import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
@@ -55,6 +58,7 @@ import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
@@ -73,6 +77,8 @@ import com.tiptech.tipqadatamodel.dto.CaHumanFactoryCategoryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaListEscalationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaTaskPlanCaCodeTemplateDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaTaskPlanCaCodeTemplateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
@@ -96,6 +102,10 @@ import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateLowerDTO;
+import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateNameDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateNameRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateNameResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaTemplateNameListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTemplateDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyRequestDTO;
@@ -123,12 +133,16 @@ import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCaEscalationDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveCaTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqaservices.dto.CaActionHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateListRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTemplateNameListRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
@@ -158,7 +172,7 @@ import org.springframework.beans.BeanUtils;
 
 @Service(value = "CorrectiveActionService")
 @Scope("singleton")
-public class CorrectiveActionService {
+public class CorrectiveActionService extends BaseDAO {
     
     final static org.apache.logging.log4j.Logger logger = LogManager.getLogger(CorrectiveActionService.class);
 
@@ -856,7 +870,7 @@ public class CorrectiveActionService {
                 for(CaTaskPlanTemplateUpperDTO CaTaskPlanTemplateUpperDTO1 : CaTaskPlanTemplateUpperDTO){
                     temp = new CaTaskPlanTemplateResponseDTO();
 
-                    TaskPlanLower = caTaskPlanDAO.getTaskPlanTemplateLower(CaTaskPlanTemplateUpperDTO1.getTemplateULSN(), CaTaskPlanTemplateUpperDTO1.getBusinessUnit());
+                    TaskPlanLower = caTaskPlanDAO.getTaskPlanTemplateLower(CaTaskPlanTemplateUpperDTO1.getTemplateUlsn(), CaTaskPlanTemplateUpperDTO1.getBusinessUnit());
 
                     temp.setTaskPlanTemplateUpper(CaTaskPlanTemplateUpperDTO1);
                     temp.setTaskPlanTemplateLower(TaskPlanLower);
@@ -870,7 +884,7 @@ public class CorrectiveActionService {
             for (CaTaskPlanTemplateUpperDTO CaTaskPlanTemplateUpperDTO1 : CaTaskPlanTemplateUpperDTO) {
                 temp = new CaTaskPlanTemplateResponseDTO();
 
-                TaskPlanLower = caTaskPlanDAO.getTaskPlanTemplateLower(CaTaskPlanTemplateUpperDTO1.getTemplateULSN(), CaTaskPlanTemplateUpperDTO1.getBusinessUnit());
+                TaskPlanLower = caTaskPlanDAO.getTaskPlanTemplateLower(CaTaskPlanTemplateUpperDTO1.getTemplateUlsn(), CaTaskPlanTemplateUpperDTO1.getBusinessUnit());
 
                 temp.setTaskPlanTemplateUpper(CaTaskPlanTemplateUpperDTO1);
                 temp.setTaskPlanTemplateLower(TaskPlanLower);
@@ -895,7 +909,7 @@ public class CorrectiveActionService {
         for(CaTaskPlanTemplateUpperDTO CaTaskPlanTemplateUpperDTO1 : CaTaskPlanTemplateUpperDTO){
             temp = new CaTaskPlanTemplateResponseDTO();
 
-            TaskPlanLower = caTaskPlanDAO.getTaskPlanTemplateLower(CaTaskPlanTemplateUpperDTO1.getTemplateULSN(), CaTaskPlanTemplateUpperDTO1.getBusinessUnit());
+            TaskPlanLower = caTaskPlanDAO.getTaskPlanTemplateLower(CaTaskPlanTemplateUpperDTO1.getTemplateUlsn(), CaTaskPlanTemplateUpperDTO1.getBusinessUnit());
 
             temp.setTaskPlanTemplateUpper(CaTaskPlanTemplateUpperDTO1);
             temp.setTaskPlanTemplateLower(TaskPlanLower);
@@ -2436,4 +2450,114 @@ public class CorrectiveActionService {
         return response;
     }
     
+    public CaTemplateNameListResponseDTO getTemplateNameList(CaTemplateNameListRequestDTO request) {
+        CaTemplateNameListResponseDTO response = new CaTemplateNameListResponseDTO();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<CaTaskPlanTemplateUpper> templateNameList = correctiveActionDAO.getTemplateNameList(request.getTemplateName(), request.getTemplateDesc(), businessUnits);
+        response.setTemplateNameList(templateNameList);
+
+        return response;
+    }
+
+    public CaTaskPlanTemplateNameResponseDTO getCaTaskPlanTemplateNameData(CaTaskPlanTemplateNameRequestDTO request) {
+        CaTaskPlanTemplateNameResponseDTO response = new CaTaskPlanTemplateNameResponseDTO();
+        List<CaTaskPlanTemplateLowerDTO> res = new ArrayList();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<CaTaskPlanTemplateLower> caTaskPlanTemplateLowerData = correctiveActionDAO.getCaTaskPlanTemplateLowerData(request.getTemplateUlsn(), businessUnits);
+
+        for (int i = 0; i < caTaskPlanTemplateLowerData.size(); i++) {
+            CaTaskPlanTemplateLowerDTO obj = new CaTaskPlanTemplateLowerDTO();
+            PropertyHelper.copyProperties(caTaskPlanTemplateLowerData.get(i), obj);
+
+            if ((caTaskPlanTemplateLowerData.get(i).getTaskPlanMtsn()) != 0) {
+                MemoRequestDTO memoReq = new MemoRequestDTO();
+                memoReq.setModuleType("CA");
+                memoReq.setMtsn(caTaskPlanTemplateLowerData.get(i).getTaskPlanMtsn());
+                memoReq.setrStatus("A");
+                memoReq.setBusinessUnit(userInfo.getBusinessUnit());
+                MemoResponseDTO memoText = memoService.getMemoText(memoReq, caTaskPlanTemplateLowerData.get(i).getBusinessUnit());
+                obj.setMemoText(memoText.getText());
+            }
+            res.add(obj);
+        }
+        response.setTaskPlanTemplateNameData(res);
+
+        return response;
+    }
+
+    public CaTaskPlanTemplateNameResponseDTO saveCaTaskPlanCaCodeTemplate(CaTaskPlanCaCodeTemplateSaveRequestDTO request) {
+        CaTaskPlanTemplateNameResponseDTO response = new CaTaskPlanTemplateNameResponseDTO();
+
+        for (int i = 0; i < request.getTaskPlanTemplateLowerData().size(); i++) {
+            GCaCode caCodeData = correctiveActionDAO.getCaCodeData(request.getTaskPlanTemplateLowerData().get(i).getCorrectCode(), request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
+            if (!isNull(caCodeData)) {
+                if (request.getOldRecordKey() != 0) {
+                    correctiveActionDAO.deleteCaCodeTemplateData(request.getOldRecordKey());
+                }
+                CaTaskPlanTemplateLower caTaskPlanTemplateLower = new CaTaskPlanTemplateLower();
+                PropertyHelper.copyProperties(request.getTaskPlanTemplateLowerData().get(i), caTaskPlanTemplateLower);
+//                if(memo Text update){
+                caTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("CA", request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit(), request.getTaskPlanTemplateLowerData().get(i).getMemoText(), caTaskPlanTemplateLower.getTaskPlanMtsn()));
+//                }
+
+                correctiveActionDAO.saveUpdateCaTaskPlanCaCodeData(caTaskPlanTemplateLower);
+                CaTaskPlanTemplateNameRequestDTO caTaskPlanTemplateNameRequestDTO = new CaTaskPlanTemplateNameRequestDTO();
+                caTaskPlanTemplateNameRequestDTO.setTemplateUlsn(request.getTemplateUlsn());
+                response = getCaTaskPlanTemplateNameData(caTaskPlanTemplateNameRequestDTO);
+            } else {
+                response.setMessage("ENTER_VALID_CORRECTIVE_ACTION_CODE");
+            }
+        }
+        return response;
+    }
+
+    public CaTaskPlanTemplateNameResponseDTO deleteCaCodeTemplateData(CaTaskPlanCaCodeTemplateDeleteRequestDTO request) {
+        CaTaskPlanTemplateNameResponseDTO response = new CaTaskPlanTemplateNameResponseDTO();
+
+        correctiveActionDAO.deleteCaCodeTemplateData(request.getCaTaskPlanTemplateLowPk());
+        CaTaskPlanTemplateNameRequestDTO caTaskPlanTemplateNameRequestDTO = new CaTaskPlanTemplateNameRequestDTO();
+        caTaskPlanTemplateNameRequestDTO.setTemplateUlsn(request.getTemplateUlsn());
+        response = getCaTaskPlanTemplateNameData(caTaskPlanTemplateNameRequestDTO);
+
+        return response;
+    }
+
+    public CaTemplateNameListResponseDTO saveTaskPlanUpperData(SaveCaTaskPlanTemplateUpperDTO request) {
+        CaTemplateNameListResponseDTO response = new CaTemplateNameListResponseDTO();
+        ZNextId caTaskPlanTemplateUpperNext = null;
+        CaTaskPlanTemplateUpper obj = new CaTaskPlanTemplateUpper();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        
+        if(request.getTemplateUlsn() == 0) {
+            //If new
+            List<CaTaskPlanTemplateUpper> entries = correctiveActionDAO.getTemplateNameList(request.getTemplateName(), null, businessUnits);
+            if(!entries.isEmpty()) {
+                response.setMessage("DUPLICATE_RECORD");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        }
+        PropertyHelper.copyProperties(request, obj);
+        if (obj.getTemplateUlsn() == 0) {
+            caTaskPlanTemplateUpperNext = getNext("CA_TASK_PLAN_TEMPLATE_UPPER", obj.getBusinessUnit(), "TEMPLATE_ULSN");
+            obj.setTemplateUlsn(caTaskPlanTemplateUpperNext.getNextId());
+        }
+
+        correctiveActionDAO.saveTaskPlanUpperData(obj);
+        CaTemplateNameListRequestDTO res = new CaTemplateNameListRequestDTO();
+        res.setTemplateName(request.getLastQueriedTemplateName());
+        res.setTemplateDesc(request.getLastQueriedTemplateDesc());
+        res.setBusinessUnit(request.getBusinessUnit());
+        response = getTemplateNameList(res);
+        return response;
+    }
+
+    public void deleteTaskPlanUpperData(CaTaskPlanTemplateNameDeleteRequestDTO request) {
+        correctiveActionDAO.deleteCaTaskPlanUpperData(request.getCaTaskPlanTemplateUppPk());
+        correctiveActionDAO.deleteAllCaTaskUpperDataFromLower(request.getTemplateUlsn());
+    }
+
 }

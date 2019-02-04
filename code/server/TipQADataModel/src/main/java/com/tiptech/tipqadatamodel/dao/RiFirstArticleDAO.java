@@ -1,4 +1,4 @@
-// LINT_TAG 9C31C567E76D877E9FCFA94B9FDE9B63805B21210F18F01947F4198F0C5D04BF
+// LINT_TAG 880D64BD9B51D2212302F591977701EEA3B03E488266CF013B3FCD676A9CF018
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.RiFirstArticleTransact;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.RiFaiRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
@@ -145,55 +146,107 @@ public class RiFirstArticleDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( RiFirstArticle.class );
         cr.add( Restrictions.eq( "businessUnit", req.getBusinessUnit() ) );
-        if(req.getPartNumber() != null){
-            cr.add( Restrictions.eq( "partNumber", req.getPartNumber() ) );
+        if (!isNullorEmpty(req.getPartNumber())) {
+            if (req.getPartNumber().contains("%") || req.getPartNumber().contains("_")) {
+                cr.add( Restrictions.like("partNumber", req.getPartNumber() ) );
+            } else {
+                cr.add( Restrictions.eq( "partNumber", req.getPartNumber() ) );
+            }
         }
-        if(req.getPartRevision() != null){
-            cr.add( Restrictions.eq( "partRevision", req.getPartRevision() ) );
+        if (!isNullorEmpty(req.getPartRevision())) {
+            if (req.getPartRevision().contains("%") || req.getPartRevision().contains("_")) {
+                cr.add( Restrictions.like("partRevision", req.getPartRevision() ) );
+            } else {
+                cr.add( Restrictions.eq( "partRevision", req.getPartRevision() ) );
+            }
         }
-        if(req.getManufacturer() != null){
-           cr.add( Restrictions.eq( "manufacturer", req.getManufacturer() ) ); 
+        if (!isNullorEmpty(req.getManufacturer())) {
+            if (req.getManufacturer().contains("%") || req.getManufacturer().contains("_")) {
+                cr.add( Restrictions.like("manufacturer", req.getManufacturer() ) );
+            } else {
+                cr.add( Restrictions.eq( "manufacturer", req.getManufacturer() ) );
+            }
         }
-        if(req.getVNumber() != null){
-           cr.add( Restrictions.eq( "VNumber", req.getVNumber() ) );  
+        if (!isNullorEmpty(req.getVNumber())) {
+            if (req.getVNumber().contains("%") || req.getVNumber().contains("_")) {
+                cr.add( Restrictions.like("VNumber", req.getVNumber() ) );
+            } else {
+                cr.add( Restrictions.eq( "VNumber", req.getVNumber() ) );
+            }
         }
-        if(req.getSiteCode() != null){
-            cr.add( Restrictions.eq( "siteCode", req.getSiteCode() ) );  
-        }if(req.getFirstDate() != null){
+        if (!isNullorEmpty(req.getSiteCode())) {
+            if (req.getSiteCode().contains("%") || req.getSiteCode().contains("_")) {
+                cr.add( Restrictions.like("siteCode", req.getSiteCode() ) );
+            } else {
+                cr.add( Restrictions.eq( "siteCode", req.getSiteCode() ) );
+            }
+        }
+        if(req.getFirstDate() != null){
             cr.add( Restrictions.eq( "firstDate", req.getFirstDate() ) );  
         }
-        if(req.getPartType() != null){
-            cr.add( Restrictions.eq( "partType", req.getPartType() ) );  
+        if (!isNullorEmpty(req.getPartType())) {
+            if (req.getPartType().contains("%") || req.getPartType().contains("_")) {
+                cr.add( Restrictions.like("partType", req.getPartType() ) );
+            } else {
+                cr.add( Restrictions.eq( "partType", req.getPartType() ) );
+            }
         }
-        if(req.getFaiType() != null){
+        if (!isNullorEmpty(req.getFaiType())) {
             cr.add( Restrictions.eq( "faiType", req.getFaiType() ) );
         }
-        if(req.getReviewedBy() != null){
-            cr.add( Restrictions.eq( "reviewedBy", req.getReviewedBy() ) );
+        if (!isNullorEmpty(req.getReviewedBy())) {
+            if (req.getReviewedBy().contains("%") || req.getReviewedBy().contains("_")) {
+                cr.add( Restrictions.like("reviewedBy", req.getReviewedBy() ) );
+            } else {
+                cr.add( Restrictions.eq( "reviewedBy", req.getReviewedBy() ) );
+            }
         }
         if(req.getReviewDate() != null){
             cr.add( Restrictions.eq( "reviewDate", req.getReviewDate() ) );
         }
-        if(req.getFaiOrgCode() != null){
-            cr.add( Restrictions.eq( "faiOrgCode", req.getFaiOrgCode() ) );
+        if (!isNullorEmpty(req.getFaiOrgCode())) {
+            if (req.getFaiOrgCode().contains("%") || req.getFaiOrgCode().contains("_")) {
+                cr.add( Restrictions.like("faiOrgCode", req.getFaiOrgCode() ) );
+            } else {
+                cr.add( Restrictions.eq( "faiOrgCode", req.getFaiOrgCode() ) );
+            }
         }
-        if(req.getPoNumber() != null){
-            cr.add( Restrictions.eq( "poNumber", req.getPoNumber() ) );
+        if (!isNullorEmpty(req.getPoNumber())) {
+            if (req.getPoNumber().contains("%") || req.getPoNumber().contains("_")) {
+                cr.add( Restrictions.like("poNumber", req.getPoNumber() ) );
+            } else {
+                cr.add( Restrictions.eq( "poNumber", req.getPoNumber() ) );
+            }
         }
         if(req.getRisn() != null){
-            cr.add( Restrictions.eq( "poNumber", req.getPoNumber() ) );
+            cr.add( Restrictions.eq( "risn", req.getRisn() ) );
+        }
+        if (!isNullorEmpty(req.getPartRevision())) {
+            if (req.getPartRevision().contains("%") || req.getPartRevision().contains("_")) {
+                cr.add( Restrictions.like("partRevision", req.getPartRevision() ) );
+            } else {
+                cr.add( Restrictions.eq( "partRevision", req.getPartRevision() ) );
+            }
         }
         if(req.getFaiComplete() != null){
             cr.add( Restrictions.eq( "faiComplete", req.getFaiComplete() ) );
         }
-        if(req.getCompletedBy() != null){
-            cr.add( Restrictions.eq( "completedBy", req.getCompletedBy() ) );
+        if (!isNullorEmpty(req.getCompletedBy())) {
+            if (req.getCompletedBy().contains("%") || req.getCompletedBy().contains("_")) {
+                cr.add( Restrictions.like("completedBy", req.getCompletedBy() ) );
+            } else {
+                cr.add( Restrictions.eq( "completedBy", req.getCompletedBy() ) );
+            }
         }
         if(req.getDateCompleted() != null){
             cr.add( Restrictions.eq( "dateCompleted", req.getDateCompleted() ) );
         }
-        if(req.getHardCopy() != null){
-            cr.add( Restrictions.eq( "hardCopy", req.getHardCopy() ) );
+        if (!isNullorEmpty(req.getHardCopy())) {
+            if (req.getHardCopy().contains("%") || req.getHardCopy().contains("_")) {
+                cr.add( Restrictions.like("hardCopy", req.getHardCopy() ) );
+            } else {
+                cr.add( Restrictions.eq( "hardCopy", req.getHardCopy() ) );
+            }
         }
 
         List<RiFirstArticle> riFirstArticleList = (List<RiFirstArticle>) cr.list();

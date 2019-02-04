@@ -1,4 +1,4 @@
-// LINT_TAG 58C6D53AFFE6231BB5290187E349DA6BDDEEAFE1F8306DADD9EA32F833670707
+// LINT_TAG 31B9D9438F8DAF3C1B6AC9B922D1266CDFD2A8E22B938756C7B7D756C293CDDE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -18,7 +18,9 @@ import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.RiPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
+import com.tiptech.tipqadatamodel.domain.SrPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
+import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.GtAllowPairDTO;
@@ -418,32 +420,6 @@ public class SecurityDAO extends BaseDAO {
         return ncPwadmin;
     }
 
-    public NcPwadmin saveOrUpdateNonConformanceModule(NcPwadmin ncPwAdmin) {
-        Transaction transaction = null;
-        Session session = sessionFactory.openSession();
-        try {
-            transaction = session.beginTransaction();
-            transaction.setTimeout(1000);
-            if (ncPwAdmin.getNcPwadminPk() == 0) {
-                session.save(ncPwAdmin);
-                ncPwAdmin.setNcPwadminPk(ncPwAdmin.getNcPwadminPk() + 1);
-            } else {
-                session.update(ncPwAdmin);
-            }
-            transaction.commit();
-            session.close();
-        } catch (Exception e) {
-            if (transaction != null) {
-                transaction.rollback();
-            }
-
-            session.close();
-            throw e;
-        }
-
-        return ncPwAdmin;
-    }
-
     public RiPwadmin getReceivingInspectionModuleData(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -456,32 +432,6 @@ public class SecurityDAO extends BaseDAO {
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
         RiPwadmin riPwadmin = (RiPwadmin) session.createQuery(criteria).uniqueResult();
-
-        return riPwadmin;
-    }
-
-    public RiPwadmin saveOrUpdateReceivingInspectionModule(RiPwadmin riPwadmin) {
-        Transaction transaction = null;
-        Session session = sessionFactory.openSession();
-        try {
-            transaction = session.beginTransaction();
-            transaction.setTimeout(1000);
-            if (riPwadmin.getRiPwadminPk() == 0) {
-                session.save(riPwadmin);
-                riPwadmin.setRiPwadminPk(riPwadmin.getRiPwadminPk() + 1);
-            } else {
-                session.update(riPwadmin);
-            }
-            transaction.commit();
-            session.close();
-        } catch (Exception e) {
-            if (transaction != null) {
-                transaction.rollback();
-            }
-
-            session.close();
-            throw e;
-        }
 
         return riPwadmin;
     }
@@ -499,32 +449,6 @@ public class SecurityDAO extends BaseDAO {
         return (CaPwadmin) session.createQuery(criteria).uniqueResult();
     }
 
-    public CaPwadmin saveOrUpdateCorrectiveActionModule(CaPwadmin caPwadmin) {
-        Transaction transaction = null;
-        Session session = sessionFactory.openSession();
-        try {
-            transaction = session.beginTransaction();
-            transaction.setTimeout(1000);
-            if (caPwadmin.getCaPwadminPk() == 0) {
-                session.save(caPwadmin);
-                caPwadmin.setCaPwadminPk(caPwadmin.getCaPwadminPk() + 1);
-            } else {
-                session.update(caPwadmin);
-            }
-            transaction.commit();
-            session.close();
-        } catch (Exception e) {
-            if (transaction != null) {
-                transaction.rollback();
-            }
-
-            session.close();
-            throw e;
-        }
-
-        return caPwadmin;
-    }
-
     public ChPwadmin getComplaintHandlingModuleData(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -536,32 +460,6 @@ public class SecurityDAO extends BaseDAO {
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         return (ChPwadmin) session.createQuery(criteria).uniqueResult();
-    }
-
-    public ChPwadmin saveOrUpdateComplaintHandlingModule(ChPwadmin chPwadmin) {
-        Transaction transaction = null;
-        Session session = sessionFactory.openSession();
-        try {
-            transaction = session.beginTransaction();
-            transaction.setTimeout(1000);
-            if (chPwadmin.getChPwadminPk() == 0) {
-                session.save(chPwadmin);
-                chPwadmin.setChPwadminPk(chPwadmin.getChPwadminPk() + 1);
-            } else {
-                session.update(chPwadmin);
-            }
-            transaction.commit();
-            session.close();
-        } catch (Exception e) {
-            if (transaction != null) {
-                transaction.rollback();
-            }
-
-            session.close();
-            throw e;
-        }
-
-        return chPwadmin;
     }
 
     public AmPwadmin getAuditManagementModuleData(String securityGroup, String businessUnit) {
@@ -577,42 +475,16 @@ public class SecurityDAO extends BaseDAO {
         return (AmPwadmin) session.createQuery(criteria).uniqueResult();
     }
 
-    public AmPwadmin saveOrUpdateAuditManagementModule(AmPwadmin amPwadmin) {
-        Transaction transaction = null;
-        Session session = sessionFactory.openSession();
-        try {
-            transaction = session.beginTransaction();
-            transaction.setTimeout(1000);
-            if (amPwadmin.getAmPwadminPk() == 0) {
-                session.save(amPwadmin);
-                amPwadmin.setAmPwadminPk(amPwadmin.getAmPwadminPk() + 1);
-            } else {
-                session.update(amPwadmin);
-            }
-            transaction.commit();
-            session.close();
-        } catch (Exception e) {
-            if (transaction != null) {
-                transaction.rollback();
-            }
-
-            session.close();
-            throw e;
-        }
-
-        return amPwadmin;
-    }
-    
     public TmPwadmin getTrainingManagementModuleData(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<TmPwadmin> criteria = builder.createQuery(TmPwadmin.class);
         Root<TmPwadmin> root = criteria.from(TmPwadmin.class);
         criteria.select(root).where(
-            builder.equal(root.get("securityGroup"), securityGroup),
-            builder.equal(root.get("businessUnit"), businessUnit)
+                builder.equal(root.get("securityGroup"), securityGroup),
+                builder.equal(root.get("businessUnit"), businessUnit)
         );
-        TmPwadmin tmPwadmin = session.createQuery(criteria).uniqueResult();
+        TmPwadmin tmPwadmin = (TmPwadmin) session.createQuery(criteria).uniqueResult();
         return tmPwadmin;
     }
 
@@ -629,30 +501,43 @@ public class SecurityDAO extends BaseDAO {
         return (DmPwadmin) session.createQuery(criteria).uniqueResult();
     }
 
-    public DmPwadmin saveOrUpdateDocumentManagementModule(DmPwadmin dmPwadmin) {
-        Transaction transaction = null;
-        Session session = sessionFactory.openSession();
-        try {
-            transaction = session.beginTransaction();
-            transaction.setTimeout(1000);
-            if (dmPwadmin.getDmPwadminPk() == 0) {
-                session.save(dmPwadmin);
-                dmPwadmin.setDmPwadminPk(dmPwadmin.getDmPwadminPk() + 1);
-            } else {
-                session.update(dmPwadmin);
-            }
-            transaction.commit();
-            session.close();
-        } catch (Exception e) {
-            if (transaction != null) {
-                transaction.rollback();
-            }
+    public IpPwadmin getInProcessInspectionModuleData(String securityGroup, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<IpPwadmin> criteria = builder.createQuery(IpPwadmin.class);
+        Root<IpPwadmin> root = criteria.from(IpPwadmin.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
 
-            session.close();
-            throw e;
-        }
+        predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return (IpPwadmin) session.createQuery(criteria).uniqueResult();
+    }
 
-        return dmPwadmin;
+    public SrPwadmin getSupplierRatingModuleData(String securityGroup, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SrPwadmin> criteria = builder.createQuery(SrPwadmin.class);
+        Root<SrPwadmin> root = criteria.from(SrPwadmin.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+        
+        predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return (SrPwadmin) session.createQuery(criteria).uniqueResult();     
+    }
+
+    public SpcPwadmin getStatisticalProcessControlModuleData(String securityGroup, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SpcPwadmin> criteria = builder.createQuery(SpcPwadmin.class);
+        Root<SpcPwadmin> root = criteria.from(SpcPwadmin.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+        
+        predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return (SpcPwadmin) session.createQuery(criteria).uniqueResult();
     }
 
     //# Module Setup Methods Ends

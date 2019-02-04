@@ -1,4 +1,4 @@
-// LINT_TAG 6AAB65FB9E7C03E5AC52F0D4384C024AEA3B056E79D3EA7224BFF5DFFF630C7C
+// LINT_TAG 77033698F709F3AC8166FF99BBB4EBC448B1AEB0EB983E632979CB486C92FDB3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,7 +19,6 @@ import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashSet;
@@ -69,7 +68,7 @@ public class CaTaskPlanDAO extends BaseDAO{
         return letters;
   }
     
-    public List<CaTaskPlanTemplateLowerDTO> getTaskPlanTemplateLower(BigDecimal ULSN, String businessUnit){      
+    public List<CaTaskPlanTemplateLowerDTO> getTaskPlanTemplateLower(long ULSN, String businessUnit){      
         String sql = 
                 "SELECT CA_TASK_PLAN_TEMPLATE_LOWER.* \n" +
                 "FROM CA_TASK_PLAN_TEMPLATE_LOWER \n" +
@@ -86,16 +85,16 @@ public class CaTaskPlanDAO extends BaseDAO{
         List<Object[]> queryResponse = query.list();
         for(Object item[] : queryResponse){
             CaTaskPlanTemplateLowerDTO task = new CaTaskPlanTemplateLowerDTO();
-            task.setTemplateLLSN((BigDecimal)item[0]);
+            task.setTemplateLlsn(Long.valueOf(((Number)item[0]).toString()));
             task.setBusinessUnit((String)item[1]);
-            task.setTemplateULSN((BigDecimal)item[2]);
+            task.setTemplateUlsn(Long.valueOf(((Number)item[2]).toString()));
             task.setCorrectCode((String)item[3]);
             task.setCorrectLongDesc((String)item[4]);
-            task.setTaskPlanMTSN((BigDecimal)item[5]);
-            task.setAttachGRPTaskPlan((item[6] != null)?((BigDecimal)item[6]).longValueExact() : 0);
+            task.setTaskPlanMtsn(!isNull(item[5]) ? Long.valueOf(((Number)item[5]).toString()) : null);
+            task.setAttachGrpTaskPlan(!isNull(item[6]) ? Long.valueOf(((Number)item[6]).toString()) : 0);
             task.setWhoModified((String)item[7]);
             task.setDateModified((Date)item[8]);
-            task.setTaskSequence((BigDecimal)item[9]);
+            task.setTaskSequence(!isNull(item[9]) ? Long.valueOf(((Number)item[9]).toString()) : null);
             task.setAssignedTo((String)item[10]);
             response.add(task);
         }
@@ -125,7 +124,7 @@ public class CaTaskPlanDAO extends BaseDAO{
         
         for(Object item[] : queryResponse){
                 CaTaskPlanTemplateUpperDTO task = new CaTaskPlanTemplateUpperDTO();
-                task.setTemplateULSN((BigDecimal)item[0]);
+                task.setTemplateUlsn(Long.valueOf(((Number)item[0]).toString()));
                 task.setTemplateName((String)item[1]);
                 task.setTemplateDesc((String)item[2]);
                 task.setBusinessUnit((String)item[3]);
@@ -174,7 +173,7 @@ public class CaTaskPlanDAO extends BaseDAO{
         
         for(Object item[] : queryResponse){
                 CaTaskPlanTemplateUpperDTO task = new CaTaskPlanTemplateUpperDTO();
-                task.setTemplateULSN((BigDecimal)item[0]);
+                task.setTemplateUlsn(Long.valueOf(((Number)item[0]).toString()));
                 task.setTemplateName((String)item[1]);
                 task.setTemplateDesc((String)item[2]);
                 task.setBusinessUnit((String)item[3]);
