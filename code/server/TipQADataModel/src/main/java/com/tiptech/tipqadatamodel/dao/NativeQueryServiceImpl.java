@@ -32,4 +32,11 @@ public class NativeQueryServiceImpl implements NativeQueryService {
 
     }
 
+    @Override
+    public void forCustomQuerysFilter(boolean isTrueOrFalse, String filterParam, List<Object[]> resultList, Integer targetElementIndex) {
+
+        resultList.removeIf(element -> isTrueOrFalse && filterParam.equals((String) element[targetElementIndex]));
+        
+    }
+    
 }
