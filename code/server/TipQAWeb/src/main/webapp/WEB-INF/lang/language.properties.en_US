@@ -9054,3 +9054,5 @@ ALLOW_USER_TO_VIEWEDIT_SECURITY_CONTROLLED_DATA = Allow user to view/edit Securi
 ALLOW_USER_TO_ACCESS_LIMITED_OPERATION_CODE_CONFIGURATIONS = Allow user to access Limited Operation Code Configurations
 ALLOW_USER_TO_ADD_MANUAL_SERIAL_NUMBERS_IF_ITEM_MASTER_AUTO_GENERATE_SERIAL_NUMBERS_FROM_SCREEN_IS_SELECTED = Allow user to Add Manual Serial Number(s) if Item Master Auto Generate Serial Numbers From Screen is selected
 GENERAL_SN_SETUP = General SN Setup
+FEDERAL_SUPPLY_CODE = Federal Supply Code
+TRANSACTION_LOG = Transaction Log
