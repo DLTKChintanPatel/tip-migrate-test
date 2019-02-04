@@ -1,4 +1,4 @@
-// LINT_TAG 3258AE5875918B5661D02C4567E68232BE26CE7688D714044A8A2AF6BC404A7D
+// LINT_TAG 3E926934F8DA6B905E97F751448B61466A703A6210343832B1E509DC88A90559
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6255,6 +6255,14 @@ class DataService {
     
     saveOrUpdateStatisticalProcessControlModule(params) {
         return this.doPut('savestatisticalprocesscontrolmoduledata', params); 
+    }
+
+    getCaVoidList(params) {
+        return this.doPut('ca/getCaVoidData', params);
+    }
+
+    voidCorrectiveAction(params) {
+        return this.doPut('ca/voidCorrectiveAction', params);
     }
 
     static factory($q, $http, restService) {
