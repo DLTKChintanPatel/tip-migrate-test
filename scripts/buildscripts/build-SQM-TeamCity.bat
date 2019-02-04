@@ -11,6 +11,10 @@ call mvn install:install-file -Dfile=.\TipQAServices\lib\com\habarisoft\ScroogeX
 call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DexcludedFolders="asset/**, handheldasset/**"
 
 cd TipQAWeb
+
+del .\src\main\webapp\WEB-INF\web.xml
+copy /B .\src\main\webapp\WEB-INF\web.xml.prod .\src\main\webapp\WEB-INF\web.xml
+
 call mvn antrun:run
 cd ..
 
