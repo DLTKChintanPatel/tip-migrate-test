@@ -6224,6 +6224,10 @@ class DataService {
     saveUpdateTmCourseTemplate(params) {
         return this.doPut('tm/saveUpdateTmCourseTemplate', params);
     }
+
+    getTmCourseTemplateList(params) {
+        return this.doPut('/find/getTmCourseTemplateList', params);
+    }
     
     saveOrUpdateDocumentManagementModule(params) {
         return this.doPut('savedocumentmanagementmoduledata', params);
