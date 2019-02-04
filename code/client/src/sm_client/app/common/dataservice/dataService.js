@@ -1,4 +1,4 @@
-// LINT_TAG 74FB5D48056A037A29E49293B151B8B61D91E9E25341E8804357EDC19001ED85
+// LINT_TAG 3258AE5875918B5661D02C4567E68232BE26CE7688D714044A8A2AF6BC404A7D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6253,6 +6253,9 @@ class DataService {
         return this.doPut('saveserialnumbermoduledata', params);
     }
     
+    saveOrUpdateStatisticalProcessControlModule(params) {
+        return this.doPut('savestatisticalprocesscontrolmoduledata', params); 
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

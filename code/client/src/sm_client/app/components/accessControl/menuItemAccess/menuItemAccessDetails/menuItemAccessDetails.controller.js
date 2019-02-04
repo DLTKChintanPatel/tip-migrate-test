@@ -1,4 +1,4 @@
-// LINT_TAG B5AEBE153F097D21A11347D2F33760119A7FA6D36C9034F994525EDA660969E2
+// LINT_TAG 4A086D5BE204D3855225E0D47BC61276F64059416F4AB6F858DBC715AAB782F2
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -23,6 +23,7 @@ import { openSupplierRatingModule } from '../../../common/moduleSetup/supplierRa
 import { openTrainingManagementModule } from '../../../common/moduleSetup/trainingManagementModule/trainingManagementModule.controller';
 import { openSerialNumberModule } from '../../../common/moduleSetup/serialNumberModule/serialNumberModule.controller';
 import {openInProcessInspectionModule} from '../../../common/moduleSetup/inProcessInspectionModule/inProcessInspectionModule.controller';
+import { openStatisticalProcessControlModule } from '../../../common/moduleSetup/statisticalProcessControlModule/statisticalProcessControlModule.controller';
 class MenuItemAccessDetailsController extends MenuItemAccessController {
     constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('menuItemAccessDetails', dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
@@ -419,7 +420,11 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
                 break;
             case "IP":openInProcessInspectionModule(this);
                 break;
-            case "SN": openSerialNumberModule(this);
+            case "SN":
+                openSerialNumberModule(this);
+                break;
+            case "SPC":
+                openStatisticalProcessControlModule(this);
                 break;
             default:
                 break;
