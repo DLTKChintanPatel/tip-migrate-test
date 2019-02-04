@@ -1,4 +1,4 @@
-// LINT_TAG 42CBDFF1EDA274D4F9C31A9C14E7591209EFECBC689EE82B18874E438B3C445E
+// LINT_TAG 11E86B6AED08CAF8A3774FF4C92DB30B1F765F714232047A4F9B748DD38FD23B
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -36,6 +36,8 @@ import com.tiptech.tipqaservices.dto.AllowedModulesResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMenuItemAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
+import com.tiptech.tipqaservices.dto.SaveSnPwAdminRequestDTO;
+import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import com.tiptech.tipqaservices.service.AccessService;
 import com.tiptech.tipqaservices.service.UserService;
 import org.apache.logging.log4j.LogManager;
@@ -160,6 +162,9 @@ public class AccessController {
                     break;
                 case "IP":
                     response = accessService.getInProcessInspectionModuleData(request);
+                    break;
+                case "SN":
+                    response = accessService.getSerialNumberModuleSetup(request);
                     break;
                 default:
                     break;
@@ -300,6 +305,23 @@ public class AccessController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new IpPwAdminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/saveserialnumbermoduledata", method = RequestMethod.PUT)
+    public SnPwAdminResponseDTO saveOrUpdateInProcessInspectionModule(
+            @RequestBody SaveSnPwAdminRequestDTO request) {
+        SnPwAdminResponseDTO response = null;
+        try {
+            if(request.validate()){
+                response = accessService.saveOrUpdateSerialNumberModuleSetup(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SnPwAdminResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG C7B1247F43DAAA2001C23DE3AEC2FA686090D6D5EA904D8226117CDD4A83EC9A
+// LINT_TAG B862C216D7EC6D323DA37033739E09EF0B1064AB82F4630F980E8B4B1B614CE7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
+import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmPwadminResponseDTO;
@@ -44,6 +45,9 @@ import java.util.List;
 import com.tiptech.tipqaservices.dto.AllowedModulesRequestDTO;
 import com.tiptech.tipqaservices.dto.AllowedModulesResponseDTO;
 import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveSnPwAdminRequestDTO;
+import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
+import java.util.ArrayList;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -251,6 +255,23 @@ public class AccessService {
         AcPwadmin AcPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), AcPwadmin.class);
         AcPwadminResponseDTO response = new AcPwadminResponseDTO();
         response.setAcPwadmin(AcPwAdmin);
+        return response;
+    }
+
+    public SnPwAdminResponseDTO getSerialNumberModuleSetup(ModuleSetupRequestDTO request) throws Exception {
+        SnPwAdminResponseDTO response = new SnPwAdminResponseDTO();
+        List<String> securityGroupList = new ArrayList<>(1);
+        securityGroupList.add(request.getSecurityGroup());
+        response.setSnPwadmin(securityDAO.getPwadmin(securityGroupList, request.getBusinessUnit(), SnPwadmin.class));
+        return response;
+    }
+
+    public SnPwAdminResponseDTO saveOrUpdateSerialNumberModuleSetup(SaveSnPwAdminRequestDTO request) throws Exception {
+        SnPwAdminResponseDTO response = new SnPwAdminResponseDTO();
+        securityDAO.saveOrUpdate(request.getSnPwadmin());
+        List<String> securityGroupList = new ArrayList<>(1);
+        securityGroupList.add(request.getSecurityGroup());
+        response.setSnPwadmin(securityDAO.getPwadmin(securityGroupList, request.getBusinessUnit(), SnPwadmin.class));
         return response;
     }
 }
