@@ -1,4 +1,4 @@
-// LINT_TAG E995B4C4DDBB0B450FBBA1D96FC1AFE864206C2A93EE9FFA920D48C7EFAA6C63
+// LINT_TAG 31B9D9438F8DAF3C1B6AC9B922D1266CDFD2A8E22B938756C7B7D756C293CDDE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.RiPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SrPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
+import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.GtAllowPairDTO;
@@ -524,6 +525,19 @@ public class SecurityDAO extends BaseDAO {
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         return (SrPwadmin) session.createQuery(criteria).uniqueResult();     
+    }
+
+    public SpcPwadmin getStatisticalProcessControlModuleData(String securityGroup, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SpcPwadmin> criteria = builder.createQuery(SpcPwadmin.class);
+        Root<SpcPwadmin> root = criteria.from(SpcPwadmin.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+        
+        predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return (SpcPwadmin) session.createQuery(criteria).uniqueResult();
     }
 
     //# Module Setup Methods Ends

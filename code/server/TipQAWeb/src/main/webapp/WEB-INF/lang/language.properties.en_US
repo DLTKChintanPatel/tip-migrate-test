@@ -9063,3 +9063,6 @@ ALLOW_GENERATION_OF_LINKED_NONCONFORMANCES = Allow Generation of Linked Nonconfo
 REQUIRE_LINKED_NC_TO_BE_CLOSED_BEFORE_COMPLAINT_CAN_BE_CLOSED = Require Linked NC to be Closed before Complaint can be Closed
 REQUIRE_NONCONFORMANCE_IF_VALID_COMPLAINT = Require Nonconformance if Valid Complaint
 NC_TYPE_IF_NC_IS_REQUIRED = NC Type (if NC is required)
+GENERAL_SPC_SETUP = General SPC Setup
+StatisticalProcessControl_SETUP = Statistical Process Control
+ALLOW_USER_TO_RECALCULATE_CONTROL_LIMITS = Allow user to Re-Calculate Control Limits

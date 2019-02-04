@@ -1,4 +1,4 @@
-// LINT_TAG 11E86B6AED08CAF8A3774FF4C92DB30B1F765F714232047A4F9B748DD38FD23B
+// LINT_TAG C2A9107629DF63839EBD4578D56FD9E2B990EE42CF68C18613B8BE813AB37716
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dto.SaveInProcessInspectionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceivingInspectionModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveStatisticalProcessControlModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveSupplierRatingModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveTrainingManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
@@ -38,6 +39,7 @@ import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
 import com.tiptech.tipqaservices.dto.SaveSnPwAdminRequestDTO;
 import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
 import com.tiptech.tipqaservices.service.AccessService;
 import com.tiptech.tipqaservices.service.UserService;
 import org.apache.logging.log4j.LogManager;
@@ -166,6 +168,9 @@ public class AccessController {
                 case "SN":
                     response = accessService.getSerialNumberModuleSetup(request);
                     break;
+                case "SPC": 
+                    response = accessService.getStatisticalProcessControlModuleData(request);
+                    break;    
                 default:
                     break;
             }
@@ -322,6 +327,21 @@ public class AccessController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SnPwAdminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/savestatisticalprocesscontrolmoduledata", method = RequestMethod.PUT)
+    public SpcPwAdminResponseDTO saveOrUpdateStatisticalProcessControlModule(
+            @RequestBody SaveStatisticalProcessControlModuleDTO request) {
+        SpcPwAdminResponseDTO response = null;
+        try {
+            response = accessService.saveOrUpdateStatisticalProcessControlModule(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SpcPwAdminResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

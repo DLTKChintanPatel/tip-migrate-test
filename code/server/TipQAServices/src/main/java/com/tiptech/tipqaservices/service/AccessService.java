@@ -1,4 +1,4 @@
-// LINT_TAG B862C216D7EC6D323DA37033739E09EF0B1064AB82F4630F980E8B4B1B614CE7
+// LINT_TAG DD4C9B3FE1B8D6A3E594F2B5C964A5D3DFE14F73E654227CC937781D7A587948
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,6 +41,9 @@ import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqaservices.dto.AcPwadminResponseDTO;
 import java.util.List;
+import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
+import com.tiptech.tipqadatamodel.dto.SaveStatisticalProcessControlModuleDTO;
+import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
 
 import com.tiptech.tipqaservices.dto.AllowedModulesRequestDTO;
 import com.tiptech.tipqaservices.dto.AllowedModulesResponseDTO;
@@ -272,6 +275,26 @@ public class AccessService {
         List<String> securityGroupList = new ArrayList<>(1);
         securityGroupList.add(request.getSecurityGroup());
         response.setSnPwadmin(securityDAO.getPwadmin(securityGroupList, request.getBusinessUnit(), SnPwadmin.class));
+        return response;
+    }
+
+    public SpcPwAdminResponseDTO getStatisticalProcessControlModuleData(ModuleSetupRequestDTO request) {
+        SpcPwAdminResponseDTO response = new SpcPwAdminResponseDTO();
+        response.setSpcPwadmin(securityDAO.getStatisticalProcessControlModuleData(request.getSecurityGroup(),
+                request.getBusinessUnit()));
+        return response;
+    }
+
+    public SpcPwAdminResponseDTO saveOrUpdateStatisticalProcessControlModule(
+            SaveStatisticalProcessControlModuleDTO request) {
+
+        SpcPwadmin spcPwadmin = request.getSpcPwadmin();
+        securityDAO.saveOrUpdate(spcPwadmin);
+        spcPwadmin = securityDAO.getStatisticalProcessControlModuleData(spcPwadmin.getSecurityGroup(),
+                spcPwadmin.getBusinessUnit());
+
+        SpcPwAdminResponseDTO response = new SpcPwAdminResponseDTO();
+        response.setSpcPwadmin(spcPwadmin);
         return response;
     }
 }
