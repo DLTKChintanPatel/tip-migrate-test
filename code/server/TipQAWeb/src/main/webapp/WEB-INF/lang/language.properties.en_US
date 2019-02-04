@@ -9056,3 +9056,10 @@ ALLOW_USER_TO_ADD_MANUAL_SERIAL_NUMBERS_IF_ITEM_MASTER_AUTO_GENERATE_SERIAL_NUMB
 GENERAL_SN_SETUP = General SN Setup
 FEDERAL_SUPPLY_CODE = Federal Supply Code
 TRANSACTION_LOG = Transaction Log
+ALLOW_GENERATION_OF_LINKED_CORRECTIVE_ACTIONS = Allow Generation of Linked Corrective Actions
+REQUIRE_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLAINT_CAN_BE_CLOSED = Require Linked CA to be Closed before Complaint can be Closed
+USE_CH_TYPE_TO_CA_TYPE_RELATION = Use CH Type to CA Type Relation
+ALLOW_GENERATION_OF_LINKED_NONCONFORMANCES = Allow Generation of Linked Nonconformances
+REQUIRE_LINKED_NC_TO_BE_CLOSED_BEFORE_COMPLAINT_CAN_BE_CLOSED = Require Linked NC to be Closed before Complaint can be Closed
+REQUIRE_NONCONFORMANCE_IF_VALID_COMPLAINT = Require Nonconformance if Valid Complaint
+NC_TYPE_IF_NC_IS_REQUIRED = NC Type (if NC is required)
