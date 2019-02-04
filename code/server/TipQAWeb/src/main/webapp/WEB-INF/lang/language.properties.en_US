@@ -9017,3 +9017,5 @@ DATE_ASSESSED = Date Assessed
 FIND_TRAINING_TYPE = Find Taianing Type
 FIND_SKILL_CLASSIFICATION = Find Skill Classification
 ROW_CAN_NOT_BE_DELETED = The row cannnot be deleted.
+COURSE_TEMPLATE_RECORD_EXIST = A Duplicate Course Template(%1%) already exist. Please re-enter.
+FIND_COURSE_TEMPLATE = Find Course Template

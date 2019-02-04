@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillClass;
+import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
 import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelClass;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelType;
@@ -16,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
 import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -372,6 +374,39 @@ public class TmCodeMaintDAO extends BaseDAO{
         cr.addOrder((Order.desc("tmsetupSn")));
         List<TmSetup> trainingType = cr.list();   
         return trainingType;        
+    }
+    
+    public List<TmCourseTemplates> getTmCourseTemplateList (String businessUnit, String courseId, String courseDesc, String RStatus){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmCourseTemplates.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        if(!isNullorEmpty(courseId)){
+            if(courseId.contains("%") || courseId.contains("_")){
+                cr.add(Restrictions.like("courseId", courseId));
+            }
+            else{
+                cr.add(Restrictions.eq("courseId", courseId));
+            }
+        }
+        
+        if(!isNullorEmpty(courseDesc)){
+            if(courseDesc.contains("%") || courseDesc.contains("_")){
+                cr.add(Restrictions.like("courseDesc", courseDesc));
+            }
+            else{
+                cr.add(Restrictions.eq("courseDesc", courseDesc));
+            }
+        }
+        
+        if(!isNullorEmpty(RStatus)){
+            cr.add(Restrictions.eq("RStatus", RStatus));  
+        }
+        else{
+            cr.add(Restrictions.eq("RStatus", "A"));
+        }
+        
+        List<TmCourseTemplates> courseTemplateList = cr.list();   
+        return courseTemplateList;        
     }
     
 }
