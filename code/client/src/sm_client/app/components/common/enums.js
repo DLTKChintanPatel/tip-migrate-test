@@ -1,4 +1,4 @@
-// LINT_TAG 5C0AB041350D5EC239BE514CAD882DD700922B0D0615B1BE3F956EE6A873306B
+// LINT_TAG 56B24DEBEAA49C849C00B4A52536D52D212C7B5C470CD0DC0742BB3271EE0DC
 'use strict';
 
 class Enums {
@@ -856,6 +856,12 @@ class Enums {
         this.MD_FACTORY_CODE_TO_DEFECT_RELATION_GRID_CONTAINER = 'mdFactoryCodeToDefectRelationGridListContainer';
         this.MD_PROJECT_CODE_TO_PROGRAM_RELATION_GRID_CONTAINER = 'mdProjectCodeToProgramRelationGridListContainer';
         this.MD_CONTRACT_CODE_TO_LOCATION_RELATION_GRID_CONTAINER = 'mdContractCodeToLocationRelationGridListContainer';
+
+        this.CA_TASK_PLAN_TEMPLATE_LIST_GRID_CONTAINER = "caTaskPlanTemplateListGridContainer";
+        this.CA_TASK_PLAN_TEMPLATE_LIST_GENERIC_NAME = "caTaskPlanTemplateListGenericName";
+        this.CA_TASK_PLAN_TEMPLATE_RESULT_LIST_GRID_CONTAINER = "caTaskPlanTemplateResultListGridContainer";
+        this.CA_TASK_PLAN_TEMPLATE_RESULT_LIST_GENERIC_NAME = "caTaskPlanTemplateResultListGenericName";
+        this.MD_CONTRACT_CODE_TO_PROGRAM_RELATION_GRID_CONTAINER = 'mdContractCodeToProgramRelationGridListContainer';
     }
 }
 

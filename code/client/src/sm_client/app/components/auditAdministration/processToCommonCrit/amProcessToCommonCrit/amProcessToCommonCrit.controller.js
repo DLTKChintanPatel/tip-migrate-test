@@ -1,4 +1,4 @@
-// LINT_TAG A16CE4BE62760060F83D9A9649713C72BAF4FA6E2E9DAC6A7AF80F4904ABBA31
+// LINT_TAG 8D47B97A50D2A1FEF303150F05E17EE9847435968477952D3E14228FB394EF9E
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelation from '../amProcessToCommonRelation.controller';
@@ -59,6 +59,7 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
     loadCommonCritList(){
         this.relationDataEdited = false;
         this.relationNewRecord = false;
+        this.multiSelectCommonCritFindForm = false;
         let currentProcessCode = this.domain.getCurrentProcessCodeData();
         if(currentProcessCode){
             let params ={
@@ -71,7 +72,7 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
             }
             this.amProcessToCommonCritService.getAmProcessToCommonCriteriaList(params).then(data =>{
                 if(data.message){
-                    this.warningMessage = data.message
+                    this.warningMessage = this.getVariMessage(data.message);
                     angular.element('#processCodeCritWarningModal').modal('show');
                 }
                 else{
@@ -334,26 +335,27 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
     }
 
     saveProcessToCommonCritList(criteriaList){
-        if(this.amProcessToCommonCritListGridData && this.amProcessToCommonCritListGridData.length >0){
-            let params = {
-                auditProcessCodeToCommonCritList: criteriaList,
-                processCode: this.domain.getCurrentProcessCodeData().processCode,
-                businessUnit: this.userData.businessUnit,
-                parentBusinessUnit: this.userData.masterBusinessUnit,
-                allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-                loginId: this.userData.loginId,
-                activateCriterias: true
-            }
-            this.amProcessToCommonCritService.saveProcessToCommonCritData(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message
-                    angular.element('#processCodeCritWarningModal').modal('show');
-                }
-                else{
+        let params = {
+            auditProcessCodeToCommonCritList: criteriaList,
+            processCode: this.domain.getCurrentProcessCodeData().processCode,
+            businessUnit: this.userData.businessUnit,
+            parentBusinessUnit: this.userData.masterBusinessUnit,
+            allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+            loginId: this.userData.loginId,
+            activateCriterias: true
+        }
+        this.amProcessToCommonCritService.saveProcessToCommonCritData(params).then(data =>{
+            if(data.message){
+                this.warningMessage = this.getVariMessage(data.message);
+                angular.element('#processCodeCritWarningModal').modal('show');
+                if (this.multiSelectCommonCritFindForm) {
                     this.loadCommonCritList()
                 }
-            })
-        }
+            }
+            else{
+                this.loadCommonCritList()
+            }
+        });
     }
 
     activateProcessToCommonCritData(){
@@ -385,7 +387,7 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
             }
             this.amProcessToCommonCritService.saveProcessToCommonCritData(params).then(data =>{
                 if(data.message){
-                    this.warningMessage = data.message
+                    this.warningMessage = this.getVariMessage(data.message);
                     angular.element('#processCodeCritWarningModal').modal('show');
                 }
                 else{
@@ -420,7 +422,7 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
             }
             this.amProcessToCommonCritService.saveProcessToCommonCritData(params).then(data =>{
                 if(data.message){
-                    this.warningMessage = data.message
+                    this.warningMessage = this.getVariMessage(data.message);
                     angular.element('#processCodeCritWarningModal').modal('show');
                 }
                 else{

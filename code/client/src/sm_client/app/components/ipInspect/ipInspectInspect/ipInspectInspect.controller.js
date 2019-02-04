@@ -891,7 +891,7 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     insertCriteriaDone () {
-        if ( this.insertCriteriaObj.commonCriteria != null ) {
+        if ( this.insertCriteriaObj.commonCriteria) {
             //this.insertCriteriaObj.commonCriteria.isNewCriteriaRow = true;
             //this.inspectionData.specificCriteriaDTOList.push(this.insertCriteriaObj.commonCriteria);
             let params = {
@@ -901,7 +901,7 @@ class IpInspectInspectController extends IpInspectController {
             let newCrit = [];
             this.ipInspectService.findCommonCriteriaIpList( params ).then( data =>{
                 if ( data.message ) {
-                    this.warningMessage = data.message;
+                    this.domain.ipInspectMessage = data.message;
                     angular.element( "#ipInspectWarn" ).modal( "show" );
                 } else {
                     if ( data.commonCriteriaList.length == 1 ) {
@@ -914,7 +914,7 @@ class IpInspectInspectController extends IpInspectController {
                         newCrit = data.commonCriteriaList[0];
                         this.ipInspectService.getSingleCommonCriteriaLookup( qry ).then( data1 =>{
                             if ( data1.message ) {
-                                this.warningMessage = data1.message;
+                                this.domain.ipInspectMessage = data1.message;
                                 angular.element( "#ipInspectWarn" ).modal( "show" );
                             } else {
                                 angular.merge( newCrit, data1 );
@@ -928,7 +928,7 @@ class IpInspectInspectController extends IpInspectController {
                                 };
                                 this.ipInspectService.setInsertCommonCriteria( insert ).then( data2 =>{
                                     if ( data2.message ) {
-                                        this.warningMessage = data2.message;
+                                        this.domain.ipInspectMessage = data2.message;
                                         angular.element( "#ipInspectWarn" ).modal( "show" );
                                     } else {
                                         data2.ipCrit.forEach( row =>{
@@ -988,7 +988,7 @@ class IpInspectInspectController extends IpInspectController {
 
     commonCriteriaFindFormGridClickOK ( rowData ) {
         angular.element( '#commonCriteriaQuery' ).modal( 'hide' );
-        this.insertCriteriaObj.commonCriteria = rowData.critCode;
+        this.insertCriteriaObj.commonCriteria = rowData[0].critCode;
     }
 
     deleteCriteria () {
@@ -1343,8 +1343,8 @@ class IpInspectInspectController extends IpInspectController {
             gridRefresh( this.ipInspectInspectionGridContainer ); //dataGrid.refresh();
             gridSelectRowsByIndexes( this.ipInspectInspectionGridContainer, indexes ); //dataGrid.selectRowsByIndexes(indexes);
         } else {
-            this.warningMessage = "The row cannot be deleted.";
-            angular.element( '#warningMess' ).modal( 'show' );
+            this.ipInspectInspectMessage = this.vari[0].ROW_CAN_NOT_BE_DELETED;
+            angular.element( '#ipInspectInspectWarn' ).modal( 'show' );
         }
     }
 

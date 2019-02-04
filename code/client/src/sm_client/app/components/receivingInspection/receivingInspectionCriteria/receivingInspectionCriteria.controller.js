@@ -774,7 +774,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "risn": this.inspectionData.riRecord.risn,
             "businessUnit": this.inspectionData.riRecord.businessUnit,
             "riCriteriaRecords": [],
-            userAcceptedWarnings: this.userAcceptedWarnings ? this.userAcceptedWarnings : []
+            "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : []
         };
         let saveChecks = {
             "isNewCriteriaRow": false,

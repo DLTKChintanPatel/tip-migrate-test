@@ -1,4 +1,4 @@
-// LINT_TAG 3047270D2A1B4492227C1254EFB109F541160990CBFC22BBCC7257A8CDC2E8A9
+// LINT_TAG D6ADD67B74B3271025440A450C406FA001B14BAB9F40AE8D3E47F27B75C9F3D0
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../amPartGroupToCommonRelation.controller';
@@ -54,6 +54,7 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
     loadCommonCritList(){
         this.relationDataEdited = false;
         this.relationNewRecord = false;
+        this.multiSelectCommonCritFindForm = false;
         let currentPartGroupCode = this.domain.getCurrentPartGroupData();
         if(currentPartGroupCode){
             let params ={
@@ -64,8 +65,8 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
             }
             this.amPartGroupToCommonCritService.getAMPartGroupToCommonCriteriaList(params).then(data =>{
                 if(data.message){
-                    this.warningMessage = data.message
-                    const modalElem = angular.element('#partGroupToCommonCritListWarningModal');
+                    this.warningMessage = this.getVariMessage(data.message);
+                    const modalElem = angular.element('#partGroupCritWarningModal');
                     modalElem.modal('show');
                 }
                 else{
@@ -324,26 +325,27 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
     }
 
     saveAMPartGroupToCommonCritList(criteriaList){
-        if(this.amPartGroupToCommonCritListGridData && this.amPartGroupToCommonCritListGridData.length > 0){
-            let params = {
-                auditPgrpToCommonCritList: criteriaList,
-                partGroup: this.domain.getCurrentPartGroupData().partGroup,
-                businessUnit: this.userData.businessUnit,
-                parentBusinessUnit: this.userData.masterBusinessUnit,
-                allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-                loginId: this.userData.loginId,
-                activateCriterias: true
-            }
-            this.amPartGroupToCommonCritService.saveAMPartGroupToCommonCritData(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message
-                    angular.element('#partGroupToCommonCritListWarningModal').modal('show');
-                }
-                else{
+        let params = {
+            auditPgrpToCommonCritList: criteriaList,
+            partGroup: this.domain.getCurrentPartGroupData().partGroup,
+            businessUnit: this.userData.businessUnit,
+            parentBusinessUnit: this.userData.masterBusinessUnit,
+            allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+            loginId: this.userData.loginId,
+            activateCriterias: true
+        }
+        this.amPartGroupToCommonCritService.saveAMPartGroupToCommonCritData(params).then(data =>{
+            if(data.message){
+                this.warningMessage = this.getVariMessage(data.message);
+                angular.element('#partGroupCritWarningModal').modal('show');
+                if (this.multiSelectCommonCritFindForm) {
                     this.loadCommonCritList()
                 }
-            })
-        }
+            }
+            else{
+                this.loadCommonCritList()
+            }
+        });
     }
 
     activatePartGroupToCommonCritData(){
@@ -375,8 +377,8 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
             }
             this.amPartGroupToCommonCritService.saveAMPartGroupToCommonCritData(params).then(data =>{
                 if(data.message){
-                    this.warningMessage = data.message
-                    angular.element('#partGroupToCommonCritListWarningModal').modal('show');
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#partGroupCritWarningModal').modal('show');
                 }
                 else{
                     this.loadCommonCritList()
@@ -410,8 +412,8 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
             }
             this.amPartGroupToCommonCritService.saveAMPartGroupToCommonCritData(params).then(data =>{
                 if(data.message){
-                    this.warningMessage = data.message
-                    angular.element('#partGroupToCommonCritListWarningModal').modal('show');
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#partGroupCritWarningModal').modal('show');
                 }
                 else{
                     this.loadCommonCritList()

@@ -1,4 +1,4 @@
-// LINT_TAG 823D61E54F55D45C33140F5ECB92DC858B0D1CD29C97CDB4BC77D8B61F2E382F
+// LINT_TAG 92992157D352FA0D918F03D01076E663554AB0508B48896187BD3507BFF7262D
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3359,10 +3359,16 @@ class AppController extends ComponentController {
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('CAfrmCaProcessReport416'),
-                                        "name": lang.CA_PROCESS_REPORT_TYPE,
+                                        "name": lang.CH_PROCESS_REPORT_TYPE,
                                         "url": "app.chprocessreporttype.chprocessreporttypelist",
                                         "accessType": this.userData.menuAccessMap.CAfrmCaProcessReport416 ? this.userData.menuAccessMap.CAfrmCaProcessReport416.accessType : "N"
-                            }
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChType506'),
+                                        "name": lang.CH_TYPE,
+                                        "url": "app.chtype.chtypelist",
+                                        "accessType": this.userData.menuAccessMap.CHfrmChType506 ? this.userData.menuAccessMap.CHfrmChType506.accessType : "N"
+                                    }
                         ]
                             }
                         ]

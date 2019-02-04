@@ -348,10 +348,14 @@ class IpInspectResultController extends IpInspectController {
                 } else {
                     if ( data.data ) {
                         this.currentInspectorRemarks = data.data.text;
-                        this.originalInspectorRemarks = this.currentInspectorRemarks;
+                        this.originalInspectorRemarks = angular.copy(this.currentInspectorRemarks);
                     }
                 }
             } );
+        }
+        else{
+            this.currentInspectorRemarks = "";
+            this.originalInspectorRemarks = "";
         }
     }
 
