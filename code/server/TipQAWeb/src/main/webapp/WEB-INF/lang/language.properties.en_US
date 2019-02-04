@@ -9071,3 +9071,7 @@ FROM = From
 TO = To
 LOGIN_ID = LogIn Id
 TRANSACTION_TYPE=Transaction Type
+NUMBER_CAUSE_CORRECTIVE_ACTION = Number of Cause/Corrective Action
+NUMBER_DISCREPANCY = Number of Discrepancy
+WA = Waiting Approval
+CONFIRM_VOID_CA = Once you void a Corrective Action, you CANNOT undo the void. Are you sure you want to void this record?
