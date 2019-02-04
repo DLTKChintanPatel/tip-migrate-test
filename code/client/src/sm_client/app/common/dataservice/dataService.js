@@ -1,4 +1,4 @@
-// LINT_TAG 3E926934F8DA6B905E97F751448B61466A703A6210343832B1E509DC88A90559
+// LINT_TAG 7B82EA75D5FD69A9F5D6A5FD4A8D8E9EEC2B7BC6372FD25DFFC17AA77D367D44
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3014,6 +3014,10 @@ class DataService {
         return this.doPut('getMemoText', params);
     }
 
+    getActionCountData(params) {
+        return this.doPut('dashboard/getActionCounts', params);
+    }
+    
     getSupplierDashboard(params) {
         return this.doPut('dashboard/getSupplierRatingSummary', params);
     }
@@ -3338,6 +3342,10 @@ class DataService {
 
     validateUserSkillLevelForOperation(params) {
         return this.doPut('validateUserSkillLevelForOperation', params);
+    }
+
+    getSkillLevelValidation(params) {
+        return this.doPut('skillValidation/getSkillLevelValidation', params);
     }
 
     supervisorAuthenticate(params) {
@@ -6223,6 +6231,10 @@ class DataService {
 
     saveUpdateTmCourseTemplate(params) {
         return this.doPut('tm/saveUpdateTmCourseTemplate', params);
+    }
+    
+    getTmCourseTemplateList(params) {
+        return this.doPut('/find/getTmCourseTemplateList', params);
     }
     
     saveOrUpdateDocumentManagementModule(params) {

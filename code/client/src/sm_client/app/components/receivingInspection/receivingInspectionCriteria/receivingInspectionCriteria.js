@@ -1,4 +1,4 @@
-// LINT_TAG 658CD616F1F23F1541DE27097C6622CE3B7E08E7613400A3719702B3A000121B
+// LINT_TAG A0D188ADB45B165222C681D50C4AD4B14478EB866BEEB35AA09C9BACF277193C
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -8,11 +8,13 @@ import receivingInspectionCriteriaService from './receivingInspectionCriteria.sv
 import commonCriteriaFindForm from "../../common/commonCriteriaFindForm/commonCriteriaFindForm";
 import memoTextFindForm from "../../common/memoTextFindForm/memoTextFindForm";
 import infoDrilldownForm from "../../common/infoDrilldownForm/infoDrilldownForm";
+import skillValidation from "../../common/skillValidation/skillValidation";
 let receivingInspectionCriteria = angular.module('receivingInspectionCriteria', [
     'ui.router','dx','ngSanitize','app.common', 'grid',
     commonCriteriaFindForm.name,
     memoTextFindForm.name,
-    infoDrilldownForm.name
+    infoDrilldownForm.name,
+    skillValidation.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
