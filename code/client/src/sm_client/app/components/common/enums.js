@@ -1,4 +1,4 @@
-// LINT_TAG 5BDA51D09F24DE441C059A2AD3B75B81A839D3088ABCB763A27379CB2F802809
+// LINT_TAG 56B24DEBEAA49C849C00B4A52536D52D212C7B5C470CD0DC0742BB3271EE0DC
 'use strict';
 
 class Enums {
@@ -133,6 +133,9 @@ class Enums {
 
         this.GT_PROCESS_LIST_GRID_CONTAINER = 'gtProcessListGridContainer';
         this.GT_PROCESS_LIST_GENERIC_NAME = 'gtProcessList';
+
+        this.GT_ASSET_TRANS_GRID_CONTAINER = 'gtAssetTransGridContainter';
+        this.GT_ASSET_TRANS_GENERIC_NAME = 'gtAssetTransactionsList';
 
         //SN
         this.SN_RANGE_GRID_CONTAINER = 'snRangeGridContainer';
@@ -609,6 +612,18 @@ class Enums {
         this.PRE_REQ_SKILL_LIST_GENERIC_NAME = "preqSkillsReqListGenericName";
         this.COUTRSE_TEMP_LIST_GRID_CONTAINER = "courseTempListGridContainer";
         this.COURSE_TEMP_LIST_GENERIC_NAME = "courseTempListGenericName";
+        this.TM_PERSONNEL_TO_SKILL_REL_GRID_CONTAINER = "tmPersonnelToSkilRelGridContainer";
+        this.TM_PERSONNEL_TO_SKILL_REL_LIST_GENERIC_NAME = "tmPersonnelToSkilRelGridGenericName";
+        this.TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER = "tmSkillLevelHistoryListGridContainer";
+        this.TM_SKILL_LEVEL_HISTORY_LIST_GENERIC_NAME = "tmSkillLevelHistoryListGenericName";
+        this.TM_SKILL_RELATION_BY_PERSONNEL_GRID_CONTAINER = "tmSkillRelationByPersonnelGridContainer";
+        this.TM_SKILL_RELATION_BY_PERSONNEL_GRID_GENERIC_NAME = "tmSkillRelationByPersonnelGridGenericName";
+        this.TM_TEST_RESULT_GRID_CONTAINER = "tmTestResultListGridContainer";
+        this.TM_TEST_RESULT_GRID_GENERIC_NAME = "tmTestResultListGenericName";
+        this.TM_EMP_TO_SKILL_HIST_GRID_CONTAINER = "tmEmpToSkillHistListGridContainer";
+        this.TM_EMP_TO_SKILL_HIST_GRID_GENERIC_NAME = "tmEmpToSkillHistListGenericName"
+
+
         
         // RI Maintenance
         this.RI_MAINTENANCE_LIST_GRID_CONTAINER = "riMaintenanceGridContainer";
@@ -841,6 +856,12 @@ class Enums {
         this.MD_FACTORY_CODE_TO_DEFECT_RELATION_GRID_CONTAINER = 'mdFactoryCodeToDefectRelationGridListContainer';
         this.MD_PROJECT_CODE_TO_PROGRAM_RELATION_GRID_CONTAINER = 'mdProjectCodeToProgramRelationGridListContainer';
         this.MD_CONTRACT_CODE_TO_LOCATION_RELATION_GRID_CONTAINER = 'mdContractCodeToLocationRelationGridListContainer';
+
+        this.CA_TASK_PLAN_TEMPLATE_LIST_GRID_CONTAINER = "caTaskPlanTemplateListGridContainer";
+        this.CA_TASK_PLAN_TEMPLATE_LIST_GENERIC_NAME = "caTaskPlanTemplateListGenericName";
+        this.CA_TASK_PLAN_TEMPLATE_RESULT_LIST_GRID_CONTAINER = "caTaskPlanTemplateResultListGridContainer";
+        this.CA_TASK_PLAN_TEMPLATE_RESULT_LIST_GENERIC_NAME = "caTaskPlanTemplateResultListGenericName";
+        this.MD_CONTRACT_CODE_TO_PROGRAM_RELATION_GRID_CONTAINER = 'mdContractCodeToProgramRelationGridListContainer';
     }
 }
 

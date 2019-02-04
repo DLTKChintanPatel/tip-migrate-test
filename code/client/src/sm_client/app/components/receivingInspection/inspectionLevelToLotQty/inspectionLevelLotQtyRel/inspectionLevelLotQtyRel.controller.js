@@ -1,4 +1,4 @@
-// LINT_TAG CE044CD81C45035669F09A6811D3E7DD66C0A86F16D30F3BDEA53201D6031B69
+// LINT_TAG CF1CF77E55B1F907D36655AD4D3DF84890F17DDF8774627DA877534258CB6A83
 'use strict';
 import $log from 'hlog';
 import InspectionLevelToLotQtyController from '../inspectionLevelToLotQty.controller'
@@ -136,31 +136,59 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
             getToolBarConfig(e, self, self.inspectionLevelLotQtyRelListGridContainer, self.inspectionLevelListGenericName, self.inspectionLevelLotQtyRelListGridConfig, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            this.currentSelectedRecord = e.data
-            this.currentSelectedRecordOriginalData = angular.copy(this.currentSelectedRecord);
-            this.domain.currentRecordIndex = this.domain.inspectionLevelGridResults.indexOf(e.data);
+            if (!this.domain.relationDataEdited || this.currentSelectedRecord == e.data) {
+                this.currentSelectedRecord = e.data
+                this.currentSelectedRecordOriginalData = angular.copy(this.currentSelectedRecord);
+                this.domain.currentRecordIndex = this.domain.inspectionLevelGridResults.indexOf(e.data);
+            }
             this.changeSelectedRow();
         };
         gridConfig.onCellClick = (e) => {
-            this.currentSelectedRecord = e.data
-            this.currentSelectedRecordOriginalData = angular.copy(this.currentSelectedRecord);
-            this.domain.currentRecordIndex = this.domain.inspectionLevelGridResults.indexOf(e.data);
+            if(!this.domain.relationDataEdited || this.currentSelectedRecord == e.data){
+                this.currentSelectedRecord = e.data
+                this.currentSelectedRecordOriginalData = angular.copy(this.currentSelectedRecord);
+                this.domain.currentRecordIndex = this.domain.inspectionLevelGridResults.indexOf(e.data);
+            }
             this.changeSelectedRow();
         };
-        gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);
-            if (!this.currentSelectedRecord) {
-                this.currentSelectedRecord = e.selectedRowsData[0];
-            } else if (this.domain.relationDataEdited) {
-                this.changeSelectedRow();
-            }
-        }
+        // gridConfig['onSelectionChanged'] = (e) => {    
+        //     $log.info('onSelectionChanged', e);
+        //     if (!this.currentSelectedRecord) {
+        //         this.currentSelectedRecord = e.selectedRowsData[0];
+        //     } else if (this.domain.relationDataEdited) {
+        //         this.changeSelectedRow();
+        //     }
+        // }
 
         gridConfig.onEditingStart = e => {
             if (this.currentSelectedRecord.tipDefault === 'T') {
                 e.cancel = true;
             }
+            if (this.currentSelectedRecord != e.data && this.domain.relationDataEdited) {
+                e.cancel = true;
+            } else {
+                this.currentSelectedRecord = e.data;
+                this.changeSelectedRow();
+                e.cancel = false;
+            }
         }
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
+            if (e.dataField == "codeLetter") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.codeLetter = args.value;
+                    self.domain.relationDataEdited = true;
+                };
+            }
+            if (e.dataField == "lotSize") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.lotSize = args.value;
+                    self.domain.relationDataEdited = true;
+                };
+            }
+        };
 
         return gridConfig;
     }

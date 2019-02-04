@@ -1,10 +1,15 @@
-// LINT_TAG F33C438D1A4DA4799B0F40ECBC54CC530663153DC46FADADAA9AB00C8B7560F0
+// LINT_TAG 57B50F29658FFB7F7C3F7B207BD8CEBC1CA2889AC85A235F3DF4CEF6252DB34E
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
 import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetRowIndexByKey, gridDeleteRow } from '../../../../grid/grid.controller';
 import { openSkillLevelFindForm }  from '../../../../common/skillLevelFindForm/skillLevelFindForm.controller';
+import { openTrainingTypeFindForm }  from '../../../../common/trainingTypeFindForm/trainingTypeFindForm.controller';
+import { openSkillClassificationFindForm }  from '../../../../common/skillClassificationFindForm/skillClassificationFindForm.controller';
+import { openCourseTemplateFindForm }  from '../../../../common/courseTemplateFindForm/courseTemplateFindForm.controller';
+
+
 
 class TmSkillLevelTrainingController extends TmSkillLevelController {
     constructor(tmSkillLevelTrainingService, dataService, $state, tmskillleveldomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
@@ -66,7 +71,7 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
 
     loadCommentData () {
         $('#trainingText').attr('contenteditable',!this.isTmSkillLevelViewOnly());
-        this.commentAttachmentSetting.attachmentGrp2 = this.domain.selectedListRow.attachmentGrp2;
+        this.commentAttachmentSetting.attachmentGrp2 = this.domain.selectedListRow ? this.domain.selectedListRow.attachmentGrp2 : 0;
         if(this.domain.selectedListRow && this.domain.selectedListRow.skillTrainMtsn > 0){
             let memoRequestDto = {
                 "moduleType":   "G",
@@ -148,21 +153,23 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
     }
 
     loadGridData(){
-        let params = {
-            skillLevel: this.domain.selectedListRow.skillLevel,
-            businessUnit: this.domain.selectedListRow.businessUnit
+        if(this.domain.selectedListRow){
+            let params = {
+                skillLevel: this.domain.selectedListRow.skillLevel,
+                businessUnit: this.domain.selectedListRow.businessUnit
+            }
+            this.tmSkillLevelTrainingService.getSkillTrainingGridData(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message;
+                    angular.element("#tmSkillLevelTrainingWarningModal").modal("show")
+                }
+                else{
+                    this.domain.applicableProcList = data.tmSkillToProcList? data.tmSkillToProcList : [];
+                    this.domain.preqSkillsReqList = data.tmSkillToPrereqSkillList? data.tmSkillToPrereqSkillList : [];
+                    this.domain.courseTempList = data.tmSkillToCourseTemplateList? data.tmSkillToCourseTemplateList : [];
+                }
+            })
         }
-        this.tmSkillLevelTrainingService.getSkillTrainingGridData(params).then(data =>{
-            if(data.message){
-                this.warningMessage = data.message;
-                angular.element("#tmSkillLevelTrainingWarningModal").modal("show")
-            }
-            else{
-                this.domain.applicableProcList = data.tmSkillToProcList? data.tmSkillToProcList : [];
-                this.domain.preqSkillsReqList = data.tmSkillToPrereqSkillList? data.tmSkillToPrereqSkillList : [];
-                this.domain.courseTempList = data.tmSkillToCourseTemplateList? data.tmSkillToCourseTemplateList : [];
-            }
-        })
     }
 
     getApplicableProcGridConfig(self){
@@ -293,7 +300,7 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         this.dataChangedInApplicableProcGrid();
     }
 
-    deleteDataApplicableProc () {
+    deleteRowAppcProc( ) {
         let dataGrid = getGridInstance( this.applicableProcListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows ) {
@@ -302,8 +309,9 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
             angular.forEach( rowKeys, ( row ) => {
                 $log.info( 'clickDelete row', row );
                 let rIndex = gridGetRowIndexByKey( self.applicableProcListGridContainer, row );
-                gridDeleteRow( self.applicableProcListGridContainer, rIndex );
+                self.domain.applicableProcList.splice(rIndex, 1 );
             } );
+            self.dataChangedInApplicableProcGrid();
         }
     }
 
@@ -470,7 +478,7 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         this.dataChangedInPrereqSkillGrid();
     }
 
-    deleteDataPrereqSkill() {
+    deleteRowPrereqSkill( ) {
         let dataGrid = getGridInstance( this.preqSkillsReqListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows ) {
@@ -479,8 +487,9 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
             angular.forEach( rowKeys, ( row ) => {
                 $log.info( 'clickDelete row', row );
                 let rIndex = gridGetRowIndexByKey( self.preqSkillsReqListGridContainer, row );
-                gridDeleteRow( self.preqSkillsReqListGridContainer, rIndex );
+                self.domain.preqSkillsReqList.splice(rIndex, 1 );
             } );
+            self.dataChangedInPrereqSkillGrid();
         }
     }
 
@@ -544,6 +553,22 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
             if ( refreshColumnOnly ) {
                 return;
             }
+
+            
+            $.each( columns, function ( index, col ) {
+                if(col.dataField === 'courseId'){
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.courseId) {
+                            container.append(`${options.data.courseId} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (self.domain.selectedListRow.businessUnit == self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCourseTemplateFindFormModal(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                }
+            } );
         };
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
@@ -629,7 +654,7 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         this.dataChangedInCourseTemplateGrid();
     }
 
-    deleteDataCourseTemp() {
+    deleteRowCourseTemp( ) {
         let dataGrid = getGridInstance( this.courseTempListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows ) {
@@ -638,8 +663,9 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
             angular.forEach( rowKeys, ( row ) => {
                 $log.info( 'clickDelete row', row );
                 let rIndex = gridGetRowIndexByKey( self.courseTempListGridContainer, row );
-                gridDeleteRow( self.courseTempListGridContainer, rIndex );
+                self.domain.courseTempList.splice(rIndex, 1 );
             } );
+            self.dataChangedInCourseTemplateGrid();
         }
     }
 
@@ -659,6 +685,18 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         }
     }
 
+    // Common delete call
+    deleteWarn (container, deleteFunction) {
+        let dataGrid = getGridInstance( container );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if ( selectedRows && selectedRows[0]) {
+            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_QUESTION
+            this.softWarningMessageClickYes = deleteFunction;
+            this.softWarningMessageClickNo = null;
+            angular.element("#tmSkillLevelTrainingYesNoParentWarningModal").modal("show");
+        }
+    }
+
     // Skill Level Find Form
 
     openSkillLevelFindFormModal(index){
@@ -673,7 +711,7 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
     skillLevelFindFormGridClickOK(selectedRowData){
         angular.element("#skillLevelQuery").modal("hide");
         if(selectedRowData && selectedRowData.skillLevel){
-            if(!this.checkIfSameRecordExist(selectedRowData.skillLevel)){
+            if(!this.checkIfSameRecordExist(selectedRowData.skillLevel, this.domain.preqSkillsReqList, "prereqSkill")){
                 this.gridDataKey.prereqSkill = selectedRowData.skillLevel;
                 this.gridDataKey.skillLevelDesc = selectedRowData.skillDesc;
                 this.gridDataKey.origBusinessUnit = selectedRowData.businessUnit;
@@ -687,13 +725,69 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         }
     }
 
-    checkIfSameRecordExist(valueToBeMatched){
-        for(let i=0;i<this.domain.preqSkillsReqList.length;i++){
-            if(valueToBeMatched == this.domain.preqSkillsReqList[i].prereqSkill){
+    checkIfSameRecordExist(valueToBeMatched, dataSourceList, propertyValue){
+        for(let i=0;i<dataSourceList.length;i++){
+            if(valueToBeMatched == dataSourceList[i][propertyValue]){
                 return true;
             }
         }
         return false;
+    }
+
+    openTrainingTypeModal(){
+        if(!this.isTmSkillLevelViewOnly()){
+            angular.element("#trainingTypeQuery").modal("show");
+            openTrainingTypeFindForm(this, false);
+        }
+    }
+
+    trainingTypeFindFormGridClickOK(selectedRowData){
+        angular.element("#trainingTypeQuery").modal("hide");
+        if(selectedRowData && selectedRowData.trainingType){
+            this.domain.selectedListRow.trainingType = selectedRowData.trainingType;
+            this.dataModified();
+        }
+    }
+
+    openSkillClassModal(){
+        if(!this.isTmSkillLevelViewOnly()){
+            angular.element("#skillClassificationQuery").modal("show");
+            openSkillClassificationFindForm(this, false);
+        }
+    }
+
+    skillClassificationFindFormGridClickOK(selectedRowData){
+        angular.element("#skillClassificationQuery").modal("hide");
+        if(selectedRowData && selectedRowData.skillClass){
+            this.domain.selectedListRow.skillClass = selectedRowData.skillClass;
+            this.dataModified();
+        }
+    }
+
+    openCourseTemplateFindFormModal(index){
+        if(!this.isTmSkillLevelViewOnly()){
+            let datagrid = getGridInstance(this.courseTempListGridContainer);
+            this.gridDataKey2 = datagrid.getKeyByRowIndex(index);
+            angular.element("#courseTemplateQuery").modal("show");
+            openCourseTemplateFindForm(this, false);
+        }
+    }
+
+    courseTemplateFindFormGridClickOK(selectedRowData){
+        angular.element("#courseTemplateQuery").modal("hide");
+        if(selectedRowData && selectedRowData.courseId){
+            if(!this.checkIfSameRecordExist(selectedRowData.courseId, this.domain.courseTempList,"courseId")){
+                this.gridDataKey2.courseId = selectedRowData.courseId;
+                this.gridDataKey2.courseDesc = selectedRowData.courseDesc;
+                this.gridDataKey2.businessUnit = selectedRowData.businessUnit;
+                this.dataChangedInCourseTemplateGrid();
+            }
+            else{
+                this.warningMessage = this.vari[0].COURSE_TEMPLATE_RECORD_EXIST;
+                this.warningMessage = this.warningMessage.replace("%1%",selectedRowData.courseId);
+                angular.element("#tmSkillLevelTrainingWarningModal").modal("show");
+            }
+        }
     }
 
     cleanup ( eventType, event ) {

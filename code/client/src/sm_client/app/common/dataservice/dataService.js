@@ -458,7 +458,8 @@ class DataService {
             throw 'getMemo::memoRequestDto missing rStatus';
         }
         if (this.isUndefinedOrNull(memoRequestDto.mtsn)) {
-            throw 'getMemo::memoRequestDto missing mtsn';
+            //throw 'getMemo::memoRequestDto missing mtsn';
+            memoRequestDto.mtsn = 0;
         }
 
         return this.doPut('memo', memoRequestDto, true);
@@ -473,7 +474,8 @@ class DataService {
             throw 'getMemo::memoRequestDto missing moduleType';
         }
         if (this.isUndefinedOrNull(memoRequestDto.mtsn)) {
-            throw 'getMemo::memoRequestDto missing mtsn';
+            //throw 'getMemo::memoRequestDto missing mtsn';
+            memoRequestDto.mtsn = 0;
         }
 
         return this.doPut('memoAudit', memoRequestDto, true);
@@ -5539,6 +5541,9 @@ class DataService {
     queryGtProcessList(params) {
         return this.doPut("gt/queryGtProcess", params);
     }
+    queryGtAssetTrans(params) {
+        return this.doPut("gt/queryAssetTrans", params);
+    }
     getgtMasterRevisiomHistory(params) {
         return this.doPut("gt/getGtMasterHist", params);
     }
@@ -5974,6 +5979,30 @@ class DataService {
         return this.doPut('ncGeneral/saveCaEscalationData', params);
     }
 
+    getCaTaskPlanTemplateNameData(params) {
+        return this.doPut('caGeneral/getCaTaskPlanTemplateNameData', params);
+    }
+
+    getCaTemplateNameList(params) {
+        return this.doPut('caGeneral/getTemplateNameList', params);
+    }
+
+    saveCaTaskPlanCaCodeTemplate(params) {
+        return this.doPut('caGeneral/saveCaTaskPlanCaCodeTemplate', params);
+    }
+
+    deleteCaCodeTemplateData(params) {
+        return this.doPut('caGeneral/deleteCaCodeTemplateData', params);
+    }
+
+    saveCaTaskPlanUpperData(params) {
+        return this.doPut('caGeneral/saveTaskPlanUpperData', params);
+    }
+
+    deleteCaTaskPlanUpperData(params) {
+        return this.doPut('caGeneral/deleteTaskPlanUpperData', params);
+    }
+
     updateSaveRiTransact(params) {
         return this.doPut('ri/updateSaveRiTransact', params);
     }
@@ -6131,6 +6160,34 @@ class DataService {
         return this.doPut('/tm/saveUpdateDeleteTmSkillLevel', params);
     }
 
+    getSkillLevelHistoryList(params){
+        return this.doPut('/tm/getSkillLevelHistoryList', params);
+    }
+
+    getPersonnelToSkillRelQueryResult(params){
+        return this.doPut('/tm/getPersonnelToSkillRelQueryResult', params);
+    }
+
+    getSkillLevelListByPersonnel(params){
+        return this.doPut('/tm/getSkillLevelListByPersonnel', params);
+    }
+
+    saveUpdateDeletePersonnelToSkillRel(params){
+        return this.doPut('/tm/saveUpdateDeletePersonnelToSkillRel', params);
+    }
+
+    getSkillToEmpTestList(params){
+        return this.doPut('/tm/getSkillToEmpTestList', params);
+    }
+
+    getTmPwadmin(params){
+        return this.doPut('/tm/tmPwadmin', params);
+    }
+
+    getTmEmptToSkillHistoryList(params){
+        return this.doPut('/tm/tmEmptToSkillHistoryList', params);
+    }
+
     saveOrUpdateCorrectiveActionModule(params) {
         return this.doPut('savecorrectiveactionmoduledata', params);
     }
@@ -6172,12 +6229,40 @@ class DataService {
         return this.doPut('tm/saveUpdateTmCourseTemplate', params);
     }
     
+    getTmCourseTemplateList(params) {
+        return this.doPut('/find/getTmCourseTemplateList', params);
+    }
+    
     saveOrUpdateDocumentManagementModule(params) {
         return this.doPut('savedocumentmanagementmoduledata', params);
     }
 
     saveOrUpdateTrainingManagementModule(params){
         return this.doPut('savetrainingmanagementmoduledata', params);
+    }
+
+    saveOrUpdateInProcessInspectionModule(params) {
+        return this.doPut('saveinprocessinspectionmoduledata', params);
+    }
+
+    saveOrUpdatePersonnelJobCode(params) {
+        return this.doPut('tm/saveOrUpdatePersonnelJobCode', params);
+    }
+
+    saveOrUpdatePersonnelMaster(params) {
+        return this.doPut('tm/saveOrUpdatePersonnelMaster', params);
+    }
+
+    saveOrUpdateSupplierRatingModule(params){
+        return this.doPut('savesupplierratingmoduledata', params);
+    }
+
+    saveOrUpdateSerialNumberModule(params) {
+        return this.doPut('saveserialnumbermoduledata', params);
+    }
+    
+    saveOrUpdateStatisticalProcessControlModule(params) {
+        return this.doPut('savestatisticalprocesscontrolmoduledata', params); 
     }
 
     static factory($q, $http, restService) {

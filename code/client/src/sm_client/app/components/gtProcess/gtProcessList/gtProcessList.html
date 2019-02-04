@@ -1,22 +1,23 @@
 <div class=" white-bk" style="padding:20px">
     <div class="row">
-        <div style="border: 1px solid #e2e0e1; padding: 10px;">
-            <!-- <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].PART}}">{{vm.vari[0].REVISION}}</label> -->
-            <div class="row">
-                <div class="col-md-4,col-sm-6">
-                    <select ng-model="vm.domain.processChoice" class="form-control" ng-change="vm.changeProcessChoice()" ng-options="temp.id as temp.name for temp in vm.domain.processChoices" style="margin:0 -10pm"></select>
-                </div>
-                <div class="col-md-4,col-sm-6" ng-if="vm.domain.processChoice == 'C'">
-                    <select ng-model="vm.domain.calStatus" class="form-control" ng-options="temp.id as temp.name for temp in vm.domain.calStatusChoices" style="margin:0 -10pm"></select>
-                </div>
-                <div class="col-md-4,col-sm-6" ng-if="vm.domain.processChoice == 'P'">
-                    <select ng-model="vm.domain.pmStatus" class="form-control" ng-options="temp.id as temp.name for temp in vm.domain.pmStatusChoices" style="margin:0 -10pm"></select>
-                </div>
-                <div class="col-md-4,col-sm-6" ng-if="vm.domain.processChoice == 'P'">
-                    <select ng-model="vm.domain.pmTypes" class="form-control" multiple ng-options="temp.id as temp.name for temp in vm.domain.pmTypeChoices" style="margin:0 -10pm"></select>
-                </div>
+        <fieldset class="scheduler-border"> 
+            <div class="col-md-4 col-sm-6">
+                <select ng-model="vm.domain.processChoice" class="form-control" ng-change="vm.changeProcessChoice()" ng-options="temp.id as temp.name for temp in vm.domain.processChoices"></select>
             </div>
-        </div>
+            <div class="col-md-4 col-sm-6">
+                <span  ng-if="vm.domain.processChoice == 'C'">
+                    <select ng-model="vm.domain.calStatus" class="form-control" ng-options="temp.id as temp.name for temp in vm.domain.calStatusChoices"></select>
+                </span>
+                <span ng-if="vm.domain.processChoice == 'P'">
+                    <select ng-model="vm.domain.pmStatus" class="form-control" ng-options="temp.id as temp.name for temp in vm.domain.pmStatusChoices"></select>
+                </span>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <span ng-if="vm.domain.processChoice == 'P'">
+                    <select ng-model="vm.domain.pmTypes" class="form-control" multiple ng-options="temp.id as temp.name for temp in vm.domain.pmTypeChoices"></select>
+                </span>
+            </div>
+        </fieldset>
     </div>
     <div id="" class="white-bk">
         <div id="QueryParentId" class="white-bk">

@@ -130,6 +130,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         } else {
             this.fieldReadOnly = this.domain.currentSelectedRI.inspStatus == 'C';
         }
+        this.domain.RICriteriaListData = this.domain.RICriteriaListData ? this.domain.RICriteriaListData : [];
         this.mapSource = new DevExpress.data.DataSource({
             store: this.domain.RICriteriaListData.slice(),
             paginate: false
@@ -774,7 +775,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "risn": this.inspectionData.riRecord.risn,
             "businessUnit": this.inspectionData.riRecord.businessUnit,
             "riCriteriaRecords": [],
-            userAcceptedWarnings: this.userAcceptedWarnings ? this.userAcceptedWarnings : []
+            "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : []
         };
         let saveChecks = {
             "isNewCriteriaRow": false,
@@ -811,13 +812,13 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
             //$log.info('this.rowDelta', this.rowDelta); //could be useful
         }
-
-        return this.receivingInspectionCriteriaService.riInspectionSave(saveInspectionRowRequestDTO).then(result => {
+        var deferred = this.$q.defer();
+        this.receivingInspectionCriteriaService.riInspectionSave(saveInspectionRowRequestDTO).then(result => {
             $log.info("riInspectionSave result", result);
             saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
             if(result.message){
                 this.saveFunction = this.saveMultiRow;
-                this.handleSaveCriteriaValidation(result.message, rowData);
+                this.handleSaveCriteriaValidation(result.message, rowData, deferred);
                 return;
             } else {
                 if (rowData) {
@@ -833,6 +834,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 this.resetSaveChecks();
             }
         });
+        return deferred.promise;
     }
 
     // Standard Remarks
@@ -1416,12 +1418,13 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     //save on change criteria. Validates all rows for criteria
     validateCriteria(rows) {
         let self = this;
-        this.completeValadations(rows).then(e => {
+        //No need to validate at client, all validation happens at server side
+        // this.completeValadations(rows).then(e => {
             self.defer.resolve(true);
-        }, reason => {
-            self.warningMessage = reason;
-            self.messageDialogBoxService.show(self.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
-        });
+        // }, reason => {
+        //     self.warningMessage = reason;
+        //     self.messageDialogBoxService.show(self.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
+        // });
     }
 
     completeValadations(rows) {
@@ -1630,7 +1633,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         }
     }
 
-    handleSaveCriteriaValidation(message, rowData) {
+    handleSaveCriteriaValidation(message, rowData, deferred) {
         let errors;
         let isJson = true;
         let self = this;
@@ -1679,7 +1682,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             } else {
                 // If there are Warnings, user must accept them to continue
                 if (this.domain.savedDataConfirmMsgs != []) {
-                    this.showNextCriteriaWarningMessage(rowData).then(res => resolve(res).catch(err => reject(err)));
+                    this.showNextCriteriaWarningMessage(rowData, deferred).then(res => resolve(res).catch(err => reject(err)));
                 } else {
                     resolve();
                 }
@@ -1688,7 +1691,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         
     }
 
-    showNextCriteriaWarningMessage(rowData) {
+    showNextCriteriaWarningMessage(rowData, deferred) {
         return new Promise((resolve, reject) => {
             if (this.domain.savedDataConfirmMsgs.length) {
                 let key = this.domain.savedDataConfirmMsgs[0][0];
@@ -1697,7 +1700,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
                 this.domain.focusId = key;
                 let createWarningMessage = this.vari[0][ekey];
-                createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+                createWarningMessage = createWarningMessage.replace("%1%", this.getVariMessage(dkey));
                 this.confirmMessage = createWarningMessage;
                 this.messageDialogBoxService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
@@ -1705,11 +1708,12 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     } else {
                         this.userAcceptedWarnings.push(this.domain.focusId);
                         this.domain.savedDataConfirmMsgs.splice(0, 1); //Delete first record
-                        this.showNextCriteriaWarningMessage(rowData).then(res => resolve(res).catch(err => reject(err)));
+                        this.showNextCriteriaWarningMessage(rowData, deferred).then(res => resolve(res).catch(err => reject(err)));
                     }
                 });
             } else {
                 this.saveFunction(rowData).then(res => resolve(res).catch(err => reject(err)));
+                deferred.resolve([]);
             }
         });
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 114C6150E50CFE964D111488486E628AA8BC34F0D502945C991628E47B71C2F3
+// LINT_TAG 3792005C6AA83DFD80952AEEEA58B924F4978E8BC09078115ACA2E9F963B409D
 'use strict';
 import template from './trainingManagementModule.html!text';
 import controller from './trainingManagementModule.controller';

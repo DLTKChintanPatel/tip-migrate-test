@@ -1,13 +1,14 @@
-// LINT_TAG DFD3E82A0601C2A19BA76E16C4224101BBE362D11EDA2B5376FD1E99A1361D7A
+// LINT_TAG 4DD34ADA462CEAEAB0A03BD6E62089B5419CE6BF929B2C23CB4DF901220FE784
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import assetTransactionGridViewComponent from './assetTransactionGridView.component';
 import assetTransactionGridViewService from './assetTransactionGridview.svc';
+import queryBuilder from "../../../common/queryBuilder/queryBuilder";
 
 let assetTransactionGridView = angular.module('assetTransactionGridView', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', queryBuilder.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -60,6 +60,11 @@ class tmSkillLevelTrainingService {
             },
             {
                 alignment: 'center',
+                dataField: 'courseDesc',
+                caption: lang.DESCRIPTION
+            },
+            {
+                alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT,
                 allowEditing: false

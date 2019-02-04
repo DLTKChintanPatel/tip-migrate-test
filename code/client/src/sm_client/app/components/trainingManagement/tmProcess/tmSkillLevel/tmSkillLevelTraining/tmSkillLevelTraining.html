@@ -5,7 +5,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-offset-md-3 col-md-3 col-sm-3">
-                        <button class="btn btn-md btn-default">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                        <button class="btn btn-md btn-default" ng-click="vm.getSkillLevelHistoryList()">{{vm.vari[0].AUDIT_TRAIL}}</button>
                     </div>
                     <div class="col-md-3 col-sm-3">
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}} </label>  
@@ -53,16 +53,16 @@
                 <div class="col-md-6 col-sm-6">
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].TRAINING_TYPE}}">{{vm.vari[0].TRAINING_TYPE}} </label>  
                 </div>
-                <div class="col-md-6 col-sm-6">
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.trainingType" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" capitalize="true">
+                <div class="col-md-6 col-sm-6 has-feedback">
+                    <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.trainingType" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" capitalize="true"><span ng-click="!vm.isTmSkillLevelViewOnly() && vm.openTrainingTypeModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-6 col-sm-6">
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SKILL_CLASSIFICATION}}">{{vm.vari[0].SKILL_CLASSIFICATION}} </label>  
                 </div>
-                <div class="col-md-6 col-sm-6">
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.skillClass" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" capitalize="true">
+                <div class="col-md-6 col-sm-6 has-feedback">
+                    <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.skillClass" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" capitalize="true"><span ng-click="!vm.isTmSkillLevelViewOnly() && vm.openSkillClassModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>
@@ -200,7 +200,7 @@
                                         <i class="glyphicon glyphicon-plus noMargin"></i>
                                     </button>
                                     <button class="btn btn-default" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled=" !vm.domain.selectedListRow || vm.domain.selectedListRow.rstatus == 'I' || vm.isTmSkillLevelViewOnly()"
-                                        ng-click="vm.deleteDataApplicableProc()">
+                                        ng-click="vm.deleteWarn(vm.applicableProcListGridContainer, vm.deleteRowAppcProc)">
                                         <i class="glyphicon glyphicon-minus noMargin"></i>
                                     </button>
                                     <!-- <button class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.selectedListRow || vm.domain.selectedListRow.rstatus == 'I' || vm.isTmSkillLevelViewOnly()"
@@ -242,7 +242,7 @@
                                         <i class="glyphicon glyphicon-plus noMargin"></i>
                                     </button>
                                     <button class="btn btn-default" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled=" !vm.domain.selectedListRow || vm.domain.selectedListRow.rstatus == 'I' || vm.isTmSkillLevelViewOnly()"
-                                        ng-click="vm.deleteDataPrereqSkill()">
+                                        ng-click="vm.deleteWarn(vm.preqSkillsReqListGridContainer, vm.deleteRowPrereqSkill)">
                                         <i class="glyphicon glyphicon-minus noMargin"></i>
                                     </button>
                                     <!-- <button class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.selectedListRow || vm.domain.selectedListRow.rstatus == 'I' || vm.isTmSkillLevelViewOnly()"
@@ -284,7 +284,7 @@
                                         <i class="glyphicon glyphicon-plus noMargin"></i>
                                     </button>
                                     <button class="btn btn-default" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled=" !vm.domain.selectedListRow || vm.domain.selectedListRow.rstatus == 'I' || vm.isTmSkillLevelViewOnly()"
-                                        ng-click="vm.deleteDataCourseTemp()">
+                                        ng-click="vm.deleteWarn(vm.courseTempListGridContainer, vm.deleteRowCourseTemp)">
                                         <i class="glyphicon glyphicon-minus noMargin"></i>
                                     </button>
                                     <!-- <button class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.selectedListRow || vm.domain.selectedListRow.rstatus == 'I' || vm.isTmSkillLevelViewOnly()"
@@ -341,5 +341,25 @@
     </div>
 </div>
 
+<!-- Yes/No Modal -->
+<div class="modal2 fade" id="tmSkillLevelTrainingYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningYesNoMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.softWarningMessageClickNo()"><div class="fixed-length" >{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.softWarningMessageClickYes()"><div class="fixed-length" >{{vm.vari[0].YES}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
 <!-- Skill Level Find Form -->
 <tipskilllevelfindform lang="vm.vari[0]" pagescope="vm"></tipskilllevelfindform>
+<tipskillclassificationfindform lang="vm.vari[0]" pagescope="vm"></tipskillclassificationfindform>
+<tiptrainingtypefindform lang="vm.vari[0]" pagescope="vm"></tiptrainingtypefindform>
+<tipcoursetemplatefindform lang="vm.vari[0]" pagescope="vm"></tipcoursetemplatefindform>

@@ -1,4 +1,4 @@
-// LINT_TAG 4BFDC066075BB5557B5609D121D0AAE2E77F5D0E303B3A3B7C9E000BFF3421BA
+// LINT_TAG BFD2839FE7485A13F37C2FBD2151A6F27DAF6D401B23FD801D8CDB6A05CB16FE
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -7,8 +7,8 @@ import tmPersonnelToSkillRelationComponent from './tmPersonnelToSkillRelation.co
 import 'angular-sanitize';
 import tmPersonnelToSkillRelationService from './tmPersonnelToSkillRelation.svc';
 import tmPersonnelToSkillRelationQuery from './tmPersonnelToSkillRelationQuery/tmPersonnelToSkillRelationQuery';
-// import tmPersonnelToSkillRelationList from './tmPersonnelToSkillRelationList/tmPersonnelToSkillRelationList';
-// import tmPersonnelToSkillRelationDetail from './tmPersonnelToSkillRelationDetail/tmPersonnelToSkillRelationDetail';
+import tmPersonnelToSkillRelationList from './tmPersonnelToSkillRelationList/tmPersonnelToSkillRelationList';
+import tmSkillRelationList from './tmSkillRelationList/tmSkillRelationList';
 // import tmPersonnelToSkillRelationTraining from './tmPersonnelToSkillRelationTraining/tmPersonnelToSkillRelationTraining';
 import tmPersonnelToSkillRelationDomain from './tmPersonnelToSkillRelation.domain';
 
@@ -18,9 +18,8 @@ let tmPersonnelToSkillRelation = angular.module('app.tmpersonneltoskillrelation'
     'ui.router',
     'ui.bootstrap',
     tmPersonnelToSkillRelationQuery.name,
-    // tmPersonnelToSkillRelationList.name,
-    // tmPersonnelToSkillRelationDetail.name,
-    // tmPersonnelToSkillRelationTraining.name
+    tmPersonnelToSkillRelationList.name,
+    tmSkillRelationList.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -30,9 +29,7 @@ let tmPersonnelToSkillRelation = angular.module('app.tmpersonneltoskillrelation'
                 abstract: true,
                 url: '/tmpersonneltoskillrelation',
                 template: '<tmpersonneltoskillrelation></tmpersonneltoskillrelation>',
-                params: {
-                    accessType: null,
-                },
+
             });
     })
 .directive('tmpersonneltoskillrelation', tmPersonnelToSkillRelationComponent)

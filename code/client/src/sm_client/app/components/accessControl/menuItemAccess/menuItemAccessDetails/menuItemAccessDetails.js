@@ -1,4 +1,4 @@
-// LINT_TAG 681F4C0479A84796CFBCBCDF77025B1109EBFB53E78D1431CD527AE277D6120D
+// LINT_TAG 6B92CB3867C952E8D4C2CB4E93AD091F7C10C0F5A9C68EB1DC0E2EF3288AE53
 
 'use strict';
 import angular from 'angular';
@@ -13,7 +13,11 @@ import correctiveActionModule from '../../../common/moduleSetup/correctiveAction
 import complaintHandlingModule from '../../../common/moduleSetup/complaintHandlingModule/complaintHandlingModule';
 import auditManagementModule from '../../../common/moduleSetup/auditManagementModule/auditManagementModule';
 import documentManagementModule from '../../../common/moduleSetup/documentManagementModule/documentManagementModule';
+import supplierRatingModule from '../../../common/moduleSetup/supplierRatingModule/supplierRatingModule';
 import trainingManagementModule from '../../../common/moduleSetup/trainingManagementModule/trainingManagementModule';
+import serialNumberModule from '../../../common/moduleSetup/serialNumberModule/serialNumberModule';
+import inProcessInspectionModule from '../../../common/moduleSetup/inProcessInspectionModule/inProcessInspectionModule';
+import statisticalProcessControlModule from '../../../common/moduleSetup/statisticalProcessControlModule/statisticalProcessControlModule';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
@@ -31,7 +35,11 @@ let menuItemAccessDetails = angular.module('menuItemAccessDetails', [
         complaintHandlingModule.name,
         auditManagementModule.name,
         documentManagementModule.name,
-        trainingManagementModule.name
+	    supplierRatingModule.name,
+        trainingManagementModule.name,
+        serialNumberModule.name,
+        inProcessInspectionModule.name,
+        statisticalProcessControlModule.name,
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

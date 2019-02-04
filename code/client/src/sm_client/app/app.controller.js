@@ -1,4 +1,4 @@
-// LINT_TAG 3E4BC4D3CE3CDF5D70F194A2D5C75D95043F650E42E96A31314BD08C1EE95F8E
+// LINT_TAG 92992157D352FA0D918F03D01076E663554AB0508B48896187BD3507BFF7262D
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2818,6 +2818,12 @@ class AppController extends ComponentController {
                                         "url": "app.caescalation.caescalationquery",
                                         "accessType": this.userData.menuAccessMap.CAfrmCaEscalation160 ? this.userData.menuAccessMap.CAfrmCaEscalation160.accessType : "N"
                                     },
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmCaTaskPlanTemplates160'),
+                                        "name": lang.TASK_PLAN_TEMPLATE,
+                                        "url": "app.cataskplantemplate.cataskplantemplatequery",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160 ? this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160.accessType : "N"
+                                    }
                                 ]
                             },
                             {
@@ -2917,7 +2923,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPageForGt('GTfrmViewToolGTTransactions233'),
                                         "name": lang.ASSET_TRANSACTION,
-                                        "url": "app.assettransaction.assettransactionquery",// app.gageandtool.gtprocess app.gageandtool.gtprocess
+                                        "url": "app.assettransaction.assettransactiongridview",// app.gageandtool.gtprocess app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap["GTfrmViewToolGTTransactions233"] ? this.userData.gtData.gtAccessMap["GTfrmViewToolGTTransactions233"].accessType : "N"
                                     }
                                 ]
@@ -3353,10 +3359,16 @@ class AppController extends ComponentController {
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('CAfrmCaProcessReport416'),
-                                        "name": lang.CA_PROCESS_REPORT_TYPE,
+                                        "name": lang.CH_PROCESS_REPORT_TYPE,
                                         "url": "app.chprocessreporttype.chprocessreporttypelist",
                                         "accessType": this.userData.menuAccessMap.CAfrmCaProcessReport416 ? this.userData.menuAccessMap.CAfrmCaProcessReport416.accessType : "N"
-                            }
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CHfrmChType506'),
+                                        "name": lang.CH_TYPE,
+                                        "url": "app.chtype.chtypelist",
+                                        "accessType": this.userData.menuAccessMap.CHfrmChType506 ? this.userData.menuAccessMap.CHfrmChType506.accessType : "N"
+                                    }
                         ]
                             }
                         ]
