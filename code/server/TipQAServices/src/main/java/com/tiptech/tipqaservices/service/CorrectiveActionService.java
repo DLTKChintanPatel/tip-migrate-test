@@ -1,4 +1,4 @@
-// LINT_TAG F55DD184011D0DDEC06075871209262A270BFF013AF405B44DEE172A351E4B
+// LINT_TAG 8DB665B924C7595DB70411349A332BC23A771858E82E22C31E2D677E81FFD514
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2502,12 +2502,12 @@ public class CorrectiveActionService extends BaseDAO {
                 caTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("CA", request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit(), request.getTaskPlanTemplateLowerData().get(i).getMemoText(), caTaskPlanTemplateLower.getTaskPlanMtsn()));
 //                }
 
-                correctiveActionDAO.saveUpdateDefectLocationDefectData(caTaskPlanTemplateLower);
+                correctiveActionDAO.saveUpdateCaTaskPlanCaCodeData(caTaskPlanTemplateLower);
                 CaTaskPlanTemplateNameRequestDTO caTaskPlanTemplateNameRequestDTO = new CaTaskPlanTemplateNameRequestDTO();
                 caTaskPlanTemplateNameRequestDTO.setTemplateUlsn(request.getTemplateUlsn());
                 response = getCaTaskPlanTemplateNameData(caTaskPlanTemplateNameRequestDTO);
             } else {
-                response.setMessage("ENTER_VALID_TASK_CODE");
+                response.setMessage("ENTER_VALID_CORRECTIVE_ACTION_CODE");
             }
         }
         return response;

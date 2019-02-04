@@ -1,3 +1,4 @@
+// LINT_TAG FFD69DEE26829F2610AA4579C58C31E34559143BE6397D9BCC5F4DCE4EC655C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,5 +17,8 @@ import org.springframework.stereotype.Service;
 public interface NativeQueryService {
 
     List forCustomQuerysFilter(boolean isTrueOrFalse, String filterParam, List<Object[]> resultList);
+    
+    void forCustomQuerysFilter(boolean isTrueOrFalse, String filterParam, List<Object[]> resultList, Integer targetElementIndex);
+
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG D759FACA26A49189E30F74622DD277A477BA51E6F3563C8914BECAFAA1F9AB6
+// LINT_TAG FA69EED6F369BBCCD33DDD8A00CE02199A23B00BCC11742537E144684E24253
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +9,6 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
-import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -18,7 +17,7 @@ import java.util.Date;
  */
 public class CaTaskPlanTemplateUpperDTO {
     
-    private BigDecimal templateUlsn;
+    private long templateUlsn;
     private String templateName;
     private String templateDesc;
     private String businessUnit;
@@ -28,11 +27,11 @@ public class CaTaskPlanTemplateUpperDTO {
     private Date dateModified;
       
 
-    public BigDecimal getTemplateUlsn(){
+    public long getTemplateUlsn(){
         return templateUlsn;
     }
 
-    public void setTemplateUlsn(BigDecimal templateUlsn) {
+    public void setTemplateUlsn(long templateUlsn) {
         this.templateUlsn = templateUlsn;
     }
     
