@@ -1,4 +1,4 @@
-// LINT_TAG 440704CB2BA68FAF407CFCBDECAC2CB9213E19C6C873AE573B98A96BA06383C1
+// LINT_TAG 86531E7A49840F3F8B181230A45B1A68C5A2CB7790577499902DDBD984FB6F20
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -24,6 +24,7 @@ import controller from './complaintHandlingState.controller';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import LoginIdFindForm from '../common/loginIdFindForm/loginIdFindForm';
 import '../common/reassigneeFindForm/reassigneeFindForm';
+import chType from './chAdministration/chModuleSetup/chType/chType';
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
 
 let complaintHandlingComponent = function () {
@@ -55,6 +56,7 @@ let complaintHandling = angular.module( 'app.complainthandling', [
     'infodrilldownform',
     'loginidfindform',
     'attachmentBar',
+    chType.name,
     messageDialogBox.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

@@ -1,4 +1,4 @@
-// LINT_TAG C894ACD1E03C276F99EE25327949983953578DD8ED8403C209FD90F13EFCAEBA
+// LINT_TAG 5D822FDB9F11AB83824566B0FB3905454F0B24E44D836A2069826D07F99ABD08
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../riCommodityToCommonRelation.controller';
@@ -62,7 +62,7 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
             }
             this.riCommodityToCommonCritService.getCommodityToCommonCriteriaList(params).then(data =>{
                 if(data.message){
-                    this.warningMessage = data.message
+                    this.warningMessage = this.getVariMessage(data.message);
                     angular.element('#commodityCritWarningModal').modal('show');
                 }
                 else{
@@ -336,7 +336,7 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
         }
         this.riCommodityToCommonCritService.saveCommodityToCommonCritData(params).then(data =>{
             if(data.message){
-                this.warningMessage = data.message
+                this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#commodityCritWarningModal').modal('show');
             }
             else{
@@ -374,7 +374,7 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
     //     }
     //     this.riCommodityToCommonCritService.saveCommodityToCommonCritData(params).then(data =>{
     //         if(data.message){
-    //             this.warningMessage = data.message
+    //             this.warningMessage = this.getVariMessage(data.message);
     //             angular.element('#commodityCritWarningModal').modal('show');
     //         }
     //         else{
@@ -410,7 +410,7 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
             }
             this.riCommodityToCommonCritService.saveCommodityToCommonCritData(params).then(data =>{
                 if(data.message){
-                    this.warningMessage = data.message
+                    this.warningMessage = this.getVariMessage(data.message);
                     angular.element('#commodityCritWarningModal').modal('show');
                 }
                 else{

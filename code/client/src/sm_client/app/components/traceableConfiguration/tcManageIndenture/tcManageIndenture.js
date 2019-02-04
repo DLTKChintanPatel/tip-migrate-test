@@ -1,3 +1,4 @@
+// LINT_TAG 14AA6A2A9D09546B03CDEB66D3562BB1D78E2A5710A16F6A3D8829B8DAEC2316
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -18,7 +19,6 @@ import tcManageIndentureConfig from './tcManageIndentureConfig/tcManageIndenture
 import tcManageIndentureComponent from './tcManageIndenture.component';
 import tcManageIndentureService from './tcManageIndenture.svc';
 
-// import 'orgchart'
 
 let tcManageIndenture = angular.module( 'tcManageIndenture', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'treeList',tcManageIndentureIp.name,

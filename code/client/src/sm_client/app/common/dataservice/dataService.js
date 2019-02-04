@@ -1,4 +1,4 @@
-// LINT_TAG C3ED4FCFB4453B6DE0446A00DF5B83CEB3BCD88DB4ECEF5AAD4D091934145D1E
+// LINT_TAG 3258AE5875918B5661D02C4567E68232BE26CE7688D714044A8A2AF6BC404A7D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6239,6 +6239,26 @@ class DataService {
 
     saveOrUpdateInProcessInspectionModule(params) {
         return this.doPut('saveinprocessinspectionmoduledata', params);
+    }
+
+    saveOrUpdatePersonnelJobCode(params) {
+        return this.doPut('tm/saveOrUpdatePersonnelJobCode', params);
+    }
+
+    saveOrUpdatePersonnelMaster(params) {
+        return this.doPut('tm/saveOrUpdatePersonnelMaster', params);
+    }
+
+    saveOrUpdateSupplierRatingModule(params){
+        return this.doPut('savesupplierratingmoduledata', params);
+    }
+
+    saveOrUpdateSerialNumberModule(params) {
+        return this.doPut('saveserialnumbermoduledata', params);
+    }
+    
+    saveOrUpdateStatisticalProcessControlModule(params) {
+        return this.doPut('savestatisticalprocesscontrolmoduledata', params); 
     }
 
     static factory($q, $http, restService) {

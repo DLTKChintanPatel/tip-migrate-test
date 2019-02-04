@@ -1,7 +1,7 @@
+// LINT_TAG 4120FEAA980BFF4CB0D626C68FFE8A926CB4A9011F615BFECD4F444014B3E9C8
 'use strict';
 import template from './tcManageIndenture.html!text';
 import controller from './tcManageIndenture.controller';
-// import '../../../../../../node_modules/orgchart/dist/css/jquery.orgchart.min.css!';
 
 let tcManageIndentureComponent = function () {
     return {

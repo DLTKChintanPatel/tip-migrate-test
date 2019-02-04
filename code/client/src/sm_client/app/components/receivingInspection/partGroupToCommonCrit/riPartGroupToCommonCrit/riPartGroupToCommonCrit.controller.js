@@ -1,4 +1,4 @@
-// LINT_TAG 5F7E28378E3F58E2AAB855CC14A793F1D2FFCC8C73089943BD37CCFAAB0D1565
+// LINT_TAG 5CA31E304420987E9E712964DC4381582A9ADDFFC9CCC3F2A51B59566902B46D
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../riPartGroupToCommonRelation.controller';
@@ -62,8 +62,8 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
             }
             this.riPartGroupToCommonCritService.getRIPartGroupToCommonCriteriaList(params).then(data =>{
                 if(data.message){
-                    this.warningMessage = data.message
-                    const modalElem = angular.element('#partGroupToCommonCritListWarningModal');
+                    this.warningMessage = this.getVariMessage(data.message);
+                    const modalElem = angular.element('#partGroupCritWarningModal');
                     modalElem.modal('show');
                 }
                 else{
@@ -330,8 +330,8 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
             }
             this.riPartGroupToCommonCritService.saveRIPartGroupToCommonCritData(params).then(data =>{
                 if(data.message){
-                    this.warningMessage = data.message
-                    angular.element('#partGroupToCommonCritListWarningModal').modal('show');
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#partGroupCritWarningModal').modal('show');
                 }
                 else{
                     this.loadCommonCritList()
@@ -369,8 +369,8 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
     //         }
     //         this.riPartGroupToCommonCritService.saveRIPartGroupToCommonCritData(params).then(data =>{
     //             if(data.message){
-    //                 this.warningMessage = data.message
-    //                 angular.element('#partGroupToCommonCritListWarningModal').modal('show');
+    //                 this.warningMessage = this.getVariMessage(data.message);
+    //                 angular.element('#partGroupCritWarningModal').modal('show');
     //             }
     //             else{
     //                 this.loadCommonCritList()
@@ -404,8 +404,8 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
             }
             this.riPartGroupToCommonCritService.saveRIPartGroupToCommonCritData(params).then(data =>{
                 if(data.message){
-                    this.warningMessage = data.message
-                    angular.element('#partGroupToCommonCritListWarningModal').modal('show');
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#partGroupCritWarningModal').modal('show');
                 }
                 else{
                     this.loadCommonCritList()

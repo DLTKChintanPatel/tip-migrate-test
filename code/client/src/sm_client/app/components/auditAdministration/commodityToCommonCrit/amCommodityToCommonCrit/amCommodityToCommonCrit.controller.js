@@ -1,4 +1,4 @@
-// LINT_TAG EE55FF441A8A8B32EA2F9866C3742E96216633C8829FF9A6A3303BE9ACA1ABAB
+// LINT_TAG 3595E4188753B2118E1052CF261D5F1744A71260D5CB7DF37D1DF7330928A14
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../amCommodityToCommonRelation.controller';
@@ -54,6 +54,7 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
     loadCommonCritList(){
         this.relationDataEdited = false;
         this.relationNewRecord = false;
+        this.multiSelectCommonCritFindForm = false;
         let currentCommodityCode = this.domain.getCurrentCommodityCodeData();
         if(currentCommodityCode && $('#commodityCode').val()){
             let params ={
@@ -66,7 +67,7 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
             }
             this.amCommodityToCommonCritService.getCommodityToCommonCriteriaList(params).then(data =>{
                 if(data.message){
-                    this.warningMessage = data.message
+                    this.warningMessage = this.getVariMessage(data.message);
                     angular.element('#commodityCritWarningModal').modal('show');
                 }
                 else{
@@ -343,8 +344,11 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
         }
         this.amCommodityToCommonCritService.saveCommodityToCommonCritData(params).then(data =>{
             if(data.message){
-                this.warningMessage = data.message
+                this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#commodityCritWarningModal').modal('show');
+                if (this.multiSelectCommonCritFindForm) {
+                    this.loadCommonCritList()
+                }
             }
             else{
                 this.relationDataEdited = false;
@@ -381,7 +385,7 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
         }
         this.amCommodityToCommonCritService.saveCommodityToCommonCritData(params).then(data =>{
             if(data.message){
-                this.warningMessage = data.message
+                this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#commodityCritWarningModal').modal('show');
             }
             else{
@@ -416,7 +420,7 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
             }
             this.amCommodityToCommonCritService.saveCommodityToCommonCritData(params).then(data =>{
                 if(data.message){
-                    this.warningMessage = data.message
+                    this.warningMessage = this.getVariMessage(data.message);
                     angular.element('#commodityCritWarningModal').modal('show');
                 }
                 else{
