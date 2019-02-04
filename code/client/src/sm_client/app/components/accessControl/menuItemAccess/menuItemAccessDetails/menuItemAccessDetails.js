@@ -1,4 +1,4 @@
-// LINT_TAG 94AF85D316FDC98FB200B3B717EA873E6C91FE9F9F0785249EEC32104FE18861
+// LINT_TAG C86A1DE11956968F649D35158BD466A371601FA866CF77CD6222411D2FC17078
 
 'use strict';
 import angular from 'angular';
@@ -15,6 +15,7 @@ import auditManagementModule from '../../../common/moduleSetup/auditManagementMo
 import documentManagementModule from '../../../common/moduleSetup/documentManagementModule/documentManagementModule';
 import supplierRatingModule from '../../../common/moduleSetup/supplierRatingModule/supplierRatingModule';
 import trainingManagementModule from '../../../common/moduleSetup/trainingManagementModule/trainingManagementModule';
+import serialNumberModule from '../../../common/moduleSetup/serialNumberModule/serialNumberModule';
 import inProcessInspectionModule from '../../../common/moduleSetup/inProcessInspectionModule/inProcessInspectionModule';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
@@ -35,6 +36,7 @@ let menuItemAccessDetails = angular.module('menuItemAccessDetails', [
         documentManagementModule.name,
 	supplierRatingModule.name,
         trainingManagementModule.name,
+        serialNumberModule.name,
         inProcessInspectionModule.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {

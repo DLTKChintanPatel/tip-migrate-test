@@ -1,4 +1,4 @@
-// LINT_TAG EE438DCADDEB8AE53938394193860741C9308A769EB5A85244652E93BADED087
+// LINT_TAG 74FB5D48056A037A29E49293B151B8B61D91E9E25341E8804357EDC19001ED85
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6247,6 +6247,10 @@ class DataService {
 
     saveOrUpdateSupplierRatingModule(params){
         return this.doPut('savesupplierratingmoduledata', params);
+    }
+
+    saveOrUpdateSerialNumberModule(params) {
+        return this.doPut('saveserialnumbermoduledata', params);
     }
     
 
