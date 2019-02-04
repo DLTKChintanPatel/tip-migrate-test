@@ -1,0 +1,149 @@
+// LINT_TAG EF362D43AE40B91E3278ECA7B5872B0CBF216B9C8DBF6A8BB1FDC510500C097B
+'use strict';
+import $log from 'hlog';
+
+const AP = new WeakMap();
+class ChTypeDomain {
+    constructor () {
+        this.clear();
+    }
+
+    clear () {
+        AP.set(this, {});
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.relationDataEdited = false;
+        this.isScreenReadOnly = false;
+        this.savedIsScreenReadOnly = false;
+        this.currentRecordIndex = 0;
+        this.currentSelectedRecord = {};
+        this.chTypeGridOriginalData = [];
+        this.chTypeGridData = [];
+        this.chTypeGridResults = [];
+        this.chTypeFilterValue = "";
+        this.savedCurrentRecordIndex = 0;
+        this.savedCurrentSelectedRecord = {};
+        this.savedChTypeGridOriginalData = [];
+        this.savedChTypeGridData = [];
+        this.savedChTypeGridResults = [];
+        this.savedChTypeFilterValue = "";
+        this.showHistory = false;
+        this.mapSource = {};
+    }
+
+    updateChTypeGridData() {
+        if(this.currentSelectedRecordOriginalData.typeRev > 1) {
+            if(this.chTypeGridOriginalData && this.chTypeGridOriginalData.length > 0) {
+                let rowIndex = this.chTypeGridOriginalData.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
+                if(rowIndex != -1) {
+                    this.chTypeGridOriginalData[rowIndex] = this.currentSelectedRecordOriginalData;
+                }
+            }
+            if(this.chTypeGridData && this.chTypeGridData.length > 0) {
+                let rowIndex = this.chTypeGridData.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
+                if(rowIndex != -1) {
+                    this.chTypeGridData[rowIndex] = this.currentSelectedRecordOriginalData;
+                    this.createMapSource();
+                }
+            }
+            if(this.chTypeGridResults && this.chTypeGridResults.length > 0) {
+                let rowIndex = this.chTypeGridResults.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
+                if(rowIndex != -1) {
+                    this.chTypeGridResults[rowIndex] = this.currentSelectedRecordOriginalData;
+                }
+            }
+        } else {
+            this.chTypeGridOriginalData.push(this.currentSelectedRecordOriginalData);
+            this.chTypeGridData.push(this.currentSelectedRecordOriginalData);
+            this.chTypeGridResults.push(this.currentSelectedRecordOriginalData);
+            this.createMapSource();
+        }
+    }
+
+    createMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.chTypeGridData.slice(),
+            paginate: false
+        });
+    }
+
+    clearFlags() {
+        this.recordEdited = false;
+        this.newRecord = false;
+    }
+
+    //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss)
+    dateToFrmtDateDetailed(dateObj) {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = pad.substring(0, pad.length - str.length) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            pad = "00";
+            str = "" + date.getHours();
+            let hours = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getMinutes();
+            let minutes = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getSeconds();
+            let seconds = pad.substring(0, pad.length - str.length) + str;
+            let amOrPm = hours >= 12 ? ' pm' : ' am';
+
+            let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
+            return frmtDate;
+        } else {
+            return null;
+        }
+    }
+
+    convertDataForUi(item) {
+        item.dateRevisedValue = this.dateToFrmtDateDetailed(item.dateRevised);
+        //Not present in Wireframe
+        // item.activateWcValue = item.activateWc == 'T' ? true : false;
+        // item.combineWpWcTabsValue = item.combineWpWcTabs == 'T' ? true : false;
+        item.activateWeValue = item.activateWe == 'T' ? true : false;
+        item.activateWcaValue = item.activateWca == 'T' ? true : false;
+        item.activateWaValue = item.activateWa == 'T' ? true : false;
+        item.activateWclValue = item.activateWcl == 'T' ? true : false;
+        //Not present in Wireframe
+        //item.autoAssignAuthorWcValue = item.autoAssignAuthorWc == 'T' ? true : false;
+        item.autoAssignAuthorWeValue = item.autoAssignAuthorWe == 'T' ? true : false;
+        item.autoAssignAuthorWcaValue = item.autoAssignAuthorWca == 'T' ? true : false;
+        item.autoAssignAuthorWaValue = item.autoAssignAuthorWa == 'T' ? true : false;
+        item.autoAssignAuthorWclValue = item.autoAssignAuthorWcl == 'T' ? true : false;
+        item.activateParallelEmailsValue = item.activateParallelEmails == 'T' ? true : false;
+
+    }
+
+    convertDataForServer(item) {
+        //Not present in Wireframe
+        // item.activateWc = item.activateWcValue == true ? 'T' : 'F';
+        // item.combineWpWcTabs = item.combineWpWcTabsValue == true ? 'T' : 'F';
+        item.activateWe = item.activateWeValue == true ? 'T' : 'F';
+        item.activateWca = item.activateWcaValue == true ? 'T' : 'F';
+        item.activateWa = item.activateWaValue == true ? 'T' : 'F';
+        item.activateWcl = item.activateWclValue == true ? 'T' : 'F';
+        //Not present in Wireframe
+        //item.autoAssignAuthorWc = item.autoAssignAuthorWcValue == true ? 'T' : 'F';
+        item.autoAssignAuthorWe = item.autoAssignAuthorWeValue == true ? 'T' : 'F';
+        item.autoAssignAuthorWca = item.autoAssignAuthorWcaValue == true ? 'T' : 'F';
+        item.autoAssignAuthorWa = item.autoAssignAuthorWaValue == true ? 'T' : 'F';
+        item.autoAssignAuthorWcl = item.autoAssignAuthorWclValue == true ? 'T' : 'F';
+        item.activateParallelEmails = item.activateParallelEmailsValue == true ? 'T' : 'F';
+
+    }
+
+    dumpToLog () {
+        $log.info( 'chTypeDomain ', AP.get( this ) );
+    }
+
+    static factory () {
+        return new ChTypeDomain();
+    }
+}
+
+export default ChTypeDomain;
