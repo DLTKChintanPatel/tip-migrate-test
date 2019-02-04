@@ -1,4 +1,4 @@
-// LINT_TAG 703CAB3421D656869227D9F4D132A36F9E2AF8BDC11434ED90FB26680CE43866
+// LINT_TAG DD4C9B3FE1B8D6A3E594F2B5C964A5D3DFE14F73E654227CC937781D7A587948
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
+import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmPwadminResponseDTO;
@@ -28,9 +29,11 @@ import com.tiptech.tipqadatamodel.dto.SaveInProcessInspectionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceivingInspectionModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveSupplierRatingModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveTrainingManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SrPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
@@ -38,10 +41,16 @@ import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqaservices.dto.AcPwadminResponseDTO;
 import java.util.List;
+import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
+import com.tiptech.tipqadatamodel.dto.SaveStatisticalProcessControlModuleDTO;
+import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
 
 import com.tiptech.tipqaservices.dto.AllowedModulesRequestDTO;
 import com.tiptech.tipqaservices.dto.AllowedModulesResponseDTO;
 import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveSnPwAdminRequestDTO;
+import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
+import java.util.ArrayList;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -178,6 +187,19 @@ public class AccessService {
         return response;
     }
 
+    public SrPwAdminResponseDTO getSupplierRatingModuleData(ModuleSetupRequestDTO request){
+        SrPwAdminResponseDTO response = new SrPwAdminResponseDTO();
+        response.setSrPwadmin(securityDAO.getSupplierRatingModuleData(request.getSecurityGroup(), request.getBusinessUnit()));
+        return response;
+    }
+    
+    public SrPwAdminResponseDTO saveOrUpdateSupplierRatingModule(SaveSupplierRatingModuleDTO request){
+        SrPwAdminResponseDTO response = new SrPwAdminResponseDTO();
+        securityDAO.saveOrUpdate(request.getSrPwadmin());
+        response.setSrPwadmin(securityDAO.getSupplierRatingModuleData(request.getSrPwadmin().getSecurityGroup(), request.getSrPwadmin().getBusinessUnit()));
+        return response;
+    }
+    
     public TmPwAdminResponseDTO getTrainingManagementModuleData(ModuleSetupRequestDTO request) {
         TmPwAdminResponseDTO response = new TmPwAdminResponseDTO();
         response.setTmPwAdmin(securityDAO.getTrainingManagementModuleData(request.getSecurityGroup(), request.getBusinessUnit()));
@@ -236,6 +258,43 @@ public class AccessService {
         AcPwadmin AcPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), AcPwadmin.class);
         AcPwadminResponseDTO response = new AcPwadminResponseDTO();
         response.setAcPwadmin(AcPwAdmin);
+        return response;
+    }
+
+    public SnPwAdminResponseDTO getSerialNumberModuleSetup(ModuleSetupRequestDTO request) throws Exception {
+        SnPwAdminResponseDTO response = new SnPwAdminResponseDTO();
+        List<String> securityGroupList = new ArrayList<>(1);
+        securityGroupList.add(request.getSecurityGroup());
+        response.setSnPwadmin(securityDAO.getPwadmin(securityGroupList, request.getBusinessUnit(), SnPwadmin.class));
+        return response;
+    }
+
+    public SnPwAdminResponseDTO saveOrUpdateSerialNumberModuleSetup(SaveSnPwAdminRequestDTO request) throws Exception {
+        SnPwAdminResponseDTO response = new SnPwAdminResponseDTO();
+        securityDAO.saveOrUpdate(request.getSnPwadmin());
+        List<String> securityGroupList = new ArrayList<>(1);
+        securityGroupList.add(request.getSecurityGroup());
+        response.setSnPwadmin(securityDAO.getPwadmin(securityGroupList, request.getBusinessUnit(), SnPwadmin.class));
+        return response;
+    }
+
+    public SpcPwAdminResponseDTO getStatisticalProcessControlModuleData(ModuleSetupRequestDTO request) {
+        SpcPwAdminResponseDTO response = new SpcPwAdminResponseDTO();
+        response.setSpcPwadmin(securityDAO.getStatisticalProcessControlModuleData(request.getSecurityGroup(),
+                request.getBusinessUnit()));
+        return response;
+    }
+
+    public SpcPwAdminResponseDTO saveOrUpdateStatisticalProcessControlModule(
+            SaveStatisticalProcessControlModuleDTO request) {
+
+        SpcPwadmin spcPwadmin = request.getSpcPwadmin();
+        securityDAO.saveOrUpdate(spcPwadmin);
+        spcPwadmin = securityDAO.getStatisticalProcessControlModuleData(spcPwadmin.getSecurityGroup(),
+                spcPwadmin.getBusinessUnit());
+
+        SpcPwAdminResponseDTO response = new SpcPwAdminResponseDTO();
+        response.setSpcPwadmin(spcPwadmin);
         return response;
     }
 }
