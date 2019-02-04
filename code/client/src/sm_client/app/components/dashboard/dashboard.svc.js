@@ -1,4 +1,4 @@
-// LINT_TAG 6272B7A73A260D4D6548BF057FF19D9E0727110DC305D190F9EBB8058E7F00AC
+// LINT_TAG 123741353BCB41F7F78D03171A7ACF96C8FFE82FC2431C67B60F5E5AE2A3D322
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -44,6 +44,10 @@ class DashboardService {
 
     deleteChart(params) {
         return this.dataservice.removeChart(params);
+    }
+
+    getActionCountData(params) {
+        return this.dataservice.getActionCountData(params).then(result => result.data);
     }
 
     getDataForDashboardChart(params, hideLoadPanel) {
@@ -133,6 +137,72 @@ class DashboardService {
         //     }
         // }
         return this.dataservice.getDrillDownData(params).then(result => result.data);
+    }
+
+    getActionCountGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption": lang.LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'name',
+                "caption": lang.NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncCount',
+                "caption": lang.NC_ABBR
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncTaskCount',
+                "caption": lang.NC_TASKS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'caCount',
+                "caption": lang.CA_ABBR
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'caTaskCount',
+                "caption": lang.CA_TASKS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'chCount',
+                "caption": lang.CH_ABBR
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'amCount',
+                "caption": lang.AM_ABBR
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dmCount',
+                "caption": lang.DM_ABBR
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ipCritCount',
+                "caption": lang.IP_CRITERIA
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'riCritCount',
+                "caption": lang.RI_CRITERIA
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT
+            }
+        ];
+        return columns;
     }
 //
     getOpListGridColumns(lang) {

@@ -1,4 +1,4 @@
-// LINT_TAG 56B24DEBEAA49C849C00B4A52536D52D212C7B5C470CD0DC0742BB3271EE0DC
+// LINT_TAG F0AA4FBDE7AB048868807A19B7B0AECC0FC39C7DF8959A7D894D987AD6E18AB5
 'use strict';
 
 class Enums {
@@ -163,6 +163,9 @@ class Enums {
         /** Dashboard */
         this.DATAMANAGER_GRID_GENERIC_NAME = 'datamanagergrid';
         this.CHARTWIZARD_GRID_GENERIC_NAME = 'chartwizardgrid';
+        this.DASHBOARD_CNT_GRID_CONTAINER = 'dashboardActionCountContainter';
+        this.DASHBOARD_CNT_GRID_GENERIC_NAME = 'dashboardActionCount';
+        
 
         this.QEBase = [
             {

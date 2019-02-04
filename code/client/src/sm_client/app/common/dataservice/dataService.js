@@ -1,4 +1,4 @@
-// LINT_TAG 3258AE5875918B5661D02C4567E68232BE26CE7688D714044A8A2AF6BC404A7D
+// LINT_TAG 6A6A30726B64A334A8048056F8FD483651E0D74EB969D033C8DBD429124774B9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3014,6 +3014,10 @@ class DataService {
         return this.doPut('getMemoText', params);
     }
 
+    getActionCountData(params) {
+        return this.doPut('dashboard/getActionCounts', params);
+    }
+    
     getSupplierDashboard(params) {
         return this.doPut('dashboard/getSupplierRatingSummary', params);
     }
