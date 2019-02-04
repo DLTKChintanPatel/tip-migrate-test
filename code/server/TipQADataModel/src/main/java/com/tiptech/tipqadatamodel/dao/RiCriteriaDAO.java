@@ -1,4 +1,4 @@
-// LINT_TAG DFBE457C2CBB9CC1055D528A9EB7A0CDCEC761397BCC7EE37C75A9B0B09011CB
+// LINT_TAG 3ADE66F34A6F3CFED13529BA559A16736012190601CA6C79E549E46F51CA6BDE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
@@ -6,7 +6,9 @@ import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageDTO;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -18,6 +20,7 @@ import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -504,6 +507,40 @@ public class RiCriteriaDAO extends BaseDAO{
             return critList.get(0);
         }
         return null;
+    }
+    
+    public List<UserSkillLevelAccessInfo> getRequiredSkillLevelList(String critCode, Long risn, List<String> businessUnits, String loginId) throws SQLException {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT RI_RESULT.SKILL_LEVEL, \n" +
+                        "  G_INSP_SKILL_LEVEL.SKILL_DESC, \n" +
+                        "  G_SKILLS_TO_EMP.DATE_SKILL_OBTAINED, \n" +
+                        "  G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES, \n" +
+                        "  G_SKILLS_TO_EMP.DATE_EXTENDED \n" +
+            "FROM RI_RESULT \n" +
+            "LEFT JOIN G_SKILLS_TO_EMP \n" +
+            "ON RI_RESULT.SKILL_LEVEL    = G_SKILLS_TO_EMP.SKILL_LEVEL \n" +
+            "AND RI_RESULT.BUSINESS_UNIT = G_SKILLS_TO_EMP.BUSINESS_UNIT \n" +
+            "AND G_SKILLS_TO_EMP.LOGINID            = :loginId \n" +
+            "LEFT JOIN G_INSP_SKILL_LEVEL \n" +
+            "ON RI_RESULT.SKILL_LEVEL      = G_INSP_SKILL_LEVEL.SKILL_LEVEL \n" +
+            "AND RI_RESULT.BUSINESS_UNIT   = G_INSP_SKILL_LEVEL.BUSINESS_UNIT \n" +
+            "WHERE RI_RESULT.BUSINESS_UNIT IN (:businessUnit) \n" +
+            "AND RI_RESULT.RISN = :risn \n" +
+            "AND RI_RESULT.CRIT_CODE  = :critCode ");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameterList("businessUnit", businessUnits);
+        query.setParameter("critCode", critCode);
+        query.setParameter("risn", risn);
+        query.setParameter("loginId", loginId);
+        List<Object[]> queryResult = query.list(); 
+        Date today =  dateUtils.getCurrentDBDate();
+        List<UserSkillLevelAccessInfo> response = new ArrayList<>();
+        for(Object[] element : queryResult){
+            UserSkillLevelAccessInfo record = new UserSkillLevelAccessInfo(element, today);
+            response.add(record);
+        }
+        return response;
     }
     
 }
