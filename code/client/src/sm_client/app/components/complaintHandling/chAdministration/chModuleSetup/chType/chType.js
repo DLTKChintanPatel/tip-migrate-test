@@ -1,4 +1,4 @@
-// LINT_TAG C1761D875FECD5DF0CA647ECBDC505A0E65051532775D5FA9C4A07FEB6085809
+// LINT_TAG E549C164D99AD45D846214913562DBCF31421062A0DAA42765C2E75FBD27B886
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,6 +13,7 @@ import chTypeService from './chType.svc';
 import chTypeDomain from './chType.domain';
 import chTypeList from './chTypeList/chTypeList';
 import activation from './chActivation/chActivation'
+import chIntegration from './chIntegration/chIntegration';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 let chType = angular.module('app.chType', [
@@ -20,6 +21,7 @@ let chType = angular.module('app.chType', [
         'ui.bootstrap',
         chTypeList.name,
         activation.name,
+        chIntegration.name,
         messageDialogBox.name
     ])
     .config(($stateProvider, $urlRouterProvider)=>{

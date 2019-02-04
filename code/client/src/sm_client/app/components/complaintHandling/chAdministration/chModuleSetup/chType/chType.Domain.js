@@ -1,4 +1,4 @@
-// LINT_TAG EF362D43AE40B91E3278ECA7B5872B0CBF216B9C8DBF6A8BB1FDC510500C097B
+// LINT_TAG 156B0443C8B6F377055248F0F323F39AE55B9DE407650EE32FE96E2AD492A3BD
 'use strict';
 import $log from 'hlog';
 
@@ -102,6 +102,8 @@ class ChTypeDomain {
 
     convertDataForUi(item) {
         item.dateRevisedValue = this.dateToFrmtDateDetailed(item.dateRevised);
+
+        // Activation tab
         //Not present in Wireframe
         // item.activateWcValue = item.activateWc == 'T' ? true : false;
         // item.combineWpWcTabsValue = item.combineWpWcTabs == 'T' ? true : false;
@@ -117,9 +119,20 @@ class ChTypeDomain {
         item.autoAssignAuthorWclValue = item.autoAssignAuthorWcl == 'T' ? true : false;
         item.activateParallelEmailsValue = item.activateParallelEmails == 'T' ? true : false;
 
+        //Integration Tab
+        item.allowPortalViewWoCauseValue = item.allowPortalViewWoCause == 'T' ? true : false;
+        item.usingCaTraceValue = item.usingCaTrace == 'T' ? true : false;
+        item.pventClsWOpnCaValue = item.pventClsWOpnCa == 'T' ? true : false;
+        item.useTypeToCaTypeRelValue = item.useTypeToCaTypeRel == 'T' ? true : false;
+        item.usingNcTraceValue = item.usingNcTrace == 'T' ? true : false;
+        item.pventClsWOpnNcValue = item.pventClsWOpnNc == 'T' ? true : false;
+        item.reqNcIfValidValue = item.reqNcIfValid == 'T' ? true : false;
+
+
     }
 
     convertDataForServer(item) {
+        // Activation tab
         //Not present in Wireframe
         // item.activateWc = item.activateWcValue == true ? 'T' : 'F';
         // item.combineWpWcTabs = item.combineWpWcTabsValue == true ? 'T' : 'F';
@@ -134,6 +147,16 @@ class ChTypeDomain {
         item.autoAssignAuthorWa = item.autoAssignAuthorWaValue == true ? 'T' : 'F';
         item.autoAssignAuthorWcl = item.autoAssignAuthorWclValue == true ? 'T' : 'F';
         item.activateParallelEmails = item.activateParallelEmailsValue == true ? 'T' : 'F';
+
+        //Integration tab
+        item.allowPortalViewWoCause =  item.allowPortalViewWoCauseValue == true ? 'T' : 'F';
+        item.usingCaTrace =  item.usingCaTraceValue == true ? 'T' : 'F';
+        item.pventClsWOpnCa =  item.pventClsWOpnCaValue == true ? 'T' : 'F';
+        item.useTypeToCaTypeRel =  item.useTypeToCaTypeRelValue == true ? 'T' : 'F';
+        item.usingNcTrace =  item.usingNcTraceValue == true ? 'T' : 'F';
+        item.pventClsWOpnNc =  item.pventClsWOpnNcValue == true ? 'T' : 'F';
+        item.reqNcIfValid =  item.reqNcIfValidValue == true ? 'T' : 'F';
+        
 
     }
 
