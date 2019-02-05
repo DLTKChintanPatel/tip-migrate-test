@@ -11,23 +11,43 @@ class transactionLogListService {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'securityGroup',
-                caption: lang.SECURITY_GROUP
+                dataField: 'loginId',
+                caption: lang.LOGIN_ID
             },
             {
                 alignment: 'center',
-                dataField: 'securityDesc',
-                caption: lang.DESCRIPTION
+                dataField: 'transactId',
+                caption: lang.TRANSACT_ID
             },
             {
                 alignment: 'center',
-                dataField: 'itarAllowFindPartForm',
-                caption: lang.ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PART_NUMBER_FUNCTION
+                dataField: 'request',
+                caption: lang.REQUEST
             },
                         {
                 alignment: 'center',
-                dataField: '',
-                caption: lang.ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PROCESS_CODE_FUNCTION
+                dataField: 'response',
+                caption: lang.RESPONSE
+            },
+            {
+                alignment: 'center',
+                dataField: 'operation',
+                caption: lang.OPERATION
+            },
+            {
+                alignment: 'center',
+                dataField: 'userType',
+                caption: lang.USER_TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'sourceKey',
+                caption: lang.SOURCE_KEY
+            },
+            {
+                alignment: 'center',
+                dataField: 'transactDate',
+                caption: lang.TRANSACT_DATE
             },
             {
                 alignment: 'center',

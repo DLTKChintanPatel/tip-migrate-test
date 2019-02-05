@@ -30,9 +30,9 @@ class transactionLogQueryController extends transactionLogController {
             transactionType: this.queryData.transactionType,
             businessUnit: this.userData.businessUnit
         };
-        this.transactionLogQueryService.getSecurityGroupQueryResult(params).then(data => {
-            if (data.securityGroupList) {
-                this.domain.securityGroupList = data.securityGroupList;
+        this.transactionLogQueryService.getGTransactLog(params).then(data => {
+            if (data.gtransactLogList) {
+                this.domain.securityGroupList = data.gtransactLogList;
             } else {
                 this.domain.securityGroupList = [];
             }

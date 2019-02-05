@@ -7,8 +7,8 @@ class transactionLogQueryService {
         this.dataService = dataService;
     }
 
-    getSecurityGroupQueryResult(params) {
-        return this.dataService.getSecurityGroupQueryResult(params).then(result => result.data);
+    getGTransactLog(params) {
+        return this.dataService.getGTransactLog(params).then(result => result.data);
     }
 
     static factory (dataService) {
