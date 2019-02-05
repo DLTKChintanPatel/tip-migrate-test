@@ -1,4 +1,4 @@
-// LINT_TAG D43A96002FBAB45E4A17020FDD09839F98FF4B091028F5F28273C187FBB309DA
+// LINT_TAG F395EDEC5F540D9CE3166A476079DA6861EAEA9815F594DD562FDE90341F7214
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,7 @@ import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateNameResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTemplateNameListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaVoidDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyResponseDTO;
@@ -93,6 +94,8 @@ import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTemplateNameListRequestDTO;
+import com.tiptech.tipqaservices.dto.CaVoidDataRequestDTO;
+import com.tiptech.tipqaservices.dto.CaVoidDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
@@ -1293,5 +1296,41 @@ public class CorrectiveActionController {
     void deleteTaskPlanUpperData(@RequestBody CaTaskPlanTemplateNameDeleteRequestDTO req) {
         correctiveActionService.deleteTaskPlanUpperData(req);
     }
-
+    
+    @RequestMapping(value = "/ca/getCaVoidData", method = RequestMethod.PUT)
+    public CaVoidDataResponseDTO getCaVoidData(@RequestBody CaVoidDataRequestDTO req) {
+        CaVoidDataResponseDTO response = null;
+        try {
+            if (req != null) {
+                response = correctiveActionService.getCaVoidData(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new CaVoidDataResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/voidCorrectiveAction", method = RequestMethod.PUT)
+    public @ResponseBody ResultDTO voidCorrectiveAction(@RequestBody CaVoidDTO req) {
+        ResultDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = correctiveActionService.voidCorrectiveAction(req);
+            } else {
+                response = new ResultDTO();
+                response.setSuccess(false);
+                response.setMessage("REQUEST_PARAMS_INVALID");
+            }
+        } catch (Exception e) {
+            response = new ResultDTO();
+            response.setSuccess(false);
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
+    }
 }

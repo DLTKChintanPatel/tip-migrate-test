@@ -1,4 +1,4 @@
-// LINT_TAG ACD62FBAF11A5771225DC32C064873DE60EC902E16E4E8959E2D73D6C7D05E78
+// LINT_TAG 5FE81D4062FAA7140A588BEAD61981959EC8FA55B223544B2B34581C2E3E3D39
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,7 +29,10 @@ import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTempRelDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
 import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
@@ -1171,5 +1174,33 @@ public class CaTypeDAO {
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
         return true;
+    }
+
+    public Map<String, CaType> getCaTypeMap(List<String> typeList, List<String> businessUnitList) {
+
+        List<CaType> caTypeList;
+        if (!typeList.isEmpty()) {
+            Session session = sessionFactory.getCurrentSession();
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<CaType> criteria = builder.createQuery(CaType.class);
+            Root<CaType> root = criteria.from(CaType.class);
+            List<Predicate> predicates = new ArrayList<>(2);
+
+            predicates.add(builder.in(root.get("type")).value(typeList));
+            predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+
+            criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+            caTypeList = session.createQuery(criteria).getResultList();
+        } else {
+            caTypeList = new ArrayList<>();
+        }
+
+        HashMap<String, CaType> caTypeMap = new HashMap<>();
+
+        for(CaType caType: caTypeList) {
+            caTypeMap.put(caType.getType(), caType);
+        }
+
+        return caTypeMap;
     }
 }

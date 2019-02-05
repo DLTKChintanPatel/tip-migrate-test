@@ -1,4 +1,4 @@
-// LINT_TAG 8973D778E208CF9EDC3738758AB995C41B1A813FF405AC4F8CAB88AE852BCE9D
+// LINT_TAG D4BE38C3C5FD954ED48BA7498C4B5D16F8288517879187BDEB69632EDD6FBB4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.domain.ChSerialMaster;
 import com.tiptech.tipqadatamodel.domain.ChSerialProduct;
 import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
 import com.tiptech.tipqadatamodel.domain.ChType;
+import com.tiptech.tipqadatamodel.domain.ChTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.dto.ChApprovalGroupListResponseDTO;
@@ -1809,5 +1810,21 @@ public class ComplaintHandlingDAO extends BaseDAO {
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         ChType chTypeObject = session.createQuery(criteria).uniqueResult();
         return chTypeObject;
+    }
+
+    public List<ChTypeCaTypeRel> getChTypeToCaTypeList(String chType, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChTypeCaTypeRel> criteria = builder.createQuery(ChTypeCaTypeRel.class);
+        Root<ChTypeCaTypeRel> root = criteria.from(ChTypeCaTypeRel.class);
+        List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("chType"), chType));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<ChTypeCaTypeRel> relList = session.createQuery(criteria).getResultList();
+
+        return relList;
     }
 }
