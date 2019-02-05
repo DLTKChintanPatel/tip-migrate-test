@@ -1,8 +1,10 @@
-// LINT_TAG 7B99B5337597EA384986DC38950240E0017AB041AD74073E41D9AC27ADD86A3
+// LINT_TAG 69E2C8BCA756E10B41ADB10E5B6BA629D0192D45B313321D16308AAB86F5209E
 /* eslint-disable */
 'use strict';
 
-
+var realFs = require('fs');
+var gracefulFs = require('graceful-fs');
+gracefulFs.gracefulify(realFs);
 var concat = require('gulp-concat');
 var ngAnnotate = require('gulp-ng-annotate');
 var uglify = require('gulp-uglify');
