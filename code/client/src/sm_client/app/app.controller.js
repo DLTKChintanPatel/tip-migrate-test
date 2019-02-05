@@ -3189,6 +3189,12 @@ class AppController extends ComponentController {
                                 "isVisible": this.userCanViewPage('ACfrmSecGroupMaint326'),
                                 "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N"
                             },
+                            {
+                                "name": lang.TRANSACTION_LOG,
+                                "url": "app.accesscontrol.transactionlog.transactionlogquery",
+                                "isVisible": true,
+                                "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N"
+                            }
                             ]
                             },
                             {
