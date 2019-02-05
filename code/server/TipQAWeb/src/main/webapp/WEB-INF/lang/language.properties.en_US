@@ -9066,3 +9066,5 @@ NC_TYPE_IF_NC_IS_REQUIRED = NC Type (if NC is required)
 GENERAL_SPC_SETUP = General SPC Setup
 StatisticalProcessControl_SETUP = Statistical Process Control
 ALLOW_USER_TO_RECALCULATE_CONTROL_LIMITS = Allow user to Re-Calculate Control Limits
+MODULES = Modules
+MANAGE_FAVORITES = Manage Favorites
