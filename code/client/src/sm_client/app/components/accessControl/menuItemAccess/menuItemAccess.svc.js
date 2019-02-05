@@ -1,4 +1,4 @@
-// LINT_TAG 8E2170371AA52675BCADA0927DEA358C06773253A0DAEF91B479EF483B350F70
+// LINT_TAG 6C785113E86975981E3A3DD2C8C5ED5BF582A94683376E8C5DF985D902E68B
 'use strict';
 
 class MenuItemAccessService {
@@ -11,6 +11,10 @@ class MenuItemAccessService {
         return this.dataService
             .getAllowedModules(params)
             .then(result => result.data);
+    }
+    
+    getMenuGtAccessList(params){
+        return this.dataService.getMenuGtAccessList(params).then(result => result.data);
     }
 
     static factory(dataService) {

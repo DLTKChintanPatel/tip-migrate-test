@@ -1,3 +1,4 @@
+// LINT_TAG 2201C573DB5430991D6F003F20B076847C1B49B41CB30A2828BBBFE849C605AC
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';

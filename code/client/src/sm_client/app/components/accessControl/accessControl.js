@@ -13,6 +13,7 @@ import loginId from './loginId/loginId';
 import menuItemAccess from './menuItemAccess/menuItemAccess';
 import businessUnitSetup from './businessUnitSetup/businessUnitSetup';
 import acSecurityGroup from './acAdministration/acGeneral/acSecurityGroup/acSecurityGroup';
+import transactionLog from './acAdministration/acGeneral/transactionLog/transactionLog';
 import globalProductParameters from './acAdministration/acProductSetup/globalProductParameters/globalProductParameters';
 import 'angular-ui-sortable';
 
@@ -23,7 +24,8 @@ let accessControl = angular.module('app.accessControl', [
         menuItemAccess.name,
         businessUnitSetup.name,
         acSecurityGroup.name,
-        globalProductParameters.name
+        globalProductParameters.name,
+        transactionLog.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

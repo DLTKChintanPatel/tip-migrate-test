@@ -1,4 +1,4 @@
-// LINT_TAG 92992157D352FA0D918F03D01076E663554AB0508B48896187BD3507BFF7262D
+// LINT_TAG C0B9DC3EB8F1F7DBC06950D40FF35C57F2C87F03EBF32CDE673078A612245134
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2823,6 +2823,12 @@ class AppController extends ComponentController {
                                         "name": lang.TASK_PLAN_TEMPLATE,
                                         "url": "app.cataskplantemplate.cataskplantemplatequery",
                                         "accessType": this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160 ? this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmCaVoid160'),
+                                        "name": lang.VOID_CORRECTIVE_ACTION,
+                                        "url": "app.cavoid.cavoidquery",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaVoid160 ? this.userData.menuAccessMap.CAfrmCaVoid160.accessType : "N"
                                     }
                                 ]
                             },
@@ -3183,6 +3189,12 @@ class AppController extends ComponentController {
                                 "isVisible": this.userCanViewPage('ACfrmSecGroupMaint326'),
                                 "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N"
                             },
+                            {
+                                "name": lang.TRANSACTION_LOG,
+                                "url": "app.accesscontrol.transactionlog.transactionlogquery",
+                                "isVisible": true,
+                                "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N"
+                            }
                             ]
                             },
                             {

@@ -1,4 +1,4 @@
-// LINT_TAG 3D0942C2825443DBD79691A972FDD77C8D0224BBE0A203D57BF2BF2328882827
+// LINT_TAG 1B06C3490E63973183A595902EDAB7D3D0BA2C44E591E030BEE7844918DE6DC4
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -24,6 +24,7 @@ import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportTyp
 import './nonconformance/ncadministration/ncReports/ncReports';
 import './complaintHandling/complaintHandling';
 import './ncvoid/ncvoid';
+import './cavoid/cavoid';
 import './transfer/transfer';
 import './dashboard/dashboard';
 import './auditprocess/auditprocess';
@@ -150,6 +151,7 @@ export default angular.module( 'app.components', [
     'app.nonconformance',
     'app.complainthandling',
     'app.ncvoid',
+    'app.cavoid',
     'app.nctypesetup',
     'app.contracttolocationrelation',
     'app.contracttoprogramrelation',
