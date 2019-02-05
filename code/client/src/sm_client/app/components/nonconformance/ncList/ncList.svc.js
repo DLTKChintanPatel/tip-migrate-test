@@ -1,4 +1,4 @@
-// LINT_TAG 50EEF3B9D161889FB9C00972C36277C748AE5FF91477E1DD283A7C429B5D2A8C
+// LINT_TAG 50B57CD8E07792986BBE86A6D43158FF8D99210FD5A3F9442618521B8CF4591C
 'use strict';
 import $log from 'hlog';
 
@@ -46,6 +46,27 @@ class ncListService {
 
     getListGridColumns(lang, $scope, $compile) {
         let columns = [
+
+            {
+                alignment: 'center',
+                dataField: 'operationCode',
+                caption: lang.OPERATION_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'stepOrder',
+                caption: lang.STEP_ORDER
+            },
+            {
+                alignment: 'center',
+                dataField: 'stepOrderSub',
+                caption: lang.SUB_STEP_ORDER
+            },
+            {
+                alignment: 'center',
+                dataField: 'workCenter',
+                caption: lang.WORK_CENTER
+            },
             {
                 alignment: 'center',
                 dataField: 'ncSupplier',
