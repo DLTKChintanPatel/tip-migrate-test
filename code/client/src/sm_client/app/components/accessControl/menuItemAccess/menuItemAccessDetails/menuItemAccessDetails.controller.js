@@ -1,4 +1,4 @@
-// LINT_TAG 4A086D5BE204D3855225E0D47BC61276F64059416F4AB6F858DBC715AAB782F2
+// LINT_TAG FB6857884080A3777F29C4C331F47D489BFD6869862DA96FE8BA968FC9A23153
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -24,6 +24,8 @@ import { openTrainingManagementModule } from '../../../common/moduleSetup/traini
 import { openSerialNumberModule } from '../../../common/moduleSetup/serialNumberModule/serialNumberModule.controller';
 import {openInProcessInspectionModule} from '../../../common/moduleSetup/inProcessInspectionModule/inProcessInspectionModule.controller';
 import { openStatisticalProcessControlModule } from '../../../common/moduleSetup/statisticalProcessControlModule/statisticalProcessControlModule.controller';
+import { openGageAndToolModule } from '../../../common/moduleSetup/gageAndToolModule/gageAndToolModule.controller';
+
 class MenuItemAccessDetailsController extends MenuItemAccessController {
     constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('menuItemAccessDetails', dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
@@ -196,10 +198,12 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
     }
 
     loadMenuItemAccessList() {
-        const params = {
+        let params = {
             businessUnit: this.userData.businessUnit,
             securityGroup: this.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            moduleType: this.domain.currentSelectedModule
+            moduleType: this.domain.currentSelectedModule,
+            acGtsn: this.domain.gtTool.menuGtAccessRecord.acGtsn ?
+                this.domain.gtTool.menuGtAccessRecord.acGtsn : -1
         };
         this.menuItemAccessDetailsService.getMenuItemAccessList(params).then(data => {
             if (data.message) {
@@ -418,13 +422,16 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             case "TM":
                 openTrainingManagementModule(this);
                 break;
-            case "IP":openInProcessInspectionModule(this);
+            case "IP": openInProcessInspectionModule(this);
                 break;
             case "SN":
                 openSerialNumberModule(this);
                 break;
             case "SPC":
                 openStatisticalProcessControlModule(this);
+                break;
+            case "GT":
+                openGageAndToolModule(this);
                 break;
             default:
                 break;

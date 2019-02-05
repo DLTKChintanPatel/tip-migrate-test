@@ -1,10 +1,11 @@
-// LINT_TAG CB010DEDCF9335B4A951452BAB52B00680C1405329A21DDB584A5737956099C3
+// LINT_TAG 646DD25F241CA8AC24688741E0A3BE5141104A4904D9A3662195C35DCD5A6D5B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class MenuItemAccessController extends ComponentController {
-    constructor(name, dataService, menuItemAccessDomain, menuItemAccessService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+    constructor(name, dataService, menuItemAccessDomain, menuItemAccessService, $state, $stateParams, $q,
+        $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.dataService = dataService;
         this.menuItemAccessScope = $scope;
@@ -13,6 +14,7 @@ class MenuItemAccessController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.timeout = $timeout;
         this.loadAllowedModules();
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -32,16 +34,50 @@ class MenuItemAccessController extends ComponentController {
             }
         });
 
-        if(!this.$state.previousState.name.includes("app.accesscontrol.menuitemaccess")){
+        if (!this.$state.previousState.name.includes("app.accesscontrol.menuitemaccess")) {
             this.domain.clearDomain();
         }
 
         this.activate();
     }
 
+    loadGtToolData() {
+        const params = {
+            businessUnit: this.userData.businessUnit,
+            securityGroup: this.domain.currentSelectedSecurityGroupRecord.securityGroup
+        };
+
+        return this.menuItemAccessService
+            .getMenuGtAccessList(params)
+            .then(response => {
+                if (response.message) {
+                    let warningMessage = response.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                this.domain.gtTool.init(response);
+            })
+    }
+    gtToolFirstRecord() {
+        this.domain.gtTool.currentRecordIndex = 0;
+        this.domain.gtTool.updateGTModuleState();
+    }
+    gtToolPrevRecord() {
+        this.domain.gtTool.currentRecordIndex--;
+        this.domain.gtTool.updateGTModuleState();
+    }
+    gtToolNextRecord() {
+        this.domain.gtTool.currentRecordIndex++;
+        this.domain.gtTool.updateGTModuleState();
+    }
+    gtToolLastRecord() {
+        this.domain.gtTool.currentRecordIndex =
+            this.domain.gtTool.menuGtAccessList.length - 1;
+        this.domain.gtTool.updateGTModuleState();
+    }
+
     loadAllowedModules() {
         this.menuItemAccessService
-            .getAllowedModules({businessUnit: this.userData.businessUnit})
+            .getAllowedModules({ businessUnit: this.userData.businessUnit })
             .then(data => {
                 if (data.message) {
                     let warningMessage = data.message;
@@ -72,13 +108,21 @@ class MenuItemAccessController extends ComponentController {
         }
     }
 
-    moduleTypeChanged(previousModule){
-        if(this.domain.accessTypeChanged){
+    moduleTypeChanged(previousModule) {
+        if (this.domain.accessTypeChanged) {
             this.domain.currentSelectedModule = previousModule;
             this.showWarningForSaveOrCancel();
             return;
         }
-        this.menuItemAccessScope.$broadcast('MODULE_TYPE_CHANGED');
+
+        if (this.domain.currentSelectedModule == 'GT') {
+            //let that = this;
+            this.timeout(() => { this.loadGtToolData(); }, 0)
+        }
+        else {
+            this.menuItemAccessScope.$broadcast('MODULE_TYPE_CHANGED');
+            this.domain.gtTool.reset();
+        }
     }
 
     setRecord(record) {
@@ -86,7 +130,7 @@ class MenuItemAccessController extends ComponentController {
         this.menuItemAccessScope.$broadcast('SECURITY_GROUP_RECORD_CHANGED');
     }
 
-    showWarningForSaveOrCancel( switchTab = false ) {
+    showWarningForSaveOrCancel(switchTab = false) {
         let warningMessage;
         if (switchTab) {
             warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_LEAVING_THIS_TAB;

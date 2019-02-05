@@ -1,4 +1,4 @@
-// LINT_TAG 7B82EA75D5FD69A9F5D6A5FD4A8D8E9EEC2B7BC6372FD25DFFC17AA77D367D44
+// LINT_TAG EADA7936B0C3EF7EEE3FAF0F14ED202C3B7394E3014068F659E95D7741137E6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6275,6 +6275,14 @@ class DataService {
 
     voidCorrectiveAction(params) {
         return this.doPut('ca/voidCorrectiveAction', params);
+    }
+    
+    getMenuGtAccessList(params) {
+        return this.doPut('getmenugtaccesslist', params);
+    }
+    
+    saveOrUpdateGageAndToolModule(params) {
+        return this.doPut('savegageandtoolmoduledata', params);
     }
 
     static factory($q, $http, restService) {
