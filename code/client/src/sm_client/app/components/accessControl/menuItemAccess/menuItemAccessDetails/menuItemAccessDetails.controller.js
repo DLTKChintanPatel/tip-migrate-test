@@ -1,4 +1,4 @@
-// LINT_TAG 4A086D5BE204D3855225E0D47BC61276F64059416F4AB6F858DBC715AAB782F2
+// LINT_TAG 3EB120A9C23E0F4F661F5EDBE8194A93B5489A23516174A609C378C0DF753866
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -22,8 +22,11 @@ import { openDocumentManagementModule } from '../../../common/moduleSetup/docume
 import { openSupplierRatingModule } from '../../../common/moduleSetup/supplierRatingModule/supplierRatingModule.controller';
 import { openTrainingManagementModule } from '../../../common/moduleSetup/trainingManagementModule/trainingManagementModule.controller';
 import { openSerialNumberModule } from '../../../common/moduleSetup/serialNumberModule/serialNumberModule.controller';
-import {openInProcessInspectionModule} from '../../../common/moduleSetup/inProcessInspectionModule/inProcessInspectionModule.controller';
+import { openInProcessInspectionModule } from '../../../common/moduleSetup/inProcessInspectionModule/inProcessInspectionModule.controller';
 import { openStatisticalProcessControlModule } from '../../../common/moduleSetup/statisticalProcessControlModule/statisticalProcessControlModule.controller';
+import { openGageAndToolModule } from '../../../common/moduleSetup/gageAndToolModule/gageAndToolModule.controller';
+import { openShopFloorExecutionModule } from '../../../common/moduleSetup/shopFloorExecutionModule/shopFloorExecutionModule.controller';
+
 class MenuItemAccessDetailsController extends MenuItemAccessController {
     constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('menuItemAccessDetails', dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
@@ -196,10 +199,12 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
     }
 
     loadMenuItemAccessList() {
-        const params = {
+        let params = {
             businessUnit: this.userData.businessUnit,
             securityGroup: this.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            moduleType: this.domain.currentSelectedModule
+            moduleType: this.domain.currentSelectedModule,
+            acGtsn: this.domain.gtTool.menuGtAccessRecord.acGtsn ?
+                this.domain.gtTool.menuGtAccessRecord.acGtsn : -1
         };
         this.menuItemAccessDetailsService.getMenuItemAccessList(params).then(data => {
             if (data.message) {
@@ -418,13 +423,19 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             case "TM":
                 openTrainingManagementModule(this);
                 break;
-            case "IP":openInProcessInspectionModule(this);
+            case "IP": openInProcessInspectionModule(this);
                 break;
             case "SN":
                 openSerialNumberModule(this);
                 break;
             case "SPC":
                 openStatisticalProcessControlModule(this);
+                break;
+            case "GT":
+                openGageAndToolModule(this);
+                break;
+            case "SFE":
+                openShopFloorExecutionModule(this);
                 break;
             default:
                 break;

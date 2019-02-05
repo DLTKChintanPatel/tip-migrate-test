@@ -1,4 +1,4 @@
-// LINT_TAG BF7E0DB84147F2F7457F456E9823F4F069D31C4799053919ADF6CAC7063AE9A5
+// LINT_TAG E6C0F89786AF53CBAC94E42F68B779179BF7C7B127F7F366C0E70E873EC76B7C
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -132,6 +132,7 @@ class caTaskPlanTemplateListController extends caTaskPlanTemplateController {
             if (gridDoubleClick(e)) {
                 self.getTemplateNameData(self.domain.selectedTemplateName, true);
             } else {
+                self.getTemplateNameData(self.domain.selectedTemplateName, false);
                 self.domain.selectedTemplateNameIndex = self.domain.templateNameList.indexOf(e.data);
                 self.domain.selectedTemplateName = e.data;
             }

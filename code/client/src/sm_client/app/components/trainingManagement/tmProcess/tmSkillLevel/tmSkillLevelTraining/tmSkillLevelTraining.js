@@ -1,4 +1,4 @@
-// LINT_TAG ED66BC513DCBB4ADED54E0DAB035046DF9E77DBBDECBF2FF7443BF95F2A63E6D
+// LINT_TAG 47D11377BF9F882C525854E146B34729F8928699DA88B75A7764AB9F14B0675B
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -12,11 +12,12 @@ import tmSkillLevelTrainingService from './tmSkillLevelTraining.svc';
 import skillLevelFindForm   from '../../../../common/skillLevelFindForm/skillLevelFindForm';
 import trainingTypeFindForm   from '../../../../common/trainingTypeFindForm/trainingTypeFindForm';
 import skillClassificationFindForm   from '../../../../common/skillClassificationFindForm/skillClassificationFindForm';
+import courseTemplateFindForm   from '../../../../common/courseTemplateFindForm/courseTemplateFindForm';
 
 
 let tmSkillLevelTraining = angular.module('tmSkillLevelTraining', [
     'ui.router','dx','ngSanitize','app.common', 
-    'grid','skilllevelfindform','trainingtypefindform','skillclassificationfindform'
+    'grid','skilllevelfindform','trainingtypefindform','skillclassificationfindform','coursetemplatefindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

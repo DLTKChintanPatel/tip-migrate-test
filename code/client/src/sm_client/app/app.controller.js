@@ -2824,6 +2824,12 @@ class AppController extends ComponentController {
                                         "name": lang.TASK_PLAN_TEMPLATE,
                                         "url": "app.cataskplantemplate.cataskplantemplatequery",
                                         "accessType": this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160 ? this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmCaVoid160'),
+                                        "name": lang.VOID_CORRECTIVE_ACTION,
+                                        "url": "app.cavoid.cavoidquery",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaVoid160 ? this.userData.menuAccessMap.CAfrmCaVoid160.accessType : "N"
                                     }
                                 ]
                             },
@@ -3184,6 +3190,12 @@ class AppController extends ComponentController {
                                 "isVisible": this.userCanViewPage('ACfrmSecGroupMaint326'),
                                 "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N"
                             },
+                            {
+                                "name": lang.TRANSACTION_LOG,
+                                "url": "app.accesscontrol.transactionlog.transactionlogquery",
+                                "isVisible": true,
+                                "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N"
+                            }
                             ]
                             },
                             {

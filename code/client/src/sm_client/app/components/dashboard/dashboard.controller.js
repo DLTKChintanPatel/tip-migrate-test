@@ -1,4 +1,4 @@
-// LINT_TAG F803338A6A8B7D1C3CE28DE445BA3B0D2D401B858FF44468A78846874043DCFF
+// LINT_TAG 64B1C2EA09B2F2DA105541756C314EE09420E354E7DC982EACB8914EFFCD970D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -31,6 +31,11 @@ class DashboardController extends ComponentController {
         if (!this.vari){
             this.initLanguage($timeout);
         }
+
+        this.actionCountGridContainter = this.enums.DASHBOARD_CNT_GRID_CONTAINER;
+        this.actionCountGridGenericName = this.enums.DASHBOARD_CNT_GRID_GENERIC_NAME;
+        this.actionCountGridCanEdit = false;
+        this.actionCountGridConfig = this.actionCountGetGridConfig();
         
         this.sfeDashboardGridContainer = 'sfeDashboardGridContainer';
         this.sfeDashboardGridGenericName = 'sfeDashboardGrid';
@@ -101,6 +106,11 @@ class DashboardController extends ComponentController {
             this.loadSupplierPerformanceDashboard();            
         }
         this.sfeDashboardGridData = this.dashboardService.getDashboardGridData(this.dateToFrmtDateDetailed);
+
+        let params = {
+            "loginid": this.userData.loginId
+        }
+        this.loadActionCountGrid(params);
     }
 
     // stopTheOperation() {
@@ -116,6 +126,34 @@ class DashboardController extends ComponentController {
     //         });
     //     }
     // }
+    actionCountGetGridConfig() {
+        var self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.dashboardService.getActionCountGridColumns( this.vari[0] );
+        gridConfig.bindingOptions =  {
+            dataSource: 'vm.results',
+            'editing.allowDeleting': 'vm.actionCountGridCanEdit'
+        }
+        gridConfig.editing = {
+            'texts' : {
+                confirmDeleteMessage : "Are you sure you want to stop?"
+            }
+        }
+        gridConfig.height = 150;
+        gridConfig.onCellPrepared = (e) => {
+            if(e.rowType === "data" && e.column.command === "edit") {
+                let editLink = e.cellElement.find(".dx-link:contains(Delete)");    
+                if(editLink){
+                    editLink.text("Stop");                   
+                }
+            } 
+        }
+        // gridConfig.onToolbarPreparing = ( e ) => {
+        //     getToolBarConfig( e, self, self.domain.opGridController, self.domain.sfeOperationsListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+        // };
+        return gridConfig;
+    
+    }
 
     opListGetGridConfig () {
         var self = this;
@@ -164,6 +202,13 @@ class DashboardController extends ComponentController {
                 self.supplierPerformanceChartDataSource['chart'+item.chartId] = item.qualDelSummary
               });
         });     
+    }
+
+    loadActionCountGrid(params) {
+        let self = this;
+        this.dashboardService.getActionCountData(params).then(data => {
+            self.actionCountGridData = data.records;
+        });
     }
 
     getSupplierPerformanceChartOptions(chartId, typeOfChart, item) {
