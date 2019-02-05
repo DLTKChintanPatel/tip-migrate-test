@@ -1,4 +1,4 @@
-// LINT_TAG CDE7A984CA70E0CE076E6958CC819F2DE5108F616406309274B9672CD2328369
+// LINT_TAG 20948CB047E659C981ED78608A972D99A909E1B50C7A3F0819E8160B72768632
 
 'use strict';
 import angular from 'angular';
@@ -19,6 +19,8 @@ import serialNumberModule from '../../../common/moduleSetup/serialNumberModule/s
 import inProcessInspectionModule from '../../../common/moduleSetup/inProcessInspectionModule/inProcessInspectionModule';
 import statisticalProcessControlModule from '../../../common/moduleSetup/statisticalProcessControlModule/statisticalProcessControlModule';
 import gageAndToolModule from '../../../common/moduleSetup/gageAndToolModule/gageAndToolModule';
+import shopFloorExecutionModule from '../../../common/moduleSetup/shopFloorExecutionModule/shopFloorExecutionModule';
+
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
@@ -41,7 +43,8 @@ let menuItemAccessDetails = angular.module('menuItemAccessDetails', [
         serialNumberModule.name,
         inProcessInspectionModule.name,
         statisticalProcessControlModule.name,
-        gageAndToolModule.name
+        gageAndToolModule.name,
+        shopFloorExecutionModule.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

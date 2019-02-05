@@ -1,4 +1,4 @@
-// LINT_TAG AE1AA9E8338FE08D17C1E6CD1A0CB7BDD99EE25B36C3CC2070204B31B2296CD2
+// LINT_TAG 51F7BE066E89F3EE0899017E16B8F04772C6A52FCEFC3E03A8CBA52D822E710D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6291,6 +6291,10 @@ class DataService {
 
     getGTransactLog(params) {
         return this.doPut('cm/getGTransactLog', params);
+    }
+
+    saveOrUpdateShopFloorExecutionModule(params) {
+        return this.doPut('saveshopfloorexecutionmoduledata', params);
     }
 
     static factory($q, $http, restService) {
