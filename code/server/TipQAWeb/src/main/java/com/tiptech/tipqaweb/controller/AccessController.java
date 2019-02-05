@@ -1,4 +1,4 @@
-// LINT_TAG B1038637F6578C8D250F99D7960CD62AEB10601DA68B37B96A8543DFE26978C4
+// LINT_TAG 9B67EA6BD391ECBAC8A3527107D267DDFF50275191D4728D6CDF0957FC822BEA
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceivingInspectionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveStatisticalProcessControlModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveSupplierRatingModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveShopFloorExecutionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveTrainingManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
@@ -43,6 +44,7 @@ import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
 import com.tiptech.tipqaservices.dto.SaveSnPwAdminRequestDTO;
 import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
+import com.tiptech.tipqaservices.dto.SfePwAdminResponseDTO;
 import com.tiptech.tipqaservices.service.AccessService;
 import com.tiptech.tipqaservices.service.UserService;
 import org.apache.logging.log4j.LogManager;
@@ -177,6 +179,10 @@ public class AccessController {
                 case "GT":
                     response = accessService.getGageAndToolModuleData(request);
                     break;
+                case "SFE":
+                    response = accessService.getShopFloorExecutionModuleData(request);
+                    break;
+
                 default:
                     break;
             }
@@ -380,6 +386,20 @@ public class AccessController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GtPwadminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/saveshopfloorexecutionmoduledata", method = RequestMethod.PUT)
+    public SfePwAdminResponseDTO saveOrUpdateShopFloorExecutionModule(@RequestBody SaveShopFloorExecutionModuleDTO request){
+        SfePwAdminResponseDTO response = null;
+        try {
+            response = accessService.saveOrUpdateShopFloorExecutionModule(request);
+        } catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new SfePwAdminResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
