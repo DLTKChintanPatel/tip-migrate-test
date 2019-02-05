@@ -1,3 +1,4 @@
+// LINT_TAG CE08E21F11934F00F79DA7BFD97796F3EACB82AEA8AAC556A2D88636E7623F0D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,4 +32,11 @@ public class NativeQueryServiceImpl implements NativeQueryService {
 
     }
 
+    @Override
+    public void forCustomQuerysFilter(boolean isTrueOrFalse, String filterParam, List<Object[]> resultList, Integer targetElementIndex) {
+
+        resultList.removeIf(element -> isTrueOrFalse && filterParam.equals((String) element[targetElementIndex]));
+        
+    }
+    
 }

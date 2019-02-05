@@ -1,4 +1,4 @@
-// LINT_TAG C0EE4D3E1E24DE615C80242746E28AAF693DE9D51B37372C272C9D6FB5A5D105
+// LINT_TAG CDEDCC3FDDDDB34DF8CBB7FB9A7857A72F5EFB5A5143E1DD44AE753DA3D32580
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyName
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.GetSkillTrainingGridDataResponseDTO;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
+import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -37,6 +38,9 @@ import com.tiptech.tipqadatamodel.dto.SaveClassSchedulingRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SkillRelationRecordsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SkillsTestResultsResponseDTO;
 import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
+import com.tiptech.tipqadatamodel.domain.TmPersonnel;
+import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
+import com.tiptech.tipqadatamodel.domain.TmPersonnelBumJob;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassScheduleDTO;
@@ -45,10 +49,13 @@ import com.tiptech.tipqadatamodel.dto.TmSchedulingDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.dto.TmJobCodeToSkillLevelRelationDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelDTO;
+import com.tiptech.tipqadatamodel.dto.TmPersonnelJobListDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterSaveUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.TmpersonnelJobDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.EmployeeToSkillRelationHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelRequestDTO;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelResponseDTO;
@@ -843,6 +850,61 @@ public class TrainingManagementService {
         response.setTmCourseTemplate(new TmCourseTemplateDTO(tmCourseTemplate));
         response.getTmCourseTemplate().setSkillLevelDesc(skillLevel.getSkillDesc());
 
+        return response;
+    }
+    
+    public TmPersonnelJobListDTO saveOrUpdatePersonnelJobCode(TmPersonnelJobListDTO req) throws Exception {
+        TmPersonnelJobListDTO response = new TmPersonnelJobListDTO();
+        
+        for(int i = 0; i < req.getTmpersonnelJobDTO().size(); i++) {
+            if(!req.isIsDeleting()) {
+               TmJobCode tmJobCode = trainingManagementDAO.getTmJobCode(req.getTmpersonnelJobDTO().get(i).getJobCode(), req.getTmpersonnelJobDTO().get(i).getBusinessUnit());
+                if(!isNull(tmJobCode)) {
+                    TmPersonnelBumJob tmPersonnelBumJob = new TmPersonnelBumJob();
+                    BeanUtils.copyProperties(req.getTmpersonnelJobDTO().get(i), tmPersonnelBumJob);
+                    trainingManagementDAO.saveUpdateObject(tmPersonnelBumJob);
+                } else {
+                    response.setMessage("ENTER_VALID_JOB_CODE");
+                }
+            } else {
+                TmPersonnelBumJob tmPersonnelBumJob = new TmPersonnelBumJob();
+                BeanUtils.copyProperties(req.getTmpersonnelJobDTO().get(i), tmPersonnelBumJob);
+                trainingManagementDAO.deleteObject(tmPersonnelBumJob);
+            }
+            if(StringHelper.isNullorEmpty(response.getMessage())) {
+                List<TmpersonnelJobDTO> tmpersonnelJobDTOList = trainingManagementDAO.getTmPersonnelBumJob(req.getPisn(), req.getBusinessUnit());
+                response.setTmpersonnelJobDTO(tmpersonnelJobDTOList);
+            }   
+        }
+        
+        return response;
+    }
+    
+    public TmPersonnelMasterSaveUpdateDTO saveOrUpdatePersonnelMaster(TmPersonnelMasterSaveUpdateDTO request) throws Exception {
+        TmPersonnelMasterSaveUpdateDTO response = new TmPersonnelMasterSaveUpdateDTO();
+
+        TmPersonnelDTO tmPersonnelDTO = request.getTmPersonnelDTO().get(0);
+        tmPersonnelDTO.setBusinessUnit(request.getBusinessUnit());
+        tmPersonnelDTO.setWhoModified(userInfo.getLoginId());
+        tmPersonnelDTO.setDateModified(dateUtils.getCurrentDBDate());
+        if(!isNull(tmPersonnelDTO.getRevision())){
+            tmPersonnelDTO.setRevision(tmPersonnelDTO.getRevision() + 1);
+        }else{
+            tmPersonnelDTO.setRevision(1);
+        }
+        
+        TmPersonnel tmPersonnel = new TmPersonnel();
+        BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnel);
+        trainingManagementDAO.saveUpdateObject(tmPersonnel);
+        
+        TmPersonnelBum tmPersonnelBum = new TmPersonnelBum();
+        BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnelBum);
+        trainingManagementDAO.saveUpdateObject(tmPersonnelBum);
+        TmPersonnelMasterQueryListRequestDTO tmPersonnelMasterQueryListRequestDTO = new TmPersonnelMasterQueryListRequestDTO();
+        BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnelMasterQueryListRequestDTO);
+        
+        List<TmPersonnelDTO> tmPersonnelDTOList =  trainingManagementDAO.getPersonnelMasterQueryResult(tmPersonnelMasterQueryListRequestDTO);
+        response.setTmPersonnelDTO(tmPersonnelDTOList);
         return response;
     }
 }

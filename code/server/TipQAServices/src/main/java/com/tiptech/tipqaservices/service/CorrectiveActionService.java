@@ -1,4 +1,4 @@
-// LINT_TAG F55DD184011D0DDEC06075871209262A270BFF013AF405B44DEE172A351E4B
+// LINT_TAG 7B51EC327E6207D8AAF70FA7D568C156D6203AA6A43BA8370A0A5A3EA6B27F3A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GRiskAssessmentLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
@@ -61,6 +62,7 @@ import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BetterQueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CACategorySaveUpdateRequestDTO;
@@ -107,6 +109,7 @@ import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateNameRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateNameResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTemplateNameListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTemplateDTO;
+import com.tiptech.tipqadatamodel.dto.CaVoidDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyResponseDTO;
@@ -141,6 +144,8 @@ import com.tiptech.tipqaservices.dto.CaProcessCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTemplateNameListRequestDTO;
+import com.tiptech.tipqaservices.dto.CaVoidDataRequestDTO;
+import com.tiptech.tipqaservices.dto.CaVoidDataResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
@@ -165,6 +170,9 @@ import java.util.logging.Logger;
 import org.apache.commons.lang.ArrayUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.maven.shared.utils.StringUtils;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -289,7 +297,13 @@ public class CorrectiveActionService extends BaseDAO {
 
     @Autowired
     private CaHumanFactorCategoryDAO caHumanFactorCategoryDAO;
-
+    
+    @Autowired
+    private MemosDAO memosDAO;
+    
+    @Autowired
+    private SessionFactory sessionFactory;
+    
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
 //        RecordStatus recordStatus = null;
@@ -2502,12 +2516,12 @@ public class CorrectiveActionService extends BaseDAO {
                 caTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("CA", request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit(), request.getTaskPlanTemplateLowerData().get(i).getMemoText(), caTaskPlanTemplateLower.getTaskPlanMtsn()));
 //                }
 
-                correctiveActionDAO.saveUpdateDefectLocationDefectData(caTaskPlanTemplateLower);
+                correctiveActionDAO.saveUpdateCaTaskPlanCaCodeData(caTaskPlanTemplateLower);
                 CaTaskPlanTemplateNameRequestDTO caTaskPlanTemplateNameRequestDTO = new CaTaskPlanTemplateNameRequestDTO();
                 caTaskPlanTemplateNameRequestDTO.setTemplateUlsn(request.getTemplateUlsn());
                 response = getCaTaskPlanTemplateNameData(caTaskPlanTemplateNameRequestDTO);
             } else {
-                response.setMessage("ENTER_VALID_TASK_CODE");
+                response.setMessage("ENTER_VALID_CORRECTIVE_ACTION_CODE");
             }
         }
         return response;
@@ -2559,5 +2573,125 @@ public class CorrectiveActionService extends BaseDAO {
         correctiveActionDAO.deleteCaTaskPlanUpperData(request.getCaTaskPlanTemplateUppPk());
         correctiveActionDAO.deleteAllCaTaskUpperDataFromLower(request.getTemplateUlsn());
     }
+    
+    private void buildQuery(CaVoidDataRequestDTO req, BetterQueryOptionsDTO qOptions) {
+        Map<String, String> crit = qOptions.getCriteria();
+        Map<String, List<String>> lists = qOptions.getLists();
+        String temp = req.getCanumber();
+        if ( org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+            crit.put("CANUMBER", temp);
+        }
+        temp = req.getCaPn();
+        if ( org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+            crit.put("CA_PN", temp);
+        }
+        temp = req.getCaCommodity();
+        if ( org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+            crit.put("CA_COMMODITY", temp);
+        }
+        temp = req.getCaWhoResp();
+        if ( org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+            crit.put("CA_WHO_RESP", temp);
+        }
+        temp = req.getCaRecNum();
+        if ( org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+            crit.put("CA_REC_NUM", temp);
+        }
+        temp = req.getCaPo();
+        if ( org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+            crit.put("CA_PO", temp);
+        }
+        temp = req.getCaLn();
+        if ( org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+            crit.put("CA_LN", temp);
+        }
+        temp = req.getCaSupplier();
+        if ( org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+            crit.put("CA_SUPPLIER", temp);
+        }
+        temp = req.getCaSupPn();
+        if ( org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+            crit.put("CA_SUP_PN", temp);
+        }
+        temp = req.getWorkOrder();
+        if ( org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
+            crit.put("WORK_ORDER", temp);
+        }
+        List<String> ncs = req.getCaStatus();
+        if ( ncs != null && !ncs.isEmpty()) {
+            lists.put("CA_STATUS", ncs);
+        }
+    }
+    
+    public CaVoidDataResponseDTO getCaVoidData(CaVoidDataRequestDTO req) {
+        CaVoidDataResponseDTO response = new CaVoidDataResponseDTO();
 
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+
+        BetterQueryOptionsDTO qOptions = new BetterQueryOptionsDTO();
+        buildQuery(req, qOptions);
+
+        List<CaVoidDTO> list = correctiveActionDAO.getCaVoidData(businessUnitList, qOptions);
+
+        response.setList(list);
+
+        return response;
+
+    }
+    
+    public ResultDTO voidCorrectiveAction(CaVoidDTO req) throws Exception {
+        ResultDTO response = new ResultDTO();
+
+        RecordLockingResponseDTO lock = recordLockingService.lockRecord(req.getCasn(), "CA", userInfo.getLoginId(), req.getBusinessUnit(), false);
+        if(!lock.isSuccess()) {
+            response.setSuccess(false);
+            response.setMessage(lock.getMessage());
+            return response;
+        }
+
+        List<CaAging> actionList = correctiveActionDAO.getCaActionHistoryList(req.getCasn(), req.getBusinessUnit());
+
+        Date now = dateUtils.getCurrentDBDate();
+        CaAging last = actionList.get(0);
+        long delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+
+        Transaction tx = null;
+        try(Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            //TODO Update nonconform
+            Correct ca = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
+            ca.setCaStatus("VD");
+            ca.setWhoModified(userInfo.getLoginId());
+            ca.setDateModified(now);
+            if(ca.getModLinkSn() != null) {
+                ca.setModLinkSn(0L);
+                ca.setModLinkFrom(null);
+            }
+            correctiveActionDAO.updateCaRecord(ca);
+
+            // save memo text if present
+            long mtsn = memosDAO.updateMemo("CA", req.getVoidComment(), req.getBusinessUnit(), 0L);
+
+            // create new aging record.
+            agingDAO.saveAgingInfo("CA", req.getCasn(), last.getAfterStat(), "VD", last.getAfterResp(),
+                    last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
+                    now, last.getActionDate(), mtsn, delay, session);
+
+            tx.commit();
+            response.setSuccess(true);
+        } catch (Throwable e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        } finally {
+            if(lock.isSuccess()) {
+                recordLockingService.unLockRecord(req.getCasn(), "NC", userInfo.getLoginId(), req.getBusinessUnit());
+            }
+        }
+        return response;
+    }
 }

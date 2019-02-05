@@ -1,4 +1,4 @@
-// LINT_TAG 53B365109F070B3EAAF2EB0A59E4DA0DC3DB87CD1F962F722ADB138E03E0FE5F
+// LINT_TAG 4935F47FE8868A566057FF22C07511F917F430323A24B1F0190058EC899E9723
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ package com.tiptech.tipqaservices.service;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 //import com.tiptech.tipqadatamodel.dao.AgingDAO;
+import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChCostWorkTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChEnvironmentDAO;
 import com.tiptech.tipqadatamodel.dao.ChEventLocationDao;
@@ -23,6 +24,7 @@ import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
 import com.tiptech.tipqadatamodel.dao.ProductGroupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.ChAging;
 import com.tiptech.tipqadatamodel.domain.ChAppr;
 import com.tiptech.tipqadatamodel.domain.ChApprovals;
@@ -49,6 +51,7 @@ import com.tiptech.tipqadatamodel.domain.ChSerialProduct;
 import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
 import com.tiptech.tipqadatamodel.domain.ChType;
+import com.tiptech.tipqadatamodel.domain.ChTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
@@ -61,6 +64,7 @@ import com.tiptech.tipqadatamodel.dto.ChPersonListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChSerialProductDTO;
+import com.tiptech.tipqadatamodel.dto.ChTypeCaTypeDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetChVoidComplaintRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -114,6 +118,10 @@ import com.tiptech.tipqaservices.dto.ChSerialProductListDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeSaveUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToCaTypeListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToCaTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CheckModifyDTO;
 import com.tiptech.tipqaservices.dto.ComplaintCodeForChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintHandlingDTO;
@@ -236,6 +244,9 @@ public class ComplaintHandlingService {
     
     @Autowired
     private EmailService emailService;
+
+    @Autowired
+    private CaTypeDAO caTypeDAO;
     
     
 //    @Autowired
@@ -2409,13 +2420,19 @@ public class ComplaintHandlingService {
         return tempMessage.trim();
     }
 
-    public ChTypeListResponseDTO getChTypeListByBU(ChTypeListRequestDTO request) {
+    public ChTypeListResponseDTO getChTypeList(ChTypeListRequestDTO request) {
         ChTypeListResponseDTO response = new ChTypeListResponseDTO();
-        List<String> businessUnitList = new ArrayList<>(1);
-        businessUnitList.add(request.getBusinessUnit());
+        List<String> businessUnitList;
+
+        if ("T".equals(request.getAllowQueryLbu())) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = new ArrayList<>(1);
+            businessUnitList.add(request.getBusinessUnit());
+        }
         response.setChTypeList(chTypeDAO.getChTypeList(request.getChType(), "A", businessUnitList));
         return response;
-}
+    }
     
     public ChEscalationListResponseDTO getChEscalationList(ChEscalationListRequestDTO request) {
         ChEscalationListResponseDTO response = new ChEscalationListResponseDTO();
@@ -2504,6 +2521,50 @@ public class ComplaintHandlingService {
                     chRecord.getChWhoResp(), chRecord.getChDeptResp(), chRecord.getChRev(),
                     request.getCommentText(), userInfo.getLoginId(), chRecord.getBusinessUnit());
         }
+        return response;
+    }
+
+    public ChTypeSaveUpdateResponseDTO saveUpdateChType(ChTypeSaveUpdateRequestDTO request) throws Exception {
+        ChTypeSaveUpdateResponseDTO response = new ChTypeSaveUpdateResponseDTO();
+
+        ChType chType = request.getChType();
+        chType.setBusinessUnit(request.getBusinessUnit());
+        chType.setWhoModified(userInfo.getLoginId());
+        chType.setDateRevised(dateUtils.getCurrentDBDate());
+        chType.setTypeRev(chType.getTypeRev() + 1);
+
+        if (request.isMemoTextEdited()) {
+            chType.setCommentsMtsn(memoService.saveMemoHtml("CH", request.getBusinessUnit(), request.getMemoText(), chType.getCommentsMtsn()));
+        }
+
+        complaintHandlingDAO.saveUpdateChType(chType);
+
+        ChType updatedChType = complaintHandlingDAO.getChType(request.getChType().getChType(), request.getBusinessUnit());
+        response.setChType(updatedChType);
+        return response;
+    }
+
+    public ChTypeToCaTypeListResponseDTO getChTypeToCaTypeList(ChTypeToCaTypeListRequestDTO request) {
+        ChTypeToCaTypeListResponseDTO response = new ChTypeToCaTypeListResponseDTO();
+
+        String chType = request.getChType();
+        String businessUnit = request.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+
+        List<ChTypeCaTypeRel> caTypeRelList = complaintHandlingDAO.getChTypeToCaTypeList(chType, businessUnitList);
+        List<String> caTypeList = caTypeRelList
+                .stream()
+                .map(rel -> rel.getCaType())
+                .collect(Collectors.toList());
+
+        Map<String, CaType> caTypeMap = caTypeDAO.getCaTypeMap(caTypeList, businessUnitList);
+
+        List<ChTypeCaTypeDTO> chTypeCaTypeList = caTypeRelList
+                .stream()
+                .map(caTypeRel -> new ChTypeCaTypeDTO(caTypeRel, caTypeMap.get(caTypeRel.getCaType()).getTypeDesc()))
+                .collect(Collectors.toList());
+
+        response.setCaTypeRelList(chTypeCaTypeList);
         return response;
     }
 }

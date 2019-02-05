@@ -1,4 +1,4 @@
-// LINT_TAG DC9A77D7953066DBC1AC990BACE0FA16C1A277202A99A2C42BF6EF95E6C3790
+// LINT_TAG B00EAEB9F2A250A5F3C35E39358F394216B6AC563F1FB36CAF608B51FD177A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.BetterQueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingReportRequestDTO;
@@ -47,6 +48,7 @@ import com.tiptech.tipqadatamodel.dto.CaParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoListDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaVoidDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -988,6 +990,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         Criteria cr = session.createCriteria(CaAging.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("casn", casn));
+        cr.addOrder(Order.desc("actionDate"));
         List<CaAging> actionHistory = (List<CaAging>) cr.list();
         return actionHistory;
     }
@@ -2393,7 +2396,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         return defectLocationDefectData;
     }
 
-    public void saveUpdateDefectLocationDefectData(CaTaskPlanTemplateLower caTaskPlanTemplateLower) {
+    public void saveUpdateCaTaskPlanCaCodeData(CaTaskPlanTemplateLower caTaskPlanTemplateLower) {
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -2475,6 +2478,157 @@ public class CorrectiveActionDAO extends BaseDAO {
         query.setParameter("TEMPLATE_ULSN", templateUlsn);
         query.executeUpdate();
         return true;
+    }
+
+    public List<CaVoidDTO> getCaVoidData(List<String> buList, BetterQueryOptionsDTO qOptions) {
+        List<CaVoidDTO> result = new ArrayList<>();
+        List<SelectDTO> selects = qOptions.getSelects();
+        
+        StringBuffer sql = new StringBuffer(2048);
+        
+        sql.append("SELECT CASN, \n");
+        sql.append("CANUMBER,  \n");
+        sql.append("CA_REV,  \n");
+        sql.append("BUSINESS_UNIT, \n");
+        sql.append("CA_STATUS,  \n");
+        sql.append("CA_QTY_NC,  \n");
+        sql.append("WORK_ORDER,  \n");
+        sql.append("CA_REC_NUM,  \n");
+        sql.append("CA_PO,  \n");
+        sql.append("CA_LN,  \n");
+        sql.append("CA_SUPPLIER,  \n");
+        sql.append("CA_SUP_PN,  \n");
+        sql.append("CA_INSPECTOR,  \n");
+        sql.append("CA_DATE_CREAT,  \n");
+        sql.append("CA_LOCATION,  \n");
+        sql.append("CA_PN, \n");
+        sql.append("(SELECT COUNT(1) FROM CALINE_CA_CO WHERE CASN = CORRECT.CASN AND BUSINESS_UNIT = CORRECT.BUSINESS_UNIT) AS CNT_CA_CO,  \n");
+        sql.append("(SELECT COUNT(1) FROM CALINE_D WHERE CASN = CORRECT.CASN AND BUSINESS_UNIT = CORRECT.BUSINESS_UNIT) AS CNT_DISCREP,  \n");
+        sql.append("(SELECT COUNT(1) FROM CALINE_CLS WHERE CASN = CORRECT.CASN AND BUSINESS_UNIT = CORRECT.BUSINESS_UNIT) AS CNT_CLOSE \n");
+        // handle selection additions here
+        for ( SelectDTO s : selects ) {
+            sql.append(", \n");
+            sql.append(s.getDbField());
+            sql.append(" AS ");
+            sql.append(s.getSelectAs());
+        }
+        sql.append(" \n");
+        
+        sql.append("FROM CORRECT \n");
+        for (String join : qOptions.getJoins()) {
+            sql.append(join);
+            sql.append("\n");
+        }
+        
+        sql.append("WHERE BUSINESS_UNIT = :busUnit \n");
+        for (Map.Entry<String, String> crit : qOptions.getCriteria().entrySet()) {
+            if(crit.getValue().contains("%") || crit.getValue().contains("_")) {
+                sql.append("AND ");
+                sql.append(crit.getKey());
+                sql.append(" LIKE :");
+                sql.append(crit.getKey());
+                sql.append("\n");
+            } else {
+                sql.append(crit.getKey());
+                sql.append(" = :");
+                sql.append(crit.getKey());
+                sql.append("\n");
+            }
+        }
+        for (Map.Entry<String, Long> numberCrit : qOptions.getNumbers().entrySet()) {
+            sql.append("AND ");
+            sql.append(numberCrit.getKey());
+            sql.append(" = :");
+            sql.append(numberCrit.getKey());
+            sql.append("\n");
+        }
+        for (Map.Entry<String, List<String>> listCrit : qOptions.getLists().entrySet()) {
+            sql.append("AND ");
+            sql.append(listCrit.getKey());
+            sql.append(" IN :");
+            sql.append(listCrit.getKey());
+            sql.append("\n");
+        }
+        for (Map.Entry<String, Date> dateCrit : qOptions.getDates().entrySet()) {
+            sql.append("AND ");
+            sql.append(dateCrit.getKey());
+            sql.append(" = :");
+            sql.append(dateCrit.getKey());
+            sql.append("\n");
+        }
+        sql.append("ORDER BY CORRECT.CASN");
+        
+        
+        logger.debug( "getListNc: " + sql.toString() );
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameter("busUnit", buList.get(0));
+        if ( sql.indexOf("buList") > -1 ) {
+            query.setParameterList("buList", buList);
+        }
+        for(Map.Entry<String, String> crit : qOptions.getCriteria().entrySet()) {
+            query.setParameter(crit.getKey(), crit.getValue());
+        }
+        for(Map.Entry<String, Long> numberCrit : qOptions.getNumbers().entrySet()) {
+            query.setParameter(numberCrit.getKey(), numberCrit.getValue());
+        }
+        for(Map.Entry<String, List<String>> listCrit : qOptions.getLists().entrySet()) {
+            query.setParameterList(listCrit.getKey(), listCrit.getValue());
+        }
+        for(Map.Entry<String, Date> dateCrit : qOptions.getDates().entrySet()) {
+            query.setParameter(dateCrit.getKey(), dateCrit.getValue());
+        }
+        
+        List<Object[]> queryResponse = query.list();
+            
+        for (Object item[] : queryResponse) {
+            CaVoidDTO dto = new CaVoidDTO();
+            
+            dto.setCasn( ((BigDecimal)item[0]).longValue());
+            dto.setCanumber((String)item[1]);
+            dto.setCaRev((String)item[2]);
+            dto.setBusinessUnit((String)item[3]);
+            dto.setCaStatus((String)item[4]);
+            if ( item[5] != null) {
+                dto.setCaQtyNc((BigDecimal)item[5]);
+            }
+            dto.setWorkOrder((String)item[6]);
+            dto.setCaRecNum((String)item[7]);
+            dto.setCaPo((String)item[8]);
+            if (item[9] != null ) {
+                dto.setCaLn(((BigDecimal)item[9]).longValue());
+            }
+            dto.setCaSupplier((String)item[10]);
+            dto.setCaSupPn((String)item[11]);
+            dto.setCaInspector((String)item[12]);
+            if ( item[13] != null) {
+                dto.setCaDateCreat((Date)item[13]);
+            }
+            dto.setCaLocation((String)item[14]);
+            dto.setCaPn((String)item[15]);
+            dto.setCntCaCo(((Number)item[16]).longValue());
+            dto.setCntDiscrep(((Number)item[17]).longValue());
+            dto.setCntClose(((Number)item[18]).longValue());
+            
+            List<CustomDataDTO> addFields = new ArrayList<>();
+            if ( selects.size() > 0 ) {
+                int i = 18;
+                for ( SelectDTO s : selects ) {
+                    i++;
+                    CustomDataDTO data = new CustomDataDTO();
+                    data.setName(s.getSelectAs());
+                    data.setDisplayName(s.getDisplayKey());
+                    data.setCustomValue(item[i]);
+                    addFields.add(data);
+                }
+            }
+            dto.setAdditionalFields(addFields);
+            result.add(dto);
+        }
+        
+        return result;
     }
 
 }

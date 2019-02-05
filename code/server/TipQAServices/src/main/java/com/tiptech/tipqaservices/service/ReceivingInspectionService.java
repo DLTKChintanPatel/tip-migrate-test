@@ -1,4 +1,4 @@
-// LINT_TAG 9D7055ED39F2E3887BF757F1EE5E394EE1F2AD3B9D361C57BFFFB406EACB76A1
+// LINT_TAG 3B9DD2BF9A4DE38C7FAFADF806209DBDA6E6D4E88800624585E2830DA03B6C2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2003,10 +2003,11 @@ public class ReceivingInspectionService {
         RICriteriaRecordDTO first = ((data == null || data.isEmpty()) ? null : data.get(0));
 
         Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
-            tx = session.beginTransaction();
+        Session session = sessionFactory.openSession();
+        tx = session.beginTransaction();
+        try {
             tx.setTimeout(1000);
-
+            
             while(first != null) {
                 first = null;
                 List<RICriteriaRecordDTO> critData = new ArrayList<>();
@@ -2208,10 +2209,10 @@ public class ReceivingInspectionService {
                     if(rec.getMeasure() != null) {
                         if(riNumResult.getMeasure() == null) {
                             riNumResult.setMeasure(rec.getMeasure());
-                            resultUpdated = true;
+                            numResChanged = true;
                         } else if(riNumResult.getMeasure().compareTo(rec.getMeasure()) != 0) {
                             riNumResult.setMeasure(rec.getMeasure());
-                            resultUpdated = true;
+                            numResChanged = true;
                         }
                     }
                     if(StringUtils.isNotEmpty(rec.getSerialNum())) {
@@ -2262,6 +2263,8 @@ public class ReceivingInspectionService {
                 tx.rollback();
             }
             throw (e);
+        } finally {
+            session.close();
         }
         //
         response.setRiCriteriaRecords(result);

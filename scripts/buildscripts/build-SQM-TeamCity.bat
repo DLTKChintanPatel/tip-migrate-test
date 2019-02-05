@@ -11,6 +11,10 @@ call mvn install:install-file -Dfile=.\TipQAServices\lib\com\habarisoft\ScroogeX
 call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DexcludedFolders="asset/**, handheldasset/**"
 
 cd TipQAWeb
+
+del .\src\main\webapp\WEB-INF\web.xml
+copy /B .\src\main\webapp\WEB-INF\web.xml.prod .\src\main\webapp\WEB-INF\web.xml
+
 call mvn antrun:run
 cd ..
 
@@ -18,6 +22,6 @@ copy /B TipQAWeb\target\TipQAWeb.war ..\product\TipQAWeb.war
 copy /B TipQAWeb\target\TipQAWeb_obf.war ..\sqm_installer\sm_installation_root\TipQAWeb.war
 cd ..
 cd sqm_installer
-call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/
+call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIPWEB.01.A"
 cd ..
 cd TipQABase

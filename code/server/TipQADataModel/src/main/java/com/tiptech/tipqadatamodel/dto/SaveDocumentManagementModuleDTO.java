@@ -1,4 +1,4 @@
-// LINT_TAG 9052AD3FF5596395C0862A7AEA2489643FB81C41601E4D735FBF195639E044AF
+// LINT_TAG 9406ACCDF0E85D1273EE5203EB2460DF34C1798315B3002FADE9F5A92B8AF226
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,10 +8,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 
-/**
- *
- * @author arifin
- */
+
 public class SaveDocumentManagementModuleDTO {
     private DmPwadmin dmPwadmin;
 

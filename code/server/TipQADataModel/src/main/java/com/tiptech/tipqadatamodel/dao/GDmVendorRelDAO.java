@@ -1,3 +1,4 @@
+// LINT_TAG 30F8892B3D95C0FDF0EB912F72BCFB05BEAABA4F9ECAE3C7739AD3FDBAD6AB03
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -155,4 +156,34 @@ public class GDmVendorRelDAO {
         }
         return result;
     }
+
+    public List<GDmVendorRelationRequestDTO> getGDmCustomVendorRelList2(String businessUnit, long dmsn) {
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT DISTINCT GDMV.G_DM_VENDOR_REL_PK,GDMV.DMSN,GDMV.SUPPLIER,GDMV.SITE_CODE ,GDMV.BUSINESS_UNIT,GDMV.WHO_MODIFIED,GDMV.DATE_MODIFIED,GDMV.DMSN_BUSINESS_UNIT,GV.V_NAME,GV.SR_CATEGORY,GV.V_TYPE  FROM G_DM_VENDOR_REL GDMV,G_VENDOR GV WHERE GDMV.SUPPLIER=GV.V_NUMBER AND GDMV.DMSN=:DMSN AND GDMV.BUSINESS_UNIT=:DMSN_BUSINESS_UNIT ");
+
+        Session session = sessionFactory.getCurrentSession();
+        //List<Object[]> resultList = new ArrayList<>();
+
+        Query nativequerySQLQuery = session.createSQLQuery(sql.toString());
+        List<GDmVendorRelationRequestDTO> result = new ArrayList<>();
+        nativequerySQLQuery.setParameter("DMSN", dmsn);
+        nativequerySQLQuery.setParameter("DMSN_BUSINESS_UNIT", businessUnit);
+
+        List<Object[]> resultList = nativequerySQLQuery.list();
+        
+        //**
+        //  filtering elements with site code (HH) in the list
+        //  we know that site code is at index 3 in this list
+        //
+        nativeQueryService.forCustomQuerysFilter(true, "HH", resultList, 3); // Here static data we are giving for filtering
+        
+        for (Object[] element : resultList) {
+            GDmVendorRelationRequestDTO record = new GDmVendorRelationRequestDTO(element);
+            result.add(record);
+        }
+
+        return result;
+    }
+    
 }

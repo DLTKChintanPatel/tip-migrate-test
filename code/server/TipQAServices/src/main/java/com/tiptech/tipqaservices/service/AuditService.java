@@ -1,4 +1,4 @@
-// LINT_TAG 3B3D25866CF6C137A5BA9E90CF2D6B69ACCD51086A11098060CEDA994978A25A
+// LINT_TAG 9A22E857631E70E80404B7813EE0D4A38E6EAFAB9C2C610E42AA70E6E424CAC4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1532,9 +1532,18 @@ public class AuditService {
         for(AmCommToCrit amCommToCommonCritRecord : amCommToCommonCritList){
             AmCommToCrit fectchedAmCommToCrit = null;
             AmCommToCrit amCommToCritUpdate = null;
+            if(amCommToCommonCritRecord.getCritCode()==null || "".equals(amCommToCommonCritRecord.getCritCode())){
+                response.setMessage("ENTER_VALID_COMMON_CRITERIA");
+                continue;
+            }
+            AmCommCrit commCrit = criteriaDAO.getAmCommCrit(amCommToCommonCritRecord.getCritCode(), businessUnitList);
+            if(commCrit == null){
+              response.setMessage("ENTER_VALID_COMMON_CRITERIA");
+              continue;
+            }
             boolean found = false;
             for(int i = 0; i < commodityToCommonCritListFromDb.size() && !found; i++) {
-                if (commodityToCommonCritListFromDb.get(i).getCritCode().equals(amCommToCommonCritRecord.getCritCode())) {
+                if (commodityToCommonCritListFromDb.get(i).getAmCommToCritPk() == amCommToCommonCritRecord.getAmCommToCritPk()) {
                     fectchedAmCommToCrit = commodityToCommonCritListFromDb.get(i);
                     found = true; 
                 }   
@@ -1606,9 +1615,18 @@ public class AuditService {
         for(AmProcessToCrit amProcessToCommonCritRecord : amProcessToCommonCritList){
             AmProcessToCrit fectchedAmProcessToCrit = null;
             AmProcessToCrit amProcessToCritUpdate = null;
+            if(amProcessToCommonCritRecord.getCritCode()==null || "".equals(amProcessToCommonCritRecord.getCritCode())){
+                response.setMessage("ENTER_VALID_COMMON_CRITERIA");
+                continue;
+            }
+            AmCommCrit commCrit = criteriaDAO.getAmCommCrit(amProcessToCommonCritRecord.getCritCode(), businessUnitList);
+            if(commCrit == null){
+              response.setMessage("ENTER_VALID_COMMON_CRITERIA");
+              continue;
+            }
             boolean found = false;
             for(int i = 0; i < processToCommonCritListFromDb.size() && !found; i++) {
-                if (processToCommonCritListFromDb.get(i).getCritCode().equals(amProcessToCommonCritRecord.getCritCode())) {
+                if (processToCommonCritListFromDb.get(i).getAmProcessToCritPk() == amProcessToCommonCritRecord.getAmProcessToCritPk()) {
                     fectchedAmProcessToCrit = processToCommonCritListFromDb.get(i);
                     found = true; 
                 }   
@@ -1677,8 +1695,17 @@ public class AuditService {
             AmAuditToCrit fectchedAmAuditTypeToCrit = null;
             AmAuditToCrit amAuditTypeToCritUpdate = null;
             boolean found = false;
+            if(amAuditTypeToCommonCritRecord.getCritCode()==null || "".equals(amAuditTypeToCommonCritRecord.getCritCode())){
+                response.setMessage("ENTER_VALID_COMMON_CRITERIA");
+                continue;
+            }
+            AmCommCrit commCrit = criteriaDAO.getAmCommCrit(amAuditTypeToCommonCritRecord.getCritCode(), businessUnitList);
+            if(commCrit == null){
+              response.setMessage("ENTER_VALID_COMMON_CRITERIA");
+              continue;
+            }
             for(int i = 0; i < auditTypeToCommonCritListFromDb.size() && !found; i++) {
-                if (auditTypeToCommonCritListFromDb.get(i).getCritCode().equals(amAuditTypeToCommonCritRecord.getCritCode())) {
+                if (auditTypeToCommonCritListFromDb.get(i).getAmAuditToCritPk() == amAuditTypeToCommonCritRecord.getAmAuditToCritPk()) {
                     fectchedAmAuditTypeToCrit = auditTypeToCommonCritListFromDb.get(i);
                     found = true; 
                 }   
@@ -1757,9 +1784,18 @@ public class AuditService {
         for(AmPgrpToCrit amProcessToCommonCritRecord : amPartGroupToCommonCritList){
             AmPgrpToCrit fectchedAmPartGroupToCrit = null;
             AmPgrpToCrit amPartGroupToCritUpdate = null;
+            if(amProcessToCommonCritRecord.getCritCode()==null || "".equals(amProcessToCommonCritRecord.getCritCode())){
+                response.setMessage("ENTER_VALID_COMMON_CRITERIA");
+                continue;
+            }
+            AmCommCrit commCrit = criteriaDAO.getAmCommCrit(amProcessToCommonCritRecord.getCritCode(), businessUnitList);
+            if(commCrit == null){
+              response.setMessage("ENTER_VALID_COMMON_CRITERIA");
+              continue;
+            }
             boolean found = false;
             for(int i = 0; i < partGroupToCommonCritListFromDb.size() && !found; i++) {
-                if (partGroupToCommonCritListFromDb.get(i).getCritCode().equals(amProcessToCommonCritRecord.getCritCode())) {
+                if (partGroupToCommonCritListFromDb.get(i).getAmPgrpToCritPk() == amProcessToCommonCritRecord.getAmPgrpToCritPk()) {
                     fectchedAmPartGroupToCrit = partGroupToCommonCritListFromDb.get(i);
                     found = true; 
                 }   

@@ -1,4 +1,4 @@
-// LINT_TAG BA3EFEF54A4A546257D99653DB762778AF625E8A117CE7EDDAB0AE641277BC17
+// LINT_TAG F0767815D9ED8FC408E9CC74A5D6BC43BD550D9E0683D3B2B55AF7AB683218FB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -781,5 +781,59 @@ public class TrainingManagementDAO extends BaseDAO {
         }
         return response;
     }
+    
+    public TmJobCode getTmJobCode (String jobCode, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmJobCode.class);
+        cr.add(Restrictions.eq("jobCode", jobCode));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+
+        TmJobCode tmJobCode = (TmJobCode) cr.uniqueResult();   
+        return tmJobCode;        
+    }
+    
+    
+    public void saveUpdateObject(Object object) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+                
+            session.saveOrUpdate(object);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public boolean deleteObject(Object object) {
+        Transaction tx = null;
+        boolean success = true;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.delete(object);
+            tx.commit();
+            session.close();
+            success = true;
+        } catch (Exception e) {
+            tx.rollback();
+            success = false;
+            session.close();
+            throw e;
+        } finally {
+            session.close();
+        }
+        return success;
+    }
+    
     
 }
