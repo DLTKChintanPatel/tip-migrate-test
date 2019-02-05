@@ -122,6 +122,7 @@
       "christopherthielen/ui-router-extras": "github:christopherthielen/ui-router-extras@^0.1.0",
       "css": "github:systemjs/plugin-css@^0.1.20",
       "font-awesome": "npm:font-awesome@^4.5.0",
+      "graceful-fs": "npm:graceful-fs@^4.1.15",
       "gsklee/ngStorage": "github:gsklee/ngStorage@^0.3.10",
       "hlog": "github:hiramsoft/es6-logger@^0.0.3",
       "jquery": "github:components/jquery@^2.1.4",

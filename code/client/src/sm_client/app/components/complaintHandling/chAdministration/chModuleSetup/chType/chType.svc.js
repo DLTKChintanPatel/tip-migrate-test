@@ -1,4 +1,4 @@
-// LINT_TAG DB393BF9F7552DC2450BC64A95FE0DECE6A549873FF13A3DF30A0E3701EB53FB
+// LINT_TAG E1E09786440668E7574F0DB0E2381BAEC05DCA406742A1D792E1DDE40AF42D31
 'use strict';
 
 class ChTypeService {
@@ -10,8 +10,8 @@ class ChTypeService {
         return this.dataService.deleteChTypeRecord(params).then(result => result.data);
     }
 
-    updateSaveChTypeRecord(params) {
-        return this.dataService.updateSaveChTypeRecord(params).then(result => result.data);
+    saveUpdateChType(params) {
+        return this.dataService.saveUpdateChType(params).then(result => result.data);
     }
 
     static factory(dataService) {

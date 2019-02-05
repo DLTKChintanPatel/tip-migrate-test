@@ -1,4 +1,4 @@
-// LINT_TAG 156B0443C8B6F377055248F0F323F39AE55B9DE407650EE32FE96E2AD492A3BD
+// LINT_TAG BC8DBE6AEFC3F3918A4AB09896C819113DF6525C39B13CF7FB4B9AEAAA66D387
 'use strict';
 import $log from 'hlog';
 
@@ -28,6 +28,7 @@ class ChTypeDomain {
         this.savedChTypeGridResults = [];
         this.savedChTypeFilterValue = "";
         this.showHistory = false;
+        this.memoTextEdited = false;
         this.mapSource = {};
     }
 
@@ -128,6 +129,20 @@ class ChTypeDomain {
         item.pventClsWOpnNcValue = item.pventClsWOpnNc == 'T' ? true : false;
         item.reqNcIfValidValue = item.reqNcIfValid == 'T' ? true : false;
 
+        //General Code Usage tab
+        item.useCustomerToPartRelValue = item.useCustomerToPartRel == 'T' ? true : false;
+        item.chShowCcDescValue = item.chShowCcDesc == 'T' ? true : false;
+        item.chShowCaDescValue = item.chShowCaDesc == 'T' ? true : false;
+        item.useCauseToTypeRelValue = item.useCauseToTypeRel == 'T' ? true : false;
+        item.useComplaintToTypeRelValue = item.useComplaintToTypeRel == 'T' ? true : false;
+        item.useSourceToTypeRelValue = item.useSourceToTypeRel == 'T' ? true : false;
+        item.useTypeToProdGrpRelValue = item.useTypeToProdGrpRel == 'T' ? true : false;
+        item.useTypeToProdSubgrpRelValue = item.useTypeToProdSubgrpRel == 'T' ? true : false;
+        item.useTypeToProgramRelValue = item.useTypeToProgramRel == 'T' ? true : false;
+
+        // Force Code Usage tab
+        item.fillCcWcaValue = item.fillCcWca == 'T' ? true : false;
+        item.fillCaWcaValue = item.fillCaWca == 'T' ? true : false;
 
     }
 
@@ -156,6 +171,23 @@ class ChTypeDomain {
         item.usingNcTrace =  item.usingNcTraceValue == true ? 'T' : 'F';
         item.pventClsWOpnNc =  item.pventClsWOpnNcValue == true ? 'T' : 'F';
         item.reqNcIfValid =  item.reqNcIfValidValue == true ? 'T' : 'F';
+
+        //General Code Usage tab
+        item.useCustomerToPartRel = item.useCustomerToPartRelValue == true ? 'T' : 'F';
+        item.chShowCcDesc = item.chShowCcDescValue == true ? 'T' : 'F';
+        item.chShowCaDesc = item.chShowCaDescValue == true ? 'T' : 'F';
+        item.useCauseToTypeRel = item.useCauseToTypeRelValue == true ? 'T' : 'F';
+        item.useComplaintToTypeRel = item.useComplaintToTypeRelValue == true ? 'T' : 'F';
+        item.useSourceToTypeRel = item.useSourceToTypeRelValue == true ? 'T' : 'F';
+        item.useTypeToProdGrpRel = item.useTypeToProdGrpRelValue == true ? 'T' : 'F';
+        item.useTypeToProdSubgrpRel = item.useTypeToProdSubgrpRelValue == true ? 'T' : 'F';
+        item.useTypeToProgramRel = item.useTypeToProgramRelValue == true ? 'T' : 'F';
+
+        //Force Code Usage tab
+        item.fillCcWca = item.fillCcWcaValue == true ? 'T' : 'F';
+        item.fillCaWca = item.fillCaWcaValue == true ? 'T' : 'F';
+
+
         
 
     }

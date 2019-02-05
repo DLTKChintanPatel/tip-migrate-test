@@ -1,4 +1,4 @@
-// LINT_TAG 3A0720DC2E287B21162C6EE7C35317B06622E4C825B700F325AE7884325CB9A3
+// LINT_TAG 79106C8F835148BB54756DBB155849DA11E1A5998793FC13C31356811ECA5F95
 'use strict';
 
 class tmSkillLevelTrainingService {
@@ -57,6 +57,11 @@ class tmSkillLevelTrainingService {
                 alignment: 'center',
                 dataField: 'courseId',
                 caption: lang.COURSE_ID
+            },
+            {
+                alignment: 'center',
+                dataField: 'courseDesc',
+                caption: lang.DESCRIPTION
             },
             {
                 alignment: 'center',

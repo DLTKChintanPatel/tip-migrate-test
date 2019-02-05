@@ -182,14 +182,23 @@
                         <!-- END RESPONSIVE QUICK SEARCH FORM -->
                     </li>
                     <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
-                        <a ng-click="vm.megaMenu('Favorites', 'images/icons/favorites.png')">
+                        <a class="nav-link nav-toggle">
                             <span class="left-menu-icon">
                                 <img src="images/icons/favorites.png" title="Favorites">
                             </span>
-                            <span class="title">{{vm.vari[0].FAVORITES}}</span>
+                            <span class="title arrow">{{vm.vari[0].FAVORITES}}</span>
                         </a>
+                        <ul class="sub-menu">
+                            <li class="nav-item">
+                                <a ng-click="vm.manageFavorites()" class="nav-link nav-toggle"> &lt; {{vm.vari[0].MANAGE_FAVORITES}} &gt; </a>
+                            </li>
+                            <li class="nav-item" ng-repeat="fm in vm.selectedFavoriteMenu" ng-if="fm.isAMIAccess">
+                                <a ng-click="vm.isAccessForMenuItem(fm)" href="#"> 
+                                    {{fm.name}} 
+                                </a>
+                            </li>
+                        </ul>
                     </li>
-
                     <!-- <li class="nav-item" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE"> -->
                     <!-- Master Data is Global -->
                     <li class="nav-item" ng-if="!vm.userData.restrictSupplier && vm.hasModuleAccess('MD')">
@@ -208,7 +217,19 @@
                             <span class="title">{{vm.vari[0].ACCESS_CONTROL}}</span>
                         </a>
                     </li>
-
+                    <!-- <li class="nav-item">
+                        <a>
+                            <span class="title">{{vm.vari[0].MODULES}}</span>
+                        </a>
+                    </li>
+                    <ul class="sub-menu">
+                        <li class="nav-item" >
+                            <a ui-sref="app.shopfloorexecution.sfeserialassign">
+                                    <i class="glyphicon glyphicon-check"></i>
+                                <span class="title">{{vm.vari[0].MODULES}}</span>
+                            </a>
+                        </li>
+                    </ul> -->
                     <li class="nav-item"
                         ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('AM') && vm.userData.licenseInfo.am">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
