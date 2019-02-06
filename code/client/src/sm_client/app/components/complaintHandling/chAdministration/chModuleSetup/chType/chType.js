@@ -1,4 +1,4 @@
-// LINT_TAG 9B4781DCF81FE21D8677BEBCD9337F4EEEB27AEC0D041A27D68EF0A57DF3A849
+// LINT_TAG 74B52A1D8A58B507A80A256DA74641A00166207FC57ECE0962A69CD50664DD28
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -17,6 +17,8 @@ import chIntegration from './chIntegration/chIntegration';
 import chCodeUsage from './chCodeUsage/chCodeUsage';
 import chGeneralCodeUsage from './chCodeUsage/chGeneralCodeUsage/chGeneralCodeUsage';
 import chForceCodeusage from './chCodeUsage/chForceCodeUsage/chForceCodeUsage';
+import chTypeRelations from './chTypeRelations/chTypeRelations';
+import chTypeRelCaType from './chTypeRelations/chTypeRelCaType/chTypeRelCaType';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 let chType = angular.module('app.chType', [
@@ -28,7 +30,9 @@ let chType = angular.module('app.chType', [
         messageDialogBox.name,
         chCodeUsage.name,
         chGeneralCodeUsage.name,
-        chForceCodeusage.name
+        chForceCodeusage.name,
+        chTypeRelations.name,
+        chTypeRelCaType.name
     ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
