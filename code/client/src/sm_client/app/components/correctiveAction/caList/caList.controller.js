@@ -1,4 +1,4 @@
-// LINT_TAG DD42681903AC611244F86C02E766C839A17277822447B9BD14BDC3BA6E0EA568
+// LINT_TAG 5BEDE2016C15CE38A2069134BE12D17B037C06ECCE1B57855844FBEBCBA1BA66
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -11,6 +11,10 @@ class CaListController extends CorrectiveActionController {
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
+        if($stateParams.data) {
+            this.passedQuery = $stateParams.data.params;
+            $log.info("passedQuery: ", this.passedQuery);
+        }
         this.domain.clear();
         this.caListService = caListService;
         this.pivotGridConfig = null;
@@ -22,12 +26,13 @@ class CaListController extends CorrectiveActionController {
         this.caListGridData = [];
         this.domain.setProcessEnabled( false );
 
+        this.autoload = (this.domain.getCurrentGridResults().length > 0 || this.passedQuery) ? false : true;
         this.queryArg = {
             "queryType":    'CA',
             "accessName":   '',
             "useDefault":   false,
             "loadFunction": this.loadCAList,
-            "autoLoad":     this.domain.getCurrentGridResults().length > 0 ? false : true,
+            "autoLoad":     this.autoload,
             "ctx":          this
         };
 
@@ -78,6 +83,8 @@ class CaListController extends CorrectiveActionController {
                 "store":    this.caListGridData,
                 "paginate": false
             } );
+        } else if(this.passedQuery) {
+            this.loadCAList(this.passedQuery);
         } else {
             this.refreshData();
         }
@@ -276,10 +283,9 @@ class CaListController extends CorrectiveActionController {
     }
 
     refreshData () {
-        var params;
-        if ( this.domain.query ) {
+       if ( this.domain.query ) {
             this.queryArg.autoLoad = false;
-            params = this.domain.query;
+            var params = this.domain.query;
             this.loadCAList( params );
         }
     }
