@@ -1,4 +1,4 @@
-// LINT_TAG 1FAB4AB97389B446D0885EABB757737264A9C738355A0BD786E1C6F930965B69
+// LINT_TAG 591609442D5D1AD48271BA130C21809DE9ABC01AAA9BEE062523E79885461486
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,6 +51,10 @@ import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeSaveUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToCaTypeListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToCaTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToCaTypeSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToCaTypeSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ComplaintCodeForChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintHandlingDTO;
 import com.tiptech.tipqaservices.dto.GetChLetterTypeListResponseDTO;
@@ -577,6 +581,36 @@ public class ComplaintHandlingController {
             }
         } catch (Exception e) {
             response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/getChTypeToCaTypeList", method = RequestMethod.PUT)
+    public ChTypeToCaTypeListResponseDTO getChTypeToCaTypeList(@RequestBody ChTypeToCaTypeListRequestDTO request) {
+        ChTypeToCaTypeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.getChTypeToCaTypeList(request);
+            }
+        } catch (Exception e) {
+            response = new ChTypeToCaTypeListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/saveUpdateChTypeToCaType", method = RequestMethod.PUT)
+    public ChTypeToCaTypeSaveUpdateResponseDTO saveUpdateChTypeToCaType(@RequestBody ChTypeToCaTypeSaveUpdateRequestDTO request) {
+        ChTypeToCaTypeSaveUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.saveUpdateChTypeToCaType(request);
+            }
+        } catch (Exception e) {
+            response = new ChTypeToCaTypeSaveUpdateResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

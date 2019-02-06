@@ -1,3 +1,4 @@
+// LINT_TAG E85C9FEB4E4CE8CC8976787111E8943EFAF6A7C1B48AD72A99C9DFD4EF9B3CB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +16,8 @@ import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
 import com.tiptech.tipqadatamodel.dto.QFieldDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.QueryProcess;
+import com.tiptech.tipqaservices.dto.DashboardCountRequestDTO;
+import com.tiptech.tipqaservices.dto.DashboardCountResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardReponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardRequestDTO;
 import com.tiptech.tipqaservices.service.DashboardService;
@@ -250,6 +253,25 @@ public class DashboardController {
         } catch (Exception e) {
             LOGGER.error(e.getMessage(), e);
             response = new SupplierDashboardReponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "dashboard/getActionCounts", method = RequestMethod.PUT)
+    public @ResponseBody DashboardCountResponseDTO getActionCounts(@RequestBody DashboardCountRequestDTO req) {
+        DashboardCountResponseDTO response = null;
+        try{
+            if (req != null && req.validate()) {
+                response = dashboardService.getActionCounts(req);
+                return response;
+            } else if (req == null) {
+                response = new DashboardCountResponseDTO();
+                response.setMessage("No request information received.");
+            }
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            response = new DashboardCountResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

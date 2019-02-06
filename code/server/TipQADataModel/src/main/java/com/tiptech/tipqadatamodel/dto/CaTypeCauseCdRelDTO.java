@@ -1,7 +1,7 @@
-// LINT_TAG 1A4808A26D22B2B6AEF7740945A8B70EF8F6BFDC9079418A915560F8EE7E57A3
+// LINT_TAG B48994F504D573A9642DC6F15694234B01F9EA9FC47506E37AE53547B8477122
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.domain.DomainBase;
 
 
 public class CaTypeCauseCdRelDTO  extends DomainBase {
@@ -57,7 +57,12 @@ public class CaTypeCauseCdRelDTO  extends DomainBase {
         this.origBusinessUnit = origBusinessUnit;
     }
 
+    @Override
+    public String toString() {
+        return "CaTypeCauseCdRelDTO{" + "caTypeCcCdRelPk=" + caTypeCcCdRelPk + ", caType=" + caType + ", causeCode=" + causeCode + ", causeLongDesc=" + causeLongDesc + ", businessUnit=" + businessUnit + ", origBusinessUnit=" + origBusinessUnit + '}';
+    }
 
+    
 
 
 }

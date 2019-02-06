@@ -1,3 +1,4 @@
+// LINT_TAG C003C04E3241EB198164DC6B98318D448CFF35C920576359D9BFD0B3B42B4E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -142,5 +143,11 @@ public class AuditIdentificationResponseDTO extends BaseDTO{
         this.fracasIdentifierList = fracasIdentifierList;
     }
 
+    @Override
+    public String toString() {
+        return "AuditIdentificationResponseDTO{" + "amRecord=" + amRecord + ", partGroupTabVisible=" + partGroupTabVisible + ", commCodeTabVisible=" + commCodeTabVisible + ", procCodeTabVisible=" + procCodeTabVisible + ", partNumTabVisible=" + partNumTabVisible + ", objCommentText=" + objCommentText + ", amAuditToPgrpTabDTO=" + amAuditToPgrpTabDTO + ", amAuditToCommCodeTabDTO=" + amAuditToCommCodeTabDTO + ", amAuditToProcTabDTO=" + amAuditToProcTabDTO + ", amAuditToPartNumTabDTO=" + amAuditToPartNumTabDTO + ", amType=" + amType + ", locationCodesList=" + locationCodesList + ", factoryCodesList=" + factoryCodesList + ", fracasIdentifierList=" + fracasIdentifierList + '}';
+    }
+
+    
 
 }

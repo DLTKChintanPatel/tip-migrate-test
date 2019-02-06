@@ -1,3 +1,4 @@
+// LINT_TAG 96233D216530C2B4F62B3E64B299458F5179090C751C72B3FF3393D113D3D390
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -72,5 +73,12 @@ public class ValidateApprovedGrpRequestDTO {
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "ValidateApprovedGrpRequestDTO{" + "loginid=" + loginid + ", responsibleForAppr=" + responsibleForAppr + ", businessUnit=" + businessUnit + ", passwd=" + passwd + ", userChanged=" + userChanged + ", moduleName=" + moduleName + '}';
+    }
+    
+    
     
 }

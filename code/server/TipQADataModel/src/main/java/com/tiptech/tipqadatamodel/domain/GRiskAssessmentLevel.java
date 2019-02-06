@@ -1,4 +1,4 @@
-// LINT_TAG E279665961861CC089C95346CB8620B38F0D91A63718560A2E1A42227B0CC194
+// LINT_TAG 13CF62C1879B270FDA9597E7E5551502715A83719534E96FEEEA952063C1F5D6
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -83,7 +83,12 @@ public class GRiskAssessmentLevel  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
+    @Override
+    public String toString() {
+        return "GRiskAssessmentLevel{" + "GRiskAssessmentLevelPk=" + GRiskAssessmentLevelPk + ", riskAssessmentLevel=" + riskAssessmentLevel + ", riskAssessmentDescription=" + riskAssessmentDescription + ", displayOrder=" + displayOrder + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + '}';
+    }
 
+    
 
 
 }

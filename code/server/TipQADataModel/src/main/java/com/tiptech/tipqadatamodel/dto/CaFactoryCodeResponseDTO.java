@@ -1,3 +1,4 @@
+// LINT_TAG E168144F7C12DBFC8DF3368133BBFBD333B44C615FC44B908963AB2FC8B0298F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,5 +23,12 @@ public class CaFactoryCodeResponseDTO extends BaseDTO{
     public void setFactoryCodes(List<String> factoryCodes) {
         this.factoryCodes = factoryCodes;
     }
+
+    @Override
+    public String toString() {
+        return "CaFactoryCodeResponseDTO{" + "factoryCodes=" + factoryCodes + '}';
+    }
+    
+    
     
 }

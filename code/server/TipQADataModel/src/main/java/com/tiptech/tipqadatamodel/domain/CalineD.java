@@ -1,4 +1,4 @@
-// LINT_TAG 2A744C88AB4CBE285A05D2C5769A9F258A221309139905B890D949DBFE71ACB1
+// LINT_TAG 45C98884C0174EF44DC577CC502A567A1EED8A0E1FC4CF14D997CD53495E4124
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -475,6 +475,12 @@ public class CalineD  extends DomainBase {
         this.riskAssessmentText = riskAssessmentText;
     }
 
+    @Override
+    public String toString() {
+        return "CalineD{" + "calineDPk=" + calineDPk + ", casn=" + casn + ", caLetter=" + caLetter + ", discrepMtsn=" + discrepMtsn + ", revisedBy=" + revisedBy + ", revisedDate=" + revisedDate + ", popupComplete=" + popupComplete + ", attachmentGrp=" + attachmentGrp + ", caCategory=" + caCategory + ", businessUnit=" + businessUnit + ", revision=" + revision + ", isTextRevised=" + isTextRevised + ", processCode=" + processCode + ", caLetterOrd=" + caLetterOrd + ", isPopupRevised=" + isPopupRevised + ", isAttachmentRevised=" + isAttachmentRevised + ", eraImplemented=" + eraImplemented + ", eraPerformedBy=" + eraPerformedBy + ", dateEraComplete=" + dateEraComplete + ", eraMtsn=" + eraMtsn + ", eraAttachmentGrp=" + eraAttachmentGrp + ", isEraTextRevised=" + isEraTextRevised + ", isEraAttachmentRevised=" + isEraAttachmentRevised + ", containImplemented=" + containImplemented + ", containPerformedBy=" + containPerformedBy + ", dateContainComplete=" + dateContainComplete + ", containMtsn=" + containMtsn + ", containAttachmentGrp=" + containAttachmentGrp + ", isContainTextRevised=" + isContainTextRevised + ", isContainAttachmentRevised=" + isContainAttachmentRevised + ", d2ProblemDefined=" + d2ProblemDefined + ", dateContainmentDue=" + dateContainmentDue + ", isLetterDeleted=" + isLetterDeleted + ", defectLocation=" + defectLocation + ", riskCompleted=" + riskCompleted + ", riskCompletedBy=" + riskCompletedBy + ", dateRiskCompleted=" + dateRiskCompleted + ", riskMtsn=" + riskMtsn + ", riskAttachmentGrp=" + riskAttachmentGrp + ", isRiskTextRevised=" + isRiskTextRevised + ", isRiskAttachmentRevised=" + isRiskAttachmentRevised + ", riskAssessmentLevel=" + riskAssessmentLevel + ", descriptionText=" + descriptionText + ", eraText=" + eraText + ", containmentText=" + containmentText + ", riskAssessmentText=" + riskAssessmentText + '}';
+    }
+
+    
     
 }
 

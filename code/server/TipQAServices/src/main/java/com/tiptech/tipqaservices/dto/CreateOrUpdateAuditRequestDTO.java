@@ -1,3 +1,4 @@
+// LINT_TAG A24A113666657640D05AE69F62341B4D33F3B1044C48E4F35FAB1FF18D686F11
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -102,5 +103,11 @@ public class CreateOrUpdateAuditRequestDTO extends BaseDTO{
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CreateOrUpdateAuditRequestDTO{" + "amRecord=" + amRecord + ", isAuditUpdating=" + isAuditUpdating + ", isAuditCreating=" + isAuditCreating + ", auditIdentificationData=" + auditIdentificationData + ", amAuditToCommList=" + amAuditToCommList + ", amAuditToPnList=" + amAuditToPnList + ", amAuditToPartGrp=" + amAuditToPartGrp + ", amAuditToProcessCode=" + amAuditToProcessCode + '}';
+    }
      
+    
 }

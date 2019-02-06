@@ -1,4 +1,4 @@
-// LINT_TAG 4283CABFAAAC947DDE8D1C97D099125E1D2079334709AE1D6FB66C56C65F9791
+// LINT_TAG CD32BF9436CC8630CAD37CDF3F80179C882DABA50BE9E5EAAEAD1A56DCA678E5
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -88,6 +88,11 @@ public class CaLinkedDocuments  extends DomainBase {
     
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    @Override
+    public String toString() {
+        return "CaLinkedDocuments{" + "caLinkedDocumentsPk=" + caLinkedDocumentsPk + ", casn=" + casn + ", modLinkFrom=" + modLinkFrom + ", modLinkSn=" + modLinkSn + ", modLinkNum=" + modLinkNum + ", ismaster=" + ismaster + ", businessUnit=" + businessUnit + '}';
     }
 
 

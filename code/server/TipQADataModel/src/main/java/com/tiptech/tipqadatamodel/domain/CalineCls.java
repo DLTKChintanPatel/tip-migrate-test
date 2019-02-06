@@ -1,4 +1,4 @@
-// LINT_TAG E666A6453833BBC560918E34449DDBFD7F27301D60FD8320D234115A4EA105C5
+// LINT_TAG 49C84812CEE98F2A36CA20365F97633B9F2A324CA052CA44C0756E3F5D21B3D5
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -192,6 +192,13 @@ public class CalineCls  extends DomainBase {
     public void setClosureComment(String closureComment) {
         this.closureComment = closureComment;
     }
+
+    @Override
+    public String toString() {
+        return "CalineCls{" + "calineClsPk=" + calineClsPk + ", casn=" + casn + ", caLetter=" + caLetter + ", closureMtsn=" + closureMtsn + ", revisedBy=" + revisedBy + ", revisedDate=" + revisedDate + ", attachmentGrp=" + attachmentGrp + ", businessUnit=" + businessUnit + ", revision=" + revision + ", isTextRevised=" + isTextRevised + ", caLetterOrd=" + caLetterOrd + ", isAttachmentRevised=" + isAttachmentRevised + ", teamRecognized=" + teamRecognized + ", teamRecognizedBy=" + teamRecognizedBy + ", dateTeamRecognized=" + dateTeamRecognized + ", isLetterDeleted=" + isLetterDeleted + ", closureComment=" + closureComment + '}';
+    }
+    
+    
 }
 
 

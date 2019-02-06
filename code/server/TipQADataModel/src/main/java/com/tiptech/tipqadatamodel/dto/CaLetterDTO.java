@@ -1,4 +1,4 @@
-// LINT_TAG 527F1AB31DC8F31978AC702196E880A53FE7D26C0CA09CEEB022BE919BE41AB1
+// LINT_TAG 5D458E2866665A2C991A7355C0810671BEAA7FA3F9ED0FFBC82C0B9CA9F7F1E7
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -192,6 +192,13 @@ public class CaLetterDTO {
     public void setCloseTextUpdated(boolean closeTextUpdated) {
         this.closeTextUpdated = closeTextUpdated;
     }
+
+    @Override
+    public String toString() {
+        return "CaLetterDTO{" + "caLetterPk=" + caLetterPk + ", configName=" + configName + ", addressLine1=" + addressLine1 + ", addressLine2=" + addressLine2 + ", addressLine3=" + addressLine3 + ", attention=" + attention + ", salutation=" + salutation + ", subjectLine=" + subjectLine + ", compClose=" + compClose + ", allowSign=" + allowSign + ", author=" + author + ", authTitle=" + authTitle + ", introMtsn=" + introMtsn + ", closeMtsn=" + closeMtsn + ", revisedBy=" + revisedBy + ", revisionDate=" + revisionDate + ", actionOrResponse=" + actionOrResponse + ", businessUnit=" + businessUnit + ", introText=" + introText + ", introTextUpdated=" + introTextUpdated + ", closeText=" + closeText + ", closeTextUpdated=" + closeTextUpdated + '}';
+    }
+    
+    
 }
 
 

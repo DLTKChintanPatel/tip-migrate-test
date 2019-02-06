@@ -1,3 +1,4 @@
+// LINT_TAG EDC6C573475AE78C87261A7BE5C8FD84EC91BF3FD086F42D74F76209A0D2DFC4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -171,5 +172,12 @@ public class PartNumberResponseDTO extends BaseDTO{
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
     }
+
+    @Override
+    public String toString() {
+        return "PartNumberResponseDTO{" + "businessUnit=" + businessUnit + ", poNumber=" + poNumber + ", poLine=" + poLine + ", partNumber=" + partNumber + ", mfgPartNumber=" + mfgPartNumber + ", partDesc=" + partDesc + ", supplier=" + supplier + ", siteCode=" + siteCode + ", commRefNum=" + commRefNum + ", partRevision=" + partRevision + ", mslLevel=" + mslLevel + ", partBuyer=" + partBuyer + ", traceBySerialNumber=" + traceBySerialNumber + ", traceByLotCode=" + traceByLotCode + ", traceByHeatCode=" + traceByHeatCode + ", traceByDateCode=" + traceByDateCode + ", modelNumber=" + modelNumber + ", partCriticalityCode=" + partCriticalityCode + '}';
+    }
+    
+    
     
 }

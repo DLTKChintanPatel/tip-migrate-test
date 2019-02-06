@@ -1,4 +1,4 @@
-// LINT_TAG 9C59EEC7D51FA549D603F8585B89912024A5C6A90EE8350AC82EB0D7059E315E
+// LINT_TAG 8A99DCB2A81A2A9228CCBE33627BBD53DA9884FD79EF6C5024F9533A09A24E69
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,4 +35,11 @@ public class CaTypeRequestDTO extends BaseRequestDTO {
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CaTypeRequestDTO{" + "type=" + type + '}';
+    }
+    
+    
 }

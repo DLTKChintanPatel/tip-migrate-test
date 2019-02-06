@@ -1,4 +1,4 @@
-// LINT_TAG A4E17068655F234ACD5F232B9C8B48E27D20416C400D728D73EAD3D7498B089B
+// LINT_TAG 2F8C0CA6C5A90200E0218F16D7A07785F56D02154945E12F4915CA1B5C7DBC3D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,4 +35,11 @@ public class CaRequestDTO extends BaseRequestDTO {
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CaRequestDTO{" + "casn=" + casn + '}';
+    }
+    
+    
 }

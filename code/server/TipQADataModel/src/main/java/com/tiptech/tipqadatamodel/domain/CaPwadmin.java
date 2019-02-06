@@ -1,4 +1,4 @@
-// LINT_TAG 2A364D5299BB483204271496C30F9692F995C1F7B467F79F9A40E964FF01674A
+// LINT_TAG 1CAC3D5CA7C39CC72E6A83CD758C9208C7A3A4EC47C3E5F26D2E27D59C84A87F
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -364,6 +364,12 @@ public class CaPwadmin  extends DomainBase {
         this.allowDateActionEdit = allowDateActionEdit;
     }
 
+    @Override
+    public String toString() {
+        return "CaPwadmin{" + "caPwadminPk=" + caPwadminPk + ", securityGroup=" + securityGroup + ", apprOverride=" + apprOverride + ", alwReassign=" + alwReassign + ", alwEditWoRev=" + alwEditWoRev + ", modSpecificMotd=" + modSpecificMotd + ", alwApprGroupAdd=" + alwApprGroupAdd + ", alwRvrsRvsOther=" + alwRvrsRvsOther + ", alwRvrsRvsCls=" + alwRvrsRvsCls + ", businessUnit=" + businessUnit + ", alwClearIfRvrs=" + alwClearIfRvrs + ", alwEditTaskPlanFlw=" + alwEditTaskPlanFlw + ", allowProcWfl=" + allowProcWfl + ", allowProcWcl=" + allowProcWcl + ", allowSubscribeOwnLogin=" + allowSubscribeOwnLogin + ", allowSubscribeAllLogin=" + allowSubscribeAllLogin + ", allowDocumentCreation=" + allowDocumentCreation + ", allowReassignEmailCc=" + allowReassignEmailCc + ", allowProcNew=" + allowProcNew + ", allowProcWca=" + allowProcWca + ", allowFracasReporting=" + allowFracasReporting + ", allowMassEmail=" + allowMassEmail + ", alwProcessRptPrint=" + alwProcessRptPrint + ", alwProcessGridExport=" + alwProcessGridExport + ", allowFullAccessDiscrep=" + allowFullAccessDiscrep + ", allowDateContainEdit=" + allowDateContainEdit + ", allowEditTaskPlanReq=" + allowEditTaskPlanReq + ", allowEarlyEditWclComments=" + allowEarlyEditWclComments + ", allowFirstPassYield=" + allowFirstPassYield + ", allowEditCaAssocDocs=" + allowEditCaAssocDocs + ", allowMassComments=" + allowMassComments + ", allowTaskPlanSequence=" + allowTaskPlanSequence + ", allowEditRiskAssessment=" + allowEditRiskAssessment + ", alwEditWoRevCls=" + alwEditWoRevCls + ", allowTaskPlanWca=" + allowTaskPlanWca + ", allowDateResponseEdit=" + allowDateResponseEdit + ", allowDateExtendedEdit=" + allowDateExtendedEdit + ", allowDateActionEdit=" + allowDateActionEdit + '}';
+    }
+
+    
 }
 
 

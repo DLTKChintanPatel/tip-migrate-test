@@ -1,4 +1,4 @@
-// LINT_TAG 56BDCA4BC48D70716C930D978C3F480CD7A71E42A657D298DBC9553F8F5CD3AF
+// LINT_TAG DD3F52A12C8E326EB9EC005F349CA91AE412C74D4F42DFA62742A311BFCD0A62
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
+import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerDetailReportDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
@@ -1423,4 +1424,20 @@ public class WorkOrderDAO extends BaseDAO {
         return response;
     }
     
+     public List<WorkOrderTravelerDetailReportDTO> getWorkOrderTravelerDetailRepor(String workOrder, String businessUnit) {
+
+        StringBuilder sb = new StringBuilder(2048);
+
+        sb.append("SELECT DISTINCT GWOPS.STEP_ORDER, GWOPS.STEP_ORDER_DESC, GWOPS.OPERATION_CODE, GWOPS.OPERATION_STATUS,GWOPS. WHO_MODIFIED_STEP,GP.OPERATION_DESC\n"
+                + "FROM G_WORK_ORDER_OPERATION_STEPS GWOPS ,G_OPERATION GP\n"
+                + "WHERE  GWOPS.OPERATION_CODE=GP.OPERATION_CODE AND  GWOPS.BUSINESS_UNIT= GP.BUSINESS_UNIT AND GWOPS. WORK_ORDER = :workOrder"
+                + "                AND GWOPS.BUSINESS_UNIT = :businessUnit");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("workOrder", workOrder);
+        List<WorkOrderTravelerDetailReportDTO> responseList = query.list();
+        return responseList;
+    }
 }

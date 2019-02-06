@@ -1,3 +1,4 @@
+// LINT_TAG 35821E4982299EF5B93D16A767960C64298353BB361BBDDFE42AB764DDE01C7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +8,6 @@ package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
@@ -78,4 +78,10 @@ public class ReassignAuditResponseDTO extends BaseDTO {
         this.assignedToName = assignedToName;
     }
 
+    @Override
+    public String toString() {
+        return "ReassignAuditResponseDTO{" + "isSuccess=" + isSuccess + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", revision=" + revision + ", assignedTo=" + assignedTo + ", assignedToName=" + assignedToName + '}';
+    }
+
+    
 }
