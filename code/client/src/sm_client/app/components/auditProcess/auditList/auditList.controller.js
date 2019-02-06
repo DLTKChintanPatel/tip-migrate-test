@@ -1,4 +1,4 @@
-// LINT_TAG 7CABC04C6AC300DE065EB7D66D728A9D8342A2AE369AB4BBDDFE3C3365281B01
+// LINT_TAG E28E1E19B1EAA3080989C8BE9675DD40CA8C426511114A65D9BE7CB4ED028DC7
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -326,8 +326,16 @@ class AuditListController extends AuditProcessController {
                     if(self.auditListGridData.length > 0){
                         self.domain.setSelectedListRow(null);
                         self.domain.currentAuditRecordIndex = 0;
+
+                    } else {
+                        self.clearHeaderInfo(self.parentScope);
                     }
-                    else{self.clearHeaderInfo(self.parentScope);}
+                    if(self.auditListGridData.length == 1) {
+                        self.domain.currentAuditRecordIndex = 0;
+                        let record = self.auditListGridData[0];
+                        self.domain.setSelectedListRow(record);
+                        this.navigateBasedOnStatus(record, self.fromState);
+                    }
                 }
                 $log.info('RESULTS: ', self.auditListGridData);
             });

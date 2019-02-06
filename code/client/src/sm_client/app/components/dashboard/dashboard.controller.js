@@ -1,4 +1,4 @@
-// LINT_TAG AA7FE6B7A3AB31C6D78F1D7EAD6033D2032DB6908BC64798A8C6C696F334DA24
+// LINT_TAG 91826B2C689819B4F64FA8319261B1F965FAE1A8C2513C5C1E5F28F39BBE698E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -57,7 +57,7 @@ class DashboardController extends ComponentController {
         });
 
         $scope.$on('tip:logout', (event) => {
-            $log.info("dashboard tip:logout");
+            $log.info("dashboard tip:logout", event);
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
@@ -132,7 +132,7 @@ class DashboardController extends ComponentController {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.dashboardService.getActionCountGridColumns(self);
-        gridConfig.bindingOptions =  {
+        gridConfig.bindingOptions = {
             dataSource: 'vm.results',
             'editing.allowDeleting': 'vm.actionCountGridCanEdit'
         }
@@ -158,10 +158,9 @@ class DashboardController extends ComponentController {
     }
 
     opListGetGridConfig () {
-        var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.dashboardService.getOpListGridColumns( this.vari[0] );
-        gridConfig.bindingOptions =  {
+        gridConfig.bindingOptions = {
             dataSource: 'vm.results',
             'editing.allowDeleting': 'vm.gridcanedit'
         }
@@ -375,7 +374,7 @@ class DashboardController extends ComponentController {
     */
 
     isUserAllowedToUpdateDashboardPrefs() {
-        return this.domain.allowDashboardConfig || this.userData.restrictSupplier  === null ? true : false;
+        return this.domain.allowDashboardConfig || this.userData.restrictSupplier === null ? true : false;
     }
 
     scrollToChart() {
@@ -578,7 +577,7 @@ class DashboardController extends ComponentController {
             },
             argumentAxis: {
                 title: {
-                    text: this.vari[0][chartDetails.xAxisLabel] || chartDetails.xAxisLabel ||  ''
+                    text: this.vari[0][chartDetails.xAxisLabel] || chartDetails.xAxisLabel || ''
                 },
                 // label: {
                 //     displayMode: 'stagger',
@@ -665,7 +664,7 @@ class DashboardController extends ComponentController {
         let params = {         
         }
         $log.info(this);
-        let moduleName =  this.drilldownTable.moduleName;
+        let moduleName = this.drilldownTable.moduleName;
         let stateToGo = "";
         switch(moduleName){
             case "AM":

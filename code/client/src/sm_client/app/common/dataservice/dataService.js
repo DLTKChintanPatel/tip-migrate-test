@@ -1,4 +1,4 @@
-// LINT_TAG 27CE21D339E3EDA8257987ECD8A75E20E6FEF7C103F296649DEF623E8F6A22D9
+// LINT_TAG C9B188721B678647632033A6DDDF021B9460A8CB0BD647C346D60AB1B9E3079A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5741,7 +5741,7 @@ class DataService {
     }
     
     saveOrUpdateSpcSession(params) {
-        return this.doPut('spc/updateSaveSession',  params);
+        return this.doPut('spc/updateSaveSession', params);
     }
 
     registerSpcNumResult(params) {

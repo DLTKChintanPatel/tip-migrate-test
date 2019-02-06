@@ -1,4 +1,4 @@
-// LINT_TAG E2FC6FCA033702AD3A7FC3FC0305FB5EE2D6B2F4CAE8D55B6B2F5BE3DFEF1977
+// LINT_TAG F277D0665D13054592A8F512C377BD4A6A15EDFF138711994AA9F9EACD260004
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -354,21 +354,14 @@ class NcListController extends NonconformanceController {
                 this.clickTimer = null;
                 this.lastRowCLickedId = e.rowIndex;
                 // console.log('double');
-                self.listGridSelect(e, true);
+                self.listGridSelect(e.data, true);
             } else {
                 this.clickTimer = setTimeout(function () {
                     // console.log('single');
-                    self.listGridSelect(e, false);
+                    self.listGridSelect(e.data, false);
                 }, 350);
             }
             this.lastRowCLickedId = e.rowIndex;
-            // $log.info('onRowClick', e);
-            // if ( gridDoubleClick(e) ) {
-            //     $log.info('gridDoubleClick', e);
-            //     this.listGridSelect(e, true);
-            // } else {
-            //     this.listGridSelect(e, false);
-            // }
         };
         gridConfig.onRowRemoving = (e) => {
             $log.info('onRowRemoving', e);
@@ -443,6 +436,9 @@ class NcListController extends NonconformanceController {
                         self.domain.currentRecordIndex = 0;
                         self.firstLoad = true;
                         self.repaintGrid = true;
+                        if(self.ncListGridData && self.ncListGridData.length == 1) {
+                            this.listGridSelect(self.ncListGridData[0], true);
+                        }
                     }
                     self.domain.listGridLoadModule = self.getCurrentModule(self.$state.current.name);
                     // var dataGrid = getGridInstance(self.ncListGridContainer);
@@ -458,12 +454,11 @@ class NcListController extends NonconformanceController {
         }
     }
 
-    listGridSelect(e, navigateToPage) {
-        $log.info('listGridSelect', e);
-        if (e.key) {
-            var rowData = e.key;
+    listGridSelect(rowData, navigateToPage) {
+        $log.info('listGridSelect', rowData);
+        if (rowData) {
             self = this;
-            this.domain.currentNcRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+            this.domain.currentNcRecordIndex = this.domain.currentGridResults.indexOf(rowData);
             this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentNcRecordIndex];
             self.domain.setSelectedListRow(rowData);
             self.changeSelectedRow();
