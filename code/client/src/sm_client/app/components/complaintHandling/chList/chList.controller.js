@@ -1,4 +1,4 @@
-// LINT_TAG DC17548385684EAF709901C8A360FF30341CC5620F3F2538FBEA75230EBFA361
+// LINT_TAG 10192D2B4A2B4AC0EE9CACE66480EEA08795C1D8F12469F014C20A00AC2F560E
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -11,6 +11,10 @@ class ChListController extends ComplaintHandlingController {
 
         this.location = $location;
         this.fromState = $stateParams.fromState;
+        if($stateParams.data) {
+            this.passedQuery = $stateParams.data.params;
+            $log.info("passedQuery: ", this.passedQuery);
+        }
         this.chListService = chListService;
         this.chListGridContainer = 'chListGridContainer';
         this.chListGenericName = this.enums.COMPLAINT_HANDLING_LIST_GENERIC_NAME;
@@ -87,12 +91,13 @@ class ChListController extends ComplaintHandlingController {
             "radio1": { "val": "SUM", "display": "SUMMARY", "check": true },
             "radio2": { "val": "DET", "display": "DETAIL", "check": false }
         }
+        this.autoload = (this.domain.getChList().length > 0 || this.passedQuery) ? false : true;
         this.queryArg = {
             "queryType": 'CH',
             "accessName": '',
             "useDefault": true,
             "loadFunction": this.loadChListGrid,
-            "autoLoad": this.domain.getChList().length > 0 ? false : true,
+            "autoLoad": this.autoload,
             "ctx": this,
             "addCol": this.addCol
         };
@@ -106,11 +111,12 @@ class ChListController extends ComplaintHandlingController {
                 "store": this.chListGridData,
                 "paginate": false
             });
+        } else if(this.passedQuery) {
+            this.loadChListGrid(this.passedQuery);
         } else {
-            var params;
             if (this.domain.query) {
                 this.queryArg.autoLoad = false;
-                params = this.domain.query;
+                let params = this.domain.query;
                 this.loadChListGrid(params);
             }
         }
@@ -350,11 +356,11 @@ class ChListController extends ComplaintHandlingController {
                 this.clickTimer = null;
                 this.lastRowCLickedId = e.rowIndex;
                 // console.log('double');
-                self.listGridSelect(e, true);
+                self.listGridSelect(e.key, true);
             } else {
                 this.clickTimer = setTimeout(function () {
                     // console.log('single');
-                    self.listGridSelect(e, false);
+                    self.listGridSelect(e.key, false);
                 }, 350);
             }
             this.lastRowCLickedId = e.rowIndex;
@@ -433,6 +439,9 @@ class ChListController extends ComplaintHandlingController {
                         self.domain.currentRecordIndex = 0;
                         self.firstLoad = true;
                         self.repaintGrid = true;
+                        if(data.data.chList && data.data.chList.length == 1) {
+                            this.listGridSelect(data.data.chList[0], true);
+                        }
                     }
                     self.domain.listGridLoadModule = self.getCurrentModule(self.$state.current.name);
                     // var dataGrid = getGridInstance(self.chListGridContainer);
@@ -448,12 +457,12 @@ class ChListController extends ComplaintHandlingController {
         }
     }
 
-    listGridSelect(e, navigateToPage) {
-        $log.info('listGridSelect', e);
-        if (e.key) {
-            var rowData = e.key;
+    listGridSelect(rowData, navigateToPage) {
+        $log.info('listGridSelect', rowData);
+        if (rowData) {
+            //var rowData = e.key;
             self = this;
-            this.domain.currentChRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+            this.domain.currentChRecordIndex = this.domain.currentGridResults.indexOf(rowData);
             this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentChRecordIndex];
             self.domain.setSelectedListRow(rowData);
             self.changeSelectedRow();

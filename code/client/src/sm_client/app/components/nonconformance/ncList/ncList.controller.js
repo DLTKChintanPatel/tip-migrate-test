@@ -1,4 +1,4 @@
-// LINT_TAG 75D60F8CE7E28F5FC1D1B2B2BE962BD51A73823CF891ABF965E1E5154FD7856F
+// LINT_TAG F277D0665D13054592A8F512C377BD4A6A15EDFF138711994AA9F9EACD260004
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -12,6 +12,10 @@ class NcListController extends NonconformanceController {
 
         this.location = $location;
         this.fromState = $stateParams.fromState;
+        if($stateParams.data) {
+            this.passedQuery = $stateParams.data.params;
+            $log.info("passedQuery: ", this.passedQuery);
+        }
         this.ncListService = ncListService;
         this.ncListGridContainer = 'ncListGridContainer';
         this.ncListGenericName = this.enums.NONCONFORMANCE_LIST_GENERIC_NAME;
@@ -82,6 +86,7 @@ class NcListController extends NonconformanceController {
             }
         });
 
+        this.autoLoad = (this.domain.getNcList().length > 0 || this.passedQuery) ? false : true;
         this.addCol = {};
         this.addCol.showLine = { "val": false, "display": "SHOW_LINE_DET" };
         this.addCol.showTrace = { "val": false, "display": "SHOW_TRACE" };
@@ -90,7 +95,7 @@ class NcListController extends NonconformanceController {
             "accessName": '',
             "useDefault": true,
             "loadFunction": this.loadNcListGrid,
-            "autoLoad": this.domain.getNcList().length > 0 ? false : true,
+            "autoLoad": this.autoLoad,
             "ctx": this,
             "addCol": this.addCol
         };
@@ -104,6 +109,8 @@ class NcListController extends NonconformanceController {
                 "store": this.ncListGridData,
                 "paginate": false
             });
+        } else if (this.passedQuery) {
+            this.loadNcListGrid(this.passedQuery);
         } else {
             var params;
             if (this.domain.query) {
@@ -347,21 +354,14 @@ class NcListController extends NonconformanceController {
                 this.clickTimer = null;
                 this.lastRowCLickedId = e.rowIndex;
                 // console.log('double');
-                self.listGridSelect(e, true);
+                self.listGridSelect(e.data, true);
             } else {
                 this.clickTimer = setTimeout(function () {
                     // console.log('single');
-                    self.listGridSelect(e, false);
+                    self.listGridSelect(e.data, false);
                 }, 350);
             }
             this.lastRowCLickedId = e.rowIndex;
-            // $log.info('onRowClick', e);
-            // if ( gridDoubleClick(e) ) {
-            //     $log.info('gridDoubleClick', e);
-            //     this.listGridSelect(e, true);
-            // } else {
-            //     this.listGridSelect(e, false);
-            // }
         };
         gridConfig.onRowRemoving = (e) => {
             $log.info('onRowRemoving', e);
@@ -436,6 +436,9 @@ class NcListController extends NonconformanceController {
                         self.domain.currentRecordIndex = 0;
                         self.firstLoad = true;
                         self.repaintGrid = true;
+                        if(self.ncListGridData && self.ncListGridData.length == 1) {
+                            this.listGridSelect(self.ncListGridData[0], true);
+                        }
                     }
                     self.domain.listGridLoadModule = self.getCurrentModule(self.$state.current.name);
                     // var dataGrid = getGridInstance(self.ncListGridContainer);
@@ -451,12 +454,11 @@ class NcListController extends NonconformanceController {
         }
     }
 
-    listGridSelect(e, navigateToPage) {
-        $log.info('listGridSelect', e);
-        if (e.key) {
-            var rowData = e.key;
+    listGridSelect(rowData, navigateToPage) {
+        $log.info('listGridSelect', rowData);
+        if (rowData) {
             self = this;
-            this.domain.currentNcRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+            this.domain.currentNcRecordIndex = this.domain.currentGridResults.indexOf(rowData);
             this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentNcRecordIndex];
             self.domain.setSelectedListRow(rowData);
             self.changeSelectedRow();

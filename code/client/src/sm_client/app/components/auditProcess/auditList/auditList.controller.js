@@ -1,4 +1,4 @@
-// LINT_TAG 89BB1F31A24572EC98171E2163FE538299391D57338171A09445AD5F9FE81796
+// LINT_TAG E28E1E19B1EAA3080989C8BE9675DD40CA8C426511114A65D9BE7CB4ED028DC7
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -18,6 +18,10 @@ class AuditListController extends AuditProcessController {
         this.pivotGridConfig = null;
         this.auditListService = auditListService;
         this.fromState = $stateParams.fromState;
+        if($stateParams.data) {
+            this.passedQuery = $stateParams.data.params;
+            $log.info("passedQuery: ", this.passedQuery);
+        }
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         this.qyeryButton = false;
         var self = this;
@@ -38,12 +42,13 @@ class AuditListController extends AuditProcessController {
         }
         this.internalUser = (this.userData.restrictSupplier==null? true:false);
 
+        this.autoload = (this.domain.getAuditList().length > 0 || this.passedQuery) ? false : true;
         this.queryArg = {
             queryType: 'AM', 
             accessName: '', 
             useDefault: false, 
             loadFunction: this.loadAuditList, 
-            autoLoad: this.domain.getAuditList().length > 0? false: true,
+            autoLoad: this.autoload,
             ctx: this
         };
 
@@ -51,20 +56,20 @@ class AuditListController extends AuditProcessController {
             this.queryArg.autoLoad = false;
         }
 
-        if ( this.domain.lastQuery && this.domain.getAuditList().length < 0) {
-            this.queryArg.autoLoad = false;
-            this.refreshData();
-        }else{
+        if(this.domain.getAuditList().length > 0) {
             this.auditListGridData = this.domain.getAuditList();
             if(this.auditListGridData && this.auditListGridData.length > 0){
                 this.pivotGridConfig = updatePivotGridConfig(this.auditListGridData);
             }
-        }
-
-        this.mapSource = new DevExpress.data.DataSource({
-            store: this.auditListGridData,
-            paginate: false
-        });
+            this.mapSource = new DevExpress.data.DataSource({
+                store: this.auditListGridData,
+                paginate: false
+            });
+        } else if(this.passedQuery) {
+            this.loadAuditList(this.passedQuery);
+        } else {
+            this.refreshData();
+        }        
         
         $scope.$on('tip:logout', (event) => {
             $log.info("auditList tip:logout");
@@ -321,8 +326,16 @@ class AuditListController extends AuditProcessController {
                     if(self.auditListGridData.length > 0){
                         self.domain.setSelectedListRow(null);
                         self.domain.currentAuditRecordIndex = 0;
+
+                    } else {
+                        self.clearHeaderInfo(self.parentScope);
                     }
-                    else{self.clearHeaderInfo(self.parentScope);}
+                    if(self.auditListGridData.length == 1) {
+                        self.domain.currentAuditRecordIndex = 0;
+                        let record = self.auditListGridData[0];
+                        self.domain.setSelectedListRow(record);
+                        this.navigateBasedOnStatus(record, self.fromState);
+                    }
                 }
                 $log.info('RESULTS: ', self.auditListGridData);
             });
@@ -357,6 +370,7 @@ class AuditListController extends AuditProcessController {
 
     refreshData() {
         if ( this.domain.lastQuery ) {
+            this.queryArg.autoLoad = false;
             this.loadAuditList(this.domain.lastQuery);
         }
     }

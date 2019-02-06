@@ -1,3 +1,4 @@
+// LINT_TAG 9C70C6111AF9B377E04F887354F2131109883FC26BFFDECA80CDED4931A3C283
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -18,7 +19,8 @@ let caList = angular.module('caList', [
         $stateProvider
             .state('app.correctiveaction.calist', {
                 url: '/calist',
-                template: '<calist></calist>'
+                template: '<calist></calist>',
+                params: {data: null}
             });
     })
 .directive('calist', caListComponent)

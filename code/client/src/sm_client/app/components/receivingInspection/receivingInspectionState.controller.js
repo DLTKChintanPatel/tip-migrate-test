@@ -120,6 +120,14 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         return !this.domain.isScreenReadOnly && this.domain.recordIsEdited;
     }
 
+    canDownload(){
+        return !this.domain.recordIsEdited && this.domain.currentRIIndex != 0 && this.domain.currentReceivingInspectionGridResults.length;
+    }
+    
+    downloadReport () {
+    
+    }
+    
     showPreviewCriteria() {
         return !this.objectIsEmpty(this.domain.currentSelectedRI);
     }

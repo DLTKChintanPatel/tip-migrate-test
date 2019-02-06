@@ -1,4 +1,4 @@
-// LINT_TAG 51F7BE066E89F3EE0899017E16B8F04772C6A52FCEFC3E03A8CBA52D822E710D
+// LINT_TAG C9B188721B678647632033A6DDDF021B9460A8CB0BD647C346D60AB1B9E3079A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2156,6 +2156,10 @@ class DataService {
 
     saveUpdateChType(params) {
         return this.doPut('ch/saveUpdateChType', params);
+    }
+
+    getChTypeToCaTypeList(params) {
+        return this.doPut('ch/getChTypeToCaTypeList', params);
     }
 
     getAllocatedBasedOnLetterForProduct(params) {
@@ -5737,7 +5741,7 @@ class DataService {
     }
     
     saveOrUpdateSpcSession(params) {
-        return this.doPut('spc/updateSaveSession',  params);
+        return this.doPut('spc/updateSaveSession', params);
     }
 
     registerSpcNumResult(params) {

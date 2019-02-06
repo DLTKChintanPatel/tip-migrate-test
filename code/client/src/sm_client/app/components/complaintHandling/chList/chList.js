@@ -1,4 +1,4 @@
-// LINT_TAG D4C4F96ED154ECBCF2C1C8580BC61946351AC3155C6397D3EE870B9C40E69CAA
+// LINT_TAG 7C42A83D296D7514F52D52C4D6616D5F1584C3FECB11B50621535351BBEDF1
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -21,7 +21,8 @@ let chList = angular.module('chList', [
         $stateProvider
             .state('app.complainthandling.chlist', {
                 url: '/chlist',
-                template: '<chlist></chlist>'
+                template: '<chlist></chlist>',
+                params: {data: null}
             });
     })
 .directive('chlist', chListComponent)

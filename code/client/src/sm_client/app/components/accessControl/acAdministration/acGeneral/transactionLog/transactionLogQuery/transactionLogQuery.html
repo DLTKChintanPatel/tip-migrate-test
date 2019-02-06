@@ -9,14 +9,21 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-md-3 col-sm-6">
+        <div class="col-md-6 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRANSACTION_DATE}}">{{vm.vari[0].TRANSACTION_DATE}}</label><br><br>
-
-                {{vm.vari[0].FROM}}
-                    <input type="date" class="form-control" ng-model="vm.queryData.fromDate">
-                    {{vm.vari[0].TO}}
+                <div class="row">
+                    <div class="col-md-6 col-sm-6">
+                            {{vm.vari[0].FROM}}
+                            <input type="date" class="form-control" ng-model="vm.queryData.fromDate">
+                        </div>
+                        <div class="col-md-6 col-sm-6">
+                                {{vm.vari[0].TO}}
                     <input type="date" class="form-control" ng-model="vm.queryData.toDate">
+                            </div>
+                        </div>
+                
+                    
             </div>
         </div>
     </div>
