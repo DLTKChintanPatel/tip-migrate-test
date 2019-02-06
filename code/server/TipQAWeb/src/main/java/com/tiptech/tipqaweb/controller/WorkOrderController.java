@@ -1,3 +1,4 @@
+// LINT_TAG 259F824A4AC72E5B370723947AA8899897CED9C96A0227397B654FA3CDA3987D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +7,6 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
 import com.tiptech.tipqadatamodel.dto.WoBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoBOMResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepRelRequestDTO;
@@ -31,7 +30,6 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
-import com.tiptech.tipqaservices.dto.SaveOperationCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusRequestDTO;
@@ -40,10 +38,7 @@ import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
-import com.tiptech.tipqaservices.service.UserInfo;
-import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaservices.service.WorkOrderService;
-import static com.tiptech.tipqaweb.controller.NonconformanceController.logger;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -68,12 +63,6 @@ public class WorkOrderController {
 
     @Autowired
     ItemMasterService itemMasterService;
-
-    @Autowired
-    ValidationService validationService;
-    
-    @Autowired
-    private UserInfo userInfo;
 
     @RequestMapping(value = "/workorder/getserials", method = RequestMethod.PUT)
     public WorkOrderSerialsResponseDTO getWorkOrderSerials(@RequestBody WorkOrderRequestDTO woSerialsReqDTO, HttpServletRequest request) {

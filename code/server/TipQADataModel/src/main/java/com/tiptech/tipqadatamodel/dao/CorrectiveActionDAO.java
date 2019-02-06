@@ -1,4 +1,4 @@
-// LINT_TAG B00EAEB9F2A250A5F3C35E39358F394216B6AC563F1FB36CAF608B51FD177A6
+// LINT_TAG 4BEEB460339CA947BA728463602B2DA30AD36900D0E5F865D8F70949D3A4F507
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2489,7 +2489,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         sql.append("SELECT CASN, \n");
         sql.append("CANUMBER,  \n");
         sql.append("CA_REV,  \n");
-        sql.append("BUSINESS_UNIT, \n");
+        sql.append("CORRECT.BUSINESS_UNIT, \n");
         sql.append("CA_STATUS,  \n");
         sql.append("CA_QTY_NC,  \n");
         sql.append("WORK_ORDER,  \n");
@@ -2502,6 +2502,42 @@ public class CorrectiveActionDAO extends BaseDAO {
         sql.append("CA_DATE_CREAT,  \n");
         sql.append("CA_LOCATION,  \n");
         sql.append("CA_PN, \n");
+        sql.append("CA_NCNUMBER, \n");
+        sql.append("CA_SUMMARY, \n");
+        sql.append("CA_WHO_RESP, \n");
+        sql.append("CA_DEPT_RESP, \n");
+        sql.append("GI.PART_STD_COST, \n");
+        sql.append("CA_LOT_QTY, \n");
+        sql.append("CA_QTY_INSP, \n");
+        sql.append("CA_DRAW_NUM, \n");
+        sql.append("CA_DRAW_REV, \n");
+        sql.append("CUSTOMER_DUE_DATE, \n");
+        sql.append("CA_EFFECTIVITY, \n");
+        sql.append("CA_DATE_EFF, \n");
+        sql.append("CA_FLW_ACTION_DUE, \n");
+        sql.append("CA_TYPE, \n");
+        sql.append("CA_BUYER, \n");
+        sql.append("CA_COMMODITY, \n");
+        sql.append("CA_CONTRACT, \n");
+        sql.append("CA_PROJECT, \n");
+        sql.append("CA_PRIORITY, \n");
+        sql.append("CA_ACTION_BY, \n");
+        sql.append("CA_EFFECT_UNIT, \n");
+        sql.append("CA_EFFECT_QTY, \n");
+        sql.append("CA_REIN_OH, \n");
+        sql.append("CA_REIN_ACC, \n");
+        sql.append("CA_REIN_DISCR, \n");
+        sql.append("CA_FLW_OK, \n");
+        sql.append("CA_FLW_DATE, \n");
+        sql.append("CA_FLW_WHO, \n");
+        sql.append("CA_EXTENSION, \n");
+        sql.append("CA_FACTORY_CODE, \n");
+        sql.append("CA_PN_REV, \n");
+        sql.append("CA_PROGRAMCODE, \n");
+        sql.append("MOD_LINK_FROM, \n");
+        sql.append("MOD_LINK_SN, \n");
+        sql.append("CORRECT.WHO_MODIFIED, \n");
+        sql.append("CORRECT.DATE_MODIFIED, \n");
         sql.append("(SELECT COUNT(1) FROM CALINE_CA_CO WHERE CASN = CORRECT.CASN AND BUSINESS_UNIT = CORRECT.BUSINESS_UNIT) AS CNT_CA_CO,  \n");
         sql.append("(SELECT COUNT(1) FROM CALINE_D WHERE CASN = CORRECT.CASN AND BUSINESS_UNIT = CORRECT.BUSINESS_UNIT) AS CNT_DISCREP,  \n");
         sql.append("(SELECT COUNT(1) FROM CALINE_CLS WHERE CASN = CORRECT.CASN AND BUSINESS_UNIT = CORRECT.BUSINESS_UNIT) AS CNT_CLOSE \n");
@@ -2515,12 +2551,13 @@ public class CorrectiveActionDAO extends BaseDAO {
         sql.append(" \n");
         
         sql.append("FROM CORRECT \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER GI ON CORRECT.CA_PN = GI.PART_NUMBER \n");
         for (String join : qOptions.getJoins()) {
             sql.append(join);
             sql.append("\n");
         }
         
-        sql.append("WHERE BUSINESS_UNIT = :busUnit \n");
+        sql.append("WHERE CORRECT.BUSINESS_UNIT = :busUnit \n");
         for (Map.Entry<String, String> crit : qOptions.getCriteria().entrySet()) {
             if(crit.getValue().contains("%") || crit.getValue().contains("_")) {
                 sql.append("AND ");
@@ -2608,13 +2645,49 @@ public class CorrectiveActionDAO extends BaseDAO {
             }
             dto.setCaLocation((String)item[14]);
             dto.setCaPn((String)item[15]);
-            dto.setCntCaCo(((Number)item[16]).longValue());
-            dto.setCntDiscrep(((Number)item[17]).longValue());
-            dto.setCntClose(((Number)item[18]).longValue());
+            dto.setCaNcnumber((String)item[16]);
+            dto.setCaSummary((String)item[17]);
+            dto.setCaWhoResp((String)item[18]);
+            dto.setCaDeptResp((String)item[19]);
+            dto.setPartStdCost(!isNull(item[20]) ? new BigDecimal(((Number)item[20]).toString()) : null);
+            dto.setCaLotQty(!isNull(item[21]) ? new BigDecimal(((Number)item[21]).toString()) : null);
+            dto.setCaQtyInsp(!isNull(item[22]) ? new BigDecimal(((Number)item[22]).toString()) : null);
+            dto.setCaDrawNum((String)item[23]);
+            dto.setCaDrawRev((String)item[24]);
+            dto.setCustomerDueDate((Date)item[25]);
+            dto.setCaEffectivity((Date)item[26]);
+            dto.setCaDateEff((Date)item[27]);
+            dto.setCaFlwActionDue((Date)item[28]);
+            dto.setCaType((String)item[29]);
+            dto.setCaBuyer((String)item[30]);
+            dto.setCaCommodity((String)item[31]);
+            dto.setCaContract((String)item[32]);
+            dto.setCaProject((String)item[33]);
+            dto.setCaPriority((String)item[34]);
+            dto.setCaActionBy((Date)item[35]);
+            dto.setCaEffectUnit((String)item[36]);
+            dto.setCaEffectQty(!isNull(item[37]) ? new BigDecimal(((Number)item[37]).toString()) : null);
+            dto.setCaReinOh(!isNull(item[38]) ? new BigDecimal(((Number)item[38]).toString()) : null);
+            dto.setCaReinAcc(!isNull(item[39]) ? new BigDecimal(((Number)item[39]).toString()) : null);
+            dto.setCaReinDiscr(!isNull(item[40]) ? new BigDecimal(((Number)item[40]).toString()) : null);
+            dto.setCaFlwOk((String)item[41]);
+            dto.setCaFlwDate((Date)item[42]);
+            dto.setCaFlwWho((String)item[43]);
+            dto.setCaExtension((Date)item[44]);
+            dto.setCaFactoryCode((String)item[45]);
+            dto.setCaPnRev((String)item[46]);
+            dto.setCaProgramcode((String)item[47]);
+            dto.setModLinkFrom((String)item[48]);
+            dto.setModLinkSn(!isNull(item[49]) ? Long.valueOf(((Number)item[49]).toString()) : null);
+            dto.setWhoModified((String)item[50]);
+            dto.setDateModified((Date)item[51]);
+            dto.setCntCaCo(((Number)item[52]).longValue());
+            dto.setCntDiscrep(((Number)item[53]).longValue());
+            dto.setCntClose(((Number)item[54]).longValue());
             
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {
-                int i = 18;
+                int i = 54;
                 for ( SelectDTO s : selects ) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();

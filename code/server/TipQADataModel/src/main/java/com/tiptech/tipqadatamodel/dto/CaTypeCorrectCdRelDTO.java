@@ -1,4 +1,4 @@
-// LINT_TAG 84CF716E766817850F5ACADCC7C1113BDC8397F8CDE6921BDDEC06104F11CF60
+// LINT_TAG C1F803607B741D1A2D13AE037BB9E2CD188E8A25ACD7FE55531A49589FF6ACD1
 package com.tiptech.tipqadatamodel.dto;
 
 public class CaTypeCorrectCdRelDTO {
@@ -54,6 +54,12 @@ public class CaTypeCorrectCdRelDTO {
         this.origBusinessUnit = origBusinessUnit;
     }
 
+    @Override
+    public String toString() {
+        return "CaTypeCorrectCdRelDTO{" + "caTypeCaCdRelPk=" + caTypeCaCdRelPk + ", caType=" + caType + ", correctCode=" + correctCode + ", correctLongDesc=" + correctLongDesc + ", businessUnit=" + businessUnit + ", origBusinessUnit=" + origBusinessUnit + '}';
+    }
+
+    
 
 
 

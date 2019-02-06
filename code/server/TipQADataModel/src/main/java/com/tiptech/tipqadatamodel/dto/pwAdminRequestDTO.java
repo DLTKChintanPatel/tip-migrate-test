@@ -1,3 +1,4 @@
+// LINT_TAG 6DB36B706CE57F7F8A471A70AB117C1692D6BD317C8C0D166C5AE21753C974A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,6 +42,12 @@ public class pwAdminRequestDTO extends BaseRequestDTO{
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "pwAdminRequestDTO{" + "loginId=" + loginId + '}';
+    }
+    
     
     
 }

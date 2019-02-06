@@ -1,4 +1,4 @@
-// LINT_TAG 9AD40F0E8B18FF91BEB128808FE7DD8B3AB89F8326953E3D88F5E69B8B44D522
+// LINT_TAG 3726134224B8FB164D9BB601F87C356CEC4E59EB3DFA53F7CDA782C85B1240A0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -73,6 +73,13 @@ public class GPartCriticality  extends DomainBase {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+    @Override
+    public String toString() {
+        return "GPartCriticality{" + "GPartCriticalityPk=" + GPartCriticalityPk + ", partCriticalityCode=" + partCriticalityCode + ", partCriticalityDesc=" + partCriticalityDesc + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + '}';
+    }
+    
+    
 
 
 

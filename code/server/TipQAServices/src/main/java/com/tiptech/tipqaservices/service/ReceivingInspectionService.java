@@ -1,4 +1,4 @@
-// LINT_TAG 3B9DD2BF9A4DE38C7FAFADF806209DBDA6E6D4E88800624585E2830DA03B6C2
+// LINT_TAG 4ADDD1BBC6AA3DB96E30C0C2A5E573E46106F3C5F272BC64449E1536044EA218
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSampleLetters;
+import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
@@ -2176,6 +2177,13 @@ public class ReceivingInspectionService {
                     riResult.setLoginId(who);
                     riResult.setRevisionDate(now);
                     riResultDAO.saveRiResult(session, riResult);
+                    
+                    if(first.isHasBeenOverridden()) {
+                        long overrideMtsn = memosDAO.updateMemo(session, "RI", first.getOverrideComments(), req.getBusinessUnit(), 0);
+                        GSkillLevelOverride skillOverride = new GSkillLevelOverride("RI_RESULT", riResult.getRiResultPk(), riResult.getRevision(), overrideMtsn, first.getOverrideAttachmentGrp(), first.getWhoApprovedOverride(), now, riResult.getBusinessUnit());
+                        riResultDAO.saveRiResultSkillOverride(session, skillOverride);
+                    }
+                    
                 }
 
                 for(RICriteriaRecordDTO rec : critData) {

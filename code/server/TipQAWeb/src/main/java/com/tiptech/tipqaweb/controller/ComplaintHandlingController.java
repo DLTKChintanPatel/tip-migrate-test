@@ -1,4 +1,4 @@
-// LINT_TAG 49A21DA8A736C0C8338D349C0DF1BC4AFD336C8C1A0D3C7E6A85B2E1EAFCFC51
+// LINT_TAG 591609442D5D1AD48271BA130C21809DE9ABC01AAA9BEE062523E79885461486
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,6 +53,8 @@ import com.tiptech.tipqaservices.dto.ChTypeSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCaTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCaTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToCaTypeSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToCaTypeSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ComplaintCodeForChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintHandlingDTO;
 import com.tiptech.tipqaservices.dto.GetChLetterTypeListResponseDTO;
@@ -594,6 +596,21 @@ public class ComplaintHandlingController {
             }
         } catch (Exception e) {
             response = new ChTypeToCaTypeListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/saveUpdateChTypeToCaType", method = RequestMethod.PUT)
+    public ChTypeToCaTypeSaveUpdateResponseDTO saveUpdateChTypeToCaType(@RequestBody ChTypeToCaTypeSaveUpdateRequestDTO request) {
+        ChTypeToCaTypeSaveUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.saveUpdateChTypeToCaType(request);
+            }
+        } catch (Exception e) {
+            response = new ChTypeToCaTypeSaveUpdateResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

@@ -1,3 +1,4 @@
+// LINT_TAG 956C455334D583E6185F4798FAA57F000EC661BA96094A911DB409681FE4B147
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,5 +46,12 @@ public class AmAuditToPartGroupSaveOrDeleteRequestDTO extends BaseDTO{
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "AmAuditToPartGroupSaveOrDeleteRequestDTO{" + "amAuditToPartGrp=" + amAuditToPartGrp + ", amsn=" + amsn + '}';
+    }
+   
+   
     
 }

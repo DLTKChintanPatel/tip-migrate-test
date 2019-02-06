@@ -1,3 +1,4 @@
+// LINT_TAG C66C5C91E7C5C63F31C4035838485EA8BB65DC8B9511E8F49EBAFAC40B5D7E9E
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.Correct;
@@ -64,4 +65,10 @@ public class CAApprovalCommentsRequestDTO {
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CAApprovalCommentsRequestDTO{" + "casn=" + casn + ", businessUnit=" + businessUnit + ", approvalDescription=" + approvalDescription + ", approvalMtsn=" + approvalMtsn + ", caRecord=" + caRecord + '}';
+    }
+    
 }

@@ -1,4 +1,4 @@
-// LINT_TAG D4BE38C3C5FD954ED48BA7498C4B5D16F8288517879187BDEB69632EDD6FBB4E
+// LINT_TAG C8E6B498F422F194AFF3B04373E9CB2FBB8CB8A58A2F77B5C23A7068095B48FA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,9 @@ import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
 import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.ChTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+
+import static com.tiptech.tipqadatamodel.util.DbOperationUtil.QueryCondition;
+import static com.tiptech.tipqadatamodel.util.DbOperationUtil.ConditionType;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.dto.ChApprovalGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChComplaintFindFormDTO;
@@ -46,6 +49,7 @@ import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.GetChVoidComplaintRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.util.DbOperationUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.lang.reflect.InvocationTargetException;
@@ -1813,18 +1817,23 @@ public class ComplaintHandlingDAO extends BaseDAO {
     }
 
     public List<ChTypeCaTypeRel> getChTypeToCaTypeList(String chType, List<String> businessUnitList) {
-        Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<ChTypeCaTypeRel> criteria = builder.createQuery(ChTypeCaTypeRel.class);
-        Root<ChTypeCaTypeRel> root = criteria.from(ChTypeCaTypeRel.class);
-        List<Predicate> predicates = new ArrayList<>(2);
+        List<QueryCondition> conditions = new ArrayList<>(2);
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "chType", chType));
 
-        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
-        predicates.add(builder.equal(root.get("chType"), chType));
+        return DbOperationUtil.queryList(ChTypeCaTypeRel.class, conditions, sessionFactory.getCurrentSession());
+    }
 
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        List<ChTypeCaTypeRel> relList = session.createQuery(criteria).getResultList();
+    public void saveUpdateChTypeToCaType(ChTypeCaTypeRel chTypeCaTypeRel) throws Exception {
+        DbOperationUtil.saveOrUpdateEntity(chTypeCaTypeRel, sessionFactory.openSession());
+    }
 
-        return relList;
+    public ChTypeCaTypeRel getChTypeCaTypeRel(String chType, String caType, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>(3);
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "chType", chType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "caType", caType));
+
+        return DbOperationUtil.querySingle(ChTypeCaTypeRel.class, conditions, sessionFactory.getCurrentSession());
     }
 }

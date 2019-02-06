@@ -1,4 +1,4 @@
-// LINT_TAG E91348BFC2387CDC877F13EE7C88534A7051B32706B4D0F2BDF52F60D5D62567
+// LINT_TAG A07D8A21061B508E04DA916DE88DFA24859470281D18C3CC9EE8BF232C125083
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -139,6 +139,11 @@ public class CaAging  extends DomainBase {
     
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    @Override
+    public String toString() {
+        return "CaAging{" + "caAgingPk=" + caAgingPk + ", casn=" + casn + ", actionDate=" + actionDate + ", beforeStat=" + beforeStat + ", afterStat=" + afterStat + ", afterResp=" + afterResp + ", afterDept=" + afterDept + ", actionBy=" + actionBy + ", revision=" + revision + ", prevActionDate=" + prevActionDate + ", delayMin=" + delayMin + ", agingMtsn=" + agingMtsn + ", businessUnit=" + businessUnit + '}';
     }
 
 

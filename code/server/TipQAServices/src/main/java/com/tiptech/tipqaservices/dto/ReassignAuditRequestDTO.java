@@ -1,3 +1,4 @@
+// LINT_TAG 3874B4CB248E20C401A8B6DC6AD6E5D789BC3890EB8C5DA0E5A14D171116EB2B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,4 +43,11 @@ public class ReassignAuditRequestDTO {
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "ReassignAuditRequestDTO{" + "amsn=" + amsn + ", assignTo=" + assignTo + '}';
+    }
+    
+    
 }

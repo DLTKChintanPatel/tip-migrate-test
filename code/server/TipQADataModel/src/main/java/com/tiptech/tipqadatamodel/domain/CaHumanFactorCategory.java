@@ -1,4 +1,4 @@
-// LINT_TAG C3EF4C7F5BD9EF26CDD56371AFDDD06A7C27D661A6679BF5F66BE671C5FFF45B
+// LINT_TAG 43989CB256507713E1DE2AE8D3D45C7D91736FE124989B5DED89B6E74B311B22
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -74,6 +74,12 @@ public class CaHumanFactorCategory  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
+    @Override
+    public String toString() {
+        return "CaHumanFactorCategory{" + "caHumanFactorCategoryPk=" + caHumanFactorCategoryPk + ", humanFactorCategory=" + humanFactorCategory + ", humanFactorCategoryDesc=" + humanFactorCategoryDesc + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + '}';
+    }
+
+    
 
 
 

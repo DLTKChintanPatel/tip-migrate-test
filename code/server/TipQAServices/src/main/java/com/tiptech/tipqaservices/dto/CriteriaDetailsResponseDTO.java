@@ -1,3 +1,4 @@
+// LINT_TAG 786E59C4D6F0C5A791BEECA30AFE46390E5DB947C91FADE4C32D4FE3DBAFE5F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -104,6 +105,12 @@ public class CriteriaDetailsResponseDTO {
     public void setRowOrder(long rowOrder) {
         this.rowOrder = rowOrder;
     }
+
+    @Override
+    public String toString() {
+        return "CriteriaDetailsResponseDTO{" + "amResult=" + amResult + ", critDesc=" + critDesc + ", instMtsn=" + instMtsn + ", attachmentGrp=" + attachmentGrp + ", minScore=" + minScore + ", maxScore=" + maxScore + ", weight=" + weight + ", passFailRequired=" + passFailRequired + ", processCode=" + processCode + ", rowOrder=" + rowOrder + '}';
+    }
+    
     
     
 }

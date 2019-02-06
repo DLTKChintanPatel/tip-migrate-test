@@ -1,4 +1,4 @@
-// LINT_TAG 481F0D1D8F68715C8DBAB7C83B72C3AC3D4A9D850B86029CCBA7E26D890D3E6E
+// LINT_TAG 4A0174CA295B2D019F56CF1450F206F82556C2F66097F5A3AFB22F8F789FF682
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -320,7 +320,12 @@ public class CaTaskPlan  extends DomainBase {
         this.taskSequence = taskSequence;
     }
 
+    @Override
+    public String toString() {
+        return "CaTaskPlan{" + "caTaskPlanPk=" + caTaskPlanPk + ", tpsn=" + tpsn + ", parentTpsn=" + parentTpsn + ", casn=" + casn + ", caLetter=" + caLetter + ", businessUnit=" + businessUnit + ", correctCode=" + correctCode + ", correctLongDesc=" + correctLongDesc + ", taskPlanMtsn=" + taskPlanMtsn + ", attachGrpTaskPlan=" + attachGrpTaskPlan + ", isTaskPlanTextRevised=" + isTaskPlanTextRevised + ", correctOrPrevent=" + correctOrPrevent + ", assignTo=" + assignTo + ", daysRequired=" + daysRequired + ", dateActionDue=" + dateActionDue + ", dateExtended=" + dateExtended + ", extendedBy=" + extendedBy + ", dateVerified=" + dateVerified + ", verifiedBy=" + verifiedBy + ", nextEscDate=" + nextEscDate + ", lastEscLoginid=" + lastEscLoginid + ", revision=" + revision + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", taskId=" + taskId + ", predecessorId=" + predecessorId + ", caLetterOrd=" + caLetterOrd + ", followupMtsn=" + followupMtsn + ", attachGrpFollowup=" + attachGrpFollowup + ", isFollowupTextRevised=" + isFollowupTextRevised + ", escsn=" + escsn + ", taskSequence=" + taskSequence + '}';
+    }
 
+  
 
 
 }

@@ -1,3 +1,4 @@
+// LINT_TAG C2CD7E079DABC9BDC47414D913091CA65D94442D164B2AA955A3C179914C6719
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,6 +71,11 @@ public class AmTypeDTO {
 
     public void setTypeAdmin(String typeAdmin) {
         this.typeAdmin = typeAdmin;
+    }
+
+    @Override
+    public String toString() {
+        return "AmTypeDTO{" + "auditTypeCode=" + auditTypeCode + ", businessUnit=" + businessUnit + ", typeRev=" + typeRev + ", typeDesc=" + typeDesc + ", typeAdmin=" + typeAdmin + ", reqPassFail=" + reqPassFail + '}';
     }
     
     

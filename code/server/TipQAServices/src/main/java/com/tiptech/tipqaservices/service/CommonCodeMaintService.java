@@ -1,4 +1,4 @@
-// LINT_TAG 80A30541871E83022DB2347D1AB5F909ACF7231F0A89A62B87DF5EB6351F9547
+// LINT_TAG 8E9AADC16CC973D1272D20A29AA288A9C8C0C062F1AC42BC87B7CCB897F757CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4857,14 +4857,7 @@ public class CommonCodeMaintService {
     public List<String> getAllTablesName() {
 
         List<String> list = tablesNameDAO.getAllTablesName();
-        //generate csv file for the list of tables
-        /*
-         * try{ for(String tableName:list){
-         * tablesNameDAO.writeCSVFile(tableName);
-         * tablesNameDAO.readCSVFile(tableName); //stop after first iteration
-         * for demo purpose break; } }catch(Exception e){ e.printStackTrace(); } */
-        tablesNameDAO.saveDataToDatabase("D:\\pankaj\\Personal\\GT_COMM_TO_CRIT.csv");
-
+        
         return list;
     }
 //    public String saveCSVToDatabase(String fileName){
