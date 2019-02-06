@@ -1,4 +1,4 @@
-// LINT_TAG D05E844B0CCD27DFF750C5384B86D31097188747067C8E5B8293CFD89C866D8D
+// LINT_TAG 7791CDB804A0CA4A9ABBE70273A5543B69439A645EE37D14A2A5CA3404F57E6D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -176,6 +176,23 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         }
     }
 
+    caCodeModified(){
+        this.dataModified();
+        if(this.ncType.ncShowCcDesc == 'T' && this.ncLineItem.caCode != ''){   
+            this.getCauseCodeDesc();
+        }
+    }
+
+    corrCodeModified(){
+        this.dataModified();
+        if(this.ncType.ncShowCaDesc == 'T' && this.ncLineItem.corrCode != ''){
+            this.getCorrCodeDesc();
+        }
+        
+    }
+
+
+
     drilldownRevisedBy() {
         this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
@@ -238,7 +255,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "bindValue":         "caCode",
                 "codePropertyName":  "causeCode",
                 "descriptionPropertyName":  "causeLongDesc",
-                "ngChangeEventName": "dataModified",
+                "ngChangeEventName": "caCodeModified",
                 "drawRedBorder":     false
             },
             {
@@ -253,7 +270,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "bindValue":         "corrCode",
                 "codePropertyName":  "correctCode",
                 "descriptionPropertyName":  "correctLongDesc",
-                "ngChangeEventName": "dataModified",
+                "ngChangeEventName": "corrCodeModified",
                 "drawRedBorder":     false
             },
             {
@@ -493,6 +510,24 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         if ( this.ncLineItem.isCaTextRevised == 'T' ) {
             this.domain.setMemoText( this.ncLineItem.correctMtsn, this.ncLineItem.correctiveActionDescription );
         }
+    }
+
+    getCauseCodeDesc(){
+        for(var i=0; i< this.ncData.ncCauseCodes.length; i++){
+            if(this.ncData.ncCauseCodes[i].causeCode == this.ncLineItem.caCode){
+                this.ncLineItem.causeDescription = ( this.ncLineItem.causeDescription || '' ) + '\n' + ( this.ncData.ncCauseCodes[i].causeLongDesc || '' );
+            }
+        }
+        this.ncLineItem.isTextRevised = 'T';
+    }
+
+    getCorrCodeDesc(){
+        for(var i=0; i< this.ncData.ncCaCodes.length; i++){
+            if(this.ncData.ncCaCodes[i].correctCode == this.ncLineItem.corrCode){
+                this.ncLineItem.correctiveActionDescription = ( this.ncLineItem.correctiveActionDescription || '' ) + '\n' + ( this.ncData.ncCaCodes[i].correctLongDesc || '' );
+            }
+        }
+        this.ncLineItem.isTextRevised = 'T';
     }
 
     loadMemoTextForLetter () {

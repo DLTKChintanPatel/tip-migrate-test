@@ -1,4 +1,4 @@
-// LINT_TAG C0B9DC3EB8F1F7DBC06950D40FF35C57F2C87F03EBF32CDE673078A612245134
+// LINT_TAG 8A37EEC044BDB426A5983462F8C68C598DA7F85232546EED9AC419D87B61D178
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -214,6 +214,7 @@ class AppController extends ComponentController {
                     "gtAccessMap": null,
                     "gtPwadmin": null
                 }
+                this.getUserFavorites();
                 $scope.$apply();
             } else {
                 //If userData does not returned from the server try again
@@ -1039,7 +1040,7 @@ class AppController extends ComponentController {
         this.setToSelectedFavoriteMenu(this.favorite.caMenu);
         this.setToSelectedFavoriteMenu(this.favorite.chMenu);
         this.setToSelectedFavoriteMenu(this.favorite.dmMenu);
-        this.setToSelectedFavoriteMenu(this.favorite.gtMenu);
+        // this.setToSelectedFavoriteMenu(this.favorite.gtMenu);
         this.setToSelectedFavoriteMenu(this.favorite.ipMenu);
         this.setToSelectedFavoriteMenu(this.favorite.ncMenu);
         this.setToSelectedFavoriteMenu(this.favorite.smMenu);
@@ -1165,7 +1166,7 @@ class AppController extends ComponentController {
                 this.setSelectedFavoriteMenu(ldata.caMenu, this.favorite.caMenu);
                 this.setSelectedFavoriteMenu(ldata.chMenu, this.favorite.chMenu);
                 this.setSelectedFavoriteMenu(ldata.dmMenu, this.favorite.dmMenu);
-                this.setSelectedFavoriteMenu(ldata.gtMenu, this.favorite.gtMenu);
+                // this.setSelectedFavoriteMenu(ldata.gtMenu, this.favorite.gtMenu);
                 this.setSelectedFavoriteMenu(ldata.ipMenu, this.favorite.ipMenu);
                 this.setSelectedFavoriteMenu(ldata.ncMenu, this.favorite.ncMenu);
                 this.setSelectedFavoriteMenu(ldata.smMenu, this.favorite.smMenu);
@@ -1179,7 +1180,7 @@ class AppController extends ComponentController {
     }
 
     setSelectedFavoriteMenu(selectedMenu, defaultMenu) {
-        if (selectedMenu) {
+        if (selectedMenu && defaultMenu) {
             for (var i = 0; i < defaultMenu.length; i++) {
                 for (var j = 0; j < selectedMenu.length; j++) {
                     if ((defaultMenu[i].keyId == selectedMenu[j].keyId) && (selectedMenu[j].markedFavorite == true)) {

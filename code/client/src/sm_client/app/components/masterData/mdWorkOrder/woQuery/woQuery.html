@@ -23,9 +23,13 @@
                 </span>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
-                <label for="mdWOStatus">{{vm.vari[0].WO_STATUS}}</label>
-                <select ng-model="vm.dataObject.mdWOStatus" class="form-control input-sm" ng-options="woStatus.code as woStatus.name for woStatus in vm.workOrderStatusList"></select>
-                
+                <label for="multipleSelect">{{vm.vari[0].WO_STATUS}}</label>
+                <button type="button" class="btn-sm btn-default" ng-click="vm.selectAllOpenStatus()">{{vm.toggleBtn}}</button>
+                <select multiple name="multipleSelect" id="multipleSelect" ng-model="vm.dataObject.mdWOStatus">
+                    <option value="REL">{{vm.vari[0].REL}}</option>
+                    <option value="WIP">{{vm.vari[0].WIP}}</option>
+                    <option value="CLS">{{vm.vari[0].NC_STATUS_CLS}}</option>
+                </select>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdWOType">{{vm.vari[0].WORK_ORDER_TYPE}}</label>
