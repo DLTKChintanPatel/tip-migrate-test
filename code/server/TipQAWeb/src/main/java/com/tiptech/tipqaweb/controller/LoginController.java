@@ -1,4 +1,4 @@
-// LINT_TAG BAD5E1820F4367AD8B8BB302DF8B8788C6B2EB0DB6722E917417158451A13978
+// LINT_TAG 118D3D9EF5256BA4188F7FB5938D7418B8549B0AB8D6A91160CA7E4B10FD020E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
@@ -30,7 +30,6 @@ import com.tiptech.tipqaservices.service.TransactionLogService;
 import com.tiptech.tipqaservices.service.UserInfo;
 //import com.tiptech.tipqaservices.service.SrAgentService;
 import com.tiptech.tipqaservices.service.UserService;
-import com.tiptech.tipqaweb.aspect.Loggable;
 import com.tiptech.tipqaweb.security.TipUser;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -481,7 +480,6 @@ public class LoginController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "/getBUObj", method = RequestMethod.PUT)
     public BusinessUnitDTO getBUObj(@RequestBody getBUObjectRequestDTO getBUObjectRequest) {
         BusinessUnitDTO resp = null;
