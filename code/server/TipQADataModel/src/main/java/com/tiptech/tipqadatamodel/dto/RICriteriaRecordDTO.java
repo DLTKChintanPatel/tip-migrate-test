@@ -1,4 +1,4 @@
-// LINT_TAG FC4611270E1BC58CC8FE929F31B3902A9DDF132940882BD530799BDAD586608C
+// LINT_TAG 2FCABB409887969CF422D9E4E0D14D80ABE45C216AD4DA700F12E919DAB4CDBF
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -70,8 +70,46 @@ public class RICriteriaRecordDTO {
     private Long numberRowsPerPiece;
     private String toleranceType;
     private Long spcCritSn;
+    
+    //fields for validation 
+    private boolean hasBeenOverridden;
+    private String overrideComments;
+    private Long overrideAttachmentGrp; 
+    private String whoApprovedOverride;
 
     public RICriteriaRecordDTO() {
+    }
+
+    public String getWhoApprovedOverride() {
+        return whoApprovedOverride;
+    }
+
+    public void setWhoApprovedOverride(String whoApprovedOverride) {
+        this.whoApprovedOverride = whoApprovedOverride;
+    }
+
+    public boolean isHasBeenOverridden() {
+        return hasBeenOverridden;
+    }
+
+    public void setHasBeenOverridden(boolean hasBeenOverridden) {
+        this.hasBeenOverridden = hasBeenOverridden;
+    }
+
+    public String getOverrideComments() {
+        return overrideComments;
+    }
+
+    public void setOverrideComments(String overrideComments) {
+        this.overrideComments = overrideComments;
+    }
+
+    public Long getOverrideAttachmentGrp() {
+        return overrideAttachmentGrp;
+    }
+
+    public void setOverrideAttachmentGrp(Long overrideAttachmentGrp) {
+        this.overrideAttachmentGrp = overrideAttachmentGrp;
     }
 
     public String getCritCode() {
