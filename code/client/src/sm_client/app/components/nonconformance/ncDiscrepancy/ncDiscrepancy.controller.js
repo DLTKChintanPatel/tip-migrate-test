@@ -1,4 +1,4 @@
-// LINT_TAG 5BD99D43B5E82C0E885ACE85DA599567AA55DA75DC3913DE81F9CA7D89FB2685
+// LINT_TAG FA9679AEAE59446FFD2BBF26B79012E7F7449171913AA6BEEBECD64AEDFC7076
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -354,6 +354,20 @@ class ncDiscrepancyController extends NonconformanceController {
         }
     }
 
+    defectCodeModified(){
+        this.dataModified();
+        if ( this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.defectCode != '' ) {
+            this.getDefectCodeDesc();
+        }
+    }
+
+    causeCodeModified(){
+        this.dataModified();
+        if ( this.ncType.ncShowCcDesc == 'T' && this.ncLineItem.causeCode != '' ) {
+            this.getCauseCodeDesc();
+        } 
+    }
+
     drilldownRevisedBy () {
         this.viewInfoDrilldown( this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
@@ -392,7 +406,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "bindValue":         "defectCode",
                 "codePropertyName":  "defectCode",
                 "descriptionPropertyName":  "defLongDesc",
-                "ngChangeEventName": "dataModified",
+                "ngChangeEventName": "defectCodeModified",
                 "drawRedBorder":     false
             },
             
@@ -470,7 +484,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 //"inputBindValue":    "causeCodeDescription",
                 "codePropertyName":  "causeCode",
                 "descriptionPropertyName":  "causeLongDesc",
-                "ngChangeEventName": "dataModified",
+                "ngChangeEventName": "causeCodeModified",
                 "drawRedBorder":     false
             },
             {
@@ -1773,8 +1787,11 @@ class ncDiscrepancyController extends NonconformanceController {
                 "ncInvestigation":            ''
             };
         if ( this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.ncLetter == 'A' ) {
-            this.ncLineItem.ncDesc = this.ncRecord.ncSummary;
+            this.ncLineItem.ncDesc = angular.copy(this.ncRecord.ncSummary);
             this.ncLineItem.isTextRevised = 'T';
+        }
+        if ( this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.defectCode != '' ) {
+            this.getDefectCodeDesc();
         }
         if ( this.ncType.forceCcPre ) {
             this.ncLineItem.causeCode = this.ncType.forceCcPre;
@@ -1794,6 +1811,24 @@ class ncDiscrepancyController extends NonconformanceController {
         this.updateViews();
         this.creatingNc = false;
         this.domain.isNcUpdating = true;
+    }
+
+    getDefectCodeDesc(){
+        for(var i=0; i< this.ncData.ncDefectCodes.length; i++){
+            if(this.ncData.ncDefectCodes[i].defectCode == this.ncLineItem.defectCode){
+                this.ncLineItem.ncDesc = ( this.ncLineItem.ncDesc || '' ) + '\n' + ( this.ncData.ncDefectCodes[i].defLongDesc || '' );
+            }
+        }
+        this.ncLineItem.isTextRevised = 'T';
+    }
+
+    getCauseCodeDesc(){
+        for(var i=0; i< this.ncData.ncCauseCodes.length; i++){
+            if(this.ncData.ncCauseCodes[i].causeCode == this.ncLineItem.causeCode){
+                this.ncLineItem.causeCodeDescription = ( this.ncLineItem.causeCodeDescription || '' ) + '\n' + ( this.ncData.ncCauseCodes[i].causeLongDesc || '' );
+            }
+        }
+        this.ncLineItem.isTextRevised = 'T';
     }
 
     clickDelete () {
@@ -1984,13 +2019,13 @@ class ncDiscrepancyController extends NonconformanceController {
                     //     this.ncData.nclines[lineIndex].ncDesc = '';
                     // }
                 }else{
-                    this.ncData.nclines[lineIndex].ncDesc = '';
+                    this.ncData.nclines[lineIndex].ncDesc = this.ncLineItem.ncDesc ? this.ncLineItem.ncDesc : '';
                 }
                 deferred.resolve( [] );
             }
         } else {
             if ( this.ncData.nclines[lineIndex].nclineMtsn == 0 ) {
-                this.ncData.nclines[lineIndex].ncDesc = '';
+                this.ncData.nclines[lineIndex].ncDesc = this.ncLineItem.ncDesc ? this.ncLineItem.ncDesc : '';
             }
             deferred.resolve( [] );
         }

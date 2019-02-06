@@ -1,0 +1,105 @@
+// LINT_TAG 47D2D3BF6E61BA5018123625C9A12F19AB29225F20AE62FD278ADAAF23B7EAD7
+'use strict';
+var parentScope = {};
+var currentScope = {};
+
+import lodash from "lodash";
+import Enums from '../../enums';
+class ShopFloorExecutionModuleController {
+    constructor($stateParams, $state, $q, $scope, dataService, messageDialogBoxService) {
+        this.name = 'shopFloorExecutionModule';
+        this.dataService = dataService;
+        this.scope = $scope;
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.enums = new Enums();
+        currentScope = this;
+    }
+
+    processDataFromResponse(data) {
+        if(!data.sfePwadmin) {
+            data.sfePwadmin = {};
+        }
+        data.sfePwadmin.modSpecificMotd = data.sfePwadmin.modSpecificMotd == 'F' ? false : true;
+        data.sfePwadmin.allowViewWorkOrderNotes = data.sfePwadmin.allowViewWorkOrderNotes == 'F' ? false : true;
+        data.sfePwadmin.allowViewNonconformTab = data.sfePwadmin.allowViewNonconformTab == 'F' ? false : true;
+        data.sfePwadmin.allowViewAllWorkOrderTime = data.sfePwadmin.allowViewAllWorkOrderTime == 'T' ? true : false;
+        data.sfePwadmin.workAssignmentsByDept = data.sfePwadmin.workAssignmentsByDept == 'T' ? true : false;
+        data.sfePwadmin.workAssignmentsSupBy = data.sfePwadmin.workAssignmentsSupBy == 'T' ? true : false;
+        data.sfePwadmin.shopFloorInspection = data.sfePwadmin.shopFloorInspection == 'T' ? true : false;
+        data.sfePwadmin.shopFloorManufacturing = data.sfePwadmin.shopFloorManufacturing == 'T' ? true : false; 
+        data.sfePwadmin.shopFloorOther = data.sfePwadmin.shopFloorOther == 'T' ? true : false;
+        
+        return data;
+    }
+
+    processRequestForSave(shopFloorExecution) {
+        shopFloorExecution.modSpecificMotd = shopFloorExecution.modSpecificMotd == false ? 'F' : 'T';
+        shopFloorExecution.allowViewWorkOrderNotes = shopFloorExecution.allowViewWorkOrderNotes == false ? 'F' : 'T';
+        shopFloorExecution.allowViewNonconformTab = shopFloorExecution.allowViewNonconformTab == false ? 'F' : 'T';
+        shopFloorExecution.allowViewAllWorkOrderTime = shopFloorExecution.allowViewAllWorkOrderTime == true ? 'T' : 'F';
+        shopFloorExecution.workAssignmentsByDept = shopFloorExecution.workAssignmentsByDept == true ? 'T' : 'F';
+        shopFloorExecution.workAssignmentsSupBy = shopFloorExecution.workAssignmentsSupBy == true ? 'T' : 'F';
+        shopFloorExecution.shopFloorInspection = shopFloorExecution.shopFloorInspection == true ? 'T' : 'F';
+        shopFloorExecution.shopFloorManufacturing = shopFloorExecution.shopFloorManufacturing == true ? 'T' : 'F'; 
+        shopFloorExecution.shopFloorOther = shopFloorExecution.shopFloorOther == true ? 'T' : 'F';
+
+        if (!shopFloorExecution.securityGroup) shopFloorExecution.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
+        if (!shopFloorExecution.businessUnit) shopFloorExecution.businessUnit = this.userData.businessUnit;
+        return shopFloorExecution;
+    }
+
+    initializeData() {
+        this.shopFloorExecution = {};
+        let params = {
+            securityGroup: parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            businessUnit: this.userData.businessUnit,
+            moduleType: parentScope.domain.currentSelectedModule
+        }
+
+        let self = this;
+        this.dataService.getModuleSetupData(params).then(result => {
+            let data = result.data;
+            if(data.message){
+                this.showWarningMessage(data.message);
+            } else if (data) {
+                data.sfePwadmin = data.sfePwadmin;
+                data = this.processDataFromResponse(data);
+                self.shopFloorExecution = data.sfePwadmin;
+                angular.element("#shopFloorExecutionModule").modal("show");
+            }
+        });
+    }
+
+    performUpdate() {
+        let requestShopFloorExecution = this.processRequestForSave(lodash.cloneDeep(this.shopFloorExecution));
+        let params = {
+            sfePwadmin: requestShopFloorExecution
+        }
+
+        this.dataService.saveOrUpdateShopFloorExecutionModule(params).then(result => {
+            let data = result.data;
+            if(data.message){
+                this.showWarningMessage(data.message);
+            } else if (data && data.sfePwadmin) {
+                angular.element('#shopFloorExecutionModule').modal('hide');
+            }
+        });
+    }
+    
+    showWarningMessage(keyFori18nTranslation) {
+        let translatedi18nPropertyValue = keyFori18nTranslation.trim();
+        if (this.vari[0][translatedi18nPropertyValue]) {
+            translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
+        }
+        this.messageDialogBoxService.show(translatedi18nPropertyValue, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+}
+
+export function openShopFloorExecutionModule(pageScope) {
+    parentScope = pageScope;
+    currentScope.initializeData();
+}
+
+export default ShopFloorExecutionModuleController;

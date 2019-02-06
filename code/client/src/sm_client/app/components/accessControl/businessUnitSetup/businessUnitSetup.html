@@ -64,6 +64,11 @@
                     {{vm.vari[0].INTEGRATION}}
                 </a>
         </li>
+        <li id="buInterface" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'" role="presentation" ui-sref-active="active">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].INTERFACE}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" ui-sref="app.accesscontrol.businessunitsetup.businessunitinterface">
+                    {{vm.vari[0].INTERFACE}}
+                </a>
+        </li>
         <li id="buSetup" role="presentation" ui-sref-active="active">
             <a id="tab_3" ng-attr-title="{{vm.vari[0].BU_SETUP}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.accesscontrol.businessunitsetup.businessunitsetupdetails">
                     {{vm.vari[0].BU_SETUP}}

@@ -1,4 +1,4 @@
-// LINT_TAG B13716B3802FCE28895231E42151B506FBB4E5A349AADAB6E04A89296B85CA17
+// LINT_TAG CB219DFF14529FFF297DB6340568C82853C5052F6A91828F79C02CF18502CE67
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -26,7 +26,8 @@ class WOQueryController extends MasterDataController {
 
         var self = this;
         this.userData = this.dataService.getUser().getUserData();
-
+        this.allOpenStatusSelected = true;
+        this.toggleBtn = this.vari[0].CLEAR;
         $scope.$on('tip:logout', () => {
             $log.info("woQuery tip:logout");
             self.removeOrAddListeners(false);
@@ -55,21 +56,22 @@ class WOQueryController extends MasterDataController {
     }
 
     loadPreQueryData() {
-        this.workOrderStatusList = [
-            {
-                "name": "REL Released",
-                "code": "REL"
-            },
-            {
-                "name": "WIP Work In Progress",
-                "code": "WIP"
-            },
-            {
-                "name": "CLS Closed",
-                "code": "CLS"
-            }
-        ];
-        this.dataObject.mdWOStatus = this.workOrderStatusList[0].code;
+        this.dataObject.mdWOStatus = ["REL","WIP"];
+        // this.workOrderStatusList = [
+        //     {
+        //         "name": "REL Released",
+        //         "code": "REL"
+        //     },
+        //     {
+        //         "name": "WIP Work In Progress",
+        //         "code": "WIP"
+        //     },
+        //     {
+        //         "name": "CLS Closed",
+        //         "code": "CLS"
+        //     }
+        // ];
+        //this.dataObject.mdWOStatus = this.workOrderStatusList[0].code;
         this.dataObject.mdActive = true;
         this.dataObject.mdCurrentSNAssignment = true;
         let params = {
@@ -247,7 +249,7 @@ class WOQueryController extends MasterDataController {
             "businessUnit": this.userData.businessUnit ? this.userData.businessUnit : null,
             "RStatus": this.dataObject.mdActive ? 'A' : 'I',
             "workOrder": this.dataObject.mdWorkOrder ? this.dataObject.mdWorkOrder : null,
-            "workOrderStatus": this.dataObject.mdWOStatus ? this.dataObject.mdWOStatus : null,
+            "workOrderStatus": this.dataObject.mdWOStatus ? this.dataObject.mdWOStatus : [],
             "workOrderType": this.dataObject.mdWOType ? this.dataObject.mdWOType : null,
             "partNumber": this.dataObject.mdPartNumber ? this.dataObject.mdPartNumber : null,
             "partRevision": this.dataObject.mdPartRevision ? this.dataObject.mdPartRevision : null,
@@ -290,7 +292,7 @@ class WOQueryController extends MasterDataController {
 
     clearAllFields() {
         this.dataObject.mdWorkOrder = "";
-        this.dataObject.mdWOStatus = "";
+        this.dataObject.mdWOStatus = [];
         this.dataObject.mdWOType = "";
         this.dataObject.mdPartNumber = "";
         this.dataObject.mdPartRevision = "";
@@ -328,6 +330,19 @@ class WOQueryController extends MasterDataController {
         this.dataObject.mdWOTemplateUsed = "";
         this.dataObject.mdWOTemplateRev = "";
         this.dataObject.mdRoutingType = "";
+    }
+
+    selectAllOpenStatus(){
+        if(!this.allOpenStatusSelected){
+            this.dataObject.mdWOStatus = ["REL","WIP"];
+            this.allOpenStatusSelected = true;
+            this.toggleBtn = this.vari[0].CLEAR;
+        }else{
+            this.dataObject.mdWOStatus = [];
+            this.toggleBtn = this.vari[0].ALL_OPEN;
+            this.allOpenStatusSelected = false;
+        }
+
     }
 
 

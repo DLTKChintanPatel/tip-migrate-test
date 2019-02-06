@@ -1,4 +1,4 @@
-// LINT_TAG 75D60F8CE7E28F5FC1D1B2B2BE962BD51A73823CF891ABF965E1E5154FD7856F
+// LINT_TAG E2FC6FCA033702AD3A7FC3FC0305FB5EE2D6B2F4CAE8D55B6B2F5BE3DFEF1977
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -12,6 +12,10 @@ class NcListController extends NonconformanceController {
 
         this.location = $location;
         this.fromState = $stateParams.fromState;
+        if($stateParams.data) {
+            this.passedQuery = $stateParams.data.params;
+            $log.info("passedQuery: ", this.passedQuery);
+        }
         this.ncListService = ncListService;
         this.ncListGridContainer = 'ncListGridContainer';
         this.ncListGenericName = this.enums.NONCONFORMANCE_LIST_GENERIC_NAME;
@@ -82,6 +86,7 @@ class NcListController extends NonconformanceController {
             }
         });
 
+        this.autoLoad = (this.domain.getNcList().length > 0 || this.passedQuery) ? false : true;
         this.addCol = {};
         this.addCol.showLine = { "val": false, "display": "SHOW_LINE_DET" };
         this.addCol.showTrace = { "val": false, "display": "SHOW_TRACE" };
@@ -90,7 +95,7 @@ class NcListController extends NonconformanceController {
             "accessName": '',
             "useDefault": true,
             "loadFunction": this.loadNcListGrid,
-            "autoLoad": this.domain.getNcList().length > 0 ? false : true,
+            "autoLoad": this.autoLoad,
             "ctx": this,
             "addCol": this.addCol
         };
@@ -104,6 +109,8 @@ class NcListController extends NonconformanceController {
                 "store": this.ncListGridData,
                 "paginate": false
             });
+        } else if (this.passedQuery) {
+            this.loadNcListGrid(this.passedQuery);
         } else {
             var params;
             if (this.domain.query) {

@@ -1,4 +1,4 @@
-// LINT_TAG 56B24DEBEAA49C849C00B4A52536D52D212C7B5C470CD0DC0742BB3271EE0DC
+// LINT_TAG C3D15B952D5065684EA95F0532C68361259CB4447122CC6CE790DB89B0F26D3B
 'use strict';
 
 class Enums {
@@ -163,6 +163,9 @@ class Enums {
         /** Dashboard */
         this.DATAMANAGER_GRID_GENERIC_NAME = 'datamanagergrid';
         this.CHARTWIZARD_GRID_GENERIC_NAME = 'chartwizardgrid';
+        this.DASHBOARD_CNT_GRID_CONTAINER = 'dashboardActionCountContainter';
+        this.DASHBOARD_CNT_GRID_GENERIC_NAME = 'dashboardActionCount';
+        
 
         this.QEBase = [
             {
@@ -862,6 +865,10 @@ class Enums {
         this.CA_TASK_PLAN_TEMPLATE_RESULT_LIST_GRID_CONTAINER = "caTaskPlanTemplateResultListGridContainer";
         this.CA_TASK_PLAN_TEMPLATE_RESULT_LIST_GENERIC_NAME = "caTaskPlanTemplateResultListGenericName";
         this.MD_CONTRACT_CODE_TO_PROGRAM_RELATION_GRID_CONTAINER = 'mdContractCodeToProgramRelationGridListContainer';
+
+        // CH Type
+        this.CH_TYPE_REL_CA_TYPE_GRID_CONTAINER = 'chTypeRelCaTypeGridContainer';
+        this.CH_TYPE_REL_CA_TYPE_GRID_GENERIC_NAME = 'chTypeRelCaTypeGridGenericName';
     }
 }
 

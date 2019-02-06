@@ -1,4 +1,4 @@
-// LINT_TAG DC17548385684EAF709901C8A360FF30341CC5620F3F2538FBEA75230EBFA361
+// LINT_TAG 16A96CAC81EBEECAAB72B14149281BB6780DBD9D27F16F99C644D5F8F1A31032
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -11,6 +11,10 @@ class ChListController extends ComplaintHandlingController {
 
         this.location = $location;
         this.fromState = $stateParams.fromState;
+        if($stateParams.data) {
+            this.passedQuery = $stateParams.data.params;
+            $log.info("passedQuery: ", this.passedQuery);
+        }
         this.chListService = chListService;
         this.chListGridContainer = 'chListGridContainer';
         this.chListGenericName = this.enums.COMPLAINT_HANDLING_LIST_GENERIC_NAME;
@@ -87,12 +91,13 @@ class ChListController extends ComplaintHandlingController {
             "radio1": { "val": "SUM", "display": "SUMMARY", "check": true },
             "radio2": { "val": "DET", "display": "DETAIL", "check": false }
         }
+        this.autoload = (this.domain.getChList().length > 0 || this.passedQuery) ? false : true;
         this.queryArg = {
             "queryType": 'CH',
             "accessName": '',
             "useDefault": true,
             "loadFunction": this.loadChListGrid,
-            "autoLoad": this.domain.getChList().length > 0 ? false : true,
+            "autoLoad": this.autoload,
             "ctx": this,
             "addCol": this.addCol
         };
@@ -106,11 +111,12 @@ class ChListController extends ComplaintHandlingController {
                 "store": this.chListGridData,
                 "paginate": false
             });
+        } else if(this.passedQuery) {
+            this.loadChListGrid(this.passedQuery);
         } else {
-            var params;
             if (this.domain.query) {
                 this.queryArg.autoLoad = false;
-                params = this.domain.query;
+                let params = this.domain.query;
                 this.loadChListGrid(params);
             }
         }
