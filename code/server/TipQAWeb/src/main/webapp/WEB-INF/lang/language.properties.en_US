@@ -9129,3 +9129,4 @@ WORK_ASSIGNMENT_PRIVILEGES = Work Assignment Privileges
 BY_DEPARTMENT = By Department
 SUPERVISED_BY = Supervised By
 SHOP_FLOOR_USER_PERSONNEL_TYPE = Shop Floor User Personnel Type
+LINKED_SEQUENCE_NUMBER = Linked Sequence Number
