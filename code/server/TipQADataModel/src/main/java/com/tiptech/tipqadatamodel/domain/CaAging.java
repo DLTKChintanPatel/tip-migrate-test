@@ -141,6 +141,11 @@ public class CaAging  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
+    @Override
+    public String toString() {
+        return "CaAging{" + "caAgingPk=" + caAgingPk + ", casn=" + casn + ", actionDate=" + actionDate + ", beforeStat=" + beforeStat + ", afterStat=" + afterStat + ", afterResp=" + afterResp + ", afterDept=" + afterDept + ", actionBy=" + actionBy + ", revision=" + revision + ", prevActionDate=" + prevActionDate + ", delayMin=" + delayMin + ", agingMtsn=" + agingMtsn + ", businessUnit=" + businessUnit + '}';
+    }
+
 
 
 

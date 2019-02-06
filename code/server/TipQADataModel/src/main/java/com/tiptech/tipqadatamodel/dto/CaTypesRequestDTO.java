@@ -30,5 +30,12 @@ public class CaTypesRequestDTO {
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CaTypesRequestDTO{" + "businessUnit=" + businessUnit + '}';
+    }
+    
+    
     
 }

@@ -55,7 +55,12 @@ public class CaTypeCategoryCdRelDTO  {
         this.origBusinessUnit = origBusinessUnit;
     }
 
+    @Override
+    public String toString() {
+        return "CaTypeCategoryCdRelDTO{" + "caTypeCategoryCdRelPk=" + caTypeCategoryCdRelPk + ", caType=" + caType + ", caCategory=" + caCategory + ", categoryDesc=" + categoryDesc + ", businessUnit=" + businessUnit + ", origBusinessUnit=" + origBusinessUnit + '}';
+    }
 
+    
 
 
 }

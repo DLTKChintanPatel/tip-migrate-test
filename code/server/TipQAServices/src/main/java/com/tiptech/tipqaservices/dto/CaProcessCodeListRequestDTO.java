@@ -44,4 +44,11 @@ public class CaProcessCodeListRequestDTO extends BaseRequestDTO {
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CaProcessCodeListRequestDTO{" + "caType=" + caType + ", useCaToProcess=" + useCaToProcess + '}';
+    }
+    
+    
 }

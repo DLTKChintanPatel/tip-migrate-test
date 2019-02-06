@@ -83,7 +83,12 @@ public class GRiskAssessmentLevel  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
+    @Override
+    public String toString() {
+        return "GRiskAssessmentLevel{" + "GRiskAssessmentLevelPk=" + GRiskAssessmentLevelPk + ", riskAssessmentLevel=" + riskAssessmentLevel + ", riskAssessmentDescription=" + riskAssessmentDescription + ", displayOrder=" + displayOrder + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + '}';
+    }
 
+    
 
 
 }

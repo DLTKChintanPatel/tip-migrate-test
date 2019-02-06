@@ -681,4 +681,11 @@ public class CaCreateOrUpdateRequestDTO {
         this.dateExtendedComments = dateExtendedComments;
     }
 
+    @Override
+    public String toString() {
+        return "CaCreateOrUpdateRequestDTO{" + "loginId=" + loginId + ", isCaCreating=" + isCaCreating + ", isCaUpdating=" + isCaUpdating + ", isCaDeleting=" + isCaDeleting + ", userAcceptedAllWarnings=" + userAcceptedAllWarnings + ", businessUnit=" + businessUnit + ", correct=" + correct + ", followupText=" + followupText + ", effectivenessText=" + effectivenessText + ", dateExtendedComments=" + dateExtendedComments + '}';
+    }
+    
+    
+
 }

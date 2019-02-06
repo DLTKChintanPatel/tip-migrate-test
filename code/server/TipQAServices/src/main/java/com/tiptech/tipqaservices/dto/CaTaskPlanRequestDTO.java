@@ -48,4 +48,11 @@ public class CaTaskPlanRequestDTO {
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CaTaskPlanRequestDTO{" + "businessUnit=" + businessUnit + ", casn=" + casn + ", letters=" + letters + '}';
+    }
+    
+    
 }

@@ -35,5 +35,12 @@ public class CaApprovalsListRequestDTO {
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CaApprovalsListRequestDTO{" + "casn=" + casn + ", businessUnit=" + businessUnit + '}';
+    }
+    
+    
     
 }

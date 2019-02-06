@@ -42,5 +42,12 @@ public class CaTypesForAmRequestDTO {
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CaTypesForAmRequestDTO{" + "amType=" + amType + ", amTypeRev=" + amTypeRev + '}';
+    }
+    
+    
     
 }

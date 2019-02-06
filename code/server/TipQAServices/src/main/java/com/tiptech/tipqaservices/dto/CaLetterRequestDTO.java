@@ -35,4 +35,11 @@ public class CaLetterRequestDTO extends BaseRequestDTO {
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CaLetterRequestDTO{" + "configName=" + configName + '}';
+    }
+    
+    
 }

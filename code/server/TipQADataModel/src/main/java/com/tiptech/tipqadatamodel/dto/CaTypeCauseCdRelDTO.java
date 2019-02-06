@@ -57,7 +57,12 @@ public class CaTypeCauseCdRelDTO  extends DomainBase {
         this.origBusinessUnit = origBusinessUnit;
     }
 
+    @Override
+    public String toString() {
+        return "CaTypeCauseCdRelDTO{" + "caTypeCcCdRelPk=" + caTypeCcCdRelPk + ", caType=" + caType + ", causeCode=" + causeCode + ", causeLongDesc=" + causeLongDesc + ", businessUnit=" + businessUnit + ", origBusinessUnit=" + origBusinessUnit + '}';
+    }
 
+    
 
 
 }

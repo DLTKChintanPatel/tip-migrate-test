@@ -124,6 +124,11 @@ public class GCaCode  extends DomainBase {
         this.appliesToSpr = appliesToSpr;
     }
 
+    @Override
+    public String toString() {
+        return "GCaCode{" + "GCaCodePk=" + GCaCodePk + ", correctCode=" + correctCode + ", correctLongDesc=" + correctLongDesc + ", ncTrace=" + ncTrace + ", caTrace=" + caTrace + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + ", chTrace=" + chTrace + ", appliesToFracas=" + appliesToFracas + ", appliesToSpr=" + appliesToSpr + '}';
+    }
+
 
 
 

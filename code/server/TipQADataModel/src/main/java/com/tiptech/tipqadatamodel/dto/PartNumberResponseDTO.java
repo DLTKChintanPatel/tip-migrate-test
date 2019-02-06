@@ -171,5 +171,12 @@ public class PartNumberResponseDTO extends BaseDTO{
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
     }
+
+    @Override
+    public String toString() {
+        return "PartNumberResponseDTO{" + "businessUnit=" + businessUnit + ", poNumber=" + poNumber + ", poLine=" + poLine + ", partNumber=" + partNumber + ", mfgPartNumber=" + mfgPartNumber + ", partDesc=" + partDesc + ", supplier=" + supplier + ", siteCode=" + siteCode + ", commRefNum=" + commRefNum + ", partRevision=" + partRevision + ", mslLevel=" + mslLevel + ", partBuyer=" + partBuyer + ", traceBySerialNumber=" + traceBySerialNumber + ", traceByLotCode=" + traceByLotCode + ", traceByHeatCode=" + traceByHeatCode + ", traceByDateCode=" + traceByDateCode + ", modelNumber=" + modelNumber + ", partCriticalityCode=" + partCriticalityCode + '}';
+    }
+    
+    
     
 }

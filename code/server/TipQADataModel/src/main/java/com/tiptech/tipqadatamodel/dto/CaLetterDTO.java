@@ -192,6 +192,13 @@ public class CaLetterDTO {
     public void setCloseTextUpdated(boolean closeTextUpdated) {
         this.closeTextUpdated = closeTextUpdated;
     }
+
+    @Override
+    public String toString() {
+        return "CaLetterDTO{" + "caLetterPk=" + caLetterPk + ", configName=" + configName + ", addressLine1=" + addressLine1 + ", addressLine2=" + addressLine2 + ", addressLine3=" + addressLine3 + ", attention=" + attention + ", salutation=" + salutation + ", subjectLine=" + subjectLine + ", compClose=" + compClose + ", allowSign=" + allowSign + ", author=" + author + ", authTitle=" + authTitle + ", introMtsn=" + introMtsn + ", closeMtsn=" + closeMtsn + ", revisedBy=" + revisedBy + ", revisionDate=" + revisionDate + ", actionOrResponse=" + actionOrResponse + ", businessUnit=" + businessUnit + ", introText=" + introText + ", introTextUpdated=" + introTextUpdated + ", closeText=" + closeText + ", closeTextUpdated=" + closeTextUpdated + '}';
+    }
+    
+    
 }
 
 

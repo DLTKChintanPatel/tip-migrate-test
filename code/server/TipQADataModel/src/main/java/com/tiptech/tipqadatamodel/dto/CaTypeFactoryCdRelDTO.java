@@ -53,6 +53,13 @@ public class CaTypeFactoryCdRelDTO {
     public void setOrigBusinessUnit(String origBusinessUnit) {
         this.origBusinessUnit = origBusinessUnit;
     }
+
+    @Override
+    public String toString() {
+        return "CaTypeFactoryCdRelDTO{" + "caTypeFactoryCodeRelPk=" + caTypeFactoryCodeRelPk + ", caType=" + caType + ", factoryCode=" + factoryCode + ", factoryDesc=" + factoryDesc + ", businessUnit=" + businessUnit + ", origBusinessUnit=" + origBusinessUnit + '}';
+    }
+    
+    
 }
 
 

@@ -71,6 +71,13 @@ public class CaTypeStdLnRelDTO {
     public void setAttachmentGrpTemplate(long attachmentGrpTemplate) {
         this.attachmentGrpTemplate = attachmentGrpTemplate;
     }
+
+    @Override
+    public String toString() {
+        return "CaTypeStdLnRelDTO{" + "caTypeStdLnRelPk=" + caTypeStdLnRelPk + ", caType=" + caType + ", messagenum=" + messagenum + ", standMessMtsn=" + standMessMtsn + ", businessUnit=" + businessUnit + ", origBusinessUnit=" + origBusinessUnit + ", attachmentGrp=" + attachmentGrp + ", attachmentGrpTemplate=" + attachmentGrpTemplate + '}';
+    }
+    
+    
 }
 
 

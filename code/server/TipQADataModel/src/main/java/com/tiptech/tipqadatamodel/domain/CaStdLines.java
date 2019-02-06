@@ -90,7 +90,12 @@ public class CaStdLines  extends DomainBase {
         this.RStatus = RStatus;
     }
 
+    @Override
+    public String toString() {
+        return "CaStdLines{" + "caStdLinesPk=" + caStdLinesPk + ", messagenum=" + messagenum + ", standMessMtsn=" + standMessMtsn + ", businessUnit=" + businessUnit + ", attachmentGrp=" + attachmentGrp + ", attachmentGrpTemplate=" + attachmentGrpTemplate + ", RStatus=" + RStatus + '}';
+    }
 
+    
 
 
 }

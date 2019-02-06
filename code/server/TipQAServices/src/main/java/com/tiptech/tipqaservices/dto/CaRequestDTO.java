@@ -35,4 +35,11 @@ public class CaRequestDTO extends BaseRequestDTO {
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CaRequestDTO{" + "casn=" + casn + '}';
+    }
+    
+    
 }

@@ -67,4 +67,11 @@ public class PartNumberRequestDTO {
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "PartNumberRequestDTO{" + "supplierNum=" + supplierNum + ", businessUnit=" + businessUnit + ", poNumber=" + poNumber + ", poLine=" + poLine + ", releaseNum=" + releaseNum + '}';
+    }
+    
+    
 }

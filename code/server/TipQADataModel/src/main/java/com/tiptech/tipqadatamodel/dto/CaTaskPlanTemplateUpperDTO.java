@@ -74,5 +74,12 @@ public class CaTaskPlanTemplateUpperDTO {
     public void setDateModified(Date dateModified){
         this.dateModified = dateModified;
     }
+
+    @Override
+    public String toString() {
+        return "CaTaskPlanTemplateUpperDTO{" + "templateUlsn=" + templateUlsn + ", templateName=" + templateName + ", templateDesc=" + templateDesc + ", businessUnit=" + businessUnit + ", whoModified=" + whoModified + ", dateModified=" + dateModified + '}';
+    }
+    
+    
     
 }

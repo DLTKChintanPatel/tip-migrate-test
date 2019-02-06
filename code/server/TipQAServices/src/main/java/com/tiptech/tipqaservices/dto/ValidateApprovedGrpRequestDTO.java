@@ -72,5 +72,12 @@ public class ValidateApprovedGrpRequestDTO {
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "ValidateApprovedGrpRequestDTO{" + "loginid=" + loginid + ", responsibleForAppr=" + responsibleForAppr + ", businessUnit=" + businessUnit + ", passwd=" + passwd + ", userChanged=" + userChanged + ", moduleName=" + moduleName + '}';
+    }
+    
+    
     
 }

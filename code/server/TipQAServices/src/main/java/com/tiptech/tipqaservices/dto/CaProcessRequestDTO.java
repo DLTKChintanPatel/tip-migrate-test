@@ -149,5 +149,12 @@ public class CaProcessRequestDTO extends CaBaseDTO{
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CaProcessRequestDTO{" + "nextState=" + nextState + ", currentState=" + currentState + ", caType=" + caType + ", locateCode=" + locateCode + ", enableApprovalByLocateCode=" + enableApprovalByLocateCode + ", isCreateApprovalGroup=" + isCreateApprovalGroup + ", groupId=" + groupId + ", caWhoResp=" + caWhoResp + ", approvalStatus=" + approvalStatus + ", caApprPk=" + caApprPk + ", isInternalUser=" + isInternalUser + ", asmntOrder=" + asmntOrder + ", revision=" + revision + ", isInsert=" + isInsert + '}';
+    }
+    
+    
     
 }

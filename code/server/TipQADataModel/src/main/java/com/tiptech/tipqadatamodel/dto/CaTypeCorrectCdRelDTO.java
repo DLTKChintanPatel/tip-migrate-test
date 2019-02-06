@@ -54,6 +54,12 @@ public class CaTypeCorrectCdRelDTO {
         this.origBusinessUnit = origBusinessUnit;
     }
 
+    @Override
+    public String toString() {
+        return "CaTypeCorrectCdRelDTO{" + "caTypeCaCdRelPk=" + caTypeCaCdRelPk + ", caType=" + caType + ", correctCode=" + correctCode + ", correctLongDesc=" + correctLongDesc + ", businessUnit=" + businessUnit + ", origBusinessUnit=" + origBusinessUnit + '}';
+    }
+
+    
 
 
 

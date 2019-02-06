@@ -105,8 +105,13 @@ public class CaAppr  extends DomainBase {
         this.linkedApprGroup = linkedApprGroup;
     }
 
+    @Override
+    public String toString() {
+        return "CaAppr{" + "caApprPk=" + caApprPk + ", casn=" + casn + ", presp=" + presp + ", revision=" + revision + ", datetimeAppr=" + datetimeAppr + ", approvedby=" + approvedby + ", approvalStatus=" + approvalStatus + ", asmntOrder=" + asmntOrder + ", businessUnit=" + businessUnit + ", linkedApprGroup=" + linkedApprGroup + '}';
+    }
 
 
+  
 
 }
 
