@@ -25,5 +25,11 @@ public class GOperationStatusDTO {
     public void setStatusCodeDesc(String statusCodeDesc) {
         this.statusCodeDesc = statusCodeDesc;
     }
+
+    @Override
+    public String toString() {
+        return "GOperationStatusDTO{" + "statusCode=" + statusCode + ", statusCodeDesc=" + statusCodeDesc + '}';
+    }
+    
     
 }

@@ -45,5 +45,12 @@ public class AmAuditToPartGroupSaveOrDeleteRequestDTO extends BaseDTO{
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "AmAuditToPartGroupSaveOrDeleteRequestDTO{" + "amAuditToPartGrp=" + amAuditToPartGrp + ", amsn=" + amsn + '}';
+    }
+   
+   
     
 }

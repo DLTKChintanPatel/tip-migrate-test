@@ -71,6 +71,11 @@ public class AmTypeDTO {
     public void setTypeAdmin(String typeAdmin) {
         this.typeAdmin = typeAdmin;
     }
+
+    @Override
+    public String toString() {
+        return "AmTypeDTO{" + "auditTypeCode=" + auditTypeCode + ", businessUnit=" + businessUnit + ", typeRev=" + typeRev + ", typeDesc=" + typeDesc + ", typeAdmin=" + typeAdmin + ", reqPassFail=" + reqPassFail + '}';
+    }
     
     
     

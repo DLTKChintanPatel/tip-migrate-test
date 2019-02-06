@@ -79,5 +79,12 @@ public class SavedCriteriaListRequestDTO {
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "SavedCriteriaListRequestDTO{" + "amSn=" + amSn + ", businessUnit=" + businessUnit + ", auditTypeCode=" + auditTypeCode + ", loginId=" + loginId + ", lockRecord=" + lockRecord + ", auditTypeRev=" + auditTypeRev + '}';
+    }
+    
+    
     
 }

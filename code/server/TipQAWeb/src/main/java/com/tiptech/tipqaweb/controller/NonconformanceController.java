@@ -98,6 +98,7 @@ import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.StandardClosureService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.ValidationService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 //import com.tiptech.tipqaweb.aspect.Loggable;
 import java.util.ArrayList;
 import java.util.List;
@@ -1453,6 +1454,7 @@ public class NonconformanceController {
         return response;
     }
 
+    @Loggable
     @RequestMapping(value = "nc/pwAdmin", method = RequestMethod.PUT)
     public @ResponseBody
     ncPwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {

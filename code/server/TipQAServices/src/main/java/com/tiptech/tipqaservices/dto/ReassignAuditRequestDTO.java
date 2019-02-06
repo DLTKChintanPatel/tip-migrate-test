@@ -42,4 +42,11 @@ public class ReassignAuditRequestDTO {
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "ReassignAuditRequestDTO{" + "amsn=" + amsn + ", assignTo=" + assignTo + '}';
+    }
+    
+    
 }

@@ -355,4 +355,10 @@ public class AuditListResultDTO {
         this.additionalFields = additionalFields;
     }
 
+    @Override
+    public String toString() {
+        return "AuditListResultDTO{" + "amsn=" + amsn + ", auditType=" + auditType + ", scheduledDate=" + scheduledDate + ", dateStarted=" + dateStarted + ", dateCompleted=" + dateCompleted + ", auditStatus=" + auditStatus + ", supplier=" + supplier + ", supplierName=" + supplierName + ", project=" + project + ", location=" + location + ", factoryCode=" + factoryCode + ", passFail=" + passFail + ", inspBy=" + inspBy + ", inspByName=" + inspByName + ", assignedTo=" + assignedTo + ", assignedToName=" + assignedToName + ", toBeAudited=" + toBeAudited + ", toBeAuditedName=" + toBeAuditedName + ", businessUnit=" + businessUnit + ", revision=" + revision + ", auditPerformedBy=" + auditPerformedBy + ", auditperformedByName=" + auditperformedByName + ", programCode=" + programCode + ", auditTypeRev=" + auditTypeRev + ", customerNumber=" + customerNumber + ", customerName=" + customerName + ", siteCode=" + siteCode + ", summary=" + summary + ", scheduleComments=" + scheduleComments + ", auditApproved=" + auditApproved + ", whoApproved=" + whoApproved + ", dateApproved=" + dateApproved + ", contract=" + contract + ", priorityRating=" + priorityRating + ", isAuditViewOnly=" + isAuditViewOnly + ", additionalFields=" + additionalFields + '}';
+    }
+
+    
 }

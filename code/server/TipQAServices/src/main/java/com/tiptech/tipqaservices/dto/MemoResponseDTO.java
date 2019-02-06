@@ -33,4 +33,11 @@ public class MemoResponseDTO extends MemoRequestDTO {
     public void setMemoHtml(String memoHtml) {
         this.memoHtml = memoHtml;
     }
+
+    @Override
+    public String toString() {
+        return "MemoResponseDTO{" + "ipMemoTextPk=" + ipMemoTextPk + ", text=" + text + ", memoHtml=" + memoHtml + '}';
+    }
+    
+    
 }

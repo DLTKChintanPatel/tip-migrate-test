@@ -29,5 +29,12 @@ public class AuditTypesRequestDTO {
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "AuditTypesRequestDTO{" + "businessUnit=" + businessUnit + '}';
+    }
+    
+    
     
 }

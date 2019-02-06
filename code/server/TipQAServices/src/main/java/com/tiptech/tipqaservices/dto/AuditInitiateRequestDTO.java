@@ -111,5 +111,12 @@ public class AuditInitiateRequestDTO {
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "AuditInitiateRequestDTO{" + "amsn=" + amsn + ", supplier=" + supplier + ", siteCode=" + siteCode + ", project=" + project + ", locationCode=" + locationCode + ", factoryCode=" + factoryCode + ", auditType=" + auditType + ", typeRev=" + typeRev + ", businessUnit=" + businessUnit + ", partNumber=" + partNumber + '}';
+    }
+    
+    
     
 }

@@ -41,6 +41,12 @@ public class pwAdminRequestDTO extends BaseRequestDTO{
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "pwAdminRequestDTO{" + "loginId=" + loginId + '}';
+    }
+    
     
     
 }

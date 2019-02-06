@@ -111,6 +111,7 @@ import com.tiptech.tipqaservices.service.CorrectiveActionReportService;
 import com.tiptech.tipqaservices.service.CorrectiveActionService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
@@ -762,6 +763,7 @@ public class CorrectiveActionController {
         }
     }
 
+    @Loggable
     @RequestMapping(value = "/ca/pwAdmin", method = RequestMethod.PUT)
     public @ResponseBody
     caPwAdminResponseDTO getPwadmin(@RequestBody pwAdminRequestDTO request) {

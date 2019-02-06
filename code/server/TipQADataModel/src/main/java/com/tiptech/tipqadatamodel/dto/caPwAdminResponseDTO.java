@@ -29,6 +29,12 @@ public class caPwAdminResponseDTO extends BaseDTO{
     public void setMessage(String message) {
         this.message = message;
     }
+
+    @Override
+    public String toString() {
+        return "caPwAdminResponseDTO{" + "caPwadmin=" + caPwadmin + '}';
+    }
+   
     
     
 }

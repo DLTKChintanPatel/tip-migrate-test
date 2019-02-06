@@ -80,4 +80,11 @@ public class SaveAuditRequestDTO {
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "SaveAuditRequestDTO{" + "loginId=" + loginId + ", businessUnit=" + businessUnit + ", amSn=" + amSn + ", inspMtsn=" + inspMtsn + ", auditRemarksText=" + auditRemarksText + ", attachmentGrp=" + attachmentGrp + '}';
+    }
+    
+    
 }

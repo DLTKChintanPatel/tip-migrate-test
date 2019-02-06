@@ -78,4 +78,10 @@ public class ReassignAuditResponseDTO extends BaseDTO {
         this.assignedToName = assignedToName;
     }
 
+    @Override
+    public String toString() {
+        return "ReassignAuditResponseDTO{" + "isSuccess=" + isSuccess + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", revision=" + revision + ", assignedTo=" + assignedTo + ", assignedToName=" + assignedToName + '}';
+    }
+
+    
 }

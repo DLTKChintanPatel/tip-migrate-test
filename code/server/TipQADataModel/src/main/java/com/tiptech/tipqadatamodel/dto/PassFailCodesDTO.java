@@ -29,5 +29,11 @@ public class PassFailCodesDTO {
     public void setPfCodeStaus(String pfCodeStaus) {
         this.pfCodeStaus = pfCodeStaus;
     }
+
+    @Override
+    public String toString() {
+        return "PassFailCodesDTO{" + "pfCode=" + pfCode + ", pfCodeStaus=" + pfCodeStaus + '}';
+    }
+    
     
 }
