@@ -1,4 +1,4 @@
-// LINT_TAG 23C62B716C6099AD09B5264F463CC6189DB9530F94BFDBA4E049C5C71B37614A
+// LINT_TAG C34D6F3030BEE07FEA36FE1B1417FCEF7BA6CFB13025FF6682A23C0F8AB85B9B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -974,7 +974,7 @@ public class DashboardService {
                     userMap = mapMap.get(bu);
                     for (String log : userMap.keySet()) {
                         DashboardActionCountDTO dto = getDACDTO(bu, log, result);
-                        dto.setRiCritCount(userMap.get(log));
+                        dto.setRiCriteriaCount(userMap.get(log));
                     }
                 }
             }
@@ -986,7 +986,7 @@ public class DashboardService {
                     userMap = mapMap.get(bu);
                     for (String log : userMap.keySet()) {
                         DashboardActionCountDTO dto = getDACDTO(bu, log, result);
-                        dto.setRiCritCount(dto.getRiCritCount() + userMap.get(log));
+                        dto.setRiCommCritCount(userMap.get(log));
                     }
                 }
             }
@@ -998,7 +998,7 @@ public class DashboardService {
                     userMap = mapMap.get(bu);
                     for (String log : userMap.keySet()) {
                         DashboardActionCountDTO dto = getDACDTO(bu, log, result);
-                        dto.setIpCritCount(userMap.get(log));
+                        dto.setIpCriteriaCount(userMap.get(log));
                     }
                 }
             }
@@ -1010,7 +1010,7 @@ public class DashboardService {
                     userMap = mapMap.get(bu);
                     for (String log : userMap.keySet()) {
                         DashboardActionCountDTO dto = getDACDTO(bu, log, result);
-                        dto.setIpCritCount(dto.getIpCritCount() + userMap.get(log));
+                        dto.setIpCommCritCount(userMap.get(log));
                     }
                 }
             }
