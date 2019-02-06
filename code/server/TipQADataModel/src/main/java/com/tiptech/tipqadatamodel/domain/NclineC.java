@@ -1,4 +1,4 @@
-// LINT_TAG B53D9C5C451403D1F474366BEC8BF6112FE3CB59157F7CE24FE3159D4673E72
+// LINT_TAG 5EA182C201CA277EACD0318346BAD667EB0CAF62F0998E3A1C7006C4CB959174
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -258,13 +258,6 @@ public class NclineC  extends DomainBase {
     public void setSubtierSupplier(String subtierSupplier) {
         this.subtierSupplier = subtierSupplier;
     }
-
-    @Override
-    public String toString() {
-        return "NclineC{" + "nclineCPk=" + nclineCPk + ", ncsn=" + ncsn + ", ncLetter=" + ncLetter + ", corrCode=" + corrCode + ", caCode=" + caCode + ", correctMtsn=" + correctMtsn + ", causeMtsn=" + causeMtsn + ", loginid=" + loginid + ", ndate=" + ndate + ", ncLetterOrd=" + ncLetterOrd + ", popupComplete=" + popupComplete + ", attachGrpCause=" + attachGrpCause + ", attachGrpCa=" + attachGrpCa + ", businessUnit=" + businessUnit + ", revision=" + revision + ", isCauseTextRevised=" + isCauseTextRevised + ", isCaTextRevised=" + isCaTextRevised + ", isPopupRevised=" + isPopupRevised + ", isCauseAttachmentRevised=" + isCauseAttachmentRevised + ", isCaAttachmentRevised=" + isCaAttachmentRevised + ", isLetterDeleted=" + isLetterDeleted + ", subtierSupplier=" + subtierSupplier + ", causeDescription=" + causeDescription + ", correctiveActionDescription=" + correctiveActionDescription + '}';
-    }
-    
-    
 
     
 

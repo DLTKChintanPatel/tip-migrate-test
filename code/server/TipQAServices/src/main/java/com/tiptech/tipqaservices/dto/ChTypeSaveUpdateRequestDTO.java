@@ -1,4 +1,4 @@
-// LINT_TAG 7E2FE3A11D763299BEB45F66D90B3014E4898BE18C303D67C069C138F25D933D
+// LINT_TAG FDD6B04C24F5DAD7B2ADE53AE2E712D6AB2C3061DFC978B0278624381DD80C8
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.ChType;
@@ -7,7 +7,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class ChTypeSaveUpdateRequestDTO extends BaseRequestDTO{
     private ChType chType;
     private String memoText;
-    private Boolean memoTextEdited;
+    private boolean memoTextEdited;
 
     public ChType getChType() {
         return chType;

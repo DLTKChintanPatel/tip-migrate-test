@@ -1,3 +1,4 @@
+// LINT_TAG 5D8CB15373C18CBD769C5232B4B5B9EAA46372599CA5D549BEBD4653ECD16B98
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,5 +77,11 @@ public class AuditIdentificationRequestDTO {
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "AuditIdentificationRequestDTO{" + "amSn=" + amSn + ", auditTypeRev=" + auditTypeRev + ", loginId=" + loginId + ", businessUnit=" + businessUnit + ", auditTypeCode=" + auditTypeCode + ", lockRecord=" + lockRecord + '}';
+    }
 	
+    
 }

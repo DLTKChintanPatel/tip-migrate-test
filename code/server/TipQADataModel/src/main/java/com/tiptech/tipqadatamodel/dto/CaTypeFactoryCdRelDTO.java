@@ -1,4 +1,4 @@
-// LINT_TAG C2E942E4E2DF2E0BD68096CFB66EAF2BC544F29D9BB0E1B6F42D523C2251C49F
+// LINT_TAG F2323EA6CD23701AB6D28146B717A8B0E74276C161BC4EDCFFEB341312C439FC
 package com.tiptech.tipqadatamodel.dto;
 
 public class CaTypeFactoryCdRelDTO {
@@ -53,6 +53,13 @@ public class CaTypeFactoryCdRelDTO {
     public void setOrigBusinessUnit(String origBusinessUnit) {
         this.origBusinessUnit = origBusinessUnit;
     }
+
+    @Override
+    public String toString() {
+        return "CaTypeFactoryCdRelDTO{" + "caTypeFactoryCodeRelPk=" + caTypeFactoryCodeRelPk + ", caType=" + caType + ", factoryCode=" + factoryCode + ", factoryDesc=" + factoryDesc + ", businessUnit=" + businessUnit + ", origBusinessUnit=" + origBusinessUnit + '}';
+    }
+    
+    
 }
 
 

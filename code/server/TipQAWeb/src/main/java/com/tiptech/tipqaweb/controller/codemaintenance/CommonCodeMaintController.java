@@ -1,11 +1,10 @@
-// LINT_TAG AF61975BA2E1E260934336E3002FC22FD9114130267EEE75FB9E3504761E30CF
+// LINT_TAG 823C4580E74E22CD93B88507B0AB728E400C0A3E3859B40B90A941278EC755EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqaweb.controller.codemaintenance;
-
 
 
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
@@ -87,8 +86,6 @@ import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GTransactLogRequestDTO;
-
 import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSampleMethodToSampleSizeListRequestDTO;
@@ -251,7 +248,6 @@ import com.tiptech.tipqaservices.dto.EventLocationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.GTransactLogResponseListDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
 import com.tiptech.tipqaservices.dto.GtCalCriteriaSpecificCalibrationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalCriteriahstResponseDTO;
@@ -3501,24 +3497,6 @@ public class CommonCodeMaintController {
             response = new RepairOrderUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
-        }
-        return response;
-    }
-    
-      @RequestMapping(value = "/cm/getGTransactLog", method = RequestMethod.PUT)
-    public GTransactLogResponseListDTO getGTransactLog(@RequestBody GTransactLogRequestDTO req) {
-          GTransactLogResponseListDTO response = null;
-        try {
-            if (req != null && req.validate()) {
-                response = commonCodeMaintService.getGTransactLog(req);
-            }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            e.printStackTrace();
-            response = new GTransactLogResponseListDTO();
-            response.setMessage(e.getMessage());
-            return response;
-            
         }
         return response;
     }

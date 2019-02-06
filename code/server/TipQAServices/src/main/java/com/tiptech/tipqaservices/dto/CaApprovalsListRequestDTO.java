@@ -1,3 +1,4 @@
+// LINT_TAG CA4A2A825D330EE35F9F661E5F0976E01476C0368F93672EC590D4B7FC95189B
 package com.tiptech.tipqaservices.dto;
 
 /**
@@ -35,5 +36,12 @@ public class CaApprovalsListRequestDTO {
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CaApprovalsListRequestDTO{" + "casn=" + casn + ", businessUnit=" + businessUnit + '}';
+    }
+    
+    
     
 }

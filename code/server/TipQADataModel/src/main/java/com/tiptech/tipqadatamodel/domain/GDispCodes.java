@@ -1,4 +1,4 @@
-// LINT_TAG ED69CF76271923494A5F96C59F95FA0EE9CED0D2A0BADCAF960E2A6D07A31B0C
+// LINT_TAG 1D39EB70EE4E45991BC547BE68699C5FE38D0234BA8E791A09F2049E0A2C84EE
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -141,13 +141,6 @@ public class GDispCodes  extends DomainBase {
     public void setMarkNoNaAppr(String markNoNaAppr) {
         this.markNoNaAppr = markNoNaAppr;
     }
-
-    @Override
-    public String toString() {
-        return "GDispCodes{" + "GDispCodesPk=" + GDispCodesPk + ", disCode=" + disCode + ", disLongDesc=" + disLongDesc + ", mrpDisCode=" + mrpDisCode + ", forceFailChain=" + forceFailChain + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + ", forcePopupComplete=" + forcePopupComplete + ", promptForConfigUpdate=" + promptForConfigUpdate + ", deviceHistoryCheck=" + deviceHistoryCheck + ", useForRework=" + useForRework + ", markNoNaAppr=" + markNoNaAppr + '}';
-    }
-    
-    
 
 }
 

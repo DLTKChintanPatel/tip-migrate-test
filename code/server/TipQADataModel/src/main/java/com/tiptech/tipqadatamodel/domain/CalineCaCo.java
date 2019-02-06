@@ -1,4 +1,4 @@
-// LINT_TAG 582C2362E42AA6FC1C81D751210E98EF0F060485811E2AEF13084800DED711E5
+// LINT_TAG 6432491E3F9828B6D0F47C49DD598420757DF95A453C2AFEE1C809010A0ECF11
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -455,6 +455,13 @@ public class CalineCaCo  extends DomainBase {
     public void setPreventiveActionDescription(String preventiveActionDescription) {
         this.preventiveActionDescription = preventiveActionDescription;
     }
+
+    @Override
+    public String toString() {
+        return "CalineCaCo{" + "calineCaCoPk=" + calineCaCoPk + ", casn=" + casn + ", caLetter=" + caLetter + ", causeCode=" + causeCode + ", causeMtsn=" + causeMtsn + ", correctCode=" + correctCode + ", correctMtsn=" + correctMtsn + ", revisedBy=" + revisedBy + ", revisedDate=" + revisedDate + ", popupComplete=" + popupComplete + ", preventMtsn=" + preventMtsn + ", attachGrpCause=" + attachGrpCause + ", attachGrpCa=" + attachGrpCa + ", attachGrpPa=" + attachGrpPa + ", businessUnit=" + businessUnit + ", revision=" + revision + ", isCauseTextRevised=" + isCauseTextRevised + ", isCaTextRevised=" + isCaTextRevised + ", isPreventTextRevised=" + isPreventTextRevised + ", caLetterOrd=" + caLetterOrd + ", isPopupRevised=" + isPopupRevised + ", isCauseAttachmentRevised=" + isCauseAttachmentRevised + ", isCaAttachmentRevised=" + isCaAttachmentRevised + ", isPaAttachmentRevised=" + isPaAttachmentRevised + ", rcaDefined=" + rcaDefined + ", rcaPerformedBy=" + rcaPerformedBy + ", dateRcaDefined=" + dateRcaDefined + ", pcaDefined=" + pcaDefined + ", pcaPerformedBy=" + pcaPerformedBy + ", datePcaDefined=" + datePcaDefined + ", detailTaskPlanReq=" + detailTaskPlanReq + ", preventiveAction=" + preventiveAction + ", correctiveAction=" + correctiveAction + ", actionDueDate=" + actionDueDate + ", isLetterDeleted=" + isLetterDeleted + ", firstPassYield=" + firstPassYield + ", firstPassApprovalDate=" + firstPassApprovalDate + ", costOfQuality=" + costOfQuality + ", humanFactorCategory=" + humanFactorCategory + ", humanFactorContribution=" + humanFactorContribution + ", subtierSupplier=" + subtierSupplier + ", causeDescription=" + causeDescription + ", correctiveActionDescription=" + correctiveActionDescription + ", preventiveActionDescription=" + preventiveActionDescription + '}';
+    }
+    
+    
 }
 
 

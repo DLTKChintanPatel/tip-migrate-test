@@ -1,3 +1,4 @@
+// LINT_TAG 42D279F3325924C1D8095FAAE93FBB603F565C21605FE20D59D13DB3704F69C4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -151,13 +152,6 @@ public class DefectDTO {
     public void setRefDesignator(String refDesignator){
         this.refDesignator = refDesignator;
     }
-
-    @Override
-    public String toString() {
-        return "DefectDTO{" + "critCode=" + critCode + ", critSN=" + critSN + ", critType=" + critType + ", defectCode=" + defectCode + ", failQty=" + failQty + ", instructions=" + instructions + ", defectLocation=" + defectLocation + ", remarks=" + remarks + ", measurementText=" + measurementText + ", loginId=" + loginId + ", modLinkFrom=" + modLinkFrom + ", modLinkSn=" + modLinkSn + ", serials=" + serials + ", componentPart=" + componentPart + ", componentSerial=" + componentSerial + ", refDesignator=" + refDesignator + '}';
-    }
-    
-    
     
     
 }

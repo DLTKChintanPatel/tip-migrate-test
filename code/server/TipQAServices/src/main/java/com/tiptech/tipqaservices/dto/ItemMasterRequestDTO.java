@@ -1,3 +1,4 @@
+// LINT_TAG D4B1CFD564B617FA5F2B02EDD2DFF547F375A99AA4DB7975DE275C8D7C53CD13
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,11 +42,4 @@ public class ItemMasterRequestDTO {
 
         return true;
     }
-
-    @Override
-    public String toString() {
-        return "ItemMasterRequestDTO{" + "partNumber=" + partNumber + ", businessUnit=" + businessUnit + '}';
-    }
-    
-    
 }

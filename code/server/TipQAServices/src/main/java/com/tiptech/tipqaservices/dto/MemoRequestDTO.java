@@ -1,3 +1,4 @@
+// LINT_TAG 2E18F2778407070BABF1B62C46166A7EA4A789EDA1984D658861504D0C3FE5AE
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -77,4 +78,6 @@ public class MemoRequestDTO extends BaseDTO {
         
         return result;
     }
+    
+    
 }

@@ -1,4 +1,4 @@
-// LINT_TAG ACEAB46C21370F5CE2CE9F8C97194FA233016DA95147552393D55B498649279E
+// LINT_TAG 6DE1E6E0801784BBC0444696B7666EDC01B5F44D73857505C505A366CFFA541B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -122,6 +122,11 @@ public class GDefectLocation  extends DomainBase {
     
     public void setAppliesToSfe(String appliesToSfe) {
         this.appliesToSfe = appliesToSfe;
+    }
+
+    @Override
+    public String toString() {
+        return "GDefectLocation{" + "GDefectLocationPk=" + GDefectLocationPk + ", defectLocation=" + defectLocation + ", businessUnit=" + businessUnit + ", defectLocDesc=" + defectLocDesc + ", RStatus=" + RStatus + ", appliesToCa=" + appliesToCa + ", appliesToIp=" + appliesToIp + ", appliesToNc=" + appliesToNc + ", appliesToRi=" + appliesToRi + ", appliesToSfe=" + appliesToSfe + '}';
     }
 
 

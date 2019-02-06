@@ -1,12 +1,10 @@
+// LINT_TAG 24487C77648AFD6628449ADEEC2458CDB17327B163C6B1F356E0C01DE2DE9CF8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqaservices.dto;
-
-import com.tiptech.tipqadatamodel.domain.AmResult;
-import java.util.List;
 
 /**
  *
@@ -42,5 +40,12 @@ public class CaTypesForAmRequestDTO {
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CaTypesForAmRequestDTO{" + "amType=" + amType + ", amTypeRev=" + amTypeRev + '}';
+    }
+    
+    
     
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 51062EF583CEECF14EAA57E7266EC50B2A43C40797748BA0D23BDB0F49618EBE
+// LINT_TAG F7A09B7012F66467BD2DD5E610E210B45365B087E7F4C1A5E44713F875E0E081
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,12 +22,5 @@ public class CheckModifyDTO extends BaseDTO {
     public void setModifiable(boolean modifiable) {
         this.modifiable = modifiable;
     }
-
-    @Override
-    public String toString() {
-        return "CheckModifyDTO{" + "modifiable=" + modifiable + '}';
-    }
-    
-    
     
 }

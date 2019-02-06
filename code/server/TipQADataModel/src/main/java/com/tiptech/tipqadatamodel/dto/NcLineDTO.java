@@ -1,4 +1,4 @@
-// LINT_TAG CD360ED7D7ACEB2BC5C7EF46CD5C87B84B39DDD552D0F32CB083A972AAFB8417
+// LINT_TAG 6E4497D039BE7D29D1491E38BCFA98156D5A4D7C39D6551ADAC5B859AA4CAF7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -253,11 +253,4 @@ public class NcLineDTO {
     public void setNcInvestigation(String ncInvestigation) {
         this.ncInvestigation = ncInvestigation;
     }
-
-    @Override
-    public String toString() {
-        return "NcLineDTO{" + "ncsn=" + ncsn + ", ncLetter=" + ncLetter + ", businessUnit=" + businessUnit + ", loginid=" + loginid + ", revision=" + revision + ", defectCode=" + defectCode + ", description=" + description + ", isTextRevised=" + isTextRevised + ", defectQty=" + defectQty + ", lineQty=" + lineQty + ", nclineMtsn=" + nclineMtsn + ", attachmentGrp=" + attachmentGrp + ", dispPn=" + dispPn + ", dispPnSn=" + dispPnSn + ", referenceDesignator=" + referenceDesignator + ", defectLocation=" + defectLocation + ", modLinkFrom=" + modLinkFrom + ", modLinkSn=" + modLinkSn + ", processCode=" + processCode + ", disposition=" + disposition + ", canumber=" + canumber + ", causeCode=" + causeCode + ", complaintCode=" + complaintCode + ", ncDesc=" + ncDesc + ", ncInvestigation=" + ncInvestigation + ", serials=" + serials + '}';
-    }
-    
-    
 }

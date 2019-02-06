@@ -1,3 +1,4 @@
+// LINT_TAG 8DE87911024C367E16371C46913AE01A5E1A2AD5EAF4A71425905390AE52D0C6
 
 package com.tiptech.tipqaservices.dto;
 
@@ -42,11 +43,5 @@ public class NcCreateRequestDTO {
     public void setNcLetter(String ncLetter) {
         this.ncLetter = ncLetter;
     }
-
-    @Override
-    public String toString() {
-        return "NcCreateRequestDTO{" + "businessUnit=" + businessUnit + ", ncsn=" + ncsn + ", serialNumber=" + serialNumber + ", ncLetter=" + ncLetter + '}';
-    }
-    
     
 }

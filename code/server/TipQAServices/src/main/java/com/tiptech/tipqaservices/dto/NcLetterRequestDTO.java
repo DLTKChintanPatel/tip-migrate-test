@@ -1,4 +1,4 @@
-// LINT_TAG 94433FDE1300BE44D5512FFFC80D48C76D052483F0CED31B13D3E67DEF1953CB
+// LINT_TAG AB27153AD53C4911F93B786EB6B09D789FE5915EA3F9801274F4DE71B27C6EE4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,10 +20,4 @@ public class NcLetterRequestDTO extends NcBaseDTO {
     public void setNcLetter(String ncLetter) {
         this.ncLetter = ncLetter;
     }
-
-    @Override
-    public String toString() {
-        return "NcLetterRequestDTO{" + "ncLetter=" + ncLetter + '}';
-    }
-    
 }

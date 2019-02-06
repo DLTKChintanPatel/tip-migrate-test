@@ -1,3 +1,4 @@
+// LINT_TAG A792418E7340E868CCA4B2185FDE2F30CAE68B03F8B57A741DF48938C926DBE9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -111,12 +112,5 @@ public class TraceableElementDTO {
     public void setReceiverNum(String receiverNum) {
         this.receiverNum = receiverNum;
     }
-
-    @Override
-    public String toString() {
-        return "TraceableElementDTO{" + "businessUnit=" + businessUnit + ", transactSn=" + transactSn + ", serialNumber=" + serialNumber + ", dateCode=" + dateCode + ", heatCode=" + heatCode + ", lotCode=" + lotCode + ", traceCode=" + traceCode + ", quantity=" + quantity + ", modLinkTransactSn=" + modLinkTransactSn + ", modLinkFrom=" + modLinkFrom + ", receiverNum=" + receiverNum + '}';
-    }
-    
-    
     
 }

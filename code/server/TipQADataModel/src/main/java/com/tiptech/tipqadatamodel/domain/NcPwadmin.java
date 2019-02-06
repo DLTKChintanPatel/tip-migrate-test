@@ -1,4 +1,4 @@
-// LINT_TAG EFE9EF33A15FADB1032BFF6CFD699F3441C141C2E9F4C7E86F2E3AD7DF65E0C0
+// LINT_TAG 48A569021627F740BB1F7782FDF1AB97889F3C4CC02FE0A8CEDE387DE182504
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -544,12 +544,5 @@ public class NcPwadmin  extends DomainBase {
     public void setAllowViewPurchDetailsBtn(String allowViewPurchDetailsBtn) {
         this.allowViewPurchDetailsBtn = allowViewPurchDetailsBtn;
     }
-
-    @Override
-    public String toString() {
-        return "NcPwadmin{" + "ncPwadminPk=" + ncPwadminPk + ", securityGroup=" + securityGroup + ", apprOverride=" + apprOverride + ", alwReassign=" + alwReassign + ", alwEditWoRev=" + alwEditWoRev + ", sprvsrApprReq=" + sprvsrApprReq + ", modSpecificMotd=" + modSpecificMotd + ", alwApprGroupAdd=" + alwApprGroupAdd + ", alwRvrsRvsOther=" + alwRvrsRvsOther + ", alwRvrsRvsCls=" + alwRvrsRvsCls + ", businessUnit=" + businessUnit + ", allowProcPre=" + allowProcPre + ", allowProcWca=" + allowProcWca + ", allowProcDis=" + allowProcDis + ", allowProcWcl=" + allowProcWcl + ", alwClearIfRvrs=" + alwClearIfRvrs + ", allowMultipleNc=" + allowMultipleNc + ", allowMassProcess=" + allowMassProcess + ", allowMassReverse=" + allowMassReverse + ", allowMassComments=" + allowMassComments + ", allowMassEmail=" + allowMassEmail + ", allowSubscribeOwnLogin=" + allowSubscribeOwnLogin + ", allowSubscribeAllLogin=" + allowSubscribeAllLogin + ", allowDocumentCreation=" + allowDocumentCreation + ", allowReassignEmailCc=" + allowReassignEmailCc + ", allowFracasReporting=" + allowFracasReporting + ", allowMaintainPriority=" + allowMaintainPriority + ", useTemplates=" + useTemplates + ", allowEditKeyData=" + allowEditKeyData + ", allowConfigUpdate=" + allowConfigUpdate + ", alwProcessRptPrint=" + alwProcessRptPrint + ", alwProcessGridExport=" + alwProcessGridExport + ", allowEditTaskPlanReq=" + allowEditTaskPlanReq + ", allowRemoveTaskComplete=" + allowRemoveTaskComplete + ", allowMarkTaskComplete=" + allowMarkTaskComplete + ", allowMarkInspectComplete=" + allowMarkInspectComplete + ", allowCopyNc=" + allowCopyNc + ", allowEarlyEditWclComments=" + allowEarlyEditWclComments + ", allowTaskPlanSequence=" + allowTaskPlanSequence + ", allowTaskPlanWoSkill=" + allowTaskPlanWoSkill + ", allowTaskEditOutOfSeq=" + allowTaskEditOutOfSeq + ", allowViewWdPriorToWcl=" + allowViewWdPriorToWcl + ", allowEditInvestigation=" + allowEditInvestigation + ", allowEditDescTaskPlan=" + allowEditDescTaskPlan + ", allowEditDescTaskPlanTemp=" + allowEditDescTaskPlanTemp + ", allowEarlyEditWcaComments=" + allowEarlyEditWcaComments + ", allowCompleteBesidesAssign=" + allowCompleteBesidesAssign + ", allowEditAssignedTo=" + allowEditAssignedTo + ", allowEditKeyTaskData=" + allowEditKeyTaskData + ", allowSplitNcFromCreate=" + allowSplitNcFromCreate + ", allowSplitNcFromDisp=" + allowSplitNcFromDisp + ", allowPhysicalAccountProcess=" + allowPhysicalAccountProcess + ", allowLinkIpToNc=" + allowLinkIpToNc + ", alwEditWoRevCls=" + alwEditWoRevCls + ", allowMarkDispActionComp=" + allowMarkDispActionComp + ", allowUserHoldNc=" + allowUserHoldNc + ", allowMarkDispInspectComp=" + allowMarkDispInspectComp + ", allowViewPurchDetailsBtn=" + allowViewPurchDetailsBtn + '}';
-    }
-    
-    
 
 }

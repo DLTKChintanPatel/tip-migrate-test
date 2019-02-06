@@ -1,4 +1,4 @@
-// LINT_TAG 49B312BB15930013492B9D94F4F1A8860C0A3C1EF17BB088C8E100FB5569BBDD
+// LINT_TAG 23C62B716C6099AD09B5264F463CC6189DB9530F94BFDBA4E049C5C71B37614A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,13 +10,16 @@ import com.beust.jcommander.internal.Lists;
 import com.beust.jcommander.internal.Maps;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardChartDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardConfigWebDAO;
+import com.tiptech.tipqadatamodel.dao.GDashboardDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardUserWebDAO;
 import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceBlendDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GDashboardChart;
 import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
 import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
@@ -25,6 +28,7 @@ import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.GDashboardUserWeb;
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
 import com.tiptech.tipqadatamodel.dto.ChartDTO;
+import com.tiptech.tipqadatamodel.dto.DashboardActionCountDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardDrillDownDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
@@ -35,7 +39,10 @@ import com.tiptech.tipqadatamodel.util.DrillDownData;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.GDashboardConfigWebQuery;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.DashBoardSummaryDTO;
+import com.tiptech.tipqaservices.dto.DashboardCountRequestDTO;
+import com.tiptech.tipqaservices.dto.DashboardCountResponseDTO;
 import com.tiptech.tipqaservices.dto.DashboardSummaryBySupplierDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardReponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardRequestDTO;
@@ -57,12 +64,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
+import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
@@ -75,7 +86,13 @@ public class DashboardService {
     final static Logger LOGGER = LogManager.getLogger(DashboardService.class);
 
     @Autowired
+    private AccessControlDAO accessControlDAO;
+    
+    @Autowired
     GUserSettingsDAO gUserSettingsDAO;
+    
+    @Autowired
+    private GDashboardDAO gDashboardDAO;
 
     @Autowired
     GDashboardUserWebDAO gDashboardUserWebDAO;
@@ -87,11 +104,14 @@ public class DashboardService {
     GDashboardChartDAO gDashboardChartDAO;
 
     @Autowired
-    SchedulerService schedulerService;
-
-    @Autowired
     QueryDAO queryDAO;
     
+    @Autowired
+    SchedulerService schedulerService;
+    
+    @Autowired
+    private SessionFactory sessionFactory;
+
     @Autowired
     SupplierPerformanceBlendDAO supplierPerformanceBlendDAO;
 
@@ -805,5 +825,205 @@ public class DashboardService {
         label = new SimpleDateFormat("MMM-yy").format(date);
 
         return label;
+    }
+    
+    private DashboardActionCountDTO getDACDTO(String bu, String log, List<DashboardActionCountDTO> resList) {
+        DashboardActionCountDTO dto = null;
+        for (DashboardActionCountDTO item : resList) {
+            if(item.getBusinessUnit().equals(bu) && item.getLoginid().equals(log)) {
+                dto = item;
+                break;
+            }
+        }
+        if (dto == null) {
+            dto = new DashboardActionCountDTO();
+            dto.setBusinessUnit(bu);
+            dto.setLoginid(log);
+            resList.add(dto);
+        }
+        return dto;
+    }
+    
+    private String getUsersFullName(String log, List<AcIds> users) {
+        for(AcIds user : users) {
+            if(user.getLoginid().equals(log)) {
+                List<String> slist = new ArrayList<>();
+                if(StringUtils.isNotEmpty(user.getFirstname())) {
+                    slist.add(user.getFirstname());
+                }
+                if(StringUtils.isNotEmpty(user.getLastname())) {
+                    slist.add(user.getLastname());
+                }
+                return StringHelper.getConcatenatedString(slist, " ");
+            }
+        }
+        return "";
+    }
+    
+    @Transactional
+    public DashboardCountResponseDTO getActionCounts(DashboardCountRequestDTO req) {
+        DashboardCountResponseDTO response = new DashboardCountResponseDTO();
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        //build login list
+        List<String> logins;
+        if(req.isViewSupervised()) {
+            logins = accessControlDAO.getSupervisedLogins(session, req.getLoginid());
+        } else {
+            logins = new ArrayList<>();
+            logins.add(req.getLoginid());
+        }
+        
+        List<AcIds> users = accessControlDAO.getLoginIdRecords(session, logins);
+        
+        List<DashboardActionCountDTO> result = new ArrayList<>();
+        
+        if(logins != null && !logins.isEmpty()) {
+            Map<String,Map<String,Integer>> mapMap;
+            Map<String,Integer> userMap;
+            
+            mapMap = gDashboardDAO.getNcCounts(session, logins);
+            if(!mapMap.isEmpty()) {
+                for (String bu : mapMap.keySet()) {
+                    // ...
+                    userMap = mapMap.get(bu);
+                    for (String log : userMap.keySet()) {
+                        DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                        dto.setNcCount(userMap.get(log));
+                    }
+                }
+            }
+            
+            mapMap = gDashboardDAO.getNcTaskCounts(session, logins);
+            if(!mapMap.isEmpty()) {
+                for (String bu : mapMap.keySet()) {
+                    // ...
+                    userMap = mapMap.get(bu);
+                    for (String log : userMap.keySet()) {
+                        DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                        dto.setNcTaskCount(userMap.get(log));
+                    }
+                }
+            }
+            
+            mapMap = gDashboardDAO.getCaCounts(session, logins);
+            if(!mapMap.isEmpty()) {
+                for (String bu : mapMap.keySet()) {
+                    // ...
+                    userMap = mapMap.get(bu);
+                    for (String log : userMap.keySet()) {
+                        DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                        dto.setCaCount(userMap.get(log));
+                    }
+                }
+            }
+            
+            mapMap = gDashboardDAO.getCaTaskCounts(session, logins);
+            if(!mapMap.isEmpty()) {
+                for (String bu : mapMap.keySet()) {
+                    // ...
+                    userMap = mapMap.get(bu);
+                    for (String log : userMap.keySet()) {
+                        DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                        dto.setCaTaskCount(userMap.get(log));
+                    }
+                }
+            }
+            
+            mapMap = gDashboardDAO.getChCounts(session, logins);
+            if(!mapMap.isEmpty()) {
+                for (String bu : mapMap.keySet()) {
+                    // ...
+                    userMap = mapMap.get(bu);
+                    for (String log : userMap.keySet()) {
+                        DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                        dto.setChCount(userMap.get(log));
+                    }
+                }
+            }
+            
+            mapMap = gDashboardDAO.getAmCounts(session, logins);
+            if(!mapMap.isEmpty()) {
+                for (String bu : mapMap.keySet()) {
+                    // ...
+                    userMap = mapMap.get(bu);
+                    for (String log : userMap.keySet()) {
+                        DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                        dto.setAmCount(userMap.get(log));
+                    }
+                }
+            }
+            
+            mapMap = gDashboardDAO.getDmCounts(session, logins);
+            if(!mapMap.isEmpty()) {
+                for (String bu : mapMap.keySet()) {
+                    // ...
+                    userMap = mapMap.get(bu);
+                    for (String log : userMap.keySet()) {
+                        DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                        dto.setDmCount(userMap.get(log));
+                    }
+                }
+            }
+            
+            mapMap = gDashboardDAO.getRiCriteriaCounts(session, logins);
+            if(!mapMap.isEmpty()) {
+                for (String bu : mapMap.keySet()) {
+                    // ...
+                    userMap = mapMap.get(bu);
+                    for (String log : userMap.keySet()) {
+                        DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                        dto.setRiCritCount(userMap.get(log));
+                    }
+                }
+            }
+            
+            mapMap = gDashboardDAO.getRiCommCritCounts(session, logins);
+            if(!mapMap.isEmpty()) {
+                for (String bu : mapMap.keySet()) {
+                    // ...
+                    userMap = mapMap.get(bu);
+                    for (String log : userMap.keySet()) {
+                        DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                        dto.setRiCritCount(dto.getRiCritCount() + userMap.get(log));
+                    }
+                }
+            }
+            
+            mapMap = gDashboardDAO.getIpCriteriaCounts(session, logins);
+            if(!mapMap.isEmpty()) {
+                for (String bu : mapMap.keySet()) {
+                    // ...
+                    userMap = mapMap.get(bu);
+                    for (String log : userMap.keySet()) {
+                        DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                        dto.setIpCritCount(userMap.get(log));
+                    }
+                }
+            }
+            
+            mapMap = gDashboardDAO.getIpCommCritCounts(session, logins);
+            if(!mapMap.isEmpty()) {
+                for (String bu : mapMap.keySet()) {
+                    // ...
+                    userMap = mapMap.get(bu);
+                    for (String log : userMap.keySet()) {
+                        DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                        dto.setIpCritCount(dto.getIpCritCount() + userMap.get(log));
+                    }
+                }
+            }
+        }
+        
+        for (DashboardActionCountDTO item : result) {
+            // fill in name info
+            String login = item.getLoginid();
+            String fullname = getUsersFullName(login, users);
+            item.setName(fullname);
+        }
+        
+        response.setRecords(result);
+        return response;
     }
 }

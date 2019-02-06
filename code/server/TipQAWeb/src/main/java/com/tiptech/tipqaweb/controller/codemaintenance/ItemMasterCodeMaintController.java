@@ -1,4 +1,4 @@
-// LINT_TAG E476FFDE9F0D2C13BDC5B372AB5C9C0EDA99F11A1C660ECDECDF1DDE24AFB331
+// LINT_TAG B7D62672EC33F7B01BE24ECF67A3932CCF378AEBA3FFD00144D54B84B05F770C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,7 +19,6 @@ import com.tiptech.tipqaservices.dto.SaveItemMasterMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveItemMasterMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveItemMasterRequestDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
-import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,7 +40,6 @@ public class ItemMasterCodeMaintController {
     @Autowired
     private ItemMasterService itemMasterService;
 
-    @Loggable
     @RequestMapping(value = "itemMaster/getItemMasterList", method = RequestMethod.PUT)
     public @ResponseBody GetItemMasterQueryResponseDTO getItemMasterQueryResult(@RequestBody GetItemMasterQueryRequestDTO req) {
         GetItemMasterQueryResponseDTO response = null;

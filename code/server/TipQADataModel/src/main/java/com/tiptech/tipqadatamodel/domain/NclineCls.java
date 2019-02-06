@@ -1,4 +1,4 @@
-// LINT_TAG 8859B8A453AC36020410F9F3CE545F85332D20F64A52B43EB66BB5A6FC801FF9
+// LINT_TAG 7F2242B88C6E32C346D06568F59B0EF0641692866A85666198CBEF74C46B83E6
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -232,13 +232,6 @@ public class NclineCls  extends DomainBase {
     public void setLineQty(BigDecimal lineQty) {
         this.lineQty = lineQty;
     }
-
-    @Override
-    public String toString() {
-        return "NclineCls{" + "nclineClsPk=" + nclineClsPk + ", ncsn=" + ncsn + ", ncLetter=" + ncLetter + ", lineNumber=" + lineNumber + ", physicalQty=" + physicalQty + ", closeMtsn=" + closeMtsn + ", loginid=" + loginid + ", ndate=" + ndate + ", popupLnComplete=" + popupLnComplete + ", ncLetterOrd=" + ncLetterOrd + ", popupComplete=" + popupComplete + ", attachmentGrp=" + attachmentGrp + ", businessUnit=" + businessUnit + ", revision=" + revision + ", isTextRevised=" + isTextRevised + ", isPopupRevised=" + isPopupRevised + ", isAttachmentRevised=" + isAttachmentRevised + ", isLetterDeleted=" + isLetterDeleted + ", letterAndLine=" + letterAndLine + ", clsCommentsText=" + clsCommentsText + ", lineQty=" + lineQty + '}';
-    }
-    
-    
     
     
 

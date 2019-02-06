@@ -1,4 +1,4 @@
-// LINT_TAG C2A9107629DF63839EBD4578D56FD9E2B990EE42CF68C18613B8BE813AB37716
+// LINT_TAG EA5A09FC9DFAB59CA97ED90F1AA550E5917C4BC0DE95F63A72C523CAD223DC3B
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MenuGtAccessListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveAccessControlModuleDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveResponceDTO;
@@ -15,12 +16,14 @@ import com.tiptech.tipqadatamodel.dto.SaveAuditManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveComplaintHandlingModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCorrectiveActionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDocumentManagementModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveGageAndToolModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveInProcessInspectionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceivingInspectionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveStatisticalProcessControlModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveSupplierRatingModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveShopFloorExecutionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveTrainingManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
@@ -35,11 +38,13 @@ import com.tiptech.tipqaservices.dto.AcPwadminResponseDTO;
 import com.tiptech.tipqaservices.dto.AllowedModulesRequestDTO;
 import com.tiptech.tipqaservices.dto.AllowedModulesResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMenuItemAccessRequestDTO;
+import com.tiptech.tipqaservices.dto.GtPwadminResponseDTO;
 import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
 import com.tiptech.tipqaservices.dto.SaveSnPwAdminRequestDTO;
 import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
+import com.tiptech.tipqaservices.dto.SfePwAdminResponseDTO;
 import com.tiptech.tipqaservices.service.AccessService;
 import com.tiptech.tipqaservices.service.UserService;
 import org.apache.logging.log4j.LogManager;
@@ -171,6 +176,13 @@ public class AccessController {
                 case "SPC": 
                     response = accessService.getStatisticalProcessControlModuleData(request);
                     break;    
+                case "GT":
+                    response = accessService.getGageAndToolModuleData(request);
+                    break;
+                case "SFE":
+                    response = accessService.getShopFloorExecutionModuleData(request);
+                    break;
+
                 default:
                     break;
             }
@@ -342,6 +354,52 @@ public class AccessController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SpcPwAdminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+
+    @RequestMapping(value = "/getmenugtaccesslist", method = RequestMethod.PUT)
+    public MenuGtAccessListResponseDTO getMenuGtAccesslist(@RequestBody MenuItemAccessRequestDTO request) {
+        MenuGtAccessListResponseDTO response = null;
+
+        try {
+            response = accessService.getMenuGtAccessList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new MenuGtAccessListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
+    @RequestMapping(value = "/savegageandtoolmoduledata", method = RequestMethod.PUT)
+    public GtPwadminResponseDTO saveOrUpdateGageAndToolModule(
+            @RequestBody SaveGageAndToolModuleDTO request) {
+        GtPwadminResponseDTO response = null;
+        try {
+            response = accessService.saveOrUpdateGageAndToolModule(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtPwadminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/saveshopfloorexecutionmoduledata", method = RequestMethod.PUT)
+    public SfePwAdminResponseDTO saveOrUpdateShopFloorExecutionModule(@RequestBody SaveShopFloorExecutionModuleDTO request){
+        SfePwAdminResponseDTO response = null;
+        try {
+            response = accessService.saveOrUpdateShopFloorExecutionModule(request);
+        } catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new SfePwAdminResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

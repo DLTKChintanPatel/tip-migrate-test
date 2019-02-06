@@ -1,4 +1,4 @@
-// LINT_TAG 997234CBC6903E5DA50CA88662844AB703F395BB7146FF2CC5A58095F7316CCD
+// LINT_TAG 52DA61994B68B04B67E09D68B6105BFD5F4D36FE68DF3599CF3804EAE5DCF53B
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.NcHoldRel;
@@ -17,12 +17,5 @@ public class NcHoldOrReleaseRequestDTO extends NcBaseDTO{
     public void setNcHoldRel(NcHoldRel ncHoldRel) {
         this.ncHoldRel = ncHoldRel;
     }
-
-    @Override
-    public String toString() {
-        return "NcHoldOrReleaseRequestDTO{" + "ncHoldRel=" + ncHoldRel + '}';
-    }
-    
-    
     
 }

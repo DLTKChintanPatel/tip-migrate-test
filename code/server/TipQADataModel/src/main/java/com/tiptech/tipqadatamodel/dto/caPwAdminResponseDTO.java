@@ -1,3 +1,4 @@
+// LINT_TAG 38441B91518713D14F7E05114CA4D30B5AFACC14D4F503C9657CDBA02B56EF21
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +30,12 @@ public class caPwAdminResponseDTO extends BaseDTO{
     public void setMessage(String message) {
         this.message = message;
     }
+
+    @Override
+    public String toString() {
+        return "caPwAdminResponseDTO{" + "caPwadmin=" + caPwadmin + '}';
+    }
+   
     
     
 }

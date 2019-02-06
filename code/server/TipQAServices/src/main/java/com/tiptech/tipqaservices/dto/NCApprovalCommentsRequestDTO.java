@@ -1,3 +1,4 @@
+// LINT_TAG 1DA66673EADCBE8475B6F3FCD4FE0C15EF45D1436043204D918CBE14ADEF54A4
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.Nonconform;
@@ -65,12 +66,5 @@ public class NCApprovalCommentsRequestDTO {
         
         return result;
     }
-
-    @Override
-    public String toString() {
-        return "NCApprovalCommentsRequestDTO{" + "ncsn=" + ncsn + ", businessUnit=" + businessUnit + ", approvalDescription=" + approvalDescription + ", approvalMtsn=" + approvalMtsn + ", ncRecord=" + ncRecord + '}';
-    }
-    
-    
     
 }

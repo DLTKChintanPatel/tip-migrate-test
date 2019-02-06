@@ -1,4 +1,4 @@
-// LINT_TAG 5B437C7BBD1D666EEB0F595AC0CAA9280385E25EA619BB4FF5CD91B109494C12
+// LINT_TAG E8CC8919CB1B0595DDBF6AC64E874E6AFD0FB42E17D74BCA45A65E13BA0966C6
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -691,8 +691,13 @@ public class AmType  extends DomainBase {
         this.showTabPartNumber = showTabPartNumber;
     }
 
+    @Override
+    public String toString() {
+        return "AmType{" + "amTypePk=" + amTypePk + ", auditTypeCode=" + auditTypeCode + ", typeRev=" + typeRev + ", typeDesc=" + typeDesc + ", typeOrder=" + typeOrder + ", typeAdmin=" + typeAdmin + ", revDate=" + revDate + ", whoModified=" + whoModified + ", freqType=" + freqType + ", freqNumber=" + freqNumber + ", pgrpGrpOrder=" + pgrpGrpOrder + ", commGrpOrder=" + commGrpOrder + ", specGrpOrder=" + specGrpOrder + ", auditGrpOrder=" + auditGrpOrder + ", RStatus=" + RStatus + ", procGrpOrder=" + procGrpOrder + ", locationValidate=" + locationValidate + ", supplierValidate=" + supplierValidate + ", projectValidate=" + projectValidate + ", processValidate=" + processValidate + ", factoryValidate=" + factoryValidate + ", commodityValidate=" + commodityValidate + ", partgroupValidate=" + partgroupValidate + ", pnValidate=" + pnValidate + ", assigneeDelay=" + assigneeDelay + ", auditedDelay=" + auditedDelay + ", escNotify=" + escNotify + ", escOverdue=" + escOverdue + ", schedDateRelTo=" + schedDateRelTo + ", alwDateInspEdit=" + alwDateInspEdit + ", statusRequired=" + statusRequired + ", pventClsWOpnCa=" + pventClsWOpnCa + ", businessUnit=" + businessUnit + ", VUpdateResults=" + VUpdateResults + ", VPercentage=" + VPercentage + ", VLowRating=" + VLowRating + ", VHiRating=" + VHiRating + ", lockFactoryFld=" + lockFactoryFld + ", lockProjectFld=" + lockProjectFld + ", resetEscIfReassign=" + resetEscIfReassign + ", allowCompleteWithoutCa=" + allowCompleteWithoutCa + ", commentsMtsn=" + commentsMtsn + ", attachmentGrp=" + attachmentGrp + ", typeCostPopup=" + typeCostPopup + ", popupComplete=" + popupComplete + ", lockDateCompleted=" + lockDateCompleted + ", passCritInstToCa=" + passCritInstToCa + ", reqPassFail=" + reqPassFail + ", clearSupplier=" + clearSupplier + ", clearProject=" + clearProject + ", clearLocation=" + clearLocation + ", clearFactory=" + clearFactory + ", programValidate=" + programValidate + ", customerValidate=" + customerValidate + ", lockSiteCode=" + lockSiteCode + ", clearSiteCode=" + clearSiteCode + ", reqSupSiteCode=" + reqSupSiteCode + ", useTypeToCaTypeRel=" + useTypeToCaTypeRel + ", forceSummary=" + forceSummary + ", alwDateCompleteEdit=" + alwDateCompleteEdit + ", showAuditScoring=" + showAuditScoring + ", activateScheduleComments=" + activateScheduleComments + ", reqApprovalBeforeComplete=" + reqApprovalBeforeComplete + ", fracasValidate=" + fracasValidate + ", siteCodeValidate=" + siteCodeValidate + ", showTabProcessCode=" + showTabProcessCode + ", showTabCommCode=" + showTabCommCode + ", showTabPartGroup=" + showTabPartGroup + ", showTabPartNumber=" + showTabPartNumber + '}';
+    }
 
 
+   
 
 }
 

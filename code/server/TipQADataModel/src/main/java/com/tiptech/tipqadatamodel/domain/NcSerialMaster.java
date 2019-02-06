@@ -1,4 +1,4 @@
-// LINT_TAG 64A294285AC84B4B61E3844CEA3EA8D5E0B98764513EDE69E726E83064A4D2D2
+// LINT_TAG 2886CC39A8059BC3EBDE09813C102C645E825216746D47B2404820A2AF2736B7
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -208,13 +208,6 @@ public class NcSerialMaster  extends DomainBase {
         }
         return true;
     }
-
-    @Override
-    public String toString() {
-        return "NcSerialMaster{" + "ncSerialMasterPk=" + ncSerialMasterPk + ", ncsn=" + ncsn + ", sn=" + sn + ", businessUnit=" + businessUnit + ", ncTransactSn=" + ncTransactSn + ", dateCode=" + dateCode + ", heatCode=" + heatCode + ", lotCode=" + lotCode + ", traceCode=" + traceCode + ", quantity=" + quantity + ", modLinkTransactSn=" + modLinkTransactSn + ", modLinkFrom=" + modLinkFrom + ", storedUid=" + storedUid + ", rawUid=" + rawUid + ", concatenatedUid=" + concatenatedUid + '}';
-    }
-    
-    
 
 
 

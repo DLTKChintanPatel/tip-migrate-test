@@ -1,4 +1,4 @@
-// LINT_TAG F16A6C799A4220C15B19252ED6D214801A80F9C1B445BF1978AB265AEEA3DEFD
+// LINT_TAG B7361F077F305D0594A60F22209D0E1EB9E9B3C9657C87FF75C599B6F9E00517
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,7 @@ import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.StandardRemarkDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
+import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
@@ -195,6 +196,8 @@ import com.tiptech.tipqaservices.dto.SourceCodeFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormResponseDTO;
+import com.tiptech.tipqaservices.dto.TmCourseTemplateListRequestDTO;
+import com.tiptech.tipqaservices.dto.TmCourseTemplateListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormResponseDTO;
 import java.util.ArrayList;
@@ -358,6 +361,9 @@ public class LookupService {
     
     @Autowired
     private ChTypeDAO chTypeDAO;
+    
+    @Autowired
+    private TmCodeMaintDAO tmCodeMaintDAO;
     
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
@@ -1036,6 +1042,13 @@ public class LookupService {
                 request.getCustomerNumber(), request.getChDateCreatFrom(), request.getChDateCreatTo(), request.getDateModifiedFrom(),
                 request.getDateModifiedTo(), request.getPartNumber(), request.getProductGroup(), request.getProject(),
                 request.getProgramCode(), request.getBusinessUnit()));
+        return response;
+    }
+    
+    public TmCourseTemplateListResponseDTO getTmCourseTemplateListForFindForm(TmCourseTemplateListRequestDTO request) {
+        TmCourseTemplateListResponseDTO response = new TmCourseTemplateListResponseDTO();
+        //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setTmCourseTemplateList(tmCodeMaintDAO.getTmCourseTemplateList(request.getBusinessUnit(), request.getCourseId() , request.getCourseDesc(), null));
         return response;
     }
 }

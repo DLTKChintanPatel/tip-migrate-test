@@ -1,4 +1,4 @@
-// LINT_TAG 5342C72ABBCFDB235A1598D427BA6FEEE9BE05B1F2F79D1FA846BBB1F434F471
+// LINT_TAG AB25DC88BD1FF9DED7B3597596F7182D7B2FF95382BA18B6E11F96F4E23E57BC
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -375,13 +375,6 @@ public class NcTaskPlan  extends DomainBase {
     public void setEscsn(Long escsn) {
         this.escsn = escsn;
     }
-
-    @Override
-    public String toString() {
-        return "NcTaskPlan{" + "ncTaskPlanPk=" + ncTaskPlanPk + ", tpsn=" + tpsn + ", parentTpsn=" + parentTpsn + ", ncsn=" + ncsn + ", ncLetter=" + ncLetter + ", lineNumber=" + lineNumber + ", businessUnit=" + businessUnit + ", taskCode=" + taskCode + ", taskDesc=" + taskDesc + ", taskPlanMtsn=" + taskPlanMtsn + ", attachGrpTaskPlan=" + attachGrpTaskPlan + ", isTaskPlanTextRevised=" + isTaskPlanTextRevised + ", taskComplete=" + taskComplete + ", dateCompleted=" + dateCompleted + ", completedBy=" + completedBy + ", inspectComplete=" + inspectComplete + ", dateInspected=" + dateInspected + ", inspectedBy=" + inspectedBy + ", revision=" + revision + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", taskId=" + taskId + ", predecessorId=" + predecessorId + ", ncLetterOrd=" + ncLetterOrd + ", assignTo=" + assignTo + ", dateActionDue=" + dateActionDue + ", dateExtended=" + dateExtended + ", extendedBy=" + extendedBy + ", nextEscDate=" + nextEscDate + ", lastEscLoginid=" + lastEscLoginid + ", taskSequence=" + taskSequence + ", resultMtsn=" + resultMtsn + ", attachGrpResult=" + attachGrpResult + ", isResultTextRevised=" + isResultTextRevised + ", skillLevel=" + skillLevel + ", escsn=" + escsn + '}';
-    }
-    
-    
 
 
 

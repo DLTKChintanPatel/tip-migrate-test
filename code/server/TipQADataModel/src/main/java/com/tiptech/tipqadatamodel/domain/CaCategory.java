@@ -1,4 +1,4 @@
-// LINT_TAG 63329986CBB5F873C88439BA4951F07CCBEAB1825D2D7812FD9DB32C695634A2
+// LINT_TAG EBF8B148FDA9D4127E1BCCA8C3E1DBF8465622519116208AAF0A7AB9289295F0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -72,8 +72,13 @@ public class CaCategory  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
+    @Override
+    public String toString() {
+        return "CaCategory{" + "caCategoryPk=" + caCategoryPk + ", caCategory=" + caCategory + ", caCategoryDesc=" + caCategoryDesc + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + '}';
+    }
 
 
+    
 
 }
 

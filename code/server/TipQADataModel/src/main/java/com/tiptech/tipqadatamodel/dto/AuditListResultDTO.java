@@ -1,4 +1,4 @@
-// LINT_TAG 723A757C88C124EE0BA0C070E6A7E5403637F4E2FCC69323873657016BA9196A
+// LINT_TAG 93E398EDF72F1CEE577B1060F0399CF78CC863F922F284DDFBC902CBDDB3FFD0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -355,4 +355,10 @@ public class AuditListResultDTO {
         this.additionalFields = additionalFields;
     }
 
+    @Override
+    public String toString() {
+        return "AuditListResultDTO{" + "amsn=" + amsn + ", auditType=" + auditType + ", scheduledDate=" + scheduledDate + ", dateStarted=" + dateStarted + ", dateCompleted=" + dateCompleted + ", auditStatus=" + auditStatus + ", supplier=" + supplier + ", supplierName=" + supplierName + ", project=" + project + ", location=" + location + ", factoryCode=" + factoryCode + ", passFail=" + passFail + ", inspBy=" + inspBy + ", inspByName=" + inspByName + ", assignedTo=" + assignedTo + ", assignedToName=" + assignedToName + ", toBeAudited=" + toBeAudited + ", toBeAuditedName=" + toBeAuditedName + ", businessUnit=" + businessUnit + ", revision=" + revision + ", auditPerformedBy=" + auditPerformedBy + ", auditperformedByName=" + auditperformedByName + ", programCode=" + programCode + ", auditTypeRev=" + auditTypeRev + ", customerNumber=" + customerNumber + ", customerName=" + customerName + ", siteCode=" + siteCode + ", summary=" + summary + ", scheduleComments=" + scheduleComments + ", auditApproved=" + auditApproved + ", whoApproved=" + whoApproved + ", dateApproved=" + dateApproved + ", contract=" + contract + ", priorityRating=" + priorityRating + ", isAuditViewOnly=" + isAuditViewOnly + ", additionalFields=" + additionalFields + '}';
+    }
+
+    
 }

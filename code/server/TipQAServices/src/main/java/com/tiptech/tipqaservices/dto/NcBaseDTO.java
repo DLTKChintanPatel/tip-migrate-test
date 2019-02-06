@@ -1,3 +1,4 @@
+// LINT_TAG E166B1DC3F8E0450A2756BC50597992E910931AF33AC8B3A0F702EE0A0986414
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -87,12 +88,5 @@ public class NcBaseDTO {
 
         return result;
     }
-
-    @Override
-    public String toString() {
-        return "NcBaseDTO{" + "loginId=" + loginId + ", businessUnit=" + businessUnit + ", ncsn=" + ncsn + ", ncType=" + ncType + ", message=" + message + ", messageType=" + messageType + ", modLinkFrom=" + modLinkFrom + '}';
-    }
-    
-    
 
 }

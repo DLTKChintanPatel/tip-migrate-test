@@ -1,4 +1,4 @@
-// LINT_TAG FB0290E454A988AC4B8CCD20A046930E6A16A47EB81356ABCA6E5F4F1FB56024
+// LINT_TAG FBF6D42C0CF1F2A637FCA07C1D52B056B0B8D08E5C5A338DA4CA4BE8C8724F48
 package com.tiptech.tipqadatamodel.dto;
 
 public class CaTypeStdLnRelDTO {
@@ -71,6 +71,13 @@ public class CaTypeStdLnRelDTO {
     public void setAttachmentGrpTemplate(long attachmentGrpTemplate) {
         this.attachmentGrpTemplate = attachmentGrpTemplate;
     }
+
+    @Override
+    public String toString() {
+        return "CaTypeStdLnRelDTO{" + "caTypeStdLnRelPk=" + caTypeStdLnRelPk + ", caType=" + caType + ", messagenum=" + messagenum + ", standMessMtsn=" + standMessMtsn + ", businessUnit=" + businessUnit + ", origBusinessUnit=" + origBusinessUnit + ", attachmentGrp=" + attachmentGrp + ", attachmentGrpTemplate=" + attachmentGrpTemplate + '}';
+    }
+    
+    
 }
 
 

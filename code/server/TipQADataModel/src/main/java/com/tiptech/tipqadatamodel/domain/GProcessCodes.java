@@ -1,4 +1,4 @@
-// LINT_TAG 38E7E58CC362841502777702B1CD7E6E7455E4D5FA203B009681E3FEDDBFF2C1
+// LINT_TAG 16396440DB9B7DF21065AF327970672A713DEAACDD5516B0589EC9032608067
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -194,7 +194,12 @@ public class GProcessCodes  extends DomainBase {
         this.specialProcess = specialProcess;
     }
 
+    @Override
+    public String toString() {
+        return "GProcessCodes{" + "GProcessCodesPk=" + GProcessCodesPk + ", processCode=" + processCode + ", processDesc=" + processDesc + ", processSpec=" + processSpec + ", processSRev=" + processSRev + ", processCategory=" + processCategory + ", processIntS=" + processIntS + ", processIntSRev=" + processIntSRev + ", appliesToIp=" + appliesToIp + ", appliesToSr=" + appliesToSr + ", appliesToAm=" + appliesToAm + ", businessUnit=" + businessUnit + ", RStatus=" + RStatus + ", appliesToNcIdent=" + appliesToNcIdent + ", appliesToNcCreate=" + appliesToNcCreate + ", appliesToCa=" + appliesToCa + ", customerApproval=" + customerApproval + ", specialProcess=" + specialProcess + '}';
+    }
 
+  
 
 
 }

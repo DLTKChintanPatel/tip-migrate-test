@@ -1,4 +1,4 @@
-// LINT_TAG D43A96002FBAB45E4A17020FDD09839F98FF4B091028F5F28273C187FBB309DA
+// LINT_TAG CA8A1FF2F09914AA4FD15DF15AA4310290D5E63BA4A33F0213EBBEEC1A47D622
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,7 @@ import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateNameResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTemplateNameListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaVoidDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyResponseDTO;
@@ -93,6 +94,8 @@ import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTemplateNameListRequestDTO;
+import com.tiptech.tipqaservices.dto.CaVoidDataRequestDTO;
+import com.tiptech.tipqaservices.dto.CaVoidDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
@@ -108,6 +111,7 @@ import com.tiptech.tipqaservices.service.CorrectiveActionReportService;
 import com.tiptech.tipqaservices.service.CorrectiveActionService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
@@ -186,6 +190,7 @@ public class CorrectiveActionController {
         return response;
     }
 
+    @Loggable
     @RequestMapping(value = "ca/ApprovalsList", method = RequestMethod.PUT)
     public @ResponseBody
     CaApprovalsListResponseDTO getCAApprovalsList(@RequestBody CaApprovalsListRequestDTO req) {
@@ -203,6 +208,7 @@ public class CorrectiveActionController {
         return response;
     }
 
+    @Loggable
     @RequestMapping(value = "/ca/get", method = RequestMethod.PUT)
     public @ResponseBody
     CorrectiveActionResponseDTO getCA(@RequestBody CorrectiveActionRequestDTO req) {
@@ -237,6 +243,7 @@ public class CorrectiveActionController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "/ca/getCaTypes", method = RequestMethod.PUT)
     public @ResponseBody
     CaTypesResponseDTO getCaTypes(@RequestBody CaTypesRequestDTO req) {
@@ -254,6 +261,7 @@ public class CorrectiveActionController {
         return response;
     }
 
+    @Loggable
     @RequestMapping(value = "/ca/getCATypesToGenerateCAFromAM", method = RequestMethod.PUT)
     public @ResponseBody
     CaTypesResponseDTO getCATypesToGenerateCAFromAM(@RequestBody CaTypesForAmRequestDTO req) {
@@ -288,6 +296,7 @@ public class CorrectiveActionController {
         return response;
     }
 
+    @Loggable
     @RequestMapping(value = "/ca/getCaTaskPlan", method = RequestMethod.PUT)
     public @ResponseBody
     CaTaskPlanListDTO getCaTaskPlan(@RequestBody CaTaskPlanRequestDTO req) {
@@ -305,6 +314,7 @@ public class CorrectiveActionController {
         return response;
     }
 
+    @Loggable
     @RequestMapping(value = "/ca/getCaTaskPlanTemplate", method = RequestMethod.PUT)
     public @ResponseBody
     CaTaskPlanTemplateDTO getCaTaskPlanTemplate(@RequestBody CaTaskPlanTemplateRequestDTO req) {
@@ -349,6 +359,7 @@ public class CorrectiveActionController {
         return response;
     }
 
+    @Loggable
     @RequestMapping(value = "/ca/validateAndGetPart", method = RequestMethod.PUT)
     public @ResponseBody
     PartNumberResponseDTO getCaPartNumber(@RequestBody PartNumberRequestDTO req) {
@@ -366,6 +377,7 @@ public class CorrectiveActionController {
         return response;
     }
 
+    @Loggable
     @RequestMapping(value = "/ca/createOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody
     CaCreateOrUpdateResponseDTO createOrUpdate(@RequestBody CaCreateOrUpdateRequestDTO req) {
@@ -383,6 +395,7 @@ public class CorrectiveActionController {
         return response;
     }
 
+    @Loggable
     @RequestMapping(value = "/ca/saveDiscrepancy", method = RequestMethod.PUT)
     public @ResponseBody
     CalineDListDTO saveDiscrepancy(@RequestBody CalineDListDTO req) {
@@ -400,6 +413,7 @@ public class CorrectiveActionController {
         return response;
     }
 
+    @Loggable
     @RequestMapping(value = "/ca/saveTaskPlans", method = RequestMethod.PUT)
     public @ResponseBody
     CaTaskPlanListDTO saveTaskPlans(@RequestBody CaTaskPlanUpdateDTO req) {
@@ -417,6 +431,7 @@ public class CorrectiveActionController {
         return response;
     }
 
+    @Loggable
     @RequestMapping(value = "/ca/saveCauseCorrectiveAction", method = RequestMethod.PUT)
     public @ResponseBody
     CalineCaCoListDTO saveCauseCorrectiveAction(@RequestBody CalineCaCoListDTO req) {
@@ -434,6 +449,7 @@ public class CorrectiveActionController {
         return response;
     }
 
+    @Loggable
     @RequestMapping(value = "/ca/saveClosure", method = RequestMethod.PUT)
     public @ResponseBody
     CalineClsListDTO saveClosure(@RequestBody CalineClsListDTO req) {
@@ -468,6 +484,7 @@ public class CorrectiveActionController {
         return response;
     }
 
+    @Loggable
     @RequestMapping(value = "/ca/validateApprovedGrp", method = RequestMethod.PUT)
     public @ResponseBody
     ValidateApprovedGrpResponseDTO validateApprovedGrp(@RequestBody ValidateApprovedGrpRequestDTO req) {
@@ -485,6 +502,7 @@ public class CorrectiveActionController {
         return response;
     }
 
+    @Loggable
     @RequestMapping(value = "/ca/createOrUpdateApproval", method = RequestMethod.PUT)
     public @ResponseBody
     CaProcessResponseDTO createNewCAApproval(@RequestBody CaProcessRequestDTO req) {
@@ -519,6 +537,7 @@ public class CorrectiveActionController {
         return response;
     }
 
+    @Loggable
     @RequestMapping(value = "/ca/standardText", method = RequestMethod.PUT)
     public @ResponseBody
     CaStdLinesResponseDTO reassignCorrectiveAction(@RequestBody CaStdLinesRequestDTO req) {
@@ -536,6 +555,7 @@ public class CorrectiveActionController {
         return response;
     }
 
+    @Loggable
     @RequestMapping(value = "ca/saveUpdateApprovalComments", method = RequestMethod.PUT)
     public @ResponseBody
     CAApprovalCommentsResponseDTO saveUpdateApprovalComments(@RequestBody CAApprovalCommentsRequestDTO req) {
@@ -553,6 +573,7 @@ public class CorrectiveActionController {
         return response;
     }
 
+    @Loggable
     @RequestMapping(value = "ca/sortApprovals", method = RequestMethod.PUT)
     public @ResponseBody
     CASortApprovalResponseDTO sortApprovals(@RequestBody CASortApprovalRequestDTO req) {
@@ -695,6 +716,7 @@ public class CorrectiveActionController {
         return response;
     }
 
+    @Loggable
     @RequestMapping(value = "/ca/createLinkedCA", method = RequestMethod.PUT)
     public @ResponseBody
     CorrectiveActionResponseDTO createLinkedCa(@RequestBody CreateLinkedCAFromAMRequestDTO req) {
@@ -712,6 +734,7 @@ public class CorrectiveActionController {
         return response;
     }
 
+    @Loggable
     @RequestMapping(value = "/ca/factoryCodeList", method = RequestMethod.PUT)
     public @ResponseBody
     CaFactoryCodeResponseDTO getFactoryCodeList(@RequestBody CaFactoryCodeRequestDTO req) {
@@ -759,6 +782,7 @@ public class CorrectiveActionController {
         }
     }
 
+    @Loggable
     @RequestMapping(value = "/ca/pwAdmin", method = RequestMethod.PUT)
     public @ResponseBody
     caPwAdminResponseDTO getPwadmin(@RequestBody pwAdminRequestDTO request) {
@@ -808,6 +832,7 @@ public class CorrectiveActionController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "ca/getCaActionHistoryList", method = RequestMethod.PUT)
     public @ResponseBody CaActionHistoryListResponseDTO getCaActionHistoryList(@RequestBody CaRequestDTO aRequest) {
         CaActionHistoryListResponseDTO response = null;
@@ -872,6 +897,7 @@ public class CorrectiveActionController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "ca/getCaLetterList", method = RequestMethod.PUT)
     public @ResponseBody CaLetterListResponseDTO getCaLetterList(@RequestBody CaLetterRequestDTO aRequest) {
         CaLetterListResponseDTO response = null;
@@ -888,6 +914,7 @@ public class CorrectiveActionController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "ca/updateSaveCaLetterRecord", method = RequestMethod.PUT)
     public @ResponseBody CaLetterUpdateSaveResponseDTO updateSaveCaLetterRecord(@RequestBody CaLetterUpdateSaveRequestDTO aRequest) {
         CaLetterUpdateSaveResponseDTO response = null;
@@ -920,6 +947,7 @@ public class CorrectiveActionController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "ca/getCaProcessCodeList", method = RequestMethod.PUT)
     public @ResponseBody ProcessCodeListResponseDTO getCaProcessCodeList(@RequestBody CaProcessCodeListRequestDTO aRequest) {
         ProcessCodeListResponseDTO response = null;
@@ -1072,6 +1100,7 @@ public class CorrectiveActionController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "/caGeneral/getCaListForEsca", method = RequestMethod.PUT)
     public @ResponseBody
     CorrectListResponseDTO getCaListForEsca(@RequestBody CaListEscalationRequestDTO req) {
@@ -1293,5 +1322,41 @@ public class CorrectiveActionController {
     void deleteTaskPlanUpperData(@RequestBody CaTaskPlanTemplateNameDeleteRequestDTO req) {
         correctiveActionService.deleteTaskPlanUpperData(req);
     }
-
+    
+    @RequestMapping(value = "/ca/getCaVoidData", method = RequestMethod.PUT)
+    public CaVoidDataResponseDTO getCaVoidData(@RequestBody CaVoidDataRequestDTO req) {
+        CaVoidDataResponseDTO response = null;
+        try {
+            if (req != null) {
+                response = correctiveActionService.getCaVoidData(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new CaVoidDataResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/voidCorrectiveAction", method = RequestMethod.PUT)
+    public @ResponseBody ResultDTO voidCorrectiveAction(@RequestBody CaVoidDTO req) {
+        ResultDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = correctiveActionService.voidCorrectiveAction(req);
+            } else {
+                response = new ResultDTO();
+                response.setSuccess(false);
+                response.setMessage("REQUEST_PARAMS_INVALID");
+            }
+        } catch (Exception e) {
+            response = new ResultDTO();
+            response.setSuccess(false);
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
+    }
 }

@@ -1,3 +1,4 @@
+// LINT_TAG F38E7174CE9E12977D775D3DC5932705B37A7A594C08D0523DA7393ACD934363
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,12 +43,5 @@ public class NcProcessToNextStatusResponseDTO extends BaseDTO{
     public void setApprovalGroups(List<NcApprovals> approvalGroups) {
         this.approvalGroups = approvalGroups;
     }
-
-    @Override
-    public String toString() {
-        return "NcProcessToNextStatusResponseDTO{" + "ncRecord=" + ncRecord + ", isCreateApprovalGroup=" + isCreateApprovalGroup + '}';
-    }
-    
-    
       
 }

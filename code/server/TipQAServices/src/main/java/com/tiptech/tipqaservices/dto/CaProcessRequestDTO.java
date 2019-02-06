@@ -1,4 +1,4 @@
-// LINT_TAG 702102E020DF03CC73CA5695CC038176716EB433AF929C7733927542A1EA479F
+// LINT_TAG 90D8D2F2F079A42C48149B4199FC812D7C1DEF8E00784C908A7EA265DA9441DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -149,5 +149,12 @@ public class CaProcessRequestDTO extends CaBaseDTO{
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CaProcessRequestDTO{" + "nextState=" + nextState + ", currentState=" + currentState + ", caType=" + caType + ", locateCode=" + locateCode + ", enableApprovalByLocateCode=" + enableApprovalByLocateCode + ", isCreateApprovalGroup=" + isCreateApprovalGroup + ", groupId=" + groupId + ", caWhoResp=" + caWhoResp + ", approvalStatus=" + approvalStatus + ", caApprPk=" + caApprPk + ", isInternalUser=" + isInternalUser + ", asmntOrder=" + asmntOrder + ", revision=" + revision + ", isInsert=" + isInsert + '}';
+    }
+    
+    
     
 }

@@ -1,3 +1,4 @@
+// LINT_TAG ED1A1B47A616E6E9BE94518AD1D30146105A721AFE0F7C5F439D2B93A9F102FC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,12 +41,5 @@ public class NcApprovalsListRequestDTO {
         
         return result;
     }
-
-    @Override
-    public String toString() {
-        return "NcApprovalsListRequestDTO{" + "ncsn=" + ncsn + ", businessUnit=" + businessUnit + '}';
-    }
-    
-    
     
 }

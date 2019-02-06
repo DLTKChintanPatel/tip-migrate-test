@@ -1,3 +1,4 @@
+// LINT_TAG 414945F60C87967619C76728A980961F28A10A9D1C7A84184A92CD3A8B7BBCBB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -359,5 +360,12 @@ public class CaTaskPlanDTO {
     public void setTaskPlanText(String taskPlanText) {
         this.taskPlanText = taskPlanText;
     }
+
+    @Override
+    public String toString() {
+        return "CaTaskPlanDTO{" + "isTaskCompleting=" + isTaskCompleting + ", isTaskReopening=" + isTaskReopening + ", isExistInDb=" + isExistInDb + ", index=" + index + ", tpsn=" + tpsn + ", parentTpsn=" + parentTpsn + ", casn=" + casn + ", caLetter=" + caLetter + ", businessUnit=" + businessUnit + ", correctCode=" + correctCode + ", correctLongDesc=" + correctLongDesc + ", taskPlanMtsn=" + taskPlanMtsn + ", attachGrpTaskPlan=" + attachGrpTaskPlan + ", isTaskPlanTextRevised=" + isTaskPlanTextRevised + ", correctOrPrevent=" + correctOrPrevent + ", assignTo=" + assignTo + ", daysRequired=" + daysRequired + ", dateActionDue=" + dateActionDue + ", dateExtended=" + dateExtended + ", extendedBy=" + extendedBy + ", dateVerified=" + dateVerified + ", verifiedBy=" + verifiedBy + ", nextEscDate=" + nextEscDate + ", lastEscLoginid=" + lastEscLoginid + ", revision=" + revision + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", taskId=" + taskId + ", predecessorId=" + predecessorId + ", caLetterOrd=" + caLetterOrd + ", followupMtsn=" + followupMtsn + ", attachGrpFollowup=" + attachGrpFollowup + ", isFollowupTextRevised=" + isFollowupTextRevised + ", escsn=" + escsn + ", taskSequence=" + taskSequence + ", followupText=" + followupText + ", taskPlanText=" + taskPlanText + '}';
+    }
+    
+    
     
 }

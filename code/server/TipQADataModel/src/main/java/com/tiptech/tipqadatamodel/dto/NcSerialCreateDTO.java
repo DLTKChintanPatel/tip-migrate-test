@@ -1,3 +1,4 @@
+// LINT_TAG 649752BCDBF0B65230F8BF25F9D7E713BA547275FC2EA1310320FD9D2B5549FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -96,12 +97,5 @@ public class NcSerialCreateDTO {
 
         return result;
     }
-
-    @Override
-    public String toString() {
-        return "NcSerialCreateDTO{" + "ncsn=" + ncsn + ", ncLetter=" + ncLetter + ", businessUnit=" + businessUnit + ", ncTransactSn=" + ncTransactSn + ", quantity=" + quantity + ", serialNumber=" + serialNumber + ", lineNumber=" + lineNumber + ", lotCode=" + lotCode + '}';
-    }
-    
-    
 
 }

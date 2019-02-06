@@ -1,4 +1,4 @@
-// LINT_TAG 462AE3963D98A2BF8C8AA0E0FC2EC26FFF221B32E402154AFB1354A7EA684F3D
+// LINT_TAG 8FBA3126DD5E17D583C769F5E85A5165F245AFEA526A812C304967815B358BB2
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -386,13 +386,6 @@ public class Ncline  extends DomainBase {
     public void setNcSerialCreateFromNcline(List<NcSerialCreateDTO> ncSerialCreateFromNcline) {
         this.ncSerialCreateFromNcline = ncSerialCreateFromNcline;
     }
-
-    @Override
-    public String toString() {
-        return "Ncline{" + "nclinePk=" + nclinePk + ", ncsn=" + ncsn + ", ncLetter=" + ncLetter + ", lineQty=" + lineQty + ", causeCode=" + causeCode + ", disposition=" + disposition + ", defectCode=" + defectCode + ", nclineMtsn=" + nclineMtsn + ", loginid=" + loginid + ", ndate=" + ndate + ", canumber=" + canumber + ", ncLetterOrd=" + ncLetterOrd + ", popupComplete=" + popupComplete + ", defectQty=" + defectQty + ", attachmentGrp=" + attachmentGrp + ", businessUnit=" + businessUnit + ", defectLocation=" + defectLocation + ", complaintCode=" + complaintCode + ", revision=" + revision + ", isTextRevised=" + isTextRevised + ", dispPn=" + dispPn + ", dispPnSn=" + dispPnSn + ", childDocNcsn=" + childDocNcsn + ", processCode=" + processCode + ", isPopupRevised=" + isPopupRevised + ", isAttachmentRevised=" + isAttachmentRevised + ", detailTaskPlanReq=" + detailTaskPlanReq + ", isLetterDeleted=" + isLetterDeleted + ", referenceDesignator=" + referenceDesignator + ", investigationMtsn=" + investigationMtsn + ", attachmentGrpInvestigation=" + attachmentGrpInvestigation + ", isInvestTextRevised=" + isInvestTextRevised + ", isInvestAttachmentRevised=" + isInvestAttachmentRevised + ", modLinkFrom=" + modLinkFrom + ", modLinkSn=" + modLinkSn + ", ncDesc=" + ncDesc + ", ncInvestigation=" + ncInvestigation + ", ncSerialCreateFromNcline=" + ncSerialCreateFromNcline + '}';
-    }
-    
-    
 
         
 }

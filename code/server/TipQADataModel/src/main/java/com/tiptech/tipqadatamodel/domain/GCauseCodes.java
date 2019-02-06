@@ -1,4 +1,4 @@
-// LINT_TAG 2F8086C606D901A4653979C8851585BB1F136508A3ABDAEBBFE34D1992C27117
+// LINT_TAG 40C3D177A20BDB443BB6CE8A151279F8B18BC0401FCB7B02FDA51736D1B31036
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -223,8 +223,13 @@ public class GCauseCodes  extends DomainBase {
         this.costpointDisposition = costpointDisposition;
     }
 
+    @Override
+    public String toString() {
+        return "GCauseCodes{" + "GCauseCodesPk=" + GCauseCodesPk + ", causeCode=" + causeCode + ", causeLongDesc=" + causeLongDesc + ", chargeV=" + chargeV + ", ncTrace=" + ncTrace + ", caTrace=" + caTrace + ", ncTraceCauseScr=" + ncTraceCauseScr + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + ", resetSkipLot=" + resetSkipLot + ", chTrace=" + chTrace + ", appliesToSampling=" + appliesToSampling + ", preventClosureIfUsed=" + preventClosureIfUsed + ", appliesToFracas=" + appliesToFracas + ", appliesToSpr=" + appliesToSpr + ", allowPortalView=" + allowPortalView + ", updateSkipLotWca=" + updateSkipLotWca + ", updateSkipLotWcl=" + updateSkipLotWcl + ", updateSkipLotCls=" + updateSkipLotCls + ", costpointDisposition=" + costpointDisposition + '}';
+    }
 
 
+ 
 
 }
 
