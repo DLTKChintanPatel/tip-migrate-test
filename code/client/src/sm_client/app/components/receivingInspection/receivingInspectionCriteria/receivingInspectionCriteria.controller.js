@@ -1,4 +1,4 @@
-// LINT_TAG 27E9C099474E46CA286065628B507483222D4F6B3856F87438FA792C68380386
+// LINT_TAG D1125558057D677EBDDDAD16AC3731A5FCACEEEF3D8957C37D536534628F2B05
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -527,9 +527,17 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             }
             if (this.reqSerialMeasurement() && this.domain.getFlagChange() == false && e.selectedRowsData.length > 0) {
                 let currentRow = this.domain.RICriteriaListData.indexOf(e.selectedRowsData[0]);
+                if(currentRow != this.domain.currentRICriteriaIndex){
+                    this.validatedCriteria = false;
+                    let params = {
+                        value: e.selectedRowsData[0].critCode,
+                        valueSn: e.selectedRowsData[0].riResultPk,
+                        valueType: "riCriteria"
+                    }
+                    checkSkillValidation(self, params);
+                }
                 this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
                 this.domain.currentRICriteriaIndex = currentRow;
-                this.validatedCriteria = false;
                 this.loadInspectionData();
             } else if (e.selectedRowsData.length > 0) {
                 e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
@@ -581,8 +589,15 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         return gridConfig;
     }
 
-    skillValidationDone(validation){
+    skillValidationDone(validation, overrideComments, attachmentGrp, whoApproved){
         this.validatedCriteria = validation;
+        if(validation){
+            this.domain.currentSelectedRICriteria.hasBeenOverridden = true;
+            this.domain.currentSelectedRICriteria.overrideComments = overrideComments;
+            this.domain.currentSelectedRICriteria.overrideAttachmentGrp = attachmentGrp;
+            this.domain.currentSelectedRICriteria.whoApprovedOverride =  whoApproved;
+        }
+        
     }
 
     processRIResultFields(field, value, e) {
