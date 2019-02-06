@@ -6,6 +6,7 @@ import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.StringListResponseDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +24,7 @@ public class ItemMasterController {
     @Autowired
     ItemMasterService itemMasterService;
     
+    @Loggable
     @RequestMapping(value = "itemMaster/getItemMaster", method = RequestMethod.PUT)
     public @ResponseBody ItemMasterResponseDTO getItemMaster(@RequestBody ItemMasterRequestDTO req){
         ItemMasterResponseDTO response = null;

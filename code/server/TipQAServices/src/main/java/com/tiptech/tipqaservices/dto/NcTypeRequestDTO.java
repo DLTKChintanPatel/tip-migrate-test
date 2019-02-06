@@ -125,4 +125,11 @@ public class NcTypeRequestDTO extends BaseDTO {
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "NcTypeRequestDTO{" + "typeCode=" + typeCode + ", defectLocation=" + defectLocation + ", typeRev=" + typeRev + ", businessUnit=" + businessUnit + ", loginId=" + loginId + ", ncQty=" + ncQty + ", allowDenyMap=" + allowDenyMap + ", useDefToTypRel=" + useDefToTypRel + ", useDefectLocRel=" + useDefectLocRel + ", modLinkFrom=" + modLinkFrom + ", typeSrClass=" + typeSrClass + '}';
+    }
+    
+    
 }

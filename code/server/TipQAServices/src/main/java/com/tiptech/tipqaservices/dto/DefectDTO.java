@@ -151,6 +151,13 @@ public class DefectDTO {
     public void setRefDesignator(String refDesignator){
         this.refDesignator = refDesignator;
     }
+
+    @Override
+    public String toString() {
+        return "DefectDTO{" + "critCode=" + critCode + ", critSN=" + critSN + ", critType=" + critType + ", defectCode=" + defectCode + ", failQty=" + failQty + ", instructions=" + instructions + ", defectLocation=" + defectLocation + ", remarks=" + remarks + ", measurementText=" + measurementText + ", loginId=" + loginId + ", modLinkFrom=" + modLinkFrom + ", modLinkSn=" + modLinkSn + ", serials=" + serials + ", componentPart=" + componentPart + ", componentSerial=" + componentSerial + ", refDesignator=" + refDesignator + '}';
+    }
+    
+    
     
     
 }

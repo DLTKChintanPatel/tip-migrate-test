@@ -253,4 +253,11 @@ public class NcLineDTO {
     public void setNcInvestigation(String ncInvestigation) {
         this.ncInvestigation = ncInvestigation;
     }
+
+    @Override
+    public String toString() {
+        return "NcLineDTO{" + "ncsn=" + ncsn + ", ncLetter=" + ncLetter + ", businessUnit=" + businessUnit + ", loginid=" + loginid + ", revision=" + revision + ", defectCode=" + defectCode + ", description=" + description + ", isTextRevised=" + isTextRevised + ", defectQty=" + defectQty + ", lineQty=" + lineQty + ", nclineMtsn=" + nclineMtsn + ", attachmentGrp=" + attachmentGrp + ", dispPn=" + dispPn + ", dispPnSn=" + dispPnSn + ", referenceDesignator=" + referenceDesignator + ", defectLocation=" + defectLocation + ", modLinkFrom=" + modLinkFrom + ", modLinkSn=" + modLinkSn + ", processCode=" + processCode + ", disposition=" + disposition + ", canumber=" + canumber + ", causeCode=" + causeCode + ", complaintCode=" + complaintCode + ", ncDesc=" + ncDesc + ", ncInvestigation=" + ncInvestigation + ", serials=" + serials + '}';
+    }
+    
+    
 }

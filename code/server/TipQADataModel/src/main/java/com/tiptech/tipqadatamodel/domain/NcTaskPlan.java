@@ -376,6 +376,13 @@ public class NcTaskPlan  extends DomainBase {
         this.escsn = escsn;
     }
 
+    @Override
+    public String toString() {
+        return "NcTaskPlan{" + "ncTaskPlanPk=" + ncTaskPlanPk + ", tpsn=" + tpsn + ", parentTpsn=" + parentTpsn + ", ncsn=" + ncsn + ", ncLetter=" + ncLetter + ", lineNumber=" + lineNumber + ", businessUnit=" + businessUnit + ", taskCode=" + taskCode + ", taskDesc=" + taskDesc + ", taskPlanMtsn=" + taskPlanMtsn + ", attachGrpTaskPlan=" + attachGrpTaskPlan + ", isTaskPlanTextRevised=" + isTaskPlanTextRevised + ", taskComplete=" + taskComplete + ", dateCompleted=" + dateCompleted + ", completedBy=" + completedBy + ", inspectComplete=" + inspectComplete + ", dateInspected=" + dateInspected + ", inspectedBy=" + inspectedBy + ", revision=" + revision + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", taskId=" + taskId + ", predecessorId=" + predecessorId + ", ncLetterOrd=" + ncLetterOrd + ", assignTo=" + assignTo + ", dateActionDue=" + dateActionDue + ", dateExtended=" + dateExtended + ", extendedBy=" + extendedBy + ", nextEscDate=" + nextEscDate + ", lastEscLoginid=" + lastEscLoginid + ", taskSequence=" + taskSequence + ", resultMtsn=" + resultMtsn + ", attachGrpResult=" + attachGrpResult + ", isResultTextRevised=" + isResultTextRevised + ", skillLevel=" + skillLevel + ", escsn=" + escsn + '}';
+    }
+    
+    
+
 
 
 

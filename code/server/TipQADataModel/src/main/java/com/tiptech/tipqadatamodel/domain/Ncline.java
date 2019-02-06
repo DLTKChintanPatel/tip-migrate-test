@@ -387,6 +387,13 @@ public class Ncline  extends DomainBase {
         this.ncSerialCreateFromNcline = ncSerialCreateFromNcline;
     }
 
+    @Override
+    public String toString() {
+        return "Ncline{" + "nclinePk=" + nclinePk + ", ncsn=" + ncsn + ", ncLetter=" + ncLetter + ", lineQty=" + lineQty + ", causeCode=" + causeCode + ", disposition=" + disposition + ", defectCode=" + defectCode + ", nclineMtsn=" + nclineMtsn + ", loginid=" + loginid + ", ndate=" + ndate + ", canumber=" + canumber + ", ncLetterOrd=" + ncLetterOrd + ", popupComplete=" + popupComplete + ", defectQty=" + defectQty + ", attachmentGrp=" + attachmentGrp + ", businessUnit=" + businessUnit + ", defectLocation=" + defectLocation + ", complaintCode=" + complaintCode + ", revision=" + revision + ", isTextRevised=" + isTextRevised + ", dispPn=" + dispPn + ", dispPnSn=" + dispPnSn + ", childDocNcsn=" + childDocNcsn + ", processCode=" + processCode + ", isPopupRevised=" + isPopupRevised + ", isAttachmentRevised=" + isAttachmentRevised + ", detailTaskPlanReq=" + detailTaskPlanReq + ", isLetterDeleted=" + isLetterDeleted + ", referenceDesignator=" + referenceDesignator + ", investigationMtsn=" + investigationMtsn + ", attachmentGrpInvestigation=" + attachmentGrpInvestigation + ", isInvestTextRevised=" + isInvestTextRevised + ", isInvestAttachmentRevised=" + isInvestAttachmentRevised + ", modLinkFrom=" + modLinkFrom + ", modLinkSn=" + modLinkSn + ", ncDesc=" + ncDesc + ", ncInvestigation=" + ncInvestigation + ", ncSerialCreateFromNcline=" + ncSerialCreateFromNcline + '}';
+    }
+    
+    
+
         
 }
 

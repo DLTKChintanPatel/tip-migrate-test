@@ -65,5 +65,12 @@ public class NCApprovalCommentsRequestDTO {
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "NCApprovalCommentsRequestDTO{" + "ncsn=" + ncsn + ", businessUnit=" + businessUnit + ", approvalDescription=" + approvalDescription + ", approvalMtsn=" + approvalMtsn + ", ncRecord=" + ncRecord + '}';
+    }
+    
+    
     
 }

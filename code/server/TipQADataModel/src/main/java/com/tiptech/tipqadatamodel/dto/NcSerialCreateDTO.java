@@ -97,4 +97,11 @@ public class NcSerialCreateDTO {
         return result;
     }
 
+    @Override
+    public String toString() {
+        return "NcSerialCreateDTO{" + "ncsn=" + ncsn + ", ncLetter=" + ncLetter + ", businessUnit=" + businessUnit + ", ncTransactSn=" + ncTransactSn + ", quantity=" + quantity + ", serialNumber=" + serialNumber + ", lineNumber=" + lineNumber + ", lotCode=" + lotCode + '}';
+    }
+    
+    
+
 }

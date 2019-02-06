@@ -247,4 +247,12 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
         return result;
     }
 
+    @Override
+    public String toString() {
+        return "NcCreateAndUpdateRequestDTO{" + "isNcCreating=" + isNcCreating + ", isNcUpdating=" + isNcUpdating + ", isNcTypeModified=" + isNcTypeModified + ", isNcHoldOrRelUpdating=" + isNcHoldOrRelUpdating + ", isNcDeleting=" + isNcDeleting + ", isPaCommentsUpdating=" + isPaCommentsUpdating + ", isSerialized=" + isSerialized + ", isLotControlled=" + isLotControlled + ", createFromSi=" + createFromSi + ", createFromSFE=" + createFromSFE + ", createFromDiscrepancy=" + createFromDiscrepancy + ", createFromDisposition=" + createFromDisposition + ", parentNcsn=" + parentNcsn + ", parentNcLetter=" + parentNcLetter + ", parentLineNumber=" + parentLineNumber + ", nonconformance=" + nonconformance + ", ncHoldRel=" + ncHoldRel + ", userAcceptedAllWarnings=" + userAcceptedAllWarnings + ", paDateCheckedStatus=" + paDateCheckedStatus + ", paComments=" + paComments + '}';
+    }
+
+   
+
+    
 }

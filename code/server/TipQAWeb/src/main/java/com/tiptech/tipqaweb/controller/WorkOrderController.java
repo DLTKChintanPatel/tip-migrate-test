@@ -43,6 +43,7 @@ import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaservices.service.WorkOrderService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import static com.tiptech.tipqaweb.controller.NonconformanceController.logger;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
@@ -299,6 +300,7 @@ public class WorkOrderController {
         return response;
     }
     
+    @Loggable
     @RequestMapping( value = "wo/getWoSerialNumbers", method = RequestMethod.PUT )
     public WoSerialNumbersResponseDTO getWoSerialNumbers ( @RequestBody WoSerialNumbersRequestDTO req ) {
         WoSerialNumbersResponseDTO response = new WoSerialNumbersResponseDTO();

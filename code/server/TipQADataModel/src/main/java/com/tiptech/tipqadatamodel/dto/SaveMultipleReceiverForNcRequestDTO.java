@@ -65,5 +65,12 @@ public class SaveMultipleReceiverForNcRequestDTO{
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "SaveMultipleReceiverForNcRequestDTO{" + "ncsn=" + ncsn + ", businessUnit=" + businessUnit + '}';
+    }
+    
+    
     
 }

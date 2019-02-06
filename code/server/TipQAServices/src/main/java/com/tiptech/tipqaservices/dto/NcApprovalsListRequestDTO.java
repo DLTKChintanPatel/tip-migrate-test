@@ -40,5 +40,12 @@ public class NcApprovalsListRequestDTO {
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "NcApprovalsListRequestDTO{" + "ncsn=" + ncsn + ", businessUnit=" + businessUnit + '}';
+    }
+    
+    
     
 }

@@ -42,5 +42,11 @@ public class NcCreateRequestDTO {
     public void setNcLetter(String ncLetter) {
         this.ncLetter = ncLetter;
     }
+
+    @Override
+    public String toString() {
+        return "NcCreateRequestDTO{" + "businessUnit=" + businessUnit + ", ncsn=" + ncsn + ", serialNumber=" + serialNumber + ", ncLetter=" + ncLetter + '}';
+    }
+    
     
 }

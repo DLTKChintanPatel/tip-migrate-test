@@ -46,5 +46,12 @@ public class ReassignNcRequestDTO extends NcBaseDTO{
     public void setIsSupplier(boolean isSupplier) {
         this.isSupplier = isSupplier;
     }
+
+    @Override
+    public String toString() {
+        return "ReassignNcRequestDTO{" + "supplierNumber=" + supplierNumber + ", reassignComntText=" + reassignComntText + ", newNcWhoResp=" + newNcWhoResp + ", isSupplier=" + isSupplier + '}';
+    }
+    
+    
  
 }

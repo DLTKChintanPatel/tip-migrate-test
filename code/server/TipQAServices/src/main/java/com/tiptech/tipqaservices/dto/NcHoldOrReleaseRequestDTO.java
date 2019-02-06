@@ -17,5 +17,12 @@ public class NcHoldOrReleaseRequestDTO extends NcBaseDTO{
     public void setNcHoldRel(NcHoldRel ncHoldRel) {
         this.ncHoldRel = ncHoldRel;
     }
+
+    @Override
+    public String toString() {
+        return "NcHoldOrReleaseRequestDTO{" + "ncHoldRel=" + ncHoldRel + '}';
+    }
+    
+    
     
 }

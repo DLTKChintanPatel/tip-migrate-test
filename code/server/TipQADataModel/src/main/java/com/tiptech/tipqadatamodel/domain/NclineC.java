@@ -259,6 +259,13 @@ public class NclineC  extends DomainBase {
         this.subtierSupplier = subtierSupplier;
     }
 
+    @Override
+    public String toString() {
+        return "NclineC{" + "nclineCPk=" + nclineCPk + ", ncsn=" + ncsn + ", ncLetter=" + ncLetter + ", corrCode=" + corrCode + ", caCode=" + caCode + ", correctMtsn=" + correctMtsn + ", causeMtsn=" + causeMtsn + ", loginid=" + loginid + ", ndate=" + ndate + ", ncLetterOrd=" + ncLetterOrd + ", popupComplete=" + popupComplete + ", attachGrpCause=" + attachGrpCause + ", attachGrpCa=" + attachGrpCa + ", businessUnit=" + businessUnit + ", revision=" + revision + ", isCauseTextRevised=" + isCauseTextRevised + ", isCaTextRevised=" + isCaTextRevised + ", isPopupRevised=" + isPopupRevised + ", isCauseAttachmentRevised=" + isCauseAttachmentRevised + ", isCaAttachmentRevised=" + isCaAttachmentRevised + ", isLetterDeleted=" + isLetterDeleted + ", subtierSupplier=" + subtierSupplier + ", causeDescription=" + causeDescription + ", correctiveActionDescription=" + correctiveActionDescription + '}';
+    }
+    
+    
+
     
 
 }

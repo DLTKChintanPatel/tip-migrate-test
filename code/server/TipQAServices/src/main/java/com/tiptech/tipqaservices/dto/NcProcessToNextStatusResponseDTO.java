@@ -42,5 +42,12 @@ public class NcProcessToNextStatusResponseDTO extends BaseDTO{
     public void setApprovalGroups(List<NcApprovals> approvalGroups) {
         this.approvalGroups = approvalGroups;
     }
+
+    @Override
+    public String toString() {
+        return "NcProcessToNextStatusResponseDTO{" + "ncRecord=" + ncRecord + ", isCreateApprovalGroup=" + isCreateApprovalGroup + '}';
+    }
+    
+    
       
 }

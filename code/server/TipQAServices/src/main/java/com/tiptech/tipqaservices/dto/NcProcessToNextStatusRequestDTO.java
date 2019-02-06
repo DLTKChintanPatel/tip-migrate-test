@@ -162,5 +162,12 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "NcProcessToNextStatusRequestDTO{" + "nextState=" + nextState + ", currentState=" + currentState + ", isCreateApprovalGroup=" + isCreateApprovalGroup + ", locateCode=" + locateCode + ", enableApprovalByLocateCode=" + enableApprovalByLocateCode + ", groupId=" + groupId + ", approvalStatus=" + approvalStatus + ", asmntOrder=" + asmntOrder + ", ncType=" + ncType + ", ncWhoResp=" + ncWhoResp + ", ncApprPk=" + ncApprPk + ", isInternalUser=" + isInternalUser + ", revision=" + revision + ", markNoNaAppr=" + markNoNaAppr + ", userAcceptedAllWarnings=" + userAcceptedAllWarnings + '}';
+    }
+    
+    
    
 }

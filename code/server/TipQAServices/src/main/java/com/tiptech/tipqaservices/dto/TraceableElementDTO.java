@@ -111,5 +111,12 @@ public class TraceableElementDTO {
     public void setReceiverNum(String receiverNum) {
         this.receiverNum = receiverNum;
     }
+
+    @Override
+    public String toString() {
+        return "TraceableElementDTO{" + "businessUnit=" + businessUnit + ", transactSn=" + transactSn + ", serialNumber=" + serialNumber + ", dateCode=" + dateCode + ", heatCode=" + heatCode + ", lotCode=" + lotCode + ", traceCode=" + traceCode + ", quantity=" + quantity + ", modLinkTransactSn=" + modLinkTransactSn + ", modLinkFrom=" + modLinkFrom + ", receiverNum=" + receiverNum + '}';
+    }
+    
+    
     
 }

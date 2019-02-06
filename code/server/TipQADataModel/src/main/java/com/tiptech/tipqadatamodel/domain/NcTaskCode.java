@@ -122,6 +122,13 @@ public class NcTaskCode  extends DomainBase {
         this.taskPlanType = taskPlanType;
     }
 
+    @Override
+    public String toString() {
+        return "NcTaskCode{" + "ncTaskCodePk=" + ncTaskCodePk + ", taskCode=" + taskCode + ", taskDesc=" + taskDesc + ", taskPlanMtsn=" + taskPlanMtsn + ", attachGrpTaskPlan=" + attachGrpTaskPlan + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + ", skillLevel=" + skillLevel + ", preventPriorTaskEditSeq=" + preventPriorTaskEditSeq + ", taskPlanType=" + taskPlanType + '}';
+    }
+    
+    
+
 
 
 

@@ -29,4 +29,10 @@ public class NcLetterAndLineRequestDTO extends NcBaseDTO {
     public void setLineNumber(long lineNumber) {
         this.lineNumber = lineNumber;
     }
+
+    @Override
+    public String toString() {
+        return "NcLetterAndLineRequestDTO{" + "ncLetter=" + ncLetter + ", lineNumber=" + lineNumber + '}';
+    }
+    
 }

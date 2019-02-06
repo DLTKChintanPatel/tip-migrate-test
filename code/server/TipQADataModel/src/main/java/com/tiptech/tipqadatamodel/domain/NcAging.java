@@ -149,7 +149,12 @@ public class NcAging  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
+    @Override
+    public String toString() {
+        return "NcAging{" + "ncAgingPk=" + ncAgingPk + ", ncsn=" + ncsn + ", actionDate=" + actionDate + ", beforeStat=" + beforeStat + ", afterStat=" + afterStat + ", afterResp=" + afterResp + ", afterDept=" + afterDept + ", actionBy=" + actionBy + ", revision=" + revision + ", prevActionDate=" + prevActionDate + ", delayMin=" + delayMin + ", agingMtsn=" + agingMtsn + ", businessUnit=" + businessUnit + '}';
+    }
 
+    
 
 
 }

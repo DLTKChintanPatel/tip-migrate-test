@@ -20,4 +20,10 @@ public class NcLetterRequestDTO extends NcBaseDTO {
     public void setNcLetter(String ncLetter) {
         this.ncLetter = ncLetter;
     }
+
+    @Override
+    public String toString() {
+        return "NcLetterRequestDTO{" + "ncLetter=" + ncLetter + '}';
+    }
+    
 }

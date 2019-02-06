@@ -41,4 +41,11 @@ public class ItemMasterRequestDTO {
 
         return true;
     }
+
+    @Override
+    public String toString() {
+        return "ItemMasterRequestDTO{" + "partNumber=" + partNumber + ", businessUnit=" + businessUnit + '}';
+    }
+    
+    
 }

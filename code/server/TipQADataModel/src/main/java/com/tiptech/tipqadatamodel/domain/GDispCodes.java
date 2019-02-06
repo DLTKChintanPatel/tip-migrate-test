@@ -142,6 +142,13 @@ public class GDispCodes  extends DomainBase {
         this.markNoNaAppr = markNoNaAppr;
     }
 
+    @Override
+    public String toString() {
+        return "GDispCodes{" + "GDispCodesPk=" + GDispCodesPk + ", disCode=" + disCode + ", disLongDesc=" + disLongDesc + ", mrpDisCode=" + mrpDisCode + ", forceFailChain=" + forceFailChain + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + ", forcePopupComplete=" + forcePopupComplete + ", promptForConfigUpdate=" + promptForConfigUpdate + ", deviceHistoryCheck=" + deviceHistoryCheck + ", useForRework=" + useForRework + ", markNoNaAppr=" + markNoNaAppr + '}';
+    }
+    
+    
+
 }
 
 

@@ -232,6 +232,13 @@ public class NclineCls  extends DomainBase {
     public void setLineQty(BigDecimal lineQty) {
         this.lineQty = lineQty;
     }
+
+    @Override
+    public String toString() {
+        return "NclineCls{" + "nclineClsPk=" + nclineClsPk + ", ncsn=" + ncsn + ", ncLetter=" + ncLetter + ", lineNumber=" + lineNumber + ", physicalQty=" + physicalQty + ", closeMtsn=" + closeMtsn + ", loginid=" + loginid + ", ndate=" + ndate + ", popupLnComplete=" + popupLnComplete + ", ncLetterOrd=" + ncLetterOrd + ", popupComplete=" + popupComplete + ", attachmentGrp=" + attachmentGrp + ", businessUnit=" + businessUnit + ", revision=" + revision + ", isTextRevised=" + isTextRevised + ", isPopupRevised=" + isPopupRevised + ", isAttachmentRevised=" + isAttachmentRevised + ", isLetterDeleted=" + isLetterDeleted + ", letterAndLine=" + letterAndLine + ", clsCommentsText=" + clsCommentsText + ", lineQty=" + lineQty + '}';
+    }
+    
+    
     
     
 

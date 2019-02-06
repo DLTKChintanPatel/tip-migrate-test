@@ -88,4 +88,11 @@ public class NcBaseDTO {
         return result;
     }
 
+    @Override
+    public String toString() {
+        return "NcBaseDTO{" + "loginId=" + loginId + ", businessUnit=" + businessUnit + ", ncsn=" + ncsn + ", ncType=" + ncType + ", message=" + message + ", messageType=" + messageType + ", modLinkFrom=" + modLinkFrom + '}';
+    }
+    
+    
+
 }
