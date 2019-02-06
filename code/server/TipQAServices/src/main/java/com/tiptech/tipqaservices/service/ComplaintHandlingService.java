@@ -1,4 +1,4 @@
-// LINT_TAG 4935F47FE8868A566057FF22C07511F917F430323A24B1F0190058EC899E9723
+// LINT_TAG F60427314E8DA2AD3F30E65ABEEEAF2D39E8BF8CD0C067AED685DFD35DFA3D24
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -122,6 +122,8 @@ import com.tiptech.tipqaservices.dto.ChTypeSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCaTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCaTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToCaTypeSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToCaTypeSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CheckModifyDTO;
 import com.tiptech.tipqaservices.dto.ComplaintCodeForChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintHandlingDTO;
@@ -2565,6 +2567,22 @@ public class ComplaintHandlingService {
                 .collect(Collectors.toList());
 
         response.setCaTypeRelList(chTypeCaTypeList);
+        return response;
+    }
+
+    public ChTypeToCaTypeSaveUpdateResponseDTO saveUpdateChTypeToCaType(
+            ChTypeToCaTypeSaveUpdateRequestDTO request) throws Exception {
+        ChTypeToCaTypeSaveUpdateResponseDTO response = new ChTypeToCaTypeSaveUpdateResponseDTO();
+
+        ChTypeCaTypeRel chTypeCaTypeRel = request.getChTypeCaTypeRel();
+        chTypeCaTypeRel.setBusinessUnit(request.getBusinessUnit());
+
+        complaintHandlingDAO.saveUpdateChTypeToCaType(chTypeCaTypeRel);
+
+        ChTypeCaTypeRel updatedChTypeCaTypeRel = complaintHandlingDAO.getChTypeCaTypeRel(
+                chTypeCaTypeRel.getChType(), chTypeCaTypeRel.getCaType(), request.getBusinessUnit());
+
+        response.setChTypeCaTypeRel(updatedChTypeCaTypeRel);
         return response;
     }
 }
