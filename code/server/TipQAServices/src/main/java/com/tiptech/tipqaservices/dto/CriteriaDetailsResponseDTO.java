@@ -104,12 +104,6 @@ public class CriteriaDetailsResponseDTO {
     public void setRowOrder(long rowOrder) {
         this.rowOrder = rowOrder;
     }
-
-    @Override
-    public String toString() {
-        return "CriteriaDetailsResponseDTO{" + "amResult=" + amResult + ", critDesc=" + critDesc + ", instMtsn=" + instMtsn + ", attachmentGrp=" + attachmentGrp + ", minScore=" + minScore + ", maxScore=" + maxScore + ", weight=" + weight + ", passFailRequired=" + passFailRequired + ", processCode=" + processCode + ", rowOrder=" + rowOrder + '}';
-    }
-    
     
     
 }

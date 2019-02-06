@@ -192,13 +192,6 @@ public class CalineCls  extends DomainBase {
     public void setClosureComment(String closureComment) {
         this.closureComment = closureComment;
     }
-
-    @Override
-    public String toString() {
-        return "CalineCls{" + "calineClsPk=" + calineClsPk + ", casn=" + casn + ", caLetter=" + caLetter + ", closureMtsn=" + closureMtsn + ", revisedBy=" + revisedBy + ", revisedDate=" + revisedDate + ", attachmentGrp=" + attachmentGrp + ", businessUnit=" + businessUnit + ", revision=" + revision + ", isTextRevised=" + isTextRevised + ", caLetterOrd=" + caLetterOrd + ", isAttachmentRevised=" + isAttachmentRevised + ", teamRecognized=" + teamRecognized + ", teamRecognizedBy=" + teamRecognizedBy + ", dateTeamRecognized=" + dateTeamRecognized + ", isLetterDeleted=" + isLetterDeleted + ", closureComment=" + closureComment + '}';
-    }
-    
-    
 }
 
 

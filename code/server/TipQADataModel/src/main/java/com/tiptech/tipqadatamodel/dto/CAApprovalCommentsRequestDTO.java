@@ -64,10 +64,4 @@ public class CAApprovalCommentsRequestDTO {
 
         return result;
     }
-
-    @Override
-    public String toString() {
-        return "CAApprovalCommentsRequestDTO{" + "casn=" + casn + ", businessUnit=" + businessUnit + ", approvalDescription=" + approvalDescription + ", approvalMtsn=" + approvalMtsn + ", caRecord=" + caRecord + '}';
-    }
-    
 }

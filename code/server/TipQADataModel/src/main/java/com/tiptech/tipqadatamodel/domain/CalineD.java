@@ -475,12 +475,6 @@ public class CalineD  extends DomainBase {
         this.riskAssessmentText = riskAssessmentText;
     }
 
-    @Override
-    public String toString() {
-        return "CalineD{" + "calineDPk=" + calineDPk + ", casn=" + casn + ", caLetter=" + caLetter + ", discrepMtsn=" + discrepMtsn + ", revisedBy=" + revisedBy + ", revisedDate=" + revisedDate + ", popupComplete=" + popupComplete + ", attachmentGrp=" + attachmentGrp + ", caCategory=" + caCategory + ", businessUnit=" + businessUnit + ", revision=" + revision + ", isTextRevised=" + isTextRevised + ", processCode=" + processCode + ", caLetterOrd=" + caLetterOrd + ", isPopupRevised=" + isPopupRevised + ", isAttachmentRevised=" + isAttachmentRevised + ", eraImplemented=" + eraImplemented + ", eraPerformedBy=" + eraPerformedBy + ", dateEraComplete=" + dateEraComplete + ", eraMtsn=" + eraMtsn + ", eraAttachmentGrp=" + eraAttachmentGrp + ", isEraTextRevised=" + isEraTextRevised + ", isEraAttachmentRevised=" + isEraAttachmentRevised + ", containImplemented=" + containImplemented + ", containPerformedBy=" + containPerformedBy + ", dateContainComplete=" + dateContainComplete + ", containMtsn=" + containMtsn + ", containAttachmentGrp=" + containAttachmentGrp + ", isContainTextRevised=" + isContainTextRevised + ", isContainAttachmentRevised=" + isContainAttachmentRevised + ", d2ProblemDefined=" + d2ProblemDefined + ", dateContainmentDue=" + dateContainmentDue + ", isLetterDeleted=" + isLetterDeleted + ", defectLocation=" + defectLocation + ", riskCompleted=" + riskCompleted + ", riskCompletedBy=" + riskCompletedBy + ", dateRiskCompleted=" + dateRiskCompleted + ", riskMtsn=" + riskMtsn + ", riskAttachmentGrp=" + riskAttachmentGrp + ", isRiskTextRevised=" + isRiskTextRevised + ", isRiskAttachmentRevised=" + isRiskAttachmentRevised + ", riskAssessmentLevel=" + riskAssessmentLevel + ", descriptionText=" + descriptionText + ", eraText=" + eraText + ", containmentText=" + containmentText + ", riskAssessmentText=" + riskAssessmentText + '}';
-    }
-
-    
     
 }
 

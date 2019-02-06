@@ -223,13 +223,8 @@ public class GCauseCodes  extends DomainBase {
         this.costpointDisposition = costpointDisposition;
     }
 
-    @Override
-    public String toString() {
-        return "GCauseCodes{" + "GCauseCodesPk=" + GCauseCodesPk + ", causeCode=" + causeCode + ", causeLongDesc=" + causeLongDesc + ", chargeV=" + chargeV + ", ncTrace=" + ncTrace + ", caTrace=" + caTrace + ", ncTraceCauseScr=" + ncTraceCauseScr + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + ", resetSkipLot=" + resetSkipLot + ", chTrace=" + chTrace + ", appliesToSampling=" + appliesToSampling + ", preventClosureIfUsed=" + preventClosureIfUsed + ", appliesToFracas=" + appliesToFracas + ", appliesToSpr=" + appliesToSpr + ", allowPortalView=" + allowPortalView + ", updateSkipLotWca=" + updateSkipLotWca + ", updateSkipLotWcl=" + updateSkipLotWcl + ", updateSkipLotCls=" + updateSkipLotCls + ", costpointDisposition=" + costpointDisposition + '}';
-    }
 
 
- 
 
 }
 

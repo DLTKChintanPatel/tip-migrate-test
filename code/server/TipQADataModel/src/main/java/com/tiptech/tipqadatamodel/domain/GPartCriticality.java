@@ -74,13 +74,6 @@ public class GPartCriticality  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
-    @Override
-    public String toString() {
-        return "GPartCriticality{" + "GPartCriticalityPk=" + GPartCriticalityPk + ", partCriticalityCode=" + partCriticalityCode + ", partCriticalityDesc=" + partCriticalityDesc + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + '}';
-    }
-    
-    
-
 
 
 

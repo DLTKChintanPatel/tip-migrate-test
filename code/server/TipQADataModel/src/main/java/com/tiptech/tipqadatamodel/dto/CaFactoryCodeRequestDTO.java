@@ -49,11 +49,4 @@ public class CaFactoryCodeRequestDTO extends BaseRequestDTO{
         
         return result;
     }
-
-    @Override
-    public String toString() {
-        return "CaFactoryCodeRequestDTO{" + "caType=" + caType + ", caTypeRev=" + caTypeRev + ", loginId=" + loginId + '}';
-    }
-    
-    
 }

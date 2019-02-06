@@ -96,12 +96,7 @@ public class CaTypeApprGroupRelDTO {
         this.whoModified = whoModified;
     }
 
-    @Override
-    public String toString() {
-        return "CaTypeApprGroupRelDTO{" + "caApprovalsPk=" + caApprovalsPk + ", caType=" + caType + ", groupId=" + groupId + ", groupDesc=" + groupDesc + ", asmntOrder=" + asmntOrder + ", businessUnit=" + businessUnit + ", origBusinessUnit=" + origBusinessUnit + ", locateCode=" + locateCode + ", dateModified=" + dateModified + ", whoModified=" + whoModified + '}';
-    }
 
-  
 
 
 }

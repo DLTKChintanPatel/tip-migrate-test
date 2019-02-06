@@ -72,13 +72,8 @@ public class CaCategory  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
-    @Override
-    public String toString() {
-        return "CaCategory{" + "caCategoryPk=" + caCategoryPk + ", caCategory=" + caCategory + ", caCategoryDesc=" + caCategoryDesc + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + '}';
-    }
 
 
-    
 
 }
 

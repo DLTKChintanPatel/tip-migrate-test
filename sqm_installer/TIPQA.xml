@@ -232,7 +232,7 @@
                     <platforms>windows</platforms>
                     <distributionFileList>
                         <distributionFile>
-                            <origin>sm_installation_root/apache-tomcat-9.0.14-windows-x64.zip</origin>
+                            <origin>sm_installation_root/apache-tomcat-8.0.26-windows-x64.zip</origin>
                         </distributionFile>
                         <distributionFile>
                             <origin>sm_installation_root/TipQAWeb.war</origin>
@@ -281,7 +281,7 @@
     <initializationActionList>
         <setInstallerVariable>
             <name>default_tomcat_directory</name>
-            <value>apache-tomcat-9.0.14</value>
+            <value>apache-tomcat-8.0.26</value>
         </setInstallerVariable>
     </initializationActionList>
     <preInstallationActionList>
@@ -507,7 +507,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         <unzip>
             <destinationDirectory>${installdir}</destinationDirectory>
             <explanation>Unzipping Tomcat</explanation>
-            <zipFile>${installdir}\apache-tomcat-9.0.14-windows-x64.zip</zipFile>
+            <zipFile>${installdir}\apache-tomcat-8.0.26-windows-x64.zip</zipFile>
             <ruleList>
                 <compareValues>
                     <logic>equals</logic>
@@ -1291,7 +1291,7 @@ SMPP_PASSWORD = ${smppPassword}
             </ruleList>
         </addTextToFile>
         <deleteFile>
-            <path>${installdir}\apache-tomcat-9.0.14-windows-x64.zip</path>
+            <path>${installdir}\apache-tomcat-8.0.26-windows-x64.zip</path>
         </deleteFile>
         <deleteFile>
             <path>${installdir}\weblogic_users_READ_ME.rtf</path>

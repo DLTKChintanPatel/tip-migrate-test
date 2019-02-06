@@ -41,11 +41,4 @@ public class CaTaskPlanTemplateRequestDTO {
         return result;
     }
 
-    @Override
-    public String toString() {
-        return "CaTaskPlanTemplateRequestDTO{" + "caType=" + caType + ", businessUnit=" + businessUnit + '}';
-    }
-    
-    
-
 }

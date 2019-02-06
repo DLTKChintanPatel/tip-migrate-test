@@ -1,4 +1,4 @@
-// LINT_TAG 90D0E235D19624761F4F0C2D26FF5229087136F2612F0B4319268CC58FE18E6B
+// LINT_TAG 66B0F9FFE4B532CA220B662755A3AFC14DAF05A016BCC34A4A2691BC446F38F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,14 +6,11 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-public class MenuItemAccessRequestDTO extends BaseRequestDTO {
+public class MenuItemAccessRequestDTO extends BaseRequestDTO{
 
     private String securityGroup;
     private String businessUnit;
     private String moduleType;
-
-    //Only required for GT module setup
-    private Long acGtsn;
 
     public String getSecurityGroup() {
         return securityGroup;
@@ -39,14 +36,6 @@ public class MenuItemAccessRequestDTO extends BaseRequestDTO {
 
     public void setModuleType(String moduleType) {
         this.moduleType = moduleType;
-    }
-
-    public Long getAcGtsn() {
-        return acGtsn;
-    }
-
-    public void setAcGtsn(Long acGtsn) {
-        this.acGtsn = acGtsn;
     }
 
     @Override

@@ -70,12 +70,7 @@ public class GFracasIdentifier  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
-    @Override
-    public String toString() {
-        return "GFracasIdentifier{" + "GFracasIdentifierPk=" + GFracasIdentifierPk + ", fracasIdentifier=" + fracasIdentifier + ", description=" + description + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + '}';
-    }
 
-  
 
 
 }

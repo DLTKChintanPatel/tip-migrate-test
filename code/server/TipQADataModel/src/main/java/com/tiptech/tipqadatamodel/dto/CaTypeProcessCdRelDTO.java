@@ -54,12 +54,7 @@ public class CaTypeProcessCdRelDTO {
         this.origBusinessUnit = origBusinessUnit;
     }
 
-    @Override
-    public String toString() {
-        return "CaTypeProcessCdRelDTO{" + "caTypeProcessCdRelPk=" + caTypeProcessCdRelPk + ", caType=" + caType + ", processCode=" + processCode + ", processDesc=" + processDesc + ", businessUnit=" + businessUnit + ", origBusinessUnit=" + origBusinessUnit + '}';
-    }
 
- 
 
 
 }

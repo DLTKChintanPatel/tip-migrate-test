@@ -44,12 +44,6 @@ public class AmAuditToCommSaveOrDeleteRequestDTO extends BaseDTO{
         
         return result;
     }
-
-    @Override
-    public String toString() {
-        return "AmAuditToCommSaveOrDeleteRequestDTO{" + "amAuditToCommList=" + amAuditToCommList + ", amsn=" + amsn + '}';
-    }
-    
     
        
 }

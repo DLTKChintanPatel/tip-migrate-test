@@ -320,12 +320,7 @@ public class CaTaskPlan  extends DomainBase {
         this.taskSequence = taskSequence;
     }
 
-    @Override
-    public String toString() {
-        return "CaTaskPlan{" + "caTaskPlanPk=" + caTaskPlanPk + ", tpsn=" + tpsn + ", parentTpsn=" + parentTpsn + ", casn=" + casn + ", caLetter=" + caLetter + ", businessUnit=" + businessUnit + ", correctCode=" + correctCode + ", correctLongDesc=" + correctLongDesc + ", taskPlanMtsn=" + taskPlanMtsn + ", attachGrpTaskPlan=" + attachGrpTaskPlan + ", isTaskPlanTextRevised=" + isTaskPlanTextRevised + ", correctOrPrevent=" + correctOrPrevent + ", assignTo=" + assignTo + ", daysRequired=" + daysRequired + ", dateActionDue=" + dateActionDue + ", dateExtended=" + dateExtended + ", extendedBy=" + extendedBy + ", dateVerified=" + dateVerified + ", verifiedBy=" + verifiedBy + ", nextEscDate=" + nextEscDate + ", lastEscLoginid=" + lastEscLoginid + ", revision=" + revision + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", taskId=" + taskId + ", predecessorId=" + predecessorId + ", caLetterOrd=" + caLetterOrd + ", followupMtsn=" + followupMtsn + ", attachGrpFollowup=" + attachGrpFollowup + ", isFollowupTextRevised=" + isFollowupTextRevised + ", escsn=" + escsn + ", taskSequence=" + taskSequence + '}';
-    }
 
-  
 
 
 }

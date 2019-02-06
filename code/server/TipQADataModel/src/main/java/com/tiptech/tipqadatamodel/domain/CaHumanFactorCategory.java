@@ -74,12 +74,6 @@ public class CaHumanFactorCategory  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
-    @Override
-    public String toString() {
-        return "CaHumanFactorCategory{" + "caHumanFactorCategoryPk=" + caHumanFactorCategoryPk + ", humanFactorCategory=" + humanFactorCategory + ", humanFactorCategoryDesc=" + humanFactorCategoryDesc + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + '}';
-    }
-
-    
 
 
 

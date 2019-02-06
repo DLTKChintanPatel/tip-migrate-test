@@ -109,11 +109,4 @@ public class CorrectiveActionRequestDTO {
         return result;
     }
 
-    @Override
-    public String toString() {
-        return "CorrectiveActionRequestDTO{" + "businessUnit=" + businessUnit + ", casn=" + casn + ", typeRev=" + typeRev + ", caType=" + caType + ", supplierNumber=" + supplierNumber + ", siteCode=" + siteCode + ", isCaViewOnly=" + isCaViewOnly + ", loginId=" + loginId + '}';
-    }
-    
-    
-
 }

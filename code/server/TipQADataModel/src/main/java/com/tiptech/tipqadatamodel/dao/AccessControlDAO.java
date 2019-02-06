@@ -1,4 +1,4 @@
-// LINT_TAG 8A2F148DAF9E49FCB0C4E820D061D013CBF67363F404C3BE27D131740EB9C5EE
+// LINT_TAG D1974807E85512F03256A09A44FC28595B6C104739FF72BC19C69E31CF1DDC4A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -47,7 +47,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 
@@ -57,7 +56,6 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
-import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -733,17 +731,6 @@ public class AccessControlDAO extends BaseDAO {
         cr.add(Restrictions.eq("loginid", loginid));
         AcIds acIds = (AcIds) cr.uniqueResult();
         return acIds;
-    }
-    
-    public List<AcIds> getLoginIdRecords(Session session, List<String> ids) {
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<AcIds> criteria = builder.createQuery(AcIds.class);
-        Root<AcIds> root = criteria.from(AcIds.class);
-        final List<Predicate> predicates = new ArrayList<>(1);
-        predicates.add(builder.in(root.get("loginid")).value(ids));
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        List<AcIds> response = session.createQuery(criteria).getResultList();
-        return response;
     }
 
     public AcIds getLoginId(String loginid, String loginidAlias) {
@@ -1459,30 +1446,6 @@ public class AccessControlDAO extends BaseDAO {
             acIdsBums = new ArrayList<>();
         }
         return acIdsBums;
-    }
-    
-    public List<String> getSupervisedLogins(String loginId) {
-        Session session = sessionFactory.getCurrentSession();
-        return getSupervisedLogins(session, loginId);
-    }
-    
-    public List<String> getSupervisedLogins(Session session, String loginId) {
-        StringBuilder sql = new StringBuilder();
-
-        sql.append(" SELECT LOGINID \n");
-        sql.append(" FROM AC_IDS_BUM ");
-        sql.append(" WHERE (SUPERVISOR = :loginid) ");
-        sql.append(" AND (ALLOW_BU_ACCESS = 'T') ");
-
-        NativeQuery query = session.createNativeQuery(sql.toString());
-
-        query.setParameter("loginid", loginId);
-
-        List<String> result = (List<String>)query.list();
-        if(result == null) {
-            result = new ArrayList();
-        }
-        return result;
     }
 
 }

@@ -194,12 +194,7 @@ public class GProcessCodes  extends DomainBase {
         this.specialProcess = specialProcess;
     }
 
-    @Override
-    public String toString() {
-        return "GProcessCodes{" + "GProcessCodesPk=" + GProcessCodesPk + ", processCode=" + processCode + ", processDesc=" + processDesc + ", processSpec=" + processSpec + ", processSRev=" + processSRev + ", processCategory=" + processCategory + ", processIntS=" + processIntS + ", processIntSRev=" + processIntSRev + ", appliesToIp=" + appliesToIp + ", appliesToSr=" + appliesToSr + ", appliesToAm=" + appliesToAm + ", businessUnit=" + businessUnit + ", RStatus=" + RStatus + ", appliesToNcIdent=" + appliesToNcIdent + ", appliesToNcCreate=" + appliesToNcCreate + ", appliesToCa=" + appliesToCa + ", customerApproval=" + customerApproval + ", specialProcess=" + specialProcess + '}';
-    }
 
-  
 
 
 }

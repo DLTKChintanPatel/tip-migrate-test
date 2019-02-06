@@ -1,4 +1,4 @@
-// LINT_TAG 94A6B83ADE4E1025E48EE3E2F85251D56EEA803048F0BA96BDC8B0C64CEA2B63
+// LINT_TAG BD03B6B634EB8BF816CFCAEE8BB9E86D4CE55CE863A49A176DF4367117FC155D
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -296,9 +296,9 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
                 .append("/n hostOrderNumber : ")
                 .append(this.hostOrderNumber)
                 .append("/n ipCrit size : ")
-                .append(this.ipCrit == null ? "null": this.ipCrit.size())
+                .append(this.ipCrit.size())
                 .append("/n serialNumbers size : ")
-                .append(this.serialNumbers == null? "null" :this.serialNumbers.size())
+                .append(this.serialNumbers.size())
                 .append("/n inspBy : ")
                 .append(this.inspBy);
         

@@ -102,11 +102,5 @@ public class CreateOrUpdateAuditRequestDTO extends BaseDTO{
         
         return result;
     }
-
-    @Override
-    public String toString() {
-        return "CreateOrUpdateAuditRequestDTO{" + "amRecord=" + amRecord + ", isAuditUpdating=" + isAuditUpdating + ", isAuditCreating=" + isAuditCreating + ", auditIdentificationData=" + auditIdentificationData + ", amAuditToCommList=" + amAuditToCommList + ", amAuditToPnList=" + amAuditToPnList + ", amAuditToPartGrp=" + amAuditToPartGrp + ", amAuditToProcessCode=" + amAuditToProcessCode + '}';
-    }
      
-    
 }

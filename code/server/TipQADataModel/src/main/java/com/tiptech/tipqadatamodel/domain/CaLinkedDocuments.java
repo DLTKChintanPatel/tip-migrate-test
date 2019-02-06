@@ -90,11 +90,6 @@ public class CaLinkedDocuments  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
-    @Override
-    public String toString() {
-        return "CaLinkedDocuments{" + "caLinkedDocumentsPk=" + caLinkedDocumentsPk + ", casn=" + casn + ", modLinkFrom=" + modLinkFrom + ", modLinkSn=" + modLinkSn + ", modLinkNum=" + modLinkNum + ", ismaster=" + ismaster + ", businessUnit=" + businessUnit + '}';
-    }
-
 
 
 

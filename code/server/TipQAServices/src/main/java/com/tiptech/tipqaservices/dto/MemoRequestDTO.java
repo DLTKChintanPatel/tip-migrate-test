@@ -77,6 +77,4 @@ public class MemoRequestDTO extends BaseDTO {
         
         return result;
     }
-    
-    
 }

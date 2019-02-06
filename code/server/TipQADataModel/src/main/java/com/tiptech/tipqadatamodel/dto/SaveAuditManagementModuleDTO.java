@@ -1,4 +1,4 @@
-// LINT_TAG FF3AE31928B8392CFBAEC7850DBE193F9601A58AD479BD8C98BFA06A72D8865
+// LINT_TAG 61AE3C2FE110971FD48DAEF7E69CFAD1A636B0FAD85EF1DC305A73E411D0548B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,10 @@
 package com.tiptech.tipqadatamodel.dto;
 import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 
-
+/**
+ *
+ * @author arifin
+ */
 public class SaveAuditManagementModuleDTO {
     private AmPwadmin amPwadmin;
 

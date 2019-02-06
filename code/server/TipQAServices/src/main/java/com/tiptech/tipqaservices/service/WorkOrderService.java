@@ -52,12 +52,10 @@ import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
-import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerDetailReportDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingListResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderDataRequestDTO;
@@ -66,8 +64,6 @@ import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
-import java.io.File;
-import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -76,11 +72,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
-import javax.servlet.ServletContext;
-import net.sf.jasperreports.engine.JRException;
-import net.sf.jasperreports.engine.JasperFillManager;
-import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -125,12 +116,6 @@ public class WorkOrderService {
     
     @Autowired
     private RoutingCodeService routingCodeService;
-    
-    @Autowired
-    private ReportService reportService;
-    
-     @Autowired
-    private ServletContext context;
 
     final static Logger logger = LogManager.getLogger(WorkOrderService.class);
 
@@ -635,45 +620,4 @@ public class WorkOrderService {
         return WoOpStepRelTextList;
     }
     
-    public ReportResponseDTO generateWorkOrderTravelerReport(WorkOrderQueryRequestDTO request) throws JRException, IOException, Exception {
-        ReportResponseDTO response = new ReportResponseDTO();
-        String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"workOrderTravelerReport" + File.separator + "workOrderTravelerReport.jasper";
-        response = this.fillWorkOrderTravelerReport(compiledReportFilePath, request);
-        return response;
-    }
-    
-    public ReportResponseDTO fillWorkOrderTravelerReport(String compiledReportFilePath, WorkOrderQueryRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
-         
-        //Work Order Traveler Report Data     
-        //ArrayList<WorkOrderQueryResult> workOrderTravelerReportData = new ArrayList<>();
-        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-
-        List<WorkOrderQueryResult> workOrderTravelerReportData = workOrderDAO.getWorkOrderQueryList(request, buList);
-         List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailReportData = workOrderDAO.getWorkOrderTravelerDetailRepor(request.getWorkOrder(), request.getBusinessUnit());
-        JRBeanCollectionDataSource workOrderTravelerReportDataSource = new JRBeanCollectionDataSource(workOrderTravelerDetailReportData,false);
-         
-        Map parameters = new HashMap();
-        parameters.put("reportHeader", "WORK ORDER TRAVELER");
-        parameters.put("workOrder", workOrderTravelerReportData.get(0).getWorkOrder());
-        parameters.put("partNumber", workOrderTravelerReportData.get(0).getPartNumber());
-        parameters.put("orderQty", workOrderTravelerReportData.get(0).getOrderQty());
-        parameters.put("woPriority", workOrderTravelerReportData.get(0).getWoPriority());
-        parameters.put("workOrderType", workOrderTravelerReportData.get(0).getWorkOrderType());
-        parameters.put("adddate", workOrderTravelerReportData.get(0).getAdddate());
-        parameters.put("schCompleteDate", workOrderTravelerReportData.get(0).getSchCompleteDate());
-        parameters.put("jobdate", workOrderTravelerReportData.get(0).getJobdate());
-        parameters.put("partRevision", workOrderTravelerReportData.get(0).getPartRevision());
-        parameters.put("project", workOrderTravelerReportData.get(0).getProject());
-        parameters.put("partDesc", workOrderTravelerReportData.get(0).getPartDesc());
-
-               
-        long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, workOrderTravelerReportDataSource);
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "Work Order Traveler Report.pdf");
-        
-        return response;
-    }
 }

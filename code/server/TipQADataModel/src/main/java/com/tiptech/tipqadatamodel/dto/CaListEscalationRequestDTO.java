@@ -55,12 +55,5 @@ public class CaListEscalationRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-
-    @Override
-    public String toString() {
-        return "CaListEscalationRequestDTO{" + "caType=" + caType + ", canumber=" + canumber + ", nextEscDate=" + nextEscDate + ", selectedNcStatus=" + selectedNcStatus + ", businessUnit=" + businessUnit + '}';
-    }
-    
-    
     
 }

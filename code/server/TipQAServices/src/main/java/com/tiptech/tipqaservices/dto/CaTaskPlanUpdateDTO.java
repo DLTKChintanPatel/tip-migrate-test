@@ -87,10 +87,4 @@ public class CaTaskPlanUpdateDTO extends BaseDTO{
         
         return result;
     }
-
-    @Override
-    public String toString() {
-        return "CaTaskPlanUpdateDTO{" + "businessUnit=" + businessUnit + ", casn=" + casn + ", loginId=" + loginId + ", escNotifyWfl=" + escNotifyWfl + ", restrictTaskCompletion=" + restrictTaskCompletion + '}';
-    }
-                
 }

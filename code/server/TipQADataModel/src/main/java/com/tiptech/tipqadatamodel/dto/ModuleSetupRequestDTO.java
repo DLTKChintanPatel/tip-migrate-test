@@ -1,4 +1,4 @@
-// LINT_TAG 154268AF049718C5693B2917EE3CB3A6E403920167EA1D3032C67C731E937568
+// LINT_TAG 9FD53DE5670A47FA48CC98744478010684ACC59A6E3582EA41EE81E84A4FE97
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,9 +10,6 @@ public class ModuleSetupRequestDTO {
     private String securityGroup;
     private String businessUnit;
     private String moduleType;
-
-    //Only required for GT Module setup
-    private Long acGtsn;
 
     public ModuleSetupRequestDTO() {
     }
@@ -39,13 +36,5 @@ public class ModuleSetupRequestDTO {
 
     public String getBusinessUnit() {
         return businessUnit;
-    }
-
-    public long getAcGtsn() {
-        return this.acGtsn;
-    }
-
-    public void setAcGtsn(long acGtsn) {
-        this.acGtsn = acGtsn;
     }
 }

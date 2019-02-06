@@ -142,11 +142,5 @@ public class AuditIdentificationResponseDTO extends BaseDTO{
         this.fracasIdentifierList = fracasIdentifierList;
     }
 
-    @Override
-    public String toString() {
-        return "AuditIdentificationResponseDTO{" + "amRecord=" + amRecord + ", partGroupTabVisible=" + partGroupTabVisible + ", commCodeTabVisible=" + commCodeTabVisible + ", procCodeTabVisible=" + procCodeTabVisible + ", partNumTabVisible=" + partNumTabVisible + ", objCommentText=" + objCommentText + ", amAuditToPgrpTabDTO=" + amAuditToPgrpTabDTO + ", amAuditToCommCodeTabDTO=" + amAuditToCommCodeTabDTO + ", amAuditToProcTabDTO=" + amAuditToProcTabDTO + ", amAuditToPartNumTabDTO=" + amAuditToPartNumTabDTO + ", amType=" + amType + ", locationCodesList=" + locationCodesList + ", factoryCodesList=" + factoryCodesList + ", fracasIdentifierList=" + fracasIdentifierList + '}';
-    }
-
-    
 
 }

@@ -22,12 +22,5 @@ public class CaFactoryCodeResponseDTO extends BaseDTO{
     public void setFactoryCodes(List<String> factoryCodes) {
         this.factoryCodes = factoryCodes;
     }
-
-    @Override
-    public String toString() {
-        return "CaFactoryCodeResponseDTO{" + "factoryCodes=" + factoryCodes + '}';
-    }
-    
-    
     
 }

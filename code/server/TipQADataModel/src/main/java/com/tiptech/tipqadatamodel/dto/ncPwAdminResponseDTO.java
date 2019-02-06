@@ -29,12 +29,5 @@ public class ncPwAdminResponseDTO extends BaseDTO{
     public void setMessage(String message) {
         this.message = message;
     }
-
-    @Override
-    public String toString() {
-        return "ncPwAdminResponseDTO{" + "ncPwAdmin=" + ncPwAdmin + '}';
-    }
-    
-    
     
 }

@@ -35,11 +35,4 @@ public class CaTypeRequestDTO extends BaseRequestDTO {
 
         return result;
     }
-
-    @Override
-    public String toString() {
-        return "CaTypeRequestDTO{" + "type=" + type + '}';
-    }
-    
-    
 }

@@ -1,4 +1,4 @@
-// LINT_TAG A8C8CB08239602ADF1C8F43169BC81EC8D8B605A841CDC900069923EE8D7F307
+// LINT_TAG E742902CF80714284708FA9A2CB94C840E2F0D408BD03BF8C1BCF9909CB0BD4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillClass;
-import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
 import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelClass;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelType;
@@ -16,7 +15,7 @@ import com.tiptech.tipqadatamodel.domain.TmSetup;
 import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
 import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -52,13 +51,13 @@ public class TmCodeMaintDAO extends BaseDAO{
         Criteria cr = session.createCriteria(TmJobCode.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         
-        if(!isNullorEmpty(RStatus)){
+        if(!StringHelper.isNullorEmpty(RStatus)){
             cr.add(Restrictions.eq("RStatus", RStatus));
         }else{
             cr.add(Restrictions.eq("RStatus", "A"));
         }
         
-        if(!isNullorEmpty(jobCode)){
+        if(!StringHelper.isNullorEmpty(jobCode)){
             if(jobCode.contains("%") || jobCode.contains("_")){
                 cr.add(Restrictions.like("jobCode", jobCode));
             }else{
@@ -66,7 +65,7 @@ public class TmCodeMaintDAO extends BaseDAO{
             }
         }
         
-        if(!isNullorEmpty(jobCodeDesc)){
+        if(!StringHelper.isNullorEmpty(jobCodeDesc)){
             if(jobCodeDesc.contains("%") || jobCodeDesc.contains("_")){
                 cr.add(Restrictions.like("jobCodeDesc", jobCodeDesc));
             }else{
@@ -93,13 +92,13 @@ public class TmCodeMaintDAO extends BaseDAO{
         Criteria cr = session.createCriteria(TmPersonnelClass.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         
-        if(!isNullorEmpty(RStatus)){
+        if(!StringHelper.isNullorEmpty(RStatus)){
             cr.add(Restrictions.eq("RStatus", RStatus));
         }else{
             cr.add(Restrictions.eq("RStatus", "A"));
         }
         
-        if(!isNullorEmpty(personnelClass)){
+        if(!StringHelper.isNullorEmpty(personnelClass)){
             if(personnelClass.contains("%") || personnelClass.contains("_")){
                 cr.add(Restrictions.like("personnelClass", personnelClass));
             }else{
@@ -107,7 +106,7 @@ public class TmCodeMaintDAO extends BaseDAO{
             }
         }
         
-        if(!isNullorEmpty(personnelClassDesc)){
+        if(!StringHelper.isNullorEmpty(personnelClassDesc)){
             if(personnelClassDesc.contains("%") || personnelClassDesc.contains("_")){
                 cr.add(Restrictions.like("personnelClassDesc", personnelClassDesc));
             }else{
@@ -134,13 +133,13 @@ public class TmCodeMaintDAO extends BaseDAO{
         Criteria cr = session.createCriteria(TmPersonnelType.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         
-        if(!isNullorEmpty(RStatus)){
+        if(!StringHelper.isNullorEmpty(RStatus)){
             cr.add(Restrictions.eq("RStatus", RStatus));
         }else{
             cr.add(Restrictions.eq("RStatus", "A"));
         }
         
-        if(!isNullorEmpty(personnelType)){
+        if(!StringHelper.isNullorEmpty(personnelType)){
             if(personnelType.contains("%") || personnelType.contains("_")){
                 cr.add(Restrictions.like("personnelType", personnelType));
             }else{
@@ -148,7 +147,7 @@ public class TmCodeMaintDAO extends BaseDAO{
             }
         }
         
-        if(!isNullorEmpty(personnelTypeDesc)){
+        if(!StringHelper.isNullorEmpty(personnelTypeDesc)){
             if(personnelTypeDesc.contains("%") || personnelTypeDesc.contains("_")){
                 cr.add(Restrictions.like("personnelTypeDesc", personnelTypeDesc));
             }else{
@@ -175,13 +174,13 @@ public class TmCodeMaintDAO extends BaseDAO{
         Criteria cr = session.createCriteria(GInspSkillClass.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         
-        if(!isNullorEmpty(RStatus)){
+        if(!StringHelper.isNullorEmpty(RStatus)){
             cr.add(Restrictions.eq("RStatus", RStatus));
         }else{
             cr.add(Restrictions.eq("RStatus", "A"));
         }
         
-        if(!isNullorEmpty(skillClass)){
+        if(!StringHelper.isNullorEmpty(skillClass)){
             if(skillClass.contains("%") || skillClass.contains("_")){
                 cr.add(Restrictions.like("skillClass", skillClass));
             }else{
@@ -189,7 +188,7 @@ public class TmCodeMaintDAO extends BaseDAO{
             }
         }
         
-        if(!isNullorEmpty(skillClassDesc)){
+        if(!StringHelper.isNullorEmpty(skillClassDesc)){
             if(skillClassDesc.contains("%") || skillClassDesc.contains("_")){
                 cr.add(Restrictions.like("skillClassDesc", skillClassDesc));
             }else{
@@ -216,13 +215,13 @@ public class TmCodeMaintDAO extends BaseDAO{
         Criteria cr = session.createCriteria(TmSurveyFreq.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         
-        if(!isNullorEmpty(RStatus)){
+        if(!StringHelper.isNullorEmpty(RStatus)){
             cr.add(Restrictions.eq("RStatus", RStatus));
         }else{
             cr.add(Restrictions.eq("RStatus", "A"));
         }
         
-        if(!isNullorEmpty(surveyFreq)){
+        if(!StringHelper.isNullorEmpty(surveyFreq)){
             if(surveyFreq.contains("%") || surveyFreq.contains("_")){
                 cr.add(Restrictions.like("surveyFreq", surveyFreq));
             }else{
@@ -230,7 +229,7 @@ public class TmCodeMaintDAO extends BaseDAO{
             }
         }
         
-        if(!isNullorEmpty(surveyFreqDesc)){
+        if(!StringHelper.isNullorEmpty(surveyFreqDesc)){
             if(surveyFreqDesc.contains("%") || surveyFreqDesc.contains("_")){
                 cr.add(Restrictions.like("surveyFreqDesc", surveyFreqDesc));
             }else{
@@ -257,13 +256,13 @@ public class TmCodeMaintDAO extends BaseDAO{
         Criteria cr = session.createCriteria(TmTrainingMethod.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         
-        if(!isNullorEmpty(RStatus)){
+        if(!StringHelper.isNullorEmpty(RStatus)){
             cr.add(Restrictions.eq("RStatus", RStatus));
         }else{
             cr.add(Restrictions.eq("RStatus", "A"));
         }
         
-        if(!isNullorEmpty(trainingMethod)){
+        if(!StringHelper.isNullorEmpty(trainingMethod)){
             if(trainingMethod.contains("%") || trainingMethod.contains("_")){
                 cr.add(Restrictions.like("trainingMethod", trainingMethod));
             }else{
@@ -271,7 +270,7 @@ public class TmCodeMaintDAO extends BaseDAO{
             }
         }
         
-        if(!isNullorEmpty(trainingMethodDesc)){
+        if(!StringHelper.isNullorEmpty(trainingMethodDesc)){
             if(trainingMethodDesc.contains("%") || trainingMethodDesc.contains("_")){
                 cr.add(Restrictions.like("trainingMethodDesc", trainingMethodDesc));
             }else{
@@ -298,13 +297,13 @@ public class TmCodeMaintDAO extends BaseDAO{
         Criteria cr = session.createCriteria(TmRoomSetup.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         
-        if(!isNullorEmpty(RStatus)){
+        if(!StringHelper.isNullorEmpty(RStatus)){
             cr.add(Restrictions.eq("RStatus", RStatus));
         }else{
             cr.add(Restrictions.eq("RStatus", "A"));
         }
         
-        if(!isNullorEmpty(roomSetup)){
+        if(!StringHelper.isNullorEmpty(roomSetup)){
             if(roomSetup.contains("%") || roomSetup.contains("_")){
                 cr.add(Restrictions.like("roomSetup", roomSetup));
             }else{
@@ -312,7 +311,7 @@ public class TmCodeMaintDAO extends BaseDAO{
             }
         }
         
-        if(!isNullorEmpty(roomSetupDesc)){
+        if(!StringHelper.isNullorEmpty(roomSetupDesc)){
             if(roomSetupDesc.contains("%") || roomSetupDesc.contains("_")){
                 cr.add(Restrictions.like("roomSetupDesc", roomSetupDesc));
             }else{
@@ -339,13 +338,13 @@ public class TmCodeMaintDAO extends BaseDAO{
         Criteria cr = session.createCriteria(TmTrainingType.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         
-        if(!isNullorEmpty(RStatus)){
+        if(!StringHelper.isNullorEmpty(RStatus)){
             cr.add(Restrictions.eq("RStatus", RStatus));
         }else{
             cr.add(Restrictions.eq("RStatus", "A"));
         }
         
-        if(!isNullorEmpty(trainingType)){
+        if(!StringHelper.isNullorEmpty(trainingType)){
             if(trainingType.contains("%") || trainingType.contains("_")){
                 cr.add(Restrictions.like("trainingType", trainingType));
             }else{
@@ -353,7 +352,7 @@ public class TmCodeMaintDAO extends BaseDAO{
             }
         }
         
-        if(!isNullorEmpty(trainingTypeDesc)){
+        if(!StringHelper.isNullorEmpty(trainingTypeDesc)){
             if(trainingTypeDesc.contains("%") || trainingTypeDesc.contains("_")){
                 cr.add(Restrictions.like("trainingTypeDesc", trainingTypeDesc));
             }else{
@@ -373,39 +372,6 @@ public class TmCodeMaintDAO extends BaseDAO{
         cr.addOrder((Order.desc("tmsetupSn")));
         List<TmSetup> trainingType = cr.list();   
         return trainingType;        
-    }
-    
-    public List<TmCourseTemplates> getTmCourseTemplateList (String businessUnit, String courseId, String courseDesc, String RStatus){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmCourseTemplates.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        if(!isNullorEmpty(courseId)){
-            if(courseId.contains("%") || courseId.contains("_")){
-                cr.add(Restrictions.like("courseId", courseId));
-            }
-            else{
-                cr.add(Restrictions.eq("courseId", courseId));
-            }
-        }
-        
-        if(!isNullorEmpty(courseDesc)){
-            if(courseDesc.contains("%") || courseDesc.contains("_")){
-                cr.add(Restrictions.like("courseDesc", courseDesc));
-            }
-            else{
-                cr.add(Restrictions.eq("courseDesc", courseDesc));
-            }
-        }
-        
-        if(!isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));  
-        }
-        else{
-            cr.add(Restrictions.eq("RStatus", "A"));
-        }
-        
-        List<TmCourseTemplates> courseTemplateList = cr.list();   
-        return courseTemplateList;        
     }
     
 }

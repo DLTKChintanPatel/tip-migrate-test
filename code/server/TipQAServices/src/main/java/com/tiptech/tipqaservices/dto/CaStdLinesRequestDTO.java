@@ -46,11 +46,4 @@ public class CaStdLinesRequestDTO {
         return result;
     }
 
-    @Override
-    public String toString() {
-        return "CaStdLinesRequestDTO{" + "businessUnit=" + businessUnit + ", caType=" + caType + ", useCaToStdText=" + useCaToStdText + '}';
-    }
-    
-    
-
 }

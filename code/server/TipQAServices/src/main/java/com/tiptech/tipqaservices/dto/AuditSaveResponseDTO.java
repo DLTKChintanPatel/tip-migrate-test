@@ -28,11 +28,5 @@ public class AuditSaveResponseDTO extends BaseDTO{
     public void setAmResult(AmResult amResult) {
         this.amResult = amResult;
     }
-
-    @Override
-    public String toString() {
-        return "AuditSaveResponseDTO{" + "isSuccess=" + isSuccess + ", amResult=" + amResult + '}';
-    }
-    
     
 }

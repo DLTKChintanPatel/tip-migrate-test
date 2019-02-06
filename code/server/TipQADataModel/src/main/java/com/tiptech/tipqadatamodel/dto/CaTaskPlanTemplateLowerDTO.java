@@ -166,12 +166,5 @@ public class CaTaskPlanTemplateLowerDTO {
     public void setMemoText(String memoText) {
         this.memoText = memoText;
     }
-
-    @Override
-    public String toString() {
-        return "CaTaskPlanTemplateLowerDTO{" + "caTaskPlanTemplateLowPk=" + caTaskPlanTemplateLowPk + ", templateLlsn=" + templateLlsn + ", businessUnit=" + businessUnit + ", templateUlsn=" + templateUlsn + ", correctCode=" + correctCode + ", correctLongDesc=" + correctLongDesc + ", taskPlanMtsn=" + taskPlanMtsn + ", attachGrpTaskPlan=" + attachGrpTaskPlan + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", taskSequence=" + taskSequence + ", assignedTo=" + assignedTo + ", caMemoTextPk=" + caMemoTextPk + ", mtsn=" + mtsn + ", RStatus=" + RStatus + ", memoText=" + memoText + '}';
-    }
-    
-    
     
 }

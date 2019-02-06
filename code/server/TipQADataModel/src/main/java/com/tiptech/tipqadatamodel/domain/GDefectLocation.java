@@ -124,11 +124,6 @@ public class GDefectLocation  extends DomainBase {
         this.appliesToSfe = appliesToSfe;
     }
 
-    @Override
-    public String toString() {
-        return "GDefectLocation{" + "GDefectLocationPk=" + GDefectLocationPk + ", defectLocation=" + defectLocation + ", businessUnit=" + businessUnit + ", defectLocDesc=" + defectLocDesc + ", RStatus=" + RStatus + ", appliesToCa=" + appliesToCa + ", appliesToIp=" + appliesToIp + ", appliesToNc=" + appliesToNc + ", appliesToRi=" + appliesToRi + ", appliesToSfe=" + appliesToSfe + '}';
-    }
-
 
 
 

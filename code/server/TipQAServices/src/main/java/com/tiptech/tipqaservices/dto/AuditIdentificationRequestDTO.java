@@ -76,11 +76,5 @@ public class AuditIdentificationRequestDTO {
         
         return result;
     }
-
-    @Override
-    public String toString() {
-        return "AuditIdentificationRequestDTO{" + "amSn=" + amSn + ", auditTypeRev=" + auditTypeRev + ", loginId=" + loginId + ", businessUnit=" + businessUnit + ", auditTypeCode=" + auditTypeCode + ", lockRecord=" + lockRecord + '}';
-    }
 	
-    
 }

@@ -1,4 +1,4 @@
-// LINT_TAG BEFD6F28F57FE3FB0B7F09ABF23489FF26B830C4418F74E2AFF196C31D523C4B
+// LINT_TAG FC5127C63188A92354B0CC860942ECCBC6AB6BB4728AEE06BCA4430748203907
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,10 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 
-
+/**
+ *
+ * @author arifin
+ */
 public class SaveCorrectiveActionModuleDTO {
       private CaPwadmin caPwadmin;
 

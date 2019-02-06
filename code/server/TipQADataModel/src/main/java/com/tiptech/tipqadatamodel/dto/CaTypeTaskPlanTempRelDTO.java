@@ -57,12 +57,5 @@ public class CaTypeTaskPlanTempRelDTO {
     public void setBusinessUnit(String businessUnit){
         this.businessUnit = businessUnit;
     }
-
-    @Override
-    public String toString() {
-        return "CaTypeTaskPlanTempRelDTO{" + "caTypeTaskPlanTemplatePk=" + caTypeTaskPlanTemplatePk + ", caType=" + caType + ", templateName=" + templateName + ", templateDesc=" + templateDesc + ", businessUnit=" + businessUnit + '}';
-    }
-    
-    
     
 }

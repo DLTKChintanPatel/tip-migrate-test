@@ -567,11 +567,6 @@ public class AmRecord  extends DomainBase {
         this.isAuditViewOnly = isAuditViewOnly;
     }
 
-    @Override
-    public String toString() {
-        return "AmRecord{" + "amRecordPk=" + amRecordPk + ", amsn=" + amsn + ", auditType=" + auditType + ", scheduledDate=" + scheduledDate + ", dateStarted=" + dateStarted + ", dateCompleted=" + dateCompleted + ", auditStatus=" + auditStatus + ", supplier=" + supplier + ", project=" + project + ", location=" + location + ", factoryCode=" + factoryCode + ", process=" + process + ", RStatus=" + RStatus + ", passFail=" + passFail + ", inspBy=" + inspBy + ", inspMtsn=" + inspMtsn + ", auditTypeRev=" + auditTypeRev + ", totalPossible=" + totalPossible + ", totalScore=" + totalScore + ", totalWeighted=" + totalWeighted + ", totalPosWeighted=" + totalPosWeighted + ", pcntMaxWeighted=" + pcntMaxWeighted + ", totalPassed=" + totalPassed + ", totalFailed=" + totalFailed + ", pcntPassed=" + pcntPassed + ", assignedTo=" + assignedTo + ", attachmentGrp=" + attachmentGrp + ", toBeAudited=" + toBeAudited + ", assigneeNotified=" + assigneeNotified + ", auditedNotified=" + auditedNotified + ", nextEscDate=" + nextEscDate + ", lastEscLoginid=" + lastEscLoginid + ", businessUnit=" + businessUnit + ", startedBy=" + startedBy + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", attachmentGrp2=" + attachmentGrp2 + ", revision=" + revision + ", isTextRevised=" + isTextRevised + ", auditPerformedBy=" + auditPerformedBy + ", programCode=" + programCode + ", customerNumber=" + customerNumber + ", siteCode=" + siteCode + ", objCommentMtsn=" + objCommentMtsn + ", fracasIdentifier=" + fracasIdentifier + ", escsn=" + escsn + ", summary=" + summary + ", scheduleComments=" + scheduleComments + ", auditApproved=" + auditApproved + ", whoApproved=" + whoApproved + ", dateApproved=" + dateApproved + ", supplierName=" + supplierName + ", customerName=" + customerName + ", assignToFullName=" + assignToFullName + ", toBeAuditedFullName=" + toBeAuditedFullName + ", objCommentText=" + objCommentText + ", isAuditViewOnly=" + isAuditViewOnly + '}';
-    }
-
     
 
     

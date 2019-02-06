@@ -54,13 +54,8 @@ public class CaTypeDefectLocRelDTO {
         this.origBusinessUnit = origBusinessUnit;
     }
 
-    @Override
-    public String toString() {
-        return "CaTypeDefectLocRelDTO{" + "caTypeDefectLocRelPk=" + caTypeDefectLocRelPk + ", caType=" + caType + ", defectLocation=" + defectLocation + ", defectLocDesc=" + defectLocDesc + ", businessUnit=" + businessUnit + ", origBusinessUnit=" + origBusinessUnit + '}';
-    }
 
 
-  
 
 }
 

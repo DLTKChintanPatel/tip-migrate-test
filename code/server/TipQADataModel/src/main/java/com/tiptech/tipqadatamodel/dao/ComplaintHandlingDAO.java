@@ -1,4 +1,4 @@
-// LINT_TAG C788F027B51BC9F1B650B54DFB0804AE56ED8DDB2F075D22FDCC36D0D2E82897
+// LINT_TAG 8973D778E208CF9EDC3738758AB995C41B1A813FF405AC4F8CAB88AE852BCE9D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,11 +32,7 @@ import com.tiptech.tipqadatamodel.domain.ChSerialMaster;
 import com.tiptech.tipqadatamodel.domain.ChSerialProduct;
 import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
 import com.tiptech.tipqadatamodel.domain.ChType;
-import com.tiptech.tipqadatamodel.domain.ChTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-
-import static com.tiptech.tipqadatamodel.util.DbOperationUtil.QueryCondition;
-import static com.tiptech.tipqadatamodel.util.DbOperationUtil.ConditionType;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.dto.ChApprovalGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChComplaintFindFormDTO;
@@ -49,7 +45,6 @@ import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.GetChVoidComplaintRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
-import com.tiptech.tipqadatamodel.util.DbOperationUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.lang.reflect.InvocationTargetException;
@@ -1814,26 +1809,5 @@ public class ComplaintHandlingDAO extends BaseDAO {
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         ChType chTypeObject = session.createQuery(criteria).uniqueResult();
         return chTypeObject;
-    }
-
-    public List<ChTypeCaTypeRel> getChTypeToCaTypeList(String chType, List<String> businessUnitList) {
-        List<QueryCondition> conditions = new ArrayList<>(2);
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        conditions.add(new QueryCondition(ConditionType.EQ, "chType", chType));
-
-        return DbOperationUtil.queryList(ChTypeCaTypeRel.class, conditions, sessionFactory.getCurrentSession());
-    }
-
-    public void saveUpdateChTypeToCaType(ChTypeCaTypeRel chTypeCaTypeRel) throws Exception {
-        DbOperationUtil.saveOrUpdateEntity(chTypeCaTypeRel, sessionFactory.openSession());
-    }
-
-    public ChTypeCaTypeRel getChTypeCaTypeRel(String chType, String caType, String businessUnit) {
-        List<QueryCondition> conditions = new ArrayList<>(3);
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "chType", chType));
-        conditions.add(new QueryCondition(ConditionType.EQ, "caType", caType));
-
-        return DbOperationUtil.querySingle(ChTypeCaTypeRel.class, conditions, sessionFactory.getCurrentSession());
     }
 }

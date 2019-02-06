@@ -17,11 +17,6 @@ public class ValidateApprovedGrpResponseDTO extends BaseDTO{
     public void setIsValid(Boolean isValid) {
         this.isValid = isValid;
     }
-
-    @Override
-    public String toString() {
-        return "ValidateApprovedGrpResponseDTO{" + "isValid=" + isValid + '}';
-    }
     
     
 }

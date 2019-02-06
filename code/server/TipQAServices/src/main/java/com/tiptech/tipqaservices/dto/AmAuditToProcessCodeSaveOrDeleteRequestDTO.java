@@ -44,12 +44,5 @@ public class AmAuditToProcessCodeSaveOrDeleteRequestDTO  extends BaseDTO{
         
         return result;
     }
-
-    @Override
-    public String toString() {
-        return "AmAuditToProcessCodeSaveOrDeleteRequestDTO{" + "amAuditToProcessCode=" + amAuditToProcessCode + ", amsn=" + amsn + '}';
-    }
-    
-    
     
 }
