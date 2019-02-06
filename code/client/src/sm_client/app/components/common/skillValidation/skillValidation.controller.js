@@ -1,3 +1,4 @@
+// LINT_TAG 756CF263A78A1702647B907E392DE55D94B748EDB67DA1D4EF666E5739511557
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -17,12 +18,31 @@ class SkillValidationController{
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         lrmc = this;
-        this.initialize();
     }
 
     initialize(){
         this.skillValidationGridConfig = this.getSkillValidationListGridConfig();
         this.skillValidationGridData = [];
+        this.resultsAttachSettings = {
+            "isViewOnly": true,
+            "moduleType": "G",
+            "canInsertAttachment": true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
+        };
+        parentScope.setupAttachBars(this.resultsAttachSettings);
+        this.overrideComments = null;
+        this.supervisorPassword = "";
+        this.supervisorLoginId = "";
+        this.errorMessageShow = false;
+        this.supervisorAuthenticateSuccess = false;
+        this.resultsAttachSettings.isViewOnly = true;
+        this.resultsAttachSettings.attachmentGrp = 0;
+        this.checkSkill();
     }
 
     getSkillValidationListGridConfig(){
@@ -110,6 +130,7 @@ class SkillValidationController{
                     angular.element("#skillLevelModal").modal("show");
                 } else {
                     parentScope.skillValidationDone(true);
+                    angular.element("#skillLevelModal").modal("hide");
                 }
                 
             }
@@ -146,7 +167,7 @@ class SkillValidationController{
 
     performOverride(){
         if (this.overrideComments) {
-            parentScope.skillValidationDone(true);
+            parentScope.skillValidationDone(true, this.overrideComments, this.resultsAttachSettings.attachmentGrp, this.supervisorLoginId);
             angular.element("#supervisorOverride").modal("hide");
         } else {
             this.drawRedBorder = true;
@@ -164,8 +185,7 @@ export function checkSkillValidation(pageScope, params){
     } else {
         lookupParams ={};
     }
-
-    lrmc.checkSkill();
+    lrmc.initialize();
 }
 
 export default SkillValidationController;
