@@ -1,4 +1,4 @@
-// LINT_TAG 27E9C099474E46CA286065628B507483222D4F6B3856F87438FA792C68380386
+// LINT_TAG 2FAF1FDC01085ACB53F83472FCDA47066DF0F66F3292F8C1E3D5DD10E137A9D
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -491,12 +491,15 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 }
             }
             //had issues with focus after grid was updating
-            e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
+            // e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
             this.criteriaStatusUpdate(e);
         };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
+            if(e.component.hasEditData()) {
+                e.component.saveEditData();
+            }
             if (e.column.dataField == "measure") {
                 if (e.data.measurementType === 'A') {
                     e.cancel = true;
@@ -514,11 +517,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     e.cancel =  true;
                 }
             }
-
-            let currentRow = this.domain.RICriteriaListData.indexOf(e.data);
-            e.component.selectRowsByIndexes(currentRow);
+            
+            // let currentRow = this.domain.RICriteriaListData.indexOf(e.data);
+            // e.component.selectRowsByIndexes(currentRow);
         };
-        
+
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             if (self.fieldReadOnly){
@@ -527,10 +530,12 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             }
             if (this.reqSerialMeasurement() && this.domain.getFlagChange() == false && e.selectedRowsData.length > 0) {
                 let currentRow = this.domain.RICriteriaListData.indexOf(e.selectedRowsData[0]);
-                this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
-                this.domain.currentRICriteriaIndex = currentRow;
-                this.validatedCriteria = false;
-                this.loadInspectionData();
+                if(currentRow != this.domain.currentRICriteriaIndex && currentRow != -1) {
+                    this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
+                    this.domain.currentRICriteriaIndex = currentRow;
+                    this.validatedCriteria = false;
+                    this.loadInspectionData();
+                }
             } else if (e.selectedRowsData.length > 0) {
                 e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
                 let futureRowIndex = this.domain.RICriteriaListData.indexOf(e.selectedRowsData[0]);
@@ -826,6 +831,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         for (let i = 0; i < rowData.length; i++) {
                             angular.merge(rowData[i], result.riCriteriaRecords[i]);
                             angular.merge(rowData[i], saveChecks); //Reset criteria save state.
+                            for (let j = 0; j < this.domain.RICriteriaListData.length; j++) {
+                                if (this.domain.RICriteriaListData[j].riResultPk == rowData[i].riResultPk) {
+                                    this.domain.RICriteriaListData[j] = rowData[i];
+                                }
+                            }
                         }
                         this.domain.actualCriteriaGridData = angular.copy(this.domain.RICriteriaListData);
                     }
