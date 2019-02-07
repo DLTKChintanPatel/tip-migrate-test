@@ -114,6 +114,11 @@ public class AmAuditToPn  extends DomainBase {
         this.description = description;
     }
 
+    @Override
+    public String toString() {
+        return "AmAuditToPn{" + "amAuditToPnPk=" + amAuditToPnPk + ", amsn=" + amsn + ", partNumber=" + partNumber + ", businessUnit=" + businessUnit + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", partRevision=" + partRevision + ", origBusinessUnit=" + origBusinessUnit + ", description=" + description + '}';
+    }
+
 
 
 

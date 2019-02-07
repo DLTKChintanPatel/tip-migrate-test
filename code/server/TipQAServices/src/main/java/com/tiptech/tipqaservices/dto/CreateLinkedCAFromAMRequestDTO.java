@@ -57,4 +57,10 @@ public class CreateLinkedCAFromAMRequestDTO {
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CreateLinkedCAFromAMRequestDTO{" + "caRecordDataInfo=" + caRecordDataInfo + ", calineList=" + calineList + ", amResultList=" + amResultList + '}';
+    }
+    
 }

@@ -107,6 +107,11 @@ public class AmAuditToPgrp  extends DomainBase {
         this.description = description;
     }
 
+    @Override
+    public String toString() {
+        return "AmAuditToPgrp{" + "amAuditToPgrpPk=" + amAuditToPgrpPk + ", amsn=" + amsn + ", partGroup=" + partGroup + ", businessUnit=" + businessUnit + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", origBusinessUnit=" + origBusinessUnit + ", description=" + description + '}';
+    }
+
 
 
 

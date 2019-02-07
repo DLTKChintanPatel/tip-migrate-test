@@ -27,6 +27,7 @@ import com.tiptech.tipqaservices.service.SupplierPerformanceReportService;
 import com.tiptech.tipqaservices.service.SupplierPerformanceService;
 import com.tiptech.tipqaservices.service.SupplierRatingAgentService;
 import com.tiptech.tipqaservices.service.SupplierRatingService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -150,7 +151,7 @@ public class SupplierPerformanceController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "/SupplierPerformance/validateSupplier", method = RequestMethod.PUT)
     public @ResponseBody
     SupplierNameResponseDTO validateSupplier(@RequestBody SupplierNameRequestDTO req) {

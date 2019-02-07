@@ -34,5 +34,10 @@ public class CaTypesResponseDTO extends BaseDTO {
         this.message = message;
     }
 
+    @Override
+    public String toString() {
+        return "CaTypesResponseDTO{" + "caTypes=" + caTypes + '}';
+    }
+
     
 }

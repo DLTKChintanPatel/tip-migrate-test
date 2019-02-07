@@ -40,6 +40,11 @@ public class SupplierNameResponseDTO extends BaseDTO {
     public void setSiteCodeList(List<String> siteCodeList) {
         this.siteCodeList = siteCodeList;
     }
+
+    @Override
+    public String toString() {
+        return "SupplierNameResponseDTO{" + "SupplierName=" + SupplierName + ", businessUnit=" + businessUnit + ", siteCodeList=" + siteCodeList + '}';
+    }
     
     
     
