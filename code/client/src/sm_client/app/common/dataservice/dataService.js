@@ -1,4 +1,4 @@
-// LINT_TAG C9B188721B678647632033A6DDDF021B9460A8CB0BD647C346D60AB1B9E3079A
+// LINT_TAG 6F2ED035C29CB482C54F5192AA200109DC5ABEA132922DD95F2B4E27336E79D9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2160,6 +2160,14 @@ class DataService {
 
     getChTypeToCaTypeList(params) {
         return this.doPut('ch/getChTypeToCaTypeList', params);
+    }
+
+    saveUpdateChTypeToCaType(params) {
+        return this.doPut('ch/saveUpdateChTypeToCaType', params);
+    }
+
+    deleteChTypeToCaType(params) {
+        return this.doPut('ch/deleteChTypeToCaType', params);
     }
 
     getAllocatedBasedOnLetterForProduct(params) {
