@@ -1,4 +1,4 @@
-// LINT_TAG 75ABCE02D5E8C86EA05B30FB87C81ED0F41388CE542F0D36302B47F16BE5893C
+// LINT_TAG 457ABD820919245FAEE64146D79D659C7388FEA3E6C978A6B2ACE021B32BA796
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2168,6 +2168,18 @@ class DataService {
 
     deleteChTypeToCaType(params) {
         return this.doPut('ch/deleteChTypeToCaType', params);
+    }
+
+    getChTypeToCauseCodeList(params) {
+        return this.doPut('ch/getChTypeToCauseCodeList', params);
+    }
+
+    saveUpdateChTypeToCauseCode(params) {
+        return this.doPut('ch/saveUpdateChTypeToCauseCode', params);
+    }
+
+    deleteChTypeToCauseCode(params) {
+        return this.doPut('ch/deleteChTypeToCauseCode', params);
     }
 
     getAllocatedBasedOnLetterForProduct(params) {
