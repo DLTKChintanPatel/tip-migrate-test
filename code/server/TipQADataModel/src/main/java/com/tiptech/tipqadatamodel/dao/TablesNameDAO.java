@@ -1,4 +1,4 @@
-// LINT_TAG 3055E9610480E169B414DBAD0A8C6C9AB2DF03D6FE7F2BE12DA96050304F9FA
+// LINT_TAG BB1F0BBCB9D6FDC1AFE9587895C5F6950E2EF19303FB1F7469537CE98A09A3E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
@@ -34,34 +34,20 @@ public class TablesNameDAO {
     //@Autowired
     //private TablesNameDAO tablesNameDAO;
 
-    public List<String> getAllTablesName() {
+    public List<String> getAllTablesName(String fieldName) {
 
         List<String> list = new ArrayList<String>();
-        String tableName = null;
         SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
         try {
 
             Connection connection = sessionImpl.connection();
             DatabaseMetaData databaseMetaData = connection.getMetaData();
-            ResultSet result=null;
-//            Context ctx = new InitialContext(); 
-//            BasicDataSource ds = (BasicDataSource) ctx.lookup("java:comp/env/jdbc/tipqa");
-//             String schemaName = ds.getUsername();
-            ResultSet resultSet = databaseMetaData.getTables(null,"DEV_710", null, new String[]{"TABLE"});
+            String schemaName = connection.getSchema();
+            String catalogName = connection.getCatalog();
+            
+            ResultSet resultSet = databaseMetaData.getColumns(catalogName, schemaName, null, fieldName);
             while (resultSet.next()) {
-                tableName = resultSet.getString("TABLE_NAME");
-                //System.out.println(tableName);
-                result = databaseMetaData.getColumns(null, null, tableName, "BUSINESS_UNIT");
-                while (result.next()) {
-                    // String columnName = result.getString(4);
-                    if (!list.contains(tableName)) {
-                        //list.add(result.getString("TABLE_NAME"));
-                        list.add(tableName);
-                       // System.out.println("Table Contains Businessunit: "+result.getString("TABLE_NAME"));
-                    }
-                        break;
-                }
-                result.close();
+                list.add(resultSet.getString("TABLE_NAME"));
             }
 
             TablesNameDAO.close(resultSet, sessionImpl, connection);
@@ -73,20 +59,21 @@ public class TablesNameDAO {
 
     }
 
-    public void generateCsvFile(String tableName, String businessUnit) {
+    public void generateCsvFile(String tableName, String fieldName, String fieldValue) {
         SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
 
         List<String[]> list = new ArrayList<>();
-        try {
-            Connection conn = sessionImpl.connection();
+        try (Connection conn = sessionImpl.connection()){
             conn.setAutoCommit(false);
             Statement stmt = conn.createStatement();
-            ResultSet rset = stmt.executeQuery("SELECT * FROM " + tableName + " WHERE BUSINESS_UNIT ='" + businessUnit + "' ");
+            ResultSet rset = stmt.executeQuery("SELECT * FROM " + tableName + " WHERE " + fieldName + " = '" + fieldValue + "' ");
             //ResultSet rset = stmt.executeQuery("select * from GT_COMM_TO_CRIT where BUSINESS_UNIT='DEM'");
             ResultSetMetaData rsmd = rset.getMetaData();
-            rset.next();
+            //mwi 2/6/2019 - the following line does not pass linting, but doesn't appear to be needed. The message is:  Always check the return of one of the navigation method (next,previous,first,last) of a ResultSet.
+            //rset.next();
+            //TODO mwi 2/6/2019 - we need to come up with an actual location to store the files at the customer site
             //Create File directory path
-            File dir = new File("D:\\pankaj\\Personal");
+            File dir = new File("C:\\TipQa\\csvFiles");
             if (!dir.exists()) {
                 dir.mkdir();
             }
@@ -136,10 +123,9 @@ public class TablesNameDAO {
             writer.close();
             stmt.close();
             fileWriter.close();
-
+        
         } catch (Exception e) {
             System.err.println("Unable to connect to database: " + e);
-
         }
 
     }
@@ -163,12 +149,12 @@ public class TablesNameDAO {
             String tableName = null;
             for (String table : record) {
                 tableName = table;
-                break;
+            //    break;
             }
             //Read Column name form CSV file  
             record = reader.readNext();
             
-            DatabaseMetaData databaseMetaData = connection.getMetaData();
+            //DatabaseMetaData databaseMetaData = connection.getMetaData();
             // ResultSet result = databaseMetaData.getColumns(null, null, tableName,null);
             Statement stmt = connection.createStatement();
             ResultSet rset = stmt.executeQuery("SELECT * FROM " + tableName);
@@ -239,6 +225,8 @@ public class TablesNameDAO {
                             java.sql.Date dat=new java.sql.Date(date.getTime());
                             Pstmt.setDate(i,dat);
                             }
+                            break;
+                        default:
                             break;
                     }
                     if (j < columnCount - 1) {

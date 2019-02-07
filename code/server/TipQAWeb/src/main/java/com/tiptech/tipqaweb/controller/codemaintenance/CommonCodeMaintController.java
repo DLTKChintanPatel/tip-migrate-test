@@ -1,4 +1,4 @@
-// LINT_TAG 823C4580E74E22CD93B88507B0AB728E400C0A3E3859B40B90A941278EC755EB
+// LINT_TAG E4B6EE886E16AC48CB066C4BD72FA74DF28696589703DBEA3514C887E854CFC7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.dto.ClassCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CloneDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeClauseCodeRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeClauseCodeRelationListResponseDTO;
@@ -3453,10 +3454,10 @@ public class CommonCodeMaintController {
     }
 
     @RequestMapping(value = "/cm/getAllTablesName", method = RequestMethod.PUT)
-    public List<String> getAllTablesName() {
+    public List<String> getAllTablesName(String fieldName) {
         List<String> list= new ArrayList<String>();
         try {            
-                list = commonCodeMaintService.getAllTablesName();
+                list = commonCodeMaintService.getAllTablesName(fieldName);
             
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -3499,5 +3500,14 @@ public class CommonCodeMaintController {
             return response;
         }
         return response;
+    }
+    
+    @RequestMapping(value = "/cm/cloneDataExport", method = RequestMethod.PUT)
+    public void cloneDataExport(@RequestBody CloneDataRequestDTO request) {
+        try {
+            commonCodeMaintService.cloneDataExport(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+        }
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 8E9AADC16CC973D1272D20A29AA288A9C8C0C062F1AC42BC87B7CCB897F757CA
+// LINT_TAG BA2637E0F937198159910165C683DA847B85F6EA46456A325984DE4AE965CCBF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -219,6 +219,7 @@ import com.tiptech.tipqadatamodel.dto.ClassCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CloneDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeClauseCodeRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeClauseCodeRelationListResponseDTO;
@@ -4854,9 +4855,9 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public List<String> getAllTablesName() {
+    public List<String> getAllTablesName(String fieldName) {
 
-        List<String> list = tablesNameDAO.getAllTablesName();
+        List<String> list = tablesNameDAO.getAllTablesName(fieldName);
         
         return list;
     }
@@ -4864,6 +4865,13 @@ public class CommonCodeMaintService {
 //        tablesNameDAO.saveDataToDatabase(fileName);
 //        return "Success";
 //    }
+    
+    public void cloneDataExport(CloneDataRequestDTO request) {
+        List<String> tableList = tablesNameDAO.getAllTablesName(request.getFieldName());
+        for (String tableName : tableList) {
+            tablesNameDAO.generateCsvFile(tableName, request.getFieldName(), request.getFieldValue());
+        }
+    }
 
     @Transactional
     public GtProcessAllowedListDTO getAllowedPairs() {
