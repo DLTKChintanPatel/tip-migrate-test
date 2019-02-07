@@ -1,4 +1,4 @@
-// LINT_TAG 1D611BD85D2874BCCF43E00DE7A7E5118C5E5C700D4A61C96934FA45DF8F143A
+// LINT_TAG 34BC22793E7ABF62BE0AF40AB8768672ADFB660C6004DBAE4C386F4A3F5C64FD
 package com.tiptech.tipqadatamodel.dto;
 
 public class CaTypeProcessCdRelDTO {
@@ -54,7 +54,12 @@ public class CaTypeProcessCdRelDTO {
         this.origBusinessUnit = origBusinessUnit;
     }
 
+    @Override
+    public String toString() {
+        return "CaTypeProcessCdRelDTO{" + "caTypeProcessCdRelPk=" + caTypeProcessCdRelPk + ", caType=" + caType + ", processCode=" + processCode + ", processDesc=" + processDesc + ", businessUnit=" + businessUnit + ", origBusinessUnit=" + origBusinessUnit + '}';
+    }
 
+ 
 
 
 }

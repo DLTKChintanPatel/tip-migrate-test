@@ -1,4 +1,4 @@
-// LINT_TAG 9418CCFA75C111689D9A9C2A988FAAD0A7A6F0AAE45EA8D0B9F83EB8276D9BA6
+// LINT_TAG 7EAFDA71F614DC03A14F589DE4B29642A16AAEE0C5915AE8F21255B19EAC0FBF
 package com.tiptech.tipqadatamodel.dto;
 
 public class CaTypeDefectLocRelDTO {
@@ -54,8 +54,13 @@ public class CaTypeDefectLocRelDTO {
         this.origBusinessUnit = origBusinessUnit;
     }
 
+    @Override
+    public String toString() {
+        return "CaTypeDefectLocRelDTO{" + "caTypeDefectLocRelPk=" + caTypeDefectLocRelPk + ", caType=" + caType + ", defectLocation=" + defectLocation + ", defectLocDesc=" + defectLocDesc + ", businessUnit=" + businessUnit + ", origBusinessUnit=" + origBusinessUnit + '}';
+    }
 
 
+  
 
 }
 

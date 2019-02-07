@@ -1,4 +1,4 @@
-// LINT_TAG A1D339E8BC9E6C75589CFBD76D0F95CFAAF7567A960EFBB8A230A93A66B4365C
+// LINT_TAG 68DC49BBAD0C93E0931F0A876BA6F6EED321E28BBD0682D9BBBAC4FA64D7B0D4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
+import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmPwadminResponseDTO;
@@ -33,6 +34,7 @@ import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceivingInspectionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveSupplierRatingModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveShopFloorExecutionModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveTrainingManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
@@ -46,7 +48,6 @@ import com.tiptech.tipqaservices.dto.AcPwadminResponseDTO;
 import java.util.List;
 import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
 import com.tiptech.tipqadatamodel.dto.SaveStatisticalProcessControlModuleDTO;
-import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
 
 import com.tiptech.tipqaservices.dto.AllowedModulesRequestDTO;
 import com.tiptech.tipqaservices.dto.AllowedModulesResponseDTO;
@@ -55,6 +56,8 @@ import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveSnPwAdminRequestDTO;
 import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import java.util.ArrayList;
+import com.tiptech.tipqaservices.dto.SfePwAdminResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -274,6 +277,27 @@ public class AccessService {
         return response;
     }
 
+    public SfePwAdminResponseDTO getShopFloorExecutionModuleData(ModuleSetupRequestDTO request){
+        SfePwAdminResponseDTO response = new SfePwAdminResponseDTO();
+        response.setSfePwadmin(
+                securityDAO.getShopFloorExecutionModuleData(request.getSecurityGroup(),
+                request.getBusinessUnit()));
+        return response;
+    }
+    
+    public SfePwAdminResponseDTO saveOrUpdateShopFloorExecutionModule(
+            SaveShopFloorExecutionModuleDTO request){
+        
+        SfePwadmin sfePwadmin = request.getSfePwadmin();
+        securityDAO.saveOrUpdate(sfePwadmin);
+        sfePwadmin = securityDAO.getShopFloorExecutionModuleData(sfePwadmin.getSecurityGroup(),
+                sfePwadmin.getBusinessUnit());
+        
+        SfePwAdminResponseDTO response = new SfePwAdminResponseDTO();
+        response.setSfePwadmin(sfePwadmin);
+        return response;
+    }
+    
     public MenuItemAccessSaveResponceDTO saveOrUpdateModuleAccess(SaveModuleAccessRequestDTO request) {
         List<AcModuleAccess> acModuleAccessList = request.getAcModuleAccessList();
         List<MenuItemAccessSaveDTO> moduleAccessChanges = securityDAO.saveOrUpdateModuleAccess(acModuleAccessList);

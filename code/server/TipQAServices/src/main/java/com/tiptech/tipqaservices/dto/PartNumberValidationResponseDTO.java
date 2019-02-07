@@ -1,7 +1,7 @@
+// LINT_TAG B064F7D3558216BC95EE270D9170113BD82538428055FD77D0ACE755DFAEC236
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import java.math.BigDecimal;
 
 public class PartNumberValidationResponseDTO extends BaseDTO {
 

@@ -1,11 +1,10 @@
+// LINT_TAG 58D23187146BD525C5B154B12650D4F90D7CC9539910165DE3547F96AE7A0C87
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqaservices.dto;
-
-import com.tiptech.tipqadatamodel.domain.AmType;
 
 /**
  *
@@ -79,5 +78,12 @@ public class SavedCriteriaListRequestDTO {
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "SavedCriteriaListRequestDTO{" + "amSn=" + amSn + ", businessUnit=" + businessUnit + ", auditTypeCode=" + auditTypeCode + ", loginId=" + loginId + ", lockRecord=" + lockRecord + ", auditTypeRev=" + auditTypeRev + '}';
+    }
+    
+    
     
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 8F28FF64FF3BFD712029F5F2C97E7BDE6D9674A2208A6037732F52334E23F80
+// LINT_TAG 2CD2CB1181D2A7AD3CFFA06C4DAB9BF450F1FD8930AE4DECE41512B9484AEE25
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,10 +7,7 @@
 package com.tiptech.tipqadatamodel.dto;
 import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 
-/**
- *
- * @author arifin
- */
+
 public class AmPwadminResponseDTO extends BaseDTO{
     
     private AmPwadmin amPwadmin;

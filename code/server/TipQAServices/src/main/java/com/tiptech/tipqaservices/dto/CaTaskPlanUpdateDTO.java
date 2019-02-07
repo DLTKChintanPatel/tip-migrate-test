@@ -1,3 +1,4 @@
+// LINT_TAG 26EE0EBA69ECE83D3BC1B2E0C32207EA0211182EB6F43E68F757D07B85063B01
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -87,4 +88,10 @@ public class CaTaskPlanUpdateDTO extends BaseDTO{
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CaTaskPlanUpdateDTO{" + "businessUnit=" + businessUnit + ", casn=" + casn + ", loginId=" + loginId + ", escNotifyWfl=" + escNotifyWfl + ", restrictTaskCompletion=" + restrictTaskCompletion + '}';
+    }
+                
 }

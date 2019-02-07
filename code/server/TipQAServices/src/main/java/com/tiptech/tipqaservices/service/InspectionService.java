@@ -1,4 +1,4 @@
-// LINT_TAG EF7762A45A104AC8B431EDE2CE4FB5633FDAAC0961E5B579AE1EDE8C15B3FE5
+// LINT_TAG 26FA2F7CCAB161F3A68EA3DF6BE27B82BFFAAEBC9E5B0E91BC78CB289E1BD636
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
@@ -2738,6 +2739,12 @@ public class InspectionService {
                 ipResult.setRevisionDate( currentDBDate );
                 inspectionSaveCritDTO.setInternalCritType( ipResult.getIntCritType() );
                 inspectionDAO.saveIpResult( ipResult );
+                
+                if(inspectionSaveCritDTO.isHasBeenOverridden()) {
+                    long overrideMtsn = memosDAO.updateMemo("IP", inspectionSaveCritDTO.getOverrideComments(), req.getBusinessUnit(), 0);
+                    GSkillLevelOverride skillOverride = new GSkillLevelOverride("IP_RESULT", ipResult.getIpResultPk(), ipResult.getRevision(), overrideMtsn, inspectionSaveCritDTO.getOverrideAttachmentGrp(), inspectionSaveCritDTO.getWhoApprovedOverride(), currentDBDate, ipResult.getBusinessUnit());
+                    inspectionDAO.saveObject(skillOverride);
+                }
                 
                 if ( inspectionSaveCritDTO.isIsSuppressedCriteriaClearing() ) {  //JPC 5/3/16 ID#32409 clear all measurement rows for this suppressed criteria
                     List<IpNumResult> ipNumResultList = inspectionDAO.getIpNumResultByCrit( ipResult.getIpsn(), ipResult.getBusinessUnit(), ipResult.getCritCode(), ipResult.getCritSn(), ipResult.getCritType() );

@@ -1,4 +1,4 @@
-// LINT_TAG 329B6D4E9DD1612B0D769EF0A46CEB42D612D6E5A1BD8D7B1ED8545835227632
+// LINT_TAG BD4513F868092121244BA6E39848C71A9CD2E0F732F0A9CD36BA5C684FCE8C4D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.RiPwadmin;
+import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SrPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
@@ -526,30 +527,43 @@ public class SecurityDAO extends BaseDAO {
         return (IpPwadmin) session.createQuery(criteria).uniqueResult();
     }
 
-    public SrPwadmin getSupplierRatingModuleData(String securityGroup, String businessUnit){
+    public SrPwadmin getSupplierRatingModuleData(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<SrPwadmin> criteria = builder.createQuery(SrPwadmin.class);
         Root<SrPwadmin> root = criteria.from(SrPwadmin.class);
         final List<Predicate> predicates = new ArrayList<>(2);
-        
+
         predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        return (SrPwadmin) session.createQuery(criteria).uniqueResult();     
+        return (SrPwadmin) session.createQuery(criteria).uniqueResult();
     }
 
-    public SpcPwadmin getStatisticalProcessControlModuleData(String securityGroup, String businessUnit){
+    public SpcPwadmin getStatisticalProcessControlModuleData(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<SpcPwadmin> criteria = builder.createQuery(SpcPwadmin.class);
         Root<SpcPwadmin> root = criteria.from(SpcPwadmin.class);
         final List<Predicate> predicates = new ArrayList<>(2);
-        
+
         predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         return (SpcPwadmin) session.createQuery(criteria).uniqueResult();
+    }
+
+    public SfePwadmin getShopFloorExecutionModuleData(String securityGroup, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SfePwadmin> criteria = builder.createQuery(SfePwadmin.class);
+        Root<SfePwadmin> root = criteria.from(SfePwadmin.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return (SfePwadmin) session.createQuery(criteria).uniqueResult();
     }
 
     public List<MenuGtAccessDTO> getMenuGtAccessList(String securityGroup, String businessUnit) {
@@ -569,7 +583,6 @@ public class SecurityDAO extends BaseDAO {
         query.setParameter("SECURITYGROUP", securityGroup);
         query.setParameter("BUSINESS_UNIT", businessUnit);
 
-        
         List<Object[]> dbList = query.list();
         List<MenuGtAccessDTO> menuGtAccessList = new ArrayList();
         for (Object o : dbList) {
@@ -579,7 +592,7 @@ public class SecurityDAO extends BaseDAO {
             dto.setBusinessUnit((String) row[1]);
             dto.setGtype((String) row[2]);
             dto.setStockRoom((String) row[3]);
-            Long acGtsn= ((BigDecimal)row[4]).longValue();
+            Long acGtsn = ((BigDecimal) row[4]).longValue();
             dto.setAcGtsn(acGtsn);
             dto.setStockRoomDesc((String) row[5]);
             dto.setGtypeDesc((String) row[6]);
@@ -588,14 +601,13 @@ public class SecurityDAO extends BaseDAO {
         return menuGtAccessList;
     }
 
-    
     public GtPwadmin getGageAndToolModuleData(Long acGtsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GtPwadmin> criteria = builder.createQuery(GtPwadmin.class);
         Root<GtPwadmin> root = criteria.from(GtPwadmin.class);
         final List<Predicate> predicates = new ArrayList<>(2);
-        
+
         predicates.add(builder.equal(root.get("acGtsn"), acGtsn));
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));

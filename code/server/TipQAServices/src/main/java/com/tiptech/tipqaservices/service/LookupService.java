@@ -1,4 +1,4 @@
-// LINT_TAG F16A6C799A4220C15B19252ED6D214801A80F9C1B445BF1978AB265AEEA3DEFD
+// LINT_TAG B7361F077F305D0594A60F22209D0E1EB9E9B3C9657C87FF75C599B6F9E00517
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1047,7 +1047,7 @@ public class LookupService {
     
     public TmCourseTemplateListResponseDTO getTmCourseTemplateListForFindForm(TmCourseTemplateListRequestDTO request) {
         TmCourseTemplateListResponseDTO response = new TmCourseTemplateListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setTmCourseTemplateList(tmCodeMaintDAO.getTmCourseTemplateList(request.getBusinessUnit(), request.getCourseId() , request.getCourseDesc(), null));
         return response;
     }

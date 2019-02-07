@@ -1,4 +1,4 @@
-// LINT_TAG 70E45537B83474EEFABD1CE3352D65BA1BFAB0F72BC3D8364687DEC91A45B337
+// LINT_TAG 8F33B49AD8E992E87DB0D6B1AEC3DA5A053775ADB1D6359DC512D08B5B4A73E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,10 +8,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
 
-/**
- *
- * @author arifin
- */
+
 public class SaveComplaintHandlingModuleDTO {
     private ChPwadmin chPwadmin;
 

@@ -1,3 +1,4 @@
+// LINT_TAG B359DF49ED7705CCC192290CA8DAB53CC5E91151F05F098CF7B8038D305173EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -342,6 +343,12 @@ public class AuditSchedulingQueryRequestDTO{
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "AuditSchedulingQueryRequestDTO{" + "amSn=" + amSn + ", supplierNumber=" + supplierNumber + ", siteCode=" + siteCode + ", locationCode=" + locationCode + ", factoryCode=" + factoryCode + ", programCode=" + programCode + ", project=" + project + ", auditedBy=" + auditedBy + ", dateAuditDueFrom=" + dateAuditDueFrom + ", dateAuditDueTo=" + dateAuditDueTo + ", dateStartedFrom=" + dateStartedFrom + ", dateStartedTo=" + dateStartedTo + ", dateCompletedFrom=" + dateCompletedFrom + ", dateCompletedTo=" + dateCompletedTo + ", assignedTo=" + assignedTo + ", toBeAudited=" + toBeAudited + ", auditStatus=" + auditStatus + ", customer=" + customer + ", fracasIdentifier=" + fracasIdentifier + ", summary=" + summary + ", scheduleComments=" + scheduleComments + ", partNumber=" + partNumber + ", processCode=" + processCode + ", commodityCode=" + commodityCode + ", auditApproved=" + auditApproved + ", approvedBy=" + approvedBy + ", dateApprovedFrom=" + dateApprovedFrom + ", dateApprovedTo=" + dateApprovedTo + ", auditTypeList=" + auditTypeList + ", rStatus=" + rStatus + ", partGroup=" + partGroup + ", businessUnit=" + businessUnit + ", loginId=" + loginId + '}';
+    }
+    
     
     
 }

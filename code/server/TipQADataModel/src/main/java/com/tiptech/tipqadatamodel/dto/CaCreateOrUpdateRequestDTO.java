@@ -1,3 +1,4 @@
+// LINT_TAG 53A1028FF80E8725964FA8C744C16C843965DB005DD724B9E55075D2A9C26D0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,13 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.Correct;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
-import java.math.BigDecimal;
-import java.util.Date;
 
 /**
  *
@@ -680,5 +675,12 @@ public class CaCreateOrUpdateRequestDTO {
     public void setDateExtendedComments(String dateExtendedComments) {
         this.dateExtendedComments = dateExtendedComments;
     }
+
+    @Override
+    public String toString() {
+        return "CaCreateOrUpdateRequestDTO{" + "loginId=" + loginId + ", isCaCreating=" + isCaCreating + ", isCaUpdating=" + isCaUpdating + ", isCaDeleting=" + isCaDeleting + ", userAcceptedAllWarnings=" + userAcceptedAllWarnings + ", businessUnit=" + businessUnit + ", correct=" + correct + ", followupText=" + followupText + ", effectivenessText=" + effectivenessText + ", dateExtendedComments=" + dateExtendedComments + '}';
+    }
+    
+    
 
 }

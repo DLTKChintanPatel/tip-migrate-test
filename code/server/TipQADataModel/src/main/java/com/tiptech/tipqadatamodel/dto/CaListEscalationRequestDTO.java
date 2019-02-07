@@ -1,4 +1,4 @@
-// LINT_TAG 62C2C02C717115981BDCCBE7E83DBEEDECB3E8C484DFD74D465867E6B0756F81
+// LINT_TAG 615B3D38794B666ED097135B4D4CAA0A6BC4E1D9F1198184D1ED05FDD022A1DF
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -55,5 +55,12 @@ public class CaListEscalationRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+    @Override
+    public String toString() {
+        return "CaListEscalationRequestDTO{" + "caType=" + caType + ", canumber=" + canumber + ", nextEscDate=" + nextEscDate + ", selectedNcStatus=" + selectedNcStatus + ", businessUnit=" + businessUnit + '}';
+    }
+    
+    
     
 }

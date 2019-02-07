@@ -1,4 +1,4 @@
-// LINT_TAG 231712B4A0ED955AAE546ABEBBFB1FA713E289280F035993A29DDF08B4B3D760
+// LINT_TAG 941FC1F872312874FFE65E89BCFF24CB609A164514F0385A1ADD9A26A6A3FAF8
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -90,7 +90,12 @@ public class CaStdLines  extends DomainBase {
         this.RStatus = RStatus;
     }
 
+    @Override
+    public String toString() {
+        return "CaStdLines{" + "caStdLinesPk=" + caStdLinesPk + ", messagenum=" + messagenum + ", standMessMtsn=" + standMessMtsn + ", businessUnit=" + businessUnit + ", attachmentGrp=" + attachmentGrp + ", attachmentGrpTemplate=" + attachmentGrpTemplate + ", RStatus=" + RStatus + '}';
+    }
 
+    
 
 
 }
