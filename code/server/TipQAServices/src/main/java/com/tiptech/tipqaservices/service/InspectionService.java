@@ -806,7 +806,10 @@ public class InspectionService {
             
             //set gSerial defaults
             GSerialAssign gserialAssignRec = gSerialAssignDAO.getGSerialAssignRecord(t.getSerialNum(), reqRec.getPartNumber(), reqRec.getBusinessUnit());
-            BeanUtils.copyProperties( t, gserialAssignRec );
+            if(!isNull(gserialAssignRec)){
+                BeanUtils.copyProperties( t, gserialAssignRec );
+            }
+
             
             t.setBusinessUnit( reqRec.getBusinessUnit() );
             if ( t.getQuantity() == null || t.getQuantity() == BigDecimal.ZERO ) {
@@ -819,6 +822,7 @@ public class InspectionService {
             t.setWhoResp( userInfo.getLoginId() );
             t.setDateTransact( now );
             t.setIpTransactSn( 0L );
+            t.setDateTransact(dateUtils.getCurrentDBDate());
         }
         
         IpRecord ipRec = new IpRecord();
