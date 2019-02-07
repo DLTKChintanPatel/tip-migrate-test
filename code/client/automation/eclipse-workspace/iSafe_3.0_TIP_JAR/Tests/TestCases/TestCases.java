@@ -9,13 +9,19 @@ import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 import automationFramework.GenericKeywords;
 import baseClass.BaseClass;
-import scenarios.LoginID.TC001_01;
-import scenarios.LoginID.TC001_02_LoginsTab;
+import scenarios.LoginID.TC001_01_LoginId;
+import scenarios.LoginID.TC001_02_CBU;
+import scenarios.LoginID.TC001_03_SuppilerAccess;
+import scenarios.LoginID.TC001_04_ProjectAccess;
+import scenarios.LoginID.TC001_05_SecurityGroup;
+import scenarios.LoginID.TC001_06_ExportLicense;
+import scenarios.LoginID.TC001_07_LoginIdList;
 import scenarios.QueryTab.TC002_01;
 import scenarios.QueryTab.TC002_02;
 import scenarios.ListTab.TC003_01;
 import scenarios.ListTab.TC003_02;
 import scenarios.ListTab.TC003_03;
+import scenarios.Logins.TC003_04_LoginID;
 import scenarios.CurrenBusinessUnitTab.TC003_05;
 import scenarios.SupplierAccessTab.TC004_01;
 import scenarios.ProjectAccessTab.TC005_01;
@@ -82,7 +88,9 @@ import scenarios.CodeMaintenance.SubscriptionIdentifier.TC016_01_General;
 import scenarios.CodeMaintenance.Title_Occupation.TC017_01_General;
 import scenarios.CodeMaintenance.WorkShift.TC018_01_General;
 import scenarios.CodeMaintenance.CountryCode.TC_019_01_CountryCode;
-
+import scenarios.General.ApplicatonWide.TC_020_01_ApplicationWide;
+import scenarios.SupplierManagement.SM_REQ_496;
+import scenarios.SupplierManagement.SM_REQN_1552;
 @Listeners({ utilities.HtmlReport.class })
 public class TestCases {
 	private BaseClass obj;
@@ -126,38 +134,123 @@ public class TestCases {
 		obj.closeAllSessions();
 	}
 	
+
 	@Test(alwaysRun = true)
-	public void TC001_01(Method method) {
+	public void TC001_01_LoginId(Method method) {
 
 		TestStart(method.getName());
-		TC001_01 accessControl_LoginId = new TC001_01(obj);
-		accessControl_LoginId.login();
-		for (int i = 0; i < accessControl_LoginId.iterationCount.size(); i++) {
-			accessControl_LoginId.dataRowNo = Integer.parseInt(accessControl_LoginId.iterationCount.get(i).toString());
-			accessControl_LoginId.testStepInfo(
-					"################################DataSet: " + (i + 1) + "################################");
-			accessControl_LoginId.accessControl_LoginId();
-		}
-		obj.testFailure = accessControl_LoginId.testFailure;
-		accessControl_LoginId.logout();
-		TestEnd();
-	}
-	
-	
-	@Test(alwaysRun = true)
-	public void TC001_02_LoginsTab(Method method) {
-
-		TestStart(method.getName());
-		TC001_02_LoginsTab logins = new TC001_02_LoginsTab(obj);
+		TC001_01_LoginId logins = new TC001_01_LoginId(obj);
 		logins.login();
 		for (int i = 0; i < logins.iterationCount.size(); i++) {
 			logins.dataRowNo = Integer.parseInt(logins.iterationCount.get(i).toString());
 			logins.testStepInfo(
 					"################################DataSet: " + (i + 1) + "################################");
-			logins.logins();
+			logins.accessControl_LoginId();
 		}
 		obj.testFailure = logins.testFailure;
 		logins.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC001_02_CBU(Method method) {
+
+		TestStart(method.getName());
+		TC001_02_CBU cbu = new TC001_02_CBU(obj);
+		cbu.login();
+		for (int i = 0; i < cbu.iterationCount.size(); i++) {
+			cbu.dataRowNo = Integer.parseInt(cbu.iterationCount.get(i).toString());
+			cbu.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			cbu.accessControl_CBU();
+		}
+		obj.testFailure = cbu.testFailure;
+		cbu.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC001_03_SuppilerAccess(Method method) {
+
+		TestStart(method.getName());
+		TC001_03_SuppilerAccess supplierAccess = new TC001_03_SuppilerAccess(obj);
+		supplierAccess.login();
+		for (int i = 0; i < supplierAccess.iterationCount.size(); i++) {
+			supplierAccess.dataRowNo = Integer.parseInt(supplierAccess.iterationCount.get(i).toString());
+			supplierAccess.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			supplierAccess.accessControl_SupplierAccess();
+		}
+		obj.testFailure = supplierAccess.testFailure;
+		supplierAccess.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC001_04_ProjectAccess(Method method) {
+
+		TestStart(method.getName());
+		TC001_04_ProjectAccess projectAccess = new TC001_04_ProjectAccess(obj);
+		projectAccess.login();
+		for (int i = 0; i < projectAccess.iterationCount.size(); i++) {
+			projectAccess.dataRowNo = Integer.parseInt(projectAccess.iterationCount.get(i).toString());
+			projectAccess.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			projectAccess.accessControl_ProjectAccess();
+		}
+		obj.testFailure = projectAccess.testFailure;
+		projectAccess.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC001_05_SecurityGroup(Method method) {
+
+		TestStart(method.getName());
+		TC001_05_SecurityGroup securityGroup = new TC001_05_SecurityGroup(obj);
+		securityGroup.login();
+		for (int i = 0; i < securityGroup.iterationCount.size(); i++) {
+			securityGroup.dataRowNo = Integer.parseInt(securityGroup.iterationCount.get(i).toString());
+			securityGroup.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			securityGroup.accessControl_SecurityGroup();
+		}
+		obj.testFailure = securityGroup.testFailure;
+		securityGroup.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC001_06_ExportLicense(Method method) {
+
+		TestStart(method.getName());
+		TC001_06_ExportLicense exportLicense = new TC001_06_ExportLicense(obj);
+		exportLicense.login();
+		for (int i = 0; i < exportLicense.iterationCount.size(); i++) {
+			exportLicense.dataRowNo = Integer.parseInt(exportLicense.iterationCount.get(i).toString());
+			exportLicense.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			exportLicense.accessControl_ExportLicense();
+		}
+		obj.testFailure = exportLicense.testFailure;
+		exportLicense.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void TC001_07_LoginIdList(Method method) {
+
+		TestStart(method.getName());
+		TC001_07_LoginIdList loginIdList = new TC001_07_LoginIdList(obj);
+		loginIdList.login();
+		for (int i = 0; i < loginIdList.iterationCount.size(); i++) {
+			loginIdList.dataRowNo = Integer.parseInt(loginIdList.iterationCount.get(i).toString());
+			loginIdList.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			loginIdList.accessControl_LoginIdList();
+		}
+		obj.testFailure = loginIdList.testFailure;
+		loginIdList.logout();
 		TestEnd();
 	}
 	
@@ -254,7 +347,22 @@ public class TestCases {
 	}
 	
 	
-	
+	@Test(alwaysRun = true)
+	public void TC003_04_LoginID(Method method) {
+
+		TestStart(method.getName());
+		TC003_04_LoginID logins = new TC003_04_LoginID(obj);
+		logins.login();
+		for (int i = 0; i < logins.iterationCount.size(); i++) {
+			logins.dataRowNo = Integer.parseInt(logins.iterationCount.get(i).toString());
+			logins.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			logins.logins();
+		}
+		obj.testFailure = logins.testFailure;
+		logins.logout();
+		TestEnd();
+	}
 	
 	@Test(alwaysRun = true)
 	public void TC003_05(Method method) {
@@ -1421,6 +1529,62 @@ public class TestCases {
 		countryCode_General.logout();
 		TestEnd();
 	}
+	
+	@Test(alwaysRun = true)
+	public void TC_020_01_ApplicationWide(Method method) {
+
+		TestStart(method.getName());
+		TC_020_01_ApplicationWide applicationWide = new TC_020_01_ApplicationWide(obj);
+		applicationWide.login();
+		for (int i = 0; i < applicationWide.iterationCount.size(); i++) {
+			
+			applicationWide.dataRowNo = Integer.parseInt(applicationWide.iterationCount.get(i).toString());
+			applicationWide.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			applicationWide.applicationWide();
+		}
+		obj.testFailure = applicationWide.testFailure;
+		applicationWide.logout();
+		TestEnd();
+	}
+	
+	
+	@Test(alwaysRun = true)
+	public void sM_REQ_496(Method method) {
+
+		TestStart(method.getName());
+		SM_REQ_496 sM_REQ_496 = new SM_REQ_496(obj);
+		sM_REQ_496.login();
+		for (int i = 0; i < sM_REQ_496.iterationCount.size(); i++) {
+			
+			sM_REQ_496.dataRowNo = Integer.parseInt(sM_REQ_496.iterationCount.get(i).toString());
+			sM_REQ_496.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			sM_REQ_496.sM_REQ_496();
+		}
+		obj.testFailure = sM_REQ_496.testFailure;
+		sM_REQ_496.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
+	public void SM_REQN_1552(Method method) {
+
+		TestStart(method.getName());
+		SM_REQN_1552 sM_REQN_1552 = new SM_REQN_1552(obj);
+		sM_REQN_1552.login();
+		for (int i = 0; i < sM_REQN_1552.iterationCount.size(); i++) {
+			
+			sM_REQN_1552.dataRowNo = Integer.parseInt(sM_REQN_1552.iterationCount.get(i).toString());
+			sM_REQN_1552.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			sM_REQN_1552.sM_REQN_1552();
+		}
+		obj.testFailure = sM_REQN_1552.testFailure;
+		sM_REQN_1552.logout();
+		TestEnd();
+	}
+	
 	private void TestEnd() {
 		obj.waitTime(1);
 		if (obj.testFailure) {

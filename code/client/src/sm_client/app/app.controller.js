@@ -1,4 +1,4 @@
-// LINT_TAG 8A37EEC044BDB426A5983462F8C68C598DA7F85232546EED9AC419D87B61D178
+// LINT_TAG 83F3DC25C7676D44F126CF81CB2016F2A348FBDB3068F1C36A566C987EC03485
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1676,6 +1676,12 @@ class AppController extends ComponentController {
                                         "name": lang.SERIALNUM_ASSIGNMENT,
                                         "url": "serialassign",
                                         "accessType": this.userData.menuAccessMap.SFEfrmGSerialAssignments822 ? this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('SFEfrmSfeProcess822'),
+                                        "name": lang.SHOP_FLOOR,
+                                        "url": "app.traceableelementtransactions.traceableelementtransactionslist",
+                                        "accessType": this.userData.menuAccessMap.SFEfrmSfeProcess822 ? this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmSfeProcess822'),

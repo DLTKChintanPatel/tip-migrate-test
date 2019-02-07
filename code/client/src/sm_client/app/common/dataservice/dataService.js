@@ -2170,6 +2170,18 @@ class DataService {
         return this.doPut('ch/deleteChTypeToCaType', params);
     }
 
+    getChTypeToCauseCodeList(params) {
+        return this.doPut('ch/getChTypeToCauseCodeList', params);
+    }
+
+    saveUpdateChTypeToCauseCode(params) {
+        return this.doPut('ch/saveUpdateChTypeToCauseCode', params);
+    }
+
+    deleteChTypeToCauseCode(params) {
+        return this.doPut('ch/deleteChTypeToCauseCode', params);
+    }
+
     getAllocatedBasedOnLetterForProduct(params) {
         return this.doPut('ch/getChSerialMasterFromChSerialProduct', params);
     }

@@ -27,6 +27,8 @@ public class TC009_09_CH_Type_RelationTab extends ApplicationKeywords{
 
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
+		String loginIdFieldName = retrieve("LoginIdFieldName");
+		String loginId = retrieve("LoginId");
 		String dropdownOptions = retrieve("DropdownOptions");
 		String securityGroup = retrieve("SecurityGroup");
 		String securityGroupDescription = retrieve("Description");
@@ -34,6 +36,10 @@ public class TC009_09_CH_Type_RelationTab extends ApplicationKeywords{
 		String chType2 = retrieve("CH_Type2");
 		String chDescription = retrieve("CH_Description");
 		String inactiveCHType = retrieve("InactiveCHType");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");	
+		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Security Group");	
 		administration.enterDatainInputBox("Security Group",securityGroup);
@@ -72,7 +78,7 @@ public class TC009_09_CH_Type_RelationTab extends ApplicationKeywords{
 
 		//WR-V-35484-0170.10
 		testStepInfo("WR-V-35484-0170.10");
-		administration.verifyDataIsAlreadyExist("CH Type", chType, "tab_secGrpToChType", "Delete", "Delete Record","Yes");
+		administration.verifyDataIsAlreadyExist("Description", chDescription, "tab_secGrpToChType", "Delete", "Delete Record","Yes");
 		clickOnConfigurationButton("New","tab_secGrpToChType");
 		administration.verifyNewRowMayInserted("CH Type");
 
@@ -100,16 +106,16 @@ public class TC009_09_CH_Type_RelationTab extends ApplicationKeywords{
 
 		//WR-V-35484-0170.04
 		testStepInfo("WR-V-35484-0170.04");
-		administration.verifyGridContainingCheckboxisDefaultValue("Allow Ability To Create", "false");
+		administration.verifyGridContainingCheckboxDefaultValue("Allow Ability To Create", "false");
 		//WR-V-35484-0170.05
 		testStepInfo("WR-V-35484-0170.05");
-		administration.verifyGridContainingCheckboxisDefaultValue("Allow Ability To Edit", "false");
+		administration.verifyGridContainingCheckboxDefaultValue("Allow Ability To Edit", "false");
 		//WR-V-35484-0170.06
 		testStepInfo("WR-V-35484-0170.06");
-		administration.verifyGridContainingCheckboxisDefaultValue("Allow Ability To View", "false");
+		administration.verifyGridContainingCheckboxDefaultValue("Allow Ability To View", "false");
 		//WR-V-35484-0170.07
 		testStepInfo("WR-V-35484-0170.07");
-		administration.verifyGridContainingCheckboxisDefaultValue("Allow Ability To Close", "false");
+		administration.verifyGridContainingCheckboxDefaultValue("Allow Ability To Close", "false");
 
 		//WR-V-35484-0170.14
 		testStepInfo("WR-V-35484-0170.14");
@@ -139,7 +145,7 @@ public class TC009_09_CH_Type_RelationTab extends ApplicationKeywords{
 
 		//WR-V-35484-0170.26
 		testStepInfo("WR-V-35484-0170.26");
-		administration.clickOnExistingColumn("CH Type",chType);
+		administration.clickOnExistingColumn("gridListContainer","CH Type",chType);
 		administration.clickonDropdownIcon("CH Type");
 		administration.clickonDropdownOption("CH Type", chType2);
 		clickOnConfigurationButton( "Save","tab_secGrpToChType");
@@ -157,7 +163,7 @@ public class TC009_09_CH_Type_RelationTab extends ApplicationKeywords{
 		
 		//WR-V-35484-0170.22
 		testStepInfo("WR-V-35484-0170.22");
-		administration.clickOnExistingColumn("CH Type",chType2);
+		administration.clickOnExistingColumn("gridListContainer","CH Type",chType2);
 		clickOnConfigurationButton("Delete","tab_secGrpToChType");
 		administration.clickonDeletePopupButton("Delete Record","Yes");
 
@@ -174,16 +180,10 @@ public class TC009_09_CH_Type_RelationTab extends ApplicationKeywords{
 		//Please make as check it.
 		testStepInfo("WR-V-35484-0170.25");
 		administration.validateTypeAccessDropDownOption("Type Access",dropdownOptions );
-		administration.selectTypeAccessDropdownValue("A");
-		clickOnConfigurationButton("Save","white-bk");
-		clickOnTab("Security View");
-		clickOnTab("CH Type Relation");
+/*		administration.selectTypeAccessDropdownValue("A");
 		administration.validateDropdownDefaultValue("A");
 		administration.selectTypeAccessDropdownValue("D");
-		clickOnConfigurationButton("Save","white-bk");
-		clickOnTab("Security View");
-		clickOnTab("CH Type Relation");
-		administration.validateDropdownDefaultValue("D");
+		administration.validateDropdownDefaultValue("D");*/
 
 
 
