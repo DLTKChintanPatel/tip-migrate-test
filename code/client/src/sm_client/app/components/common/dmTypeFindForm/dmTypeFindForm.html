@@ -8,7 +8,7 @@
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findDmTypeQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findDmTypeQuery')">
-                        <a id="fndDeptQuery" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                        <a id="fndDmTypeQuery" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
@@ -29,10 +29,10 @@
                     </br>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label >{{vm.vari[0].DM_TYPE}}</label>
+                            <label >{{vm.vari[0].FIND_FORM_DM_TYPE_CODE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.dmTypeCode" />
+                            <input type="text" capitalize="true" class="form-control input-sm " ng-model="vm.findForm.dmTypeCode" />
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

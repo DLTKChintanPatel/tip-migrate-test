@@ -31,20 +31,22 @@ public class TC009_04_LoginIDListTab extends ApplicationKeywords{
 		String loginId = retrieve("LoginId");
 		String securityGroup = retrieve("SecurityGroup");
 		String securityGroupDescription = retrieve("Description");
+		String securityGroupLoginId = retrieve("SecurityGroupLoginId");
+		String securityGroup2 = retrieve("SecurityGroup2");
 		//String inactiveLoginId = retrieve("InactiveLoginID");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
-		clickOnSideTab("Access Control");
+		/*	clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Security Group");	
 		administration.enterDatainInputBox("Security Group",securityGroup);
 		administration.enterDatainInputBox("Description",securityGroupDescription);
 		clickOnButton("Ok");
 		waitTime(7);
-		clickOnTab("Login Id List");
+		clickOnTab("Login Id List");*/
 
-		testStepInfo("WR-V-35484-0120.01");
+/*		testStepInfo("WR-V-35484-0120.01");
 		administration.verifyTabMayPresent("Login Id List");
 
 		testStepInfo("WR-V-35484-0120.03");
@@ -63,17 +65,37 @@ public class TC009_04_LoginIDListTab extends ApplicationKeywords{
 		administration.verifySecurityGroupColumnHeader("Supervisor");
 
 		testStepInfo("WR-V-35484-0120.08");
-		administration.verifySecurityGroupColumnHeader("Inspection Stamp");
+		administration.verifySecurityGroupColumnHeader("Inspection Stamp");*/
 
 		//TODO:WR-V-35484-0120.09
 		/*		testStepInfo("WR-V-35484-0120.09");
-		administration.clickOnTabs("QUERY");
+		administration.clickOnTabs("Query");
 		clickOnButton("Clear");
 		administration.verifyDivCheckboxState("Active", "checked");
 		clickOnButton("Ok");
 		administration.clickOnTabs("Login Id List");
 		administration.verifyTableDoesNotContain("Login ID", inactiveLoginId, "gridListContainer");*/
 
+		//WR-V-35484-0120.02
+		testStepInfo("WR-V-35484-0120.02");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");	
+		accessControl.enterQueryDetails(loginIdFieldName, securityGroupLoginId);
+		clickOnButton("Ok");
+		clickOnTab("Security Group List");
+		accessControl.verifyDataIsAlreadyExist("Security Group", securityGroup2, "reporting", "Delete");
+		clickOnConfigurationButton("Save","pageContent");
+		clickOnConfigurationButton("New","reporting");
+		accessControl.enterQueryDetailsofProjectAccess("Security Group", securityGroup2);
+		clickOnButton("Query");
+		accessControl.clickOnOkButtonForFindProject("findSecurityGroupQueryResult","Ok");
+		clickOnConfigurationButton("Save","pageContent");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Security Group");
+		administration.enterDatainInputBox("Security Group",securityGroup2);
+		clickOnButton("Ok");
+		clickOnTab("Login Id List");
+		administration.verifySecurityGroupAssociationWithLoginID("Login ID", securityGroupLoginId,"tab_secGrpLoginId");
 
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;

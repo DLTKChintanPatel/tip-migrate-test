@@ -1,4 +1,4 @@
-// LINT_TAG 7230F0D9C7F8B150990910B9A81CFC6141BD09A1951068493BF9987F0268AC0
+// LINT_TAG 198F38F8613BED24AA50FD173143006C4ACC1A64748F89D9CE40CCCA9B8887FD
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -8,8 +8,8 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class CaApprovalsController extends CorrectiveActionController {
-    constructor ( caApprovalsService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
-        super( 'caApprovals', dataService, correctiveactiondomain, caApprovalsService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( caApprovalsService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService ) {
+        super( 'caApprovals', dataService, correctiveactiondomain, caApprovalsService, $state, $stateParams, $q, $scope, $timeout, $locatio, messageDialogBoxService );
         this.scope = $scope;
         this.stateName = $state.current.name;
         this.location = $location;

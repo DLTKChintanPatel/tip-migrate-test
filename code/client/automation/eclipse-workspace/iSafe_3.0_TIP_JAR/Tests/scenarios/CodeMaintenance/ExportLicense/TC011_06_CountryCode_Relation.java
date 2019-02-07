@@ -39,7 +39,7 @@ public class TC011_06_CountryCode_Relation extends ApplicationKeywords{
 		clickOnAccessControlTab("Export License");
 		administration.enterDatainInputBox("Export License",exportLicense,"reporting");
 		clickOnButton("Ok");		
-		administration.clickOnExistingColumn("Export License",exportLicense);
+		administration.clickOnExistingColumn("gridListContainer","Export License",exportLicense);
 		administration.doubleClickOnElement("Export License",exportLicense);
 		clickOnTab("");
 
@@ -72,7 +72,7 @@ public class TC011_06_CountryCode_Relation extends ApplicationKeywords{
         //WR-V-35484-0450.13
 
 		
-		administration.clickOnExistingColumn("Country Code",countryCode);
+		administration.clickOnExistingColumn("gridListContainer","Country Code",countryCode);
 		clickOnConfigurationButton("Delete","print-view-container");
 		administration.clickonDeletePopupButton("Delete Record","Yes");
 
@@ -81,7 +81,7 @@ public class TC011_06_CountryCode_Relation extends ApplicationKeywords{
 		accessControl.enterQueryDetailsofProjectAccess("Country Code", exportLoginId);
 		clickOnButton("QUERY");
 		//WR-V-35484-0450.13
-		administration.clickOnExistingColumn("Country Code",countryCode);
+		administration.clickOnExistingColumn("gridListContainer","Country Code",countryCode);
 		clickOnConfigurationButton("Delete","print-view-container");
 		administration.clickonDeletePopupButton("Delete Record","Yes");
 
@@ -89,7 +89,7 @@ public class TC011_06_CountryCode_Relation extends ApplicationKeywords{
 		accessControl.enterQueryDetailsofProjectAccess("Country Code", countryCode);
 		clickOnButton("QUERY");
 		accessControl.clickOnOkButtonForFindProject("countryCodeQuery","Ok");	
-		administration.clickOnExistingColumn("Country Code",countryCode);
+		administration.clickOnExistingColumn("gridListContainer","Country Code",countryCode);
 		clickOnConfigurationButton("Delete","print-view-container");
 		administration.clickonDeletePopupButton("Delete Record","Yes");
 		//WR-V-35484-0450.15
@@ -116,7 +116,7 @@ public class TC011_06_CountryCode_Relation extends ApplicationKeywords{
 		administration.clickonGridButton("pageContent","Insert Multiple");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", exportLoginId);
 		clickOnButton("QUERY");
-		administration.selectMultipleFromFindForm("findCountryCodeQueryResult","Country Code",countryCodes,"findCountryCodeQueryResult");
+		administration.selectMultipleFindFormdata("findCountryCodeQueryResult","Country Code",countryCodes,"findCountryCodeQueryResult");
 		clickOnButton("OK");
 		
 		

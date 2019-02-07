@@ -28,6 +28,7 @@ public class TC010_08_ApprovalGroup_TM extends ApplicationKeywords{
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
 		setup = new Setup(obj);
+		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String approvalGroup = retrieve("ApprovalGroup");
 		String approvalGroupDescription = retrieve("Description");
@@ -38,6 +39,10 @@ public class TC010_08_ApprovalGroup_TM extends ApplicationKeywords{
 		String loginId2 = retrieve("LoginID2");
 		String loginId3 = retrieve("LoginID3");
 		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");	
+		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnButton("Ok");
+		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Approval Group");
 		administration.clickOnApprovalGroupTab("Query");
 		administration.enterDatainInputBox("Approval Group",approvalGroup,"reporting");
@@ -46,20 +51,18 @@ public class TC010_08_ApprovalGroup_TM extends ApplicationKeywords{
 		administration.clickOnApprovalGroupTab("Approval Group");
 		clickOnTab("TM Login ID Relation");
 
-		//WR-V-35484-0380.01
+/*		//WR-V-35484-0380.01
 		testStepInfo("WR-V-35484-0380.01");
 		administration.verifyGridMayPresent("tab_secGrpToNcType");
 
 		// To delete all record in a grid Rows
-		administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
+		//administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
 
 
 		//WR-V-35484-0380.09
 		testStepInfo("WR-V-35484-0380.09");
+		administration.verifyDataIsAlreadyExist("Login ID", loginIdwithMailID, "tab_secGrpToNcType", "Delete", "Delete Record","Yes");
 		clickOnConfigurationButton("New","tab_secGrpToNcType");
-
-
-
 
 		//WR-V-35484-0380.12
 		testStepInfo("WR-V-35484-0380.12");
@@ -70,6 +73,7 @@ public class TC010_08_ApprovalGroup_TM extends ApplicationKeywords{
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		accessControl.checkElementMayPresentInGrid("Ok","Cancel","ncLoginIdRelationWarningModal");
+		verifyRecordIsInserted("Login ID", loginIdwithMailID, "gridListContainer");
 
 		//WR-V-35484-0380.02
 		testStepInfo("WR-V-35484-0380.02");
@@ -87,11 +91,11 @@ public class TC010_08_ApprovalGroup_TM extends ApplicationKeywords{
 
 		//WR-V-35484-0380.05
 		testStepInfo("WR-V-35484-0380.05");
-		administration.verifyGridContainingCheckboxisDefaultValue("Primary TM Email Recipient", "true");	
+		administration.verifyGridContainingCheckboxDefaultValue("Primary TM Email Recipient", "true");	
 
 		//WR-V-35484-0380.06
 		testStepInfo("WR-V-35484-0380.06");
-		administration.verifyGridContainingCheckboxisDefaultValue("Use for TM Escalation", "true");	
+		administration.verifyGridContainingCheckboxDefaultValue("Use for TM Escalation", "true");	
 
 		//WR-V-35484-0380.07
 		testStepInfo("WR-V-35484-0380.07");
@@ -144,7 +148,7 @@ public class TC010_08_ApprovalGroup_TM extends ApplicationKeywords{
 	
 		//WR-V-35484-0380.10
 		testStepInfo("WR-V-35484-0380.10");
-		administration.clickOnExistingColumn("Login ID",loginId3);
+		administration.clickOnExistingColumn("gridListContainer","Login ID",loginId3);
 		clickOnConfigurationButton("Delete","tab_secGrpToNcType");
 		administration.clickonDeletePopupButtoninApprovalGroup("Delete Record","Yes");
 
@@ -153,21 +157,22 @@ public class TC010_08_ApprovalGroup_TM extends ApplicationKeywords{
 
 		//WR-V-35484-0380.19
 		testStepInfo("WR-V-35484-0380.19");
-		accessControl.isInsertMultipleButtonPresent("tab_secGrpToNcType");
+		accessControl.isInsertMultipleButtonPresent("tab_secGrpToNcType");*/
 
 		//WR-V-35484-0380.20
 		testStepInfo("WR-V-35484-0380.20");
 		administration.clickonGridButton("tab_secGrpToNcType","Insert Multiple");
 		administration.verifyFindFormPresent("findLoginIdQuery");
+		accessControl.enterQueryDetailsofProjectAccess("Login ID", "");
 		clickOnButton("Query");
 		administration.clickOnfindFormCheckBox("Select all");
 		administration.clickOnfindFormCheckBox("Select all");
-		administration.selectMultipleFromFindForm("findLoginIdQueryResult","Login Id",multipleLoginId,"findLoginIdQueryResult");
+		administration.selectMultipleFindFormdata("findLoginIdQueryResult","Login Id",multipleLoginId,"findLoginIdQueryResult");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		administration.verifyApprovedGroupGridData("Login ID", multipleLoginId);
 
-		//To delete all existing Rows	
+		/*//To delete all existing Rows	
 		administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
 
 		//WR-V-35484-0380.21
@@ -183,8 +188,8 @@ public class TC010_08_ApprovalGroup_TM extends ApplicationKeywords{
 		accessControl.verifyModalWindowIsDisplayed();
 		administration.verifyEmailIdMayNotHave("Ok","Cancel","ncLoginIdRelationWarningModal");
 		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
-		/*accessControl.verifyModalWindowText("Login ID "+loginIDMissingEmail+" does not have a corresponding email address in Login ID Setup. This user will not receive email notifications until this is corrected.");
-		clickOnButton("Ok");*/
+		accessControl.verifyModalWindowText("The following Login ID(s) do not have a corresponding email address and/or are not setup to receive document assignment emails from the (TM) Module: "+loginIDMissingEmail+"");
+		clickOnButton("Ok");
 		//Not sure if we need below line of code for this test or not...
 		//accessControl.clickonConfigurationButton("tab_secGrpToNcType", "Cancel");
 
@@ -214,7 +219,7 @@ public class TC010_08_ApprovalGroup_TM extends ApplicationKeywords{
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Cancel");
 		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
 
-
+*/
 		//Out of Scope:WR-V-35484-0380.18
 
 

@@ -1,4 +1,4 @@
-// LINT_TAG C3D15B952D5065684EA95F0532C68361259CB4447122CC6CE790DB89B0F26D3B
+// LINT_TAG D7DB416F022239A57AB7191956C108BE41FCEE415821D10DA8CD142FDD1F1DEB
 'use strict';
 
 class Enums {
@@ -869,6 +869,11 @@ class Enums {
         // CH Type
         this.CH_TYPE_REL_CA_TYPE_GRID_CONTAINER = 'chTypeRelCaTypeGridContainer';
         this.CH_TYPE_REL_CA_TYPE_GRID_GENERIC_NAME = 'chTypeRelCaTypeGridGenericName';
+        this.CH_TYPE_REL_CAUSE_CODE_GRID_CONTAINER = 'chTypeRelCauseCodeGridContainer';
+        this.CH_TYPE_REL_CAUSE_CODE_GRID_GENERIC_NAME = 'chTypeRelCauseCodeGridGenericName';
+
+        this.DM_ESCALATION_LIST_GRID_CONTAINER = "dmEscalationListGridContainer";
+        this.DM_ESCALATION_LIST_GENERIC_NAME = "dmEscalationListGenericName";
     }
 }
 

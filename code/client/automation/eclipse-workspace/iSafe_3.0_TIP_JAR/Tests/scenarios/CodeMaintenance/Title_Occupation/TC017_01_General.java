@@ -148,8 +148,11 @@ public class TC017_01_General extends ApplicationKeywords{
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Title / Occupation");
-
+		clickOnAccessControlTab("Title / Occupation");
+		accessControl.verifyButtonisDisabled("New","pageContent");
+		
 		//WR-35484-MK0050.03
+		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");

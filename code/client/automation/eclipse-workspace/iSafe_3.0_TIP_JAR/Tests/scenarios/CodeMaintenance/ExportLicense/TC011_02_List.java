@@ -48,52 +48,52 @@ public class TC011_02_List extends ApplicationKeywords{
 		
 		//WR-V-35484-0410.03
 		testStepInfo("WR-V-35484-0410.03");
-		administration.verifyExportlicenseListColumnHeader("Export License");
+		administration.verifyExportlicenseListColumnHeader("gridListContainer","Export License");
 		
 		//WR-V-35484-0410.04
 		testStepInfo("WR-V-35484-0410.04");
-		administration.verifyExportlicenseListColumnHeader("Description");
+		administration.verifyExportlicenseListColumnHeader("gridListContainer","Description");
 
 		//WR-V-35484-0410.05
 		testStepInfo("WR-V-35484-0410.05");
-		administration.verifyExportlicenseListColumnHeader("Issuing Agency");
+		administration.verifyExportlicenseListColumnHeader("gridListContainer","Issuing Agency");
 
 		//WR-V-35484-0410.06
 		testStepInfo("WR-V-35484-0410.06");
-		administration.verifyExportlicenseListColumnHeader("Destination Country");
+		administration.verifyExportlicenseListColumnHeader("gridListContainer","Destination Country");
 
 		//WR-V-35484-0410.07
 		testStepInfo("WR-V-35484-0410.07");
-		administration.verifyExportlicenseListColumnHeader("Date Prepared");
+		administration.verifyExportlicenseListColumnHeader("gridListContainer","Date Prepared");
 
 		//WR-V-35484-0410.08
 		testStepInfo("WR-V-35484-0410.08");
-		administration.verifyExportlicenseListColumnHeader("License Valid Until");
+		administration.verifyExportlicenseListColumnHeader("gridListContainer","License Valid Until");
 		
 		//WR-V-35484-0410.09
 		testStepInfo("WR-V-35484-0410.09");
-		administration.verifyExportlicenseListColumnHeader("License Type");
+		administration.verifyExportlicenseListColumnHeader("gridListContainer","License Type");
 
 		//WR-V-35484-0410.10
 		testStepInfo("WR-V-35484-0410.10");
-		administration.verifyExportlicenseListColumnHeader("PM/DDTC Applicant/Registrant Code");
+		administration.verifyExportlicenseListColumnHeader("gridListContainer","PM/DDTC Applicant/Registrant Code");
 		//administration.scrollSide("Business Unit");
 
 		//WR-V-35484-0410.11
 		testStepInfo("WR-V-35484-0410.11");
-		administration.verifyExportlicenseListColumnHeader("Revision");
+		administration.verifyExportlicenseListColumnHeader("gridListContainer","Revision");
 
 		//WR-V-35484-0410.12
 		testStepInfo("WR-V-35484-0410.12");
-		administration.verifyExportlicenseListColumnHeader("Date Revised");
+		administration.verifyExportlicenseListColumnHeader("gridListContainer","Date Revised");
 
 		//WR-V-35484-0410.13
 		testStepInfo("WR-V-35484-0410.13");
-		administration.verifyExportlicenseListColumnHeader("Revised By");
+		administration.verifyExportlicenseListColumnHeader("gridListContainer","Revised By");
 
 		//WR-V-35484-0410.14
 		testStepInfo("WR-V-35484-0410.14");
-		administration.verifyExportlicenseListColumnHeader("Business Unit");
+		administration.verifyExportlicenseListColumnHeader("gridListContainer","Business Unit");
 
 
 

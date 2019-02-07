@@ -61,7 +61,7 @@ public class TC012_05_History extends ApplicationKeywords{
 
 	//WR-V-35484-0500.04
 	testStepInfo("WR-V-35484-0500.04");
-	accessControl.verifyConfigurationButtons("History");
+	accessControl.verifyConfigurationButtonisPresent("History");
 
 
 	//WR-V-35484-0500.07
@@ -82,7 +82,7 @@ public class TC012_05_History extends ApplicationKeywords{
 
 	//WR-V-35484-0500.06
 	testStepInfo("WR-V-35484-0500.06");
-	accessControl.verifyConfigurationButtons("Current");
+	accessControl.verifyConfigurationButtonisPresent("Current");
 
 	//WR-V-35484-0500.10
 	testStepInfo("WR-V-35484-0500.10");

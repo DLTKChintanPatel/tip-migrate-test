@@ -1,143 +1,129 @@
-// LINT_TAG 8971D3030582ABE57DBF090F034748FF02202577203A987576361A03ABBB837C
+// LINT_TAG A472381EABE0190E9254D71B8FC1EF5525DADB30F401B47ABE37EA1D0E6832B6
 'use strict';
 import $log from 'hlog';
 import dmEscalationController from '../dmEscalation.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
+import {
+    getGridInstance,
+    getToolBarConfig,
+    initGridStateStoring,
+    gridDoubleClick,
+} from '../../../grid/grid.controller';
 
 class dmEscalationListController extends dmEscalationController {
-    constructor(dmEscalationListService, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $timeout) {
-        super('dmEscalationList', dataService, dmescalationdomain, dmEscalationListService, $state, $stateParams, $q, $scope, $timeout);
-        this.activate();
-        this.dataService = dataService;
+    constructor(dmEscalationListService, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $location, $timeout, dmescalationservice, messageDialogBoxService) {
+        super("dmEscalationList", dmescalationservice, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
-        this.domain = dmescalationdomain;
+        this.location = $location;
+        this.$state = $state;
+        this.fromState = $stateParams.fromState;
         this.dmEscalationListService = dmEscalationListService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.domain.escalationDataEdited = false;
-        this.domain.disabledNavigationBar = false;
-        this.EscalationListGridData = [];
-        this.gridListContainer = 'gridListContainer';
-        this.gridListConfig = this.getListGridConfigs(this);
+        this.parentScope = $scope.$parent.$parent.vm;
 
-        var self = this;
-        $scope.$on('NONCONFORM_CHANGED', function (event, arg) {
-            self.updateGridRow();
+        this.gridContainer = this.enums.DM_ESCALATION_LIST_GRID_CONTAINER;
+        this.genericName = this.enums.DM_ESCALATION_LIST_GENERIC_NAME;
+
+        let self = this;
+
+        this.gridListData = [];
+
+        $scope.$on('DM_ESCALATION_RECORD_CHANGED', function (event, arg) {
+            self.changeSelectedRow();
         });
-
-        $scope.$on('tip:logout', () => {
-            $log.info("dmEscalationList tip:logout");
-            self.removeOrAddListeners(false);
-            var doLogout = self.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                self.logout(true);
-            } else {
-                self.springlogout();
-            }
-        });
-
-        this.activate();
+        this.loadData();
     }
 
-
-    activate() {
-        if (this.domain.EscalationList) {
-            this.EscalationListGridData = this.domain.EscalationList;
+    loadData() {
+        if (this.domain.originalGridData) {
+            this.gridListData = this.domain.originalGridData;
+        } else {
+            this.gridListData = [];
         }
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.gridListData.slice(),
+            paginate: false
+        });
+        this.gridConfig = this.getListGridConfig(this);
     }
 
-    updateGridRow() {
-        let dataGrid = getGridInstance(this.gridListContainer);
-        dataGrid.selectRows(this.domain.selectedEscalation, false);
+    changeSelectedRow() {
+        let dataGrid = getGridInstance(this.gridContainer);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
 
-    getListGridConfigs(self) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns(this.vari[0]);
+    getListGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.dmEscalationListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'row'
+        gridConfig.export = {
+            enabled: true
         };
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        };
+        gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            'dataSource':            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
+            dataSource: 'vm.results'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && self.domain.selectedEscalation == null) {
-                e.component.selectRowsByIndexes(0);
-                self.domain.selectedEscalationIndex = 0;
-                self.domain.selectedEscalation = (self.domain.EscalationList && self.domain.EscalationList.length > 0) ? self.domain.EscalationList[0] : {};
-            } else {
-               // if (self.domain.EscalationList.length > 0) {
-                    e.component.selectRowsByIndexes(self.domain.EscalationList.indexOf(self.domain.selectedEscalation));
-                    self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(self.domain.selectedEscalation);
-                    self.domain.selectedEscalation = self.domain.EscalationList[self.domain.EscalationList.indexOf(self.domain.selectedEscalation)];
-                //}
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(self.gridContainer);
 
+            if (this.domain.originalGridData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = dataGrid.getDataSource().sort();
+
+                let lastSelectedRow = self.domain.currentSelectedRecord;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                    e.component.selectRowsByIndexes(0);
+                    self.dmEscalationRowData = e.component.getSelectedRowsData(0)[0];
+                    if (self.dmEscalationRowData) {
+                        this.domain.currentSelectedRecord = self.dmEscalationRowData
+                    }
+                } else if (lastSelectedRow) {
+                    this.changeSelectedRow();
+                }
+
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.currentGridDataResults = self.mapSource.store()._array;
+
+                if (filter || sortOptions) {
+                    self.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.currentGridDataResults = items;
+                            if (!self.domain.firstLoad) {
+                                self.domain.currentRecordIndex = 0;
+                                self.setRecord(self.domain.currentGridDataResults[self.domain.currentRecordIndex]);
+                                self.changeSelectedRow();
+                            } else {
+                                self.domain.firstLoad = false;
+                            }
+                        });
+                }
             }
         };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.selectedRowsData[0]);
-            self.domain.selectedEscalation = self.domain.EscalationList[self.domain.EscalationList.indexOf(e.selectedRowsData[0])];
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.genericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridContainer, self.genericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
                 this.$state.go('app.dmescalation.dmescalationresult');
-            } else {
-                self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.data);
-                self.domain.selectedEscalation = e.data;
             }
+            this.domain.currentSelectedRecord = e.data;
+            this.domain.currentRecordIndex = this.domain.currentGridDataResults.indexOf(e.data);
+            this.changeSelectedRow();
         };
         return gridConfig;
     }
-	
-	getListGridColumns ( lang, userData) {
-        let columns = [
-            {
-                "alignment":    'center',
-                "dataField":    'dmsn',
-                "caption":      lang.DM_NUMBER,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'dmStatus',
-                "caption":      lang.STATUS,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'nextEscDate',
-                "dataType":     'date',
-                "caption":      lang.DATE_NEXT_ESC_DUE,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'lastEscLoginid',
-                "caption":      lang.LAST_ESC_ID,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
-                "cssClass":     'readonly'
-            },
-        ];
-        return columns;
-    }
-
 }
 
 export default dmEscalationListController;

@@ -1,4 +1,4 @@
-// LINT_TAG 60DE7E59EC5D8FAFA1BF71EC1230BB33C4FFCB25FE061D081C5DFAF32AA3AA8C
+// LINT_TAG 52A8347A966F0975643612212B95B8F9E0082EA6875A0172C2F4EE408E61AD6F
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -181,29 +181,34 @@ class ChTypeRelCaTypeController extends ChTypeController {
         this.domain.relationDataEdited = false;
     }
 
-    //TODO: Not Completed
-    //Check for duplication
     saveRelationChanges() {
         let params = {
-            chTypeCaTypeRel: this.selectedRelation
+            chTypeCaTypeRel: this.selectedRelation,
+            businessUnit: this.userData.businessUnit
         };
 
         if(params.chTypeCaTypeRel.chType) {
-            this.chTypeRelCaTypeService.updateSaveCaTypeCauseCdRelRecord(params).then(data => {
-                if(data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    let index = this.gridData.indexOf(this.selectedRelation);
-                    if(index != -1) {
-                        this.gridData[index] = data.chTypeCaTypeRel;
+            if(this.gridData.map(item => {return item.caType}).indexOf(this.selectedRelation.caType) == this.gridData.map(item => {return item.caType}).lastIndexOf(this.selectedRelation.caType)) {
+                this.chTypeRelCaTypeService.saveUpdateChTypeToCaType(params).then(data => {
+                    if(data.message) {
+                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let index = this.gridData.indexOf(this.selectedRelation);
+                        if(index != -1) {
+                            this.selectedRelation = data.chTypeCaTypeRel;
+                            this.gridData[index] = this.selectedRelation;
+                        }
+                        this.isCreatingNewRelation = false;
+                        this.domain.relationDataEdited = false;
                     }
-                    this.isCreatingNewRelation = false;
-                    this.domain.relationDataEdited = false;
-                }
-            })
+                })
+            } else {
+                let warningMessage = this.vari[0].DUPLICATE_CH_TYPE_TO_CA_TYPE_REL;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
         } else {
-            let warningMessage = this.vari[0].ENTER_VALID_CAUSE_CODE;//Update this Key
+            let warningMessage = this.vari[0].ENTER_VALID_CA_TYPE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -217,15 +222,13 @@ class ChTypeRelCaTypeController extends ChTypeController {
         });
     }
 
-    //TODO: Not Completed
     deleteRelation() {
         let params = {
-            chType: this.selectedRelation.chType,
-            causeCode: this.selectedRelation.causeCode,
-            businessUnit: this.selectedRelation.businessUnit
+            chTypeCaTypeRel: this.selectedRelation,
+            businessUnit: this.userData.businessUnit
         }
 
-        this.chTypeRelCaTypeService.deleteCaTypeCauseCdRelRecord(params).then(data => {
+        this.chTypeRelCaTypeService.deleteChTypeToCaType(params).then(data => {
             if(data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -242,12 +245,7 @@ class ChTypeRelCaTypeController extends ChTypeController {
             if(index != -1) {
                 this.gridData.splice(index, 1);
                 if(this.gridData.length > 0) {
-                    if(this.gridData.length == index) {
-                        index--;
-                    }
-                    let dataGrid = getGridInstance(this.gridContainer);
-                    dataGrid.selectRowsByIndexes(index);
-                    this.selectedRelation = dataGrid.getSelectedRowsData()[0];
+                    this.selectedRelation = this.gridData[0];
                 } else {
                     this.selectedRelation = {};
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG 58970BBC387B2B4D9F49042EACB307CBFD0581112BDAE0A1748BEB85C1F85723
+// LINT_TAG 8D70BD0764AB3D47BA05933E12AB97DC6848701892EC3AF994EEE332C00CC5AC
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -7,8 +7,8 @@ import GridController from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class CaFollowUpController extends CorrectiveActionController {
-    constructor ( caFollowUpService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain ) {
-        super( 'caFollowUp', dataService, correctiveactiondomain, caFollowUpService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( caFollowUpService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService) {
+        super( 'caFollowUp', dataService, correctiveactiondomain, caFollowUpService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
         this.stateName = $state.current.name;
         this.stateParams = $stateParams;
         this.location = $location;

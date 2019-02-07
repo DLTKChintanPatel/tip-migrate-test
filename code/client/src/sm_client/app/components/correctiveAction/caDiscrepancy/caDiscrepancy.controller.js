@@ -1,4 +1,4 @@
-// LINT_TAG B270CBF032E536F02DC2B949D81CB850B48C32AEE6C92D97863AF80D96798418
+// LINT_TAG 87D6642F82C160CA11AD7C9A53FD653CBEB1915AA5EF25EF919A235AF0B785F1
 
 'use strict';
 import $log from 'hlog';
@@ -8,8 +8,8 @@ import GridController from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class caDiscrepancyController extends CorrectiveActionController {
-    constructor ( caDiscrepancyService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain ) {
-        super( 'caDiscrepancy', dataService, correctiveactiondomain, caDiscrepancyService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( caDiscrepancyService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService) {
+        super( 'caDiscrepancy', dataService, correctiveactiondomain, caDiscrepancyService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
         this.stateName = $state.current.name;
         this.caDiscrepancyService = caDiscrepancyService;
         this.lookUp = {};

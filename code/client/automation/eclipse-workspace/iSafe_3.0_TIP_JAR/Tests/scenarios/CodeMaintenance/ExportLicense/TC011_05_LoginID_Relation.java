@@ -39,7 +39,7 @@ public class TC011_05_LoginID_Relation extends ApplicationKeywords{
 		clickOnAccessControlTab("Export License");
 		administration.enterDatainInputBox("Export License",exportLicense,"reporting");
 		clickOnButton("Ok");		
-		administration.clickOnExistingColumn("Export License",exportLicense);
+		administration.clickOnExistingColumn("gridListContainer","Export License",exportLicense);
 		administration.doubleClickOnElement("Export License",exportLicense);
 		clickOnTab("Login ID Relation");
 

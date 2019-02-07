@@ -134,6 +134,20 @@ public class MasterData extends ApplicationKeywords {
 		}
 
 	}
+	
+	public void verifyCheckboxDefaultingtoFalse(String fieldName) {
+
+		String checkBox = "Checkbox#xpath=//span[text()='"+fieldName+"']/../parent::div[@role='checkbox']";
+
+		WebElement Checkboxs = findWebElement(checkBox);
+
+		if (!Checkboxs.isSelected()) {
+			testStepPassed(fieldName + " checkbox is been defaulting to False");
+		} else {
+			testStepFailed(fieldName + " checkbox is not been defaulting to False");
+		}
+
+	}
 
 	public void enterDataInPartNumberRelationInputField(String fieldName, String filter) {
 		String inputField = "Input field#xpath=//label[text()='" + fieldName + "']/parent::div[@class='row']//input";
@@ -223,6 +237,8 @@ public class MasterData extends ApplicationKeywords {
 		}
 
 	}
+	
+
 
 	public void verifyWarehousePartNumberRelationColumnHeader(String headerName) {
 		boolean flag = false;
@@ -262,5 +278,44 @@ public class MasterData extends ApplicationKeywords {
 		} else {
 			testStepFailed("No elipse icon element is present for the " + fieldName + " field.");
 		}
+	}
+	
+	public void clickOnCheckbox(String fieldName) {
+		String checkBox = "Checkbox#xpath=//span[normalize-space(text())='"+fieldName+"']/ancestor::div[@role='checkbox']";
+		WebElement checkboxs = findWebElement(checkBox);
+		if (!checkboxs.isSelected()) {
+			clickOn(checkBox);
+		} else {
+			testStepFailed("Already Checkbox is selected");
+		}
+
+
+	}
+	public void deselectCheckbox(String fieldName) {
+		String checkBox = "Checkbox#xpath=//span[normalize-space(text())='"+fieldName+"']/ancestor::div[@role='checkbox']";
+		WebElement checkboxs = findWebElement(checkBox);
+		if (checkboxs.isSelected()) {
+			clickOn(checkBox);
+		} else {
+			testStepFailed("Already Checkbox is not selected");
+		}
+
+
+	}
+	
+	public void verifyQueryTabDisplaySameData(String fieldName, String expectedResult) {
+		String textBox = null;
+		textBox = "Text Box#xpath=//label[text()='"+fieldName+"']/parent::div/input[@type='text']";
+		String textBoxvalue = findWebElement(textBox).getAttribute("value");
+		if (textBoxvalue.equals(expectedResult)) {
+			testStepPassed(""+textBox+" value is displayed. It should remain populated as before user moved to different TAB");
+		} else {
+			testStepFailed(""+textBox+" value is not displayed. It should not remain populated as before user moved to different TAB");
+		}
+		
+	}
+	
+	public void verifyFormAsDepicted() {
+		
 	}
 }
