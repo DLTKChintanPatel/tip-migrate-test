@@ -1,4 +1,4 @@
-// LINT_TAG 697F4D87D2016AA9505AFCC9B07C2FAD9AC965C3E4EC59BFA9D11E22A5273851
+// LINT_TAG 2FAF1FDC01085ACB53F83472FCDA47066DF0F66F3292F8C1E3D5DD10E137A9D
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -20,6 +20,7 @@ import {
 } from '../../grid/grid.controller';
 import { openCommonCriteriaFindForm } from "../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller";
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
+import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
 class ReceivingInspectionCriteriaController extends ReceivingInspectionController {
     constructor(receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
         super("receivingInspectionCriteria",receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout, messageDialogBoxService)
@@ -405,6 +406,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[0];
                 e.component.selectRowsByIndexes(0);
                 this.domain.currentRICriteriaIndex = 0;
+                this.validatedCriteria = false;
             } else {
                 this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex];
                 e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
@@ -413,96 +415,91 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
-
-            if (e.dataField == "serialNum") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.serialNum = args.value;
-                    self.domain.setFlagChange(true);
-                };
-            }
-
-            if (e.dataField == "piece") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.piece = args.value;
-                    self.domain.setFlagChange(true);
-                };
-            }
-
-            if (e.dataField == "faiComplete") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.faiComplete = args.value ? 'T' : 'F';
-                    self.domain.setFlagChange(true);
-                    self.processRIResultFields('faiComplete', e.row.data.faiComplete, e);
-                };
-            }
-
-            if (e.dataField == "measure") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (e.row.data.measurementType === 'A') {
-                        e.cancel = true;
-                    }
-                    e.row.data.measure = args.value;
-                    self.domain.setFlagChange(true);
-                    self.calculatePassFailQty(e.row.data);
-                };
-            }
-
-            if (e.dataField == "attribute") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (e.row.data.measurementType === 'V') {
-                        e.cancel = true;
-                    }
-                    e.row.data.attribute = args.value;
-                    if (args.value != args.previousValue) {
+            e.editorOptions.onValueChanged = function (args) {
+                if(self.validatedCriteria) {
+                    if (e.dataField == "serialNum") {
+                        $log.info('onValueChanged', args);
+                        e.row.data.serialNum = args.value;
                         self.domain.setFlagChange(true);
                     }
-                    self.calculatePassFailQty(e.row.data);
-                };
-            }
 
-            if (e.dataField == "passQty") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.passQty = args.value;
-                    self.domain.setFlagChange(true);
-                    self.processRIResultFields('passQty',args.value,e);
-                };
-            }
-            if (e.dataField == "failQty") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.failQty = args.value;
-                    self.domain.setFlagChange(true);
-                    self.processRIResultFields('failQty', args.value, e);
-                };
-            }
-            if (e.dataField == "operationStatus") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.operationStatus = args.value;
-                    self.domain.setFlagChange(true);
-                };
-            }
-            if (e.dataField == "defectCode") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.defectCode = args.value;
-                    self.domain.setFlagChange(true);
-                    self.processRIResultFields('defectCode', args.value, e);
-                };
+                    if (e.dataField == "piece") {
+                        $log.info('onValueChanged', args);
+                        e.row.data.piece = args.value;
+                        self.domain.setFlagChange(true);
+                    }
+
+                    if (e.dataField == "faiComplete") {
+                        $log.info('onValueChanged', args);
+                        e.row.data.faiComplete = args.value ? 'T' : 'F';
+                        self.domain.setFlagChange(true);
+                        self.processRIResultFields('faiComplete', e.row.data.faiComplete, e);
+                    }
+
+                    if (e.dataField == "measure") {
+                        $log.info('onValueChanged', args);
+                        if (e.row.data.measurementType === 'A') {
+                            e.cancel = true;
+                        }
+                        e.row.data.measure = args.value;
+                        self.domain.setFlagChange(true);
+                        self.calculatePassFailQty(e.row.data);
+                    }
+
+                    if (e.dataField == "attribute") {
+                        $log.info('onValueChanged', args);
+                        if (e.row.data.measurementType === 'V') {
+                            e.cancel = true;
+                        }
+                        e.row.data.attribute = args.value;
+                        if (args.value != args.previousValue) {
+                            self.domain.setFlagChange(true);
+                        }
+                        self.calculatePassFailQty(e.row.data);
+                    }
+
+                    if (e.dataField == "passQty") {
+                        $log.info('onValueChanged', args);
+                        e.row.data.passQty = args.value;
+                        self.domain.setFlagChange(true);
+                        self.processRIResultFields('passQty',args.value,e);
+                    }
+                    if (e.dataField == "failQty") {
+                        $log.info('onValueChanged', args);
+                        e.row.data.failQty = args.value;
+                        self.domain.setFlagChange(true);
+                        self.processRIResultFields('failQty', args.value, e);
+                    }
+                    if (e.dataField == "operationStatus") {
+                        $log.info('onValueChanged', args);
+                        e.row.data.operationStatus = args.value;
+                        self.domain.setFlagChange(true);
+                    }
+                    if (e.dataField == "defectCode") {
+                        $log.info('onValueChanged', args);
+                        e.row.data.defectCode = args.value;
+                        self.domain.setFlagChange(true);
+                        self.processRIResultFields('defectCode', args.value, e);
+                    }
+                } else {
+                    let params = {
+                        value: e.row.data.critCode,
+                        valueSn: e.row.data.riResultPk,
+                        valueType: "riCriteria"
+                    }
+                    checkSkillValidation(self, params);
+                }
             }
             //had issues with focus after grid was updating
-            e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
+            // e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
             this.criteriaStatusUpdate(e);
         };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
+            if(e.component.hasEditData()) {
+                e.component.saveEditData();
+            }
             if (e.column.dataField == "measure") {
                 if (e.data.measurementType === 'A') {
                     e.cancel = true;
@@ -520,11 +517,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     e.cancel =  true;
                 }
             }
-
-            let currentRow = this.domain.RICriteriaListData.indexOf(e.data);
-            e.component.selectRowsByIndexes(currentRow);
+            
+            // let currentRow = this.domain.RICriteriaListData.indexOf(e.data);
+            // e.component.selectRowsByIndexes(currentRow);
         };
-        
+
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             if (self.fieldReadOnly){
@@ -533,9 +530,18 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             }
             if (this.reqSerialMeasurement() && this.domain.getFlagChange() == false && e.selectedRowsData.length > 0) {
                 let currentRow = this.domain.RICriteriaListData.indexOf(e.selectedRowsData[0]);
-                this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
-                this.domain.currentRICriteriaIndex = currentRow;
-                this.loadInspectionData();
+                if(currentRow != this.domain.currentRICriteriaIndex && currentRow != -1) {
+                    this.validatedCriteria = false;
+                    let params = {
+                        value: e.selectedRowsData[0].critCode,
+                        valueSn: e.selectedRowsData[0].riResultPk,
+                        valueType: "riCriteria"
+                    }
+                    checkSkillValidation(self, params);
+                    this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
+                    this.domain.currentRICriteriaIndex = currentRow;
+                    this.loadInspectionData();
+                }
             } else if (e.selectedRowsData.length > 0) {
                 e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
                 let futureRowIndex = this.domain.RICriteriaListData.indexOf(e.selectedRowsData[0]);
@@ -557,6 +563,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                     this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
                                     this.domain.currentRICriteriaIndex = currentRow;
                                     e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
+                                    this.validatedCriteria = false;
                                     this.loadInspectionData();
                                 });
                             }
@@ -571,6 +578,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                 this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
                                 this.domain.currentRICriteriaIndex = currentRow;
                                 e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
+                                this.validatedCriteria = false;
                             }
                         });
                     }
@@ -582,6 +590,17 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         };
 
         return gridConfig;
+    }
+
+    skillValidationDone(validation, overrideComments, attachmentGrp, whoApproved){
+        this.validatedCriteria = validation;
+        if(validation){
+            this.domain.currentSelectedRICriteria.hasBeenOverridden = true;
+            this.domain.currentSelectedRICriteria.overrideComments = overrideComments;
+            this.domain.currentSelectedRICriteria.overrideAttachmentGrp = attachmentGrp;
+            this.domain.currentSelectedRICriteria.whoApprovedOverride =  whoApproved;
+    }
+
     }
 
     processRIResultFields(field, value, e) {
@@ -825,6 +844,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         for (let i = 0; i < rowData.length; i++) {
                             angular.merge(rowData[i], result.riCriteriaRecords[i]);
                             angular.merge(rowData[i], saveChecks); //Reset criteria save state.
+                            for (let j = 0; j < this.domain.RICriteriaListData.length; j++) {
+                                if (this.domain.RICriteriaListData[j].riResultPk == rowData[i].riResultPk) {
+                                    this.domain.RICriteriaListData[j] = rowData[i];
+                                }
+                            }
                         }
                         this.domain.actualCriteriaGridData = angular.copy(this.domain.RICriteriaListData);
                     }

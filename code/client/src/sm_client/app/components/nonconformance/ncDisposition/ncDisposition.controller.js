@@ -1,4 +1,4 @@
-// LINT_TAG 7D8F27C30A998FA6C83D424AEEA04A46ADD49CBF504AC9FE6E41FE33D23DCED7
+// LINT_TAG DC8CE3A115149759108BBA9012A58D0ECD608B43A3895A7F16F26775FC5904B6
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -472,6 +472,13 @@ class ncDispositionController extends NonconformanceController {
         }
     }
 
+    dispCodeModified(){
+        this.dataModified();
+        if(this.ncType.ncShowDisDesc == 'T' && this.ncLineItem.dispositions != ''){
+            this.getDispCodeDesc();
+        }
+    }
+
     drilldownRevisedBy() {
         this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
@@ -581,7 +588,7 @@ class ncDispositionController extends NonconformanceController {
                 "bindValue":         "disposition",
                 "codePropertyName":  "disCode",
                 "descriptionPropertyName":  "disLongDesc",
-                "ngChangeEventName": "dataModified",
+                "ngChangeEventName": "dispCodeModified",
                 "drawRedBorder":     false
             },
             {
@@ -1673,6 +1680,9 @@ class ncDispositionController extends NonconformanceController {
         this.ncData.nclinesD.splice(this.getInsertIndex(), 0, this.ncLineItem);
         this.sortLines();
         this.customElementData = {};
+        if ( this.ncType.ncShowDisDesc == 'T' && this.ncLineItem.disposition != '' ) {
+            this.getDispCodeDesc();
+        }
         // this.ncData.nclinesD.push(this.ncLineItem);
         // this.scope.letterHighest = this.ncLineItem.ncLetter;
         this.scope.highestLine = this.getHighestLine();
@@ -1683,6 +1693,15 @@ class ncDispositionController extends NonconformanceController {
             this.enableDisableFields();
             this.isFirstLoad = false;
         }
+    }
+
+    getDispCodeDesc(){
+        for(var i=0; i< this.ncData.ncPreDispCodes.length; i++){
+            if(this.ncData.ncPreDispCodes[i].disCode == this.ncLineItem.dispositions){
+                this.ncLineItem.dispDescription = ( this.ncLineItem.dispDescription || '' ) + '\n' + ( this.ncData.ncCaCodes[i].disLongDesc || '' );
+            }
+        }
+        this.ncLineItem.isTextRevised = 'T';
     }
 
     clickDelete () {

@@ -1,4 +1,4 @@
-// LINT_TAG F803338A6A8B7D1C3CE28DE445BA3B0D2D401B858FF44468A78846874043DCFF
+// LINT_TAG 91826B2C689819B4F64FA8319261B1F965FAE1A8C2513C5C1E5F28F39BBE698E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -31,6 +31,11 @@ class DashboardController extends ComponentController {
         if (!this.vari){
             this.initLanguage($timeout);
         }
+
+        this.actionCountGridContainter = this.enums.DASHBOARD_CNT_GRID_CONTAINER;
+        this.actionCountGridGenericName = this.enums.DASHBOARD_CNT_GRID_GENERIC_NAME;
+        this.actionCountGridCanEdit = false;
+        
         
         this.sfeDashboardGridContainer = 'sfeDashboardGridContainer';
         this.sfeDashboardGridGenericName = 'sfeDashboardGrid';
@@ -39,10 +44,12 @@ class DashboardController extends ComponentController {
         $scope.$on('LANGUAGE_READY',function(event,arg){
             self.vari = self.dataService.returnLanguage();
             self.sfeDashboardGridConfig = self.opListGetGridConfig();
+            self.actionCountGridConfig = self.actionCountGetGridConfig();
         });
 
         if(self.vari){
             self.sfeDashboardGridConfig = self.opListGetGridConfig();  
+            self.actionCountGridConfig = self.actionCountGetGridConfig();
         }
 
         $scope.$on('UPDATE_LANG',function(event,arg){
@@ -50,7 +57,7 @@ class DashboardController extends ComponentController {
         });
 
         $scope.$on('tip:logout', (event) => {
-            $log.info("dashboard tip:logout");
+            $log.info("dashboard tip:logout", event);
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
@@ -101,6 +108,11 @@ class DashboardController extends ComponentController {
             this.loadSupplierPerformanceDashboard();            
         }
         this.sfeDashboardGridData = this.dashboardService.getDashboardGridData(this.dateToFrmtDateDetailed);
+
+        let params = {
+            "loginid": this.userData.loginId
+        }
+        this.loadActionCountGrid(params);
     }
 
     // stopTheOperation() {
@@ -116,12 +128,39 @@ class DashboardController extends ComponentController {
     //         });
     //     }
     // }
-
-    opListGetGridConfig () {
+    actionCountGetGridConfig() {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.dashboardService.getActionCountGridColumns(self);
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results',
+            'editing.allowDeleting': 'vm.actionCountGridCanEdit'
+        }
+        gridConfig.editing = {
+            'texts' : {
+                confirmDeleteMessage : "Are you sure you want to stop?"
+            }
+        }
+        gridConfig.height = 200;
+        gridConfig.onCellPrepared = (e) => {
+            if(e.rowType === "data" && e.column.command === "edit") {
+                let editLink = e.cellElement.find(".dx-link:contains(Delete)");    
+                if(editLink){
+                    editLink.text("Stop");                   
+                }
+            } 
+        }
+        // gridConfig.onToolbarPreparing = ( e ) => {
+        //     getToolBarConfig( e, self, self.domain.opGridController, self.domain.sfeOperationsListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+        // };
+        return gridConfig;
+    
+    }
+
+    opListGetGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.dashboardService.getOpListGridColumns( this.vari[0] );
-        gridConfig.bindingOptions =  {
+        gridConfig.bindingOptions = {
             dataSource: 'vm.results',
             'editing.allowDeleting': 'vm.gridcanedit'
         }
@@ -164,6 +203,13 @@ class DashboardController extends ComponentController {
                 self.supplierPerformanceChartDataSource['chart'+item.chartId] = item.qualDelSummary
               });
         });     
+    }
+
+    loadActionCountGrid(params) {
+        let self = this;
+        this.dashboardService.getActionCountData(params).then(data => {
+            self.actionCountGridData = data.records;
+        });
     }
 
     getSupplierPerformanceChartOptions(chartId, typeOfChart, item) {
@@ -328,7 +374,7 @@ class DashboardController extends ComponentController {
     */
 
     isUserAllowedToUpdateDashboardPrefs() {
-        return this.domain.allowDashboardConfig || this.userData.restrictSupplier  === null ? true : false;
+        return this.domain.allowDashboardConfig || this.userData.restrictSupplier === null ? true : false;
     }
 
     scrollToChart() {
@@ -531,7 +577,7 @@ class DashboardController extends ComponentController {
             },
             argumentAxis: {
                 title: {
-                    text: this.vari[0][chartDetails.xAxisLabel] || chartDetails.xAxisLabel ||  ''
+                    text: this.vari[0][chartDetails.xAxisLabel] || chartDetails.xAxisLabel || ''
                 },
                 // label: {
                 //     displayMode: 'stagger',
@@ -570,6 +616,7 @@ class DashboardController extends ComponentController {
                         gDashboardConfigWebPk: dcdata.key
                     })
                     .then(data => {
+                        $log.info("getDrillDownData: ", data);
                         self.drilldownTable.headerFieldNames = data.headers;
                         self.drilldownTable.headerDisplayKeys = data.displayKeys;
                         self.drilldownTable.tableRecords = data.data;
@@ -617,7 +664,7 @@ class DashboardController extends ComponentController {
         let params = {         
         }
         $log.info(this);
-        let moduleName =  this.drilldownTable.moduleName;
+        let moduleName = this.drilldownTable.moduleName;
         let stateToGo = "";
         switch(moduleName){
             case "AM":

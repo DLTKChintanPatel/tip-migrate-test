@@ -1,4 +1,4 @@
-// LINT_TAG 3258AE5875918B5661D02C4567E68232BE26CE7688D714044A8A2AF6BC404A7D
+// LINT_TAG C9B188721B678647632033A6DDDF021B9460A8CB0BD647C346D60AB1B9E3079A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2154,6 +2154,14 @@ class DataService {
         return this.doPut('ch/getChTypes', params);
     }
 
+    saveUpdateChType(params) {
+        return this.doPut('ch/saveUpdateChType', params);
+    }
+
+    getChTypeToCaTypeList(params) {
+        return this.doPut('ch/getChTypeToCaTypeList', params);
+    }
+
     getAllocatedBasedOnLetterForProduct(params) {
         return this.doPut('ch/getChSerialMasterFromChSerialProduct', params);
     }
@@ -3014,6 +3022,10 @@ class DataService {
         return this.doPut('getMemoText', params);
     }
 
+    getActionCountData(params) {
+        return this.doPut('dashboard/getActionCounts', params);
+    }
+    
     getSupplierDashboard(params) {
         return this.doPut('dashboard/getSupplierRatingSummary', params);
     }
@@ -3338,6 +3350,10 @@ class DataService {
 
     validateUserSkillLevelForOperation(params) {
         return this.doPut('validateUserSkillLevelForOperation', params);
+    }
+
+    getSkillLevelValidation(params) {
+        return this.doPut('skillValidation/getSkillLevelValidation', params);
     }
 
     supervisorAuthenticate(params) {
@@ -5725,7 +5741,7 @@ class DataService {
     }
     
     saveOrUpdateSpcSession(params) {
-        return this.doPut('spc/updateSaveSession',  params);
+        return this.doPut('spc/updateSaveSession', params);
     }
 
     registerSpcNumResult(params) {
@@ -6224,7 +6240,7 @@ class DataService {
     saveUpdateTmCourseTemplate(params) {
         return this.doPut('tm/saveUpdateTmCourseTemplate', params);
     }
-
+    
     getTmCourseTemplateList(params) {
         return this.doPut('/find/getTmCourseTemplateList', params);
     }
@@ -6259,6 +6275,30 @@ class DataService {
     
     saveOrUpdateStatisticalProcessControlModule(params) {
         return this.doPut('savestatisticalprocesscontrolmoduledata', params); 
+    }
+
+    getCaVoidList(params) {
+        return this.doPut('ca/getCaVoidData', params);
+    }
+
+    voidCorrectiveAction(params) {
+        return this.doPut('ca/voidCorrectiveAction', params);
+    }
+    
+    getMenuGtAccessList(params) {
+        return this.doPut('getmenugtaccesslist', params);
+    }
+    
+    saveOrUpdateGageAndToolModule(params) {
+        return this.doPut('savegageandtoolmoduledata', params);
+    }
+
+    getGTransactLog(params) {
+        return this.doPut('cm/getGTransactLog', params);
+    }
+
+    saveOrUpdateShopFloorExecutionModule(params) {
+        return this.doPut('saveshopfloorexecutionmoduledata', params);
     }
 
     static factory($q, $http, restService) {

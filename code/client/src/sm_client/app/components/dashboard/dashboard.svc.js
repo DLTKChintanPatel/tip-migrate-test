@@ -1,4 +1,4 @@
-// LINT_TAG 6272B7A73A260D4D6548BF057FF19D9E0727110DC305D190F9EBB8058E7F00AC
+// LINT_TAG 797DFA49CBAF53D7B3501C5D545BF8B0005714664606D1416902E39242E4C393
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8,10 +8,9 @@ class DashboardService {
 
     constructor(dataService) {
         this.dataservice = dataService;
-        this.dashboardGridData = null;
     }
 
-    getSupplierDashboard(params){
+    getSupplierDashboard(params) {
         return this.dataservice.getSupplierDashboard(params).then(result => result.data);
     }
 
@@ -46,44 +45,21 @@ class DashboardService {
         return this.dataservice.removeChart(params);
     }
 
+    getActionCountData(params) {
+        return this.dataservice.getActionCountData(params).then(result => result.data);
+    }
+
     getDataForDashboardChart(params, hideLoadPanel) {
-        // var dummyData =  [
-        //     {
-        //         "xAxisField": 8,
-        //         "Time": "2018-01-24 14:49:34.0",
-        //         "key":76
-        //     },
-        //     {
-        //         "xAxisField": 15,
-        //         "Time": "2018-02-24 14:49:34.0",
-        //         "key":76
-        //     },
-        //     {
-        //         "xAxisField": 26,
-        //         "Time": "2018-03-24 14:49:34.0",
-        //         "key":76
-        //     },
-        //     {
-        //         "xAxisField": 5,
-        //         "Time": "2018-04-24 14:49:34.0",
-        //         "key":76
-        //     }
-        // ];
-        // return {
-        //     then: function (cb) {
-        //         cb(dummyData);
-        //     }
-        // };
         return this.dataservice.getDataForDashboardChart(params, hideLoadPanel).then(result => result.data);
     }
 
     getAllChartsForUserType(params) {
-        
+
         return this.dataservice.getAllChartsForUserType(params);
     }
 
     getDashboardPreferencesForUserType(params) {
-        
+
         return this.dataservice.getDashboardPreferencesForUserType(params).then(result => result.data);
     }
 
@@ -104,37 +80,261 @@ class DashboardService {
     }
 
     getDrillDownData(params) {
-        // var dummyData = {
-        //     data: [
-        //         {
-        //             column1: 'MAINTENANC.SUPPLIES',
-        //             column2: 5
-        //         },
-        //         {
-        //             column1: 'JDJ_SUPPLIES',
-        //             column2: 3
-        //         },
-        //         {
-        //             column1: 'ANAND-COMMODITY',
-        //             column2: 28
-        //         },
-        //         {
-        //             column1: 'EQUIPMENT.A/V',
-        //             column2: 4
-        //         }
-        //     ],
-        //     headers: [ 'column1', 'column2' ],
-        //     displayKeys: [ 'Column One', 'Column Two' ]
-        // };
-        // // return dummyData;
-        // return {
-        //     then: function (cb) {
-        //         cb(dummyData);
-        //     }
-        // }
         return this.dataservice.getDrillDownData(params).then(result => result.data);
     }
-//
+
+    getActionCountGridColumns(self) {
+        var lang = self.vari[0];
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption": lang.LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'name',
+                "caption": lang.NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncCount',
+                "caption": lang.NC_ABBR,
+                "cellTemplate": (container, options) => {
+                    if (options.data.ncCount > 0 && options.data.businessUnit === self.userData.businessUnit) {
+                        $('<a/>').addClass('dx-link')
+                            .text(options.data.ncCount)
+                            .on('dxclick', function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType":"NC"
+                                }
+                                let cond = {
+                                    "relation": "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue": 119,
+                                            "operationValue": "1",
+                                            "criteriaValue": [options.data.loginid]
+                                        },
+                                        {
+                                            "columnValue": 132,
+                                            "operationValue": "20",
+                                            "criteriaValue": ["VD"]
+                                        },
+                                        {
+                                            "columnValue": 132,
+                                            "operationValue": "20",
+                                            "criteriaValue": ["CLS"]
+                                        }
+                                    ]
+                                }
+                                params.conditions = JSON.stringify(cond);
+                                self.$state.go('app.nonconformance.nclist', { "data": { "params": params } } );
+                            })
+                            .appendTo(container);
+                    } else {
+                        container.append(options.data.ncCount);
+                    }
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncTaskCount',
+                "caption": lang.NC_TASKS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'caCount',
+                "caption": lang.CA_ABBR,
+                "cellTemplate": (container, options) => {
+                    if (options.data.caCount > 0 && options.data.businessUnit === self.userData.businessUnit) {
+                        $('<a/>').addClass('dx-link')
+                            .text(options.data.caCount)
+                            .on('dxclick', function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType":"CA"
+                                }
+                                let cond = {
+                                    "relation": "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue": 144,
+                                            "operationValue": "1",
+                                            "criteriaValue": [options.data.loginid]
+                                        },
+                                        {
+                                            "columnValue": 497,
+                                            "operationValue": "20",
+                                            "criteriaValue": ["VD"]
+                                        },
+                                        {
+                                            "columnValue": 497,
+                                            "operationValue": "20",
+                                            "criteriaValue": ["CLS"]
+                                        }
+                                    ]
+                                }
+                                params.conditions = JSON.stringify(cond);
+                                self.$state.go('app.correctiveaction.calist', { "data": { "params": params } } );
+                            })
+                            .appendTo(container);
+                    } else {
+                        container.append(options.data.caCount);
+                    }
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'caTaskCount',
+                "caption": lang.CA_TASKS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'chCount',
+                "caption": lang.CH_ABBR,
+                "cellTemplate": (container, options) => {
+                    if (options.data.chCount > 0 && options.data.businessUnit === self.userData.businessUnit) {
+                        $('<a/>').addClass('dx-link')
+                            .text(options.data.chCount)
+                            .on('dxclick', function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType":"CH"
+                                }
+                                let cond = {
+                                    "relation": "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue": 652,
+                                            "operationValue": "1",
+                                            "criteriaValue": [options.data.loginid]
+                                        },
+                                        {
+                                            "columnValue": 440,
+                                            "operationValue": "20",
+                                            "criteriaValue": ["VD"]
+                                        },
+                                        {
+                                            "columnValue": 440,
+                                            "operationValue": "20",
+                                            "criteriaValue": ["CLS"]
+                                        }
+                                    ]
+                                }
+                                params.conditions = JSON.stringify(cond);
+                                self.$state.go('app.complainthandling.chlist', { "data": { "params": params } } );
+                            })
+                            .appendTo(container);
+                    } else {
+                        container.append(options.data.chCount);
+                    }
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'amCount',
+                "caption": lang.AM_ABBR,
+                "cellTemplate": (container, options) => {
+                    if (options.data.amCount > 0 && options.data.businessUnit === self.userData.businessUnit) {
+                        $('<a/>').addClass('dx-link')
+                            .text(options.data.amCount)
+                            .on('dxclick', function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType":"AM"
+                                }
+                                let cond = {
+                                    "relation": "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue": 33,
+                                            "operationValue": "1",
+                                            "criteriaValue": [options.data.loginid]
+                                        },
+                                        {
+                                            "columnValue": 26,
+                                            "operationValue": "20",
+                                            "criteriaValue": ["C"]
+                                        }
+                                    ]
+                                }
+                                params.conditions = JSON.stringify(cond);
+                                self.$state.go('app.auditprocess.auditlist', { "data": { "params": params } } );
+                            })
+                            .appendTo(container);
+                    } else {
+                        container.append(options.data.amCount);
+                    }
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dmCount',
+                "caption": lang.DM_ABBR,
+                "cellTemplate": (container, options) => {
+                    if (options.data.dmCount > 0 && options.data.businessUnit === self.userData.businessUnit) {
+                        $('<a/>').addClass('dx-link')
+                            .text(options.data.dmCount)
+                            .on('dxclick', function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType":"DM"
+                                }
+                                let cond = {
+                                    "relation": "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue": 393,
+                                            "operationValue": "1",
+                                            "criteriaValue": [options.data.loginid]
+                                        },
+                                        {
+                                            "columnValue": 424,
+                                            "operationValue": "262",
+                                            "criteriaValue": ["WE", "WA", "WR"]
+                                        }
+                                    ]
+                                }
+                                params.conditions = JSON.stringify(cond);
+                                self.$state.go('app.documentviewer.documentviewerlist', { "data": { "params": params } } );
+                            })
+                            .appendTo(container);
+                    } else {
+                        container.append(options.data.dmCount);
+                    }
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ipCriteriaCount',
+                "caption": lang.IP_CRITERIA
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ipCommCritCount',
+                "caption": lang.IP_COMM_CRIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'riCriteriaCount',
+                "caption": lang.RI_CRITERIA
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'riCommCritCount',
+                "caption": lang.RI_COMM_CRIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT
+            }
+        ];
+        return columns;
+    }
+    //
     getOpListGridColumns(lang) {
         let columns = [
             {
@@ -941,7 +1141,7 @@ class DashboardService {
         ]
         return data;
     }
-//
+    //
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DashboardService(dataService);

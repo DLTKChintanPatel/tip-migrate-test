@@ -1,4 +1,4 @@
-// LINT_TAG 218044AD04C1AB39F62CC696E7B7E5040886E1FBA3238B88B404D0D28FCE623A
+// LINT_TAG A561BB94B4489E052A9CD769E97CE808D4FD58536436261E2324170ECD00B2B8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -180,17 +180,18 @@ class ChTypeController extends ComponentController {
     saveChanges() {
         this.domain.convertDataForServer(this.domain.currentSelectedRecord);
         let params = {
-            chTypeRecord: this.domain.currentSelectedRecord,
+            chType: this.domain.currentSelectedRecord,
             businessUnit: this.userData.businessUnit,
+            memoTextEdited: this.domain.memoTextEdited,
             isNew: this.domain.newRecord
         }
-        if(params.chTypeRecord.type && params.chTypeRecord.type != '') {
-            this.chTypeService.updateSaveChTypeRecord(params).then(data => {
+        if(params.chType.chType && params.chType.chType != '') {
+            this.chTypeService.saveUpdateChType(params).then(data => {
                 if(data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.currentSelectedRecordOriginalData = data.chTypeRecord;
+                    this.domain.currentSelectedRecordOriginalData = data.chType;
                     this.domain.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
                     this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
                     this.domain.updateChTypeGridData();
@@ -199,7 +200,7 @@ class ChTypeController extends ComponentController {
                 }
             })
         } else {
-            this.messageDialogBoxService.show("Enter CA Type", this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show("Enter CH Type", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
