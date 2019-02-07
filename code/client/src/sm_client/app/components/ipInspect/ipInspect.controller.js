@@ -36,6 +36,7 @@ class IpInspectController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.performNextOperation = null;
         this.inspectionProcessCodeGridContainer = "inspectionProcessCodeGridContainer";
+        this.traceBySerialGridContainer = 'traceBySerialGridContainer';
         this.inspectionProcessCodeGridData = [];
         this.disableProcessCodeDelete = true;
         this.domain.showIpInspectHeader = true;
@@ -583,7 +584,7 @@ class IpInspectController extends ComponentController {
                 "elementType":    "number",
                 "displayLabelID": "INSPQTY",
                 "isVisible":      true,
-                "isReadOnly":     this.isSerialized(),
+                "isReadOnly":     this.domain.locus == "SFE"? this.isSerialized(): false,
                 "isRequired":     true,
                 "drawRedBorder":  false,
                 "dataSourceName": "newRec",
@@ -704,7 +705,9 @@ class IpInspectController extends ComponentController {
                 "dataSourceName":   "newRec",
                 "bindValue":        "workOrder",
                 "ngClickEventName": "openWorkOrderFind",
-                "maxlength":        "50"
+                "maxlength":        "50",
+                "ngChangeEventName":"workOrderChanged",
+                "ngBlurEventName":  "getWorkOrderData"
             },
             {
                 "id":               "operationCode",
@@ -1610,21 +1613,64 @@ class IpInspectController extends ComponentController {
         }
     }
 
+    workOrderChanged(){
+        if(this.domain.locus != "SFE"){
+            this.workOrderModified = true;
+        }
+    }
+
     getWorkOrderData(){
         let ipType = this.getIPType(this.newRec.typeCode);
-        if(this.domain.locus != "SFE" && (ipType.woValidate == "V" || ipType.woValidate == "N")){
-            let params = {
-                workOrder: this.newRec.workOrder,
-                businessUnit: this.userData.businessUnit
-            }
-            this.dataService.getOperation(params).then(data =>{
-                if(data.data.message){
-                    this.setIpInspectMessage( this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message);
-                    angular.element( '#ipInspectWarn' ).modal( 'show' );
+        if(this.domain.locus != "SFE" && (ipType.woValidate == "V" || ipType.woValidate == "N") && this.workOrderModified){
+            if(this.newRec.workOrder){
+                let params = {
+                    workOrder: this.newRec.workOrder,
+                    businessUnit: this.userData.businessUnit
                 }
-            })
+                this.dataService.getWorkOrder(params).then(data =>{
+                    if(data.data.message){
+                        this.setIpInspectMessage( this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message);
+                        angular.element( '#ipInspectWarn' ).modal( 'show' );
+                    }
+                    else{
+                        this.traceBySerialGridData = [];
+                        if(data.data.workOrder){
+                            this.setWorkOrderRelatedData(data.data.workOrder);
+                            this.workOrderModified = false;
+                        }
+                    }
+                })
+            }
+            else{
+                this.setIpInspectMessage( this.vari[0].ENTER_VALID_WORK_ORDER);
+                angular.element( '#ipInspectWarn' ).modal( 'show' );
+            }
 
         }
+    }
+
+    setWorkOrderRelatedData(woRec){
+        this.newRec.partNumber = woRec.partNumber;
+        this.newRec.partRevision = woRec.partRevision;
+        this.newRec.lotQty = woRec.orderQty;
+        this.newRec.project = woRec.project;
+        // if ( this.isSerialized() ) {
+            this.getSerialNums().then( () => {
+                if ( this.unassigned.length == 1 ) {
+                    this.assigned.push( this.unassigned.pop() );
+                    this.setTpTrans( "ipCreate" );
+                    this.twoPaneDone();
+                }
+
+                if ( !this.domain.ipInspectListGridData || this.domain.ipInspectListGridData.length < 1 ) {
+                    this.setTpTrans ( "ipCreate" );
+                    // this.serialNum();
+                }
+            } );
+        // } else {
+            // this.newRec.lotQty = rowData.orderQty;
+        // }
+        this.getPartNumberData();
     }
 
     loadIpAndNcHistoryList(){
@@ -1674,6 +1720,7 @@ class IpInspectController extends ComponentController {
         this.newRec.startedBy = this.userData.loginId;
         this.newRec.inspBy = this.userData.loginId;
         this.newRec.businessUnit = this.userData.businessUnit;
+        this.traceBySerialGridData = [];
 
         this.newRec.ipTypes = [];
         for ( let i = 0 ; i < this.domain.ipTypes.length; i++ ) {
@@ -1761,6 +1808,7 @@ class IpInspectController extends ComponentController {
         self.resP.then( () => {
             if ( ( self.unassigned && self.unassigned.length > 0 ) ||
                  ( self.assigned && self.assigned.length > 0 ) ) {
+                self.newRec.lotQty = null;
                 let minLeft = 0;
                 let minRight = 1;
                 let lrparams = {
@@ -1779,8 +1827,13 @@ class IpInspectController extends ComponentController {
                 openTwoPaneForm( self, lrparams );
                 angular.element( "#twoPaneForm" ).modal( "show" );
             } else {
-                self.setIpInspectMessage( self.vari[0].NO_SERIALNUM_FOR_YOU );
-                angular.element( '#ipInspectWarn' ).modal( 'show' );
+                if(this.domain.locus == "SFE"){
+                    self.setIpInspectMessage( self.vari[0].NO_SERIALNUM_FOR_YOU );
+                    angular.element( '#ipInspectWarn' ).modal( 'show' );
+                }
+                else{
+                    self.createSerialModalOpen();
+                }
             }
         } );
     }
@@ -1887,7 +1940,11 @@ class IpInspectController extends ComponentController {
             return this.domain.woInfo && this.domain.woInfo.woSerialCount ? true : false ;
         } else {
             //TODO figure out for standalone
-            return true;
+            if( (this.unassigned && this.unassigned.length > 0) || (this.domain.ipDto && this.domain.ipDto.serialList && this.domain.ipDto.serialList.length > 0)){
+                return true;
+            }
+            return false;
+            
         }
     }
 
@@ -2431,25 +2488,7 @@ class IpInspectController extends ComponentController {
     selectWorkOrderFind ( rowData ) {
         angular.element( '#WorkOrderFind' ).modal( 'hide' );
         this.newRec.workOrder = rowData.workOrder;
-        this.newRec.partNumber = rowData.partNumber;
-        this.newRec.partRevision = rowData.partRevision;
-        if ( this.isSerialized() ) {
-            this.getSerialNums().then( () => {
-                if ( this.unassigned.length == 1 ) {
-                    this.assigned.push( this.unassigned.pop() );
-                    this.setTpTrans( "ipCreate" );
-                    this.twoPaneDone();
-                }
-
-                if ( !this.domain.ipInspectListGridData || this.domain.ipInspectListGridData.length < 1 ) {
-                    this.setTpTrans ( "ipCreate" );
-                    this.serialNum();
-                }
-            } );
-        } else {
-            this.newRec.lotQty = rowData.orderQty;
-        }
-        this.getPartNumberData();
+        this.setWorkOrderRelatedData(rowData);
     }
 
     openOperationFind () {
@@ -2820,6 +2859,221 @@ class IpInspectController extends ComponentController {
         }
 
     }
+
+
+    //Serial Number generation
+
+    createSerialModalOpen() {
+        //Modal for Serial Number generation
+        this.disOkRemoveSerialBtn = true;
+        angular.element('#traceBySerial').modal('show');
+        this.partNumber = this.newRec.partNumber;
+        this.numberOfSn = null;
+        this.clearTraceBySerialFields();
+        this.loadTraceBySerialGrid();
+    }
+
+    generateSerialNums() {
+        this.traceBySerialGridData = [];
+        let serialsList = angular.copy(this.traceBySerialGridData);
+        let params = {
+            "serialPattern": this.serialPattern,
+            "startingSerial": this.startSerialNum,
+            "endingSerial": this.endSerialNum,
+            "quantity": this.newRec.lotQty
+        };
+
+        this.dataService.getSerialNumberRange(params).then(data => {
+            this.invalidSerialRange = false;
+            this.invalidSerialRangeMessage = '';
+
+            if (data.data.message) {
+                this.invalidSerialRange = true;
+                switch (data.data.messageCode) {
+                    case 1:
+                        let msg = this.vari[0].SN_END_MATCH_EXPECTED;
+                        this.invalidSerialRangeMessage = msg.replace("%1%", data.data.messageText);
+                        break;
+                    case 2:
+                        this.invalidSerialRangeMessage = this.vari[0].SN_START_MATCH_PATTERN;
+                        break;
+                    case 3:
+                        this.invalidSerialRangeMessage = this.vari[0].SN_END_MATCH_PATTERN;
+                        break;
+                    case 5:
+                        this.invalidSerialRangeMessage = data.data.message + " " + data.data.messageText;
+                        break;
+                    case 6:
+                        this.invalidSerialRangeMessage = this.vari[0][data.data.message] + " " + data.data.messageText;
+                        break;
+                    default:
+                        this.invalidSerialRangeMessage = data.data.message;
+                }
+            } else {
+                
+                let serialNum = '';
+                for (let i = 0; i < data.data.serialNumbers.length; i++) {
+                    serialNum = data.data.serialNumbers[i];
+                    let serialNumObj = {
+                        "serialNumber": serialNum
+                    };
+                    serialsList.push(serialNumObj);
+                    this.disOkRemoveSerialBtn = false;
+                }
+
+                this.traceBySerialGridData = angular.copy(serialsList);
+                this.numberOfSn = this.traceBySerialGridData.length;
+            }
+        });
+    }
+
+    removeSerialNum() {
+        if (this.traceBySerialGridSelectedData) {
+            for (var i = 0; i< this.traceBySerialGridData.length; i++) {
+                if (this.traceBySerialGridData[i].serialNumber === this.traceBySerialGridSelectedData) {
+                    this.traceBySerialGridData.splice(i, 1);
+                }
+            }
+            if(this.traceBySerialGridData.length == 0){
+                this.disOkRemoveSerialBtn = true;
+            }else{
+                this.disOkRemoveSerialBtn = false;
+            }   
+            this.setSerialNumbersForCreateIP();
+            getGridInstance(this.traceBySerialGridContainer).refresh();
+        } else {
+            this.warningMessage = this.vari[0].PLEASE_SELECT_THE_SERIAL_NUMBER;
+            angular.element('#warningMessNcIdent').modal('show');
+        }
+    }
+
+    validateTraceBySerial() {
+        if (this.traceBySerialGridData.length < this.newRec.lotQty) {
+            this.warningMessForSerial = this.vari[0].SERIAL_NUMS_LESS_THAN_LOT;
+            angular.element('#traceBySerial').modal('hide');
+            angular.element('#warningMessForSerial').modal('show');
+            return false;
+        } else if (this.traceBySerialGridData.length > this.newRec.lotQty) {
+            this.warningMessForSerial = this.vari[0].SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY;
+            angular.element('#traceBySerial').modal('hide');
+            angular.element('#warningMessForSerial').modal('show');
+            return false;
+        }
+        return true;
+    }
+
+    warningMessForSerialClickCancel() {
+        angular.element('#warningMessForSerial').modal('hide');
+        angular.element('#traceBySerial').modal('show');
+    }
+
+    warningMessForSerialClickOk() {
+        if (this.traceBySerialGridData.length > this.newRec.lotQty) {
+            angular.element('#warningMessForSerial').modal('hide');
+            angular.element('#traceBySerial').modal('show');
+        } else if (this.traceBySerialGridData.length < this.newRec.lotQty) {
+            angular.element('#warningMessForSerial').modal('hide');
+            if (this.traceBySerialGridData.length == 0) {
+                this.warningMessForSerialRequired = this.vari[0].SERIAL_REQUIRED;
+                angular.element('#warningMessForSerialRequired').modal('show');
+            } 
+            else {
+                this.setSerialNumbersForCreateIP();
+            }
+        }
+    }
+
+    setSerialNumbersForCreateIP(){
+        if(this.traceBySerialGridData && this.traceBySerialGridData.length > 0){
+            this.domain.ipDto.serialList = [];
+            for ( let i = 0 ; i < this.traceBySerialGridData.length ; i++ ) {
+                let obj = {
+                    "serialNum": this.traceBySerialGridData[i].serialNumber,
+                    "quantity":  1
+                };
+                this.domain.ipDto.serialList.push( obj );
+            }
+            this.newRec.lotQty = this.domain.ipDto.serialList.length;
+        }
+        else{
+            this.newRec.lotQty = null;
+        }
+    }
+
+    traceBySerialOk() {
+        // validation
+        $log.info('traceBySerialOk');
+        if (this.validateTraceBySerial()) {
+            angular.element('#traceBySerial').modal('hide');
+            this.setSerialNumbersForCreateIP();
+        }
+    }
+
+    clearTraceBySerialFields(){
+        this.serialPattern = "";
+        this.startSerialNum = "";
+        this.endSerialNum = "";
+    }
+
+    loadTraceBySerialGrid() {
+        this.traceBySerialGridConfig = this.getTraceBySerialGridConfig();
+        // this.traceBySerialGridData = [];
+    }
+
+    getTraceBySerialGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getTraceBySerialGridColumns(this.vari[0]);
+        gridConfig.editing = {
+            "mode": 'cell'
+        };
+        gridConfig.height = 350;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+            'editing.allowUpdating': 'true',
+            'editing.allowDeleting': 'true',
+            'editing.allowAdding': 'true',
+        };
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+            let currentRow = gridGetRowIndexByKey(this.traceBySerialGridContainer, e.key);
+            if (this.selectedRowIndex !== currentRow) {
+                gridSelectRows(this.traceBySerialGridContainer, e.key, false);
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            //On grid data update this event is getting fired with null selected data
+            if (e.selectedRowsData.length > 0) {
+                let currentRow = gridGetRowIndexByKey(this.traceBySerialGridContainer, e.selectedRowsData[0]);
+                if (this.selectedRowIndex !== currentRow) {
+                    gridSaveEditData(this.traceBySerialGridContainer);
+                    this.selectedRowIndex = gridGetRowIndexByKey(this.traceBySerialGridContainer, e.selectedRowsData[0]);
+                }
+                this.traceBySerialGridSelectedData = e.selectedRowsData[0].serialNumber;
+            }
+            if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
+                e.component.selectRowsByIndexes(this.selectedRowIndex);
+            }
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+        };
+        return gridConfig;
+    }
+
+    getTraceBySerialGridColumns ( lang ) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'serialNumber',
+                "caption":      lang.SERIAL_NUMBER,
+                "allowEditing": false
+            }
+        ];
+        return columns;
+    }
+
+
     
 }
 
