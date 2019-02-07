@@ -710,6 +710,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.critRecord.critStatus = this.getCritStatusBasedOnParams();
         this.critRecord.toleranceType = "T";
         this.critRecord.dateExpires = null;
+        this.critRecord.spcCritSn = null;
         this.dateExpires = null;
         this.critRecord.critDate = null;
         this.critDate = null;
