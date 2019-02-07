@@ -69,6 +69,7 @@ import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.VoidChIdentificationStatusRequestDTO;
 import com.tiptech.tipqaservices.service.ComplaintHandlingService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -264,6 +265,7 @@ public class ComplaintHandlingController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "/ch/saveChCca", method = RequestMethod.PUT)
     public @ResponseBody
     ChCcaListDTO saveChCca(@RequestBody ChCcaListDTO req) {

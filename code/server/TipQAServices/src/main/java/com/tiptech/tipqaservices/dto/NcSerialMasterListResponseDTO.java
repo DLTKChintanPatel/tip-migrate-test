@@ -32,6 +32,11 @@ public class NcSerialMasterListResponseDTO extends BaseDTO{
     public void setNcSerialMasterForUnassigned(List<NcSerialMaster> ncSerialMasterForUnassigned) {
         this.ncSerialMasterForUnassigned = ncSerialMasterForUnassigned;
     }
+
+    @Override
+    public String toString() {
+        return "NcSerialMasterListResponseDTO{" + "ncSerialMasterList=" + ncSerialMasterList + ", ncSerialMasterForUnassigned=" + ncSerialMasterForUnassigned + '}';
+    }
     
     
 

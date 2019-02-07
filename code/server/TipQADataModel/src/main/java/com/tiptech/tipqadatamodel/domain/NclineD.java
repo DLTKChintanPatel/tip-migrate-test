@@ -381,6 +381,12 @@ public class NclineD  extends DomainBase {
     public void setNcInvestigation(String ncInvestigation) {
         this.ncInvestigation = ncInvestigation;
     }
+
+    @Override
+    public String toString() {
+        return "NclineD{" + "nclineDPk=" + nclineDPk + ", ncsn=" + ncsn + ", ncLetter=" + ncLetter + ", lineNumber=" + lineNumber + ", causeCode=" + causeCode + ", disposition=" + disposition + ", loginid=" + loginid + ", lineQty=" + lineQty + ", dispMtsn=" + dispMtsn + ", dresp=" + dresp + ", ndate=" + ndate + ", dispPn=" + dispPn + ", dispPnSn=" + dispPnSn + ", childDocNcsn=" + childDocNcsn + ", ncLetterOrd=" + ncLetterOrd + ", popupComplete=" + popupComplete + ", attachmentGrp=" + attachmentGrp + ", businessUnit=" + businessUnit + ", costOfQuality=" + costOfQuality + ", revision=" + revision + ", isTextRevised=" + isTextRevised + ", routeCode=" + routeCode + ", isPopupRevised=" + isPopupRevised + ", isAttachmentRevised=" + isAttachmentRevised + ", detailTaskPlanReq=" + detailTaskPlanReq + ", isLetterDeleted=" + isLetterDeleted + ", referenceDesignator=" + referenceDesignator + ", investigationMtsn=" + investigationMtsn + ", attachmentGrpInvestigation=" + attachmentGrpInvestigation + ", isInvestTextRevised=" + isInvestTextRevised + ", isInvestAttachmentRevised=" + isInvestAttachmentRevised + ", splitToNcnumber=" + splitToNcnumber + ", subtierSupplier=" + subtierSupplier + ", letterAndLine=" + letterAndLine + ", dispDescription=" + dispDescription + ", ncInvestigation=" + ncInvestigation + '}';
+    }
+    
 }
 
 

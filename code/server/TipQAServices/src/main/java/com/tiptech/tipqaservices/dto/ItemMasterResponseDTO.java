@@ -27,4 +27,11 @@ public class ItemMasterResponseDTO extends BaseDTO {
         this.itemMaster = itemMaster;
     }
 
+    @Override
+    public String toString() {
+        return "ItemMasterResponseDTO{" + "itemMaster=" + itemMaster + '}';
+    }
+    
+    
+
 }

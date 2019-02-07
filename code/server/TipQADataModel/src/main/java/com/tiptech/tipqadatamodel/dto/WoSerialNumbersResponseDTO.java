@@ -23,4 +23,10 @@ public class WoSerialNumbersResponseDTO  extends BaseDTO{
     public void setSnTransCurrList(List<SnTransCurr> snTransCurrList) {
         this.snTransCurrList = snTransCurrList;
     }
+
+    @Override
+    public String toString() {
+        return "WoSerialNumbersResponseDTO{" + "snTransCurrList=" + snTransCurrList + '}';
+    }
+
 }

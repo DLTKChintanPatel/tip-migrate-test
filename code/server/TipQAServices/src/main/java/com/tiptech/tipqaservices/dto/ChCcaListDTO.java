@@ -23,4 +23,10 @@ public class ChCcaListDTO extends ChBaseDTO {
         this.causeCorrectiveActions = causeCorrectiveActions;
     }
 
+    @Override
+    public String toString() {
+        return "ChCcaListDTO{" + "causeCorrectiveActions=" + causeCorrectiveActions + '}';
+    }
+    
+
 }
