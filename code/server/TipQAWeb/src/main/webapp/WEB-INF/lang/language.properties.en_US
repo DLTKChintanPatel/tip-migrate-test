@@ -9143,3 +9143,4 @@ FIELD_NAME = Field Name
 DUPLICATE_CH_TYPE_TO_CA_TYPE_REL = A duplicate CH Type to CA Type Relationship already exists in the database. Please re-enter.
 DM_ESCALATION_QUERY_TYPE_CODE = DM Type Code
 FIND_FORM_DM_TYPE_CODE = DM Type Code
+DUPLICATE_CH_TYPE_TO_CAUSE_CD_REL = A duplicate CH Type to Cause Code Relationship already exists in the database. Please re-enter.
