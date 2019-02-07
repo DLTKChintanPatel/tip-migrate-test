@@ -1,4 +1,4 @@
-// LINT_TAG 160ED355860355EF6371821055EAF7B692FCD614F518A3726965541CB27CEA11
+// LINT_TAG 2A521C084FDB47B320911D2D7CF9D6824F347B572378AC8CE12AAC8029F945A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -126,6 +126,7 @@ import com.tiptech.tipqaservices.dto.ChTypeToCaTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCaTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCaTypeSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCaTypeSaveUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToCauseCodeDeleteDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCauseCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCauseCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCauseCodeSaveRequestDTO;
@@ -2634,6 +2635,15 @@ public class ComplaintHandlingService {
 
         response.setChTypeToCauseList(complaintHandlingDAO.getChTypeToCauseCodeList(
                 chTypeToCauseList.get(0).getChType(), causeCodeList, businessUnitList));
+        return response;
+    }
+
+    public BaseDTO deleteChTypeToCauseCode(ChTypeToCauseCodeDeleteDTO request) {
+        BaseDTO response = new BaseDTO();
+
+        ChTypeToCause chTypeToCause = request.getChTypeToCause();
+        complaintHandlingDAO.deleteChTypeToCauseCode(chTypeToCause);
+
         return response;
     }
 }

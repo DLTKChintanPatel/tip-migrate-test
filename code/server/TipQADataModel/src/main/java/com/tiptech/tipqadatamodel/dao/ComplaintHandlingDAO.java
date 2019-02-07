@@ -1,4 +1,4 @@
-// LINT_TAG 907F1DB64DA58DAA00179D7AC94A4E91C3B7BE0A05CF49E311B2F8159E36C4B
+// LINT_TAG 80A5DC6D665809FE85C9D61DEAF55E3132C0B0326F723B7F2BD7923EE7DA4817
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1882,5 +1882,9 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     public void saveUpdateChTypeToCauseCode(List<ChTypeToCause> chTypeToCauseList) {
         saveOrUpdateObjects(chTypeToCauseList);
+    }
+
+    public void deleteChTypeToCauseCode(ChTypeToCause chTypeToCause) {
+        deleteObject(chTypeToCause);
     }
 }
