@@ -1,4 +1,4 @@
-// LINT_TAG 8245E5811FC758803DBBE2D51464049EFF7AEA0916E7FCC886523287D34DEEF2
+// LINT_TAG 31B9B18AD4C7311FCA4ABF50037FBDC01726FAE0DF7886A51DDF6997F98BBEC4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
@@ -11,6 +11,13 @@ import org.hibernate.SessionFactory;
 import org.hibernate.StatelessSession;
 import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.List;
 
 public class BaseDAO {
     
@@ -101,6 +108,57 @@ public class BaseDAO {
             session.close();
         }
         return success;
+    }
+
+    public enum ConditionType {
+        EQ, IN //, GE, GT, LE, LT, NOT, NE
+    }
+
+    public static class QueryCondition {
+        private ConditionType conditionType;
+        private String fieldName;
+        private Object fieldValue;
+
+        public QueryCondition(ConditionType conditionType, String fieldName, Object fieldValue) {
+            this.conditionType = conditionType;
+            this.fieldName = fieldName;
+            this.fieldValue = fieldValue;
+        }
+    }
+
+    private static Predicate getPredicate(QueryCondition queryCondition, CriteriaBuilder builder, Root root) {
+        switch (queryCondition.conditionType) {
+            case EQ:
+                return builder.equal(root.get(queryCondition.fieldName), queryCondition.fieldValue);
+            case IN:
+                return builder.in(root.get(queryCondition.fieldName)).value(queryCondition.fieldValue);
+            default:
+                return null;
+        }
+    }
+
+    public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions) {
+        Session session = sessionFactory.getCurrentSession();
+        return createQuery(domain, conditions, session).getResultList();
+    }
+
+    public <T> T querySingle(Class<T> domain, List<QueryCondition> conditions) {
+        Session session = sessionFactory.getCurrentSession();
+        return createQuery(domain, conditions, session).uniqueResult();
+    }
+
+    private <T> org.hibernate.query.Query<T> createQuery(Class<T> domain, List<QueryCondition> conditions, Session session) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<T> criteria = builder.createQuery(domain);
+        Root<T> root = criteria.from(domain);
+        List<Predicate> predicates = new ArrayList<>(conditions.size());
+
+        for (QueryCondition condition: conditions) {
+            predicates.add(getPredicate(condition, builder, root));
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return session.createQuery(criteria);
     }
 /*    
     public void saveNext(ZNextId zNextId, Session session) {

@@ -1,4 +1,4 @@
-// LINT_TAG 1514CCA8B71C546A6EBF3E641F62F2B8515EC48D6ACAEDDDC24607315521C1FC
+// LINT_TAG 4716AA929F8FAB751F52F6AFEEC68FC767FB3BDDC302414F7BF59B1495CE7B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2583,6 +2583,15 @@ public class ComplaintHandlingService {
                 chTypeCaTypeRel.getChType(), chTypeCaTypeRel.getCaType(), request.getBusinessUnit());
 
         response.setChTypeCaTypeRel(updatedChTypeCaTypeRel);
+        return response;
+    }
+
+    public BaseDTO deleteChTypeToCaType(ChTypeToCaTypeSaveUpdateRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+
+        ChTypeCaTypeRel chTypeCaTypeRel = request.getChTypeCaTypeRel();
+        complaintHandlingDAO.deleteChTypeToCaType(chTypeCaTypeRel);
+
         return response;
     }
 }

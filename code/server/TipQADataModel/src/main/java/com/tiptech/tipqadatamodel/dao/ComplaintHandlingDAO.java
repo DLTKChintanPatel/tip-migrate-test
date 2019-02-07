@@ -1,4 +1,4 @@
-// LINT_TAG C8E6B498F422F194AFF3B04373E9CB2FBB8CB8A58A2F77B5C23A7068095B48FA
+// LINT_TAG 8C3637E4924633362CB6637F4203E010FC1875EF73D82FFE131DC20E5EBE390D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,8 +35,6 @@ import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.ChTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 
-import static com.tiptech.tipqadatamodel.util.DbOperationUtil.QueryCondition;
-import static com.tiptech.tipqadatamodel.util.DbOperationUtil.ConditionType;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.dto.ChApprovalGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChComplaintFindFormDTO;
@@ -49,7 +47,6 @@ import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.GetChVoidComplaintRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
-import com.tiptech.tipqadatamodel.util.DbOperationUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.lang.reflect.InvocationTargetException;
@@ -1821,11 +1818,11 @@ public class ComplaintHandlingDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "chType", chType));
 
-        return DbOperationUtil.queryList(ChTypeCaTypeRel.class, conditions, sessionFactory.getCurrentSession());
+        return queryList(ChTypeCaTypeRel.class, conditions);
     }
 
     public void saveUpdateChTypeToCaType(ChTypeCaTypeRel chTypeCaTypeRel) throws Exception {
-        DbOperationUtil.saveOrUpdateEntity(chTypeCaTypeRel, sessionFactory.openSession());
+        saveOrUpdate(chTypeCaTypeRel);
     }
 
     public ChTypeCaTypeRel getChTypeCaTypeRel(String chType, String caType, String businessUnit) {
@@ -1834,6 +1831,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "chType", chType));
         conditions.add(new QueryCondition(ConditionType.EQ, "caType", caType));
 
-        return DbOperationUtil.querySingle(ChTypeCaTypeRel.class, conditions, sessionFactory.getCurrentSession());
+        return querySingle(ChTypeCaTypeRel.class, conditions);
+    }
+
+    public void deleteChTypeToCaType(ChTypeCaTypeRel chTypeCaTypeRel) throws Exception {
+        deleteObject(chTypeCaTypeRel);
     }
 }
