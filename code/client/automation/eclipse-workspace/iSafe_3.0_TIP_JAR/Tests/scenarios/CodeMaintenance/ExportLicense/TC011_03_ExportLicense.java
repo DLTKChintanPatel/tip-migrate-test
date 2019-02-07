@@ -53,37 +53,37 @@ public class TC011_03_ExportLicense extends ApplicationKeywords{
 		administration.clickOnTabs("QUERY");
 		administration.enterDatainInputBox("Export License",exportLicense,"reporting");
 		clickOnButton("Ok");
-		administration.clickOnExistingColumn("Export License",exportLicense);
+		administration.clickOnExistingColumn("gridListContainer","Export License",exportLicense);
 		administration.doubleClickOnElement("Export License",exportLicense);
 		administration.verifyExportLicenseTabisDisplayed("reporting","Export License");
 		
 		//WR-V-35484-0420.03
-		administration.verifyTextboxFieldData("Export License");
+		administration.verifyTextboxFieldData("gridListContainer","Export License");
 		//WR-V-35484-0420.04
-		administration.verifyTextboxFieldData("Description");
+		administration.verifyTextboxFieldData("gridListContainer","Description");
 		//WR-V-35484-0420.05
-		administration.verifyTextboxFieldData("Issuing Agency");
+		administration.verifyTextboxFieldData("gridListContainer","Issuing Agency");
 		//WR-V-35484-0420.06
-		administration.verifyTextboxFieldData("Destination Country");
+		administration.verifyTextboxFieldData("gridListContainer","Destination Country");
 		//WR-V-35484-0420.07
-		administration.verifyDateTextboxFieldLabels("Date Prepared");
+		administration.verifyDateTextboxFieldLabels("gridListContainer","Date Prepared");
 		//WR-V-35484-0420.08
-		administration.verifyDateTextboxFieldLabels("License Valid Until");
+		administration.verifyDateTextboxFieldLabels("gridListContainer","License Valid Until");
 		
 		//WR-V-35484-0420.10
-		administration.verifyTextboxFieldData("PM/DDTC Applicant/Registrant Code");
+		administration.verifyTextboxFieldData("gridListContainer","PM/DDTC Applicant/Registrant Code");
 		//WR-V-35484-0420.11
-		administration.verifyTextboxFieldData("Business Unit");
+		administration.verifyTextboxFieldData("gridListContainer","Business Unit");
 
 
 		//WR-V-35484-0420.12
-		accessControl.verifyConfigurationButtons("Audit Trail");
+		accessControl.verifyConfigurationButtonisPresent("Audit Trail");
 		//WR-V-35484-0420.13
-		administration.verifyTextboxFieldData("Revision");
+		administration.verifyTextboxFieldData("gridListContainer","Revision");
 		//WR-V-35484-0420.14
-		administration.verifyTextboxFieldData("Date Revised");
+		administration.verifyTextboxFieldData("gridListContainer","Date Revised");
 		//WR-V-35484-0420.15
-		administration.verifyTextboxFieldData("Revised By");
+		administration.verifyTextboxFieldData("gridListContainer","Revised By");
 		administration.scrollDown("Audit Trail");
 
 		//WR-V-35484-0420.09
@@ -128,7 +128,7 @@ public class TC011_03_ExportLicense extends ApplicationKeywords{
 		administration.verifyCommentBox("resultInstructionsContainer",comments);
 		
 		administration.clickOnTabs("List");
-		administration.clickOnExistingColumn("Export License",exportLicense);
+		administration.clickOnExistingColumn("gridListContainer","Export License",exportLicense);
 		administration.doubleClickOnElement("Export License",exportLicense);
 		administration.verifyExportLicenseTabisDisplayed("reporting","Export License");
 

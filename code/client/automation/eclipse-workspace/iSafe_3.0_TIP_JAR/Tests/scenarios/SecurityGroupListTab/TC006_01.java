@@ -31,6 +31,8 @@ public class TC006_01 extends ApplicationKeywords{
 		String securityGroupDescription = retrieve("SecurityGroupDescription");
 		String securityGroupGridValue = retrieve("SecurityGroupGridValue");
 		String securityGroupGridDescription = retrieve("SecurityGroupGridDescription");
+		String AllBussinessUnitGridId="customElementAllBusinessUnits"; 
+		String bussinessUnit=retrieve("BussinessUnit");
 		clickOnSideTab("Access Control"); 
 		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
@@ -60,7 +62,7 @@ public class TC006_01 extends ApplicationKeywords{
 		//WR-V-35484-0008.03
 		testStepInfo("WR-V-35484-0008.03");
 		accessControl.verifyGridConfigurationFieldLabels("Manage Public Grid Settings");
-		accessControl.validateManagePublicDefaultToFalse("Manage Public Grid Settings",securityGroup);
+		accessControl.validateGridCheckboxisFalse("loginIdSecurityGroupListGridContainer","Manage Public Grid Settings","Security Group",securityGroup);
 
 		//WR-V-35484-0008.04
 		testStepInfo("WR-V-35484-0008.04");
@@ -88,15 +90,15 @@ public class TC006_01 extends ApplicationKeywords{
 
 		//WR-V-35484-0008.14
 		testStepInfo("WR-V-35484-0008.14");
-		accessControl.verifyConfigurationButtons("Audit Trail");
+		accessControl.verifyConfigurationButtonisPresent("Audit Trail");
 
 		//WR-V-35484-0008.16
 		testStepInfo("WR-V-35484-0008.16");
-		accessControl.verifyConfigurationButtons("All Business Units");
+		accessControl.verifyConfigurationButtonisPresent("All Business Units");
 
 		//WR-V-35484-0008.15
 		testStepInfo("WR-V-35484-0008.15");
-		accessControl.validateSecurityGroupDateRevisedWithTime("Date Revised", securityGroup);
+		accessControl.validateDateRevisedinProcess("Date Revised", securityGroup,"loginIdSecurityGroupListGridContainer");
 
 		//WR-V-35484-0008.07
 		testStepInfo("WR-V-35484-0008.07");
@@ -112,6 +114,13 @@ public class TC006_01 extends ApplicationKeywords{
 		accessControl.clickOnOkButtonForFindProject("findSecurityGroupQueryResult","Ok");
 		clickOnConfigurationButton("Save","pageContent");
 		
+		
+		//WR-V-35484-0008.17
+		testStepInfo("WR-V-35484-0008.17");
+		clickOnButton("All Business Units");
+		administration.verifyTableContains("Security Group",securityGroup ,AllBussinessUnitGridId );
+		administration.verifyTableContains("Description",securityGroupDescription , AllBussinessUnitGridId);
+		administration.verifyTableContains("Bussiness Unit",bussinessUnit , AllBussinessUnitGridId);
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;
 		}

@@ -31,6 +31,8 @@ public class TC008_01 extends ApplicationKeywords{
 		String columnField2 = retrieve("ColumnField2");
 		String columnField3 = retrieve("ColumnField3");
 		String dropdownValue = retrieve("DropdownValue");
+		String securityGroup = retrieve("SecurityGroup");
+		String securityGroupDescription = retrieve("SecurityGroupDescription");
 		clickOnSideTab("Access Control");
 		clickOnTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
@@ -75,13 +77,18 @@ public class TC008_01 extends ApplicationKeywords{
 		accessControl.selectDropdownMenuItemAccessValue("AC");
 		clickOnTab("Menu Item Access");
 		
+		//WR-V-35484-0010.07
+		testStepInfo("WR-V-35484-0010.07");
+		administration.verifyScreenHeader("vm.domain.currentSelectedSecurityGroupRecord.securityGroup",securityGroup,"Security Group");
+		administration.verifyScreenHeader("vm.domain.currentSelectedSecurityGroupRecord.securityDesc",securityGroupDescription,"Description");
+		
 		//WR-V-35484-0010.14
 		testStepInfo("WR-V-35484-0010.14");
-		accessControl.verifyConfigurationButtons("Module Setup");
+		accessControl.verifyConfigurationButtonisPresent("Module Setup");
 		
 		//WR-V-35484-0010.15
 		testStepInfo("WR-V-35484-0010.15");
-		accessControl.verifyConfigurationButtons("Default All");
+		accessControl.verifyConfigurationButtonisPresent("Default All");
 		
 		//WR-V-35484-0010.16
 		testStepInfo("WR-V-35484-0010.16");
@@ -188,7 +195,12 @@ public class TC008_01 extends ApplicationKeywords{
 		logout();
 		login();
 		clickOnSideTab("Access Control");
-		administration.verifyACTabMayPresent("Menu Item Access");
+		clickOnAccessControlTab("Login ID");
+		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnButton("Ok");
+		accessControl.verifyTabPresent("Logins");
+		clickOnTab("Logins");
+		accessControl.verifyButtonisDisabled("New", "pageContent");
 
 		//WR-V-35484-0010.03
 		testStepInfo("WR-V-35484-0010.03");
@@ -215,6 +227,9 @@ public class TC008_01 extends ApplicationKeywords{
 		administration.clickOnTabs("Menu Item Access");
 		accessControl.clickOnConfigurationButtonAccessControl("Cancel","tab_identification");
 		administration.clickonPopupButton("Cancel current changes?", "Yes");*/
+		
+		
+		//WR-V-35484-0010.11
 		
 		
 		if(accessControl.testFailure || administration.testFailure) {

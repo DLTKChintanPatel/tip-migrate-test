@@ -28,6 +28,7 @@ public class TC010_07_ApprovalGroup_NC extends ApplicationKeywords{
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
 		setup = new Setup(obj);
+		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String approvalGroup = retrieve("ApprovalGroup");
 		String approvalGroupDescription = retrieve("Description");
@@ -37,6 +38,10 @@ public class TC010_07_ApprovalGroup_NC extends ApplicationKeywords{
 		String inactiveLoginId = retrieve("InactiveLoginId");
 		String loginID2 = retrieve("LoginID2");
 		String loginID3 = retrieve("LoginID3");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");	
+		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Approval Group");
 		administration.clickOnApprovalGroupTab("Query");
@@ -56,6 +61,7 @@ public class TC010_07_ApprovalGroup_NC extends ApplicationKeywords{
 
 		//WR-V-35484-0370.09
 		testStepInfo("WR-V-35484-0370.09");
+		administration.verifyDataIsAlreadyExist("Login ID", loginIdwithMailID, "tab_secGrpToNcType", "Delete", "Delete Record","Yes");
 		clickOnConfigurationButton("New","tab_secGrpToNcType");
 
 
@@ -68,20 +74,21 @@ public class TC010_07_ApprovalGroup_NC extends ApplicationKeywords{
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		accessControl.checkElementMayPresentInGrid("Ok","Cancel","ncLoginIdRelationWarningModal");
-		
+		verifyRecordIsInserted("Login ID", loginIdwithMailID, "gridListContainer");
+
 		//WR-V-35484-0370.02
 		testStepInfo("WR-V-35484-0370.02");
 		administration.verifyApprovedGroupGridData("Login ID", loginIdwithMailID);
 		
 		//WR-V-35484-0370.03
 		testStepInfo("WR-V-35484-0370.03");
-		administration.verifyGridContainingCheckboxisDefaultValue("Primary NC Email Recipient", "true");	
+		administration.verifyGridContainingCheckboxDefaultValue("Primary NC Email Recipient", "true");	
 		//WR-V-35484-0370.04
 		testStepInfo("WR-V-35484-0370.04");
-		administration.verifyGridContainingCheckboxisDefaultValue("Use for NC Escalation", "true");	
+		administration.verifyGridContainingCheckboxDefaultValue("Use for NC Escalation", "true");	
 		//WR-V-35484-0370.05
 		testStepInfo("WR-V-35484-0370.05");
-		administration.verifyGridContainingCheckboxisDefaultValue("Applies To Approvals", "true");	
+		administration.verifyGridContainingCheckboxDefaultValue("Applies To Approvals", "true");	
 
 		//WR-V-35484-0370.08
 		testStepInfo("WR-V-35484-0370.08");
@@ -167,7 +174,7 @@ public class TC010_07_ApprovalGroup_NC extends ApplicationKeywords{
 
 		//WR-V-35484-0370.11
 		testStepInfo("WR-V-35484-0370.11");
-		administration.clickOnExistingColumn("Login ID",loginID3);
+		administration.clickOnExistingColumn("gridListContainer","Login ID",loginID3);
 		clickOnConfigurationButton("Delete","tab_secGrpToNcType");
 		administration.clickonDeletePopupButtoninApprovalGroup("Delete Record","Yes");
 
@@ -186,7 +193,7 @@ public class TC010_07_ApprovalGroup_NC extends ApplicationKeywords{
 		clickOnButton("Query");
 		administration.clickOnfindFormCheckBox("Select all");
 		administration.clickOnfindFormCheckBox("Select all");
-		administration.selectMultipleFromFindForm("findLoginIdQueryResult","Login Id",multipleLoginId,"findLoginIdQueryResult");
+		administration.selectMultipleFindFormdata("findLoginIdQueryResult","Login Id",multipleLoginId,"findLoginIdQueryResult");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		administration.verifyApprovedGroupGridData("Login ID", multipleLoginId);

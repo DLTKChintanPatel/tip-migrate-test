@@ -78,11 +78,11 @@ public class ApplicationKeywords extends APIKeywords {
 	}
 	
 	
-	public int getTableRowIndexs(String table, String tableHeader, String headerName,String expectedResult) {
+	public int getTableRowIndexs(String id, String tableHeader, String headerName,String expectedResult) {
 		int index = 1;
 		try { 
-			
-			int columnIndex = getTableColumnIndexs(table, tableHeader, headerName);
+			String table = "Table#xpath=//div[@id='"+id+"']";
+			int columnIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
 			WebElement tableXpath=findWebElement(table);
 			String rowvalue = "Rows#xpath=//tr[contains(@class,'dx-data-row')]//td["+columnIndex+"]";
 			List<WebElement> tableHeadersXpath = findWebElementsFrom(tableXpath, rowvalue);
@@ -90,19 +90,21 @@ public class ApplicationKeywords extends APIKeywords {
 	        for (WebElement element : tableHeadersXpath) {
 				String rowData = element.getText().trim();
 				if(rowData.equals("")) {
-					WebElement scrollBar = driver.findElement(By.xpath("//div[@id='tab_identification']//tr[contains(@class,'dx-data-row')][" + index + "]//td[" + columnIndex + "]"));
-					((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", scrollBar);
-						waitTime(2);
+					scrolltoElement(id, index, columnIndex);
 						rowData = element.getText().trim();
-				        if (rowData.contains(expectedResult)) {
-							break;
+				        if (rowData.equals(expectedResult)) {
+				        	/*WebElement scrolltoBegining = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
+							((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", scrolltoBegining);
+							*/break;
 						} else {
 							index++;
 						}
 				}
 				else {
-					if (rowData.contains(expectedResult)) {
-						break;
+					if (rowData.equals(expectedResult)) {
+						/*WebElement scrolltoBegining = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
+						((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", scrolltoBegining);
+						*/break;
 					} else {
 						index++;
 					}
@@ -119,7 +121,7 @@ public class ApplicationKeywords extends APIKeywords {
 	}
 	
 	
-	public int getTableColumnIndexs(String table, String tableHeader, String headerName) {
+	public int getTableColumnIndexs(String id, String table, String tableHeader, String headerName) {
 		int index = 1;
 		try { 
 			
@@ -130,10 +132,11 @@ public class ApplicationKeywords extends APIKeywords {
 				String textColumnHeader = element.getText().trim();
 				
 				if(textColumnHeader.equals("")) {
-					String element1 = ""+headerName+" field#xpath=//tipgrid//tr[contains(@class,'dx-data-row')]//td["+index+"]";
+					String element1 = ""+headerName+" field#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]//td["+index+"]";
 					moveToElement(element1);
 				        textColumnHeader = element.getText().trim();
 				        if (textColumnHeader.contains(headerName)) {
+				        	
 							break;
 						} else {
 							index++;
@@ -158,7 +161,7 @@ public class ApplicationKeywords extends APIKeywords {
 	}
 //TODO add id	
  public int getTableRowIndex(String fieldName) {
-		 String columnData ="Security Group Grid column data box#xpath= //tipgrid//td[contains(text(),'"+fieldName+"')]/..";
+		 String columnData ="Grid Row#xpath= //tipgrid//td[contains(text(),'"+fieldName+"')]/..";
 		 int inputValue = 0;
 		 if(isElementPresent(columnData)) {
 			WebElement columnDataValues=findWebElement(columnData);
@@ -182,7 +185,7 @@ public class ApplicationKeywords extends APIKeywords {
 	 */
 	public void clickOnButton(String buttonName) {
 		try {
-			String buttonXpath = "" + buttonName + " Button#xpath=//button[contains(text(),'" + buttonName + "')]";
+			String buttonXpath = "" + buttonName + " Button#xpath=//button[normalize-space(text())='" + buttonName + "']";
 			if (isElementDisplayed(buttonXpath)) {
 				clickOn(buttonXpath);
 			} else {
@@ -270,6 +273,18 @@ public class ApplicationKeywords extends APIKeywords {
 		}
 	}
 	
+	public void scrolltoElement(String id, int rowIndex, int columnIndex) {
+		
+		try {
+			WebElement scrolltoElement = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')][" + rowIndex + "]//td[" + columnIndex + "]"));
+			((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", scrolltoElement);
+				}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+		
+	}
+	
 	public void clickOnConfigurationButton(String titleName,String id) {
 
 		String buttonXpath = ""+titleName+" Button#xpath=//div[@id='"+id+"']//button[@title='"+titleName+"']";
@@ -298,7 +313,7 @@ public class ApplicationKeywords extends APIKeywords {
 			int coloumnheaderIndex = getTableColumnIndex(table,GOR.tableHeader, headerName);
 			List < WebElement > tableRows = getTableRows(table,GOR.tableHeader);
 			if (!tableRows.isEmpty()) {
-				int rowIndex = getTableRowIndexs(table, GOR.tableHeader, headerName, expectedResult);
+				int rowIndex = getTableRowIndexs(gridId, GOR.tableHeader, headerName, expectedResult);
 
 				for (WebElement tableRow: tableRows) {
 					actualResult = tableRow.findElement(By.xpath("//div[@id='"+gridId+"']//tr[contains(@class,'dx-data-row')][" + rowIndex + "]/td[" + coloumnheaderIndex + "]")).getText().trim();

@@ -31,7 +31,7 @@ public class TC002_01 extends ApplicationKeywords {
 			accessControl.enterQueryDetails(fieldName, inputData);
 			clickOnButton("Ok");
 			accessControl.validateQueryDetails(fieldName, inputData);
-			clickOnTab("QUERY");
+			clickOnTab("Query");
 			waitTime(4);
 			clickOnButton("Clear");
 		} catch (Exception e) {

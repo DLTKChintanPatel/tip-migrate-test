@@ -72,9 +72,12 @@ public class TC010_01_General extends ApplicationKeywords{
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Approval Group");
-
+		clickOnAccessControlTab("Approval Group");
+		accessControl.verifyButtonisDisabled("New","pageContent");
+		
 		//WR-V-35484-0300.03
 		testStepInfo("WR-V-35484-0300.03");
+		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
@@ -92,6 +95,7 @@ public class TC010_01_General extends ApplicationKeywords{
 		administration.enterDatainInputBox("Approval Group",approvalGroup,"reporting");
 		clickOnButton("Ok");
 		administration.verifyQueryDataisSameasinListTabinApproval("Approval Group", approvalGroup);
+		
 		//WR-V-35484-0300.12
 		testStepInfo("WR-V-35484-0300.12");
 		clickOnTab("List");
@@ -100,7 +104,7 @@ public class TC010_01_General extends ApplicationKeywords{
 		administration.enterDatainInputBox("Description",newApprovalGroupDescription,"reporting");
 		clickOnConfigurationButton("Save","pageContent");
 		clickOnTab("List");
-		administration.verifyuserMayCreateRecord("tab_identification", newApprovalGroup);
+		administration.verifyuserMayCreateRecord("tab_identification", newApprovalGroup, "Approval Group");
 		
 		//WR-V-35484-0300.13
 		testStepInfo("WR-V-35484-0300.13");
@@ -118,7 +122,7 @@ public class TC010_01_General extends ApplicationKeywords{
 		clickOnButton("Reactivate");
 		clickOnTab("QUERY");
 		administration.enterDatainInputBox("Approval Group",newApprovalGroup,"reporting");
-		administration.clickOnActiveCheckboxtoActive("Active");
+		administration.clickOnInActiveCheckbox("Active");
 		clickOnButton("Ok");
 		administration.verifyListRecords("Active","tab_identification");
 		clickOnTab("QUERY");
