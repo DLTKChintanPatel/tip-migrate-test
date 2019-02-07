@@ -249,4 +249,9 @@ public class RICriteriaRequestDTO extends RequestDTO {
         return message;
     }
 
+    @Override
+    public String toString() {
+        return "RICriteriaRequestDTO{" + "businessUnit=" + businessUnit + ", risn=" + risn + ", initialize=" + initialize + ", preview=" + preview + ", partRevision=" + partRevision + ", manufacturer=" + manufacturer + ", factoryCode=" + factoryCode + ", location=" + location + ", supplier=" + supplier + ", siteCode=" + siteCode + ", iitype=" + iitype + ", reinspect=" + reinspect + ", serialList=" + serialList + ", receiverNum=" + receiverNum + ", partNumber=" + partNumber + ", partGroup=" + partGroup + ", poNumber=" + poNumber + ", lineNumber=" + lineNumber + ", commRefNum=" + commRefNum + ", partFamily=" + partFamily + ", lotQty=" + lotQty + ", customerNumber=" + customerNumber + ", warehouse=" + warehouse + ", userAcceptedWarnings=" + userAcceptedWarnings + '}';
+    }
+
 }

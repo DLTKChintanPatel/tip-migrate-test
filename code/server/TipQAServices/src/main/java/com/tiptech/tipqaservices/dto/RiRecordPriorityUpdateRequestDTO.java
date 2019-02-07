@@ -31,4 +31,10 @@ public class RiRecordPriorityUpdateRequestDTO extends BaseRequestDTO {
     public void setInspPriority(String inspPriority) {
         this.inspPriority = inspPriority;
     }
+
+    @Override
+    public String toString() {
+        return "RiRecordPriorityUpdateRequestDTO{" + "risn=" + risn + ", inspPriority=" + inspPriority + '}';
+    }
+    
 }

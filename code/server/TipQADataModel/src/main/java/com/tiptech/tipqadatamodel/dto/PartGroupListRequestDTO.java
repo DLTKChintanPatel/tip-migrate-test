@@ -50,4 +50,10 @@ public class PartGroupListRequestDTO extends BaseRequestDTO{
     public void setClauseCode(String clauseCode) {
         this.clauseCode = clauseCode;
     }
+
+    @Override
+    public String toString() {
+        return "PartGroupListRequestDTO{" + "partGroup=" + partGroup + ", partGroupDesc=" + partGroupDesc + ", RStatus=" + RStatus + ", clauseCode=" + clauseCode + '}';
+    }
+    
 }

@@ -82,4 +82,10 @@ public class ListCommCodeRequestDTO extends BaseRequestDTO {
         return result;
     }
 
+    @Override
+    public String toString() {
+        return "ListCommCodeRequestDTO{" + "commRefNum=" + commRefNum + ", commDesc=" + commDesc + ", RStatus=" + RStatus + ", opportunityCount=" + opportunityCount + ", loginId=" + loginId + ", clauseCode=" + clauseCode + '}';
+    }
+    
+
 }

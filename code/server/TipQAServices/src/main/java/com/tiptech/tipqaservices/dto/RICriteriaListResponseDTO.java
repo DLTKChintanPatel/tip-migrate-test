@@ -18,4 +18,10 @@ public class RICriteriaListResponseDTO extends BaseDTO{
     public void setRiCriteriaRecords(List<RICriteriaRecordDTO> riCriteriaRecords) {
         this.riCriteriaRecords = riCriteriaRecords;
     }
+
+    @Override
+    public String toString() {
+        return "RICriteriaListResponseDTO{" + "riCriteriaRecords=" + riCriteriaRecords + '}';
+    }
+    
 }

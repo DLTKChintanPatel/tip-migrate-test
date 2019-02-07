@@ -22,4 +22,10 @@ public class PartGroupListResponseDTO extends BaseDTO{
     public void setPartGroupList(List<PartGroupDTO> partGroupList) {
         this.partGroupList = partGroupList;
     }
+
+    @Override
+    public String toString() {
+        return "PartGroupListResponseDTO{" + "partGroupList=" + partGroupList + '}';
+    }
+    
 }

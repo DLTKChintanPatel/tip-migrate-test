@@ -314,6 +314,11 @@ public class RiMaster  extends DomainBase {
     public void setIsSamplingModified(Boolean isSamplingModified) {
         this.isSamplingModified = isSamplingModified;
     }
+
+    @Override
+    public String toString() {
+        return "RiMaster{" + "riMasterPk=" + riMasterPk + ", partNumber=" + partNumber + ", partRevision=" + partRevision + ", supplier=" + supplier + ", manufacturer=" + manufacturer + ", useAsSkipLot=" + useAsSkipLot + ", lotsSkipped=" + lotsSkipped + ", skipFrequency=" + skipFrequency + ", lastSkipDate=" + lastSkipDate + ", lastSkipSn=" + lastSkipSn + ", lastInspection=" + lastInspection + ", overrideDays=" + overrideDays + ", qualLotsReq=" + qualLotsReq + ", qualLotsCompl=" + qualLotsCompl + ", qualDays=" + qualDays + ", useAsFirstRcpt=" + useAsFirstRcpt + ", firstDate=" + firstDate + ", forceFOnNextR=" + forceFOnNextR + ", changeDate=" + changeDate + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + ", skipWhoMod=" + skipWhoMod + ", skipDateMod=" + skipDateMod + ", skipRev=" + skipRev + ", frstRcptWhoMod=" + frstRcptWhoMod + ", frstRcptDateMod=" + frstRcptDateMod + ", frstRcptRev=" + frstRcptRev + ", allowSkipLotTmpl=" + allowSkipLotTmpl + ", skipChngReason=" + skipChngReason + ", partFamily=" + partFamily + ", siteCode=" + siteCode + ", isFirstReceiptModified=" + isFirstReceiptModified + ", isSkipLotModified=" + isSkipLotModified + ", isSamplingModified=" + isSamplingModified + '}';
+    }
     
     
 

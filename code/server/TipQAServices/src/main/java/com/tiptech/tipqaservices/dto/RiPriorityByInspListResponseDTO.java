@@ -16,4 +16,10 @@ public class RiPriorityByInspListResponseDTO extends BaseDTO {
     public void setRiPriorityByInspList(List<RiPriorityByInspDTO> riPriorityByInspList) {
         this.riPriorityByInspList = riPriorityByInspList;
     }
+
+    @Override
+    public String toString() {
+        return "RiPriorityByInspListResponseDTO{" + "riPriorityByInspList=" + riPriorityByInspList + '}';
+    }
+    
 }

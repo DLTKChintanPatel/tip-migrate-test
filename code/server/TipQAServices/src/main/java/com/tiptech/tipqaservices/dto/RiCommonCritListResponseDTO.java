@@ -34,5 +34,10 @@ public class RiCommonCritListResponseDTO extends BaseDTO{
     public void setRiCommCritHistList(List<RiCommCritHist> riCommCritHistList) {
         this.riCommCritHistList = riCommCritHistList;
     }
+
+    @Override
+    public String toString() {
+        return "RiCommonCritListResponseDTO{" + "riCommCritList=" + riCommCritList + ", riCommCritHistList=" + riCommCritHistList + '}';
+    }
    
 }

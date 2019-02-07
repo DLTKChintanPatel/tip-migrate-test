@@ -87,4 +87,9 @@ public class RITransactListRequestDTO extends RequestDTO {
         return message;
     }
 
+    @Override
+    public String toString() {
+        return "RITransactListRequestDTO{" + "risn=" + risn + ", businessUnit=" + businessUnit + ", transactList=" + transactList + ", userAcceptedWarnings=" + userAcceptedWarnings + ", serialOnly=" + serialOnly + ", deleteMissing=" + deleteMissing + '}';
+    }
+
 }

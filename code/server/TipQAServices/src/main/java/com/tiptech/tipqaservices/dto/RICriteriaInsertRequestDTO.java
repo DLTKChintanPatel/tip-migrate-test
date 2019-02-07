@@ -60,4 +60,9 @@ public class RICriteriaInsertRequestDTO extends RequestDTO {
         return message;
     }
 
+    @Override
+    public String toString() {
+        return "RICriteriaInsertRequestDTO{" + "businessUnit=" + businessUnit + ", risn=" + risn + ", commonCriteria=" + commonCriteria + '}';
+    }
+
 }

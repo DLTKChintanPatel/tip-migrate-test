@@ -46,4 +46,9 @@ public class RICriteriaAuxRequestDTO extends RequestDTO {
         return message;
     }
 
+    @Override
+    public String toString() {
+        return "RICriteriaAuxRequestDTO{" + "businessUnit=" + businessUnit + ", risn=" + risn + '}';
+    }
+
 }
