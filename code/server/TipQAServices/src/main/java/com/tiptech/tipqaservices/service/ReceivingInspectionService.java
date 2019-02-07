@@ -1,4 +1,4 @@
-// LINT_TAG 4ADDD1BBC6AA3DB96E30C0C2A5E573E46106F3C5F272BC64449E1536044EA218
+// LINT_TAG 93D193935E9AFF570F67979989A68754FA7CE59B07B97EA0741C870D9595D9FE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1024,6 +1024,8 @@ public class ReceivingInspectionService {
             String useSorPorB = riSetup.getUseSupOrPnCert();
             String vendCert = certs[0];
             String partCert = certs[1];
+//            When checked (T)rue criteria applies to both Certified and non Certified Part Numbers or Suppliers as identified in Supplier Master.
+//            When unchecked (F)alse, criteria does not apply to Certified Part Numbers or Suppliers as identified in Supplier Master.
             if("S".equals(useSorPorB)) {
                 if("T".equals(vendCert)) {
                     critReq.setAppliesToCertify("T");
@@ -2391,7 +2393,7 @@ public class ReceivingInspectionService {
         boolean fail = !resultPair.isSuccessful;
 
         if(validationType == ValidationType.Lookup) {
-            fail = fail && !warningsAccepted.contains(name);
+            fail = fail && warningsAccepted != null && !warningsAccepted.contains(name);
         }
 
         String[] pair = {validationType.getText(), resultPair.getMessage()};
