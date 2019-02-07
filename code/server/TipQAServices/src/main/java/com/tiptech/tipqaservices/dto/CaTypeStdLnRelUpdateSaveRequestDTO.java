@@ -45,4 +45,10 @@ public class CaTypeStdLnRelUpdateSaveRequestDTO extends BaseRequestDTO {
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CaTypeStdLnRelUpdateSaveRequestDTO{" + "caTypeStdLnRelRecord=" + caTypeStdLnRelRecord + ", isNew=" + isNew + '}';
+    }
+    
 }

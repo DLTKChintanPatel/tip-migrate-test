@@ -24,4 +24,9 @@ public class LocationCodeListResponseDTO extends BaseDTO{
         this.locCodeList = locCodeList;
     }
 
+    @Override
+    public String toString() {
+        return "LocationCodeListResponseDTO{" + "locCodeList=" + locCodeList + '}';
+    }
+
 }

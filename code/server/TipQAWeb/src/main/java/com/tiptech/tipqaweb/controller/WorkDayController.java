@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DateRequestDTO;
 import com.tiptech.tipqaservices.dto.DateResponseDTO;
 import com.tiptech.tipqaservices.util.NextDateInRange;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import java.util.Date;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -29,7 +30,8 @@ public class WorkDayController {
 
     @Autowired
     private DateUtils dateUtils;
-
+    
+    @Loggable
     @RequestMapping(value = "/getNextDateInRange", method = RequestMethod.PUT)
     public DateResponseDTO getNextDateInRange(@RequestBody DateRequestDTO request) {
         DateResponseDTO response = null;

@@ -24,5 +24,11 @@ public class CaTypeFactoryCdRelListResponseDTO extends BaseDTO{
     public void setCaTypeFactoryCdRelList(List<CaTypeFactoryCdRelDTO> caTypeFactoryCdRelList) {
         this.caTypeFactoryCdRelList = caTypeFactoryCdRelList;
     }
+
+    @Override
+    public String toString() {
+        return "CaTypeFactoryCdRelListResponseDTO{" + "caTypeFactoryCdRelList=" + caTypeFactoryCdRelList + '}';
+    }
     
+
 }

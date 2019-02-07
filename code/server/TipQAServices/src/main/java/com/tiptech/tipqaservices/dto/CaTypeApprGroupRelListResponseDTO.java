@@ -24,5 +24,10 @@ public class CaTypeApprGroupRelListResponseDTO extends BaseDTO{
     public void setCaTypeApprGroupRelList(List<CaTypeApprGroupRelDTO> caTypeApprGroupRelList) {
         this.caTypeApprGroupRelList = caTypeApprGroupRelList;
     }
+
+    @Override
+    public String toString() {
+        return "CaTypeApprGroupRelListResponseDTO{" + "caTypeApprGroupRelList=" + caTypeApprGroupRelList + '}';
+    }
     
 }

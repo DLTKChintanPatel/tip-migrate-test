@@ -25,4 +25,9 @@ public class CaTypeCategoryCdRelUpdateSaveResponseDTO extends BaseDTO {
         this.caTypeCategoryCdRelRecord = caTypeCategoryCdRelRecord;
     }
 
+    @Override
+    public String toString() {
+        return "CaTypeCategoryCdRelUpdateSaveResponseDTO{" + "caTypeCategoryCdRelRecord=" + caTypeCategoryCdRelRecord + '}';
+    }
+    
 }

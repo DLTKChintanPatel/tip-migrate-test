@@ -25,4 +25,10 @@ public class CaTypeStdLnRelUpdateSaveResponseDTO extends BaseDTO {
         this.caTypeStdLnRelRecord = caTypeStdLnRelRecord;
     }
 
+    @Override
+    public String toString() {
+        return "CaTypeStdLnRelUpdateSaveResponseDTO{" + "caTypeStdLnRelRecord=" + caTypeStdLnRelRecord + '}';
+    }
+    
+
 }

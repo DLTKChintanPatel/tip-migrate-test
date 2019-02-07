@@ -25,4 +25,9 @@ public class CaTypeCorrectCdRelUpdateSaveResponseDTO extends BaseDTO {
         this.caTypeCorrectCdRelRecord = caTypeCorrectCdRelRecord;
     }
 
+    @Override
+    public String toString() {
+        return "CaTypeCorrectCdRelUpdateSaveResponseDTO{" + "caTypeCorrectCdRelRecord=" + caTypeCorrectCdRelRecord + '}';
+    }
+
 }

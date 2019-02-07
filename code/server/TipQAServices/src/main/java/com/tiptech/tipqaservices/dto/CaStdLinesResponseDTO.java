@@ -22,5 +22,11 @@ public class CaStdLinesResponseDTO extends BaseDTO{
     public void setStandardTexts(List<CaStdLines> standardTexts) {
         this.standardTexts = standardTexts;
     }
+
+    @Override
+    public String toString() {
+        return "CaStdLinesResponseDTO{" + "standardTexts=" + standardTexts + '}';
+    }
+    
     
 }

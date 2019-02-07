@@ -24,5 +24,11 @@ public class CaTypeDefectLocRelListResponseDTO extends BaseDTO{
     public void setCaTypeDefectLocRelList(List<CaTypeDefectLocRelDTO> caTypeDefectLocRelList) {
         this.caTypeDefectLocRelList = caTypeDefectLocRelList;
     }
+
+    @Override
+    public String toString() {
+        return "CaTypeDefectLocRelListResponseDTO{" + "caTypeDefectLocRelList=" + caTypeDefectLocRelList + '}';
+    }
+    
     
 }

@@ -25,4 +25,10 @@ public class CaTypeDefectLocRelUpdateSaveResponseDTO extends BaseDTO {
         this.caTypeDefectLocRelRecord = caTypeDefectLocRelRecord;
     }
 
+    @Override
+    public String toString() {
+        return "CaTypeDefectLocRelUpdateSaveResponseDTO{" + "caTypeDefectLocRelRecord=" + caTypeDefectLocRelRecord + '}';
+    }
+
+
 }

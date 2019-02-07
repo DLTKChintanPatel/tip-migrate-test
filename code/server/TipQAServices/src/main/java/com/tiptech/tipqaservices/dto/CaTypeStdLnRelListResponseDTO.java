@@ -24,5 +24,11 @@ public class CaTypeStdLnRelListResponseDTO extends BaseDTO{
     public void setCaTypeStdLnRelList(List<CaTypeStdLnRelDTO> caTypeStdLnRelList) {
         this.caTypeStdLnRelList = caTypeStdLnRelList;
     }
+
+    @Override
+    public String toString() {
+        return "CaTypeStdLnRelListResponseDTO{" + "caTypeStdLnRelList=" + caTypeStdLnRelList + '}';
+    }
+    
     
 }

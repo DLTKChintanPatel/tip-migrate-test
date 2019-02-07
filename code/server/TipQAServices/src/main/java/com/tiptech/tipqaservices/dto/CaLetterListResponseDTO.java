@@ -24,4 +24,10 @@ public class CaLetterListResponseDTO extends BaseDTO{
     public void setCaLetterList(List<CaLetterDTO> caLetterList) {
         this.caLetterList = caLetterList;
     }
+
+    @Override
+    public String toString() {
+        return "CaLetterListResponseDTO{" + "caLetterList=" + caLetterList + '}';
+    }
+
 }

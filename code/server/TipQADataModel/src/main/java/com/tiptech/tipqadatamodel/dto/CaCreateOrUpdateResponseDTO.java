@@ -114,4 +114,10 @@ public class CaCreateOrUpdateResponseDTO extends BaseDTO{
     public void setMessage(String message) {
         this.message = message;
     }
+
+    @Override
+    public String toString() {
+        return "CaCreateOrUpdateResponseDTO{" + "isSuccess=" + isSuccess + ", caRecord=" + caRecord + ", CaCategories=" + CaCategories + ", caProcessCodes=" + caProcessCodes + ", caDefectLocation=" + caDefectLocation + ", caCode=" + caCode + ", caCauseCodes=" + caCauseCodes + ", riskAssessmentLevels=" + riskAssessmentLevels + ", subtierSuppliers=" + subtierSuppliers + '}';
+    }
+
 }

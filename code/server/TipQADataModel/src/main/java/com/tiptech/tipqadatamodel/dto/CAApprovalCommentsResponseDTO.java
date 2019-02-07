@@ -17,6 +17,12 @@ public class CAApprovalCommentsResponseDTO extends BaseDTO{
     public void setCaRecord(Correct caRecord) {
         this.caRecord = caRecord;
     }
+
+    @Override
+    public String toString() {
+        return "CAApprovalCommentsResponseDTO{" + "caRecord=" + caRecord + '}';
+    }
+    
     
     
 }

@@ -45,4 +45,10 @@ public class CaTypeTaskPlanTempRelUpdateSaveRequestDTO extends BaseRequestDTO {
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CaTypeTaskPlanTempRelUpdateSaveRequestDTO{" + "caTypeTaskPlanTempRelRecord=" + caTypeTaskPlanTempRelRecord + ", isNew=" + isNew + '}';
+    }
+    
 }

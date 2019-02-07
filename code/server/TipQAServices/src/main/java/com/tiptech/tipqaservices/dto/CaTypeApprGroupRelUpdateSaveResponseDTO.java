@@ -25,4 +25,10 @@ public class CaTypeApprGroupRelUpdateSaveResponseDTO extends BaseDTO {
         this.caTypeApprGroupRelRecord = caTypeApprGroupRelRecord;
     }
 
+    @Override
+    public String toString() {
+        return "CaTypeApprGroupRelUpdateSaveResponseDTO{" + "caTypeApprGroupRelRecord=" + caTypeApprGroupRelRecord + '}';
+    }
+    
+
 }

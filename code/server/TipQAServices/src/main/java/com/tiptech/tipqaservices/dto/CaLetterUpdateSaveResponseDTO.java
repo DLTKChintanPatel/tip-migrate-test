@@ -24,4 +24,10 @@ public class CaLetterUpdateSaveResponseDTO extends BaseDTO {
     public void setCaLetterRecord(CaLetterDTO caLetterRecord) {
         this.caLetterRecord = caLetterRecord;
     }
+
+    @Override
+    public String toString() {
+        return "CaLetterUpdateSaveResponseDTO{" + "caLetterRecord=" + caLetterRecord + '}';
+    }
+    
 }

@@ -24,5 +24,10 @@ public class CaApprovalsListResponseDTO  extends BaseDTO {
     public void setApprovalsResponseDTO(List<CaAppr> ApprovalsResponseDTO) {
         this.ApprovalsResponseDTO = ApprovalsResponseDTO;
     }
+
+    @Override
+    public String toString() {
+        return "CaApprovalsListResponseDTO{" + "ApprovalsResponseDTO=" + ApprovalsResponseDTO + '}';
+    }
     
 }

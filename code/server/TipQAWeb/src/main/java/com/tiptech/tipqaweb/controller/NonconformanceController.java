@@ -1132,7 +1132,8 @@ public class NonconformanceController {
         }
         return response;
     }
-
+    
+    //@Loggable
     @RequestMapping(value = "/nc/validateAssignTo", method = RequestMethod.PUT)
     public @ResponseBody
     BaseDTO validateAssignToDataForNc(@RequestBody NcBaseDTO request) {
