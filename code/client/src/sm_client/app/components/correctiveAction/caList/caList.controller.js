@@ -1,4 +1,4 @@
-// LINT_TAG DD42681903AC611244F86C02E766C839A17277822447B9BD14BDC3BA6E0EA568
+// LINT_TAG E332523A572F92A056439942D4B36EF883A869499BE1480EECB9D16CB47EEBA1
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -6,8 +6,8 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../grid/grid.controller';
 
 class CaListController extends CorrectiveActionController {
-    constructor ( caListService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'caList', dataService, correctiveactiondomain, caListService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( caListService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super( 'caList', dataService, correctiveactiondomain, caListService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;

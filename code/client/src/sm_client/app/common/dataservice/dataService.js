@@ -1,4 +1,4 @@
-// LINT_TAG 27CE21D339E3EDA8257987ECD8A75E20E6FEF7C103F296649DEF623E8F6A22D9
+// LINT_TAG 4FA892C15E87DE5221DBB10DC3D6C4CDB9DFF3187F209AC5539EBBDE539CBEE3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6299,6 +6299,10 @@ class DataService {
 
     saveOrUpdateShopFloorExecutionModule(params) {
         return this.doPut('saveshopfloorexecutionmoduledata', params);
+    }
+    
+    reverseCa(params) {
+        return this.doPut('ca/reverse', params);
     }
 
     static factory($q, $http, restService) {

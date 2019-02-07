@@ -1,4 +1,4 @@
-// LINT_TAG A9A4EA637163F8769A9D946104E89592D8A7D0634A8BC895AF874DD66732187B
+// LINT_TAG B7B13E3F416036499BFEBAB892F56B4F9D3F7C559F7AF13B393EF4D2A5CDAAE4
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -7,8 +7,8 @@ import { getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class CaTaskPlanController extends CorrectiveActionController {
-    constructor ( caTaskPlanService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $compile, $location, $timeout, $filter ) {
-        super( 'caTaskPlan', dataService, correctiveactiondomain, caTaskPlanService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( caTaskPlanService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $compile, $location, $timeout, $filter, messageDialogBoxService) {
+        super( 'caTaskPlan', dataService, correctiveactiondomain, caTaskPlanService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
         this.fromState = $stateParams.fromState;
         this.state = $state;
         this.caTaskPlanService = caTaskPlanService;
