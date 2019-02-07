@@ -9132,3 +9132,5 @@ BY_DEPARTMENT = By Department
 SUPERVISED_BY = Supervised By
 SHOP_FLOOR_USER_PERSONNEL_TYPE = Shop Floor User Personnel Type
 LINKED_SEQUENCE_NUMBER = Linked Sequence Number
+ALLOW_DM_CATEGORY_CODE_ON_THE_AVAILABLE_ON_DM_VIEWER_QUERY_DROPDOWN = Allow DM Category Code to be available on the DM Viewer Query dropdown selections when the user is not logged in
+PLEASE_ENTER_A_DM_CATEGORY_CODE_BEFORE_CONTINUING = Please Enter a DM Category Code before continuing.
