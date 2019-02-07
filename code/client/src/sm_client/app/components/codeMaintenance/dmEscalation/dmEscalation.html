@@ -2,28 +2,22 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowFirst() || vm.domain.disabledNavigationBar || vm.domain.viewOnly"
-                    ng-click="vm.firstRecord()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev() || vm.domain.disabledNavigationBar || vm.domain.viewOnly"
-                    ng-click="vm.prevRecord()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext() || vm.domain.disabledNavigationBar || vm.domain.viewOnly"
-                    ng-click="vm.nextRecord()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowLast() || vm.domain.disabledNavigationBar || vm.domain.viewOnly"
-                    ng-click="vm.lastRecord()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.escalationDataEdited == false || vm.domain.viewOnly"
-                    ng-click="vm.saveEscalationData()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.canSaveOrCancel()" ng-click="vm.saveEscalationData()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.domain.escalationDataEdited == false || vm.domain.viewOnly"
-                    ng-click="vm.rowCancelChanges()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.canSaveOrCancel()" ng-click="vm.rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
@@ -56,18 +50,4 @@
         </div>
     </div>
     <ui-view></ui-view>
-</div>
-
-<!-- General routing Warning -->
-<div class="modal" id="dmEscalationWarningModal" style="z-index:4000;" tabindex="1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
 </div>

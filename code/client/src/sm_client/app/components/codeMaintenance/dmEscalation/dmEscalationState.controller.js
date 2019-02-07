@@ -1,17 +1,17 @@
-// LINT_TAG 6D8E9A65CA2EF42CE5B27E78A054BF3C1D46828BA5AADFA51750958DCEC2339E
+// LINT_TAG A782928AAD452FB2D58E31E9DFC4CFCE8E4A11615E05AE077BDB626503D66B55
 'use strict';
 import $log from 'hlog';
 import DMEscalationController from './dmEscalation.controller';
 
-class DMEscalationStateController extends DMEscalationController{
-      constructor(dataService, dmescalationdomain,dmescalationservice, $state, $stateParams, $q, $scope, $timeout){
-        super('dmEscalation', dataService, dmescalationdomain,dmescalationservice, $state, $stateParams, $q, $scope, $timeout);
+class DMEscalationStateController extends DMEscalationController {
+    constructor(dataService, dmescalationdomain, dmescalationservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('dmEscalation', dmescalationservice, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
-    }   
+    }
     activate() {
-        super.activate();        
-    }    
+        super.activate();
+    }
 }
 
 export default DMEscalationStateController;

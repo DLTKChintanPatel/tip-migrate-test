@@ -1,4 +1,4 @@
-// LINT_TAG 6F2ED035C29CB482C54F5192AA200109DC5ABEA132922DD95F2B4E27336E79D9
+// LINT_TAG 75ABCE02D5E8C86EA05B30FB87C81ED0F41388CE542F0D36302B47F16BE5893C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6311,6 +6311,22 @@ class DataService {
     
     reverseCa(params) {
         return this.doPut('ca/reverse', params);
+    }
+
+    findDmNumberList(params) {
+        return this.doPut('find/getDmNumberList', params);
+    }
+
+    findDmTypeList(params) {
+        return this.doPut('find/getDmTypeList', params);
+    }
+
+    getDmEscalationList(params) {
+        return this.doPut('dm/getDmEscalationList', params);
+    }
+
+    updateDmEscalationRecord(params) {
+        return this.doPut('dm/updateDmEscalationRecord', params);
     }
 
     static factory($q, $http, restService) {

@@ -1,145 +1,67 @@
-// LINT_TAG CEE4300DB3B96261D2AC83C562AEFB85114B744CE071BFA56E051FAE4C26E775
+// LINT_TAG 21B1E57B5AB79CD57BE7C0E4D29E5F6E99F82D764E0B8855A3117A4173F853F8
 'use strict';
-import $log from 'hlog';
 import dmEscalationController from '../dmEscalation.controller';
-import GridController from '../../../grid/grid.controller';
-import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
-import { openDmTypeFindForm } from '../../../common/dmTypeFindForm/dmTypeFindForm.controller.js';
 
 class dmEscalationResultController extends dmEscalationController {
-    constructor(dmEscalationResultService, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $compile, $timeout) {
-        super('dmEscalationResult', dataService, dmescalationdomain, dmEscalationResultService, $state, $stateParams, $q, $scope, $timeout);
-        // super.activate();
-        this.dataService = dataService;
+    constructor(dmEscalationResultService, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $location, $timeout, dmescalationservice, messageDialogBoxService) {
+        super("dmEscalationFormView", dmescalationservice, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
-        this.$compile = $compile;
-        this.domain = dmescalationdomain;
+        this.location = $location;
+        this.$state = $state;
+        this.fromState = $stateParams.fromState;
         this.dmEscalationResultService = dmEscalationResultService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.domain.escalationDataEdited = false;
-        this.domain.disabledNavigationBar = false;
-        if (!this.vari) {
-            this.initLanguage($timeout);
-        }
-        if(this.domain.selectedEscalation){
-            this.resultObject = this.domain.selectedEscalation;
-            this.copySelectedEscalation = this.domain.selectedEscalation;
-            this.nextEscDate = this.frmtDateToDate( this.resultObject.nextEscDate , true);
-            this.lastEscLoginid = this.resultObject.lastEscLoginid;
-        }
-        var self = this;
-        $scope.$on('NONCONFORM_CHANGED', function (event, arg) {
-            self.resultObject = self.domain.selectedEscalation;
-            self.nextEscDate = self.frmtDateToDate( self.resultObject.nextEscDate, true );
-            self.lastEscLoginid = self.resultObject.lastEscLoginid;
-            self.domain.escalationDataEdited = false;
+        this.parentScope = $scope.$parent.$parent.vm;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.timeout = $timeout;
+        this.record = this.convertStringToDate(this.domain.currentSelectedRecord);
+        $scope.$on('DM_ESCALATION_RECORD_CHANGED', () => {
+            this.record = this.convertStringToDate(this.domain.currentSelectedRecord);
         });
-
-        $scope.$on('SAVE_ESCALATION_DATA', function (event, arg) {
-            self.saveEscalationResultData();
-            self.domain.disabledNavigationBar = false;
+        $scope.$on('DM_ESCALATION_CANCEL_CHANGES', () => {
+            this.cancelChanges();
         });
-
-        $scope.$on('CANCEL_ESCALATION_UPDATE', function (event, arg) {
-            self.resultObject = self.copySelectedEscalation;
-            self.nextEscDate = self.frmtDateToDate( self.resultObject.nextEscDate, true );
-            self.lastEscLoginid = self.resultObject.lastEscLoginid;
-            self.domain.escalationDataEdited = false;
-            self.domain.disabledNavigationBar = false;
+        $scope.$on('DM_ESCALATION_RECORD_SAVE', () => {
+            this.saveRecord();
         });
+    }
 
-
-        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
-            if (self.domain.escalationDataEdited) {
-                event.preventDefault();
-                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                angular.element('#dmEscalationWarningModal').modal('show');
-            }
-        }); 
-
-        $scope.$on('tip:logout', () => {
-            $log.info("dmEscalationResult tip:logout");
-            self.removeOrAddListeners(false);
-            var doLogout = self.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                self.logout(true);
+    saveRecord() {
+        let params = {
+            dmDocument: this.convertDateToString(this.record),
+            businessUnit: this.userData.businessUnit
+        };
+        this.dmEscalationResultService.updateRecord(params).then(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
             } else {
-                self.springlogout();
+                let dmDocument = angular.copy(data.dmDocument);
+                let index = this.domain.originalGridData.findIndex(row => angular.equals(row, this.domain.currentSelectedRecord));
+                if (index != -1) {
+                    this.domain.originalGridData[index] = dmDocument;
+                }
+                if (angular.equals(this.domain.currentGridDataResults[this.domain.currentRecordIndex], this.domain.currentSelectedRecord)) {
+                    this.domain.currentGridDataResults[this.domain.currentRecordIndex] = dmDocument;
+                }
+                this.domain.currentSelectedRecord = dmDocument;
+                this.record = data.dmDocument;
+                this.domain.recordEdited = false;
+                this.record = this.convertStringToDate(this.domain.currentSelectedRecord);
             }
         });
     }
 
-    escalationUpdated(){
-        this.domain.escalationDataEdited = true;
-        this.domain.disabledNavigationBar = true;
+    cancelChanges() {
+        this.domain.recordEdited = false;
+        this.record = angular.copy(this.domain.currentSelectedRecord);
     }
 
-    saveEscalationResultData() {
-        $log.info("saveEscalationResultData", this.queryData);
-        let params = angular.copy(this.resultObject);
-        var self = this;
-        this.dataService.updateDmVoidDocument(params).then( data=>{
-            $log.info("updateDmVoidDocument - doVoid", data);
-            if ( data.message ) {
-                self.warningMessage = self.getVariMessage(data.message);
-                angular.element('#warningMessNcVoidForm').modal('show');
-            } else {
-                if ( data.success ) {
-                    // self.removeCurrentRecord();
-                    // if (self.domain.currentVoidIndex > -1) {
-                    //     this.navigateToPage("ncvoidlist", null, true);
-                    // } else {
-                    //     this.navigateToPage("ncvoidquery", null, true);
-                    // }
-                    this.$state.go('app.dmescalation.dmescalationresult');
-                }
-            }
-        });
+    fieldReadOnly() {
+        return this.domain.screenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRecord) || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
     }
 
-    
-    //Find Form Start
-    openLoginIdFindForm() {
-        angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this, false);
+    drilldownEscalationId() {
+        this.viewInfoDrilldown(this.domain.currentSelectedRecord.lastEscLoginid, this.vari[0].LAST_ESC_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
-
-    loginIdFindFormGridClickOK(data) {
-        angular.element('#loginIdQuery').modal('hide');
-            this.resultObject.lastEscLoginid = data[0].loginId;
-    }
-    //Find Form End
-
-    validateEscalationId(deffered) {
-        if(this.domain.escalationDataEdited && this.lastEscLoginid) {
-            let params = {
-                "loginId":      this.lastEscLoginid,
-                "businessUnit": this.userData.businessUnit
-            }
-            this.dmEscalationResultService.validateAssignToDataForNc( params ).then( data =>{
-                if ( data.message ) {
-                    if ( data.message.includes( "INVALID" ) ) {
-                        this.warningMessage = this.vari[0].ENTER_VALID_LOGINID;
-                        angular.element( '#dmEscalationWarningModal' ).modal( 'show' );
-                        deffered.reject();
-                    }
-                } else {
-                    deffered.resolve();
-                }
-            } );
-        } else {
-            deffered.resolve();
-        }
-    }
-
-    drilldownEscalationId () {
-        this.viewInfoDrilldown( this.lastEscLoginid, this.vari[0].LAST_ESC_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-    }
-
 }
 
 export default dmEscalationResultController;
