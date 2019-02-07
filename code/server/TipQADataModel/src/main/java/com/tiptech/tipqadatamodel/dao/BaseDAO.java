@@ -1,4 +1,4 @@
-// LINT_TAG 87DF1B01D478CB7E5C1864252455426B914E8CF1444F61D9326791F5AB0F1B32
+// LINT_TAG 8245E5811FC758803DBBE2D51464049EFF7AEA0916E7FCC886523287D34DEEF2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
@@ -45,6 +45,28 @@ public class BaseDAO {
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
             session.saveOrUpdate(object); 
+            tx.commit(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            isSuccess = false;
+            throw e; 
+        } finally {
+            session.close();
+        }
+        return isSuccess;
+    }
+    
+    public Boolean saveObject(Object object){
+        Transaction tx = null;
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.save(object); 
             tx.commit(); 
             isSuccess = true;
         } catch (Exception e) { 

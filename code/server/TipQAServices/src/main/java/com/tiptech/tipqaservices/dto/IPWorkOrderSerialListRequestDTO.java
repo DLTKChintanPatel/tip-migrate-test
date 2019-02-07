@@ -18,6 +18,7 @@ public class IPWorkOrderSerialListRequestDTO {
     private Long stepOrder;
     private Long stepOrderSub;
     private String reinspect;
+    private boolean isFromSFE;
     
     public IPWorkOrderSerialListRequestDTO () {
     }
@@ -78,6 +79,15 @@ public class IPWorkOrderSerialListRequestDTO {
         this.reinspect = reinspect;
     }
 
+    public boolean isIsFromSFE() {
+        return isFromSFE;
+    }
+
+    public void setIsFromSFE(boolean isFromSFE) {
+        this.isFromSFE = isFromSFE;
+    }
+    
+
     public boolean validate() {
         boolean result = true;
         StringBuilder sb = new StringBuilder(2048);
@@ -109,14 +119,16 @@ public class IPWorkOrderSerialListRequestDTO {
             sb.append(getWorkOrder());
             sb.append("\n");
         }
-        if ( getPartNumber() == null ) {
-            if ( sb.length() == 0 ) {
-                sb.append( "Work Order Serial List request expects a value for the following : \n" );
-                sb.append( "Received the values : \n" );
+        if(isIsFromSFE()){
+            if ( getPartNumber() == null ) {
+                if ( sb.length() == 0 ) {
+                    sb.append( "Work Order Serial List request expects a value for the following : \n" );
+                    sb.append( "Received the values : \n" );
+                }
+                sb.append("PartNumber : ");
+                sb.append(getPartNumber());
+                sb.append("\n");
             }
-            sb.append("PartNumber : ");
-            sb.append(getPartNumber());
-            sb.append("\n");
         }
         
         

@@ -11,12 +11,14 @@ import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.IpCriteriaHist;
 import com.tiptech.tipqadatamodel.domain.IpFirstReceipt;
 import com.tiptech.tipqadatamodel.domain.IpFirstReceiptAudit;
+import com.tiptech.tipqadatamodel.domain.IpMaster;
 import com.tiptech.tipqadatamodel.domain.IpNumResult;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
 import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
 import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpResultAudit;
+import com.tiptech.tipqadatamodel.domain.IpSampLevel;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
@@ -2720,6 +2722,39 @@ public class InspectionDAO extends BaseDAO {
         }
         
         return records;
+    }
+    
+    @Transactional
+    public IpSampLevel getIpSampLevel(Long masterPk, String planCode, String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getIpSampLevel(session, masterPk, planCode, busUnit);
+    }
+
+    public IpSampLevel getIpSampLevel(Session session, Long masterPk, String planCode, String busUnit) {
+
+        Criteria cr = session.createCriteria(IpSampLevel.class);
+        cr.add(Restrictions.eq("businessUnit", busUnit));
+        cr.add(Restrictions.eq("planCode", planCode));
+        cr.add(Restrictions.eq("ipMasterPk", masterPk));
+        IpSampLevel response = (IpSampLevel)cr.uniqueResult();
+
+        return response;
+    }
+    
+    @Transactional
+    public IpMaster getIpMasterRecord(String partNumber, String operationCode, String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getIpMasterRecord(session, partNumber, operationCode, busUnit);
+    }
+    
+    public IpMaster getIpMasterRecord(Session session, String partNumber, String operationCode, String busUnit) {
+        Criteria cr = session.createCriteria(IpMaster.class);
+        cr.add(Restrictions.eq("businessUnit", busUnit));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        cr.add(Restrictions.eq("operationCode", operationCode));
+        IpMaster response = (IpMaster)cr.uniqueResult();
+
+        return response;
     }
     
     

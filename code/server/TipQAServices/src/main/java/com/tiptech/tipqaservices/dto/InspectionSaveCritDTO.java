@@ -1,3 +1,4 @@
+// LINT_TAG 18235A96EA6E743217F0D6502CA26421C10AF7F8F8DB31256D64BB2FE0882308
 package com.tiptech.tipqaservices.dto;
 
 //import java.math.BigDecimal;
@@ -49,6 +50,44 @@ public class InspectionSaveCritDTO extends InspectionCriteriaDTO {
 //    private String measurementType;
 //    private String whoModified;
 //    private Date dateModified;
+    
+    //fields for validation 
+    private boolean hasBeenOverridden;
+    private String overrideComments;
+    private Long overrideAttachmentGrp; 
+    private String whoApprovedOverride;
+
+    public boolean isHasBeenOverridden() {
+        return hasBeenOverridden;
+    }
+
+    public void setHasBeenOverridden(boolean hasBeenOverridden) {
+        this.hasBeenOverridden = hasBeenOverridden;
+    }
+
+    public String getOverrideComments() {
+        return overrideComments;
+    }
+
+    public void setOverrideComments(String overrideComments) {
+        this.overrideComments = overrideComments;
+    }
+
+    public Long getOverrideAttachmentGrp() {
+        return overrideAttachmentGrp;
+    }
+
+    public void setOverrideAttachmentGrp(Long overrideAttachmentGrp) {
+        this.overrideAttachmentGrp = overrideAttachmentGrp;
+    }
+
+    public String getWhoApprovedOverride() {
+        return whoApprovedOverride;
+    }
+
+    public void setWhoApprovedOverride(String whoApprovedOverride) {
+        this.whoApprovedOverride = whoApprovedOverride;
+    }
 
     public boolean isIsNewCriteriaRow() {
         return isNewCriteriaRow;
