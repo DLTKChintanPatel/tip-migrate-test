@@ -1,4 +1,4 @@
-// LINT_TAG 4BEEB460339CA947BA728463602B2DA30AD36900D0E5F865D8F70949D3A4F507
+// LINT_TAG 989C6450197FBB21176934648020E4282B74D35DC29ADE71CBFCEF26089D0D1B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -928,6 +928,15 @@ public class CorrectiveActionDAO extends BaseDAO {
         List<CalineCls> calineClsList = (List<CalineCls>) ca.list();
         return calineClsList;
     }
+    
+    public CalineCls getCalineClsByLetterA(long casn, String businessUnit, String caLetter){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CalineCls.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("casn", casn));
+        ca.add(Restrictions.eq("caLetter", caLetter));
+        return (CalineCls)ca.uniqueResult();
+    }
 
     public Boolean deleteClsLetter(CalineCls calineCls) throws Exception{
         Transaction tx = null;
@@ -1073,7 +1082,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         return caApprovals;
     }
     
-        public List<GCaCode> getCorrectiveActionCodeList(String correctCode, String correctLongDesc, String ncTrace, String caTrace, String chTrace, String appliesToFracas, String appliesToSpr, String RStatus, List<String> businessUnitList){
+    public List<GCaCode> getCorrectiveActionCodeList(String correctCode, String correctLongDesc, String ncTrace, String caTrace, String chTrace, String appliesToFracas, String appliesToSpr, String RStatus, List<String> businessUnitList){
             Session session = sessionFactory.getCurrentSession();
             Criteria cr = session.createCriteria(GCaCode.class);
             cr.add(Restrictions.in("businessUnit", businessUnitList));

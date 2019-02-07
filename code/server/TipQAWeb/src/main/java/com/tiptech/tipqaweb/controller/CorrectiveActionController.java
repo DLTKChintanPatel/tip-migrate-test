@@ -1,4 +1,4 @@
-// LINT_TAG CA8A1FF2F09914AA4FD15DF15AA4310290D5E63BA4A33F0213EBBEEC1A47D622
+// LINT_TAG 372EB260F908F8413C22BED947CC8C0DBDA072EF1E8FBAC04500E127BC4F0B8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -92,6 +92,7 @@ import com.tiptech.tipqaservices.dto.CaProcessReportRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaRequestDTO;
+import com.tiptech.tipqaservices.dto.CaReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTemplateNameListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaVoidDataRequestDTO;
@@ -1359,4 +1360,21 @@ public class CorrectiveActionController {
         }
         return response;        
     }
+    
+    @RequestMapping(value = "/ca/reverse", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO reverseCa(@RequestBody CaReverseRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = correctiveActionService.reverseCa(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
 }

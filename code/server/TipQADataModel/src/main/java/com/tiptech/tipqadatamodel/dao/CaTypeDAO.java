@@ -1,4 +1,4 @@
-// LINT_TAG 95C9E71C157A67828343F829A6CBF20C4444D7975A2DF4B5195536ABA4ADE41F
+// LINT_TAG 5D6FA35AAE61ECC582376BD9B21CF652095D552518F9A8FA4098AA75D92B89E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -122,6 +122,35 @@ public class CaTypeDAO {
         cr.addOrder(Order.asc("typeOrder"));
         List<CaType> caTypeList = cr.list();
         return caTypeList;
+    }
+    
+    public CaTypeHist getCaTypeHist(String type, Long typeRev, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaTypeHist> criteria = builder.createQuery(CaTypeHist.class);
+        Root<CaTypeHist> root = criteria.from(CaTypeHist.class);
+
+        /** Build Predicate List Begins */
+        final List<Predicate> predicates = new ArrayList<>(3);
+        if(!isNull(type) && !type.isEmpty()) {
+            predicates.add(builder.equal(root.get("type"), type));
+        }
+        if(!isNull(typeRev)) {
+            predicates.add(builder.equal(root.get("typeRev"), typeRev));
+        }
+        if (businessUnitList != null && !businessUnitList.isEmpty()) {
+            predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        }
+        /** Build Predicate List Ends */
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.desc(root.get("typeRev")));
+        List<CaTypeHist> recordList = session.createQuery(criteria).getResultList();
+
+        if ( isNull( recordList ) ) {
+            return null;
+        } else {
+            return recordList.get(0);
+        }
     }
     
     public List<CaTypeHist> getCaTypeHistList(String type, List<String> businessUnitList) {
