@@ -14,8 +14,8 @@ class ReceivingInspectionIdentificationService {
         return this.dataService.saveRITransactList(params).then(result => result.data);
     }
 
-    getItemMaster(params) {
-        return this.dataService.getItemMaster(params).then(result => result.data);
+    getItemMaster(params, hideLoadPanel) {
+        return this.dataService.getItemMaster(params, hideLoadPanel).then(result => result.data);
     }
 
     getListGridColumns(lang){

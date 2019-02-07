@@ -1770,8 +1770,8 @@ class DataService {
         return this.doPut('ca/insertLinkedDocument', params);
     }
 
-    findPartCriticality(params) {
-        return this.doPut('find/partCriticality', params);
+    findPartCriticality(params, hideLoadPanel) {
+        return this.doPut('find/partCriticality', params, hideLoadPanel);
     }
 
     listPartCriticalities(params) {
@@ -3464,8 +3464,8 @@ class DataService {
         return this.doPut('itemMaster/getItemMasterList', params);
     }
 
-    getItemMaster(params) {
-        return this.doPut('itemMaster/getItemMaster', params);
+    getItemMaster(params, hideLoadPanel) {
+        return this.doPut('itemMaster/getItemMaster', params, hideLoadPanel);
     }
 
     getOpportunityCountDataForItemMaster(params) {

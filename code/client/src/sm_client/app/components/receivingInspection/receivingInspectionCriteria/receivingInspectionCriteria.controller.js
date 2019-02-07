@@ -198,6 +198,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     this.showWarningMessages(data.message);
                     reject();
                 } else {
+                    this.domain.riIdentRec.riRecord = data;
                     resolve(data);
                 }
             });

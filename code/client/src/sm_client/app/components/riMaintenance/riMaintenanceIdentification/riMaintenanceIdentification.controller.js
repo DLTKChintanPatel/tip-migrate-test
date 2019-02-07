@@ -1849,7 +1849,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "displayLabelID": "RI_COMMENTS",
                 "isVisible": true,
                 "isReadOnly": this.domain.isFieldsReadOnly,
-                "isRequired": false,
+                "isRequired":  this.domain.riSetup.forceRiMaintCmnts == "T",
                 "drawRedBorder": false,
                 "maxlength": '255',
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
@@ -1916,7 +1916,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 partNumber: this.domain.modifiedRiIdentRec.riRecord.partNumber,
                 businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit
             }
-            this.riMaintenanceIdentificationService.getItemMaster(params).then(data => {
+            this.riMaintenanceIdentificationService.getItemMaster(params, true).then(data => {
                 if (!data.message && data.itemMaster) {
                     this.domain.modifiedRiIdentRec.partDesc = data.itemMaster.partDesc;
                     this.domain.modifiedRiIdentRec.riRecord.commRefNum = data.itemMaster.commRefNum;
@@ -1950,7 +1950,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 description: null,
                 businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit
             };
-            this.dataService.findPartCriticality(params).then(data => {
+            this.dataService.findPartCriticality(params, true).then(data => {
                 if (!data.data.message && data.data.partCriticalityList && data.data.partCriticalityList.length > 0) {
                     this.domain.modifiedRiIdentRec.partCriticalityDesc = data.data.partCriticalityList[0].description;
                 } else {

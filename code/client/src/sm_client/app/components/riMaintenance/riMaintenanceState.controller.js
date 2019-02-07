@@ -138,7 +138,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
                     deliveryDateDetail.dateOrgPromised = deliveryDateDetail.dateOrgPromised ? this.dateToFrmtDate(deliveryDateDetail.dateOrgPromised) : null;
                 }
             }
-            if(!params.riRecord.riComment) {
+            if(this.domain.riSetup.forceRiMaintCmnts == "T" && !params.riRecord.riComment) {
                 this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     setTimeout(() => { $("riComment").focus(); }, 100);
                 });
