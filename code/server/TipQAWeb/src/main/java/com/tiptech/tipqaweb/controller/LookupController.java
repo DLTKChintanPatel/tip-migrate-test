@@ -1,4 +1,4 @@
-// LINT_TAG 28A2188D5CF5629EA0E6DD53CA30531F0B83753E7137B8E7E1FEC8C8FC2BFA80
+// LINT_TAG B1056FC41A9D5A95A1093AF53B06EEECE83A41C0271DAAF7ADB42C1A574B8125
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormDefectLocationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDispositionCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormDmNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
@@ -107,6 +108,9 @@ import com.tiptech.tipqaservices.dto.ComplaintCodeFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.ComplaintFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomerTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormDmNumberResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormDmTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.FindFormDmTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGAutoLevelListResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeFindFormRequestDTO;
@@ -1066,6 +1070,36 @@ public class LookupController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new TmCourseTemplateListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getDmNumberList", method = RequestMethod.PUT)
+    public FindFormDmNumberResponseDTO getDmNumberList(@RequestBody FindFormDmNumberRequestDTO request) {
+        FindFormDmNumberResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = lookupService.getDmNumberList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new FindFormDmNumberResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getDmTypeList", method = RequestMethod.PUT)
+    public FindFormDmTypeResponseDTO getDmTypeList(@RequestBody FindFormDmTypeRequestDTO request) {
+        FindFormDmTypeResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = lookupService.getDmTypeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new FindFormDmTypeResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

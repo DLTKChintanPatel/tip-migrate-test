@@ -1,4 +1,4 @@
-// LINT_TAG 85BA7737B942C7E4A0571959C6B37E88FD79CB42F381621BDC70BD5C5F656EC8
+// LINT_TAG 2A8980712FCE5F4D15EF3F59FE00A6EF974FC77B232F14BF05EA0C3C6AB5C539
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,9 +63,13 @@ import com.tiptech.tipqaservices.dto.DmNotificationsListResponseDTO;
 import com.tiptech.tipqaservices.dto.DmSortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GEscalationResponseDTO;
+import com.tiptech.tipqaservices.dto.GetDmEscalationListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetDmEscalationListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignDmRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignDmResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
+import com.tiptech.tipqaservices.dto.UpdateDmEscalationRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateDmEscalationResponseDTO;
 import com.tiptech.tipqaservices.service.DMDocumentService;
 import java.util.ArrayList;
 import java.util.List;
@@ -801,6 +805,36 @@ public class DMDocumentController {
         } catch (Exception e) { 
             logger.error(e.getMessage(), e);
             response = new DmDocumentHistoryResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/getDmEscalationList", method = RequestMethod.PUT)
+    public GetDmEscalationListResponseDTO getDmEscalationList(@RequestBody GetDmEscalationListRequestDTO req) throws Exception, Throwable {
+        GetDmEscalationListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = dmDocumentService.getDmEscalationList(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetDmEscalationListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/updateDmEscalationRecord", method = RequestMethod.PUT)
+    public UpdateDmEscalationResponseDTO dmEscalationUpdate(@RequestBody UpdateDmEscalationRequestDTO req) throws Exception, Throwable {
+        UpdateDmEscalationResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = dmDocumentService.dmEscalationUpdate(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new UpdateDmEscalationResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
