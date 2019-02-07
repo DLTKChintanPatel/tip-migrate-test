@@ -9140,3 +9140,4 @@ EXPORT_DATA = Export Data
 CONNECTION_NAME = Connection Name
 FIELD_VALUE = Field Value
 FIELD_NAME = Field Name
+DUPLICATE_CH_TYPE_TO_CA_TYPE_REL = A duplicate CH Type to CA Type Relationship already exists in the database. Please re-enter.
