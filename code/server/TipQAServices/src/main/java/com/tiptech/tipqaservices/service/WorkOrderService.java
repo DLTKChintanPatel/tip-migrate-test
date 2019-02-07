@@ -302,6 +302,9 @@ public class WorkOrderService {
                 response.setWorkOrderType(woType);
             }
         }
+        else{
+            response.setMessage("ENTER_VALID_WORK_ORDER");
+        }
 
         return response;
     }

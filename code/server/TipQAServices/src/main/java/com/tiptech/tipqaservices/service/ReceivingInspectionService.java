@@ -573,7 +573,7 @@ public class ReceivingInspectionService {
         return aql;
     }
 
-    private String getSampleLetter(Session session, String businessUnit, String inspectLevel, BigDecimal lotQty) {
+    public String getSampleLetter(Session session, String businessUnit, String inspectLevel, BigDecimal lotQty) {
         List<GSampleLetters> letList;
         if(session != null) {
             letList = gSampleLettersDAO.getGSampleLettersList(session, businessUnit, inspectLevel);
@@ -4601,4 +4601,6 @@ public class ReceivingInspectionService {
         response.setRiCriteriaRecords(critList);
         return response;
     }
+    
+    
 }

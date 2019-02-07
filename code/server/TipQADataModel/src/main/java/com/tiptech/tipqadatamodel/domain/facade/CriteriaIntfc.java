@@ -150,4 +150,5 @@ public interface CriteriaIntfc {
     
     public void setClassification(String classification);
 
+    public void setInspectionLevel(String inspectionLevel);
 }

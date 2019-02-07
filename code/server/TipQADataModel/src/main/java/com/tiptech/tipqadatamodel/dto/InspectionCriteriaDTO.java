@@ -79,6 +79,7 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private byte[] attachment;
     private String firstarticle;
     private Long spcCritSn;
+    private String inspectionLevel;
 
     public byte[] getAttachment() {
         return attachment;
@@ -578,6 +579,16 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     public void setSpcCritSn(Long spcCritSn) {
         this.spcCritSn = spcCritSn;
     }
+
+    public String getInspectionLevel() {
+        return inspectionLevel;
+    }
+
+    public void setInspectionLevel(String inspectionLevel) {
+        this.inspectionLevel = inspectionLevel;
+    }
+    
+    
     
     @Override
     public String toString() {

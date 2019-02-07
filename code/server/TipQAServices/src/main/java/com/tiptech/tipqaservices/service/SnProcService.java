@@ -112,7 +112,7 @@ public class SnProcService {
 //        }
                 
         try {
-            List<TestInspectDTO> testInspectList = testInspectListDAO.getTestInspectList(aRequest.getWorkOrder(), aRequest.getOperationCode(),  Long.toString(aRequest.getStepOrder()), Long.toString(aRequest.getStepOrderSub()), aRequest.getBusinessUnit(), userInfo.getMasterBusinessUnit(), aRequest.getSerialnum());
+            List<TestInspectDTO> testInspectList = testInspectListDAO.getTestInspectList(aRequest.getWorkOrder(), aRequest.getOperationCode(), aRequest.getStepOrder() == null? "" : Long.toString(aRequest.getStepOrder()), aRequest.getStepOrderSub() == null? "" : Long.toString(aRequest.getStepOrderSub()), aRequest.getBusinessUnit(), userInfo.getMasterBusinessUnit(), aRequest.getSerialnum());
             //Create G_HOST_TRANS record for this test/inspection.
             long currHostTransPk = insertOutBoundSnHeader(aRequest,isInsertOutbound);  
             
