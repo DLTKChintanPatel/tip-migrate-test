@@ -118,7 +118,12 @@ class DMCategoryFormViewController extends DMCategoryController {
         this.disabledState.dmCategoryDesc = this.readOnly
             || record == null || record == {}
             || this.domain.currentRecordIndex == -1
-            || record.rstatus == 'I';
+            || record.rstatus == 'I'
+            || record.businessUnit != this.userData.businessUnit;
+
+        this.disabledState.appliesToDmViewer
+            = this.disabledState.dmCategoryDesc;
+
         this.disabledState.businessUnit = true;
 
 

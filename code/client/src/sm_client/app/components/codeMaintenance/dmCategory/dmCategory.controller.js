@@ -19,6 +19,7 @@ class DMCategoryController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.dmCategoryService = dmcategoryservice;
         this.vari = this.dataService.returnLanguage();
+        this.domain.setUserData(this.userData);
 
         if (!this.vari) {
             this.initLanguage($timeout);

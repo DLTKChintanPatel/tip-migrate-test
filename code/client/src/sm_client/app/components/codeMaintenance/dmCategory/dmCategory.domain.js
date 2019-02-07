@@ -6,6 +6,10 @@ class DMCategoryDomain {
         this.resetDomain();
     }
 
+    setUserData(data){
+        this.userData = data;
+    }
+
     resetDomain() {
 
         this.disableBtn = {
@@ -74,12 +78,14 @@ class DMCategoryDomain {
 
                 Delete: (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
-                    || (this.currentSelectedRecord.rstatus == 'I'),
+                    || (this.currentSelectedRecord.rstatus == 'I')
+                    || (this.currentSelectedRecord.businessUnit != this.userData.businessUnit),
 
                 Accept: true,
                 Cancel: true,
                 Reactive: (this.currentRecordIndex == -1)
                     || (this.currentSelectedRecord.rstatus == 'A')
+                    || (this.currentSelectedRecord.businessUnit != this.userData.businessUnit)
             }
         }
         else {
@@ -95,12 +101,14 @@ class DMCategoryDomain {
                 //@TODO:ARIF Here should be more restriction
                 Delete: (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
-                    || (this.currentSelectedRecord.rstatus == 'I'),
+                    || (this.currentSelectedRecord.rstatus == 'I')
+                    || (this.currentSelectedRecord.businessUnit != this.userData.businessUnit),
                 Accept: true,
                 Cancel: true,
                 Reactive: (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
                     || (this.currentSelectedRecord.rstatus == 'A')
+                    || (this.currentSelectedRecord.businessUnit != this.userData.businessUnit)
             }
         }
     }
