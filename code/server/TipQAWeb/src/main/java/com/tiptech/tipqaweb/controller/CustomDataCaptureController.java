@@ -30,6 +30,7 @@ import com.tiptech.tipqaservices.dto.NcCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.service.CustomDataCaptureService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -166,7 +167,7 @@ public class CustomDataCaptureController {
         }
         return response;
     }
-    
+    @Loggable
     @RequestMapping(value = "/dataCapture/getElementByPk", method = RequestMethod.PUT)
     public @ResponseBody CustomElementResponseDTO getElementByPk(@RequestBody CustomElementGetByPkDTO request){
         CustomElementResponseDTO response = new CustomElementResponseDTO();

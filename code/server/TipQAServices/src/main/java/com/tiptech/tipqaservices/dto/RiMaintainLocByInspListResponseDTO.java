@@ -16,4 +16,10 @@ public class RiMaintainLocByInspListResponseDTO extends BaseDTO {
     public void setRiMaintainLocByInspList(List<RiMaintainLocByInspDTO> riMaintainLocByInspList) {
         this.riMaintainLocByInspList = riMaintainLocByInspList;
     }
+
+    @Override
+    public String toString() {
+        return "RiMaintainLocByInspListResponseDTO{" + "riMaintainLocByInspList=" + riMaintainLocByInspList + '}';
+    }
+    
 }

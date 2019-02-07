@@ -22,5 +22,11 @@ public class CheckModifyDTO extends BaseDTO {
     public void setModifiable(boolean modifiable) {
         this.modifiable = modifiable;
     }
+
+    @Override
+    public String toString() {
+        return "CheckModifyDTO{" + "modifiable=" + modifiable + '}';
+    }
+    
     
 }

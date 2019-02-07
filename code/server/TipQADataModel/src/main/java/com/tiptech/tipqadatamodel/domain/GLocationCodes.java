@@ -271,6 +271,12 @@ public class GLocationCodes  extends DomainBase {
     public void setUseLocToBinLocRel(String useLocToBinLocRel) {
         this.useLocToBinLocRel = useLocToBinLocRel;
     }
+
+    @Override
+    public String toString() {
+        return "GLocationCodes{" + "GLocationCodesPk=" + GLocationCodesPk + ", locateCode=" + locateCode + ", RStatus=" + RStatus + ", locateCodeDesc=" + locateCodeDesc + ", businessUnit=" + businessUnit + ", appliesToAm=" + appliesToAm + ", appliesToCa=" + appliesToCa + ", appliesToCh=" + appliesToCh + ", appliesToGt=" + appliesToGt + ", appliesToIp=" + appliesToIp + ", appliesToNc=" + appliesToNc + ", appliesToRi=" + appliesToRi + ", appliesToTm=" + appliesToTm + ", appliesToDm=" + appliesToDm + ", appliesToSn=" + appliesToSn + ", fromHost=" + fromHost + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", primaryLocationContact=" + primaryLocationContact + ", secondaryLocationContact=" + secondaryLocationContact + ", alternateLocationContact=" + alternateLocationContact + ", useLocToBinLocRel=" + useLocToBinLocRel + '}';
+    }
+    
 }
 
 

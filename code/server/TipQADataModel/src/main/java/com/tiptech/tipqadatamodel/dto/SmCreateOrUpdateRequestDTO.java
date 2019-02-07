@@ -302,5 +302,10 @@ public class SmCreateOrUpdateRequestDTO {
         return result;
     }
 
+    @Override
+    public String toString() {
+        return "SmCreateOrUpdateRequestDTO{" + "loginId=" + loginId + ", isSmCreating=" + isSmCreating + ", isSmUpdating=" + isSmUpdating + ", isCommentsRevised=" + isCommentsRevised + ", VNumber=" + VNumber + ", VName=" + VName + ", VStatus=" + VStatus + ", MRP_Status=" + MRP_Status + ", parentVNumber=" + parentVNumber + ", VLastRec=" + VLastRec + ", poYrToDateAmt=" + poYrToDateAmt + ", prevsYrPoTotalAmt=" + prevsYrPoTotalAmt + ", SrCategory=" + SrCategory + ", subtierType=" + subtierType + ", appliesToFracas=" + appliesToFracas + ", toolMfgOnly=" + toolMfgOnly + ", VType=" + VType + ", businessUnit=" + businessUnit + ", dateLastLogin=" + dateLastLogin + ", pymntYrToDateAmt=" + pymntYrToDateAmt + ", supplierMtsn=" + supplierMtsn + ", isSupplierViewOnly=" + isSupplierViewOnly + ", comments=" + comments + ", attachmentGrp=" + attachmentGrp + ", RStatus=" + RStatus + ", supplierStatus=" + supplierStatus + ", fromHost=" + fromHost + ", manageSupplierBySiteCode=" + manageSupplierBySiteCode + ", defaultSiteCode=" + defaultSiteCode + '}';
+    }
+
     
 }

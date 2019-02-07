@@ -105,6 +105,11 @@ public class AmAuditToProc  extends DomainBase {
         this.description = description;
     }
 
+    @Override
+    public String toString() {
+        return "AmAuditToProc{" + "amAuditToProcPk=" + amAuditToProcPk + ", amsn=" + amsn + ", processCode=" + processCode + ", businessUnit=" + businessUnit + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", origBusinessUnit=" + origBusinessUnit + ", description=" + description + '}';
+    }
+
 
 
 

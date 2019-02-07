@@ -24,4 +24,10 @@ public class CaActionHistoryListResponseDTO extends BaseDTO{
     public void setCaActionHistoryList(List<CaAging> caActionHistoryList) {
         this.caActionHistoryList = caActionHistoryList;
     }
+
+    @Override
+    public String toString() {
+        return "CaActionHistoryListResponseDTO{" + "caActionHistoryList=" + caActionHistoryList + '}';
+    }
+    
 }

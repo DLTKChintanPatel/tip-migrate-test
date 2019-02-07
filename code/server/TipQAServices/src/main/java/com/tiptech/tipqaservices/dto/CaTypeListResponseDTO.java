@@ -24,5 +24,10 @@ public class CaTypeListResponseDTO extends BaseDTO{
     public void setCaTypeList(List<CaType> caTypeList) {
         this.caTypeList = caTypeList;
     }
+
+    @Override
+    public String toString() {
+        return "CaTypeListResponseDTO{" + "caTypeList=" + caTypeList + '}';
+    }
     
 }

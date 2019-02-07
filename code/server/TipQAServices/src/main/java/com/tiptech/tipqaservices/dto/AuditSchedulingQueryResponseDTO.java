@@ -24,6 +24,11 @@ public class AuditSchedulingQueryResponseDTO extends BaseDTO{
         this.amRecordList = amRecordList;
     }
 
+    @Override
+    public String toString() {
+        return "AuditSchedulingQueryResponseDTO{" + "amRecordList=" + amRecordList + '}';
+    }
+
 
      
     

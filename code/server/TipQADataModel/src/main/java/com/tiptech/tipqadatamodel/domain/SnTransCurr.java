@@ -494,6 +494,12 @@ public class SnTransCurr  extends DomainBase {
         this.opcodeRevision = opcodeRevision;
     }
 
+    @Override
+    public String toString() {
+        return "SnTransCurr{" + "snTransCurrPk=" + snTransCurrPk + ", snsn=" + snsn + ", serialnum=" + serialnum + ", operator=" + operator + ", opdatetime=" + opdatetime + ", partNumber=" + partNumber + ", partRevision=" + partRevision + ", workOrder=" + workOrder + ", lastOperation=" + lastOperation + ", passFail=" + passFail + ", nextOperation=" + nextOperation + ", RStatus=" + RStatus + ", ncsn=" + ncsn + ", businessUnit=" + businessUnit + ", prevWorkOrder=" + prevWorkOrder + ", ncnumber=" + ncnumber + ", ncLetter=" + ncLetter + ", lineQty=" + lineQty + ", workCenter=" + workCenter + ", dateCode=" + dateCode + ", accepted=" + accepted + ", dateCodeQuantity=" + dateCodeQuantity + ", lotCode=" + lotCode + ", revision=" + revision + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", storedUid=" + storedUid + ", rawUid=" + rawUid + ", concatenatedUid=" + concatenatedUid + ", stepOrder=" + stepOrder + ", heatCode=" + heatCode + ", fromHost=" + fromHost + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", traceCode=" + traceCode + ", nextOperationStepOrder=" + nextOperationStepOrder + ", locateCode=" + locateCode + ", factoryCode=" + factoryCode + ", stepOrderSub=" + stepOrderSub + ", nextOperationStepOrderSub=" + nextOperationStepOrderSub + ", reworkStep=" + reworkStep + ", uidConfirmed=" + uidConfirmed + ", dateUidConfirmed=" + dateUidConfirmed + ", whoUidConfirmed=" + whoUidConfirmed + ", opControlInspection=" + opControlInspection + ", opControlManufacturing=" + opControlManufacturing + ", opControlOsp=" + opControlOsp + ", opcodeRevision=" + opcodeRevision + '}';
+    }
+    
+
 }
 
 

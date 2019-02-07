@@ -65,4 +65,10 @@ public class LocationCodeListRequestDTO extends BaseRequestDTO{
     public void setAlternateLocationContact(String alternateLocationContact) {
         this.alternateLocationContact = alternateLocationContact;
     }
+
+    @Override
+    public String toString() {
+        return "LocationCodeListRequestDTO{" + "locateCode=" + locateCode + ", rStatus=" + rStatus + ", locateCodeDesc=" + locateCodeDesc + ", primaryLocationContact=" + primaryLocationContact + ", secondaryLocationContact=" + secondaryLocationContact + ", alternateLocationContact=" + alternateLocationContact + '}';
+    }
+
 }

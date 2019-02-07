@@ -40,4 +40,11 @@ public class WorkOrderRequestDTO extends BaseDTO {
         }
         return true;
     }
+
+    @Override
+    public String toString() {
+        return "WorkOrderRequestDTO{" + "workOrder=" + workOrder + ", businessUnit=" + businessUnit + '}';
+    }
+    
+    
 }

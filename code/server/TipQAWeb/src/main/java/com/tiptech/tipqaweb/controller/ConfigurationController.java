@@ -19,6 +19,7 @@ import com.tiptech.tipqaservices.dto.SupplierStatusCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierTypeListingResponseDTO;
 import com.tiptech.tipqaservices.dto.SurveyApprovalListingResponseDTO;
 import com.tiptech.tipqaservices.service.ConfigurationService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,7 +39,8 @@ public class ConfigurationController {
 
     @Autowired
     ConfigurationService configurationService;
-
+    
+    @Loggable
     @RequestMapping(value = "/configuration/capability/list", method = RequestMethod.PUT)
     public CapabilityCodesListResponseDTO getCapabilityCodeList(@RequestBody CodeRequestDTO req) {
         CapabilityCodesListResponseDTO response = null;
@@ -279,7 +281,7 @@ public class ConfigurationController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "/configuration/supplierStatus/list", method = RequestMethod.PUT)
     public SupplierStatusCodesListResponseDTO getSupplierStatusCodeList(@RequestBody CodeRequestDTO req) {
         SupplierStatusCodesListResponseDTO response = null;

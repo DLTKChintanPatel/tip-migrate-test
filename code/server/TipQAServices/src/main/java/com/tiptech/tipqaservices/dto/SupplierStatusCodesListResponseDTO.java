@@ -21,5 +21,11 @@ public class SupplierStatusCodesListResponseDTO extends BaseDTO{
     public void setSupplierStatusCodes(List<SrValidStatus> supplierStatusCodes) {
         this.supplierStatusCodes = supplierStatusCodes;
     }
+
+    @Override
+    public String toString() {
+        return "SupplierStatusCodesListResponseDTO{" + "supplierStatusCodes=" + supplierStatusCodes + '}';
+    }
+    
     
 }

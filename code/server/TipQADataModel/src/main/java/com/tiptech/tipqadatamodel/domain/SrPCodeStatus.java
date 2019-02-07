@@ -98,6 +98,11 @@ public class SrPCodeStatus  extends DomainBase {
         this.dateRevised = dateRevised;
     }
 
+    @Override
+    public String toString() {
+        return "SrPCodeStatus{" + "srPCodeStatusPk=" + srPCodeStatusPk + ", statusCode=" + statusCode + ", statusDesc=" + statusDesc + ", businessUnit=" + businessUnit + ", RStatus=" + RStatus + ", revisedBy=" + revisedBy + ", dateRevised=" + dateRevised + '}';
+    }
+
 
 }
 

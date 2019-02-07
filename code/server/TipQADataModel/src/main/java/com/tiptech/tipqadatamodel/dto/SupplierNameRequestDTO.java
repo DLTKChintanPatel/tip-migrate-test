@@ -33,4 +33,9 @@ public class SupplierNameRequestDTO extends BaseRequestDTO {
         return result;
     }
 
+    @Override
+    public String toString() {
+        return "SupplierNameRequestDTO{" + "supplier=" + supplier + '}';
+    }
+    
 }

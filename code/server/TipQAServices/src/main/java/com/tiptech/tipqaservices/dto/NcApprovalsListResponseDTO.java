@@ -25,4 +25,9 @@ public class NcApprovalsListResponseDTO extends BaseDTO{
         this.ApprovalsResponseDTO = ApprovalsResponseDTO;
     }
 
+    @Override
+    public String toString() {
+        return "NcApprovalsListResponseDTO{" + "ApprovalsResponseDTO=" + ApprovalsResponseDTO + '}';
+    }
+
 }

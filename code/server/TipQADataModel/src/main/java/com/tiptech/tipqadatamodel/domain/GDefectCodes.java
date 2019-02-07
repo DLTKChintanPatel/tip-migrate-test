@@ -250,6 +250,11 @@ public class GDefectCodes  extends DomainBase {
         this.appliesToCh = appliesToCh;
     }
 
+    @Override
+    public String toString() {
+        return "GDefectCodes{" + "GDefectCodesPk=" + GDefectCodesPk + ", defectCode=" + defectCode + ", defLongDesc=" + defLongDesc + ", RStatus=" + RStatus + ", excludeFromDpm=" + excludeFromDpm + ", businessUnit=" + businessUnit + ", appliesToFracas=" + appliesToFracas + ", appliesToNc=" + appliesToNc + ", appliesToSn=" + appliesToSn + ", forceFailChain=" + forceFailChain + ", componentDefect=" + componentDefect + ", assembly=" + assembly + ", operErrorDefect=" + operErrorDefect + ", forceNcCreation=" + forceNcCreation + ", appliesToSpr=" + appliesToSpr + ", useForExcessiveRework=" + useForExcessiveRework + ", useForExcessiveDelidding=" + useForExcessiveDelidding + ", appliesToIp=" + appliesToIp + ", forceCompDetails=" + forceCompDetails + ", appliesToCh=" + appliesToCh + '}';
+    }
+
 
 
 

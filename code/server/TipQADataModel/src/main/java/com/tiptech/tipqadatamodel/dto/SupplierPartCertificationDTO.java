@@ -200,4 +200,9 @@ public class SupplierPartCertificationDTO {
         this.listIndex = listIndex;
     }
 
+    @Override
+    public String toString() {
+        return "SupplierPartCertificationDTO{" + "srPnCertPk=" + srPnCertPk + ", supplierNumber=" + supplierNumber + ", partNumber=" + partNumber + ", partDescription=" + partDescription + ", certificationFlag=" + certificationFlag + ", loginId=" + loginId + ", changeDate=" + changeDate + ", businessUnit=" + businessUnit + ", siteCode=" + siteCode + ", pnCertMtsn=" + pnCertMtsn + ", pnCertAttachmentGrp=" + pnCertAttachmentGrp + ", pnCertRevCode=" + pnCertRevCode + ", skipLotApproved=" + skipLotApproved + ", mfgPartNumber=" + mfgPartNumber + ", hostOrganization=" + hostOrganization + ", commentText=" + commentText + ", commentTextChanged=" + commentTextChanged + ", isDeleting=" + isDeleting + ", isExistInDb=" + isExistInDb + ", listIndex=" + listIndex + '}';
+    }
+
 }

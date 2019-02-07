@@ -105,6 +105,11 @@ public class AmAuditToComm  extends DomainBase {
         this.description = description;
     }
 
+    @Override
+    public String toString() {
+        return "AmAuditToComm{" + "amAuditToCommPk=" + amAuditToCommPk + ", amsn=" + amsn + ", commRefNum=" + commRefNum + ", businessUnit=" + businessUnit + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", origBusinessUnit=" + origBusinessUnit + ", description=" + description + '}';
+    }
+
 
 
 

@@ -35,4 +35,9 @@ public class ApprovalGroupRequestDTO extends NcBaseDTO {
         return result;
     }
 
+    @Override
+    public String toString() {
+        return "ApprovalGroupRequestDTO{" + "approvalGroup=" + approvalGroup + '}';
+    }
+
 }

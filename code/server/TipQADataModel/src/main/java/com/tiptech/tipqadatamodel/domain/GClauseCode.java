@@ -93,6 +93,11 @@ public class GClauseCode  extends DomainBase {
         this.attachmentGrp = attachmentGrp;
     }
 
+    @Override
+    public String toString() {
+        return "GClauseCode{" + "GClauseCodePk=" + GClauseCodePk + ", clauseCode=" + clauseCode + ", clauseDesc=" + clauseDesc + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + ", clauseMtsn=" + clauseMtsn + ", attachmentGrp=" + attachmentGrp + '}';
+    }
+
 
 
 

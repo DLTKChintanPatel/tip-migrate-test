@@ -36,4 +36,11 @@ public class CalineClsListDTO extends CaBaseDTO{
         return result;
     }
 
+    @Override
+    public String toString() {
+        return "CalineClsListDTO{" + "calineClsList=" + calineClsList + '}';
+    }
+
+
 }
+

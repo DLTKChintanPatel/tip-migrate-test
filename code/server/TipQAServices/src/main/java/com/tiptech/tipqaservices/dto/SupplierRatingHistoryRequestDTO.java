@@ -65,4 +65,9 @@ public class SupplierRatingHistoryRequestDTO {
         return result;
     }
 
+    @Override
+    public String toString() {
+        return "SupplierRatingHistoryRequestDTO{" + "supplier=" + supplier + ", businessUnit=" + businessUnit + ", masterBusinessUnit=" + masterBusinessUnit + ", siteCode=" + siteCode + ", manageSupplierBySiteCode=" + manageSupplierBySiteCode + '}';
+    }
+    
 }

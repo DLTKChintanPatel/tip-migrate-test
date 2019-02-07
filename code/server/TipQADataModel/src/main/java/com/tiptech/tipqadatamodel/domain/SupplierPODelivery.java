@@ -233,4 +233,10 @@ public class SupplierPODelivery {
     public void calculatePartialCredit() {
         this.partialCredit = SupplierPODelivery.calculatePartialCredit(this.qtyOrdered, this.qtyReceived, this.qtyEarly, this.qtyLate);
     }
+
+    @Override
+    public String toString() {
+        return "SupplierPODelivery{" + "supplier=" + supplier + ", businessUnit=" + businessUnit + ", poNumber=" + poNumber + ", releaseNum=" + releaseNum + ", poLine=" + poLine + ", shipmentNum=" + shipmentNum + ", siteCode=" + siteCode + ", dateMrpPromised=" + dateMrpPromised + ", scheduleDate=" + scheduleDate + ", dateOrgPromised=" + dateOrgPromised + ", qtyOrdered=" + qtyOrdered + ", qtyReceived=" + qtyReceived + ", daysEarly=" + daysEarly + ", daysLate=" + daysLate + ", qtyEarly=" + qtyEarly + ", qtyLate=" + qtyLate + ", qtyOutstanding=" + qtyOutstanding + ", partialCredit=" + partialCredit + '}';
+    }
+    
 }

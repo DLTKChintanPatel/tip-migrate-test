@@ -29,4 +29,9 @@ public class RITransactListResponseDTO extends BaseDTO {
         this.transactList = transactList;
     }
 
+    @Override
+    public String toString() {
+        return "RITransactListResponseDTO{" + "transactList=" + transactList + '}';
+    }
+
 }

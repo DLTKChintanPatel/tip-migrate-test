@@ -24,5 +24,10 @@ public class CaTypeProcessCdRelListResponseDTO extends BaseDTO{
     public void setCaTypeProcessCdRelList(List<CaTypeProcessCdRelDTO> caTypeProcessCdRelList) {
         this.caTypeProcessCdRelList = caTypeProcessCdRelList;
     }
+
+    @Override
+    public String toString() {
+        return "CaTypeProcessCdRelListResponseDTO{" + "caTypeProcessCdRelList=" + caTypeProcessCdRelList + '}';
+    }
     
 }

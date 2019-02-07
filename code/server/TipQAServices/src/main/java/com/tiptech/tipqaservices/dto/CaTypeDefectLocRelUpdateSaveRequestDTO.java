@@ -45,4 +45,10 @@ public class CaTypeDefectLocRelUpdateSaveRequestDTO extends BaseRequestDTO {
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CaTypeDefectLocRelUpdateSaveRequestDTO{" + "caTypeDefectLocRelRecord=" + caTypeDefectLocRelRecord + ", isNew=" + isNew + '}';
+    }
+    
 }

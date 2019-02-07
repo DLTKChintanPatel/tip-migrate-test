@@ -44,4 +44,9 @@ public class RICriteriaAuxResponseDTO extends BaseDTO {
         this.operationStati = operationStati;
     }
 
+    @Override
+    public String toString() {
+        return "RICriteriaAuxResponseDTO{" + "defectCodes=" + defectCodes + ", toolList=" + toolList + ", operationStati=" + operationStati + '}';
+    }
+
 }

@@ -126,6 +126,11 @@ public class GApprGroupsToLoginRel  extends DomainBase {
         this.appliesToApprovals = appliesToApprovals;
     }
 
+    @Override
+    public String toString() {
+        return "GApprGroupsToLoginRel{" + "GApprGroupsToLoginRelPk=" + GApprGroupsToLoginRelPk + ", approvalGroup=" + approvalGroup + ", businessUnit=" + businessUnit + ", loginid=" + loginid + ", appliesToModule=" + appliesToModule + ", useAsPrimary=" + useAsPrimary + ", useAsEscalation=" + useAsEscalation + ", dateModified=" + dateModified + ", whoModified=" + whoModified + ", appliesToApprovals=" + appliesToApprovals + '}';
+    }
+
 
 
 

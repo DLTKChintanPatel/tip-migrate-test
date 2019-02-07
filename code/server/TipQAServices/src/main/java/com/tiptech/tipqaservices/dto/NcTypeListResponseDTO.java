@@ -23,5 +23,11 @@ public class NcTypeListResponseDTO extends BaseDTO{
     public void setNcTypeList(List<NcType> ncTypeList) {
         this.ncTypeList = ncTypeList;
     }
+
+    @Override
+    public String toString() {
+        return "NcTypeListResponseDTO{" + "ncTypeList=" + ncTypeList + '}';
+    }
     
+
 }

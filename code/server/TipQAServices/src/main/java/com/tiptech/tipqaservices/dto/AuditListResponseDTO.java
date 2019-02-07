@@ -25,4 +25,10 @@ public class AuditListResponseDTO extends BaseDTO{
         this.auditResponseDTO = auditResponseDTO;
     }
 
+    @Override
+    public String toString() {
+        return "AuditListResponseDTO{" + "auditResponseDTO=" + auditResponseDTO + '}';
+    }
+    
+
 }

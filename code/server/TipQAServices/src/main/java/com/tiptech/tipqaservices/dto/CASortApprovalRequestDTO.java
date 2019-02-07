@@ -47,4 +47,11 @@ public class CASortApprovalRequestDTO {
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CASortApprovalRequestDTO{" + "casn=" + casn + ", businessUnit=" + businessUnit + ", caApprList=" + caApprList + '}';
+    }
+
 }
+

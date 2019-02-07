@@ -22,5 +22,11 @@ public class CaTaskPlanListDTO extends BaseDTO{
     public void setCaTaskPlans(List<CaTaskPlanDTO> caTaskPlans) {
         this.caTaskPlans = caTaskPlans;
     }
+
+    @Override
+    public String toString() {
+        return "CaTaskPlanListDTO{" + "caTaskPlans=" + caTaskPlans + '}';
+    }
+    
     
 }

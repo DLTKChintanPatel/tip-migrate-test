@@ -25,4 +25,9 @@ public class CaTypeProcessCdRelUpdateSaveResponseDTO extends BaseDTO {
         this.caTypeProcessCdRelRecord = caTypeProcessCdRelRecord;
     }
 
+    @Override
+    public String toString() {
+        return "CaTypeProcessCdRelUpdateSaveResponseDTO{" + "caTypeProcessCdRelRecord=" + caTypeProcessCdRelRecord + '}';
+    }
+
 }

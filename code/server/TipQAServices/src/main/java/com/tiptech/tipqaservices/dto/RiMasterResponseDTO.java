@@ -28,4 +28,10 @@ public class RiMasterResponseDTO extends BaseDTO {
         this.riMaster = riMaster;
     }
 
+    @Override
+    public String toString() {
+        return "RiMasterResponseDTO{" + "riMaster=" + riMaster + '}';
+    }
+    
+
 }

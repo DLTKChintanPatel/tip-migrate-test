@@ -70,5 +70,11 @@ public class ProcessCapabilityUpdateRequestDTO{
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "ProcessCapabilityUpdateRequestDTO{" + "loginId=" + loginId + ", businessUnit=" + businessUnit + ", supplierNumber=" + supplierNumber + ", siteCode=" + siteCode + ", processCapabilities=" + processCapabilities + '}';
+    }
+    
     
 }

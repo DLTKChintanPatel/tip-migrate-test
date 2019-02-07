@@ -31,4 +31,10 @@ public class BusinessUnitOnlyRequestDTO extends RequestDTO {
         }
         return message;
     }
+
+    @Override
+    public String toString() {
+        return "BusinessUnitOnlyRequestDTO{" + "businessUnit=" + businessUnit + '}';
+    }
+    
 }

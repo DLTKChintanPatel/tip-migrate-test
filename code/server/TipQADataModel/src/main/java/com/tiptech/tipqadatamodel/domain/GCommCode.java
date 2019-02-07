@@ -82,6 +82,12 @@ public class GCommCode  extends DomainBase {
     public void setOpportunityCount(long opportunityCount) {
         this.opportunityCount = opportunityCount;
     }
+
+    @Override
+    public String toString() {
+        return "GCommCode{" + "GCommCodePk=" + GCommCodePk + ", commRefNum=" + commRefNum + ", commDesc=" + commDesc + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + ", opportunityCount=" + opportunityCount + '}';
+    }
+    
 }
 
 

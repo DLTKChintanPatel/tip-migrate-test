@@ -27,5 +27,11 @@ public class DateResponseDTO extends BaseDTO{
     public void setNextDateInRange(Date nextDateInRange) {
         this.nextDateInRange = nextDateInRange;
     }
+
+    @Override
+    public String toString() {
+        return "DateResponseDTO{" + "nextDateInRange=" + nextDateInRange + '}';
+    }
     
+
 }

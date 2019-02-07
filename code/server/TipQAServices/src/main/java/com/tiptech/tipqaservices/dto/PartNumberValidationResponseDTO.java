@@ -77,5 +77,11 @@ public class PartNumberValidationResponseDTO extends BaseDTO {
     public void setPartNumber(String partNumber) {
         this.partNumber = partNumber;
     }
+
+    @Override
+    public String toString() {
+        return "PartNumberValidationResponseDTO{" + "isValid=" + isValid + ", partNumber=" + partNumber + ", businesUnit=" + businesUnit + ", traceBySerialNumber=" + traceBySerialNumber + ", traceByLotCode=" + traceByLotCode + ", traceByHeatCode=" + traceByHeatCode + ", traceByDateCode=" + traceByDateCode + ", partDesc=" + partDesc + '}';
+    }
+    
     
 }

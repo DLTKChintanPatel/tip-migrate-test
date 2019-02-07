@@ -16,4 +16,9 @@ public class SupplierRIDelivery extends SupplierDelivery {
         super(queryResult);
     }
 
+    @Override
+    public String toString() {
+        return "SupplierRIDelivery{" + '}';
+    }
+
 }

@@ -24,4 +24,10 @@ public class NcActionHistoryResponseDTO extends BaseDTO{
         this.ncActionHistoryList = ncActionHistoryList;
     }
 
+    @Override
+    public String toString() {
+        return "NcActionHistoryResponseDTO{" + "ncActionHistoryList=" + ncActionHistoryList + '}';
+    }
+    
+
 }

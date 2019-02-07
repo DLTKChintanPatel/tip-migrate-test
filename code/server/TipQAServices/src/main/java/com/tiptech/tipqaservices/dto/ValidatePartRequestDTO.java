@@ -28,5 +28,10 @@ public class ValidatePartRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+    @Override
+    public String toString() {
+        return "ValidatePartRequestDTO{" + "partNumber=" + partNumber + ", businessUnit=" + businessUnit + '}';
+    }
     
 }

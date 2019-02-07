@@ -152,6 +152,11 @@ public class RiPriority  extends DomainBase {
         this.project = project;
     }
 
+    @Override
+    public String toString() {
+        return "RiPriority{" + "riPriorityPk=" + riPriorityPk + ", partNumber=" + partNumber + ", poNumber=" + poNumber + ", lineNumber=" + lineNumber + ", dateAdded=" + dateAdded + ", addedBy=" + addedBy + ", clearDate=" + clearDate + ", editDate=" + editDate + ", editBy=" + editBy + ", inspPriority=" + inspPriority + ", businessUnit=" + businessUnit + ", riPrioritySn=" + riPrioritySn + ", project=" + project + '}';
+    }
+
 
 
 

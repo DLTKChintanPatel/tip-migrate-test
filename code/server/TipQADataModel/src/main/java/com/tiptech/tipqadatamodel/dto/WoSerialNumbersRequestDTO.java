@@ -21,5 +21,10 @@ public class WoSerialNumbersRequestDTO extends BaseRequestDTO{
     public void setWorkOrder(String workOrder) {
         this.workOrder = workOrder;
     }
+
+    @Override
+    public String toString() {
+        return "WoSerialNumbersRequestDTO{" + "workOrder=" + workOrder + '}';
+    }
     
 }

@@ -20,4 +20,10 @@ public class SupplierRatingListDTO extends BaseDTO {
         this.supplierRatingList = supplierRatingList;
     }
 
+    @Override
+    public String toString() {
+        return "SupplierRatingListDTO{" + "supplierRatingList=" + supplierRatingList + '}';
+    }
+    
+
 }

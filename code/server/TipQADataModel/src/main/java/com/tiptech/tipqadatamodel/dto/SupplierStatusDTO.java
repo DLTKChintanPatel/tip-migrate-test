@@ -98,4 +98,10 @@ public class SupplierStatusDTO {
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
     }
+
+    @Override
+    public String toString() {
+        return "SupplierStatusDTO{" + "VNumber=" + VNumber + ", CDatetime=" + CDatetime + ", loginid=" + loginid + ", newStatus=" + newStatus + ", statusDescription=" + statusDescription + ", CReason=" + CReason + ", businessUnit=" + businessUnit + ", supplierStatus=" + supplierStatus + ", siteCode=" + siteCode + '}';
+    }
+    
 }

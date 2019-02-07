@@ -45,4 +45,10 @@ public class CaLetterUpdateSaveRequestDTO extends BaseRequestDTO {
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CaLetterUpdateSaveRequestDTO{" + "caLetterRecord=" + caLetterRecord + ", isNew=" + isNew + '}';
+    }
+    
 }

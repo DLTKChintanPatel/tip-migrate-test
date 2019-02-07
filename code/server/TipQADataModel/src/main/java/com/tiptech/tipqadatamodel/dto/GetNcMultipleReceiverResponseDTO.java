@@ -31,6 +31,11 @@ public class GetNcMultipleReceiverResponseDTO extends BaseDTO{
     public void setNcRecord(Nonconform ncRecord) {
         this.ncRecord = ncRecord;
     }
+
+    @Override
+    public String toString() {
+        return "GetNcMultipleReceiverResponseDTO{" + "ncMutipleReceiversList=" + ncMutipleReceiversList + ", ncRecord=" + ncRecord + '}';
+    }
     
     
     

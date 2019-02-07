@@ -45,4 +45,10 @@ public class CaTypeCategoryCdRelUpdateSaveRequestDTO extends BaseRequestDTO {
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CaTypeCategoryCdRelUpdateSaveRequestDTO{" + "caTypeCategoryCdRelRecord=" + caTypeCategoryCdRelRecord + ", isNew=" + isNew + '}';
+    }
+    
 }

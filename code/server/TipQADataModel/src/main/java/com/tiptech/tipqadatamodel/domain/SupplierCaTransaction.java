@@ -234,5 +234,10 @@ public class SupplierCaTransaction {
         return result;
     }
 
+    @Override
+    public String toString() {
+        return "SupplierCaTransaction{" + "businessUnit=" + businessUnit + ", casn=" + casn + ", caNumber=" + caNumber + ", supplier=" + supplier + ", siteCode=" + siteCode + ", partNumber=" + partNumber + ", poNumber=" + poNumber + ", lineNumber=" + lineNumber + ", processDateCca=" + processDateCca + ", dateResponseReceived=" + dateResponseReceived + ", caExtension=" + caExtension + ", caDateReq=" + caDateReq + ", caFlwDate=" + caFlwDate + ", caFlwActionDue=" + caFlwActionDue + ", caSummary=" + caSummary + ", useDateResponseReceived=" + useDateResponseReceived + '}';
+    }
+
     
 }
