@@ -1,4 +1,4 @@
-// LINT_TAG 8C3637E4924633362CB6637F4203E010FC1875EF73D82FFE131DC20E5EBE390D
+// LINT_TAG 40BB6E28DF0B4C60569AC599FEACE3FCF7621629687A98730A576110EED48783
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,8 @@ import com.tiptech.tipqadatamodel.domain.ChSerialProduct;
 import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
 import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.ChTypeCaTypeRel;
+import com.tiptech.tipqadatamodel.domain.ChTypeToCause;
+import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -42,6 +44,7 @@ import com.tiptech.tipqadatamodel.dto.ChLetterListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChListDTO;
 import com.tiptech.tipqadatamodel.dto.ChPersonListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
+import com.tiptech.tipqadatamodel.dto.ChTypeToCauseDTO;
 import com.tiptech.tipqadatamodel.dto.ChVoidComplaintResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.GetChVoidComplaintRequestDTO;
@@ -1836,5 +1839,24 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     public void deleteChTypeToCaType(ChTypeCaTypeRel chTypeCaTypeRel) throws Exception {
         deleteObject(chTypeCaTypeRel);
+    }
+
+    public List<ChTypeToCauseDTO> getChTypeToCauseCodeList(String chType, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChTypeToCauseDTO> criteria = builder.createQuery(ChTypeToCauseDTO.class);
+        Root<ChTypeToCause> chTypeToCauseRoot = criteria.from(ChTypeToCause.class);
+        Root<GCauseCodes> causeCodesRoot = criteria.from(GCauseCodes.class);
+
+        List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(chTypeToCauseRoot.get("chType"), chType));
+        predicates.add(builder.in(chTypeToCauseRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(chTypeToCauseRoot.get("causeCode"), causeCodesRoot.get("causeCode")));
+
+        criteria
+                .multiselect(chTypeToCauseRoot, causeCodesRoot.get("causeLongDesc"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).getResultList();
     }
 }
