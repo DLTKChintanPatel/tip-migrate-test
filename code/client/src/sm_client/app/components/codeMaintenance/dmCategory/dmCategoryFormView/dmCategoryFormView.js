@@ -3,10 +3,6 @@
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
-import Grid from '../../../grid/grid';
 import dmCategoryFormViewComponent from './dmCategoryFormView.component';
 import dmCategoryFormViewService from './dmCategoryFormView.svc';
 import openLoginIdFindForms from '../../../common/loginIdFindForm/loginIdFindForm';

@@ -6,8 +6,8 @@ class dmcategoryQueryService {
         this.dataService = dataService;
     }
 
-    findDMCategory(params) {
-        return this.dataService.findDMCategory(params).then(result => result.data);
+    getDmCategoryList(params) {
+        return this.dataService.getDmCategoryList(params).then(result => result.data);
     }
 
     static factory(dataService) {

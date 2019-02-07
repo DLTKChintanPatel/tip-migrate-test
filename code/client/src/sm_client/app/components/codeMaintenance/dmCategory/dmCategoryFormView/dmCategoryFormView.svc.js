@@ -10,6 +10,12 @@ class dmCategoryFormViewService {
         return new dmCategoryFormViewService( dataService );
     }
 
+    updateSaveDmCategory(params) {
+        return this.dataService
+                   .saveDmCategoryData(params)
+                   .then(result => result.data);
+    }
+
     getListGridColumns ( lang, userData) {
         let columns = [
             {

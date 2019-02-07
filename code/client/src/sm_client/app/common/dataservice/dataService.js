@@ -5165,7 +5165,11 @@ class DataService {
     }
     
     getDmCategoryList( params ){
-        return this.doPut('dm/getDMCategory', params);
+        return this.doPut('dm/getDMCategoryList', params);
+    }
+
+    deleteOrReactivateDmCategory(params){
+        return this.doPut( 'dm/deleteOrReactivateDmCategory', params );
     }
 
     getKeywordList( params ){

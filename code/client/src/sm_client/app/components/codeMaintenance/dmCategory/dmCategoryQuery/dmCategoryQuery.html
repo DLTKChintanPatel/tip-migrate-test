@@ -3,10 +3,10 @@
         <div class="col-md-12 col-sm-12">
             <div class="pull-right flex-box">
                 <div class="active-box">
-                    <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div><label> {{vm.vari[0].ACTIVE}}</label>
+                    <div dx-check-box='{value: true}' ng-model="vm.domain.queryModel.active"></div><label> {{vm.vari[0].ACTIVE}}</label>
                 </div>
-                <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
-                <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
+                <button class="btn btn-md  btn-primary" ng-click="vm.clearQuery()">{{ vm.vari[0].CLEAR }}</button>
+                <button class="btn btn-md  btn-primary" ng-click="vm.queryData()">{{ vm.vari[0].OK }}</button>
             </div>
         </div>
     </div>
@@ -14,34 +14,11 @@
         <div class="col-md-4 col-sm-6">
             <div class="equal-margin form-group">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DM_CATEGORY}}">{{vm.vari[0].DM_CATEGORY}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.queryData.dmCategory" capitalize="true">
+                <input type="text" class="form-control" ng-model="vm.domain.queryModel.dmCategory" capitalize="true">
             </div>
             <div class="equal-margin form-group">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.queryData.dmCategoryDesc" maxlength="40">
-            </div>
-            
-            <!-- <div class="col-sm-1">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
-            </div> -->
-        </div>
-        <!-- <div class="col-md-12 col-sm-12">
-            <div class="equal-margin form-group-checkbox pl128">
-                <div id="sendReminderEmail" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.sendReminderEmail"></div>&nbsp;<label>{{vm.vari[0].SEND_REMINDER_TO_LAST_ACTION}}</label>
-            </div>
-        </div> -->
-    </div>
-</div>
-
-<!-- Warning Modal -->
-<div class="modal fade" id="warningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <input type="text" class="form-control" ng-model="vm.domain.queryModel.dmCategoryDesc" maxlength="40">
             </div>
         </div>
     </div>

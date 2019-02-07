@@ -865,6 +865,15 @@ class Enums {
         this.CA_TASK_PLAN_TEMPLATE_RESULT_LIST_GRID_CONTAINER = "caTaskPlanTemplateResultListGridContainer";
         this.CA_TASK_PLAN_TEMPLATE_RESULT_LIST_GENERIC_NAME = "caTaskPlanTemplateResultListGenericName";
         this.MD_CONTRACT_CODE_TO_PROGRAM_RELATION_GRID_CONTAINER = 'mdContractCodeToProgramRelationGridListContainer';
+
+        // DM Category
+        this.FROM_MODE_NEW = "FROM_MODE_NEW";
+        this.FROM_MODE_EDIT = "FROM_MODE_EDIT";
+        this.FROM_MODE_BROWSE = "FROM_MODE_BROWSE";
+        this.DM_CATEGORY_GRID_CONTAINER = "dmCategoryGridContainer";
+        this.DM_CATEGORY_GRID_GENERIC_NAME = "dmCategoryGridGenericName";
+        
+
     }
 }
 

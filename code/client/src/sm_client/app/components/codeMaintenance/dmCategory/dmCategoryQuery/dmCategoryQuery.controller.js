@@ -1,76 +1,75 @@
 // LINT_TAG EB3C489678687BBC7E089EE0313D0B7029DB9940CC50C67569BA28C4214192D3
 'use strict';
-import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
-import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class DMCategoryQueryController extends DMCategoryController {
-    constructor(dmCategoryQueryService, dataService, $state, dmcategorydomain, $stateParams, $q, $scope, $location, $timeout, dmcategoryservice) {
-        super('dmCategoryQuery', dataService, dmcategorydomain, dmCategoryQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
-        this.scope = $scope;
-        this.location =  $location;
-        this.fromState = $stateParams.fromState;
+
+    constructor(dataService, $state, $q, $scope,//For Component
+        dmcategorydomain, dmcategoryservice, $timeout, messageDialogBoxService, //For Base
+        dmCategoryQueryService /*For DM category query */) {
+
+        super('dmCategoryQuery', dataService, $state, $q, $scope, //For component
+            dmcategorydomain, dmcategoryservice, $timeout, messageDialogBoxService /*For Base*/);
+        
+            //Default properties
         this.dmCategoryQueryService = dmCategoryQueryService;
-        this.dmCategoryService = dmcategoryservice;
-        this.parentScope = $scope.$parent.$parent.vm;
-        super.activate();
         this.domain = dmcategorydomain;
-        this.domain.clear();
-        this.warningMessage = ""
-        this.initializeVariables();
-        let self1= this;
-        $scope.$on('LANGUAGE_READY', function (event, arg) {
-            self1.vari = self.dataService.returnLanguage();
+        this.$state = $state;
+        let that = this;
+
+        //Default Events
+        $scope.$on('LANGUAGE_READY', function () {
+            that.vari = that.dataService.returnLanguage();
         });
+
+        this.domain.setQueryModeBtnState();
     }
 
-    initializeVariables(){
-        this.segmentName = "";
-        this.appliesToOperation = undefined;
-        this.appliesToNc = undefined;
-        this.appliesToRi = undefined;
-        this.domain.deleteDisable = true;
-        this.domain.createNewDisable = true;
-        this.domain.saveDataDisable = true;
+
+    clearQuery() {
+        this.domain.resetQueryModel();
     }
 
-    performQuery(){
-        let params ={
-            "dmCategory": this.domain.queryData.dmCategory,
-            //"groupName": this.domain.queryData.groupName ? this.domain.queryData.groupName : "",
-            "dmCategoryDesc": this.domain.queryData.dmCategoryDesc,
-            "businessUnit": this.userData.businessUnit,
-            "appliesToDmViewer": "",
-            //"forceLoginidUse": this.domain.queryData.forceLoginidUse == true ? "T" : (this.domain.queryData.forceLoginidUse == false ? 'F' : this.domain.queryData.forceLoginidUse),
-            //"sendReminderEmail": this.domain.queryData.sendReminderEmail == true ? "T" : (this.domain.queryData.sendReminderEmail == false ? 'F' : this.domain.queryData.sendReminderEmail),
-            "rstatus": this.domain.active == true ? "A" : "I"
+    queryData() {
+
+        let params = {
+            dmCategory: this.domain.queryModel.dmCategory,
+            dmCategoryDesc: this.domain.queryModel.dmCategoryDesc,
+            rstatus: this.domain.queryModel.active == true ? "A" : "I",
+            businessUnit: this.userData.businessUnit,
         };
-        this.dataService.getDmCategoryList(params).then(data =>{
 
-            $log.info("getDmCategoryList: ", data);
-            if(data.message){
-                this.warningMessage = this.getVariMessage(data.message);
-                angular.element("#warningModal").modal("show");
-            }
-            else{
-                if(data.data.dmCategoryList){
-                    this.domain.dmCategoryGridData = data.data.dmCategoryList;
-                } else{
-                    this.domain.dmCategoryGridData = []
+        this.domain.isActiveQuery = this.domain.queryModel.active;
+
+        this.dmCategoryQueryService.getDmCategoryList(params)
+            .then(data => {
+
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+
+                    //Fresh Query, reset domain data
+                    this.domain.gridData = [];
+                    this.domain.currentRecordIndex = -1;
+                    this.domain.currentSelectedRecord = null;
+
+                    //Assign domain data
+                    if (data.dmCategoryList != null) {
+                        this.domain.gridData = data.dmCategoryList;
+
+                        //Initial, this will get changes when grid rendered
+                        this.domain.currentRecordIndex = -1;
+                        this.domain.currentSelectedRecord = {};
+                    }
+
+                    //Move to list
+                    this.domain.formMode = this.enums.FROM_MODE_BROWSE;
+                    this.$state.go('app.dmcategory.dmcategorylist');
                 }
-                this.domain.firstLoad = true;
-                this.domain.currentSelectedRecord = {};
-                this.$state.go("app.dmcategory.dmcategorylist");
-            }
-        });
+            });
     }
 
-    clear(){
-        this.domain.active = true;
-        this.domain.clearQueryData();
-    }
-  
 }
 
 export default DMCategoryQueryController;
