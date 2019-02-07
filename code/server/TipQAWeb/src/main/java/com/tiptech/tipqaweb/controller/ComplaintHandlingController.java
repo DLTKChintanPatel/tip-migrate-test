@@ -1,4 +1,4 @@
-// LINT_TAG AD905F271E802A11FDA396CBAB250CC0DB0CFFA1067DE2D539228906B8239A57
+// LINT_TAG CECF3BECFB84209DAB3D5C55807C4A5A7CAF36CD51F63F1536050456A91ECB5D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,7 +56,8 @@ import com.tiptech.tipqaservices.dto.ChTypeToCaTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCaTypeSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCaTypeSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCauseCodeListRequestDTO;
-import com.tiptech.tipqaservices.dto.ChTypeToCauseCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToCauseCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToCauseCodeSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintCodeForChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintHandlingDTO;
 import com.tiptech.tipqaservices.dto.GetChLetterTypeListResponseDTO;
@@ -635,14 +636,29 @@ public class ComplaintHandlingController {
     }
 
     @RequestMapping(value = "/ch/getChTypeToCauseCodeList", method = RequestMethod.PUT)
-    public ChTypeToCauseCodeResponseDTO getChTypeToCauseCodeList(@RequestBody ChTypeToCauseCodeListRequestDTO request) {
-        ChTypeToCauseCodeResponseDTO response = null;
+    public ChTypeToCauseCodeListResponseDTO getChTypeToCauseCodeList(@RequestBody ChTypeToCauseCodeListRequestDTO request) {
+        ChTypeToCauseCodeListResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
                 response = complaintHandlingService.getChTypeToCauseCodeList(request);
             }
         } catch (Exception e) {
-            response = new ChTypeToCauseCodeResponseDTO();
+            response = new ChTypeToCauseCodeListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/saveUpdateChTypeToCauseCode", method = RequestMethod.PUT)
+    public ChTypeToCauseCodeListResponseDTO saveUpdateChTypeToCauseCode(@RequestBody ChTypeToCauseCodeSaveRequestDTO request) {
+        ChTypeToCauseCodeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.saveUpdateChTypeToCauseCode(request);
+            }
+        } catch (Exception e) {
+            response = new ChTypeToCauseCodeListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

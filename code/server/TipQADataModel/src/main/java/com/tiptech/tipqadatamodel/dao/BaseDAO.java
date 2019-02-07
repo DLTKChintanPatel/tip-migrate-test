@@ -1,4 +1,4 @@
-// LINT_TAG 31B9B18AD4C7311FCA4ABF50037FBDC01726FAE0DF7886A51DDF6997F98BBEC4
+// LINT_TAG AB131218687E3B62FDCA12E770CFE1E8E40E70651A4AEBAB713A2849676FBEB8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
@@ -108,6 +108,30 @@ public class BaseDAO {
             session.close();
         }
         return success;
+    }
+
+    public Boolean saveOrUpdateObjects(List<? extends Object> objects){
+        Transaction tx = null;
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(5000);
+            for (Object object: objects) {
+                session.saveOrUpdate(object);
+            }
+            tx.commit();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            isSuccess = false;
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
     }
 
     public enum ConditionType {

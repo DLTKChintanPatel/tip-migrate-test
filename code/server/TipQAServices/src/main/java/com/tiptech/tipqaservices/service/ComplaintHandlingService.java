@@ -1,4 +1,4 @@
-// LINT_TAG 4F83DAB38520FF550970ED3E1E868047D8987009F33A1111CF3AE1D6AB816B6B
+// LINT_TAG 160ED355860355EF6371821055EAF7B692FCD614F518A3726965541CB27CEA11
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,6 +52,7 @@ import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
 import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.ChTypeCaTypeRel;
+import com.tiptech.tipqadatamodel.domain.ChTypeToCause;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
@@ -126,7 +127,8 @@ import com.tiptech.tipqaservices.dto.ChTypeToCaTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCaTypeSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCaTypeSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCauseCodeListRequestDTO;
-import com.tiptech.tipqaservices.dto.ChTypeToCauseCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToCauseCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToCauseCodeSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CheckModifyDTO;
 import com.tiptech.tipqaservices.dto.ComplaintCodeForChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintHandlingDTO;
@@ -2598,8 +2600,8 @@ public class ComplaintHandlingService {
         return response;
     }
 
-    public ChTypeToCauseCodeResponseDTO getChTypeToCauseCodeList(ChTypeToCauseCodeListRequestDTO request) {
-        ChTypeToCauseCodeResponseDTO response = new ChTypeToCauseCodeResponseDTO();
+    public ChTypeToCauseCodeListResponseDTO getChTypeToCauseCodeList(ChTypeToCauseCodeListRequestDTO request) {
+        ChTypeToCauseCodeListResponseDTO response = new ChTypeToCauseCodeListResponseDTO();
 
         String chType = request.getChType();
         String businessUnit = request.getBusinessUnit();
@@ -2609,6 +2611,29 @@ public class ComplaintHandlingService {
                 chType, businessUnitList);
         response.setChTypeToCauseList(chTypeToCauseList);
 
+        return response;
+    }
+
+    public ChTypeToCauseCodeListResponseDTO saveUpdateChTypeToCauseCode(ChTypeToCauseCodeSaveRequestDTO request) {
+        ChTypeToCauseCodeListResponseDTO response = new ChTypeToCauseCodeListResponseDTO();
+
+        List<ChTypeToCause> chTypeToCauseList = request.getChTypeToCauseList();
+        String businessUnit = request.getBusinessUnit();
+
+        for (ChTypeToCause chTypeToCause: chTypeToCauseList) {
+            chTypeToCause.setBusinessUnit(businessUnit);
+        }
+
+        complaintHandlingDAO.saveUpdateChTypeToCauseCode(chTypeToCauseList);
+
+        List<String> causeCodeList = chTypeToCauseList
+                .stream()
+                .map(c -> c.getCauseCode())
+                .collect(Collectors.toList());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+
+        response.setChTypeToCauseList(complaintHandlingDAO.getChTypeToCauseCodeList(
+                chTypeToCauseList.get(0).getChType(), causeCodeList, businessUnitList));
         return response;
     }
 }

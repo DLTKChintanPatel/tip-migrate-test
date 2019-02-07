@@ -6,7 +6,7 @@ import com.tiptech.tipqadatamodel.dto.ChTypeToCauseDTO;
 
 import java.util.List;
 
-public class ChTypeToCauseCodeResponseDTO extends BaseDTO {
+public class ChTypeToCauseCodeListResponseDTO extends BaseDTO {
     private List<ChTypeToCauseDTO> chTypeToCauseList;
 
     public List<ChTypeToCauseDTO> getChTypeToCauseList() {

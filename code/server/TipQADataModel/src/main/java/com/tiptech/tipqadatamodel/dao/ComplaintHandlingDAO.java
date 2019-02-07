@@ -1,4 +1,4 @@
-// LINT_TAG 40BB6E28DF0B4C60569AC599FEACE3FCF7621629687A98730A576110EED48783
+// LINT_TAG 907F1DB64DA58DAA00179D7AC94A4E91C3B7BE0A05CF49E311B2F8159E36C4B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1858,5 +1858,29 @@ public class ComplaintHandlingDAO extends BaseDAO {
                 .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
         return session.createQuery(criteria).getResultList();
+    }
+
+    public List<ChTypeToCauseDTO> getChTypeToCauseCodeList(String chType, List<String> causeCodeList, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChTypeToCauseDTO> criteria = builder.createQuery(ChTypeToCauseDTO.class);
+        Root<ChTypeToCause> chTypeToCauseRoot = criteria.from(ChTypeToCause.class);
+        Root<GCauseCodes> causeCodesRoot = criteria.from(GCauseCodes.class);
+
+        List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(chTypeToCauseRoot.get("chType"), chType));
+        predicates.add(builder.in(chTypeToCauseRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.in(chTypeToCauseRoot.get("causeCode")).value(causeCodeList));
+        predicates.add(builder.equal(chTypeToCauseRoot.get("causeCode"), causeCodesRoot.get("causeCode")));
+
+        criteria
+                .multiselect(chTypeToCauseRoot, causeCodesRoot.get("causeLongDesc"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).getResultList();
+    }
+
+    public void saveUpdateChTypeToCauseCode(List<ChTypeToCause> chTypeToCauseList) {
+        saveOrUpdateObjects(chTypeToCauseList);
     }
 }
