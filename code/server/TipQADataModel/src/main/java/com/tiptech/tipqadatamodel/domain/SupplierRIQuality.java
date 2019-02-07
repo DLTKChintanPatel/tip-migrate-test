@@ -215,4 +215,10 @@ public class SupplierRIQuality {
         return result;
     }
 
+    @Override
+    public String toString() {
+        return "SupplierRIQuality{" + "businessUnit=" + businessUnit + ", receiverNum=" + receiverNum + ", supplier=" + supplier + ", siteCode=" + siteCode + ", partNumber=" + partNumber + ", poNumber=" + poNumber + ", lineNumber=" + lineNumber + ", dateRec=" + dateRec + ", dateCompleted=" + dateCompleted + ", dueDate=" + dueDate + ", qtyAccepted=" + qtyAccepted + ", qtyRejected=" + qtyRejected + ", qtyScrap=" + qtyScrap + ", lotQty=" + lotQty + ", receiverOpportunityCount=" + receiverOpportunityCount + ", defectQty=" + defectQty + '}';
+    }
+    
+
 }

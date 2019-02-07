@@ -78,6 +78,7 @@ public class SupplierPerformanceController {
      * @param req SupplierPerformanceRequestDTO
      * @return SupplierPerformanceResponseDTO
      */
+    @Loggable
     @RequestMapping(value = "/SupplierPerformance/calculateSupplierRating", method = RequestMethod.PUT)
     public @ResponseBody
     SupplierPerformanceResponseDTO calculateSupplierRating(@RequestBody SupplierPerformanceRequestDTO req) {
@@ -199,7 +200,7 @@ public class SupplierPerformanceController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "/SupplierPerformance/getCurrentRatings", method = RequestMethod.PUT)
     public @ResponseBody
     SupplierRatingDTO getCurrentRating(@RequestBody BaseSupplierRequestDTO req) {
@@ -215,7 +216,7 @@ public class SupplierPerformanceController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "/SupplierPerformance/getRatingHistory", method = RequestMethod.PUT)
     public @ResponseBody
     SupplierRatingListDTO getRatingHistory(@RequestBody SupplierRatingHistoryRequestDTO req) {

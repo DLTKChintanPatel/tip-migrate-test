@@ -291,6 +291,11 @@ public class ChCca  extends DomainBase {
         this.preventiveActionDescription = preventiveActionDescription;
     }
 
+    @Override
+    public String toString() {
+        return "ChCca{" + "chCcaPk=" + chCcaPk + ", chsn=" + chsn + ", businessUnit=" + businessUnit + ", correctCode=" + correctCode + ", causeCode=" + causeCode + ", correctMtsn=" + correctMtsn + ", causeMtsn=" + causeMtsn + ", preventMtsn=" + preventMtsn + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", attachGrpCause=" + attachGrpCause + ", attachGrpCorr=" + attachGrpCorr + ", attachGrpPrev=" + attachGrpPrev + ", popupComplete=" + popupComplete + ", revision=" + revision + ", isPopupRevised=" + isPopupRevised + ", isCauseTextRevised=" + isCauseTextRevised + ", isCauseAttachmentRevised=" + isCauseAttachmentRevised + ", isCaTextRevised=" + isCaTextRevised + ", isCaAttachmentRevised=" + isCaAttachmentRevised + ", isPaTextRevised=" + isPaTextRevised + ", isPaAttachmentRevised=" + isPaAttachmentRevised + ", chLetter=" + chLetter + ", chLetterOrd=" + chLetterOrd + ", isLetterDeleted=" + isLetterDeleted + ", causeDescription=" + causeDescription + ", correctiveActionDescription=" + correctiveActionDescription + ", preventiveActionDescription=" + preventiveActionDescription + '}';
+    }
+
 }
 
 

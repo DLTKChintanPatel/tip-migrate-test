@@ -75,6 +75,11 @@ public class NcHoldRel  implements Serializable{
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
     }
+
+    @Override
+    public String toString() {
+        return "NcHoldRel{" + "ncsn=" + ncsn + ", revision=" + revision + ", businessUnit=" + businessUnit + ", isOnHold=" + isOnHold + ", whoModified=" + whoModified + ", dateModified=" + dateModified + '}';
+    }
     
     
 }

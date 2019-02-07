@@ -38,4 +38,10 @@ public class SiteDetailsCreateOrUpdateResponseDTO extends BaseDTO{
     public void setMessage(String message) {
         this.message = message;
     }
+
+    @Override
+    public String toString() {
+        return "SiteDetailsCreateOrUpdateResponseDTO{" + "isSuccess=" + isSuccess + ", smRecord=" + smRecord + '}';
+    }
+    
 }

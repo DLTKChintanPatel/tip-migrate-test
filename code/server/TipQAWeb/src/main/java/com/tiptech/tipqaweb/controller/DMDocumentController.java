@@ -71,6 +71,7 @@ import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.UpdateDmEscalationRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateDmEscalationResponseDTO;
 import com.tiptech.tipqaservices.service.DMDocumentService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -139,7 +140,7 @@ public class DMDocumentController {
         }
         return response;
     }
-    
+    @Loggable
     @RequestMapping(value = "/dm/dmType", method = RequestMethod.PUT)
     public @ResponseBody
     DMTypeResponseDTO getDmType(@RequestBody DmTypeRequestDTO request) {
@@ -155,7 +156,7 @@ public class DMDocumentController {
         }
         return response;
     }
-    
+    @Loggable
     @RequestMapping(value = "/dm/dmTypeList", method = RequestMethod.PUT)
     public @ResponseBody
     DMTypeListResponseDTO getDmTypeList(@RequestBody DmTypeListRequestDTO request) {

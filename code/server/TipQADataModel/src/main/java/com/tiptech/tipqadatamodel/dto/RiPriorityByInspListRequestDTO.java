@@ -92,4 +92,10 @@ public class RiPriorityByInspListRequestDTO extends BaseRequestDTO {
     public void setRisn(Long risn) {
         this.risn = risn;
     }
+
+    @Override
+    public String toString() {
+        return "RiPriorityByInspListRequestDTO{" + "receiverNum=" + receiverNum + ", poNumber=" + poNumber + ", lineNumber=" + lineNumber + ", supplier=" + supplier + ", inspPriority=" + inspPriority + ", inspStatus=" + inspStatus + ", partNumber=" + partNumber + ", siteCode=" + siteCode + ", risn=" + risn + '}';
+    }
+    
 }

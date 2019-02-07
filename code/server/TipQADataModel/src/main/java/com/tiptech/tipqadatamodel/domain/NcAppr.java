@@ -114,6 +114,11 @@ public class NcAppr  extends DomainBase {
         this.markNoNaAppr = markNoNaAppr;
     }
 
+    @Override
+    public String toString() {
+        return "NcAppr{" + "ncApprPk=" + ncApprPk + ", presp=" + presp + ", ncsn=" + ncsn + ", revision=" + revision + ", asmntOrder=" + asmntOrder + ", approvedby=" + approvedby + ", datetimeAppr=" + datetimeAppr + ", approvalStatus=" + approvalStatus + ", businessUnit=" + businessUnit + ", linkedApprGroup=" + linkedApprGroup + ", markNoNaAppr=" + markNoNaAppr + '}';
+    }
+
 
 
 

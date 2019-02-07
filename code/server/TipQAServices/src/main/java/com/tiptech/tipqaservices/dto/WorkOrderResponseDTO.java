@@ -37,4 +37,9 @@ public class WorkOrderResponseDTO extends BaseDTO {
         this.workOrderType = workOrderType;
     }
 
+    @Override
+    public String toString() {
+        return "WorkOrderResponseDTO{" + "workOrder=" + workOrder + ", workOrderType=" + workOrderType + '}';
+    }
+
 }

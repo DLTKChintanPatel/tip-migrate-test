@@ -35,6 +35,7 @@ import com.tiptech.tipqaservices.service.AttachmentsService;
 import com.tiptech.tipqaservices.service.BidCalculatorService;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.PurchasingDetailService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -71,7 +72,8 @@ public class SupplierManagementController {
 
     @Autowired
     AttachmentsService attachmentService;
-
+    
+    @Loggable
     @RequestMapping(value = "/SupplierManagement/getPurchasingDetailList", method = RequestMethod.PUT)
     public @ResponseBody
     List<PurchasingDetailListResponseDTO> getPurchasingDetailList(@RequestBody PurchasingDetailListRequestDTO req) {

@@ -94,5 +94,10 @@ public class validatePartNumAndPopulateResponseDTO extends BaseDTO {
     public void setIsValid(boolean isValid) {
         this.isValid = isValid;
     }
+
+    @Override
+    public String toString() {
+        return "validatePartNumAndPopulateResponseDTO{" + "partRevision=" + partRevision + ", snPattern=" + snPattern + ", partStdCost=" + partStdCost + ", partPlanner=" + partPlanner + ", prodGroup=" + prodGroup + ", productSubgroup=" + productSubgroup + ", routeCodeSn=" + routeCodeSn + ", fracasIdentifier=" + fracasIdentifier + ", isValid=" + isValid + '}';
+    }
     
 }

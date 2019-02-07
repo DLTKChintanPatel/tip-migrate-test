@@ -397,7 +397,8 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
+    @Loggable
     @RequestMapping(value = "/cm/listCommodityCodes", method = RequestMethod.PUT)
     public CommCodeListResponseDTO listCommodityCodes(@RequestBody ListCommCodeRequestDTO req) {
         CommCodeListResponseDTO response = null;
@@ -413,7 +414,8 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
+    @Loggable
     @RequestMapping(value = "/cm/listPartGroups", method = RequestMethod.PUT)
     public PartGroupListResponseDTO listPartGroups(@RequestBody PartGroupListRequestDTO req) {
         PartGroupListResponseDTO response = null;
@@ -429,7 +431,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "/cm/listClauseCodes", method = RequestMethod.PUT)
     public ClauseCodeListResponseDTO listClauseCodes(@RequestBody ClauseCodeListRequestDTO req) {
         ClauseCodeListResponseDTO response = null;

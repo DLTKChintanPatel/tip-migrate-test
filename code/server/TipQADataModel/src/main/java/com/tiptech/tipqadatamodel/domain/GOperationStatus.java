@@ -282,4 +282,9 @@ public class GOperationStatus extends DomainBase {
         this.revision = revision;
     }
 
+    @Override
+    public String toString() {
+        return "GOperationStatus{" + "gOperationStatusPk=" + gOperationStatusPk + ", statusCode=" + statusCode + ", statusCodeDesc=" + statusCodeDesc + ", riComplete=" + riComplete + ", ipComplete=" + ipComplete + ", gtComplete=" + gtComplete + ", amComplete=" + amComplete + ", businessUnit=" + businessUnit + ", appliesToAm=" + appliesToAm + ", appliesToGt=" + appliesToGt + ", appliesToIp=" + appliesToIp + ", appliesToRi=" + appliesToRi + ", excludeCriteriaReportsAm=" + excludeCriteriaReportsAm + ", excludeCriteriaReportsGt=" + excludeCriteriaReportsGt + ", excludeCriteriaReportsIp=" + excludeCriteriaReportsIp + ", excludeCriteriaReportsRi=" + excludeCriteriaReportsRi + ", suppressCriteriaMeasureAm=" + suppressCriteriaMeasureAm + ", suppressCriteriaMeasureGt=" + suppressCriteriaMeasureGt + ", suppressCriteriaMeasureIp=" + suppressCriteriaMeasureIp + ", suppressCriteriaMeasureRi=" + suppressCriteriaMeasureRi + ", rStatus=" + rStatus + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", revision=" + revision + '}';
+    }
+
 }

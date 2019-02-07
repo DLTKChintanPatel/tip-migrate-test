@@ -214,4 +214,9 @@ public class SrReceiver extends DomainBase {
         this.qtyDestroyed = qtyDestroyed;
     }
 
+    @Override
+    public String toString() {
+        return "SrReceiver{" + "srReceiverPk=" + srReceiverPk + ", receiverNum=" + receiverNum + ", lotQty=" + lotQty + ", scheduleDate=" + scheduleDate + ", dateOrgPromised=" + dateOrgPromised + ", commRefNum=" + commRefNum + ", RStatus=" + RStatus + ", srReceiverId=" + srReceiverId + ", businessUnit=" + businessUnit + ", hostOrderNumber=" + hostOrderNumber + ", combined=" + combined + ", shipmentNum=" + shipmentNum + ", quantityDelivered=" + quantityDelivered + ", qtyOpen=" + qtyOpen + ", qtyAccepted=" + qtyAccepted + ", qtyRejected=" + qtyRejected + ", qtyScrap=" + qtyScrap + ", qtyMrb=" + qtyMrb + ", qtyDestroyed=" + qtyDestroyed + '}';
+    }
+
 }

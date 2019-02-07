@@ -29,4 +29,10 @@ public class SrCategoryRequestDTO extends BaseSupplierRequestDTO {
         return result;
     }
 
+    @Override
+    public String toString() {
+        return "SrCategoryRequestDTO{" + "supplierCategory=" + supplierCategory + '}';
+    }
+    
+
 }

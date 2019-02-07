@@ -209,6 +209,11 @@ public class NcSerialMaster  extends DomainBase {
         return true;
     }
 
+    @Override
+    public String toString() {
+        return "NcSerialMaster{" + "ncSerialMasterPk=" + ncSerialMasterPk + ", ncsn=" + ncsn + ", sn=" + sn + ", businessUnit=" + businessUnit + ", ncTransactSn=" + ncTransactSn + ", dateCode=" + dateCode + ", heatCode=" + heatCode + ", lotCode=" + lotCode + ", traceCode=" + traceCode + ", quantity=" + quantity + ", modLinkTransactSn=" + modLinkTransactSn + ", modLinkFrom=" + modLinkFrom + ", storedUid=" + storedUid + ", rawUid=" + rawUid + ", concatenatedUid=" + concatenatedUid + '}';
+    }
+
 
 
 

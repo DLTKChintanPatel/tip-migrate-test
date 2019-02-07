@@ -110,6 +110,11 @@ public class NcMultipleReceivers  extends DomainBase {
     public void setLotQty(BigDecimal lotQty) {
         this.lotQty = lotQty;
     }
+
+    @Override
+    public String toString() {
+        return "NcMultipleReceivers{" + "ncMultipleReceiversPk=" + ncMultipleReceiversPk + ", ncsn=" + ncsn + ", receiverNum=" + receiverNum + ", poNumber=" + poNumber + ", lineNumber=" + lineNumber + ", businessUnit=" + businessUnit + ", addedReceiverQty=" + addedReceiverQty + ", releaseNum=" + releaseNum + ", lotQty=" + lotQty + '}';
+    }
     
     
 

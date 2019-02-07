@@ -45,4 +45,10 @@ public class RIIdentificationRequestDTO extends RequestDTO {
         }
         return message;
     }
+
+    @Override
+    public String toString() {
+        return "RIIdentificationRequestDTO{" + "businessUnit=" + businessUnit + ", risn=" + risn + '}';
+    }
+    
 }

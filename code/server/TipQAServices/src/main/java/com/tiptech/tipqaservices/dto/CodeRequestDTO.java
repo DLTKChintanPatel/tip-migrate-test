@@ -54,5 +54,10 @@ public class CodeRequestDTO {
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CodeRequestDTO{" + "businessUnit=" + businessUnit + ", loginId=" + loginId + ", statusCodeType=" + statusCodeType + ", allowQueryLbuCodeMaint=" + allowQueryLbuCodeMaint + '}';
+    }
     
 }

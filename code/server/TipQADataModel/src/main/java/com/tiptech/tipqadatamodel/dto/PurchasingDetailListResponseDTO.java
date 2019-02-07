@@ -414,5 +414,10 @@ public class PurchasingDetailListResponseDTO extends BaseDTO {
     public void setHostOrganization(String hostOrganization) {
         this.hostOrganization = hostOrganization;
     }
+
+    @Override
+    public String toString() {
+        return "PurchasingDetailListResponseDTO{" + "businessUnit=" + businessUnit + ", poNumber=" + poNumber + ", poLine=" + poLine + ", partNumber=" + partNumber + ", partRevision=" + partRevision + ", supplier=" + supplier + ", poLineStatus=" + poLineStatus + ", inspRequired=" + inspRequired + ", dateProcessed=" + dateProcessed + ", rStatus=" + rStatus + ", routeCode=" + routeCode + ", purchaseNotesMtsn=" + purchaseNotesMtsn + ", attachmentGrp=" + attachmentGrp + ", purchaseType=" + purchaseType + ", contractHeader=" + contractHeader + ", contractLineItem=" + contractLineItem + ", planningStatus=" + planningStatus + ", priorityRating=" + priorityRating + ", purchaseHeaderNotesMtsn=" + purchaseHeaderNotesMtsn + ", revision=" + revision + ", dateModified=" + dateModified + ", whoModified=" + whoModified + ", siteCode=" + siteCode + ", transactionStatus=" + transactionStatus + ", altPartNumber=" + altPartNumber + ", mfgPartNumber=" + mfgPartNumber + ", supplierPartNumber=" + supplierPartNumber + ", releaseNumber=" + releaseNumber + ", commodityCode=" + commodityCode + ", partGroup=" + partGroup + ", partCriticalityCode=" + partCriticalityCode + ", partFamily=" + partFamily + ", partDescription=" + partDescription + ", supplierName=" + supplierName + ", hostOrganization=" + hostOrganization + ", riPoLineItemPk=" + riPoLineItemPk + '}';
+    }
     
 }

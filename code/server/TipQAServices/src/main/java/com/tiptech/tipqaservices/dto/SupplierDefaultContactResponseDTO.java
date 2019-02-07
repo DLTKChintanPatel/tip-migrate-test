@@ -30,5 +30,10 @@ public class SupplierDefaultContactResponseDTO extends BaseDTO {
     public void setContactList(List<SupplierContactDTO> contactList) {
         this.contactList = contactList;
     }
+
+    @Override
+    public String toString() {
+        return "SupplierDefaultContactResponseDTO{" + "contactList=" + contactList + '}';
+    }
     
 }

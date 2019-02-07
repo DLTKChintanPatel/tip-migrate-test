@@ -163,6 +163,11 @@ public class SrValidStatus  extends DomainBase {
         this.pnAslStatus = pnAslStatus;
     }
 
+    @Override
+    public String toString() {
+        return "SrValidStatus{" + "srValidStatusPk=" + srValidStatusPk + ", statusCode=" + statusCode + ", statusDesc=" + statusDesc + ", interfaceType=" + interfaceType + ", supplierStatus=" + supplierStatus + ", tipDefault=" + tipDefault + ", revisedBy=" + revisedBy + ", dateRevised=" + dateRevised + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + ", appliesToSupplier=" + appliesToSupplier + ", appliesToPart=" + appliesToPart + ", appliesToCommodity=" + appliesToCommodity + ", pnAslStatus=" + pnAslStatus + '}';
+    }
+
 
 
 

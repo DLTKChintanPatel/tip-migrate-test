@@ -49,4 +49,10 @@ public class DmTypeListRequestDTO {
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "DmTypeListRequestDTO{" + "businessUnit=" + businessUnit + ", dmTypeCode=" + dmTypeCode + ", typeDesc=" + typeDesc + '}';
+    }
+    
 }

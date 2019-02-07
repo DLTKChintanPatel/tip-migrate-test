@@ -23,5 +23,11 @@ public class ReassignNcResponseDTO extends BaseDTO{
     public void setNcRecord(Nonconform ncRecord) {
         this.ncRecord = ncRecord;
     }
+
+    @Override
+    public String toString() {
+        return "ReassignNcResponseDTO{" + "ncRecord=" + ncRecord + '}';
+    }
+    
   
 }

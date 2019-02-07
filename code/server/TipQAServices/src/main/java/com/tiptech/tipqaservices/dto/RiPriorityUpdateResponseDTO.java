@@ -23,4 +23,10 @@ public class RiPriorityUpdateResponseDTO extends BaseDTO {
     public void setRiPriorityRecord(RiPriorityWithNamesDTO riPriorityRecord) {
         this.riPriorityRecord = riPriorityRecord;
     }
+
+    @Override
+    public String toString() {
+        return "RiPriorityUpdateResponseDTO{" + "riPriorityRecord=" + riPriorityRecord + '}';
+    }
+    
 }

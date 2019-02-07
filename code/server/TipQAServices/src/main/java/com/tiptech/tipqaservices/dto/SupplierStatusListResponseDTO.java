@@ -23,4 +23,10 @@ public class SupplierStatusListResponseDTO extends BaseDTO{
         this.supplierStatusList = supplierStatusList;
     }
 
+    @Override
+    public String toString() {
+        return "SupplierStatusListResponseDTO{" + "supplierStatusList=" + supplierStatusList + '}';
+    }
+    
+
 }

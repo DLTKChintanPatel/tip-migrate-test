@@ -40,4 +40,10 @@ public class RiRecordLocationUpdateRequestDTO extends BaseRequestDTO {
     public void setWarehouse(String warehouse) {
         this.warehouse = warehouse;
     }
+
+    @Override
+    public String toString() {
+        return "RiRecordLocationUpdateRequestDTO{" + "risn=" + risn + ", location=" + location + ", warehouse=" + warehouse + '}';
+    }
+    
 }

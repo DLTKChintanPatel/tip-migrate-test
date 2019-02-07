@@ -48,6 +48,7 @@ import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveMultipleRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionCodeMaintenanceService;
 import com.tiptech.tipqaservices.service.RiMasterQueryRequestDTO;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -455,6 +456,7 @@ public class ReceivingInspectionCodeMaintenanceController {
         return response;
     }
     
+    @Loggable
      @RequestMapping(value = "/ri/riMasterRelationQuery", method = RequestMethod.PUT)
     public @ResponseBody RiMasterQueryResultDTO riMasterRelationQuery(@RequestBody RiMasterQueryRequestDTO aRequest) {
         RiMasterQueryResultDTO response = null;

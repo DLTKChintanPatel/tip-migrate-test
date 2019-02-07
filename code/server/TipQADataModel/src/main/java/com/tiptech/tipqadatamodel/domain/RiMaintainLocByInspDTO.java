@@ -128,6 +128,12 @@ public class RiMaintainLocByInspDTO  extends DomainBase {
     public void setFactoryCode(String factoryCode) {
         this.factoryCode = factoryCode;
     }
+
+    @Override
+    public String toString() {
+        return "RiMaintainLocByInspDTO{" + "receiverNum=" + receiverNum + ", poNumber=" + poNumber + ", location=" + location + ", partNumber=" + partNumber + ", supplier=" + supplier + ", supplierName=" + supplierName + ", dateRec=" + dateRec + ", siteCode=" + siteCode + ", risn=" + risn + ", businessUnit=" + businessUnit + ", wdsProject=" + wdsProject + ", warehouse=" + warehouse + ", factoryCode=" + factoryCode + '}';
+    }
+    
 }
 
 

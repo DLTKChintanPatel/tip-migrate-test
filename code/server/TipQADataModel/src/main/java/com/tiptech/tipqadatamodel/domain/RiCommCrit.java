@@ -532,6 +532,11 @@ public class RiCommCrit  extends DomainBase implements RiCommCritIntfc{
     public void setPk(long pk) {
         this.riCommCritPk = riCommCritPk;
     }
+
+    @Override
+    public String toString() {
+        return "RiCommCrit{" + "riCommCritPk=" + riCommCritPk + ", critCode=" + critCode + ", critRev=" + critRev + ", critDesc=" + critDesc + ", aql=" + aql + ", measurementReq=" + measurementReq + ", critDate=" + critDate + ", whoModified=" + whoModified + ", specMin=" + specMin + ", specMax=" + specMax + ", target=" + target + ", planCode=" + planCode + ", units2=" + units2 + ", firstarticle=" + firstarticle + ", lotByLot=" + lotByLot + ", classification=" + classification + ", inspectionLevel=" + inspectionLevel + ", periodicInsp=" + periodicInsp + ", percentQty=" + percentQty + ", skillLevel=" + skillLevel + ", instMtsn=" + instMtsn + ", engineering=" + engineering + ", appliesToCertify=" + appliesToCertify + ", critSn=" + critSn + ", sourceInsp=" + sourceInsp + ", spcCritSn=" + spcCritSn + ", attachmentGrp=" + attachmentGrp + ", businessUnit=" + businessUnit + ", approvedBy=" + approvedBy + ", dateApproved=" + dateApproved + ", critStatus=" + critStatus + ", accountability=" + accountability + ", referenceLocation=" + referenceLocation + ", attachmentGrpTemplate=" + attachmentGrpTemplate + ", negativeTolerance=" + negativeTolerance + ", bilateralTolerance=" + bilateralTolerance + ", positiveTolerance=" + positiveTolerance + ", measurementType=" + measurementType + ", toleranceType=" + toleranceType + ", preloadQtyType=" + preloadQtyType + ", numberRowsPerPiece=" + numberRowsPerPiece + ", attachmentGrpViewable=" + attachmentGrpViewable + ", gdtPrimary=" + gdtPrimary + ", gdtDescription=" + gdtDescription + ", toolNumbersRequired=" + toolNumbersRequired + ", minimumNumberToolsRequired=" + minimumNumberToolsRequired + ", allowAttributeSpecs=" + allowAttributeSpecs + ", defectLocation=" + defectLocation + ", minimumDecimalPrecision=" + minimumDecimalPrecision + ", isApprovedByModified=" + isApprovedByModified + ", isInstTextRevised=" + isInstTextRevised + ", instText=" + instText + '}';
+    }
  
 }
 

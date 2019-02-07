@@ -33,5 +33,10 @@ public class ApprovalGroupResponseDTO extends BaseDTO{
     public void setApprovalGroup(String approvalGroup) {
         this.approvalGroup = approvalGroup;
     }
+
+    @Override
+    public String toString() {
+        return "ApprovalGroupResponseDTO{" + "loginIdList=" + loginIdList + ", approvalGroup=" + approvalGroup + '}';
+    }
     
 }

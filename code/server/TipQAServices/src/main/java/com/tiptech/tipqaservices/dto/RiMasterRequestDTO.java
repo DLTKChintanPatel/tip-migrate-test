@@ -64,4 +64,9 @@ public class RiMasterRequestDTO extends RequestDTO {
         return message;
     }
 
+    @Override
+    public String toString() {
+        return "RiMasterRequestDTO{" + "businessUnit=" + businessUnit + ", risn=" + risn + ", use=" + use + '}';
+    }
+
 }

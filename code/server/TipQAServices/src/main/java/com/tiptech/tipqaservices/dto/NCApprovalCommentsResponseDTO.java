@@ -18,5 +18,11 @@ public class NCApprovalCommentsResponseDTO extends BaseDTO{
     public void setNcRecord(Nonconform ncRecord) {
         this.ncRecord = ncRecord;
     }
+
+    @Override
+    public String toString() {
+        return "NCApprovalCommentsResponseDTO{" + "ncRecord=" + ncRecord + '}';
+    }
+    
     
 }

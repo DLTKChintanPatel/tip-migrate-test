@@ -116,4 +116,10 @@ public class RiMaintainLocByInspListRequestDTO extends BaseRequestDTO {
     public void setRisn(Long risn) {
         this.risn = risn;
     }
+
+    @Override
+    public String toString() {
+        return "RiMaintainLocByInspListRequestDTO{" + "receiverNum=" + receiverNum + ", partNumber=" + partNumber + ", dateRecFrom=" + dateRecFrom + ", dateRecTo=" + dateRecTo + ", supplier=" + supplier + ", siteCode=" + siteCode + ", poNumber=" + poNumber + ", location=" + location + ", warehouse=" + warehouse + ", factoryCode=" + factoryCode + ", risn=" + risn + '}';
+    }
+    
 }
