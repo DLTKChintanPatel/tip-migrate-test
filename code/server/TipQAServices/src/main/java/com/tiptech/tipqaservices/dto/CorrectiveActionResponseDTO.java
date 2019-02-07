@@ -211,4 +211,11 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
     public void setCaHumanFactorCategoryList(List <CaHumanFactorCategory> caHumanFactorCategoryList) {
         this.caHumanFactorCategoryList = caHumanFactorCategoryList;
     }
+
+    @Override
+    public String toString() {
+        return "CorrectiveActionResponseDTO{" + "caResults=" + caResults + ", recordAlreadyLocked=" + recordAlreadyLocked + ", caTypes=" + caTypes + ", caDocuments=" + caDocuments + ", CaCategories=" + CaCategories + ", caProcessCodes=" + caProcessCodes + ", caDefectLocation=" + caDefectLocation + ", caCode=" + caCode + ", caCauseCodes=" + caCauseCodes + ", riskAssessmentLevels=" + riskAssessmentLevels + ", calineD=" + calineD + ", calineCaCo=" + calineCaCo + ", caTaskPlan=" + caTaskPlan + ", CaClosure=" + CaClosure + ", subtierSuppliers=" + subtierSuppliers + ", factoryCodes=" + factoryCodes + ", caPwadmin=" + caPwadmin + ", gFracasIdentifierList=" + gFracasIdentifierList + ", gPartCriticalityList=" + gPartCriticalityList + ", caHumanFactorCategoryList=" + caHumanFactorCategoryList + '}';
+    }
+    
+    
 }

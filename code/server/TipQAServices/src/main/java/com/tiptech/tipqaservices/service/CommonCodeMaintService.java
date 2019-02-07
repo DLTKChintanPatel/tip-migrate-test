@@ -1,4 +1,4 @@
-// LINT_TAG 80A30541871E83022DB2347D1AB5F909ACF7231F0A89A62B87DF5EB6351F9547
+// LINT_TAG BA2637E0F937198159910165C683DA847B85F6EA46456A325984DE4AE965CCBF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -219,6 +219,7 @@ import com.tiptech.tipqadatamodel.dto.ClassCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CloneDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeClauseCodeRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeClauseCodeRelationListResponseDTO;
@@ -4854,23 +4855,23 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public List<String> getAllTablesName() {
+    public List<String> getAllTablesName(String fieldName) {
 
-        List<String> list = tablesNameDAO.getAllTablesName();
-        //generate csv file for the list of tables
-        /*
-         * try{ for(String tableName:list){
-         * tablesNameDAO.writeCSVFile(tableName);
-         * tablesNameDAO.readCSVFile(tableName); //stop after first iteration
-         * for demo purpose break; } }catch(Exception e){ e.printStackTrace(); } */
-        tablesNameDAO.saveDataToDatabase("D:\\pankaj\\Personal\\GT_COMM_TO_CRIT.csv");
-
+        List<String> list = tablesNameDAO.getAllTablesName(fieldName);
+        
         return list;
     }
 //    public String saveCSVToDatabase(String fileName){
 //        tablesNameDAO.saveDataToDatabase(fileName);
 //        return "Success";
 //    }
+    
+    public void cloneDataExport(CloneDataRequestDTO request) {
+        List<String> tableList = tablesNameDAO.getAllTablesName(request.getFieldName());
+        for (String tableName : tableList) {
+            tablesNameDAO.generateCsvFile(tableName, request.getFieldName(), request.getFieldValue());
+        }
+    }
 
     @Transactional
     public GtProcessAllowedListDTO getAllowedPairs() {

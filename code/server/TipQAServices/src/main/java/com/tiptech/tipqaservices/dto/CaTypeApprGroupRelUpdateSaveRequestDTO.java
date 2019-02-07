@@ -45,4 +45,10 @@ public class CaTypeApprGroupRelUpdateSaveRequestDTO extends BaseRequestDTO {
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CaTypeApprGroupRelUpdateSaveRequestDTO{" + "caTypeApprGroupRelRecord=" + caTypeApprGroupRelRecord + ", isNew=" + isNew + '}';
+    }
+    
 }

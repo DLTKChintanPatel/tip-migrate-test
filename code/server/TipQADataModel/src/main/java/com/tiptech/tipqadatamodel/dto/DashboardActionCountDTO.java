@@ -1,4 +1,4 @@
-// LINT_TAG 6BB2A52F4E4A9BB3203A4646A6CF7F24ED00C38C1269224630EB86A2E325333
+// LINT_TAG 3ED0095FEF29C7AA89139A3F15A379F2608211534BC369AEB01110010218B4B2
 package com.tiptech.tipqadatamodel.dto;
 
 /**
@@ -17,8 +17,10 @@ public class DashboardActionCountDTO {
     private int chCount;
     private int amCount;
     private int dmCount;
-    private int ipCritCount;
-    private int riCritCount;
+    private int ipCriteriaCount;
+    private int ipCommCritCount;
+    private int riCriteriaCount;
+    private int riCommCritCount;
 
     public DashboardActionCountDTO() {
     }
@@ -103,20 +105,36 @@ public class DashboardActionCountDTO {
         this.dmCount = dmCount;
     }
 
-    public int getIpCritCount() {
-        return ipCritCount;
+    public int getIpCriteriaCount() {
+        return ipCriteriaCount;
     }
 
-    public void setIpCritCount(int ipCritCount) {
-        this.ipCritCount = ipCritCount;
+    public void setIpCriteriaCount(int ipCriteriaCount) {
+        this.ipCriteriaCount = ipCriteriaCount;
     }
 
-    public int getRiCritCount() {
-        return riCritCount;
+    public int getIpCommCritCount() {
+        return ipCommCritCount;
     }
 
-    public void setRiCritCount(int riCritCount) {
-        this.riCritCount = riCritCount;
+    public void setIpCommCritCount(int ipCommCritCount) {
+        this.ipCommCritCount = ipCommCritCount;
+    }
+
+    public int getRiCriteriaCount() {
+        return riCriteriaCount;
+    }
+
+    public void setRiCriteriaCount(int riCriteriaCount) {
+        this.riCriteriaCount = riCriteriaCount;
+    }
+
+    public int getRiCommCritCount() {
+        return riCommCritCount;
+    }
+
+    public void setRiCommCritCount(int riCommCritCount) {
+        this.riCommCritCount = riCommCritCount;
     }
 
 }

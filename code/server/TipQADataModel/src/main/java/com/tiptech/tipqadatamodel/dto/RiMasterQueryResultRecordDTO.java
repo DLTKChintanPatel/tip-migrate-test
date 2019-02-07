@@ -191,6 +191,11 @@ public class RiMasterQueryResultRecordDTO extends RiMaster {
     public void setChangeEvent(Date changeEvent) {
         this.changeEvent = changeEvent;
     }
+
+    @Override
+    public String toString() {
+        return "RiMasterQueryResultRecordDTO{" + "partCriticalityCode=" + partCriticalityCode + ", planCode=" + planCode + ", currLevel=" + currLevel + ", prevLevel=" + prevLevel + ", changeDirection=" + changeDirection + ", changeId=" + changeId + ", changeDateSample=" + changeDateSample + ", changeSource=" + changeSource + ", changeReason=" + changeReason + ", currLvlRev=" + currLvlRev + ", useAsSamp=" + useAsSamp + ", discontinue=" + discontinue + ", changeEvent=" + changeEvent + '}';
+    }
     
     
     

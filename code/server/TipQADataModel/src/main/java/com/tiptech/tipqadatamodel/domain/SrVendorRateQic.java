@@ -106,4 +106,10 @@ public class SrVendorRateQic extends DomainBase {
                 .divide(BigDecimal.valueOf(100), 2, BigDecimal.ROUND_HALF_UP)
                 .multiply(BigDecimal.valueOf(qicRank));
     }
+
+    @Override
+    public String toString() {
+        return "SrVendorRateQic{" + "supplierNumber=" + supplierNumber + ", siteCode=" + siteCode + ", qicCode=" + qicCode + ", qicWeight=" + qicWeight + ", qicRank=" + qicRank + ", businessUnit=" + businessUnit + ", srCategory=" + srCategory + ", ratingMonth=" + ratingMonth + ", ratingYear=" + ratingYear + '}';
+    }
+    
 }

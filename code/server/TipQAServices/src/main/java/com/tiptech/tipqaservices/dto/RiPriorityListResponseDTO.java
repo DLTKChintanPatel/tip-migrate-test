@@ -24,4 +24,10 @@ public class RiPriorityListResponseDTO extends BaseRequestDTO {
     public void setRiPriorityList(List<RiPriorityWithNamesDTO> riPriorityList) {
         this.riPriorityList = riPriorityList;
     }
+
+    @Override
+    public String toString() {
+        return "RiPriorityListResponseDTO{" + "riPriorityList=" + riPriorityList + '}';
+    }
+    
 }

@@ -32,4 +32,10 @@ public class RiPriorityUpdateRequestDTO extends BaseRequestDTO {
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
     }
+
+    @Override
+    public String toString() {
+        return "RiPriorityUpdateRequestDTO{" + "riPriorityRecord=" + riPriorityRecord + ", isNew=" + isNew + '}';
+    }
+    
 }

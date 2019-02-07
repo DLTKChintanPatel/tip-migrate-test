@@ -1,4 +1,4 @@
-// LINT_TAG 6324540890CDDA9129B25F2FDEB852E1F51A0425A5C5041967DAF13E6E4ED639
+// LINT_TAG CA891DD1FC1C49B5DA490D40362DD6AA0AC317C97FD43DD4F1E78BA2BC9BB1E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,9 +81,13 @@ import com.tiptech.tipqaservices.dto.DmNotificationsListResponseDTO;
 import com.tiptech.tipqaservices.dto.DmSortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GEscalationResponseDTO;
+import com.tiptech.tipqaservices.dto.GetDmEscalationListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetDmEscalationListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignDmRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignDmResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
+import com.tiptech.tipqaservices.dto.UpdateDmEscalationRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateDmEscalationResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
@@ -1037,6 +1041,24 @@ public class DMDocumentService {
         for(DmAppr dmApprRecord : req.getDmApprList()){
             dmApprDAO.saveOrUpdate(dmApprRecord);
         }
+        return response;
+    }
+    
+    public GetDmEscalationListResponseDTO getDmEscalationList (GetDmEscalationListRequestDTO req) throws Exception, Throwable {
+        GetDmEscalationListResponseDTO response = new GetDmEscalationListResponseDTO();
+        List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        response.setDmDocumentList(dmDocumentDAO.getDmEscalationList(req.getDmTypeCode(), req.getDmsn(), req.getNextEscDateFrom(), req.getNextEscDateTo(), req.getDmStatusList(), businessUnitsWithMBU));
+        return response;
+    }
+    
+    public UpdateDmEscalationResponseDTO dmEscalationUpdate(UpdateDmEscalationRequestDTO request) throws IllegalAccessException, InvocationTargetException, SQLException, Throwable {
+        UpdateDmEscalationResponseDTO response = new UpdateDmEscalationResponseDTO();
+        List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        request.getDmDocument().setDateModified(dateUtils.getCurrentDBDate());
+        request.getDmDocument().setWhoModified(userInfo.getLoginId());
+        request.getDmDocument().setRevision(request.getDmDocument().getRevision() + 1);
+        dmDocumentDAO.saveOrUpdateDmDocument(request.getDmDocument());
+        response.setDmDocument(dmDocumentDAO.getDmDocumentRecord(request.getDmDocument().getDmsn(), businessUnitsWithMBU));
         return response;
     }
 

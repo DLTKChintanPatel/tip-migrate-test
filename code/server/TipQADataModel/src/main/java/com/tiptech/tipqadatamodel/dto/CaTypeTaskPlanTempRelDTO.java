@@ -1,4 +1,4 @@
-// LINT_TAG 58493E9D9535A20807C6589E0FA157162DCD6D547D48CF63A4B70AFDE83ABADF
+// LINT_TAG 12ED4C4C6FE272BD8FB8A2673ACA24CBB68EAADB442EC4E51C2BE4C26187682C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,5 +57,12 @@ public class CaTypeTaskPlanTempRelDTO {
     public void setBusinessUnit(String businessUnit){
         this.businessUnit = businessUnit;
     }
+
+    @Override
+    public String toString() {
+        return "CaTypeTaskPlanTempRelDTO{" + "caTypeTaskPlanTemplatePk=" + caTypeTaskPlanTemplatePk + ", caType=" + caType + ", templateName=" + templateName + ", templateDesc=" + templateDesc + ", businessUnit=" + businessUnit + '}';
+    }
+    
+    
     
 }

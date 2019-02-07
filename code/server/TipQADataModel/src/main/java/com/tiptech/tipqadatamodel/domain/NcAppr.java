@@ -1,4 +1,4 @@
-// LINT_TAG 2E5F13B7C0B223AE3B19FFDFDAD1E35DE31880FE7C95861C704D4C75C1F5248E
+// LINT_TAG 4DA0E021F1E415EF070CBB14E91618547F507932DB705BABF7198414452EDC9C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -112,6 +112,11 @@ public class NcAppr  extends DomainBase {
 
     public void setMarkNoNaAppr(String markNoNaAppr) {
         this.markNoNaAppr = markNoNaAppr;
+    }
+
+    @Override
+    public String toString() {
+        return "NcAppr{" + "ncApprPk=" + ncApprPk + ", presp=" + presp + ", ncsn=" + ncsn + ", revision=" + revision + ", asmntOrder=" + asmntOrder + ", approvedby=" + approvedby + ", datetimeAppr=" + datetimeAppr + ", approvalStatus=" + approvalStatus + ", businessUnit=" + businessUnit + ", linkedApprGroup=" + linkedApprGroup + ", markNoNaAppr=" + markNoNaAppr + '}';
     }
 
 

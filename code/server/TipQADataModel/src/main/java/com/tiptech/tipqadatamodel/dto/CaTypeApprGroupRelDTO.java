@@ -1,4 +1,4 @@
-// LINT_TAG B851EFEF8A04F88A06A77705E82F3D664506AEC3ED16F93A6A3FDBA0FEF9176D
+// LINT_TAG 752F176CE4A2180009617892E84EEC4D3151641B98DD0CBB11F604607039BEC1
 package com.tiptech.tipqadatamodel.dto;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -96,7 +96,12 @@ public class CaTypeApprGroupRelDTO {
         this.whoModified = whoModified;
     }
 
+    @Override
+    public String toString() {
+        return "CaTypeApprGroupRelDTO{" + "caApprovalsPk=" + caApprovalsPk + ", caType=" + caType + ", groupId=" + groupId + ", groupDesc=" + groupDesc + ", asmntOrder=" + asmntOrder + ", businessUnit=" + businessUnit + ", origBusinessUnit=" + origBusinessUnit + ", locateCode=" + locateCode + ", dateModified=" + dateModified + ", whoModified=" + whoModified + '}';
+    }
 
+  
 
 
 }

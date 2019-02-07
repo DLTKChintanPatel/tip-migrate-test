@@ -1,4 +1,4 @@
-// LINT_TAG 758A0D30754BF0CB95D11205B02E3494F42AB09DB70DA5A005FCE06B0D48F8C
+// LINT_TAG A419F10814B9FE0A8E822EC49C690CB45E409AFDD114DCA75AAF602835DB6A34
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,10 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -24,9 +26,17 @@ public class CaVoidDTO extends RequestDTO {
     private Long casn;
     private String businessUnit;
     private String canumber;
+    private String caNcnumber;
+    private String caSummary;
+    private String caDeptResp;
+    private BigDecimal partStdCost;
     private String caRev;
     private String caStatus;
     private BigDecimal caQtyNc;
+    private BigDecimal caLotQty;
+    private BigDecimal caQtyInsp;
+    private String caDrawNum;
+    private String caDrawRev;
     private String caWhoResp;
     private String workOrder;
     private String caRecNum;
@@ -39,7 +49,50 @@ public class CaVoidDTO extends RequestDTO {
     @JsonSerialize(using = JsonDateDetailedSerializer.class)
     @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
     private Date caDateCreat;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date customerDueDate;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date caDateEff;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date caFlwActionDue;
+    private String caType;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date caActionBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date caEffectivity;
+    private String caEffectUnit;
+    private BigDecimal caEffectQty;
     private String caLocation;
+    private String caBuyer;
+    private String caCommodity;
+    private String caContract;
+    private String caProject;
+    private String caPriority;
+    private BigDecimal caReinOh;
+    private BigDecimal caReinAcc;
+    private BigDecimal caReinDiscr;
+    private String caFlwOk;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date caFlwDate;
+    private String caFlwWho;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date caExtension;
+    private String caFactoryCode;
+    private String caPnRev;
+    private String caProgramcode;
+    private String modLinkFrom;
+    private Long modLinkSn;
+    private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateModified;
     private Long cntCaCo;
     private Long cntDiscrep;
     private Long cntClose;
@@ -73,6 +126,142 @@ public class CaVoidDTO extends RequestDTO {
         this.canumber = canumber;
     }
 
+    public String getCaNcnumber() {
+        return caNcnumber;
+    }
+
+    public void setCaNcnumber(String caNcnumber) {
+        this.caNcnumber = caNcnumber;
+    }
+
+    public String getCaSummary() {
+        return caSummary;
+    }
+
+    public void setCaSummary(String caSummary) {
+        this.caSummary = caSummary;
+    }
+
+    public String getCaDeptResp() {
+        return caDeptResp;
+    }
+
+    public void setCaDeptResp(String caDeptResp) {
+        this.caDeptResp = caDeptResp;
+    }
+
+    public BigDecimal getPartStdCost() {
+        return partStdCost;
+    }
+
+    public void setPartStdCost(BigDecimal partStdCost) {
+        this.partStdCost = partStdCost;
+    }
+    
+    public Date getCustomerDueDate() {
+        return customerDueDate;
+    }
+
+    public void setCustomerDueDate(Date customerDueDate) {
+        this.customerDueDate = customerDueDate;
+    }
+
+    public Date getCaDateEff() {
+        return caDateEff;
+    }
+
+    public void setCaDateEff(Date caDateEff) {
+        this.caDateEff = caDateEff;
+    }
+
+    public Date getCaFlwActionDue() {
+        return caFlwActionDue;
+    }
+
+    public void setCaFlwActionDue(Date caFlwActionDue) {
+        this.caFlwActionDue = caFlwActionDue;
+    }
+
+    public String getCaType() {
+        return caType;
+    }
+
+    public void setCaType(String caType) {
+        this.caType = caType;
+    }
+
+    public Date getCaActionBy() {
+        return caActionBy;
+    }
+
+    public void setCaActionBy(Date caActionBy) {
+        this.caActionBy = caActionBy;
+    }
+
+    public Date getCaEffectivity() {
+        return caEffectivity;
+    }
+
+    public void setCaEffectivity(Date caEffectivity) {
+        this.caEffectivity = caEffectivity;
+    }
+
+    public String getCaEffectUnit() {
+        return caEffectUnit;
+    }
+
+    public void setCaEffectUnit(String caEffectUnit) {
+        this.caEffectUnit = caEffectUnit;
+    }
+
+    public BigDecimal getCaEffectQty() {
+        return caEffectQty;
+    }
+
+    public void setCaEffectQty(BigDecimal caEffectQty) {
+        this.caEffectQty = caEffectQty;
+    }
+
+    public String getCaBuyer() {
+        return caBuyer;
+    }
+
+    public void setCaBuyer(String caBuyer) {
+        this.caBuyer = caBuyer;
+    }
+
+    public String getCaCommodity() {
+        return caCommodity;
+    }
+
+    public void setCaCommodity(String caCommodity) {
+        this.caCommodity = caCommodity;
+    }
+
+    public String getCaContract() {
+        return caContract;
+    }
+
+    public void setCaContract(String caContract) {
+        this.caContract = caContract;
+    }
+
+    public String getCaProject() {
+        return caProject;
+    }
+
+    public void setCaProject(String caProject) {
+        this.caProject = caProject;
+    }
+
+    public String getCaPriority() {
+        return caPriority;
+    }
+
+    public void setCaPriority(String caPriority) {
+        this.caPriority = caPriority;
+    }
+
     public String getCaRev() {
         return caRev;
     }
@@ -95,6 +284,38 @@ public class CaVoidDTO extends RequestDTO {
 
     public void setCaQtyNc(BigDecimal caQtyNc) {
         this.caQtyNc = caQtyNc;
+    }
+
+    public BigDecimal getCaLotQty() {
+        return caLotQty;
+    }
+
+    public void setCaLotQty(BigDecimal caLotQty) {
+        this.caLotQty = caLotQty;
+    }
+    
+    public BigDecimal getCaQtyInsp() {
+        return caQtyInsp;
+    }
+
+    public void setCaQtyInsp(BigDecimal caQtyInsp) {
+        this.caQtyInsp = caQtyInsp;
+    }
+    
+    public String getCaDrawNum() {
+        return caDrawNum;
+    }
+
+    public void setCaDrawNum(String caDrawNum) {
+        this.caDrawNum = caDrawNum;
+    }
+    
+    public String getCaDrawRev() {
+        return caDrawRev;
+    }
+
+    public void setCaDrawRev(String caDrawRev) {
+        this.caDrawRev = caDrawRev;
     }
 
     public String getCaWhoResp() {
@@ -183,6 +404,118 @@ public class CaVoidDTO extends RequestDTO {
 
     public void setCaLocation(String caLocation) {
         this.caLocation = caLocation;
+    }
+
+    public BigDecimal getCaReinOh() {
+        return caReinOh;
+    }
+
+    public void setCaReinOh(BigDecimal caReinOh) {
+        this.caReinOh = caReinOh;
+    }
+
+    public BigDecimal getCaReinAcc() {
+        return caReinAcc;
+    }
+
+    public void setCaReinAcc(BigDecimal caReinAcc) {
+        this.caReinAcc = caReinAcc;
+    }
+
+    public BigDecimal getCaReinDiscr() {
+        return caReinDiscr;
+    }
+
+    public void setCaReinDiscr(BigDecimal caReinDiscr) {
+        this.caReinDiscr = caReinDiscr;
+    }
+
+    public String getCaFlwOk() {
+        return caFlwOk;
+    }
+
+    public void setCaFlwOk(String caFlwOk) {
+        this.caFlwOk = caFlwOk;
+    }
+
+    public Date getCaFlwDate() {
+        return caFlwDate;
+    }
+
+    public void setCaFlwDate(Date caFlwDate) {
+        this.caFlwDate = caFlwDate;
+    }
+
+    public String getCaFlwWho() {
+        return caFlwWho;
+    }
+
+    public void setCaFlwWho(String caFlwWho) {
+        this.caFlwWho = caFlwWho;
+    }
+
+    public Date getCaExtension() {
+        return caExtension;
+    }
+
+    public void setCaExtension(Date caExtension) {
+        this.caExtension = caExtension;
+    }
+
+    public String getCaFactoryCode() {
+        return caFactoryCode;
+    }
+
+    public void setCaFactoryCode(String caFactoryCode) {
+        this.caFactoryCode = caFactoryCode;
+    }
+
+    public String getCaPnRev() {
+        return caPnRev;
+    }
+
+    public void setCaPnRev(String caPnRev) {
+        this.caPnRev = caPnRev;
+    }
+
+    public String getCaProgramcode() {
+        return caProgramcode;
+    }
+
+    public void setCaProgramcode(String caProgramcode) {
+        this.caProgramcode = caProgramcode;
+    }
+
+    public String getModLinkFrom() {
+        return modLinkFrom;
+    }
+
+    public void setModLinkFrom(String modLinkFrom) {
+        this.modLinkFrom = modLinkFrom;
+    }
+
+    public Long getModLinkSn() {
+        return modLinkSn;
+    }
+
+    public void setModLinkSn(Long modLinkSn) {
+        this.modLinkSn = modLinkSn;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
     }
     
     public Long getCntCaCo() {

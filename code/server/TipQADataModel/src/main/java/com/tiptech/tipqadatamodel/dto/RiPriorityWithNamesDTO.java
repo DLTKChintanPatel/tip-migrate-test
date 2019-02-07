@@ -143,6 +143,11 @@ public class RiPriorityWithNamesDTO {
         this.project = project;
     }
 
+    @Override
+    public String toString() {
+        return "RiPriorityWithNamesDTO{" + "riPriorityPk=" + riPriorityPk + ", partNumber=" + partNumber + ", poNumber=" + poNumber + ", lineNumber=" + lineNumber + ", dateAdded=" + dateAdded + ", addedBy=" + addedBy + ", addedByName=" + addedByName + ", clearDate=" + clearDate + ", editDate=" + editDate + ", editBy=" + editBy + ", editByName=" + editByName + ", inspPriority=" + inspPriority + ", businessUnit=" + businessUnit + ", riPrioritySn=" + riPrioritySn + ", project=" + project + '}';
+    }
+
 
 
 

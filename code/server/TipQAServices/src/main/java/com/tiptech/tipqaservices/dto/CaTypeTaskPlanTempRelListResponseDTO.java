@@ -24,5 +24,11 @@ public class CaTypeTaskPlanTempRelListResponseDTO extends BaseDTO{
     public void setCaTypeTaskPlanTempRelList(List<CaTypeTaskPlanTempRelDTO> caTypeTaskPlanTempRelList) {
         this.caTypeTaskPlanTempRelList = caTypeTaskPlanTempRelList;
     }
+
+    @Override
+    public String toString() {
+        return "CaTypeTaskPlanTempRelListResponseDTO{" + "caTypeTaskPlanTempRelList=" + caTypeTaskPlanTempRelList + '}';
+    }
+    
     
 }

@@ -23,4 +23,10 @@ public class ClauseCodeListResponseDTO extends BaseDTO{
     public void setClauseCodeList(List<GClauseCode> clauseCodeList) {
         this.clauseCodeList = clauseCodeList;
     }
+
+    @Override
+    public String toString() {
+        return "ClauseCodeListResponseDTO{" + "clauseCodeList=" + clauseCodeList + '}';
+    }
+    
 }

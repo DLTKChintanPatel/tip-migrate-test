@@ -213,6 +213,11 @@ public class GVendorSurvey  extends DomainBase {
         this.skipLotUseSupplier = skipLotUseSupplier;
     }
 
+    @Override
+    public String toString() {
+        return "GVendorSurvey{" + "GVendorSurveyPk=" + GVendorSurveyPk + ", supplier=" + supplier + ", siteCode=" + siteCode + ", businessUnit=" + businessUnit + ", surveyLast=" + surveyLast + ", surveyNext=" + surveyNext + ", surveyType=" + surveyType + ", surveyReq=" + surveyReq + ", surveyBy=" + surveyBy + ", sfollowDue=" + sfollowDue + ", sfollowDone=" + sfollowDone + ", appClass=" + appClass + ", certificationFlag=" + certificationFlag + ", amsn=" + amsn + ", pcntMaxWeighted=" + pcntMaxWeighted + ", pcntPassed=" + pcntPassed + ", surveyMtsn=" + surveyMtsn + ", attachmentGrp=" + attachmentGrp + ", skipLotUseSupplier=" + skipLotUseSupplier + '}';
+    }
+
 
 
 

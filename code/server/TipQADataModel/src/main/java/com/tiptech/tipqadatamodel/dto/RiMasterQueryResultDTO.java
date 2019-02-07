@@ -21,6 +21,12 @@ public class RiMasterQueryResultDTO extends BaseDTO{
     public void setRiMasterRelationList(List<RiMasterQueryResultRecordDTO> riMasterRelationList) {
         this.riMasterRelationList = riMasterRelationList;
     }
+
+    @Override
+    public String toString() {
+        return "RiMasterQueryResultDTO{" + "riMasterRelationList=" + riMasterRelationList + '}';
+    }
+    
     
     
 }

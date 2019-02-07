@@ -1,4 +1,4 @@
-// LINT_TAG BFA259F93C68EB7B460E9862D6EA233A160ABAFFE7867CC754ACB686239BA158
+// LINT_TAG 8A0B8F80D185B135FC313F97F08D5FD442008ADD7421D01DE17B8A7D010AF572
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,4 +44,11 @@ public class CaProcessCodeListRequestDTO extends BaseRequestDTO {
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CaProcessCodeListRequestDTO{" + "caType=" + caType + ", useCaToProcess=" + useCaToProcess + '}';
+    }
+    
+    
 }

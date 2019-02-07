@@ -31,5 +31,10 @@ public class SrPnCertListDTO extends BaseDTO{
     public void setRefreshGrid(boolean refreshGrid) {
         this.refreshGrid = refreshGrid;
     }
+
+    @Override
+    public String toString() {
+        return "SrPnCertListDTO{" + "pnCertifications=" + pnCertifications + ", refreshGrid=" + refreshGrid + '}';
+    }
     
 }

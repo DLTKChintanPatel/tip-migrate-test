@@ -28,4 +28,9 @@ public class RiToolUsageSaveResponseDTO extends BaseDTO {
         this.riToolUsage = riToolUsage;
     }
 
+    @Override
+    public String toString() {
+        return "RiToolUsageSaveResponseDTO{" + "riToolUsage=" + riToolUsage + '}';
+    }
+
 }

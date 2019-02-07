@@ -1,4 +1,4 @@
-// LINT_TAG 36D28F12F0CE2C4EF0259E0EC70B6030B8F0A79093E9D2D926A442B41D667677
+// LINT_TAG F8D1AC099806D66A79ECF6C0DB0F48D7CB098E5285BF1318847A5FD7703C1CEC
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -565,6 +565,11 @@ public class AmRecord  extends DomainBase {
 
     public void setIsAuditViewOnly(boolean isAuditViewOnly) {
         this.isAuditViewOnly = isAuditViewOnly;
+    }
+
+    @Override
+    public String toString() {
+        return "AmRecord{" + "amRecordPk=" + amRecordPk + ", amsn=" + amsn + ", auditType=" + auditType + ", scheduledDate=" + scheduledDate + ", dateStarted=" + dateStarted + ", dateCompleted=" + dateCompleted + ", auditStatus=" + auditStatus + ", supplier=" + supplier + ", project=" + project + ", location=" + location + ", factoryCode=" + factoryCode + ", process=" + process + ", RStatus=" + RStatus + ", passFail=" + passFail + ", inspBy=" + inspBy + ", inspMtsn=" + inspMtsn + ", auditTypeRev=" + auditTypeRev + ", totalPossible=" + totalPossible + ", totalScore=" + totalScore + ", totalWeighted=" + totalWeighted + ", totalPosWeighted=" + totalPosWeighted + ", pcntMaxWeighted=" + pcntMaxWeighted + ", totalPassed=" + totalPassed + ", totalFailed=" + totalFailed + ", pcntPassed=" + pcntPassed + ", assignedTo=" + assignedTo + ", attachmentGrp=" + attachmentGrp + ", toBeAudited=" + toBeAudited + ", assigneeNotified=" + assigneeNotified + ", auditedNotified=" + auditedNotified + ", nextEscDate=" + nextEscDate + ", lastEscLoginid=" + lastEscLoginid + ", businessUnit=" + businessUnit + ", startedBy=" + startedBy + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", attachmentGrp2=" + attachmentGrp2 + ", revision=" + revision + ", isTextRevised=" + isTextRevised + ", auditPerformedBy=" + auditPerformedBy + ", programCode=" + programCode + ", customerNumber=" + customerNumber + ", siteCode=" + siteCode + ", objCommentMtsn=" + objCommentMtsn + ", fracasIdentifier=" + fracasIdentifier + ", escsn=" + escsn + ", summary=" + summary + ", scheduleComments=" + scheduleComments + ", auditApproved=" + auditApproved + ", whoApproved=" + whoApproved + ", dateApproved=" + dateApproved + ", supplierName=" + supplierName + ", customerName=" + customerName + ", assignToFullName=" + assignToFullName + ", toBeAuditedFullName=" + toBeAuditedFullName + ", objCommentText=" + objCommentText + ", isAuditViewOnly=" + isAuditViewOnly + '}';
     }
 
     

@@ -1,3 +1,4 @@
+// LINT_TAG A5E5A870150E615884B57CD34AFBF536A40B16DE987B24C77AB2E35E89A0D505
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +32,11 @@ public class ApprovalGroupResponseDTO extends BaseDTO{
 
     public void setApprovalGroup(String approvalGroup) {
         this.approvalGroup = approvalGroup;
+    }
+
+    @Override
+    public String toString() {
+        return "ApprovalGroupResponseDTO{" + "loginIdList=" + loginIdList + ", approvalGroup=" + approvalGroup + '}';
     }
     
 }

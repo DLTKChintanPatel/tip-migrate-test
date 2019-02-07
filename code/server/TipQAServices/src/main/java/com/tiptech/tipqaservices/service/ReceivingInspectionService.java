@@ -1,4 +1,4 @@
-// LINT_TAG 3B9DD2BF9A4DE38C7FAFADF806209DBDA6E6D4E88800624585E2830DA03B6C2
+// LINT_TAG 93D193935E9AFF570F67979989A68754FA7CE59B07B97EA0741C870D9595D9FE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSampleLetters;
+import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
@@ -573,7 +574,7 @@ public class ReceivingInspectionService {
         return aql;
     }
 
-    private String getSampleLetter(Session session, String businessUnit, String inspectLevel, BigDecimal lotQty) {
+    public String getSampleLetter(Session session, String businessUnit, String inspectLevel, BigDecimal lotQty) {
         List<GSampleLetters> letList;
         if(session != null) {
             letList = gSampleLettersDAO.getGSampleLettersList(session, businessUnit, inspectLevel);
@@ -1023,6 +1024,8 @@ public class ReceivingInspectionService {
             String useSorPorB = riSetup.getUseSupOrPnCert();
             String vendCert = certs[0];
             String partCert = certs[1];
+//            When checked (T)rue criteria applies to both Certified and non Certified Part Numbers or Suppliers as identified in Supplier Master.
+//            When unchecked (F)alse, criteria does not apply to Certified Part Numbers or Suppliers as identified in Supplier Master.
             if("S".equals(useSorPorB)) {
                 if("T".equals(vendCert)) {
                     critReq.setAppliesToCertify("T");
@@ -2176,6 +2179,13 @@ public class ReceivingInspectionService {
                     riResult.setLoginId(who);
                     riResult.setRevisionDate(now);
                     riResultDAO.saveRiResult(session, riResult);
+                    
+                    if(first.isHasBeenOverridden()) {
+                        long overrideMtsn = memosDAO.updateMemo(session, "RI", first.getOverrideComments(), req.getBusinessUnit(), 0);
+                        GSkillLevelOverride skillOverride = new GSkillLevelOverride("RI_RESULT", riResult.getRiResultPk(), riResult.getRevision(), overrideMtsn, first.getOverrideAttachmentGrp(), first.getWhoApprovedOverride(), now, riResult.getBusinessUnit());
+                        riResultDAO.saveRiResultSkillOverride(session, skillOverride);
+                    }
+                    
                 }
 
                 for(RICriteriaRecordDTO rec : critData) {
@@ -2383,7 +2393,7 @@ public class ReceivingInspectionService {
         boolean fail = !resultPair.isSuccessful;
 
         if(validationType == ValidationType.Lookup) {
-            fail = fail && !warningsAccepted.contains(name);
+            fail = fail && warningsAccepted != null && !warningsAccepted.contains(name);
         }
 
         String[] pair = {validationType.getText(), resultPair.getMessage()};
@@ -4601,4 +4611,6 @@ public class ReceivingInspectionService {
         response.setRiCriteriaRecords(critList);
         return response;
     }
+    
+    
 }

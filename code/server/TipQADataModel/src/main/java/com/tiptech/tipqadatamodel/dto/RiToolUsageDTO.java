@@ -174,4 +174,10 @@ public class RiToolUsageDTO extends RequestDTO {
         }
         return message;
     }
+
+    @Override
+    public String toString() {
+        return "RiToolUsageDTO{" + "riResultToolUsagePk=" + riResultToolUsagePk + ", usageSn=" + usageSn + ", risn=" + risn + ", toolNum=" + toolNum + ", critCode=" + critCode + ", critType=" + critType + ", critSn=" + critSn + ", loginid=" + loginid + ", dateUsed=" + dateUsed + ", businessUnit=" + businessUnit + ", revision=" + revision + ", reasonModified=" + reasonModified + ", toolNumDesc=" + toolNumDesc + '}';
+    }
+    
 }

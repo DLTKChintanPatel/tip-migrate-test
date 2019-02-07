@@ -24,4 +24,11 @@ public class ProcessCodeListResponseDTO extends BaseDTO{
     public void setProcessCodeList(List<GProcessCodes> processCodeList) {
         this.processCodeList = processCodeList;
     }
+
+    @Override
+    public String toString() {
+        return "ProcessCodeListResponseDTO{" + "processCodeList=" + processCodeList + '}';
+    }
+
 }
+

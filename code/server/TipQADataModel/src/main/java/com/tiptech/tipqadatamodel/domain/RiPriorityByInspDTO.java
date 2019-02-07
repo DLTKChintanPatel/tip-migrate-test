@@ -163,6 +163,12 @@ public class RiPriorityByInspDTO  extends DomainBase {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+    @Override
+    public String toString() {
+        return "RiPriorityByInspDTO{" + "inspPriority=" + inspPriority + ", receiverNum=" + receiverNum + ", poNumber=" + poNumber + ", lineNumber=" + lineNumber + ", lotQty=" + lotQty + ", location=" + location + ", partNumber=" + partNumber + ", supplier=" + supplier + ", supplierName=" + supplierName + ", dueDate=" + dueDate + ", dateRec=" + dateRec + ", inspStatus=" + inspStatus + ", wdsProject=" + wdsProject + ", siteCode=" + siteCode + ", risn=" + risn + ", businessUnit=" + businessUnit + '}';
+    }
+    
 }
 
 

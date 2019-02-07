@@ -81,4 +81,10 @@ public class RIBlankCritInsertRequestDTO extends RequestDTO {
         }
         return message;
     }
+
+    @Override
+    public String toString() {
+        return "RIBlankCritInsertRequestDTO{" + "businessUnit=" + businessUnit + ", risn=" + risn + ", addAfter=" + addAfter + ", blankCritDesc=" + blankCritDesc + ", blankInstText=" + blankInstText + ", instAttachmentGrp=" + instAttachmentGrp + '}';
+    }
+    
 }

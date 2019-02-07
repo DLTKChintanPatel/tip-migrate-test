@@ -1,3 +1,4 @@
+// LINT_TAG BDA5E14C78BB6D4CEDEA6F66521352CCE3E85A0F9C60FF48374B1464F5862789
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -111,5 +112,12 @@ public class AuditInitiateRequestDTO {
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "AuditInitiateRequestDTO{" + "amsn=" + amsn + ", supplier=" + supplier + ", siteCode=" + siteCode + ", project=" + project + ", locationCode=" + locationCode + ", factoryCode=" + factoryCode + ", auditType=" + auditType + ", typeRev=" + typeRev + ", businessUnit=" + businessUnit + ", partNumber=" + partNumber + '}';
+    }
+    
+    
     
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 2944A096FD2158A52F1D44441027746D7EA41FA36E0EC87C5F153DBE1F361081
+// LINT_TAG ABA77E02FDC4CA0D2B4DA8B07A49A3599D2436E6143E6C6618F4E4CCD80C716C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -166,5 +166,12 @@ public class CaTaskPlanTemplateLowerDTO {
     public void setMemoText(String memoText) {
         this.memoText = memoText;
     }
+
+    @Override
+    public String toString() {
+        return "CaTaskPlanTemplateLowerDTO{" + "caTaskPlanTemplateLowPk=" + caTaskPlanTemplateLowPk + ", templateLlsn=" + templateLlsn + ", businessUnit=" + businessUnit + ", templateUlsn=" + templateUlsn + ", correctCode=" + correctCode + ", correctLongDesc=" + correctLongDesc + ", taskPlanMtsn=" + taskPlanMtsn + ", attachGrpTaskPlan=" + attachGrpTaskPlan + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", taskSequence=" + taskSequence + ", assignedTo=" + assignedTo + ", caMemoTextPk=" + caMemoTextPk + ", mtsn=" + mtsn + ", RStatus=" + RStatus + ", memoText=" + memoText + '}';
+    }
+    
+    
     
 }

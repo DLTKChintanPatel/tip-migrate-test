@@ -1,3 +1,4 @@
+// LINT_TAG CB44D171388F9E5E4DC5596050CEE853C01A17C432FF7829B9D2E1E9EA3E9B14
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,4 +50,11 @@ public class CaFactoryCodeRequestDTO extends BaseRequestDTO{
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CaFactoryCodeRequestDTO{" + "caType=" + caType + ", caTypeRev=" + caTypeRev + ", loginId=" + loginId + '}';
+    }
+    
+    
 }

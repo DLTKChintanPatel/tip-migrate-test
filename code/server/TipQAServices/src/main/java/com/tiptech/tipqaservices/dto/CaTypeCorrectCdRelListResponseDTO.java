@@ -24,5 +24,10 @@ public class CaTypeCorrectCdRelListResponseDTO extends BaseDTO{
     public void setCaTypeCorrectCdRelList(List<CaTypeCorrectCdRelDTO> caTypeCorrectCdRelList) {
         this.caTypeCorrectCdRelList = caTypeCorrectCdRelList;
     }
+
+    @Override
+    public String toString() {
+        return "CaTypeCorrectCdRelListResponseDTO{" + "caTypeCorrectCdRelList=" + caTypeCorrectCdRelList + '}';
+    }
     
 }

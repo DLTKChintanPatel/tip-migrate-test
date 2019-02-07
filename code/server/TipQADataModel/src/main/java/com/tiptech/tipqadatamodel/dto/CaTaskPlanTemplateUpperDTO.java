@@ -1,4 +1,4 @@
-// LINT_TAG FA69EED6F369BBCCD33DDD8A00CE02199A23B00BCC11742537E144684E24253
+// LINT_TAG F68A11D0E7BA1E74134556BD144A208BC3DC80E9539E3134DD60FDC2F2883760
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -74,5 +74,12 @@ public class CaTaskPlanTemplateUpperDTO {
     public void setDateModified(Date dateModified){
         this.dateModified = dateModified;
     }
+
+    @Override
+    public String toString() {
+        return "CaTaskPlanTemplateUpperDTO{" + "templateUlsn=" + templateUlsn + ", templateName=" + templateName + ", templateDesc=" + templateDesc + ", businessUnit=" + businessUnit + ", whoModified=" + whoModified + ", dateModified=" + dateModified + '}';
+    }
+    
+    
     
 }

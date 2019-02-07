@@ -21,5 +21,11 @@ public class CaTaskPlanTemplateDTO extends BaseDTO{
     public void setTaskPlanTemplates(List<CaTaskPlanTemplateResponseDTO> taskPlanTemplates) {
         this.taskPlanTemplates = taskPlanTemplates;
     }
+
+    @Override
+    public String toString() {
+        return "CaTaskPlanTemplateDTO{" + "taskPlanTemplates=" + taskPlanTemplates + '}';
+    }
+    
     
 }

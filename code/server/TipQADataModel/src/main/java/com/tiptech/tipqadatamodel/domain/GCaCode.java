@@ -1,4 +1,4 @@
-// LINT_TAG FAA86570F5517B02515E62C3A29521E524A843118BD266F2807D9E10ABE322FD
+// LINT_TAG 9ED3741DD4A4CA7BD2B2AC1C895ABAD92DD9A23A04BFE7F12E9D5AB7D019C131
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -122,6 +122,11 @@ public class GCaCode  extends DomainBase {
     
     public void setAppliesToSpr(String appliesToSpr) {
         this.appliesToSpr = appliesToSpr;
+    }
+
+    @Override
+    public String toString() {
+        return "GCaCode{" + "GCaCodePk=" + GCaCodePk + ", correctCode=" + correctCode + ", correctLongDesc=" + correctLongDesc + ", ncTrace=" + ncTrace + ", caTrace=" + caTrace + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + ", chTrace=" + chTrace + ", appliesToFracas=" + appliesToFracas + ", appliesToSpr=" + appliesToSpr + '}';
     }
 
 

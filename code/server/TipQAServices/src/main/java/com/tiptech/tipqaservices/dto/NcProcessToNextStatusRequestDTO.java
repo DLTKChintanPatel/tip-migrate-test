@@ -1,4 +1,4 @@
-// LINT_TAG 5C86890CF00DE5ABDC609B182E9C53D897BAC3924F1588DB47328D639FD302F9
+// LINT_TAG D20BB319716B0F93869FB470AA01952C0573D4E3E417F9F80435D84D8D7BAEC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -161,6 +161,11 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
         result = true;
 
         return result;
+    }
+
+    @Override
+    public String toString() {
+        return "NcProcessToNextStatusRequestDTO{" + "nextState=" + nextState + ", currentState=" + currentState + ", isCreateApprovalGroup=" + isCreateApprovalGroup + ", locateCode=" + locateCode + ", enableApprovalByLocateCode=" + enableApprovalByLocateCode + ", groupId=" + groupId + ", approvalStatus=" + approvalStatus + ", asmntOrder=" + asmntOrder + ", ncType=" + ncType + ", ncWhoResp=" + ncWhoResp + ", ncApprPk=" + ncApprPk + ", isInternalUser=" + isInternalUser + ", revision=" + revision + ", markNoNaAppr=" + markNoNaAppr + ", userAcceptedAllWarnings=" + userAcceptedAllWarnings + '}';
     }
    
 }

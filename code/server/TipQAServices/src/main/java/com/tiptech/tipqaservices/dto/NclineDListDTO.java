@@ -22,5 +22,10 @@ public class NclineDListDTO extends NcBaseDTO{
     public void setNcLineDList(List<NclineD> ncLineDList) {
         this.ncLineDList = ncLineDList;
     }
+
+    @Override
+    public String toString() {
+        return "NclineDListDTO{" + "ncLineDList=" + ncLineDList + '}';
+    }
     
 }

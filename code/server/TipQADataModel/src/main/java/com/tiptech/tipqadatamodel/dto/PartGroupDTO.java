@@ -59,4 +59,11 @@ public class PartGroupDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+    @Override
+    public String toString() {
+        return "PartGroupDTO{" + "GPartGroupPk=" + GPartGroupPk + ", partGroup=" + partGroup + ", partGroupDesc=" + partGroupDesc + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + '}';
+    }
+    
+    
 }

@@ -1,4 +1,4 @@
-// LINT_TAG A4840362CE1173A68D3F82C361896D6C41485F616F3A8A47BA9E7188B1AC348
+// LINT_TAG 371D8508EB695FA2D85264F2A33865BE987CDD2498C37EEEBA7091827C4CF95B
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.StringListResponseDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +24,7 @@ public class ItemMasterController {
     @Autowired
     ItemMasterService itemMasterService;
     
+    @Loggable
     @RequestMapping(value = "itemMaster/getItemMaster", method = RequestMethod.PUT)
     public @ResponseBody ItemMasterResponseDTO getItemMaster(@RequestBody ItemMasterRequestDTO req){
         ItemMasterResponseDTO response = null;

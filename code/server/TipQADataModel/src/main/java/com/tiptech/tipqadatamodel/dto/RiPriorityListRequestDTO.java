@@ -57,6 +57,12 @@ public class RiPriorityListRequestDTO  extends BaseRequestDTO {
     public void setRiPrioritySn(Long riPrioritySn) {
         this.riPrioritySn = riPrioritySn;
     }
+
+    @Override
+    public String toString() {
+        return "RiPriorityListRequestDTO{" + "partNumber=" + partNumber + ", poNumber=" + poNumber + ", lineNumber=" + lineNumber + ", inspPriority=" + inspPriority + ", project=" + project + ", riPrioritySn=" + riPrioritySn + '}';
+    }
+    
 }
 
 

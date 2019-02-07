@@ -25,4 +25,9 @@ public class CaTypeTaskPlanTempRelUpdateSaveResponseDTO extends BaseDTO {
         this.caTypeTaskPlanTempRelRecord = caTypeTaskPlanTempRelRecord;
     }
 
+    @Override
+    public String toString() {
+        return "CaTypeTaskPlanTempRelUpdateSaveResponseDTO{" + "caTypeTaskPlanTempRelRecord=" + caTypeTaskPlanTempRelRecord + '}';
+    }
+
 }

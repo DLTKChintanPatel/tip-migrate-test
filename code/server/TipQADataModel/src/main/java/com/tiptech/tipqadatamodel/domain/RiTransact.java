@@ -456,6 +456,11 @@ public class RiTransact  extends DomainBase {
         hash = 97 * hash + Objects.hashCode(this.shelfLifeExpire);
         return hash;
     }
+
+    @Override
+    public String toString() {
+        return "RiTransact{" + "riTransactPk=" + riTransactPk + ", receiverNum=" + receiverNum + ", partNumber=" + partNumber + ", beginningSn=" + beginningSn + ", endingSn=" + endingSn + ", action=" + action + ", RStatus=" + RStatus + ", whoResp=" + whoResp + ", qtySn=" + qtySn + ", riNcsn=" + riNcsn + ", dateTransact=" + dateTransact + ", riTransactSn=" + riTransactSn + ", businessUnit=" + businessUnit + ", supplierSn=" + supplierSn + ", usedInReceipt=" + usedInReceipt + ", uidConfirmed=" + uidConfirmed + ", dateConfirmed=" + dateConfirmed + ", whoConfirmed=" + whoConfirmed + ", storedUid=" + storedUid + ", dateCode=" + dateCode + ", lotCode=" + lotCode + ", heatCode=" + heatCode + ", traceCode=" + traceCode + ", rawUid=" + rawUid + ", concatenatedUid=" + concatenatedUid + ", hostSerialLotSubKey=" + hostSerialLotSubKey + ", hostTransQty=" + hostTransQty + ", revision=" + revision + ", modLinkTransactSn=" + modLinkTransactSn + ", siteCode=" + siteCode + ", ardNumber=" + ardNumber + ", manufacturer=" + manufacturer + ", systemLot=" + systemLot + ", hostOrderNumber=" + hostOrderNumber + ", shelfLifeExpire=" + shelfLifeExpire + '}';
+    }
     
     
 }

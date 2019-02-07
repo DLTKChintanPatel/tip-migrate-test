@@ -1,4 +1,4 @@
-// LINT_TAG 68C4C0B74CA59CBF656E3FF907CC7C633C2606C36666D08A88670A6E700B007A
+// LINT_TAG 8D013F1FF044CF1332763E3ED74075AFA4DAC4296DD772514DC42445502C29C2
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -493,6 +493,12 @@ public class SnTransCurr  extends DomainBase {
     public void setOpcodeRevision(long opcodeRevision) {
         this.opcodeRevision = opcodeRevision;
     }
+
+    @Override
+    public String toString() {
+        return "SnTransCurr{" + "snTransCurrPk=" + snTransCurrPk + ", snsn=" + snsn + ", serialnum=" + serialnum + ", operator=" + operator + ", opdatetime=" + opdatetime + ", partNumber=" + partNumber + ", partRevision=" + partRevision + ", workOrder=" + workOrder + ", lastOperation=" + lastOperation + ", passFail=" + passFail + ", nextOperation=" + nextOperation + ", RStatus=" + RStatus + ", ncsn=" + ncsn + ", businessUnit=" + businessUnit + ", prevWorkOrder=" + prevWorkOrder + ", ncnumber=" + ncnumber + ", ncLetter=" + ncLetter + ", lineQty=" + lineQty + ", workCenter=" + workCenter + ", dateCode=" + dateCode + ", accepted=" + accepted + ", dateCodeQuantity=" + dateCodeQuantity + ", lotCode=" + lotCode + ", revision=" + revision + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", storedUid=" + storedUid + ", rawUid=" + rawUid + ", concatenatedUid=" + concatenatedUid + ", stepOrder=" + stepOrder + ", heatCode=" + heatCode + ", fromHost=" + fromHost + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", traceCode=" + traceCode + ", nextOperationStepOrder=" + nextOperationStepOrder + ", locateCode=" + locateCode + ", factoryCode=" + factoryCode + ", stepOrderSub=" + stepOrderSub + ", nextOperationStepOrderSub=" + nextOperationStepOrderSub + ", reworkStep=" + reworkStep + ", uidConfirmed=" + uidConfirmed + ", dateUidConfirmed=" + dateUidConfirmed + ", whoUidConfirmed=" + whoUidConfirmed + ", opControlInspection=" + opControlInspection + ", opControlManufacturing=" + opControlManufacturing + ", opControlOsp=" + opControlOsp + ", opcodeRevision=" + opcodeRevision + '}';
+    }
+    
 
 }
 

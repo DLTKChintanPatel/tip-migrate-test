@@ -1,3 +1,4 @@
+// LINT_TAG 8F5731136F6BBD9BAC85F7F68247ED064D100425C08888BE2CFA2731C07BAE96
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,5 +45,12 @@ public class AmAuditToProcessCodeSaveOrDeleteRequestDTO  extends BaseDTO{
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "AmAuditToProcessCodeSaveOrDeleteRequestDTO{" + "amAuditToProcessCode=" + amAuditToProcessCode + ", amsn=" + amsn + '}';
+    }
+    
+    
     
 }

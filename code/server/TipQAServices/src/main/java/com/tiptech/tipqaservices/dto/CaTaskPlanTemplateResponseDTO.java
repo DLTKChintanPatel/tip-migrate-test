@@ -35,6 +35,11 @@ public class CaTaskPlanTemplateResponseDTO{
         this.CaTaskPlanTemplateLower = CaTaskPlanTemplateLower;
     }
 
+    @Override
+    public String toString() {
+        return "CaTaskPlanTemplateResponseDTO{" + "CaTaskPlanTemplateUpper=" + CaTaskPlanTemplateUpper + ", CaTaskPlanTemplateLower=" + CaTaskPlanTemplateLower + '}';
+    }
+
 
     
 }

@@ -24,4 +24,10 @@ public class RiRecordLocationUpdateResponseDTO extends BaseRequestDTO {
     public void setRiMaintainLocByInsp(RiMaintainLocByInspDTO riMaintainLocByInsp) {
         this.riMaintainLocByInsp = riMaintainLocByInsp;
     }
+
+    @Override
+    public String toString() {
+        return "RiRecordLocationUpdateResponseDTO{" + "riMaintainLocByInsp=" + riMaintainLocByInsp + '}';
+    }
+    
 }

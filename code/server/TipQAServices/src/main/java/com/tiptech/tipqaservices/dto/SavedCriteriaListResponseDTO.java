@@ -98,6 +98,11 @@ public class SavedCriteriaListResponseDTO extends BaseDTO{
     public void setCaRecordsList(List<Correct> caRecordsList) {
         this.caRecordsList = caRecordsList;
     }
+
+    @Override
+    public String toString() {
+        return "SavedCriteriaListResponseDTO{" + "criteriaDetailsResponseListDTO=" + criteriaDetailsResponseListDTO + ", passFailCodesListDTO=" + passFailCodesListDTO + ", gOperationStatusList=" + gOperationStatusList + ", employeeSkills=" + employeeSkills + ", auditRecord=" + auditRecord + ", auditSettings=" + auditSettings + ", caPwadmin=" + caPwadmin + ", amType=" + amType + ", caRecordsList=" + caRecordsList + '}';
+    }
     
     
     

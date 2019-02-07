@@ -23,5 +23,11 @@ public class AmTypeListResponseDTO extends BaseDTO{
     public void setAmTypes(List<AmType> amTypes) {
         this.amTypes = amTypes;
     }
+
+    @Override
+    public String toString() {
+        return "AmTypeListResponseDTO{" + "amTypes=" + amTypes + '}';
+    }
+    
     
 }

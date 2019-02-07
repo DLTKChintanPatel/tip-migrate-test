@@ -1,4 +1,4 @@
-// LINT_TAG 9D5BAFE01FA0B27701EDEF4253DF659718CFC50FF0E99269807C6A1E9C9260D5
+// LINT_TAG 4E6AD662AB27AF8FCD74132F3F4B1CF00AF85E22730B1E3FB70887DF7DC53914
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -149,8 +149,13 @@ public class NcAging  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
+    @Override
+    public String toString() {
+        return "NcAging{" + "ncAgingPk=" + ncAgingPk + ", ncsn=" + ncsn + ", actionDate=" + actionDate + ", beforeStat=" + beforeStat + ", afterStat=" + afterStat + ", afterResp=" + afterResp + ", afterDept=" + afterDept + ", actionBy=" + actionBy + ", revision=" + revision + ", prevActionDate=" + prevActionDate + ", delayMin=" + delayMin + ", agingMtsn=" + agingMtsn + ", businessUnit=" + businessUnit + '}';
+    }
 
 
+    
 
 }
 

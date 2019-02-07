@@ -82,4 +82,10 @@ public class BaseSupplierRequestDTO {
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "BaseSupplierRequestDTO{" + "loginId=" + loginId + ", businessUnit=" + businessUnit + ", masterBusinessUnit=" + masterBusinessUnit + ", supplierNumber=" + supplierNumber + ", siteCode=" + siteCode + ", manageSupplierBySiteCode=" + manageSupplierBySiteCode + ", defaultBusinessUnitSiteCode=" + defaultBusinessUnitSiteCode + '}';
+    }
+    
 }

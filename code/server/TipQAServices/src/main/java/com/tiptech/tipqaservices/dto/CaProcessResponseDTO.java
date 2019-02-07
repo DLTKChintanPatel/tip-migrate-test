@@ -51,5 +51,11 @@ public class CaProcessResponseDTO extends BaseDTO{
     public void setIsCreateApprovalGroup(Boolean isCreateApprovalGroup) {
         this.isCreateApprovalGroup = isCreateApprovalGroup;
     }
+
+    @Override
+    public String toString() {
+        return "CaProcessResponseDTO{" + "caRecord=" + caRecord + ", calineCaCo=" + calineCaCo + ", calineCls=" + calineCls + ", isCreateApprovalGroup=" + isCreateApprovalGroup + '}';
+    }
   
+
 }

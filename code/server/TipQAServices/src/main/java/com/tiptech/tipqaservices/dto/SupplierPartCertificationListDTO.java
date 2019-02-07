@@ -66,5 +66,10 @@ public class SupplierPartCertificationListDTO extends BaseSupplierRequestDTO{
     public void setOverrideDays(Long overrideDays) {
         this.overrideDays = overrideDays;
     }
+
+    @Override
+    public String toString() {
+        return "SupplierPartCertificationListDTO{" + "partCertifications=" + partCertifications + ", useInSkipLot=" + useInSkipLot + ", skipLotUseSupplier=" + skipLotUseSupplier + ", skipFrequency=" + skipFrequency + ", qualLotsReq=" + qualLotsReq + ", overrideDays=" + overrideDays + '}';
+    }
    
 }

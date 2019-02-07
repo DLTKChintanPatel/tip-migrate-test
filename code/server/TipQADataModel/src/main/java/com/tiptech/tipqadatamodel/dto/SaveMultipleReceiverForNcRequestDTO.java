@@ -1,3 +1,4 @@
+// LINT_TAG E572C3941726F32E50EC9D2EFA8EDE4EC0783877CD13934A4D5495139C07B0DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,6 +65,11 @@ public class SaveMultipleReceiverForNcRequestDTO{
         result = true;
 
         return result;
+    }
+
+    @Override
+    public String toString() {
+        return "SaveMultipleReceiverForNcRequestDTO{" + "ncMultipleReceiverList=" + ncMultipleReceiverList + ", ncsn=" + ncsn + ", businessUnit=" + businessUnit + ", ncRecord=" + ncRecord + '}';
     }
     
 }

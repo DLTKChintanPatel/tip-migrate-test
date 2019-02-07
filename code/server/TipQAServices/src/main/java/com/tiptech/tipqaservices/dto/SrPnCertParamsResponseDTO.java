@@ -57,4 +57,9 @@ public class SrPnCertParamsResponseDTO extends BaseDTO{
         this.overrideDays = overrideDays;
     }
 
+    @Override
+    public String toString() {
+        return "SrPnCertParamsResponseDTO{" + "useInSkipLot=" + useInSkipLot + ", skipLotUseSupplier=" + skipLotUseSupplier + ", skipFrequency=" + skipFrequency + ", qualLotsReq=" + qualLotsReq + ", overrideDays=" + overrideDays + '}';
+    }
+
 }

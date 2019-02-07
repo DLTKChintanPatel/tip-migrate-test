@@ -344,4 +344,11 @@ public class PurchasingDetailListRequestDTO {
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "PurchasingDetailListRequestDTO{" + "poNumber=" + poNumber + ", poLine=" + poLine + ", partNumber=" + partNumber + ", altPartNumber=" + altPartNumber + ", mfgPartNumber=" + mfgPartNumber + ", supplierPartNumber=" + supplierPartNumber + ", supplier=" + supplier + ", siteCode=" + siteCode + ", partFamily=" + partFamily + ", partCriticalityCode=" + partCriticalityCode + ", commodityCode=" + commodityCode + ", partGroup=" + partGroup + ", routeCode=" + routeCode + ", dateScheduled=" + dateScheduled + ", dateOriginallyPromised=" + dateOriginallyPromised + ", dateProcessed=" + dateProcessed + ", poLineStatus=" + poLineStatus + ", inspRequired=" + inspRequired + ", planningStatus=" + planningStatus + ", purchaseType=" + purchaseType + ", contractHeader=" + contractHeader + ", contractLineItem=" + contractLineItem + ", priorityRating=" + priorityRating + ", transactionStatus=" + transactionStatus + ", rStatus=" + rStatus + ", businessUnit=" + businessUnit + ", masterBusinessUnit=" + masterBusinessUnit + ", loginId=" + loginId + ", releaseNumber=" + releaseNumber + ", shipmentNumber=" + shipmentNumber + ", dateMrpNeeded=" + dateMrpNeeded + ", internalUser=" + internalUser + ", supplierSiteCodeMap=" + supplierSiteCodeMap + ", manageSupplierBySiteCode=" + manageSupplierBySiteCode + '}';
+    }
+    
+    
 }

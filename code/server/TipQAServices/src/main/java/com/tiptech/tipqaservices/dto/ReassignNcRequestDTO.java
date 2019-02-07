@@ -1,3 +1,4 @@
+// LINT_TAG 9A238FD38D04CD78A7A0C78DFBA9F7930C0EB8BC7700F7F169A30E519953A772
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +46,11 @@ public class ReassignNcRequestDTO extends NcBaseDTO{
 
     public void setIsSupplier(boolean isSupplier) {
         this.isSupplier = isSupplier;
+    }
+
+    @Override
+    public String toString() {
+        return "ReassignNcRequestDTO{" + "supplierNumber=" + supplierNumber + ", reassignComntText=" + reassignComntText + ", newNcWhoResp=" + newNcWhoResp + ", isSupplier=" + isSupplier + '}';
     }
  
 }

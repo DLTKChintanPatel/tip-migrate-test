@@ -22,4 +22,10 @@ public class CustomElementResponseDTO extends BaseDTO {
         this.customElement = customElement;
     }
 
+    @Override
+    public String toString() {
+        return "CustomElementResponseDTO{" + "customElement=" + customElement + '}';
+    }
+    
+
 }

@@ -1,4 +1,4 @@
-// LINT_TAG EA5EFEBAB23FA8E9124C327390317893BCF137B73235C5EAE186B3E8B82A8889
+// LINT_TAG 1F96793D10EDA383D15846DA5B6BB8AFEF41EB463593DD49B6FC3A8D0D5D6E76
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -44,8 +44,10 @@ import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SingleCommonCriteriaLookupDTO;
+import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -1983,6 +1985,41 @@ public class CriteriaDAO extends BaseDAO{
             cr.add(Restrictions.like("processDesc", processDesc));
         }
         List<GProcessCodes> response = cr.list();
+        return response;
+    }
+    
+    public List<UserSkillLevelAccessInfo> getIpRequiredSkillLevelList(String critCode, Long ipsn, List<String> businessUnits, String loginId) throws SQLException {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT IP_RESULT.SKILL_LEVEL, \n" +
+                        " G_INSP_SKILL_LEVEL.SKILL_DESC, \n" +
+                        " G_SKILLS_TO_EMP.DATE_SKILL_OBTAINED, \n" +
+                        " G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES, \n" +
+                        " G_SKILLS_TO_EMP.DATE_EXTENDED \n" +
+                        " FROM IP_RESULT \n" +
+                        " LEFT JOIN G_SKILLS_TO_EMP \n" +
+                        " ON IP_RESULT.SKILL_LEVEL    = G_SKILLS_TO_EMP.SKILL_LEVEL \n" +
+                        " AND IP_RESULT.BUSINESS_UNIT = G_SKILLS_TO_EMP.BUSINESS_UNIT \n" +
+                        " AND G_SKILLS_TO_EMP.LOGINID            = :loginId \n" +
+                        " LEFT JOIN G_INSP_SKILL_LEVEL \n" +
+                        " ON IP_RESULT.SKILL_LEVEL      = G_INSP_SKILL_LEVEL.SKILL_LEVEL \n" +
+                        " AND IP_RESULT.BUSINESS_UNIT   = G_INSP_SKILL_LEVEL.BUSINESS_UNIT \n" +
+                        " WHERE IP_RESULT.BUSINESS_UNIT IN (:businessUnit) \n" +
+                        " AND IP_RESULT.IP_RESULT_PK = :ipsn \n" +
+                        " AND IP_RESULT.SKILL_LEVEL IS NOT NULL \n " +
+                        " AND IP_RESULT.CRIT_CODE  = :critCode ");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameterList("businessUnit", businessUnits);
+        query.setParameter("critCode", critCode);
+        query.setParameter("ipsn", ipsn);
+        query.setParameter("loginId", loginId);
+        List<Object[]> queryResult = query.list(); 
+        Date today =  dateUtils.getCurrentDBDate();
+        List<UserSkillLevelAccessInfo> response = new ArrayList<>();
+        for(Object[] element : queryResult){
+            UserSkillLevelAccessInfo record = new UserSkillLevelAccessInfo(element, today);
+            response.add(record);
+        }
         return response;
     }
     

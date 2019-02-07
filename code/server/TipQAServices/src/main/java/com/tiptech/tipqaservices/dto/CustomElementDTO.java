@@ -171,5 +171,12 @@ public class CustomElementDTO extends BaseDTO{
     public void setAppliesToIp(String appliesToIp) {
         this.appliesToIp = appliesToIp;
     } 
+
+    @Override
+    public String toString() {
+        return "CustomElementDTO{" + "elementId=" + elementId + ", GUiElementsPk=" + GUiElementsPk + ", label=" + label + ", elementType=" + elementType + ", attributes=" + attributes + ", mruCapable=" + mruCapable + ", isRequired=" + isRequired + ", screenName=" + screenName + ", groupName=" + groupName + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", revision=" + revision + ", businessUnit=" + businessUnit + ", appliesToOperation=" + appliesToOperation + ", appliesToNc=" + appliesToNc + ", appliesToRi=" + appliesToRi + ", appliesToIp=" + appliesToIp + '}';
+    }
+    
+    
     
 }

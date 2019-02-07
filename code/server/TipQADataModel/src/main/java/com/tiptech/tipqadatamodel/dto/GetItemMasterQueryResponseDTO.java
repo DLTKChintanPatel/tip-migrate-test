@@ -22,5 +22,10 @@ public class GetItemMasterQueryResponseDTO extends BaseDTO{
     public void setItemMasterList(List<GetItemMasterQueryResponseObject> itemMasterList) {
         this.itemMasterList = itemMasterList;
     }
-      
+
+    @Override
+    public String toString() {
+        return "GetItemMasterQueryResponseDTO{" + "itemMasterList=" + itemMasterList + '}';
+    }
+    
 }

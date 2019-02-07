@@ -1,4 +1,4 @@
-// LINT_TAG 9A215D95CF22D5EFA4E549A01DA591B3088FA8D688A23FC34429907D97C054BD
+// LINT_TAG 8A0442FA115C7B87BF4DB016A2DE0A4A78FA836AFF5FDF736723A686820F9CD1
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -70,7 +70,12 @@ public class GFracasIdentifier  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
+    @Override
+    public String toString() {
+        return "GFracasIdentifier{" + "GFracasIdentifierPk=" + GFracasIdentifierPk + ", fracasIdentifier=" + fracasIdentifier + ", description=" + description + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + '}';
+    }
 
+  
 
 
 }

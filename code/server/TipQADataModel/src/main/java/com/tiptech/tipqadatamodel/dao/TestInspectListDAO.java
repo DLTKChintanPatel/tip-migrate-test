@@ -4,6 +4,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.dto.TestInspectDTO;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -31,8 +32,12 @@ public List<TestInspectDTO> getTestInspectList(String workOrder, String operatio
         Criteria cr = session.createCriteria(SnTransHist.class);
         cr.add(Restrictions.eq("workOrder", workOrder));
         cr.add(Restrictions.eq("operation", operationCode));
-        cr.add(Restrictions.eq("stepOrder", Long.parseLong(stepOrder)));
-        cr.add(Restrictions.eq("stepOrderSub", Long.parseLong(stepOrderSub)));
+        if(!isNullorEmpty(stepOrder)){
+            cr.add(Restrictions.eq("stepOrder", Long.parseLong(stepOrder)));
+        }
+        if(!isNullorEmpty(stepOrderSub)){
+            cr.add(Restrictions.eq("stepOrderSub", Long.parseLong(stepOrderSub)));
+        }
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         if (serials != null && !serials.isEmpty()) {
             cr.add(Restrictions.in("serialnum", serials));

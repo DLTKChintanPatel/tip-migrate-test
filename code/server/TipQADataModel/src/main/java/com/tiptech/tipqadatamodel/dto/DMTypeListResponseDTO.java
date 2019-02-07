@@ -23,5 +23,11 @@ public class DMTypeListResponseDTO extends BaseDTO{
     public void setDmTypeList(List<DmType> dmTypeList) {
         this.dmTypeList = dmTypeList;
     }
+
+    @Override
+    public String toString() {
+        return "DMTypeListResponseDTO{" + "dmTypeList=" + dmTypeList + '}';
+    }
+    
     
 }

@@ -160,4 +160,9 @@ public class FindPartNumberRequestDTO {
         return result;
     }
 
+    @Override
+    public String toString() {
+        return "FindPartNumberRequestDTO{" + "businessUnit=" + businessUnit + ", partNumber=" + partNumber + ", partGroup=" + partGroup + ", partDesc=" + partDesc + ", commodityCode=" + commodityCode + ", routeCode=" + routeCode + ", altMfgPart=" + altMfgPart + ", isTypeAhead=" + isTypeAhead + ", itemMake=" + itemMake + ", itemBuy=" + itemBuy + ", inspRequired=" + inspRequired + ", riPlanningRequired=" + riPlanningRequired + ", itemType=" + itemType + ", partFamily=" + partFamily + ", serialNumberUniqueness=" + serialNumberUniqueness + '}';
+    }
+
 }

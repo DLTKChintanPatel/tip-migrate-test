@@ -1,3 +1,4 @@
+// LINT_TAG 2BB6C3F3B58A9F62BA325F7DCA4C04FC961535C5CF799B0846C8DF8545A56D35
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,4 +68,11 @@ public class PartNumberRequestDTO {
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "PartNumberRequestDTO{" + "supplierNum=" + supplierNum + ", businessUnit=" + businessUnit + ", poNumber=" + poNumber + ", poLine=" + poLine + ", releaseNum=" + releaseNum + '}';
+    }
+    
+    
 }

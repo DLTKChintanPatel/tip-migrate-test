@@ -45,4 +45,10 @@ public class CaTypeProcessCdRelUpdateSaveRequestDTO extends BaseRequestDTO {
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CaTypeProcessCdRelUpdateSaveRequestDTO{" + "caTypeProcessCdRelRecord=" + caTypeProcessCdRelRecord + ", isNew=" + isNew + '}';
+    }
+    
 }

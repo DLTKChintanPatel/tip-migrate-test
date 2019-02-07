@@ -207,6 +207,11 @@ public class NcMutipleReceiversResponseDTO {
     public void setLotQty(BigDecimal lotQty) {
         this.lotQty = lotQty;
     }
+
+    @Override
+    public String toString() {
+        return "NcMutipleReceiversResponseDTO{" + "ncsn=" + ncsn + ", receiverNum=" + receiverNum + ", poNumber=" + poNumber + ", lineNumber=" + lineNumber + ", businessUnit=" + businessUnit + ", ncMultipleReceiversPk=" + ncMultipleReceiversPk + ", addedReceiverQty=" + addedReceiverQty + ", releaseNum=" + releaseNum + ", partNumber=" + partNumber + ", supplier=" + supplier + ", inspBy=" + inspBy + ", wdsProject=" + wdsProject + ", dateRec=" + dateRec + ", dateInsp=" + dateInsp + ", dueDate=" + dueDate + ", dateCompleted=" + dateCompleted + ", lotQty=" + lotQty + '}';
+    }
    
     
     

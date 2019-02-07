@@ -26,4 +26,10 @@ public class CommCodeListResponseDTO extends BaseDTO {
     public void setCommCodeList(List<GCommCode> commCodeList) {
         this.commCodeList = commCodeList;
     }
+
+    @Override
+    public String toString() {
+        return "CommCodeListResponseDTO{" + "commCodeList=" + commCodeList + '}';
+    }
+    
 }

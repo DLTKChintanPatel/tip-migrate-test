@@ -23,6 +23,11 @@ public class FindPartNumberResponseDTO extends BaseDTO{
     public void setgItemMasterList(List<GItemMaster> gItemMasterList) {
         this.gItemMasterList = gItemMasterList;
     }
+
+    @Override
+    public String toString() {
+        return "FindPartNumberResponseDTO{" + "gItemMasterList=" + gItemMasterList + '}';
+    }
     
     
 }

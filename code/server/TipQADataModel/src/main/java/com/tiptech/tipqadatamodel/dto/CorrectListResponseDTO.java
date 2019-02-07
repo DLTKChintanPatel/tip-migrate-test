@@ -19,5 +19,11 @@ public class CorrectListResponseDTO extends BaseDTO{
     public void setCaList(List<Correct> caList) {
         this.caList = caList;
     }
+
+    @Override
+    public String toString() {
+        return "CorrectListResponseDTO{" + "caList=" + caList + '}';
+    }
+    
     
 }

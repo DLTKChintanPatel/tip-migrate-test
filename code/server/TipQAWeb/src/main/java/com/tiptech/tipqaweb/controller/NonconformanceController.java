@@ -1,4 +1,4 @@
-// LINT_TAG 356B4E29BEAA9A54297393D98447AF8F92C12603A2E591B389637CF161E08272
+// LINT_TAG 16D136C679FAD629077D075E72543D6C5F57A633695309054FDD681723763ADE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -98,6 +98,7 @@ import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.StandardClosureService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.ValidationService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 //import com.tiptech.tipqaweb.aspect.Loggable;
 import java.util.ArrayList;
 import java.util.List;
@@ -566,7 +567,7 @@ public class NonconformanceController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "/nc/createOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody
     NcCreateAndUpdateRequestDTO createOrUpdateNc(@RequestBody NcCreateAndUpdateRequestDTO req) {
@@ -582,7 +583,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+    @Loggable
     @RequestMapping(value = "/nc/holdOrRelease", method = RequestMethod.PUT)
     public @ResponseBody
     NcHoldOrReleaseRequestDTO holdOrReleaseNc(@RequestBody NcHoldOrReleaseRequestDTO req) {
@@ -666,6 +667,7 @@ public class NonconformanceController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "/nc/checkModifyNclineC", method = RequestMethod.PUT)
     public @ResponseBody
     CheckModifyDTO checkModifyNclineC(@RequestBody NcLetterRequestDTO aRequest) {
@@ -682,7 +684,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+    @Loggable
     @RequestMapping(value = "/nc/checkModifyNclineD", method = RequestMethod.PUT)
     public @ResponseBody
     CheckModifyDTO checkModifyNclineD(@RequestBody NcLetterAndLineRequestDTO aRequest) {
@@ -700,7 +702,7 @@ public class NonconformanceController {
         return response;
     }
     
-    //@Loggable
+    @Loggable
     @RequestMapping(value = "/nc/get", method = RequestMethod.PUT)
     public @ResponseBody
     NonconformanceDTO getNcRecord(@RequestBody NonconformanceGetRequestDTO aRequest) {
@@ -717,7 +719,7 @@ public class NonconformanceController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "/nc/getNcTypes", method = RequestMethod.PUT)
     public @ResponseBody
     NcTypeListResponseDTO getNcsTypes(@RequestBody NcTypeRequestDTO req) {
@@ -985,7 +987,7 @@ public class NonconformanceController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "/nc/getNcSerialMasterFromNcSerialDisp", method = RequestMethod.PUT)
     public @ResponseBody
     NcSerialMasterListResponseDTO getNcSerialMasterFromNcSerialDisp(@RequestBody NcSerialCreateDTO req) {
@@ -1033,7 +1035,7 @@ public class NonconformanceController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "/nc/processToNextNcState", method = RequestMethod.PUT)
     public @ResponseBody
     NcProcessToNextStatusResponseDTO processToNextNcState(@RequestBody NcProcessToNextStatusRequestDTO req) {
@@ -1065,7 +1067,7 @@ public class NonconformanceController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "/nc/saveDisposition", method = RequestMethod.PUT)
     public @ResponseBody
     NclineDListDTO saveNclineDForNc(@RequestBody NclineDListDTO req) {
@@ -1114,7 +1116,7 @@ public class NonconformanceController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "/nc/reassigNonconformance", method = RequestMethod.PUT)
     public @ResponseBody
     ReassignNcResponseDTO reassignNc(@RequestBody ReassignNcRequestDTO request) {
@@ -1131,7 +1133,8 @@ public class NonconformanceController {
         }
         return response;
     }
-
+    
+    //@Loggable
     @RequestMapping(value = "/nc/validateAssignTo", method = RequestMethod.PUT)
     public @ResponseBody
     BaseDTO validateAssignToDataForNc(@RequestBody NcBaseDTO request) {
@@ -1149,7 +1152,7 @@ public class NonconformanceController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "/nc/getLoginidListForApprovalGroup", method = RequestMethod.PUT)
     public @ResponseBody
     ApprovalGroupResponseDTO getLoginidListForApprovalGroup(@RequestBody ApprovalGroupRequestDTO request) {
@@ -1282,7 +1285,7 @@ public class NonconformanceController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "/nc/ApprovalsList", method = RequestMethod.PUT)
     public @ResponseBody
     NcApprovalsListResponseDTO getNcApprovalsList(@RequestBody NcApprovalsListRequestDTO req) {
@@ -1298,7 +1301,7 @@ public class NonconformanceController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "/nc/createOrUpdateApproval", method = RequestMethod.PUT)
     public @ResponseBody
     NcProcessToNextStatusResponseDTO createNewNcApproval(@RequestBody NcProcessToNextStatusRequestDTO req) {
@@ -1314,7 +1317,7 @@ public class NonconformanceController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "nc/saveUpdateApprovalComments", method = RequestMethod.PUT)
     public @ResponseBody
     NCApprovalCommentsResponseDTO saveUpdateApprovalComments(@RequestBody NCApprovalCommentsRequestDTO req) {
@@ -1346,7 +1349,7 @@ public class NonconformanceController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "nc/getNextStatusAssignTo", method = RequestMethod.PUT)
     public @ResponseBody
     ApprovalGroupResponseDTO getNextStatusAssignTo(@RequestBody NcProcessToNextStatusRequestDTO req) {
@@ -1453,6 +1456,7 @@ public class NonconformanceController {
         return response;
     }
 
+    @Loggable
     @RequestMapping(value = "nc/pwAdmin", method = RequestMethod.PUT)
     public @ResponseBody
     ncPwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
@@ -1468,7 +1472,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+    @Loggable
     @RequestMapping(value = "getPartDetail", method = RequestMethod.PUT)
     public @ResponseBody PartNumberValidationResponseDTO getPartDetails(@RequestBody ValidatePartRequestDTO req) {
         PartNumberValidationResponseDTO response = null;
@@ -1481,7 +1485,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+    @Loggable
     @RequestMapping(value = "/nc/getNcMutipleReceivers", method = RequestMethod.PUT)
     public @ResponseBody GetNcMultipleReceiverResponseDTO getNcMutipleReceivers(@RequestBody SaveMultipleReceiverForNcRequestDTO req) {
         GetNcMultipleReceiverResponseDTO response = null;
@@ -1542,7 +1546,7 @@ public class NonconformanceController {
         return response;
     }
     
-    
+    @Loggable
     @RequestMapping(value = "nc/actionHistory", method = RequestMethod.PUT)
     public @ResponseBody
     NcActionHistoryResponseDTO getNcActionHistoryList(@RequestBody NcBaseDTO req) {

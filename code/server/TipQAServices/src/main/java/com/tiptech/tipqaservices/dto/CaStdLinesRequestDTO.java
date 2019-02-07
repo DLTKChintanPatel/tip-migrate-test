@@ -1,3 +1,4 @@
+// LINT_TAG 358AE4A3B95DAC94E254FCB845AA38FBC87A450F97398297EDF3F10A337389C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,5 +46,12 @@ public class CaStdLinesRequestDTO {
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CaStdLinesRequestDTO{" + "businessUnit=" + businessUnit + ", caType=" + caType + ", useCaToStdText=" + useCaToStdText + '}';
+    }
+    
+    
 
 }

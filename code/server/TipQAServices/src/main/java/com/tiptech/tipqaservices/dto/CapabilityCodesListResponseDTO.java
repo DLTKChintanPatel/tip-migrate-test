@@ -22,5 +22,11 @@ public class CapabilityCodesListResponseDTO extends BaseDTO{
     public void setCapabilityCodes(List<SrPCodeStatus> capabilityCodes) {
         this.capabilityCodes = capabilityCodes;
     }
+
+    @Override
+    public String toString() {
+        return "CapabilityCodesListResponseDTO{" + "capabilityCodes=" + capabilityCodes + '}';
+    }
+    
     
 }

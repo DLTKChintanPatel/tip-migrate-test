@@ -1,4 +1,4 @@
-// LINT_TAG 1B0D8450F1DC03332E82367A359E48667E31BEA5E0A3DB8BC22DE1B1E9583933
+// LINT_TAG 5D0756525C2D0CA05D1FE6D31A3E4654B1955BCE6628B7B25FA1918CF5E96E0D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,4 +29,10 @@ public class NcLetterAndLineRequestDTO extends NcBaseDTO {
     public void setLineNumber(long lineNumber) {
         this.lineNumber = lineNumber;
     }
+
+    @Override
+    public String toString() {
+        return "NcLetterAndLineRequestDTO{" + "ncLetter=" + ncLetter + ", lineNumber=" + lineNumber + '}';
+    }
+    
 }

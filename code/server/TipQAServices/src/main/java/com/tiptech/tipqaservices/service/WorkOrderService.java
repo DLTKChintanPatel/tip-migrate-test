@@ -1,4 +1,4 @@
-// LINT_TAG D53E44854E3EBB4A0693E7AA5F6947B2199B42F792A4237D18AB23737BBED27E
+// LINT_TAG EBF8FDBE918502A6962276D761541E0883131C5A2B93B2B9AEC88D12E78872B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -316,6 +316,9 @@ public class WorkOrderService {
             if (!isNull(workOrder)) {
                 response.setWorkOrderType(woType);
             }
+        }
+        else{
+            response.setMessage("ENTER_VALID_WORK_ORDER");
         }
 
         return response;

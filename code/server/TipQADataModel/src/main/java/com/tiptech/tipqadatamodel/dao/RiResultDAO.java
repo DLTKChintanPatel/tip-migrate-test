@@ -1,6 +1,7 @@
-// LINT_TAG B16843308887E3AB51DCD2CFF6EC1E232A48D9A932B0B719D28EA7F00AE54DCB
+// LINT_TAG A0D04487213D2346A7158DB076BBD4A0A636035B8352CFE7737CBC8493CB48AA
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.RiNumResult;
 import com.tiptech.tipqadatamodel.domain.RiResult;
 import com.tiptech.tipqadatamodel.domain.RiResultAudit;
@@ -182,6 +183,10 @@ public class RiResultDAO extends BaseDAO {
         RiResultAudit audit = new RiResultAudit();
         org.apache.commons.beanutils.BeanUtils.copyProperties(audit, riResult);
         session.save(audit);
+    }
+    
+    public void saveRiResultSkillOverride(Session session, GSkillLevelOverride skillOverride) throws Exception {
+        session.save(skillOverride);
     }
 
     @Transactional

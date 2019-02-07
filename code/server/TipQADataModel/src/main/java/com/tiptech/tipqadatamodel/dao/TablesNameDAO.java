@@ -1,17 +1,25 @@
-// LINT_TAG 3055E9610480E169B414DBAD0A8C6C9AB2DF03D6FE7F2BE12DA96050304F9FA
+// LINT_TAG BB1F0BBCB9D6FDC1AFE9587895C5F6950E2EF19303FB1F7469537CE98A09A3E
 package com.tiptech.tipqadatamodel.dao;
 
-
-import com.tiptech.tipqadatamodel.domain.GtCommToCrit;
+import com.opencsv.CSVReader;
+import com.opencsv.CSVWriter;
 import java.io.File;
-import java.io.IOException;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.sql.Blob;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
+import java.sql.Statement;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
-import org.hibernate.Session;
+import org.apache.commons.codec.binary.Base32;
 import org.hibernate.SessionFactory;
 
 import org.hibernate.internal.SessionImpl;
@@ -27,44 +35,25 @@ public class TablesNameDAO {
     private SessionFactory sessionFactory;
     //@Autowired
     //private TablesNameDAO tablesNameDAO;
-    
-    private GtCommToCrit gtCommToCrit;
 
-    public List<String> getAllTablesName() {
+    public List<String> getAllTablesName(String fieldName) {
 
         List<String> list = new ArrayList<String>();
-        String tableName = null;
         SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
         try {
-            //final SessionFactoryImplementor sessionFactoryImplementor = (SessionFactoryImplementor) sessionFactory;
-            //  Dialect dialect = sessionFactoryImplementor.getDialect();
-            //String catalog = sessionFactoryImplementor.getSettings().getConnectionProvider() 
-            //.getConnectionProvider().getConnection().getCatalog();
 
             Connection connection = sessionImpl.connection();
-            
             DatabaseMetaData databaseMetaData = connection.getMetaData();
-            ResultSet resultSet = databaseMetaData.getTables("ORA12C", null, "GT_COMM_TO_CRIT", new String[]{"TABLE"});
+            String schemaName = connection.getSchema();
+            String catalogName = connection.getCatalog();
+            
+            ResultSet resultSet = databaseMetaData.getColumns(catalogName, schemaName, null, fieldName);
             while (resultSet.next()) {
-                tableName = resultSet.getString(3);
-                // list.add(tableName);
-                System.out.println(tableName);
-                //break;
-            }
-            ResultSet result = databaseMetaData.getColumns(null, null, tableName, "BUSINESS_UNIT");
-            while (result.next()) {
-                String columnName = result.getString(4);
-                if ("BUSINESS_UNIT".equals (columnName)) {
-                    list.add(tableName);
-                } else {
-                }
-                System.out.println(columnName);
-               // tablesNameDAO.writeCSVFile(sessionImpl, tableName);
-                //break;
+                list.add(resultSet.getString("TABLE_NAME"));
             }
 
             TablesNameDAO.close(resultSet, sessionImpl, connection);
-               
+
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -72,124 +61,240 @@ public class TablesNameDAO {
 
     }
 
-    public void writeCSVFile(String tableName) throws IOException {
+    public void generateCsvFile(String tableName, String fieldName, String fieldValue) {
+        SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
 
-        //Session session=sessionFactory.getCurrentSession();
-        // first create file object for file placed at location 
-        // specified by filepath 
-        //String filePath = "D:\\pankaj\\Personal\\DEMRecords.csv";
-           
-    //Create File directory path
-            File dir=new File("D:\\pankaj\\Personal");
-                if(!dir.exists()){
-                    dir.mkdir();}
-              // Create File in above diretory with fileName
-              String fileName=tableName;
-                File tagFile=new File(dir,fileName+".csv");
-                        if(!tagFile.exists()){
-                            tagFile.createNewFile();
-                            }
-        
-                        
-        /*String sql = "SELECT * FROM " + tableName + " WHERE BUSINESS_UNIT='DEM'";
-        SQLQuery query = session.createSQLQuery(sql);
-        // Create List to storage the records
-        List list = query.list();
-        
-        //GT_COMM_TO_CRIT - GtCommToCrit
+        List<String[]> list = new ArrayList<>();
+        try (Connection conn = sessionImpl.connection()){
+            conn.setAutoCommit(false);
+            Statement stmt = conn.createStatement();
+            ResultSet rset = stmt.executeQuery("SELECT * FROM " + tableName + " WHERE " + fieldName + " = '" + fieldValue + "' ");
+            //ResultSet rset = stmt.executeQuery("select * from GT_COMM_TO_CRIT where BUSINESS_UNIT='DEM'");
+            ResultSetMetaData rsmd = rset.getMetaData();
+            //mwi 2/6/2019 - the following line does not pass linting, but doesn't appear to be needed. The message is:  Always check the return of one of the navigation method (next,previous,first,last) of a ResultSet.
+            //rset.next();
+            //TODO mwi 2/6/2019 - we need to come up with an actual location to store the files at the customer site
+            //Create File directory path
+            File dir = new File("C:\\TipQa\\csvFiles");
+            if (!dir.exists()) {
+                dir.mkdir();
+            }
+            // Create File in above diretory with fileName
+            String fileName = tableName;
+            File tagFile = new File(dir, fileName + ".csv");
+            if (!tagFile.exists()) {
+                tagFile.createNewFile();
+            }
 
-        // System.out.println(list.get(0));
-        // System.out.println(list.get(1));
-      //  File file = new File(filePath);
-        try {
-            // create FileWriter object with file as parameter 
-           // FileWriter fileWriter = new FileWriter(file);
-            FileWriter fileWriter = new FileWriter(tagFile);            
+            FileWriter fileWriter = new FileWriter(tagFile);
+            //Adding table name in the csv file.
+            fileWriter.append(tableName);
+            //separte the line 
+            fileWriter.append(System.getProperty("line.separator"));
+            // System.out.println("No of columns in the table:"+ rsmd.getColumnCount());
+            for (int i = 1; i <= rsmd.getColumnCount(); i++) {
+                System.out.print(rsmd.getColumnName(i) + " ");
+
+                fileWriter.append(rsmd.getColumnName(i));
+                fileWriter.append(",");
+                fileWriter.flush();
+
+            }
+
+            //  arr=new String[rsmd.getColumnCount()];
+            //  size = rset.getRow();
+            //   System.out.println(size);
+            System.out.println();//to change the line
+            fileWriter.append(System.getProperty("line.separator"));
+            while (rset.next()) {
+
+                String[] arr = new String[rsmd.getColumnCount()];
+                for (int i = 0; i < rsmd.getColumnCount(); i++) {
+                    //OpenCsv does not handle Blob fields, so we need to convert them to a string
+                    if ("BLOB".equals(rsmd.getColumnTypeName(i + 1))) {
+                        Blob blobDbData = rset.getBlob(i + 1);
+                        int blobLength = (int) blobDbData.length();
+                        byte[] blobByteData = blobDbData.getBytes(1, blobLength);
+                        blobDbData.free();
+                        Base32 encoder = new Base32();
+                        String encodedBlob = encoder.encodeToString(blobByteData);
+                        arr[i] = encodedBlob;
+                    } else {
+                        arr[i] = rset.getString(i + 1);
+                    }
+                }
+
+                list.add(arr);
+            }
             // create CSVWriter object filewriter object as parameter 
-            //CSVWriter writer = new CSVWriter(fileWriter);
-            //writer.writeAll(list);
+            CSVWriter writer = new CSVWriter(fileWriter);
+            writer.writeAll(list);
 
-            // closing writer connection 
-            //writer.close();
-            
-        } catch (IOException e) {
-           
-            e.printStackTrace();
-        }*/
+            // closing  connection 
+            writer.close();
+            stmt.close();
+            fileWriter.close();
+        
+        } catch (Exception e) {
+            System.err.println("Unable to connect to database: " + e);
+        }
 
     }
     
-        // public Class<?> getTypeForTableName(String tableName) {
-    //    for (EntityType<?> entityType : getEntityManager().getMetamodel().getEntities()) {
-    //        if (entityType.getJavaType().getAnnotation(Table.class).name().equals(tableName)) {
-    //            return entityType.getJavaType();
-   //         }
-    //    }
-   ///     return null;
-  //  }   
-//    
-//     public void readCSVFile(String tableName) {
-//
-//        try {
-//              String fileName="D:\\pankaj\\Personal\\"+tableName+".csv";
-//            // Create an object of filereader 
-//            // class with CSV file as a parameter. 
-//            FileReader filereader = new FileReader(fileName);
-//
-//            // create csvReader object passing 
-//            // file reader as a parameter 
-//            // CSVReader csvReader = new CSVReader(filereader); 
-//            //Create CsvReader object with skip first line of csv file because first line is column names
-//            CSVReader csvReader = new CSVReaderBuilder(filereader).withSkipLines(1).build();
-//            String[] nextRecord;
-//
-//            // we are going to read data line by line 
-//            while ((nextRecord = csvReader.readNext()) != null) {
-//
-//                // System.out.println(nextRecord.length);
-//                //  break;
-//                for (String cell : nextRecord) {
-//
-//                    System.out.print(cell + "\t");
-//                }
-//                System.out.println();
-//            }
-//            //To import csv file into database
-//            /*
-//        Class.forName("oracle.jdbc.driver.OracleDriver");
-//            String url = "jdbc:oracle:thin:@ora12c:1521:ORA12C";
-//            Connection conn = DriverManager.getConnection(url, "dev_710",
-//                    "dev_710");
-//            conn.setAutoCommit(false);
-//            Statement stmt = conn.createStatement();
-//            
-//            // Load the data
-//        //  String filename = filename;
-//          String tablename = "GT_COMM_TO_CRIT";
-//
-//      stmt.executeUpdate("LOAD DATA INFILE \"" + filename + "\" INTO TABLE IGNORE 1 LINES"+ tablename + " FIELDS TERMINATED BY ','");
-//          
-//          System.out.println("Data inserted into table");
-//             */
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//        }
-//    }   
-           
-     
-     public void saveDataToDatabase(String fileName){
-         Session session=sessionFactory.openSession();
-         List<GtCommToCrit> list= gtCommToCrit.readGtCommToCritFromCSV(fileName);
-         for(GtCommToCrit gtComm: list){
-             session.save(gtComm);
-         }
-         
-     }
-     
-    private static void close(ResultSet rs, SessionImpl session, Connection con) {
-        if (rs != null) {
+    public void readCSVSaveToDatabse(String fileName) {
+        
+        try {
+             SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
+            Connection connection = sessionImpl.connection();
+            //Reading csv file
+            File file = new File("D:\\pankaj\\Personal\\"+fileName+".csv");
+         //   File file = new File("D:\\pankaj\\Personal\\GT_COMM_CRIT.csv");
+            //Reading file at once
+            //CSVReader reader = new CSVReader
+            // File file = new File(fileName);
+            CSVReader reader = new CSVReader(new FileReader(file), ',');
+            // read line by line
+            String[] record = null;
+            //Read table name from CSV file
+            record = reader.readNext();
+            String tableName = null;
+            for (String table : record) {
+                tableName = table;
+            //    break;
+            }
+            //Read Column name form CSV file  
+            record = reader.readNext();
+            
+            //DatabaseMetaData databaseMetaData = connection.getMetaData();
+            // ResultSet result = databaseMetaData.getColumns(null, null, tableName,null);
+            Statement stmt = connection.createStatement();
+            ResultSet rset = stmt.executeQuery("SELECT * FROM " + tableName);
+            // ResultSet rset = stmt.executeQuery("select * from GT_COMM_TO_CRIT where BUSINESS_UNIT='DEM'");
+            ResultSetMetaData rsmd = rset.getMetaData();
+            int columnCount = rsmd.getColumnCount();
+////            while(rset.next()){
+////                System.out.println(rsmd.getColumnName(columnCount));
+////                System.out.println(rsmd.getColumnTypeName(columnCount));//                
+////            }            
+//             for (int i = 1; i <= rsmd.getColumnCount(); i++) {
+//                 String s=rsmd.getColumnName(i);
+//               // System.out.print(rsmd.getColumnName(i) + " ");
+//                System.out.print(s);
+//                System.out.println(rsmd.getColumnType(i));
+//                System.out.println(rsmd.getColumnTypeName(i));
+//                
+//            }            
+//                        //  ResultSetMetaData rsmd=result.getMetaData();                      
+//                           
+//         // int length=columnCount;  
+            String query = "INSERT INTO " + tableName + " VALUES (";
+            StringBuilder queryBuilder = new StringBuilder(query);
+            for (int i = 0; i < columnCount; i++) {
+                queryBuilder.append(" ?");
+                if (i != columnCount - 1) {
+                    queryBuilder.append(",");
+                }
+            }
+            queryBuilder.append(")");
+            query = queryBuilder.toString();
+            //  String query="insert into GT_COMM_TO_CRIT values(?,?,?,?,?)";
+            PreparedStatement Pstmt = connection.prepareStatement(query);
+            System.out.println("Query created Successfully");
+
+            int j = 0;
+            //Read Record from CSV file
+            // record= reader.readNext();
+            while ((record = reader.readNext()) != null) {
+
+                for (int i = 1; i <= columnCount; i++) {
+                    //read column type from metadata
+                    String columnType = rsmd.getColumnTypeName(i);
+                    // Read the record 
+                    String csvData = record[j];
+
+                    switch (columnType) {
+                        case "VARCHAR2":
+                            Pstmt.setString(i, csvData);
+                            break;
+                        case "NUMBER":
+                            Integer number=convertToInt(csvData);
+                            if(number==null){
+                                Pstmt.setObject(i,number);
+                            }else{
+                                Pstmt.setInt(i, number);
+                            }
+                            //int result = Integer.parseInt(csvData);                            
+                            break;
+                        case "DATE":
+                            if("null".equals(csvData)){
+                              // Date date =null; 
+                               Pstmt.setDate(i, null); 
+                            }
+                            else{
+                                String strDate=stringDate(csvData);
+                            Date date = convertDate(strDate);
+                            java.sql.Date dat=new java.sql.Date(date.getTime());
+                            Pstmt.setDate(i,dat);
+                            }
+                            break;
+                        default:
+                            break;
+                    }
+                    if (j < columnCount - 1) {
+                        j++;
+                    }
+                }//end of for Loop 
+                // Add it to the batch
+                Pstmt.addBatch();
+                j=0;
+                System.out.println("record added to the batch");
+            }//end of while
+
+            System.out.println("Before executing the batch");
+            int[] updatedRowCount = Pstmt.executeBatch();
+            int len = updatedRowCount.length;
+            System.out.println("Batch executed successfully ");
+            System.out.println(len + " Row Updated");
+            System.out.println("Csv Imported Successfully");
+            
+            rset.close();
+            stmt.close();
+            Pstmt.close();
+            connection.close();
+            reader.close();
+
+        } catch (Throwable e) {
+            e.printStackTrace();
+        }
+    }
+    
+    public static Date convertDate(String date) throws ParseException{
+       Date dbDate=new SimpleDateFormat("MM/dd/yyyy").parse(date);
+     // Date dbDate=new SimpleDateFormat("MM/dd/yyyy HH:mm").parse(date);
+        
+        return dbDate;
+    }
+    public static String stringDate(String date){
+        String[] arr=date.split(" ");
+        return arr[0];
+    }
+    public static Integer convertToInt(String value){
+        int number=0;
+        if(value != null){
+            if(value.isEmpty()){
+               return null; 
+            }
+           number = Integer.parseInt(value);
+          //  return number;            
+        }
+       return number;
+    }
+    
+
+    private static void close(ResultSet resultSet, SessionImpl session, Connection connection) {
+        if (resultSet != null) {
             try {
-                rs.close();
+                resultSet.close();
             } catch (SQLException e) {
                 e.printStackTrace();
             } finally {
@@ -199,9 +304,9 @@ public class TablesNameDAO {
                     } catch (Exception e) {
                         e.printStackTrace();
                     } finally {
-                        if (con != null) {
+                        if (connection != null) {
                             try {
-                                con.close();
+                                connection.close();
                             } catch (SQLException e) {
                                 e.printStackTrace();
                             }

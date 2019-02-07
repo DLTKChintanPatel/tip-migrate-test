@@ -34,4 +34,10 @@ public class CalineDListDTO extends CaBaseDTO{
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CalineDListDTO{" + "caLineDList=" + caLineDList + '}';
+    }
+                
 }

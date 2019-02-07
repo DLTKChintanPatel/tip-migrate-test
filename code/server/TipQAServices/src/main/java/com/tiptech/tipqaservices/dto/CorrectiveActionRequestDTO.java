@@ -1,3 +1,4 @@
+// LINT_TAG EA9FA1CF0C1497F5657C392864D58AA7408A9702F4EB66B0EEF739700BD9BE00
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -108,5 +109,12 @@ public class CorrectiveActionRequestDTO {
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "CorrectiveActionRequestDTO{" + "businessUnit=" + businessUnit + ", casn=" + casn + ", typeRev=" + typeRev + ", caType=" + caType + ", supplierNumber=" + supplierNumber + ", siteCode=" + siteCode + ", isCaViewOnly=" + isCaViewOnly + ", loginId=" + loginId + '}';
+    }
+    
+    
 
 }

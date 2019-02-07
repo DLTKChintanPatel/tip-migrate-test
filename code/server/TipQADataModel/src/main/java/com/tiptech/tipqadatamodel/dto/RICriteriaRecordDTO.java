@@ -1,4 +1,4 @@
-// LINT_TAG FC4611270E1BC58CC8FE929F31B3902A9DDF132940882BD530799BDAD586608C
+// LINT_TAG 2FCABB409887969CF422D9E4E0D14D80ABE45C216AD4DA700F12E919DAB4CDBF
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -70,8 +70,46 @@ public class RICriteriaRecordDTO {
     private Long numberRowsPerPiece;
     private String toleranceType;
     private Long spcCritSn;
+    
+    //fields for validation 
+    private boolean hasBeenOverridden;
+    private String overrideComments;
+    private Long overrideAttachmentGrp; 
+    private String whoApprovedOverride;
 
     public RICriteriaRecordDTO() {
+    }
+
+    public String getWhoApprovedOverride() {
+        return whoApprovedOverride;
+    }
+
+    public void setWhoApprovedOverride(String whoApprovedOverride) {
+        this.whoApprovedOverride = whoApprovedOverride;
+    }
+
+    public boolean isHasBeenOverridden() {
+        return hasBeenOverridden;
+    }
+
+    public void setHasBeenOverridden(boolean hasBeenOverridden) {
+        this.hasBeenOverridden = hasBeenOverridden;
+    }
+
+    public String getOverrideComments() {
+        return overrideComments;
+    }
+
+    public void setOverrideComments(String overrideComments) {
+        this.overrideComments = overrideComments;
+    }
+
+    public Long getOverrideAttachmentGrp() {
+        return overrideAttachmentGrp;
+    }
+
+    public void setOverrideAttachmentGrp(Long overrideAttachmentGrp) {
+        this.overrideAttachmentGrp = overrideAttachmentGrp;
     }
 
     public String getCritCode() {
@@ -521,5 +559,11 @@ public class RICriteriaRecordDTO {
     public void setSpcCritSn(Long spcCritSn) {
         this.spcCritSn = spcCritSn;
     }
+
+    @Override
+    public String toString() {
+        return "RICriteriaRecordDTO{" + "critCode=" + critCode + ", planCode=" + planCode + ", inspectionLevel=" + inspectionLevel + ", aql=" + aql + ", sampleSize=" + sampleSize + ", defectLocation=" + defectLocation + ", skillLevel=" + skillLevel + ", revisionDate=" + revisionDate + ", critSn=" + critSn + ", critRev=" + critRev + ", riResultPk=" + riResultPk + ", faiComplete=" + faiComplete + ", currentLevel=" + currentLevel + ", passQty=" + passQty + ", failQty=" + failQty + ", defectCode=" + defectCode + ", critType=" + critType + ", operationStatus=" + operationStatus + ", originatingBusinessUnit=" + originatingBusinessUnit + ", childNcsn=" + childNcsn + ", rejectQty=" + rejectQty + ", resultMtsn=" + resultMtsn + ", resultText=" + resultText + ", resultAttachmentGrp=" + resultAttachmentGrp + ", loginId=" + loginId + ", faiResultTrace=" + faiResultTrace + ", componentPartDesc=" + componentPartDesc + ", ncStatus=" + ncStatus + ", serialNum=" + serialNum + ", piece=" + piece + ", measure=" + measure + ", measurementType=" + measurementType + ", attribute=" + attribute + ", actionCode=" + actionCode + ", findingCode=" + findingCode + ", riNumResultPk=" + riNumResultPk + ", numCritType=" + numCritType + ", critDesc=" + critDesc + ", classification=" + classification + ", measurementReq=" + measurementReq + ", componentPartNumber=" + componentPartNumber + ", referenceLocation=" + referenceLocation + ", whoModified=" + whoModified + ", instMtsn=" + instMtsn + ", attachmentGrp=" + attachmentGrp + ", attachmentGrpTemplate=" + attachmentGrpTemplate + ", attachmentGrpViewable=" + attachmentGrpViewable + ", specMin=" + specMin + ", target=" + target + ", specMax=" + specMax + ", units2=" + units2 + ", minDecimalPrecision=" + minDecimalPrecision + ", preloadQtyType=" + preloadQtyType + ", numberRowsPerPiece=" + numberRowsPerPiece + ", toleranceType=" + toleranceType + ", spcCritSn=" + spcCritSn + ", hasBeenOverridden=" + hasBeenOverridden + ", overrideComments=" + overrideComments + ", overrideAttachmentGrp=" + overrideAttachmentGrp + ", whoApprovedOverride=" + whoApprovedOverride + '}';
+    }
+    
 
 }

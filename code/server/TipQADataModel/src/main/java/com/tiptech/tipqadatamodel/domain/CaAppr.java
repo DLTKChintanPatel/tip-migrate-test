@@ -1,4 +1,4 @@
-// LINT_TAG 5DD0A9C032D606AF844FC90F05530F919C30068CD28820DD74E3284915A4CAC4
+// LINT_TAG F140AD4B172078983C9659807EB5DD97FA2237DAD8E2D35EA0936A6276681644
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -105,8 +105,13 @@ public class CaAppr  extends DomainBase {
         this.linkedApprGroup = linkedApprGroup;
     }
 
+    @Override
+    public String toString() {
+        return "CaAppr{" + "caApprPk=" + caApprPk + ", casn=" + casn + ", presp=" + presp + ", revision=" + revision + ", datetimeAppr=" + datetimeAppr + ", approvedby=" + approvedby + ", approvalStatus=" + approvalStatus + ", asmntOrder=" + asmntOrder + ", businessUnit=" + businessUnit + ", linkedApprGroup=" + linkedApprGroup + '}';
+    }
 
 
+  
 
 }
 

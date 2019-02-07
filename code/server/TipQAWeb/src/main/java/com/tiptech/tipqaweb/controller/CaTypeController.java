@@ -1,4 +1,4 @@
-// LINT_TAG 152C1204A717B018165FB888713862712DBBF0CB44728F444CDD5E18C9572425
+// LINT_TAG 5C1D18446900391768965A18837A191A5442D337E4BD080EF7364F561ABEC182
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,7 @@ import com.tiptech.tipqaservices.dto.CaTypeTaskPlanTempRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.service.CaTypeService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -71,6 +72,8 @@ public class CaTypeController {
     @Autowired
     private CaTypeService caTypeService;
     
+    
+    @Loggable
     @RequestMapping(value = "ca/getCaTypeList", method = RequestMethod.PUT)
     public @ResponseBody CaTypeListResponseDTO getCaTypeList(@RequestBody CaTypeRequestDTO aRequest) {
         CaTypeListResponseDTO response = null;
@@ -133,6 +136,7 @@ public class CaTypeController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "ca/getCaTypeApprGroupRelList", method = RequestMethod.PUT)
     public @ResponseBody CaTypeApprGroupRelListResponseDTO getCaTypeApprGroupRelList(@RequestBody CaTypeRequestDTO aRequest) {
         CaTypeApprGroupRelListResponseDTO response = null;
@@ -149,6 +153,7 @@ public class CaTypeController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "ca/updateSaveCaApprGroupRelRecord", method = RequestMethod.PUT)
     public @ResponseBody CaTypeApprGroupRelUpdateSaveResponseDTO updateSaveCaApprGroupRelRecord(@RequestBody CaTypeApprGroupRelUpdateSaveRequestDTO request){
         CaTypeApprGroupRelUpdateSaveResponseDTO response = null;
@@ -179,6 +184,7 @@ public class CaTypeController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "ca/getCaTypeCategoryCdRelList", method = RequestMethod.PUT)
     public @ResponseBody CaTypeCategoryCdRelListResponseDTO getCaTypeCategoryCdRelList(@RequestBody CaTypeRequestDTO aRequest) {
         CaTypeCategoryCdRelListResponseDTO response = null;
@@ -195,6 +201,7 @@ public class CaTypeController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "ca/updateSaveCaTypeCategoryCdRelRecord", method = RequestMethod.PUT)
     public @ResponseBody CaTypeCategoryCdRelUpdateSaveResponseDTO updateSaveCaTypeCategoryCdRelRecord(@RequestBody CaTypeCategoryCdRelUpdateSaveRequestDTO request){
         CaTypeCategoryCdRelUpdateSaveResponseDTO response = null;
@@ -225,6 +232,7 @@ public class CaTypeController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "ca/getCaTypeCauseCdRelList", method = RequestMethod.PUT)
     public @ResponseBody CaTypeCauseCdRelListResponseDTO getCaTypeCauseCdRelList(@RequestBody CaTypeRequestDTO aRequest) {
         CaTypeCauseCdRelListResponseDTO response = null;
@@ -241,6 +249,7 @@ public class CaTypeController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "ca/updateSaveCaTypeCauseCdRelRecord", method = RequestMethod.PUT)
     public @ResponseBody CaTypeCauseCdRelUpdateSaveResponseDTO updateSaveCaTypeCauseCdRelRecord(@RequestBody CaTypeCauseCdRelUpdateSaveRequestDTO request){
         CaTypeCauseCdRelUpdateSaveResponseDTO response = null;
@@ -271,6 +280,7 @@ public class CaTypeController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "ca/getCaTypeCorrectCdRelList", method = RequestMethod.PUT)
     public @ResponseBody CaTypeCorrectCdRelListResponseDTO getCaTypeCorrectCdRelList(@RequestBody CaTypeRequestDTO aRequest) {
         CaTypeCorrectCdRelListResponseDTO response = null;
@@ -287,6 +297,7 @@ public class CaTypeController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "ca/updateSaveCaTypeCorrectCdRelRecord", method = RequestMethod.PUT)
     public @ResponseBody CaTypeCorrectCdRelUpdateSaveResponseDTO updateSaveCaTypeCorrectCdRelRecord(@RequestBody CaTypeCorrectCdRelUpdateSaveRequestDTO request){
         CaTypeCorrectCdRelUpdateSaveResponseDTO response = null;
@@ -317,6 +328,7 @@ public class CaTypeController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "ca/getCaTypeDefectLocRelList", method = RequestMethod.PUT)
     public @ResponseBody CaTypeDefectLocRelListResponseDTO getCaTypeDefectLocRelList(@RequestBody CaTypeRequestDTO aRequest) {
         CaTypeDefectLocRelListResponseDTO response = null;
@@ -333,6 +345,7 @@ public class CaTypeController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "ca/updateSaveCaTypeDefectLocRelRecord", method = RequestMethod.PUT)
     public @ResponseBody CaTypeDefectLocRelUpdateSaveResponseDTO updateSaveCaTypeDefectLocRelRecord(@RequestBody CaTypeDefectLocRelUpdateSaveRequestDTO request){
         CaTypeDefectLocRelUpdateSaveResponseDTO response = null;
@@ -363,6 +376,7 @@ public class CaTypeController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "ca/getCaTypeFactoryCdRelList", method = RequestMethod.PUT)
     public @ResponseBody CaTypeFactoryCdRelListResponseDTO getCaTypeFactoryCdRelList(@RequestBody CaTypeRequestDTO aRequest) {
         CaTypeFactoryCdRelListResponseDTO response = null;
@@ -379,6 +393,7 @@ public class CaTypeController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "ca/updateSaveCaTypeFactoryCdRelRecord", method = RequestMethod.PUT)
     public @ResponseBody CaTypeFactoryCdRelUpdateSaveResponseDTO updateSaveCaTypeFactoryCdRelRecord(@RequestBody CaTypeFactoryCdRelUpdateSaveRequestDTO request){
         CaTypeFactoryCdRelUpdateSaveResponseDTO response = null;
@@ -409,6 +424,7 @@ public class CaTypeController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "ca/getCaTypeProcessCdRelList", method = RequestMethod.PUT)
     public @ResponseBody CaTypeProcessCdRelListResponseDTO getCaTypeProcessCdRelList(@RequestBody CaTypeRequestDTO aRequest) {
         CaTypeProcessCdRelListResponseDTO response = null;
@@ -425,6 +441,7 @@ public class CaTypeController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "ca/updateSaveCaTypeProcessCdRelRecord", method = RequestMethod.PUT)
     public @ResponseBody CaTypeProcessCdRelUpdateSaveResponseDTO updateSaveCaTypeProcessCdRelRecord(@RequestBody CaTypeProcessCdRelUpdateSaveRequestDTO request){
         CaTypeProcessCdRelUpdateSaveResponseDTO response = null;
@@ -455,6 +472,7 @@ public class CaTypeController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "ca/getCaTypeStdLnRelList", method = RequestMethod.PUT)
     public @ResponseBody CaTypeStdLnRelListResponseDTO getCaTypeStdLnRelList(@RequestBody CaTypeRequestDTO aRequest) {
         CaTypeStdLnRelListResponseDTO response = null;
@@ -471,6 +489,7 @@ public class CaTypeController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "ca/updateSaveCaTypeStdLnRelRecord", method = RequestMethod.PUT)
     public @ResponseBody CaTypeStdLnRelUpdateSaveResponseDTO updateSaveCaTypeStdLnRelRecord(@RequestBody CaTypeStdLnRelUpdateSaveRequestDTO request){
         CaTypeStdLnRelUpdateSaveResponseDTO response = null;
@@ -501,6 +520,7 @@ public class CaTypeController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "ca/getCaTypeTaskPlanTempRelList", method = RequestMethod.PUT)
     public @ResponseBody CaTypeTaskPlanTempRelListResponseDTO getCaTypeTaskPlanTempRelList(@RequestBody CaTypeRequestDTO aRequest) {
         CaTypeTaskPlanTempRelListResponseDTO response = null;
@@ -517,6 +537,7 @@ public class CaTypeController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "ca/updateSaveCaTypeTaskPlanTempRelRecord", method = RequestMethod.PUT)
     public @ResponseBody CaTypeTaskPlanTempRelUpdateSaveResponseDTO updateSaveCaTypeTaskPlanTempRelRecord(@RequestBody CaTypeTaskPlanTempRelUpdateSaveRequestDTO request){
         CaTypeTaskPlanTempRelUpdateSaveResponseDTO response = null;

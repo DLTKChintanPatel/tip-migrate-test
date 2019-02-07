@@ -53,4 +53,10 @@ public class DateRequestDTO {
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "DateRequestDTO{" + "indexDate=" + indexDate + ", offset=" + offset + ", businessUnit=" + businessUnit + '}';
+    }
+    
 }
