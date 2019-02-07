@@ -35,5 +35,10 @@ public class SupplierContactDTO {
     public void setName(String name) {
         this.name = name;
     }
+
+    @Override
+    public String toString() {
+        return "SupplierContactDTO{" + "id=" + id + ", name=" + name + '}';
+    }
     
 }

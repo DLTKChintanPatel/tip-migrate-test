@@ -33,4 +33,10 @@ public class VendorSurveyCreateOrUpdateResponseDTO extends BaseDTO{
     public void setMessage(String message) {
         this.message = message;
     }
+
+    @Override
+    public String toString() {
+        return "VendorSurveyCreateOrUpdateResponseDTO{" + "isSuccess=" + isSuccess + ", smRecord=" + smRecord + '}';
+    }
+    
 }

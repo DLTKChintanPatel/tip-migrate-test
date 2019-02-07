@@ -246,5 +246,11 @@ public class ProcessCapabilityDTO {
     public void setHostOrganization ( String hostOrganization ) {
         this.hostOrganization = hostOrganization;
     }
+
+    @Override
+    public String toString() {
+        return "ProcessCapabilityDTO{" + "srPCodesPk=" + srPCodesPk + ", processCode=" + processCode + ", supplierNumber=" + supplierNumber + ", addDate=" + addDate + ", status=" + status + ", statusDescription=" + statusDescription + ", loginId=" + loginId + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + ", siteCode=" + siteCode + ", processMtsn=" + processMtsn + ", attachmentGrp=" + attachmentGrp + ", origBusinessUnit=" + origBusinessUnit + ", processDescription=" + processDescription + ", commentsText=" + commentsText + ", commentsRevised=" + commentsRevised + ", isAttachmentRevised=" + isAttachmentRevised + ", processSpec=" + processSpec + ", processSRev=" + processSRev + ", processCategory=" + processCategory + ", processIntS=" + processIntS + ", processIntSRev=" + processIntSRev + ", hostOrganization=" + hostOrganization + ", isExistInDb=" + isExistInDb + ", listIndex=" + listIndex + '}';
+    }
+    
     
 }

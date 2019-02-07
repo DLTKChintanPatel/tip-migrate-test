@@ -34,4 +34,10 @@ public class ResultAndMessage {
     public void setMessage(String message) {
         this.message = message;
     }
+
+    @Override
+    public String toString() {
+        return "ResultAndMessage{" + "isSuccessful=" + isSuccessful + ", message=" + message + '}';
+    }
+    
 }

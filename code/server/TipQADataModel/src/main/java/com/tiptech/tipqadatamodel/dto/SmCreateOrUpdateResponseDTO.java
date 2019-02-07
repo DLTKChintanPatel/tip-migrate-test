@@ -47,5 +47,11 @@ public class SmCreateOrUpdateResponseDTO extends BaseDTO{
     public void setDefualtSiteCreated(boolean defualtSiteCreated) {
         this.defualtSiteCreated = defualtSiteCreated;
     }
+
+    @Override
+    public String toString() {
+        return "SmCreateOrUpdateResponseDTO{" + "isSuccess=" + isSuccess + ", smRecord=" + smRecord + ", defualtSiteCreated=" + defualtSiteCreated + '}';
+    }
+    
     
 }

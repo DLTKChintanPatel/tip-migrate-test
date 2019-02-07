@@ -58,5 +58,11 @@ public class SupplierDefaultContactRequestDTO {
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "SupplierDefaultContactRequestDTO{" + "supplier=" + supplier + ", siteCode=" + siteCode + ", businessUnit=" + businessUnit + '}';
+    }
+    
     
 }

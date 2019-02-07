@@ -261,5 +261,12 @@ public class SupplierNCLineRecords {
     public void setNcLetter(String ncLetter) {
         this.ncLetter = ncLetter;
     }
+
+    @Override
+    public String toString() {
+        return "SupplierNCLineRecords{" + "ncsn=" + ncsn + ", ncNumber=" + ncNumber + ", ncStatus=" + ncStatus + ", typeSrClass=" + typeSrClass + ", ncPn=" + ncPn + ", lotsRated=" + lotsRated + ", ncQtyNc=" + ncQtyNc + ", piecesRated=" + piecesRated + ", ncLotQty=" + ncLotQty + ", ncDateDisp=" + ncDateDisp + ", ncDateCLS=" + ncDateCLS + ", ncDateAppr=" + ncDateAppr + ", ncSupplier=" + ncSupplier + ", siteCode=" + siteCode + ", ncType=" + ncType + ", ncTypeRev=" + ncTypeRev + ", businessUnit=" + businessUnit + ", ncLetter=" + ncLetter + ", lineNumber=" + lineNumber + ", causeCode=" + causeCode + ", disposition=" + disposition + ", lineQty=" + lineQty + '}';
+    }
+    
+    
         
 }

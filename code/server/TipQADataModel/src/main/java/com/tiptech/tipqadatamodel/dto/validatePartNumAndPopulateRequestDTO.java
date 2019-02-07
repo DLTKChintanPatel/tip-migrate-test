@@ -38,5 +38,11 @@ public class validatePartNumAndPopulateRequestDTO {
     public void setWorkOrder(String workOrder) {
         this.workOrder = workOrder;
     }
+
+    @Override
+    public String toString() {
+        return "validatePartNumAndPopulateRequestDTO{" + "businessUnit=" + businessUnit + ", partNumber=" + partNumber + ", workOrder=" + workOrder + '}';
+    }
+    
    
 }

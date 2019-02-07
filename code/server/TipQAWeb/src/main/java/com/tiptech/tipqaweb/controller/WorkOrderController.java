@@ -237,7 +237,7 @@ public class WorkOrderController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "wo/validatePartNumAndPopulate", method = RequestMethod.PUT)
     public validatePartNumAndPopulateResponseDTO validatePartNumber(@RequestBody validatePartNumAndPopulateRequestDTO req) {
         validatePartNumAndPopulateResponseDTO response = null;

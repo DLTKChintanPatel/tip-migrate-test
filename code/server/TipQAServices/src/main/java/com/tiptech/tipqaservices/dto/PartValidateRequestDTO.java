@@ -49,4 +49,9 @@ public class PartValidateRequestDTO {
         return result;
     }
 
+    @Override
+    public String toString() {
+        return "PartValidateRequestDTO{" + "partNumber=" + partNumber + ", mfgPartNumber=" + mfgPartNumber + ", businessUnit=" + businessUnit + '}';
+    }
+
 }

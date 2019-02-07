@@ -21,4 +21,10 @@ public class SupplierStatusUpdateRequestDTO extends BaseSupplierRequestDTO{
         this.supplierStatus = supplierStatus;
     }
 
+    @Override
+    public String toString() {
+        return "SupplierStatusUpdateRequestDTO{" + "supplierStatus=" + supplierStatus + '}';
+    }
+    
+
 }

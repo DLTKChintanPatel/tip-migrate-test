@@ -23,4 +23,10 @@ public class SupplierProcessCapabilityListResponseDTO extends BaseDTO{
         this.supplierProcessCapability = supplierProcessCapability;
     }
 
+    @Override
+    public String toString() {
+        return "SupplierProcessCapabilityListResponseDTO{" + "supplierProcessCapability=" + supplierProcessCapability + '}';
+    }
+    
+
 }
