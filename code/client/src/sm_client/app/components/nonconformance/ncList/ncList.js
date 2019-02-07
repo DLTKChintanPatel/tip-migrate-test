@@ -1,4 +1,4 @@
-// LINT_TAG 261728C75BC061310708368C859C8C5608B08F2BECDEB23395A7B379166A2D14
+// LINT_TAG 775821F9DC7F8785D25B5C2D85C931C184EAF10278C6E08F5974C87C5F11FE14
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -21,7 +21,8 @@ let ncList = angular.module('ncList', [
         $stateProvider
             .state('app.nonconformance.nclist', {
                 url: '/nclist',
-                template: '<nclist></nclist>'
+                template: '<nclist></nclist>',
+                params: {data: null}
             });
     })
 .directive('nclist', ncListComponent)

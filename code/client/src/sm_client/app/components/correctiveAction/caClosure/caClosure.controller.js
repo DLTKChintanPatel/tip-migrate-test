@@ -1,4 +1,4 @@
-// LINT_TAG E7862068E774823105B7BFAB0BABE9B99100BF5FFF066F65654E244A06E8ECEC
+// LINT_TAG 1AE90E21AB89914E7CC712F8B5E87243D6708DF70ECCA84EF3429236781B5C0B
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -6,8 +6,8 @@ import CorrectiveActionController from '../correctiveAction.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class CaClosureController extends CorrectiveActionController {
-    constructor ( caClosureService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain ) {
-        super( 'caClosure', dataService, correctiveactiondomain, caClosureService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( caClosureService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService ) {
+        super( 'caClosure', dataService, correctiveactiondomain, caClosureService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService );
 
         this.stateName = $state.current.name;
         this.caClosureService = caClosureService;

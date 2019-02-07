@@ -25,6 +25,7 @@ public class TC010_06_ApprovalGroup_DM extends ApplicationKeywords{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
+		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String approvalGroup = retrieve("ApprovalGroup");
 		String approvalGroupDescription = retrieve("Description");
@@ -34,6 +35,10 @@ public class TC010_06_ApprovalGroup_DM extends ApplicationKeywords{
 		String loginId4 = retrieve("LoginID4");
 		String login_IDs = retrieve("LoginIDs");
 		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");	
+		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnButton("Ok");
+		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Approval Group");
 		administration.enterDatainInputBox("Approval Group",approvalGroup,"reporting");
 		administration.enterDatainInputBox("Description",approvalGroupDescription,"reporting");
@@ -42,90 +47,73 @@ public class TC010_06_ApprovalGroup_DM extends ApplicationKeywords{
 		clickOnTab("CH Login ID Relation");
 
 		//WR-V-35484-0360.01
-		testStepInfo("WR-V-35484-0360.01");
 		administration.verifyGridMayPresent("tab_secGrpToNcType");
 		
 		//WR-V-35484-0360.02
-		testStepInfo("WR-V-35484-0360.02");
 		administration.verifyApprovedGroupGridData("Login ID", loginId);
 
 		//WR-V-35484-0360.09
-		testStepInfo("WR-V-35484-0360.09");
 		clickOnConfigurationButton("New","tab_secGrpToNcType");
 
 		//WR-V-35484-0360.03
-		testStepInfo("WR-V-35484-0360.03");
 		administration.verifyElipseIcon("Login ID", "right");
 
 		//WR-V-35484-0360.12
 		administration.clickonRightScopeIcon("Login ID");
 			//WR-V-35484-0360.04 -------------------------------------
-				testStepInfo("WR-V-35484-0360.04");
 				administration.verifyFindFormPresent("loginIdQuery");
 			//--------------------------------------------------------
-		testStepInfo("WR-V-35484-0360.12");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", "bjh");
-		clickOnButton("Query");
+		clickOnButton("QUERY");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		
 		//WR-V-35484-0360.07
-		testStepInfo("WR-V-35484-0360.07");
 		administration.verifyApprovalRevisedByField("Revised By",loginId);
 		
 		
 		//WR-V-35484-0360.05
-		testStepInfo("WR-V-35484-0360.05");
-		administration.verifyGridContainingCheckboxisDefaultValue("Primary DM Email Recipient", "true");
+		administration.verifyGridContainingCheckboxDefaultValue("Primary DM Email Recipient", "true");
 		clickOnConfigurationButton("New","tab_secGrpToNcType");
-		administration.verifyGridContainingCheckboxisDefaultValue("Primary DM Email Recipient", "false");
+		administration.verifyGridContainingCheckboxDefaultValue("Primary DM Email Recipient", "false");
 		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
 		//WR-V-35484-0360.13
-		testStepInfo("WR-V-35484-0360.13");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Primary DM Email Recipient");
 		//WR-V-35484-0360.14
-		testStepInfo("WR-V-35484-0360.14");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Primary DM Email Recipient");
 
 		//WR-V-35484-0360.06
-		testStepInfo("WR-V-35484-0360.06");
-		administration.verifyGridContainingCheckboxisDefaultValue("Use for DM Escalation", "true");
+		administration.verifyGridContainingCheckboxDefaultValue("Use for DM Escalation", "true");
 		clickOnConfigurationButton("New","tab_secGrpToNcType");
-		administration.verifyGridContainingCheckboxisDefaultValue("Use for DM Escalation", "false");
+		administration.verifyGridContainingCheckboxDefaultValue("Use for DM Escalation", "false");
 		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
 		//WR-V-35484-0360.15
-		testStepInfo("WR-V-35484-0360.15");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Use for DM Escalation");
 		//WR-V-35484-0360.17
-		testStepInfo("WR-V-35484-0360.17");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Use for DM Escalation");
 
 		//WR-V-35484-0360.11
-		testStepInfo("WR-V-35484-0360.11");
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", "bjh");
-		clickOnButton("Query");
+		clickOnButton("QUERY");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		administration.verifyUserCanEditExistingRow("Login ID","bjh", "tab_secGrpToNcType");
 
 		//WR-V-35484-0360.10
-		testStepInfo("WR-V-35484-0360.10");
-		administration.clickOnExistingColumn("Login Id",loginId);
+		administration.clickOnExistingColumn("gridListContainer","Login Id",loginId);
 		clickOnConfigurationButton("Delete","tab_secGrpToNcType");
 		administration.clickonDeletePopupButton("Delete Record","Yes");
 		
 		//WR-V-35484-0360.19
-		testStepInfo("WR-V-35484-0360.19");
 		accessControl.isInsertMultipleButtonPresent("tab_secGrpToNcType");
 		
 
 		//WR-V-35484-360.20
-		testStepInfo("WR-V-35484-0360.20");
 		clickOnConfigurationButton("Insert Multiple","tab_secGrpToNcType");
 		administration.verifyFindFormPresent("loginIdQuery");
-		clickOnButton("Query");
-		administration.selectMultipleFromFindForm("findLoginIdQueryResult","Login Id",login_IDs,"findLoginIdQueryResult");
+		clickOnButton("QUERY");
+		administration.selectMultipleFindFormdata("findLoginIdQueryResult","Login Id",login_IDs,"findLoginIdQueryResult");
 		clickOnButton("OK");
 		administration.verifyApprovedGroupGridData("Login ID", loginId3);
 		administration.verifyApprovedGroupGridData("Login ID", loginId4);
@@ -133,11 +121,10 @@ public class TC010_06_ApprovalGroup_DM extends ApplicationKeywords{
 		
 		//WR-V-35484-0360.21
 		//TODO: Wait and see if this requirement is staying as is or if the message is changing. But, for the requirement as-written currently (11/20/2018) the below test is complete.
-		testStepInfo("WR-V-35484-0360.21");
 		clickOnConfigurationButton("New","tab_secGrpToNcType");
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginIdMissingEmail);
-		clickOnButton("Query");
+		clickOnButton("QUERY");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		accessControl.verifyModalWindowIsDisplayed();
@@ -148,11 +135,10 @@ public class TC010_06_ApprovalGroup_DM extends ApplicationKeywords{
 		
 		//WR-V-35484-0360.22
 		//TODO: Wait and see if this requirement is staying as is or if the message is changing. But, for the requirement as-written currently (11/20/2018) the below test is complete.
-		testStepInfo("WR-V-35484-0360.22");
 		clickOnConfigurationButton( "New","tab_secGrpToNcType");
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginIdEmailNotConfigured);
-		clickOnButton("Query");
+		clickOnButton("QUERY");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		accessControl.verifyModalWindowIsDisplayed();
@@ -167,15 +153,12 @@ public class TC010_06_ApprovalGroup_DM extends ApplicationKeywords{
 		//Out of Scope WR-V-35484-0360.18
 		
 		//WR-V-35484-0360.08
-		testStepInfo("WR-V-35484-0360.08");
 		administration.validateDateRevisedWithTime("Date Revised", loginId);
 
 		
 		
 		//TODO:WR-V-35484-0360.16
-		//testStepInfo("WR-V-35484-0360.16");
 		//TODO:WR-V-35484-0360.23
-		//testStepInfo("WR-V-35484-0360.23");
 
 
 

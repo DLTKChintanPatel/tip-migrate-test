@@ -1,4 +1,4 @@
-// LINT_TAG E1A9798BFB6F7F119D351800528AFA3D42FB812AEB572C8CAAB454C39FD85FB2
+// LINT_TAG 207133B29A9A5E41F6BF242CD4BA5377331F8A1D687B0E9E9A7D54C07974876
 'use strict';
 import $log from 'hlog';
 import caVoidController from '../caVoid.controller';
@@ -27,10 +27,11 @@ class caVoidFormController extends caVoidController {
         }
        
         this.defaultUiFields();
-        let combinedArrayOfAllSection = [this.criticalView, this.standardView];
+        let combinedArrayOfAllSection = [this.criticalView];
+        // let combinedArrayOfAllSection = [this.criticalView, this.standardView];
         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.assignUILayoutDataSources(this.criticalView);
-        this.assignUILayoutDataSources(this.standardView);  
+        // this.assignUILayoutDataSources(this.standardView);  
     }
 
     defaultUiFields () {
@@ -39,6 +40,18 @@ class caVoidFormController extends caVoidController {
                 "id":             "canumber",
                 "elementType":    "input",
                 "displayLabelID": "CA_NUMBER",
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "query",
+                "bindValue":      "canumber"
+            },
+            {
+                "id":             "caNcnumber",
+                "elementType":    "input",
+                "displayLabelID": "NC_NUMBER",
                 "showLabel":      true,
                 "isVisible":      true,
                 "isReadOnly":     true,
@@ -62,7 +75,7 @@ class caVoidFormController extends caVoidController {
             {
                 "id":             "caStatus",
                 "elementType":    "input",
-                "displayLabelID": "CA_STATUS",
+                "displayLabelID": "STATUS",
                 "showLabel":      true,
                 "isVisible":      true,
                 "isReadOnly":     true,
@@ -82,6 +95,30 @@ class caVoidFormController extends caVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "bindValue":      "caQtyNc"
+            },
+            {
+                "id":             "caLotQty",
+                "elementType":    "input",
+                "displayLabelID": "LOT_QUANTITY",
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "query",
+                "bindValue":      "caLotQty"
+            },
+            {
+                "id":             "caQtyInsp",
+                "elementType":    "input",
+                "displayLabelID": "QUANTITY_INSPECTED",
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "query",
+                "bindValue":      "caQtyInsp"
             },
             {
                 "id":             "caWhoResp",
@@ -118,6 +155,18 @@ class caVoidFormController extends caVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "bindValue":      "caRecNum"
+            },
+            {
+                "id":             "caSummary",
+                "elementType":    "input",
+                "displayLabelID": "SUMMARY",
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "query",
+                "bindValue":      "caSummary"
             },
             {
                 "id":             "caPo",
@@ -168,16 +217,16 @@ class caVoidFormController extends caVoidController {
                 "bindValue":      "caSupPn"
             },
             {
-                "id":             "caInspector",
+                "id":             "caPn",
                 "elementType":    "input",
-                "displayLabelID": "AUTHOR",
+                "displayLabelID": "PART_NUMBER",
                 "showLabel":      true,
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "caInspector"
+                "bindValue":      "caPn"
             },
             {
                 "id":             "caDateCreat",
@@ -192,57 +241,69 @@ class caVoidFormController extends caVoidController {
                 "bindValue":      "caDateCreat"
             },
             {
-                "id":             "caLocation",
+                "id":             "modLinkFrom",
                 "elementType":    "input",
-                "displayLabelID": "LOCATION_CODE",
+                "displayLabelID": "LINKED_MODULE",
                 "showLabel":      true,
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "caLocation"
+                "bindValue":      "modLinkFrom"
+            },
+            {
+                "id":             "modLinkSn",
+                "elementType":    "input",
+                "displayLabelID": "SEQUENCE_NUMBER",
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "query",
+                "bindValue":      "modLinkFrom"
             }
         ];
 
-        this.standardView = [
-            {
-                "id":             "cntDiscrep",
-                "elementType":    "number",
-                "displayLabelID": "NUMBER_DISCREPANCY",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "query",
-                "bindValue":      "cntDiscrep"
-            },
-            {
-                "id":             "cntCaCo",
-                "elementType":    "number",
-                "displayLabelID": "NUMBER_CAUSE_CORRECTIVE_ACTION",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "query",
-                "bindValue":      "cntCaCo"
-            },
-            {
-                "id":             "cntClose",
-                "elementType":    "number",
-                "displayLabelID": "NUMBER_CLOSURE",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "query",
-                "bindValue":      "cntClose"
-            }
-        ];
+        // this.standardView = [
+        //     {
+        //         "id":             "cntDiscrep",
+        //         "elementType":    "number",
+        //         "displayLabelID": "NUMBER_DISCREPANCY",
+        //         "showLabel":      true,
+        //         "isVisible":      true,
+        //         "isReadOnly":     true,
+        //         "isRequired":     false,
+        //         "drawRedBorder":  false,
+        //         "dataSourceName": "query",
+        //         "bindValue":      "cntDiscrep"
+        //     },
+        //     {
+        //         "id":             "cntCaCo",
+        //         "elementType":    "number",
+        //         "displayLabelID": "NUMBER_CAUSE_CORRECTIVE_ACTION",
+        //         "showLabel":      true,
+        //         "isVisible":      true,
+        //         "isReadOnly":     true,
+        //         "isRequired":     false,
+        //         "drawRedBorder":  false,
+        //         "dataSourceName": "query",
+        //         "bindValue":      "cntCaCo"
+        //     },
+        //     {
+        //         "id":             "cntClose",
+        //         "elementType":    "number",
+        //         "displayLabelID": "NUMBER_CLOSURE",
+        //         "showLabel":      true,
+        //         "isVisible":      true,
+        //         "isReadOnly":     true,
+        //         "isRequired":     false,
+        //         "drawRedBorder":  false,
+        //         "dataSourceName": "query",
+        //         "bindValue":      "cntClose"
+        //     }
+        // ];
     }
 
     confirmVoid() {

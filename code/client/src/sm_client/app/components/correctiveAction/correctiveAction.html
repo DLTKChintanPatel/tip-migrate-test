@@ -49,6 +49,7 @@
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.returnToParent()" ng-if="vm.domain.getCaReturnState()">{{vm.vari[0].DONE}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignCaPrompt()" ng-disabled="!vm.isReassignEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse()" ng-click="vm.reverseNc()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.process()" ng-disabled="!vm.isProcessEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
         </div>
     </div>
@@ -195,6 +196,30 @@
                     </div>
                     </br>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Warning Model -->
+<div class="modal" id="documentReversalMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-header">
+            <h5 class="modal-title text-center">{{vm.vari[0].DOCUMENT_REVERSALS}}</h5>
+        </div>
+        <div class="modal-content">
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row">{{vm.vari[0].DO_YOU_WANT_TO_REVERSE_THE_CURRENT.replace('%1%', vm.vari[0].CORRECTIVE_ACTION).replace('%2%', vm.documentReversalCaStatus)}}</div>
+                <div class="row" ng-show="vm.documentReversalAskComments" style="margin-left: 15px; margin-right: 15px;">
+                    <hr>
+                    <div class="row">{{vm.vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
+                    <div class="row"><div id="documentReversalComments" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:400px" ng-model="vm.documentReversalCommentModel"></div></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.documentReversalClickRestore()" ng-show="vm.documentReversalAskComments">{{vm.vari[0].RESTORE}}</button>
+                <button type="button" class="btn btn-default" ng-click="vm.documentReversalClickOk()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.documentReversalClickCancel()">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>

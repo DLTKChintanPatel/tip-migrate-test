@@ -62,12 +62,12 @@ public class TC005_01 extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0007.05");
 		accessControl.verifyGridConfigurationFieldLabels("Date Revised");	
 
-		//WR-V-35484-0007.06
-		testStepInfo("WR-V-35484-0007.06");
+		//WR-V-35484-0007.06 //WR-V-35484-0007.06//WR-V-35484-0007.09
+		testStepInfo("combined of WR-V-35484-0007.06 & WR-V-35484-0007.06");
 		clickOnConfigurationButton("New","reporting");
 		accessControl.enterQueryDetailsofProjectAccess(projectFieldName,projectFieldValue);
 		accessControl.enterQueryDetailsofProjectAccess(contractFieldName,contactFieldValue);
-		clickOnButton("QUERY");
+		clickOnButton("Query");
 		adminstration.clickOnExistingRow("Project", projectFieldValue, "projectQuery");
 		accessControl.clickOnOkButtonForFindProject("findProjectQueryResult","Ok");
 		clickOnConfigurationButton("Save","pageContent");
@@ -94,8 +94,9 @@ public class TC005_01 extends ApplicationKeywords{
 
 		//WR-V-35484-0007.20
 		testStepInfo("WR-V-35484-0007.20");
-		accessControl.validateSecurityGroupDateRevisedWithTime("Date Revised", projectFieldValue);
-
+		accessControl.validateAuditTrailUpdateChanges("Date Revised", projectFieldValue,"loginIdSupplierAccessGridContainer","loginIdSupplierHistoryGridContainer","Audit Trail","Ok");
+		//TODO Ok button
+		
 		//WR-V-35484-0007.07
 		testStepInfo("WR-V-35484-0007.07");
 		clickOnConfigurationButton("Delete","reporting");
@@ -114,12 +115,13 @@ public class TC005_01 extends ApplicationKeywords{
 
 		//WR-V-35484-0007.19
 		testStepInfo("WR-V-35484-0007.19");
-		accessControl.verifyConfigurationButtons("Audit Trail");
+		accessControl.verifyConfigurationButtonisPresent("Audit Trail");
 
 		//WR-V-35484-0007.21
 		testStepInfo("WR-V-35484-0007.21");
-		accessControl.verifyConfigurationButtons("All Business Units");
+		accessControl.verifyConfigurationButtonisPresent("All Business Units");
 
+		
 		if(accessControl.testFailure || adminstration.testFailure) {
 			this.testFailure = true;
 		}

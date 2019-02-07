@@ -18,8 +18,9 @@ public class TC002_02 extends ApplicationKeywords {
 	}
 
 	public void fillAndValidateQueryDetails() {
-		try {
-			
+	
+			obj.driver = driver;
+
 			accessControl = new AccessControl(obj);
 			administration = new Administration(obj);
 			String loginGridId = "accessControlLoginIdListGridContainer";
@@ -28,8 +29,21 @@ public class TC002_02 extends ApplicationKeywords {
 			String activeLoginId = retrieve("ActiveLoginId");
 			String partialSearchTerm = retrieve("PartialSearchTerm");
 			String fullSearchTerm = retrieve("FullSearchTerm");
+			String fromDate = retrieve("FromDate");
+			String toDate = retrieve("ToDate");
 			
-			//WR-V-35484-0002.31
+			//WR-V-35484-0002.25
+			testStepInfo("WR-V-35484-0002.25");
+			accessControl.verifyDateFieldisDisplayed("Date Last Logged In");			
+			
+			//WR-V-35484-0002.26
+			testStepInfo("WR-V-35484-0002.26");
+			accessControl.enterDateinInputBox("To:", toDate, "vm.domain.loginIdQuery.lastLoggedInDateTo");
+			accessControl.enterDateinInputBox("From:", fromDate, "vm.domain.loginIdQuery.lastLoggedInDateFrom");
+			clickOnButton("Ok");
+			accessControl.validateQueryDetails("Date Last Logged In", "Date Last Logged In");
+			
+		//WR-V-35484-0002.31
 			administration.validateDivCheckboxDisplayed("Active");
 			administration.verifyDivCheckboxEnabled("Active");
 			administration.verifyDivCheckboxState("Active", "checked");
@@ -106,12 +120,9 @@ public class TC002_02 extends ApplicationKeywords {
 			default:
 				break;
 			}
+		
 			
-			
-		} catch (Exception e) {
-			testStepFailed("Entering and validating query details in the dialog box case failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
+
 		if (login_logout.testFailure || accessControl.testFailure) {
 			this.testFailure = true;
 		}
@@ -125,7 +136,7 @@ public class TC002_02 extends ApplicationKeywords {
 			
 			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
 			clickOnSideTab("Access Control");
-			clickOnAccessControlTab("Login Id");
+			clickOnAccessControlTab("Login ID");
 		} catch (Exception e) {
 			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
 			e.printStackTrace();

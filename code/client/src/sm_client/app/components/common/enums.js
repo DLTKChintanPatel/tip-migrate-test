@@ -1,4 +1,4 @@
-// LINT_TAG 3342551F99A5D35C65613632D1349938934835CF0EDB66F8CD90CB8ECD143251
+// LINT_TAG D7DB416F022239A57AB7191956C108BE41FCEE415821D10DA8CD142FDD1F1DEB
 'use strict';
 
 class Enums {
@@ -865,6 +865,15 @@ class Enums {
         this.CA_TASK_PLAN_TEMPLATE_RESULT_LIST_GRID_CONTAINER = "caTaskPlanTemplateResultListGridContainer";
         this.CA_TASK_PLAN_TEMPLATE_RESULT_LIST_GENERIC_NAME = "caTaskPlanTemplateResultListGenericName";
         this.MD_CONTRACT_CODE_TO_PROGRAM_RELATION_GRID_CONTAINER = 'mdContractCodeToProgramRelationGridListContainer';
+
+        // CH Type
+        this.CH_TYPE_REL_CA_TYPE_GRID_CONTAINER = 'chTypeRelCaTypeGridContainer';
+        this.CH_TYPE_REL_CA_TYPE_GRID_GENERIC_NAME = 'chTypeRelCaTypeGridGenericName';
+        this.CH_TYPE_REL_CAUSE_CODE_GRID_CONTAINER = 'chTypeRelCauseCodeGridContainer';
+        this.CH_TYPE_REL_CAUSE_CODE_GRID_GENERIC_NAME = 'chTypeRelCauseCodeGridGenericName';
+
+        this.DM_ESCALATION_LIST_GRID_CONTAINER = "dmEscalationListGridContainer";
+        this.DM_ESCALATION_LIST_GENERIC_NAME = "dmEscalationListGenericName";
     }
 }
 

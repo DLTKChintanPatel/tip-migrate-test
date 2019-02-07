@@ -1,4 +1,4 @@
-// LINT_TAG BF14986931B4D82CE1F0571B66C517EBBE96C956106DD9C6764E187E278E7CA6
+// LINT_TAG FAAB0AAF39F568BA78CE1D470C3FAF7FF2BA64643CC0B45F46DC4C8075C87AAD
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -26,6 +26,7 @@ import caReports from './caAdministration/caReports/caReports';
 import caLetter from './caAdministration/caModuleSetup/caLetter/caLetter';
 import caProcessReportType from './caAdministration/caModuleSetup/caProcessReportType/caProcessReportType';
 import 'angular-ui-sortable';
+import messageDialogBox from '../messageDialogBox/messageDialogBox';
 
 let correctiveAction = angular.module('app.correctiveaction', [
     'ui.router',
@@ -43,7 +44,8 @@ let correctiveAction = angular.module('app.correctiveaction', [
      caType.name,
      caReports.name,
      caLetter.name,
-     caProcessReportType.name
+     caProcessReportType.name,
+     messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -1,4 +1,4 @@
-// LINT_TAG E6F98BC77FBCBCC7B5B8B21908FB4AEC74171730E8609290E8D731BE5089F1ED
+// LINT_TAG 3EB51B99FA1171BF9FDA316BE4DD52DC8ED57A3BF622453824ADAD5027040F36
 'use strict';
 
 class CaVoidListService {
@@ -10,18 +10,23 @@ class CaVoidListService {
         let columns = [
             {
                 alignment: 'center',
+                dataField: 'casn',
+                caption: lang.CASN,
+            },
+            {
+                alignment: 'center',
                 dataField: 'canumber',
                 caption: lang.CANUMBER
             },
             {
                 alignment: 'center',
-                dataField: 'caRev',
-                caption: lang.REVISION
+                dataField: 'caNcnumber',
+                caption: lang.NCNUMBER
             },
             {
                 alignment: 'center',
-                dataField: 'caPn',
-                caption: lang.PART_NUMBER
+                dataField: 'caRecNum',
+                caption: lang.RECEIVER_NUMBER
             },
             {
                 alignment: 'center',
@@ -30,13 +35,58 @@ class CaVoidListService {
             },
             {
                 alignment: 'center',
+                dataField: 'caSummary',
+                caption: lang.SUMMARY
+            },
+            {
+                alignment: 'center',
+                dataField: 'caSupplier',
+                caption: lang.SUPPLIER
+            },
+            {
+                alignment: 'center',
+                dataField: 'caWhoResp',
+                caption: lang.ASSIGNED_TO
+            },
+            {
+                alignment: 'center',
+                dataField: 'caPn',
+                caption: lang.PART_NUMBER
+            },
+            {
+                alignment: 'center',
                 dataField: 'workOrder',
                 caption: lang.WORK_ORDER
             },
             {
                 alignment: 'center',
-                dataField: 'caRecNum',
-                caption: lang.RECEIVER_NUMBER
+                dataField: 'deptName',
+                caption: lang.ASSIGNEE_DEPARTMENT
+            },
+            {
+                alignment: 'center',
+                dataField: 'partStdCost',
+                caption: lang.PART_STANDARD_COST
+            },
+            {
+                alignment: 'center',
+                dataField: 'caQtyNc',
+                caption: lang.QUANTITY_NONCONFORMING
+            },
+            {
+                alignment: 'center',
+                dataField: 'caLotQty',
+                caption: lang.LOT_QUANTITY
+            },
+            {
+                alignment: 'center',
+                dataField: 'caQtyInsp',
+                caption: lang.QUANTITY_INSPECTED
+            },
+            {
+                alignment: 'center',
+                dataField: 'caDateCreat',
+                caption: lang.DATE_CREATED
             },
             {
                 alignment: 'center',
@@ -46,13 +96,178 @@ class CaVoidListService {
             {
                 alignment: 'center',
                 dataField: 'caLn',
-                caption: lang.PO_LINE
+                caption: lang.PO_LINE_NUMBER
+            },
+            {
+                alignemnt: 'center',
+                dataField: 'caInspector',
+                caption: lang.INSPECTED_BY
             },
             {
                 alignment: 'center',
-                dataField: 'caSupplier',
-                caption: lang.SUPPLIER
-            }
+                dataField: 'caSupPn',
+                caption: lang.SUPPLIER_PART_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'caDrawNum',
+                caption: lang.DRAWING_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'caDrawRev',
+                caption: lang.DRAWING_REVISION
+            },
+            {
+                alignment: 'center',
+                dataField: 'customerDueDate',
+                caption: lang.DATE_RESPONSE_DUE
+            },
+            {
+                alignment: 'center',
+                dataField: 'caDateEff',
+                caption: lang.DATE_EFFECTIVE
+            },
+            {
+                alignment: 'center',
+                dataField: 'caFlwActionDue',
+                caption: lang.DATE_ACTION_DUE
+            },
+            {
+                alignment: 'center',
+                dataField: 'caType',
+                caption: lang.CA_TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'caBuyer',
+                caption: lang.BUYER
+            },
+            {
+                alignment: 'center',
+                dataField: 'caCommodity',
+                caption: lang.COMMODITY_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'caContract',
+                caption: lang.CONTRACT
+            },
+            {
+                alignment: 'center',
+                dataField: 'caProject',
+                caption: lang.PROJECT
+            },
+            {
+                alignment: 'center',
+                dataField: 'caPriority',
+                caption: lang.PRIORITY
+            },
+            {
+                alignment: 'center',
+                dataField: 'caActionBy',
+                caption: lang.ACTION_BY
+            },
+            {
+                alignment: 'center',
+                dataField: 'caEffectivity',
+                caption: lang.EFFECTIVITY
+            },
+            {
+                alignment: 'center',
+                dataField: 'caEffectUnit',
+                caption: lang.UNIT_EFFECTIVE
+            },
+            {
+                alignment: 'center',
+                dataField: 'caEffectQty',
+                caption: lang.QUANTITY_EFFECTIVE
+            },
+            {
+                alignment: 'center',
+                dataField: 'caReinOh',
+                caption: lang.REINSPECT_ON_HAND
+            },
+            {
+                alignment: 'center',
+                dataField: 'caReinAcc',
+                caption: lang.REINSPECT_ACCEPTABLE
+            },
+            {
+                alignment: 'center',
+                dataField: 'caReinDiscr',
+                caption: lang.REINSPECT_DISCREPANT
+            },
+            {
+                alignment: 'center',
+                dataField: 'caFlwOk',
+                caption: lang.VERIFIED,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.caFlwOk == 'T' || data.caFlwOk == true) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                alignment: 'center',
+                dataField: 'caFlwDate',
+                caption: lang.DATE_VERIFIED
+            },
+            {
+                alignment: 'center',
+                dataField: 'caFlwWho',
+                caption: lang.VERIFIED_BY
+            },
+            {
+                alignment: 'center',
+                dataField: 'caExtension',
+                caption: lang.DATE_EXTENDED
+            },
+            {
+                alignment: 'center',
+                dataField: 'caFactoryCode',
+                caption: lang.FACTORY_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'caLocation',
+                caption: lang.LOCATION_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'caPnRev',
+                caption: lang.PART_REVISION
+            },
+            {
+                alignment: 'center',
+                dataField: 'caProgramcode',
+                caption: lang.PROGRAM_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'caRev',
+                caption: lang.REVISION
+            },
+            {
+                alignment: 'center',
+                dataField: 'modLinkFrom',
+                caption: lang.LINKED_MODULE
+            },
+            {
+                alignment: 'center',
+                dataField: 'modLinkSn',
+                caption: lang.LINKED_SEQUENCE_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED
+            },
         ];
 
         return columns;

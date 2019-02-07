@@ -4,12 +4,14 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Login_Logout;
+import pages.Setup;
 
 public class TC008_08_NC extends ApplicationKeywords{
 
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
+	Setup setup;
 
 	public TC008_08_NC(BaseClass obj) 
 	{
@@ -26,6 +28,8 @@ public class TC008_08_NC extends ApplicationKeywords{
 		String loginId = retrieve("LoginId");
 		String fieldValue = retrieve("FieldValue");
 		String tabelColumndata = retrieve("TabelColumndata");
+		String radioButtonName1=retrieve("radioButtonName1");
+		String radioButtonName2=retrieve("radioButtonName2");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
@@ -215,7 +219,56 @@ public class TC008_08_NC extends ApplicationKeywords{
 		
 		//WR-V-35484-0018.66
 		testStepInfo("WR-V-35484-0018.66");
-		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowEditKeyTaskData","Allow edit of key task planning data only at WCL");	
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowEditKeyTaskData","Allow edit of key task planning data only at WCL");//WR-V-35484-0018.19	
+		testStepInfo("WR-V-35484-0018.19");
+		accessControl.verifyRadioButtonsPresent(radioButtonName1);
+		
+		//WR-V-35484-0018.20	
+		testStepInfo("WR-V-35484-0018.20");
+		accessControl.verifyRadioButtonDefaultingtoTrueInMenuItemAccess("vm.nonConformance.allowEditInvestigation","Allow Viewing/ Editing of Investigation Text");
+		
+		
+		//WR-V-35484-0018.22	
+		testStepInfo("WR-V-35484-0018.22");
+		accessControl.verifyMenuItemAccessTabPopupGroupName("Nonconformance Tab Sheet Located in Process Menu Item");
+		
+		//WR-V-35484-0018.25	
+		testStepInfo("WR-V-35484-0018.25");
+		accessControl.verifyMenuItemAccessTabPopupGroupName("Nonconformance privilege after data is processed");
+		
+		//WR-V-35484-0018.38	
+		testStepInfo("WR-V-35484-0018.38");
+		accessControl.verifyMenuItemAccessTabPopupGroupName("Mass Nonconformance Creation / Process");
+		
+		//WR-V-35484-0018.67	
+		testStepInfo("WR-V-35484-0018.67");
+		accessControl.verifyMenuItemAccessTabPopupGroupName("Editing of Skill Level Controlled Tasks - Skill Level is:");
+				
+		//WR-V-35484-0018.68	
+		testStepInfo("WR-V-35484-0018.68");
+		accessControl.verifyRadioButtonsPresent(radioButtonName2);
+		
+		//WR-V-35484-0018.69	
+		testStepInfo("WR-V-35484-0018.69");
+		accessControl.verifyRadioButtonDefaultingtoTrueInMenuItemAccess("vm.nonConformance.allowTaskPlanWoSkill","Not Required");
+		
+		//WR-V-35484-0018.70	
+		testStepInfo("WR-V-35484-0018.70");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowFracasReporting","Alow FRACAS Record Identification and Reporting");
+		setup.clickOnCheckbox("Alow FRACAS Record Identification and Reporting");
+		clickOnButton("Ok");
+		clickOnButton("Module Setup");
+		accessControl.verifyAccessControlSetupFormisDisplayed("Nonconformance Setup");
+		accessControl.verifyCheckboxDefaultingtoTrueInMenuItemAccess("vm.nonConformance.allowFracasReporting","Alow FRACAS Record Identification and Reporting");
+		
+		//WR-V-35484-0018.71	
+		testStepInfo("WR-V-35484-0018.71");
+		accessControl.verifyCheckboxDefaultingtoTrueInMenuItemAccess("vm.nonConformance.allowFracasReporting","Alow FRACAS Record Identification and Reporting");
+	    setup.clickOnCheckbox("Alow FRACAS Record Identification and Reporting");
+		clickOnButton("Cancel");
+		clickOnButton("Module Setup");
+		accessControl.verifyAccessControlSetupFormisDisplayed("Nonconformance Setup");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowFracasReporting","Alow FRACAS Record Identification and Reporting");	
 						
 		
 		

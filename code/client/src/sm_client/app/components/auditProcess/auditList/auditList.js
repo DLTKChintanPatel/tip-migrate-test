@@ -1,3 +1,4 @@
+// LINT_TAG FD9DC71D706A7BBFBCDBEFD215562AF4D8B977134C323E201E70DFAC7DE23976
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -20,7 +21,8 @@ let auditList = angular.module('auditList', [
         $stateProvider
             .state('app.auditprocess.auditlist', {
                 url: '/auditlist',
-                template: '<auditlist></auditlist>'
+                template: '<auditlist></auditlist>',
+                params: {data: null}
             });
     })
 .directive('auditlist', auditListComponent)

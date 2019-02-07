@@ -1,4 +1,4 @@
-// LINT_TAG 1D7C5B4FE7CE7A914BCDE9DB89F6886C28AAC55C251D0C111E9CE934723CEF26
+// LINT_TAG 2ED2E0FBE6A1ABCB943FD3C55C4A51776CB3566E44564374EB81BFAEC8015EB9
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller'
@@ -120,6 +120,14 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         return !this.domain.isScreenReadOnly && this.domain.recordIsEdited;
     }
 
+    canDownload(){
+        return !this.domain.recordIsEdited && this.domain.currentRIIndex != 0 && this.domain.currentReceivingInspectionGridResults.length;
+    }
+    
+    downloadReport () {
+    
+    }
+    
     showPreviewCriteria() {
         return !this.objectIsEmpty(this.domain.currentSelectedRI);
     }

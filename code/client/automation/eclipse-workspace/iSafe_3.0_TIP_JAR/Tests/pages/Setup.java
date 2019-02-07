@@ -1,9 +1,11 @@
 package pages;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
@@ -390,13 +392,14 @@ public class Setup extends ApplicationKeywords {
 	}
 
 
-	public void clickonLeftMostSideButton(String headerName, String fieldValues) {
+	public void clickonLeftMostSideButton(String id,String headerName, String fieldValues) {
 		String actualResult = null;
+		String table = "Table#xpath=//div[@id='"+id+"']";
 		int coloumnheaderIndex = getTableColumnIndex(table, tableHeader, headerName);
-		int rowIndex = getTableRowValues(fieldValues);
+		int rowIndex = getTableRowIndexs(id, tableHeader, headerName, fieldValues);
 		List < WebElement > tableRows = getTableRows(table, tableRow);
 		if (!tableRows.isEmpty()) {
-			actualResult = "Button Value Status#xpath=//div[@id='businessUnitSetupListGridContainer']//tr[contains(@class,'dx-data-row')][" + rowIndex + "]//td[" + coloumnheaderIndex + "]//div[contains(@class,'dx-treelist-empty-space dx-treelist')]";
+			actualResult = "Button Value Status#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')][" + rowIndex + "]//td[" + coloumnheaderIndex + "]//div[contains(@class,'dx-treelist-empty-space dx-treelist')]";
 		}
 		if (isElementDisplayed(actualResult)) {
 			clickOn(actualResult);
@@ -450,10 +453,8 @@ public class Setup extends ApplicationKeywords {
 	public void verifyBusinessUnitCheckboxDefaultingtoFalse(String fieldName) {
 
 		String checkBox = "Checkbox#xpath=//label[contains(text(),'" + fieldName + "')]/..//following-sibling::div//input[@type='checkbox']";
-
-		String checkboxs = findWebElement(checkBox).getAttribute("class");
-
-		if (checkboxs.contains("ng-empty")) {
+		WebElement checkboxs = findWebElement(checkBox);
+		if (!checkboxs.isSelected()) {
 			testStepPassed(fieldName + " checkbox is been defaulting to False for New record");
 		} else {
 			testStepFailed(fieldName + " checkbox is not been defaulting to False for New record");
@@ -464,10 +465,8 @@ public class Setup extends ApplicationKeywords {
 	public void verifyBusinessUnitCheckboxDefaultingtoTrue(String fieldName) {
 
 		String checkBox = "Checkbox#xpath=//label[contains(text(),'" + fieldName + "')]/..//following-sibling::div//input[@type='checkbox']";
-
-		String checkboxs = findWebElement(checkBox).getAttribute("class");
-
-		if (checkboxs.contains("ng-not-empty")) {
+		WebElement checkboxs = findWebElement(checkBox);
+			if (checkboxs.isSelected()) {
 			testStepPassed(fieldName + " checkbox is been defaulting to True for New record");
 		} else {
 			testStepFailed(fieldName + " checkbox is not been defaulting to True for New record");
@@ -517,6 +516,19 @@ public class Setup extends ApplicationKeywords {
 		}
 
 	}
+	
+	public void clickOnMixedCheckbox(String fieldName) {
+		String checkBox = "Checkbox#xpath=//label[contains(text(),'" + fieldName + "')]/../child::div";
+		String checkboxs = findWebElement(checkBox).getAttribute("aria-checked");
+		if (checkboxs.equals("mixed")) {
+			clickOn(checkBox);
+		} else {
+			testStepFailed("Checkbox is not in Mixed");
+		}
+
+
+	}
+	
 	public void clickOnCheckbox(String fieldName) {
 		String checkBox = "Checkbox#xpath=//label[contains(text(),'" + fieldName + "')]/../..//input[@type='checkbox']";
 		WebElement checkboxs = findWebElement(checkBox);
@@ -625,7 +637,7 @@ public class Setup extends ApplicationKeywords {
 
 		String inputField = "Input field#xpath=//legend[text()='" + type + "']/..//label[text()='" + fieldName + "']";
 
-		if (isElementDisplayed(inputField)) {
+		if (isElementPresent(inputField)) {
 			testStepPassed(fieldName + " is displayed in " + type + "");
 		} else {
 			testStepFailed(fieldName + " is not displayed in " + type + "");
@@ -663,7 +675,7 @@ public class Setup extends ApplicationKeywords {
 	}
 
 	public void verifyInputFieldEnabled(String fieldName) {
-		String fieldPath = "Label input#xpath=//label[@title='" + fieldName + "']/parent::div[@class='row margin-btn-rows']//input";
+		String fieldPath = "Label input#xpath=//label[@title='" + fieldName + "']/parent::div/following-sibling::div/input";
 
 		String fieldDisabled = findWebElement(fieldPath).getAttribute("disabled");
 		Boolean fieldReadOnly = false;
@@ -709,7 +721,7 @@ public class Setup extends ApplicationKeywords {
 	}
 
 	public void verifyInputFieldType(String fieldName, String type) {
-		String fieldPath = "Label input#xpath=//label[@title='" + fieldName + "']/parent::div[@class='row margin-btn-rows']//input";
+		String fieldPath = "Label input#xpath=//label[@title='" + fieldName + "']/parent::div/following-sibling::div/input";
 		String fieldType = findWebElement(fieldPath).getAttribute("type");
 
 		if (fieldType.equals(type)) {
@@ -868,7 +880,7 @@ public class Setup extends ApplicationKeywords {
 			List < WebElement > dropdownOptions = dropdown.findElements(By.xpath(".//option"));
 			if (!dropdownOptions.isEmpty()) {
 				for (WebElement dropdownOption: dropdownOptions) {
-					actualResult = dropdownOption.findElement(By.xpath("//option[" + index + "]")).getText();
+					actualResult = driver.findElement(By.xpath("//label[contains(text(),'" + fieldLabel + "')]/..//following-sibling::div//select[contains(@class,'form-control')]//option[" + index + "]")).getText();
 
 					if (expectedDropdownValue.equals(actualResult)) {
 						testStepPassed("" + actualResult + " dropdown value is displayed in " + fieldLabel + " dropdown");
@@ -1167,7 +1179,7 @@ public class Setup extends ApplicationKeywords {
 		}
 
 
-		testStepPassed("" + textValues + " that we entered it may only contains UpperCase");
+		testStepPassed("The value that we entered it was only contains UpperCase");
 
 	}
 
@@ -1529,6 +1541,97 @@ public class Setup extends ApplicationKeywords {
 
 	}
 
+	public void verifyMBUdropdownValue(String id, String headerName, String businessUnitHeadeName, String buttonId, String buttonValue, String fieldLabel) {
+		int index=1;
+		int dropdownindex = 1;
+		String tables = "Table#xpath=//div[@id='"+id+"']";
+		String businessUnit = null;
+		String buValue = null;
+		String dropdownvalue = null;
+		List < String > fieldList = new ArrayList < String > ();
+		List < String > dropdownList = new ArrayList < String > ();
+		
+		try {
+			int coloumnheaderIndex = getTableColumnIndexs(id,tables, tableHeader, headerName);
+			int buColoumnheaderIndex = getTableColumnIndexs(id,tables, tableHeader, businessUnitHeadeName);
+			List < WebElement > tableRows = getTableRows(tables, tableRow);
+			if (!tableRows.isEmpty()) {
+				for (WebElement tableRow: tableRows) {
+					String checkbox = "Checkbox#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+index+"]//td["+coloumnheaderIndex+"]//div";
+					String checkboxValue = findWebElement(checkbox).getAttribute("aria-checked");
+					if(checkboxValue.equals("true")) {
+						businessUnit = "Business Unit#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+index+"]//td["+buColoumnheaderIndex+"]/div[@class='dx-treelist-text-content']";
+						buValue = findWebElement(businessUnit).getText().trim();
+						if(buValue.equals("")){
+							scrolltoElement(id, index, buColoumnheaderIndex);
+							businessUnit = "Business Unit#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+index+"]//td["+buColoumnheaderIndex+"]/div[@class='dx-treelist-text-content']";
+							buValue = findWebElement(businessUnit).getText().trim();
+							fieldList.add(buValue);
+							index++;
+
+						}
+						else {
+							fieldList.add(buValue);
+							index++;
+						}
+
+					}
+					else if(checkboxValue.equals("false")){
+						index++;
+						
+					}
+					else if(checkboxValue.equals("")){
+						scrolltoElement(id, index, buColoumnheaderIndex);
+						if(buValue.equals("true")){
+							businessUnit = "Business Unit#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+index+"]//td["+buColoumnheaderIndex+"]/div[@class='dx-treelist-text-content']";
+							buValue = findWebElement(businessUnit).getText().trim();
+							fieldList.add(buValue);
+							index++;
+
+						}
+
+					}
+					else if(checkboxValue.equals("false")){
+						index++;
+						
+					}
+					}
+				
+				clickOnConfigurationButton(buttonValue, buttonId);
+				
+				String dropdownElement = "Dropdown Options#xpath=//label[contains(text(),'" + fieldLabel + "')]/..//following-sibling::div//select[contains(@class,'form-control')]";
+				WebElement dropdown = findWebElement(dropdownElement);
+				List < WebElement > dropdownOptions = dropdown.findElements(By.xpath(".//option"));
+				if (!dropdownOptions.isEmpty()) {
+					for (WebElement dropdownOption: dropdownOptions) {
+						dropdownvalue = driver.findElement(By.xpath("//label[contains(text(),'" + fieldLabel + "')]/..//following-sibling::div//select[contains(@class,'form-control')]//option[" + dropdownindex + "]")).getText();
+						dropdownList.add(dropdownvalue);
+						dropdownindex++;
+					}
+
+			}
+					
+			}
+			
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+	
+	
+
+	public void verifyElipseIcon(String fieldName, String style) {
+		String elipseIcon = null;
+
+		elipseIcon = "Right Scope#xpath=//label[text()='"+fieldName+"']/parent::div/following-sibling::div/input[@type='input']/div[contains(@style,'" + style + "')]";
+		if (isElementPresent(elipseIcon)) {
+			testStepPassed("Elipse(Spyglass) are displayed at " + style + " of " + fieldName + "");
+		} else {
+			testStepFailed("Elipse(Spyglass) are not displayed at " + style + " of " + fieldName + "");
+		}
+	}
 
 
 }

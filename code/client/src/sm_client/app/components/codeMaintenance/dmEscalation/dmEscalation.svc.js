@@ -1,16 +1,15 @@
-// LINT_TAG 325B9DE244068008BD1216850FB1DEFDFCF77E8102F3B458891DFB6527E9C521
+// LINT_TAG 3B64BB27D7014C6270195534DAB9BAAECC067E456963B175896FD1D275499ACE
 'use strict';
 
 class DMEscalationService {
-    constructor ( dataService ) {
+    constructor(dataService) {
         this.dataService = dataService;
     }
-	
-    static factory ( dataService ) {
-        // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
-        return new DMEscalationService( dataService );
+
+    static factory(dataService) {
+        return new DMEscalationService(dataService);
     }
 }
 
-DMEscalationService.factory.$inject = [ 'dataService' ];
+DMEscalationService.factory.$inject = ['dataService'];
 export default DMEscalationService;

@@ -80,7 +80,7 @@ public class TC009_08_CA_Type_RelationTab extends ApplicationKeywords{
 
 		//WR-V-35484-0160.10
 		testStepInfo("WR-V-35484-0160.10");
-		administration.verifyDataIsAlreadyExist("CA Type", caType, "tab_secGrpToCaType", "Delete", "Delete Record","Yes");
+		administration.verifyDataIsAlreadyExist("Description", caDescription, "tab_secGrpToCaType", "Delete", "Delete Record","Yes");
 		clickOnConfigurationButton( "New","tab_secGrpToCaType");
 		administration.verifyNewRowMayInserted("CA Type");
 
@@ -107,16 +107,16 @@ public class TC009_08_CA_Type_RelationTab extends ApplicationKeywords{
 
 		//WR-V-35484-0160.04
 		testStepInfo("WR-V-35484-0160.04");
-		administration.verifyGridContainingCheckboxisDefaultValue("Allow Ability To Create", "false");
+		administration.verifyGridContainingCheckboxDefaultValue("Allow Ability To Create", "false");
 		//WR-V-35484-0160.05
 		testStepInfo("WR-V-35484-0160.05");
-		administration.verifyGridContainingCheckboxisDefaultValue("Allow Ability To Edit", "false");
+		administration.verifyGridContainingCheckboxDefaultValue("Allow Ability To Edit", "false");
 		//WR-V-35484-0160.06
 		testStepInfo("WR-V-35484-0160.06");
-		administration.verifyGridContainingCheckboxisDefaultValue("Allow Ability To View", "false");
+		administration.verifyGridContainingCheckboxDefaultValue("Allow Ability To View", "false");
 		//WR-V-35484-0160.07
 		testStepInfo("WR-V-35484-0160.07");
-		administration.verifyGridContainingCheckboxisDefaultValue("Allow Ability To Close", "false");
+		administration.verifyGridContainingCheckboxDefaultValue("Allow Ability To Close", "false");
 
 		//WR-V-35484-0160.14
 		testStepInfo("WR-V-35484-0160.14");
@@ -147,7 +147,7 @@ public class TC009_08_CA_Type_RelationTab extends ApplicationKeywords{
 
 		//WR-V-35484-0160.26
 		testStepInfo("WR-V-35484-0160.26");
-		administration.clickOnExistingColumn("CA Type",caType);
+		administration.clickOnExistingColumn("gridListContainer","CA Type",caType);
 		administration.clickonDropdownIcon("CA Type");
 		administration.clickonDropdownOption("CA Type", caType2);
 		clickOnConfigurationButton("Save","tab_secGrpToCaType");
@@ -164,7 +164,7 @@ public class TC009_08_CA_Type_RelationTab extends ApplicationKeywords{
 
 		//WR-V-35484-0160.22
 		testStepInfo("WR-V-35484-0160.22");
-		administration.clickOnExistingColumn("CA Type",caType2);
+		administration.clickOnExistingColumn("gridListContainer","CA Type",caType2);
 		clickOnConfigurationButton("Delete","tab_secGrpToCaType");
 		administration.clickonDeletePopupButton("Delete Record","Yes");
 

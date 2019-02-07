@@ -1,148 +1,104 @@
-// LINT_TAG 10F9C60B19509C91E7CCCCAD675788949D8AC2ABB6BB3C160E309A47F31B03A7
+// LINT_TAG FFF7C6356B5DC1962CA1A8670AAAB0716245A2DED3B49935588B8BF6FC0C013F
 'use strict';
 import $log from 'hlog';
+import moment from 'moment';
 import dmEscalationController from '../dmEscalation.controller';
-import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
-import { openDmTypeFindForm } from '../../../common/dmTypeFindForm/dmTypeFindForm.controller.js';
-import { openDmNumberFindForm } from '../../../common/dmNumberFindForm/dmNumberFindForm.controller.js';
+import {
+    openDmTypeFindForm
+} from '../../../common/dmTypeFindForm/dmTypeFindForm.controller.js';
+import {
+    openDmNumberFindForm
+} from '../../../common/dmNumberFindForm/dmNumberFindForm.controller.js';
 class dmEscalationQueryController extends dmEscalationController {
-    constructor(dmEscalationQueryService, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $timeout) {
-        super('dmEscalationQuery', dataService, dmescalationdomain, dmEscalationQueryService, $state, $stateParams, $q, $scope, $timeout);
-        // super.activate();
+    constructor(dmEscalationQueryService, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $timeout, dmescalationservice, messageDialogBoxService) {
+        super('dmEscalationQuery', dmescalationservice, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
-        this.scope = $scope;
         this.domain = dmescalationdomain;
         this.dmEscalationQueryService = dmEscalationQueryService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.domain.escalationDataEdited = false;
-        this.domain.disabledNavigationBar = false;
-        this.queryData = [];
-        this.queryData.selectedStatus = ["WE","WA","WR","REL"];
-        this.allOpenStatusSelected = true;
-        this.toggleBtn = this.vari[0].CLEAR;
-        var self = this;
-        $scope.$on('tip:logout', () => {
-            $log.info("dmEscalationQuery tip:logout");
-            self.removeOrAddListeners(false);
-            var doLogout = self.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
+    }
+
+    queryData() {
+        if (this.domain.queryData.selectedStatus && this.domain.queryData.selectedStatus.length) {
+            let nextEscDateFrom = angular.copy(this.domain.queryData.nextEscDateFrom);
+            let nextEscDateTo = angular.copy(this.domain.queryData.nextEscDateTo);
+
+            if (nextEscDateFrom && !nextEscDateTo) {
+                nextEscDateTo = nextEscDateFrom;
+            } else if (!nextEscDateFrom && nextEscDateTo) {
+                nextEscDateFrom = nextEscDateTo;
             }
-            if (doLogout) {
-                self.logout(true);
-            } else {
-                self.springlogout();
-            }
-        });
-        this.activate();
-    }
 
-    activate() {
-        this.getNcTypeList();
-    }
+            nextEscDateTo = nextEscDateTo ? moment(new Date(nextEscDateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
 
-    getNcTypeList() {
-        let request = {
-            "businessUnit": this.userData.businessUnit
-        };
-        this.dataService.getNcTypeListForCodeMaintenance(request)
-            .then(data => {
-                $log.info('Received: ', data.data);
-                if (data.data.message) {
-                    this.$state.go('error', { "data": data.data.message });
-                } else {
-                    this.ncTypeList = data.data.ncTypeList;
-                }
-            });
-    }
-
-    NcTypeModified(ncType) {
-        this.selectedNcType = this.ncTypeList.find(t => t.typeCode === ncType);
-        this.queryData.typeDesc = this.selectedNcType.typeDesc;
-    }
-
-    queryNonconform() {
-        if (this.queryData.dmStatusList) {
-            this.domain.queriedData = this.queryData;
             let params = {
-                dmTypeCode: this.queryData.dmTypeCode ? this.queryData.dmTypeCode : null,
-                dmsn: this.queryData.dmsn ? this.queryData.dmsn : 0,
-                nextEscDate: this.queryData.nextEscDate ? this.queryData.nextEscDate : null,
+                dmTypeCode: this.domain.queryData.dmTypeCode ? this.domain.queryData.dmTypeCode : null,
+                dmsn: this.domain.queryData.dmsn ? this.domain.queryData.dmsn : null,
+                nextEscDateFrom: nextEscDateFrom,
+                nextEscDateTo: nextEscDateTo,
                 businessUnit: this.userData.businessUnit,
-                dmStatusList: this.queryData.dmStatusList,
-                dmTypeList: []
+                dmStatusList: this.domain.queryData.selectedStatus,
             }
-            this.dataService.getDmVoidDocumentList(params)
+            this.dataService.getDmEscalationList(params)
                 .then(data => {
-                    $log.info('getDmVoidDocumentList: ', data);
                     if (data.data.message) {
-                        this.warningMessage = data.data.message;
-                        angular.element('#dmVoidDocumentQueryWarningModal').modal('show');
-                    }
-                    else {
-                        this.domain.EscalationList = data.data.dmDocumentList;
-                        this.domain.selectedEscalation = null;
+                        this.showWarningMessage(data.data.message);
+                    } else {
+                        this.domain.originalGridData = data.data.dmDocumentList ? data.data.dmDocumentList : [];
+                        this.domain.currentGridDataResults = this.domain.originalGridData.slice();
+                        this.domain.currentSelectedRecord = {};
+                        this.domain.currentRecordIndex = 0;
                         this.navigateToListTab();
                     }
                 });
-        }else{
-            this.warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_STATUS;
-            angular.element('#dmEscalationQueryWarningModal').modal('show');
+        } else {
+            this.showWarningMessage("YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING");
         }
-
     }
 
     navigateToListTab() {
         this.$state.go('app.dmescalation.dmescalationlist');
     }
 
-    //Find Form Start
-    openDepartmentFindForm() {
-        angular.element( '#dmNumberQuery' ).modal( 'show' );
-        openDmNumberFindForm( this );
-    }
-
-    dmNumberFindFormGridClickOK(data) {
-        this.queryData.dmsn = data.dmsn;
-    }
-
-    departmentFindFormGridClickOK ( selectedRow ) {
-        angular.element( '#dmNumberQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0].deptNumber) {
-            this.domain.currentBusinessUnitDetail.deptNum = selectedRow[0].deptNumber;
-            this.domain.currentBusinessUnitDetail.deptNumDescription = selectedRow[0].deptName;
-            this.currentBusinessUnitDataChanged();
-        }
-    }
-
-    //Find Form End
-
-    selectAllOpenStatus(){
-        if(!this.allOpenStatusSelected) {
-            this.queryData.selectedStatus = ["WE","WA","WR","REL"];
-            this.allOpenStatusSelected = true;
-            this.toggleBtn = this.vari[0].CLEAR;
+    selectAllOpenStatus() {
+        if (this.domain.toggleBtn == 1) {
+            this.domain.queryData.selectedStatus = ["WE", "WA", "WR", "REL"];
+            this.domain.toggleBtn = 0;
         } else {
-            this.queryData.selectedStatus = "";
-            this.toggleBtn = this.vari[0].ALL_OPEN;
-            this.allOpenStatusSelected = false;
+            this.domain.queryData.selectedStatus = [];
+            this.domain.toggleBtn = 1;
         }
+    }
 
+    dateChanged(dateField) {
+        if (this.domain.queryData.nextEscDateFrom && this.domain.queryData.nextEscDateTo && this.domain.queryData.nextEscDateFrom > this.domain.queryData.nextEscDateTo) {
+            this.domain.queryData[dateField] = null;
+            this.showWarningMessage("FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE");
+        }
     }
 
     clearQueryData() {
-        this.queryData = [];
+        this.domain.queryData = {};
+        this.domain.toggleBtn = 1;
+    }
+
+    openDmNumberFindForm() {
+        openDmNumberFindForm(this);
+    }
+
+    dmNumberFindFormGridClickOK(data) {
+        this.domain.queryData.dmsn = data.dmsn;
     }
 
     openDmTypeFindForm() {
-        angular.element( '#dmTypeFormQuery' ).modal( 'show' );
-        openDmTypeFindForm( this, true );
+        angular.element('#dmTypeFormQuery').modal('show');
+        openDmTypeFindForm(this);
     }
 
     dmTypeFindFormGridClickOK(data) {
-        this.queryData.dmTypeCode = data[0].dmTypeCode;
-        angular.element( '#dmTypeFormQuery' ).modal( 'hide' );
+        this.domain.queryData.dmTypeCode = data[0].dmTypeCode;
+        angular.element('#dmTypeFormQuery').modal('hide');
     }
 }
 

@@ -35,7 +35,7 @@ public class TC012_02_Activationtab extends ApplicationKeywords{
 		String issuingAgencyCode = retrieve("IssuingAgencyCode");
 		String childBusinessUnit = retrieve("ChildBusinessUnit");
 		clickOnSideTab("Access Control");
-		//String bussinessUnitType = retrieve("BussinessUnitType");
+		String bussinessUnitType = retrieve("BussinessUnitType");
 		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
@@ -125,12 +125,18 @@ public class TC012_02_Activationtab extends ApplicationKeywords{
 		setup.verifyAuditTrailCheckboxDefaultingtoTrue("CH");
 		//WR-V-35484-0470.53
 		testStepInfo("WR-V-35484-0470.53");
+
 		setup.verifyAuditTrailCheckboxDefaultingtoTrue("NC");
 		testStepInfo("WR-V-35484-0470.36");
+	
 		setup.verifyBusinessUnitCheckboxDefaultingtoTrue("Allow Inserting Attachments");
 		//WR-V-35484-0470.37
+
 		testStepInfo("WR-V-35484-0470.37");
 		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Allow Linking Attachments");
+		//WR-V-35484-0470.38
+		testStepInfo("WR-V-35484-0470.38");
+		setup.verifyBusinessUnitCheckboxDefaultingtoTrue("Allow Attachment Search for NC/CA - Oracle Database Only");
 		//WR-V-35484-0470.41
 		testStepInfo("WR-V-35484-0470.41");
 		setup.verifyBusinessUnitCheckboxDefaultingtoTrue("Allow Removing Attachments");
@@ -164,18 +170,23 @@ public class TC012_02_Activationtab extends ApplicationKeywords{
 		//WR-V-35484-0470.34
 		testStepInfo("WR-V-35484-0470.34");
 		setup.verifyRadioButtonisDefaultlySelected("Standard Complaint Handling");
-		/*//WR-V-35484-0470.11
-		testStepInfo("WR-V-35484-0470.11");
-		accessControl.clickonConfigurationButton("pageContent", "New");
-		setup.validateDropDownOptions("Business Unit Type",bussinessUnitType);*/
+
 		
 		//WR-V-35484-0470.15
 		testStepInfo("WR-V-35484-0470.15");
 		administration.clickOnTabs("Business Unit List");
-		setup.clickonLeftMostSideButton("Business Unit", masterBusinessUnit);
+		setup.clickonLeftMostSideButton("businessUnitSetupListGridContainer","Business Unit", masterBusinessUnit);
 		setup.clickOnExistingColumn("Business Unit",childBusinessUnit);
 		administration.clickOnTabs("Activation");
 		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Control Sampling, First Article and Skip Lot Inspection at the Master Business Unit Level");
+		//WR-V-35484-0470.09
+		testStepInfo("WR-V-35484-0470.09");
+		clickOnConfigurationButton( "New","pageContent");
+		setup.verifyDropdownMayDisplayed("Business Unit Type");
+		
+		//WR-V-35484-0470.11
+		testStepInfo("WR-V-35484-0470.11");
+		setup.validateDropDownOptions("Business Unit Type",bussinessUnitType);
 		
 		//Out of Scope:WR-V-35484-0470.25 through WR-V-35484-0470.29 and WR-V-35484-0470.38 and WR-V-35484-0470.11
 	

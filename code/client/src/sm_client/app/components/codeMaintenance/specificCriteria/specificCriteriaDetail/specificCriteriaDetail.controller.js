@@ -1,4 +1,4 @@
-// LINT_TAG 72E1AFCB197D2B34B25F8A25929D97B20F9ED8E9C117ACC8F72BD8CE409C787B
+// LINT_TAG A17F9C309189BF17BC9A5B2AB2DC039C7DD7F8A3C3B9A4013786CBE9A412C56B
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -710,6 +710,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.critRecord.critStatus = this.getCritStatusBasedOnParams();
         this.critRecord.toleranceType = "T";
         this.critRecord.dateExpires = null;
+        this.critRecord.spcCritSn = null;
         this.dateExpires = null;
         this.critRecord.critDate = null;
         this.critDate = null;

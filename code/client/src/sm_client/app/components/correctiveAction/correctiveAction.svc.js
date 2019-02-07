@@ -1,4 +1,4 @@
-// LINT_TAG 8FC0401F0100A7FB9DD9DFFD0992305C4B80223308AE3316FCF913DA2B37C045
+// LINT_TAG C6C6C7FCEB6C91CBCB51D57A6032519B60544B533706619E207915F2B1CC237B
 'use strict';
 
 class CorrectiveActionService {
@@ -31,6 +31,10 @@ class CorrectiveActionService {
 
     updateSaveCaTypeRecord(params) {
         return this.dataService.updateSaveCaTypeRecord(params).then(result => result.data);
+    }
+
+    reverseCa(params) {
+        return this.dataService.reverseCa(params).then(result => result.data);
     }
 
     getCaTypeListGridColumns ( lang ) {

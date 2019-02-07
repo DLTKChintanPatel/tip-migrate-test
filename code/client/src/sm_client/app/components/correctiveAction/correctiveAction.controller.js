@@ -1,4 +1,4 @@
-// LINT_TAG 79C30B3AFBFDCF9AC0F5D90ABD77FBA36EC209352E463BA40475C0CA116B02F7
+// LINT_TAG C75918E03F8FC8C1C5EFD19C61CDCF8F89D177D7EF16F1E650C7FFCB2A3235D4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -8,7 +8,7 @@ import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindFo
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 
 class CorrectiveActionController extends ComponentController {
-    constructor ( name, dataService, correctiveactiondomain, correctiveactionservice, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, correctiveactiondomain, correctiveactionservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService) {
         super( name, dataService, $state, $q, $scope );
         this.domain = correctiveactiondomain;
         this.Scope = $scope.vm;
@@ -19,6 +19,7 @@ class CorrectiveActionController extends ComponentController {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.correctiveactionservice = correctiveactionservice;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
         this.getPwadmin();
         this.setReassignButton();
@@ -429,6 +430,141 @@ class CorrectiveActionController extends ComponentController {
     allowNext () {
         return ( this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentCaRecordIndex < ( this.domain.currentGridResults.length - 1 ) );
     }
+
+    checkCurrentPage ( pageName ) {
+        return this.$state.current.name.indexOf(pageName) != -1;
+    }
+
+    allowReverse () {
+        let row = this.domain.getSelectedListRow();
+        if ( !row ) {
+            return false;
+        }
+        if ( row.caStatus === 'NEW' || row.caStatus === 'VD' ) {
+            return false;
+        }
+        if ( (this.domain.getCaPwadmin().alwRvrsRvsCls !== 'T' || (this.domain.getCaData() && this.domain.getCaData().caTypes && this.domain.getCaData().caTypes.alwRvrsFromCls !== 'T')) && row.caStatus === 'CLS' ) {
+            return false;
+        }
+        if ( this.domain.getCaPwadmin().alwRvrsRvsOther === 'T' && row.caStatus === 'WCL' &&
+             !(this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) ) {
+            return true;
+        }
+        if ( this.domain.getCaPwadmin().alwRvrsRvsOther === 'T' && row.caStatus === 'WFL' &&
+             !(this.checkCurrentPage('followup') || this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) ) {
+            return true;
+        }
+        if ( this.domain.getCaPwadmin().alwRvrsRvsOther === 'T' && row.caStatus === 'WA' &&
+             !(this.checkCurrentPage('approvals') || this.checkCurrentPage('followup') || this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) ) {
+            return true;
+        }
+        if ( this.domain.getCaPwadmin().alwRvrsRvsOther === 'T' && row.caStatus === 'WCA' &&
+             !(this.checkCurrentPage('causecorrectiveaction') || this.checkCurrentPage('approvals') || this.checkCurrentPage('followup') || 
+               this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) ) {
+            return true;
+        }
+        if ( this.domain.getCaPwadmin().alwRvrsRvsCls === 'T' && row.caStatus === 'CLS' &&
+             !(this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) &&
+             this.domain.getCaData() && this.domain.getCaData().caTypes && this.domain.getCaData().caTypes.alwRvrsFromCls === 'T' ) {
+            return true;
+        }
+        return false;
+    }
+
+    targetCaStatusForPage () {
+        if ( this.checkCurrentPage('identification') ) {
+            return 'NEW';
+        } else if ( this.checkCurrentPage('discrepancy') ) {
+            return 'NEW';
+        } else if ( this.checkCurrentPage('causecorrectiveaction') ) {
+            return 'WCA';
+        } else if ( this.checkCurrentPage('approvals') ) {
+            return 'WA';
+        } else if ( this.checkCurrentPage('followup')) {
+            return 'WFL';
+        } else if ( this.checkCurrentPage('closure') ) {
+            return 'WCL';
+        } else {
+            return null;
+        }
+    }
+
+    reverseNc () {
+        if(this.isEditingRecord()) {
+            this.messageDialogBoxService.show(this.vari[0].SAVE_DATA_WARNING, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        this.documentReversalCaStatus = this.targetCaStatusForPage();
+        if ( this.documentReversalCaStatus ) {
+            $('#documentReversalComments').html('');
+            this.documentReversalAskComments = this.domain.getCaData().caTypes && this.domain.getCaData().caTypes.rvrsCmntPrmpt === 'T';
+            angular.element('#documentReversalMess').modal('show');
+        }
+    }
+        documentReversalClickRestore () {
+        $('#documentReversalComments').html('');
+    }
+
+    documentReversalClickOk () {
+        let comments = $('#documentReversalComments').html();
+        if ( this.domain.getCaData().caTypes && this.domain.getCaData().caTypes.rvrsCmntPrmpt === 'T' ) {
+            if ( this.domain.getCaData().caTypes.forceReverseComment === 'T' && comments.trim() === '' ) {
+                this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    setTimeout(() => { $('#documentReversalComments').focus(); }, 0);
+                });
+                return;
+            } else {
+                angular.element('#documentReversalMess').modal('hide');
+            }
+        } else {
+            angular.element('#documentReversalMess').modal('hide');
+        }
+        this.doReverseCa(comments);
+    }
+
+    documentReversalClickCancel () {
+    }
+
+    doReverseCa ( comments ) {
+        let documentReversalCaStatus = this.targetCaStatusForPage();
+        if ( documentReversalCaStatus ) {
+            let selectedListRow = this.domain.getSelectedListRow();
+            let params = {
+                casn: selectedListRow.casn,
+                businessUnit: selectedListRow.businessUnit ? selectedListRow.businessUnit : this.userData.businessUnit,
+                loginId: this.userData.loginId,
+                newCaStatus: documentReversalCaStatus,
+                comments: comments
+            }
+            this.correctiveactionservice.reverseCa( params ).then( data => {
+                if( data.message ) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let params1 = {
+                        "loginId": this.userData.loginId,
+                        "businessUnit": this.userData.businessUnit,
+                        "casn": this.casn
+                    };
+                    this.dataService.getCaRecord(params1).then(data1 => {
+                        if (data1.data.message) {
+                            let warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.domain.setCaData(data1.data);
+                            this.setHeaderInfo(this.domain.getCaData().caRecord, this.Scope);
+                            this.$state.go( this.$state.current.name, {}, { "reload": this.$state.current.name } );
+                            this.domain.setProcessEnabled();
+                            
+                        }
+                    });
+                    selectedListRow.caStatus = documentReversalCaStatus;
+                    this.caStatus = documentReversalCaStatus;
+                }
+            } );
+        }
+    }
+
 
     saveOrCancelData () {
         let canSave = false;

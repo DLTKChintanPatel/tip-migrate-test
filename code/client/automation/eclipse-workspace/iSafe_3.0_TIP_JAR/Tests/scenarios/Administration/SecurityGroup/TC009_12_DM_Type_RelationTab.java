@@ -27,6 +27,8 @@ public class TC009_12_DM_Type_RelationTab extends ApplicationKeywords{
 
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
+		String loginIdFieldName = retrieve("LoginIdFieldName");
+		String loginId = retrieve("LoginId");
 		String dropdownOptions = retrieve("DropdownOptions");
 		String securityGroup = retrieve("SecurityGroup");
 		String securityGroupDescription = retrieve("Description");
@@ -34,6 +36,10 @@ public class TC009_12_DM_Type_RelationTab extends ApplicationKeywords{
 		String dmType2 = retrieve("DM_Type2");
 		String dmDescription = retrieve("DM_Description");
 		String inactiveDMType = retrieve("InactiveDMType");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");	
+		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Security Group");	
 		administration.enterDatainInputBox("Security Group",securityGroup);
@@ -66,7 +72,7 @@ public class TC009_12_DM_Type_RelationTab extends ApplicationKeywords{
 
 		//WR-V-35484-200.09
 		testStepInfo("WR-V-35484-200.09");
-		administration.verifyDataIsAlreadyExist("DM Type", dmType, "tab_secGrpToDmType", "Delete", "Delete Record","Yes");
+		administration.verifyDataIsAlreadyExist("Description", dmDescription, "tab_secGrpToDmType", "Delete", "Delete Record","Yes");
 		clickOnConfigurationButton("New","tab_secGrpToDmType");
 		administration.verifyNewRowMayInserted("DM Type");
 
@@ -93,13 +99,13 @@ public class TC009_12_DM_Type_RelationTab extends ApplicationKeywords{
 
 		//WR-V-35484-200.04
 		testStepInfo("WR-V-35484-200.04");
-		administration.verifyGridContainingCheckboxisDefaultValue("Allow Ability To Create", "false");
+		administration.verifyGridContainingCheckboxDefaultValue("Allow Ability To Create", "false");
 		//WR-V-35484-200.05
 		testStepInfo("WR-V-35484-200.05");
-		administration.verifyGridContainingCheckboxisDefaultValue("Allow Ability To Edit", "false");
+		administration.verifyGridContainingCheckboxDefaultValue("Allow Ability To Edit", "false");
 		//WR-V-35484-200.06
 		testStepInfo("WR-V-35484-200.06");
-		administration.verifyGridContainingCheckboxisDefaultValue("Allow Ability To View", "false");
+		administration.verifyGridContainingCheckboxDefaultValue("Allow Ability To View", "false");
 
 		//WR-V-35484-200.13
 		testStepInfo("WR-V-35484-200.13");
@@ -123,14 +129,14 @@ public class TC009_12_DM_Type_RelationTab extends ApplicationKeywords{
 		
 		//WR-V-35484-200.23
 		testStepInfo("WR-V-35484-200.23");
-		administration.clickOnExistingColumn("DM Type",dmType);
+		administration.clickOnExistingColumn("gridListContainer","DM Type",dmType);
 		administration.clickonDropdownIcon("DM Type");
 		administration.clickonDropdownOption("DM Type", dmType2);
 		clickOnConfigurationButton("Save","tab_secGrpToDmType");
 
 		//WR-V-35484-200.19
 		testStepInfo("WR-V-35484-200.19");
-		administration.clickOnExistingColumn("DM Type",dmType2);
+		administration.clickOnExistingColumn("gridListContainer","DM Type",dmType2);
 		clickOnConfigurationButton("Delete","tab_secGrpToDmType");
 		administration.clickonDeletePopupButton("Delete Record?","Yes");
 
@@ -152,20 +158,16 @@ public class TC009_12_DM_Type_RelationTab extends ApplicationKeywords{
 		//Please make as check it.
 		testStepInfo("WR-V-35484-200.22");
 		administration.validateTypeAccessDropDownOption("Type Access",dropdownOptions );
-		administration.selectTypeAccessDropdownValue("A");
-		clickOnConfigurationButton("Save","white-bk");
-		clickOnTab("Security View");
-		clickOnTab("DM Type Relation");
+/*		administration.selectTypeAccessDropdownValue("A");
 		administration.validateDropdownDefaultValue("A");
 		administration.selectTypeAccessDropdownValue("D");
-		clickOnConfigurationButton("Save","white-bk");
-		clickOnTab("Security View");
-		clickOnTab("DM Type Relation");
-		administration.validateDropdownDefaultValue("D");
+		administration.validateDropdownDefaultValue("D");*/
 
 		//WR-V-35484-200.24
 		testStepInfo("WR-V-35484-200.24");
 		clickOnConfigurationButton("New","tab_secGrpToDmType");
+		administration.clickonColumn("DM Type");
+		administration.clickonDropdownIcon("DM Type");
 		administration.validateDropdownOptionNotPresent("DM Type", inactiveDMType);
 		clickOnConfigurationButton("Cancel","tab_secGrpToDmType");
 

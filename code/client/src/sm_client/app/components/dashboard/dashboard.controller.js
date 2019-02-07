@@ -1,4 +1,4 @@
-// LINT_TAG 64B1C2EA09B2F2DA105541756C314EE09420E354E7DC982EACB8914EFFCD970D
+// LINT_TAG 3AE75C75C6BAA10F24887D219749FF9C04D95D34DAD14495796949838836C889
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -35,7 +35,7 @@ class DashboardController extends ComponentController {
         this.actionCountGridContainter = this.enums.DASHBOARD_CNT_GRID_CONTAINER;
         this.actionCountGridGenericName = this.enums.DASHBOARD_CNT_GRID_GENERIC_NAME;
         this.actionCountGridCanEdit = false;
-        this.actionCountGridConfig = this.actionCountGetGridConfig();
+        
         
         this.sfeDashboardGridContainer = 'sfeDashboardGridContainer';
         this.sfeDashboardGridGenericName = 'sfeDashboardGrid';
@@ -44,10 +44,12 @@ class DashboardController extends ComponentController {
         $scope.$on('LANGUAGE_READY',function(event,arg){
             self.vari = self.dataService.returnLanguage();
             self.sfeDashboardGridConfig = self.opListGetGridConfig();
+            self.actionCountGridConfig = self.actionCountGetGridConfig();
         });
 
         if(self.vari){
             self.sfeDashboardGridConfig = self.opListGetGridConfig();  
+            self.actionCountGridConfig = self.actionCountGetGridConfig();
         }
 
         $scope.$on('UPDATE_LANG',function(event,arg){
@@ -55,7 +57,7 @@ class DashboardController extends ComponentController {
         });
 
         $scope.$on('tip:logout', (event) => {
-            $log.info("dashboard tip:logout");
+            $log.info("dashboard tip:logout", event);
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
@@ -129,8 +131,8 @@ class DashboardController extends ComponentController {
     actionCountGetGridConfig() {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.dashboardService.getActionCountGridColumns( this.vari[0] );
-        gridConfig.bindingOptions =  {
+        gridConfig.columns = this.dashboardService.getActionCountGridColumns(self);
+        gridConfig.bindingOptions = {
             dataSource: 'vm.results',
             'editing.allowDeleting': 'vm.actionCountGridCanEdit'
         }
@@ -139,7 +141,7 @@ class DashboardController extends ComponentController {
                 confirmDeleteMessage : "Are you sure you want to stop?"
             }
         }
-        gridConfig.height = 150;
+        gridConfig.height = 200;
         gridConfig.onCellPrepared = (e) => {
             if(e.rowType === "data" && e.column.command === "edit") {
                 let editLink = e.cellElement.find(".dx-link:contains(Delete)");    
@@ -156,10 +158,9 @@ class DashboardController extends ComponentController {
     }
 
     opListGetGridConfig () {
-        var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.dashboardService.getOpListGridColumns( this.vari[0] );
-        gridConfig.bindingOptions =  {
+        gridConfig.bindingOptions = {
             dataSource: 'vm.results',
             'editing.allowDeleting': 'vm.gridcanedit'
         }
@@ -373,7 +374,7 @@ class DashboardController extends ComponentController {
     */
 
     isUserAllowedToUpdateDashboardPrefs() {
-        return this.domain.allowDashboardConfig || this.userData.restrictSupplier  === null ? true : false;
+        return this.domain.allowDashboardConfig || this.userData.restrictSupplier === null ? true : false;
     }
 
     scrollToChart() {
@@ -576,7 +577,7 @@ class DashboardController extends ComponentController {
             },
             argumentAxis: {
                 title: {
-                    text: this.vari[0][chartDetails.xAxisLabel] || chartDetails.xAxisLabel ||  ''
+                    text: this.vari[0][chartDetails.xAxisLabel] || chartDetails.xAxisLabel || ''
                 },
                 // label: {
                 //     displayMode: 'stagger',
@@ -615,6 +616,7 @@ class DashboardController extends ComponentController {
                         gDashboardConfigWebPk: dcdata.key
                     })
                     .then(data => {
+                        $log.info("getDrillDownData: ", data);
                         self.drilldownTable.headerFieldNames = data.headers;
                         self.drilldownTable.headerDisplayKeys = data.displayKeys;
                         self.drilldownTable.tableRecords = data.data;
@@ -662,7 +664,7 @@ class DashboardController extends ComponentController {
         let params = {         
         }
         $log.info(this);
-        let moduleName =  this.drilldownTable.moduleName;
+        let moduleName = this.drilldownTable.moduleName;
         let stateToGo = "";
         switch(moduleName){
             case "AM":

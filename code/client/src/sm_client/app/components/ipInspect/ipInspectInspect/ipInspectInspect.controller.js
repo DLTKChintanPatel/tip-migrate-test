@@ -1,4 +1,4 @@
-// LINT_TAG BB2DE5814469E5C40127C670128CCF5CE1525960CB36032DB7AEC794DC2CC661
+// LINT_TAG 1702043A22D9D40DA0DCD9C811D2C3CC0EBD638E63EE46A75BC9CF1344586A61
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -8,6 +8,7 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSaveEditData, gridRefresh } from '../../grid/grid.controller';
 import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
+import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
 
 class IpInspectInspectController extends IpInspectController {
     constructor ( ipInspectInspectService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
@@ -283,8 +284,18 @@ class IpInspectInspectController extends IpInspectController {
                 let currentRow = this.ipInspectInspectionGridData.indexOf( e.selectedRowsData[0] );
                 this.selectedCriteria = this.ipInspectInspectionGridData[currentRow];
                 //$( "#instructionsMemo" ).html( this.selectedCriteria.instructions );
-                this.selectedRowIndex = currentRow;
+                
                 this.loadInspectionData();
+                if(currentRow != this.selectedRowIndex){
+                    this.validatedCriteria = false;
+                    let params = {
+                        value: e.selectedRowsData[0].critCode,
+                        valueSn: e.selectedRowsData[0].pk,
+                        valueType: "ipCriteria"
+                    }
+                    checkSkillValidation(self, params);
+                }
+                this.selectedRowIndex = currentRow;
             } else if ( e.selectedRowsData.length > 0 ) {
                 e.component.selectRowsByIndexes( this.selectedRowIndex );
                 let futureRowIndex = this.ipInspectInspectionGridData.indexOf( e.selectedRowsData[0] );
@@ -308,6 +319,7 @@ class IpInspectInspectController extends IpInspectController {
                                     this.selectedRowIndex = currentRow;
                                     e.component.selectRowsByIndexes( this.selectedRowIndex );
                                     this.loadInspectionData();
+                                    this.validatedCriteria = false;
                                 });
                             }
                         });
@@ -322,6 +334,7 @@ class IpInspectInspectController extends IpInspectController {
                                 this.selectedCriteria = this.ipInspectInspectionGridData[currentRow];
                                 this.selectedRowIndex = currentRow;
                                 e.component.selectRowsByIndexes( this.selectedRowIndex );
+                                this.validatedCriteria = false;
                             }
                         });    
                     }
@@ -336,117 +349,111 @@ class IpInspectInspectController extends IpInspectController {
         };
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
-
-            if ( e.dataField == "serialNumber" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.serialNumber = args.value;
-                    self.setHasChanged();
-                    self.domain.setFlagChange( true );
-                };
-            }
-
-            if ( e.dataField == "piece" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.piece = args.value;
-                    self.setHasChanged();
-                    self.domain.setFlagChange( true );
-                };
-            }
-
-            if ( e.dataField == "measure" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
-                    if ( e.row.data.measurementType === 'A' ) {
-                        e.cancel = true;
-                    }
-                    // if( e.row.data.measure < e.row.data.specMin || e.row.data.measure > e.row.data.specMax ){
-                    //     e.row.data.failQty = 1;
-                    //     e.row.data.passQty = 0;
-                    // }else{
-                    //     e.row.data.passQty = 1;
-                    //     e.row.data.failQty = 0;
-                    // }
-                    e.row.data.measure = args.value;
-                    self.setHasChanged();
-                    self.domain.setFlagChange( true );
-                    self.calculatePassFailQty(e.row.data);
-                };
-            }
-
-            if ( e.dataField == "attribute" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
-                    if ( e.row.data.measurementType === 'V' ) {
-                        e.cancel = true;
-                    }
-                    e.row.data.attribute = args.value;
-                    if ( args.value != args.previousValue ) {
+            e.editorOptions.onValueChanged = function (args) {
+                if(self.validatedCriteria) {
+                    if ( e.dataField == "serialNumber" ) {
+                        $log.info( 'onValueChanged', args );
+                        e.row.data.serialNumber = args.value;
                         self.setHasChanged();
                         self.domain.setFlagChange( true );
                     }
-                    // if ( args.value == "PASS") {
-                    //     e.row.data.passQty = 1;
-                    //     e.row.data.failQty = 0;
-                    // }else {
-                    //     e.row.data.failQty = 1;
-                    //     e.row.data.passQty = 0;
-                    // }
-                    self.calculatePassFailQty(e.row.data);
-                };
-            }
 
-            if ( e.dataField == "passQty" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.passQty = args.value;
-                    self.domain.setFlagChange( true );
-                    self.setHasChanged();
-                    for ( let i = 0; i < self.ipInspectInspectionGridData.length; i++ ) {
-                        if ( self.ipInspectInspectionGridData[i].critCode == e.row.data.critCode ) {
-                            self.ipInspectInspectionGridData[i].passQty = args.value;
+                    if ( e.dataField == "piece" ) {
+                        $log.info( 'onValueChanged', args );
+                        e.row.data.piece = args.value;
+                        self.setHasChanged();
+                        self.domain.setFlagChange( true );
+                    }
+
+                    if ( e.dataField == "measure" ) {
+                        $log.info( 'onValueChanged', args );
+                        if ( e.row.data.measurementType === 'A' ) {
+                            e.cancel = true;
+                        }
+                        // if( e.row.data.measure < e.row.data.specMin || e.row.data.measure > e.row.data.specMax ){
+                        //     e.row.data.failQty = 1;
+                        //     e.row.data.passQty = 0;
+                        // }else{
+                        //     e.row.data.passQty = 1;
+                        //     e.row.data.failQty = 0;
+                        // }
+                        e.row.data.measure = args.value;
+                        self.setHasChanged();
+                        self.domain.setFlagChange( true );
+                        self.calculatePassFailQty(e.row.data);
+                    }
+
+                    if ( e.dataField == "attribute" ) {
+                        $log.info( 'onValueChanged', args );
+                        if ( e.row.data.measurementType === 'V' ) {
+                            e.cancel = true;
+                        }
+                        e.row.data.attribute = args.value;
+                        if ( args.value != args.previousValue ) {
+                            self.setHasChanged();
+                            self.domain.setFlagChange( true );
+                        }
+                        // if ( args.value == "PASS") {
+                        //     e.row.data.passQty = 1;
+                        //     e.row.data.failQty = 0;
+                        // }else {
+                        //     e.row.data.failQty = 1;
+                        //     e.row.data.passQty = 0;
+                        // }
+                        self.calculatePassFailQty(e.row.data);
+                    }
+
+                    if ( e.dataField == "passQty" ) {
+                        $log.info( 'onValueChanged', args );
+                        e.row.data.passQty = args.value;
+                        self.domain.setFlagChange( true );
+                        self.setHasChanged();
+                        for ( let i = 0; i < self.ipInspectInspectionGridData.length; i++ ) {
+                            if ( self.ipInspectInspectionGridData[i].critCode == e.row.data.critCode ) {
+                                self.ipInspectInspectionGridData[i].passQty = args.value;
+                            }
                         }
                     }
-                };
-            }
-            if ( e.dataField == "failQty" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.failQty = args.value;
-                    self.domain.setFlagChange( true );
-                    self.setHasChanged();
-                    for ( let i = 0; i < self.ipInspectInspectionGridData.length; i++ ) {
-                        if ( self.ipInspectInspectionGridData[i].critCode == e.row.data.critCode ) {
-                            self.ipInspectInspectionGridData[i].failQty = args.value;
+                    if ( e.dataField == "failQty" ) {
+                        $log.info( 'onValueChanged', args );
+                        e.row.data.failQty = args.value;
+                        self.domain.setFlagChange( true );
+                        self.setHasChanged();
+                        for ( let i = 0; i < self.ipInspectInspectionGridData.length; i++ ) {
+                            if ( self.ipInspectInspectionGridData[i].critCode == e.row.data.critCode ) {
+                                self.ipInspectInspectionGridData[i].failQty = args.value;
+                            }
                         }
                     }
-                };
-            }
-            if ( e.dataField == "operationStatus" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.operationStatus = args.value;
-                    self.domain.setFlagChange( true );
-                    self.setHasChanged();
-                };
-            }
-            if ( e.dataField == "defectCode" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.defectCode = args.value;
-                    self.domain.setFlagChange( true );
-                    self.setHasChanged();
-                    for ( let i = 0; i < self.ipInspectInspectionGridData.length; i++ ) {
-                        if ( self.ipInspectInspectionGridData[i].critCode == e.row.data.critCode ) {
-                            self.ipInspectInspectionGridData[i].defectCode = args.value;
+                    if ( e.dataField == "operationStatus" ) {
+                        $log.info( 'onValueChanged', args );
+                        e.row.data.operationStatus = args.value;
+                        self.domain.setFlagChange( true );
+                        self.setHasChanged();
+                    }
+                    if ( e.dataField == "defectCode" ) {
+                        $log.info( 'onValueChanged', args );
+                        e.row.data.defectCode = args.value;
+                        self.domain.setFlagChange( true );
+                        self.setHasChanged();
+                        for ( let i = 0; i < self.ipInspectInspectionGridData.length; i++ ) {
+                            if ( self.ipInspectInspectionGridData[i].critCode == e.row.data.critCode ) {
+                                self.ipInspectInspectionGridData[i].defectCode = args.value;
+                            }
                         }
                     }
-                };
+                    //had issues with focus after grid was updating
+                    e.component.selectRowsByIndexes( this.selectedRowIndex );
+                    this.criteriaStatusUpdate( e );
+                } else {
+                    let params = {
+                        value: e.row.data.critCode,
+                        valueSn: e.row.data.pk,
+                        valueType: "ipCriteria"
+                    }
+                    checkSkillValidation(self, params);
+                } 
             }
-            //had issues with focus after grid was updating
-            e.component.selectRowsByIndexes( this.selectedRowIndex );
-            this.criteriaStatusUpdate( e );
         };
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
@@ -465,6 +472,17 @@ class IpInspectInspectController extends IpInspectController {
             e.component.selectRowsByIndexes( currentRow );
         };
         return gridConfig;
+    }
+
+    skillValidationDone(validation, overrideComments, attachmentGrp, whoApproved){
+        this.validatedCriteria = validation;
+        if(validation){
+            this.selectedCriteria.hasBeenOverridden = true;
+            this.selectedCriteria.overrideComments = overrideComments;
+            this.selectedCriteria.overrideAttachmentGrp = attachmentGrp;
+            this.selectedCriteria.whoApprovedOverride =  whoApproved;
+        }
+        
     }
 
     criteriaStatusUpdate ( rowData ) {

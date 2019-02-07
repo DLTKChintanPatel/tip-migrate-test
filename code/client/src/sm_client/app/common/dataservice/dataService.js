@@ -1,4 +1,4 @@
-// LINT_TAG 51F7BE066E89F3EE0899017E16B8F04772C6A52FCEFC3E03A8CBA52D822E710D
+// LINT_TAG 457ABD820919245FAEE64146D79D659C7388FEA3E6C978A6B2ACE021B32BA796
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2156,6 +2156,30 @@ class DataService {
 
     saveUpdateChType(params) {
         return this.doPut('ch/saveUpdateChType', params);
+    }
+
+    getChTypeToCaTypeList(params) {
+        return this.doPut('ch/getChTypeToCaTypeList', params);
+    }
+
+    saveUpdateChTypeToCaType(params) {
+        return this.doPut('ch/saveUpdateChTypeToCaType', params);
+    }
+
+    deleteChTypeToCaType(params) {
+        return this.doPut('ch/deleteChTypeToCaType', params);
+    }
+
+    getChTypeToCauseCodeList(params) {
+        return this.doPut('ch/getChTypeToCauseCodeList', params);
+    }
+
+    saveUpdateChTypeToCauseCode(params) {
+        return this.doPut('ch/saveUpdateChTypeToCauseCode', params);
+    }
+
+    deleteChTypeToCauseCode(params) {
+        return this.doPut('ch/deleteChTypeToCauseCode', params);
     }
 
     getAllocatedBasedOnLetterForProduct(params) {
@@ -5737,7 +5761,7 @@ class DataService {
     }
     
     saveOrUpdateSpcSession(params) {
-        return this.doPut('spc/updateSaveSession',  params);
+        return this.doPut('spc/updateSaveSession', params);
     }
 
     registerSpcNumResult(params) {
@@ -6295,6 +6319,26 @@ class DataService {
 
     saveOrUpdateShopFloorExecutionModule(params) {
         return this.doPut('saveshopfloorexecutionmoduledata', params);
+    }
+    
+    reverseCa(params) {
+        return this.doPut('ca/reverse', params);
+    }
+
+    findDmNumberList(params) {
+        return this.doPut('find/getDmNumberList', params);
+    }
+
+    findDmTypeList(params) {
+        return this.doPut('find/getDmTypeList', params);
+    }
+
+    getDmEscalationList(params) {
+        return this.doPut('dm/getDmEscalationList', params);
+    }
+
+    updateDmEscalationRecord(params) {
+        return this.doPut('dm/updateDmEscalationRecord', params);
     }
 
     static factory($q, $http, restService) {

@@ -1,4 +1,4 @@
-// LINT_TAG 8B81BF9B7E97DF1CD6A4C08EC2CA7D6B6AFCBC393581DC1FF54576430EC12BBE
+// LINT_TAG 3776D91BDA2B3312A8086859875F2E0763881EF9EA1972C0BCEFE2BC54B9D052
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -6,8 +6,8 @@ import GridController from '../../grid/grid.controller';
 import { getToolBarConfig, initGridStateStoring, getGridInstance } from '../../grid/grid.controller';
 
 class CaActionHistoryController extends CorrectiveActionController {
-    constructor ( caActionHistoryService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
-        super( 'caActionHistory', dataService, correctiveactiondomain, caActionHistoryService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( caActionHistoryService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService ) {
+        super( 'caActionHistory', dataService, correctiveactiondomain, caActionHistoryService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService );
         super.activate();
         this.stateName = $state.current.name;
         this.domain = correctiveactiondomain;

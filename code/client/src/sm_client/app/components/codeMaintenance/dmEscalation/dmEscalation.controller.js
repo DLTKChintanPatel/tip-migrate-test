@@ -1,129 +1,164 @@
-// LINT_TAG C808E4F4A78C631E59DF73408F942E4874DB08A44E8EA3EF29141AAA68BED969
+// LINT_TAG DC0CEEA84248B837534F49E0305F205B6B035F5FB4B029E14269DEEA3CAE6BFD
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
 import ComponentController from '../../components.controller';
 //import GridController from '../../../../grid/grid.controller';
 
 class DMEscalationController extends ComponentController {
-    constructor(name, dataService, dmescalationdomain, dmescalationservice, $state, $stateParams, $q, $scope, $timeout) {
+    constructor(name, dmEscalationService, dataService, $state, domain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
-        this.domain = dmescalationdomain;
-        this.dmescalationservice = dmescalationservice;
+        this.domain = domain;
+        this.dmEscalationService = dmEscalationService;
+        this.Scope = $scope.vm;
+        this.segmentScope = $scope;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
-        this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
-
-        // if (this.userData.menuAccessMap.NCfrmNcEscalation199.accessType == "V" || !this.userData.menuAccessMap.NCfrmNcEscalation199.accessType) {
-        //     this.domain.screenIsViewOnly = true;
-        // }
-        if (this.userData.menuAccessMap.DMfrmDmEscalation657) {
-            if (this.userData.menuAccessMap.DMfrmDmEscalation657.accessType == "E") {
-                this.domain.viewOnly = false;
-                this.domain.createNewDisable = false;
-            } else if (this.userData.menuAccessMap.DMfrmDmEscalation657.accessType == "V") {
-                this.domain.viewOnly = true;
-                this.domain.createNewDisable = true;
-            }
+        if (!this.vari) {
+            this.initLanguage($timeout);
         }
-    }
-    saveEscalationData(){
-        this.Scope.$broadcast('SAVE_ESCALATION_DATA');
-    }
-    rowCancelChanges(){
-        this.Scope.$broadcast('CANCEL_ESCALATION_UPDATE');
-    }
-    
-    getCurrentDate() {
-        let currentDate = new Date();
-        currentDate = this.dateToFrmtDate(currentDate);
-        return currentDate;
+
+        let self = this;
+        $scope.$on('UPDATE_LANG', function (event, arg) {
+            self.vari = self.dataService.returnLanguage();
+        });
+
+        $scope.$on('tip:logout', (event) => {
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+        if (!this.$state.previousState.name.includes("app.dmescalation")) {
+            this.domain.clear();
+        }
+
+        this.domain.screenReadOnly = true;
+        if (this.userData.menuAccessMap["DMfrmDmEscalation657"].accessType == 'E') {
+            this.domain.screenReadOnly = false;
+        }
+
     }
 
-    navigateToListTab() {
-        this.$state.go('app.dmescalation.dmescalationlist');
-    }
-
-    navigateToResultTab() {
-        this.$state.go('app.dmescalation.dmescalationresult');
-    }
-
-    //navigation
     prevRecord() {
-        if (this.domain.EscalationList && this.domain.EscalationList.length > 1 && this.domain.selectedEscalationIndex > 0) {
-            this.domain.selectedEscalationIndex--;
-            this.domain.selectedEscalation = this.domain.EscalationList[this.domain.selectedEscalationIndex];
-            this.Scope.$broadcast('NONCONFORM_CHANGED');
-            //this.getContractData(this.domain.selectedEscalation)
+        if (this.domain.currentGridDataResults && this.domain.currentGridDataResults.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.currentGridDataResults[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.EscalationList && this.domain.EscalationList.length > 1 && this.domain.selectedEscalationIndex < this.domain.EscalationList.length - 1) {
-            this.domain.selectedEscalationIndex++;
-            this.domain.selectedEscalation = this.domain.EscalationList[this.domain.selectedEscalationIndex];
-            this.Scope.$broadcast('NONCONFORM_CHANGED');
-            //this.getContractData(this.domain.selectedEscalation)
+        if (this.domain.currentGridDataResults && this.domain.currentGridDataResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridDataResults.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.currentGridDataResults[this.domain.currentRecordIndex]);
         }
-
     }
 
     firstRecord() {
-        if (this.domain.EscalationList && this.domain.EscalationList.length > 1) {
-            this.domain.selectedEscalationIndex = 0;
-            this.domain.selectedEscalation = this.domain.EscalationList[this.domain.selectedEscalationIndex];
-            this.Scope.$broadcast('NONCONFORM_CHANGED');
-            // this.getContractData(this.domain.selectedEscalation)
+        if (this.domain.currentGridDataResults && this.domain.currentGridDataResults.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.currentGridDataResults[this.domain.currentRecordIndex]);
         }
-
     }
 
     lastRecord() {
-        if (this.domain.EscalationList && this.domain.EscalationList.length > 1) {
-            this.domain.selectedEscalationIndex = this.domain.EscalationList.length - 1;
-            this.domain.selectedEscalation = this.domain.EscalationList[this.domain.selectedEscalationIndex];
-            this.Scope.$broadcast('NONCONFORM_CHANGED');
-            // this.getContractData(this.domain.selectedEscalation)
+        if (this.domain.currentGridDataResults && this.domain.currentGridDataResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentGridDataResults.length - 1;
+            this.setRecord(this.domain.currentGridDataResults[this.domain.currentRecordIndex]);
         }
     }
 
-    allowFirst() {
-        let result = (this.domain.selectedEscalationIndex > 0 ? true : false);
-        if (this.domain.recordEdited == true) {
-            result = false;
-        }
-        return result;
+    setRecord(record) {
+        this.domain.currentSelectedRecord = record;
+        this.segmentScope.$broadcast('DM_ESCALATION_RECORD_CHANGED');
     }
 
-    allowPrev() {
-        let result = (this.domain.selectedEscalationIndex > 0 ? true : false);
-        if (this.domain.recordEdited == true) {
-            result = false;
-        }
-        return result;
+    canSaveOrCancel() {
+        return this.domain.recordEdited;
+    }
+
+    valueChanged() {
+        this.domain.recordEdited = true;
+    }
+
+    saveEscalationData() {
+        this.segmentScope.$broadcast('DM_ESCALATION_RECORD_SAVE');
     }
 
     allowNext() {
-        let result = false;
-        if (this.domain.EscalationList) {
-            result = (this.domain.selectedEscalationIndex < (this.domain.EscalationList.length - 1) ? true : false);
-            if (this.domain.recordEdited == true) {
-                result = false;
-            }
+        return !this.domain.recordEdited && this.domain.currentGridDataResults.length && this.domain.currentRecordIndex != this.domain.currentGridDataResults.length - 1;
+    }
+
+    allowPrev() {
+        return !this.domain.recordEdited && this.domain.currentGridDataResults.length && this.domain.currentRecordIndex;
+    }
+
+    showWarningMessage(message) {
+        let warningMessage = this.getVariMessage(message);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    convertStringToDate(data) {
+        let result = angular.copy(data);
+        if (this.objectIsEmpty(result)) {
+            return {};
+        } else if (!result.nextEscDate) {
+            return result;
         }
+        result.nextEscDate = new Date(result.nextEscDate);
         return result;
     }
 
-    allowLast() {
-        let result = false;
-        if (this.domain.EscalationList) {
-            result = (this.domain.selectedEscalationIndex < (this.domain.EscalationList.length - 1) ? true : false);
-            if (this.domain.recordEdited == true) {
-                result = false;
-            }
+    convertDateToString(data) {
+        let result = angular.copy(data);
+        if (!result.nextEscDate) {
+            return result;
         }
+        result.nextEscDate = this.dateToFrmtDate(result.nextEscDate);
         return result;
     }
+
+    rowCancelChanges() {
+        this.segmentScope.$broadcast('DM_ESCALATION_CANCEL_CHANGES');
+    }
+
+    checkNavigationValidity() {
+        if (this.domain.recordEdited) {
+            if (this.name != 'dmEscalation') {
+                this.showWarningMessage('SAVE_DATA_WARNING');
+            }
+            return true;
+        }
+        return false;
+    }
+
+    cleanup(eventType, event) {
+        var doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                if (this.checkNavigationValidity()) {
+                    event.preventDefault();
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
+
 }
 export default DMEscalationController;
