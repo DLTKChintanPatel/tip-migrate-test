@@ -1,4 +1,4 @@
-// LINT_TAG 2B790F8B125E9C553AE4270C9C6489E2E71F2473E7EEF8D86887280ED6C6DD14
+// LINT_TAG 80CD7F7DBDFC3225432BFA49406C6F0AF72F9522F1D3C307FC6C089014C96B3E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -614,7 +614,8 @@ class IpInspectController extends ComponentController {
                 "drawRedBorder":    false,
                 "dataSourceName":   "newRec",
                 "bindValue":        "partNumber",
-                "ngClickEventName": "openPartFind",
+                "ngClickEventName": "getPartNumberData",
+                "ngBlurEventName":  "getPartNumberData",
                 "maxlength":        "50"
             },
             {
@@ -715,6 +716,7 @@ class IpInspectController extends ComponentController {
                 "drawRedBorder":    false,
                 "dataSourceName":   "newRec",
                 "bindValue":        "operationCode",
+                "ngBlurEventName":  "getOperationCodeData",
                 "ngClickEventName": "openOperationFind",
                 "maxlength":        "15"
             },
@@ -947,6 +949,7 @@ class IpInspectController extends ComponentController {
                 this.saveNewIpRecord();
             } 
         }else{
+            this.loadIpAndNcHistoryList();
             this.saveNewIpRecord();
         }
 
@@ -991,6 +994,9 @@ class IpInspectController extends ComponentController {
         if ( this.domain.locus == 'SFE' ) {
             this.domain.ipDto.isFromSfe = true;
         }
+        else{
+            this.domain.ipDto.isFromSfe = false;
+        }
         this.saveFunc = this.saveNewIpRecord;
         if ( this.localCreateValidate() ) {
             this.createIpRecord( this.domain.ipDto ).then( data =>{
@@ -998,7 +1004,7 @@ class IpInspectController extends ComponentController {
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_WARNING" ) {
                         if ( data.duplicateWarning.duplicateWarning == "NO_REMAINING_QTY_TO_INSPECT" ) {
-                            this.ipInspectMessage = this.vari[0].NO_REMAINING_QTY_TO_INSPECT.replace( "%1%", this.domain.step.operationCode );
+                            this.ipInspectMessage = this.vari[0].NO_REMAINING_QTY_TO_INSPECT.replace( "%1%", this.newRec.operationCode );
                             angular.element( "#inspectionWarning" ).modal( "show" );
                         } else if ( data.duplicateWarning.duplicateWarning == "SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION" ) {
                             this.ipInspectMessage = this.vari[0].SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION.replace( "%1%", data.duplicateWarning.reinspectionWarnData );
@@ -1322,6 +1328,7 @@ class IpInspectController extends ComponentController {
                 break;
             }
         }
+        return etype;
     }
     faiCheckAdjust ( self ) {
         $log.info( "faiCheckAdjust" );
@@ -1363,9 +1370,11 @@ class IpInspectController extends ComponentController {
                     self.newRec.enumTypes = self.enums.iptype;
                 }
 
-                this.loadCreateUILayout ();
-                this.headerText();
-                angular.element ( "#ipCreateModal" ).modal( "show" );
+                if(this.domain.locus == "SFE"){
+                    this.loadCreateUILayout ();
+                    this.headerText();
+                    angular.element ( "#ipCreateModal" ).modal( "show" );
+                }
 
                 if ( self.faiRecs.length > 0 && !fai_complete ) {
                     let msg = self.vari[0].FAI_ON_FILE;
@@ -1378,10 +1387,11 @@ class IpInspectController extends ComponentController {
             self.newRec.enumTypes = self.enums.iptype;
             self.iptypeSetFlag = false;
             self.domain.ipDto.faiIpsn = null;
-
-            self.loadCreateUILayout();
-            this.headerText();
-            angular.element ( "#ipCreateModal" ).modal( "show" );
+            if(this.domain.locus == "SFE"){
+                this.loadCreateUILayout ();
+                this.headerText();
+                angular.element ( "#ipCreateModal" ).modal( "show" );
+            }        
         }
     }
 
@@ -1414,34 +1424,164 @@ class IpInspectController extends ComponentController {
                 angular.element( '#ipInspectWarn' ).modal( 'show' );
                 return;
             }
+        
+            var self = this;
+
+            this.domain.partObj = {};
+            let pparam = {};
+            pparam.partNumber = woInfo.partNumber;
+            pparam.businessUnit = woInfo.businessUnit;
+            this.dataService.getItemMaster ( pparam ).then( idata => {
+                $log.info ( "part data: ", idata );
+                if ( idata.data.message ) {
+                    if ( self.vari[0][idata.data.message] ) {
+                        self.setIpInspectMessage( self.vari[0][idata.data.message] );
+                    } else {
+                        self.setIpInspectMessage( idata.data.message );
+                    }
+                    this.domain.part = null;
+                    angular.element( '#ipInspectWarn' ).modal( 'show' );
+                } else {
+                    this.domain.part = idata.data.itemMaster;
+                }
+            } );
+
+            let opProm;
+            if ( step.operationCode ) {
+                let oparm = {
+                    "operation":    step.operationCode,
+                    "businessUnit": this.userData.businessUnit
+                };
+                opProm = this.dataService.getOperation ( oparm ).then( data => {
+                    $log.info ( "op data: ", data );
+                    if ( data.data.message ) {
+                        if ( self.vari[0][data.data.message] ) {
+                            self.setIpInspectMessage( self.vari[0][data.data.message] );
+                        } else {
+                            self.setIpInspectMessage( data.data.message );
+                        }
+                        this.domain.operation = null;
+                        angular.element( '#ipInspectWarn' ).modal( 'show' );
+                    } else {
+                        this.domain.operation = data.data;
+                    }
+                } );
+            }
+
+            this.dataService.getIPInspectListForPartNumber( this.domain.woInfo.partNumber ).then( data => {
+                this.ipInspectGridData = data.data.records;
+            }, data => {
+                this.ipInspectGridData = [];
+            } );
+
+            this.dataService.getNCListForPartNumber( this.domain.woInfo.partNumber ).then( data => {
+                this.ncGridData = data.data.nonconformanceList;
+            }, data => {
+                this.ncGridData = [];
+            } );
+
+            this.banner = "";
+
+            this.domain.ipDto = {};
+            this.domain.ipDto.serialList = [];
+            this.newRec = {};
+            this.domain.ipDto.ipRec = this.newRec;
+            this.domain.ipDto.userAcceptedWarnings = [];
+
+            this.newRec.workOrder = step.workOrder;
+            this.newRec.operationCode = step.operationCode;
+            this.newRec.stepOrder = step.stepOrder;
+            this.newRec.stepOrderSub = step.stepOrderSub;
+            this.newRec.workCenter = step.workCenter;
+
+            this.newRec.contract = woInfo.contract;
+            this.newRec.partNumber = woInfo.partNumber;
+            this.newRec.partDesc = woInfo.partDesc;
+            this.newRec.partRevision = woInfo.partRevision;
+            this.newRec.factoryCode = woInfo.factoryCode;
+            this.newRec.warehouse = woInfo.warehouse;
+            this.newRec.project = woInfo.project;
+            this.newRec.lotQty = 0;
+            this.newRec.reinspect = 'F';
+            this.newRec.qtyAccepted = 0;
+            this.newRec.qtyRejected = 0;
+            this.newRec.qtyMrb = 0;
+            this.newRec.inspStatus = 'S';
+            this.newRec.startedBy = this.userData.loginId;
+            this.newRec.inspBy = this.userData.loginId;
+
+            this.newRec.ipTypes = [];
+            for ( let i = 0 ; i < this.domain.ipTypes.length; i++ ) {
+                this.newRec.ipTypes.push( { "id":   this.domain.ipTypes[i].typeCode,
+                    "name": this.domain.ipTypes[i].typeDesc } );
+            }
+            if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
+                this.newRec.typeCode = this.userData.businessUnitObj.ipTypeCodeDefault;
+                let ipType = this.getIPType( this.newRec.typeCode );
+                if ( ipType ) {
+                    this.newRec.iptype = ipType.dfltNewInspType;
+                }
+            }
+
+            if ( opProm ) {
+                opProm.then ( data => {
+                    $log.info ( "data", data );
+                    self.faiCheckAdjust( self );
+                } );
+            } else {
+                this.faiCheckAdjust( this );
+            }
+
+            if ( this.isSerialized() ) {
+                this.getSerialNums().then( () => {
+                    if ( self.unassigned.length == 1 ) {
+                        self.assigned.push( self.unassigned.pop() );
+                        self.setTpTrans( "ipCreate" );
+                        self.twoPaneDone();
+                    }
+
+                    if ( !self.domain.ipInspectListGridData || self.domain.ipInspectListGridData.length < 1 ) {
+                        self.setTpTrans ( "ipCreate" );
+                        self.serialNum();
+                    }
+                } );
+            } else {
+                this.newRec.lotQty = woInfo.orderQty;
+            }
         } else {
             //TODO figure out standalone version
+            this.openCreateIpModalForStandaloneIP();
         }
-        var self = this;
+    }
 
-        this.domain.partObj = {};
-        let pparam = {};
-        pparam.partNumber = woInfo.partNumber;
-        pparam.businessUnit = woInfo.businessUnit;
-        this.dataService.getItemMaster ( pparam ).then( idata => {
-            $log.info ( "part data: ", idata );
-            if ( idata.data.message ) {
-                if ( self.vari[0][idata.data.message] ) {
-                    self.setIpInspectMessage( self.vari[0][idata.data.message] );
-                } else {
-                    self.setIpInspectMessage( idata.data.message );
-                }
-                this.domain.part = null;
-                angular.element( '#ipInspectWarn' ).modal( 'show' );
-            } else {
-                this.domain.part = idata.data.itemMaster;
+    getPartNumberData(){
+        if(this.newRec.partNumber && this.domain.locus != "SFE"){
+            let params = {
+                partNumber: this.newRec.partNumber,
+                businessUnit:this.userData.businessUnit
             }
-        } );
+            this.dataService.getItemMaster ( params ).then( idata => {
+                $log.info ( "part data: ", idata );
+                if ( idata.data.message ) {
+                    if ( self.vari[0][idata.data.message] ) {
+                        self.setIpInspectMessage( self.vari[0][idata.data.message] );
+                    } else {
+                        self.setIpInspectMessage( idata.data.message );
+                    }
+                    this.domain.part = null;
+                    angular.element( '#ipInspectWarn' ).modal( 'show' );
+                } else {
+                    this.domain.part = idata.data.itemMaster;
+                }
+            } );
+        }
+    }
 
+    getOperationCodeData(){
         let opProm;
-        if ( step.operationCode ) {
+        if ( this.newRec.operationCode && this.domain.locus != "SFE" ) {
             let oparm = {
-                "operation":    step.operationCode,
+                "operation":    this.newRec.operationCode,
                 "businessUnit": this.userData.businessUnit
             };
             opProm = this.dataService.getOperation ( oparm ).then( data => {
@@ -1460,18 +1600,50 @@ class IpInspectController extends ComponentController {
             } );
         }
 
-        this.dataService.getIPInspectListForPartNumber( this.domain.woInfo.partNumber ).then( data => {
-            this.ipInspectGridData = data.data.records;
-        }, data => {
-            this.ipInspectGridData = [];
-        } );
+        if ( opProm ) {
+            opProm.then ( data => {
+                $log.info ( "data", data );
+                self.faiCheckAdjust( self );
+            } );
+        } else {
+            this.faiCheckAdjust( this );
+        }
+    }
 
-        this.dataService.getNCListForPartNumber( this.domain.woInfo.partNumber ).then( data => {
-            this.ncGridData = data.data.nonconformanceList;
-        }, data => {
-            this.ncGridData = [];
-        } );
+    getWorkOrderData(){
+        let ipType = this.getIPType(this.newRec.typeCode);
+        if(this.domain.locus != "SFE" && (ipType.woValidate == "V" || ipType.woValidate == "N")){
+            let params = {
+                workOrder: this.newRec.workOrder,
+                businessUnit: this.userData.businessUnit
+            }
+            this.dataService.getOperation(params).then(data =>{
+                if(data.data.message){
+                    this.setIpInspectMessage( this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message);
+                    angular.element( '#ipInspectWarn' ).modal( 'show' );
+                }
+            })
 
+        }
+    }
+
+    loadIpAndNcHistoryList(){
+        if(this.newRec.partNumber){
+            this.dataService.getIPInspectListForPartNumber( this.newRec.partNumber ).then( data => {
+                this.ipInspectGridData = data.data.records;
+            }, data => {
+                this.ipInspectGridData = [];
+            } );
+            
+            this.dataService.getNCListForPartNumber( this.newRec.partNumber ).then( data => {
+                this.ncGridData = data.data.nonconformanceList;
+            }, data => {
+                this.ncGridData = [];
+            } );
+        }
+    }
+
+    setDataForNewRecord(){
         this.banner = "";
 
         this.domain.ipDto = {};
@@ -1480,19 +1652,19 @@ class IpInspectController extends ComponentController {
         this.domain.ipDto.ipRec = this.newRec;
         this.domain.ipDto.userAcceptedWarnings = [];
 
-        this.newRec.workOrder = step.workOrder;
-        this.newRec.operationCode = step.operationCode;
-        this.newRec.stepOrder = step.stepOrder;
-        this.newRec.stepOrderSub = step.stepOrderSub;
-        this.newRec.workCenter = step.workCenter;
+        this.newRec.workOrder = "";
+        this.newRec.operationCode = "";
+        this.newRec.stepOrder = null;
+        this.newRec.stepOrderSub = null;
+        this.newRec.workCenter = null;
 
-        this.newRec.contract = woInfo.contract;
-        this.newRec.partNumber = woInfo.partNumber;
-        this.newRec.partDesc = woInfo.partDesc;
-        this.newRec.partRevision = woInfo.partRevision;
-        this.newRec.factoryCode = woInfo.factoryCode;
-        this.newRec.warehouse = woInfo.warehouse;
-        this.newRec.project = woInfo.project;
+        this.newRec.contract = null;
+        this.newRec.partNumber = "";
+        this.newRec.partDesc = "";
+        this.newRec.partRevision = "";
+        this.newRec.factoryCode = "";
+        this.newRec.warehouse = "";
+        this.newRec.project = "";
         this.newRec.lotQty = 0;
         this.newRec.reinspect = 'F';
         this.newRec.qtyAccepted = 0;
@@ -1501,6 +1673,7 @@ class IpInspectController extends ComponentController {
         this.newRec.inspStatus = 'S';
         this.newRec.startedBy = this.userData.loginId;
         this.newRec.inspBy = this.userData.loginId;
+        this.newRec.businessUnit = this.userData.businessUnit;
 
         this.newRec.ipTypes = [];
         for ( let i = 0 ; i < this.domain.ipTypes.length; i++ ) {
@@ -1515,31 +1688,19 @@ class IpInspectController extends ComponentController {
             }
         }
 
-        if ( opProm ) {
-            opProm.then ( data => {
-                $log.info ( "data", data );
-                self.faiCheckAdjust( self );
-            } );
-        } else {
-            this.faiCheckAdjust( this );
-        }
+        this.iptypeChange();
 
-        if ( this.isSerialized() ) {
-            this.getSerialNums().then( () => {
-                if ( self.unassigned.length == 1 ) {
-                    self.assigned.push( self.unassigned.pop() );
-                    self.setTpTrans( "ipCreate" );
-                    self.twoPaneDone();
-                }
+    }
 
-                if ( !self.domain.ipInspectListGridData || self.domain.ipInspectListGridData.length < 1 ) {
-                    self.setTpTrans ( "ipCreate" );
-                    self.serialNum();
-                }
-            } );
-        } else {
-            this.newRec.lotQty = woInfo.orderQty;
-        }
+    loadHeaderAndLayout(){
+        this.loadCreateUILayout ();
+        this.headerText();
+        angular.element ( "#ipCreateModal" ).modal( "show" );
+    }
+
+    openCreateIpModalForStandaloneIP(){
+        this.setDataForNewRecord();
+        this.loadHeaderAndLayout();
     }
 
     reinspectChanged () {
@@ -1567,7 +1728,8 @@ class IpInspectController extends ComponentController {
             "operationCode": this.newRec.operationCode,
             "stepOrder":     this.newRec.stepOrder,
             "stepOrderSub":  this.newRec.stepOrderSub,
-            "reinspect":     this.newRec.reinspect
+            "reinspect":     this.newRec.reinspect,
+            "isFromSFE":    this.domain.locus == "SFE"
         };
         var self = this;
         this.resP = this.dataService.getWorkOrderSerialList( params ).then( data => {
@@ -1725,7 +1887,7 @@ class IpInspectController extends ComponentController {
             return this.domain.woInfo && this.domain.woInfo.woSerialCount ? true : false ;
         } else {
             //TODO figure out for standalone
-            return false;
+            return true;
         }
     }
 
@@ -1752,6 +1914,9 @@ class IpInspectController extends ComponentController {
                 }
             } else {
                 //TODO what to do for standalone IP
+                if ( this.ipTraceGridData.length == 0 ) {
+                    this.ipTraceGridData.push( { "quantity": this.newRec.lotQty } );
+                }
             }
             $log.info( "traceability: ", this.ipTraceGridData );
         }
@@ -1955,26 +2120,28 @@ class IpInspectController extends ComponentController {
         this.inspectionProcessCodeGridConfig = this.getInspectionProcessCodeConfig();
         if ( this.inspectionProcessCodeGridData && this.inspectionProcessCodeGridData.length == 0 ) {
             let ipType = this.getIPType( this.newRec.typeCode );
-            let params = {
-                "partNumber":    this.domain.woInfo.partNumber,
-                "operationCode": this.domain.step.operationCode,
-                "businessUnit":  this.userData.businessUnit
-            };
-            this.dataService.getAutoFillingInspectionProcessCodes( params ).then( data =>{
-                if ( data.data.message ) {
-                    this.setIpInspectMessage( data.data.message );
-                    angular.element( "#ipInspectWarn" ).modal( "show" );
-                } else {
-                    if ( data.data.processCodeList ) {
-                        this.inspectionProcessCodeGridData = data.data.processCodeList;
-                        for ( let i = 0;i < this.inspectionProcessCodeGridData.length;i++ ) {
-                            this.inspectionProcessCodeGridData[i].ipsn = 0;
-                            this.inspectionProcessCodeGridData[i].ipRecordToProcPk = 0;
-                            this.inspectionProcessCodeGridData[i].canDelete = ipType.lockProcessCode == "T" ? true : false;
+            if(this.newRec.partNumber && this.newRec.operationCode){
+                let params = {
+                    "partNumber":    this.newRec.partNumber,
+                    "operationCode": this.newRec.operationCode,
+                    "businessUnit":  this.userData.businessUnit
+                };
+                this.dataService.getAutoFillingInspectionProcessCodes( params ).then( data =>{
+                    if ( data.data.message ) {
+                        this.setIpInspectMessage( data.data.message );
+                        angular.element( "#ipInspectWarn" ).modal( "show" );
+                    } else {
+                        if ( data.data.processCodeList ) {
+                            this.inspectionProcessCodeGridData = data.data.processCodeList;
+                            for ( let i = 0;i < this.inspectionProcessCodeGridData.length;i++ ) {
+                                this.inspectionProcessCodeGridData[i].ipsn = 0;
+                                this.inspectionProcessCodeGridData[i].ipRecordToProcPk = 0;
+                                this.inspectionProcessCodeGridData[i].canDelete = ipType.lockProcessCode == "T" ? true : false;
+                            }
                         }
                     }
-                }
-            } );
+                } );
+            }
         }
     }
 
@@ -2258,12 +2425,31 @@ class IpInspectController extends ComponentController {
 
     openWorkOrderFind () {
         openWorkOrderFindForm( this );
-        angular.element( '#workOrderQuery' ).modal( 'show' );
-    }
+        angular.element( '#WorkOrderFind' ).modal( 'show' );
+    } 
 
     selectWorkOrderFind ( rowData ) {
-        angular.element( '#workOrderQuery' ).modal( 'hide' );
+        angular.element( '#WorkOrderFind' ).modal( 'hide' );
         this.newRec.workOrder = rowData.workOrder;
+        this.newRec.partNumber = rowData.partNumber;
+        this.newRec.partRevision = rowData.partRevision;
+        if ( this.isSerialized() ) {
+            this.getSerialNums().then( () => {
+                if ( this.unassigned.length == 1 ) {
+                    this.assigned.push( this.unassigned.pop() );
+                    this.setTpTrans( "ipCreate" );
+                    this.twoPaneDone();
+                }
+
+                if ( !this.domain.ipInspectListGridData || this.domain.ipInspectListGridData.length < 1 ) {
+                    this.setTpTrans ( "ipCreate" );
+                    this.serialNum();
+                }
+            } );
+        } else {
+            this.newRec.lotQty = rowData.orderQty;
+        }
+        this.getPartNumberData();
     }
 
     openOperationFind () {
@@ -2279,7 +2465,7 @@ class IpInspectController extends ComponentController {
 
     selectOperationFind ( rowData ) {
         angular.element( '#operationQuery' ).modal( 'hide' );
-        this.newRec.operation = rowData[0].operationCode;
+        this.newRec.operationCode = rowData[0].operationCode;
     }
 
     openWorkCenterFind () {
@@ -2554,7 +2740,7 @@ class IpInspectController extends ComponentController {
     }
 
     unlockIP ( cleanup ) {
-        if ( this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn ) {
+        if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn ) {
             let params = {
                 "ipsn":         this.domain.inspectDetails.ipRec.ipsn,
                 "businessUnit": this.domain.inspectDetails.ipRec.businessUnit

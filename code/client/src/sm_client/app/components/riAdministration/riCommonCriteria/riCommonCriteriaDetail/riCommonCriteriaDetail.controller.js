@@ -1,4 +1,4 @@
-// LINT_TAG 200E0D9975860EEADFEB77B42C2007BE787917AD4553CC8E003A241BB202D39D
+// LINT_TAG A1B337FC3B760E944DE6B95133A9BA4E0CC4FCF0DC10BC3A9CA83D390DC05F01
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -435,6 +435,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                     });
             }
             else{
+                this.instructionMemoText = "";
                 $("#instructionsMemo").html("");
                 deferred.resolve();
             }
@@ -595,12 +596,17 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.domain.selectedListRow.toleranceType = "T";
         this.domain.selectedListRow.sourceInsp = "F";
         this.domain.selectedListRow.dateExpires = null;
+        this.domain.selectedListRow.instText = "";
+        this.instructionMemoText = "";
         this.dateExpires = null;
         this.domain.selectedListRow.critDate = null;
         this.critDate = null;
         this.dmTemplateAttachmentSettings.attachmentGrp = 0;
         this.instructionAttachSettings.attachmentGrp = 0;
         this.visibleAttachmentSettings.attachmentGrp = 0;
+        this.domain.selectedListRow.attachmentGrpTemplate = 0;
+        this.domain.selectedListRow.attachmentGrp = 0;
+        this.domain.selectedListRow.attachmentGrpViewable = 0;
         // this.isToolNumberDisable = true;
         $( "#instructionsMemo" ).html( "" );
         this.emptyDescriptionFields();

@@ -1,4 +1,4 @@
-// LINT_TAG E332523A572F92A056439942D4B36EF883A869499BE1480EECB9D16CB47EEBA1
+// LINT_TAG 5D8E8352B160FAF5E1E41A7C0E9C71B6F75A9D353FCA6426E8E893A1D19A6C24
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -11,6 +11,10 @@ class CaListController extends CorrectiveActionController {
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
+        if($stateParams.data) {
+            this.passedQuery = $stateParams.data.params;
+            $log.info("passedQuery: ", this.passedQuery);
+        }
         this.domain.clear();
         this.caListService = caListService;
         this.pivotGridConfig = null;
@@ -22,12 +26,13 @@ class CaListController extends CorrectiveActionController {
         this.caListGridData = [];
         this.domain.setProcessEnabled( false );
 
+        this.autoload = (this.domain.getCurrentGridResults().length > 0 || this.passedQuery) ? false : true;
         this.queryArg = {
             "queryType":    'CA',
             "accessName":   '',
             "useDefault":   false,
             "loadFunction": this.loadCAList,
-            "autoLoad":     this.domain.getCurrentGridResults().length > 0 ? false : true,
+            "autoLoad":     this.autoload,
             "ctx":          this
         };
 
@@ -78,6 +83,8 @@ class CaListController extends CorrectiveActionController {
                 "store":    this.caListGridData,
                 "paginate": false
             } );
+        } else if(this.passedQuery) {
+            this.loadCAList(this.passedQuery);
         } else {
             this.refreshData();
         }
@@ -184,21 +191,7 @@ class CaListController extends CorrectiveActionController {
         gridConfig.onRowClick = ( e ) => {
             if(gridDoubleClick(e)) {
                 $log.info( 'onRowClick', e );
-                let defer = this.getCA( e.data );
-                defer.then( data => {
-                    $log.info( 'Received Selected Row Data: ', data );
-                    if ( data.message && data.messageType === 'ERROR' ) {
-                        this.$state.go( 'error', { "data": data.message } );
-                    } else {
-                        if ( data ) {
-                            this.domain.currentCaRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                            this.domain.setSelectedListRow( this.domain.currentGridResults[this.domain.currentCaRecordIndex] );
-                            super.updateDomainData( data, this.parentScope );
-                            // this.domain.setDomainData( data );
-                            this.navigateToIdentificationTab( data.caResults );
-                        }
-                    }
-                } );
+                self.getDataAndGo(e.data);
             }
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.caListGridContainer, this.caListConfigGenericName );
@@ -223,6 +216,24 @@ class CaListController extends CorrectiveActionController {
         return gridConfig;
     }
 
+    getDataAndGo(source) {
+        let defer = this.getCA( source );
+                defer.then( data => {
+                    $log.info( 'Received Selected Row Data: ', data );
+                    if ( data.message && data.messageType === 'ERROR' ) {
+                        this.$state.go( 'error', { "data": data.message } );
+                    } else {
+                        if ( data ) {
+                            this.domain.currentCaRecordIndex = this.domain.currentGridResults.indexOf( source );
+                            this.domain.setSelectedListRow( this.domain.currentGridResults[this.domain.currentCaRecordIndex] );
+                            super.updateDomainData( data, this.parentScope );
+                            // this.domain.setDomainData( data );
+                            this.navigateToIdentificationTab( data.caResults );
+                        }
+                    }
+                } );
+    }
+
     loadCAList ( params ) {
         this.domain.currentCaRecordIndex = 0;
         this.domain.query = params;
@@ -244,6 +255,11 @@ class CaListController extends CorrectiveActionController {
                         "store":    this.caListGridData,
                         "paginate": false
                     } );
+                    if(this.caListGridData && this.caListGridData.length == 1) {
+                        this.domain.currentCaRecordIndex = 0;
+                        this.domain.setSelectedListRow(this.caListGridData[0]);
+                        this.getDataAndGo(this.domain.getSelectedListRow());
+                    }
                 }
             } );
     }
@@ -276,10 +292,9 @@ class CaListController extends CorrectiveActionController {
     }
 
     refreshData () {
-        var params;
-        if ( this.domain.query ) {
+       if ( this.domain.query ) {
             this.queryArg.autoLoad = false;
-            params = this.domain.query;
+            var params = this.domain.query;
             this.loadCAList( params );
         }
     }
