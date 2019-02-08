@@ -18,10 +18,17 @@ class workOrderTravellerController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         let fromDate = new Date();
         fromDate.setDate(fromDate.getDate() - 365)
-        this.record.dateCreatedFrom = fromDate;
-        this.record.dateCreatedTo = new Date();
+        this.record.dateCreatedFrom = null;
+        this.record.dateCreatedTo = null;
         this.activate();
         angular.element("#date-created").daterangepicker({
+            opens: 'left'
+        }, (start, end, label) => {
+            this.record.dateCreatedFrom = start.toDate();
+            this.record.dateCreatedTo = end.toDate();
+        });
+
+        angular.element("#date-completion").daterangepicker({
             opens: 'left'
         }, (start, end, label) => {
             this.record.dateCreatedFrom = start.toDate();
@@ -32,6 +39,7 @@ class workOrderTravellerController extends ComponentController {
 
     activate() {
         $('#date-created').daterangepicker({ startDate: this.record.dateCreatedFrom, endDate: this.record.dateCreatedTo });
+        $('#date-completion').daterangepicker({ startDate: this.record.dateCreatedFrom, endDate: this.record.dateCreatedTo });
     }
 
     openPartNumberFindForm() {
@@ -85,6 +93,55 @@ class workOrderTravellerController extends ComponentController {
         if (selectedRow) {
             this.record.woRoutingTemplate = selectedRow.routeCode;
         }
+    }
+
+    processReport() {
+        let form = this.constructDownloadForm();
+        form.submit();
+        document.body.removeChild( form );
+        return;
+    }
+
+    constructDownloadForm () {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + "workOrderTravelerReport";
+        var form = document.createElement( "form" );
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToDownloadForm( form );
+
+        document.body.appendChild( form );
+
+        return form;
+    }
+    addFieldsToDownloadForm ( form ) {
+        let params = this.prepParamsForReport();
+
+        Object.keys( params ).forEach( function ( key ) {
+            var value = params[key];
+
+            var hiddenField = document.createElement( "input" );
+            hiddenField.setAttribute( "type", "hidden" );
+            hiddenField.setAttribute( "name", key );
+            hiddenField.setAttribute( "value", value );
+
+            form.appendChild( hiddenField );
+        } );
+    }
+
+    prepParamsForReport () {
+        let params = {};
+        params.workOrder = this.record.workOrder;
+        params.businessUnit = this.userData.businessUnit;
+        params.partNumber = this.record.partNumber;
+        params.schCompleteDate = this.record.schCompleteDate;
+        params.partRevision = this.record.partRevision;
+        params.project = this.record.project;
+        params.jobdate = this.record.jobdate;
+        params.woRoutingTemplate = this.record.woRoutingTemplate;
+        return params;
     }
 
 }
