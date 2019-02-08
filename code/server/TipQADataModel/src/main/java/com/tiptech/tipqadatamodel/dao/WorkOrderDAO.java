@@ -1,4 +1,4 @@
-// LINT_TAG DD3F52A12C8E326EB9EC005F349CA91AE412C74D4F42DFA62742A311BFCD0A62
+// LINT_TAG 4608E5C52626F0BA541E4D312A4474D671E98BEACED10645BD99EE59A2AD096D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1439,5 +1439,14 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameter("workOrder", workOrder);
         List<WorkOrderTravelerDetailReportDTO> responseList = query.list();
         return responseList;
+    }
+     
+    public List<GWorkOrders> getGWorkOrderRepairNumList(String repairNumber, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GWorkOrders.class);
+        cr.add(Restrictions.eq("repairNumber", repairNumber));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<GWorkOrders> gWorkOrders = cr.list();
+        return gWorkOrders;
     }
 }

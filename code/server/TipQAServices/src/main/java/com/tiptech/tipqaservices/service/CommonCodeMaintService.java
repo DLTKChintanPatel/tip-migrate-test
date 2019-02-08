@@ -1,4 +1,4 @@
-// LINT_TAG BA2637E0F937198159910165C683DA847B85F6EA46456A325984DE4AE965CCBF
+// LINT_TAG 6ABE48D27986ADE21EE7AB544E803E61D0468840B8868B52113A0283A1BC37EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -160,6 +160,7 @@ import com.tiptech.tipqadatamodel.domain.GSubscriptionIdent;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
 import com.tiptech.tipqadatamodel.domain.GtCategory;
@@ -369,6 +370,8 @@ import com.tiptech.tipqadatamodel.dto.ProjectUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.dto.RepairOrderCloseCheckRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RepairOrderCloseCheckResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RepairOrderListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RepairOrderListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RepairOrderUpdateRequestDTO;
@@ -402,6 +405,8 @@ import com.tiptech.tipqadatamodel.dto.UpdateWarehouseItemRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WarehouseItemRelationDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
+import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
@@ -792,7 +797,7 @@ public class CommonCodeMaintService {
 
     @Autowired
     private NonconformanceTaskDAO nonconformanceTaskDAO;
-
+    
     @Autowired
     private PartCriticalityDAO partCriticalityDAO;
 
@@ -837,7 +842,10 @@ public class CommonCodeMaintService {
 
     @Autowired
     private GRepairOrdersDAO gRepairOrdersDAO;
-
+    
+    @Autowired
+    private WorkOrderCompleteService workOrderCompleteService;
+    
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
         GtPwadminResponseDTO response = new GtPwadminResponseDTO();
@@ -4907,6 +4915,30 @@ public class CommonCodeMaintService {
             response.setRepairOrderRecord(gRepairOrdersDAO.getRepairOrders(request.getRepairOrderRecord().getRepairNumber(), businessUnits));
         }
 
+        return response;
+    }
+    
+    public RepairOrderCloseCheckResponseDTO checkRepairOrderClose(RepairOrderCloseCheckRequestDTO req){
+        RepairOrderCloseCheckResponseDTO response = new RepairOrderCloseCheckResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        //Find List of workOrders with repairNumber
+        List<GWorkOrders> woList = workOrderDAO.getGWorkOrderRepairNumList(req.getRepairNumber(), businessUnits);
+        for(GWorkOrders wo : woList){
+            WorkOrderCompleteRequest woCompReq = new WorkOrderCompleteRequest(wo.getBusinessUnit(), wo.getWorkOrder());
+            WorkOrderCompleteResponse woCompResp = workOrderCompleteService.calculateWorkOrderComplete(woCompReq);
+            if(woCompResp.getCanClose().equals("N")){
+                response.setCanClose("N");
+                woCompResp.getResults().remove(0);
+                woCompResp.getResults().add(0, wo.getWorkOrder());
+                response.getResults().addAll(woCompResp.getResults());
+            } 
+        }
+        if(response.getCanClose().equals("N")){
+            response.getResults().add(0, "Cannot close this Repair Order due to verification issues on the following Work Orders: ");
+        } else {
+            response.getResults().add(0, "This Repair Order and associated Work Orders can be closed. ");
+        } 
+        response.getResults().add(0, "Repair Order Close Verification results: ");
         return response;
     }
 }
