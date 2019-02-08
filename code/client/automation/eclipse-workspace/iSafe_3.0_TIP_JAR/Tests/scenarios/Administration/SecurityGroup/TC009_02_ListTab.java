@@ -52,8 +52,8 @@ public class TC009_02_ListTab extends ApplicationKeywords{
 
 		//WR-V-35484-0100.43
 		testStepInfo("WR-V-35484-0100.43");
-		administration.verifyScreenHeaderData("col-md-4", securityGroup);
-		administration.verifyScreenHeaderData("col-md-6", securityGroupDescription);
+		administration.verifyScreenHeader("vm.domain.currentSelectedRecord.securityGroup",securityGroup,"Security Group");
+		administration.verifyScreenHeader("vm.domain.currentSelectedRecord.securityDesc",securityGroupDescription,"Description");
 
 		//WR-V-35484-0100.45
 		testStepInfo("WR-V-35484-0100.45");
@@ -65,7 +65,7 @@ public class TC009_02_ListTab extends ApplicationKeywords{
 
 		//WR-V-35484-0100.44
 		testStepInfo("WR-V-35484-0100.44");
-		administration.verifyQueryDataisSameasinListTab("Security Group", securityGroup);
+		administration.verifyQueryDataisSameasinListTab("Security Group", securityGroup,"acSecurityGroupGridContainer");
 
 
 

@@ -1,4 +1,4 @@
-// LINT_TAG 8A37EEC044BDB426A5983462F8C68C598DA7F85232546EED9AC419D87B61D178
+// LINT_TAG 9747A9FE6CCF03B9F9E738111E2096F4CA83061D9C16AA7B827EE086DF06460B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1680,6 +1680,12 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmSfeProcess822'),
                                         "name": lang.SHOP_FLOOR,
+                                        "url": "app.traceableelementtransactions.traceableelementtransactionslist",
+                                        "accessType": this.userData.menuAccessMap.SFEfrmSfeProcess822 ? this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('SFEfrmSfeProcess822'),
+                                        "name": lang.SHOP_FLOOR,
                                         "url": "app.shopfloorexecution.sfelist",
                                         "accessType": this.userData.menuAccessMap.SFEfrmSfeProcess822 ? this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType : "N"
                                     },
@@ -1694,7 +1700,19 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": lang.REPORTS
+                        "menuName": lang.REPORTS,
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.WORK_ORDER_TRAVELER,
+                                        "url": "app.workordertraveller",
+                                        "accessType": this.userData.menuAccessMap.SFEfrmGSerialAssignments822 ? this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType : "N"
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.ADMINISTRATION,

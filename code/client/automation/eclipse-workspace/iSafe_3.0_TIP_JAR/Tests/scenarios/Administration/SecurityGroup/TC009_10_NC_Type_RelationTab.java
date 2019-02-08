@@ -27,6 +27,8 @@ public class TC009_10_NC_Type_RelationTab extends ApplicationKeywords{
 
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
+		String loginIdFieldName = retrieve("LoginIdFieldName");
+		String loginId = retrieve("LoginId");
 		String dropdownOptions = retrieve("DropdownOptions");
 		String securityGroup = retrieve("SecurityGroup");
 		String securityGroupDescription = retrieve("Description");
@@ -35,20 +37,23 @@ public class TC009_10_NC_Type_RelationTab extends ApplicationKeywords{
 		String ncDescription = retrieve("NC_Description");
 		String inactiveNCType = retrieve("InactiveNCType");
 		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");	
+		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnButton("Ok");
+		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Security Group");	
 		administration.enterDatainInputBox("Security Group",securityGroup);
 		administration.enterDatainInputBox("Description",securityGroupDescription);
 		clickOnButton("Ok");
 		clickOnTab("NC Type Relation");
 
+		//To delete all existing Rows	
+		//administration.deleteExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
 
 		//WR-V-35484-0180.01
 		testStepInfo("WR-V-35484-0180.01");
 		administration.verifyTabMayPresent("NC Type Relation");
 		administration.verifyGridMayPresent("gridListContainer");
-
-		//To delete all existing Rows
-		administration.deleteExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
 
 		//WR-V-35484-0180.08
 		testStepInfo("WR-V-35484-0180.08");
@@ -61,13 +66,14 @@ public class TC009_10_NC_Type_RelationTab extends ApplicationKeywords{
 		//WR-V-35484-0180.02
 		testStepInfo("WR-V-35484-0180.02");
 		administration.verifySecurityGroupColumnHeader("NC Type");
+		
 		//WR-V-35484-0180.03
 		testStepInfo("WR-V-35484-0180.03");
 		administration.verifySecurityGroupColumnHeader("Description");
 
 		//WR-V-35484-0180.10
 		testStepInfo("WR-V-35484-0180.10");
-		administration.verifyDataIsAlreadyExist("NC Type", ncType, "tab_secGrpToNcType", "Delete", "Delete Record","Yes");
+		administration.verifyDataIsAlreadyExist("Description", ncDescription, "tab_secGrpToNcType", "Delete", "Delete Record","Yes");
 		clickOnConfigurationButton("New","tab_secGrpToNcType" );
 		administration.verifyNewRowMayInserted("NC Type");
 
@@ -94,16 +100,16 @@ public class TC009_10_NC_Type_RelationTab extends ApplicationKeywords{
 
 		//WR-V-35484-0180.04
 		testStepInfo("WR-V-35484-0180.04");
-		administration.verifyGridContainingCheckboxisDefaultValue("Allow Ability To Create", "false");
+		administration.verifyGridContainingCheckboxDefaultValue("Allow Ability To Create", "false");
 		//WR-V-35484-0180.05
 		testStepInfo("WR-V-35484-0180.05");
-		administration.verifyGridContainingCheckboxisDefaultValue("Allow Ability To Edit", "false");
+		administration.verifyGridContainingCheckboxDefaultValue("Allow Ability To Edit", "false");
 		//WR-V-35484-0180.06
 		testStepInfo("WR-V-35484-0180.06");
-		administration.verifyGridContainingCheckboxisDefaultValue("Allow Ability To View", "false");
+		administration.verifyGridContainingCheckboxDefaultValue("Allow Ability To View", "false");
 		//WR-V-35484-0180.07
 		testStepInfo("WR-V-35484-0180.07");
-		administration.verifyGridContainingCheckboxisDefaultValue("Allow Ability To Close", "false");
+		administration.verifyGridContainingCheckboxDefaultValue("Allow Ability To Close", "false");
 
 		//WR-V-35484-0180.14
 		testStepInfo("WR-V-35484-0180.14");
@@ -134,7 +140,7 @@ public class TC009_10_NC_Type_RelationTab extends ApplicationKeywords{
 
 		//WR-V-35484-0180.26
 		testStepInfo("WR-V-35484-0180.26");
-		administration.clickOnExistingColumn("NC Type",ncType);
+		administration.clickOnExistingColumn("gridListContainer","NC Type",ncType);
 		administration.clickonDropdownIcon("NC Type");
 		administration.clickonDropdownOption("NC Type", ncType2);
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
@@ -157,26 +163,22 @@ public class TC009_10_NC_Type_RelationTab extends ApplicationKeywords{
 		//Please make as check it.
 		testStepInfo("WR-V-35484-0180.25");
 		administration.validateTypeAccessDropDownOption("Type Access",dropdownOptions );
-		administration.selectTypeAccessDropdownValue("A");
-		clickOnConfigurationButton("Save","white-bk");
-		clickOnTab("Security View");
-		clickOnTab("NC Type Relation");
+/*		administration.selectTypeAccessDropdownValue("A");
 		administration.validateDropdownDefaultValue("A");
 		administration.selectTypeAccessDropdownValue("D");
-		clickOnConfigurationButton("Save","white-bk");
-		clickOnTab("Security View");
-		clickOnTab("NC Type Relation");
-		administration.validateDropdownDefaultValue("D");
+		administration.validateDropdownDefaultValue("D");*/
 
 		//WR-V-35484-0180.27
 		testStepInfo("WR-V-35484-0180.27");
 		clickOnConfigurationButton( "New","tab_secGrpToNcType");
+		administration.clickonColumn("NC Type");
+		administration.clickonDropdownIcon("NC Type");
 		administration.validateDropdownOptionNotPresent("NC Type", inactiveNCType);
 		clickOnConfigurationButton( "Cancel","tab_secGrpToNcType");
 
 		//WR-V-35484-0180.22
 		testStepInfo("WR-V-35484-0180.22");
-		administration.clickOnExistingColumn("NC Type",ncType2);
+		administration.clickOnExistingColumn("gridListContainer","NC Type",ncType2);
 		clickOnConfigurationButton("Delete","tab_secGrpToNcType");
 		administration.clickonDeletePopupButton("Delete Record","Yes");
 		

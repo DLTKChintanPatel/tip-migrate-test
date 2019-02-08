@@ -1770,8 +1770,8 @@ class DataService {
         return this.doPut('ca/insertLinkedDocument', params);
     }
 
-    findPartCriticality(params) {
-        return this.doPut('find/partCriticality', params);
+    findPartCriticality(params, hideLoadPanel) {
+        return this.doPut('find/partCriticality', params, hideLoadPanel);
     }
 
     listPartCriticalities(params) {
@@ -2016,6 +2016,22 @@ class DataService {
         return this.doPut('subscription/deleteNcSubscriptionRelation', params);
     }
 
+    getCaSubscriptionList(params) {
+        return this.doPut('subscription/getCaSubscriptionList', params);
+    }
+
+    updateCaSubscriptionRelation(params) {
+        return this.doPut('subscription/updateCaSubscriptionRelation', params);
+    }
+
+    saveCaSubscriptionRelation(params) {
+        return this.doPut('subscription/saveCaSubscriptionRelation', params);
+    }
+
+    deleteCaSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteCaSubscriptionRelation', params);
+    }
+
     getNcKeyData(params) {
         return this.doPut('nc/getKeyData', params);
     }
@@ -2168,6 +2184,18 @@ class DataService {
 
     deleteChTypeToCaType(params) {
         return this.doPut('ch/deleteChTypeToCaType', params);
+    }
+
+    getChTypeToCauseCodeList(params) {
+        return this.doPut('ch/getChTypeToCauseCodeList', params);
+    }
+
+    saveUpdateChTypeToCauseCode(params) {
+        return this.doPut('ch/saveUpdateChTypeToCauseCode', params);
+    }
+
+    deleteChTypeToCauseCode(params) {
+        return this.doPut('ch/deleteChTypeToCauseCode', params);
     }
 
     getAllocatedBasedOnLetterForProduct(params) {
@@ -3464,8 +3492,8 @@ class DataService {
         return this.doPut('itemMaster/getItemMasterList', params);
     }
 
-    getItemMaster(params) {
-        return this.doPut('itemMaster/getItemMaster', params);
+    getItemMaster(params, hideLoadPanel) {
+        return this.doPut('itemMaster/getItemMaster', params, hideLoadPanel);
     }
 
     getOpportunityCountDataForItemMaster(params) {

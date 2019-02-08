@@ -1,4 +1,4 @@
-// LINT_TAG F6331251C9FF416001B6FF22A330C623B58C8FFA3C9B9CA1884F790705C5A254
+// LINT_TAG D63F182911EA3CB9DD579272C4BE849DE5092DAC1797F605D7732127E3A6E6B0
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -198,6 +198,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     this.showWarningMessages(data.message);
                     reject();
                 } else {
+                    this.domain.riIdentRec.riRecord = data;
                     resolve(data);
                 }
             });
@@ -599,8 +600,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             this.domain.currentSelectedRICriteria.overrideComments = overrideComments;
             this.domain.currentSelectedRICriteria.overrideAttachmentGrp = attachmentGrp;
             this.domain.currentSelectedRICriteria.whoApprovedOverride =  whoApproved;
-    }
-
+        } else {
+            this.domain.currentSelectedRICriteria.hasBeenOverridden = false;
+        }
     }
 
     processRIResultFields(field, value, e) {

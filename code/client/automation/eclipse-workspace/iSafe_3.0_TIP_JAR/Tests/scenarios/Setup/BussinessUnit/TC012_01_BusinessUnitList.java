@@ -44,7 +44,7 @@ public class TC012_01_BusinessUnitList extends ApplicationKeywords{
 	clickOnSideTab("Access Control");
 	clickOnAccessControlTab("Business Unit");
 
-	//WR-V-35484-0460.01
+/*	//WR-V-35484-0460.01
 	clickOnAccessControlTab("Menu Item Access");
 	accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 	accessControl.selectDropdownMenuItemAccessValue("AC");
@@ -57,7 +57,7 @@ public class TC012_01_BusinessUnitList extends ApplicationKeywords{
 	logout();
 	login();
 	clickOnSideTab("Access Control");
-	administration.verifyACTabMayNotPresent("Security Group");
+	administration.verifyACTabMayNotPresent("Business Unit");
 	
 	
 	//WR-V-35484-0460.02
@@ -73,9 +73,12 @@ public class TC012_01_BusinessUnitList extends ApplicationKeywords{
 	logout();
 	login();
 	clickOnSideTab("Access Control");
-	administration.verifyACTabMayPresent("Security Group");
+	administration.verifyACTabMayPresent("Business Unit");
+	clickOnAccessControlTab("Business Unit");
+	accessControl.verifyButtonisDisabled("New","pageContent");
 
 	//WR-V-35484-0460.03
+	clickOnSideTab("Access Control");
 	clickOnAccessControlTab("Menu Item Access");
 	accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 	accessControl.selectDropdownMenuItemAccessValue("AC");
@@ -89,7 +92,7 @@ public class TC012_01_BusinessUnitList extends ApplicationKeywords{
 	login();
 	clickOnSideTab("Access Control");
 	administration.verifyACTabMayPresent("Security Group");
-	clickOnAccessControlTab("Business Unit");
+	clickOnAccessControlTab("Business Unit");*/
 	
 	//TODO 04 , No id: 03,04
 	
@@ -120,6 +123,8 @@ public class TC012_01_BusinessUnitList extends ApplicationKeywords{
 	clickOnButton("Ok");
 	administration.verifyListRecords("Active","acSecurityGroupGridContainer");*/
 	
+	setup.verifyMBUdropdownValue("businessUnitSetupListGridContainer", "Master Business Unit", "Business Unit","pageContent","New","Master Business Unit");
+	
 	//WR-V-35484-0460.05
 	administration.verifyTabMayPresent("Business Unit List");
 
@@ -146,7 +151,7 @@ public class TC012_01_BusinessUnitList extends ApplicationKeywords{
 	setup.verifyBussinessUnitGroupHeader("vm.domain.currentBuRecord.revisedBy", "Revised By",masterBusinessUnit );
 
 	//WR-V-35484-0460.12
-	accessControl.verifyConfigurationButtons("History");
+	accessControl.verifyConfigurationButtonisPresent("History");
 
 	//WR-V-35484-0460.11
 	setup.clickOnElipse("Revised By");
@@ -195,11 +200,11 @@ public class TC012_01_BusinessUnitList extends ApplicationKeywords{
 	setup.verifyLeftMostSide("Business Unit",masterBusinessUnit , "collapsed");
 
 	////WR-V-35484-0460.23
-	setup.clickonLeftMostSideButton("Business Unit", masterBusinessUnit);
+	setup.clickonLeftMostSideButton("businessUnitSetupListGridContainer","Business Unit", masterBusinessUnit);
 	setup.verifyChildBusinessUnitDisplayed("Business Unit",childBussinessUnit);
 
 	//WR-V-35484-0460.24
-	setup.clickonLeftMostSideButton("Business Unit", masterBusinessUnit);
+	setup.clickonLeftMostSideButton("businessUnitSetupListGridContainer","Business Unit", masterBusinessUnit);
 	setup.verifyChildBusinessUnitNotDisplayed("Business Unit",masterBusinessUnit,"collapsed");
 	
 

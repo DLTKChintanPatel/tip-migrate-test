@@ -136,6 +136,11 @@ public class TC012_03_Integration extends ApplicationKeywords{
 		setup.verifyinputFieldMayDisplayed("Web Help Root Directory");
 		//WR-V-35484-0480.21
 		testStepInfo("WR-V-35484-0480.21");
+		
+		//WR-V-35484-0480.22
+		testStepInfo("WR-V-35484-0480.22");
+		setup.verifyElipseIcon("Business Specific Help File", "right");
+
 		setup.verifyinputFieldMayDisplayed("Business Specific Help File");
 		//WR-V-35484-0480.25
 		testStepInfo("WR-V-35484-0480.25");
@@ -158,6 +163,12 @@ public class TC012_03_Integration extends ApplicationKeywords{
 		setup.clickOnCheckbox("Activate Supplier Management By Site Code");
 		setup.verifyDefaultSiteCode("Default Site Code",defaultSiteCode);
 
+		//WR-V-35484-0480.30
+		testStepInfo("WR-V-35484-0480.30");
+		setup.deselectCheckbox("Activate Supplier Management By Site Code");
+		setup.verifyDropdownMayNotDisplayed("Default Site Code");
+		
+		
 		//WR-V-35484-0480.31
 		testStepInfo("WR-V-35484-0480.31");
 		setup.verifyDefaultSiteCodeMayAlterValue("Default Site Code", defaultSiteCodeinputValue);

@@ -46,6 +46,8 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 		String businessUnit2 = retrieve("BusinessUnit2");
 		String lockedForOffline2 = retrieve("LockedForOffline2");
 		String recordLockGridId = "recordLockListGridData";
+		String fromDate = retrieve("FromDate");
+		String toDate = retrieve("ToDate");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
@@ -215,6 +217,13 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 		//	testStepPassed("Record Lock sequence number "+sequenceNumber+" was successfully deleted.");
 		//}
 		//----------------------------------------------------------------------------------------------------------------------------
+
+		//new issue 10/5/18
+		testStepInfo("new issue 10/5/18");
+		accessControl.enterDateinInputBox("To:", toDate, "vm.domain.queryData.lockDateTo");
+		accessControl.enterDateinInputBox("From:", fromDate, "vm.domain.queryData.lockDateFrom");
+		clickOnButton("OK");
+		//setup.verifyLockedRecordisDisplayed();
 
 		if (accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;

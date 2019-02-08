@@ -108,12 +108,14 @@ public class TC013_01_ActivationTab extends ApplicationKeywords{
 		
 		//WR-V-35484-0520.25 - Out of Scope: Refers to checkbox from 0520.23 which is an invalid requirement. 
 
-		//TODO: WR-V-35484-0520.26
-		/* 0520.26 is blocked due to requirement missing the desired text for label for this field.
-		 * Once that is updated, we just need to change the second argument in the method below to match.
-		 * For now, I have set it to what the label is in the application currently.
-		setup.validateInputFieldMayDisplayed("Inactive Users", "If User is Logged Off, Send Administrative Email to this Login ID");
-		*/
+		// WR-V-35484-0520.26
+		testStepInfo("WR-V-35484-0520.26. We can do this requirement based on clarification on 29-01-2019");
+		setup.validateInputFieldMayDisplayed("Inactive Users", "Logout Inactive User");
+		
+		
+		//WR-V-35484-0520.27 - Similar to 0520.13 - Also currently failed in manual testing as of 11/30/18 - the necessary find form icon is not present; unable to automate at this time.
+		testStepInfo("WR-V-35484-0520.27. We can do this requirement based on clarification on 29-01-2019.");
+		accessControl.clickonRightScopeIconinInputBox("If User is Logged Off, Send Administrative Email to this Login ID");
 
 		//WR-V-35484-0520.28 - Out of Scope: Refers to checkbox from 0520.23 which is an invalid requirement.
 		//WR-V-35484-0520.29 - Out of Scope: Refers to checkbox from 0520.23 which is an invalid requirement.
@@ -131,7 +133,6 @@ public class TC013_01_ActivationTab extends ApplicationKeywords{
 		
 		//TODO: WR-V-35484-0520.13 - Complex requirement possibly requiring new functions to be created; also currently failed as of 11/30/18 since no find form is present, so cannot automate.
 		//TODO: WR-V-35484-0520.14 - As of 11/30/18: Seems to be blocked and behavior is incorrect at the moment, despite dev comments saying the defect is resolved. Cannot automate at this time; must wait for 2nd pass manual testing to confirm desired behavior.
-		//TODO: WR-V-35484-0520.27 - Similar to 0520.13 - Also currently failed in manual testing as of 11/30/18 - the necessary find form icon is not present; unable to automate at this time.
 
 		if(accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;

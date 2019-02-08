@@ -27,14 +27,20 @@ public class TC009_13_NC_Disposition_RelationTab extends ApplicationKeywords{
 
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
+		String loginIdFieldName = retrieve("LoginIdFieldName");
+		String loginId = retrieve("LoginId");
 		String dropdownOptions = retrieve("DropdownOptions");
 		String securityGroup = retrieve("SecurityGroup");
 		String securityGroupDescription = retrieve("Description");
-		String dispositionCode = retrieve("NC_Diposition");
+		String dispositionCode = retrieve("NC_Disposition");
 		String dispositionDescription = retrieve("Disposition_Description");
 		//String inactiveDispositionCode = retrieve("InactiveDispositionCode");
 		String masterBU = retrieve("MasterBU");
 		String childBU = retrieve("ChildBU");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");	
+		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Security Group");	
 		administration.enterDatainInputBox("Security Group",securityGroup);
@@ -102,7 +108,7 @@ public class TC009_13_NC_Disposition_RelationTab extends ApplicationKeywords{
 
 		//WR-V-35484-210.11
 		testStepInfo("WR-V-35484-210.11");
-		administration.clickOnExistingColumn("Disposition Code",dispositionCode);
+		administration.clickOnExistingColumn("gridListContainer","Disposition Code",dispositionCode);
 		clickOnConfigurationButton("Delete","tab_secGrpToDispCd");
 		administration.clickonDeletePopupButton("Delete Record","Yes");
 
@@ -125,14 +131,8 @@ public class TC009_13_NC_Disposition_RelationTab extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-210.14");
 		administration.validateTypeAccessDropDownOption("Type Access",dropdownOptions );
 		administration.selectTypeAccessDropdownValue("A");
-		clickOnConfigurationButton("Save","white-bk");
-		clickOnTab("Security View");
-		clickOnTab("NC Disposition Relation");
 		administration.validateDropdownDefaultValue("A");
 		administration.selectTypeAccessDropdownValue("D");
-		clickOnConfigurationButton("Save","white-bk");
-		clickOnTab("Security View");
-		clickOnTab("NC Disposition Relation");
 		administration.validateDropdownDefaultValue("D");
 
 		//WR-V-35484-210.15

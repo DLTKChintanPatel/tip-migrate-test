@@ -148,8 +148,11 @@ public class TC018_01_General extends ApplicationKeywords{
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Work Shift");
-
+		clickOnAccessControlTab("Work Shift");
+		accessControl.verifyButtonisDisabled("New","pageContent");
+		
 		//WR-35484-MK0060.03
+		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");

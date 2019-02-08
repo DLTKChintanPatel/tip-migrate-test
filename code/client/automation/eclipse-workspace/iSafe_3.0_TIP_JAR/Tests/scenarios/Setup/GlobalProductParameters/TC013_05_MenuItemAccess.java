@@ -66,7 +66,7 @@ public class TC013_05_MenuItemAccess extends ApplicationKeywords{
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Global Product Parameters");
-
+		
 		//WR-V-35484-0510.03
 		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");

@@ -1,4 +1,4 @@
-// LINT_TAG 1B06C3490E63973183A595902EDAB7D3D0BA2C44E591E030BEE7844918DE6DC4
+// LINT_TAG E1FBC754C9E0833A8DA5C2CC8C1610C7353D1FA705579F71D57528A6D4FDB00E
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -19,6 +19,7 @@ import './nonconformance/ncadministration/ncGeneral/dayOfWeek/dayOfWeek';
 import './nonconformance/ncadministration/ncGeneral/ncEscalation/ncEscalation';
 import './correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation';
 import './correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate';
+import './serializedTestInspection/snGeneral/traceableelementtransactions/traceableelementtransactions';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncadministration/ncReports/ncReports';
@@ -144,6 +145,7 @@ import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscal
 import chVoidComplaint from './complaintHandling/chAdministration/chGeneral/chVoidComplaint/chVoidComplaint';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';
+import './workOrderTraveller/workOrderTraveller';
 
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
@@ -170,6 +172,7 @@ export default angular.module( 'app.components', [
     'app.ncescalation',
     'app.caescalation',
     'app.cataskplantemplate',
+    'app.traceableelementtransactions',
     'app.auditprocess',
     'app.auditscheduling',
     'app.operationcode',
@@ -282,6 +285,7 @@ export default angular.module( 'app.components', [
     chEscalation.name,
     chVoidComplaint.name,
     'app.dmheaderpage',
-    'app.gtprocess'
+    'app.gtprocess',
+    'workordertraveller'
 ] )
     .controller( 'ComponentController', ComponentController );
