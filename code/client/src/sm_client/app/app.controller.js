@@ -1,4 +1,4 @@
-// LINT_TAG 9747A9FE6CCF03B9F9E738111E2096F4CA83061D9C16AA7B827EE086DF06460B
+// LINT_TAG 26F212AC7088B8373F2CCC6BF176DAD176D9A4C006DB8771A0332C1EAB53516C
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2119,12 +2119,13 @@ class AppController extends ComponentController {
                                         "url": "app.fai.faiquery",
                                         "accessType": this.userData.menuAccessMap.IPfrmIpFirstReceipt121 ? this.userData.menuAccessMap.IPfrmIpFirstReceipt121.accessType : "N"
                                     },
-                                    {
-                                        "isVisible": this.userCanViewPage('IPfrmIpRecord121'),
-                                        "name": lang.INPROCESS_INSPECTION_MAINTENANCE,
-                                        "url": "app.ipmaintenance.ipmaintenancelist",
-                                        "accessType": this.userData.menuAccessMap.IPfrmIpRecord121 ? this.userData.menuAccessMap.IPfrmIpRecord121.accessType : "N"
-                                    },
+                                    // Work in progress not functional yet
+                                    // {
+                                    //     "isVisible": this.userCanViewPage('IPfrmIpRecord121'),
+                                    //     "name": lang.INPROCESS_INSPECTION_MAINTENANCE,
+                                    //     "url": "app.ipmaintenance.ipmaintenancelist",
+                                    //     "accessType": this.userData.menuAccessMap.IPfrmIpRecord121 ? this.userData.menuAccessMap.IPfrmIpRecord121.accessType : "N"
+                                    // },
                                     {
                                         "isVisible": this.userCanViewPage('IPfrmIpOperationToCrit121'),
                                         "name": lang.OPERATION_COMMON_RELATION,
