@@ -3199,6 +3199,11 @@ class AppController extends ComponentController {
                             {
                             "name": lang.GENERAL,
                             "li": [{
+                                "name": lang.CLONE_DATA,
+                                "url": "app.accesscontrol.clonedata.exportdata",
+                                "isVisible": this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T",
+                                "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N"
+                            },{
                                 "name": lang.RECORD_LOCK,
                                 "url": "app.codemaintenance.recordlock.recordlockquery",
                                 "isVisible": this.userCanViewPage('ACfrmGLockFile326'),
@@ -3214,7 +3219,7 @@ class AppController extends ComponentController {
                                 "url": "app.accesscontrol.transactionlog.transactionlogquery",
                                 "isVisible": true,
                                 "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N"
-                            }
+                            }                            
                             ]
                             },
                             {
