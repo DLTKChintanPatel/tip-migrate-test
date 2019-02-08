@@ -1,3 +1,4 @@
+// LINT_TAG 938C54465B3A96F783D147AE78599CC46E6CF7C68A6FEA8787052C03339FFD0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,5 +52,11 @@ public class CaProcessResponseDTO extends BaseDTO{
     public void setIsCreateApprovalGroup(Boolean isCreateApprovalGroup) {
         this.isCreateApprovalGroup = isCreateApprovalGroup;
     }
+
+    @Override
+    public String toString() {
+        return "CaProcessResponseDTO{" + "caRecord=" + caRecord + ", calineCaCo=" + calineCaCo + ", calineCls=" + calineCls + ", isCreateApprovalGroup=" + isCreateApprovalGroup + '}';
+    }
   
+
 }

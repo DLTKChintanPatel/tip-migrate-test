@@ -1,4 +1,4 @@
-// LINT_TAG E9D1A5CEE8DE6FA99753A173D32C05EC3367620273F314195427864AAEB7F722
+// LINT_TAG 5C4203F6E730BB666D9F7726808B3450E0A3C80851CE9086FF32719EEFF9AFD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,8 @@ import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
+import com.tiptech.tipqadatamodel.domain.DmType;
+import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
@@ -21,6 +23,8 @@ import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMLowerLevelDocumentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormDmNumberRecordDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormDmNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -30,6 +34,10 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -1324,9 +1332,246 @@ public List<String> getPartsByDoc(long dmsn, String busUnit) {
         return resList;
     }
 
+    public List<FindFormDmNumberRecordDTO> getDmNumbersForFindForm(FindFormDmNumberRequestDTO request, List<String> businessUnitList, List<String> businessUnitListWithMBU) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT DISTINCT DM_DOCUMENT.DMSN, ");
+        sql.append("                DM_DOCUMENT.DOC_TITLE, ");
+        sql.append("                DM_DOCUMENT.DM_CATEGORY, ");
+        sql.append("                DM_DOCUMENT.DM_TYPE_CODE, ");
+        sql.append("                DM_DOCUMENT.DM_REFERENCE_DOC, ");
+        sql.append("                DM_DOCUMENT.FACTORY_CODE, ");
+        sql.append("                DM_DOCUMENT.LOCATION, ");
+        sql.append("                DM_DOCUMENT.DOC_REV ");
+        sql.append("FROM   DM_DOCUMENT ");
+        if (!StringHelper.isNullorEmpty(request.getKeyword())) {
+            sql.append("LEFT JOIN DM_DOCUMENT_TO_KEYWORD ON DM_DOCUMENT.DMSN = DM_DOCUMENT_TO_KEYWORD.DMSN ");
+            sql.append(" AND DM_DOCUMENT.BUSINESS_UNIT = DM_DOCUMENT_TO_KEYWORD.BUSINESS_UNIT ");
+        }
+        sql.append(" WHERE  DM_DOCUMENT.BUSINESS_UNIT IN (:businessUnitList) ");
+        sql.append(" AND  DM_DOCUMENT.DM_STATUS <> 'OBS' ");
 
+        if (request.getDmsn() != null) {
+            sql.append("AND ( DM_DOCUMENT.DMSN = :dmsn)");
+        }
 
+        if (!StringHelper.isNullorEmpty(request.getFactoryCode())) {
+            if (request.getFactoryCode().contains("%") || request.getFactoryCode().contains("_")) {
+                sql.append("AND ( DM_DOCUMENT.FACTORY_CODE like :factoryCode)");
+            } else {
+                sql.append("AND ( DM_DOCUMENT.FACTORY_CODE = :factoryCode)");
+            }
+        }
 
+        if (!StringHelper.isNullorEmpty(request.getLocation())) {
+            if (request.getLocation().contains("%") || request.getLocation().contains("_")) {
+                sql.append("AND ( DM_DOCUMENT.LOCATION like :location)");
+            } else {
+                sql.append("AND ( DM_DOCUMENT.LOCATION = :location)");
+            }
+        }
 
+        if (!StringHelper.isNullorEmpty(request.getDocTitle())) {
+            if (request.getDocTitle().contains("%") || request.getDocTitle().contains("_")) {
+                sql.append("AND ( DM_DOCUMENT.DOC_TITLE like :docTitle)");
+            } else {
+                sql.append("AND ( DM_DOCUMENT.DOC_TITLE = :docTitle)");
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(request.getDmCategory())) {
+            if (request.getDmCategory().contains("%") || request.getDmCategory().contains("_")) {
+                sql.append("AND ( DM_DOCUMENT.DM_CATEGORY like :dmCategory)");
+            } else {
+                sql.append("AND ( DM_DOCUMENT.DM_CATEGORY = :dmCategory)");
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(request.getDmTypeCode())) {
+            if (request.getDmTypeCode().contains("%") || request.getDmTypeCode().contains("_")) {
+                sql.append("AND ( DM_DOCUMENT.DM_TYPE_CODE like :dmTypeCode)");
+            } else {
+                sql.append("AND ( DM_DOCUMENT.DM_TYPE_CODE = :dmTypeCode)");
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(request.getDmReferenceDoc())) {
+            if (request.getDmReferenceDoc().contains("%") || request.getDmReferenceDoc().contains("_")) {
+                sql.append("AND ( DM_DOCUMENT.DM_REFERENCE_DOC like :dmReferenceDoc)");
+            } else {
+                sql.append("AND ( DM_DOCUMENT.DM_REFERENCE_DOC = :dmReferenceDoc)");
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(request.getKeyword())) {
+            if (request.getKeyword().contains("%") || request.getKeyword().contains("_")) {
+                sql.append("AND ( DM_DOCUMENT_TO_KEYWORD.KEYWORD like :keyword)");
+            } else {
+                sql.append("AND ( DM_DOCUMENT_TO_KEYWORD.KEYWORD = :keyword)");
+            }
+        }
+        sql.append(" AND DM_DOCUMENT.DM_TYPE_CODE IN (SELECT DISTINCT DM_TYPE_CODE FROM DM_TYPE_HIST WHERE BUSINESS_UNIT in (:businessUnitListWithMBU)) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameterList("businessUnitListWithMBU", businessUnitListWithMBU);
+
+        if (request.getDmsn() != null) {
+            query.setParameter("dmsn", request.getDmsn());
+        }
+
+        if (!StringHelper.isNullorEmpty(request.getFactoryCode())) {
+            query.setParameter("factoryCode", request.getFactoryCode());
+        }
+
+        if (!StringHelper.isNullorEmpty(request.getLocation())) {
+            query.setParameter("location", request.getLocation());
+        }
+
+        if (!StringHelper.isNullorEmpty(request.getDocTitle())) {
+            query.setParameter("docTitle", request.getDocTitle());
+        }
+
+        if (!StringHelper.isNullorEmpty(request.getDmCategory())) {
+            query.setParameter("dmCategory", request.getDmCategory());
+        }
+
+        if (!StringHelper.isNullorEmpty(request.getDmTypeCode())) {
+            query.setParameter("dmTypeCode", request.getDmTypeCode());
+        }
+
+        if (!StringHelper.isNullorEmpty(request.getDmReferenceDoc())) {
+            query.setParameter("dmReferenceDoc", request.getDmReferenceDoc());
+        }
+
+        if (!StringHelper.isNullorEmpty(request.getKeyword())) {
+            query.setParameter("keyword", request.getKeyword());
+        }
+
+        List<Object[]> queryResult = query.list();
+        List<FindFormDmNumberRecordDTO> response = new ArrayList();
+        for (Object[] element : queryResult) {
+            FindFormDmNumberRecordDTO record = new FindFormDmNumberRecordDTO(element);
+            response.add(record);
+        }
+        return response;
+    }
+    
+    public List<DmTypeHist> getDmTypeHistList(List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<DmTypeHist> criteria = builder.createQuery(DmTypeHist.class);
+        Root<DmTypeHist> root = criteria.from(DmTypeHist.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<DmTypeHist> dmTypeHistList = session.createQuery(criteria).getResultList();
+        return dmTypeHistList;
+    }
+    
+    public List<DmType> getDmTypeList(List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<DmType> criteria = builder.createQuery(DmType.class);
+        Root<DmType> root = criteria.from(DmType.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<DmType> dmTypeList = session.createQuery(criteria).getResultList();
+        return dmTypeList;
+    }
+    
+    public List<DmType> getDmTypeList(String dmTypeCode, String typeDesc, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<DmType> criteria = builder.createQuery(DmType.class);
+        Root<DmType> root = criteria.from(DmType.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+
+        if (!StringHelper.isNullorEmpty(dmTypeCode)) {
+            if (dmTypeCode.contains("%") || dmTypeCode.contains("_")) {
+                predicates.add(builder.like(root.get("dmTypeCode"), dmTypeCode));
+            } else {
+                predicates.add(builder.equal(root.get("dmTypeCode"), dmTypeCode));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(typeDesc)) {
+            if (typeDesc.contains("%") || typeDesc.contains("_")) {
+                predicates.add(builder.like(root.get("typeDesc"), typeDesc));
+            } else {
+                predicates.add(builder.equal(root.get("typeDesc"), typeDesc));
+            }
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<DmType> dmTypeList = session.createQuery(criteria).getResultList();
+        return dmTypeList;
+    }
+    
+    public DmDocument getDmDocumentRecord(long dmsn, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<DmDocument> criteria = builder.createQuery(DmDocument.class);
+        Root<DmDocument> root = criteria.from(DmDocument.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("dmsn"), dmsn));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        DmDocument dmDocument =(DmDocument) session.createQuery(criteria).uniqueResult();
+        return dmDocument;
+    }
+    
+    public List<DmDocument> getDmEscalationList(String dmTypeCode, Long dmsn, Date nextEscDateFrom, Date nextEscDateTo, List<String> selectedStatus, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<DmDocument> criteria = builder.createQuery(DmDocument.class);
+        Root<DmDocument> root = criteria.from(DmDocument.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+
+        if (!StringHelper.isNullorEmpty(dmTypeCode)) {
+            if (dmTypeCode.contains("%") || dmTypeCode.contains("_")) {
+                predicates.add(builder.like(root.get("dmTypeCode"), dmTypeCode));
+            } else {
+                predicates.add(builder.equal(root.get("dmTypeCode"), dmTypeCode));
+            }
+        }
+
+        if (dmsn != null) {
+            predicates.add(builder.equal(root.get("dmsn"), dmsn));
+        }
+
+        if (nextEscDateFrom != null) {
+            predicates.add(builder.greaterThanOrEqualTo(root.<Date>get("nextEscDate"), nextEscDateFrom));
+        }
+
+        if (nextEscDateTo != null) {
+            predicates.add(builder.lessThanOrEqualTo(root.<Date>get("nextEscDate"), nextEscDateTo));
+        }
+
+        if (selectedStatus != null && selectedStatus.size() > 0) {
+            predicates.add(builder.in(root.get("dmStatus")).value(selectedStatus));
+        }
+        List<DmTypeHist> dmTypeHistList = getDmTypeHistList(businessUnitList);
+        List<String> typeList = new ArrayList<>();
+        dmTypeHistList.forEach((type) -> {
+            typeList.add(type.getDmTypeCode());
+         });
+        predicates.add(builder.in(root.get("dmTypeCode")).value(typeList));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()]))).orderBy(builder.asc(root.get("dmsn")));
+        List<DmDocument> dmEscalationList = session.createQuery(criteria).getResultList();
+        return dmEscalationList;
+    }
 
 }

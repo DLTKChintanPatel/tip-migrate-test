@@ -1,3 +1,4 @@
+// LINT_TAG 45C13F2EBE672428A7A9D5726854D2F685CBB9CC2C51806CDF18E761DC2D4784
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +28,7 @@ import com.tiptech.tipqaservices.service.SupplierPerformanceReportService;
 import com.tiptech.tipqaservices.service.SupplierPerformanceService;
 import com.tiptech.tipqaservices.service.SupplierRatingAgentService;
 import com.tiptech.tipqaservices.service.SupplierRatingService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -77,6 +79,7 @@ public class SupplierPerformanceController {
      * @param req SupplierPerformanceRequestDTO
      * @return SupplierPerformanceResponseDTO
      */
+    @Loggable
     @RequestMapping(value = "/SupplierPerformance/calculateSupplierRating", method = RequestMethod.PUT)
     public @ResponseBody
     SupplierPerformanceResponseDTO calculateSupplierRating(@RequestBody SupplierPerformanceRequestDTO req) {
@@ -150,7 +153,7 @@ public class SupplierPerformanceController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "/SupplierPerformance/validateSupplier", method = RequestMethod.PUT)
     public @ResponseBody
     SupplierNameResponseDTO validateSupplier(@RequestBody SupplierNameRequestDTO req) {
@@ -198,7 +201,7 @@ public class SupplierPerformanceController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "/SupplierPerformance/getCurrentRatings", method = RequestMethod.PUT)
     public @ResponseBody
     SupplierRatingDTO getCurrentRating(@RequestBody BaseSupplierRequestDTO req) {
@@ -214,7 +217,7 @@ public class SupplierPerformanceController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "/SupplierPerformance/getRatingHistory", method = RequestMethod.PUT)
     public @ResponseBody
     SupplierRatingListDTO getRatingHistory(@RequestBody SupplierRatingHistoryRequestDTO req) {

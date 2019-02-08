@@ -1,3 +1,4 @@
+// LINT_TAG 2FAB88BD4AC6B7F7272DA61C10BE0826177DA85E86EF031DC01C98EB1BD587A3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +31,11 @@ public class SrPnCertListDTO extends BaseDTO{
 
     public void setRefreshGrid(boolean refreshGrid) {
         this.refreshGrid = refreshGrid;
+    }
+
+    @Override
+    public String toString() {
+        return "SrPnCertListDTO{" + "pnCertifications=" + pnCertifications + ", refreshGrid=" + refreshGrid + '}';
     }
     
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 62F458AC0E62693CB2519B09C2695DF85D5510997B692892953E9D962A4637FD
+// LINT_TAG D23F93EDF708BF13D6BB53C46CCB1705CBF916E7BDD3342BB0D782CD1CEB901A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -150,6 +150,11 @@ public class RiPriority  extends DomainBase {
     
     public void setProject(String project) {
         this.project = project;
+    }
+
+    @Override
+    public String toString() {
+        return "RiPriority{" + "riPriorityPk=" + riPriorityPk + ", partNumber=" + partNumber + ", poNumber=" + poNumber + ", lineNumber=" + lineNumber + ", dateAdded=" + dateAdded + ", addedBy=" + addedBy + ", clearDate=" + clearDate + ", editDate=" + editDate + ", editBy=" + editBy + ", inspPriority=" + inspPriority + ", businessUnit=" + businessUnit + ", riPrioritySn=" + riPrioritySn + ", project=" + project + '}';
     }
 
 

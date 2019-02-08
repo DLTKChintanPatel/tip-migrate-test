@@ -1,4 +1,4 @@
-// LINT_TAG 56C9940D3CD98D588BF9E99FBB0E549ECBA6BD4DC6B65E77B7D678021DF95B82
+// LINT_TAG 3473E073FA75037622992DA943C03506D01810A47B45EBCF7EDE9EB47A8DB143
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -103,6 +103,11 @@ public class AmAuditToComm  extends DomainBase {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    @Override
+    public String toString() {
+        return "AmAuditToComm{" + "amAuditToCommPk=" + amAuditToCommPk + ", amsn=" + amsn + ", commRefNum=" + commRefNum + ", businessUnit=" + businessUnit + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", origBusinessUnit=" + origBusinessUnit + ", description=" + description + '}';
     }
 
 

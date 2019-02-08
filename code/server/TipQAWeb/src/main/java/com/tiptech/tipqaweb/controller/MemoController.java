@@ -1,8 +1,10 @@
+// LINT_TAG 8EBDE649AF704271CC8EE1D1A03418451E329746B6D045F5A70DE7D39047B2A8
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.service.MemoService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -53,7 +55,7 @@ public class MemoController {
         }
         return resp;
     }
-    
+    @Loggable
     @RequestMapping(value = "/getMemoText", method = RequestMethod.PUT)
     public @ResponseBody MemoResponseDTO getMemoText(@RequestBody MemoRequestDTO req) {
         MemoResponseDTO resp = null;

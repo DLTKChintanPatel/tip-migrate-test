@@ -1,3 +1,4 @@
+// LINT_TAG 1DAD03BFDBCC1C590CAD0C6A01C07D1665ABA929E4793EC95D41CE601A2EE73F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +11,6 @@ import com.tiptech.tipqadatamodel.domain.CaHumanFactorCategory;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
-import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
@@ -211,4 +211,11 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
     public void setCaHumanFactorCategoryList(List <CaHumanFactorCategory> caHumanFactorCategoryList) {
         this.caHumanFactorCategoryList = caHumanFactorCategoryList;
     }
+
+    @Override
+    public String toString() {
+        return "CorrectiveActionResponseDTO{" + "caResults=" + caResults + ", recordAlreadyLocked=" + recordAlreadyLocked + ", caTypes=" + caTypes + ", caDocuments=" + caDocuments + ", CaCategories=" + CaCategories + ", caProcessCodes=" + caProcessCodes + ", caDefectLocation=" + caDefectLocation + ", caCode=" + caCode + ", caCauseCodes=" + caCauseCodes + ", riskAssessmentLevels=" + riskAssessmentLevels + ", calineD=" + calineD + ", calineCaCo=" + calineCaCo + ", caTaskPlan=" + caTaskPlan + ", CaClosure=" + CaClosure + ", subtierSuppliers=" + subtierSuppliers + ", factoryCodes=" + factoryCodes + ", caPwadmin=" + caPwadmin + ", gFracasIdentifierList=" + gFracasIdentifierList + ", gPartCriticalityList=" + gPartCriticalityList + ", caHumanFactorCategoryList=" + caHumanFactorCategoryList + '}';
+    }
+    
+    
 }

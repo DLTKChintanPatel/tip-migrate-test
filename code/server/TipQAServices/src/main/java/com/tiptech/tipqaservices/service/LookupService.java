@@ -1,4 +1,4 @@
-// LINT_TAG B7361F077F305D0594A60F22209D0E1EB9E9B3C9657C87FF75C599B6F9E00517
+// LINT_TAG 3971BC2C852E8E3EB6F82CC96D76474F2C44CF59F4D09CBCBF6E3ACF1079EFA3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
+import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.DepartmentDAO;
@@ -104,6 +105,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormDefectLocationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDispositionCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormDmNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
@@ -191,6 +193,9 @@ import com.tiptech.tipqaservices.dto.ComplaintCodeFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintCodeFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.ComplaintFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintFindFormResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormDmNumberResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormDmTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.FindFormDmTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeFindFormResponseDTO;
@@ -364,6 +369,9 @@ public class LookupService {
     
     @Autowired
     private TmCodeMaintDAO tmCodeMaintDAO;
+    
+    @Autowired
+    private DMDocumentDAO dmDocumentDao;
     
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
@@ -1049,6 +1057,22 @@ public class LookupService {
         TmCourseTemplateListResponseDTO response = new TmCourseTemplateListResponseDTO();
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setTmCourseTemplateList(tmCodeMaintDAO.getTmCourseTemplateList(request.getBusinessUnit(), request.getCourseId() , request.getCourseDesc(), null));
+        return response;
+    }
+    
+    public FindFormDmNumberResponseDTO getDmNumberList(FindFormDmNumberRequestDTO request) {
+        FindFormDmNumberResponseDTO response = new FindFormDmNumberResponseDTO();
+        List<String> businessUnits = new ArrayList<>(1);
+        List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        businessUnits.add(request.getBusinessUnit());
+        response.setDmDocumentList(dmDocumentDao.getDmNumbersForFindForm(request, businessUnits, businessUnitsWithMBU));
+        return response;
+    }
+    
+    public FindFormDmTypeResponseDTO getDmTypeList(FindFormDmTypeRequestDTO request) {
+        FindFormDmTypeResponseDTO response = new FindFormDmTypeResponseDTO();
+        List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setDmTypeList(dmDocumentDao.getDmTypeList(request.getDmTypeCode(), request.getTypeDesc(), businessUnitsWithMBU));
         return response;
     }
 }

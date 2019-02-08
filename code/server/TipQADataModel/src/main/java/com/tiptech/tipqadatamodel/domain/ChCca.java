@@ -1,4 +1,4 @@
-// LINT_TAG D4CFF61B34B4634677037ED36F7345E3F1DC622A5EEAC3401F79A5561F051165
+// LINT_TAG 31F04BA730B41404BD7D268F7B361C55EE01FE14CC44A44DB8BCDF7C8E12DDE9
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -289,6 +289,11 @@ public class ChCca  extends DomainBase {
 
     public void setPreventiveActionDescription(String preventiveActionDescription) {
         this.preventiveActionDescription = preventiveActionDescription;
+    }
+
+    @Override
+    public String toString() {
+        return "ChCca{" + "chCcaPk=" + chCcaPk + ", chsn=" + chsn + ", businessUnit=" + businessUnit + ", correctCode=" + correctCode + ", causeCode=" + causeCode + ", correctMtsn=" + correctMtsn + ", causeMtsn=" + causeMtsn + ", preventMtsn=" + preventMtsn + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", attachGrpCause=" + attachGrpCause + ", attachGrpCorr=" + attachGrpCorr + ", attachGrpPrev=" + attachGrpPrev + ", popupComplete=" + popupComplete + ", revision=" + revision + ", isPopupRevised=" + isPopupRevised + ", isCauseTextRevised=" + isCauseTextRevised + ", isCauseAttachmentRevised=" + isCauseAttachmentRevised + ", isCaTextRevised=" + isCaTextRevised + ", isCaAttachmentRevised=" + isCaAttachmentRevised + ", isPaTextRevised=" + isPaTextRevised + ", isPaAttachmentRevised=" + isPaAttachmentRevised + ", chLetter=" + chLetter + ", chLetterOrd=" + chLetterOrd + ", isLetterDeleted=" + isLetterDeleted + ", causeDescription=" + causeDescription + ", correctiveActionDescription=" + correctiveActionDescription + ", preventiveActionDescription=" + preventiveActionDescription + '}';
     }
 
 }

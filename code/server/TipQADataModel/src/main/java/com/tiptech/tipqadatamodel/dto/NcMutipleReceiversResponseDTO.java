@@ -1,3 +1,4 @@
+// LINT_TAG CD09B1678AC1CFFEC5A5FB3AD10FC5EA948110A209F6F639A6145DE8AB150C92
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -206,6 +207,11 @@ public class NcMutipleReceiversResponseDTO {
 
     public void setLotQty(BigDecimal lotQty) {
         this.lotQty = lotQty;
+    }
+
+    @Override
+    public String toString() {
+        return "NcMutipleReceiversResponseDTO{" + "ncsn=" + ncsn + ", receiverNum=" + receiverNum + ", poNumber=" + poNumber + ", lineNumber=" + lineNumber + ", businessUnit=" + businessUnit + ", ncMultipleReceiversPk=" + ncMultipleReceiversPk + ", addedReceiverQty=" + addedReceiverQty + ", releaseNum=" + releaseNum + ", partNumber=" + partNumber + ", supplier=" + supplier + ", inspBy=" + inspBy + ", wdsProject=" + wdsProject + ", dateRec=" + dateRec + ", dateInsp=" + dateInsp + ", dueDate=" + dueDate + ", dateCompleted=" + dateCompleted + ", lotQty=" + lotQty + '}';
     }
    
     

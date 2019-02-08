@@ -1,4 +1,4 @@
-// LINT_TAG 823C4580E74E22CD93B88507B0AB728E400C0A3E3859B40B90A941278EC755EB
+// LINT_TAG 4CB0266DC90B4495337A40DDCC3F36D4037394BFCDFBBFD863E9E42850B17247
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.dto.ClassCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CloneDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeClauseCodeRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeClauseCodeRelationListResponseDTO;
@@ -330,6 +331,7 @@ import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
 import com.tiptech.tipqaservices.service.FactoryService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -395,7 +397,8 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
+    @Loggable
     @RequestMapping(value = "/cm/listCommodityCodes", method = RequestMethod.PUT)
     public CommCodeListResponseDTO listCommodityCodes(@RequestBody ListCommCodeRequestDTO req) {
         CommCodeListResponseDTO response = null;
@@ -411,7 +414,8 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
+    @Loggable
     @RequestMapping(value = "/cm/listPartGroups", method = RequestMethod.PUT)
     public PartGroupListResponseDTO listPartGroups(@RequestBody PartGroupListRequestDTO req) {
         PartGroupListResponseDTO response = null;
@@ -427,7 +431,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "/cm/listClauseCodes", method = RequestMethod.PUT)
     public ClauseCodeListResponseDTO listClauseCodes(@RequestBody ClauseCodeListRequestDTO req) {
         ClauseCodeListResponseDTO response = null;
@@ -1538,7 +1542,7 @@ public class CommonCodeMaintController {
             logger.error(e.getMessage(), e);
         }
     }
-
+    @Loggable
     @RequestMapping(value = "/cm/getLocationCodeList", method = RequestMethod.PUT)
     public LocationCodeListResponseDTO getLocationCodeList(@RequestBody LocationCodeListRequestDTO request) {
         LocationCodeListResponseDTO response = null;
@@ -3453,10 +3457,10 @@ public class CommonCodeMaintController {
     }
 
     @RequestMapping(value = "/cm/getAllTablesName", method = RequestMethod.PUT)
-    public List<String> getAllTablesName() {
+    public List<String> getAllTablesName(String fieldName) {
         List<String> list= new ArrayList<String>();
         try {            
-                list = commonCodeMaintService.getAllTablesName();
+                list = commonCodeMaintService.getAllTablesName(fieldName);
             
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -3499,5 +3503,14 @@ public class CommonCodeMaintController {
             return response;
         }
         return response;
+    }
+    
+    @RequestMapping(value = "/cm/cloneDataExport", method = RequestMethod.PUT)
+    public void cloneDataExport(@RequestBody CloneDataRequestDTO request) {
+        try {
+            commonCodeMaintService.cloneDataExport(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+        }
     }
 }

@@ -1,3 +1,4 @@
+// LINT_TAG 14AF50047ED2A6875DCC9221B90846106BAEF044ED39FDC17E956CC54B726A34
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -300,6 +301,11 @@ public class SmCreateOrUpdateRequestDTO {
         result = true;
 
         return result;
+    }
+
+    @Override
+    public String toString() {
+        return "SmCreateOrUpdateRequestDTO{" + "loginId=" + loginId + ", isSmCreating=" + isSmCreating + ", isSmUpdating=" + isSmUpdating + ", isCommentsRevised=" + isCommentsRevised + ", VNumber=" + VNumber + ", VName=" + VName + ", VStatus=" + VStatus + ", MRP_Status=" + MRP_Status + ", parentVNumber=" + parentVNumber + ", VLastRec=" + VLastRec + ", poYrToDateAmt=" + poYrToDateAmt + ", prevsYrPoTotalAmt=" + prevsYrPoTotalAmt + ", SrCategory=" + SrCategory + ", subtierType=" + subtierType + ", appliesToFracas=" + appliesToFracas + ", toolMfgOnly=" + toolMfgOnly + ", VType=" + VType + ", businessUnit=" + businessUnit + ", dateLastLogin=" + dateLastLogin + ", pymntYrToDateAmt=" + pymntYrToDateAmt + ", supplierMtsn=" + supplierMtsn + ", isSupplierViewOnly=" + isSupplierViewOnly + ", comments=" + comments + ", attachmentGrp=" + attachmentGrp + ", RStatus=" + RStatus + ", supplierStatus=" + supplierStatus + ", fromHost=" + fromHost + ", manageSupplierBySiteCode=" + manageSupplierBySiteCode + ", defaultSiteCode=" + defaultSiteCode + '}';
     }
 
     

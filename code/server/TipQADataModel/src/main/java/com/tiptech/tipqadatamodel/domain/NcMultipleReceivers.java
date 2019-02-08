@@ -1,4 +1,4 @@
-// LINT_TAG A2C890952FDF052D49E53EEA1616E7C3BA7491ECB9F6EEC71A04AFDE5310F849
+// LINT_TAG 1DD6DE10AC6EADD534C1C671AF39B556C84CA2996362CADF5FB7EB37822507DC
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -109,6 +109,11 @@ public class NcMultipleReceivers  extends DomainBase {
 
     public void setLotQty(BigDecimal lotQty) {
         this.lotQty = lotQty;
+    }
+
+    @Override
+    public String toString() {
+        return "NcMultipleReceivers{" + "ncMultipleReceiversPk=" + ncMultipleReceiversPk + ", ncsn=" + ncsn + ", receiverNum=" + receiverNum + ", poNumber=" + poNumber + ", lineNumber=" + lineNumber + ", businessUnit=" + businessUnit + ", addedReceiverQty=" + addedReceiverQty + ", releaseNum=" + releaseNum + ", lotQty=" + lotQty + '}';
     }
     
     

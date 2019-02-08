@@ -1,3 +1,4 @@
+// LINT_TAG 9E5CF2E1C375C1F45825C0A447899B1BB4B2E5555D1B62F97A3BF92C43AFEEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +9,6 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CapabilityCodesListResponseDTO;
 import com.tiptech.tipqaservices.dto.CodeCreateRequestDTO;
-import com.tiptech.tipqaservices.dto.CodeDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeUpdateResponseDTO;
@@ -19,6 +19,7 @@ import com.tiptech.tipqaservices.dto.SupplierStatusCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierTypeListingResponseDTO;
 import com.tiptech.tipqaservices.dto.SurveyApprovalListingResponseDTO;
 import com.tiptech.tipqaservices.service.ConfigurationService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,7 +39,8 @@ public class ConfigurationController {
 
     @Autowired
     ConfigurationService configurationService;
-
+    
+    @Loggable
     @RequestMapping(value = "/configuration/capability/list", method = RequestMethod.PUT)
     public CapabilityCodesListResponseDTO getCapabilityCodeList(@RequestBody CodeRequestDTO req) {
         CapabilityCodesListResponseDTO response = null;
@@ -279,7 +281,7 @@ public class ConfigurationController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "/configuration/supplierStatus/list", method = RequestMethod.PUT)
     public SupplierStatusCodesListResponseDTO getSupplierStatusCodeList(@RequestBody CodeRequestDTO req) {
         SupplierStatusCodesListResponseDTO response = null;

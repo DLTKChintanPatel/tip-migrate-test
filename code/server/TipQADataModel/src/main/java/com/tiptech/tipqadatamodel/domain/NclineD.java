@@ -1,4 +1,4 @@
-// LINT_TAG 594E11481A057B0FDC8B6C02DB1FE5AD155DC4F0237DB2AC15F897210BEEDE24
+// LINT_TAG 1FEABCE676CD7F42574ECE4817FE92C6E645D936E0BBC8C271DEA27849FDABC0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -381,6 +381,12 @@ public class NclineD  extends DomainBase {
     public void setNcInvestigation(String ncInvestigation) {
         this.ncInvestigation = ncInvestigation;
     }
+
+    @Override
+    public String toString() {
+        return "NclineD{" + "nclineDPk=" + nclineDPk + ", ncsn=" + ncsn + ", ncLetter=" + ncLetter + ", lineNumber=" + lineNumber + ", causeCode=" + causeCode + ", disposition=" + disposition + ", loginid=" + loginid + ", lineQty=" + lineQty + ", dispMtsn=" + dispMtsn + ", dresp=" + dresp + ", ndate=" + ndate + ", dispPn=" + dispPn + ", dispPnSn=" + dispPnSn + ", childDocNcsn=" + childDocNcsn + ", ncLetterOrd=" + ncLetterOrd + ", popupComplete=" + popupComplete + ", attachmentGrp=" + attachmentGrp + ", businessUnit=" + businessUnit + ", costOfQuality=" + costOfQuality + ", revision=" + revision + ", isTextRevised=" + isTextRevised + ", routeCode=" + routeCode + ", isPopupRevised=" + isPopupRevised + ", isAttachmentRevised=" + isAttachmentRevised + ", detailTaskPlanReq=" + detailTaskPlanReq + ", isLetterDeleted=" + isLetterDeleted + ", referenceDesignator=" + referenceDesignator + ", investigationMtsn=" + investigationMtsn + ", attachmentGrpInvestigation=" + attachmentGrpInvestigation + ", isInvestTextRevised=" + isInvestTextRevised + ", isInvestAttachmentRevised=" + isInvestAttachmentRevised + ", splitToNcnumber=" + splitToNcnumber + ", subtierSupplier=" + subtierSupplier + ", letterAndLine=" + letterAndLine + ", dispDescription=" + dispDescription + ", ncInvestigation=" + ncInvestigation + '}';
+    }
+    
 }
 
 

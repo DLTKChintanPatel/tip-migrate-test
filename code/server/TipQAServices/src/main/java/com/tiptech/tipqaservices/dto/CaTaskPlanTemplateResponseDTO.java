@@ -1,3 +1,4 @@
+// LINT_TAG B03C368DE601960F1DBB0ACBB1662C839AAF95AB2EE7100DCBCB27B7F410503F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +34,11 @@ public class CaTaskPlanTemplateResponseDTO{
     
     public void setTaskPlanTemplateLower(List<CaTaskPlanTemplateLowerDTO> CaTaskPlanTemplateLower){
         this.CaTaskPlanTemplateLower = CaTaskPlanTemplateLower;
+    }
+
+    @Override
+    public String toString() {
+        return "CaTaskPlanTemplateResponseDTO{" + "CaTaskPlanTemplateUpper=" + CaTaskPlanTemplateUpper + ", CaTaskPlanTemplateLower=" + CaTaskPlanTemplateLower + '}';
     }
 
 

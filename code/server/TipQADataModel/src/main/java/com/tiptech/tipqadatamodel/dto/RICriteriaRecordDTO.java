@@ -1,4 +1,4 @@
-// LINT_TAG 2FCABB409887969CF422D9E4E0D14D80ABE45C216AD4DA700F12E919DAB4CDBF
+// LINT_TAG CEBE4EF5F5ACCF35030D3FF130252A1999C2F7BA218C367FBEA889B196CB1983
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -559,5 +559,11 @@ public class RICriteriaRecordDTO {
     public void setSpcCritSn(Long spcCritSn) {
         this.spcCritSn = spcCritSn;
     }
+
+    @Override
+    public String toString() {
+        return "RICriteriaRecordDTO{" + "critCode=" + critCode + ", planCode=" + planCode + ", inspectionLevel=" + inspectionLevel + ", aql=" + aql + ", sampleSize=" + sampleSize + ", defectLocation=" + defectLocation + ", skillLevel=" + skillLevel + ", revisionDate=" + revisionDate + ", critSn=" + critSn + ", critRev=" + critRev + ", riResultPk=" + riResultPk + ", faiComplete=" + faiComplete + ", currentLevel=" + currentLevel + ", passQty=" + passQty + ", failQty=" + failQty + ", defectCode=" + defectCode + ", critType=" + critType + ", operationStatus=" + operationStatus + ", originatingBusinessUnit=" + originatingBusinessUnit + ", childNcsn=" + childNcsn + ", rejectQty=" + rejectQty + ", resultMtsn=" + resultMtsn + ", resultText=" + resultText + ", resultAttachmentGrp=" + resultAttachmentGrp + ", loginId=" + loginId + ", faiResultTrace=" + faiResultTrace + ", componentPartDesc=" + componentPartDesc + ", ncStatus=" + ncStatus + ", serialNum=" + serialNum + ", piece=" + piece + ", measure=" + measure + ", measurementType=" + measurementType + ", attribute=" + attribute + ", actionCode=" + actionCode + ", findingCode=" + findingCode + ", riNumResultPk=" + riNumResultPk + ", numCritType=" + numCritType + ", critDesc=" + critDesc + ", classification=" + classification + ", measurementReq=" + measurementReq + ", componentPartNumber=" + componentPartNumber + ", referenceLocation=" + referenceLocation + ", whoModified=" + whoModified + ", instMtsn=" + instMtsn + ", attachmentGrp=" + attachmentGrp + ", attachmentGrpTemplate=" + attachmentGrpTemplate + ", attachmentGrpViewable=" + attachmentGrpViewable + ", specMin=" + specMin + ", target=" + target + ", specMax=" + specMax + ", units2=" + units2 + ", minDecimalPrecision=" + minDecimalPrecision + ", preloadQtyType=" + preloadQtyType + ", numberRowsPerPiece=" + numberRowsPerPiece + ", toleranceType=" + toleranceType + ", spcCritSn=" + spcCritSn + ", hasBeenOverridden=" + hasBeenOverridden + ", overrideComments=" + overrideComments + ", overrideAttachmentGrp=" + overrideAttachmentGrp + ", whoApprovedOverride=" + whoApprovedOverride + '}';
+    }
+    
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG EC64474AD9C9988CC66239CEE190E63D073BEF8C1740547541D68C10F1DF23A7
+// LINT_TAG 1BD35EEB1F59B5FCA42A1BFF09B216CEABCF95955405020B36DB5F118828CF4D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -163,6 +163,12 @@ public class RiPriorityByInspDTO  extends DomainBase {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+    @Override
+    public String toString() {
+        return "RiPriorityByInspDTO{" + "inspPriority=" + inspPriority + ", receiverNum=" + receiverNum + ", poNumber=" + poNumber + ", lineNumber=" + lineNumber + ", lotQty=" + lotQty + ", location=" + location + ", partNumber=" + partNumber + ", supplier=" + supplier + ", supplierName=" + supplierName + ", dueDate=" + dueDate + ", dateRec=" + dateRec + ", inspStatus=" + inspStatus + ", wdsProject=" + wdsProject + ", siteCode=" + siteCode + ", risn=" + risn + ", businessUnit=" + businessUnit + '}';
+    }
+    
 }
 
 

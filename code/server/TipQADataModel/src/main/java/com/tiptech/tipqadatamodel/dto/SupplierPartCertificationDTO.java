@@ -1,3 +1,4 @@
+// LINT_TAG 1C94FEE0741AF4456198A4C84A695DECC7B2AD231D8B9CBC6C48A5EE0009409E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -198,6 +199,11 @@ public class SupplierPartCertificationDTO {
 
     public void setListIndex(int listIndex) {
         this.listIndex = listIndex;
+    }
+
+    @Override
+    public String toString() {
+        return "SupplierPartCertificationDTO{" + "srPnCertPk=" + srPnCertPk + ", supplierNumber=" + supplierNumber + ", partNumber=" + partNumber + ", partDescription=" + partDescription + ", certificationFlag=" + certificationFlag + ", loginId=" + loginId + ", changeDate=" + changeDate + ", businessUnit=" + businessUnit + ", siteCode=" + siteCode + ", pnCertMtsn=" + pnCertMtsn + ", pnCertAttachmentGrp=" + pnCertAttachmentGrp + ", pnCertRevCode=" + pnCertRevCode + ", skipLotApproved=" + skipLotApproved + ", mfgPartNumber=" + mfgPartNumber + ", hostOrganization=" + hostOrganization + ", commentText=" + commentText + ", commentTextChanged=" + commentTextChanged + ", isDeleting=" + isDeleting + ", isExistInDb=" + isExistInDb + ", listIndex=" + listIndex + '}';
     }
 
 }

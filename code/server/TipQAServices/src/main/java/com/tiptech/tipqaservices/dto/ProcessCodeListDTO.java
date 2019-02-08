@@ -1,3 +1,4 @@
+// LINT_TAG 7F02315D30B1DBD828AAD9C44B6533FB02FE07244264625E5118783355E72F1F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,5 +23,11 @@ public class ProcessCodeListDTO extends BaseDTO{
     public void setProcessCodesList(List<GProcessCodes> processCodesList) {
         this.processCodesList = processCodesList;
     }
+
+    @Override
+    public String toString() {
+        return "ProcessCodeListDTO{" + "processCodesList=" + processCodesList + '}';
+    }
+    
     
 }

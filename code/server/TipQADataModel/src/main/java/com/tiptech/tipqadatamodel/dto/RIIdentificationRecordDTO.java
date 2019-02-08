@@ -1,4 +1,4 @@
-// LINT_TAG BDE2B05F39DAD6030C8E3D0BF7FF9699EB360F730C0A2B3F503B1BA69460A817
+// LINT_TAG 897B44F8AF7D848B3940FCE309620F6A8A4903059214704556D74FA051FB4AD6
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiRecord;
@@ -118,6 +118,11 @@ public class RIIdentificationRecordDTO extends BaseDTO {
 
     public void setAuditCommentsText(String auditCommentsText) {
         this.auditCommentsText = auditCommentsText;
+    }
+
+    @Override
+    public String toString() {
+        return "RIIdentificationRecordDTO{" + "riRecord=" + riRecord + ", partIsOnHold=" + partIsOnHold + ", partDesc=" + partDesc + ", partCriticalityDesc=" + partCriticalityDesc + ", vname=" + vname + ", contractHeader=" + contractHeader + ", contractLineItem=" + contractLineItem + ", priorityRating=" + priorityRating + ", deliveryDateDetail=" + deliveryDateDetail + ", transactList=" + transactList + ", auditCommentsText=" + auditCommentsText + ", userAcceptedWarnings=" + userAcceptedWarnings + '}';
     }
 
 }

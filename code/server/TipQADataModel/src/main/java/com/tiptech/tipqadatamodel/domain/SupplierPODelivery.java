@@ -1,3 +1,4 @@
+// LINT_TAG F84618107B4CAA36A9DC1728E1614760BD21111F5748CCE67945EAD777238AC9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -233,4 +234,10 @@ public class SupplierPODelivery {
     public void calculatePartialCredit() {
         this.partialCredit = SupplierPODelivery.calculatePartialCredit(this.qtyOrdered, this.qtyReceived, this.qtyEarly, this.qtyLate);
     }
+
+    @Override
+    public String toString() {
+        return "SupplierPODelivery{" + "supplier=" + supplier + ", businessUnit=" + businessUnit + ", poNumber=" + poNumber + ", releaseNum=" + releaseNum + ", poLine=" + poLine + ", shipmentNum=" + shipmentNum + ", siteCode=" + siteCode + ", dateMrpPromised=" + dateMrpPromised + ", scheduleDate=" + scheduleDate + ", dateOrgPromised=" + dateOrgPromised + ", qtyOrdered=" + qtyOrdered + ", qtyReceived=" + qtyReceived + ", daysEarly=" + daysEarly + ", daysLate=" + daysLate + ", qtyEarly=" + qtyEarly + ", qtyLate=" + qtyLate + ", qtyOutstanding=" + qtyOutstanding + ", partialCredit=" + partialCredit + '}';
+    }
+    
 }

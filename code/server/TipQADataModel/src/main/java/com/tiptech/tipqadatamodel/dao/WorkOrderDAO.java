@@ -1,4 +1,4 @@
-// LINT_TAG DD3F52A12C8E326EB9EC005F349CA91AE412C74D4F42DFA62742A311BFCD0A62
+// LINT_TAG 20CF43CE9674DAAB8F8DC8F58797F1318D1799BD691D81C379330F9814AC76F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1073,8 +1073,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("      AND SFE_PRIORITY.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
         sb.append("WHERE G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
         
-        if(!StringHelper.isNullorEmpty(req.getWorkOrderStatus())){
-            sb.append(" AND (G_WORK_ORDERS.WORK_ORDER_STATUS = :workOrderStatus) \n ");
+        if(req.getWorkOrderStatus().size() > 0 ){
+            sb.append(" AND (G_WORK_ORDERS.WORK_ORDER_STATUS IN (:workOrderStatus)) \n ");
         }
         if(!StringHelper.isNullorEmpty(req.getRStatus())){
             sb.append("AND G_WORK_ORDERS.R_STATUS = :rStatus \n ");
@@ -1084,9 +1084,9 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append( ( req.getWorkOrder().contains("%") || req.getWorkOrder().contains("_") ) ? "LIKE" : "=" );
             sb.append(" :workOrder \n ");
         }
-        if ( !StringHelper.isNullorEmpty( req.getWorkOrderStatus() ) ) {
-            sb.append("AND G_WORK_ORDERS.WORK_ORDER_STATUS = :workOrderStatus \n ");
-        }
+//        if ( req.getWorkOrderStatus().size() > 0 ) {
+//            sb.append("AND G_WORK_ORDERS.WORK_ORDER_STATUS LIKE :workOrderStatus \n ");
+//        }
         if ( !StringHelper.isNullorEmpty( req.getWorkOrderType() ) ) {
             sb.append("AND G_WORK_ORDERS.WORK_ORDER_TYPE = :workOrderType \n ");
         }
@@ -1106,7 +1106,7 @@ public class WorkOrderDAO extends BaseDAO {
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sb.append("AND ROWNUM <= 1000 \n ");
         }
-        sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER \n ");
+        sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER");
         
         logger.debug( sb.toString() );
         //Get current session and create query:
@@ -1115,8 +1115,8 @@ public class WorkOrderDAO extends BaseDAO {
         //Add parameters in:
         query.setParameterList("businessUnitList", buList);
         //query.setParameter("businessUnit", req.getBusinessUnit());
-        if(!StringHelper.isNullorEmpty(req.getWorkOrderStatus())){
-            query.setParameter("workOrderStatus", req.getWorkOrderStatus());
+        if(req.getWorkOrderStatus().size() > 0){
+            query.setParameterList("workOrderStatus", req.getWorkOrderStatus());
         }
         if(!StringHelper.isNullorEmpty(req.getRStatus())){
             query.setParameter("rStatus", req.getRStatus());

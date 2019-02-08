@@ -1,4 +1,4 @@
-// LINT_TAG FB454D32307CBC9EBB091F8E9CB58D123A1F427C5336A1B49640349BC128EE12
+// LINT_TAG 2CF1DDEDB10C66B38E6F6CB227B7B25E6D9F3A3D9C16CADBA1AD8119F257694B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -313,6 +313,11 @@ public class RiMaster  extends DomainBase {
 
     public void setIsSamplingModified(Boolean isSamplingModified) {
         this.isSamplingModified = isSamplingModified;
+    }
+
+    @Override
+    public String toString() {
+        return "RiMaster{" + "riMasterPk=" + riMasterPk + ", partNumber=" + partNumber + ", partRevision=" + partRevision + ", supplier=" + supplier + ", manufacturer=" + manufacturer + ", useAsSkipLot=" + useAsSkipLot + ", lotsSkipped=" + lotsSkipped + ", skipFrequency=" + skipFrequency + ", lastSkipDate=" + lastSkipDate + ", lastSkipSn=" + lastSkipSn + ", lastInspection=" + lastInspection + ", overrideDays=" + overrideDays + ", qualLotsReq=" + qualLotsReq + ", qualLotsCompl=" + qualLotsCompl + ", qualDays=" + qualDays + ", useAsFirstRcpt=" + useAsFirstRcpt + ", firstDate=" + firstDate + ", forceFOnNextR=" + forceFOnNextR + ", changeDate=" + changeDate + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + ", skipWhoMod=" + skipWhoMod + ", skipDateMod=" + skipDateMod + ", skipRev=" + skipRev + ", frstRcptWhoMod=" + frstRcptWhoMod + ", frstRcptDateMod=" + frstRcptDateMod + ", frstRcptRev=" + frstRcptRev + ", allowSkipLotTmpl=" + allowSkipLotTmpl + ", skipChngReason=" + skipChngReason + ", partFamily=" + partFamily + ", siteCode=" + siteCode + ", isFirstReceiptModified=" + isFirstReceiptModified + ", isSkipLotModified=" + isSkipLotModified + ", isSamplingModified=" + isSamplingModified + '}';
     }
     
     

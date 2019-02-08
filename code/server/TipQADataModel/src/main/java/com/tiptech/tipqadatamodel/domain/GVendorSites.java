@@ -1,4 +1,4 @@
-// LINT_TAG E359F6DCD086A2B2BC8D3511FE84B80132321A47FCA68937C291FF7326A4604
+// LINT_TAG ACEF519C93242A2A903B3C4A930E6B9785F3BECC67443765477323F0BF502F1A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -601,6 +601,11 @@ public class GVendorSites  extends DomainBase {
 
     public void setDefaultInternalContact2(String defaultInternalContact2) {
         this.defaultInternalContact2 = defaultInternalContact2;
+    }
+
+    @Override
+    public String toString() {
+        return "GVendorSites{" + "GVendorSitesPk=" + GVendorSitesPk + ", VNumber=" + VNumber + ", siteCode=" + siteCode + ", businessUnit=" + businessUnit + ", add1=" + add1 + ", add2=" + add2 + ", add3=" + add3 + ", city=" + city + ", state=" + state + ", zip=" + zip + ", province=" + province + ", county=" + county + ", country=" + country + ", phone=" + phone + ", fax=" + fax + ", www=" + www + ", contact1=" + contact1 + ", contact1Phone=" + contact1Phone + ", contact1Email=" + contact1Email + ", contact2=" + contact2 + ", contact2Phone=" + contact2Phone + ", contact2Email=" + contact2Email + ", useForReports=" + useForReports + ", RStatus=" + RStatus + ", add4=" + add4 + ", add5=" + add5 + ", add6=" + add6 + ", VName2=" + VName2 + ", hostSiteId=" + hostSiteId + ", iacDCageCode=" + iacDCageCode + ", iacLbAnsiTi220=" + iacLbAnsiTi220 + ", iacLdDoDaac=" + iacLdDoDaac + ", iacLhEhibcc=" + iacLhEhibcc + ", iacUnDuns=" + iacUnDuns + ", iacEanUcc0=" + iacEanUcc0 + ", iacEanUcc1=" + iacEanUcc1 + ", iacEanUcc2=" + iacEanUcc2 + ", iacEanUcc3=" + iacEanUcc3 + ", iacEanUcc4=" + iacEanUcc4 + ", iacEanUcc5=" + iacEanUcc5 + ", iacEanUcc6=" + iacEanUcc6 + ", iacEanUcc7=" + iacEanUcc7 + ", iacEanUcc8=" + iacEanUcc8 + ", iacEanUcc9=" + iacEanUcc9 + ", entidDCageCode=" + entidDCageCode + ", entidLbAnsiTi220=" + entidLbAnsiTi220 + ", entidLdDoDaac=" + entidLdDoDaac + ", entidLhEhibcc=" + entidLhEhibcc + ", entidUnDuns=" + entidUnDuns + ", entidEanUcc0=" + entidEanUcc0 + ", entidEanUcc1=" + entidEanUcc1 + ", entidEanUcc2=" + entidEanUcc2 + ", entidEanUcc3=" + entidEanUcc3 + ", entidEanUcc4=" + entidEanUcc4 + ", entidEanUcc5=" + entidEanUcc5 + ", entidEanUcc6=" + entidEanUcc6 + ", entidEanUcc7=" + entidEanUcc7 + ", entidEanUcc8=" + entidEanUcc8 + ", entidEanUcc9=" + entidEanUcc9 + ", codeUsedForUid=" + codeUsedForUid + ", defaultInternalContact1=" + defaultInternalContact1 + ", defaultInternalContact2=" + defaultInternalContact2 + '}';
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 959C9FFD628BE428527A31A23D807DFD9BE542A1FC69D1902E6BCCEEE972D8F1
+// LINT_TAG 3C17C22FCA978CA3FD702081EDF5161BE27650F9C48FBF6B1AED012A26CB3FF7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1051,9 +1051,9 @@ public class ReceivingDAO extends BaseDAO {
 
         List<InspectionPlanDTO> response = new ArrayList<>();
 
-        if(!isNullorEmpty(request.getPartNumber())
-                && !isNullorEmpty(request.getSupplier())
-                && !isNullorEmpty(request.getPoNumber())) {
+//        if(!isNullorEmpty(request.getPartNumber())
+//                && !isNullorEmpty(request.getSupplier())
+//                && !isNullorEmpty(request.getPoNumber())) {
 
             StringBuilder sql = new StringBuilder(512);
             //CRIT_TYPE = 'S' - Specific
@@ -1147,7 +1147,7 @@ public class ReceivingDAO extends BaseDAO {
             qryResponse.stream().map((item) -> new InspectionPlanDTO(item)).forEachOrdered((dto) -> {
                 response.add(dto);
             });
-        }
+//        }
 
         return response;
     }

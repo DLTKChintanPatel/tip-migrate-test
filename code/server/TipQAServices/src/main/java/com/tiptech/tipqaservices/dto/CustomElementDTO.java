@@ -1,4 +1,4 @@
-// LINT_TAG 71931FECF36E41F50841A42F578AD14E26A3E03F906D909E66E7F4B5D26BAFB7
+// LINT_TAG A9443635DA06D947935DFF41E7538530318EA25DE031FF407CBF9A9A94239DC9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -171,5 +171,12 @@ public class CustomElementDTO extends BaseDTO{
     public void setAppliesToIp(String appliesToIp) {
         this.appliesToIp = appliesToIp;
     } 
+
+    @Override
+    public String toString() {
+        return "CustomElementDTO{" + "elementId=" + elementId + ", GUiElementsPk=" + GUiElementsPk + ", label=" + label + ", elementType=" + elementType + ", attributes=" + attributes + ", mruCapable=" + mruCapable + ", isRequired=" + isRequired + ", screenName=" + screenName + ", groupName=" + groupName + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", revision=" + revision + ", businessUnit=" + businessUnit + ", appliesToOperation=" + appliesToOperation + ", appliesToNc=" + appliesToNc + ", appliesToRi=" + appliesToRi + ", appliesToIp=" + appliesToIp + '}';
+    }
+    
+    
     
 }

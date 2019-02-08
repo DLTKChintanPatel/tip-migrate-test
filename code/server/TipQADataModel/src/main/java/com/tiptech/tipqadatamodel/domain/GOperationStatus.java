@@ -1,4 +1,4 @@
-// LINT_TAG A4CC8E555AA7FB01227FD1250851C6568DBC3A38784A535EDBF533F7D1737268
+// LINT_TAG 538563F62FD9B8D106D89DEEC431C383CBC4A9200E913EBF238DB6182FF1B32E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -280,6 +280,11 @@ public class GOperationStatus extends DomainBase {
 
     public void setRevision(long revision) {
         this.revision = revision;
+    }
+
+    @Override
+    public String toString() {
+        return "GOperationStatus{" + "gOperationStatusPk=" + gOperationStatusPk + ", statusCode=" + statusCode + ", statusCodeDesc=" + statusCodeDesc + ", riComplete=" + riComplete + ", ipComplete=" + ipComplete + ", gtComplete=" + gtComplete + ", amComplete=" + amComplete + ", businessUnit=" + businessUnit + ", appliesToAm=" + appliesToAm + ", appliesToGt=" + appliesToGt + ", appliesToIp=" + appliesToIp + ", appliesToRi=" + appliesToRi + ", excludeCriteriaReportsAm=" + excludeCriteriaReportsAm + ", excludeCriteriaReportsGt=" + excludeCriteriaReportsGt + ", excludeCriteriaReportsIp=" + excludeCriteriaReportsIp + ", excludeCriteriaReportsRi=" + excludeCriteriaReportsRi + ", suppressCriteriaMeasureAm=" + suppressCriteriaMeasureAm + ", suppressCriteriaMeasureGt=" + suppressCriteriaMeasureGt + ", suppressCriteriaMeasureIp=" + suppressCriteriaMeasureIp + ", suppressCriteriaMeasureRi=" + suppressCriteriaMeasureRi + ", rStatus=" + rStatus + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", revision=" + revision + '}';
     }
 
 }

@@ -1,3 +1,4 @@
+// LINT_TAG 45A90F3EA61B95F7D1590EC3D32C1FBEE3B3C7F26252E27DC2381B80C5A5E126
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,5 +23,11 @@ public class SupplierProcessCapabilityListResponseDTO extends BaseDTO{
     public void setSupplierProcessCapability(List<ProcessCapabilityDTO> supplierProcessCapability) {
         this.supplierProcessCapability = supplierProcessCapability;
     }
+
+    @Override
+    public String toString() {
+        return "SupplierProcessCapabilityListResponseDTO{" + "supplierProcessCapability=" + supplierProcessCapability + '}';
+    }
+    
 
 }

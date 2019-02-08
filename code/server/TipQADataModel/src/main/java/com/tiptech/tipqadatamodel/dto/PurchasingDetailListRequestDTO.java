@@ -1,3 +1,4 @@
+// LINT_TAG A5EF0C18F00B68FD5D06623B371AD85619AED2B38D9855230E7E04189AF25CF9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -344,4 +345,11 @@ public class PurchasingDetailListRequestDTO {
 
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "PurchasingDetailListRequestDTO{" + "poNumber=" + poNumber + ", poLine=" + poLine + ", partNumber=" + partNumber + ", altPartNumber=" + altPartNumber + ", mfgPartNumber=" + mfgPartNumber + ", supplierPartNumber=" + supplierPartNumber + ", supplier=" + supplier + ", siteCode=" + siteCode + ", partFamily=" + partFamily + ", partCriticalityCode=" + partCriticalityCode + ", commodityCode=" + commodityCode + ", partGroup=" + partGroup + ", routeCode=" + routeCode + ", dateScheduled=" + dateScheduled + ", dateOriginallyPromised=" + dateOriginallyPromised + ", dateProcessed=" + dateProcessed + ", poLineStatus=" + poLineStatus + ", inspRequired=" + inspRequired + ", planningStatus=" + planningStatus + ", purchaseType=" + purchaseType + ", contractHeader=" + contractHeader + ", contractLineItem=" + contractLineItem + ", priorityRating=" + priorityRating + ", transactionStatus=" + transactionStatus + ", rStatus=" + rStatus + ", businessUnit=" + businessUnit + ", masterBusinessUnit=" + masterBusinessUnit + ", loginId=" + loginId + ", releaseNumber=" + releaseNumber + ", shipmentNumber=" + shipmentNumber + ", dateMrpNeeded=" + dateMrpNeeded + ", internalUser=" + internalUser + ", supplierSiteCodeMap=" + supplierSiteCodeMap + ", manageSupplierBySiteCode=" + manageSupplierBySiteCode + '}';
+    }
+    
+    
 }

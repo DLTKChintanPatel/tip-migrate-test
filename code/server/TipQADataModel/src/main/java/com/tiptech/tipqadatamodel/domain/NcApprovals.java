@@ -1,4 +1,4 @@
-// LINT_TAG 239DDE94992B6F3E926F3403BFB4A9B87FFE766B7587940BEDF185C77659021C
+// LINT_TAG AE8953DBC41FD9A8EC2C53B7D2BA3C8B084A43FE933A9B7370A46470E9706E68
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -173,6 +173,11 @@ public class NcApprovals  extends DomainBase {
 
     public void setIsNew(String isNew) {
         this.isNew = isNew;
+    }
+
+    @Override
+    public String toString() {
+        return "NcApprovals{" + "ncApprovalsPk=" + ncApprovalsPk + ", ncType=" + ncType + ", approvalGroup=" + approvalGroup + ", disposition=" + disposition + ", asmntOrder=" + asmntOrder + ", applyToWa=" + applyToWa + ", applyToPopup=" + applyToPopup + ", businessUnit=" + businessUnit + ", locateCode=" + locateCode + ", dateModified=" + dateModified + ", whoModified=" + whoModified + ", isEdited=" + isEdited + ", isNew=" + isNew + ", isDelete=" + isDelete + '}';
     }
     
 }

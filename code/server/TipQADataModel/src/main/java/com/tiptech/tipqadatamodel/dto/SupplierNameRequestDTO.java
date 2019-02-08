@@ -1,3 +1,4 @@
+// LINT_TAG B3BA706895832E23F9EFE8EC3E4FD734C7CB0CF66F729FD30040F8793E214C86
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,4 +34,9 @@ public class SupplierNameRequestDTO extends BaseRequestDTO {
         return result;
     }
 
+    @Override
+    public String toString() {
+        return "SupplierNameRequestDTO{" + "supplier=" + supplier + '}';
+    }
+    
 }

@@ -1,3 +1,4 @@
+// LINT_TAG 6C304EB91125BEE8D3FCDD33B8A5E30917793892E44152FFB3EEA6BE3460DE58
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,5 +25,11 @@ public class AuditListResponseDTO extends BaseDTO{
     public void setAuditResponseDTO(List<AuditListResultDTO> auditResponseDTO) {
         this.auditResponseDTO = auditResponseDTO;
     }
+
+    @Override
+    public String toString() {
+        return "AuditListResponseDTO{" + "auditResponseDTO=" + auditResponseDTO + '}';
+    }
+    
 
 }
