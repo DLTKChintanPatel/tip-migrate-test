@@ -1,4 +1,4 @@
-// LINT_TAG D53FD0ACBE3D129FC3EE9E968114E3BB77DC2BBE243A2668E39E52278380E0A9
+// LINT_TAG D63F182911EA3CB9DD579272C4BE849DE5092DAC1797F605D7732127E3A6E6B0
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -600,8 +600,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             this.domain.currentSelectedRICriteria.overrideComments = overrideComments;
             this.domain.currentSelectedRICriteria.overrideAttachmentGrp = attachmentGrp;
             this.domain.currentSelectedRICriteria.whoApprovedOverride =  whoApproved;
-    }
-
+        } else {
+            this.domain.currentSelectedRICriteria.hasBeenOverridden = false;
+        }
     }
 
     processRIResultFields(field, value, e) {
