@@ -1,4 +1,4 @@
-// LINT_TAG B2F6CDE418CC958888F3886A4B6540ECF586CD689288974A2D4676C671BB6D40
+// LINT_TAG EB3CD445F617B6686CF66768AF9126986915BD2969EA214D63DE8ACE5DAC601A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -404,7 +404,7 @@ public class SubscriptionDAO extends BaseDAO {
 
         try {
             Criteria cr = session.createCriteria(CaSubscriptionRelation.class);
-            cr.add(Restrictions.eq("ncsn", req.getCasn()));
+            cr.add(Restrictions.eq("casn", req.getCasn()));
             cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
             cr.add(Restrictions.eq("loginid", req.getLoginId()));
             CaSubscriptionRelation relation = (CaSubscriptionRelation)cr.uniqueResult();
