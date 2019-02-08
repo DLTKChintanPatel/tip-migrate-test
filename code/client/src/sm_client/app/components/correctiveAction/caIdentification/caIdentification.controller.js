@@ -1,4 +1,4 @@
-// LINT_TAG 8F227D62CD7DDA42CAD699EF687E8DB8E4396CDEDDE4FAF176C54AFE4C9A0DA5
+// LINT_TAG AFECD714993318283EA1C7EA0B168D65374F3BA040F8DC19FB76189532DB4354
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -19,8 +19,8 @@ import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCent
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class CaIdentificationController extends CorrectiveActionController {
-    constructor(caIdentificationService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService) {
-        super('caIdentification', dataService, correctiveactiondomain, caIdentificationService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
+    constructor(caIdentificationService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile ) {
+        super('caIdentification', dataService, correctiveactiondomain, caIdentificationService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile );
         this.stateName = $state.current.name;
         this.state = $state;
         this.stateParams = $stateParams;

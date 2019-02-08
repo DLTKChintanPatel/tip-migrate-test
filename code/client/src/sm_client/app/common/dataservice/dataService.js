@@ -1,4 +1,4 @@
-// LINT_TAG 457ABD820919245FAEE64146D79D659C7388FEA3E6C978A6B2ACE021B32BA796
+// LINT_TAG 2E02CC67012C6BF4763AEA4BFF5C7F411DDE37375B62B05556CA472404BC5562
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1770,8 +1770,8 @@ class DataService {
         return this.doPut('ca/insertLinkedDocument', params);
     }
 
-    findPartCriticality(params) {
-        return this.doPut('find/partCriticality', params);
+    findPartCriticality(params, hideLoadPanel) {
+        return this.doPut('find/partCriticality', params, hideLoadPanel);
     }
 
     listPartCriticalities(params) {
@@ -2014,6 +2014,22 @@ class DataService {
 
     deleteNcSubscriptionRelation(params) {
         return this.doPut('subscription/deleteNcSubscriptionRelation', params);
+    }
+
+    getCaSubscriptionList(params) {
+        return this.doPut('subscription/getCaSubscriptionList', params);
+    }
+
+    updateCaSubscriptionRelation(params) {
+        return this.doPut('subscription/updateCaSubscriptionRelation', params);
+    }
+
+    saveCaSubscriptionRelation(params) {
+        return this.doPut('subscription/saveCaSubscriptionRelation', params);
+    }
+
+    deleteCaSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteCaSubscriptionRelation', params);
     }
 
     getNcKeyData(params) {
@@ -3476,8 +3492,8 @@ class DataService {
         return this.doPut('itemMaster/getItemMasterList', params);
     }
 
-    getItemMaster(params) {
-        return this.doPut('itemMaster/getItemMaster', params);
+    getItemMaster(params, hideLoadPanel) {
+        return this.doPut('itemMaster/getItemMaster', params, hideLoadPanel);
     }
 
     getOpportunityCountDataForItemMaster(params) {
@@ -6339,6 +6355,14 @@ class DataService {
 
     updateDmEscalationRecord(params) {
         return this.doPut('dm/updateDmEscalationRecord', params);
+    }
+
+    cloneDataExport(params) {
+        return this.doPut('cm/cloneDataExport', params);
+    }
+
+    checkRepairOrderClose(params) {
+        return this.doPut('cm/checkRepairOrderClose', params);
     }
 
     static factory($q, $http, restService) {

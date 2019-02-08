@@ -1,4 +1,4 @@
-// LINT_TAG 1EEDB54596744F5B353270BD49196F9302F04DFBC65B8FC032AE90A3C993AAC3
+// LINT_TAG E1FBC754C9E0833A8DA5C2CC8C1610C7353D1FA705579F71D57528A6D4FDB00E
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -145,6 +145,7 @@ import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscal
 import chVoidComplaint from './complaintHandling/chAdministration/chGeneral/chVoidComplaint/chVoidComplaint';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';
+import './workOrderTraveller/workOrderTraveller';
 
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
@@ -284,6 +285,7 @@ export default angular.module( 'app.components', [
     chEscalation.name,
     chVoidComplaint.name,
     'app.dmheaderpage',
-    'app.gtprocess'
+    'app.gtprocess',
+    'workordertraveller'
 ] )
     .controller( 'ComponentController', ComponentController );
