@@ -1,4 +1,4 @@
-// LINT_TAG 1571FFE797A6FA9A3CFCBE091B36E3E2394254DA692D753DCD6BEA38E49A14E7
+// LINT_TAG 1795EEECD4E10715EE8A8898E706B76FAF26EA73443021ABC6F779A7746B14B6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -403,7 +403,7 @@ public class ReceivingInspectionService {
                     numList.add(nr);
                 }
                 break;
-            case "P":
+            case "S":
                 long rowsPerPiece = 1;
                 if(dto.getNumberRowsPerPiece() != null) {
                     rowsPerPiece = dto.getNumberRowsPerPiece();
@@ -648,6 +648,7 @@ public class ReceivingInspectionService {
             case "%":
                 pq = new BigDecimal(dto.getPercentQty());
                 sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100), RoundingMode.CEILING);
+                break;
             case "F":
                 sampleSize = new BigDecimal(dto.getPercentQty());
                 break;
@@ -1685,7 +1686,8 @@ public class ReceivingInspectionService {
                     critReq.setCustomer(riRecord.getCustomerNumber());
                     critReq.setPartGroup(riRecord.getPartGroup());
                     critReq.setCommodity(riRecord.getCommRefNum());
-                    res = receivingDAO.getInspectionPlanForDefaultCriteria(session, buList, riSetup.getIgnorePartRev(), critReq);
+                    String parentBu = isNullorEmpty(gBusinessUnit.getParentBu())? businessUnit : gBusinessUnit.getParentBu();
+                    res = receivingDAO.getInspectionPlanForDefaultCriteria(session, buList, parentBu, riSetup.getIgnorePartRev(), critReq);
                 } else {
                     StringBuilder sb = new StringBuilder(184);
                     if(StringUtils.isNotEmpty(riSetup.getNoCritCmnt1())) {
