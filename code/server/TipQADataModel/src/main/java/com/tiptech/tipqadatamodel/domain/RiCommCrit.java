@@ -1,4 +1,4 @@
-// LINT_TAG 1CA06FE75781312F22AA9AF01F571484BEF87E5432791283D6B12789F8A4C667
+// LINT_TAG 1B7F3E0E9E1BA62B19F7B492659AA3EE22FF5659C960B06E3D6DD2005A698EB0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -531,6 +531,11 @@ public class RiCommCrit  extends DomainBase implements RiCommCritIntfc{
     @Override
     public void setPk(long pk) {
         this.riCommCritPk = riCommCritPk;
+    }
+
+    @Override
+    public String toString() {
+        return "RiCommCrit{" + "riCommCritPk=" + riCommCritPk + ", critCode=" + critCode + ", critRev=" + critRev + ", critDesc=" + critDesc + ", aql=" + aql + ", measurementReq=" + measurementReq + ", critDate=" + critDate + ", whoModified=" + whoModified + ", specMin=" + specMin + ", specMax=" + specMax + ", target=" + target + ", planCode=" + planCode + ", units2=" + units2 + ", firstarticle=" + firstarticle + ", lotByLot=" + lotByLot + ", classification=" + classification + ", inspectionLevel=" + inspectionLevel + ", periodicInsp=" + periodicInsp + ", percentQty=" + percentQty + ", skillLevel=" + skillLevel + ", instMtsn=" + instMtsn + ", engineering=" + engineering + ", appliesToCertify=" + appliesToCertify + ", critSn=" + critSn + ", sourceInsp=" + sourceInsp + ", spcCritSn=" + spcCritSn + ", attachmentGrp=" + attachmentGrp + ", businessUnit=" + businessUnit + ", approvedBy=" + approvedBy + ", dateApproved=" + dateApproved + ", critStatus=" + critStatus + ", accountability=" + accountability + ", referenceLocation=" + referenceLocation + ", attachmentGrpTemplate=" + attachmentGrpTemplate + ", negativeTolerance=" + negativeTolerance + ", bilateralTolerance=" + bilateralTolerance + ", positiveTolerance=" + positiveTolerance + ", measurementType=" + measurementType + ", toleranceType=" + toleranceType + ", preloadQtyType=" + preloadQtyType + ", numberRowsPerPiece=" + numberRowsPerPiece + ", attachmentGrpViewable=" + attachmentGrpViewable + ", gdtPrimary=" + gdtPrimary + ", gdtDescription=" + gdtDescription + ", toolNumbersRequired=" + toolNumbersRequired + ", minimumNumberToolsRequired=" + minimumNumberToolsRequired + ", allowAttributeSpecs=" + allowAttributeSpecs + ", defectLocation=" + defectLocation + ", minimumDecimalPrecision=" + minimumDecimalPrecision + ", isApprovedByModified=" + isApprovedByModified + ", isInstTextRevised=" + isInstTextRevised + ", instText=" + instText + '}';
     }
  
 }

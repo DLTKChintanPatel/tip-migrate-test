@@ -17,4 +17,9 @@ public class sfePwAdminResponseDTO extends BaseDTO{
         this.sfePwAdmin = sfePwAdmin;
     }
 
+    @Override
+    public String toString() {
+        return "sfePwAdminResponseDTO{" + "sfePwAdmin=" + sfePwAdmin + '}';
+    }
+
 }

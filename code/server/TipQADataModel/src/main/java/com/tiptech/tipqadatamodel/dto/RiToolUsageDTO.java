@@ -1,4 +1,4 @@
-// LINT_TAG CC20D74865ACD436E0FC3200D15ECFEFE91479CEED5651D72BE502AE6A8C907B
+// LINT_TAG B547965F1252A06CF936D7850FFD14EAB614669F3AAC461811E71199EC4474F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -174,4 +174,10 @@ public class RiToolUsageDTO extends RequestDTO {
         }
         return message;
     }
+
+    @Override
+    public String toString() {
+        return "RiToolUsageDTO{" + "riResultToolUsagePk=" + riResultToolUsagePk + ", usageSn=" + usageSn + ", risn=" + risn + ", toolNum=" + toolNum + ", critCode=" + critCode + ", critType=" + critType + ", critSn=" + critSn + ", loginid=" + loginid + ", dateUsed=" + dateUsed + ", businessUnit=" + businessUnit + ", revision=" + revision + ", reasonModified=" + reasonModified + ", toolNumDesc=" + toolNumDesc + '}';
+    }
+    
 }

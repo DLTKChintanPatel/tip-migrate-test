@@ -1,3 +1,4 @@
+// LINT_TAG BD36E344B13E320F913FC0A78F77F60A350FE3B2F2FD5A24007896FEBA200E60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,5 +39,11 @@ public class validatePartNumAndPopulateRequestDTO {
     public void setWorkOrder(String workOrder) {
         this.workOrder = workOrder;
     }
+
+    @Override
+    public String toString() {
+        return "validatePartNumAndPopulateRequestDTO{" + "businessUnit=" + businessUnit + ", partNumber=" + partNumber + ", workOrder=" + workOrder + '}';
+    }
+    
    
 }

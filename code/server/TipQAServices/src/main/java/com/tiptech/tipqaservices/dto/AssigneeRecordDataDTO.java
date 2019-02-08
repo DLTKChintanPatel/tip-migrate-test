@@ -174,6 +174,11 @@ public class AssigneeRecordDataDTO {
     public void setEmailReceipt(String emailReceipt) {
         this.emailReceipt = emailReceipt;
     }
+
+    @Override
+    public String toString() {
+        return "AssigneeRecordDataDTO{" + "departmentCode=" + departmentCode + ", departmentNumber=" + departmentNumber + ", departmentName=" + departmentName + ", loginId=" + loginId + ", apprGrp=" + apprGrp + ", description=" + description + ", ncEscalationEmailUser=" + ncEscalationEmailUser + ", firstName=" + firstName + ", lastName=" + lastName + ", telephone=" + telephone + ", email=" + email + ", businessUnit=" + businessUnit + ", groupName=" + groupName + ", forceLoginIdUse=" + forceLoginIdUse + ", commodityCode=" + commodityCode + ", titleOccupation=" + titleOccupation + ", modelNumber=" + modelNumber + ", emailReceipt=" + emailReceipt + '}';
+    }
     
     
    

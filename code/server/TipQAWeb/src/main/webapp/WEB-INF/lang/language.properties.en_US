@@ -1843,7 +1843,6 @@ OPERATION_CODE_LIST = Operation Code List
 OPERATION_CODE_NOT_INSPECTION An Operation Code with Operation Control not set to "Inspection" must have an Operation Method set to N.
 OPERATION_CODE_OPERATION_TYPE_NOT_SET_TO_INSPECTION_MUST_HAVE_AN_OPERATION_METHOD = An Operation Code with Operation Type not set to Inspection must have an Operation Method of 'N'.
 OPERATION_CODE_REVISION = Operation Code Revision
-OPERATION_CODE_REVISION = Operation Code Revision
 OPERATION_COMMON_RELATION = Operation to Common Relation
 OPERATION_CONTROL = Operation Control
 OPERATION_DESC = Operation Description
@@ -9135,6 +9134,9 @@ NOT_EQUAL = Is not equal to
 IP_COMM_CRIT = IP Comm Crit
 RI_COMM_CRIT = RI Comm Crit
 SKILL_LEVEL_NOT_OBTAINED_OR_EXPIRED = One or more of the Skill Levels required have not been obtained or have expired.
+DUPLICATE_SUBSCRIBED_LOGIN_ID_FOR_CA = A Duplicate Subscribed Login ID exists for this Corrective Action. Please re-enter
+CA_SUBSCRIPTIONS = CA Subscriptions
+CASN = CASN
 CLONE_DATA = Clone Data
 EXPORT_DATA = Export Data
 CONNECTION_NAME = Connection Name
@@ -9143,6 +9145,16 @@ FIELD_NAME = Field Name
 DUPLICATE_CH_TYPE_TO_CA_TYPE_REL = A duplicate CH Type to CA Type Relationship already exists in the database. Please re-enter.
 DM_ESCALATION_QUERY_TYPE_CODE = DM Type Code
 FIND_FORM_DM_TYPE_CODE = DM Type Code
+DUPLICATE_CH_TYPE_TO_CAUSE_CD_REL = A duplicate CH Type to Cause Code Relationship already exists in the database. Please re-enter.SHOP_FLOOR_USER_PERSONNEL_TYPE = Shop Floor User Personnel Type
+QUEUE_HOURS = Queue Hours
+NEXT_OPERATION_STEP_ORDER = Next Operation Step Order
+NEXT_OPERATION_SUB_STEP_ORDER = Next Operation Sub Step Order
+SPECIAL_PROCESS = Special Process
+BUYOFF_NC_QTY = Buyoff NC Qty
+BUYOFF_NC_LETTER = Buyoff NC Letter
+BUYOFF_NC_NUMBER = Buyoff NC Number
+DEFECT_INFORMATION = Defect Information
+RETEST_INSPECTION = Retest InspectionADD_SERIAL_NUMBERS_TO_WORK_ORDER = Add Serial Numbers to a Work Order
 CHECK_REPAIR_ORDER_CLOSE = Repair Order Close Verification
 ENTER_QUANTITY = Please enter a Quantity
 ENTER_PART_NUMBER = Please enter a Part Number

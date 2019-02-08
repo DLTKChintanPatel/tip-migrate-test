@@ -1,4 +1,4 @@
-// LINT_TAG 2A8980712FCE5F4D15EF3F59FE00A6EF974FC77B232F14BF05EA0C3C6AB5C539
+// LINT_TAG 76FE12E265F33744EA3316ACCA2E6A224A49BA1162CEAB20B4F64757DFE8DC73
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,6 +71,7 @@ import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.UpdateDmEscalationRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateDmEscalationResponseDTO;
 import com.tiptech.tipqaservices.service.DMDocumentService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -139,7 +140,7 @@ public class DMDocumentController {
         }
         return response;
     }
-    
+    @Loggable
     @RequestMapping(value = "/dm/dmType", method = RequestMethod.PUT)
     public @ResponseBody
     DMTypeResponseDTO getDmType(@RequestBody DmTypeRequestDTO request) {
@@ -155,7 +156,7 @@ public class DMDocumentController {
         }
         return response;
     }
-    
+    @Loggable
     @RequestMapping(value = "/dm/dmTypeList", method = RequestMethod.PUT)
     public @ResponseBody
     DMTypeListResponseDTO getDmTypeList(@RequestBody DmTypeListRequestDTO request) {

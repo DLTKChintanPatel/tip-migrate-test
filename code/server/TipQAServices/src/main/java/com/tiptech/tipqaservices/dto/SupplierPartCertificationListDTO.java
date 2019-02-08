@@ -1,3 +1,4 @@
+// LINT_TAG F881BF70FD3DA6AAE2B81D7E43271C1C568EA4678075647B160ABDE2B2F20962
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -65,6 +66,11 @@ public class SupplierPartCertificationListDTO extends BaseSupplierRequestDTO{
 
     public void setOverrideDays(Long overrideDays) {
         this.overrideDays = overrideDays;
+    }
+
+    @Override
+    public String toString() {
+        return "SupplierPartCertificationListDTO{" + "partCertifications=" + partCertifications + ", useInSkipLot=" + useInSkipLot + ", skipLotUseSupplier=" + skipLotUseSupplier + ", skipFrequency=" + skipFrequency + ", qualLotsReq=" + qualLotsReq + ", overrideDays=" + overrideDays + '}';
     }
    
 }

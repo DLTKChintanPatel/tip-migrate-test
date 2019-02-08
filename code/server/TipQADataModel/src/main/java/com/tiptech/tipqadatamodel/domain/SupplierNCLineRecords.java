@@ -1,3 +1,4 @@
+// LINT_TAG EEF76C974B1136BDD7D1F6831BACBC6834D90CC71E26B20B47E20F09A1700F99
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -261,5 +262,12 @@ public class SupplierNCLineRecords {
     public void setNcLetter(String ncLetter) {
         this.ncLetter = ncLetter;
     }
+
+    @Override
+    public String toString() {
+        return "SupplierNCLineRecords{" + "ncsn=" + ncsn + ", ncNumber=" + ncNumber + ", ncStatus=" + ncStatus + ", typeSrClass=" + typeSrClass + ", ncPn=" + ncPn + ", lotsRated=" + lotsRated + ", ncQtyNc=" + ncQtyNc + ", piecesRated=" + piecesRated + ", ncLotQty=" + ncLotQty + ", ncDateDisp=" + ncDateDisp + ", ncDateCLS=" + ncDateCLS + ", ncDateAppr=" + ncDateAppr + ", ncSupplier=" + ncSupplier + ", siteCode=" + siteCode + ", ncType=" + ncType + ", ncTypeRev=" + ncTypeRev + ", businessUnit=" + businessUnit + ", ncLetter=" + ncLetter + ", lineNumber=" + lineNumber + ", causeCode=" + causeCode + ", disposition=" + disposition + ", lineQty=" + lineQty + '}';
+    }
+    
+    
         
 }

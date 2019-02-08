@@ -1,3 +1,4 @@
+// LINT_TAG BB26D0B86859A1D4C5D12C15302868A6D62A7B369769E86D01D447E840993CFB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,6 +54,11 @@ public class CodeRequestDTO {
         result = true;
         
         return result;
+    }
+
+    @Override
+    public String toString() {
+        return "CodeRequestDTO{" + "businessUnit=" + businessUnit + ", loginId=" + loginId + ", statusCodeType=" + statusCodeType + ", allowQueryLbuCodeMaint=" + allowQueryLbuCodeMaint + '}';
     }
     
 }

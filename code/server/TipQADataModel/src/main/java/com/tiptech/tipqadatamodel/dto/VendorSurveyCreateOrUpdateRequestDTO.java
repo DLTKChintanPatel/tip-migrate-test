@@ -1,3 +1,4 @@
+// LINT_TAG D3F16A22B9F9C121C4CB2550DDFFAB2D710A14FA68B603574CB8E4D79D16ACB9
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -254,6 +255,11 @@ public class VendorSurveyCreateOrUpdateRequestDTO {
         result = true;
 
         return result;
+    }
+
+    @Override
+    public String toString() {
+        return "VendorSurveyCreateOrUpdateRequestDTO{" + "loginId=" + loginId + ", isSmCreating=" + isSmCreating + ", isSmUpdating=" + isSmUpdating + ", isCommentsRevised=" + isCommentsRevised + ", GVendorSurveyPk=" + GVendorSurveyPk + ", supplier=" + supplier + ", siteCode=" + siteCode + ", businessUnit=" + businessUnit + ", surveyLast=" + surveyLast + ", surveyNext=" + surveyNext + ", surveyType=" + surveyType + ", surveyReq=" + surveyReq + ", surveyBy=" + surveyBy + ", sfollowDue=" + sfollowDue + ", sfollowDone=" + sfollowDone + ", appClass=" + appClass + ", certificationFlag=" + certificationFlag + ", amsn=" + amsn + ", pcntMaxWeighted=" + pcntMaxWeighted + ", pcntPassed=" + pcntPassed + ", surveyMtsn=" + surveyMtsn + ", attachmentGrp=" + attachmentGrp + ", skipLotUseSupplier=" + skipLotUseSupplier + ", comments=" + comments + '}';
     }
 
 }

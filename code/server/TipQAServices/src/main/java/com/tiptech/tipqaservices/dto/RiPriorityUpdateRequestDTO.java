@@ -1,4 +1,4 @@
-// LINT_TAG 53BC1CC35F30B81E01CCCE65B47C3F2E3683649E22A234563B924077B47388D
+// LINT_TAG 1DC4500D2EFD427487952A76FF1C10A4F64C8BBD085AC747372D133978B64B20
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,4 +32,10 @@ public class RiPriorityUpdateRequestDTO extends BaseRequestDTO {
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
     }
+
+    @Override
+    public String toString() {
+        return "RiPriorityUpdateRequestDTO{" + "riPriorityRecord=" + riPriorityRecord + ", isNew=" + isNew + '}';
+    }
+    
 }

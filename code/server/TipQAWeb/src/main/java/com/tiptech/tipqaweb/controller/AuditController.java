@@ -1044,7 +1044,7 @@ public class AuditController {
         }   
         return response;
     }
-    
+    @Loggable
     @RequestMapping(value = "/audit/getAmPwadmin", method = RequestMethod.PUT)
     public @ResponseBody AmPwadmin getAmPwadmin() {
         AmPwadmin response = null;

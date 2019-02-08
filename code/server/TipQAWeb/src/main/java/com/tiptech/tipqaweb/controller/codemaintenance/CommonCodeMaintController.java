@@ -1,4 +1,4 @@
-// LINT_TAG 39C6F1717C63FD6010EA9AE8B1B420E9B2FA3575D0DCF62788DF3152BDF1D226
+// LINT_TAG 4CB0266DC90B4495337A40DDCC3F36D4037394BFCDFBBFD863E9E42850B17247
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -87,6 +87,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GTransactLogRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSampleMethodToSampleSizeListRequestDTO;
@@ -251,6 +252,7 @@ import com.tiptech.tipqaservices.dto.EventLocationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.GTransactLogResponseListDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
 import com.tiptech.tipqaservices.dto.GtCalCriteriaSpecificCalibrationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalCriteriahstResponseDTO;
@@ -333,6 +335,7 @@ import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
 import com.tiptech.tipqaservices.service.FactoryService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -362,6 +365,8 @@ public class CommonCodeMaintController {
     @Autowired
     private AspectUtils aspectUtils;
     
+    
+    @Loggable
     @RequestMapping(value = "gt/getGtPwadmin", method = RequestMethod.PUT)
     public GtPwadminResponseDTO getGtPwadmin(@RequestBody GtPwadminRequestDTO req) {
         GtPwadminResponseDTO response = null;
@@ -399,6 +404,7 @@ public class CommonCodeMaintController {
         return response;
     }
 
+    @Loggable
     @RequestMapping(value = "/cm/listCommodityCodes", method = RequestMethod.PUT)
     public CommCodeListResponseDTO listCommodityCodes(@RequestBody ListCommCodeRequestDTO req) {
         CommCodeListResponseDTO response = null;
@@ -415,6 +421,7 @@ public class CommonCodeMaintController {
         return response;
     }
 
+    @Loggable
     @RequestMapping(value = "/cm/listPartGroups", method = RequestMethod.PUT)
     public PartGroupListResponseDTO listPartGroups(@RequestBody PartGroupListRequestDTO req) {
         PartGroupListResponseDTO response = null;
@@ -430,7 +437,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "/cm/listClauseCodes", method = RequestMethod.PUT)
     public ClauseCodeListResponseDTO listClauseCodes(@RequestBody ClauseCodeListRequestDTO req) {
         ClauseCodeListResponseDTO response = null;
@@ -1541,7 +1548,7 @@ public class CommonCodeMaintController {
             logger.error(e.getMessage(), e);
         }
     }
-
+    @Loggable
     @RequestMapping(value = "/cm/getLocationCodeList", method = RequestMethod.PUT)
     public LocationCodeListResponseDTO getLocationCodeList(@RequestBody LocationCodeListRequestDTO request) {
         LocationCodeListResponseDTO response = null;
@@ -3527,5 +3534,23 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
         }
+    }
+    
+    @RequestMapping(value = "/cm/getGTransactLog", method = RequestMethod.PUT)
+    public GTransactLogResponseListDTO getGTransactLog(@RequestBody GTransactLogRequestDTO req) {
+        GTransactLogResponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getGTransactLog(req);
+}
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            e.printStackTrace();
+            response = new GTransactLogResponseListDTO();
+            response.setMessage(e.getMessage());
+            return response;
+
+        }
+        return response;
     }
 }

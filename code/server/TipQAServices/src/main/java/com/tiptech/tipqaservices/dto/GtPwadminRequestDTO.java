@@ -59,4 +59,9 @@ public class GtPwadminRequestDTO extends RequestDTO {
         return message;
     }
 
+    @Override
+    public String toString() {
+        return "GtPwadminRequestDTO{" + "businessUnit=" + businessUnit + ", gtype=" + gtype + ", stockRoom=" + stockRoom + '}';
+    }
+
 }

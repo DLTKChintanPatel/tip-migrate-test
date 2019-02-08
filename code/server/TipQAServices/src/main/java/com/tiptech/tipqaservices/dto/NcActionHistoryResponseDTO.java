@@ -1,3 +1,4 @@
+// LINT_TAG D119AFCCDB8AB336061BFF063E3A0028FAF93C1178E1759F13C920F9A1802C4B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,5 +24,11 @@ public class NcActionHistoryResponseDTO extends BaseDTO{
     public void setNcActionHistoryList(List<NcAging> ncActionHistoryList) {
         this.ncActionHistoryList = ncActionHistoryList;
     }
+
+    @Override
+    public String toString() {
+        return "NcActionHistoryResponseDTO{" + "ncActionHistoryList=" + ncActionHistoryList + '}';
+    }
+    
 
 }

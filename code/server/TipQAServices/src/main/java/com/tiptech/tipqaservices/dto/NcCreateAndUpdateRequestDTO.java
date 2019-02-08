@@ -1,4 +1,4 @@
-// LINT_TAG D75A3C6172FDAAACC83D952203F2B77F42848C3D01929FA5A896A25ACE701BB7
+// LINT_TAG 6DD8F31C31C50345F6D070361DB1235ABC2D178C9DD939F273E5337878EFA458
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -245,6 +245,11 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
         result = true;
 
         return result;
+    }
+
+    @Override
+    public String toString() {
+        return "NcCreateAndUpdateRequestDTO{" + "isNcCreating=" + isNcCreating + ", isNcUpdating=" + isNcUpdating + ", isNcTypeModified=" + isNcTypeModified + ", isNcHoldOrRelUpdating=" + isNcHoldOrRelUpdating + ", isNcDeleting=" + isNcDeleting + ", isPaCommentsUpdating=" + isPaCommentsUpdating + ", isSerialized=" + isSerialized + ", isLotControlled=" + isLotControlled + ", createFromSi=" + createFromSi + ", createFromSFE=" + createFromSFE + ", createFromDiscrepancy=" + createFromDiscrepancy + ", createFromDisposition=" + createFromDisposition + ", parentNcsn=" + parentNcsn + ", parentNcLetter=" + parentNcLetter + ", parentLineNumber=" + parentLineNumber + ", nonconformance=" + nonconformance + ", ncHoldRel=" + ncHoldRel + ", userAcceptedAllWarnings=" + userAcceptedAllWarnings + ", ncLineList=" + ncLineList + ", serialMaster=" + serialMaster + ", serialCreate=" + serialCreate + ", defects=" + defects + ", paDateCheckedStatus=" + paDateCheckedStatus + ", paComments=" + paComments + '}';
     }
 
 }

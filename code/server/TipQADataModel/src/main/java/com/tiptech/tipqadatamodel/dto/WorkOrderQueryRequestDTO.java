@@ -1,3 +1,4 @@
+// LINT_TAG 51701389DC5F42D0714BF2570C4CDF7395F95F2D201A7D665DF884C6FB1726B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,9 +7,9 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -20,7 +21,7 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     @JsonProperty("RStatus")
     private String RStatus;
     private String workOrder;
-    private String workOrderStatus;
+    private List<String> workOrderStatus;
     private String workOrderType;
     private String partNumber;
     private String partRevision;
@@ -84,11 +85,11 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
         this.workOrder = workOrder;
     }
 
-    public String getWorkOrderStatus() {
+    public List<String> getWorkOrderStatus() {
         return workOrderStatus;
     }
 
-    public void setWorkOrderStatus(String workOrderStatus) {
+    public void setWorkOrderStatus(List<String> workOrderStatus) {
         this.workOrderStatus = workOrderStatus;
     }
 
@@ -99,7 +100,7 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     public void setWorkOrderType(String workOrderType) {
         this.workOrderType = workOrderType;
     }
-
+    
     public String getPartNumber() {
         return partNumber;
     }

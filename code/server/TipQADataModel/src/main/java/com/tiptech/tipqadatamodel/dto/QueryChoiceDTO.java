@@ -31,5 +31,11 @@ public class QueryChoiceDTO {
     public void setName(String name) {
         this.name = name;
     }
+
+    @Override
+    public String toString() {
+        return "QueryChoiceDTO{" + "id=" + id + ", name=" + name + '}';
+    }
+    
     
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 8E8B9A86F5F663B30EE8F9BCD66B8A2644F38C342CFBBEAFB41A91FE0B183963
+// LINT_TAG 6EB718644083EF8811FEC1F6EDFEBCC062223356ACA6B176A1C22EFE07D2D91B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -859,9 +859,10 @@ public class PurchasingDetailDAO extends BaseDAO {
 
         List<InspectionPlanDTO> response = new ArrayList<>();
 
-        if (!StringHelper.isNullorEmpty(request.getPartNumber())
-                && !StringHelper.isNullorEmpty(request.getSupplier()) 
-                && !StringHelper.isNullorEmpty(request.getPoNumber())) {
+        //Criteria may exist without part, supplier and po number
+//        if (!StringHelper.isNullorEmpty(request.getPartNumber())
+//                && !StringHelper.isNullorEmpty(request.getSupplier())) {
+//                && !StringHelper.isNullorEmpty(request.getPoNumber())) {   
             
             StringBuilder sql = new StringBuilder(512);
             //CRIT_TYPE = 'S' - Specific
@@ -938,12 +939,10 @@ public class PurchasingDetailDAO extends BaseDAO {
             if (StringUtils.isNotEmpty(request.getSourceInsp())) {
                 sql.append(" AND RIC.SOURCE_INSP = 'T' \n");
             }
-            if (StringUtils.isNotEmpty(request.getAppliesToCertify())) {
-                if ("T".equals(request.getAppliesToCertify())) {
-                    sql.append(" AND RIC.APPLIES_TO_CERTIFY = 'T' \n");
-                } else {
-                    sql.append(" AND (RIC.APPLIES_TO_CERTIFY <> 'T' OR RIC.APPLIES_TO_CERTIFY IS NULL) \n");
-                }
+            sql.append(" AND RIC.CRIT_CODE <> 'DFLT' \n");
+            //If T, then only display certified, else display both certified and noncertified
+            if (StringUtils.isNotEmpty(request.getAppliesToCertify()) && "T".equals(request.getAppliesToCertify())) {
+                sql.append(" AND RIC.APPLIES_TO_CERTIFY = 'T' \n");
             }
             
 //            if (("T").equals(reqCritApproval)) {
@@ -998,7 +997,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             qryResponse.stream().map((item) -> new InspectionPlanDTO(item)).forEachOrdered((dto) -> {
                 response.add(dto);
             });
-        }
+//        }
 
         return response;
     }

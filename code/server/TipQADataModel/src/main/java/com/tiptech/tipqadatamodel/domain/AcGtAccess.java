@@ -80,8 +80,10 @@ public class AcGtAccess  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
-
-
+    @Override
+    public String toString() {
+        return "AcGtAccess{" + "acGtAccessPk=" + acGtAccessPk + ", securityGroup=" + securityGroup + ", stockRoom=" + stockRoom + ", gtype=" + gtype + ", acGtsn=" + acGtsn + ", businessUnit=" + businessUnit + '}';
+    }
 
 }
 

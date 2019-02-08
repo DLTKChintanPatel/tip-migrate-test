@@ -1,4 +1,4 @@
-// LINT_TAG BB1F0BBCB9D6FDC1AFE9587895C5F6950E2EF19303FB1F7469537CE98A09A3E
+// LINT_TAG 6A17FA3D31DDF49ACB2998A0B7FD792D0AA14150033865DD80DFFEE395E007ED
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
@@ -6,6 +6,7 @@ import com.opencsv.CSVWriter;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
+import java.sql.Blob;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.PreparedStatement;
@@ -18,6 +19,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import org.apache.commons.codec.binary.Base32;
 import org.hibernate.SessionFactory;
 
 import org.hibernate.internal.SessionImpl;
@@ -108,12 +110,21 @@ public class TablesNameDAO {
 
                 String[] arr = new String[rsmd.getColumnCount()];
                 for (int i = 0; i < rsmd.getColumnCount(); i++) {
-                    arr[i] = rset.getString(i + 1);
+                    //OpenCsv does not handle Blob fields, so we need to convert them to a string
+                    if ("BLOB".equals(rsmd.getColumnTypeName(i + 1))) {
+                        Blob blobDbData = rset.getBlob(i + 1);
+                        int blobLength = (int) blobDbData.length();
+                        byte[] blobByteData = blobDbData.getBytes(1, blobLength);
+                        blobDbData.free();
+                        Base32 encoder = new Base32();
+                        String encodedBlob = encoder.encodeToString(blobByteData);
+                        arr[i] = encodedBlob;
+                    } else {
+                        arr[i] = rset.getString(i + 1);
+                    }
                 }
 
                 list.add(arr);
-                System.out.println(rset.getString(1) + " " + rset.getString(2)
-                        + " " + rset.getString(3) + " " + rset.getString(4) + " " + rset.getString(5));
             }
             // create CSVWriter object filewriter object as parameter 
             CSVWriter writer = new CSVWriter(fileWriter);

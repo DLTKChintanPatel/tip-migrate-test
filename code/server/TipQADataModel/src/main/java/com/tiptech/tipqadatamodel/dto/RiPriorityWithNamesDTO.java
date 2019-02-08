@@ -1,4 +1,4 @@
-// LINT_TAG B7FEF32951C2434528B6AC1D72006A438E3BE2E83926154432232A84F409C45E
+// LINT_TAG 541047D125A12370BEE97F023A7EB2CD0184F39C1BE661983B9E343400BD5272
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -141,6 +141,11 @@ public class RiPriorityWithNamesDTO {
     
     public void setProject(String project) {
         this.project = project;
+    }
+
+    @Override
+    public String toString() {
+        return "RiPriorityWithNamesDTO{" + "riPriorityPk=" + riPriorityPk + ", partNumber=" + partNumber + ", poNumber=" + poNumber + ", lineNumber=" + lineNumber + ", dateAdded=" + dateAdded + ", addedBy=" + addedBy + ", addedByName=" + addedByName + ", clearDate=" + clearDate + ", editDate=" + editDate + ", editBy=" + editBy + ", editByName=" + editByName + ", inspPriority=" + inspPriority + ", businessUnit=" + businessUnit + ", riPrioritySn=" + riPrioritySn + ", project=" + project + '}';
     }
 
 

@@ -1,4 +1,4 @@
-// LINT_TAG E92A134A8B6ED0E5385B7EED392273D3FB63F4B8331141E7BAD680F7DD4D85D6
+// LINT_TAG 494B8D969BA2A2D8187E8B5F9976DE09DB84032E99136AAC1009EA07D69103BF
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -74,6 +74,11 @@ public class NcHoldRel  implements Serializable{
 
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
+    }
+
+    @Override
+    public String toString() {
+        return "NcHoldRel{" + "ncsn=" + ncsn + ", revision=" + revision + ", businessUnit=" + businessUnit + ", isOnHold=" + isOnHold + ", whoModified=" + whoModified + ", dateModified=" + dateModified + '}';
     }
     
     

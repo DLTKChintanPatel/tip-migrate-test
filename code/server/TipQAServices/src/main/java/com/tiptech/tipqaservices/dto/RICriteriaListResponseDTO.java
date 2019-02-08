@@ -1,4 +1,4 @@
-// LINT_TAG 2D8C32FAB81F58234D784AD2451E89F272B54F1A4471E483230FBC76376FD52A
+// LINT_TAG 2F6A58F3D1712C328B3F080ED9F3C198E26AD700A2B4C3CF8C7571B2CB1C0EA2
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -18,4 +18,10 @@ public class RICriteriaListResponseDTO extends BaseDTO{
     public void setRiCriteriaRecords(List<RICriteriaRecordDTO> riCriteriaRecords) {
         this.riCriteriaRecords = riCriteriaRecords;
     }
+
+    @Override
+    public String toString() {
+        return "RICriteriaListResponseDTO{" + "riCriteriaRecords=" + riCriteriaRecords + '}';
+    }
+    
 }

@@ -31,5 +31,10 @@ public class CustomElementGetResponseDTO extends BaseDTO{
     public void setCustomRecordDetail(GUiCustomRecords customRecordDetail) {
         this.customRecordDetail = customRecordDetail;
     }
+
+    @Override
+    public String toString() {
+        return "CustomElementGetResponseDTO{" + "elements=" + elements + ", customRecordDetail=" + customRecordDetail + '}';
+    }
     
 }

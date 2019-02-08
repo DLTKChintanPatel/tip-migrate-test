@@ -1,4 +1,4 @@
-// LINT_TAG 6D4854539BD4F48FA44F08CEED7F81459ADD45BD1748A8214F49EC834ADC0820
+// LINT_TAG E5CCACF0326EF0DEBA4411F97A3235B2560D26F2D60572E92E652871D2DD4A12
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,7 @@ import com.tiptech.tipqaservices.dto.NcCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.service.CustomDataCaptureService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -76,7 +77,7 @@ public class CustomDataCaptureController {
         }
         return response;
     }
-    
+    @Loggable
     @RequestMapping(value = "/dataCapture/getAllElements", method = RequestMethod.PUT)
     public @ResponseBody CustomElementGetResponseDTO getElementsByCustomRecord(@RequestBody CustomElementGetRequestDTO request){
         CustomElementGetResponseDTO response = new CustomElementGetResponseDTO();
@@ -166,7 +167,7 @@ public class CustomDataCaptureController {
         }
         return response;
     }
-    
+    @Loggable
     @RequestMapping(value = "/dataCapture/getElementByPk", method = RequestMethod.PUT)
     public @ResponseBody CustomElementResponseDTO getElementByPk(@RequestBody CustomElementGetByPkDTO request){
         CustomElementResponseDTO response = new CustomElementResponseDTO();

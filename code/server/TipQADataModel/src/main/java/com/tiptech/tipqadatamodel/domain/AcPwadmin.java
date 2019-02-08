@@ -66,6 +66,12 @@ public class AcPwadmin  extends DomainBase {
     public String getAlwApprScheduleRecPurge() {
         return alwApprScheduleRecPurge;
     }
+
+    @Override
+    public String toString() {
+        return "AcPwadmin{" + "acPwadminPk=" + acPwadminPk + ", securityGroup=" + securityGroup + ", businessUnit=" + businessUnit + ", alwFullOrLimitedLoginEdit=" + alwFullOrLimitedLoginEdit + ", alwApprScheduleRecPurge=" + alwApprScheduleRecPurge + '}';
+    }
+    
 }
 
 

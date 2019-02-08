@@ -1,4 +1,4 @@
-// LINT_TAG B8CACEE21C896A55C86DA67DDA18BE4B17CEF2186F68745E6324C2E6714FF61
+// LINT_TAG F296816799757C63222CD35F2760003E2D70ACCA3344F0D63F10D10E3C0A0088
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -336,6 +336,11 @@ public class RiTransactDTO {
 
     public void setShelfLifeExpire(Date shelfLifeExpire) {
         this.shelfLifeExpire = shelfLifeExpire;
+    }
+
+    @Override
+    public String toString() {
+        return "RiTransactDTO{" + "riTransactPk=" + riTransactPk + ", receiverNum=" + receiverNum + ", partNumber=" + partNumber + ", beginningSn=" + beginningSn + ", endingSn=" + endingSn + ", action=" + action + ", RStatus=" + RStatus + ", whoResp=" + whoResp + ", qtySn=" + qtySn + ", riNcsn=" + riNcsn + ", dateTransact=" + dateTransact + ", riTransactSn=" + riTransactSn + ", businessUnit=" + businessUnit + ", supplierSn=" + supplierSn + ", usedInReceipt=" + usedInReceipt + ", uidConfirmed=" + uidConfirmed + ", dateConfirmed=" + dateConfirmed + ", whoConfirmed=" + whoConfirmed + ", storedUid=" + storedUid + ", dateCode=" + dateCode + ", lotCode=" + lotCode + ", heatCode=" + heatCode + ", traceCode=" + traceCode + ", rawUid=" + rawUid + ", concatenatedUid=" + concatenatedUid + ", hostSerialLotSubKey=" + hostSerialLotSubKey + ", hostTransQty=" + hostTransQty + ", revision=" + revision + ", modLinkTransactSn=" + modLinkTransactSn + ", siteCode=" + siteCode + ", ardNumber=" + ardNumber + ", manufacturer=" + manufacturer + ", manufacturerDesc=" + manufacturerDesc + ", systemLot=" + systemLot + ", hostOrderNumber=" + hostOrderNumber + ", shelfLifeExpire=" + shelfLifeExpire + '}';
     }
 
 }

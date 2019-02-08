@@ -1,4 +1,4 @@
-// LINT_TAG 4E3F72D14DFEF6F976B49D1A2E6A002CEDD63DB8FFB510C5CA84D1D410D1C535
+// LINT_TAG B5EFC330AD3C4EAEC565E68C091DC84693E4F76E9355C0EE4DC9E2EE09A891A4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -455,6 +455,11 @@ public class RiTransact  extends DomainBase {
         hash = 97 * hash + Objects.hashCode(this.hostOrderNumber);
         hash = 97 * hash + Objects.hashCode(this.shelfLifeExpire);
         return hash;
+    }
+
+    @Override
+    public String toString() {
+        return "RiTransact{" + "riTransactPk=" + riTransactPk + ", receiverNum=" + receiverNum + ", partNumber=" + partNumber + ", beginningSn=" + beginningSn + ", endingSn=" + endingSn + ", action=" + action + ", RStatus=" + RStatus + ", whoResp=" + whoResp + ", qtySn=" + qtySn + ", riNcsn=" + riNcsn + ", dateTransact=" + dateTransact + ", riTransactSn=" + riTransactSn + ", businessUnit=" + businessUnit + ", supplierSn=" + supplierSn + ", usedInReceipt=" + usedInReceipt + ", uidConfirmed=" + uidConfirmed + ", dateConfirmed=" + dateConfirmed + ", whoConfirmed=" + whoConfirmed + ", storedUid=" + storedUid + ", dateCode=" + dateCode + ", lotCode=" + lotCode + ", heatCode=" + heatCode + ", traceCode=" + traceCode + ", rawUid=" + rawUid + ", concatenatedUid=" + concatenatedUid + ", hostSerialLotSubKey=" + hostSerialLotSubKey + ", hostTransQty=" + hostTransQty + ", revision=" + revision + ", modLinkTransactSn=" + modLinkTransactSn + ", siteCode=" + siteCode + ", ardNumber=" + ardNumber + ", manufacturer=" + manufacturer + ", systemLot=" + systemLot + ", hostOrderNumber=" + hostOrderNumber + ", shelfLifeExpire=" + shelfLifeExpire + '}';
     }
     
     

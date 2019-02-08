@@ -1,4 +1,4 @@
-// LINT_TAG BDD37D5EC4F3BCFADC73B17906D69D28109D2DEE7FE85573E1D697723CC4CC6C
+// LINT_TAG 8E39CF63324BD6C8044DA933A8BECA4D21DC9B0CE4C3ED4DEF3E0B225137E7E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,5 +24,11 @@ public class CaTypeFactoryCdRelListResponseDTO extends BaseDTO{
     public void setCaTypeFactoryCdRelList(List<CaTypeFactoryCdRelDTO> caTypeFactoryCdRelList) {
         this.caTypeFactoryCdRelList = caTypeFactoryCdRelList;
     }
+
+    @Override
+    public String toString() {
+        return "CaTypeFactoryCdRelListResponseDTO{" + "caTypeFactoryCdRelList=" + caTypeFactoryCdRelList + '}';
+    }
     
+
 }

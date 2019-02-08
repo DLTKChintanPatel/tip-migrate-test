@@ -1,3 +1,4 @@
+// LINT_TAG 86ABB5A6DE058F069EDF867F4A7BC3C423F8ED0FB946917470AF59817C003082
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -158,6 +159,11 @@ public class FindPartNumberRequestDTO {
         result = true;
 
         return result;
+    }
+
+    @Override
+    public String toString() {
+        return "FindPartNumberRequestDTO{" + "businessUnit=" + businessUnit + ", partNumber=" + partNumber + ", partGroup=" + partGroup + ", partDesc=" + partDesc + ", commodityCode=" + commodityCode + ", routeCode=" + routeCode + ", altMfgPart=" + altMfgPart + ", isTypeAhead=" + isTypeAhead + ", itemMake=" + itemMake + ", itemBuy=" + itemBuy + ", inspRequired=" + inspRequired + ", riPlanningRequired=" + riPlanningRequired + ", itemType=" + itemType + ", partFamily=" + partFamily + ", serialNumberUniqueness=" + serialNumberUniqueness + '}';
     }
 
 }

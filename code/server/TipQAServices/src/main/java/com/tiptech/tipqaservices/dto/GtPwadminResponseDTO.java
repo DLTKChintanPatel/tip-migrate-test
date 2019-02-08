@@ -23,4 +23,10 @@ public class GtPwadminResponseDTO extends BaseDTO {
         this.gtPwadmin = gtPwadmin;
     }
 
+    @Override
+    public String toString() {
+        return "GtPwadminResponseDTO{" + "gtPwadmin=" + gtPwadmin + '}';
+    }
+
+    
 }

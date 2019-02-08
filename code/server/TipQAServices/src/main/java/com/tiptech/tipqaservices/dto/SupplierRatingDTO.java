@@ -1,3 +1,4 @@
+// LINT_TAG F6DDFD0346565BF6B933D56175C00D876AE2AE2681135829BAFE8BE1FB8BEC9E
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -659,6 +660,11 @@ public class SupplierRatingDTO extends BaseDTO {
 
     public void setMonthYear(String monthYear) {
         this.monthYear = monthYear;
+    }
+
+    @Override
+    public String toString() {
+        return "SupplierRatingDTO{" + "businessUnit=" + businessUnit + ", supplier=" + supplier + ", siteCode=" + siteCode + ", ratingMonth=" + ratingMonth + ", ratingYear=" + ratingYear + ", monthYear=" + monthYear + ", piecesAccept=" + piecesAccept + ", piecesReject=" + piecesReject + ", piecesPercentAccept=" + piecesPercentAccept + ", lotAccept=" + lotAccept + ", lotReject=" + lotReject + ", lotPercentAccept=" + lotPercentAccept + ", riQuality=" + riQuality + ", piecesTotal=" + piecesTotal + ", piecesEarly=" + piecesEarly + ", piecesLate=" + piecesLate + ", lotTotal=" + lotTotal + ", lotEarly=" + lotEarly + ", lotLate=" + lotLate + ", percentEarly=" + percentEarly + ", percentLate=" + percentLate + ", riDelivery=" + riDelivery + ", qtyPercentEarly=" + qtyPercentEarly + ", qtyPercentLate=" + qtyPercentLate + ", qtyPercentOnTime=" + qtyPercentOnTime + ", lotPercentEarly=" + lotPercentEarly + ", lotPercentLate=" + lotPercentLate + ", lotPercentOnTime=" + lotPercentOnTime + ", poQtyOrdered=" + poQtyOrdered + ", poQtyReceived=" + poQtyReceived + ", poQtyOutstanding=" + poQtyOutstanding + ", poQtyEarly=" + poQtyEarly + ", poQtyLate=" + poQtyLate + ", poPercentOutstanding=" + poPercentOutstanding + ", poPercentEarly=" + poPercentEarly + ", poPercentLate=" + poPercentLate + ", poDelivery=" + poDelivery + ", ncOverallPieces=" + ncOverallPieces + ", ncOverallLots=" + ncOverallLots + ", ncOverall=" + ncOverall + ", ncOverallFinal=" + ncOverallFinal + ", caLateAction=" + caLateAction + ", caTaskPlanLateAction=" + caTaskPlanLateAction + ", caLateResponse=" + caLateResponse + ", caTotal=" + caTotal + ", caPenalty=" + caPenalty + ", caRate=" + caRate + ", qmiOverall=" + qmiOverall + ", totalOpportunityCount=" + totalOpportunityCount + ", totalReceivingQty=" + totalReceivingQty + ", totalDefectQty=" + totalDefectQty + ", yieldPercent=" + yieldPercent + ", dpmo=" + dpmo + ", quality1Month=" + quality1Month + ", quality3Month=" + quality3Month + ", quality6Month=" + quality6Month + ", quality12Month=" + quality12Month + ", delivery1Month=" + delivery1Month + ", delivery3Month=" + delivery3Month + ", delivery6Month=" + delivery6Month + ", delivery12Month=" + delivery12Month + ", overall1Month=" + overall1Month + ", overall3Month=" + overall3Month + ", overall6Month=" + overall6Month + ", overall12Month=" + overall12Month + ", riActivity=" + riActivity + ", poActivity=" + poActivity + ", ncActivity=" + ncActivity + '}';
     }
 
 }

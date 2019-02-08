@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.GtAssetTransactionsResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
 import com.tiptech.tipqaservices.service.GageAndToolService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,6 +30,7 @@ public class GageAndToolController {
     @Autowired
     private GageAndToolService gageAndToolService;
     
+    @Loggable
     @RequestMapping(value = "gt/toolTypeStockRoomRel", method = RequestMethod.PUT)
     public @ResponseBody GtStockRoomListResponse getCustomer(@RequestBody BaseRequestDTO req){
         GtStockRoomListResponse response = null;

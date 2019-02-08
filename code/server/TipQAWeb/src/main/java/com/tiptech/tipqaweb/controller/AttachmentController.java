@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -35,7 +36,8 @@ public class AttachmentController {
 
     @Autowired
     AttachmentsService attachmentsService;
-
+    
+    @Loggable
     @RequestMapping(value = "/getAttachmentList", method = RequestMethod.PUT)
     public @ResponseBody
     List<AttachmentResponseDTO> getAttachmentList(@RequestBody AttachmentRequestDTO req) {

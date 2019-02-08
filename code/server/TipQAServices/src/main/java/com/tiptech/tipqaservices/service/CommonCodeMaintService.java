@@ -47,6 +47,7 @@ import com.tiptech.tipqadatamodel.dao.GSampleLettersDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
 import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
 import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
+import com.tiptech.tipqadatamodel.dao.GTransactLogDAO;
 import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
@@ -157,6 +158,7 @@ import com.tiptech.tipqadatamodel.domain.GStandardClosure;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GSubscriptionIdent;
+import com.tiptech.tipqadatamodel.domain.GTransactLog;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
@@ -284,6 +286,7 @@ import com.tiptech.tipqadatamodel.dto.GAqlSampleDTO;
 import com.tiptech.tipqadatamodel.dto.GSampleLettersDTO;
 import com.tiptech.tipqadatamodel.dto.GSampleLevelsDTO;
 import com.tiptech.tipqadatamodel.dto.GSamplePlansDTO;
+import com.tiptech.tipqadatamodel.dto.GTransactLogRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSampleMethodToSampleSizeListRequestDTO;
@@ -453,6 +456,7 @@ import com.tiptech.tipqaservices.dto.EnvironmentUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.GTransactLogResponseListDTO;
 import com.tiptech.tipqaservices.dto.GetGAutoLevelListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
 import com.tiptech.tipqaservices.dto.GtCalCriteriaSpecificCalibrationResponseDTO;
@@ -842,7 +846,10 @@ public class CommonCodeMaintService {
 
     @Autowired
     private GRepairOrdersDAO gRepairOrdersDAO;
-    
+            
+    @Autowired
+     private GTransactLogDAO gtransactLogDAO;
+
     @Autowired
     private WorkOrderCompleteService workOrderCompleteService;
     
@@ -4918,6 +4925,38 @@ public class CommonCodeMaintService {
         return response;
     }
     
+    public GTransactLogResponseListDTO getGTransactLog(GTransactLogRequestDTO req) {
+        GTransactLogResponseListDTO response = new GTransactLogResponseListDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GTransactLog> gttrans = gtransactLogDAO.getOutTransactions(businessUnits, req);
+//List<GTransactLog> transList = new ArrayList<GTransactLog>();
+
+// for (Object object : gttrans) {
+// GTransactLog gTransactLog = new GTransactLog();
+//Map row = (Map)object;
+// java.sql.Clob clobValue = (java.sql.Clob) row.get("REQUEST");
+// String crequest = clobValue.getSubString(1, (int) clobValue.length());
+// java.sql.Clob clobValue1 = (java.sql.Clob) row.get("RESPONSE");
+// String cresponse = clobValue.getSubString(1, (int) clobValue.length());
+// log.info("Status->:" + crequest.toString());
+// PropertyHelper.copyProperties(transactLog, gTransactLog);
+// Clob clob;
+// clob = new javax.sql.rowset.serial.SerialClob(transactLog.getRequest().toCharArray());
+// transactLog.setRequest(clob);
+// clob = new javax.sql.rowset.serial.SerialClob(response.toCharArray());
+// transactLog.setResponse(clob);
+//
+// transList.add(gTransactLog);
+// }
+        response.setGtransactLogList(gttrans);
+        System.out.println("" + response.getGtransactLogList());
+
+        return response;
+
+// response.setGtransactLogList(transList);
+// return response;
+    }
+
     public RepairOrderCloseCheckResponseDTO checkRepairOrderClose(RepairOrderCloseCheckRequestDTO req){
         RepairOrderCloseCheckResponseDTO response = new RepairOrderCloseCheckResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
@@ -4932,6 +4971,7 @@ public class CommonCodeMaintService {
                 woCompResp.getResults().add(0, wo.getWorkOrder());
                 response.getResults().addAll(woCompResp.getResults());
             } 
+
         }
         if(response.getCanClose().equals("N")){
             response.getResults().add(0, "Cannot close this Repair Order due to verification issues on the following Work Orders: ");

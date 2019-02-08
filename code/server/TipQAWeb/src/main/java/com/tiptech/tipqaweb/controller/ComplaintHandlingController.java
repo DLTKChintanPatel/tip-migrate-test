@@ -1,4 +1,4 @@
-// LINT_TAG 3BD6F915111B2BCA1987E53CC3E1B82E0BC65E75C4DF4DC491260CBC23ADC7B3
+// LINT_TAG 93466CC6F299FF4043AF43EEBE16DC3D5BC459388662D83EAF881F01C341A839
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -69,6 +69,7 @@ import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.VoidChIdentificationStatusRequestDTO;
 import com.tiptech.tipqaservices.service.ComplaintHandlingService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -123,7 +124,7 @@ public class ComplaintHandlingController {
         
         return response;
     }
-    
+    @Loggable
     @RequestMapping(value = "ch/pwAdmin", method = RequestMethod.PUT)
     public @ResponseBody ChPwadminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
         ChPwadminResponseDTO response = null;
@@ -264,6 +265,7 @@ public class ComplaintHandlingController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "/ch/saveChCca", method = RequestMethod.PUT)
     public @ResponseBody
     ChCcaListDTO saveChCca(@RequestBody ChCcaListDTO req) {

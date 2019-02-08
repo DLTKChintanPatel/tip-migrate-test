@@ -1,4 +1,4 @@
-// LINT_TAG 967B6FC75C455C2E6F99806E22B53513C3E1E5E74B967B21F7324D0FC5DD499F
+// LINT_TAG 5B5A9622132BD4059E35A803014476E43ACBE69C07CE8AB9331000F0C2D12E5D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -190,6 +190,11 @@ public class RiMasterQueryResultRecordDTO extends RiMaster {
 
     public void setChangeEvent(Date changeEvent) {
         this.changeEvent = changeEvent;
+    }
+
+    @Override
+    public String toString() {
+        return "RiMasterQueryResultRecordDTO{" + "partCriticalityCode=" + partCriticalityCode + ", planCode=" + planCode + ", currLevel=" + currLevel + ", prevLevel=" + prevLevel + ", changeDirection=" + changeDirection + ", changeId=" + changeId + ", changeDateSample=" + changeDateSample + ", changeSource=" + changeSource + ", changeReason=" + changeReason + ", currLvlRev=" + currLvlRev + ", useAsSamp=" + useAsSamp + ", discontinue=" + discontinue + ", changeEvent=" + changeEvent + '}';
     }
     
     

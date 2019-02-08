@@ -118,6 +118,11 @@ public class LocationCodeRequestDTO extends BaseRequestDTO {
         
         return result;
     }
+
+    @Override
+    public String toString() {
+        return "LocationCodeRequestDTO{" + "appliesToAm=" + appliesToAm + ", appliesToCa=" + appliesToCa + ", appliesToCh=" + appliesToCh + ", appliesToGt=" + appliesToGt + ", appliesToIp=" + appliesToIp + ", appliesToNc=" + appliesToNc + ", appliesToRi=" + appliesToRi + ", appliesToTm=" + appliesToTm + ", appliesToDm=" + appliesToDm + ", appliesToSn=" + appliesToSn + '}';
+    }
     
     
 }

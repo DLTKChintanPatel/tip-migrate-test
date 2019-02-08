@@ -1,4 +1,4 @@
-// LINT_TAG AAF16BF075030A53049AABCAE0855BA9B885629269344E8272A79E74CFE215B3
+// LINT_TAG 31B328DDCCC2C739539BA40745A8DEDF1731F0D0C99A2BA1DCD4838E16D71BA1
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
@@ -58,6 +58,11 @@ public class RICriteriaInsertRequestDTO extends RequestDTO {
             message.append(getCommonCriteria());
         }
         return message;
+    }
+
+    @Override
+    public String toString() {
+        return "RICriteriaInsertRequestDTO{" + "businessUnit=" + businessUnit + ", risn=" + risn + ", commonCriteria=" + commonCriteria + '}';
     }
 
 }

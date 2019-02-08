@@ -1,4 +1,4 @@
-// LINT_TAG 3F6B7DDA7C97F8AC363AFB9E1BC689D003D3407FAE29B5E49FFF47E77BC28539
+// LINT_TAG 766FBE84CAABC825A80AE927692BF6EC176015FDBB06C7BAB3A20D4F1DC09301
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -413,6 +413,11 @@ public class PurchasingDetailListResponseDTO extends BaseDTO {
 
     public void setHostOrganization(String hostOrganization) {
         this.hostOrganization = hostOrganization;
+    }
+
+    @Override
+    public String toString() {
+        return "PurchasingDetailListResponseDTO{" + "businessUnit=" + businessUnit + ", poNumber=" + poNumber + ", poLine=" + poLine + ", partNumber=" + partNumber + ", partRevision=" + partRevision + ", supplier=" + supplier + ", poLineStatus=" + poLineStatus + ", inspRequired=" + inspRequired + ", dateProcessed=" + dateProcessed + ", rStatus=" + rStatus + ", routeCode=" + routeCode + ", purchaseNotesMtsn=" + purchaseNotesMtsn + ", attachmentGrp=" + attachmentGrp + ", purchaseType=" + purchaseType + ", contractHeader=" + contractHeader + ", contractLineItem=" + contractLineItem + ", planningStatus=" + planningStatus + ", priorityRating=" + priorityRating + ", purchaseHeaderNotesMtsn=" + purchaseHeaderNotesMtsn + ", revision=" + revision + ", dateModified=" + dateModified + ", whoModified=" + whoModified + ", siteCode=" + siteCode + ", transactionStatus=" + transactionStatus + ", altPartNumber=" + altPartNumber + ", mfgPartNumber=" + mfgPartNumber + ", supplierPartNumber=" + supplierPartNumber + ", releaseNumber=" + releaseNumber + ", commodityCode=" + commodityCode + ", partGroup=" + partGroup + ", partCriticalityCode=" + partCriticalityCode + ", partFamily=" + partFamily + ", partDescription=" + partDescription + ", supplierName=" + supplierName + ", hostOrganization=" + hostOrganization + ", riPoLineItemPk=" + riPoLineItemPk + '}';
     }
     
 }

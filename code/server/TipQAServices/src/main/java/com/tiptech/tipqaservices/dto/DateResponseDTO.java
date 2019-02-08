@@ -1,3 +1,4 @@
+// LINT_TAG 5607763220EFC70B282E7E725C84B437EE5119CE628D15C8C752A3232C1FD00B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,5 +28,11 @@ public class DateResponseDTO extends BaseDTO{
     public void setNextDateInRange(Date nextDateInRange) {
         this.nextDateInRange = nextDateInRange;
     }
+
+    @Override
+    public String toString() {
+        return "DateResponseDTO{" + "nextDateInRange=" + nextDateInRange + '}';
+    }
     
+
 }

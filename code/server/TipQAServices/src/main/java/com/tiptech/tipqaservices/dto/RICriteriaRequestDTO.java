@@ -1,4 +1,4 @@
-// LINT_TAG F59E7A80EF68B7A8FF94794F908E0CF03D475C773596F799524D60210704001D
+// LINT_TAG 6CF7B03202C639EC13D2964AF78C4B4199F2D6A648C9D535D3564C95F59B79BB
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiTransact;
@@ -247,6 +247,11 @@ public class RICriteriaRequestDTO extends RequestDTO {
             message.append(getRisn());
         }
         return message;
+    }
+
+    @Override
+    public String toString() {
+        return "RICriteriaRequestDTO{" + "businessUnit=" + businessUnit + ", risn=" + risn + ", initialize=" + initialize + ", preview=" + preview + ", partRevision=" + partRevision + ", manufacturer=" + manufacturer + ", factoryCode=" + factoryCode + ", location=" + location + ", supplier=" + supplier + ", siteCode=" + siteCode + ", iitype=" + iitype + ", reinspect=" + reinspect + ", serialList=" + serialList + ", receiverNum=" + receiverNum + ", partNumber=" + partNumber + ", partGroup=" + partGroup + ", poNumber=" + poNumber + ", lineNumber=" + lineNumber + ", commRefNum=" + commRefNum + ", partFamily=" + partFamily + ", lotQty=" + lotQty + ", customerNumber=" + customerNumber + ", warehouse=" + warehouse + ", userAcceptedWarnings=" + userAcceptedWarnings + '}';
     }
 
 }

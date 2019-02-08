@@ -29,4 +29,10 @@ public class DefectCodeResponseDTO extends BaseDTO  {
     public void setDefLongDesc(String defLongDesc) {
         this.defLongDesc = defLongDesc;
     }
+
+    @Override
+    public String toString() {
+        return "DefectCodeResponseDTO{" + "defectCode=" + defectCode + ", defLongDesc=" + defLongDesc + '}';
+    }
+    
 }

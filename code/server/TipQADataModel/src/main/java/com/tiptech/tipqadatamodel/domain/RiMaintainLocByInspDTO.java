@@ -1,4 +1,4 @@
-// LINT_TAG 8D1674D6928ADC0A9DB30A0E4F32ED016590120F56B292F986B693A2A7F263F
+// LINT_TAG 2A488DFE09F0EF81E177D93076F9B833EB97D0CF71F260D78C91F143AF1F34DC
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -128,6 +128,12 @@ public class RiMaintainLocByInspDTO  extends DomainBase {
     public void setFactoryCode(String factoryCode) {
         this.factoryCode = factoryCode;
     }
+
+    @Override
+    public String toString() {
+        return "RiMaintainLocByInspDTO{" + "receiverNum=" + receiverNum + ", poNumber=" + poNumber + ", location=" + location + ", partNumber=" + partNumber + ", supplier=" + supplier + ", supplierName=" + supplierName + ", dateRec=" + dateRec + ", siteCode=" + siteCode + ", risn=" + risn + ", businessUnit=" + businessUnit + ", wdsProject=" + wdsProject + ", warehouse=" + warehouse + ", factoryCode=" + factoryCode + '}';
+    }
+    
 }
 
 

@@ -1,4 +1,4 @@
-// LINT_TAG 653D6484ACE4A0A960C1290AA1F5FC4F7459E3F69334C6E42C8ABD5B7CBAFD45
+// LINT_TAG 157EEBA96EC4C61A722E3BC4ADDA3D5CF960EC5960EC2343E2182A41F9649AA
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -248,6 +248,11 @@ public class GDefectCodes  extends DomainBase {
     
     public void setAppliesToCh(String appliesToCh) {
         this.appliesToCh = appliesToCh;
+    }
+
+    @Override
+    public String toString() {
+        return "GDefectCodes{" + "GDefectCodesPk=" + GDefectCodesPk + ", defectCode=" + defectCode + ", defLongDesc=" + defLongDesc + ", RStatus=" + RStatus + ", excludeFromDpm=" + excludeFromDpm + ", businessUnit=" + businessUnit + ", appliesToFracas=" + appliesToFracas + ", appliesToNc=" + appliesToNc + ", appliesToSn=" + appliesToSn + ", forceFailChain=" + forceFailChain + ", componentDefect=" + componentDefect + ", assembly=" + assembly + ", operErrorDefect=" + operErrorDefect + ", forceNcCreation=" + forceNcCreation + ", appliesToSpr=" + appliesToSpr + ", useForExcessiveRework=" + useForExcessiveRework + ", useForExcessiveDelidding=" + useForExcessiveDelidding + ", appliesToIp=" + appliesToIp + ", forceCompDetails=" + forceCompDetails + ", appliesToCh=" + appliesToCh + '}';
     }
 
 
