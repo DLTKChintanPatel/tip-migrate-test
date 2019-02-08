@@ -1,4 +1,4 @@
-// LINT_TAG 2ED2E0FBE6A1ABCB943FD3C55C4A51776CB3566E44564374EB81BFAEC8015EB9
+// LINT_TAG A8775DEC6D4A740D5884FD8AC228537090D2E52CA9E16857F5F145C168D40670
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller'
@@ -727,7 +727,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     // Purchasing Details
     
     canViewPurchasingDetails() {
-        return this.domain.currentSelectedRI.inspStatus && this.domain.currentSelectedRI.inspStatus != 'W' && this.domain.riSetup.activatePurchDetail != 'D';
+        return this.domain.currentSelectedRI && this.domain.currentSelectedRI.inspStatus && this.domain.currentSelectedRI.inspStatus != 'W' && this.domain.riSetup.activatePurchDetail != 'D';
     }
 
     openPurchasingDetail() {
