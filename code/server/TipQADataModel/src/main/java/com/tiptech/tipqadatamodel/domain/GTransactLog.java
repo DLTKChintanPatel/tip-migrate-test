@@ -6,8 +6,17 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import static java.lang.Math.log;
+import static java.rmi.server.LogStream.log;
 import java.sql.Clob;
+import java.sql.SQLException;
 import java.util.Date;
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  *
@@ -15,11 +24,21 @@ import java.util.Date;
  */
 public class GTransactLog extends DomainBase {
     
+     final static Logger log = LogManager.getLogger(GTransactLog.class);
+
     private long transactId;
     private Date transactDate;
     private String loginId;
     private String businessUnit;
+
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "REQUEST", columnDefinition = "CLOB", nullable = true)
     private Clob request;
+
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "RESPONSE", columnDefinition = "CLOB", nullable = true)
     private Clob response;
     private String operation;
     private String userType;
@@ -62,6 +81,7 @@ public class GTransactLog extends DomainBase {
     }
 
     public void setRequest(Clob request) {
+        tryClob2String(request);
         this.request = request;
     }
 
@@ -70,6 +90,7 @@ public class GTransactLog extends DomainBase {
     }
 
     public void setResponse(Clob response) {
+        tryClob2String(response);
         this.response = response;
     }
 
@@ -96,5 +117,44 @@ public class GTransactLog extends DomainBase {
     public void setSourceKey(String sourceKey) {
         this.sourceKey = sourceKey;
     }
-    
+
+//    public static String clobStringConversion(Clob clb) throws IOException, SQLException
+//     {
+//       if (clb == null)
+//      return  "";
+//              
+//       StringBuffer str = new StringBuffer();
+//       String strng;
+//                
+//      
+//     BufferedReader bufferRead = new BufferedReader(clb.getCharacterStream());
+//     
+//       while ((strng=bufferRead .readLine())!=null)
+//        str.append(strng);
+//     
+//       return str.toString();
+//     } 
+    public static final String tryClob2String(final Object value) {
+        final Clob clobValue = (Clob) value;
+        String result = null;
+
+        try {
+            final long clobLength = clobValue.length();
+            result = clobValue.getSubString(1, (int) clobValue.length());
+
+        } catch (SQLException e) {
+            log.error("tryClob2String ERROR: {}", e);
+        } finally {
+            if (clobValue != null) {
+                try {
+                    clobValue.free();
+                } catch (SQLException e) {
+                    log.error("CLOB FREE ERROR: {}", e);
+                }
+            }
+        }
+
+        return result;
+    }
+
 }
