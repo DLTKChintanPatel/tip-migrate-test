@@ -225,6 +225,11 @@ public class GtPwadmin  extends DomainBase {
         this.allowEditViewTransaction = allowEditViewTransaction;
     }
 
+    @Override
+    public String toString() {
+        return "GtPwadmin{" + "gtPwadminPk=" + gtPwadminPk + ", acGtsn=" + acGtsn + ", modSpecificHlp=" + modSpecificHlp + ", modSpecificMotd=" + modSpecificMotd + ", stkRoomChecking=" + stkRoomChecking + ", editClosedCal=" + editClosedCal + ", businessUnit=" + businessUnit + ", editInventoryFields=" + editInventoryFields + ", editContractFields=" + editContractFields + ", allowToolTypeTransfer=" + allowToolTypeTransfer + ", insertCriteria=" + insertCriteria + ", allowEditClosedPm=" + allowEditClosedPm + ", allowCalibrationInspection=" + allowCalibrationInspection + ", allowPreventMaint=" + allowPreventMaint + ", allowEditInvLastAccounted=" + allowEditInvLastAccounted + ", allowSubToolDeletion=" + allowSubToolDeletion + ", allowEditDueDate=" + allowEditDueDate + ", allowMaintainRecalcStatus=" + allowMaintainRecalcStatus + ", allowPrintCert=" + allowPrintCert + ", allowEditRecalcDueDate=" + allowEditRecalcDueDate + ", allowEditCalPf=" + allowEditCalPf + ", limitRepairToCurrGtype=" + limitRepairToCurrGtype + ", allowEditViewTransaction=" + allowEditViewTransaction + '}';
+    }
+
 
 
 

@@ -60,6 +60,7 @@ import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.service.ShopFloorService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -271,7 +272,7 @@ public class ShopFloorController {
         }
         return response;
     }
-    
+    @Loggable
     @RequestMapping(value = "sf/pwAdmin", method = RequestMethod.PUT)
     public sfePwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req){
         sfePwAdminResponseDTO response = null;

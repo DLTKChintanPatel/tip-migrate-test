@@ -114,6 +114,12 @@ public class GUiCustomRecords  extends DomainBase {
     public void setEnableCustomDataCapture(String enableCustomDataCapture) {
         this.enableCustomDataCapture = enableCustomDataCapture;
     }
+
+    @Override
+    public String toString() {
+        return "GUiCustomRecords{" + "GUiCustomRecordsPk=" + GUiCustomRecordsPk + ", revision=" + revision + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", RStatus=" + RStatus + ", moduleName=" + moduleName + ", moduleFk=" + moduleFk + ", moduleRev=" + moduleRev + ", enableCustomDataCapture=" + enableCustomDataCapture + '}';
+    }
+    
 }
 
 

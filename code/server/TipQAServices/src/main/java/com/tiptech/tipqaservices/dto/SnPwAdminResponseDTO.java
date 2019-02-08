@@ -18,4 +18,10 @@ public class SnPwAdminResponseDTO extends BaseDTO {
     public void setSnPwadmin(SnPwadmin snPwadmin) {
         this.snPwadmin = snPwadmin;
     }
+
+    @Override
+    public String toString() {
+        return "SnPwAdminResponseDTO{" + "snPwadmin=" + snPwadmin + '}';
+    }
+    
 }

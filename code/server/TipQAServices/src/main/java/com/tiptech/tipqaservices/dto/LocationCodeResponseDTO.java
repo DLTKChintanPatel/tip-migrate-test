@@ -30,5 +30,10 @@ public class LocationCodeResponseDTO {
     public void setLocateCodeDesc(String locateCodeDesc) {
         this.locateCodeDesc = locateCodeDesc;
     }
+
+    @Override
+    public String toString() {
+        return "LocationCodeResponseDTO{" + "locateCode=" + locateCode + ", locateCodeDesc=" + locateCodeDesc + '}';
+    }
     
 }

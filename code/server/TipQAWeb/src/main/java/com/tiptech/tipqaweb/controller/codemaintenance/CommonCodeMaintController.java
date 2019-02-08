@@ -361,6 +361,8 @@ public class CommonCodeMaintController {
     @Autowired
     private AspectUtils aspectUtils;
     
+    
+    @Loggable
     @RequestMapping(value = "gt/getGtPwadmin", method = RequestMethod.PUT)
     public GtPwadminResponseDTO getGtPwadmin(@RequestBody GtPwadminRequestDTO req) {
         GtPwadminResponseDTO response = null;

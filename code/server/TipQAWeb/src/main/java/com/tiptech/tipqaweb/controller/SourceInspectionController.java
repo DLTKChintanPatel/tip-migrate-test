@@ -46,6 +46,7 @@ import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.SourceInspectionReportService;
 import com.tiptech.tipqaservices.service.UserService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import javax.servlet.ServletContext;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -339,7 +340,7 @@ public class SourceInspectionController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "si/pwAdmin", method = RequestMethod.PUT)
     public @ResponseBody
     SiPwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {

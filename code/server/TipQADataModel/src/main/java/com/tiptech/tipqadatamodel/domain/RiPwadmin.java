@@ -244,6 +244,11 @@ public class RiPwadmin  extends DomainBase {
         this.allowConfigCreate = allowConfigCreate;
     }
 
+    @Override
+    public String toString() {
+        return "RiPwadmin{" + "riPwadminPk=" + riPwadminPk + ", securityGroup=" + securityGroup + ", modSpecificHlp=" + modSpecificHlp + ", modSpecificMotd=" + modSpecificMotd + ", editClosedInsp=" + editClosedInsp + ", recordSourceInsp=" + recordSourceInsp + ", editClosedQty=" + editClosedQty + ", editClosedSerial=" + editClosedSerial + ", businessUnit=" + businessUnit + ", alwInspReverse=" + alwInspReverse + ", allowRtv=" + allowRtv + ", allowScrap=" + allowScrap + ", editQtysOnMaint=" + editQtysOnMaint + ", allowEditKeyData=" + allowEditKeyData + ", insertCriteria=" + insertCriteria + ", allowMassUpdateMaster=" + allowMassUpdateMaster + ", allowAddRemoveClause=" + allowAddRemoveClause + ", useTemplates=" + useTemplates + ", allowDestroy=" + allowDestroy + ", allowReprocessAutomation=" + allowReprocessAutomation + ", allowNcr=" + allowNcr + ", allowViewEditInspections=" + allowViewEditInspections + ", allowConfigUpdate=" + allowConfigUpdate + ", allowCheckFaiRecComplete=" + allowCheckFaiRecComplete + ", allowConfigCreate=" + allowConfigCreate + '}';
+    }
+
 
 
 

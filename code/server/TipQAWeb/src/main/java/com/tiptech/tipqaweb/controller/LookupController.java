@@ -242,7 +242,7 @@ public class LookupController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "/find/Assignee", method = RequestMethod.PUT)
     public @ResponseBody FindAssigneeResponseDTO findAssigneeList(@RequestBody FindAssigneeRequestDTO req) throws Exception {
         FindAssigneeResponseDTO response = null;
@@ -290,6 +290,7 @@ public class LookupController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "/find/getLocationCodesBasedOnModule", method = RequestMethod.PUT)
     public LocationCodeResponseListDTO getLocationCodesListBasedOnModule(@RequestBody LocationCodeRequestDTO req) {
         LocationCodeResponseListDTO response = null;

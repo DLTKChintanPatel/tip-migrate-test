@@ -124,7 +124,7 @@ public class ComplaintHandlingController {
         
         return response;
     }
-    
+    @Loggable
     @RequestMapping(value = "ch/pwAdmin", method = RequestMethod.PUT)
     public @ResponseBody ChPwadminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
         ChPwadminResponseDTO response = null;

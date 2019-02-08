@@ -35,4 +35,10 @@ public class UserSettingsRequestDTO {
         return result;
     }
 
+    @Override
+    public String toString() {
+        return "UserSettingsRequestDTO{" + "loginId=" + loginId + ", lData=" + lData + '}';
+    }
+    
+
 }

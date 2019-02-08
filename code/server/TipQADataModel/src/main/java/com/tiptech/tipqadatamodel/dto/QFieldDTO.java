@@ -69,4 +69,10 @@ public class QFieldDTO {
         this.modalName = modalName;
     }
 
+    @Override
+    public String toString() {
+        return "QFieldDTO{" + "id=" + id + ", displayKey=" + displayKey + ", groupingKey=" + groupingKey + ", qOpGroupName=" + qOpGroupName + ", mruName=" + mruName + ", modalName=" + modalName + '}';
+    }
+    
+
 }

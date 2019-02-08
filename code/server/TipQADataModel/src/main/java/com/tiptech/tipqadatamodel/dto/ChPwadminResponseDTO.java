@@ -21,4 +21,9 @@ public class ChPwadminResponseDTO extends BaseDTO {
         this.chPwadmin = chPwadmin;
     }
 
+    @Override
+    public String toString() {
+        return "ChPwadminResponseDTO{" + "chPwadmin=" + chPwadmin + '}';
+    }
+
 }

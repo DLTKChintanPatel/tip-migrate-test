@@ -48,4 +48,9 @@ public class QuerySetupResponseDTO extends BaseDTO {
         this.quickFields = quickFields;
     }
 
+    @Override
+    public String toString() {
+        return "QuerySetupResponseDTO{" + "operations=" + operations + ", fields=" + fields + ", quickFields=" + quickFields + '}';
+    }
+
 }

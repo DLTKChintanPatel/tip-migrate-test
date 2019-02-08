@@ -453,7 +453,7 @@ public class NonconformanceController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "/Nonconformances/DefectCodes", method = RequestMethod.PUT)
     public @ResponseBody
     List<DefectCodeResponseDTO> getDefectCodes(@RequestBody SimpleCodeRequestDTO aRequest) {
