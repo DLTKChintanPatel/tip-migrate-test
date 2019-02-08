@@ -1,4 +1,4 @@
-// LINT_TAG C4D8BC8ADF450CCD8422515972F48B69D28315643B34BBE2C5216A2A956F3283
+// LINT_TAG 2E02CC67012C6BF4763AEA4BFF5C7F411DDE37375B62B05556CA472404BC5562
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6339,6 +6339,10 @@ class DataService {
 
     updateDmEscalationRecord(params) {
         return this.doPut('dm/updateDmEscalationRecord', params);
+    }
+
+    cloneDataExport(params) {
+        return this.doPut('cm/cloneDataExport', params);
     }
 
     static factory($q, $http, restService) {

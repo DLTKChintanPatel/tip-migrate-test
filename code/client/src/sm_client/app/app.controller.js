@@ -1,4 +1,4 @@
-// LINT_TAG 83F3DC25C7676D44F126CF81CB2016F2A348FBDB3068F1C36A566C987EC03485
+// LINT_TAG 20A691DF9994CEC623373CA3A197483DABFB0BEF0CCED1A7ACFC2434E077566
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3186,6 +3186,11 @@ class AppController extends ComponentController {
                             {
                             "name": lang.GENERAL,
                             "li": [{
+                                "name": lang.CLONE_DATA,
+                                "url": "app.accesscontrol.clonedata.exportdata",
+                                "isVisible": this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T",
+                                "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N"
+                            },{
                                 "name": lang.RECORD_LOCK,
                                 "url": "app.codemaintenance.recordlock.recordlockquery",
                                 "isVisible": this.userCanViewPage('ACfrmGLockFile326'),
@@ -3201,7 +3206,7 @@ class AppController extends ComponentController {
                                 "url": "app.accesscontrol.transactionlog.transactionlogquery",
                                 "isVisible": true,
                                 "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N"
-                            }
+                            }                            
                             ]
                             },
                             {
