@@ -1,4 +1,4 @@
-// LINT_TAG C4D8BC8ADF450CCD8422515972F48B69D28315643B34BBE2C5216A2A956F3283
+// LINT_TAG 7692CD6BFA29AE769670238CEA706E7A78541047F4B55D51E3DA5ECB90A8C953
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6355,6 +6355,10 @@ class DataService {
 
     updateDmEscalationRecord(params) {
         return this.doPut('dm/updateDmEscalationRecord', params);
+    }
+
+    checkRepairOrderClose(params) {
+        return this.doPut('cm/checkRepairOrderClose', params);
     }
 
     static factory($q, $http, restService) {
