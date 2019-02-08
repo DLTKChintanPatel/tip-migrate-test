@@ -1,4 +1,4 @@
-// LINT_TAG C9B188721B678647632033A6DDDF021B9460A8CB0BD647C346D60AB1B9E3079A
+// LINT_TAG BE7CC88EF40A518091408482A86C7314412601A7347B51CC841CCA703E628FB7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2014,6 +2014,22 @@ class DataService {
 
     deleteNcSubscriptionRelation(params) {
         return this.doPut('subscription/deleteNcSubscriptionRelation', params);
+    }
+
+    getCaSubscriptionList(params) {
+        return this.doPut('subscription/getCaSubscriptionList', params);
+    }
+
+    updateCaSubscriptionRelation(params) {
+        return this.doPut('subscription/updateCaSubscriptionRelation', params);
+    }
+
+    saveCaSubscriptionRelation(params) {
+        return this.doPut('subscription/saveCaSubscriptionRelation', params);
+    }
+
+    deleteCaSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteCaSubscriptionRelation', params);
     }
 
     getNcKeyData(params) {
