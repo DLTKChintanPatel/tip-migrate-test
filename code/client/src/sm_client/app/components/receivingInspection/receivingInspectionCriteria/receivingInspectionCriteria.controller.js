@@ -1,4 +1,4 @@
-// LINT_TAG D63F182911EA3CB9DD579272C4BE849DE5092DAC1797F605D7732127E3A6E6B0
+// LINT_TAG C397E5F668ABFA08F1124FEF7F7594D369CD941F08B68AA8E32E659B9ECE0534
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -596,12 +596,12 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     skillValidationDone(validation, overrideComments, attachmentGrp, whoApproved){
         this.validatedCriteria = validation;
         if(validation){
-            this.domain.currentSelectedRICriteria.hasBeenOverridden = true;
-            this.domain.currentSelectedRICriteria.overrideComments = overrideComments;
-            this.domain.currentSelectedRICriteria.overrideAttachmentGrp = attachmentGrp;
-            this.domain.currentSelectedRICriteria.whoApprovedOverride =  whoApproved;
-        } else {
-            this.domain.currentSelectedRICriteria.hasBeenOverridden = false;
+            this.domain.currentSelectedRICriteria.hasBeenOverridden = this.domain.currentSelectedRICriteria.skillLevel? true : false;   //Set to true only if criteria require skill level
+            if(this.domain.currentSelectedRICriteria.hasBeenOverridden) {
+                this.domain.currentSelectedRICriteria.overrideComments = overrideComments;
+                this.domain.currentSelectedRICriteria.overrideAttachmentGrp = attachmentGrp;
+                this.domain.currentSelectedRICriteria.whoApprovedOverride =  whoApproved;
+            }
         }
     }
 
