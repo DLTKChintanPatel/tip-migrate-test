@@ -31,7 +31,7 @@ public class TC004_01 extends ApplicationKeywords{
 		String suppilerFieldValue2 = retrieve("SuppilerFieldValue2");
 		String sitecode1 = retrieve("Sitecode1"); 
 		String sitecode2 = retrieve("Sitecode2"); 
-
+		String suppilerFieldName = retrieve("SuppilerFieldName");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
@@ -69,10 +69,27 @@ public class TC004_01 extends ApplicationKeywords{
 		clickOnConfigurationButton("New","reporting");
 		accessControl.enterQueryDetailsofProjectAccess("Supplier",suppilerFieldValue1);
 		accessControl.enterQueryDetailsofProjectAccess("Site Code",sitecode1);
-		clickOnButton("QUERY");
+		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("findSupplierQueryResult","Ok");
 		clickOnConfigurationButton("Save","pageContent");
 		
+		//WR-V-35484-0006.10
+		testStepInfo("WR-V-35484-0006.10");
+		accessControl.verifyGridFieldValues("loginIdSupplierAccessGridContainer",sitecode1,suppilerFieldValue1,suppilerFieldName);
+		
+		//WR-V-35484-0006.12
+		testStepInfo("WR-V-35484-0006.12");
+		accessControl.verifyLoginDetailsforRevisebByField(loginId, "Revised By", loginId);
+
+		//WR-V-35484-0006.13
+		testStepInfo("WR-V-35484-0006.13");
+		accessControl.validateDateRevised("Date Revised", suppilerFieldValue1);
+		
+		//WR-V-35484-0006.14
+		testStepInfo("WR-V-35484-0006.14");
+		accessControl.verifyGridConfigurationFieldLabels("Default");
+		accessControl.validateGridCheckboxisTrue("loginIdSecurityGroupListGridContainer","Default","Supplier Name",suppilerFieldName);
+
 		
 		//WR-V-35484-0006.15
 		testStepInfo("WR-V-35484-0006.15");
@@ -86,17 +103,17 @@ public class TC004_01 extends ApplicationKeywords{
 		
 		//WR-V-35484-0006.18
 		testStepInfo("WR-V-35484-0006.18");
-		accessControl.verifyConfigurationButtons("Audit Trail");
+		accessControl.verifyConfigurationButtonisPresent("Audit Trail");
 		
 		//WR-V-35484-0006.20
 		testStepInfo("WR-V-35484-0006.20");
-		accessControl.verifyConfigurationButtons("All Business Units");
+		accessControl.verifyConfigurationButtonisPresent("All Business Units");
 
 		
 		testStepInfo("Delete existing table row");
 		accessControl.deleteSuppilerExistingGridRow("reporting", "Delete");
 		clickOnConfigurationButton("Save","pageContent");
-
+        
 
 	
 		if(accessControl.testFailure || administration.testFailure) {

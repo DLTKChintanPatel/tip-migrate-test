@@ -1,23 +1,23 @@
-// LINT_TAG 81A6190EFDACC5C9DF99DD3FD0F4037C06EA1B87BA995667832A23282EA5E69D
+// LINT_TAG B4A716C6866A266BCEE05F3AE53B1CABBEDCB4BEE7BB451040989D1054C1CA0D
 'use strict';
 import $log from 'hlog';
-import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import GridController, { getGridInstance } from '../../grid/grid.controller';
 var parentScope = {};
 
 class openDmNumberFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
         this.name = 'dmNumberFindForm';
         this.dataService = dataService
-        this.nonconformanceListGridContainer = 'nonconformanceListGridContainer'
+        this.dmNumberListGridContainer = 'dataManagementNumberFindFormListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.dmNumberRowData = {};
         this.initialize();
     }
     
     initialize() {
-        this.nonconformanceListGridConfig = this.getNonconformanceListGridConfig();
-        this.deptformanceListGridData = [];
+        this.dmNumberListGridConfig = this.getDmNumberListGridConfig();
+        this.dmNumberListGridData = [];
         this.findForm = {};
         this.findForm.routingReleased = true;
     }
@@ -29,9 +29,8 @@ class openDmNumberFindFormController{
         return false
     }
 
-    findDepartment() {
-        angular.element('#nonconformanceListTab').trigger('click');
-        this.deptformanceListGridData = [];
+    findDmNumber() {
+        this.dmNumberListGridData = [];
         let params = {
             dmsn: this.findForm.dmsn ? this.findForm.dmsn: null,
             docTitle: this.findForm.docTitle ? this.findForm.docTitle : null,
@@ -39,25 +38,30 @@ class openDmNumberFindFormController{
             dmCategory: this.findForm.dmCategory ? this.findForm.dmCategory : null,
             dmReferenceDoc: this.findForm.dmReferenceDoc ? this.findForm.dmReferenceDoc : null,
             factoryCode: this.findForm.factoryCode ? this.findForm.factoryCode : null,
-            location: this.findForm.commodityCode ? this.findForm.commodityCode : null,
+            location: this.findForm.location ? this.findForm.location : null,
+            keyword: this.findForm.keyword ? this.findForm.keyword : null,
             businessUnit: this.userData.businessUnit,
-
         }
 
-        this.dataService.getDmNumberVoidDocumentList(params).then(data =>{
-            if(data.data.message){
+        this.dataService.findDmNumberList(params).then(data => {
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
-            }
-            else{
-                this.deptformanceListGridData = data.data.dmDocumentList;
+            } else {
+                this.dmNumberListGridData = data.data.dmDocumentList ? data.data.dmDocumentList : [];
+                if (this.dmNumberListGridData.length) {
+                    this.dmNumberRowData = this.dmNumberListGridData[0];
+                } else {
+                    this.dmNumberRowData = {};
+                }
+                angular.element('#dmNumberListTab').trigger('click');
             }
         });
     }
 
-    getNonconformanceListGridConfig() {
+    getDmNumberListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getNonconformanceListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.getDmNumberListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
@@ -68,21 +72,23 @@ class openDmNumberFindFormController{
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
             superOnContentReady(e); 
-            var dataGrid = getGridInstance(this.nonconformanceListGridContainer);
+            var dataGrid = getGridInstance(this.dmNumberListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
+            if (keys.length == 0 && this.dmNumberRowData == null) {
                 e.component.selectRowsByIndexes(0);
-                this.nonconformanceRowData = e.component.getSelectedRowsData(0)[0];
-            }     
+                this.dmNumberRowData = e.component.getSelectedRowsData(0)[0];
+            } else {
+                e.component.selectRows(this.dmNumberRowData, false);
+            }
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.nonconformanceRowData = e.data;
+            this.dmNumberRowData = e.data;
         }
         return gridConfig; 
     }
 
-    getNonconformanceListGridColumns(lang){
+    getDmNumberListGridColumns(lang){
         let columns = [
             {
                 "alignment":    'center',
@@ -98,26 +104,14 @@ class openDmNumberFindFormController{
             },
             {
                 "alignment":    'center',
-                "dataField":    'dmReferenceDoc',
-                "caption":      lang.DOCUMENT,
+                "dataField":    'docRev',
+                "caption":      lang.DOCUMENT_REVISION,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'documentIdentifier',
-                "caption":      lang.IDENTIFIER,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'docAuthor',
-                "caption":      lang.AUTHOR,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'owner',
-                "caption":      lang.OWNER,
+                "dataField":    'dmCategory',
+                "caption":      lang.DM_CATEGORY_CODE,
                 "cssClass":     'readonly'
             },
             {
@@ -128,14 +122,20 @@ class openDmNumberFindFormController{
             },
             {
                 "alignment":    'center',
-                "dataField":    'ncProject',
-                "caption":      lang.DEPARTMENT_NUMBER,
+                "dataField":    'dmReferenceDoc',
+                "caption":      lang.REFERENCE_DOCUMENT,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+                "dataField":    'factoryCode',
+                "caption":      lang.FACTORY_CODE,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'location',
+                "caption":      lang.LOCATION,
                 "cssClass":     'readonly'
             },
             
@@ -143,25 +143,25 @@ class openDmNumberFindFormController{
         return columns;
     }
 
-    nonconformanceGridClickOK(){
-        parentScope.dmNumberFindFormGridClickOK(this.nonconformanceRowData);
+    dmNumberGridClickOK(){
+        parentScope.dmNumberFindFormGridClickOK(this.dmNumberRowData);
     }
 
-    nonconformanceGridClickCancel(){
+    dmNumberGridClickCancel(){
         this.clearFields();
     }
 
     clearFields(){
         this.findForm ={}
         this.findForm.routingReleased = true;
-        this.nonconformanceRowData = {}
+        this.dmNumberRowData = {}
     }
 }
 
 export function openDmNumberFindForm(pageScope) {
-    angular.element('#dmNumberQuery').trigger('click');
+    angular.element('#dmNumberQuery').modal('show');
     parentScope = pageScope;
-    openTab(event, 'findNonconformanceQuery');
+    angular.element('#dmNumberQueryTab').trigger('click');
 }
 
 export default openDmNumberFindFormController;

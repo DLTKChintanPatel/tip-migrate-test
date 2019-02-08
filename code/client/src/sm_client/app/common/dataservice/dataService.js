@@ -1,4 +1,4 @@
-// LINT_TAG BE7CC88EF40A518091408482A86C7314412601A7347B51CC841CCA703E628FB7
+// LINT_TAG C4D8BC8ADF450CCD8422515972F48B69D28315643B34BBE2C5216A2A956F3283
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1770,8 +1770,8 @@ class DataService {
         return this.doPut('ca/insertLinkedDocument', params);
     }
 
-    findPartCriticality(params) {
-        return this.doPut('find/partCriticality', params);
+    findPartCriticality(params, hideLoadPanel) {
+        return this.doPut('find/partCriticality', params, hideLoadPanel);
     }
 
     listPartCriticalities(params) {
@@ -2176,6 +2176,26 @@ class DataService {
 
     getChTypeToCaTypeList(params) {
         return this.doPut('ch/getChTypeToCaTypeList', params);
+    }
+
+    saveUpdateChTypeToCaType(params) {
+        return this.doPut('ch/saveUpdateChTypeToCaType', params);
+    }
+
+    deleteChTypeToCaType(params) {
+        return this.doPut('ch/deleteChTypeToCaType', params);
+    }
+
+    getChTypeToCauseCodeList(params) {
+        return this.doPut('ch/getChTypeToCauseCodeList', params);
+    }
+
+    saveUpdateChTypeToCauseCode(params) {
+        return this.doPut('ch/saveUpdateChTypeToCauseCode', params);
+    }
+
+    deleteChTypeToCauseCode(params) {
+        return this.doPut('ch/deleteChTypeToCauseCode', params);
     }
 
     getAllocatedBasedOnLetterForProduct(params) {
@@ -3472,8 +3492,8 @@ class DataService {
         return this.doPut('itemMaster/getItemMasterList', params);
     }
 
-    getItemMaster(params) {
-        return this.doPut('itemMaster/getItemMaster', params);
+    getItemMaster(params, hideLoadPanel) {
+        return this.doPut('itemMaster/getItemMaster', params, hideLoadPanel);
     }
 
     getOpportunityCountDataForItemMaster(params) {
@@ -6319,6 +6339,22 @@ class DataService {
     
     reverseCa(params) {
         return this.doPut('ca/reverse', params);
+    }
+
+    findDmNumberList(params) {
+        return this.doPut('find/getDmNumberList', params);
+    }
+
+    findDmTypeList(params) {
+        return this.doPut('find/getDmTypeList', params);
+    }
+
+    getDmEscalationList(params) {
+        return this.doPut('dm/getDmEscalationList', params);
+    }
+
+    updateDmEscalationRecord(params) {
+        return this.doPut('dm/updateDmEscalationRecord', params);
     }
 
     static factory($q, $http, restService) {

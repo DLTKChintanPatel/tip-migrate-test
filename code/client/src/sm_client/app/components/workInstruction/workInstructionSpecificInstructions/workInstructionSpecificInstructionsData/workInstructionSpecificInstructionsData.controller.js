@@ -1,4 +1,4 @@
-// LINT_TAG 8EB42A8B6CFAAB7EC0F2228ACD5D6C16B757B681C49DA63674786A20425FF79
+// LINT_TAG F65A9133A4D176D6EA6BEB68686FA0459074F38F4908545E0C7E5568D97DE450
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -102,6 +102,31 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
          } );
          $("#workInstructionSpecificInstructions").addClass("active");
 
+    }
+
+    getEditorConfig() {
+        let self = this; 
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        // editorConfig.readOnly = 'vm.screenIsViewOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateSpecificInstructionText();
+                }
+            });
+        }
+        editorConfig.bindingOptions = {
+            value: 'vm.domain.workInstructions.specificInstructionsHeaderText'
+        }
+        return editorConfig;
+    }
+
+    updateSpecificInstructionText () {
+        this.editRecord();
     }
 
     editRecord(){

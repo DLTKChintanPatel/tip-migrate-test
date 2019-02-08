@@ -1,4 +1,4 @@
-// LINT_TAG 3544D09533F003C81645CACD491C68077FB0BD71F88AC38B770C36D7EA9A233D
+// LINT_TAG 22BF6ABA168A512B0D65FDD26DB88FF3025B677956C7FDFCF0F6648E29F0F90D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -11,7 +11,7 @@ class DmTypeFindFormController{
         this.name = 'dmTypeFindForm';
         this.dataService = dataService
         this.scope = $scope;
-        this.departmentListGridContainer = 'departmentListGridContainer'
+        this.departmentListGridContainer = 'dmTypeFindFormListGridContainer'
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
@@ -40,7 +40,7 @@ class DmTypeFindFormController{
             typeDesc: this.findForm.typeDesc ? this.findForm.typeDesc : null
         }
         
-        this.dataService.getDmTypeDocumentList(params).then(data =>{
+        this.dataService.findDmTypeList(params).then(data =>{
             if(data.data.message){
                 this.warningMessage = data.data.message;
                 angular.element('#departmentQuery').modal('hide');
@@ -85,7 +85,7 @@ class DmTypeFindFormController{
             {
                 alignment: 'center',
                 dataField: 'dmTypeCode',
-                caption: lang.DEPARTMENT_CODE
+                caption: lang.FIND_FORM_DM_TYPE_CODE
             },
             {
                 alignment: 'center',
@@ -119,9 +119,8 @@ class DmTypeFindFormController{
 }
 
 export function openDmTypeFindForm(pageScope){
-    angular.element('#dmTypeFormQuery').trigger('click');
+    angular.element('#fndDmTypeQuery').trigger('click');
     parentScope = pageScope;
-    openTab(event, 'findDmTypeQuery');
 }
 
 export default DmTypeFindFormController;

@@ -1,4 +1,4 @@
-// LINT_TAG F6331251C9FF416001B6FF22A330C623B58C8FFA3C9B9CA1884F790705C5A254
+// LINT_TAG D53FD0ACBE3D129FC3EE9E968114E3BB77DC2BBE243A2668E39E52278380E0A9
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -198,6 +198,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     this.showWarningMessages(data.message);
                     reject();
                 } else {
+                    this.domain.riIdentRec.riRecord = data;
                     resolve(data);
                 }
             });

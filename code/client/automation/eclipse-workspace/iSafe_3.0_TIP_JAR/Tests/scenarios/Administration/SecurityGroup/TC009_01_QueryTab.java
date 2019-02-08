@@ -1,5 +1,11 @@
 package scenarios.Administration.SecurityGroup;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
+import org.apache.commons.lang.RandomStringUtils;
+
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
@@ -34,12 +40,19 @@ public class TC009_01_QueryTab extends ApplicationKeywords{
 		String securityGroupDescription = retrieve("Description");
 		String newSecurityGroup = retrieve("CreatingNewSecurityGroup");
 		String loginId = retrieve("LoginId");
+	    int length = 4;
+	    boolean useLetters = true;
+	    boolean useNumbers = true;
+	    String generatedString = RandomStringUtils.random(length, useLetters, useNumbers);
+	    String generatedStringtoUpperCase = generatedString.toUpperCase();
 		String masterBusinessUnit = retrieve("MasterBusinessUnit");
+		String newSecurityUser = newSecurityGroup+"_"+generatedStringtoUpperCase ;
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
+
 
 		//WR-V-35484-0100.01
 		testStepInfo("WR-V-35484-0100.01");
@@ -73,9 +86,11 @@ public class TC009_01_QueryTab extends ApplicationKeywords{
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Security Group");
-
+		clickOnAccessControlTab("Security Group");
+		accessControl.verifyButtonisDisabled("New", "pageContent");
 		//WR-V-35484-0100.03
 		testStepInfo("WR-V-35484-0100.03");
+		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
@@ -92,46 +107,50 @@ public class TC009_01_QueryTab extends ApplicationKeywords{
 		clickOnAccessControlTab("Security Group");
 		administration.enterDatainInputBox("Security Group",securityGroup);
 		clickOnButton("Ok");
-		administration.verifyQueryDataisSameasinListTab("Security Group", securityGroup);
-		
+		administration.verifyQueryDataisSameasinListTab("Security Group", securityGroup,"acSecurityGroupGridContainer");
+	
 		//WR-V-35484-0100.04
 		testStepInfo("WR-V-35484-0100.04");
 		administration.clickOnTabs("List");
 		clickOnConfigurationButton("New","pageContent");
-		administration.enterDatainInputBox("Security Group",newSecurityGroup);	
+		administration.enterDatainInputBox("Security Group",newSecurityUser);	
 		clickOnConfigurationButton("Save","pageContent");
-		administration.verifyqueryMayAlreadyExist("Ok", "Active security group already exist.", "pageContent", "Cancel",newSecurityGroup,"Security Group","QUERY");
+		administration.verifyqueryMayAlreadyExist("Ok", "Active security group already exist.", "pageContent", "Cancel",newSecurityUser,"Security Group","Query");
+		administration.clickOnTabs("Query");
+		administration.enterDatainInputBox("Security Group",newSecurityUser);
+		clickOnButton("Ok");
+		administration.verifyQueryDataisSameasinListTab("Security Group", newSecurityUser,"acSecurityGroupGridContainer");
 		administration.clickOnTabs("List");
-		verifyRecordIsInserted("Security Group",newSecurityGroup, "acSecurityGroupGridContainer");
+		verifyRecordIsInserted("Security Group",newSecurityUser, "acSecurityGroupGridContainer");
 		//WR-V-35484-0100.05
 		testStepInfo("WR-V-35484-0100.05");
-		administration.clickOnExistingRow("Security Group", newSecurityGroup, "acSecurityGroupGridContainer");
+		administration.clickOnExistingRow("Security Group", newSecurityUser, "acSecurityGroupGridContainer");
 		clickOnConfigurationButton("Delete","pageContent");
 		administration.clickonPopupButton("Are you sure you wish to delete the selected record?", "Yes");
-		administration.clickOnTabs("QUERY");
-		administration.enterDatainInputBox("Security Group",newSecurityGroup);
+		administration.clickOnTabs("Query");
+		administration.enterDatainInputBox("Security Group",newSecurityUser);
 		administration.clickOnActiveCheckbox("Active");
 		clickOnButton("Ok");
 		administration.verifyListRecords("InActive","acSecurityGroupGridContainer");
 
 		//WR-V-35484-0100.06
 		testStepInfo("WR-V-35484-0100.06");
-		administration.clickOnExistingRow("Security Group", newSecurityGroup, "acSecurityGroupGridContainer");
+		administration.clickOnExistingRow("Security Group", newSecurityUser, "acSecurityGroupGridContainer");
 		clickOnButton("Reactivate");
-		administration.clickOnTabs("QUERY");
-		administration.enterDatainInputBox("Security Group",newSecurityGroup);
-		administration.clickOnActiveCheckboxtoActive("Active");
+		administration.clickOnTabs("Query");
+		administration.enterDatainInputBox("Security Group",newSecurityUser);
+		administration.clickOnInActiveCheckbox("Active");
 		clickOnButton("Ok");
 		administration.verifyListRecords("Active","acSecurityGroupGridContainer");
 
 		//WR-V-35484-0100.07
 		testStepInfo("WR-V-35484-0100.07");
-		administration.clickOnTabs("QUERY");
-		administration.verifyTabMayPresent("QUERY");
+		administration.clickOnTabs("Query");
+		administration.verifyTabMayPresent("Query");
 
 		//WR-V-35484-0100.09 & //WR-V-35484-0100.10
 		testStepInfo("WR-V-35484-0100.06 & WR-V-35484-0100.010");
-		administration.verifyQueryTabByDefault("QUERY", "Security Group");
+		administration.verifyQueryTabByDefault("Query", "Security Group");
 
 		//WR-V-35484-0100.18
 		testStepInfo("WR-V-35484-0100.18");
@@ -217,25 +236,25 @@ public class TC009_01_QueryTab extends ApplicationKeywords{
 
 		//WR-V-35484-0100.08
 		testStepInfo("WR-V-35484-0100.08");
-		clickOnTab("QUERY");
+		clickOnTab("Query");
 		administration.clickOnActiveCheckbox("Active");
 		clickOnButton("Ok");
 		administration.verifyListRecords("InActive","acSecurityGroupGridContainer");
 
 		//WR-V-35484-0100.110
 		testStepInfo("WR-V-35484-0100.110");
-		clickOnTab("QUERY");
+		clickOnTab("Query");
 		administration.enterDatainInputBox("Security Group",securityGroup);
-		administration.clickOnActiveCheckboxtoActive("Active");
+		administration.clickOnInActiveCheckbox("Active");
 		clickOnButton("Ok");
-		administration.verifyQueryDataisSameasinListTab("Security Group", securityGroup);
+		administration.verifyQueryDataisSameasinListTab("Security Group", securityGroup,"acSecurityGroupGridContainer");
 
 		//WR-V-35484-0100.12
 		testStepInfo("WR-V-35484-0100.12");
-		clickOnTab("QUERY");
+		clickOnTab("Query");
 		administration.enterDatainInputBox("Description",securityGroupDescription);
 		clickOnButton("Ok");
-		administration.verifyQueryDataisSameasinListTab("Security Group", securityGroup);
+		administration.verifyQueryDataisSameasinListTab("Security Group", securityGroup,"acSecurityGroupGridContainer");
 
 		//WR-V-35484-0100.27
 		testStepInfo("WR-V-35484-0100.27");
@@ -247,14 +266,14 @@ public class TC009_01_QueryTab extends ApplicationKeywords{
 		clickOnConfigurationButton("Save","pageContent");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Security Group");
-		clickOnTab("QUERY");
+		clickOnTab("Query");
 		administration.verifyCheckboxisIntermediate("Allow viewing of archive data", "mixed");
 
 		//WR-V-35484-0100.29
 		testStepInfo("WR-V-35484-0100.29");
 		administration.enterDatainInputBox("Security Group",securityGroup);
 		clickOnButton("Ok");
-		clickOnTab("QUERY");
+		clickOnTab("Query");
 		administration.verifyCheckboxisIntermediate("Allow user to Query Local Business Unit data from the Master Business Unit", "mixed");
 
 		//In this we can uncheck Allow viewing of archiving data because we can further run it may conflicts

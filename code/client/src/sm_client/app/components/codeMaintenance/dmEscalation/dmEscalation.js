@@ -1,4 +1,4 @@
-// LINT_TAG 10E4D17C19BBCEC0C8A6CDE70D8ED942F4FD6BC2213E12F197D5DD4EAF4E3525
+// LINT_TAG E6D70B9B488C6D031F38526EE39D1647F9109426C9DC27B3AE2D7FB5DB3A220F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,28 +11,27 @@ import 'angular-ui-sortable';
 import dmEscalationQuery from './dmEscalationQuery/dmEscalationQuery';
 import dmEscalationList from './dmEscalationList/dmEscalationList';
 import dmEscalationResult from './dmEscalationResult/dmEscalationResult';
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 
-
-
-let dmEscalation = angular.module( 'app.dmescalation', [
-    'ui.router',
-    'ui.bootstrap',
-    dmEscalationList.name,
-    dmEscalationQuery.name,
-    dmEscalationResult.name
-    
-] )
-    .config( ( $stateProvider, $urlRouterProvider )=>{
-        $urlRouterProvider.otherwise( '/' );
+let dmEscalation = angular.module('app.dmescalation', [
+        'ui.router',
+        'ui.bootstrap',
+        dmEscalationList.name,
+        dmEscalationQuery.name,
+        dmEscalationResult.name,
+        messageDialogBox.name
+    ])
+    .config(($stateProvider, $urlRouterProvider) => {
+        $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state( 'app.dmescalation', {
+            .state('app.dmescalation', {
                 "abstract": true,
-                "url":      '/dmescalation',
+                "url": '/dmescalation',
                 "template": '<dmescalation></dmescalation>'
-            } );
-    } )
-    .directive( 'dmescalation', dmEscalationComponent )
-    .factory( 'dmescalationdomain', dmEscalationDomain.factory )
-    .factory( 'dmescalationservice', dmEscalationService.factory );
+            });
+    })
+    .directive('dmescalation', dmEscalationComponent)
+    .factory('dmescalationdomain', dmEscalationDomain.factory)
+    .factory('dmescalationservice', dmEscalationService.factory);
 export default dmEscalation;

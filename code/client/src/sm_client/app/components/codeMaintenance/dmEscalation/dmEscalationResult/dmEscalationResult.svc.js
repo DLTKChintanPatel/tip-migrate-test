@@ -1,4 +1,4 @@
-// LINT_TAG CE390F060E6947767B6355D308BE2F0E82452828F4809EAF9CD966EFE0091E7E
+// LINT_TAG 9975E2198E4B2A716D1BB8417A75FA6C9272BFC6EE3564878F9B550B6BF126F8
 'use strict';
 import $log from 'hlog';
 
@@ -7,8 +7,8 @@ class dmEscalationResultService {
         this.dataService = dataService;
     }
     
-	validateAssignToDataForNc(request){
-        return this.dataService.validateAssignToData(request).then(result => result.data);
+    updateRecord(params) {
+        return this.dataService.updateDmEscalationRecord(params).then(result => result.data);
     }
 
     static factory (dataService) {

@@ -1,4 +1,4 @@
-// LINT_TAG F6C7C54BB8A4B17A42863EF3A51A9FECA715C3BA8C96EA9B8C948675391E91C6
+// LINT_TAG 1BA4C62EB858880AB86415D7815835B073BDBB6DA947A07AD8A2503C402BF8CA
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,21 +10,21 @@ import Loginidfindform from '../../../common/loginIdFindForm/loginIdFindForm';
 import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
 import dmTypeFindForm from '../../../common/dmTypeFindForm/dmTypeFindForm';
 
-let dmescalationresult = angular.module( 'dmescalationresult', [
-    'ui.router',
-    'ui.bootstrap',
-    'infodrilldownform', dmTypeFindForm.name
-] )
-    .config( ( $stateProvider, $urlRouterProvider )=>{
-        $urlRouterProvider.otherwise( '/' );
+let dmescalationresult = angular.module('dmescalationresult', [
+        'ui.router',
+        'ui.bootstrap',
+        'infodrilldownform', dmTypeFindForm.name
+    ])
+    .config(($stateProvider, $urlRouterProvider) => {
+        $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state( 'app.dmescalation.dmescalationresult', {
+            .state('app.dmescalation.dmescalationresult', {
                 //"abstract": true,
-                "url":      '/dmescalationresult',
+                "url": '/dmescalationresult',
                 "template": '<dmescalationresult></dmescalationresult>'
-            } );
-    } )
-    .directive( 'dmescalationresult', dmEscalationResultComponent )
-    .factory( 'dmEscalationResultService', dmEscalationResultService.factory );
+            });
+    })
+    .directive('dmescalationresult', dmEscalationResultComponent)
+    .factory('dmEscalationResultService', dmEscalationResultService.factory);
 export default dmescalationresult;

@@ -1,4 +1,4 @@
-// LINT_TAG F0E4DFC007454D15B72E661572C4F4AA0B74C0C5A623D2F00BB3EE704B6E9365
+// LINT_TAG 57CE3AB03A520BAF900BB989337825782EE1B015528F1E301A1E8BAD6F9B94B4
 'use strict';
 
 class ChTypeRelCaTypeService {
@@ -12,6 +12,14 @@ class ChTypeRelCaTypeService {
 
     getChTypeToCaTypeList(params) {
         return this.dataService.getChTypeToCaTypeList(params).then(result => result.data);
+    }
+
+    saveUpdateChTypeToCaType(params) {
+        return this.dataService.saveUpdateChTypeToCaType(params).then(result => result.data);
+    }
+
+    deleteChTypeToCaType(params) {
+        return this.dataService.deleteChTypeToCaType(params).then(result => result.data);
     }
 
     getGridColumns(lang, caTypeLookUpData) {

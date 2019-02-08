@@ -152,8 +152,11 @@ public class TC016_01_General extends ApplicationKeywords{
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Subscription Identifier");
-
+		clickOnAccessControlTab("Subscription Identifier");
+		accessControl.verifyButtonisDisabled("New","pageContent");
+		
 		//WR-35484-MK0040.03
+		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");

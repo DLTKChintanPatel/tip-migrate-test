@@ -1,4 +1,4 @@
-// LINT_TAG AED48E7A8C7CB94257C57A55F2A6B213E73B989B8D0372B4A8C28ED978B55A85
+// LINT_TAG 2455FA24C6C6DFD99C49EFC735707BA6A5C1304C63BB7D46A4D805EA1A6754CF
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -12,7 +12,7 @@ import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
 let dmNumberFindFormModule = angular.module('dmNumberFindform', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', Grid.name
 ])
 .directive('tipdmnumberfindform', dmNumberFindFormComponent);
 
