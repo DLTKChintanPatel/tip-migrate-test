@@ -2016,6 +2016,22 @@ class DataService {
         return this.doPut('subscription/deleteNcSubscriptionRelation', params);
     }
 
+    getCaSubscriptionList(params) {
+        return this.doPut('subscription/getCaSubscriptionList', params);
+    }
+
+    updateCaSubscriptionRelation(params) {
+        return this.doPut('subscription/updateCaSubscriptionRelation', params);
+    }
+
+    saveCaSubscriptionRelation(params) {
+        return this.doPut('subscription/saveCaSubscriptionRelation', params);
+    }
+
+    deleteCaSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteCaSubscriptionRelation', params);
+    }
+
     getNcKeyData(params) {
         return this.doPut('nc/getKeyData', params);
     }

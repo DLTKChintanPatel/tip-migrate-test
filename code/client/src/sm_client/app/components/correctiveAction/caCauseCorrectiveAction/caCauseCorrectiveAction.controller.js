@@ -1,4 +1,4 @@
-// LINT_TAG 4589E615831A1C6F33FB7356C2B61AAFF2A7882212306DA3C7B4EFD049CCD7D4
+// LINT_TAG 5C142C58713E3F15FFDB805FF5B23CB854BD08A67A5470AC59EC8DD37CA985B
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -8,8 +8,8 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class caCauseCorrectiveActionController extends CorrectiveActionController {
-    constructor ( caCauseCorrectiveActionService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService ) {
-        super( 'caCauseCorrectiveAction', dataService, correctiveactiondomain, caCauseCorrectiveActionService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService );
+    constructor ( caCauseCorrectiveActionService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile ) {
+        super( 'caCauseCorrectiveAction', dataService, correctiveactiondomain, caCauseCorrectiveActionService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile );
         this.stateName = $state.current.name;
         this.caCauseCorrectiveActionService = caCauseCorrectiveActionService;
         this.lookUp = {};
