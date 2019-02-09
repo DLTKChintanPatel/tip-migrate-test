@@ -1,4 +1,4 @@
-// LINT_TAG DDFAFE847FE3188FD9516A3572A1E459B1A9505119F6FB6D381F1BCDC9693544
+// LINT_TAG 5A4D182D2BBEA50ECCEB57F9047963F97C28C7F5CFD5AEE7F20C1ECC15B9E101
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3286,6 +3286,12 @@ class AppController extends ComponentController {
                                 "url": "app.accesscontrol.globalproductparameters.globalproductparametersactivation",
                                 "isVisible": this.userCanViewPage('ACfrmGSetup332'),
                                 "accessType": this.userData.menuAccessMap.ACfrmGSetup332 ? this.userData.menuAccessMap.ACfrmGSetup332.accessType : "N"
+                            },
+                            {
+                                "name": lang.WORK_DAY,
+                                "url": "app.accesscontrol.acworkday.acworkdaylist",
+                                "isVisible": this.userCanViewPage('ACfrmGWorkDays332'),
+                                "accessType": this.userData.menuAccessMap.ACfrmGWorkDays332 ? this.userData.menuAccessMap.ACfrmGWorkDays332.accessType : "N"
                             }]
                         }]
                     }
