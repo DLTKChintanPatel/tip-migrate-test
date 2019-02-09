@@ -1,4 +1,4 @@
-// LINT_TAG 6EDE2F7C742C8825A87967ADD1253BC292025B7D457593A2BB9BD103068F9E27
+// LINT_TAG F69B1CDF19A2CC84BEC9E5AD7A70264AA82FB49379B1B7FD6FC2AE3D196ABD07
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -77,8 +77,12 @@ import com.tiptech.tipqadatamodel.dto.CaFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaFactoryCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaHumanFactoryCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaHumanFactoryCategoryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanCaCodeTemplateDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanCaCodeTemplateSaveRequestDTO;
@@ -2830,5 +2834,45 @@ public class CorrectiveActionService extends BaseDAO {
         } else {
             correct.setNextEscDate(null);
         }
+    }
+    
+    public CaLinkedDocumentListResponseDTO getCaLinkedDocumentList(CaLinkedDocumentListRequestDTO request) {
+        CaLinkedDocumentListResponseDTO response = new CaLinkedDocumentListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<CaLinkedDocuments> linkedDocumentList = correctiveActionDAO.getCaLinkedDocumentList(request.getCasn(), request.getModLinkFrom(), request.getModLinkSn(), businessUnitList);
+        response.setLinkedDocumentList(linkedDocumentList);
+        return response;
+    }
+
+    public BaseDTO updateSaveCaLinkedDocument(CaLinkedDocumentUpdateRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+
+        //Save or Update
+        if (request.getLinkedDocument().getCaLinkedDocumentsPk() == 0) {
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(request.getLinkedDocument().getBusinessUnit());
+            List<CaLinkedDocuments> linkedDocuments = correctiveActionDAO.getCaLinkedDocumentList(request.getLinkedDocument().getCasn(), request.getLinkedDocument().getModLinkFrom(), request.getLinkedDocument().getModLinkSn(), businessUnitList);
+            if (!isNull(linkedDocuments) && !linkedDocuments.isEmpty()) {
+                response.setMessage(PropertyUtil.getString("DUPLICATE_LINKED_DOCUMENT_EXISTS"));
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        }
+        CaLinkedDocuments linkedDocument = new CaLinkedDocuments();
+        PropertyHelper.copyProperties(request, linkedDocument);
+        correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
+
+        return response;
+    }
+    
+    public BaseDTO deleteCaLinkedDocument(CaLinkedDocumentDeleteRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(request.getBusinessUnit());
+        List<CaLinkedDocuments> linkedDocuments = correctiveActionDAO.getCaLinkedDocumentList(request.getCasn(), request.getModLinkFrom(), request.getModLinkSn(), businessUnitList);
+        if(!isNull(linkedDocuments) && !linkedDocuments.isEmpty()) {
+            correctiveActionDAO.deleteCaLinkedDocument(linkedDocuments.get(0));
+        }
+        return response;
     }
 }

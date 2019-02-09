@@ -1,4 +1,4 @@
-// LINT_TAG 372EB260F908F8413C22BED947CC8C0DBDA072EF1E8FBAC04500E127BC4F0B8
+// LINT_TAG 6B628BB649D77275B7173082E95716E2A1DFD6DB55FF21E9FE50E121D9D6ACF6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,8 +22,12 @@ import com.tiptech.tipqadatamodel.dto.CaFactoryCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaHumanFactoryCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaHumanFactoryCategoryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaLateLetterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaListingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
@@ -1376,5 +1380,52 @@ public class CorrectiveActionController {
         }
         return response;
     }
-
+    
+    @RequestMapping(value = "/linkedDocument/getCaLinkedDocumentList", method = RequestMethod.PUT)
+    public @ResponseBody
+    CaLinkedDocumentListResponseDTO reverseCa(@RequestBody CaLinkedDocumentListRequestDTO req) {
+        CaLinkedDocumentListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = correctiveActionService.getCaLinkedDocumentList(req);
+            }
+        } catch (Exception e) {
+            response = new CaLinkedDocumentListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/linkedDocument/updateSaveCaLinkedDocument", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO updateSaveCaLinkedDocument(@RequestBody CaLinkedDocumentUpdateRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = correctiveActionService.updateSaveCaLinkedDocument(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/linkedDocument/deleteCaLinkedDocument", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO updateSaveCaLinkedDocument(@RequestBody CaLinkedDocumentDeleteRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = correctiveActionService.deleteCaLinkedDocument(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }

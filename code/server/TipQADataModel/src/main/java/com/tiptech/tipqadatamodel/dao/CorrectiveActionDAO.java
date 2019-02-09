@@ -1,4 +1,4 @@
-// LINT_TAG 989C6450197FBB21176934648020E4282B74D35DC29ADE71CBFCEF26089D0D1B
+// LINT_TAG 2F97FF3C5B3FF98C4594E6E2B13483D6BF35C89636061B1BC29EB55EBBE52B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.CaLetter;
+import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
@@ -23,6 +24,7 @@ import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BetterQueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingGroupDTO;
@@ -2712,5 +2714,65 @@ public class CorrectiveActionDAO extends BaseDAO {
         
         return result;
     }
+    
+    public List<CaLinkedDocuments> getCaLinkedDocumentList(long casn, String modLinkFrom, Long modLinkSn, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaLinkedDocuments> criteria = builder.createQuery(CaLinkedDocuments.class);
+        Root<CaLinkedDocuments> root = criteria.from(CaLinkedDocuments.class);
+        final List<Predicate> predicates = new ArrayList<>(3);
+        if(!isNullorEmpty(modLinkFrom)) {
+            predicates.add(builder.equal(root.get("modLinkFrom"), modLinkFrom));
+        }
+        if(!isNull(modLinkSn)) {
+            predicates.add(builder.equal(root.get("modLinkNum"), modLinkSn));
+        }
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        /** Build Predicate List Ends */
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(root.get("modLinkNum")));
+        return session.createQuery(criteria).getResultList();
+    }
+    
+    public BaseDTO updateSaveCaLinkedDocument(CaLinkedDocuments linkedDocument) {
+        BaseDTO response = new BaseDTO();
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
 
+        try {
+            if(linkedDocument.getCaLinkedDocumentsPk() == 0) {
+                session.save(linkedDocument);
+            } else {
+                session.update(linkedDocument);
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+        return response;
+    }
+    
+    public BaseDTO deleteCaLinkedDocument(CaLinkedDocuments linkedDocument) {
+        BaseDTO response = new BaseDTO();
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            if(linkedDocument.getCaLinkedDocumentsPk() != 0) {
+                session.delete(linkedDocument);
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+        return response;
+    }
 }
