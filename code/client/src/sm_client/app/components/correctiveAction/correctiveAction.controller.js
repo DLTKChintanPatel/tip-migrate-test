@@ -1,4 +1,4 @@
-// LINT_TAG 832FB34A106FC145B8D7DD989BAE4E8807955C251F7418919903298ADBCBB59F
+// LINT_TAG 406C71518D68FC965F32E537A1C3CE6540971E129668BA6FF42440D4EBD113C0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1027,7 +1027,7 @@ class CorrectiveActionController extends ComponentController {
 
     showCaSubscription () {
         if (this.caSubscriptionCasn) {
-            if (!this.caSubsriptionGridConfig) {
+            if (!this.caSubscriptionGridConfig) {
                 this.caSubscriptionGridConfig = this.getCaSubscriptionGridConfig();
             }
             this.caSubscriptionModified = false;
