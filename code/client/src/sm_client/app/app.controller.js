@@ -1,4 +1,4 @@
-// LINT_TAG 9747A9FE6CCF03B9F9E738111E2096F4CA83061D9C16AA7B827EE086DF06460B
+// LINT_TAG DDFAFE847FE3188FD9516A3572A1E459B1A9505119F6FB6D381F1BCDC9693544
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2119,12 +2119,13 @@ class AppController extends ComponentController {
                                         "url": "app.fai.faiquery",
                                         "accessType": this.userData.menuAccessMap.IPfrmIpFirstReceipt121 ? this.userData.menuAccessMap.IPfrmIpFirstReceipt121.accessType : "N"
                                     },
-                                    {
-                                        "isVisible": this.userCanViewPage('IPfrmIpRecord121'),
-                                        "name": lang.INPROCESS_INSPECTION_MAINTENANCE,
-                                        "url": "app.ipmaintenance.ipmaintenancelist",
-                                        "accessType": this.userData.menuAccessMap.IPfrmIpRecord121 ? this.userData.menuAccessMap.IPfrmIpRecord121.accessType : "N"
-                                    },
+                                    // Work in progress not functional yet
+                                    // {
+                                    //     "isVisible": this.userCanViewPage('IPfrmIpRecord121'),
+                                    //     "name": lang.INPROCESS_INSPECTION_MAINTENANCE,
+                                    //     "url": "app.ipmaintenance.ipmaintenancelist",
+                                    //     "accessType": this.userData.menuAccessMap.IPfrmIpRecord121 ? this.userData.menuAccessMap.IPfrmIpRecord121.accessType : "N"
+                                    // },
                                     {
                                         "isVisible": this.userCanViewPage('IPfrmIpOperationToCrit121'),
                                         "name": lang.OPERATION_COMMON_RELATION,
@@ -3198,6 +3199,11 @@ class AppController extends ComponentController {
                             {
                             "name": lang.GENERAL,
                             "li": [{
+                                "name": lang.CLONE_DATA,
+                                "url": "app.accesscontrol.clonedata.exportdata",
+                                "isVisible": this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T",
+                                "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N"
+                            },{
                                 "name": lang.RECORD_LOCK,
                                 "url": "app.codemaintenance.recordlock.recordlockquery",
                                 "isVisible": this.userCanViewPage('ACfrmGLockFile326'),
@@ -3213,7 +3219,7 @@ class AppController extends ComponentController {
                                 "url": "app.accesscontrol.transactionlog.transactionlogquery",
                                 "isVisible": true,
                                 "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N"
-                            }
+                            }                            
                             ]
                             },
                             {

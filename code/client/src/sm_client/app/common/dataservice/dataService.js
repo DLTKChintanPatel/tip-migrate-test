@@ -1,4 +1,4 @@
-// LINT_TAG 60A8D9529B0874566B9265CDC111D255F482B1B436651E905EEB99774142FEEB
+// LINT_TAG 2E02CC67012C6BF4763AEA4BFF5C7F411DDE37375B62B05556CA472404BC5562
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6367,6 +6367,10 @@ class DataService {
 
     updateDmEscalationRecord(params) {
         return this.doPut('dm/updateDmEscalationRecord', params);
+    }
+
+    cloneDataExport(params) {
+        return this.doPut('cm/cloneDataExport', params);
     }
 
     checkRepairOrderClose(params) {
