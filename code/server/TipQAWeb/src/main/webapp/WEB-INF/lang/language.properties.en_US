@@ -9160,4 +9160,9 @@ ENTER_QUANTITY = Please enter a Quantity
 ENTER_PART_NUMBER = Please enter a Part Number
 ENTER_VALID_DOCUMENT_NUMBER = Please enter a valid Document Number
 DUPLICATE_LINKED_DOCUMENT_EXISTS = Duplicate Associated Document exists
-IS_MASTER = Is Master
+IS_MASTER = Is MasterDUPLICATE_CH_TYPE_TO_CAUSE_CD_REL = A duplicate CH Type to Cause Code Relationship already exists in the database. Please re-enter.
+DATE_CALENDAR = Date Calendar
+ADD_WD_RANGE = Add Range of Work Dates
+ADD_RANGE_DATES = Add Range of Dates
+CHECK_DAYS_AS_WD = Check days to add as Work Days
+THURSDAY = Thursday
