@@ -9161,3 +9161,5 @@ ENTER_PART_NUMBER = Please enter a Part Number
 ENTER_VALID_DOCUMENT_NUMBER = Please enter a valid Document Number
 DUPLICATE_LINKED_DOCUMENT_EXISTS = Duplicate Associated Document exists
 IS_MASTER = Is Master
+DOCUMENT_DOES_NOT_EXIST = Document does not exist
+MODULE_NOT_SUPPORTED = Module is not supported
