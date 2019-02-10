@@ -1,4 +1,4 @@
-// LINT_TAG DD1813A146E84734CE4BAAEC1AB9B0BBCFB3BD6BFCEC120212736056EB16A169
+// LINT_TAG 78AB8CDD1CE3F0710FB1C3B159DC11A3EA5D72BC5BD1277DE50FE621459319E5
 'use strict';
 
 class caIdentificationService {
@@ -67,7 +67,7 @@ class caIdentificationService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'isMaster',
+                "dataField": 'ismaster',
                 "dataType":  'boolean',
                 "caption":   lang.IS_MASTER
             }

@@ -1,4 +1,4 @@
-// LINT_TAG D6DB277922AA9ED40F0B8D9392E3C1A04CF8A34FE8DD5A362140EA0793F5640B
+// LINT_TAG A72A5D520BF77FC293892A965B6F24E8BF91DF6A87E7ACECFAAA7E980D03636F
 'use strict';
 
 class Enums {
@@ -874,6 +874,9 @@ class Enums {
 
         this.DM_ESCALATION_LIST_GRID_CONTAINER = "dmEscalationListGridContainer";
         this.DM_ESCALATION_LIST_GENERIC_NAME = "dmEscalationListGenericName";
+
+        this.CA_LINKED_DOCUMENT_GRID_CONTAINER = "caLinkedDocumentGridContainer";
+        this.CA_LINKED_DOCUMENT_GRID_GENERIC_NAME = "caLinkedDocumentGridGenericName";
     }
 }
 
