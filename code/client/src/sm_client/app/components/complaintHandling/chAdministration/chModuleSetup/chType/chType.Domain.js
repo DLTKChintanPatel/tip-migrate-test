@@ -1,4 +1,4 @@
-// LINT_TAG 132EB907A7A26F42F0F511FCB54695C362EC5FF8D551D29FE2F58D2010E5F402
+// LINT_TAG 5585570F58EB4AA999065C68720CE73E2797EF4F4CAF8E7B4ECA01F67F90EDD9
 'use strict';
 import $log from 'hlog';
 
@@ -204,21 +204,21 @@ class ChTypeDomain {
         item.fillCaWca = item.fillCaWcaValue == true ? 'T' : 'F';
 
         //Void / Revision / Reassignment tab
-        item.alwVdFromNew = item.alwVdFromNewValue == 'T' ? true : false;
-        item.alwVdFromWc = item.alwVdFromWcValue == 'T' ? true : false;
-        item.alwVdFromWe = item.alwVdFromWeValue == 'T' ? true : false;
-        item.alwVdFromWca = item.alwVdFromWcaValue == 'T' ? true : false;
-        item.alwVdFromWa = item.alwVdFromWaValue == 'T' ? true : false;
-        item.alwVdFromWcl = item.alwVdFromWclValue == 'T' ? true : false;
-        item.alwVdFromCls = item.alwVdFromClsValue == 'T' ? true : false;
-        item.restrictCls = item.restrictClsValue == 'T' ? true : false;
-        item.rvrsCmntPrmpt = item.rvrsCmntPrmptValue == 'T' ? true : false;
-        item.forceReverseComment = item.forceReverseCommentValue == 'T' ? true : false;
-        item.alwRvrsFromCls = item.alwRvrsFromClsValue == 'T' ? true : false;
-        item.reasCmntPrmpt = item.reasCmntPrmptValue == 'T' ? true : false;
-        item.forceReassignComment = item.forceReassignCommentValue == 'T' ? true : false;
-        item.resetEscIfReassign = item.resetEscIfReassignValue == 'T' ? true : false;
-        item.alwEditWoRevPopup = item.alwEditWoRevPopupValue == 'T' ? true : false;
+        item.alwVdFromNew = item.alwVdFromNewValue == true ? 'T' : 'F';
+        item.alwVdFromWc = item.alwVdFromWcValue == true ? 'T' : 'F';
+        item.alwVdFromWe = item.alwVdFromWeValue == true ? 'T' : 'F';
+        item.alwVdFromWca = item.alwVdFromWcaValue == true ? 'T' : 'F';
+        item.alwVdFromWa = item.alwVdFromWaValue == true ? 'T' : 'F';
+        item.alwVdFromWcl = item.alwVdFromWclValue == true ? 'T' : 'F';
+        item.alwVdFromCls = item.alwVdFromClsValue == true ? 'T' : 'F';
+        item.restrictCls = item.restrictClsValue == true ? 'T' : 'F';
+        item.rvrsCmntPrmpt = item.rvrsCmntPrmptValue == true ? 'T' : 'F';
+        item.forceReverseComment = item.forceReverseCommentValue == true ? 'T' : 'F';
+        item.alwRvrsFromCls = item.alwRvrsFromClsValue == true ? 'T' : 'F';
+        item.reasCmntPrmpt = item.reasCmntPrmptValue == true ? 'T' : 'F';
+        item.forceReassignComment = item.forceReassignCommentValue == true ? 'T' : 'F';
+        item.resetEscIfReassign = item.resetEscIfReassignValue == true ? 'T' : 'F';
+        item.alwEditWoRevPopup = item.alwEditWoRevPopupValue == true ? 'T' : 'F';
     }
 
     dumpToLog () {

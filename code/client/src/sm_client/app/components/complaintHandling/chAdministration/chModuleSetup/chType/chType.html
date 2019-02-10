@@ -73,6 +73,12 @@
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_escalation" ng-attr-title="{{vm.vari[0].ESCALATION}}" class="inner_tab wrap-label" ui-sref="app.chtype.chescalation" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].ESCALATION}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
                 <a id="nav_tab_ch_relations" ng-attr-title="{{vm.vari[0].CH_TYPE_RELATIONS}}" class="inner_tab wrap-label" ui-sref="app.chtype.chtyperelations.chtyperelcatype" aria-controls="tab_disposition"
                     role="tab">
                     {{vm.vari[0].CH_TYPE_RELATIONS}}
