@@ -1,4 +1,4 @@
-// LINT_TAG 8425B4DC168D83A6AFDB23349F66F3236A1A993940923068D46FFA431E642358
+// LINT_TAG A9675CC081458AD65AE24524048DE24C3F7ECE43299579F51BF05499AC4C9D55
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -17,6 +17,8 @@ import chIntegration from './chIntegration/chIntegration';
 import chCodeUsage from './chCodeUsage/chCodeUsage';
 import chGeneralCodeUsage from './chCodeUsage/chGeneralCodeUsage/chGeneralCodeUsage';
 import chForceCodeusage from './chCodeUsage/chForceCodeUsage/chForceCodeUsage';
+import chVoidRevisionReassignment from './chVoidRevisionReassignment/chVoidRevisionReassignment';
+import chEscalation from './chEscalation/chEscalation';
 import chTypeRelations from './chTypeRelations/chTypeRelations';
 import chTypeRelCaType from './chTypeRelations/chTypeRelCaType/chTypeRelCaType';
 import chTypeRelCauseCode from './chTypeRelations/chTypeRelCauseCode/chTypeRelCauseCode';
@@ -31,6 +33,8 @@ let chType = angular.module('app.chType', [
         chCodeUsage.name,
         chGeneralCodeUsage.name,
         chForceCodeusage.name,
+        chVoidRevisionReassignment.name,
+        chEscalation.name,
         chTypeRelations.name,
         chTypeRelCaType.name,
         chTypeRelCauseCode.name,

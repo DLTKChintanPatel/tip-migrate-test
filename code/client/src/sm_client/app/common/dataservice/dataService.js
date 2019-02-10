@@ -1,4 +1,4 @@
-// LINT_TAG 2E02CC67012C6BF4763AEA4BFF5C7F411DDE37375B62B05556CA472404BC5562
+// LINT_TAG 739E43A93918E71ECA54E05FB15B241A0036EEB20335D268EE44577E8E8E373D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2062,6 +2062,22 @@ class DataService {
 
     getNextDateInRange(params) {
         return this.doPut('getNextDateInRange', params);
+    }
+
+    getAcWorkDays(params) {
+        return this.doPut('workday/getWorkDays', params);
+    }
+
+    deleteWorkDay(params) {
+        return this.doPut('workday/deleteWorkDay', params);
+    }
+
+    saveWorkDay(params) {
+        return this.doPut('workday/saveWorkDay', params);
+    }
+
+    newWorkDays(params) {
+        return this.doPut('workday/newWorkDays', params);
     }
 
     getCaTaskPlans(params) {
