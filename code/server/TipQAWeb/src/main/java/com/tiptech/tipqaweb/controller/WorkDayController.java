@@ -1,4 +1,4 @@
-// LINT_TAG 5D2D1FC8335A9DA702EB1E1D1EA0A1FA9DA00BE079EAC6C4378CDB3E140664BC
+// LINT_TAG E007AA8A2C4A4451ED5B3C36FB355F968DD9375EC0806EF0790D34D3559D9AA9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,14 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.DateRangeRequestDTO;
 import com.tiptech.tipqaservices.dto.DateRequestDTO;
 import com.tiptech.tipqaservices.dto.DateResponseDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
+import com.tiptech.tipqaservices.dto.WorkDayRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkDaysNewRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkDaysResponseDTO;
+import com.tiptech.tipqaservices.service.WorkDaysService;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaweb.aspect.Loggable;
 import java.util.Date;
@@ -27,10 +33,13 @@ public class WorkDayController {
     final static Logger logger = LogManager.getLogger(WorkDayController.class);
 
     @Autowired
-    NextDateInRange nextDateInRange;
+    private DateUtils dateUtils;
+    
+    @Autowired
+    private NextDateInRange nextDateInRange;
 
     @Autowired
-    private DateUtils dateUtils;
+    private WorkDaysService workDaysService;
     
     @Loggable
     @RequestMapping(value = "/getNextDateInRange", method = RequestMethod.PUT)
@@ -48,6 +57,70 @@ public class WorkDayController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new DateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "workday/getWorkDays", method = RequestMethod.PUT)
+    public WorkDaysResponseDTO getWorkDays(@RequestBody DateRangeRequestDTO req) {
+        WorkDaysResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = workDaysService.getWorkDays(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkDaysResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "workday/deleteWorkDay", method = RequestMethod.PUT)
+    public SuccessDTO deleteWorkDay(@RequestBody WorkDayRequestDTO req) {
+        SuccessDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = workDaysService.deleteWorkDay(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SuccessDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "workday/saveWorkDay", method = RequestMethod.PUT)
+    public SuccessDTO saveWorkDay(@RequestBody WorkDayRequestDTO req) {
+        SuccessDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = workDaysService.saveWorkDay(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SuccessDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "workday/newWorkDays", method = RequestMethod.PUT)
+    public WorkDaysResponseDTO newWorkDays(@RequestBody WorkDaysNewRequestDTO req) {
+        WorkDaysResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = workDaysService.newWorkDays(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkDaysResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
