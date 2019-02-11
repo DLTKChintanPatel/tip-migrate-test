@@ -12,7 +12,7 @@
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                         <label for="serial">{{vm.vari[0].SERIAL_NUMBER}}</label>
-                        <input class="form-control input-sm" ng-model="vm.record.serialnumber" maxlength="50" 
+                        <input class="form-control input-sm" ng-model="vm.record.serialNmber" maxlength="50" 
                             capitalize="true" >
                     </div>
                 </div>
@@ -80,6 +80,19 @@
         </div>
         
     </div>
+    <!-- General warning model -->
+<div class="modal2 fade" id="warningMessNc" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
 <tipworkorderfindform lang='vm.vari[0]' pagescope='vm'></tipworkorderfindform>

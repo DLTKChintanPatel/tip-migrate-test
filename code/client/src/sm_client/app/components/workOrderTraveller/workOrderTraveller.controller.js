@@ -140,6 +140,8 @@ class workOrderTravellerController extends ComponentController {
         params.partRevision = this.record.partRevision;
         params.project = this.record.project;
         params.jobdate = this.record.jobdate;
+        params.workCenter = this.record.workCenter;
+        params.serialNmber = this.record.serialNmber;
         params.woRoutingTemplate = this.record.woRoutingTemplate;
         return params;
     }
