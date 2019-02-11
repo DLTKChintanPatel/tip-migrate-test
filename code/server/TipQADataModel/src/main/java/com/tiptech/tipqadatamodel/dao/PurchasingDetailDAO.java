@@ -1,4 +1,4 @@
-// LINT_TAG 6EB718644083EF8811FEC1F6EDFEBCC062223356ACA6B176A1C22EFE07D2D91B
+// LINT_TAG 5B124DA7C535315B9C5797DEA52900D7C9503697152645044E08509288BF6EE5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -878,7 +878,13 @@ public class PurchasingDetailDAO extends BaseDAO {
             sql.append(" RIC.PRELOAD_QTY_TYPE, RIC.CRIT_SN, ");
             sql.append(" RIC.SPEC_MIN, RIC.TARGET, RIC.SPEC_MAX, RIC.UNITS2, ");
             sql.append(" RIC.MIN_DECIMAL_PRECISION, RIC.MEASUREMENT_TYPE, ");
-            sql.append(" RIC.PERCENT_QTY, RIC.NUMBER_ROWS_PER_PIECE \n");
+            sql.append(" RIC.PERCENT_QTY, RIC.NUMBER_ROWS_PER_PIECE, \n");
+            sql.append(" RIC.QUANTITY_COUNT, \n");
+            sql.append(" RIC.QUANTITY, \n");
+            sql.append(" RIC.PERIOD_TYPE, \n");
+            sql.append(" RIC.DATE_NEXT_LOAD, \n");
+            sql.append(" RIC.DATE_EXPIRES, \n");
+            sql.append(" RIC.QUANTITY_TYPE \n");
             sql.append("FROM RI_CRITERIA RIC \n");
             sql.append("LEFT JOIN G_ITEM_MASTER GIM ON GIM.PART_NUMBER = RIC.PART_NUMBER AND GIM.BUSINESS_UNIT IN ( :businessUnits ) \n");
             sql.append("WHERE (RIC.BUSINESS_UNIT in (:businessUnits)) \n");
