@@ -1,4 +1,4 @@
-// LINT_TAG 647CE33B2856045421917CD9062A0D1D28B623E9710AFB35CFF59AD3B060DB28
+// LINT_TAG A475C18632DB8695B02097A6DAC65D46D3384475470B2B23C0F6DC302083CFD6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,28 +18,19 @@ import java.util.Date;
  */
 public class GInterfaceProfile extends DomainBase {
     
-    private long profileId;
+    //private long profileId;
     private String profileName;
-    private String interfaceType;
+    private String serviceType;
     private String mrpVersion;
     private String interfaceDbType;
     private String dbDriver;
     private String dbConnUrl;
     private String schemaName;
     private String schemaPassword;
-    private String rStatus;
     private String revisedBy;
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateRevised;
-
-    public long getProfileId() {
-        return profileId;
-    }
-
-    public void setProfileId(long profileId) {
-        this.profileId = profileId;
-    }
 
     public String getProfileName() {
         return profileName;
@@ -49,12 +40,12 @@ public class GInterfaceProfile extends DomainBase {
         this.profileName = profileName;
     }
 
-    public String getInterfaceType() {
-        return interfaceType;
+    public String getServiceType() {
+        return serviceType;
     }
 
-    public void setInterfaceType(String interfaceType) {
-        this.interfaceType = interfaceType;
+    public void setServiceType(String serviceType) {
+        this.serviceType = serviceType;
     }
 
     public String getMrpVersion() {
@@ -103,14 +94,6 @@ public class GInterfaceProfile extends DomainBase {
 
     public void setSchemaPassword(String schemaPassword) {
         this.schemaPassword = schemaPassword;
-    }
-
-    public String getrStatus() {
-        return rStatus;
-    }
-
-    public void setrStatus(String rStatus) {
-        this.rStatus = rStatus;
     }
 
     public String getRevisedBy() {

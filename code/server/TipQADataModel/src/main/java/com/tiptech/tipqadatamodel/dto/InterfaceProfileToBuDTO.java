@@ -1,4 +1,4 @@
-// LINT_TAG 906FE520D7F934ADD22B3DDE6159094C5125B81F59CD7D88E6B80673EF7CEE33
+// LINT_TAG 7F2F6A2B1C85E4511734520D3EFDA8762F4BD3052888BEB49C5057C33F256AA2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,24 +14,24 @@ import org.springframework.beans.BeanUtils;
  * @author mob
  */
 public class InterfaceProfileToBuDTO extends GInterfaceProfile {
-    private String BusinessUnit;
+    private String businessUnit;
 
     public InterfaceProfileToBuDTO() {
         
     }
     
-    public InterfaceProfileToBuDTO(GInterfaceProfile interfaceProfile, String BusinessUnit) {
+    public InterfaceProfileToBuDTO(GInterfaceProfile interfaceProfile, String businessUnit) {
         BeanUtils.copyProperties(interfaceProfile, this);
-        this.BusinessUnit = BusinessUnit;
+        this.businessUnit = businessUnit;
     }
     
     
     public String getBusinessUnit() {
-        return BusinessUnit;
+        return businessUnit;
     }
 
-    public void setBusinessUnit(String BusinessUnit) {
-        this.BusinessUnit = BusinessUnit;
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 
 }
