@@ -1680,12 +1680,6 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmSfeProcess822'),
                                         "name": lang.SHOP_FLOOR,
-                                        "url": "app.traceableelementtransactions.traceableelementtransactionslist",
-                                        "accessType": this.userData.menuAccessMap.SFEfrmSfeProcess822 ? this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('SFEfrmSfeProcess822'),
-                                        "name": lang.SHOP_FLOOR,
                                         "url": "app.shopfloorexecution.sfelist",
                                         "accessType": this.userData.menuAccessMap.SFEfrmSfeProcess822 ? this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType : "N"
                                     },
