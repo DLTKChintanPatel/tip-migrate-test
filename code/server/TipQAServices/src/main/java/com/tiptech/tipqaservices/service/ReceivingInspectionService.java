@@ -1,4 +1,4 @@
-// LINT_TAG 438AC1FF6C317E98B182742040E3E68FBC090DE82C078494A5789E372CB4ACF3
+// LINT_TAG 8BD8849EEBAFC110B87C2F2ED8821B4A1FEBD06802ECE0CCE65A5F29B4BD32FE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1567,7 +1567,9 @@ public class ReceivingInspectionService {
         riResult.setRejectQty(rejectQty);
 
         if(doSave) {
-            riResultDAO.saveRiResult(session, riResult);
+            if(!"H".equals(riResult.getCritType())) { //Do not save hidden criteria
+                riResultDAO.saveRiResult(session, riResult);        
+            }
             if (("S".equals(riResult.getCritType()) || "H".equals(riResult.getCritType())) && (!"N".equals(dto.getPeriodType()))) {
                 RiCriteria riCriteria = riCriteriaDAO.getRiCriteria(riResult.getCritSn(), riResult.getCritRev(), buList);
                 if (riCriteria != null) {
@@ -1795,32 +1797,35 @@ public class ReceivingInspectionService {
                 ordCnt += 10;
 
                 addCriteriaRows(session, doSave, riResult, numList, riRecord, riSetup, riMaster, ordCnt, dto, transactList, buList);
+                if(!"H".equals(riResult.getCritType())) {
+                    for(RiNumResult numRes : numList) {
+                        RICriteriaRecordDTO critRec = new RICriteriaRecordDTO();
+                        copyProperties(riResult, critRec);
 
-                for(RiNumResult numRes : numList) {
-                    RICriteriaRecordDTO critRec = new RICriteriaRecordDTO();
-                    copyProperties(riResult, critRec);
+                        critRec.setSerialNum(numRes.getSerialNum());
+                        critRec.setPiece(numRes.getPiece());
+                        critRec.setMeasure(numRes.getMeasure());
+                        critRec.setSpecMin(dto.getSpecMin());
+                        critRec.setTarget(dto.getTarget());
+                        critRec.setSpecMax(dto.getSpecMax());
+                        critRec.setUnits2(dto.getUnits2());
+                        critRec.setMinDecimalPrecision(dto.getMinDecimalPrecision());
+                        critRec.setPreloadQtyType(dto.getPreloadQtyType());
+                        critRec.setNumberRowsPerPiece(dto.getNumberRowsPerPiece());
+                        critRec.setMeasurementType(numRes.getMeasurementType());
+                        critRec.setActionCode(numRes.getActionCode());
+                        critRec.setFindingCode(numRes.getFindingCode());
+                        critRec.setRiNumResultPk(numRes.getRiNumResultPk());
+                        critRec.setNumCritType(numRes.getCritType());
+                        critRec.setCritDesc(dto.getCritDesc());
 
-                    critRec.setSerialNum(numRes.getSerialNum());
-                    critRec.setPiece(numRes.getPiece());
-                    critRec.setMeasure(numRes.getMeasure());
-                    critRec.setSpecMin(dto.getSpecMin());
-                    critRec.setTarget(dto.getTarget());
-                    critRec.setSpecMax(dto.getSpecMax());
-                    critRec.setUnits2(dto.getUnits2());
-                    critRec.setMinDecimalPrecision(dto.getMinDecimalPrecision());
-                    critRec.setPreloadQtyType(dto.getPreloadQtyType());
-                    critRec.setNumberRowsPerPiece(dto.getNumberRowsPerPiece());
-                    critRec.setMeasurementType(numRes.getMeasurementType());
-                    critRec.setActionCode(numRes.getActionCode());
-                    critRec.setFindingCode(numRes.getFindingCode());
-                    critRec.setRiNumResultPk(numRes.getRiNumResultPk());
-                    critRec.setNumCritType(numRes.getCritType());
-                    critRec.setCritDesc(dto.getCritDesc());
-
-                    recList.add(critRec);
+                        recList.add(critRec);
+                    }   
                 }
-
             }
+            //Remove the hidden criteria
+            removeHiddenCriteria(res);
+
             // Clauses
             if(req.isInitialize()) {
                 if(poClauses != null) {
@@ -3758,7 +3763,16 @@ public class ReceivingInspectionService {
         response.setRiCriteriaRecords(recList);
         return response;
     }
-
+    
+    private void removeHiddenCriteria(List<InspectionPlanDTO> riCriteriaList) throws Exception {
+        for(Iterator<InspectionPlanDTO> iterator = riCriteriaList.iterator(); iterator.hasNext(); ){          
+            InspectionPlanDTO riCriteria = iterator.next();
+            if("H".equals(riCriteria.getCritType())) {
+                iterator.remove();
+            }
+        }
+    }
+    
     public SuccessDTO deleteCriteria(RIDeleteCriteriaRequestDTO req) throws Throwable {
         SuccessDTO response = new SuccessDTO();
 
