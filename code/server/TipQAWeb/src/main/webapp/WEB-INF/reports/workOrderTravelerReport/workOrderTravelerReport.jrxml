@@ -21,116 +21,200 @@
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
+	<field name="stepOrderDesc" class="java.lang.String"/>
 	<field name="operationCode" class="java.lang.String"/>
 	<field name="operationStaus" class="java.lang.String"/>
 	<field name="operationDesc" class="java.lang.String"/>
 	<field name="stepOrder" class="java.math.BigDecimal"/>
+	<field name="procesInspectionList" class="java.util.ArrayList"/>
+	<field name="transactionSequencesList" class="java.util.ArrayList"/>
 	<title>
 		<band height="115" splitType="Stretch">
+			<staticText>
+				<reportElement x="314" y="39" width="89" height="20" uuid="5e365122-64d4-441d-ad26-3c56c4569712"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Quantity Ordered:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="471" y="38" width="41" height="20" uuid="09acb3b7-5a2e-472e-b70e-fd62a67a7df9"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Priority:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="303" y="53" width="103" height="20" uuid="818e0949-cfac-4432-a877-81a369131f0d"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Quantity Completed:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="461" y="52" width="53" height="21" uuid="0a080e8c-8175-44ac-9825-c570055c0e3c"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[WO Type:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="210" y="47" width="44" height="20" uuid="4a84fecc-3dff-429f-b493-20b79f9dfc8e"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Revision:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="-2" y="52" width="65" height="20" uuid="8147f1be-b2e0-445e-a2e3-d2b9afa933bf"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Part Number:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="284" y="83" width="41" height="20" uuid="a35affd2-a904-4a35-a09b-fbd9db995632"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Added: ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="352" y="82" width="54" height="20" uuid="c8f3abac-6c3a-40e5-8330-a6431d028dbe"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Released:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="429" y="83" width="115" height="20" uuid="d0dc5957-16d1-4f80-98cd-393427964924"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Completion Scheduled:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="24" y="85" width="45" height="20" uuid="82b1d07c-9f40-4137-9c3e-1302e1d86ab6"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Project:]]></text>
+			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="178" y="0" width="200" height="20" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
+				<reportElement x="64" y="20" width="118" height="20" uuid="06903023-0c02-4666-bebb-eda1e808237b"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{workOrder}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="63" y="53" width="117" height="20" uuid="aa3e1fa9-a010-45d7-ba94-7b87bd558e64"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{partNumber}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="66" y="86" width="116" height="20" uuid="8f8dade9-2713-4e28-86ba-84430ca13c2b"/>
+				<textElement>
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{project}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="256" y="48" width="41" height="20" uuid="2de99bc0-8fd4-4271-a09c-cf257b421d58"/>
+				<textElement>
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{partRevision}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="399" y="38" width="60" height="20" uuid="3cdefe0c-2215-4884-969d-6409d2e25b2d"/>
+				<textElement>
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{orderQty}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="400" y="53" width="26" height="20" uuid="116deffd-29e9-4d79-a0b2-3323c4616f15"/>
+				<textElement>
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{orderQty}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="510" y="38" width="26" height="20" uuid="d9d823a8-c4fe-46d2-8ed3-6ede6d3f7ac5"/>
+				<textElement>
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{woPriority}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="511" y="53" width="26" height="20" uuid="b215f5b8-ff73-4df8-bc4c-c86a8ca0ebaf"/>
+				<textElement>
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{workOrderType}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="277" y="95" width="43" height="20" uuid="fa72faf5-f54e-4835-833d-5e74cb60d2fc"/>
+				<textElement>
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{adddate}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="353" y="95" width="43" height="20" uuid="2f1c4294-8e44-4338-9a5e-f1747381ad9a"/>
+				<textElement>
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{jobdate}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="442" y="95" width="43" height="20" uuid="9f3e8d68-0003-4018-b7d3-7463670c8228"/>
+				<textElement>
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{schCompleteDate}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="241" y="94" width="35" height="20" uuid="ce9b28fd-5e7f-40ef-abfb-783e2b1e5ef0"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date ]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="146" y="-1" width="245" height="20" backcolor="#A1A1A1" uuid="dd719878-7425-4329-a8e9-d76c09f2c6e6"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="12" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="0" y="17" width="62" height="20" uuid="46360ad8-4147-445b-96c8-7903df45e1ff"/>
+				<reportElement mode="Opaque" x="0" y="18" width="63" height="17" backcolor="#A1A1A1" uuid="1faf1ba2-060e-4d90-9e0f-1dbc4f288183"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[Work Order:]]></text>
 			</staticText>
-			<staticText>
-				<reportElement x="314" y="21" width="89" height="20" uuid="5e365122-64d4-441d-ad26-3c56c4569712"/>
-				<text><![CDATA[Quantity Ordered:]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="474" y="20" width="38" height="20" uuid="09acb3b7-5a2e-472e-b70e-fd62a67a7df9"/>
-				<text><![CDATA[Priority:]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="314" y="37" width="103" height="20" uuid="818e0949-cfac-4432-a877-81a369131f0d"/>
-				<text><![CDATA[Quantity Completed:]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="467" y="41" width="53" height="21" uuid="0a080e8c-8175-44ac-9825-c570055c0e3c"/>
-				<text><![CDATA[WO Type:]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="202" y="47" width="44" height="20" uuid="4a84fecc-3dff-429f-b493-20b79f9dfc8e"/>
-				<text><![CDATA[Revision:]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="3" y="52" width="62" height="20" uuid="8147f1be-b2e0-445e-a2e3-d2b9afa933bf"/>
-				<text><![CDATA[Part Number:]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="284" y="78" width="41" height="20" uuid="a35affd2-a904-4a35-a09b-fbd9db995632"/>
-				<text><![CDATA[Added: ]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="352" y="77" width="54" height="20" uuid="c8f3abac-6c3a-40e5-8330-a6431d028dbe"/>
-				<text><![CDATA[Released:]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="429" y="78" width="115" height="20" uuid="d0dc5957-16d1-4f80-98cd-393427964924"/>
-				<text><![CDATA[Completion Scheduled:]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="7" y="85" width="45" height="20" uuid="82b1d07c-9f40-4137-9c3e-1302e1d86ab6"/>
-				<text><![CDATA[Project:]]></text>
-			</staticText>
-			<textField isBlankWhenNull="true">
-				<reportElement x="65" y="18" width="80" height="20" uuid="06903023-0c02-4666-bebb-eda1e808237b"/>
-				<textFieldExpression><![CDATA[$P{workOrder}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="68" y="52" width="80" height="20" uuid="aa3e1fa9-a010-45d7-ba94-7b87bd558e64"/>
-				<textFieldExpression><![CDATA[$P{partNumber}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="52" y="85" width="80" height="20" uuid="8f8dade9-2713-4e28-86ba-84430ca13c2b"/>
-				<textFieldExpression><![CDATA[$P{project}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="248" y="48" width="41" height="20" uuid="2de99bc0-8fd4-4271-a09c-cf257b421d58"/>
-				<textFieldExpression><![CDATA[$P{partRevision}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="404" y="20" width="60" height="20" uuid="3cdefe0c-2215-4884-969d-6409d2e25b2d"/>
-				<textFieldExpression><![CDATA[$P{orderQty}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="415" y="37" width="26" height="20" uuid="116deffd-29e9-4d79-a0b2-3323c4616f15"/>
-				<textFieldExpression><![CDATA[$P{orderQty}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="513" y="20" width="26" height="20" uuid="d9d823a8-c4fe-46d2-8ed3-6ede6d3f7ac5"/>
-				<textFieldExpression><![CDATA[$P{woPriority}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="520" y="43" width="26" height="20" uuid="b215f5b8-ff73-4df8-bc4c-c86a8ca0ebaf"/>
-				<textFieldExpression><![CDATA[$P{workOrderType}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="277" y="95" width="75" height="20" uuid="fa72faf5-f54e-4835-833d-5e74cb60d2fc"/>
-				<textFieldExpression><![CDATA[$P{adddate}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="353" y="95" width="75" height="20" uuid="2f1c4294-8e44-4338-9a5e-f1747381ad9a"/>
-				<textFieldExpression><![CDATA[$P{jobdate}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="442" y="95" width="102" height="20" uuid="9f3e8d68-0003-4018-b7d3-7463670c8228"/>
-				<textFieldExpression><![CDATA[$P{schCompleteDate}]]></textFieldExpression>
-			</textField>
-			<staticText>
-				<reportElement x="229" y="93" width="35" height="20" uuid="ce9b28fd-5e7f-40ef-abfb-783e2b1e5ef0"/>
-				<text><![CDATA[Date ]]></text>
-			</staticText>
+			<componentElement>
+				<reportElement positionType="Float" x="64" y="33" width="138" height="18" isRemoveLineWhenBlank="true" uuid="7e471f7b-ada9-443b-9fcb-bd3eb30a9767"/>
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39" drawText="false" checksumRequired="false">
+					<jr:codeExpression><![CDATA[$P{workOrder}]]></jr:codeExpression>
+				</jr:barbecue>
+			</componentElement>
+			<componentElement>
+				<reportElement positionType="Float" x="64" y="66" width="138" height="18" isRemoveLineWhenBlank="true" uuid="770799be-d95e-4d30-a93a-c7ea905324a9"/>
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39" drawText="false" checksumRequired="false">
+					<jr:codeExpression><![CDATA[$P{partNumber}]]></jr:codeExpression>
+				</jr:barbecue>
+			</componentElement>
 		</band>
 	</title>
 	<columnHeader>
-		<band height="32" splitType="Stretch">
-			<textField >
+		<band height="24" splitType="Stretch">
+			<textField>
 				<reportElement style="BoldFont" positionType="Float" x="0" y="2" width="65" height="15" uuid="a9d44b3d-07fd-4794-a590-7b2c718661e1">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -185,35 +269,45 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="30">
-			<textField  isBlankWhenNull="true">
-				<reportElement x="5" y="6" width="60" height="19" uuid="e89cbc59-7fba-4e9b-beb2-8e5653d56a74"/>
+		<band height="70">
+			<textField isBlankWhenNull="true">
+				<reportElement x="5" y="3" width="60" height="19" uuid="e89cbc59-7fba-4e9b-beb2-8e5653d56a74"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="8" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{stepOrder}]]></textFieldExpression>
 			</textField>
-			<textField  isBlankWhenNull="true">
-				<reportElement x="318" y="4" width="88" height="19" uuid="60fb4e27-25ca-4782-97bf-6e0b20eff8e5"/>
+			<textField isBlankWhenNull="true">
+				<reportElement x="436" y="2" width="60" height="19" uuid="70bb4d32-e42d-4660-b61f-7f30a3927036"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{operationDesc}]]></textFieldExpression>
-			</textField>
-			<textField  isBlankWhenNull="true">
-				<reportElement x="436" y="5" width="60" height="19" uuid="70bb4d32-e42d-4660-b61f-7f30a3927036"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="8" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{operationStaus}]]></textFieldExpression>
 			</textField>
-			<textField  isBlankWhenNull="true">
-				<reportElement x="247" y="5" width="88" height="19" uuid="76dd3cef-a394-4cfa-9f0d-c54c22624383"/>
+			<textField isBlankWhenNull="true">
+				<reportElement x="68" y="3" width="178" height="19" uuid="9c274fb1-d942-4dbb-a0b3-bb7cd6b86934"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="8" isBold="false"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{operationCode}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{stepOrderDesc}]]></textFieldExpression>
 			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="264" y="1" width="164" height="19" uuid="cf999519-9899-4ba6-a4bc-257cf9a6ef97"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{operationCode}+ " - " + $F{operationDesc}]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="19" width="555" height="25" isRemoveLineWhenBlank="true" uuid="2b20ec35-90d2-41fc-857f-a352b06434c9"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{transactionSequencesList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["workOrderTSSubreport.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="45" width="555" height="25" isRemoveLineWhenBlank="true" uuid="278a4acf-bc02-418a-b757-b28b2aec6571"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{procesInspectionList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["workOrderIPSubreport.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 	</detail>
 	<pageFooter>

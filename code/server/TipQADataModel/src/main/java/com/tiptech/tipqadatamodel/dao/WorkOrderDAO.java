@@ -18,6 +18,8 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerDetailReportDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerInProcessInspectionDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerTransactionSequencesDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
@@ -1102,6 +1104,26 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("AND G_WORK_ORDERS.PART_REVISION ");
             sb.append( ( req.getPartRevision().contains("%") || req.getPartRevision().contains("_") ) ? "LIKE" : "=" );
             sb.append(" :partRevision \n ");
+        } // These params for report
+        if ( !StringHelper.isNullorEmpty( req.getProject() ) ) {
+            sb.append("AND G_WORK_ORDERS.PROJECT ");
+            sb.append( ( req.getProject().contains("%") || req.getProject().contains("_") ) ? "LIKE" : "=" );
+            sb.append(" :project \n ");
+        }
+        if ( !StringHelper.isNullorEmpty( req.getWoRoutingTemplate() ) ) {
+            sb.append("AND G_WORK_ORDERS.WO_ROUTING_TEMPLATE ");
+            sb.append( ( req.getWoRoutingTemplate().contains("%") || req.getWoRoutingTemplate().contains("_") ) ? "LIKE" : "=" );
+            sb.append(" :routingTemplateUsed \n ");
+        }
+        if (req.getJobDate()!= null) {
+            sb.append("AND G_WORK_ORDERS.JOBDATE ");
+            //sb.append( ( req.getPartRevision().contains("%") || req.getPartRevision().contains("_") ) ? "LIKE" : "=" );
+            sb.append(" :jobDate \n ");
+        }
+        if (req.getSchCompleteDate()!= null) {
+            sb.append("AND G_WORK_ORDERS.SCH_COMPLETE_DATE ");
+           // sb.append( ( req.getSchCompleteDate().contains("%") || req.getPartRevision().contains("_") ) ? "LIKE" : "=" );
+            sb.append(" :completedDate \n ");
         }
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sb.append("AND ROWNUM <= 1000 \n ");
@@ -1135,6 +1157,18 @@ public class WorkOrderDAO extends BaseDAO {
         }
         if (!isNull(req.getPartStdCost())) {
             query.setParameter("partStdCost", req.getPartStdCost());
+        } // These params for report
+        if (!StringHelper.isNullorEmpty(req.getProject())) {
+            query.setParameter("project", req.getProject());
+        }
+        if (!StringHelper.isNullorEmpty(req.getWoRoutingTemplate())) {
+            query.setParameter("routingTemplateUsed", req.getWoRoutingTemplate());
+        }
+        if (req.getJobDate()!= null) {
+            query.setParameter("jobDate", req.getJobDate());
+        }
+        if (!isNull(req.getSchCompleteDate())) {
+            query.setParameter("completedDate", req.getSchCompleteDate());
         }
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
@@ -1424,7 +1458,7 @@ public class WorkOrderDAO extends BaseDAO {
         return response;
     }
     
-     public List<WorkOrderTravelerDetailReportDTO> getWorkOrderTravelerDetailRepor(String workOrder, String businessUnit) {
+     public List<WorkOrderTravelerDetailReportDTO> getWorkOrderTravelerDetailRepor(String workOrder, String businessUnit,String serialNumber,String workCenter) {
 
         StringBuilder sb = new StringBuilder(2048);
 
@@ -1432,13 +1466,35 @@ public class WorkOrderDAO extends BaseDAO {
                 + "FROM G_WORK_ORDER_OPERATION_STEPS GWOPS ,G_OPERATION GP\n"
                 + "WHERE  GWOPS.OPERATION_CODE=GP.OPERATION_CODE AND  GWOPS.BUSINESS_UNIT= GP.BUSINESS_UNIT AND GWOPS. WORK_ORDER = :workOrder"
                 + "                AND GWOPS.BUSINESS_UNIT = :businessUnit");
+         if (!StringHelper.isNullorEmpty(workCenter)) {
+             sb.append("AND GWOPS.WORK_CENTER ");
+             sb.append((workCenter.contains("%") || workCenter.contains("_")) ? "LIKE" : "=");
+             sb.append(" :workCenter \n ");
 
+         }
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
-        List<WorkOrderTravelerDetailReportDTO> responseList = query.list();
-        return responseList;
+        if (!StringHelper.isNullorEmpty(workCenter)) {
+           query.setParameter("workCenter", workCenter);
+        }
+        
+        List<Object[]> resultList = query.list();
+        List<WorkOrderTravelerDetailReportDTO> returnList = new ArrayList<>();
+        for (Object[] element : resultList) {
+            WorkOrderTravelerDetailReportDTO record = new WorkOrderTravelerDetailReportDTO(element);
+            returnList.add(record);
+        }
+         List<WorkOrderTravelerDetailReportDTO> returnList1 = new ArrayList<>();
+         for (WorkOrderTravelerDetailReportDTO detailReport : returnList) {
+
+             detailReport.setTransactionSequencesList(getWOTTransactionSequencesDetailReport(workOrder, businessUnit, detailReport.getStepOrder(),serialNumber));
+             detailReport.setProcesInspectionList(getWOTInProcessInspectionDetailReport(workOrder, businessUnit, detailReport.getStepOrder(),serialNumber));
+             returnList1.add(detailReport);
+         }
+        
+        return returnList1;
     }
      
     public List<GWorkOrders> getGWorkOrderRepairNumList(String repairNumber, List<String> businessUnits) {
@@ -1448,5 +1504,87 @@ public class WorkOrderDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         List<GWorkOrders> gWorkOrders = cr.list();
         return gWorkOrders;
+    }
+    public List<WorkOrderTravelerTransactionSequencesDTO> getWOTTransactionSequencesDetailReport(String workOrder, String businessUnit, BigDecimal stepOrder, String serialNumber) {
+
+        StringBuilder sb = new StringBuilder(2048);
+
+        sb.append("SELECT SN_TRANS_HIST.SERIALNUM, SN_TRANS_HIST.STEP_ORDER, SN_TRANS_HIST.OPERATOR,\n"
+                + "                SN_TRANS_HIST.OPDATETIME As OPDATE, SN_TRANS_HIST.LOT_CODE,\n"
+                + "                SN_TRANS_HIST.DATE_CODE_QUANTITY, SN_TRANS_HIST.DEFECTNUM,\n"
+                + "                NONCONFORM.NC_STATUS, NONCONFORM.NC_SUMMARY, NONCONFORM.NCNUMBER\n"
+                + "From SN_TRANS_HIST\n"
+                + "Left Join NONCONFORM on (SN_TRANS_HIST.NCNUMBER = NONCONFORM.NCNUMBER)\n"
+                + "                And (SN_TRANS_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT)\n"
+                + "WHERE (SN_TRANS_HIST.R_STATUS = 'A') and SN_TRANS_HIST.STEP_ORDER= :stepOrder\n"
+                + "                and SN_TRANS_HIST.WORK_ORDER = :workOrder\n"
+                + "                and SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit\n");
+
+        if (!StringHelper.isNullorEmpty(serialNumber)) {
+            sb.append("AND SN_TRANS_HIST.SERIALNUM ");
+            sb.append((serialNumber.contains("%") || serialNumber.contains("_")) ? "LIKE" : "=");
+            sb.append(" :serialNumber \n ");
+
+        }
+        sb.append("ORDER By SN_TRANS_HIST.OPERATOR, SN_TRANS_HIST.OPDATETIME,\n"
+                + "SN_TRANS_HIST.SERIALNUM, SN_TRANS_HIST.LOT_CODE");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("workOrder", workOrder);
+        if (!StringHelper.isNullorEmpty(serialNumber)) {
+            query.setParameter("serialNumber", serialNumber);
+        }
+        List<Object[]> resultList = query.list();
+        List<WorkOrderTravelerTransactionSequencesDTO> responseList = new ArrayList<>();
+        for (Object[] element : resultList) {
+            WorkOrderTravelerTransactionSequencesDTO record = new WorkOrderTravelerTransactionSequencesDTO(element);
+            responseList.add(record);
+        }
+
+        return responseList;
+    }
+
+    public List<WorkOrderTravelerInProcessInspectionDTO> getWOTInProcessInspectionDetailReport(String workOrder, String businessUnit, BigDecimal stepOrder, String serialNumber) {
+
+        StringBuilder sb = new StringBuilder(2048);
+
+        sb.append(" SELECT IP_TRANSACT.SERIAL_NUM, IP_RECORD.STEP_ORDER, IP_TRANSACT.WHO_RESP,\n"
+                + "                IP_TRANSACT.DATE_TRANSACT As OPDATE, IP_TRANSACT.LOT_CODE,\n"
+                + "                IP_RECORD.QTY_ACCEPTED, NONCONFORM.NC_STATUS, NONCONFORM.NC_SUMMARY, NONCONFORM.NCNUMBER\n"
+                + "FROM IP_RECORD\n"
+                + "LEFT JOIN IP_TRANSACT ON (IP_RECORD.IPSN = IP_TRANSACT.IPSN) AND\n"
+                + "                (IP_RECORD.BUSINESS_UNIT = IP_TRANSACT.BUSINESS_UNIT)\n"
+                + "LEFT JOIN NONCONFORM ON (IP_TRANSACT.CHILD_NCSN = NONCONFORM.NCSN) AND\n"
+                + "                (IP_TRANSACT.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT)\n"
+                + "WHERE IP_RECORD.WORK_ORDER = :workOrder AND IP_RECORD.STEP_ORDER= :stepOrder\n"
+                + "                AND IP_RECORD.BUSINESS_UNIT = :businessUnit\n");
+
+        if (!StringHelper.isNullorEmpty(serialNumber)) {
+            sb.append("AND IP_TRANSACT.SERIAL_NUM ");
+            sb.append((serialNumber.contains("%") || serialNumber.contains("_")) ? "LIKE" : "=");
+            sb.append(" :serialNumber \n ");
+
+        }
+        sb.append("ORDER By IP_TRANSACT.WHO_RESP, IP_TRANSACT.DATE_TRANSACT,\n"
+                + "                IP_TRANSACT.SERIAL_NUM, IP_TRANSACT.LOT_CODE");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("workOrder", workOrder);
+        if (!StringHelper.isNullorEmpty(serialNumber)) {
+            query.setParameter("serialNumber", serialNumber);
+        }
+        List<Object[]> resultList = query.list();
+        List<WorkOrderTravelerInProcessInspectionDTO> responseList = new ArrayList<>();
+        for (Object[] element : resultList) {
+            WorkOrderTravelerInProcessInspectionDTO record = new WorkOrderTravelerInProcessInspectionDTO(element);
+            responseList.add(record);
+        }
+        return responseList;
     }
 }
