@@ -1,25 +1,24 @@
 <div class="white-bk">
     <div class="row">
-        <div class="col-md-6">
+        <div class="col-md-8">
             <div class="row">
-
                 <div class="col-md-5">
                     <label>{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedProgram.deptNumber" readonly>
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.deptNumber" readonly>
                 </div>
                 <div class="col-md-5">
                     <label>{{vm.vari[0].DEPARTMENT_CODE}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedProgram.departcode" readonly>
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.deptCode" readonly>
                 </div>
                 <div class="col-md-2">
                     <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedProgram.businessUnit" readonly>
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.businessUnit" readonly>
                 </div>
             </div>
         </div>
-        <div class="col-md-6">
+        <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()">
@@ -28,7 +27,7 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
             </div>
@@ -62,19 +61,4 @@
         </div>
     </div>
     <ui-view></ui-view>
-</div>
-
-<!-- General routing Warning -->
-<div class="modal" id="generalProgramNcrApprovalWarningModal" style="z-index:4000;" tabindex="1" role="dialog"
-    data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
 </div>

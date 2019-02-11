@@ -1,124 +1,127 @@
-// LINT_TAG 3FDDC5E865A7B2F4E2A326F4950E3998773738A19BDE2F5069B02D9F85B76228
+// LINT_TAG C3231B76487A6894F2EA5F725E2E9ED2ED58F1DE9E6319AE9093F754DE11127C
 'use strict';
 import $log from 'hlog';
 import dmDepartmentToApprovalRelationController from '../dmDepartmentToApprovalRelation.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
+import {
+    getGridInstance,
+    getToolBarConfig,
+    initGridStateStoring,
+    gridDoubleClick,
+} from '../../../grid/grid.controller';
 
 class dmDepartmentToApprovalRelationListController extends dmDepartmentToApprovalRelationController {
-    constructor(dmDepartmentToApprovalRelationListService, dataService, $state, dmdepartmenttoapprovalrelationdomain, $stateParams, $q, $scope, $timeout) {
-        super('dmDepartmentToApprovalRelationList', dataService, dmdepartmenttoapprovalrelationdomain, dmDepartmentToApprovalRelationListService, $state, $stateParams, $q, $scope, $timeout);
-        // super.activate();
-        this.dataService = dataService;
+    constructor(dmDepartmentToApprovalRelationListService, dmDepartmentToApprovalRelationService, dataService, $state, dmDepartmentToApprovalRelationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('dmDepartmentToApprovalRelationList', dmDepartmentToApprovalRelationService, dataService, $state, dmDepartmentToApprovalRelationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
-        this.domain = dmdepartmenttoapprovalrelationdomain;
+        this.$state = $state;
+        this.fromState = $stateParams.fromState;
         this.dmDepartmentToApprovalRelationListService = dmDepartmentToApprovalRelationListService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.parentScope = $scope.$parent.$parent.vm;
 
-        this.programCodeListGridData = [];
-        this.gridListContainer = 'gridListContainer';
-        this.gridListConfig = this.getListGridConfigs(this);
+        this.gridContainer = this.enums.DM_DEPT_TO_APPROVAL_GRP_LIST_GRID_CONTAINER;
+        this.genericName = this.enums.DM_DEPT_TO_APPROVAL_GRP_LIST_GENERIC_NAME;
 
-        var self = this;
-        $scope.$on('PROGRAM_CODE_CHANGED', function (event, arg) {
-            self.updateGridRow();
+        let self = this;
+
+        this.gridListData = [];
+
+        $scope.$on('DM_DEPARTMENT_RECORD_CHANGED', function (event, arg) {
+            self.changeSelectedRow();
         });
-
-        $scope.$on('tip:logout', () => {
-            $log.info("dmDepartmentToApprovalRelationList tip:logout");
-            self.removeOrAddListeners(false);
-            var doLogout = self.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                self.logout(true);
-            } else {
-                self.springlogout();
-            }
-        });
-
-        this.activate();
+        this.loadData();
     }
 
-
-    activate() {
-        if (this.domain.programCodeList) {
-            this.programCodeListGridData = this.domain.programCodeList;
+    loadData() {
+        if (this.domain.originalGridData) {
+            this.gridListData = this.domain.originalGridData;
+        } else {
+            this.gridListData = [];
         }
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.gridListData.slice(),
+            paginate: false
+        });
+        this.gridConfig = this.getListGridConfig(this);
     }
 
-    updateGridRow() {
-        let dataGrid = getGridInstance(this.gridListContainer);
-        dataGrid.selectRows(this.domain.selectedProgram, false);
+    changeSelectedRow() {
+        let dataGrid = getGridInstance(this.gridContainer);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
 
-    getListGridConfigs(self) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns(this.vari[0]);
+    getListGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.dmDepartmentToApprovalRelationListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'row'
+        gridConfig.export = {
+            enabled: true
         };
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        };
+        gridConfig.height = 500;
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && self.domain.selectedProgram == null) {
-                e.component.selectRowsByIndexes(0);
-                self.domain.selectedProgramIndex = 0;
-                self.domain.selectedProgram = (self.domain.programCodeList && self.domain.programCodeList.length > 0) ? self.domain.programCodeList[0] : {};
-                self.getProgramData(self.domain.selectedProgram, false);
-            } else {
-               // if (self.domain.programCodeList.length > 0) {
-                    e.component.selectRowsByIndexes(self.domain.programCodeList.indexOf(self.domain.selectedProgram));
-                    self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(self.domain.selectedProgram);
-                    self.domain.selectedProgram = self.domain.programCodeList[self.domain.programCodeList.indexOf(self.domain.selectedProgram)];
-                //}
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(self.gridContainer);
 
+            if (this.domain.originalGridData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = dataGrid.getDataSource().sort();
+
+                let lastSelectedRow = self.domain.currentSelectedRecord;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                    e.component.selectRowsByIndexes(0);
+                    self.rowData = e.component.getSelectedRowsData(0)[0];
+                    if (self.rowData) {
+                        this.domain.currentSelectedRecord = self.rowData;
+                    }
+                } else if (lastSelectedRow) {
+                    this.changeSelectedRow();
+                }
+
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.currentGridResults = self.mapSource.store()._array;
+
+                if (filter || sortOptions) {
+                    self.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.currentGridResults = items;
+                            if (!self.domain.firstLoad) {
+                                self.domain.currentRecordIndex = 0;
+                                self.changeSelectedRow();
+                            } else {
+                                self.domain.firstLoad = false;
+                            }
+                        });
+                }
             }
         };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(e.selectedRowsData[0]);
-            self.domain.selectedProgram = self.domain.programCodeList[self.domain.programCodeList.indexOf(e.selectedRowsData[0])];
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.genericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridContainer, self.genericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
-                self.getProgramData(self.domain.selectedProgram, true);
-            } else {
-                self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(e.data);
-                self.domain.selectedProgram = e.data;
+                this.$state.go('app.dmdepartmenttoapprovalrelation.dmdepartmenttoapprovalrelationformview');
             }
+            this.domain.currentSelectedRecord = e.data
+            this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+            this.changeSelectedRow();
         };
-        return gridConfig;
-    }
 
-    getListGridColumns(lang) {
-        let columns = [
-            {
-                alignment: 'center',
-                dataField: 'deptNumber',
-                caption: lang.DEPARTMENT_NUMBER
-            },
-			{
-                alignment: 'center',
-                dataField: 'deptCode',
-                caption: lang.DEPARTMENT_CODE
-            },
-			{
-                alignment: 'center',
-                dataField: 'deptName',
-                caption: lang.DEPARTMENT_NAME,
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            }
-        ];
-        return columns;
+        return gridConfig;
     }
 }
 
