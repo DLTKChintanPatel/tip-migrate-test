@@ -1,4 +1,4 @@
-// LINT_TAG 76FE12E265F33744EA3316ACCA2E6A224A49BA1162CEAB20B4F64757DFE8DC73
+// LINT_TAG 449D1CED71E630FD81B3859B867E024ADFA4A6C8A3738AF3622D25D3CFDADFCE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,8 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentToKeywordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmNotificationsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmRecordGetRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmRecordGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
@@ -836,6 +838,21 @@ public class DMDocumentController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new UpdateDmEscalationResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/get", method = RequestMethod.PUT)
+    public DmRecordGetResponseDTO getDmRecord(@RequestBody DmRecordGetRequestDTO req) throws Exception, Throwable {
+        DmRecordGetResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = dmDocumentService.getDmRecord(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DmRecordGetResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

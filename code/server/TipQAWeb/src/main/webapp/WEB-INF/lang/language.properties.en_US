@@ -9158,3 +9158,4 @@ RETEST_INSPECTION = Retest InspectionADD_SERIAL_NUMBERS_TO_WORK_ORDER = Add Seri
 CHECK_REPAIR_ORDER_CLOSE = Repair Order Close Verification
 ENTER_QUANTITY = Please enter a Quantity
 ENTER_PART_NUMBER = Please enter a Part Number
+DOCUMENT_REVIEW_DATE = Document Review Date
