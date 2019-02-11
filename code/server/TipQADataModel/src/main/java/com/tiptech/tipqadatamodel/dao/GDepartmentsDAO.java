@@ -1,4 +1,4 @@
-// LINT_TAG 97133186B1A59C2CCEF666197CEFCB8884CA334D2765BD4AD7DA6ADD40A96249
+// LINT_TAG 4407654067EA9D7B92709C8E98CE249255E0A623D7F1E6E5901588CB3A72103D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,8 +7,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
-import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
-import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -21,6 +19,7 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
+import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -80,21 +79,19 @@ public class GDepartmentsDAO {
         return gDepartmentsRecord;
     }
     
-    public List<GDepartments> getGDepartmentsQueryList(String deptNumber) {
-        
-        List<GDepartments> gDepartmentsList = new ArrayList<GDepartments>();
-        List<GDepartmentToAprovals> gDepartmentToAprovalsList = new ArrayList<GDepartmentToAprovals>();
-        List<GDepartments> gDepartmentsReturnList = new ArrayList<GDepartments>();
+    public List<GDepartments> getGDepartmentsQueryList(String deptNumber, List<String> buList) {
+
+        List<GDepartments> gDepartmentsReturnList = new ArrayList<>();
         try {
             Session session = sessionFactory.getCurrentSession();
             CriteriaBuilder builder = session.getCriteriaBuilder();
             CriteriaQuery<GDepartments> criteria = builder.createQuery(GDepartments.class);
             Root<GDepartments> root = criteria.from(GDepartments.class);
+            final List<Predicate> predicates = new ArrayList<>();
 
-            /**
-             * Build Predicate List Begins
-             */
-            final List<Predicate> predicates = new ArrayList<>(1);
+            predicates.add(builder.in(root.get("businessUnit")).value(buList));
+            predicates.add(builder.equal(root.get("RStatus"), "A"));
+
             if (!StringHelper.isNullorEmpty(deptNumber)) {
                 if (deptNumber.contains("%") || deptNumber.contains("_")) {
                     predicates.add(builder.like(root.<String>get("deptNumber"), deptNumber));
@@ -102,26 +99,46 @@ public class GDepartmentsDAO {
                     predicates.add(builder.equal(root.get("deptNumber"), deptNumber));
                 }
             }
-
-            
-            /**
-             * Build Predicate List Ends
-             */
             criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-            gDepartmentsList = session.createQuery(criteria).getResultList();
-            
-            for(GDepartments gDepartmentsObject:gDepartmentsList){
-               Criteria cr = session.createCriteria(GDepartmentToAprovals.class); 
-              gDepartmentToAprovalsList =  cr.add(Restrictions.eq("deptNumber", gDepartmentsObject.getDeptNumber())).list(); 
-                gDepartmentsObject.setgDepartmentToAprovalsList(gDepartmentToAprovalsList);
-                gDepartmentsReturnList.add(gDepartmentsObject);
-            }
-        } catch (Exception ex) {
+            gDepartmentsReturnList = session.createQuery(criteria).getResultList();
+        } catch (HibernateException ex) {
             logger.error("Unable to load all fields from the database.", ex);
         }
-        
-        
         return gDepartmentsReturnList;
+    }
+    
+    public List<GDepartmentToAprovals> getGDepartmentToApprovalList(String deptNumber, List<String> buList) {
+
+        List<GDepartmentToAprovals> relationList = new ArrayList<>();
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<GDepartmentToAprovals> criteria = builder.createQuery(GDepartmentToAprovals.class);
+            Root<GDepartmentToAprovals> root = criteria.from(GDepartmentToAprovals.class);
+            final List<Predicate> predicates = new ArrayList<>();
+
+            predicates.add(builder.in(root.get("businessUnit")).value(buList));
+            predicates.add(builder.equal(root.get("deptNumber"), deptNumber));
+            criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+            relationList = session.createQuery(criteria).getResultList();
+        } catch (HibernateException ex) {
+            logger.error("Unable to load all fields from the database.", ex);
+        }
+        return relationList;
+    }
+    
+    
+    public GDepartmentToAprovals getSingleGDepartmentToApproval(String deptNumber, String approvalGroup, List<String> buList) {
+            Session session = sessionFactory.getCurrentSession();
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<GDepartmentToAprovals> criteria = builder.createQuery(GDepartmentToAprovals.class);
+            Root<GDepartmentToAprovals> root = criteria.from(GDepartmentToAprovals.class);
+            final List<Predicate> predicates = new ArrayList<>();
+            predicates.add(builder.in(root.get("businessUnit")).value(buList));
+            predicates.add(builder.equal(root.get("deptNumber"), deptNumber));
+            predicates.add(builder.equal(root.get("approvalGroup"), approvalGroup));
+            criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+            return (GDepartmentToAprovals) session.createQuery(criteria).uniqueResult();
     }
     
     
