@@ -1,4 +1,4 @@
-// LINT_TAG 406C71518D68FC965F32E537A1C3CE6540971E129668BA6FF42440D4EBD113C0
+// LINT_TAG FE8B3AAB86630610601686713122A9FB5CA894065511B01746711BD2F1BFDEF4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -37,7 +37,7 @@ class CorrectiveActionController extends ComponentController {
         this.subscriptionIdentifiers = [];
         this.vari = this.dataService.returnLanguage();
         this.getSubscriptionIdentifiers();
-        this.getPwadmin();
+        this.domain.pwadminLoaded = this.getPwadmin();
         this.setReassignButton();
 
         if ( !this.vari ) {
@@ -172,15 +172,18 @@ class CorrectiveActionController extends ComponentController {
             "businessUnit": this.userData.businessUnit
         };
 
-        this.dataService.getCaPwAdmin( params )
-            .then( data => {
-                $log.info( 'get pwadmin: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.domain.setCaPwadmin( data.data.caPwadmin );
-                }
-            } );
+        return new Promise((resolve, reject) => {
+            this.dataService.getCaPwAdmin(params)
+                .then(data => {
+                    $log.info('get pwadmin: ', data);
+                    if (data.message) {
+                        this.$state.go('error', { "data": data.message });
+                    } else {
+                        this.domain.setCaPwadmin(data.data.caPwadmin);
+                        resolve([]);
+                    }
+                });
+        });
     }
 
     getPaddedSn ( casn ) {
