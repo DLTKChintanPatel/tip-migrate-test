@@ -1,4 +1,4 @@
-// LINT_TAG 3894DCCD49A9B9D136A3729909DCC755DA7796A1DDB448FAAEF25081CB0278B9
+// LINT_TAG B61802547FA5F289979908F91DDD31BC4211096AFE91A5736B39AE6D8BF4E992
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,15 +6,14 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-import static java.lang.Math.log;
-import static java.rmi.server.LogStream.log;
+//import static java.lang.Math.log;
+//import static java.rmi.server.LogStream.log;
 import java.sql.Clob;
-import java.sql.SQLException;
 import java.util.Date;
-import javax.persistence.Basic;
-import javax.persistence.Column;
-import javax.persistence.FetchType;
-import javax.persistence.Lob;
+//import javax.persistence.Basic;
+//import javax.persistence.Column;
+//import javax.persistence.FetchType;
+//import javax.persistence.Lob;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -31,14 +30,14 @@ public class GTransactLog extends DomainBase {
     private String loginId;
     private String businessUnit;
 
-    @Lob
-    @Basic(fetch = FetchType.EAGER)
-    @Column(name = "REQUEST", columnDefinition = "CLOB", nullable = true)
+//    @Lob
+//    @Basic(fetch = FetchType.EAGER)
+//    @Column(name = "REQUEST", columnDefinition = "CLOB", nullable = true)
     private Clob request;
 
-    @Lob
-    @Basic(fetch = FetchType.EAGER)
-    @Column(name = "RESPONSE", columnDefinition = "CLOB", nullable = true)
+//    @Lob
+//    @Basic(fetch = FetchType.EAGER)
+//    @Column(name = "RESPONSE", columnDefinition = "CLOB", nullable = true)
     private Clob response;
     private String operation;
     private String userType;
@@ -81,7 +80,7 @@ public class GTransactLog extends DomainBase {
     }
 
     public void setRequest(Clob request) {
-        tryClob2String(request);
+        //tryClob2String(request);
         this.request = request;
     }
 
@@ -90,7 +89,7 @@ public class GTransactLog extends DomainBase {
     }
 
     public void setResponse(Clob response) {
-        tryClob2String(response);
+        //tryClob2String(response);
         this.response = response;
     }
 
@@ -134,27 +133,28 @@ public class GTransactLog extends DomainBase {
 //     
 //       return str.toString();
 //     } 
-    public static final String tryClob2String(final Object value) {
-        final Clob clobValue = (Clob) value;
-        String result = null;
-
-        try {
-            final long clobLength = clobValue.length();
-            result = clobValue.getSubString(1, (int) clobValue.length());
-
-        } catch (SQLException e) {
-            log.error("tryClob2String ERROR: {}", e);
-        } finally {
-            if (clobValue != null) {
-                try {
-                    clobValue.free();
-                } catch (SQLException e) {
-                    log.error("CLOB FREE ERROR: {}", e);
-                }
-            }
-        }
-
-        return result;
-    }
+    
+//    public static final String tryClob2String(final Object value) {
+//        final Clob clobValue = (Clob) value;
+//        String result = null;
+//
+//        try {
+//            final long clobLength = clobValue.length();
+//            result = clobValue.getSubString(1, (int) clobValue.length());
+//
+//        } catch (SQLException e) {
+//            log.error("tryClob2String ERROR: {}", e);
+//        } finally {
+//            if (clobValue != null) {
+//                try {
+//                    clobValue.free();
+//                } catch (SQLException e) {
+//                    log.error("CLOB FREE ERROR: {}", e);
+//                }
+//            }
+//        }
+//
+//        return result;
+//    }
 
 }
