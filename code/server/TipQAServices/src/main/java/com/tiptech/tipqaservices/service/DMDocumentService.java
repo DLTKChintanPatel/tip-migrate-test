@@ -1,4 +1,4 @@
-// LINT_TAG A9E5E2B2BBE4A89CF3DE504EDA36A5C337881C7747BC5B423DCF39A0E4F879A
+// LINT_TAG AE1DD72128A35578BDFF63469A62BF395C427114B9D14355C6794622F2181B7C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -54,6 +54,8 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentManagementRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmNotificationsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmRecordGetRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmRecordGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToAprovalsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToCatRelRequestDTO;
@@ -1059,6 +1061,15 @@ public class DMDocumentService {
         request.getDmDocument().setRevision(request.getDmDocument().getRevision() + 1);
         dmDocumentDAO.saveOrUpdateDmDocument(request.getDmDocument());
         response.setDmDocument(dmDocumentDAO.getDmDocumentRecord(request.getDmDocument().getDmsn(), businessUnitsWithMBU));
+        return response;
+    }
+    
+    public DmRecordGetResponseDTO getDmRecord(DmRecordGetRequestDTO req) {
+        DmRecordGetResponseDTO response = new DmRecordGetResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        DmDocument dmRecord = new DmDocument();
+        dmRecord = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), businessUnits);
+        response.setDmRecord(dmRecord);
         return response;
     }
 

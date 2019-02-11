@@ -1,4 +1,4 @@
-// LINT_TAG 10DC74B5D4C8176CA16679692EAC4F778758903BE4D506432F274F3516635F75
+// LINT_TAG 319FE4E0D494DED84C1D6C32A71D1991A3AF790068B5EE5F84666D4B2F1A6367
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +9,9 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqaservices.service.InterfaceService;
+import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -31,6 +33,23 @@ public class InterfaceController {
     
     @Autowired
     private InterfaceService interfaceService;
+
+    @RequestMapping(value = "/interface/getProfile", method = RequestMethod.PUT)
+    public @ResponseBody
+    InterfaceProfileListResponseDTO getInterfaceProfile(@RequestBody InterfaceProfileRequestDTO request) {
+        InterfaceProfileListResponseDTO response = new InterfaceProfileListResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                List<InterfaceProfileToBuDTO> list = new ArrayList<>();
+                list.add(interfaceService.getInterfaceProfile(request.getProfileName(), request.getBusinessUnit()));
+                response.setInterfaceProfileToBuDTO(list);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 
     @RequestMapping(value = "/interface/getProfiles", method = RequestMethod.PUT)
     public @ResponseBody
@@ -79,9 +98,9 @@ public class InterfaceController {
     }
 
     //for debugging
-    @RequestMapping(value = "/interface/getProfile", method = RequestMethod.PUT)
+    @RequestMapping(value = "/interface/getProfileBu", method = RequestMethod.PUT)
     public @ResponseBody
-    List<GInterfaceProfileBu> getInterfaceProfile(@RequestBody InterfaceProfileRequestDTO request) {
+    List<GInterfaceProfileBu> getInterfaceProfileBu(@RequestBody InterfaceProfileRequestDTO request) {
         List<GInterfaceProfileBu> response = null;
         try {
             if (request != null && request.validate()) {

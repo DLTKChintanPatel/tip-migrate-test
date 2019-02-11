@@ -1,4 +1,4 @@
-// LINT_TAG 2AD9C406CD0FF7E1E7141F82EB1DBD5258AF11BEF6DE17B0ED185BD943ECED31
+// LINT_TAG A0690A6F0BF28B0B0D895A149EAA607DBED8E45A5407D2CF2159288908785D60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,23 +50,24 @@ public class InterfaceDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GInterfaceProfile.class);
         cr.add(Restrictions.eq("profileName", profileName));
-        GInterfaceProfile interfaceProfile = (GInterfaceProfile) cr.uniqueResult();
-        return interfaceProfile;
+        GInterfaceProfile response = (GInterfaceProfile) cr.uniqueResult();
+        return response;
     }
 
-    public List<GInterfaceProfile> getInterfaceProfiles() {
+    public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) {
+        StringBuilder sql = new StringBuilder(1024);
+		sql.append("select B.BUSINESS_UNIT, P.* ");
+		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
+		sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
+		sql.append("  and B.PROFILE_NAME = :profileName");
+		sql.append("  and B.BUSINESS_UNIT = :businessUnit");
+		
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GInterfaceProfile.class);
-        List<GInterfaceProfile> interfaceProfiles = (List<GInterfaceProfile>) cr.list();
-        return interfaceProfiles;
-    }
-
-    public List<GInterfaceProfileBu> getInterfaceProfileBu(String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GInterfaceProfileBu.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<GInterfaceProfileBu> profiles = (List<GInterfaceProfileBu>) cr.list();
-        return profiles;
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("profileName", profileName);
+        query.setParameter("businessUnit", businessUnit);
+        InterfaceProfileToBuDTO response = (InterfaceProfileToBuDTO) query.uniqueResult();
+        return response;
     }
 
     public List<InterfaceProfileToBuDTO> getInterfaceProfiles(String businessUnit) {
@@ -81,8 +82,8 @@ public class InterfaceDAO {
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
 
-        List<InterfaceProfileToBuDTO> interfaceProfileList = (List<InterfaceProfileToBuDTO>) query.list();
-        return interfaceProfileList;
+        List<InterfaceProfileToBuDTO> response = (List<InterfaceProfileToBuDTO>) query.list();
+        return response;
     }
     
     //hibernate doesn't load composite key elements in interfaceProfileBuRoot and throw
@@ -110,6 +111,21 @@ public class InterfaceDAO {
 //        return interfaceProfileList;
 //    }
     
+    public List<GInterfaceProfile> getInterfaceProfiles() {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GInterfaceProfile.class);
+        List<GInterfaceProfile> response = (List<GInterfaceProfile>) cr.list();
+        return response;
+    }
+
+    public List<GInterfaceProfileBu> getInterfaceProfileBu(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GInterfaceProfileBu.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<GInterfaceProfileBu> response = (List<GInterfaceProfileBu>) cr.list();
+        return response;
+    }
+
     public Boolean saveInterfaceProfile(InterfaceProfileRequestDTO request, String revisedBy) throws SQLException {
         
         Boolean response = false;
