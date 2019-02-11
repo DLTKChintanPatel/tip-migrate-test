@@ -1,4 +1,4 @@
-// LINT_TAG 7794FEE3153E59E719C12F2FD0DD93115A0DD59912B6E7C1E6AB05E0F7B863BC
+// LINT_TAG 2AD9C406CD0FF7E1E7141F82EB1DBD5258AF11BEF6DE17B0ED185BD943ECED31
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,19 +8,24 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
-import java.util.ArrayList;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import java.sql.SQLException;
 import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+//import javax.persistence.criteria.CriteriaBuilder;
+//import javax.persistence.criteria.CriteriaQuery;
+//import javax.persistence.criteria.Predicate;
+//import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -38,6 +43,9 @@ public class InterfaceDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
+    @Autowired
+    private DateUtils dateUtils;
+    
     public GInterfaceProfile getInterfaceProfile(String profileName) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GInterfaceProfile.class);
@@ -53,24 +61,95 @@ public class InterfaceDAO {
         return interfaceProfiles;
     }
 
-    public List<InterfaceProfileToBuDTO> getInterfaceProfiles(String businessUnit) {
+    public List<GInterfaceProfileBu> getInterfaceProfileBu(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GInterfaceProfileBu.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<GInterfaceProfileBu> profiles = (List<GInterfaceProfileBu>) cr.list();
+        return profiles;
+    }
 
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<InterfaceProfileToBuDTO> criteria = builder.createQuery(InterfaceProfileToBuDTO.class);
-        Root<GInterfaceProfile> interfaceProfileRoot = criteria.from(GInterfaceProfile.class);
-        Root<GInterfaceProfileBu> interfaceProfileBuRoot = criteria.from(GInterfaceProfileBu.class);
+    public List<InterfaceProfileToBuDTO> getInterfaceProfiles(String businessUnit) {
 
-        final List<Predicate> predicates = new ArrayList<>();
-        predicates.add(builder.equal(interfaceProfileRoot.get("profileId"), interfaceProfileBuRoot.get("profileId")));
-        predicates.add(builder.equal(interfaceProfileBuRoot.get("businessUnit"), businessUnit));
-        criteria
-                .multiselect(interfaceProfileRoot, interfaceProfileBuRoot.get("businessUnit"))
-                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        StringBuilder sql = new StringBuilder(1024);
+		sql.append("select B.BUSINESS_UNIT, P.* ");
+		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
+		sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
+		sql.append("  and B.BUSINESS_UNIT = :businessUnit");
+		
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
 
-        List<InterfaceProfileToBuDTO> interfaceProfileList = session.createQuery(criteria).getResultList();
-
+        List<InterfaceProfileToBuDTO> interfaceProfileList = (List<InterfaceProfileToBuDTO>) query.list();
         return interfaceProfileList;
+    }
+    
+    //hibernate doesn't load composite key elements in interfaceProfileBuRoot and throw
+    //error that [profileName] doesn't exist, so using the method w/ native query instead above
+//    public List<InterfaceProfileToBuDTO> getInterfaceProfiles(String businessUnit) {
+//        Session session = sessionFactory.getCurrentSession();
+//
+//        CriteriaBuilder builder = session.getCriteriaBuilder();
+//        CriteriaQuery<InterfaceProfileToBuDTO> criteria = builder.createQuery(InterfaceProfileToBuDTO.class);
+//        Root<GInterfaceProfile> interfaceProfileRoot = criteria.from(GInterfaceProfile.class);
+    
+          //hibernate doesn't load composite key elements in interfaceProfileBuRoot and throw error that [profileName] doesn't exist
+//        Root<GInterfaceProfileBu> interfaceProfileBuRoot = criteria.from(GInterfaceProfileBu.class);
+//
+//        final List<Predicate> predicates = new ArrayList<>();
+//        predicates.add(builder.equal(interfaceProfileRoot.get("profileName"), interfaceProfileBuRoot.get("profileName")));
+//        predicates.add(builder.equal(interfaceProfileBuRoot.get("businessUnit"), businessUnit));
+//        
+//        criteria
+//            .multiselect(interfaceProfileRoot, interfaceProfileBuRoot.get("businessUnit"))
+//            .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+//
+//        List<InterfaceProfileToBuDTO> interfaceProfileList = session.createQuery(criteria).getResultList();
+//
+//        return interfaceProfileList;
+//    }
+    
+    public Boolean saveInterfaceProfile(InterfaceProfileRequestDTO request, String revisedBy) throws SQLException {
+        
+        Boolean response = false;
+        GInterfaceProfile interfaceProfile = new GInterfaceProfile();
+        BeanUtils.copyProperties(request, interfaceProfile);
+        interfaceProfile.setRevisedBy(revisedBy);
+        interfaceProfile.setDateRevised(dateUtils.getCurrentDBDate());
+        
+        GInterfaceProfileBu interfaceProfileBu = new GInterfaceProfileBu();
+        interfaceProfileBu.setProfileName(interfaceProfile.getProfileName());
+        interfaceProfileBu.setBusinessUnit(request.getBusinessUnit());
+        interfaceProfileBu.setRevisedBy(revisedBy);
+        interfaceProfileBu.setDateRevised(dateUtils.getCurrentDBDate());
+                
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if ((request.getDeleteProfile() != null) && request.getDeleteProfile()) {
+                session.delete(interfaceProfileBu);
+            }
+            else {
+                session.saveOrUpdate(interfaceProfile);
+
+                session.saveOrUpdate(interfaceProfileBu);
+            }
+            tx.commit();
+            response = true;
+            session.close();
+        }
+        catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+        
+        return response;
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG DF5A9C00A8A6CD3477D664D2423C85C6B55D282302FE3444AAB14110AF46149F
+// LINT_TAG B03EE9D9AD9B6DB8DA8E876C63430BE0DA3B77A3E04295EA1D5CAB89D4591F0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -304,6 +304,10 @@ public class ReceivingInspectionCodeMaintenanceService {
                 riCriteria.setCritStatus("A");
                 riCriteria.setApprovedBy(userInfo.getLoginId());
                 riCriteria.setIsApprovedByModified("F");
+            } else {
+                riCriteria.setDateApproved(null);
+                riCriteria.setCritStatus("W");
+                riCriteria.setApprovedBy("");
             }
             if(request.isIsCreating() || request.isIsReactivating()){
                 if(request.isIsReactivating()){

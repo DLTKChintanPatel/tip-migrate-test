@@ -1,4 +1,4 @@
-// LINT_TAG 7175E783FFF220E5F94C48B4190013C69291BC4CAC63098279BA4EF938C31E5
+// LINT_TAG 10DC74B5D4C8176CA16679692EAC4F778758903BE4D506432F274F3516635F75
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,9 +6,11 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqaservices.service.InterfaceService;
+import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,5 +48,49 @@ public class InterfaceController {
         return response;
     }
 
+    @RequestMapping(value = "/interface/saveProfile", method = RequestMethod.PUT)
+    public @ResponseBody
+    Boolean saveInterfaceProfile(@RequestBody InterfaceProfileRequestDTO request) {
+        Boolean response = false;
+        try {
+            if (request != null && request.validate()) {
+                response = interfaceService.saveInterfaceProfile(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            //response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/deleteProfile", method = RequestMethod.PUT)
+    public @ResponseBody
+    Boolean deleteInterfaceProfile(@RequestBody InterfaceProfileRequestDTO request) {
+        Boolean response = false;
+        try {
+            if (request != null && request.validate()) {
+                response = interfaceService.saveInterfaceProfile(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            //response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    //for debugging
+    @RequestMapping(value = "/interface/getProfile", method = RequestMethod.PUT)
+    public @ResponseBody
+    List<GInterfaceProfileBu> getInterfaceProfile(@RequestBody InterfaceProfileRequestDTO request) {
+        List<GInterfaceProfileBu> response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = interfaceService.getInterfaceProfileBu(request.getBusinessUnit());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
 
 }
