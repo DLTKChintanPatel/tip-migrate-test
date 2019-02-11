@@ -1,4 +1,4 @@
-// LINT_TAG 4F18D4CA9C858D466698AAC413ED8EE45D52DD76FD7E6219E5008377354F12E6
+// LINT_TAG 205EFAABDD984CE3583F617E730C9EDF8DA48B1B541C20B73957E303C3CE3665
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,8 +7,11 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
+import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
+import java.sql.SQLException;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -29,6 +32,9 @@ public class InterfaceService {
     @Autowired
     private InterfaceDAO interfaceDAO;
 
+    @Autowired
+    private UserInfo userInfo;
+
     public InterfaceProfileListResponseDTO getInterfaceProfiles(String businessUnit) {
         InterfaceProfileListResponseDTO response = new InterfaceProfileListResponseDTO();
         
@@ -36,6 +42,19 @@ public class InterfaceService {
         response.setInterfaceProfileToBuDTO(interfaceProfiles);
         
         return response;
+    }
+    
+    public Boolean saveInterfaceProfile(InterfaceProfileRequestDTO request) throws SQLException {
+
+        String revisedBy = userInfo.getLoginId();
+        Boolean response = interfaceDAO.saveInterfaceProfile(request, revisedBy);
+        
+        return response;
+    }
+    
+    public List<GInterfaceProfileBu> getInterfaceProfileBu(String businessUnit) {
+
+        return interfaceDAO.getInterfaceProfileBu(businessUnit);
     }
     
 }
