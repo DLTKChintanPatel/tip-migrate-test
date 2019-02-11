@@ -1,148 +1,149 @@
 <div class=" white-bk" style="padding:20px">
     <div class="row">
-        <div class="col-lg-8 col-md-12 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_NUMBER}}">{{vm.vari[0].REPAIR_NUMBER}}</label>
-                <input type="text" maxlength="30" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true" class="form-control uppercase" ng-model="vm.record.repairNumber" ng-change="vm.domain.recordIsEdited()" capitalize="true">
+        <div class="col-md-10">        
+            <div class="row">
+                <div class="col-lg-8 col-md-12 col-sm-12">
+                    <div class="equal-margin has-feedback">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_NUMBER}}">{{vm.vari[0].REPAIR_NUMBER}}</label>
+                        <input type="text" maxlength="30" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true" class="form-control uppercase" ng-model="vm.record.repairNumber" ng-change="vm.domain.recordIsEdited()" capitalize="true">
+                    </div>
+                </div>
             </div>
+            <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit">
+                <div class="row">
+                    <div class="col-lg-8 col-md-12 col-sm-12">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                            <input type="text" maxlength="50" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.partNumber" capitalize="true">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-8 col-md-12 col-sm-12">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
+                            <input type="text" maxlength="10" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.partRevision" capitalize="true">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-8 col-md-12 col-sm-12">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}">{{vm.vari[0].SERIAL_NUMBER}}</label>
+                            <input type="text" maxlength="40" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.serialNumber" capitalize="true">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-8 col-md-12 col-sm-12">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROBLEM_DESCRIPTION}}">{{vm.vari[0].PROBLEM_DESCRIPTION}}</label>
+                            <input type="text" maxlength="80" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.problemDescription" capitalize="true">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-8 col-md-12 col-sm-12">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_NUMBER}}">{{vm.vari[0].CUSTOMER_NUMBER}}</label>
+                            <input type="text" maxlength="30" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.customerNumber" capitalize="true">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-8 col-md-12 col-sm-12">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SERVICE_REQUEST_NUMBER}}">{{vm.vari[0].SERVICE_REQUEST_NUMBER}}</label>
+                            <input type="text" maxlength="64" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.serviceRequestNumber" capitalize="true">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-8 col-md-12 col-sm-12">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUEST_TYPE}}">{{vm.vari[0].REQUEST_TYPE}}</label>
+                            <input type="text" maxlength="90" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.requestType" capitalize="true">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].UNIT_OF_MEASURE}}">{{vm.vari[0].DATE_CREATED}}</label>
+                            <input type="text" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.dateCreated" readonly>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CLOSED}}">{{vm.vari[0].DATE_CLOSED}}</label>
+                            <input type="date" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.dateClosed">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RESOLVE_BY_DATE}}">{{vm.vari[0].RESOLVE_BY_DATE}}</label>
+                            <input type="date" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.resolveByDate">
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROMISE_DATE}}">{{vm.vari[0].PROMISE_DATE}}</label>
+                            <input type="date" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.promiseDate">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY}}">{{vm.vari[0].QUANTITY}}</label>
+                            <input type="number" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.quantity">
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_RECEIVED}}">{{vm.vari[0].QUANTITY_RECEIVED}}</label>
+                            <input type="number" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.qtyReceived">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_SHIPPED}}">{{vm.vari[0].QUANTITY_SHIPPED}}</label>
+                            <input type="number" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.qtyShipped">
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_IN_WIP}}">{{vm.vari[0].QUANTITY_IN_WIP}}</label>
+                            <input type="number" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.qtyInWip">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].UNIT_OF_MEASURE}}">{{vm.vari[0].UNIT_OF_MEASURE}}</label>
+                            <input type="text" maxlength="3" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.unitOfMeasure">
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                            <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary" title="CHECK_REPAIR_ORDER_CLOSE" ng-disabled="vm.domain.currentSelectedRecord && vm.domain.recordEdited == true" ng-click="vm.checkClose()"> {{ vm.vari[0].CHECK_REPAIR_ORDER_CLOSE }} </i></button>
         </div>
     </div>
-    <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit">
-        <div class="row">
-            <div class="col-lg-8 col-md-12 col-sm-12">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                    <input type="text" maxlength="50" class="form-control" ng-model="vm.record.partNumber" capitalize="true">
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-8 col-md-12 col-sm-12">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
-                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.partRevision" capitalize="true">
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-8 col-md-12 col-sm-12">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}">{{vm.vari[0].SERIAL_NUMBER}}</label>
-                    <input type="text" maxlength="40" class="form-control" ng-model="vm.record.serialNumber" capitalize="true">
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-8 col-md-12 col-sm-12">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROBLEM_DESCRIPTION}}">{{vm.vari[0].PROBLEM_DESCRIPTION}}</label>
-                    <input type="text" maxlength="80" class="form-control" ng-model="vm.record.problemDescription" capitalize="true">
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-8 col-md-12 col-sm-12">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_NUMBER}}">{{vm.vari[0].CUSTOMER_NUMBER}}</label>
-                    <input type="text" maxlength="30" class="form-control" ng-model="vm.record.customerNumber" capitalize="true">
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-8 col-md-12 col-sm-12">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SERVICE_REQUEST_NUMBER}}">{{vm.vari[0].SERVICE_REQUEST_NUMBER}}</label>
-                    <input type="text" maxlength="64" class="form-control" ng-model="vm.record.serviceRequestNumber" capitalize="true">
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-8 col-md-12 col-sm-12">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUEST_TYPE}}">{{vm.vari[0].REQUEST_TYPE}}</label>
-                    <input type="text" maxlength="90" class="form-control" ng-model="vm.record.requestType" capitalize="true">
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-2 col-sm-6">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].UNIT_OF_MEASURE}}">{{vm.vari[0].DATE_CREATED}}</label>
-                    <input type="date" class="form-control" ng-model="vm.record.unitOfMeasure" readonly>
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-2 col-sm-6">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CLOSED}}">{{vm.vari[0].DATE_CLOSED}}</label>
-                    <input type="date" class="form-control" ng-model="vm.record.dateClosed">
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-2 col-sm-6">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RESOLVE_BY_DATE}}">{{vm.vari[0].RESOLVE_BY_DATE}}</label>
-                    <input type="date" class="form-control" ng-model="vm.record.resolveByDate">
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-2 col-sm-6">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROMISE_DATE}}">{{vm.vari[0].PROMISE_DATE}}</label>
-                    <input type="date" class="form-control" ng-model="vm.record.promiseDate">
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-2 col-sm-6">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].UNIT_OF_MEASURE}}">{{vm.vari[0].UNIT_OF_MEASURE}}</label>
-                    <input type="text" maxlength="3" class="form-control" ng-model="vm.record.unitOfMeasure">
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-2 col-sm-6">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY}}">{{vm.vari[0].QUANTITY}}</label>
-                    <input type="number" class="form-control" ng-model="vm.record.quantity">
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-2 col-sm-6">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_RECEIVED}}">{{vm.vari[0].QUANTITY_RECEIVED}}</label>
-                    <input type="number" class="form-control" ng-model="vm.record.qtyReceived">
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-2 col-sm-6">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_SHIPPED}}">{{vm.vari[0].QUANTITY_SHIPPED}}</label>
-                    <input type="number" class="form-control" ng-model="vm.record.qtyShipped">
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-2 col-sm-6">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_IN_WIP}}">{{vm.vari[0].QUANTITY_IN_WIP}}</label>
-                    <input type="number" class="form-control" ng-model="vm.record.qtyInWip">
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-2 col-sm-6">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly>
-                </div>
-            </div>
-        </div>
-    </fieldset>
 </div>
+
+
+
+

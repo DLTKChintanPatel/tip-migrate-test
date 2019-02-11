@@ -1,4 +1,4 @@
-// LINT_TAG C4D8BC8ADF450CCD8422515972F48B69D28315643B34BBE2C5216A2A956F3283
+// LINT_TAG 470DF8DA304D9F0CFC6A411218026FB6B6CB223712EB9953BFBD861EA5099C0B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2032,6 +2032,18 @@ class DataService {
         return this.doPut('subscription/deleteCaSubscriptionRelation', params);
     }
 
+    getCaLinkedDocumentList(params) {
+        return this.doPut('linkedDocument/getCaLinkedDocumentList', params);
+    }
+
+    updateSaveCaLinkedDocument(params) {
+        return this.doPut('linkedDocument/updateSaveCaLinkedDocument', params);
+    }
+
+    deleteCaLinkedDocument(params) {
+        return this.doPut('linkedDocument/deleteCaLinkedDocument', params);
+    }
+
     getNcKeyData(params) {
         return this.doPut('nc/getKeyData', params);
     }
@@ -2050,6 +2062,22 @@ class DataService {
 
     getNextDateInRange(params) {
         return this.doPut('getNextDateInRange', params);
+    }
+
+    getAcWorkDays(params) {
+        return this.doPut('workday/getWorkDays', params);
+    }
+
+    deleteWorkDay(params) {
+        return this.doPut('workday/deleteWorkDay', params);
+    }
+
+    saveWorkDay(params) {
+        return this.doPut('workday/saveWorkDay', params);
+    }
+
+    newWorkDays(params) {
+        return this.doPut('workday/newWorkDays', params);
     }
 
     getCaTaskPlans(params) {
@@ -6355,6 +6383,22 @@ class DataService {
 
     updateDmEscalationRecord(params) {
         return this.doPut('dm/updateDmEscalationRecord', params);
+    }
+
+    cloneDataExport(params) {
+        return this.doPut('cm/cloneDataExport', params);
+    }
+
+    checkRepairOrderClose(params) {
+        return this.doPut('cm/checkRepairOrderClose', params);
+    }
+
+    getGDepartmentToApprovalList(params) {
+        return this.doPut('gd/getGDepartmentToApprovalList', params);
+    }
+
+    updateGDepartmentToApprovalList(params) {
+        return this.doPut('gd/updateGDepartmentToApprovalList', params);
     }
 
     static factory($q, $http, restService) {

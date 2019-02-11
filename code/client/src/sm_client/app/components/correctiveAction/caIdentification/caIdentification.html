@@ -9,6 +9,28 @@
 
         <tipadminuidrawer ng-show="vm.isFromCaUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         <div>
+            <div class="margin-betn-divs">
+                <div class="col-md-4">
+                    <div class="row">
+                        <div class="col-md-9">
+                            <div class="pull-right">
+                                <button class="btn" title="New" ng-disabled="!vm.canCreateCaLinkedDocument()" ng-click="vm.createCaLinkedDocument()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                                <button class="btn" title="Delete" ng-disabled="!vm.canDeleteCaLinkedDocument()" ng-click="vm.deleteCaLinkedDocument()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                                <button class="btn" title="Save" ng-disabled="!vm.canSaveCaLinkedDocument()" ng-click="vm.saveCaLinkedDocument()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                <button class="btn" title="Cancel" ng-disabled="!vm.canCancelCaLinkedDocument()" ng-click="vm.cancelCaLinkedDocumentChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <tipgrid
+                            gridcontainer="vm.caLinkedDocumentGridContainer"
+                            gridconfig="vm.caLinkedDocumentGridConfig"
+                            results="vm.caLinkedDocumentGridData"
+                            gridcanedit="!vm.isStatusViewOnly && vm.caRecord && vm.caRecord.caStatus == 'NEW'">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
             <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
                 <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-3" ng-repeat="element in vm.criticalView">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
@@ -163,6 +185,12 @@
 <tipworkcenterfindform lang="vm.vari[0]" pagescope="vm"></tipworkcenterfindform>
 
 <tipalternatepartfindform lang="vm.vari[0]" pagescope="vm"></tipalternatepartfindform>
+
+<tipcorrectiveactionfindform lang="vm.vari[0]" pagescope="vm"></tipcorrectiveactionfindform>
+
+<tipnonconformancefindform lang="vm.vari[0]" pagescope="vm"></tipnonconformancefindform>
+
+<tipcomplaintfindform lang="vm.vari[0]" pagescope="vm"></tipcomplaintfindform>
 
 <!-- Data segment find form -->
 <tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>

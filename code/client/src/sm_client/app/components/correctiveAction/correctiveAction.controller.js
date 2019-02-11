@@ -1,4 +1,4 @@
-// LINT_TAG 105FC384C6D5E7E5903D62EB479877B10C687C48BAA3AAFCAF56A14B89474B2F
+// LINT_TAG 406C71518D68FC965F32E537A1C3CE6540971E129668BA6FF42440D4EBD113C0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -36,6 +36,7 @@ class CorrectiveActionController extends ComponentController {
         this.focusId = null;
         this.subscriptionIdentifiers = [];
         this.vari = this.dataService.returnLanguage();
+        this.getSubscriptionIdentifiers();
         this.getPwadmin();
         this.setReassignButton();
 
@@ -1000,9 +1001,33 @@ class CorrectiveActionController extends ComponentController {
         }
     }
 
+    getSubscriptionIdentifiers () {
+        if (this.correctiveactionservice.getSubscriptionIdentifierList) {
+            this.subscriptionIdentifiers = [];
+            let params = {
+                subscriptionIdent: null,
+                subscriptionDesc: null,
+                rStatus: 'A',
+                businessUnit: this.userData.businessUnit,
+                includeChild: false
+            };
+            this.correctiveactionservice.getSubscriptionIdentifierList(params).then(data => {
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessCa').modal('show');
+                } else {
+                    this.subscriptionIdentifiers = [];
+                    for (let subscriptionIdentifier of data.subscriptionIdentifierList) {
+                        this.subscriptionIdentifiers.push(subscriptionIdentifier);
+                    }
+                }
+            });
+        }
+    }
+
     showCaSubscription () {
         if (this.caSubscriptionCasn) {
-            if (!this.caSubsriptionGridConfig) {
+            if (!this.caSubscriptionGridConfig) {
                 this.caSubscriptionGridConfig = this.getCaSubscriptionGridConfig();
             }
             this.caSubscriptionModified = false;
@@ -1057,25 +1082,6 @@ class CorrectiveActionController extends ComponentController {
     }
 
     getCaSubscriptionGridConfig () {
-        this.subscriptionIdentifiers = [];
-        let params = {
-            subscriptionIdent: null,
-            subscriptionDesc: null,
-            rStatus: 'A',
-            businessUnit: this.userData.businessUnit,
-            includeChild: false
-        };
-        this.correctiveactionservice.getSubscriptionIdentifierList(params).then(data => {
-            if(data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                angular.element('#warningMessCa').modal('show');
-            } else {
-                this.subscriptionIdentifiers = [];
-                for(let subscriptionIdentifier of data.subscriptionIdentifierList) {
-                    this.subscriptionIdentifiers.push(subscriptionIdentifier);
-                }
-            }
-        });
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.correctiveactionservice.getCaSubscriptionGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
@@ -1178,6 +1184,11 @@ class CorrectiveActionController extends ComponentController {
         e.editorOptions.onValueChanged = (args) => {
             $log.info('onValueChanged', args);
             e.row.data[fieldName] = args.value ? args.value.toUpperCase() : null;
+            if(!this.caSubscriptionModified && !this.caSubscriptionSavedRow) {
+                this.caSubscriptionSavedRow = angular.copy(e.row.data);
+            }
+            this.caSubscriptionModified = true;
+            this.caSubscriptionModifiedRow = e.row.data;
         };
     }
 
@@ -1545,8 +1556,10 @@ class CorrectiveActionController extends ComponentController {
                     if (this.caSubscriptionGridData[i].caSubscriptionRelationPk === data.caSubscriptionRelationPk) {
                         if(!this.caSubscriptionModifiedRow) {
                             this.caSubscriptionModified = true;
-                            this.caSubscriptionModifiedRow = this.caSubscriptionGridData[i]; 
-                            this.caSubscriptionSavedRow = angular.copy(this.caSubscriptionGridData[i]);
+                            this.caSubscriptionModifiedRow = this.caSubscriptionGridData[i];
+                            if(!this.caSubscriptionSavedRow) {
+                                this.caSubscriptionSavedRow = angular.copy(this.caSubscriptionGridData[i]);
+                            }
                         }
                         this.caSubscriptionGridData[i].loginId = rows[0].loginId;
                         break;

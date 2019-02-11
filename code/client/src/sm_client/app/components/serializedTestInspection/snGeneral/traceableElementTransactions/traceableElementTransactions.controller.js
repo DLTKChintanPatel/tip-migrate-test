@@ -1,4 +1,4 @@
-// LINT_TAG C6E3078EF63A9BBCBD1C186AA891CC1772A5CD086E3FA23AB9C330A6A624DEAC
+// LINT_TAG 9FE49F8964F5E0E08C39C022EE312BD2F33610CD06E3C3C4C8017FCE62118668
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17,14 +17,6 @@ class TraceableElementTransactionsController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.$compile = $compile;
         this.domain.isShopFloorTransaction = ( $state.current.name.includes( 'shopfloorexecution' ) );
-        this.transGenericName = this.enums.SFE_TRANSACTIONS_GENERIC_NAME;
-        this.transDataGridResults = [];
-        this.transGridData = [];
-        this.mapSource = new DevExpress.data.DataSource( {
-            "store":    this.transGridData,
-            "paginate": false
-        } );
-
         this.domain.tab = 'TR';
 
         this.activate();
@@ -33,14 +25,12 @@ class TraceableElementTransactionsController extends ComponentController {
         $scope.$on( 'OPERATION_CHANGED', function () {
             self.activate();
         } );
-        if ( this.domain.isShopFloorTransaction) {
+        if ( self.domain.isShopFloorTransaction) {
             showFirstPane("ShopFloorSplitter");
         }
     }
 
     activate () {
-        this.domain.currentRow = 0;
-        this.domain.selectedGridRow = {};
         this.defaultUiFields();
         this.updateViews();
     }
@@ -100,82 +90,51 @@ class TraceableElementTransactionsController extends ComponentController {
         $log.info( 'updateViews' );
         this.assingViewDataSources( this.standardView );
     }
+
     assingViewDataSources ( standardView ) {
         this.assignUILayoutDataSources( standardView );
     }
 
-    firstSn () {
-        if ( this.transDataGridResults && this.transDataGridResults.length > 1 ) {
-            this.domain.currentRow = 0;
-            this.changeSelectedRow();
+    prevRecord() {
+        if (this.domain.transDataGridResults && this.domain.transDataGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.transDataGridResults[this.domain.currentRecordIndex]);
         }
     }
 
-    prevSn () {
-        if ( this.transDataGridResults && this.transDataGridResults.length > 1 ) {
-            this.domain.currentRow--;
-            this.changeSelectedRow();
+    nextRecord() {
+        if (this.domain.transDataGridResults && this.domain.transDataGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.transDataGridResults.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.transDataGridResults[this.domain.currentRecordIndex]);
         }
     }
 
-    nextSn () {
-        if ( this.transDataGridResults && this.transDataGridResults.length > 1 ) {
-            this.domain.currentRow++;
-            this.changeSelectedRow();
+    firstRecord() {
+        if (this.domain.transDataGridResults && this.domain.transDataGridResults.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.transDataGridResults[this.domain.currentRecordIndex]);
         }
     }
 
-    lastSn () {
-        if ( this.transDataGridResults && this.transDataGridResults.length > 1 ) {
-            this.domain.currentRow = this.transDataGridResults.length - 1;
-            this.changeSelectedRow();
+    lastRecord() {
+        if (this.domain.transDataGridResults && this.domain.transDataGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.transDataGridResults.length - 1;
+            this.setRecord(this.domain.transDataGridResults[this.domain.currentRecordIndex]);
         }
     }
 
-    changeSelectedRow () {
-        this.domain.selectedGridRow = this.transDataGridResults[this.domain.currentRow];
-        var dataGrid = getGridInstance( this.transGridContainer );
-        dataGrid.selectRows( this.domain.selectedGridRow, false );
-        this.updateViews();
+    setRecord(record) {
+        this.domain.selectedGridRow = record;
+        this.Scope.$broadcast('RECORD_CHANGED');
     }
 
-    drilldownOperator ( index ) {
-        let datagrid = getGridInstance( this.transGridContainer );
-        let key = datagrid.getKeyByRowIndex( index );
-        if ( key ) {
-            datagrid.byKey( key ).then( data => {
-                this.viewInfoDrilldown( data.operator, this.vari[0].OPERATOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-            } );
-        }
+    allowPrev () {
+        return ( this.domain.transDataGridResults && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
-    drilldownRevisedBy ( index ) {
-        let datagrid = getGridInstance( this.transGridContainer );
-        let key = datagrid.getKeyByRowIndex( index );
-        if ( key ) {
-            datagrid.byKey( key ).then( data => {
-                this.viewInfoDrilldown( data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-            } );
-        }
+    allowNext () {
+        return ( this.domain.transDataGridResults && this.domain.currentRecordIndex < ( this.domain.transDataGridResults.length - 1 ) ) ? true : false;
     }
 
-    drilldownOperatorResponsible ( index ) {
-        let datagrid = getGridInstance( this.transGridContainer );
-        let key = datagrid.getKeyByRowIndex( index );
-        if ( key ) {
-            datagrid.byKey( key ).then( data => {
-                this.viewInfoDrilldown( data.operresp, this.vari[0].OPERATOR_RESPONSIBLE, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-            } );
-        }
-    }
-
-    navigateToListTab() {
-        this.$state.go('app.traceableelementtransactions.traceableelementtransactionslist');
-    }
-
-    navigateToFormViewTab() {
-        this.$state.go('app.traceableelementtransactions.traceableelementtransactionsformview');
-    }
-   
 }
 export default TraceableElementTransactionsController;

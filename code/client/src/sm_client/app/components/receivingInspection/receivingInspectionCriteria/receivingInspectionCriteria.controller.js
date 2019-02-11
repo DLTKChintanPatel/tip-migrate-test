@@ -1,4 +1,4 @@
-// LINT_TAG D53FD0ACBE3D129FC3EE9E968114E3BB77DC2BBE243A2668E39E52278380E0A9
+// LINT_TAG F716C04EB75E220213D5D32231B61522E4D2AC706B3F554633E1FD6393BBA1F5
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -48,7 +48,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         let self = this;
 
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', (event, arg) => {
-            this.fieldReadOnly = this.domain.currentSelectedRI.inspStatus == 'C';
+            this.setEditingStatus();
             this.loadData();
         });
 
@@ -63,8 +63,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
         this.getAttachmentSettings();
         if (!this.objectIsEmpty(this.domain.currentSelectedRI) && !this.domain.previewCriteria && !this.domain.initiationCriteria) {
-            this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup;
-            this.fieldReadOnly = this.fieldReadOnly || this.domain.currentSelectedRI.inspStatus == 'C';
+            this.setEditingStatus();
             this.loadData();
         }
 
@@ -122,6 +121,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             self.changeSelectedRow();
             self.loadInspectionData();
         });
+    }
+
+    setEditingStatus() {
+        this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup;
+        this.fieldReadOnly = this.fieldReadOnly || (this.domain.riIdentRec.riRecord && (this.domain.riIdentRec.riRecord.inspStatus == 'C' || this.domain.riIdentRec.riRecord.inspStatus == 'W'));  
     }
 
     loadCriteriaFromDomain() {
@@ -188,8 +192,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             risn: this.domain.currentSelectedRI.risn
         };
         let identPromise = new Promise((resolve, reject) => {
-            if (!this.objectIsEmpty(this.domain.modifiedRiIdentRec) && this.domain.modifiedRiIdentRec.riRecord.risn == this.domain.currentSelectedRI.risn) {
-                resolve(this.domain.modifiedRiIdentRec);
+            if (!this.objectIsEmpty(this.domain.riIdentRec) && this.domain.riIdentRec.riRecord.risn == this.domain.currentSelectedRI.risn) {
+                this.setEditingStatus();
+                resolve(this.domain.riIdentRec);
             }
             this.dataService.getRIIdent(params).then(result => {
                 let data = result.data;
@@ -198,7 +203,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     this.showWarningMessages(data.message);
                     reject();
                 } else {
-                    this.domain.riIdentRec.riRecord = data;
+                    this.domain.riIdentRec = data;
+                    this.setEditingStatus();
                     resolve(data);
                 }
             });
@@ -596,12 +602,13 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     skillValidationDone(validation, overrideComments, attachmentGrp, whoApproved){
         this.validatedCriteria = validation;
         if(validation){
-            this.domain.currentSelectedRICriteria.hasBeenOverridden = true;
-            this.domain.currentSelectedRICriteria.overrideComments = overrideComments;
-            this.domain.currentSelectedRICriteria.overrideAttachmentGrp = attachmentGrp;
-            this.domain.currentSelectedRICriteria.whoApprovedOverride =  whoApproved;
-    }
-
+            this.domain.currentSelectedRICriteria.hasBeenOverridden = this.domain.currentSelectedRICriteria.skillLevel? true : false;   //Set to true only if criteria require skill level
+            if(this.domain.currentSelectedRICriteria.hasBeenOverridden) {
+                this.domain.currentSelectedRICriteria.overrideComments = overrideComments;
+                this.domain.currentSelectedRICriteria.overrideAttachmentGrp = attachmentGrp;
+                this.domain.currentSelectedRICriteria.whoApprovedOverride =  whoApproved;
+            }
+        }
     }
 
     processRIResultFields(field, value, e) {

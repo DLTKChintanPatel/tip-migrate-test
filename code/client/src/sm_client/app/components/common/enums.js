@@ -1,4 +1,4 @@
-// LINT_TAG D6DB277922AA9ED40F0B8D9392E3C1A04CF8A34FE8DD5A362140EA0793F5640B
+// LINT_TAG 9354658FDE1885307B15F0398F5388E431A548474A68BA17C2749E94338B9169
 'use strict';
 
 class Enums {
@@ -874,6 +874,13 @@ class Enums {
 
         this.DM_ESCALATION_LIST_GRID_CONTAINER = "dmEscalationListGridContainer";
         this.DM_ESCALATION_LIST_GENERIC_NAME = "dmEscalationListGenericName";
+
+        this.CA_LINKED_DOCUMENT_GRID_CONTAINER = "caLinkedDocumentGridContainer";
+        this.CA_LINKED_DOCUMENT_GRID_GENERIC_NAME = "caLinkedDocumentGridGenericName";
+        this.DM_DEPT_TO_APPROVAL_GRP_LIST_GRID_CONTAINER = "dmDeptToApprGrpListGridContainer";
+        this.DM_DEPT_TO_APPROVAL_GRP_LIST_GENERIC_NAME = "dmDeptToApprGrpListGenericName";
+        this.DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GRID_CONTAINER = "dmDeptToApprGrpRelationListGridContainer";
+        this.DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GENERIC_NAME = "dmDeptToApprGrpRelationListGenericName";
     }
 }
 

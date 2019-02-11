@@ -1,3 +1,4 @@
+// LINT_TAG 78AB8CDD1CE3F0710FB1C3B159DC11A3EA5D72BC5BD1277DE50FE621459319E5
 'use strict';
 
 class caIdentificationService {
@@ -38,6 +39,39 @@ class caIdentificationService {
             "isCaViewOnly":   data.isCaViewOnly
         };
         return this.dataService.getCaRecord( request ).then( result => result.data );
+    }
+
+    getCaLinkedDocumentList ( params ) {
+        return this.dataService.getCaLinkedDocumentList( params ).then( result => result.data );
+    }
+
+    updateSaveCaLinkedDocument ( params ) {
+        return this.dataService.updateSaveCaLinkedDocument( params ).then( result => result.data );
+    }
+
+    deleteCaLinkedDocument ( params ) {
+        return this.dataService.deleteCaLinkedDocument( params ).then( result => result.data );
+    }
+
+    getCaLinkedDocumentGridColumns (lang) {
+        return [
+            {
+                "alignment": 'center',
+                "dataField": 'modLinkFrom',
+                "caption":   lang.MODULE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'modLinkNum',
+                "caption":   lang.DOCUMENT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ismaster',
+                "dataType":  'boolean',
+                "caption":   lang.IS_MASTER
+            }
+        ];
     }
 
     static factory ( dataService ) {

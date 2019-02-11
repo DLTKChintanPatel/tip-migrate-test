@@ -1,4 +1,4 @@
-// LINT_TAG E1FBC754C9E0833A8DA5C2CC8C1610C7353D1FA705579F71D57528A6D4FDB00E
+// LINT_TAG DFB49417E464CAA5FD12BCE0DCA21089EDD4F73C477D3987DA0BC023CBD78382
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -62,6 +62,7 @@ import './codeMaintenance/dataSegment/dataSegment';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
+import './accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDay';
 import './receivingInspection/receivingInspection';
 import './codeMaintenance/dmCategory/dmCategory';
 import './codeMaintenance/department/department';
@@ -214,6 +215,7 @@ export default angular.module( 'app.components', [
     error.name,
     'angularjs-dropdown-multiselect',
     'app.accessControl',
+    'acworkday',
     'app.receivinginspection',
     'app.amaudittypetocommonrelation',
     'app.amcommoditytocommonrelation',

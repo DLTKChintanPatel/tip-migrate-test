@@ -1,4 +1,4 @@
-// LINT_TAG 2429C84CE523A8DB0552EA80C58EF9B0F6DBDBACC5DFDE1F45E88D62F909B9A4
+// LINT_TAG CF46C8C40D991806E11060A16D2F292E74088819784F71864906E83AA9E1C59F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -6,11 +6,12 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import dmDepartmentToApprovalRelationFormViewComponent from './dmDepartmentToApprovalRelationFormView.component';
 import dmDepartmentToApprovalRelationFormViewService from './dmDepartmentToApprovalRelationFormView.svc';
-import Loginidfindform from '../../../common/loginIdFindForm/loginIdFindForm';
+import loginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm';
 
 let dmdepartmenttoapprovalrelationformview = angular.module( 'dmdepartmenttoapprovalrelationformview', [
     'ui.router',
-    'ui.bootstrap'
+    'ui.bootstrap',
+    loginIdFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
