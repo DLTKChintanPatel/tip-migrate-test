@@ -1,4 +1,4 @@
-// LINT_TAG 4E5D7147507F009745E7A529B0D904FA5571BB421D273C9BD483C18C216949C6
+// LINT_TAG C728A700F582ACAD3BDAE9CECA14C07CA8D4ABFA12675BAF849A2E7168090786
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -100,7 +100,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         );
         ChIdentification chRecord = session.createQuery(criteria).uniqueResult();
         return chRecord;
-    }    
+    }
     
     public ChIdentification getChRecord(String chnumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();

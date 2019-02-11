@@ -1,4 +1,4 @@
-// LINT_TAG F69B1CDF19A2CC84BEC9E5AD7A70264AA82FB49379B1B7FD6FC2AE3D196ABD07
+// LINT_TAG AE552F5AC4657D229BAD45C115EE1A6EAFA0EAD2451B0E9695F799DA3C03050C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CalineCaCoDAO;
 import com.tiptech.tipqadatamodel.dao.CalineClsDAO;
 import com.tiptech.tipqadatamodel.dao.CalineDDAO;
+import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
@@ -25,11 +26,13 @@ import com.tiptech.tipqadatamodel.dao.GRiskAssessmentLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.CaAging;
@@ -48,6 +51,7 @@ import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
+import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
@@ -59,6 +63,7 @@ import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -308,6 +313,12 @@ public class CorrectiveActionService extends BaseDAO {
     @Autowired
     private CaHumanFactorCategoryDAO caHumanFactorCategoryDAO;
 
+    @Autowired
+    private ComplaintHandlingDAO complaintHandlingDAO;
+    
+    @Autowired
+    private NonconformanceDAO nonconformanceDAO;
+    
     @Autowired
     private MemosDAO memosDAO;
 
@@ -2847,11 +2858,45 @@ public class CorrectiveActionService extends BaseDAO {
     public BaseDTO updateSaveCaLinkedDocument(CaLinkedDocumentUpdateRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
 
+        if ("CA".equals(request.getLinkedDocument().getModLinkFrom())) {
+            Correct caRecord = correctiveActionDAO.getCaRecords(request.getLinkedDocument().getBusinessUnit(), request.getLinkedDocument().getModLinkSn());
+            if (isNull(caRecord)) {
+                response.setMessage(PropertyUtil.getString("DOCUMENT_DOES_NOT_EXIST"));
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        } else if ("CH".equals(request.getLinkedDocument().getModLinkFrom())) {
+            ChIdentification chRecord = complaintHandlingDAO.getChRecord(request.getLinkedDocument().getModLinkSn(), request.getLinkedDocument().getBusinessUnit());
+            if (isNull(chRecord)) {
+                response.setMessage(PropertyUtil.getString("DOCUMENT_DOES_NOT_EXIST"));
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        } else if ("NC".equals(request.getLinkedDocument().getModLinkFrom())) {
+            Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getLinkedDocument().getModLinkSn(), request.getLinkedDocument().getBusinessUnit());
+            if (isNull(ncRecord)) {
+                response.setMessage(PropertyUtil.getString("DOCUMENT_DOES_NOT_EXIST"));
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        } else if ("AM".equals(request.getLinkedDocument().getModLinkFrom())) {
+            AmRecord amRecord = auditDAO.getAmRecord(request.getLinkedDocument().getModLinkSn(), request.getLinkedDocument().getBusinessUnit());
+            if (isNull(amRecord)) {
+                response.setMessage(PropertyUtil.getString("DOCUMENT_DOES_NOT_EXIST"));
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        } else {
+            response.setMessage(PropertyUtil.getString("MODULE_NOT_SUPPORTED"));
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+
         //Save or Update
         if (request.getLinkedDocument().getCaLinkedDocumentsPk() == 0) {
-            List<String> businessUnitList = new ArrayList<>();
-            businessUnitList.add(request.getLinkedDocument().getBusinessUnit());
-            List<CaLinkedDocuments> linkedDocuments = correctiveActionDAO.getCaLinkedDocumentList(request.getLinkedDocument().getCasn(), request.getLinkedDocument().getModLinkFrom(), request.getLinkedDocument().getModLinkSn(), businessUnitList);
+            List<String> singletBusinessUnitList = new ArrayList<>();
+            singletBusinessUnitList.add(request.getLinkedDocument().getBusinessUnit());
+            List<CaLinkedDocuments> linkedDocuments = correctiveActionDAO.getCaLinkedDocumentList(request.getLinkedDocument().getCasn(), request.getLinkedDocument().getModLinkFrom(), request.getLinkedDocument().getModLinkSn(), singletBusinessUnitList);
             if (!isNull(linkedDocuments) && !linkedDocuments.isEmpty()) {
                 response.setMessage(PropertyUtil.getString("DUPLICATE_LINKED_DOCUMENT_EXISTS"));
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -2859,7 +2904,7 @@ public class CorrectiveActionService extends BaseDAO {
             }
         }
         CaLinkedDocuments linkedDocument = new CaLinkedDocuments();
-        PropertyHelper.copyProperties(request, linkedDocument);
+        PropertyHelper.copyProperties(request.getLinkedDocument(), linkedDocument);
         correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
 
         return response;
