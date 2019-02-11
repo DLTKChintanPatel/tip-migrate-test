@@ -9183,3 +9183,7 @@ CANNOT_ENTER_A_C_EMAIL_RECIPIENT_FOR_AUTO_ASSIGNING_WITHOUT_ALSO_HAVING_A_PRIMAR
 PLEASE_ENTER_A_VALID_PERSON_OR_APPROVAL_GROUP_BEFORE_CONTINUING = Please enter a valid Person or Approval Group before continuing.
 A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER = A duplicate record already exists in the database. Please re-enter.
 PERSONAPPROVAL_GROUP = Person / Approval Group
+ENTER_START_END = Please enter a Starting and Ending Date before continuing
+END_BEFORE_START = Date Ending cannot be before Date Starting
+ENTER_PART_NUMBER = Please enter a Part Number
+DOCUMENT_REVIEW_DATE = Document Review Date
