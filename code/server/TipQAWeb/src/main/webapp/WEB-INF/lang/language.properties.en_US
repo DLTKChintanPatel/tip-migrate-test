@@ -9158,6 +9158,8 @@ RETEST_INSPECTION = Retest InspectionADD_SERIAL_NUMBERS_TO_WORK_ORDER = Add Seri
 CHECK_REPAIR_ORDER_CLOSE = Repair Order Close Verification
 ENTER_QUANTITY = Please enter a Quantity
 ENTER_PART_NUMBER = Please enter a Part Number
+LINK_DM_TEMPLATE = Link DM Template
+ENTER_PART_NUMBER = Please enter a Part Number
 ENTER_VALID_DOCUMENT_NUMBER = Please enter a valid Document Number
 DUPLICATE_LINKED_DOCUMENT_EXISTS = Duplicate Associated Document exists
 IS_MASTER = Is Master
