@@ -1,4 +1,4 @@
-// LINT_TAG FE639913592E67153380EA7D8CFDFB066E1D27D41F887288C735BF3721484707
+// LINT_TAG B9B60FB23725C641719CDF49E4FEEEAB446EA77AE905B9AB8CDFD553380EABCB
 'use strict';
 import $log from 'hlog';
 
@@ -7,70 +7,81 @@ class dmDepartmentToApprovalRelationFormViewService {
         this.dataService = dataService;
     }
 
-    getListGridColumns ( lang, userData) {
+    getDmDeptToApprovalGroupRelationList(params) {
+        return this.dataService.getGDepartmentToApprovalList(params).then(result => result.data);
+    }
+
+    deleteGDeptToApprovalRecord(params) {
+        // return new Promise((resolve, reject) => {
+        //   resolve({data:{success: true, message: 'hoiche'}});
+        // })
+        
+        return this.dataService.deleteGDeptToApprovalRecord(params).then(result => result.data);
+    }
+
+    saveOrUpdateRecord(params) {
+        // return new Promise((resolve, reject) => {
+        //   resolve({relationList: params.relationList});
+        // })
+        
+        return this.dataService.updateGDepartmentToApprovalList(params).then(result => result.data);
+    }
+
+    getListGridColumns (lang, context) {
         let columns = [
             {
                 "alignment":    'center',
                 "dataField":    'approvalGroup',
-                "caption":      lang.LOGIN_ID_APPROVAL_GROUP,
-                "allowEditing": true,
+                "caption":      lang.PERSONAPPROVAL_GROUP,
             },
             {
                 "alignment":    'center',
                 "dataField":    'asmntOrder',
                 "caption":      lang.ASSIGNMENT_ORDER,
             },
-            {
-                "alignment":    'center',
-                "dataField":    '',
-                "caption":      lang.REVISED_BY,
-            },
-            {
-                "alignment":    'center',
-                "dataField":    '',
-                "caption":      lang.REVISED_DATE,
-            },
-            {
-                "alignment":    'center',
-                "dataField":    '',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
-            },
 			{
                 "alignment":    'center',
                 "dataField":    'approvals',
                 "caption":      lang.APPROVAL,
-                "allowEditing": true,
                 "dataType": 'boolean',
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.approvals == 'T' || data.approvals == true) ? true : false;
-                    return cellvalue;
-                },
-                setCellValue: function (rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    let cellValue = (data.approvals == 'T' || data.approvals == true) ? true : false;
+                    return cellValue;
                 }
             },
             {
                 "alignment":    'center',
                 "dataField":    'notification',
                 "caption":      lang.NOTIFICATION,
-                "allowEditing": true,
                 "dataType": 'boolean',
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.notification == 'T' || data.notification == true) ? true : false;
-                    return cellvalue;
-                },
-                setCellValue: function (rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    let cellValue = (data.notification == 'T' || data.notification == true) ? true : false;
+                    return cellValue;
                 }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'revisedBy',
+                "caption":      lang.REVISED_BY,
+                "allowEditing": false,
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dateRevised',
+                "caption":      lang.REVISED_DATE,
+                "allowEditing": false,
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
             },
             {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
             },
         ];
         return columns;

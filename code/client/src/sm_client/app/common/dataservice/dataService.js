@@ -1,4 +1,4 @@
-// LINT_TAG 739E43A93918E71ECA54E05FB15B241A0036EEB20335D268EE44577E8E8E373D
+// LINT_TAG 470DF8DA304D9F0CFC6A411218026FB6B6CB223712EB9953BFBD861EA5099C0B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6391,6 +6391,14 @@ class DataService {
 
     checkRepairOrderClose(params) {
         return this.doPut('cm/checkRepairOrderClose', params);
+    }
+
+    getGDepartmentToApprovalList(params) {
+        return this.doPut('gd/getGDepartmentToApprovalList', params);
+    }
+
+    updateGDepartmentToApprovalList(params) {
+        return this.doPut('gd/updateGDepartmentToApprovalList', params);
     }
 
     static factory($q, $http, restService) {
