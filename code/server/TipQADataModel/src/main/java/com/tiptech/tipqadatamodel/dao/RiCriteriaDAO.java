@@ -1,4 +1,4 @@
-// LINT_TAG 3E2CC77034919B79F9ED5723789B72F64C896BE4D56986ED38048AB211B423CE
+// LINT_TAG 34E4104ADCE9552EE487209B59BEE8BCFC4ABFD43D3A1EE91AEBB40BE3442BE2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
@@ -336,7 +336,7 @@ public class RiCriteriaDAO extends BaseDAO{
         if ( !isNullorEmpty( manufacturer) ) {
             query.setParameter( "manufacturer", manufacturer );
         }
-
+        query.addEntity(RiCriteria.class);
         //Execute query and get response:
 //        if(useHistory){
 //            List<IpCriteriaHi> ipCritListHist = query.list();

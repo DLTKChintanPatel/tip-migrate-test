@@ -1,4 +1,4 @@
-// LINT_TAG 8BD8849EEBAFC110B87C2F2ED8821B4A1FEBD06802ECE0CCE65A5F29B4BD32FE
+// LINT_TAG 237D6C4FD945F7805BAABF42491299D45CCD6BFF353344ABE58B287329DDC3DD
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1593,7 +1593,7 @@ public class ReceivingInspectionService {
                         } else if ("L".equals(riCriteria.getQuantityType())) {
                             quantityCount = riCriteria.getQuantityCount().add(new BigDecimal(1L));
                             int qtyCompare = quantityCount.compareTo(riCriteria.getQuantity());
-                            if (qtyCompare >- 0) {
+                            if (qtyCompare >= 0) {
                                 quantityCount = new BigDecimal(0L);
                             }
                         }
