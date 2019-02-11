@@ -1,4 +1,4 @@
-// LINT_TAG 205EFAABDD984CE3583F617E730C9EDF8DA48B1B541C20B73957E303C3CE3665
+// LINT_TAG 26AE38616C257B8E69C15C44A0A4EFAFAE5738B705D2218C188F84A45967276A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,10 @@ public class InterfaceService {
     @Autowired
     private UserInfo userInfo;
 
+    public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) {
+        return interfaceDAO.getInterfaceProfile(profileName, businessUnit);
+    }
+    
     public InterfaceProfileListResponseDTO getInterfaceProfiles(String businessUnit) {
         InterfaceProfileListResponseDTO response = new InterfaceProfileListResponseDTO();
         
