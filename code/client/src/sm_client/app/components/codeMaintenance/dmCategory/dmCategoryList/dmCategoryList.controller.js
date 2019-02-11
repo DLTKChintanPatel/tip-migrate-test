@@ -76,18 +76,19 @@ class DMCategoryListController extends DMCategoryController {
             },
             {
                 alignment: 'center',
-                dataField: 'whoModified' ? 'whoModified' : null,
+                dataField: 'revisedBy' ? 'revisedBy' : null,
                 caption: lang.REVISED_BY,
                 allowEditing: false,
                 cssClass: 'readonly'
             },
             {
                 alignment: 'center',
-                dataField: 'dateModified' ? 'dateModified' : null,
+                dataField: 'dateRevised' ? 'dateRevised' : null,
                 caption: lang.DATE_REVISED,
                 allowEditing: false,
                 cssClass: 'readonly',
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                format:'MM/dd/yyyy hh:mm',
+                dataType:'date'
             },
             {
                 alignment: 'center',
