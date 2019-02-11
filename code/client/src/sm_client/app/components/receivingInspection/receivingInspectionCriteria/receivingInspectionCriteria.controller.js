@@ -1849,7 +1849,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         if (data.measurementType == "A") {
             let dupRows = [];
             for (var i = 0; i < this.domain.RICriteriaListData.length; i++) {
-                if (this.domain.RICriteriaListData[i].riResultPk == data.riResultPk) {
+                if (this.domain.RICriteriaListData[i].critCode == data.critCode) {
                     dupRows.push(this.domain.RICriteriaListData[i]);
                 }
             }

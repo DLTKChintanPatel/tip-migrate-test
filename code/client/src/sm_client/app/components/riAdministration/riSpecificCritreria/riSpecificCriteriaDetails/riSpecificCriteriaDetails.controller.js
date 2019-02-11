@@ -465,6 +465,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             } else {
                 this.inspectionLevelDisable = false;
             }
+            this.percentQtyDisable = true;
         } else if ( this.critRecord.planCode == "1916" ) {
             let cls = this.critRecord.classification;
             let level = this.getFieldValue( "classCriticalityCode", cls, "classification", this.classCodeList );
@@ -479,7 +480,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                     this.aqlDisable = false;
                     this.percentQtyDisable = false;
                     break;
-            }
+            } 
+        } else if ( this.critRecord.planCode == "AUTO") {
+            this.percentQtyDisable = true;
         }
     }
 
