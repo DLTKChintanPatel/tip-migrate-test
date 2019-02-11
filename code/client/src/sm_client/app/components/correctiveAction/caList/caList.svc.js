@@ -1,4 +1,4 @@
-// LINT_TAG 6B318BCA2089D9F4701D495A5E1C58928370A78028174D14A1E85A8C7DE991C3
+// LINT_TAG 87FD6ACEBF6C5993AF9A75AAE246DCB4E64FF4182EEEBE4234504BA0550B702D
 'use strict';
 
 class caListService {
@@ -83,6 +83,28 @@ class caListService {
                 "alignment": 'center',
                 "dataField": 'mfgPartNumber',
                 "caption":   lang.MFG_PART_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'delayDays',
+                "caption":   lang.DELAY_DAYS,
+                "calculateCellValue": (data) => {
+                    let hours = (data.totalDelayMin % (24 * 60)) / 60;
+                    let minutes = data.totalDelayMin % 60;
+                    let adjustedHours = ((data.totalDelayMin - minutes) % (24 * 60)) / 60;
+                    let days = (data.totalDelayMin - (hours * 60)) / (24 * 60);
+                    return lang.DELAY_DAYS_VALUE.replace('%1%', days).replace('%2%', adjustedHours);
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'delayHours',
+                "caption":   lang.DELAY_HOURS,
+                "calculateCellValue": (data) => {
+                    let minutes = data.totalDelayMin % 60;
+                    let hours = (data.totalDelayMin - minutes) / 60;
+                    return lang.DELAY_HOURS_VALUE.replace('%1%', hours).replace('%2%', minutes);
+                }
             },
             {
                 "alignment": 'center',
