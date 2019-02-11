@@ -9174,3 +9174,5 @@ ALLOW_COMPLAINT_TO_BE_REVERSED_FROM_CLS_CLOSED_STATUS = Allow Complaint to be Re
 WHEN_REASSIGNING_DOCUMENT_PROMPT_USER_FOR_COMMENT_INPUT = When Reassigning Document, Prompt User for Comment Input
 ALLOW_EDITING_OF_POP_UP_WHEN_SECURITY_GROUP_ALLOWS_EDIT_WITHOUT_REVERSING = Allow Editing of Pop Up when Security Group allows edit without reversing
 WE_ONLY = WE
+ALLOW_DM_CATEGORY_CODE_ON_THE_AVAILABLE_ON_DM_VIEWER_QUERY_DROPDOWN = Allow DM Category Code to be available on the DM Viewer Query dropdown selections when the user is not logged in
+PLEASE_ENTER_A_DM_CATEGORY_CODE_BEFORE_CONTINUING = Please Enter a DM Category Code before continuing.
