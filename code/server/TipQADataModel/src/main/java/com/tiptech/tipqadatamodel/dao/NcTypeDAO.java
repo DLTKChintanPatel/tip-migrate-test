@@ -1,4 +1,4 @@
-// LINT_TAG A9D5A6398AC3CDE0F940D496A3C0C15608EE05CE5FCD535A2F2503617566CCA7
+// LINT_TAG 48D2A52FA8D4B505443B7928BB86D7FB27074DBBD27D93078485B6C0D9D40AA1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,6 +39,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+
 /**
  *
  * @author lgh
@@ -68,6 +73,20 @@ public class NcTypeDAO extends BaseDAO {
             ncType = (NcType) cr.uniqueResult();
         }
         return ncType;
+    }
+
+    public List<NcType> getNcTypeList(List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<NcType> criteria = builder.createQuery(NcType.class);
+        Root<NcType> root = criteria.from(NcType.class);
+        List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<NcType> ncTypeList = session.createQuery(criteria).getResultList();
+        return ncTypeList;
     }
       
     public List<NcType> getNcTypeListForBU(String businessUnit){
