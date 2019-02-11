@@ -162,6 +162,8 @@ public class TablesNameDAO {
                 tableName = table;
             //    break;
             }
+            //Make trigger column like PK
+            String columnWithTrigger=tableName+"_PK";
             //Read Column name form CSV file  
             record = reader.readNext();
             
@@ -209,9 +211,15 @@ public class TablesNameDAO {
                 for (int i = 1; i <= columnCount; i++) {
                     //read column type from metadata
                     String columnType = rsmd.getColumnTypeName(i);
+                    //read the Column name and match with the primary key column of the table
+                    String columnName = rsmd.getColumnName(i);
                     // Read the record 
                     String csvData = record[j];
-
+                    
+                    if(columnWithTrigger.equals(columnName)){
+                      Pstmt.setInt(i, 0);  
+                    }
+                    else{
                     switch (columnType) {
                         case "VARCHAR2":
                             Pstmt.setString(i, csvData);
@@ -240,6 +248,7 @@ public class TablesNameDAO {
                         default:
                             break;
                     }
+                }
                     if (j < columnCount - 1) {
                         j++;
                     }
