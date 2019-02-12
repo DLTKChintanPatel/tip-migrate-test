@@ -12,6 +12,13 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormReceiverRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.ReceivingInspectionAttachmentReportDTO;
+import com.tiptech.tipqadatamodel.dto.ReceivingInspectionNonconformanceInformationReportDTO;
+import com.tiptech.tipqadatamodel.dto.ReceivingInspectionPurchasingDetailReportDTO;
+import com.tiptech.tipqadatamodel.dto.ReceivingInspectionReceivingLotResultReportDTO;
+import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordReportDTO;
+import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ReceivingInspectionTraceableElementsReportDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecordListDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -25,6 +32,7 @@ import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -455,4 +463,199 @@ public class RiRecordDAO extends BaseDAO{
         List<RiRecord> riList = cr.list();
         return riList;
     }
+    
+     @Transactional
+    public List<ReceivingInspectionRecordReportDTO> queryRiList(ReceivingInspectionRecordRequestDTO req, List<String> buList) throws Exception {
+        //List<ReceivingInspectionRecordReportDTO> results = new ArrayList<>();
+        //ReceivingInspectionRecordReportDTO result =new ReceivingInspectionRecordReportDTO();
+        StringBuilder sql = new StringBuilder(6144);
+
+        sql.append("SELECT RIR.*, P.PURCH_HEADER_NOTES_MTSN, GIM.PART_DESC, GVEN.V_NAME,\n"
+                + "p.CONTRACT_HEADER, p.CONTRACT_LINE_ITEM, p.PRIORITY_RATING, A1.FIRSTNAME\n"
+                + "AS INSPECT_FIRST, A1.LASTNAME AS INSPECT_LAST, A2.FIRSTNAME AS\n"
+                + "STARTED_FIRST, A2.LASTNAME AS STARTED_LAST, A3.FIRSTNAME AS\n"
+                + "MODIFIED_FIRST, A3.LASTNAME AS MODIFIED_LAST,PC.PART_CRITICALITY_DESC FROM  RI_RECORD RIR LEFT JOIN G_ITEM_MASTER GIM ON\n"
+                + "(RIR.PART_NUMBER=GIM.PART_NUMBER)\n"
+                + "AND (GIM.BUSINESS_UNIT IN (:businessUnitLis))\n"
+                + "LEFT JOIN G_VENDOR GVEN ON (RIR.SUPPLIER=GVEN.V_NUMBER)\n"
+                + "AND (GVEN.BUSINESS_UNIT IN (:businessUnitLis))\n"
+                + "LEFT JOIN RI_PO_LINE_ITEM P ON (RIR.PO_NUMBER=P.PO_NUMBER)\n"
+                + "AND (RIR.RELEASE_NUM=P.RELEASE_NUM)\n"
+                + "AND (RIR.LINE_NUMBER=P.PO_LINE)\n"
+                + "AND (RIR.BUSINESS_UNIT=P.BUSINESS_UNIT)\n"
+                + "LEFT JOIN AC_IDS A1 ON (RIR.INSP_BY=A1.LOGINID)\n"
+                + "LEFT JOIN AC_IDS A2 ON (RIR.STARTED_BY=A2.LOGINID)\n"
+                + "LEFT JOIN AC_IDS A3 ON (RIR.WHO_MODIFIED=A3.LOGINID)\n"
+                + "LEFT JOIN G_PART_CRITICALITY PC ON(pc.part_criticality_code=RIR.part_criticality_code and pc.BUSINESS_UNIT=RIR.BUSINESS_UNIT)"
+                + "WHERE RIR.BUSINESS_UNIT=:BUSINESS_UNIT\n"
+                + "AND (\n"
+                + "(RIR.RISN =:RISN)\n"
+                + ")\n"
+                + "order by RIR.RISN");
+
+        Session session = sessionFactory.getCurrentSession();
+        List<ReceivingInspectionRecordReportDTO> result = new ArrayList<>();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("RISN", req.getRisn());
+        query.setParameter("businessUnitLis", buList); 
+        query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
+        String finalQry1 =query.getQueryString();
+        List<Object[]> resultList = query.list();
+        String SEPARATOR = ",";
+        StringBuilder commaBuilder = new StringBuilder();
+        for (String bu : buList) {
+            commaBuilder.append(bu);
+            commaBuilder.append(SEPARATOR);
+        }
+        String csv = commaBuilder.toString();
+        //Remove last comma
+        csv = csv.substring(0, csv.length() - SEPARATOR.length());
+        String finalQry = query.getQueryString();
+        finalQry = finalQry.replaceAll(":businessUnitLis", csv);
+        finalQry = finalQry.replaceAll(":RISN", req.getRisn() + "");
+        finalQry = finalQry.replaceAll(":BUSINESS_UNIT", req.getBusinessUnit());
+        for (Object[] element : resultList) {
+            ReceivingInspectionRecordReportDTO record = new ReceivingInspectionRecordReportDTO(element);
+            record.setFinalQry(finalQry);
+            result.add(record);
+            //result=record;
+        }
+        // return record;
+
+        return result;
+    }
+
+    @Transactional
+    public List<ReceivingInspectionPurchasingDetailReportDTO> queryPurList(ReceivingInspectionRecordRequestDTO req, List<String> buList,BigDecimal risn, String receiverNu) throws Exception {
+        StringBuilder sql = new StringBuilder(6144);
+        //Purchasing Detail
+        sql.append("SELECT RI_RECEIVER_CLAUSE.*, G_CLAUSE_CODE.CLAUSE_DESC\n"
+                + "FROM RI_RECEIVER_CLAUSE, G_CLAUSE_CODE\n"
+                + "WHERE RI_RECEIVER_CLAUSE.CLAUSE_CODE = G_CLAUSE_CODE.CLAUSE_CODE\n"
+                + "               AND G_CLAUSE_CODE.BUSINESS_UNIT in (:businessUnitLis)\n"
+                + "               AND RI_RECEIVER_CLAUSE.RISN =:RISN \n"
+                + "               AND RI_RECEIVER_CLAUSE.BUSINESS_UNIT =:BUSINESS_UNIT");
+
+       //  + "               AND G_CLAUSE_CODE.BUSINESS_UNIT in ('ORA', '?parent of ORA')\n"
+        Session session = sessionFactory.getCurrentSession();
+        List<ReceivingInspectionPurchasingDetailReportDTO> result = new ArrayList<>();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("RISN", req.getRisn());
+        query.setParameter("businessUnitLis", buList); 
+        query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
+        List<Object[]> resultList = query.list();
+        for (Object[] element : resultList) {
+            ReceivingInspectionPurchasingDetailReportDTO record = new ReceivingInspectionPurchasingDetailReportDTO(element);
+            result.add(record);
+            //result=record;
+        }
+        return result;
+    }
+    
+    @Transactional
+    public List<ReceivingInspectionTraceableElementsReportDTO> queryTramnsList(ReceivingInspectionRecordRequestDTO req, List<String> buList,BigDecimal risn, String receiverNu) throws Exception {
+        StringBuilder sql = new StringBuilder(6144);
+        //Purchasing Detail
+        sql.append("SELECT RI_TRANSACT.*, G_MANUFACTURER.MANUFACTURER_DESC\n"
+                + "FROM RI_TRANSACT, G_MANUFACTURER\n"
+                + "WHERE RI_TRANSACT.MANUFACTURER = G_MANUFACTURER.MANUFACTURER\n"
+                + "               AND G_MANUFACTURER.BUSINESS_UNIT in (:businessUnitLis)\n"
+                + "               AND RI_TRANSACT.RECEIVER_NUM =:RECEIVER_NUM\n"
+                + "               AND RI_TRANSACT.BUSINESS_UNIT=:BUSINESS_UNIT\n"
+                + "               AND RI_TRANSACT.R_STATUS = 'A'\n"
+                + "ORDER BY BEGINNING_SN, DATE_CODE");
+
+        Session session = sessionFactory.getCurrentSession();
+        List<ReceivingInspectionTraceableElementsReportDTO> result = new ArrayList<>();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("RECEIVER_NUM", receiverNu);
+        query.setParameter("businessUnitLis", buList); 
+        query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
+        List<Object[]> resultList = query.list();
+        for (Object[] element : resultList) {
+            ReceivingInspectionTraceableElementsReportDTO record = new ReceivingInspectionTraceableElementsReportDTO(element);
+            result.add(record);
+            //result=record;
+        }
+        return result;
+    }
+    
+      @Transactional
+    public List<ReceivingInspectionReceivingLotResultReportDTO> queryReceivingLotResultList(ReceivingInspectionRecordRequestDTO req, List<String> buList,BigDecimal risn, String receiverNu) throws Exception {
+        StringBuilder sql = new StringBuilder(6144);
+        //Purchasing Detail
+          sql.append("SELECT RI_TRANSACT.RECEIVER_NUM, RI_TRANSACT.BEGINNING_SN, RI_TRANSACT.ACTION, RI_TRANSACT.BUSINESS_UNIT,\n"
+                  + "               RI_TRANSACT.WHO_RESP, RI_TRANSACT.RI_NCSN, RI_TRANSACT.DATE_TRANSACT, RI_TRANSACT.SHELF_LIFE_EXPIRE,\n"
+                  + "               NONCONFORM.NC_STATUS, NONCONFORM.NCNUMBER, RI_TRANSACT.SUPPLIER_SN\n"
+                  + "FROM RI_TRANSACT, NONCONFORM\n"
+                  + "WHERE RI_TRANSACT.RI_NCSN = NONCONFORM.NCSN\n"
+                  + "               AND RI_TRANSACT.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n"
+                  + "               AND RI_TRANSACT.RECEIVER_NUM =:RECEIVER_NUM\n"
+                  + "               AND RI_TRANSACT.BUSINESS_UNIT =:BUSINESS_UNIT\n"
+                  + "               AND RI_TRANSACT.R_STATUS = 'A' ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        List<ReceivingInspectionReceivingLotResultReportDTO> result = new ArrayList<>();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("RECEIVER_NUM", receiverNu);
+       // query.setParameter("businessUnitLis", buList); 
+        query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
+        List<Object[]> resultList = query.list();
+        for (Object[] element : resultList) {
+            ReceivingInspectionReceivingLotResultReportDTO record = new ReceivingInspectionReceivingLotResultReportDTO(element);
+            result.add(record);
+            //result=record;
+        }
+        return result;
+    }
+
+    public List<ReceivingInspectionAttachmentReportDTO> getRiAttachmentsList(ReceivingInspectionRecordRequestDTO req, BigDecimal attachmentGr) {
+        StringBuilder sql = new StringBuilder(6144);
+        sql.append("SELECT FILENAME, BUSINESS_UNIT\n"
+                + "FROM RI_ATTACHMENTS\n"
+                + "WHERE ATTACHMENT_GRP =:attachmentGr\n"
+                + "               AND R_STATUS = 'A'\n"
+                + "               AND BUSINESS_UNIT =:BUSINESS_UNIT");
+
+        Session session = sessionFactory.getCurrentSession();
+        List<ReceivingInspectionAttachmentReportDTO> result = new ArrayList<>();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("attachmentGr", attachmentGr);
+        // query.setParameter("businessUnitLis", buList); 
+        query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
+        List<Object[]> resultList = query.list();
+        for (Object[] element : resultList) {
+            ReceivingInspectionAttachmentReportDTO record = new ReceivingInspectionAttachmentReportDTO(element);
+            result.add(record);
+            //result=record;
+        }
+        return result;
+
+    }
+    
+    public List<ReceivingInspectionNonconformanceInformationReportDTO> getRiNonconformanceInformationList(ReceivingInspectionRecordRequestDTO req, BigDecimal risn) {
+        StringBuilder sql = new StringBuilder(6144);
+        sql.append("SELECT NONCONFORM.NC_STATUS, NONCONFORM.NCNUMBER, NONCONFORM.MOD_LINK_SN,  \n"
+                + "    NONCONFORM.NC_QTY_NC, NONCONFORM.MOD_LINK_FROM, NONCONFORM.BUSINESS_UNIT  \n"
+                + "FROM NONCONFORM  \n"
+                + "WHERE (NONCONFORM.NC_STATUS <> 'VD')  \n"
+                + "    AND (NONCONFORM.MOD_LINK_FROM = 'RI') AND NONCONFORM.MOD_LINK_SN =:MOD_LINK_SN  \n"
+                + "    AND NONCONFORM.BUSINESS_UNIT =:BUSINESS_UNIT");
+
+        Session session = sessionFactory.getCurrentSession();
+        List<ReceivingInspectionNonconformanceInformationReportDTO> result = new ArrayList<>();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("MOD_LINK_SN", risn);
+        // query.setParameter("businessUnitLis", buList); 
+        query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
+        List<Object[]> resultList = query.list();
+        for (Object[] element : resultList) {
+            ReceivingInspectionNonconformanceInformationReportDTO record = new ReceivingInspectionNonconformanceInformationReportDTO(element);
+            result.add(record);
+            //result=record;
+        }
+        return result;
+
+    }
+   
 }
