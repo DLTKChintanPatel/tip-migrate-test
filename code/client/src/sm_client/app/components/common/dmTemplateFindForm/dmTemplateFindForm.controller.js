@@ -6,7 +6,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 
 var parentScope = {};
-var ffo;
+var dmTemp;
 
 class DmTemplateFindFormController extends ComponentController {
     constructor ( $stateParams, $state, $q, $scope, dataService ) {
@@ -18,7 +18,7 @@ class DmTemplateFindFormController extends ComponentController {
         this.methodTypes = [];
         this.setupDone = false;
         this.isOKDisabled = true;
-        ffo = this;
+        dmTemp = this;
     }
 
     setup () {
@@ -168,7 +168,7 @@ class DmTemplateFindFormController extends ComponentController {
 export function openDmTemplateFindForm ( pageScope ) {
     $log.info( "openDmTemplateFindForm" );
     parentScope = pageScope;
-    ffo.setup();
+    dmTemp.setup();
 
     // ffo.lang = parentScope.vari[0];
     // ffo.setup();

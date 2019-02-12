@@ -6,6 +6,9 @@
         <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].INSPECTION_SEQUENCE_NUMBER}}">{{vm.vari[0].INSPECTION_SEQUENCE_NUMBER}} : &nbsp; {{vm.domain.ipSelectRow.ipsn}}</div>
 
         <div class="pull-right">
+            <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].INITIATE}}" ng-disabled="!vm.domain.ipSelectRow || vm.domain.ipSelectRow.inspStatus != 'W' " ng-click="vm.initiateIPModal()">
+                {{ vm.vari[0].INITIATE }}
+            </button>
             <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrevIP()" ng-click="vm.firstIP()">
                 <i class="glyphicon glyphicon-step-backward noMargin"></i>
             </button>
@@ -104,7 +107,7 @@
                     </div>
                     <div class="col-sm-2"></div>
                     <div class="col-sm-2">
-                        <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                        <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal" cancel="vm.createIpCancel()">{{vm.vari[0].CANCEL}}</button>
                     </div>
                     <div class="col-sm-2">
                         <button class="btn btn-md btn-sm btn-primary" ng-click="vm.checkSaveRecord()" ng-disabled="!vm.newRec.lotQty">{{vm.vari[0].OK}}</button>
@@ -133,8 +136,8 @@
                     <span>{{vm.traceabilityTitle}}</span>
                 </div>
                 <div class="row">
-                    <div class="col-sm-8" ng-if="!vm.isSerialized()"></div>
-                    <div class="col-sm-8" ng-if="vm.isSerialized()">
+                    <div class="col-sm-7" ng-if="!vm.isSerialized()"></div>
+                    <div class="col-sm-7" ng-if="vm.isSerialized()">
                         <div class="col-sm-3">
                             <button class="btn btn-md btn-sm btn-primary" ng-click="vm.defaultTraceable()">{{vm.vari[0].DEFAULT_ALL}}</button>
                         </div>
@@ -165,7 +168,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-sm-4">
+                    <div class="col-sm-5">
                         <div class="pull-right">
                             <button class="btn btn-md btn-sm btn-primary" ng-click="vm.saveTraceable()">{{vm.vari[0].OK}}</button>
                             <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>

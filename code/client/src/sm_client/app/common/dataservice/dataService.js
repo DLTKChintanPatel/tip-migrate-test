@@ -1,4 +1,4 @@
-// LINT_TAG 470DF8DA304D9F0CFC6A411218026FB6B6CB223712EB9953BFBD861EA5099C0B
+// LINT_TAG D9C0432EA74412C7C5023FEF795CB40D146E59DA7434971D814DBEC6C9415D01
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2224,6 +2224,18 @@ class DataService {
 
     deleteChTypeToCauseCode(params) {
         return this.doPut('ch/deleteChTypeToCauseCode', params);
+    }
+
+    getChTypeToSourceList(params) {
+        return this.doPut('ch/getChTypeToSourceList', params);
+    }
+
+    saveUpdateChTypeToSource(params) {
+        return this.doPut('ch/saveUpdateChTypeToSource', params);
+    }
+
+    deleteChTypeToSource(params) {
+        return this.doPut('ch/deleteChTypeToSource', params);
     }
 
     getAllocatedBasedOnLetterForProduct(params) {
@@ -6399,6 +6411,18 @@ class DataService {
 
     updateGDepartmentToApprovalList(params) {
         return this.doPut('gd/updateGDepartmentToApprovalList', params);
+    }
+
+    getInterFaceProfile(params) {
+        return this.doPut('interface/getProfiles', params);
+    }
+
+    saveInterFaceProfile(params) {
+        return this.doPut('interface/saveProfile', params);
+    }
+
+    deleteInterFaceProfile(params) {
+        return this.doPut('interface/deleteProfile', params);
     }
 
     static factory($q, $http, restService) {

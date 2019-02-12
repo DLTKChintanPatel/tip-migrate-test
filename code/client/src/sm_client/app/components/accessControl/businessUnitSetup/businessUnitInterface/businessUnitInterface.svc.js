@@ -6,9 +6,9 @@ class businessUnitInterfaceService {
         this.dataService = dataService;
     }
 
-    // getAllbusinessUnitInterface(){
-    //     return this.dataService.getAllbusinessUnitInterface().then(result => result.data);
-    // }
+    getAllbusinessUnitInterface(){
+        return this.dataService.getAllbusinessUnitInterface().then(result => result.data);
+    }
 
     static factory(dataService) {
         return new businessUnitInterfaceService(dataService);

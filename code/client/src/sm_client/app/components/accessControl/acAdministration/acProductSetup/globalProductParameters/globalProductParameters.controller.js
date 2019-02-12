@@ -1,4 +1,4 @@
-// LINT_TAG E871E54814D907C6EFFD3B79C022E893E7D12935DCB4549E30FCE1D4A01D9200
+// LINT_TAG 14A7379885D8734A1C873CF39A07E3C48E34D4D909C2F1603C3A78F213A2BCB0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -56,6 +56,7 @@ class GlobalProductParametersController extends ComponentController {
                 } else {
                     this.domain.currentSelectedRecord = result.data;
                     this.domain.currentSelectedRecordOriginal = angular.copy(result.data);
+                    this.Scope.$broadcast('RECORD_SAVED');
                     this.domain.saveCancel();
                 }
             } );
