@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.RiTransactHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -125,7 +126,7 @@ public class TransactionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpTransact.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ipTransactSn", ipsn));
+        cr.add(Restrictions.eq("ipsn", ipsn)); // DDD-2/8/19: changed the column name, it was cr.add(Restrictions.eq("ipTransactSn", ipsn)); 
         IpTransact ipTransact = (IpTransact) cr.uniqueResult();
         return ipTransact;
     }
@@ -284,4 +285,37 @@ public class TransactionDAO extends BaseDAO {
         query.setParameter( "ipsn", ipsn );
         query.executeUpdate();
     }
+    
+//    public List<IpTransact> getIpTransactListByIp(String businessUnit, long ipsn) {
+//        Session session = sessionFactory.getCurrentSession();
+//        Criteria cr = session.createCriteria(IpTransact.class);
+//        cr.add(Restrictions.eq("businessUnit", businessUnit));
+//        cr.add(Restrictions.eq("ipsn", ipsn));
+//        cr.add(Restrictions.eq("RStatus", "A"));
+//        List<IpTransact> ipTransactList = cr.list();
+//        return ipTransactList;
+//    }
+    
+    public IpTransact getIpTransactListByIpAndTrace(String businessUnit, long ipsn, String serialNum, String lotCode, String heatCode, String dateCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpTransact.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ipsn", ipsn));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        if(!isNullorEmpty(serialNum)){
+            cr.add(Restrictions.eq("serialNum", serialNum));
+        }
+        if(!isNullorEmpty(lotCode)){
+            cr.add(Restrictions.eq("lotCode", lotCode));
+        }
+        if(!isNullorEmpty(heatCode)){
+            cr.add(Restrictions.eq("heatCode", heatCode));
+        }
+        if(!isNullorEmpty(dateCode)){
+            cr.add(Restrictions.eq("dateCode", dateCode));
+        }
+        IpTransact ipTransact = (IpTransact) cr.uniqueResult();
+        return ipTransact;
+    }
+    
 }

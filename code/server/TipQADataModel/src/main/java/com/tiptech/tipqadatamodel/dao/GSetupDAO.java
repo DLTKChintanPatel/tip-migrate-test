@@ -1,4 +1,4 @@
-// LINT_TAG D2739EBE6BFF874608B55C15FBF97A235196E238963A144E5C17376EF7A4EB67
+// LINT_TAG 7102B8C7373386B2C87B614D23E9D2043493CEC72D6C14BED84D2506370744C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,7 +30,10 @@ public class GSetupDAO extends BaseDAO {
     
     public GSetup getGSetup() {
         Session session = sessionFactory.getCurrentSession();
-        
+        return getGSetup(session);
+    }
+    
+    public GSetup getGSetup(Session session) {
         Criteria cr = session.createCriteria(GSetup.class)
         .addOrder(Order.desc("gsetupSn"))
         .setMaxResults(1);
@@ -50,6 +53,10 @@ public class GSetupDAO extends BaseDAO {
         
         List<GSetup> result = cr.list();
         return result;
+    }
+    
+    public void saveGSetup(Session session, GSetup gSetup) {
+        session.saveOrUpdate(gSetup);
     }
     
 }

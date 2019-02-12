@@ -36,7 +36,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "GWorkDaysDAO")
 @Transactional
-public class GWorkDaysDAO {
+public class GWorkDaysDAO extends BaseDAO{
 
     final static Logger logger = LogManager.getLogger(GWorkDaysDAO.class);
 

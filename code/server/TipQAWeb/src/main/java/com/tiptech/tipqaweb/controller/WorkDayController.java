@@ -40,7 +40,7 @@ public class WorkDayController {
 
     @Autowired
     private WorkDaysService workDaysService;
-    
+   
     @Loggable
     @RequestMapping(value = "/getNextDateInRange", method = RequestMethod.PUT)
     public DateResponseDTO getNextDateInRange(@RequestBody DateRequestDTO request) {

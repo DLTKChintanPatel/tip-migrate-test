@@ -1,4 +1,4 @@
-// LINT_TAG A0690A6F0BF28B0B0D895A149EAA607DBED8E45A5407D2CF2159288908785D60
+// LINT_TAG 8FA2E4D6BC0EDFECC3B011219762766A9738A3773B5173E16BB146E6C5E7CB0C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,13 +6,16 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GHostInfo;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
+import org.apache.commons.lang.StringUtils;
 //import javax.persistence.criteria.CriteriaBuilder;
 //import javax.persistence.criteria.CriteriaQuery;
 //import javax.persistence.criteria.Predicate;
@@ -24,6 +27,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -66,12 +70,14 @@ public class InterfaceDAO {
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("profileName", profileName);
         query.setParameter("businessUnit", businessUnit);
-        InterfaceProfileToBuDTO response = (InterfaceProfileToBuDTO) query.uniqueResult();
+        Object queryResult = query.uniqueResult();
+        InterfaceProfileToBuDTO response = new InterfaceProfileToBuDTO((Object[]) queryResult);
         return response;
     }
 
     public List<InterfaceProfileToBuDTO> getInterfaceProfiles(String businessUnit) {
-
+        List<InterfaceProfileToBuDTO> response = new ArrayList();
+        
         StringBuilder sql = new StringBuilder(1024);
 		sql.append("select B.BUSINESS_UNIT, P.* ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
@@ -82,7 +88,12 @@ public class InterfaceDAO {
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
 
-        List<InterfaceProfileToBuDTO> response = (List<InterfaceProfileToBuDTO>) query.list();
+        List<Object[]> profiles = query.list();
+        for (Object[] queryResult : profiles) {
+            InterfaceProfileToBuDTO dto = new InterfaceProfileToBuDTO(queryResult);
+            response.add(dto);
+        }    
+
         return response;
     }
     
@@ -168,4 +179,28 @@ public class InterfaceDAO {
         return response;
     }
 
+    public List<String> getMrpTypes() {
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session
+                .createCriteria(GHostInfo.class)
+                .setProjection(Projections.distinct(Projections.property("mrpType")));
+        
+        List<String> qryResults = cr.list();
+        return qryResults;
+    }
+
+    public List<String> getMrpVersions(String mrpType) {
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session
+                .createCriteria(GHostInfo.class)
+                .setProjection(Projections.distinct(Projections.property("mrpVersion")))
+                .add(Restrictions.eq("mrpType", StringUtils.upperCase(mrpType)));
+                
+        List<String> qryResults = cr.list();
+        return qryResults;
+    }
+
+    
 }
