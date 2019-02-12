@@ -9189,3 +9189,7 @@ ENTER_START_END = Please enter a Starting and Ending Date before continuing
 END_BEFORE_START = Date Ending cannot be before Date Starting
 ENTER_PART_NUMBER = Please enter a Part Number
 DOCUMENT_REVIEW_DATE = Document Review Date
+PRODUCT_TAB = Product Tab
+COMPLAINT_TAB = Complaint Tab
+LOT_NUMBER = Lot Number
+DEFAULTS = Defaults
