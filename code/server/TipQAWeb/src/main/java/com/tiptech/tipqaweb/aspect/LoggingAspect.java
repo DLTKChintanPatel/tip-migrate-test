@@ -1,4 +1,4 @@
-// LINT_TAG D3AAF1E20CD55C33580F355ED0739504708977936E6792371034B5D579FEEFAA
+// LINT_TAG 6521A77076616510FBB45F370A68DC8C337021D3F6DEE2932DBC3BA8D8998F6C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,7 +47,7 @@ public class LoggingAspect {
         Object result = joinPoint.proceed(); //continue on the intercepted method
         System.out.println("####### around after!");
         
-        String request = joinPoint.getArgs()[0].toString();
+        String request = ((joinPoint.getArgs().length > 0) ? joinPoint.getArgs()[0].toString() : "");
         String response = result.toString();
         GTransactLog transactLog = new GTransactLog();
         transactLog.setBusinessUnit(userInfo.getBusinessUnit());

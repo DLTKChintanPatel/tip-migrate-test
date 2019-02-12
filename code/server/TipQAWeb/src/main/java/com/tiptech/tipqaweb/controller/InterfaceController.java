@@ -1,4 +1,4 @@
-// LINT_TAG 319FE4E0D494DED84C1D6C32A71D1991A3AF790068B5EE5F84666D4B2F1A6367
+// LINT_TAG BCE8409C510840927AC91F15240382F6C439E955A5C26E7DCDD8998D6006553B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,9 @@ import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
+import com.tiptech.tipqadatamodel.dto.MrpTypesResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MrpVersionsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
 import com.tiptech.tipqaservices.service.InterfaceService;
 import java.util.ArrayList;
 import java.util.List;
@@ -96,6 +99,36 @@ public class InterfaceController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/interface/getMrpTypes", method = RequestMethod.PUT)
+    public @ResponseBody
+    MrpTypesResponseDTO getMrpTypes() {
+        MrpTypesResponseDTO response;
+        try {
+            response = interfaceService.getMrpTypes();
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new MrpTypesResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+
+    @RequestMapping(value = "/interface/getMrpVersions", method = RequestMethod.PUT)
+    public @ResponseBody
+    MrpVersionsResponseDTO getMrpVersions(@RequestBody MrpVersionsRequestDTO request) {
+        MrpVersionsResponseDTO response;
+        try {
+            response = interfaceService.getMrpVersions(request.getMrpType());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new MrpVersionsResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
 
     //for debugging
     @RequestMapping(value = "/interface/getProfileBu", method = RequestMethod.PUT)

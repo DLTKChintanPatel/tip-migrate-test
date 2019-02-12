@@ -1,4 +1,4 @@
-// LINT_TAG 26AE38616C257B8E69C15C44A0A4EFAFAE5738B705D2218C188F84A45967276A
+// LINT_TAG 63BC2A3BED2CD677F45F4CD5EA980C7627148FCE6C4F2C2B4B703415DF1B5216
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
+import com.tiptech.tipqadatamodel.dto.MrpTypesResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
 import java.sql.SQLException;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -55,6 +57,19 @@ public class InterfaceService {
         
         return response;
     }
+    
+    public MrpTypesResponseDTO getMrpTypes() {
+        MrpTypesResponseDTO response = new MrpTypesResponseDTO();
+        response.setMrpTypes(interfaceDAO.getMrpTypes());
+        return response;
+    }
+    
+    public MrpVersionsResponseDTO getMrpVersions(String mrpType) {
+        MrpVersionsResponseDTO response = new MrpVersionsResponseDTO();
+        response.setMrpVersions(interfaceDAO.getMrpVersions(mrpType));
+        return response;
+    }
+    
     
     public List<GInterfaceProfileBu> getInterfaceProfileBu(String businessUnit) {
 

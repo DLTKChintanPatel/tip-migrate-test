@@ -1,4 +1,4 @@
-// LINT_TAG A475C18632DB8695B02097A6DAC65D46D3384475470B2B23C0F6DC302083CFD6
+// LINT_TAG 9680552BC1302EC7B9731C43D7E1FD50AD3A482CBC190E0C38E67810F679F0EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,7 +20,7 @@ public class GInterfaceProfile extends DomainBase {
     
     //private long profileId;
     private String profileName;
-    private String serviceType;
+    private String mrpType;
     private String mrpVersion;
     private String interfaceDbType;
     private String dbDriver;
@@ -40,12 +40,12 @@ public class GInterfaceProfile extends DomainBase {
         this.profileName = profileName;
     }
 
-    public String getServiceType() {
-        return serviceType;
+    public String getMrpType() {
+        return mrpType;
     }
 
-    public void setServiceType(String serviceType) {
-        this.serviceType = serviceType;
+    public void setMrpType(String mrpType) {
+        this.mrpType = mrpType;
     }
 
     public String getMrpVersion() {
