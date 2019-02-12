@@ -1,4 +1,4 @@
-// LINT_TAG 5D470E5EB3806D7693A8BEA3D94BBB20EE6787374F0CE3DA14760A99F5100C4D
+// LINT_TAG D96CE1244D85B2DC8BE3B068AA2BE62A014E93640068A6FE097A42582135CC4D
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -27,13 +27,16 @@ class CaListController extends CorrectiveActionController {
         this.domain.setProcessEnabled( false );
 
         this.autoload = (this.domain.getCurrentGridResults().length > 0 || this.passedQuery) ? false : true;
+        this.addCol = {};
+        this.addCol.showLine = { "val": false, "display": "SHOW_LINE_DET" };
         this.queryArg = {
             "queryType":    'CA',
             "accessName":   '',
             "useDefault":   false,
             "loadFunction": this.loadCAList,
             "autoLoad":     this.autoload,
-            "ctx":          this
+            "ctx":          this,
+            "addCol":       this.addCol
         };
 
         if ( this.internalUser && this.userData.suppliers.length == 0 ) {
@@ -115,10 +118,14 @@ class CaListController extends CorrectiveActionController {
         }
     }
 
-    getListGridConfig ( vari ) {
+    getListGridConfig ( vari, showLine = false ) {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.caListService.getListGridColumns( vari[0] );
+        if(showLine) {
+            gridConfig.columns = this.caListService.getDetailedListGridColumns( vari[0] );
+        } else {
+            gridConfig.columns = this.caListService.getSummaryListGridColumns( vari[0] );
+        }
         this.baseColumnCount = gridConfig.columns.length;
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
@@ -284,6 +291,8 @@ class CaListController extends CorrectiveActionController {
                         this.domain.setSelectedListRow(this.caListGridData[0]);
                         this.getDataAndGo(this.domain.getSelectedListRow());
                     }
+                    this.caListGridConfig = this.getListGridConfig(this.vari, params.showLine);
+                    getGridInstance(this.caListGridContainer).refresh();
                 }
             } );
     }
