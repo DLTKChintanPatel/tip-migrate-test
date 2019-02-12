@@ -9145,7 +9145,8 @@ FIELD_NAME = Field Name
 DUPLICATE_CH_TYPE_TO_CA_TYPE_REL = A duplicate CH Type to CA Type Relationship already exists in the database. Please re-enter.
 DM_ESCALATION_QUERY_TYPE_CODE = DM Type Code
 FIND_FORM_DM_TYPE_CODE = DM Type Code
-DUPLICATE_CH_TYPE_TO_CAUSE_CD_REL = A duplicate CH Type to Cause Code Relationship already exists in the database. Please re-enter.SHOP_FLOOR_USER_PERSONNEL_TYPE = Shop Floor User Personnel Type
+DUPLICATE_CH_TYPE_TO_CAUSE_CD_REL = A duplicate CH Type to Cause Code Relationship already exists in the database. Please re-enter.
+SHOP_FLOOR_USER_PERSONNEL_TYPE = Shop Floor User Personnel Type
 QUEUE_HOURS = Queue Hours
 NEXT_OPERATION_STEP_ORDER = Next Operation Step Order
 NEXT_OPERATION_SUB_STEP_ORDER = Next Operation Sub Step Order
@@ -9193,3 +9194,5 @@ PRODUCT_TAB = Product Tab
 COMPLAINT_TAB = Complaint Tab
 LOT_NUMBER = Lot Number
 DEFAULTS = Defaults
+DUPLICATE_CH_TYPE_TO_SOURCE_CD_REL = A duplicate CH Type to Source Code Relationship already exists in the database. Please re-enter.
+ENTER_VALID_SOURCE_CODE = Enter valid Source Code
