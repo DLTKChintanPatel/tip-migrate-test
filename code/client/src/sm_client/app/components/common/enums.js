@@ -1,4 +1,4 @@
-// LINT_TAG D7DB416F022239A57AB7191956C108BE41FCEE415821D10DA8CD142FDD1F1DEB
+// LINT_TAG F4F93E3D3E42EEAE55E9619BE59F0502C08651C984267A2ADD90198FA45A4088
 'use strict';
 
 class Enums {
@@ -871,9 +871,18 @@ class Enums {
         this.CH_TYPE_REL_CA_TYPE_GRID_GENERIC_NAME = 'chTypeRelCaTypeGridGenericName';
         this.CH_TYPE_REL_CAUSE_CODE_GRID_CONTAINER = 'chTypeRelCauseCodeGridContainer';
         this.CH_TYPE_REL_CAUSE_CODE_GRID_GENERIC_NAME = 'chTypeRelCauseCodeGridGenericName';
+        this.CH_TYPE_REL_SOURCE_CODE_GRID_CONTAINER = 'chTypeRelSourceCodeGridContainer';
+        this.CH_TYPE_REL_SOURCE_CODE_GRID_GENERIC_NAME = 'chTypeRelSourceCodeGridGenericName';
 
         this.DM_ESCALATION_LIST_GRID_CONTAINER = "dmEscalationListGridContainer";
         this.DM_ESCALATION_LIST_GENERIC_NAME = "dmEscalationListGenericName";
+
+        this.CA_LINKED_DOCUMENT_GRID_CONTAINER = "caLinkedDocumentGridContainer";
+        this.CA_LINKED_DOCUMENT_GRID_GENERIC_NAME = "caLinkedDocumentGridGenericName";
+        this.DM_DEPT_TO_APPROVAL_GRP_LIST_GRID_CONTAINER = "dmDeptToApprGrpListGridContainer";
+        this.DM_DEPT_TO_APPROVAL_GRP_LIST_GENERIC_NAME = "dmDeptToApprGrpListGenericName";
+        this.DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GRID_CONTAINER = "dmDeptToApprGrpRelationListGridContainer";
+        this.DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GENERIC_NAME = "dmDeptToApprGrpRelationListGenericName";
     }
 }
 

@@ -1,0 +1,38 @@
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="pull-right">
+                <button class="btn btn-md btn-primary" ng-click="vm.clearExportRequestData()">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.exportData()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 col-sm-6">
+            <div class="equal-margin has-feedback">
+                <label>{{vm.vari[0].CONNECTION_NAME}}</label>
+                <input type="text" class="form-control" ng-model="vm.exportRequestData.connectionName"/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 col-sm-6">
+            <div class="equal-margin has-feedback">
+                <label>{{vm.vari[0].FIELD_NAME}}</label>
+                <select class="form-control" ng-disabled="true" ng-model="vm.exportRequestData.fieldName">
+                    <option ng-repeat="select in vm.fieldName" value="{{select}}">{{select}}</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 col-sm-6">
+            <div class="equal-margin has-feedback">
+                <div class="equal-margin has-feedback">
+                    <label>{{vm.vari[0].FIELD_VALUE}}</label>
+                    <input type="text" class="form-control" ng-model="vm.exportRequestData.fieldValue"/>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,110 @@
+<div id="reporting" class="white-bk">
+    <div class="row">
+        <div class="col-sm-7">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vm.vari[0].IDENTIFICATION_TAB}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-sm-5 text-right">
+                        <label>{{vm.vari[0].SOURCE_CODE}}</label>
+                    </div>
+                    <div class="col-sm-5">
+                        <select ng-model="vm.domain.currentSelectedRecord.dfltSourceCode" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-options="item for item in vm.domain.sourceCodes"></select>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-5 text-right">
+                        <label>{{vm.vari[0].CUSTOMER_TYPE}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="text" maxlength="6" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltCustomerType" capitalize="true">
+                    </div>
+                    <div class="col-sm-3">
+                        <select ng-model="vm.domain.currentSelectedRecord.dfltCustomerTypeDesc" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.customerTypesModified()" ng-options="item for item in vm.domain.customerTypesDetails"></select>                        
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-5 text-right">
+                        <label>{{vm.vari[0].LOT_QUANTITY}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="number" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltChLotQty" max="99999999999999" onkeypress="if(this.value.length == 14) return false;">
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-5 text-right">
+                        <label>{{vm.vari[0].COMPLAINT_QUANTITY}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="number" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltChQtyCh" max="99999999999999" onkeypress="if(this.value.length == 14) return false;">
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-7">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vm.vari[0].PRODUCT_TAB}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-sm-5 text-right">
+                        <label>{{vm.vari[0].MANUFACTURING_SITE}}</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <input type="text" maxlength="30" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltManufactureSite" capitalize="true">
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-5 text-right">
+                        <label>{{vm.vari[0].DEVICE_TYPE}}</label>
+                    </div>
+                    <div class="col-sm-4">
+                        <input type="text" maxlength="20" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltDeviceType" capitalize="true">
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-5 text-right">
+                        <label>{{vm.vari[0].MODEL_NUMBER}}</label>
+                    </div>
+                    <div class="col-sm-4">
+                        <input type="text" maxlength="20" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltProductModelNum" capitalize="true">
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-5 text-right">
+                        <label>{{vm.vari[0].LOT_NUMBER}}</label>
+                    </div>
+                    <div class="col-sm-5">
+                        <input type="text" maxlength="30" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltLotNumber" capitalize="true">
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-7">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vm.vari[0].COMPLAINT_TAB}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-sm-5 text-right">
+                        <label>{{vm.vari[0].EVENT_LOCATION}}</label>
+                    </div>
+                    <div class="col-sm-4">
+                        <select ng-model="vm.domain.currentSelectedRecord.dfltEventLocation" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-options="item for item in vm.domain.eventLocations"></select>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-5 text-right">
+                        <label>{{vm.vari[0].DEVICE_SITE_LOCATION}}</label>
+                    </div>
+                    <div class="col-sm-5">
+                        <input type="text" maxlength="40" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltDeviceSiteLoc" capitalize="true">
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>
+
+<tipmanufacturerfindform lang="vm.vari[0]" pagescope="vm"></tipmanufacturerfindform>

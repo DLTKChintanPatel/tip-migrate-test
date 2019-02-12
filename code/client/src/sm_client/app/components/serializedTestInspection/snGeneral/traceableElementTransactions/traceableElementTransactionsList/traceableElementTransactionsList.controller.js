@@ -1,4 +1,4 @@
-// LINT_TAG E6C0F89786AF53CBAC94E42F68B779179BF7C7B127F7F366C0E70E873EC76B7C
+// LINT_TAG 68C02E5B59315E99ED32A50A7366548D433C5ED041246C2E1A578714F307F55F
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -10,7 +10,8 @@ class traceableElementTransactionsListController extends traceableElementTransac
         super('traceableElementTransactionsList', dataService, traceableelementtransactionsdomain, traceableElementTransactionsListService, $state, $stateParams, $q, $scope, $timeout, $compile, shopfloorexecutiondomain);
         // super.activate();
         this.dataService = dataService;
-        this.scope = $scope;
+        this.$scope = $scope;
+        this.$compile = $compile;
         this.domain = traceableelementtransactionsdomain;
         this.traceableElementTransactionsListService = traceableElementTransactionsListService;
         this.userData = this.dataService.getUser().getUserData();
@@ -24,8 +25,12 @@ class traceableElementTransactionsListController extends traceableElementTransac
             "paginate": false
         } );
 
-        this.domain.tab = 'TR';
         var self = this;
+
+        $scope.$on( 'RECORD_CHANGED', function ( ) {
+            self.updateGridRow();
+        } );
+
         $scope.$on('tip:logout', () => {
             $log.info("traceableElementTransactionsList tip:logout");
             self.removeOrAddListeners(false);
@@ -41,11 +46,11 @@ class traceableElementTransactionsListController extends traceableElementTransac
         });
 
 
-        this.activateList();
+        self.activateList();
     }
 
     activateList(){
-        this.currentRow = 0;
+        this.domain.currentRecordIndex = 0;
         this.transGridConfig = this.listGetGridConfig( this );
         this.selectedGridRow = {};
 
@@ -61,6 +66,11 @@ class traceableElementTransactionsListController extends traceableElementTransac
             //TODO for Standalone. 
         }
 
+    }
+    
+    updateGridRow(){
+        let dataGrid = getGridInstance( this.transGridContainer );
+        dataGrid.selectRows(this.domain.selectedGridRow, false );
     }
 
     getTransactionsData () {
@@ -83,10 +93,10 @@ class traceableElementTransactionsListController extends traceableElementTransac
                         "paginate": false
                     } );
                     this.transDataGridResults = this.transGridData;
+                    this.domain.transDataGridResults = this.transDataGridResults;
                 }
             } );
     }
-
 
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -114,8 +124,9 @@ class traceableElementTransactionsListController extends traceableElementTransac
 
             e.component.selectRowsByIndexes( 0 );
             if ( e.component.getSelectedRowsData( 0 )[0] ) {
-                this.currentRow = 0;
+                this.domain.currentRecordIndex = 0;
                 this.selectedGridRow = e.component.getSelectedRowsData( 0 )[0];
+                this.setSelectedGridRow(this.selectedGridRow);
                 this.updateViews();
             }
 
@@ -130,9 +141,10 @@ class traceableElementTransactionsListController extends traceableElementTransac
                 this.mapSource.load()
                     .done( function ( items ) {
                         $log.info( 'My filtered datasource', items );
-                        self_.currentRow = 0;
-                        self_.transDataGridResults = items;
+                        self_.domain.currentRecordIndex = 0;
+                        self_.domain.transDataGridResults = items;
                         self_.selectedGridRow = items[0];
+                        self_.setSelectedGridRow(self_.selectedGridRow);
                         dataGrid.selectRows( self_.selectedGridRow, false );
                         self_.updateViews();
                     } );
@@ -143,8 +155,9 @@ class traceableElementTransactionsListController extends traceableElementTransac
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.currentRow = e.dataIndex;
+            this.domain.currentRecordIndex = e.dataIndex;
             this.selectedGridRow = e.data;
+            this.setSelectedGridRow(this.selectedGridRow);
             this.updateViews();
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.transGridContainer, self.transGenericName );
@@ -152,6 +165,48 @@ class traceableElementTransactionsListController extends traceableElementTransac
             getToolBarConfig( e, self, self.transGridContainer, self.transGenericName, self.gridConfigList, self.vari[0] );
         }
         return gridConfig;
+    }
+
+    setSelectedGridRow(data){
+        this.domain.selectedGridRow = data;
+    }
+
+    drilldownOperator ( index ) {
+        let datagrid = getGridInstance( this.transGridContainer );
+        let key = datagrid.getKeyByRowIndex( index );
+        if ( key ) {
+            datagrid.byKey( key ).then( data => {
+                this.viewInfoDrilldown( data.operator, this.vari[0].OPERATOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            } );
+        }
+    }
+
+    drilldownRevisedBy ( index ) {
+        let datagrid = getGridInstance( this.transGridContainer );
+        let key = datagrid.getKeyByRowIndex( index );
+        if ( key ) {
+            datagrid.byKey( key ).then( data => {
+                this.viewInfoDrilldown( data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            } );
+        }
+    }
+
+    drilldownOperatorResponsible ( index ) {
+        let datagrid = getGridInstance( this.transGridContainer );
+        let key = datagrid.getKeyByRowIndex( index );
+        if ( key ) {
+            datagrid.byKey( key ).then( data => {
+                this.viewInfoDrilldown( data.operresp, this.vari[0].OPERATOR_RESPONSIBLE, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            } );
+        }
+    }
+
+    navigateToListTab() {
+        this.$state.go('app.traceableelementtransactions.traceableelementtransactionslist');
+    }
+
+    navigateToFormViewTab() {
+        this.$state.go('app.traceableelementtransactions.traceableelementtransactionsformview');
     }
 }
 

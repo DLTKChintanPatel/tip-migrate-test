@@ -42,7 +42,7 @@
 
     <div class="pull-right">
         <button class="btn btn-primary" type="button" title="{{vm.vari[0].INITIATE }}" ng-attr-title="{{vm.vari[0].INITIATE }}"
-            ng-disabled= "vm.domain.isScreenReadOnly || vm.domain.isIdentificationTabEdited || vm.domain.modifiedRiIdentRec.riRecord.inspStatus != 'W' || vm.domain.modifiedRiIdentRec.riRecord.inspOrigin != 'R'"
+            ng-disabled= "vm.domain.isScreenReadOnly || vm.domain.isIdentificationTabEdited || vm.domain.riIdentRec.riRecord.inspStatus != 'W' || vm.domain.riIdentRec.riRecord.inspOrigin != 'R'"
             ng-click="vm.openInitiationModal()">
             <div class="fixed-length" style="width: 100px;">{{vm.vari[0].INITIATE }}</div>
         </button>
@@ -54,7 +54,7 @@
                 class="glyphicon glyphicon-ok noMargin"></i></button>
         <button class="btn" title="Cancel" ng-disabled="!vm.canCancel()" ng-click="vm.cancelChanges()"><i
                 class="glyphicon glyphicon-remove noMargin"></i></button>
-        <button class="btn" title="Download" ng-disabled="!vm.canDownload()" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+        <button class="btn" title="Report" ng-click="vm.processReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
     </div>
 </h4>
 <!-- <div style="clear:both;">

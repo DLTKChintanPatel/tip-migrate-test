@@ -1,4 +1,4 @@
-// LINT_TAG 1EEDB54596744F5B353270BD49196F9302F04DFBC65B8FC032AE90A3C993AAC3
+// LINT_TAG DFB49417E464CAA5FD12BCE0DCA21089EDD4F73C477D3987DA0BC023CBD78382
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -62,6 +62,7 @@ import './codeMaintenance/dataSegment/dataSegment';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
+import './accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDay';
 import './receivingInspection/receivingInspection';
 import './codeMaintenance/dmCategory/dmCategory';
 import './codeMaintenance/department/department';
@@ -145,6 +146,7 @@ import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscal
 import chVoidComplaint from './complaintHandling/chAdministration/chGeneral/chVoidComplaint/chVoidComplaint';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';
+import './workOrderTraveller/workOrderTraveller';
 
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
@@ -213,6 +215,7 @@ export default angular.module( 'app.components', [
     error.name,
     'angularjs-dropdown-multiselect',
     'app.accessControl',
+    'acworkday',
     'app.receivinginspection',
     'app.amaudittypetocommonrelation',
     'app.amcommoditytocommonrelation',
@@ -284,6 +287,7 @@ export default angular.module( 'app.components', [
     chEscalation.name,
     chVoidComplaint.name,
     'app.dmheaderpage',
-    'app.gtprocess'
+    'app.gtprocess',
+    'workordertraveller'
 ] )
     .controller( 'ComponentController', ComponentController );

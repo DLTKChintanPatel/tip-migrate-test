@@ -1,4 +1,4 @@
-// LINT_TAG B7B13E3F416036499BFEBAB892F56B4F9D3F7C559F7AF13B393EF4D2A5CDAAE4
+// LINT_TAG E1615FB0F28B0B3CC4C4AC242A4AC6B028B18DF03D3C7E21140BED03E76A4310
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -8,7 +8,7 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 
 class CaTaskPlanController extends CorrectiveActionController {
     constructor ( caTaskPlanService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $compile, $location, $timeout, $filter, messageDialogBoxService) {
-        super( 'caTaskPlan', dataService, correctiveactiondomain, caTaskPlanService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
+        super( 'caTaskPlan', dataService, correctiveactiondomain, caTaskPlanService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile);
         this.fromState = $stateParams.fromState;
         this.state = $state;
         this.caTaskPlanService = caTaskPlanService;

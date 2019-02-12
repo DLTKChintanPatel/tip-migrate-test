@@ -1,4 +1,4 @@
-// LINT_TAG 83F3DC25C7676D44F126CF81CB2016F2A348FBDB3068F1C36A566C987EC03485
+// LINT_TAG 5A4D182D2BBEA50ECCEB57F9047963F97C28C7F5CFD5AEE7F20C1ECC15B9E101
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1680,12 +1680,6 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmSfeProcess822'),
                                         "name": lang.SHOP_FLOOR,
-                                        "url": "app.traceableelementtransactions.traceableelementtransactionslist",
-                                        "accessType": this.userData.menuAccessMap.SFEfrmSfeProcess822 ? this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('SFEfrmSfeProcess822'),
-                                        "name": lang.SHOP_FLOOR,
                                         "url": "app.shopfloorexecution.sfelist",
                                         "accessType": this.userData.menuAccessMap.SFEfrmSfeProcess822 ? this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType : "N"
                                     },
@@ -1700,7 +1694,19 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": lang.REPORTS
+                        "menuName": lang.REPORTS,
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.WORK_ORDER_TRAVELER,
+                                        "url": "app.workordertraveller",
+                                        "accessType": this.userData.menuAccessMap.SFEfrmGSerialAssignments822 ? this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType : "N"
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
@@ -2107,12 +2113,13 @@ class AppController extends ComponentController {
                                         "url": "app.fai.faiquery",
                                         "accessType": this.userData.menuAccessMap.IPfrmIpFirstReceipt121 ? this.userData.menuAccessMap.IPfrmIpFirstReceipt121.accessType : "N"
                                     },
-                                    {
-                                        "isVisible": this.userCanViewPage('IPfrmIpRecord121'),
-                                        "name": lang.INPROCESS_INSPECTION_MAINTENANCE,
-                                        "url": "app.ipmaintenance.ipmaintenancelist",
-                                        "accessType": this.userData.menuAccessMap.IPfrmIpRecord121 ? this.userData.menuAccessMap.IPfrmIpRecord121.accessType : "N"
-                                    },
+                                    // Work in progress not functional yet
+                                    // {
+                                    //     "isVisible": this.userCanViewPage('IPfrmIpRecord121'),
+                                    //     "name": lang.INPROCESS_INSPECTION_MAINTENANCE,
+                                    //     "url": "app.ipmaintenance.ipmaintenancelist",
+                                    //     "accessType": this.userData.menuAccessMap.IPfrmIpRecord121 ? this.userData.menuAccessMap.IPfrmIpRecord121.accessType : "N"
+                                    // },
                                     {
                                         "isVisible": this.userCanViewPage('IPfrmIpOperationToCrit121'),
                                         "name": lang.OPERATION_COMMON_RELATION,
@@ -3186,6 +3193,11 @@ class AppController extends ComponentController {
                             {
                             "name": lang.GENERAL,
                             "li": [{
+                                "name": lang.CLONE_DATA,
+                                "url": "app.accesscontrol.clonedata.exportdata",
+                                "isVisible": this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T",
+                                "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N"
+                            },{
                                 "name": lang.RECORD_LOCK,
                                 "url": "app.codemaintenance.recordlock.recordlockquery",
                                 "isVisible": this.userCanViewPage('ACfrmGLockFile326'),
@@ -3201,7 +3213,7 @@ class AppController extends ComponentController {
                                 "url": "app.accesscontrol.transactionlog.transactionlogquery",
                                 "isVisible": true,
                                 "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N"
-                            }
+                            }                            
                             ]
                             },
                             {
@@ -3271,7 +3283,7 @@ class AppController extends ComponentController {
                             },
                             {
                                 "name": lang.WORK_DAY,
-                                "url": "app.accesscontrol.workdaysetup",
+                                "url": "app.accesscontrol.acworkday.acworkdaylist",
                                 "isVisible": this.userCanViewPage('ACfrmGWorkDays332'),
                                 "accessType": this.userData.menuAccessMap.ACfrmGWorkDays332 ? this.userData.menuAccessMap.ACfrmGWorkDays332.accessType : "N"
                             }]

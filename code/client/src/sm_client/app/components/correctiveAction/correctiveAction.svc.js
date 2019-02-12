@@ -1,4 +1,4 @@
-// LINT_TAG C6C6C7FCEB6C91CBCB51D57A6032519B60544B533706619E207915F2B1CC237B
+// LINT_TAG 249762D58F4F7EFA30DFFCE25B4061020994E4649B744D721C718B8F17F52899
 'use strict';
 
 class CorrectiveActionService {
@@ -35,6 +35,113 @@ class CorrectiveActionService {
 
     reverseCa(params) {
         return this.dataService.reverseCa(params).then(result => result.data);
+    }
+
+    getCaSubscriptionList ( params ) {
+        return this.dataService.getCaSubscriptionList( params ).then( result => result.data );
+    }
+
+    updateCaSubscriptionRelation ( params ) {
+        return this.dataService.updateCaSubscriptionRelation( params ).then( result => result.data );
+    }
+
+    saveCaSubscriptionRelation ( params ) {
+        return this.dataService.saveCaSubscriptionRelation( params ).then( result => result.data );
+    }
+
+    deleteCaSubscriptionRelation ( params ) {
+        return this.dataService.deleteCaSubscriptionRelation( params ).then( result => result.data );
+    }
+
+    getSubscriptionIdentifierList(params) {
+        return this.dataService.getSubscriptionIdentsForCodeMaintenance(params).then(result => result.data);
+    }
+    
+    getCaSubscriptionGridColumns ( lang ) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'loginId',
+                "caption":   lang.LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'subscriptionIdent',
+                "caption":   lang.SUBSCRIPTION_IDENTIFIER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption":   lang.FIRST_NAME,
+                "allowEditing": false,
+                "cssClass":  'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption":   lang.LAST_NAME,
+                "allowEditing": false,
+                "cssClass":  'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'deptNum',
+                "caption":   lang.DEPARTMENT_NUMBER,
+                "allowEditing": false,
+                "cssClass":  'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'deptName',
+                "caption":   lang.DEPARTMENT_NAME,
+                "allowEditing": false,
+                "cssClass":  'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'phone',
+                "caption":   lang.PHONE,
+                "allowEditing": false,
+                "cssClass":  'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'phoneExtension',
+                "caption":   lang.PHONE_EXTENSION,
+                "allowEditing": false,
+                "cssClass":  'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'email',
+                "caption":   lang.EMAIL,
+                "allowEditing": false,
+                "cssClass":  'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'personnelTitle',
+                "caption":   lang.TITLE_OCCUPATION,
+                "allowEditing": false,
+                "cssClass":  'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption":   lang.DATE_REVISED,
+                "allowEditing": false,
+                "cssClass":  'readonly',
+                // "customizeText": e => e.value ? this.dateToFrmtDate(e.value) : ''
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY,
+                "allowEditing": false,
+                "cssClass":  'readonly'
+            }
+        ];
+        return columns;
     }
 
     getCaTypeListGridColumns ( lang ) {

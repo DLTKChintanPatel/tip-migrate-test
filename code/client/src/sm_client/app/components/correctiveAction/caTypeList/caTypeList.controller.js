@@ -1,12 +1,12 @@
-// LINT_TAG 95D89E06C7D3DFA961B42D88E957261C32544B43D5FF3F9C1CB6313BCA5A9F1C
+// LINT_TAG 4D19A5E7F33D5B272A319043D95C42C65B68AD50DB2940324526D8BD6D38126F
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
 
 class CaTypeListController extends CorrectiveActionController {
-    constructor ( caTypeListService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super( 'caTypeList', dataService, correctiveactiondomain, caTypeListService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
+    constructor ( caTypeListService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $compile ) {
+        super( 'caTypeList', dataService, correctiveactiondomain, caTypeListService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile );
 
         this.caTypeListGridContainerUI = 'caTypeListGridContainerUI';
         this.caTypeListGridConfig = null;

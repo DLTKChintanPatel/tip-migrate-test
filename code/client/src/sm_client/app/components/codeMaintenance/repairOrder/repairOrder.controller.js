@@ -1,4 +1,4 @@
-// LINT_TAG 7BF4F20D1B229C8E769DC6B6CA373A9E26214F3FC200F5B257BA9157DA1349BB
+// LINT_TAG 53EA18A8FA643FFC5E34FAB0E2A9C4127347BB637F9DBFE126A88CDFAEFA927F
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -49,10 +49,14 @@ class RepairOrderController extends CodeMaintenanceController {
     }
 
     saveData(record){
+        let saveRecord = angular.copy(record);
+        saveRecord.dateClosed = this.dateToFrmtDate(saveRecord.dateClosed);
+        saveRecord.resolveByDate = this.dateToFrmtDate(saveRecord.resolveByDate);
+        saveRecord.promiseDate = this.dateToFrmtDate(saveRecord.promiseDate);
 
         let params = {
             isNew: this.domain.newRecord,
-            repairOrderRecord: record,
+            repairOrderRecord: saveRecord,
             businessUnit: this.userData.businessUnit
         }
 
@@ -110,7 +114,7 @@ class RepairOrderController extends CodeMaintenanceController {
     }
 
     deleteSegment(){
-
+        
         let params = {
             isNew: false,
             repairOrderRecord: this.domain.currentSelectedRecord,

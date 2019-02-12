@@ -1,4 +1,4 @@
-// LINT_TAG A561BB94B4489E052A9CD769E97CE808D4FD58536436261E2324170ECD00B2B8
+// LINT_TAG C2206E17F6E3BA58AE5BD5B703E50CF8479EA0177D13909FA5FC8734162692EA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -125,7 +125,8 @@ class ChTypeController extends ComponentController {
         this.domain.newRecord = true;
         this.domain.recordEdited = true;
         this.domain.currentSelectedRecord = this.getNewCHType();
-        this.$state.go('app.chtype.activation');
+        this.domain.convertDataForUi(this.domain.currentSelectedRecord);
+        this.$state.go('app.chtype.chactivation');
     }
 
     openDeleteConfirmModal() {
@@ -182,23 +183,31 @@ class ChTypeController extends ComponentController {
         let params = {
             chType: this.domain.currentSelectedRecord,
             businessUnit: this.userData.businessUnit,
-            memoTextEdited: this.domain.memoTextEdited,
-            isNew: this.domain.newRecord
+            memoText: this.domain.currentSelectedRecord.memoText,
+            memoTextEdited: this.domain.memoTextEdited
         }
         if(params.chType.chType && params.chType.chType != '') {
-            this.chTypeService.saveUpdateChType(params).then(data => {
-                if(data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.currentSelectedRecordOriginalData = data.chType;
-                    this.domain.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
-                    this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
-                    this.domain.updateChTypeGridData();
-                    this.domain.clearFlags();
-                    this.scope.$broadcast("CH_TYPE_RECORD_CHANGED");
-                }
-            })
+            if((!params.chType.dfltApprGrpWe && params.chType.dfltApprGrpWeCc) ||
+             (!params.chType.dfltApprGrpWca && params.chType.dfltApprGrpWcaCc) ||
+             (!params.chType.dfltApprGrpWcl && params.chType.dfltApprGrpWclCc)) {
+                 let warningMessage = this.getVariMessage('CANNOT_ENTER_A_C_EMAIL_RECIPIENT_FOR_AUTO_ASSIGNING_WITHOUT_ALSO_HAVING_A_PRIMARY_ASSIGNEE');
+                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.chTypeService.saveUpdateChType(params).then(data => {
+                    if(data.message) {
+                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.domain.currentSelectedRecordOriginalData = data.chType;
+                        this.domain.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
+                        this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+                        this.domain.updateChTypeGridData();
+                        this.domain.clearFlags();
+                        this.scope.$broadcast("CH_TYPE_RECORD_CHANGED");
+                    }
+                })
+
+            }
         } else {
             this.messageDialogBoxService.show("Enter CH Type", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
@@ -212,7 +221,169 @@ class ChTypeController extends ComponentController {
 
     getNewCHType() {
         return {
+            activateParallelEmails: "F",
+            activateWa: "F",
+            activateWc: "F",
+            activateWca: "F",
+            activateWcl: "F",
+            activateWe: "F",
+            allowPopupPrinting: "T",
+            allowPortalViewWoCause: "F",
+            alwEditWoRevPopup: "F",
+            alwRvrsFromCls: "F",
+            alwVdFromCls: "T",
+            alwVdFromNew: "T",
+            alwVdFromWa: "T",
+            alwVdFromWc: "T",
+            alwVdFromWca: "T",
+            alwVdFromWcl: "T",
+            alwVdFromWe: "T",
+            attachmentGrp: 0,
+            autoAssignAuthorWa: "F",
+            autoAssignAuthorWc: "F",
+            autoAssignAuthorWca: "F",
+            autoAssignAuthorWcl: "F",
+            autoAssignAuthorWe: "F",
             businessUnit: this.userData.businessUnit,
+            chShowCaDesc: "F",
+            chShowCcDesc: "F",
+            chType: null,
+            chTypePk: null,
+            combineWpWcTabs: "F",
+            commentsMtsn: 0,
+            complaintValidate: "O",
+            contractValidate: "O",
+            customerQarNumValidate: "O",
+            customerTypeValidate: "O",
+            customerValidate: "O",
+            deviceRelValidate: "O",
+            deviceRelValidate2: "O",
+            deviceRelValidate3: "O",
+            deviceSiteLocValidate: "O",
+            deviceTypeValidate: "O",
+            dfltApprGrpWc: null,
+            dfltApprGrpWcCc: null,
+            dfltApprGrpWca: null,
+            dfltApprGrpWcaCc: null,
+            dfltApprGrpWcl: null,
+            dfltApprGrpWclCc: null,
+            dfltApprGrpWe: null,
+            dfltApprGrpWeCc: null,
+            dfltChLotQty: null,
+            dfltChQtyCh: null,
+            dfltCustomerType: null,
+            dfltDeviceSiteLoc: null,
+            dfltDeviceType: null,
+            dfltEventLocation: null,
+            dfltLotNumber: null,
+            dfltManufactureSite: null,
+            dfltProductModelNum: null,
+            dfltSourceCode: null,
+            elapsedTimeIndValidate: "O",
+            environmentCodeValidate: "O",
+            escNotifyNew: null,
+            escNotifyWa: null,
+            escNotifyWc: null,
+            escNotifyWca: null,
+            escNotifyWcl: null,
+            escNotifyWe: null,
+            escOverdueNew: null,
+            escOverdueWa: null,
+            escOverdueWc: null,
+            escOverdueWca: null,
+            escOverdueWcl: null,
+            escOverdueWe: null,
+            eventLocationValidate: "O",
+            fillCaWca: "F",
+            fillCcWca: "F",
+            forceChSummary: "F",
+            forceCostWorkType: "F",
+            forceLotQty: "F",
+            forceReassignComment: "F",
+            forceReverseComment: "F",
+            frcCmpltCaPop: "F",
+            frcCmpltClsPop: "F",
+            frcCmpltCompPop: "F",
+            frcCmpltEvalPop: "F",
+            frcCmpltIdentPop: "F",
+            frcDsplyCaPop: "F",
+            frcDsplyClsPop: "F",
+            frcDsplyCompPop: "F",
+            frcDsplyEvalPop: "F",
+            frcDsplyIdentPop: "F",
+            institutionValidate: "O",
+            invoiceDocNumValidate: "O",
+            locationValidate: "O",
+            lockWorkSupervisorFld: "F",
+            lotCodeValidate: "O",
+            lotNumberValidate: "O",
+            manPartNumValidate: "O",
+            manSiteValidate: "O",
+            modelNumberValidate: "O",
+            ncType: null,
+            otherValidate: "O",
+            patientRelValidate: "O",
+            patientRelValidate2: "O",
+            patientRelValidate3: "O",
+            pnValidate: "O",
+            printCaPop: "F",
+            printClsPop: "F",
+            printCompPop: "F",
+            printEvalPop: "F",
+            printIdentPop: "F",
+            productGroupValidate: "O",
+            productSubGroupValidate: "O",
+            programValidate: "O",
+            projectValidate: "O",
+            pventClsWOpnCa: "F",
+            pventClsWOpnNc: "F",
+            quantityShippedValidate: "O",
+            reasCmntPrmpt: "F",
+            reqComplaintQuantity: "F",
+            reqCustQarNumber: "F",
+            reqCustomerNotified: "F",
+            reqDefectCode: "F",
+            reqDeviceType: "F",
+            reqEventDescription: "N",
+            reqInstitution: "F",
+            reqLotCode: "F",
+            reqModelNumber: "F",
+            reqNcIfValid: "F",
+            reqRmaNumber: "F",
+            reqValue: "F",
+            resetEscIfReassign: "T",
+            restrictCls: "F",
+            rmaNumberValidate: "O",
+            rstatus: "A",
+            rvrsCmntPrmpt: "F",
+            salesOrderLineitemValidate: "O",
+            salesOrderNumValidate: "O",
+            sourceValidate: "O",
+            supplierPartValidate: "O",
+            typeAdmin: null,
+            typeCaPopup: 0,
+            typeClsPopup: 0,
+            typeCompPopup: 0,
+            typeDesc: null,
+            typeEvalPopup: 0,
+            typeIdentPopup: 0,
+            typeOrder: null,
+            typeSpecTitle: null,
+            useCauseToTypeRel: "F",
+            useComplaintToTypeRel: "F",
+            useCustomerToPartRel: "F",
+            useDeviceToTypeRel: "F",
+            useSourceToTypeRel: "F",
+            useTypeToCaTypeRel: "F",
+            useTypeToProdGrpRel: "F",
+            useTypeToProdSubgrpRel: "F",
+            useTypeToProgramRel: "F",
+            usingCaTrace: "F",
+            usingNcTrace: "F",
+            validateFracasIdentifier: "O",
+            valueValidate: "O",
+            woValidate: "O",
+            workSupervisorValidate: "O"
         }
     }
 

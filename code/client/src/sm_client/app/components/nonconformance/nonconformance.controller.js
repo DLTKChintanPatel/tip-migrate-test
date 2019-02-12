@@ -1,4 +1,4 @@
-// LINT_TAG 50CE5990256FED9A7FB7C37ECE1D23CAB22495D4B5FE4204335FAEF72BB35EF
+// LINT_TAG F9F565CD42457B627478AF4EF73AD02BE57D8080D787130021C4BD7ACB175B95
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1157,8 +1157,8 @@ class NonconformanceController extends ComponentController {
                     }
                 } else if (col.dataField === 'subscriptionIdent') {
                     col.lookup = {
-                        "dataSource": function (options) {
-                            var dataSourceConfiguration = {
+                        "dataSource": options => {
+                            let dataSourceConfiguration = {
                                 store: this.subscriptionIdentifiers
                             };
                             return dataSourceConfiguration;

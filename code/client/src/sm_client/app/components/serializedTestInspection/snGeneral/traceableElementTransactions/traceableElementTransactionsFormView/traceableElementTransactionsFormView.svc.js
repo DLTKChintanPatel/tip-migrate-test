@@ -1,4 +1,4 @@
-// LINT_TAG 56BD08304FF8EB964A8F1F0372557BE4916749A2661DC8F026D95FDC46F5D1A0
+// LINT_TAG E00011B8D9CF4AAA748EFA30CEA81664674999949E04A18DE4414FF073C231D5
 'use strict';
 import $log from 'hlog';
 
@@ -89,19 +89,6 @@ class traceableElementTransactionsFormViewService {
         ];
         return columns;
     }
-
-    getTaskPlanTypeList(lang) {
-        let elementTypes = [
-            { "id": 'B', "name": lang.BOTH },
-            { "id": 'D', "name": lang.WAITING_DISPO },
-            { "id": 'N', "name": lang.NO_RESTRICTION },
-            { "id": 'W', "name": lang.WAITING_CLOSURE },
-            { "id": 'I', "name": lang.INSPECTION_ONLY },
-            { "id": 'T', "name": lang.TASK_ONLY },
-        ]
-        return elementTypes;
-    }
-
     static factory (dataService) {
         return new traceableElementTransactionsFormViewService(dataService);
     }

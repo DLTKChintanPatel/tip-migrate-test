@@ -477,10 +477,13 @@ class IpInspectInspectController extends IpInspectController {
     skillValidationDone(validation, overrideComments, attachmentGrp, whoApproved){
         this.validatedCriteria = validation;
         if(validation){
-            this.selectedCriteria.hasBeenOverridden = true;
-            this.selectedCriteria.overrideComments = overrideComments;
-            this.selectedCriteria.overrideAttachmentGrp = attachmentGrp;
-            this.selectedCriteria.whoApprovedOverride =  whoApproved;
+            this.selectedCriteria.hasBeenOverridden = this.selectedCriteria.skillLevel? true : false;   //Set to true only if criteria require skill level
+            if(this.selectedCriteria.hasBeenOverridden){
+                this.selectedCriteria.hasBeenOverridden = true;
+                this.selectedCriteria.overrideComments = overrideComments;
+                this.selectedCriteria.overrideAttachmentGrp = attachmentGrp;
+                this.selectedCriteria.whoApprovedOverride =  whoApproved;
+            }
         }
         
     }

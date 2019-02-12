@@ -1,4 +1,4 @@
-// LINT_TAG C4D8BC8ADF450CCD8422515972F48B69D28315643B34BBE2C5216A2A956F3283
+// LINT_TAG D9C0432EA74412C7C5023FEF795CB40D146E59DA7434971D814DBEC6C9415D01
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2016,6 +2016,34 @@ class DataService {
         return this.doPut('subscription/deleteNcSubscriptionRelation', params);
     }
 
+    getCaSubscriptionList(params) {
+        return this.doPut('subscription/getCaSubscriptionList', params);
+    }
+
+    updateCaSubscriptionRelation(params) {
+        return this.doPut('subscription/updateCaSubscriptionRelation', params);
+    }
+
+    saveCaSubscriptionRelation(params) {
+        return this.doPut('subscription/saveCaSubscriptionRelation', params);
+    }
+
+    deleteCaSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteCaSubscriptionRelation', params);
+    }
+
+    getCaLinkedDocumentList(params) {
+        return this.doPut('linkedDocument/getCaLinkedDocumentList', params);
+    }
+
+    updateSaveCaLinkedDocument(params) {
+        return this.doPut('linkedDocument/updateSaveCaLinkedDocument', params);
+    }
+
+    deleteCaLinkedDocument(params) {
+        return this.doPut('linkedDocument/deleteCaLinkedDocument', params);
+    }
+
     getNcKeyData(params) {
         return this.doPut('nc/getKeyData', params);
     }
@@ -2034,6 +2062,22 @@ class DataService {
 
     getNextDateInRange(params) {
         return this.doPut('getNextDateInRange', params);
+    }
+
+    getAcWorkDays(params) {
+        return this.doPut('workday/getWorkDays', params);
+    }
+
+    deleteWorkDay(params) {
+        return this.doPut('workday/deleteWorkDay', params);
+    }
+
+    saveWorkDay(params) {
+        return this.doPut('workday/saveWorkDay', params);
+    }
+
+    newWorkDays(params) {
+        return this.doPut('workday/newWorkDays', params);
     }
 
     getCaTaskPlans(params) {
@@ -2180,6 +2224,18 @@ class DataService {
 
     deleteChTypeToCauseCode(params) {
         return this.doPut('ch/deleteChTypeToCauseCode', params);
+    }
+
+    getChTypeToSourceList(params) {
+        return this.doPut('ch/getChTypeToSourceList', params);
+    }
+
+    saveUpdateChTypeToSource(params) {
+        return this.doPut('ch/saveUpdateChTypeToSource', params);
+    }
+
+    deleteChTypeToSource(params) {
+        return this.doPut('ch/deleteChTypeToSource', params);
     }
 
     getAllocatedBasedOnLetterForProduct(params) {
@@ -6339,6 +6395,34 @@ class DataService {
 
     updateDmEscalationRecord(params) {
         return this.doPut('dm/updateDmEscalationRecord', params);
+    }
+
+    cloneDataExport(params) {
+        return this.doPut('cm/cloneDataExport', params);
+    }
+
+    checkRepairOrderClose(params) {
+        return this.doPut('cm/checkRepairOrderClose', params);
+    }
+
+    getGDepartmentToApprovalList(params) {
+        return this.doPut('gd/getGDepartmentToApprovalList', params);
+    }
+
+    updateGDepartmentToApprovalList(params) {
+        return this.doPut('gd/updateGDepartmentToApprovalList', params);
+    }
+
+    getInterFaceProfile(params) {
+        return this.doPut('interface/getProfiles', params);
+    }
+
+    saveInterFaceProfile(params) {
+        return this.doPut('interface/saveProfile', params);
+    }
+
+    deleteInterFaceProfile(params) {
+        return this.doPut('interface/deleteProfile', params);
     }
 
     static factory($q, $http, restService) {

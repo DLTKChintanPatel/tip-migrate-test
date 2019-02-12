@@ -1,4 +1,4 @@
-// LINT_TAG C4C8628A80D8C4C979E7804BD9786AC90ADBAA0DEBB41F3538BEBF5F3943D2CF
+// LINT_TAG 74657B5C523C53AD7EA471480EA2F19AC87C1D766D493B39041534ACE8B196A8
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -28,7 +28,7 @@ class ChTypeRelCauseCodeController extends ChTypeController {
         this.selectMultipleRelation = false;
         this.gridContainer = this.enums.CH_TYPE_REL_CAUSE_CODE_GRID_CONTAINER;
         this.gridGenericName = this.enums.CH_TYPE_REL_CAUSE_CODE_GRID_GENERIC_NAME;
-        if(this.userData.menuAccessMap.CHfrmChTypeToCC508 && this.userData.menuAccessMap.CHfrmChTypeToCC508.accessType == 'E') {
+        if(this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
@@ -268,11 +268,16 @@ class ChTypeRelCauseCodeController extends ChTypeController {
 
     saveRelationChanges() {
         if(this.selectedRelation.causeCode) {
-            let params = {
-                chTypeToCauseList: [this.selectedRelation],
-                businessUnit: this.userData.businessUnit
-            };
-            this.saveRelations(params)
+            if(this.gridData.map(item => {return item.causeCode}).indexOf(this.selectedRelation.causeCode) == this.gridData.map(item => {return item.causeCode}).lastIndexOf(this.selectedRelation.causeCode)) {
+                let params = {
+                    chTypeToCauseList: [this.selectedRelation],
+                    businessUnit: this.userData.businessUnit
+                };
+                this.saveRelations(params)
+            } else {
+                let warningMessage = this.vari[0].DUPLICATE_CH_TYPE_TO_CAUSE_CD_REL;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
         } else {
             let warningMessage = this.vari[0].ENTER_VALID_CAUSE_CODE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
