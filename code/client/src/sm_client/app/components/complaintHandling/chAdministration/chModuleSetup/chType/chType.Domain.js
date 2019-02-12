@@ -1,4 +1,4 @@
-// LINT_TAG 7B6D19C5BEBC402DB00B372239493539DC4F063FA32A95490694FF2CBF0CA1C6
+// LINT_TAG DFD2F8EDFD1C5DC0CCDFA9B4081A35223C936B2BC6568D18EBA05A4EAF9FE6DC
 'use strict';
 import $log from 'hlog';
 
@@ -17,6 +17,7 @@ class ChTypeDomain {
         this.savedIsScreenReadOnly = false;
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = {};
+        this.currentSelectedRecordOriginalData = {};
         this.chTypeGridOriginalData = [];
         this.chTypeGridData = [];
         this.chTypeGridResults = [];
@@ -75,6 +76,7 @@ class ChTypeDomain {
     clearFlags() {
         this.recordEdited = false;
         this.newRecord = false;
+        this.memoTextEdited = false;
     }
 
     //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss)

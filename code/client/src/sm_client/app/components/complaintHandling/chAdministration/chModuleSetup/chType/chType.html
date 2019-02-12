@@ -85,6 +85,12 @@
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_ca_type_comments" ng-attr-title="{{vm.vari[0].COMMENTS}}" class="inner_tab wrap-label" ui-sref="app.chtype.chtypecomments" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].COMMENTS}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
                 <a id="nav_tab_ch_relations" ng-attr-title="{{vm.vari[0].CH_TYPE_RELATIONS}}" class="inner_tab wrap-label" ui-sref="app.chtype.chtyperelations.chtyperelcatype" aria-controls="tab_disposition"
                     role="tab">
                     {{vm.vari[0].CH_TYPE_RELATIONS}}

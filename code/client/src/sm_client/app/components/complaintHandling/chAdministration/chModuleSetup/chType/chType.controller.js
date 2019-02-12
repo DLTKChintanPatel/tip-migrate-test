@@ -1,4 +1,4 @@
-// LINT_TAG 75FE70BB7A0B8EA036612C5AFE2DC0DADE866840A66FE4600C2588093AEDBBD2
+// LINT_TAG C2206E17F6E3BA58AE5BD5B703E50CF8479EA0177D13909FA5FC8734162692EA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -183,8 +183,8 @@ class ChTypeController extends ComponentController {
         let params = {
             chType: this.domain.currentSelectedRecord,
             businessUnit: this.userData.businessUnit,
-            memoTextEdited: this.domain.memoTextEdited,
-            isNew: this.domain.newRecord
+            memoText: this.domain.currentSelectedRecord.memoText,
+            memoTextEdited: this.domain.memoTextEdited
         }
         if(params.chType.chType && params.chType.chType != '') {
             if((!params.chType.dfltApprGrpWe && params.chType.dfltApprGrpWeCc) ||
