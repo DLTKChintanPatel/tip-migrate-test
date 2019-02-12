@@ -1,4 +1,4 @@
-// LINT_TAG A0690A6F0BF28B0B0D895A149EAA607DBED8E45A5407D2CF2159288908785D60
+// LINT_TAG 9A607DAC1CB91B88762DC0E98FAD1D4E13CBD04F9C2418D2CCDFB95E50588EBF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 //import javax.persistence.criteria.CriteriaBuilder;
 //import javax.persistence.criteria.CriteriaQuery;
@@ -66,12 +67,14 @@ public class InterfaceDAO {
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("profileName", profileName);
         query.setParameter("businessUnit", businessUnit);
-        InterfaceProfileToBuDTO response = (InterfaceProfileToBuDTO) query.uniqueResult();
+        Object queryResult = query.uniqueResult();
+        InterfaceProfileToBuDTO response = new InterfaceProfileToBuDTO((Object[]) queryResult);
         return response;
     }
 
     public List<InterfaceProfileToBuDTO> getInterfaceProfiles(String businessUnit) {
-
+        List<InterfaceProfileToBuDTO> response = new ArrayList();
+        
         StringBuilder sql = new StringBuilder(1024);
 		sql.append("select B.BUSINESS_UNIT, P.* ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
@@ -82,7 +85,12 @@ public class InterfaceDAO {
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
 
-        List<InterfaceProfileToBuDTO> response = (List<InterfaceProfileToBuDTO>) query.list();
+        List<Object[]> profiles = query.list();
+        for (Object[] queryResult : profiles) {
+            InterfaceProfileToBuDTO dto = new InterfaceProfileToBuDTO(queryResult);
+            response.add(dto);
+        }    
+
         return response;
     }
     

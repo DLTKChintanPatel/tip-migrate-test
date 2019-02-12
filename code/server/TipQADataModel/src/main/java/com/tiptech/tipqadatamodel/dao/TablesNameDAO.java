@@ -113,12 +113,16 @@ public class TablesNameDAO {
                     //OpenCsv does not handle Blob fields, so we need to convert them to a string
                     if ("BLOB".equals(rsmd.getColumnTypeName(i + 1))) {
                         Blob blobDbData = rset.getBlob(i + 1);
-                        int blobLength = (int) blobDbData.length();
-                        byte[] blobByteData = blobDbData.getBytes(1, blobLength);
-                        blobDbData.free();
-                        Base32 encoder = new Base32();
-                        String encodedBlob = encoder.encodeToString(blobByteData);
-                        arr[i] = encodedBlob;
+                        if (blobDbData != null) {
+                            int blobLength = (int) blobDbData.length();
+                            byte[] blobByteData = blobDbData.getBytes(1, blobLength);
+                            blobDbData.free();
+                            Base32 encoder = new Base32();
+                            String encodedBlob = encoder.encodeToString(blobByteData);
+                            arr[i] = encodedBlob;
+                        } else {
+                            arr[i] = "";
+                        }
                     } else {
                         arr[i] = rset.getString(i + 1);
                     }
@@ -144,10 +148,13 @@ public class TablesNameDAO {
     public void readCSVSaveToDatabse(String fileName) {
         
         try {
-             SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
+            SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
             Connection connection = sessionImpl.connection();
+            DatabaseMetaData databaseMetaData = connection.getMetaData();
+            String schemaName = connection.getSchema();
+            String catalogName = connection.getCatalog();
             //Reading csv file
-            File file = new File("D:\\pankaj\\Personal\\"+fileName+".csv");
+            File file = new File("C:\\TipQA\\csvFiles\\"+fileName+".csv");
          //   File file = new File("D:\\pankaj\\Personal\\GT_COMM_CRIT.csv");
             //Reading file at once
             //CSVReader reader = new CSVReader
@@ -160,10 +167,20 @@ public class TablesNameDAO {
             String tableName = null;
             for (String table : record) {
                 tableName = table;
-            //    break;
+                break;
             }
-            //Make trigger column like PK
-            String columnWithTrigger=tableName+"_PK";
+            String columnWithTrigger = "";
+            //get list of primary key fields for the table
+            ResultSet primaryKeys = databaseMetaData.getPrimaryKeys(catalogName, schemaName, tableName);
+            int numPrimaryKeyFields = 0;
+            while (primaryKeys.next()) {
+                numPrimaryKeyFields++;
+                columnWithTrigger = primaryKeys.getString("COLUMN_NAME");
+            }
+            //if there is 0 or more than 1 primary key field, there are no auto-incremented fields
+            if (numPrimaryKeyFields != 1) {
+                columnWithTrigger = "";
+            }
             //Read Column name form CSV file  
             record = reader.readNext();
             
@@ -221,10 +238,10 @@ public class TablesNameDAO {
                     }
                     else{
                     switch (columnType) {
-                        case "VARCHAR2":
+                        case "VARCHAR2": case "NVARCHAR":
                             Pstmt.setString(i, csvData);
                             break;
-                        case "NUMBER":
+                        case "NUMBER": case "NUMERIC":
                             Integer number=convertToInt(csvData);
                             if(number==null){
                                 Pstmt.setObject(i,number);
@@ -233,7 +250,7 @@ public class TablesNameDAO {
                             }
                             //int result = Integer.parseInt(csvData);                            
                             break;
-                        case "DATE":
+                        case "DATE": case "DATETIME":
                             if("null".equals(csvData)){
                               // Date date =null; 
                                Pstmt.setDate(i, null); 

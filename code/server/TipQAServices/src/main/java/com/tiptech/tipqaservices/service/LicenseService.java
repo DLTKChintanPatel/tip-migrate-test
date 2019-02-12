@@ -415,6 +415,14 @@ public class LicenseService {
         licenseResponseDTO.setTi(licenseInfo.hasTILicense());
         licenseResponseDTO.setTm(licenseInfo.hasTMLicense());
         licenseResponseDTO.setSqm(licenseInfo.hasSqmLicense());
+        licenseResponseDTO.setMes(licenseInfo.hasMESLicense());
+        licenseResponseDTO.setiDeltek(licenseInfo.hasIDeltekLicense());
+        licenseResponseDTO.setiMSDAX(licenseInfo.hasIMSDAXLicense());
+        licenseResponseDTO.setiManu(licenseInfo.hasIManuLicense());
+        licenseResponseDTO.setiOracle(licenseInfo.hasIOracleLicense());
+        licenseResponseDTO.setiSAP(licenseInfo.hasISAPLicense());
+        licenseResponseDTO.setiInfor(licenseInfo.hasIInforLicense());
+        licenseResponseDTO.setiGeneric(licenseInfo.hasIGenericLicense());
         licenseResponseDTO.setModSeats(licenseInfo.getQaLicense().modSeats);
         licenseResponseDTO.setPsSeats(licenseInfo.getQaLicense().psSeats);
         licenseResponseDTO.setSfeSeats(licenseInfo.getQaLicense().sfeSeats);

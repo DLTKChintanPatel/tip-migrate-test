@@ -20,7 +20,9 @@ import com.tiptech.tipqadatamodel.dao.RiCommCritDAO;
 import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.RiFirstArticleDAO;
 import com.tiptech.tipqadatamodel.dao.RiMasterDAO;
+import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
+import com.tiptech.tipqadatamodel.dao.SrReceiverDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.RiClauseToCrit;
@@ -42,6 +44,7 @@ import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotHist;
 import com.tiptech.tipqadatamodel.domain.SpcCommCrit;
 import com.tiptech.tipqadatamodel.domain.SpcCriteria;
+import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListResponseDTO;
@@ -63,6 +66,13 @@ import com.tiptech.tipqadatamodel.dto.RiFaiSaveUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.RiFaiTransactRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiFaiTransactResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetDefaultCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ReceivingInspectionAttachmentReportDTO;
+import com.tiptech.tipqadatamodel.dto.ReceivingInspectionNonconformanceInformationReportDTO;
+import com.tiptech.tipqadatamodel.dto.ReceivingInspectionPurchasingDetailReportDTO;
+import com.tiptech.tipqadatamodel.dto.ReceivingInspectionReceivingLotResultReportDTO;
+import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordReportDTO;
+import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ReceivingInspectionTraceableElementsReportDTO;
 import com.tiptech.tipqadatamodel.dto.RiGetDefaultCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiMasterQueryResultDTO;
 import com.tiptech.tipqadatamodel.dto.RiMasterQueryResultRecordDTO;
@@ -78,6 +88,7 @@ import com.tiptech.tipqaservices.dto.CriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RiFirstRcptSkipLotSampleListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiFirstReceiptHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMasterMassUpdateRequestDTO;
@@ -95,7 +106,9 @@ import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveMultipleRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import java.io.File;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -105,6 +118,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
+import javax.servlet.ServletContext;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -194,6 +212,18 @@ public class ReceivingInspectionCodeMaintenanceService {
     
     @Autowired
     private RiSetupDAO riSetupDao;
+    
+    @Autowired
+    private ServletContext context;
+    
+    @Autowired
+    private ReportService reportService;
+    
+    @Autowired
+    private RiRecordDAO  riRecordDAO;
+    
+    @Autowired
+    private SrReceiverDAO  srReceiverDAO;
     
     
     public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(RiCommonCritQueryRequestDTO request) {
@@ -1390,6 +1420,171 @@ public class ReceivingInspectionCodeMaintenanceService {
         if( !isNull(riSampleLevelList) && riSampleLevelList.size() > 0){
             riMasterDAO.saveUpdateRiSmapleLevel(riSampleLevelList, riMasterPk);
         }
+        return response;
+    }
+    
+    public ReportResponseDTO generateRiReport(ReceivingInspectionRecordRequestDTO request) throws JRException, IOException, Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"riReport" + File.separator + "RIReport.jasper";
+        response = this.fillRiReport(compiledReportFilePath, request);
+        return response;
+    }
+    
+    public ReportResponseDTO fillRiReport(String compiledReportFilePath, ReceivingInspectionRecordRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException, Exception  { 
+        
+        
+        
+        List<ReceivingInspectionRecordReportDTO> scheduleData = new ArrayList<>();
+        //ReceivingInspectionRecordReportDTO scheduleData = new ReceivingInspectionRecordReportDTO();
+        scheduleData = fillRi(request);
+        BigDecimal risn=null;
+        String businessUnit=null;
+        String receiverNu=null;
+        Map parameters = new HashMap();
+        if(!scheduleData.isEmpty())
+        {
+         risn = scheduleData.get(0).getRisn();
+         businessUnit = scheduleData.get(0).getBusinessUnit();
+         receiverNu = scheduleData.get(0).getReceiverNum();
+        parameters.put("receiverNum", scheduleData.get(0).getReceiverNum());
+        parameters.put("businessUnit", scheduleData.get(0).getBusinessUnit());
+        parameters.put("qtyOpen", scheduleData.get(0).getQtyOpen());
+        parameters.put("qtyAccepted", scheduleData.get(0).getQtyAccepted());
+        parameters.put("qtyRejected", scheduleData.get(0).getQtyRejected());
+        parameters.put("qtyScrap", scheduleData.get(0).getQtyScrap());
+        parameters.put("qtyMrb", scheduleData.get(0).getQtyMrb());
+        parameters.put("inspBy", scheduleData.get(0).getInspBy());
+        parameters.put("qtyDestroyed", scheduleData.get(0).getQtyDestroyed());
+        parameters.put("qtyStocked", scheduleData.get(0).getQtyStocked());
+        parameters.put("additionalChanges", scheduleData.get(0).getAdditionalChanges());
+        parameters.put("countryOfMelt", scheduleData.get(0).getCountryOfMelt());
+        parameters.put("country", scheduleData.get(0).getCountry());
+        parameters.put("dateCompleted", scheduleData.get(0).getDateCompleted());
+        parameters.put("dateInsp", scheduleData.get(0).getDateInsp());
+        parameters.put("received", scheduleData.get(0).getLotQty());
+        parameters.put("ardNumber", scheduleData.get(0).getArdNumber());
+        parameters.put("finalQry", scheduleData.get(0).getFinalQry());
+        }
+        JRBeanCollectionDataSource scheduleDataSource = new JRBeanCollectionDataSource(scheduleData);
+        
+        List<ReceivingInspectionPurchasingDetailReportDTO> pusData = new ArrayList<>();
+        List<ReceivingInspectionPurchasingDetailReportDTO> pusData1 = new ArrayList<>();
+        pusData= fillPuReport(request,risn,receiverNu);
+         for (ReceivingInspectionPurchasingDetailReportDTO obj : pusData) {
+
+            BigDecimal attachmentGr = pusData.get(0).getAttachmentGrp();
+
+            obj.setAttlist(fillAttachments(request, risn, receiverNu, attachmentGr));
+            pusData1.add(obj);
+        }
+         if(pusData1.size()==0)
+        {
+            pusData.add(new ReceivingInspectionPurchasingDetailReportDTO());
+        }
+        JRBeanCollectionDataSource pusDataDataSource = new JRBeanCollectionDataSource(pusData1);
+       // List<ReceivingInspectionAttachmentReportDTO> attachments  = new ArrayList<>(); ;
+//        if(!pusData.isEmpty())
+//        {
+//        BigDecimal  attachmentGr=pusData.get(0).getAttachmentGrp();
+//       
+//         attachments = fillAttachments(request,risn,receiverNu,attachmentGr);
+//         
+//        }
+       // JRBeanCollectionDataSource attachmentsDataSource = new JRBeanCollectionDataSource(attachments);
+        List<ReceivingInspectionTraceableElementsReportDTO> tranData = new ArrayList<>();
+        tranData= fillTransReport(request, risn, receiverNu);
+        if(tranData.size()==0)
+        {
+            tranData.add(new ReceivingInspectionTraceableElementsReportDTO());
+        }
+        JRBeanCollectionDataSource tranDataDataSource = new JRBeanCollectionDataSource(tranData);
+        
+        List<ReceivingInspectionReceivingLotResultReportDTO> receivingLotResultData = new ArrayList<>();
+         List<ReceivingInspectionReceivingLotResultReportDTO> receivingLotResultData1 = new ArrayList<>();
+        receivingLotResultData= fillReceivingLotResult(request, risn, receiverNu);
+        for(ReceivingInspectionReceivingLotResultReportDTO rSetObj:receivingLotResultData)
+        {
+            rSetObj.setNcList(fillNonconformanceInformations(request, risn));
+            receivingLotResultData1.add(rSetObj);
+        }
+        if(receivingLotResultData1.size()==0)
+        {
+            receivingLotResultData.add(new ReceivingInspectionReceivingLotResultReportDTO());
+        }
+        JRBeanCollectionDataSource receivingLotResultDataSource = new JRBeanCollectionDataSource(receivingLotResultData1);
+        
+        List<SrReceiver> srReceiverData = new ArrayList<>();
+        srReceiverData= fillSrReceiver(request, risn, receiverNu);
+        if(srReceiverData.size()==0)
+        {
+            srReceiverData.add(new SrReceiver());
+        }
+        JRBeanCollectionDataSource srReceivertDataSource = new JRBeanCollectionDataSource(srReceiverData);
+       
+       
+        parameters.put("reportHeader", "Receiving Inspection");
+        parameters.put("pusData", pusDataDataSource);
+        parameters.put("tranData", tranDataDataSource);
+        parameters.put("receivingLotResultData", receivingLotResultDataSource);
+        parameters.put("srReceivertData", srReceivertDataSource);
+       // parameters.put("attachmentsDataData", attachmentsDataSource);
+        
+        
+       
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, scheduleDataSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "Receiving Inspection.pdf");
+        
+        return response;
+   
+    }
+    
+    private List<ReceivingInspectionRecordReportDTO> fillRi(ReceivingInspectionRecordRequestDTO req)throws Exception {
+        List<ReceivingInspectionRecordReportDTO> response =  new ArrayList<>();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        response = riRecordDAO.queryRiList(req, businessUnits);
+        return response;
+    }
+    
+    private List<ReceivingInspectionPurchasingDetailReportDTO> fillPuReport(ReceivingInspectionRecordRequestDTO req,BigDecimal risn,String receiverNu)throws Exception {
+        List<ReceivingInspectionPurchasingDetailReportDTO> response =  new ArrayList<>();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        response = riRecordDAO.queryPurList(req, businessUnits,risn,receiverNu);
+        return response;
+    }
+    private List<ReceivingInspectionTraceableElementsReportDTO> fillTransReport(ReceivingInspectionRecordRequestDTO req,BigDecimal risn,String receiverNu)throws Exception {
+        List<ReceivingInspectionTraceableElementsReportDTO> response =  new ArrayList<>();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        response = riRecordDAO.queryTramnsList(req, businessUnits,risn,receiverNu);
+        return response;
+    }
+    private List<ReceivingInspectionReceivingLotResultReportDTO> fillReceivingLotResult(ReceivingInspectionRecordRequestDTO req,BigDecimal risn,String receiverNu)throws Exception {
+        List<ReceivingInspectionReceivingLotResultReportDTO> response =  new ArrayList<>();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        response = riRecordDAO.queryReceivingLotResultList(req, businessUnits,risn,receiverNu);
+        return response;
+    }
+    private List<SrReceiver> fillSrReceiver(ReceivingInspectionRecordRequestDTO req,BigDecimal risn,String receiverNu)throws Exception {
+        List<SrReceiver> response =  new ArrayList<>();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        response = srReceiverDAO.getSrReceiverList(receiverNu, businessUnits);
+        return response;
+    }
+    
+    private List<ReceivingInspectionAttachmentReportDTO> fillAttachments(ReceivingInspectionRecordRequestDTO req,BigDecimal risn,String receiverNu,BigDecimal attachmentGr)throws Exception {
+        List<ReceivingInspectionAttachmentReportDTO> response =  new ArrayList<>();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        response = riRecordDAO.getRiAttachmentsList(req, attachmentGr);
+        return response;
+    }
+    
+    private List<ReceivingInspectionNonconformanceInformationReportDTO> fillNonconformanceInformations(ReceivingInspectionRecordRequestDTO req,BigDecimal risn)throws Exception {
+        List<ReceivingInspectionNonconformanceInformationReportDTO> response =  new ArrayList<>();
+        //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        response = riRecordDAO.getRiNonconformanceInformationList(req, risn);
         return response;
     }
         
