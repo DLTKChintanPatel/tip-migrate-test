@@ -662,12 +662,12 @@ public class TrainingManagementDAO extends BaseDAO {
             "TM_PERSONNEL_BUM.INSTRUCTOR_TYPE,\n" +
             "TM_PERSONNEL_BUM.SUPPLIER,"+ 
             "AC_IDS1.FIRSTNAME || '  ' || AC_IDS1.LASTNAME AS SUPERVISOR_FULLNAME ");
-        sb.append("  FROM TM_PERSONNEL TM_PERSONNEL,\n" +
-            "TM_PERSONNEL_BUM  TM_PERSONNEL_BUM,\n" +
-            "AC_IDS AC_IDS1 \n");
-        sb.append("WHERE     (TM_PERSONNEL.PISN = TM_PERSONNEL_BUM.PISN(+))\n" +
-            "AND (TM_PERSONNEL_BUM.SUPERVISOR = AC_IDS1.LOGINID(+))\n" +
-            "AND (TM_PERSONNEL_BUM.BUSINESS_UNIT = :businessUnit) \n");
+        sb.append("  FROM TM_PERSONNEL TM_PERSONNEL\n"
+                + " LEFT JOIN TM_PERSONNEL_BUM  TM_PERSONNEL_BUM \n"
+                + "  ON TM_PERSONNEL.PISN = TM_PERSONNEL_BUM.PISN \n"
+                + "  LEFT JOIN AC_IDS AC_IDS1 \n"
+                + "  ON     TM_PERSONNEL_BUM.SUPERVISOR = AC_IDS1.LOGINID \n");
+        sb.append("WHERE     (TM_PERSONNEL_BUM.BUSINESS_UNIT = :businessUnit)\n");
         if(personnelAccess == 0){
             sb.append( " AND ((TM_PERSONNEL.LOGINID = :loginId AND AND TM_PERSONNEL.LOGINID IS NOT NULL) OR (TM_PERSONNEL.PERSONNEL_ID = :personnelId AND TM_PERSONNEL.PERSONNEL_ID IS NOT NULL )) \n");
         }
