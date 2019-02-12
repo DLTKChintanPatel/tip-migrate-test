@@ -9176,3 +9176,5 @@ ALLOW_EDITING_OF_POP_UP_WHEN_SECURITY_GROUP_ALLOWS_EDIT_WITHOUT_REVERSING = Allo
 WE_ONLY = WE
 ALLOW_DM_CATEGORY_CODE_ON_THE_AVAILABLE_ON_DM_VIEWER_QUERY_DROPDOWN = Allow DM Category Code to be available on the DM Viewer Query dropdown selections when the user is not logged in
 PLEASE_ENTER_A_DM_CATEGORY_CODE_BEFORE_CONTINUING = Please Enter a DM Category Code before continuing.
+PERSON_APPROVAL_GROUP = Person / Approval Group
+APPROVALS_NOTIFICATION =  Approvals / Notification

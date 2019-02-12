@@ -1,14 +1,18 @@
-// LINT_TAG 45154B8ACBF1A766D71BDC35D1782369DD29DC447A142F4E63B471D57A1CC422
+// LINT_TAG 8823D953482CBD20409F77898C563B12EFA75D3BEAA3E0DBA64D4DFB86E81B29
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmCategoryExt;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.DMCatToApprovalsListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DMCatToApprovalsUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DMCatToApprovalsUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMCategoryUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmCategoryDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmCategoryUpdateResponseDTO;
@@ -82,7 +86,6 @@ public class DMCategoryService {
 
     public BaseDTO deleteOrReactivateDmCategory(DmCategoryDeleteOrReactivateRequestDTO request) {
 
-        //@TODO: ARIF Also the data for the view is needed
         return dmCategoryDAO.deleteOrReactivateDmCategory(request.getDmCategoryPk());
     }
 
@@ -154,6 +157,48 @@ public class DMCategoryService {
 
     }
     //#END DM CATEGORY CRUDE
+
+    public DMCatToApprovalsListResponseDTO getDMCatToApprovalList(DMCategoryRequestDTO req) {
+        DMCatToApprovalsListResponseDTO response = new DMCatToApprovalsListResponseDTO();
+
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<DmCatToAprovals> result = 
+                dmCategoryDAO.getDMCatToApprovalList(buList,
+                req.getDmCategory());
+
+        response.setDmCatToAprovalsList(result);
+        return response;
+    }
+    
+    public DMCatToApprovalsUpdateResponseDTO updateDMCatToApprovals(
+            DMCatToApprovalsUpdateRequestDTO request) throws Throwable {
+
+        DMCatToApprovalsUpdateResponseDTO response = new DMCatToApprovalsUpdateResponseDTO();
+        DmCatToAprovals dcta = request.getDmCatToAprovals();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(dcta.getBusinessUnit());
+        
+        dmCategoryDAO.saveOrUpdate(dcta);
+
+        //Get again
+        List<DmCatToAprovals> list = dmCategoryDAO.getDMCatToApprovalList(
+                businessUnits, dcta.getDmCategory());
+
+        if (list.isEmpty()) {
+            response.setMessage("ERROR");
+            return response;
+        }
+
+        DmCatToAprovals updated = list.get(0);
+        response.setDmCatToAprovals(updated);
+        return response;
+    }
+    
+    public boolean deleteDmCatToApproval(DmCatToApprovalsRequestDTO request) throws Exception {
+        boolean deleteResponse = dmCategoryDAO.deleteDmCatToApproval(request.getDmCatToAprovalsPk());
+        return deleteResponse;
+    }
+
 
     /**
      * This method returns the list of login id's that need email notification.
@@ -259,13 +304,6 @@ public class DMCategoryService {
 
         }
         return loginIdToNotify;
-    }
-
-    public boolean deleteDmCatToApproval(DmCatToApprovalsRequestDTO request) throws Exception {
-
-        boolean deleteResponse = dmCategoryDAO.deleteDmCatToApproval(request.getDmCatToAprovalsPk());
-
-        return deleteResponse;
     }
 
     public DMCategoryListResponseDTO getDmCategoryList() {

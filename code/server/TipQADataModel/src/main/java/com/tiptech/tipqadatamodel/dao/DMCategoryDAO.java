@@ -1,4 +1,4 @@
-// LINT_TAG 6FFD09FF512B8A65AA1B6688C182D8EA4769661157086C6A6C5800DE6B60175D
+// LINT_TAG BE3CB71DFB077DB0B2DD7E489D2938675051F034BE234EEC7600F2DC3E03A5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -139,6 +139,64 @@ public class DMCategoryDAO extends BaseDAO {
         return response;
     }
     //#END DM CATEGORY CRUDE
+    
+    //#DM DmCatToAprovals CRUD
+    public List<DmCatToAprovals> getDMCatToApprovalList(
+            List<String> businessUnitList,
+            String dmCategory) {
+
+        List<DmCatToAprovals> dmCatToAprovalsList = null;
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<DmCatToAprovals> criteria = builder.createQuery(DmCatToAprovals.class);
+            Root<DmCatToAprovals> root = criteria.from(DmCatToAprovals.class);
+
+            /**
+             * Build Predicate List Begins
+             */
+            final List<Predicate> predicates = new ArrayList<>(2);
+            predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+            predicates.add(builder.in(root.get("dmCategory")).value(dmCategory));
+            /**
+             * Build Predicate List Ends
+             */
+            criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+            dmCatToAprovalsList = session.createQuery(criteria).getResultList();
+
+        } catch (Exception ex) {
+            logger.error("Unable to load all fields from the database.", ex);
+        }
+
+        return dmCatToAprovalsList;
+    }
+
+    public boolean saveDMCatToApproval(DmCatToAprovals dmCatToAprovals, boolean isNew) throws Throwable {
+        saveOrUpdate(dmCatToAprovals);
+        return true;
+    }
+
+    public boolean deleteDmCatToApproval(long dmCatToAprovalsPk) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            DmCatToAprovals dmCatToAprovals = session.load(DmCatToAprovals.class, dmCatToAprovalsPk);
+            session.delete(dmCatToAprovals);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+        return true;
+    }
+
+    //#END DmCatToAprovals CRUD
 
     public DmCategory getDMCategory(List<String> businessUnitList, long dmCategoryPk, String rstatus) {
         Session session = sessionFactory.getCurrentSession();
@@ -188,25 +246,4 @@ public class DMCategoryDAO extends BaseDAO {
 
         return dmCategoryReturnList;
     }
-
-    public boolean deleteDmCatToApproval(long dmCatToAprovalsPk) throws Exception {
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            DmCatToAprovals dmCatToAprovals = session.load(DmCatToAprovals.class, dmCatToAprovalsPk);
-            session.delete(dmCatToAprovals);
-            tx.commit();
-            session.close();
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
-        }
-        return true;
-    }
-
 }
