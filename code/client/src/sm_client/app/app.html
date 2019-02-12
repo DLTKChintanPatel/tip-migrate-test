@@ -260,7 +260,7 @@
                             <span class="title">{{vm.vari[0].COMPLAINT_HANDLING}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD' && vm.hasModuleAccess('DM') && vm.userData.licenseInfo.dm">
+                    <li class="nav-item" ng-class="{'ng-hide': vm.userData.restrictSupplier}" ng-if="vm.vari[0].ENVIRONMENT != 'PROD' && vm.hasModuleAccess('DM') && vm.userData.licenseInfo.dm">
                         <a ng-click="vm.megaMenu('DM', 'images/icons/document_management.png')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/document_management.png" title="Document Management">
@@ -268,7 +268,7 @@
                             <span class="title">{{vm.vari[0].DOCUMENT_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD' && vm.userData.licenseInfo.gt">
+                    <li class="nav-item" ng-class="{'ng-hide': vm.userData.restrictSupplier}" ng-if="vm.vari[0].ENVIRONMENT != 'PROD' && vm.userData.licenseInfo.gt">
                         <a ng-click="vm.megaMenu('GT', 'images/icons/gage_tool.png')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/gage_tool.png" title="Gage Tool">
