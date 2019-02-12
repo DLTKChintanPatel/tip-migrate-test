@@ -1,4 +1,4 @@
-// LINT_TAG 5585570F58EB4AA999065C68720CE73E2797EF4F4CAF8E7B4ECA01F67F90EDD9
+// LINT_TAG 7B6D19C5BEBC402DB00B372239493539DC4F063FA32A95490694FF2CBF0CA1C6
 'use strict';
 import $log from 'hlog';
 
@@ -30,6 +30,10 @@ class ChTypeDomain {
         this.showHistory = false;
         this.memoTextEdited = false;
         this.mapSource = {};
+
+        this.sourceCodes = null;
+        this.customerTypes = null;
+        this.eventLocations = null;
     }
 
     updateChTypeGridData() {
