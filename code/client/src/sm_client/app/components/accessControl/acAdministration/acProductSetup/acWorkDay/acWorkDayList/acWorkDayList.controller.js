@@ -1,9 +1,9 @@
-// LINT_TAG CB845FEC9C49AC9D8473F8ABE0EDF418DDE099C84339F7901D3B68C43A3C7B1C
+// LINT_TAG 25BA1FC95A5A24DD4F3128D1F5F581A7062AD1F51CF666373B2B09EDCDBA44F3
 'use strict';
 import $log from 'hlog';
 import AcWorkDayController from '../acWorkDay.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
 
 class AcWorkDayListController extends AcWorkDayController {
     constructor ( acWorkDayListService, dataService, $state, acworkdaydomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -43,7 +43,7 @@ class AcWorkDayListController extends AcWorkDayController {
 
         $scope.$on('WORK_DAY_RECORD_CREATED', () => {
             self.acwdGridData = self.domain.getGridData();
-            self.mapSource = new DevExpress.data.DataSource( {
+            self.domain.mapSource = new DevExpress.data.DataSource( {
                 "store":    self.acwdGridData,
                 "paginate": false
             } );
@@ -171,7 +171,7 @@ class AcWorkDayListController extends AcWorkDayController {
             } else {
                 self.domain.acwdGridData = data.records;
                 self.acwdGridData = self.domain.getGridData();
-                self.mapSource = new DevExpress.data.DataSource( {
+                self.domain.mapSource = new DevExpress.data.DataSource( {
                     "store":    self.acwdGridData,
                     "paginate": false
                 } );

@@ -1,4 +1,4 @@
-// LINT_TAG BFC3059796A0AB3CE521999A6A0A5617523FECE160805ACBD908AE5C026DA6CD
+// LINT_TAG 3BD2CA716A90C8258F1D442A01FD3723073D91EB2809CF00988896F49FAEDB41
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -465,6 +465,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             } else {
                 this.inspectionLevelDisable = false;
             }
+            this.percentQtyDisable = true;
         } else if ( this.critRecord.planCode == "1916" ) {
             let cls = this.critRecord.classification;
             let level = this.getFieldValue( "classCriticalityCode", cls, "classification", this.classCodeList );
@@ -479,7 +480,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                     this.aqlDisable = false;
                     this.percentQtyDisable = false;
                     break;
-            }
+            } 
+        } else if ( this.critRecord.planCode == "AUTO") {
+            this.percentQtyDisable = true;
         }
     }
 

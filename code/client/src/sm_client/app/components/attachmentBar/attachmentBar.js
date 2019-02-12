@@ -12,9 +12,9 @@ import * as dx from 'DevExpress';
 //import base64js from 'npm:base64-js@1.0.4/lib/b64.js';
 import RestServiceProvider from '../../common/dataservice/restServiceProvider';
 import { openDmTemplateFindForm } from '../common/dmTemplateFindForm/dmTemplateFindForm.controller';
-import dmTemplateFindForm from '../common/dmTemplateFindForm/dmTemplateFindForm';
+import dmtemplatefindform from '../common/dmTemplateFindForm/dmTemplateFindForm';
 
-let attachmentBarModule = angular.module( 'attachmentBar', [ 'ui.router', 'ui.bootstrap', 'dmtemplatefindform' ] );
+let attachmentBarModule = angular.module( 'attachmentBar', [ 'ui.router', 'ui.bootstrap', dmtemplatefindform.name ] );
 
 attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $filter, $uibModal, $timeout, restService, $log, dataService ) {
     var API_BASE_URL = restService.getUrl();
@@ -24,6 +24,10 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
     thisScope.hasAttachments = false;
     $scope.vari = dataService.returnLanguage();
     $scope.dataService = dataService;
+    if(dataService.getUser()){
+        thisScope.userData =  dataService.getUser().getUserData();
+        thisScope.businessUnitObj = thisScope.userData.businessUnitObj;
+    }
     var self = $scope;
     $scope.$on( 'UPDATE_LANG', function ( event, arg ) {
         self.vari = self.dataService.returnLanguage();

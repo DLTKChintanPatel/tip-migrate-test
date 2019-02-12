@@ -1,4 +1,4 @@
-// LINT_TAG 2F3BCCE66D876CC600400CD579F8633DCDF52C5E22FC25CFD73F7B62C54E9D33
+// LINT_TAG FE7A39248668F24F227AAB367D62D6CC12ACC0A0AC4B2122B6F1DE82FB14B5A4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -102,6 +102,28 @@ class AcWorkDayController extends ComponentController {
     }
 
     addRangeClickOk() {
+        //validate
+        if(!this.newStart) {
+            let message = this.vari[0].ENTER_START_END;
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                $('#sdate').focus();
+            });
+            return;
+        }
+        if(!this.newEnd) {
+            let message = this.vari[0].ENTER_START_END;
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                $('#edate').focus();
+            });
+            return;
+        }
+        if(this.newEnd < this.newStart) {
+            let message = this.vari[0].END_BEFORE_START;
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                $('#edate').focus();
+            });
+            return;
+        }
         let params = {};
         params.businessUnit = this.userData.businessUnit;
         params.rangeStart = this.newStart;
@@ -118,7 +140,13 @@ class AcWorkDayController extends ComponentController {
             $log.info("addRangeClickOK: ", data);
             if(data.data.message) {
                 let warningMessage = self.getVariMessage(data.message);
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                    if (self.sdate) {
+                        $('#edate').focus();
+                    } else {
+                        $('#sdate').focus();
+                    }
+                });
             } else {
                 self.domain.acwdGridData = data.data.records;
                 self.acwdGridData = self.domain.getGridData();

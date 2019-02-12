@@ -14,9 +14,9 @@
           <label class="smallText padLeft" for="remove">{{ vari[0].REMOVE_ATTACHMENT}}
           </label>
         </div>
-        <div role="menuitem" class="padLeft" ng-show="settings.useDmTemplate">
+        <div role="menuitem" class="padLeft" ng-show="settings.useDmTemplate && businessUnitObj.attachmentDoc == 'T'">
           <input type="radio" value="linkDmTemplate" ng-model="maintenanceType" id="insert">
-          <label class="smallText padLeft" for="insert">Link DM Template
+          <label class="smallText padLeft" for="insert">{{ vari[0].LINK_DM_TEMPLATE}}
           </label>
         </div>
         <div class="divider">
