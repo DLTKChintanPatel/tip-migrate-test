@@ -1,4 +1,4 @@
-// LINT_TAG F30000A06E0C640DF4BA458DEE98F9D5DD74F1CA9CA7128B354C46EE5998166E
+// LINT_TAG 899CF52380BE5548663634DDB35E62289A1F8D1CA597318C7E4E941994C58013
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1040,13 +1040,13 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<InspectionPlanDTO> getInspectionPlanForDefaultCriteria(List<String> businessUnits,
+    public List<InspectionPlanDTO> getInspectionPlanForDefaultCriteria(List<String> businessUnits, String parentBU,
             String ignorePartRev, InspectionPlanRequestDTO request) {
         Session session = sessionFactory.getCurrentSession();
-        return getInspectionPlanForDefaultCriteria(session, businessUnits, ignorePartRev, request);
+        return getInspectionPlanForDefaultCriteria(session, businessUnits, parentBU, ignorePartRev, request);
     }
 
-    public List<InspectionPlanDTO> getInspectionPlanForDefaultCriteria(Session session, List<String> businessUnits,
+    public List<InspectionPlanDTO> getInspectionPlanForDefaultCriteria(Session session, List<String> businessUnits, String parentBU,
             String ignorePartRev, InspectionPlanRequestDTO request) {
 
         List<InspectionPlanDTO> response = new ArrayList<>();
@@ -1066,13 +1066,22 @@ public class ReceivingDAO extends BaseDAO {
             sql.append(" GIM.PART_DESC, RIC.REFERENCE_LOCATION, RIC.WHO_MODIFIED, ");
             sql.append(" RIC.CRIT_DATE, RIC.BUSINESS_UNIT, RIC.ATTACHMENT_GRP, ");
             sql.append(" RIC.ATTACHMENT_GRP_TEMPLATE, RIC.ATTACHMENT_GRP_VIEWABLE, \n");
-            sql.append(" RIC.PRELOAD_QTY_TYPE, RIC.CRIT_SN \n");
+            sql.append(" RIC.PRELOAD_QTY_TYPE, RIC.CRIT_SN, \n");
+            sql.append(" RIC.SPEC_MIN, RIC.TARGET, RIC.SPEC_MAX, RIC.UNITS2, ");
+            sql.append(" RIC.MIN_DECIMAL_PRECISION, RIC.MEASUREMENT_TYPE, ");
+            sql.append(" RIC.PERCENT_QTY, RIC.NUMBER_ROWS_PER_PIECE, \n");
+            sql.append(" RIC.QUANTITY_COUNT, \n");
+            sql.append(" RIC.QUANTITY, \n");
+            sql.append(" RIC.PERIOD_TYPE, \n");
+            sql.append(" RIC.DATE_NEXT_LOAD, \n");
+            sql.append(" RIC.DATE_EXPIRES, \n");
+            sql.append(" RIC.QUANTITY_TYPE \n");
             sql.append("FROM RI_CRITERIA RIC \n");
             sql.append("LEFT JOIN G_ITEM_MASTER GIM ON GIM.PART_NUMBER = RIC.PART_NUMBER AND GIM.BUSINESS_UNIT IN ( :businessUnits ) \n");
-            sql.append("WHERE (RIC.BUSINESS_UNIT in (:businessUnits)) \n");
+            sql.append("WHERE (RIC.BUSINESS_UNIT = :parentBU) \n");
             sql.append(" AND (RIC.CRIT_STATUS = 'A') \n");
             sql.append(" AND (RIC.R_STATUS = 'A') \n");
-            sql.append(" AND (RIC.CRIT_CODE = 'DFLT' \n");
+            sql.append(" AND (RIC.CRIT_CODE = 'DFLT') \n");
 
             if(!isNullorEmpty(request.getPartNumber())) {
                 sql.append(" AND ((RIC.PART_NUMBER = :partNumber) ");
@@ -1099,7 +1108,7 @@ public class ReceivingDAO extends BaseDAO {
                 sql.append(" OR (RIC.PO_NUMBER IS NULL)) \n");
             }
 
-            if(request.getPoLine() >= 0L) {
+            if(request.getPoLine() != null && request.getPoLine() >= 0L) {
                 sql.append(" AND ((RIC.PO_LINE = :poLine) ");
                 sql.append(" OR (RIC.PO_LINE IS NULL) ) \n");
             }
@@ -1116,7 +1125,7 @@ public class ReceivingDAO extends BaseDAO {
 
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameterList("businessUnits", businessUnits);
-
+            query.setParameter("parentBU", parentBU);
             if(("F".equals(ignorePartRev)) && !isNullorEmpty(request.getPartRev())) {
                 query.setParameter("partRevision", request.getPartRev());
             }
@@ -1129,7 +1138,7 @@ public class ReceivingDAO extends BaseDAO {
             if(!isNullorEmpty(request.getPoNumber())) {
                 query.setParameter("poNumber", request.getPoNumber());
             }
-            if(request.getPoLine() >= 0L) {
+            if(request.getPoLine() != null && request.getPoLine() >= 0L) {
                 query.setParameter("poLine", request.getPoLine());
             }
             if(!isNullorEmpty(request.getPartNumber())) {

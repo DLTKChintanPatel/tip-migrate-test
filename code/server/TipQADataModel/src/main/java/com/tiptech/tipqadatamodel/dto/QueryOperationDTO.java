@@ -69,5 +69,10 @@ public class QueryOperationDTO {
     public void setChoices(List<QueryChoiceDTO> choices) {
         this.choices = choices;
     }
+
+    @Override
+    public String toString() {
+        return "QueryOperationDTO{" + "id=" + id + ", displayKey=" + displayKey + ", qOpGroupName=" + qOpGroupName + ", valueType=" + valueType + ", valueAllowed=" + valueAllowed + ", choices=" + choices + '}';
+    }
     
 }

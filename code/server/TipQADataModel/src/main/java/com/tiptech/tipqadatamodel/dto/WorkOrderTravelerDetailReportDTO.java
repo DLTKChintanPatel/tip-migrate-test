@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 /**
  *
@@ -20,6 +21,8 @@ public class WorkOrderTravelerDetailReportDTO {
     private String whoModified;
     private String operationDesc;
     private BigDecimal stepOrder;
+    private List<WorkOrderTravelerInProcessInspectionDTO> procesInspectionList;
+    private List<WorkOrderTravelerTransactionSequencesDTO> transactionSequencesList;
 
     public WorkOrderTravelerDetailReportDTO(Object[] element) {
         this.stepOrder = (BigDecimal) element[0];
@@ -85,6 +88,22 @@ public class WorkOrderTravelerDetailReportDTO {
 
     public void setStepOrder(BigDecimal stepOrder) {
         this.stepOrder = stepOrder;
+    }
+
+    public List<WorkOrderTravelerInProcessInspectionDTO> getProcesInspectionList() {
+        return procesInspectionList;
+    }
+
+    public void setProcesInspectionList(List<WorkOrderTravelerInProcessInspectionDTO> procesInspectionList) {
+        this.procesInspectionList = procesInspectionList;
+    }
+
+    public List<WorkOrderTravelerTransactionSequencesDTO> getTransactionSequencesList() {
+        return transactionSequencesList;
+    }
+
+    public void setTransactionSequencesList(List<WorkOrderTravelerTransactionSequencesDTO> transactionSequencesList) {
+        this.transactionSequencesList = transactionSequencesList;
     }
 
 }

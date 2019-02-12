@@ -1,4 +1,4 @@
-// LINT_TAG 26FA2F7CCAB161F3A68EA3DF6BE27B82BFFAAEBC9E5B0E91BC78CB289E1BD636
+// LINT_TAG 25B98E907F266807CF07884E225E46536495289B44872F73C42AB01DA18506D2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -96,7 +96,6 @@ import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberSaveDTO;
 import com.tiptech.tipqaservices.dto.helper.DTOHelper;
-import com.tiptech.tipqaservices.util.CalculationHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -126,7 +125,6 @@ import com.tiptech.tipqadatamodel.dto.FaiDTO;
 import com.tiptech.tipqadatamodel.dto.GetDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCommonCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
-import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
 import com.tiptech.tipqadatamodel.dto.IpGetDefaultCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordToProcDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
@@ -168,7 +166,6 @@ import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.HtmlToRtfConverter;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.io.IOException;
-import java.math.RoundingMode;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.util.HashSet;
@@ -4348,8 +4345,8 @@ public class InspectionService {
     //Sample Size calculation
     public  BigDecimal getSampleSizeByCalulation(Session session, String planCode, String currentLevel, String inspectLevel, BigDecimal aql, String businessUnit, Long percentQty, String measurementType, BigDecimal lotQty) {
         BigDecimal sampleSize = null;
-        BigDecimal pq;
         String letter = null;
+        //BigDecimal pq;
         GAqlSample gas;
 
         switch(planCode) {
@@ -4370,7 +4367,7 @@ public class InspectionService {
                 }
                 switch(autoLevel.getPlanCode()) {
                     case "%":
-                        pq = new BigDecimal(autoLevel.getPercentQty());
+                        //pq = new BigDecimal(autoLevel.getPercentQty());
 //                        sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100), RoundingMode.CEILING);
                         sampleSize = new BigDecimal(((double) autoLevel.getPercentQty()/100) * (lotQty).longValue()); //DDD: changed to mach iframe calculation
                         break;

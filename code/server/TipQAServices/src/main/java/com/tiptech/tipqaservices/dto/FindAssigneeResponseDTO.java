@@ -23,4 +23,10 @@ public class FindAssigneeResponseDTO extends BaseDTO{
         this.assigneeRecordList = assigneeRecordList;
     }
 
+    @Override
+    public String toString() {
+        return "FindAssigneeResponseDTO{" + "assigneeRecordList=" + assigneeRecordList + '}';
+    }
+    
+
 }

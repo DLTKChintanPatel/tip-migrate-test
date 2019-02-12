@@ -26,5 +26,11 @@ public class AcPwadminResponseDTO extends BaseDTO{
     public void setAcPwadmin(AcPwadmin acPwadmin) {
         this.acPwadmin = acPwadmin;
     }
+
+    @Override
+    public String toString() {
+        return "AcPwadminResponseDTO{" + "acPwadmin=" + acPwadmin + '}';
+    }
+
     
 }

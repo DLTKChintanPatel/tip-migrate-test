@@ -1,3 +1,4 @@
+// LINT_TAG 51701389DC5F42D0714BF2570C4CDF7395F95F2D201A7D665DF884C6FB1726B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,6 +60,11 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     private Long woRoutingTemplateRev;
     private String routeType;
 
+     // Work Order related variables for report 
+    private String serialNmber;
+    private String workCenter;
+    private Date jobDate;
+    
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -364,4 +370,27 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
         this.routeType = routeType;
     }
     
+    public String getSerialNmber() {
+        return serialNmber;
+    }
+
+    public void setSerialNmber(String serialNmber) {
+        this.serialNmber = serialNmber;
+    }
+
+    public String getWorkCenter() {
+        return workCenter;
+    }
+
+    public void setWorkCenter(String workCenter) {
+        this.workCenter = workCenter;
+    }
+
+    public Date getJobDate() {
+        return jobDate;
+    }
+
+    public void setJobDate(Date jobDate) {
+        this.jobDate = jobDate;
+    }
 }

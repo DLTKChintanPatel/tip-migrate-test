@@ -190,6 +190,11 @@ public class AmPwadmin  extends DomainBase {
         this.allowAuditUnapprove = allowAuditUnapprove;
     }
 
+    @Override
+    public String toString() {
+        return "AmPwadmin{" + "amPwadminPk=" + amPwadminPk + ", securityGroup=" + securityGroup + ", modSpecificHlp=" + modSpecificHlp + ", modSpecificMotd=" + modSpecificMotd + ", businessUnit=" + businessUnit + ", editCompletedAudit=" + editCompletedAudit + ", alwRvrsRvsCls=" + alwRvrsRvsCls + ", alwRvrsRvsOther=" + alwRvrsRvsOther + ", alwDelStatWa=" + alwDelStatWa + ", alwDelStatAll=" + alwDelStatAll + ", alwCompleteAudit=" + alwCompleteAudit + ", alwAssignedToEditOnly=" + alwAssignedToEditOnly + ", insertCriteria=" + insertCriteria + ", alwProcessRptPrint=" + alwProcessRptPrint + ", alwProcessGridExport=" + alwProcessGridExport + ", allowViewSupplierStatus=" + allowViewSupplierStatus + ", allowEditSupplierStatus=" + allowEditSupplierStatus + ", allowAuditApprove=" + allowAuditApprove + ", allowAuditUnapprove=" + allowAuditUnapprove + '}';
+    }
+
 
 
 

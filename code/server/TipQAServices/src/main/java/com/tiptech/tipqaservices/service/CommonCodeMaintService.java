@@ -1,4 +1,4 @@
-// LINT_TAG BA2637E0F937198159910165C683DA847B85F6EA46456A325984DE4AE965CCBF
+// LINT_TAG 6ABE48D27986ADE21EE7AB544E803E61D0468840B8868B52113A0283A1BC37EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,7 @@ import com.tiptech.tipqadatamodel.dao.GSampleLettersDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
 import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
 import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
+import com.tiptech.tipqadatamodel.dao.GTransactLogDAO;
 import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
@@ -157,9 +158,11 @@ import com.tiptech.tipqadatamodel.domain.GStandardClosure;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GSubscriptionIdent;
+import com.tiptech.tipqadatamodel.domain.GTransactLog;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
 import com.tiptech.tipqadatamodel.domain.GtCategory;
@@ -283,6 +286,7 @@ import com.tiptech.tipqadatamodel.dto.GAqlSampleDTO;
 import com.tiptech.tipqadatamodel.dto.GSampleLettersDTO;
 import com.tiptech.tipqadatamodel.dto.GSampleLevelsDTO;
 import com.tiptech.tipqadatamodel.dto.GSamplePlansDTO;
+import com.tiptech.tipqadatamodel.dto.GTransactLogRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSampleMethodToSampleSizeListRequestDTO;
@@ -369,6 +373,8 @@ import com.tiptech.tipqadatamodel.dto.ProjectUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.dto.RepairOrderCloseCheckRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RepairOrderCloseCheckResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RepairOrderListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RepairOrderListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RepairOrderUpdateRequestDTO;
@@ -402,6 +408,8 @@ import com.tiptech.tipqadatamodel.dto.UpdateWarehouseItemRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WarehouseItemRelationDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
+import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
@@ -448,6 +456,7 @@ import com.tiptech.tipqaservices.dto.EnvironmentUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.GTransactLogResponseListDTO;
 import com.tiptech.tipqaservices.dto.GetGAutoLevelListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
 import com.tiptech.tipqaservices.dto.GtCalCriteriaSpecificCalibrationResponseDTO;
@@ -792,7 +801,7 @@ public class CommonCodeMaintService {
 
     @Autowired
     private NonconformanceTaskDAO nonconformanceTaskDAO;
-
+    
     @Autowired
     private PartCriticalityDAO partCriticalityDAO;
 
@@ -837,7 +846,13 @@ public class CommonCodeMaintService {
 
     @Autowired
     private GRepairOrdersDAO gRepairOrdersDAO;
+            
+    @Autowired
+     private GTransactLogDAO gtransactLogDAO;
 
+    @Autowired
+    private WorkOrderCompleteService workOrderCompleteService;
+    
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
         GtPwadminResponseDTO response = new GtPwadminResponseDTO();
@@ -4907,6 +4922,63 @@ public class CommonCodeMaintService {
             response.setRepairOrderRecord(gRepairOrdersDAO.getRepairOrders(request.getRepairOrderRecord().getRepairNumber(), businessUnits));
         }
 
+        return response;
+    }
+    
+    public GTransactLogResponseListDTO getGTransactLog(GTransactLogRequestDTO req) {
+        GTransactLogResponseListDTO response = new GTransactLogResponseListDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GTransactLog> gttrans = gtransactLogDAO.getOutTransactions(businessUnits, req);
+//List<GTransactLog> transList = new ArrayList<GTransactLog>();
+
+// for (Object object : gttrans) {
+// GTransactLog gTransactLog = new GTransactLog();
+//Map row = (Map)object;
+// java.sql.Clob clobValue = (java.sql.Clob) row.get("REQUEST");
+// String crequest = clobValue.getSubString(1, (int) clobValue.length());
+// java.sql.Clob clobValue1 = (java.sql.Clob) row.get("RESPONSE");
+// String cresponse = clobValue.getSubString(1, (int) clobValue.length());
+// log.info("Status->:" + crequest.toString());
+// PropertyHelper.copyProperties(transactLog, gTransactLog);
+// Clob clob;
+// clob = new javax.sql.rowset.serial.SerialClob(transactLog.getRequest().toCharArray());
+// transactLog.setRequest(clob);
+// clob = new javax.sql.rowset.serial.SerialClob(response.toCharArray());
+// transactLog.setResponse(clob);
+//
+// transList.add(gTransactLog);
+// }
+        response.setGtransactLogList(gttrans);
+        System.out.println("" + response.getGtransactLogList());
+
+        return response;
+
+// response.setGtransactLogList(transList);
+// return response;
+    }
+
+    public RepairOrderCloseCheckResponseDTO checkRepairOrderClose(RepairOrderCloseCheckRequestDTO req){
+        RepairOrderCloseCheckResponseDTO response = new RepairOrderCloseCheckResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        //Find List of workOrders with repairNumber
+        List<GWorkOrders> woList = workOrderDAO.getGWorkOrderRepairNumList(req.getRepairNumber(), businessUnits);
+        for(GWorkOrders wo : woList){
+            WorkOrderCompleteRequest woCompReq = new WorkOrderCompleteRequest(wo.getBusinessUnit(), wo.getWorkOrder());
+            WorkOrderCompleteResponse woCompResp = workOrderCompleteService.calculateWorkOrderComplete(woCompReq);
+            if(woCompResp.getCanClose().equals("N")){
+                response.setCanClose("N");
+                woCompResp.getResults().remove(0);
+                woCompResp.getResults().add(0, wo.getWorkOrder());
+                response.getResults().addAll(woCompResp.getResults());
+            } 
+
+        }
+        if(response.getCanClose().equals("N")){
+            response.getResults().add(0, "Cannot close this Repair Order due to verification issues on the following Work Orders: ");
+        } else {
+            response.getResults().add(0, "This Repair Order and associated Work Orders can be closed. ");
+        } 
+        response.getResults().add(0, "Repair Order Close Verification results: ");
         return response;
     }
 }

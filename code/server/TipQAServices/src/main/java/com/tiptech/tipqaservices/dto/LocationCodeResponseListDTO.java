@@ -44,6 +44,11 @@ public class LocationCodeResponseListDTO extends BaseDTO {
     public void setLocationCodesStringList(List<String> locationCodesStringList) {
         this.locationCodesStringList = locationCodesStringList;
     }
+
+    @Override
+    public String toString() {
+        return "LocationCodeResponseListDTO{" + "locationCodes=" + locationCodes + ", locationCodesList=" + locationCodesList + ", locationCodesStringList=" + locationCodesStringList + '}';
+    }
     
     
     

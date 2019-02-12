@@ -186,4 +186,9 @@ public class FindAssigneeRequestDTO {
         return result;
     }
 
+    @Override
+    public String toString() {
+        return "FindAssigneeRequestDTO{" + "isSearchByPerson=" + isSearchByPerson + ", isSearchByApprGrp=" + isSearchByApprGrp + ", isSearchByCommCode=" + isSearchByCommCode + ", isSearchByEndUsePartModelNumber=" + isSearchByEndUsePartModelNumber + ", businessUnit=" + businessUnit + ", loginId=" + loginId + ", apprGrp=" + apprGrp + ", description=" + description + ", firstName=" + firstName + ", lastName=" + lastName + ", email=" + email + ", departmentNumber=" + departmentNumber + ", commodityCode=" + commodityCode + ", endUsePartNum=" + endUsePartNum + ", title=" + title + ", buyer=" + buyer + ", planner=" + planner + ", supervisor=" + supervisor + '}';
+    }
+
 }

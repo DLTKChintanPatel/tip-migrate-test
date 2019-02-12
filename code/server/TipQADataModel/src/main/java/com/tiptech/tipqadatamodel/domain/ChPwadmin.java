@@ -208,6 +208,11 @@ public class ChPwadmin  extends DomainBase {
         this.alwEditWoRev = alwEditWoRev;
     }
 
+    @Override
+    public String toString() {
+        return "ChPwadmin{" + "chPwadminPk=" + chPwadminPk + ", securityGroup=" + securityGroup + ", businessUnit=" + businessUnit + ", modSpecificMotd=" + modSpecificMotd + ", alwReassign=" + alwReassign + ", alwRvrsRvsOther=" + alwRvrsRvsOther + ", alwRvrsRvsCls=" + alwRvrsRvsCls + ", alwApprGroupAdd=" + alwApprGroupAdd + ", apprOverride=" + apprOverride + ", allowProcWc=" + allowProcWc + ", allowProcWe=" + allowProcWe + ", allowProcWca=" + allowProcWca + ", allowProcWcl=" + allowProcWcl + ", alwClearIfRvrs=" + alwClearIfRvrs + ", allowSubscribeOwnLogin=" + allowSubscribeOwnLogin + ", allowSubscribeAllLogin=" + allowSubscribeAllLogin + ", allowDocumentCreation=" + allowDocumentCreation + ", allowReassignEmailCc=" + allowReassignEmailCc + ", allowFracasReporting=" + allowFracasReporting + ", allowEarlyEditWclComments=" + allowEarlyEditWclComments + ", alwEditWoRev=" + alwEditWoRev + '}';
+    }
+
 
 
 

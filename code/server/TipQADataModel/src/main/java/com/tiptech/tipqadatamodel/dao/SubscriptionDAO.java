@@ -1,4 +1,4 @@
-// LINT_TAG 130BFF5F3BE3C6BA1AD30EF77414F1000FD367A302F930F974BD03F30FA00197
+// LINT_TAG EB3CD445F617B6686CF66768AF9126986915BD2969EA214D63DE8ACE5DAC601A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,9 +6,14 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.CaSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.GSubscriptionIdent;
 import com.tiptech.tipqadatamodel.domain.NcSubscriptionRelation;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CaSubscriptionDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaSubscriptionInfoDTO;
+import com.tiptech.tipqadatamodel.dto.CaSubscriptionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaSubscriptionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.ChSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionDeleteRequestDTO;
@@ -113,6 +118,78 @@ public class SubscriptionDAO extends BaseDAO {
         
         return response;
     }
+
+    public List<CaSubscriptionInfoDTO> getCaSubscriptionList(CaSubscriptionListRequestDTO req, List<String> businessUnitList){
+        List<CaSubscriptionInfoDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT DISTINCT " +
+                   " ca.casn,"+
+                   " ca.SUBSCRIPTION_IDENT,"+
+                   " ca.loginid,"+
+                   " ac.firstname,"+
+                   " ac.lastname,"+
+                   " ab.DEPT_NUM,"+
+                   " d.DEPT_NAME,"+
+                   " ab.PERSONNEL_TITLE,"+
+                   " ac.phone,"+
+                   " ac.PHONE_EXTENSION,"+
+                   " ac.email,"+
+                   " ca.DATE_MODIFIED,"+
+                   " ca.WHO_MODIFIED,"+
+                   " ca.BUSINESS_UNIT,"+
+                   " ca.CA_SUBSCRIPTION_RELATION_PK"+
+                   " FROM CA_SUBSCRIPTION_RELATION CA LEFT JOIN AC_IDS AC ON CA.LOGINID = AC.LOGINID"+
+                   "      LEFT JOIN AC_IDS_BUM AB ON AB.LOGINID = AC.LOGINID LEFT JOIN G_DEPARTMENTS D ON AB.DEPT_NUM = D.DEPT_NUMBER"+
+                   " WHERE (AB.BUSINESS_UNIT in (:businessUnits))"+
+                   " AND AC.R_STATUS = 'A'"+
+                   " AND AB.ALLOW_BU_ACCESS = 'T'");
+        if(!StringHelper.isNullorEmpty(req.getLoginId())){
+            if(req.getLoginId().contains("%") || req.getLoginId().contains("_")){
+                sql.append(" AND CA.LOGINID LIKE :loginId");
+              }else{
+                sql.append(" AND CA.LOGINID = :loginId");
+            } 
+        }
+        if(!Objects.isNull(req.getCasn())){
+            sql.append(" AND CA.CASN = :casn");
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        query.setParameterList("businessUnits", businessUnitList);
+        
+        if(!StringHelper.isNullorEmpty(req.getLoginId())){
+           query.setParameter("loginId", req.getLoginId());
+        }
+        if(!Objects.isNull(req.getCasn())){
+           query.setParameter("casn", req.getCasn());
+        }
+        
+        List<Object[]> queryResult = query.list();
+        for(Object[] element : queryResult){
+            CaSubscriptionInfoDTO temp = new CaSubscriptionInfoDTO();
+            temp.setCasn((BigDecimal) element[0]);
+            temp.setSubscriptionIdent((String) element[1]);
+            temp.setLoginId((String) element[2]);
+            temp.setFirstName((String) element[3]);
+            temp.setLastName((String) element[4]);
+            temp.setDeptNum((String) element[5]);
+            temp.setDeptName((String) element[6]);
+            temp.setPersonnelTitle((String) element[7]);
+            temp.setPhone((String) element[8]);
+            temp.setPhoneExtension((String) element[9]);
+            temp.setEmail((String) element[10]);
+            temp.setDateModified((Date) element[11]);
+            temp.setWhoModified((String) element[12]);
+            temp.setBusinessUnit((String) element[13]);
+            temp.setCaSubscriptionRelationPk((BigDecimal) element[14]);
+            response.add(temp);
+         }
+        
+        return response;
+    }
+
     
     public List<ChSubscriptionInfoDTO> getChSubscriptionList(ChSubscriptionListRequestDTO req, List<String> businessUnitList){
         List<ChSubscriptionInfoDTO> response = new ArrayList<>();
@@ -185,7 +262,6 @@ public class SubscriptionDAO extends BaseDAO {
         return response;
     }
 
-
     public BaseDTO updateNcSubscriptionRelation(NcSubscriptionUpdateRequestDTO req, String whoModified) {
         BaseDTO response = new BaseDTO();
         Session session = sessionFactory.openSession();
@@ -219,7 +295,7 @@ public class SubscriptionDAO extends BaseDAO {
 
         try {
             Criteria cr = session.createCriteria(NcSubscriptionRelation.class);
-            cr.add(Restrictions.eq("ncsn", relation.getNcsn()));
+            cr.add(Restrictions.eq("casn", relation.getNcsn()));
             cr.add(Restrictions.eq("businessUnit", relation.getBusinessUnit()));
             cr.add(Restrictions.eq("loginid", relation.getLoginid()));
             List<NcSubscriptionRelation> results = (List<NcSubscriptionRelation>)cr.list();
@@ -266,7 +342,88 @@ public class SubscriptionDAO extends BaseDAO {
         }
         return response;
     }
+
+    public BaseDTO updateCaSubscriptionRelation(CaSubscriptionUpdateRequestDTO req, String whoModified) {
+        BaseDTO response = new BaseDTO();
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            Criteria cr = session.createCriteria(CaSubscriptionRelation.class);
+            cr.add(Restrictions.eq("caSubscriptionRelationPk", req.getCaSubscriptionRelationPk()));
+            CaSubscriptionRelation relation = (CaSubscriptionRelation) cr.uniqueResult();
+            relation.setLoginid(req.getLoginId());
+            relation.setSubscriptionIdent(req.getSubscriptionIdent());
+            relation.setDateModified(utilDAO.getDBCurrentDate());
+            relation.setWhoModified(whoModified);
+            session.update(relation);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+        return response;
+    }
     
+    public BaseDTO saveCaSubscriptionRelation(CaSubscriptionRelation relation) {
+        BaseDTO response = new BaseDTO();
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            Criteria cr = session.createCriteria(CaSubscriptionRelation.class);
+            cr.add(Restrictions.eq("casn", relation.getCasn()));
+            cr.add(Restrictions.eq("businessUnit", relation.getBusinessUnit()));
+            cr.add(Restrictions.eq("loginid", relation.getLoginid()));
+            List<CaSubscriptionRelation> results = (List<CaSubscriptionRelation>)cr.list();
+            if(results.size() == 0) {
+                session.save(relation);
+                tx.commit();
+                session.close();
+            } else {
+                response.setMessage("DUPLICATE_SUBSCRIBED_LOGIN_ID_FOR_CA");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            }
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+        return response;
+    }
+    
+    public BaseDTO deleteCaSubscriptionRelation(CaSubscriptionDeleteRequestDTO req) {
+        BaseDTO response = new BaseDTO();
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            Criteria cr = session.createCriteria(CaSubscriptionRelation.class);
+            cr.add(Restrictions.eq("casn", req.getCasn()));
+            cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
+            cr.add(Restrictions.eq("loginid", req.getLoginId()));
+            CaSubscriptionRelation relation = (CaSubscriptionRelation)cr.uniqueResult();
+            if(relation != null) {
+                session.delete(relation);
+                tx.commit();
+                session.close();
+            } else {
+                response.setMessage("ATTEMPTED_TO_DELETE_NONEXISTENT_NC_SUBSCRIPTION");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            }
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+        return response;
+    }
+
     public List<GSubscriptionIdent> getSubscriptionIdents(String subscriptionIdent, String subscriptionDesc, String rStatus, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GSubscriptionIdent.class);

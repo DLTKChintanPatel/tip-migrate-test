@@ -1,4 +1,4 @@
-// LINT_TAG 6D4854539BD4F48FA44F08CEED7F81459ADD45BD1748A8214F49EC834ADC0820
+// LINT_TAG E5CCACF0326EF0DEBA4411F97A3235B2560D26F2D60572E92E652871D2DD4A12
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -77,7 +77,7 @@ public class CustomDataCaptureController {
         }
         return response;
     }
-    
+    @Loggable
     @RequestMapping(value = "/dataCapture/getAllElements", method = RequestMethod.PUT)
     public @ResponseBody CustomElementGetResponseDTO getElementsByCustomRecord(@RequestBody CustomElementGetRequestDTO request){
         CustomElementGetResponseDTO response = new CustomElementGetResponseDTO();

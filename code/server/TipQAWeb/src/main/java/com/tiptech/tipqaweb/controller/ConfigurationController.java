@@ -1,3 +1,4 @@
+// LINT_TAG 9E5CF2E1C375C1F45825C0A447899B1BB4B2E5555D1B62F97A3BF92C43AFEEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +9,6 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CapabilityCodesListResponseDTO;
 import com.tiptech.tipqaservices.dto.CodeCreateRequestDTO;
-import com.tiptech.tipqaservices.dto.CodeDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeUpdateResponseDTO;

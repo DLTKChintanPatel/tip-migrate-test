@@ -136,6 +136,12 @@ public class SfePwadmin  extends DomainBase {
     public void setAllowViewAllWorkOrderTime(String allowViewAllWorkOrderTime) {
         this.allowViewAllWorkOrderTime = allowViewAllWorkOrderTime;
     }
+
+    @Override
+    public String toString() {
+        return "SfePwadmin{" + "sfePwadminPk=" + sfePwadminPk + ", securityGroup=" + securityGroup + ", modSpecificHlp=" + modSpecificHlp + ", modSpecificMotd=" + modSpecificMotd + ", businessUnit=" + businessUnit + ", allowViewWorkOrderNotes=" + allowViewWorkOrderNotes + ", allowViewNonconformTab=" + allowViewNonconformTab + ", workAssignmentsByDept=" + workAssignmentsByDept + ", workAssignmentsSupBy=" + workAssignmentsSupBy + ", shopFloorInspection=" + shopFloorInspection + ", shopFloorManufacturing=" + shopFloorManufacturing + ", shopFloorOther=" + shopFloorOther + ", allowViewAllWorkOrderTime=" + allowViewAllWorkOrderTime + '}';
+    }
+    
     
 
 }

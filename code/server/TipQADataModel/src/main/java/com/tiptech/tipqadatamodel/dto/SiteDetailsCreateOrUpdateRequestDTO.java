@@ -1,3 +1,4 @@
+// LINT_TAG 8EA4793219411CA64772904AC29CEE35E2906B6BC6420F07E5FF6346BE4DB8D1
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;

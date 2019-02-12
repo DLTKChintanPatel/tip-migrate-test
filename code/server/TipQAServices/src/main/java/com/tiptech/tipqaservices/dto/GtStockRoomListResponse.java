@@ -24,4 +24,10 @@ public class GtStockRoomListResponse extends BaseDTO{
         this.gtAccess = gtAccess;
     }
 
+    @Override
+    public String toString() {
+        return "GtStockRoomListResponse{" + "gtAccess=" + gtAccess + '}';
+    }
+    
+
 }

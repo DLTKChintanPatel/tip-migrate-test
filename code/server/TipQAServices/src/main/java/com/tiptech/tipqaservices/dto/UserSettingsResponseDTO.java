@@ -17,5 +17,11 @@ public class UserSettingsResponseDTO extends BaseDTO {
         this.LData = LData;
         
     }
+
+    @Override
+    public String toString() {
+        return "UserSettingsResponseDTO{" + "LData=" + LData + '}';
+    }
+    
     
 }

@@ -734,5 +734,10 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/IpSampLevel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/IpMaster.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GSkillLevelOverride.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/CaSubscriptionRelation.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GInterfaceProfile.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GInterfaceProfileBu.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/DmCategoryExt.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GDepartmentToAprovalsExt.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

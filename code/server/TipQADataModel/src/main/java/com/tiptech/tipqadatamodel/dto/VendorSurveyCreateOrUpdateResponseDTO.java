@@ -1,3 +1,4 @@
+// LINT_TAG 8AFCD1D0E39EAE8B838AD5FB11C96F2D6ECD652CEA73AF3D34A3ABD95593D615
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;

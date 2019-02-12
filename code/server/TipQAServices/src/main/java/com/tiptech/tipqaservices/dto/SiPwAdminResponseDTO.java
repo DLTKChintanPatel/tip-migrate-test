@@ -32,5 +32,10 @@ public class SiPwAdminResponseDTO extends BaseDTO{
     public void setRiPwAdmin(RiPwadmin riPwAdmin) {
         this.riPwAdmin = riPwAdmin;
     }
+
+    @Override
+    public String toString() {
+        return "SiPwAdminResponseDTO{" + "psPwAdmin=" + psPwAdmin + ", riPwAdmin=" + riPwAdmin + '}';
+    }
     
 }

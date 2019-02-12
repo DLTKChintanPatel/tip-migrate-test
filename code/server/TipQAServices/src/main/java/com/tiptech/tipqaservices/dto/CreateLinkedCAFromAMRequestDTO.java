@@ -1,3 +1,4 @@
+// LINT_TAG 835DB2886BDA388CE54D5CEB3200EF78EBCFE2D70205B43B1170336418863FFC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +8,6 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.CalineD;
-import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
 import java.util.List;
 

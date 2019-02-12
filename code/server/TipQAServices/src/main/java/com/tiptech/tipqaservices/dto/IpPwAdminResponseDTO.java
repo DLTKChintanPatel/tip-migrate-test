@@ -27,4 +27,10 @@ public class IpPwAdminResponseDTO extends BaseDTO {
         this.ipPwadmin = ipPwadmin;
     }
 
+    
+    @Override
+    public String toString() {
+        return "IpPwAdminResponseDTO{" + "ipPwadmin=" + ipPwadmin + '}';
+    }
+
 }

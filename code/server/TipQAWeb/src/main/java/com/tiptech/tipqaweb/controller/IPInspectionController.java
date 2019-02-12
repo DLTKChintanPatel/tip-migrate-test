@@ -70,6 +70,7 @@ import com.tiptech.tipqaservices.service.IpToolUsageService;
 import com.tiptech.tipqaservices.service.ProcessCodeService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import org.springframework.web.bind.annotation.ResponseBody;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
@@ -444,7 +445,7 @@ public class IPInspectionController {
         }
         return resp;
     }
-    
+    @Loggable
     @RequestMapping(value = "ip/pwAdmin", method = RequestMethod.PUT)
     public @ResponseBody
     IpPwAdminResponseDTO getPwAdmin() {

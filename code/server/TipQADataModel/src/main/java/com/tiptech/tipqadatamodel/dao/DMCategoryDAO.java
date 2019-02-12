@@ -1,4 +1,4 @@
-// LINT_TAG B9EE3B754E0202E3EE5585A199309D524E7153D401A92AFD82388DEFB9C2E97
+// LINT_TAG 6A2EB711770ABFFA175948A719DCE445F84407BCF15AEC94760FAFC04A2C427D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,8 @@ package com.tiptech.tipqadatamodel.dao;
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
 import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,12 +21,9 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
-import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,68 +35,14 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class DMCategoryDAO extends BaseDAO {
 
-    @Autowired
-    private SessionFactory sessionFactory;
-    
+
 //    @Autowired
 //    private DmCatToApprovalDAO dmCatToApprovalDAO;
-
-    public boolean saveDMCategory(DmCategory dmCategory, boolean isNew) throws Throwable {
-        Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            if (isNew) {
-                session.save(dmCategory);
-//                for(DmCatToAprovals dmCatToAprovals: dmCatToAprovalsList){
-//                   session.save(dmCatToAprovals);
-//                }
-            } else {
-                session.update(dmCategory);
-            }
-            tx.commit();
-        } catch (Throwable e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            logger.error(e.getMessage());
-            throw (e);
-        }
-        return true;
-    }
-
-    public DmCategory getDMCategory(List<String> businessUnitList, long dmCategoryPk, String rstatus) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(DmCategory.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        if (StringUtils.isNotEmpty(rstatus)) {
-            cr.add(Restrictions.eq("RStatus", rstatus));
-        }
-        cr.add(Restrictions.eq("dmCategoryPk", dmCategoryPk));
-        DmCategory dmCategoryRecord = (DmCategory) cr.uniqueResult();
-        if (isNull(dmCategoryRecord)) {
-            return null;
-        }
-        return dmCategoryRecord;
-    }
-    
-    public DmCategory dmCategoryCheck(String dmCategory) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(DmCategory.class);
-        cr.add(Restrictions.eq("dmCategory", dmCategory));
-        
-        DmCategory dmCategoryRecord = (DmCategory) cr.uniqueResult();
-        if (isNull(dmCategoryRecord)) {
-            return null;
-        }
-        return dmCategoryRecord;
-    }
-
-    public List<DmCategory> getDMCategory(
+    //#DM CATEGORY CRUDE
+    public List<DmCategory> getDMCategoryList(
             List<String> businessUnitList,
             String dmCategory,
             String dmCategoryDesc,
-            String appliesToDmViewer,
             String rStatus) {
 
         List<DmCategory> dmCategoryList = null;
@@ -113,6 +58,9 @@ public class DMCategoryDAO extends BaseDAO {
              * Build Predicate List Begins
              */
             final List<Predicate> predicates = new ArrayList<>(6);
+            predicates.add(builder.equal(root.get("RStatus"), rStatus));
+            predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+
             if (!StringHelper.isNullorEmpty(dmCategory)) {
                 if (dmCategory.contains("%") || dmCategory.contains("_")) {
                     predicates.add(builder.like(root.<String>get("dmCategory"), dmCategory));
@@ -129,32 +77,85 @@ public class DMCategoryDAO extends BaseDAO {
                 }
             }
 
-            if (!StringHelper.isNullorEmpty(rStatus)) {
-                predicates.add(builder.equal(root.get("RStatus"), rStatus));
-            }
-
-            if (businessUnitList != null && !businessUnitList.isEmpty()) {
-                predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
-            }
             /**
              * Build Predicate List Ends
              */
             criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
             dmCategoryList = session.createQuery(criteria).getResultList();
-            
-            for(DmCategory dmCategoryObject:dmCategoryList){
-               Criteria cr = session.createCriteria(DmCatToAprovals.class); 
-              dmCatToAprovalsList =  cr.add(Restrictions.eq("dmCategory", dmCategoryObject.getDmCategory())).list(); 
+
+            for (DmCategory dmCategoryObject : dmCategoryList) {
+                Criteria cr = session.createCriteria(DmCatToAprovals.class);
+                dmCatToAprovalsList = cr.add(Restrictions.eq("dmCategory", dmCategoryObject.getDmCategory())).list();
                 dmCategoryObject.setDmCatToAprovalsList(dmCatToAprovalsList);
                 dmCategoryReturnList.add(dmCategoryObject);
             }
-            
-            
+
         } catch (Exception ex) {
             logger.error("Unable to load all fields from the database.", ex);
         }
 
         return dmCategoryList;
+    }
+
+    public BaseDTO deleteOrReactivateDmCategory(long dmCategoryPk) {
+        BaseDTO response = new BaseDTO();
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<DmCategory> criteria = builder.createQuery(DmCategory.class);
+        Root<DmCategory> root = criteria.from(DmCategory.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(root.get("dmCategoryPk"), dmCategoryPk));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<DmCategory> recordList = session.createQuery(criteria).getResultList();
+
+        if (!isNull(recordList) && !recordList.isEmpty()) {
+            DmCategory record = recordList.get(0);
+            if ("A".equals(record.getRStatus())) {
+                record.setRStatus("I");
+            } else {
+                record.setRStatus("A");
+            }
+            session.update(record);
+        } else {
+            response.setMessage("DM_CATEGORY_NOT_FOUND");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    public boolean saveDMCategory(DmCategory dmCategory, boolean isNew) throws Throwable {
+        saveOrUpdate(dmCategory);
+        return true;
+    }
+    //#END DM CATEGORY CRUDE
+
+    public DmCategory getDMCategory(List<String> businessUnitList, long dmCategoryPk, String rstatus) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(DmCategory.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        if (StringUtils.isNotEmpty(rstatus)) {
+            cr.add(Restrictions.eq("RStatus", rstatus));
+        }
+        cr.add(Restrictions.eq("dmCategoryPk", dmCategoryPk));
+        DmCategory dmCategoryRecord = (DmCategory) cr.uniqueResult();
+        if (isNull(dmCategoryRecord)) {
+            return null;
+        }
+        return dmCategoryRecord;
+    }
+
+    public DmCategory dmCategoryCheck(String dmCategory) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(DmCategory.class);
+        cr.add(Restrictions.eq("dmCategory", dmCategory));
+
+        DmCategory dmCategoryRecord = (DmCategory) cr.uniqueResult();
+        if (isNull(dmCategoryRecord)) {
+            return null;
+        }
+        return dmCategoryRecord;
     }
 
     public List<DmCategory> getDMCategoryList() {
@@ -165,13 +166,13 @@ public class DMCategoryDAO extends BaseDAO {
         try {
             Session session = sessionFactory.getCurrentSession();
             dmCategoryList = session.createQuery("from DmCategory").list();
-            for(DmCategory dmCategory:dmCategoryList){
-               Criteria cr = session.createCriteria(DmCatToAprovals.class); 
-              dmCatToAprovalsList =  cr.add(Restrictions.eq("dmCategory", dmCategory.getDmCategory())).list(); 
+            for (DmCategory dmCategory : dmCategoryList) {
+                Criteria cr = session.createCriteria(DmCatToAprovals.class);
+                dmCatToAprovalsList = cr.add(Restrictions.eq("dmCategory", dmCategory.getDmCategory())).list();
                 dmCategory.setDmCatToAprovalsList(dmCatToAprovalsList);
                 dmCategoryReturnList.add(dmCategory);
             }
-                         
+
         } catch (Exception ex) {
             logger.error("Unable to load all fields from the database.", ex);
         }

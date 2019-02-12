@@ -27,6 +27,7 @@ import com.tiptech.tipqaservices.dto.TestInspectSaveResponseDTO;
 import com.tiptech.tipqaservices.service.SupplierService;
 import com.tiptech.tipqaservices.service.TestInspectSaveService;
 import com.tiptech.tipqaservices.service.TestInspectService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import static com.tiptech.tipqaweb.controller.NonconformanceController.logger;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -213,6 +214,7 @@ public class TestInspectController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "sn/pwAdmin", method = RequestMethod.PUT)
     public @ResponseBody
     SnPwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {

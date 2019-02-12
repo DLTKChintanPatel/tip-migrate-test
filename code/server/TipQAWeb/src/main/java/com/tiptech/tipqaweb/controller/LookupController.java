@@ -1,4 +1,4 @@
-// LINT_TAG B1056FC41A9D5A95A1093AF53B06EEECE83A41C0271DAAF7ADB42C1A574B8125
+// LINT_TAG B669B6EF4747E671BD00908162E2AEF3E0D1231AC1A05B4613E7A95DE772A3B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -242,7 +242,7 @@ public class LookupController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "/find/Assignee", method = RequestMethod.PUT)
     public @ResponseBody FindAssigneeResponseDTO findAssigneeList(@RequestBody FindAssigneeRequestDTO req) throws Exception {
         FindAssigneeResponseDTO response = null;
@@ -290,6 +290,7 @@ public class LookupController {
         return response;
     }
     
+    @Loggable
     @RequestMapping(value = "/find/getLocationCodesBasedOnModule", method = RequestMethod.PUT)
     public LocationCodeResponseListDTO getLocationCodesListBasedOnModule(@RequestBody LocationCodeRequestDTO req) {
         LocationCodeResponseListDTO response = null;

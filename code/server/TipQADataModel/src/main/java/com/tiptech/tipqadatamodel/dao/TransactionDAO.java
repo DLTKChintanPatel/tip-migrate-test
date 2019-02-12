@@ -1,4 +1,4 @@
-// LINT_TAG 9F81B6E063C26FC571C8D54B8CB4883BC0E13ED09F2E93C95B5938983D1CF3F0
+// LINT_TAG 96884C3161676B6054A98C7D08FEE7A945CB6DF79FF7AFE558D4B9A0BFD5BEC1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.IpTransact;
@@ -65,10 +65,10 @@ public class TransactionDAO extends BaseDAO {
         query.setParameter("STEP_ORDER_SUB", stepOrderSub);
 //      BigDecimal quantity = (BigDecimal) query.uniqueResult();
         Object result = (Number)query.uniqueResult();
-        BigDecimal quantity = new BigDecimal(result.toString());
-        if (quantity == null) {
-            quantity = new BigDecimal(0L);
-        }   
+        BigDecimal quantity = new BigDecimal(0L);
+        if(result != null){
+            quantity = new BigDecimal(result.toString());
+        }  
         return quantity;
     }
 
@@ -93,9 +93,9 @@ public class TransactionDAO extends BaseDAO {
 
 //        BigDecimal dateCodeQty = (BigDecimal) query.uniqueResult();
         Object result = (Number)query.uniqueResult();
-        BigDecimal dateCodeQty = new BigDecimal(result.toString());
-        if (dateCodeQty == null) {
-            dateCodeQty = new BigDecimal(0L);
+        BigDecimal dateCodeQty = new BigDecimal(0L);
+        if (result != null) {
+            dateCodeQty = new BigDecimal(result.toString());
         }
         return dateCodeQty;
     }

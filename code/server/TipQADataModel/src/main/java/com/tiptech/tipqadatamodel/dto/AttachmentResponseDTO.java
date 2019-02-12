@@ -164,5 +164,11 @@ public class AttachmentResponseDTO extends BaseDTO {
     public void setDocViewed(String docViewed) {
         this.docViewed = docViewed;
     }
+
+    @Override
+    public String toString() {
+        return "AttachmentResponseDTO{" + "attachmentGrp=" + attachmentGrp + ", critAttachPk=" + critAttachPk + ", atSn=" + atSn + ", atRev=" + atRev + ", filename=" + filename + ", storeFile=" + storeFile + ", attachment=" + attachment + ", businessUnit=" + businessUnit + ", storeDoc=" + storeDoc + ", dmsn=" + dmsn + ", proprietary=" + proprietary + ", dmsnBusinessUnit=" + dmsnBusinessUnit + ", docRev=" + docRev + ", docViewed=" + docViewed + '}';
+    }
+    
     
 }

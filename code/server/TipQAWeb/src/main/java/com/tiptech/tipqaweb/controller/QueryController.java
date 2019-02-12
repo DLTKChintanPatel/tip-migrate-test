@@ -14,6 +14,7 @@ import com.tiptech.tipqaservices.dto.QuerySetupResponseDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedResponseDTO;
 import com.tiptech.tipqaservices.service.QueryService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,6 +39,7 @@ public class QueryController {
     public QueryController() { 
     }
     
+    @Loggable
     @RequestMapping(value = "query/getQuerySetup", method = RequestMethod.PUT)
     public QuerySetupResponseDTO getQuerySetup(@RequestBody QuerySetupRequestDTO req) {
         QuerySetupResponseDTO response = null;

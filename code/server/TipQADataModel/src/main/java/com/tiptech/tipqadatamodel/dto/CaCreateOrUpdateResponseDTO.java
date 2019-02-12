@@ -1,3 +1,4 @@
+// LINT_TAG 3751569187DBDB2FEA3EEF8687CF3D79D9F1EE267F3F54BAF64996AE5D607148
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,12 +7,6 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.CaCategory;
-import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
-import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
-import com.tiptech.tipqadatamodel.domain.CaTypeHist;
-import com.tiptech.tipqadatamodel.domain.CalineCaCo;
-import com.tiptech.tipqadatamodel.domain.CalineCls;
-import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;

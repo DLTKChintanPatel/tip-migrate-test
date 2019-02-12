@@ -1,4 +1,4 @@
-// LINT_TAG 647835CE54FB1B135A166693D869B66734BA3FA7CC1E334CD06EED9E7C5EFD6F
+// LINT_TAG DE78E567E6CFE331F95438FBB8063AABB20C5517993BDC45A985AF3F457D56CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,8 @@ import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GEmailMsg;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
+import com.tiptech.tipqadatamodel.dto.CaSubscriptionInfoDTO;
+import com.tiptech.tipqadatamodel.dto.CaSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.ChSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionInfoDTO;
@@ -210,6 +212,14 @@ public class EmailService {
                                                 whoRespEmail, loginId, whoByFormattedName, whoByEmail, memoText, mtsn);
             
         } else if ("CA".equalsIgnoreCase(module)){
+            CaSubscriptionListRequestDTO req = new CaSubscriptionListRequestDTO();
+            req.setCasn(docSn);
+            req.setBusinessUnit(businessUnit);
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+            List<CaSubscriptionInfoDTO> subscriptions = subscriptionDAO.getCaSubscriptionList(req, businessUnits);
+            for(CaSubscriptionInfoDTO subscription : subscriptions) {
+                extraRecipients.add(subscription.getLoginId());
+            }
             messageText = generateCaEmailText(documentNumber, status, businessUnit, whoResp, whoRespFormattedName,
                                                 whoRespEmail, loginId, whoByFormattedName, whoByEmail, dateResponseDue,
                                    dateExtended, dateActionDue);

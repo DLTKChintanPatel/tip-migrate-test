@@ -12,6 +12,7 @@ import com.tiptech.tipqaservices.dto.UserSettingsGenericRequestDTO;
 import com.tiptech.tipqaservices.dto.UserSettingsRequestDTO;
 import com.tiptech.tipqaservices.dto.UserSettingsResponseDTO;
 import com.tiptech.tipqaservices.service.UserSettingsService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -69,7 +70,7 @@ public class UserSettingsController {
         }
         return response;
     }
-    
+    @Loggable
     @RequestMapping(value = "web/getMRUItems", method = RequestMethod.PUT)
     public @ResponseBody
     UserSettingsResponseDTO getMRUItems(@RequestBody UserSettingsRequestDTO req) {

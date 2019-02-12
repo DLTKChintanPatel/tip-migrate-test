@@ -1,3 +1,4 @@
+// LINT_TAG 57621882A83F1198B04A88A9D7546898333620EE890122CB06BF76B21D0F2511
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.interfaces.TipQADataModelIF;
@@ -8,6 +9,14 @@ public class WorkOrderCompleteRequest implements TipQADataModelIF {
 
     private String businessUnit;
     private String orderNum;
+
+    public WorkOrderCompleteRequest() {
+    }
+
+    public WorkOrderCompleteRequest(String businessUnit, String orderNum) {
+        this.businessUnit = businessUnit;
+        this.orderNum = orderNum;
+    }
 
     public String getBusinessUnit() {
         return businessUnit;

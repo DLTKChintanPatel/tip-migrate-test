@@ -1,4 +1,4 @@
-// LINT_TAG 16D136C679FAD629077D075E72543D6C5F57A633695309054FDD681723763ADE
+// LINT_TAG 351B41EEAF5F971E12AEA41591FC62CD283F7D9CC4DBE11B67FDF36191B99EE3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -453,7 +453,7 @@ public class NonconformanceController {
         }
         return response;
     }
-
+    @Loggable
     @RequestMapping(value = "/Nonconformances/DefectCodes", method = RequestMethod.PUT)
     public @ResponseBody
     List<DefectCodeResponseDTO> getDefectCodes(@RequestBody SimpleCodeRequestDTO aRequest) {
@@ -727,6 +727,22 @@ public class NonconformanceController {
         try {
             if (req != null && req.validate()) {
                 response = nonconformanceService.getNcTypesToCreate(req);
+            }
+        } catch (Exception e) {
+            response = new NcTypeListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/nc/getNcTypeListForChildrenAndParentBU", method = RequestMethod.PUT)
+    public @ResponseBody
+    NcTypeListResponseDTO getNcTypeListForChildrenAndParentBU(@RequestBody NcTypeRequestDTO req) {
+        NcTypeListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.getNcTypeListForChildrenAndParentBU(req);
             }
         } catch (Exception e) {
             response = new NcTypeListResponseDTO();

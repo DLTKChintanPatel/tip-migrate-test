@@ -1,4 +1,4 @@
-// LINT_TAG 3BD6F915111B2BCA1987E53CC3E1B82E0BC65E75C4DF4DC491260CBC23ADC7B3
+// LINT_TAG 920EE2BFBDF82743E58ECF6C5314DD871934549D121B1D407A13CDA696079553
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,6 +51,10 @@ import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeSaveUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToApprovalGroupDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToApprovalGroupListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToApprovalGroupListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToApprovalGroupSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCaTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCaTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCaTypeSaveUpdateRequestDTO;
@@ -59,6 +63,26 @@ import com.tiptech.tipqaservices.dto.ChTypeToCauseCodeDeleteDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCauseCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCauseCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCauseCodeSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToComplaintDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToComplaintListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToComplaintListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToComplaintSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProductGroupDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProductGroupListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProductGroupListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProductGroupSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProductSubgroupDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProductSubgroupListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProductSubgroupListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProductSubgroupSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProgramDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProgramListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProgramListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProgramSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToSourceDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToSourceListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToSourceListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToSourceSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintCodeForChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintHandlingDTO;
 import com.tiptech.tipqaservices.dto.GetChLetterTypeListResponseDTO;
@@ -124,7 +148,7 @@ public class ComplaintHandlingController {
         
         return response;
     }
-    
+    @Loggable
     @RequestMapping(value = "ch/pwAdmin", method = RequestMethod.PUT)
     public @ResponseBody ChPwadminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
         ChPwadminResponseDTO response = null;
@@ -674,6 +698,276 @@ public class ComplaintHandlingController {
         try {
             if (request != null && request.validate()) {
                 response = complaintHandlingService.deleteChTypeToCauseCode(request);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/getChTypeToApprovalGroupList", method = RequestMethod.PUT)
+    public ChTypeToApprovalGroupListResponseDTO getChTypeToApprovalGroupList(@RequestBody ChTypeToApprovalGroupListRequestDTO request) {
+        ChTypeToApprovalGroupListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.getChTypeToApprovalGroupList(request);
+            }
+        } catch (Exception e) {
+            response = new ChTypeToApprovalGroupListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/saveUpdateChTypeToApprovalGroup", method = RequestMethod.PUT)
+    public ChTypeToApprovalGroupListResponseDTO saveUpdateChTypeToApprovalGroup(@RequestBody ChTypeToApprovalGroupSaveUpdateRequestDTO request) {
+        ChTypeToApprovalGroupListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.saveUpdateChTypeToApprovalGroup(request);
+            }
+        } catch (Exception e) {
+            response = new ChTypeToApprovalGroupListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/deleteChTypeToApprovalGroup", method = RequestMethod.PUT)
+    public BaseDTO deleteChTypeToApprovalGroup(@RequestBody ChTypeToApprovalGroupDeleteRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.deleteChTypeToApprovalGroup(request);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/getChTypeToComplaintList", method = RequestMethod.PUT)
+    public ChTypeToComplaintListResponseDTO getChTypeToComplaintList(@RequestBody ChTypeToComplaintListRequestDTO request) {
+        ChTypeToComplaintListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.getChTypeToComplaintList(request);
+            }
+        } catch (Exception e) {
+            response = new ChTypeToComplaintListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/saveUpdateChTypeToComplaint", method = RequestMethod.PUT)
+    public ChTypeToComplaintListResponseDTO saveUpdateChTypeToComplaint(@RequestBody ChTypeToComplaintSaveUpdateRequestDTO request) {
+        ChTypeToComplaintListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.saveUpdateChTypeToComplaint(request);
+            }
+        } catch (Exception e) {
+            response = new ChTypeToComplaintListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/deleteChTypeToComplaint", method = RequestMethod.PUT)
+    public BaseDTO deleteChTypeToComplaint(@RequestBody ChTypeToComplaintDeleteRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.deleteChTypeToComplaint(request);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/getChTypeToSourceList", method = RequestMethod.PUT)
+    public ChTypeToSourceListResponseDTO getChTypeToSourceList(@RequestBody ChTypeToSourceListRequestDTO request) {
+        ChTypeToSourceListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.getChTypeToSourceList(request);
+            }
+        } catch (Exception e) {
+            response = new ChTypeToSourceListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/saveUpdateChTypeToSource", method = RequestMethod.PUT)
+    public ChTypeToSourceListResponseDTO saveUpdateChTypeToSource(@RequestBody ChTypeToSourceSaveUpdateRequestDTO request) {
+        ChTypeToSourceListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.saveUpdateChTypeToSource(request);
+            }
+        } catch (Exception e) {
+            response = new ChTypeToSourceListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/deleteChTypeToSource", method = RequestMethod.PUT)
+    public BaseDTO deleteChTypeToSource(@RequestBody ChTypeToSourceDeleteRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.deleteChTypeToSource(request);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/getChTypeToProgramList", method = RequestMethod.PUT)
+    public ChTypeToProgramListResponseDTO getChTypeToProgramList(@RequestBody ChTypeToProgramListRequestDTO request) {
+        ChTypeToProgramListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.getChTypeToProgramList(request);
+            }
+        } catch (Exception e) {
+            response = new ChTypeToProgramListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/saveUpdateChTypeToProgram", method = RequestMethod.PUT)
+    public ChTypeToProgramListResponseDTO saveUpdateChTypeToProgram(@RequestBody ChTypeToProgramSaveUpdateRequestDTO request) {
+        ChTypeToProgramListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.saveUpdateChTypeToProgram(request);
+            }
+        } catch (Exception e) {
+            response = new ChTypeToProgramListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/deleteChTypeToProgram", method = RequestMethod.PUT)
+    public BaseDTO deleteChTypeToProgram(@RequestBody ChTypeToProgramDeleteRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.deleteChTypeToProgram(request);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/getChTypeToProductGroupList", method = RequestMethod.PUT)
+    public ChTypeToProductGroupListResponseDTO getChTypeToProductGroupList(@RequestBody ChTypeToProductGroupListRequestDTO request) {
+        ChTypeToProductGroupListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.getChTypeToProductGroupList(request);
+            }
+        } catch (Exception e) {
+            response = new ChTypeToProductGroupListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/saveUpdateChTypeToProductGroup", method = RequestMethod.PUT)
+    public ChTypeToProductGroupListResponseDTO saveUpdateChTypeToProductGroup(@RequestBody ChTypeToProductGroupSaveUpdateRequestDTO request) {
+        ChTypeToProductGroupListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.saveUpdateChTypeToProductGroup(request);
+            }
+        } catch (Exception e) {
+            response = new ChTypeToProductGroupListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/deleteChTypeToProductGroup", method = RequestMethod.PUT)
+    public BaseDTO deleteChTypeToProductGroup(@RequestBody ChTypeToProductGroupDeleteRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.deleteChTypeToProductGroup(request);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/getChTypeToProductSubgroupList", method = RequestMethod.PUT)
+    public ChTypeToProductSubgroupListResponseDTO getChTypeToProductSubgroupList(@RequestBody ChTypeToProductSubgroupListRequestDTO request) {
+        ChTypeToProductSubgroupListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.getChTypeToProductSubgroupList(request);
+            }
+        } catch (Exception e) {
+            response = new ChTypeToProductSubgroupListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/saveUpdateChTypeToProductSubgroup", method = RequestMethod.PUT)
+    public ChTypeToProductSubgroupListResponseDTO saveUpdateChTypeToProductSubgroup(@RequestBody ChTypeToProductSubgroupSaveUpdateRequestDTO request) {
+        ChTypeToProductSubgroupListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.saveUpdateChTypeToProductSubgroup(request);
+            }
+        } catch (Exception e) {
+            response = new ChTypeToProductSubgroupListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/deleteChTypeToProductSubgroup", method = RequestMethod.PUT)
+    public BaseDTO deleteChTypeToProductSubgroup(@RequestBody ChTypeToProductSubgroupDeleteRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.deleteChTypeToProductSubgroup(request);
             }
         } catch (Exception e) {
             response = new BaseDTO();

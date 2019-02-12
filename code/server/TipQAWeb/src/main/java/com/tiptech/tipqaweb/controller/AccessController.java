@@ -47,6 +47,7 @@ import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SfePwAdminResponseDTO;
 import com.tiptech.tipqaservices.service.AccessService;
 import com.tiptech.tipqaservices.service.UserService;
+import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -421,7 +422,8 @@ public class AccessController {
 
         return response;
     }
-
+    
+    @Loggable
     @RequestMapping(value = "/ac/pwAdmin", method = RequestMethod.PUT)
     public @ResponseBody
     AcPwadminResponseDTO getAcPwadmin(@RequestBody pwAdminRequestDTO request) {

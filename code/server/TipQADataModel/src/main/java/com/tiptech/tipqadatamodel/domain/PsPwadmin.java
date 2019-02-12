@@ -72,6 +72,11 @@ public class PsPwadmin  extends DomainBase {
         this.allowCreateSi = allowCreateSi;
     }
 
+    @Override
+    public String toString() {
+        return "PsPwadmin{" + "psPwadminPk=" + psPwadminPk + ", securityGroup=" + securityGroup + ", businessUnit=" + businessUnit + ", allowCreateNc=" + allowCreateNc + ", allowCreateCa=" + allowCreateCa + ", allowCreateSi=" + allowCreateSi + '}';
+    }
+
 
 
 

@@ -62,4 +62,10 @@ public class SimpleCodeRequestDTO extends BaseDTO {
         return result;
     }
 
+    @Override
+    public String toString() {
+        return "SimpleCodeRequestDTO{" + "loginid=" + loginid + ", businessUnit=" + businessUnit + ", useRelation=" + useRelation + ", typeCode=" + typeCode + '}';
+    }
+    
+
 }

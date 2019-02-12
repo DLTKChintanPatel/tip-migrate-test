@@ -1,3 +1,4 @@
+// LINT_TAG 70CF759E84954CF8358602C4E783427D7115443E184EFB2E7578E25A68480688
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.CaAppr;

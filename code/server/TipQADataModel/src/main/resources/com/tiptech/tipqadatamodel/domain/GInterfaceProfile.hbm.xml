@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Feb 06, 2019 3:32:34 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GInterfaceProfile" optimistic-lock="version" table="G_INTERFACE_PROFILE">
+        <comment>Interface Profile Master table.</comment>
+<!--        <id name="profileId" type="long">
+            <column name="PROFILE_ID" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">G_INTERFACE_PROFILE_SEQ</param>
+            </generator>
+        </id>-->
+        <composite-id>
+            <key-property name="profileName" type="string">
+                <column length="20" name="PROFILE_NAME" not-null="true">
+                    <comment>Profile Name for the Host ERP database.</comment>
+                </column>
+            </key-property>
+        </composite-id>
+        <property name="serviceType" type="string">
+            <column length="20" name="SERVICE_TYPE" not-null="true">
+                <comment>Interface Type of the ERP system.</comment>
+            </column>
+        </property>
+        <property name="mrpVersion" type="string">
+            <column length="20" name="MRP_VERSION">
+                <comment>Version of MRP System: The principle version of the host MRP/ERP system to which TIPQA(TM) is interfaced. This field is updated as new releases of the
+                    product are installed along with updates to the interface programs</comment>
+            </column>
+        </property>
+        <property name="interfaceDbType" type="string">
+            <column length="20" name="INTERFACE_DB_TYPE" not-null="true"/>
+        </property>
+        <property name="dbDriver" type="string">
+            <column length="100" name="DB_DRIVER" not-null="true"/>
+        </property>
+        <property name="dbConnUrl" type="string">
+            <column length="100" name="DB_CONN_URL" not-null="true"/>
+        </property>
+        <property name="schemaName" type="string">
+            <column length="20" name="SCHEMA_NAME"/>
+        </property>
+        <property name="schemaPassword" type="string">
+            <column length="20" name="SCHEMA_PASSWORD">
+                <comment>A user-defined password string of alpha numeric characters that begins with an alpha character and contains 3 to 8 characters. The hashed value is stored 
+                    in ERP system for the corresponding schema name.</comment>
+            </column>
+        </property>
+        <property name="revisedBy" type="string">
+            <column length="8" name="REVISED_BY" not-null="true">
+                <comment>Revised By: The Login ID of the person who made the revision.</comment>
+            </column>
+        </property>
+        <property name="dateRevised" type="timestamp">
+            <column length="7" name="DATE_REVISED" not-null="true">
+                <comment>Date/Time the record has been modified by a user or system.</comment>
+            </column>
+        </property>
+    </class>
+</hibernate-mapping>
