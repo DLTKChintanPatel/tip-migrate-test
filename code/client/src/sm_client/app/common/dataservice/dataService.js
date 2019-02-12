@@ -6401,6 +6401,18 @@ class DataService {
         return this.doPut('gd/updateGDepartmentToApprovalList', params);
     }
 
+    getInterFaceProfile(params) {
+        return this.doPut('interface/getProfiles', params);
+    }
+
+    saveInterFaceProfile(params) {
+        return this.doPut('interface/saveProfile', params);
+    }
+
+    deleteInterFaceProfile(params) {
+        return this.doPut('interface/deleteProfile', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
