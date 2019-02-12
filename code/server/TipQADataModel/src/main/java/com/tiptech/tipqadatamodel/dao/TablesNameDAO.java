@@ -238,10 +238,10 @@ public class TablesNameDAO {
                     }
                     else{
                     switch (columnType) {
-                        case "VARCHAR2":
+                        case "VARCHAR2": case "NVARCHAR":
                             Pstmt.setString(i, csvData);
                             break;
-                        case "NUMBER":
+                        case "NUMBER": case "NUMERIC":
                             Integer number=convertToInt(csvData);
                             if(number==null){
                                 Pstmt.setObject(i,number);
@@ -250,7 +250,7 @@ public class TablesNameDAO {
                             }
                             //int result = Integer.parseInt(csvData);                            
                             break;
-                        case "DATE":
+                        case "DATE": case "DATETIME":
                             if("null".equals(csvData)){
                               // Date date =null; 
                                Pstmt.setDate(i, null); 
