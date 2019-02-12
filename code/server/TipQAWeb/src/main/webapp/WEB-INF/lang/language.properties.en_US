@@ -9151,4 +9151,7 @@ BUYOFF_NC_QTY = Buyoff NC Qty
 BUYOFF_NC_LETTER = Buyoff NC Letter
 BUYOFF_NC_NUMBER = Buyoff NC Number
 DEFECT_INFORMATION = Defect Information
-RETEST_INSPECTION = Retest InspectionADD_SERIAL_NUMBERS_TO_WORK_ORDER = Add Serial Numbers to a Work Order
+RETEST_INSPECTION = Retest Inspection
+ADD_SERIAL_NUMBERS_TO_WORK_ORDER = Add Serial Numbers to a Work Order
+DATE_FROM_IS_AFTER_DATE_TO = Date From cannot be after Date To. Please re-enter.
+RESULT_EXCEEDED_MAX_RECORD_COUNT = The query results exceeded the maximum record count. All records were not retrived. You may want to refine your query parameters and requery.

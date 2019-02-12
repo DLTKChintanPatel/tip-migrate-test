@@ -810,9 +810,11 @@ public class TrainingManagementService {
         return response;
     }
     
-    public TmPersonnelMasterQueryListResponseDTO getPersonnelMasterQueryResultList(TmPersonnelMasterQueryListRequestDTO req) {
+    public TmPersonnelMasterQueryListResponseDTO getPersonnelMasterQueryResultList(TmPersonnelMasterQueryListRequestDTO req) throws Exception {
         TmPersonnelMasterQueryListResponseDTO response = new TmPersonnelMasterQueryListResponseDTO();
-        List<TmPersonnelDTO> tmPersonnelDTOList =  trainingManagementDAO.getPersonnelMasterQueryResult(req);
+        TmPwadmin tmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), TmPwadmin.class);
+        //TODO: Get personnel ID. Need to ask Jim
+        List<TmPersonnelDTO> tmPersonnelDTOList =  trainingManagementDAO.getPersonnelMasterQueryResult(req, tmPwadmin.getPersonnelAccess(), req.getBusinessUnit(), userInfo.getLoginId(), null, userInfo.getDeptResp());
         if(tmPersonnelDTOList.size() > 0){
             List<TmPersonnelDTO> resultList = new ArrayList<>();
             for(TmPersonnelDTO tmPersonnelDTO: tmPersonnelDTOList){
@@ -902,8 +904,9 @@ public class TrainingManagementService {
         trainingManagementDAO.saveUpdateObject(tmPersonnelBum);
         TmPersonnelMasterQueryListRequestDTO tmPersonnelMasterQueryListRequestDTO = new TmPersonnelMasterQueryListRequestDTO();
         BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnelMasterQueryListRequestDTO);
+        TmPwadmin tmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), TmPwadmin.class);
         
-        List<TmPersonnelDTO> tmPersonnelDTOList =  trainingManagementDAO.getPersonnelMasterQueryResult(tmPersonnelMasterQueryListRequestDTO);
+        List<TmPersonnelDTO> tmPersonnelDTOList =  trainingManagementDAO.getPersonnelMasterQueryResult(tmPersonnelMasterQueryListRequestDTO,  tmPwadmin.getPersonnelAccess(), request.getBusinessUnit(), userInfo.getLoginId(), null, userInfo.getDeptResp());
         response.setTmPersonnelDTO(tmPersonnelDTOList);
         return response;
     }

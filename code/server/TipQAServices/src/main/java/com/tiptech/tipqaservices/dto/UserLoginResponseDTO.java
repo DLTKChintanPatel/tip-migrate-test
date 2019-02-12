@@ -367,7 +367,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     public void setLicenseInfo(LicenseResponseDTO licenseInfo) {
         this.licenseInfo = licenseInfo;
     }
-    
+  
     @Override
     public String toString() {
         StringBuilder strBu = new StringBuilder(100)

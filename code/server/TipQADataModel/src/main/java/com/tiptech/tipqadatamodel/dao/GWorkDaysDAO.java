@@ -28,7 +28,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "GWorkDaysDAO")
 @Transactional
-public class GWorkDaysDAO {
+public class GWorkDaysDAO extends BaseDAO{
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -177,4 +177,5 @@ public class GWorkDaysDAO {
 
         return workingHours;
     }
+    
 }

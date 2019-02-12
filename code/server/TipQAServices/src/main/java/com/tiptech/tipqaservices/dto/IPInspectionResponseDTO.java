@@ -40,6 +40,7 @@ public class IPInspectionResponseDTO extends BaseDTO {
     private List<String> userAcceptedWarnings;
     private ipDuplicateDTO duplicateWarning;
     private boolean isFromSfe;
+    private Boolean isInitiating;
     
     //added for for grid of processCode's
     private List<IpRecordToProcDTO> processCodeRel;
@@ -182,6 +183,14 @@ public class IPInspectionResponseDTO extends BaseDTO {
 
     public void setDuplicateWarning(ipDuplicateDTO duplicateWarning) {
         this.duplicateWarning = duplicateWarning;
+    }
+
+    public Boolean getIsInitiating() {
+        return isInitiating;
+    }
+
+    public void setIsInitiating(Boolean isInitiating) {
+        this.isInitiating = isInitiating;
     }
     
     
