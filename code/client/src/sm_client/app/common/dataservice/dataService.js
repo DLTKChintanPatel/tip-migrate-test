@@ -1,4 +1,4 @@
-// LINT_TAG 51F7BE066E89F3EE0899017E16B8F04772C6A52FCEFC3E03A8CBA52D822E710D
+// LINT_TAG 2B1F43C0C1462F6C3A9202BA273D47C4FBB05C83A9265C4057AD3ACED697FB5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6299,6 +6299,16 @@ class DataService {
 
     saveOrUpdateShopFloorExecutionModule(params) {
         return this.doPut('saveshopfloorexecutionmoduledata', params);
+    }
+
+    getDMCatToApprovalList(params) {
+        return this.doPut('dm/getDMCatToApprovalList', params);
+    }
+    updateDMCatToApproval(params) {
+        return this.doPut('dm/updateDMCatToApproval', params);
+    }
+    deleteDMCatToApprovalRecord(params) {
+        return this.doPut('dm/deleteDMCatToApprovalRecord', params);
     }
 
     static factory($q, $http, restService) {

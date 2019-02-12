@@ -92,7 +92,7 @@ class DMCategoryController extends ComponentController {
                     this.dmCategoryService
                         .deleteOrReactivateDmCategory(record).then(response => {
                             if (response.message) {
-                                let warningMessage = data.message;
+                                let warningMessage = response.message;
                                 this.messageDialogBoxService.show(warningMessage,
                                     this.enums.MESSAGE_DIALOG_BOX.OK)
                             }

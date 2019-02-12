@@ -1,21 +1,37 @@
-<div id="reporting" class=" white-bk" style="padding:20px">
+<style>
+    .approval-notification-grid-container {
+        padding: 16px;
+    }
 
+    .approval-notification-grid-container legend {
+        font-size: 18px !important;
+    }
+
+    .approval-notification-nav-bar {
+        padding-right: 24px !important;
+        padding-bottom: 24px !important;
+    }
+</style>
+<div id="reporting" class=" white-bk" style="padding:20px">
     <div class="row">
         <div class="col-md-4 col-sm-6">
             <div class="equal-margin form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_CATEGORY_CODE}}">{{vm.vari[0].DM_CATEGORY_CODE}}</label>
-                <input type="text" class="form-control" ng-disabled="vm.disabledState.dmCategory" class="form-control input-sm"
-                    ng-model="vm.record.dmCategory" ng-change="vm.valueChanged()" capitalize="true">
+                <label class="wrap-lablel"
+                    ng-attr-title="{{vm.vari[0].DM_CATEGORY_CODE}}">{{vm.vari[0].DM_CATEGORY_CODE}}</label>
+                <input type="text" class="form-control" ng-disabled="vm.disabledState.dmCategory"
+                    class="form-control input-sm" ng-model="vm.record.dmCategory" ng-change="vm.valueChanged()"
+                    capitalize="true">
             </div>
             <div class="equal-margin form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-disabled="vm.disabledState.dmCategoryDesc" class="form-control input-sm"
-                    ng-model="vm.record.dmCategoryDesc" ng-change="vm.valueChanged()">
+                <input type="text" class="form-control" ng-disabled="vm.disabledState.dmCategoryDesc"
+                    class="form-control input-sm" ng-model="vm.record.dmCategoryDesc" ng-change="vm.valueChanged()">
             </div>
             <div class="equal-margin form-group"></div>
             <div class="row">
                 <div class="col-md-6 col-sm-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                    <label class="wrap-lablel"
+                        ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly>
                 </div>
             </div>
@@ -24,13 +40,52 @@
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin form-group-checkbox pl128 active-box">
-                <div id="" dx-check-box='{value: undefined, disabled:"vm.disabledState.appliesToDmViewer"}' 
-                ng-change="vm.checkBoxToggled()"
-                ng-model="vm.record.appliesToDmViewer"></div>&nbsp;
-                <label ng-attr-title="{{vm.vari[0].ALLOW_DM_CATEGORY_CODE_ON_THE_AVAILABLE_ON_DM_VIEWER_QUERY_DROPDOWN}}">
+                <div id="" dx-check-box='{value: undefined, disabled:"vm.disabledState.appliesToDmViewer"}'
+                    ng-change="vm.checkBoxToggled()" ng-model="vm.record.appliesToDmViewer"></div>&nbsp;
+                <label
+                    ng-attr-title="{{vm.vari[0].ALLOW_DM_CATEGORY_CODE_ON_THE_AVAILABLE_ON_DM_VIEWER_QUERY_DROPDOWN}}">
                     {{vm.vari[0].ALLOW_DM_CATEGORY_CODE_ON_THE_AVAILABLE_ON_DM_VIEWER_QUERY_DROPDOWN}}
                 </label>
             </div>
         </div>
     </div>
+    <div class="row approval-notification-grid-container">
+        <fieldset class="scheduler-border">
+            <legend class="scheduler-border">{{vm.vari[0].APPROVALS_NOTIFICATION}}</legend>
+            <div class="row">
+                <div class="text-right approval-notification-nav-bar">
+                    <button class="btn" title="Beginning" ng-disabled="vm.disableBtn.First"
+                        ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button class="btn" title="Back" ng-disabled="vm.disableBtn.Prev" ng-click="vm.prevRecord()">
+                        <i class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button class="btn" title="Forward" ng-disabled="vm.disableBtn.Next" ng-click="vm.nextRecord()">
+                        <i class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button class="btn" title="End" ng-disabled="vm.disableBtn.Last" ng-click="vm.lastRecord()">
+                        <i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    <button class="btn" title="New" ng-disabled="vm.disableBtn.New" ng-hide="vm.hideBtn.New"
+                        ng-click="vm.newRecord()">
+                        <i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button class="btn" title="Delete" ng-disabled="vm.disableBtn.Delete" ng-hide="vm.hideBtn.Delete"
+                        ng-click="vm.deleteRecord()">
+                        <i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button class="btn" title="Save" ng-disabled="vm.disableBtn.Accept" ng-hide="vm.hideBtn.Accept"
+                        ng-click="vm.acceptChange()">
+                        <i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button class="btn" title="Cancel" ng-disabled="vm.disableBtn.Cancel" ng-hide="vm.hideBtn.Cancel"
+                        ng-click="vm.cancelChange()">
+                        <i class="glyphicon glyphicon-remove noMargin"></i></button>
+                </div>
+            </div>
+            <div>
+                <tipgrid gridcontainer="vm.gridParameters.containerName" gridconfig="vm.gridParameters.gridConfig"
+                    stategenericname="vm.gridParameters.stateGenericName"
+                    selectedgridlayoutconfig="vm.gridParameters.selectedgridlayoutconfig" lang="vm.gridParameters.lang"
+                    securitygroups="vm.gridParameters.securityGroups" savestate="vm.gridParameters.savestate"
+                    deletestate="vm.gridParameters.deletestate" pagescope="vm" , results="vm.gridData">
+            </div>
+        </fieldset>
+    </div>
 </div>
+<span ng-click="vm.openReassignFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
