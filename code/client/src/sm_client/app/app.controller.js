@@ -3268,6 +3268,12 @@ class AppController extends ComponentController {
                                 "url": "app.accesscontrol.globalproductparameters.globalproductparametersactivation",
                                 "isVisible": this.userCanViewPage('ACfrmGSetup332'),
                                 "accessType": this.userData.menuAccessMap.ACfrmGSetup332 ? this.userData.menuAccessMap.ACfrmGSetup332.accessType : "N"
+                            },
+                            {
+                                "name": lang.WORK_DAY,
+                                "url": "app.accesscontrol.workdaysetup",
+                                "isVisible": this.userCanViewPage('ACfrmGWorkDays332'),
+                                "accessType": this.userData.menuAccessMap.ACfrmGWorkDays332 ? this.userData.menuAccessMap.ACfrmGWorkDays332.accessType : "N"
                             }]
                         }]
                     }
