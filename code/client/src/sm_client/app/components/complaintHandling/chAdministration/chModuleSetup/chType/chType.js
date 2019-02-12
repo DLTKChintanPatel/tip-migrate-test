@@ -1,4 +1,4 @@
-// LINT_TAG 7B217C6CB011A2F8465A9134584A4E324A9E112760C1913B3A3588703A8380BD
+// LINT_TAG 8FB7E5D7130135192B2C4564378126D5335CD08163E276B08AEB3F528C300621
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -24,6 +24,7 @@ import chTypeComments from './chTypeComments/chTypeComments';
 import chTypeRelations from './chTypeRelations/chTypeRelations';
 import chTypeRelCaType from './chTypeRelations/chTypeRelCaType/chTypeRelCaType';
 import chTypeRelCauseCode from './chTypeRelations/chTypeRelCauseCode/chTypeRelCauseCode';
+import chTypeRelSourceCode from './chTypeRelations/chTypeRelSourceCode/chTypeRelSourceCode';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 let chType = angular.module('app.chType', [
@@ -42,6 +43,7 @@ let chType = angular.module('app.chType', [
         chTypeRelations.name,
         chTypeRelCaType.name,
         chTypeRelCauseCode.name,
+        chTypeRelSourceCode.name,
         messageDialogBox.name
     ])
     .config(($stateProvider, $urlRouterProvider)=>{
