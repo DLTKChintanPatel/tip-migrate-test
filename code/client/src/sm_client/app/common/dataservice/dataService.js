@@ -1,4 +1,4 @@
-// LINT_TAG 2E02CC67012C6BF4763AEA4BFF5C7F411DDE37375B62B05556CA472404BC5562
+// LINT_TAG 5F154496526C7F90C6364B2338769AC31BB5E5379C503057CF17CD4E5B491E06
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6363,6 +6363,10 @@ class DataService {
 
     checkRepairOrderClose(params) {
         return this.doPut('cm/checkRepairOrderClose', params);
+    }
+
+    getDmRecord(params) {
+        return this.doPut('dm/get', params);
     }
 
     static factory($q, $http, restService) {

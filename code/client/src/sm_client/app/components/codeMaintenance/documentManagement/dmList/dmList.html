@@ -1,5 +1,26 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
-  
+    <div class="row">
+        <div id="QueryParentId">
+            <tipquery lang="vm.vari[0]" pagescope="vm"></tipquery>
+        </div>
+    </div>
+    <div class="row">
+        <div id="dmListGrid" class="white-bk margin-betn-divs">
+            <tipgrid
+                gridcontainer="vm.dmListGridContainer"
+                gridconfig="vm.dmListGridConfig"
+                results="vm.dmListGridData"
+                gridcanedit="vm.dmListgridCanEdit"
+                stategenericname="vm.dmListGenericName"
+                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.dmListGridContainer]"
+                lang="vm.vari[0]"
+                securitygroups= "vm.securityGroups"
+                savestate="vm.saveGridConfigOkClick"
+                deletestate="vm.onGridConfigDeleteClick"
+                pagescope="vm">
+            </tipgrid>
+        </div>
+    </div>
 </div>
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>

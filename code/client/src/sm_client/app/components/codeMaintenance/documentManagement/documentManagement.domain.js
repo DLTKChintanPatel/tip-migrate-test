@@ -1,22 +1,16 @@
-// LINT_TAG C146A93BB3288906B49392930AAFB22A9568CE4A80996C3D8FE316BC6AFD1A6A
+// LINT_TAG 402D55053CF5F5703BDE32FDD80B08254F08C6008D61F06C5B0E6B664968EE36
 'use strict';
 import $log from 'hlog';
 
 const DM = new WeakMap();
-//class NonconformanceDomain {
 class DocumentManagementDomain {
     constructor() {
         DM.set(this, {});
         this.dmResults = [];
-        this.dmData = {};
+        //this.dmData = {};
         this.siState = null;
         this.dmType = {};
         this.dmSerailMasterList = {};
-        this.isNcNonTraceble = false;
-        this.isNcLotControlled = false;
-        this.isNcSerialized = false;
-        this.highestLetter = '';
-        this.isStateFromNcUIConfig = false;
         this.dmTypeInDM = {};
         this.currentNcRecordIndex = 0;
         this.currentGridResults = [];
@@ -24,7 +18,6 @@ class DocumentManagementDomain {
         this.pwAdmin = [];
         this.processEnabled = false;
         this.reassignEnabled = false;
-        this.lockedNcsn = 0;
         this.documentBean = {};
         this.fracasIdentifierList = [];
         this.todayDate = new Date();
@@ -32,6 +25,18 @@ class DocumentManagementDomain {
         this.createNewDisable = false;
         this.saveDataDisable = true;
         this.filenameUpload = null;
+
+        this.dmData = {
+            dmRecord: null,
+            approvals: {},
+            childDocs: {},
+            customers: {},
+            suppliers: {}, 
+            items: {}, 
+            released: null, 
+            releasedList: {},
+            history: {}
+        }
     }
 
     dumpToLog() {
@@ -136,11 +141,26 @@ class DocumentManagementDomain {
         this.siState = null;
         this.dmRecord = {};
         this.dmSerailMasterList = {};
-        this.isNcNonTraceble = false;
-        this.isNcLotControlled = false;
-        this.isNcSerialized = false;
         this.highestLetter = '';
         this.clearMemoText();
+    }
+
+    clearDmData(){
+        this.dmData = {
+            dmRecord: null,
+            approvals: {},
+            childDocs: {},
+            customers: {},
+            suppliers: {}, 
+            items: {}, 
+            released: null, 
+            releasedList: {},
+            history: {}
+        }
+    }
+
+    setDmData(data){
+        this.dmData = data;
     }
 
     setPwadmin(pwadmin) {
@@ -171,84 +191,12 @@ class DocumentManagementDomain {
         this.selectedListRow = selectedListRow;
     }
 
-    setNcList(dmList) {
-        this.dmResults = dmList;
-    }
-
-    getNcList() {
-        return this.dmResults;
-    }
-
-    setNcData(result) {
-        this.dmData = result;
-    }
-
-    getNcData() {
-        return this.dmData;
-    }
-
     setSiStateData(result) {
         this.siState = result;
     }
 
     getSiStateData() {
         return this.siState;
-    }
-
-    setNcType(type) {
-        this.dmType = type;
-    }
-
-    getNcType() {
-        return this.dmType;
-    }
-
-    setIsStateFromNcUIConfig(value) {
-        this.isStateFromNcUIConfig = value;
-    }
-
-    getIsStateFromNcUIConfig() {
-        return this.isStateFromNcUIConfig;
-    }
-
-    getNcSerialMasterList() {
-        this.dmSerailMasterList;
-    }
-
-    setNcSerialMasterList(list) {
-        this.dmSerailMasterList = list;
-    }
-
-    setIsNcSerialized(isNcSerialized) {
-        this.isNcSerialized = isNcSerialized;
-    }
-
-    getIsNcSerialized() {
-        return this.isNcSerialized;
-    }
-
-    setIsNcLotControlled(isNcLotControlled) {
-        this.isNcLotControlled = isNcLotControlled;
-    }
-
-    getIsNcLotControlled() {
-        return this.isNcLotControlled;
-    }
-
-    setIsNcNonTraceble(isNcNonTraceble) {
-        this.isNcNonTraceble = isNcNonTraceble;
-    }
-
-    getIsNcNonTraceble() {
-        return this.isNcNonTraceble;
-    }
-
-    setHighestLetter(highestLetter) {
-        this.highestLetter = highestLetter;
-    }
-
-    getHighestLetter() {
-        return this.highestLetter;
     }
 
     getMemoText(keyString) {
