@@ -6,8 +6,7 @@ import pages.AccessControl;
 import pages.AccessControl_BusinessUnit;
 import pages.Administration;
 import pages.Login_Logout;
-import pages.SupplierManagementModule.QueryPage;
-import pages.SupplierManagementModule.SurveyResultsPage;
+import pages.SupplierManagementModule.*;
 
 public class SM_REQ_454 extends ApplicationKeywords{
 	
@@ -41,6 +40,10 @@ public class SM_REQ_454 extends ApplicationKeywords{
 		clickOnModalTab("LogIn Id");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
+//		clickOnSideTab("Access Control");
+//		clickOnModalTab("Business Unit");
+//		businessUnit.selectNavigationTab("Integration");
+//		businessUnit.clickActivateSupplierCheckBox();
 		clickOnSideTab("Supplier Management");
 		clickOnModalTab("Supplier Master");
 		
