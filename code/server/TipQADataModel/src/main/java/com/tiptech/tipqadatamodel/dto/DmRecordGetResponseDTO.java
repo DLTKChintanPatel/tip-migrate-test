@@ -1,4 +1,4 @@
-// LINT_TAG 6AC7973C6425E0838272A89E98B2D3CCD4767517AEA8BBC89A56A62483B16F1
+// LINT_TAG A48B21151D23254EAF09B382620FCF34D8A8EAC36BD0E786A3E627FD4824C540
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,11 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.DmAging;
+import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmReleased;
+import java.util.List;
 
 /**
  *
@@ -14,7 +18,79 @@ import com.tiptech.tipqadatamodel.domain.DmDocument;
  */
 public class DmRecordGetResponseDTO extends BaseDTO{
     private DmDocument dmRecord;
+    private List<DmAppr> approvals;
+    private List<DmChildDocsResponseDTO> childDocs;
+    private List<DmCustomersDTO> customers;
+    private List<DmSupplierDTO> suppliers; 
+    private List<DmItemDTO> items; 
+    private DmReleased released; 
+    private List<DmReleased> releasedList;
+    private List<DmAging> history;
 
+    public List<DmChildDocsResponseDTO> getChildDocs() {
+        return childDocs;
+    }
+
+    public void setChildDocs(List<DmChildDocsResponseDTO> childDocs) {
+        this.childDocs = childDocs;
+    }
+
+    public List<DmCustomersDTO> getCustomers() {
+        return customers;
+    }
+
+    public void setCustomers(List<DmCustomersDTO> customers) {
+        this.customers = customers;
+    }
+
+    public List<DmSupplierDTO> getSuppliers() {
+        return suppliers;
+    }
+
+    public void setSuppliers(List<DmSupplierDTO> suppliers) {
+        this.suppliers = suppliers;
+    }
+
+    public List<DmItemDTO> getItems() {
+        return items;
+    }
+
+    public void setItems(List<DmItemDTO> items) {
+        this.items = items;
+    }
+
+    public DmReleased getReleased() {
+        return released;
+    }
+
+    public void setReleased(DmReleased released) {
+        this.released = released;
+    }
+
+    public List<DmReleased> getReleasedList() {
+        return releasedList;
+    }
+
+    public void setReleasedList(List<DmReleased> releasedList) {
+        this.releasedList = releasedList;
+    }
+
+    public List<DmAging> getHistory() {
+        return history;
+    }
+
+    public void setHistory(List<DmAging> history) {
+        this.history = history;
+    }
+
+    public List<DmAppr> getApprovals() {
+        return approvals;
+    }
+
+    public void setApprovals(List<DmAppr> approvals) {
+        this.approvals = approvals;
+    }
+    
     public DmDocument getDmRecord() {
         return dmRecord;
     }

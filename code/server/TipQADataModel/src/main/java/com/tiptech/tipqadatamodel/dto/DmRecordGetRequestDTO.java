@@ -1,4 +1,4 @@
-// LINT_TAG B46EEEEA3E14E1D9CC92DDA77EDCBE9255C5A4C60C27A783544065F65CB8CBD9
+// LINT_TAG DED9CFB245F4FAB7ECB06DA1FBF91F2389C45D569A3E7B7D5A6CC839754110BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,15 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class DmRecordGetRequestDTO extends BaseRequestDTO {
     private Long dmsn;
+    private String rowBu;
+
+    public String getRowBu() {
+        return rowBu;
+    }
+
+    public void setRowBu(String rowBu) {
+        this.rowBu = rowBu;
+    }
 
     public Long getDmsn() {
         return dmsn;
