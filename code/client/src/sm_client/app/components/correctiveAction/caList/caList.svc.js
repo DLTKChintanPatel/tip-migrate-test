@@ -1,4 +1,4 @@
-// LINT_TAG 134BD414A26279431448D16B6AC5AF1B462DD8D04E2E6B270388706ED0D13CA9
+// LINT_TAG 492A21DE702B3F1C740BFB8F4C445AF4931023EF486FF05C47130AE9CEDC68B4
 'use strict';
 
 class caListService {
@@ -42,8 +42,8 @@ class caListService {
         return this.dataService.getCaRecord( request ).then( result => result.data );
     }
 
-    getSummaryListGridColumns ( lang ) {
-        let columns = [
+    getSummaryPartListGridColumns ( lang ) {
+        return [
             {
                 "alignment": 'center',
                 "dataField": 'caSupplier',
@@ -358,13 +358,11 @@ class caListService {
                 "caption":   lang.FLW_DATE_MODIFIED
             }
         ];
-        return columns;
     }
 
 
-    getDetailedListGridColumns ( lang ) {
-        let summaryColumns = this.getSummaryListGridColumns(lang);
-        let detailedColumns = [
+    getDetailedPartListGridColumns ( lang ) {
+        return [
             {
                 alignment: 'center',
                 dataField: 'newCaLetter',
@@ -582,11 +580,16 @@ class caListService {
             }
     
         ];
-        return columns;
+    }
+
+    getListGridColumns (lang) {
+        let columns = this.getSummaryPartListGridColumns(lang);
+        let detailedColumns = this.getDetailedPartListGridColumns(lang);
+        return columns.concat(detailedColumns);
     }
 
     getCaTypeListGridColumns ( lang ) {
-        let columns = [
+        return [
             {
                 "alignment": 'center',
                 "dataField": 'type',
@@ -608,7 +611,6 @@ class caListService {
                 "caption":   lang.TYPE_CLASSIFICATION
             }
         ];
-        return summaryColumns.concat(detailedColumns);
     }
 
     static factory ( dataService ) {
