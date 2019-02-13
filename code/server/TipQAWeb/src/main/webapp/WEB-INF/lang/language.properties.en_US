@@ -9252,3 +9252,17 @@ WARNING_VOID_DOCUMENT = Warning: Once you void a Document, you CANNOT undo the v
 THIS_DM_TYPE_DOES_NOT_ALLOW_YOU_TO_VOID_A_DM_WHEN_THE_STATUS = This DM type does not allow you to void a DM when the status = %1%
 DM_WARNING_PARENT_VOID_DOCUMENT = Warning! A Parent DM Document cannot be voided with one or more child documents associated. Please remove all child documents from this parent before voiding.
 ENTER_VALID_LOGINID_OR_APPROVAL_GROUP = Please enter a valid Login ID or Approval Group
+WORK_ORDER_TRAVELER = Work Order Traveler
+INTERFACE = Interface
+GENERAL = General
+AUTOMATION = Automation
+INTERFACE_PROFILE = Interface Profile
+ADD_INTERFACE_PROFILE = Add Interface Profile
+INTERFACE_TYPE = Interface Type
+PROFILE_NAME = Profile Name
+INTERFACE_VERSION = Interface Version
+INTERFACE_DATABASE_TYPE = Interface Database Type
+INTERFACE_DATABASE = Interface Database
+TEST_CONNECTION = Test Connection
+USERNAME = User Name
+PASSWORD = Password
