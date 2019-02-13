@@ -483,6 +483,7 @@ public class ApplicationKeywords extends APIKeywords {
 		rowCount = workBookSheet.getLastRowNum()-workBookSheet.getFirstRowNum();
 		System.out.println(rowCount);
 		workbook.close();
+		inputStream.close();
 	}
 	catch (Exception e) {
 		// TODO: handle exception
