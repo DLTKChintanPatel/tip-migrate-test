@@ -52,7 +52,7 @@
     </div>
     <div class="row">
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-            <button class="btn btn-md btn-primary" ng-click="vm.createCa()" ng-disabled="!vm.isCreateCAEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].CREATE_CA}}</button>
+            <button class="btn btn-md btn-primary" ng-click="vm.createCa()" ng-disabled="!vm.domain.isCreateCAEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].CREATE_CA}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].PRINT_LABEL}}" ng-disabled="!vm.allowPrintLabel()" ng-click="vm.downloadReport('Label')">{{vm.vari[0].PRINT_LABEL}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="!vm.isReassignEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse()" ng-click="vm.reverseNc()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
