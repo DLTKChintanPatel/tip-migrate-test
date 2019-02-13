@@ -1,4 +1,4 @@
-// LINT_TAG A22EB11757059832563015E74A740E5532AE6B11F1F32BA88082CFAEC3F17F67
+// LINT_TAG 36BBFED14C6F5D633CADA9852A9FE9C5250F7E87A6FC398F0D670AA31DF73B97
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -382,6 +382,16 @@ class ReassigneeFindFormController {
             } else if (fromModuleScreen == 'RI') {
                 parentScope.approvalGroupFindFormGridClickOK(assigneeRowData);
                 angular.element('#findAssigneeModel').modal('hide');
+            } else if (fromModuleScreen == 'DM_VOID_DOCUMENT') {
+                if (this.searchBy == 'person') {
+                    parentScope.approvalGroupFindFormGridClickOK(assigneeRowData.loginId);
+                } else if (this.searchBy == 'apprGroup') {
+                    parentScope.approvalGroupFindFormGridClickOK(assigneeRowData.apprGrp);
+                } else if (this.searchBy == 'commCode') {
+                    parentScope.approvalGroupFindFormGridClickOK(assigneeRowData.commodityCode);
+                } else if (this.searchBy == 'endUsePartOrModelNum') {
+                    parentScope.approvalGroupFindFormGridClickOK(assigneeRowData.modelNumber);
+                }
             }
             else {
                 if (this.newWhoResp) {
@@ -507,6 +517,9 @@ export function openReassignModal(parentType, pageScope, fromModule) {
         case "SI":
         case "RI":
         case "DM_CATEGORY_APPROVALS_NOTIFICATION":
+            $('#commentSection').hide();
+            break;
+        case "DM_VOID_DOCUMENT":
             $('#commentSection').hide();
             break;
         default:

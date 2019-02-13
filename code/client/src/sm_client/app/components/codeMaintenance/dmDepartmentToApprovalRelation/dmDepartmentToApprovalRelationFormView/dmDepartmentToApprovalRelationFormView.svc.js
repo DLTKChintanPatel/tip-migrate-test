@@ -1,4 +1,4 @@
-// LINT_TAG B9B60FB23725C641719CDF49E4FEEEAB446EA77AE905B9AB8CDFD553380EABCB
+// LINT_TAG 1EE66DE667F1D64ADF03A40C1A5C0D0E26F226A1E1DC4A617C9357FF17C2F1EA
 'use strict';
 import $log from 'hlog';
 
@@ -12,18 +12,10 @@ class dmDepartmentToApprovalRelationFormViewService {
     }
 
     deleteGDeptToApprovalRecord(params) {
-        // return new Promise((resolve, reject) => {
-        //   resolve({data:{success: true, message: 'hoiche'}});
-        // })
-        
         return this.dataService.deleteGDeptToApprovalRecord(params).then(result => result.data);
     }
 
     saveOrUpdateRecord(params) {
-        // return new Promise((resolve, reject) => {
-        //   resolve({relationList: params.relationList});
-        // })
-        
         return this.dataService.updateGDepartmentToApprovalList(params).then(result => result.data);
     }
 
@@ -71,12 +63,12 @@ class dmDepartmentToApprovalRelationFormViewService {
                 "caption":      lang.REVISED_DATE,
                 "allowEditing": false,
             },
-            {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
-                "allowEditing": false,
-            },
+            // {
+            //     "alignment":    'center',
+            //     "dataField":    'origBusinessUnit',
+            //     "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+            //     "allowEditing": false,
+            // },
             {
                 "alignment":    'center',
                 "dataField":    'businessUnit',

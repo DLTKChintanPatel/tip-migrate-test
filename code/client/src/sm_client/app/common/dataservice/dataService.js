@@ -1,4 +1,4 @@
-// LINT_TAG D9C0432EA74412C7C5023FEF795CB40D146E59DA7434971D814DBEC6C9415D01
+// LINT_TAG 4B20F0411AD6344B222AA8626B94BFDA517CD2F48315021415899808BF52F4B6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6437,6 +6437,14 @@ class DataService {
     }
     deleteDMCatToApprovalRecord(params) {
         return this.doPut('dm/deleteDMCatToApprovalRecord', params);
+    }
+
+    fetchDmVoidDocumentList(params) {
+        return this.doPut('dm/fetchDmVoidDocumentList', params);
+    }
+
+    voidDocument(params) {
+        return this.doPut('dm/voidDocument', params);
     }
 
     static factory($q, $http, restService) {

@@ -18,14 +18,6 @@
                     ng-click="vm.lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.voidDocumentDataEdited == false || vm.domain.viewOnly"
-                    ng-click="vm.saveVoidDocumentData()">
-                    <i class="glyphicon glyphicon-ok noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.domain.voidDocumentDataEdited == false || vm.domain.viewOnly"
-                    ng-click="vm.rowCancelChanges()">
-                    <i class="glyphicon glyphicon-remove noMargin"></i>
-                </button>
             </div>
         </div>
     </div>
@@ -47,9 +39,9 @@
                     </a>
                 </li>
                 <li id="locationCoderel" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_2" ng-attr-title="{{vm.vari[0].APPROVAL_NOTIFICATION}}" class="inner_tab wrap-lablel" ui-sref="app.dmvoiddocument.dmvoiddocumentformview"
+                    <a id="tab_2" ng-attr-title="{{vm.vari[0].DOCUMENT}}" class="inner_tab wrap-lablel" ui-sref="app.dmvoiddocument.dmvoiddocumentformview"
                         aria-controls="" role="tab">
-                        {{vm.vari[0].APPROVAL_NOTIFICATION}}
+                        {{vm.vari[0].DOCUMENT}}
                     </a>
                 </li>
             </ul>

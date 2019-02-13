@@ -1,4 +1,4 @@
-// LINT_TAG F4F93E3D3E42EEAE55E9619BE59F0502C08651C984267A2ADD90198FA45A4088
+// LINT_TAG 8A742E95A68235B4D0C7F5736EB9328746B81BB3D913B940E889DC272A2657F3
 'use strict';
 
 class Enums {
@@ -891,6 +891,8 @@ class Enums {
         this.DM_CATEGORY_GRID_CONTAINER = "dmCategoryGridContainer";
         this.DM_CATEGORY_GRID_GENERIC_NAME = "dmCategoryGridGenericName";
         
+        this.DM_VOID_DOCUMENT_LIST_GRID_CONTAINER = "dmVoidDocumentListGridContainer";
+        this.DM_VOID_DOCUMENT_LIST_GRID_GENERIC_NAME = "dmVoidDocumentListGenericName";
     }
 }
 

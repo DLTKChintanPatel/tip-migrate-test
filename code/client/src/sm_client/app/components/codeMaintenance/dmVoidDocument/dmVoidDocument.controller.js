@@ -1,4 +1,4 @@
-// LINT_TAG F727030419341FFCF019DD0E9C26287BBF481418D21D821DD9AB6545D92596DB
+// LINT_TAG F7EBC51A8E2E3D4899976090DE0F7BE0C52FCA9558A043ACCD7B216B8B057999
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -51,39 +51,39 @@ class DMVoidDocumentController extends ComponentController {
 
     //navigation
     prevRecord() {
-        if (this.domain.VoidDocumentList && this.domain.VoidDocumentList.length > 1 && this.domain.selectedVoidDocumentIndex > 0) {
+        if (this.domain.currentGridDataResults && this.domain.currentGridDataResults.length > 1 && this.domain.selectedVoidDocumentIndex > 0) {
             this.domain.selectedVoidDocumentIndex--;
-            this.domain.selectedVoidDocument = this.domain.VoidDocumentList[this.domain.selectedVoidDocumentIndex];
-            this.Scope.$broadcast('NONCONFORM_CHANGED');
+            this.domain.selectedVoidDocument = this.domain.currentGridDataResults[this.domain.selectedVoidDocumentIndex];
+            this.Scope.$broadcast('DM_VOID_DOCUMENT_RECORD_CHANGED');
             //this.getContractData(this.domain.selectedVoidDocument)
         }
     }
 
     nextRecord() {
-        if (this.domain.VoidDocumentList && this.domain.VoidDocumentList.length > 1 && this.domain.selectedVoidDocumentIndex < this.domain.VoidDocumentList.length - 1) {
+        if (this.domain.currentGridDataResults && this.domain.currentGridDataResults.length > 1 && this.domain.selectedVoidDocumentIndex < this.domain.currentGridDataResults.length - 1) {
             this.domain.selectedVoidDocumentIndex++;
-            this.domain.selectedVoidDocument = this.domain.VoidDocumentList[this.domain.selectedVoidDocumentIndex];
-            this.Scope.$broadcast('NONCONFORM_CHANGED');
+            this.domain.selectedVoidDocument = this.domain.currentGridDataResults[this.domain.selectedVoidDocumentIndex];
+            this.Scope.$broadcast('DM_VOID_DOCUMENT_RECORD_CHANGED');
             //this.getContractData(this.domain.selectedVoidDocument)
         }
 
     }
 
     firstRecord() {
-        if (this.domain.VoidDocumentList && this.domain.VoidDocumentList.length > 1) {
+        if (this.domain.currentGridDataResults && this.domain.currentGridDataResults.length > 1) {
             this.domain.selectedVoidDocumentIndex = 0;
-            this.domain.selectedVoidDocument = this.domain.VoidDocumentList[this.domain.selectedVoidDocumentIndex];
-            this.Scope.$broadcast('NONCONFORM_CHANGED');
+            this.domain.selectedVoidDocument = this.domain.currentGridDataResults[this.domain.selectedVoidDocumentIndex];
+            this.Scope.$broadcast('DM_VOID_DOCUMENT_RECORD_CHANGED');
             // this.getContractData(this.domain.selectedVoidDocument)
         }
 
     }
 
     lastRecord() {
-        if (this.domain.VoidDocumentList && this.domain.VoidDocumentList.length > 1) {
-            this.domain.selectedVoidDocumentIndex = this.domain.VoidDocumentList.length - 1;
-            this.domain.selectedVoidDocument = this.domain.VoidDocumentList[this.domain.selectedVoidDocumentIndex];
-            this.Scope.$broadcast('NONCONFORM_CHANGED');
+        if (this.domain.currentGridDataResults && this.domain.currentGridDataResults.length > 1) {
+            this.domain.selectedVoidDocumentIndex = this.domain.currentGridDataResults.length - 1;
+            this.domain.selectedVoidDocument = this.domain.currentGridDataResults[this.domain.selectedVoidDocumentIndex];
+            this.Scope.$broadcast('DM_VOID_DOCUMENT_RECORD_CHANGED');
             // this.getContractData(this.domain.selectedVoidDocument)
         }
     }
@@ -106,8 +106,8 @@ class DMVoidDocumentController extends ComponentController {
 
     allowNext() {
         let result = false;
-        if (this.domain.VoidDocumentList) {
-            result = (this.domain.selectedVoidDocumentIndex < (this.domain.VoidDocumentList.length - 1) ? true : false);
+        if (this.domain.currentGridDataResults) {
+            result = (this.domain.selectedVoidDocumentIndex < (this.domain.currentGridDataResults.length - 1) ? true : false);
             if (this.domain.recordEdited == true) {
                 result = false;
             }
@@ -117,8 +117,8 @@ class DMVoidDocumentController extends ComponentController {
 
     allowLast() {
         let result = false;
-        if (this.domain.VoidDocumentList) {
-            result = (this.domain.selectedVoidDocumentIndex < (this.domain.VoidDocumentList.length - 1) ? true : false);
+        if (this.domain.currentGridDataResults) {
+            result = (this.domain.selectedVoidDocumentIndex < (this.domain.currentGridDataResults.length - 1) ? true : false);
             if (this.domain.recordEdited == true) {
                 result = false;
             }
