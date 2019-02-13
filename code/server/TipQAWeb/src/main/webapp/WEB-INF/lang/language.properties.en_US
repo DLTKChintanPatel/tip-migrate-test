@@ -4985,7 +4985,7 @@ CANNOT_FIND_SERIAL_NUMBER_IN_KEY_DATA = Cannot find serial number in key data
 SERIAL_NUMBER_IS_NOT_UNIQUE_IN_KEY_DATA = Serial number is not unique in key data
 NCR_APPROVAL_REL = NCR Approval Relation
 PROGRAM_TO_NCR_APPROVAL_REL = Program To NCR Approval Relation
-ENTER_VALID_LOGIN_ID = Enter Valid Login Id
+ENTER_VALID_LOGIN_ID = Please enter a valid Login Id
 DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST = A duplicate Program to Login Id Relation exist. Please re-enter.
 NCR_REL_APPROVING_PROGRAM = Use Program To NCR Relation for Approving This Program
 DELAY_HOURS = Delay Hours
@@ -9251,3 +9251,4 @@ APPROVALS_NOTIFICATION =  Approvals / Notification
 WARNING_VOID_DOCUMENT = Warning: Once you void a Document, you CANNOT undo the void. Are you sure you want to void this record?
 THIS_DM_TYPE_DOES_NOT_ALLOW_YOU_TO_VOID_A_DM_WHEN_THE_STATUS = This DM type does not allow you to void a DM when the status = %1%
 DM_WARNING_PARENT_VOID_DOCUMENT = Warning! A Parent DM Document cannot be voided with one or more child documents associated. Please remove all child documents from this parent before voiding.
+ENTER_VALID_LOGINID_OR_APPROVAL_GROUP = Please enter a valid Login ID or Approval Group
