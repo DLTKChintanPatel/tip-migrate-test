@@ -1,4 +1,4 @@
-// LINT_TAG 711697A261D8B05BCDB4FCD3D5B09FAF376DD475F4DE3ACF64BE1AE6289744F2
+// LINT_TAG 7A682544D9C0AAD6D594478A54A88EA98392D2A0387CA424C72B7DD144A1BF21
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2266,9 +2266,9 @@ public class ComplaintHandlingDAO extends BaseDAO {
         saveOrUpdate(chTypeRptTypeRel);
     }
 
-    public ChTypeRptTypeRel getChTypeRptTypeRel(String chType, String businessUnit) {
+    public ChTypeRptTypeRel getChTypeRptTypeRel(String chRptType, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>(3);
-        conditions.add(new QueryCondition(ConditionType.EQ, "chType", chType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "chRptType", chRptType));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
 
         return querySingle(ChTypeRptTypeRel.class, conditions);

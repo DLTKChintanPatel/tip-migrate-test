@@ -1,4 +1,4 @@
-// LINT_TAG 2CDFF7D4C5D74D20EE34553E5661A8168A5C8D8EF29146F80459A3AD5373A283
+// LINT_TAG 81D76D1A65A42DE02E00ABE65FF08C28E2D6F4FA11E2CB0FAC7410EEAFF8224
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3024,7 +3024,7 @@ public class ComplaintHandlingService {
         complaintHandlingDAO.saveUpdateChTypeToProcessReportType(chTypeRptTypeRel);
 
         ChTypeRptTypeRel updatedChTypeRptTypeRel = complaintHandlingDAO.getChTypeRptTypeRel(
-                chTypeRptTypeRel.getChType(), businessUnit);
+                chTypeRptTypeRel.getChRptType(), businessUnit);
         response.setChTypeRptTypeRel(updatedChTypeRptTypeRel);
 
         return response;
