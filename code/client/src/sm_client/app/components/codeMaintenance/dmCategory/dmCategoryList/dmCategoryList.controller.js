@@ -1,4 +1,4 @@
-// LINT_TAG 9BD17D48BDB1BA83B0C60F5D805E43C876A2F85761064B032474179EFED2EC7F
+// LINT_TAG 28D6DC33BF11DBB1C23E669C2AA642E13D845C11E6B6C25C5070FE53178E3C87
 'use strict';
 import DMCategoryController from './../dmCategory.controller';
 import GridController from '../../../grid/grid.controller';
@@ -78,15 +78,13 @@ class DMCategoryListController extends DMCategoryController {
                 alignment: 'center',
                 dataField: 'revisedBy' ? 'revisedBy' : null,
                 caption: lang.REVISED_BY,
-                allowEditing: false,
-                cssClass: 'readonly'
+                allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'dateRevised' ? 'dateRevised' : null,
                 caption: lang.DATE_REVISED,
                 allowEditing: false,
-                cssClass: 'readonly',
                 format:'MM/dd/yyyy hh:mm',
                 dataType:'date'
             },

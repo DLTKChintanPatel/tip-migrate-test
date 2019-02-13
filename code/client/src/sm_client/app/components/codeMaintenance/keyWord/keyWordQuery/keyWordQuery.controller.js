@@ -4,54 +4,69 @@ import $log from 'hlog';
 import KeywordController from '../keyword.controller'
 
 class KeywordQueryController extends KeywordController {
-    constructor(keywordQueryService, dataService, $state, keywordDomain, $stateParams, $q, $scope, $location, $timeout, keywordService, messageDialogBoxService) {
-        super("keywordquery", keywordQueryService, dataService, $state, keywordDomain, $stateParams, $q, $scope, messageDialogBoxService)
-        this.scope = $scope;
-        this.location = $location;
-        this.$state = $state;
-        this.fromState = $stateParams.fromState;
+    constructor(dataService, $state, $q, $scope,//For Component
+        keywordDomain, keywordService, $timeout, messageDialogBoxService, //For Base
+        keywordQueryService) {
+
+        super('keywordQuery', dataService, $state, $q, $scope, //For component
+        keywordDomain, keywordService, $timeout, messageDialogBoxService /*For Base*/);
+        
+            //Default properties
         this.keywordQueryService = keywordQueryService;
-        this.parentScope = $scope.$parent.$parent.vm;
-        this.keywordService = keywordService;
         this.domain = keywordDomain;
+        this.$state = $state;
+        let that = this;
 
-        let self = this;
+        //Default Events
+        $scope.$on('LANGUAGE_READY', function () {
+            that.vari = that.dataService.returnLanguage();
+        });
 
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            $log.info( 'recordChanged' );
-        } );
-
+        this.domain.setQueryModeBtnState();
     }
 
-    clearQuery(){
-        $log.info( 'clearQuery' );
-        this.domain.queryData = {};
+
+    clearQuery() {
+        this.domain.resetQueryModel();
     }
 
-    queryData(){
-        $log.info( 'queryData' );
+    queryData() {
+
         let params = {
-            keyword: this.domain.queryData.keyword,
-            rstatus: this.domain.active == true ? "A" : "I",
+            keyword: this.domain.queryModel.keyword,
+            rStatus: this.domain.queryModel.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
         };
-        this.dataService.getKeywordList( params )
-            .then( data => {
-                $log.info( 'keywordList: ', data );
-                if ( data.message ) {
+
+        this.domain.isActiveQuery = this.domain.queryModel.active;
+
+        this.keywordQueryService.getKeywordList(params)
+            .then(data => {
+
+                if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    // let modifiedData = data.keywordList.map(row => {
-                    //     row.appliesToDmViewer = row.appliesToDmViewer == 'T' ? true: false;
-                    //     return row;
-                    // });
-                    this.domain.originalGridData = data.data.gKeywordList;
-                    this.domain.currentRecordIndex = 0;
+
+                    //Fresh Query, reset domain data
+                    this.domain.gridData = [];
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+
+                    //Assign domain data
+                    if (data.gKeywordList != null) {
+                        this.domain.gridData = data.gKeywordList;
+
+                        //Initial, this will get changes when grid rendered
+                        this.domain.currentRecordIndex = -1;
+                        this.domain.currentSelectedRecord = {};
+                    }
+
+                    //Move to list
+                    this.domain.formMode = this.enums.FROM_MODE_BROWSE;
                     this.$state.go('app.keyword.keywordlist');
                 }
-            } );
+            });
     }
 
 }
