@@ -1,4 +1,4 @@
-// LINT_TAG 81D76D1A65A42DE02E00ABE65FF08C28E2D6F4FA11E2CB0FAC7410EEAFF8224
+// LINT_TAG ADCF8CD4EEAB1B1429A4F075FF328DBF8862099075209E337424A835F3DE56AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3033,5 +3033,17 @@ public class ComplaintHandlingService {
     public BaseDTO deleteChTypeToProcessReportType(ChTypeToProcessReportTypeDeleteRequestDTO request) {
         complaintHandlingDAO.deleteChTypeToProcessReportType(request.getChTypeRptTypeRel());
         return new BaseDTO();
+    }
+
+    public ChTypeListResponseDTO getChTypeHistory(ChTypeListRequestDTO request) {
+        ChTypeListResponseDTO response = new ChTypeListResponseDTO();
+        String chType = request.getChType();
+        String businessUnit = request.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+
+        List<ChType> chTypeList = chTypeDAO.getChTypeList(chType, "I", businessUnitList);
+        response.setChTypeList(chTypeList);
+
+        return response;
     }
 }

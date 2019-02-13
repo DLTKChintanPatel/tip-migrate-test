@@ -1,4 +1,4 @@
-// LINT_TAG 33D32CD4CA4ED27C648B2A4B5666D8BFCFE4A3ADA2C1B94AD9BCC63DEE248E1
+// LINT_TAG F694351A64C6DF9E51509A6C16C1A7ED8743BA740AB619749DC195FEE3848E64
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -506,6 +506,21 @@ public class ComplaintHandlingController {
         try{
             if(request != null && request.validate()) {
                 response = complaintHandlingService.getChTypeList(request);
+            }
+        } catch(Exception e) {
+            response = new ChTypeListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/getChTypeHistory", method = RequestMethod.PUT)
+    public ChTypeListResponseDTO getChTypeHistory(@RequestBody ChTypeListRequestDTO request) {
+        ChTypeListResponseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = complaintHandlingService.getChTypeHistory(request);
             }
         } catch(Exception e) {
             response = new ChTypeListResponseDTO();
