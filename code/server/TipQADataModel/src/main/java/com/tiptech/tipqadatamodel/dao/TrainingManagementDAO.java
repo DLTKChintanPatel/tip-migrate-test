@@ -1,4 +1,4 @@
-// LINT_TAG F0767815D9ED8FC408E9CC74A5D6BC43BD550D9E0683D3B2B55AF7AB683218FB
+// LINT_TAG 45FA886C79B6D80E1D89FD4326E7AC9BAABC3C78E6AC83C186914CB7CA21C4A3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -193,7 +193,6 @@ public class TrainingManagementDAO extends BaseDAO {
 
         for (Object[] element : result) {
             TmClassScheduleDTO record = new TmClassScheduleDTO();
-
             record.setTrainingClassSn(element[0] != null ? ((Number) element[0]).longValue() : 0);
             record.setTrainingClassDesc((String) element[1]);
             record.setCourseId((String) element[2]);
@@ -649,7 +648,7 @@ public class TrainingManagementDAO extends BaseDAO {
         return tmClassSchedule;        
     }
     
-    public List<TmPersonnelDTO> getPersonnelMasterQueryResult(TmPersonnelMasterQueryListRequestDTO req) {
+    public List<TmPersonnelDTO> getPersonnelMasterQueryResult(TmPersonnelMasterQueryListRequestDTO req, long personnelAccess, String businessUnit, String loginId, String personnelId, String deptNum) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT TM_PERSONNEL.*,"+ 
             "TM_PERSONNEL_BUM.BUSINESS_UNIT,\n" +
@@ -668,11 +667,25 @@ public class TrainingManagementDAO extends BaseDAO {
             "AC_IDS AC_IDS1 \n");
         sb.append("WHERE     (TM_PERSONNEL.PISN = TM_PERSONNEL_BUM.PISN(+))\n" +
             "AND (TM_PERSONNEL_BUM.SUPERVISOR = AC_IDS1.LOGINID(+))\n" +
-            "AND (TM_PERSONNEL_BUM.BUSINESS_UNIT = 'PRD')\n" +
-            "AND TM_PERSONNEL.R_STATUS = 'A'\n");
+            "AND (TM_PERSONNEL_BUM.BUSINESS_UNIT = :businessUnit) \n");
+        if(personnelAccess == 0){
+            sb.append( " AND ((TM_PERSONNEL.LOGINID = :loginId AND AND TM_PERSONNEL.LOGINID IS NOT NULL) OR (TM_PERSONNEL.PERSONNEL_ID = :personnelId AND TM_PERSONNEL.PERSONNEL_ID IS NOT NULL )) \n");
+        }
+        else if(personnelAccess == 1 && !isNullorEmpty(deptNum)){
+            sb.append( " AND (TM_PERSONNEL_BUM.DEPT_NUM = :deptNum  AND TM_PERSONNEL_BUM.DEPT_NUM IS NOT NULL ) \n");
+        }
+            sb.append(" AND TM_PERSONNEL.R_STATUS = 'A'\n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("businessUnit", req.getBusinessUnit());
+        if(personnelAccess == 0){
+            query.setParameter("loginId", loginId);
+            query.setParameter("personnelId", personnelId);
+        }
+        else if(personnelAccess == 1 && !isNullorEmpty(deptNum)){
+            query.setParameter("deptNum", deptNum);
+        }
 
         List<TmPersonnelDTO> response = new ArrayList<>();
         List<Object[]> result = query.list();

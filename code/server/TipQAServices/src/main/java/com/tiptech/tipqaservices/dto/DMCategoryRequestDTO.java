@@ -1,4 +1,4 @@
-// LINT_TAG 52639A894F876E7AF70D6061EA627C5B0C1298DD8D340FDA1A5A1F5BF78CB3A2
+// LINT_TAG 9A4CD070E1C2B57D1CC82C45DE64C166C9EBC9DD58DC39B2AAD15B53F7E22064
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,14 +6,13 @@
  */
 package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
-import com.tiptech.tipqadatamodel.dto.RequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import java.util.List;
-import org.apache.commons.lang3.StringUtils;
 /**
  *
  * @author Ryali
  */
-public class DMCategoryRequestDTO extends RequestDTO {
+public class DMCategoryRequestDTO extends BaseRequestDTO {
     
     private long dmCategoryPk;
     private String dmCategory;
@@ -96,18 +95,4 @@ public class DMCategoryRequestDTO extends RequestDTO {
     public void setDmCatToAprovalsList(List<DmCatToAprovals> dmCatToAprovalsList) {
         this.dmCatToAprovalsList = dmCatToAprovalsList;
     }
-
- 
-    
-    
-    @Override
-    protected StringBuffer validateMsg() {
-        StringBuffer message = null;
-        if(StringUtils.isEmpty(businessUnit)) {
-            message = addMessage(message, "\nBusiness Unit : ");
-            message.append(businessUnit);
-        }
-        return message;
-    }
-    
 }

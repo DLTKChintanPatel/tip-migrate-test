@@ -1,4 +1,4 @@
-// LINT_TAG DC18010C7D71EA0AE7B38495564028DB9714BED78F598CDAA4E9C31B9EE25154
+// LINT_TAG F28EC543BD0DB8488B87D11C55D5194D2780C82EBAB47CDA9F717C41B682DDD2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,6 +53,11 @@ import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
 import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.ChTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.ChTypeToCause;
+import com.tiptech.tipqadatamodel.domain.ChTypeToComplaint;
+import com.tiptech.tipqadatamodel.domain.ChTypeToProductGroup;
+import com.tiptech.tipqadatamodel.domain.ChTypeToProductSubgroup;
+import com.tiptech.tipqadatamodel.domain.ChTypeToProgramCode;
+import com.tiptech.tipqadatamodel.domain.ChTypeToSource;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
@@ -66,7 +71,13 @@ import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChSerialProductDTO;
 import com.tiptech.tipqadatamodel.dto.ChTypeCaTypeDTO;
+import com.tiptech.tipqadatamodel.dto.ChTypeToApprovalGroupDTO;
 import com.tiptech.tipqadatamodel.dto.ChTypeToCauseDTO;
+import com.tiptech.tipqadatamodel.dto.ChTypeToComplaintDTO;
+import com.tiptech.tipqadatamodel.dto.ChTypeToProductGroupDTO;
+import com.tiptech.tipqadatamodel.dto.ChTypeToProductSubgroupDTO;
+import com.tiptech.tipqadatamodel.dto.ChTypeToProgramCodeDTO;
+import com.tiptech.tipqadatamodel.dto.ChTypeToSourceDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetChVoidComplaintRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -122,6 +133,10 @@ import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeSaveUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToApprovalGroupDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToApprovalGroupListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToApprovalGroupListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToApprovalGroupSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCaTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCaTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCaTypeSaveUpdateRequestDTO;
@@ -130,6 +145,26 @@ import com.tiptech.tipqaservices.dto.ChTypeToCauseCodeDeleteDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCauseCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCauseCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCauseCodeSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToComplaintDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToComplaintListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToComplaintListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToComplaintSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProductGroupDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProductGroupListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProductGroupListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProductGroupSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProductSubgroupDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProductSubgroupListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProductSubgroupListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProductSubgroupSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProgramDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProgramListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProgramListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProgramSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToSourceDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToSourceListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToSourceListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToSourceSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CheckModifyDTO;
 import com.tiptech.tipqaservices.dto.ComplaintCodeForChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintHandlingDTO;
@@ -2645,5 +2680,271 @@ public class ComplaintHandlingService {
         complaintHandlingDAO.deleteChTypeToCauseCode(chTypeToCause);
 
         return response;
+    }
+
+    public ChTypeToApprovalGroupListResponseDTO getChTypeToApprovalGroupList(ChTypeToApprovalGroupListRequestDTO request) {
+        ChTypeToApprovalGroupListResponseDTO response = new ChTypeToApprovalGroupListResponseDTO();
+
+        String chType = request.getChType();
+        String businessUnit = request.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+
+        List<ChTypeToApprovalGroupDTO> chTypeToApprovalGroupList = complaintHandlingDAO.getChTypeToApprovalGroupList(
+                chType, businessUnitList);
+        response.setChTypeToApprovalGroupList(chTypeToApprovalGroupList);
+
+        return response;
+    }
+
+    public ChTypeToApprovalGroupListResponseDTO saveUpdateChTypeToApprovalGroup(ChTypeToApprovalGroupSaveUpdateRequestDTO request) {
+        ChTypeToApprovalGroupListResponseDTO response = new ChTypeToApprovalGroupListResponseDTO();
+
+        List<ChApprovals> chTypeToApprovalList = request.getTypeToApprovalList();
+        String businessUnit = request.getBusinessUnit();
+
+        for (ChApprovals chTypeToApproval: chTypeToApprovalList) {
+            chTypeToApproval.setBusinessUnit(businessUnit);
+        }
+
+        complaintHandlingDAO.saveUpdateChTypeToApprovalGroup(chTypeToApprovalList);
+
+        List<String> approvalGroupList = chTypeToApprovalList
+                .stream()
+                .map(chTypeToApproval -> chTypeToApproval.getGroupId())
+                .collect(Collectors.toList());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<ChTypeToApprovalGroupDTO> chTypeToApprovalGroupList = complaintHandlingDAO.getChTypeToApprovalGroupList(
+                chTypeToApprovalList.get(0).getChType(), approvalGroupList, businessUnitList);
+
+        response.setChTypeToApprovalGroupList(chTypeToApprovalGroupList);
+        return response;
+    }
+
+    public BaseDTO deleteChTypeToApprovalGroup(ChTypeToApprovalGroupDeleteRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+
+        complaintHandlingDAO.deleteChTypeToApprovalGroup(request.getChTypeToApproval());
+
+        return response;
+    }
+
+    public ChTypeToComplaintListResponseDTO getChTypeToComplaintList(ChTypeToComplaintListRequestDTO request) {
+        ChTypeToComplaintListResponseDTO response = new ChTypeToComplaintListResponseDTO();
+
+        String chType = request.getChType();
+        String businessUnit = request.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+
+        List<ChTypeToComplaintDTO> chTypeToComplaintList = complaintHandlingDAO.getChTypeToComplaintList(
+                chType, businessUnitList);
+        response.setChTypeToComplaintList(chTypeToComplaintList);
+
+        return response;
+    }
+
+    public ChTypeToComplaintListResponseDTO saveUpdateChTypeToComplaint(ChTypeToComplaintSaveUpdateRequestDTO request) {
+        ChTypeToComplaintListResponseDTO response = new ChTypeToComplaintListResponseDTO();
+
+        List<ChTypeToComplaint> chTypeToComplaintList = request.getChTypeToComplaintList();
+        String businessUnit = request.getBusinessUnit();
+
+        for (ChTypeToComplaint chTypeToComplaint: chTypeToComplaintList) {
+            chTypeToComplaint.setBusinessUnit(businessUnit);
+        }
+
+        complaintHandlingDAO.saveUpdateChTypeToComplaint(chTypeToComplaintList);
+
+        List<String> complaintCodeList = chTypeToComplaintList
+                .stream()
+                .map(chTypeToComplaint -> chTypeToComplaint.getComplaintCode())
+                .collect(Collectors.toList());
+
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<ChTypeToComplaintDTO> updatedChTypeToComplaintList = complaintHandlingDAO.getChTypeToComplaintList(
+                chTypeToComplaintList.get(0).getChType(), complaintCodeList, businessUnitList);
+
+        response.setChTypeToComplaintList(updatedChTypeToComplaintList);
+        return response;
+    }
+
+    public BaseDTO deleteChTypeToComplaint(ChTypeToComplaintDeleteRequestDTO request) {
+        complaintHandlingDAO.deleteChTypeToComplaint(request.getChTypeToComplaint());
+        return new BaseDTO();
+    }
+
+    public ChTypeToSourceListResponseDTO getChTypeToSourceList(ChTypeToSourceListRequestDTO request) {
+        ChTypeToSourceListResponseDTO response = new ChTypeToSourceListResponseDTO();
+
+        String chType = request.getChType();
+        String businessUnit = request.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+
+        List<ChTypeToSourceDTO> chTypeToSourceList = complaintHandlingDAO.getChTypeToSourceList(
+                chType, businessUnitList);
+        response.setChTypeToSourceList(chTypeToSourceList);
+
+        return response;
+    }
+
+    public ChTypeToSourceListResponseDTO saveUpdateChTypeToSource(ChTypeToSourceSaveUpdateRequestDTO request) {
+        ChTypeToSourceListResponseDTO response = new ChTypeToSourceListResponseDTO();
+
+        List<ChTypeToSource> chTypeToSourceList = request.getChTypeToSourceList();
+        String businessUnit = request.getBusinessUnit();
+
+        for (ChTypeToSource chTypeToSource: chTypeToSourceList) {
+            chTypeToSource.setBusinessUnit(businessUnit);
+        }
+
+        complaintHandlingDAO.saveUpdateChTypeToSource(chTypeToSourceList);
+
+        List<String> sourceCodeList = chTypeToSourceList
+                .stream()
+                .map(chTypeToSource -> chTypeToSource.getSourceCode())
+                .collect(Collectors.toList());
+
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<ChTypeToSourceDTO> updatedChTypeToSourceList = complaintHandlingDAO.getChTypeToSourceList(
+                chTypeToSourceList.get(0).getChType(), sourceCodeList, businessUnitList);
+
+        response.setChTypeToSourceList(updatedChTypeToSourceList);
+        return response;
+    }
+
+    public BaseDTO deleteChTypeToSource(ChTypeToSourceDeleteRequestDTO request) {
+        complaintHandlingDAO.deleteChTypeToSource(request.getChTypeToSource());
+        return new BaseDTO();
+    }
+
+    public ChTypeToProgramListResponseDTO getChTypeToProgramList(ChTypeToProgramListRequestDTO request) {
+        ChTypeToProgramListResponseDTO response = new ChTypeToProgramListResponseDTO();
+
+        String chType = request.getChType();
+        String businessUnit = request.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+
+        List<ChTypeToProgramCodeDTO> chTypeToProgramList = complaintHandlingDAO.getChTypeToProgramList(
+                chType, businessUnitList);
+        response.setChTypeToProgramList(chTypeToProgramList);
+
+        return response;
+    }
+
+    public ChTypeToProgramListResponseDTO saveUpdateChTypeToProgram(ChTypeToProgramSaveUpdateRequestDTO request) {
+        ChTypeToProgramListResponseDTO response = new ChTypeToProgramListResponseDTO();
+
+        List<ChTypeToProgramCode> chTypeToProgramList = request.getChTypeToProgramList();
+        String businessUnit = request.getBusinessUnit();
+
+        for (ChTypeToProgramCode chTypeToProgram: chTypeToProgramList) {
+            chTypeToProgram.setBusinessUnit(businessUnit);
+        }
+
+        complaintHandlingDAO.saveUpdateChTypeToProgram(chTypeToProgramList);
+
+        List<String> programCodeList = chTypeToProgramList
+                .stream()
+                .map(chTypeToProgram -> chTypeToProgram.getProgramCode())
+                .collect(Collectors.toList());
+
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<ChTypeToProgramCodeDTO> updatedChTypeToProgramList = complaintHandlingDAO.getChTypeToProgramList(
+                chTypeToProgramList.get(0).getChType(), programCodeList, businessUnitList);
+
+        response.setChTypeToProgramList(updatedChTypeToProgramList);
+        return response;
+    }
+
+    public BaseDTO deleteChTypeToProgram(ChTypeToProgramDeleteRequestDTO request) {
+        complaintHandlingDAO.deleteChTypeToProgram(request.getChTypeToProgram());
+        return new BaseDTO();
+    }
+
+    public ChTypeToProductGroupListResponseDTO getChTypeToProductGroupList(ChTypeToProductGroupListRequestDTO request) {
+        ChTypeToProductGroupListResponseDTO response = new ChTypeToProductGroupListResponseDTO();
+
+        String chType = request.getChType();
+        String businessUnit = request.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+
+        List<ChTypeToProductGroupDTO> chTypeToProductGroupList = complaintHandlingDAO.getChTypeToProductGroupList(
+                chType, businessUnitList);
+        response.setChTypeToProductGroupList(chTypeToProductGroupList);
+
+        return response;
+    }
+
+    public ChTypeToProductGroupListResponseDTO saveUpdateChTypeToProductGroup(ChTypeToProductGroupSaveUpdateRequestDTO request) {
+        ChTypeToProductGroupListResponseDTO response = new ChTypeToProductGroupListResponseDTO();
+
+        List<ChTypeToProductGroup> chTypeToProductGroupList = request.getChTypeToProductGroupList();
+        String businessUnit = request.getBusinessUnit();
+
+        for (ChTypeToProductGroup chTypeToProductGroup: chTypeToProductGroupList) {
+            chTypeToProductGroup.setBusinessUnit(businessUnit);
+        }
+
+        complaintHandlingDAO.saveUpdateChTypeToProductGroup(chTypeToProductGroupList);
+
+        List<String> productGroupList = chTypeToProductGroupList
+                .stream()
+                .map(chTypeToProductGroup -> chTypeToProductGroup.getProductGroup())
+                .collect(Collectors.toList());
+
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<ChTypeToProductGroupDTO> updatedChTypeToProductGroupList = complaintHandlingDAO.getChTypeToProductGroupList(
+                chTypeToProductGroupList.get(0).getChType(), productGroupList, businessUnitList);
+
+        response.setChTypeToProductGroupList(updatedChTypeToProductGroupList);
+        return response;
+    }
+
+    public BaseDTO deleteChTypeToProductGroup(ChTypeToProductGroupDeleteRequestDTO request) {
+        complaintHandlingDAO.deleteChTypeToProductGroup(request.getChTypeToProductGroup());
+        return new BaseDTO();
+    }
+
+    public ChTypeToProductSubgroupListResponseDTO getChTypeToProductSubgroupList(ChTypeToProductSubgroupListRequestDTO request) {
+        ChTypeToProductSubgroupListResponseDTO response = new ChTypeToProductSubgroupListResponseDTO();
+
+        String chType = request.getChType();
+        String businessUnit = request.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+
+        List<ChTypeToProductSubgroupDTO> chTypeToProductSubgroupList = complaintHandlingDAO.getChTypeToProductSubgroupList(
+                chType, businessUnitList);
+        response.setChTypeToProductSubgroupList(chTypeToProductSubgroupList);
+
+        return response;
+    }
+
+    public ChTypeToProductSubgroupListResponseDTO saveUpdateChTypeToProductSubgroup(ChTypeToProductSubgroupSaveUpdateRequestDTO request) {
+        ChTypeToProductSubgroupListResponseDTO response = new ChTypeToProductSubgroupListResponseDTO();
+
+        List<ChTypeToProductSubgroup> chTypeToProductSubgroupList = request.getChTypeToProductSubgroupList();
+        String businessUnit = request.getBusinessUnit();
+
+        for (ChTypeToProductSubgroup chTypeToProductSubgroup: chTypeToProductSubgroupList) {
+            chTypeToProductSubgroup.setBusinessUnit(businessUnit);
+        }
+
+        complaintHandlingDAO.saveUpdateChTypeToProductSubgroup(chTypeToProductSubgroupList);
+
+        List<String> productSubgroupList = chTypeToProductSubgroupList
+                .stream()
+                .map(chTypeToProductSubgroup -> chTypeToProductSubgroup.getProductSubgroup())
+                .collect(Collectors.toList());
+
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<ChTypeToProductSubgroupDTO> updatedChTypeToProductSubgroupList = complaintHandlingDAO.getChTypeToProductSubgroupList(
+                chTypeToProductSubgroupList.get(0).getChType(), productSubgroupList, businessUnitList);
+
+        response.setChTypeToProductSubgroupList(updatedChTypeToProductSubgroupList);
+        return response;
+    }
+
+    public BaseDTO deleteChTypeToProductSubgroup(ChTypeToProductSubgroupDeleteRequestDTO request) {
+        complaintHandlingDAO.deleteChTypeToProductSubgroup(request.getChTypeToProductSubgroup());
+        return new BaseDTO();
     }
 }

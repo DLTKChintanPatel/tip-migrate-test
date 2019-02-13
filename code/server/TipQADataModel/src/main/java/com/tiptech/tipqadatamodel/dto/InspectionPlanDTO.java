@@ -1,4 +1,4 @@
-// LINT_TAG 4B2899408D32820E480C2E9CECA4D98ADFE41B5E41836E96C75B22CCD98FB0C8
+// LINT_TAG 52BA814134645D0B1F608A5F8EB8939A61E47CBDB6C852BB9B36E2AD4DEE21D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,10 @@
 package com.tiptech.tipqadatamodel.dto;
 
 //import com.tiptech.tipqadatamodel.util.TipUtils;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -57,6 +61,16 @@ public class InspectionPlanDTO extends BaseDTO {
     private String measurementType;
     private Long percentQty;
     private Long numberRowsPerPiece;
+    private BigDecimal quantityCount;
+    private BigDecimal quantity;
+    private String periodType;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateNextLoad;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateExpires;
+    private String quantityType;
 
     public InspectionPlanDTO() {
     }
@@ -127,6 +141,22 @@ public class InspectionPlanDTO extends BaseDTO {
         if(!isNull(item[35])) {
             this.numberRowsPerPiece = ((Number)item[35]).longValue();
         }
+        if("S".equals(this.critType)) {
+            if(!isNull(item[36])) {
+                this.quantityCount = (BigDecimal)item[36];
+            }
+            if(!isNull(item[37])) {
+                this.quantity = (BigDecimal)item[37];
+            }
+            this.periodType = (String)item[38];
+            if(!isNull(item[39])) {
+                this.dateNextLoad = (Date)item[39];
+            }
+            if(!isNull(item[40])) {
+                this.dateExpires = (Date)item[40];
+            }
+            this.quantityType = (String)item[41];
+        }  
     }
 
     public String getCritCode() {
@@ -423,6 +453,54 @@ public class InspectionPlanDTO extends BaseDTO {
 
     public void setNumberRowsPerPiece(Long numberRowsPerPiece) {
         this.numberRowsPerPiece = numberRowsPerPiece;
+    }
+
+    public BigDecimal getQuantityCount() {
+        return quantityCount;
+    }
+
+    public void setQuantityCount(BigDecimal quantityCount) {
+        this.quantityCount = quantityCount;
+    }
+
+    public BigDecimal getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(BigDecimal quantity) {
+        this.quantity = quantity;
+    }
+
+    public String getPeriodType() {
+        return periodType;
+    }
+
+    public void setPeriodType(String periodType) {
+        this.periodType = periodType;
+    }
+
+    public Date getDateNextLoad() {
+        return dateNextLoad;
+    }
+
+    public void setDateNextLoad(Date dateNextLoad) {
+        this.dateNextLoad = dateNextLoad;
+    }
+
+    public Date getDateExpires() {
+        return dateExpires;
+    }
+
+    public void setDateExpires(Date dateExpires) {
+        this.dateExpires = dateExpires;
+    }
+
+    public String getQuantityType() {
+        return quantityType;
+    }
+
+    public void setQuantityType(String quantityType) {
+        this.quantityType = quantityType;
     }
 
     @Override

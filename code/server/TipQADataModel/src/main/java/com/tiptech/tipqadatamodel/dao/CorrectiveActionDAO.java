@@ -1,4 +1,4 @@
-// LINT_TAG 44303B2E535BF684753FD069B9B7DEB4BF3492B938FAB5469FD7DFA6B6599A39
+// LINT_TAG 2F5E2960F2E73D4A85DB983029B26A465B7347C76267A2F4852D80F42440308C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -574,7 +574,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append( "G_ITEM_MASTER.PART_DESC, \n" );
             sql.append( "G_ITEM_MASTER.PART_IS_ON_HOLD, \n");
             sql.append("(SELECT SUM(CA_AGING.DELAY_MIN) FROM CA_AGING WHERE CA_AGING.CASN = CORRECT.CASN AND CA_AGING.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT) AS TOTAL_DELAY_MIN, \n");
-            sql.append("CALINE_D.CA_LETTER, \n");
+            sql.append("CALINE_D.CA_LETTER AS CALINE_D_CA_LETTER, \n");
             sql.append("CALINE_D.CA_CATEGORY, \n");
             sql.append("CA_CATEGORY.CA_CATEGORY_DESC, \n");
             sql.append("CALINE_D.PROCESS_CODE, \n");
@@ -588,7 +588,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("CALINE_D.CONTAIN_PERFORMED_BY, \n");
             sql.append("CALINE_D.DATE_CONTAIN_COMPLETE, \n");
             sql.append("CALINE_D.DATE_CONTAINMENT_DUE, \n");
-            sql.append("CALINE_CA_CO.CA_LETTER, \n");
+            sql.append("CALINE_CA_CO.CA_LETTER AS CALINE_CA_CO_CA_LETTER, \n");
             sql.append("CALINE_CA_CO.CAUSE_CODE, \n");
             sql.append("G_CAUSE_CODES.CAUSE_LONG_DESC, \n");
             sql.append("CALINE_CA_CO.CORRECT_CODE, \n");
@@ -602,17 +602,17 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("CALINE_CA_CO.FIRST_PASS_APPROVAL_DATE, \n");
             sql.append("CALINE_CA_CO.RCA_DEFINED, \n");
             sql.append("CALINE_CA_CO.RCA_PERFORMED_BY, \n");
-            sql.append("CALINE_CA_CO.DATE_RCA_DEFINED, ");
+            sql.append("CALINE_CA_CO.DATE_RCA_DEFINED, \n");
             sql.append("CALINE_CA_CO.PCA_DEFINED, \n");
             sql.append("CALINE_CA_CO.PCA_PERFORMED_BY, \n");
             sql.append("CALINE_CA_CO.DATE_PCA_DEFINED, \n");
             sql.append("CALINE_CA_CO.HUMAN_FACTOR_CONTRIBUTION, \n");
             sql.append("CALINE_CA_CO.HUMAN_FACTOR_CATEGORY, \n");
             sql.append("CALINE_CA_CO.SUBTIER_SUPPLIER, \n");
-            sql.append("CALINE_CLS.CA_LETTER");
-            sql.append("CALINE_CLS.TEAM_RECOGNIZED_DEFINED, \n");
-            sql.append("CALINE_CLS.TEAM_RECOGNIZED_PERFORMED_BY, \n");
-            sql.append("CALINE_CLS.DATE_TEAM_RECOGNIZED_DEFINED, \n");
+            sql.append("CALINE_CLS.CA_LETTER AS CALINE_CLS_CA_LETTER, \n");
+            sql.append("CALINE_CLS.TEAM_RECOGNIZED, \n");
+            sql.append("CALINE_CLS.TEAM_RECOGNIZED_BY, \n");
+            sql.append("CALINE_CLS.DATE_TEAM_RECOGNIZED \n");
             
             // handle selection additions here
             for(SelectDTO s : selects) {
@@ -628,9 +628,9 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sql.append(join);
                 sql.append("\n");
             }
-            sql.append("LEFT JOIN CALINE_D ON CORRECT.CASN = CALINE_D.CASN AND CALINE_D.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
-            sql.append("LEFT JOIN CALINE_CA_CO ON CORRECT.CASN = CALINE_CA_CO.CASN AND CALINE_D.CA_LETTER = CALINE_CA_CO.CA_LETTER AND CALINE_CA_CO.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
-            sql.append("LEFT JOIN CALINE_CLS ON CORRECT.CASN = CALINE_CLS.CASN AND CALINE_D.CA_LETTER = CALINE_CLS.CA_LETTER AND CALINE_CLS.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+            sql.append("LEFT JOIN CALINE_D CALINE_D ON CORRECT.CASN = CALINE_D.CASN AND CALINE_D.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+            sql.append("LEFT JOIN CALINE_CA_CO CALINE_CA_CO ON CORRECT.CASN = CALINE_CA_CO.CASN AND CALINE_D.CA_LETTER = CALINE_CA_CO.CA_LETTER AND CALINE_CA_CO.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+            sql.append("LEFT JOIN CALINE_CLS CALINE_CLS ON CORRECT.CASN = CALINE_CLS.CASN AND CALINE_D.CA_LETTER = CALINE_CLS.CA_LETTER AND CALINE_CLS.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (CORRECT.CA_WHO_RESP = AC_IDS1.LOGINID) \n");
             sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (CORRECT.CA_INSPECTOR = AC_IDS2.LOGINID) \n");
             sql.append("LEFT JOIN G_VENDOR ON (CORRECT.CA_SUPPLIER = G_VENDOR.V_NUMBER) \n");
@@ -638,10 +638,10 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("LEFT JOIN G_CUSTOMER ON (CORRECT.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
             sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (CORRECT.BUSINESS_UNIT, '')) \n");
             sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = CORRECT.CA_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n" );
-            sql.append("LEFT JOIN CA_CATEGORY ON CALINE_D.CA_CATEGORY = CA_CATEGORY.CA_CATEGORY AND CA_CATEGORY.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
-            sql.append("LEFT JOIN G_PROCESS_CODES ON CALINE_D.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE AND G_PROCESS_CODES.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
-            sql.append("LEFT JOIN G_CAUSE_CODES ON CALINE_CA_CO.CAUSE_CODE = G_CAUSE_CODES.CAUSE_CODE AND G_CAUSE_CODES.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
-            sql.append("LEFT JOIN G_CA_CODE ON CALINE_CA_CO.CORRECT_CODE = G_CA_CODE.CORRECT_CODE AND G_CA_CODE.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+            sql.append("LEFT JOIN CA_CATEGORY CA_CATEGORY ON CALINE_D.CA_CATEGORY = CA_CATEGORY.CA_CATEGORY AND CA_CATEGORY.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+            sql.append("LEFT JOIN G_PROCESS_CODES G_PROCESS_CODES ON CALINE_D.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE AND G_PROCESS_CODES.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+            sql.append("LEFT JOIN G_CAUSE_CODES G_CAUSE_CODES ON CALINE_CA_CO.CAUSE_CODE = G_CAUSE_CODES.CAUSE_CODE AND G_CAUSE_CODES.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+            sql.append("LEFT JOIN G_CA_CODE G_CA_CODE ON CALINE_CA_CO.CORRECT_CODE = G_CA_CODE.CORRECT_CODE AND G_CA_CODE.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append(" WHERE (CORRECT.CA_TYPE IN (:caTypes))\n");
             sql.append(" AND (CORRECT.CA_STATUS <> 'VD') \n");
             sql.append(" AND (CORRECT.BUSINESS_UNIT = :businessUnit) \n");

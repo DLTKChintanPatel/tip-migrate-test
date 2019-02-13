@@ -1,3 +1,4 @@
+// LINT_TAG A4ED100AC24A8B92CB9674512288A18B8F571BC23ED35C7066B2E5440A174273
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 /**
  *
@@ -20,6 +22,8 @@ public class WorkOrderTravelerDetailReportDTO {
     private String whoModified;
     private String operationDesc;
     private BigDecimal stepOrder;
+    private List<WorkOrderTravelerInProcessInspectionDTO> procesInspectionList;
+    private List<WorkOrderTravelerTransactionSequencesDTO> transactionSequencesList;
 
     public WorkOrderTravelerDetailReportDTO(Object[] element) {
         this.stepOrder = (BigDecimal) element[0];
@@ -85,6 +89,22 @@ public class WorkOrderTravelerDetailReportDTO {
 
     public void setStepOrder(BigDecimal stepOrder) {
         this.stepOrder = stepOrder;
+    }
+
+    public List<WorkOrderTravelerInProcessInspectionDTO> getProcesInspectionList() {
+        return procesInspectionList;
+    }
+
+    public void setProcesInspectionList(List<WorkOrderTravelerInProcessInspectionDTO> procesInspectionList) {
+        this.procesInspectionList = procesInspectionList;
+    }
+
+    public List<WorkOrderTravelerTransactionSequencesDTO> getTransactionSequencesList() {
+        return transactionSequencesList;
+    }
+
+    public void setTransactionSequencesList(List<WorkOrderTravelerTransactionSequencesDTO> transactionSequencesList) {
+        this.transactionSequencesList = transactionSequencesList;
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG C728A700F582ACAD3BDAE9CECA14C07CA8D4ABFA12675BAF849A2E7168090786
+// LINT_TAG 36D83D77CA0F85F9CEC26C222E23F263DFF632EDAB4D16D47340A25A23381120
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,16 +25,27 @@ import com.tiptech.tipqadatamodel.domain.ChEvaluationStdAudit;
 import com.tiptech.tipqadatamodel.domain.ChProcessReport;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.ChProductAudit;
+import com.tiptech.tipqadatamodel.domain.ChProductGroup;
 import com.tiptech.tipqadatamodel.domain.ChProductStd;
 import com.tiptech.tipqadatamodel.domain.ChProductStdAudit;
+import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.ChSerialEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChSerialMaster;
 import com.tiptech.tipqadatamodel.domain.ChSerialProduct;
+import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
 import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.ChTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.ChTypeToCause;
+import com.tiptech.tipqadatamodel.domain.ChTypeToComplaint;
+import com.tiptech.tipqadatamodel.domain.ChTypeToProductGroup;
+import com.tiptech.tipqadatamodel.domain.ChTypeToProductSubgroup;
+import com.tiptech.tipqadatamodel.domain.ChTypeToProgramCode;
+import com.tiptech.tipqadatamodel.domain.ChTypeToSource;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
+import com.tiptech.tipqadatamodel.domain.GComplaintCode;
+import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -44,7 +55,13 @@ import com.tiptech.tipqadatamodel.dto.ChLetterListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChListDTO;
 import com.tiptech.tipqadatamodel.dto.ChPersonListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
+import com.tiptech.tipqadatamodel.dto.ChTypeToApprovalGroupDTO;
 import com.tiptech.tipqadatamodel.dto.ChTypeToCauseDTO;
+import com.tiptech.tipqadatamodel.dto.ChTypeToComplaintDTO;
+import com.tiptech.tipqadatamodel.dto.ChTypeToProductGroupDTO;
+import com.tiptech.tipqadatamodel.dto.ChTypeToProductSubgroupDTO;
+import com.tiptech.tipqadatamodel.dto.ChTypeToProgramCodeDTO;
+import com.tiptech.tipqadatamodel.dto.ChTypeToSourceDTO;
 import com.tiptech.tipqadatamodel.dto.ChVoidComplaintResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.GetChVoidComplaintRequestDTO;
@@ -1886,5 +1903,301 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     public void deleteChTypeToCauseCode(ChTypeToCause chTypeToCause) {
         deleteObject(chTypeToCause);
+    }
+
+    public List<ChTypeToApprovalGroupDTO> getChTypeToApprovalGroupList(String chType, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChTypeToApprovalGroupDTO> criteria = builder.createQuery(ChTypeToApprovalGroupDTO.class);
+        Root<ChApprovals> chTypeToApprovalGroupRoot = criteria.from(ChApprovals.class);
+        Root<GApprGroups> apprGroupsRoot = criteria.from(GApprGroups.class);
+
+        List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(chTypeToApprovalGroupRoot.get("chType"), chType));
+        predicates.add(builder.in(chTypeToApprovalGroupRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(
+                chTypeToApprovalGroupRoot.get("groupId"), apprGroupsRoot.get("approvalGroup")));
+
+        criteria
+                .multiselect(chTypeToApprovalGroupRoot, apprGroupsRoot.get("groupName"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).getResultList();
+
+    }
+
+    public List<ChTypeToApprovalGroupDTO> getChTypeToApprovalGroupList(
+            String chType, List<String> approvalGroupList, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChTypeToApprovalGroupDTO> criteria = builder.createQuery(ChTypeToApprovalGroupDTO.class);
+        Root<ChApprovals> chTypeToApprovalGroupRoot = criteria.from(ChApprovals.class);
+        Root<GApprGroups> apprGroupsRoot = criteria.from(GApprGroups.class);
+
+        List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(chTypeToApprovalGroupRoot.get("chType"), chType));
+        predicates.add(builder.in(chTypeToApprovalGroupRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.in(chTypeToApprovalGroupRoot.get("groupId")).value(approvalGroupList));
+        predicates.add(builder.equal(
+                chTypeToApprovalGroupRoot.get("groupId"), apprGroupsRoot.get("approvalGroup")));
+
+        criteria
+                .multiselect(chTypeToApprovalGroupRoot, apprGroupsRoot.get("groupName"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).getResultList();
+    }
+
+    public void saveUpdateChTypeToApprovalGroup(List<ChApprovals> chTypeToApprovalList) {
+        saveOrUpdateObjects(chTypeToApprovalList);
+    }
+
+    public void deleteChTypeToApprovalGroup(ChApprovals chTypeToApproval) {
+        deleteObject(chTypeToApproval);
+    }
+
+    public List<ChTypeToComplaintDTO> getChTypeToComplaintList(String chType, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChTypeToComplaintDTO> criteria = builder.createQuery(ChTypeToComplaintDTO.class);
+        Root<ChTypeToComplaint> chTypeToComplaintRoot = criteria.from(ChTypeToComplaint.class);
+        Root<GComplaintCode> complaintCodeRoot = criteria.from(GComplaintCode.class);
+
+        List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(chTypeToComplaintRoot.get("chType"), chType));
+        predicates.add(builder.in(chTypeToComplaintRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(
+                chTypeToComplaintRoot.get("complaintCode"), complaintCodeRoot.get("complaintCode")));
+
+        criteria
+                .multiselect(chTypeToComplaintRoot, complaintCodeRoot.get("complaintDesc"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).getResultList();
+    }
+
+    public List<ChTypeToComplaintDTO> getChTypeToComplaintList(String chType, List<String> complaintCodeList, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChTypeToComplaintDTO> criteria = builder.createQuery(ChTypeToComplaintDTO.class);
+        Root<ChTypeToComplaint> chTypeToComplaintRoot = criteria.from(ChTypeToComplaint.class);
+        Root<GComplaintCode> complaintCodeRoot = criteria.from(GComplaintCode.class);
+
+        List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(chTypeToComplaintRoot.get("chType"), chType));
+        predicates.add(builder.in(chTypeToComplaintRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.in(chTypeToComplaintRoot.get("complaintCode")).value(complaintCodeList));
+        predicates.add(builder.equal(
+                chTypeToComplaintRoot.get("complaintCode"), complaintCodeRoot.get("complaintCode")));
+
+        criteria
+                .multiselect(chTypeToComplaintRoot, complaintCodeRoot.get("complaintDesc"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).getResultList();
+    }
+
+    public void saveUpdateChTypeToComplaint(List<ChTypeToComplaint> chTypeToComplaintList) {
+        saveOrUpdateObjects(chTypeToComplaintList);
+    }
+
+    public void deleteChTypeToComplaint(ChTypeToComplaint chTypeToComplaint) {
+        deleteObject(chTypeToComplaint);
+    }
+
+    public List<ChTypeToSourceDTO> getChTypeToSourceList(String chType, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChTypeToSourceDTO> criteria = builder.createQuery(ChTypeToSourceDTO.class);
+        Root<ChTypeToSource> chTypeToSourceRoot = criteria.from(ChTypeToSource.class);
+        Root<ChSource> sourceCodeRoot = criteria.from(ChSource.class);
+
+        List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(chTypeToSourceRoot.get("chType"), chType));
+        predicates.add(builder.in(chTypeToSourceRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(
+                chTypeToSourceRoot.get("sourceCode"), sourceCodeRoot.get("sourceCode")));
+
+        criteria
+                .multiselect(chTypeToSourceRoot, sourceCodeRoot.get("sourceDesc"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).getResultList();
+    }
+
+    public List<ChTypeToSourceDTO> getChTypeToSourceList(String chType, List<String> sourceCodeList, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChTypeToSourceDTO> criteria = builder.createQuery(ChTypeToSourceDTO.class);
+        Root<ChTypeToSource> chTypeToSourceRoot = criteria.from(ChTypeToSource.class);
+        Root<ChSource> sourceCodeRoot = criteria.from(ChSource.class);
+
+        List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(chTypeToSourceRoot.get("chType"), chType));
+        predicates.add(builder.in(chTypeToSourceRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.in(chTypeToSourceRoot.get("sourceCode")).value(sourceCodeList));
+        predicates.add(builder.equal(
+                chTypeToSourceRoot.get("sourceCode"), sourceCodeRoot.get("sourceCode")));
+
+        criteria
+                .multiselect(chTypeToSourceRoot, sourceCodeRoot.get("sourceDesc"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).getResultList();
+    }
+
+    public void saveUpdateChTypeToSource(List<ChTypeToSource> chTypeToSourceList) {
+        saveOrUpdateObjects(chTypeToSourceList);
+    }
+
+    public void deleteChTypeToSource(ChTypeToSource chTypeToSource) {
+        deleteObject(chTypeToSource);
+    }
+
+    public List<ChTypeToProgramCodeDTO> getChTypeToProgramList(String chType, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChTypeToProgramCodeDTO> criteria = builder.createQuery(ChTypeToProgramCodeDTO.class);
+        Root<ChTypeToProgramCode> chTypeToProgramRoot = criteria.from(ChTypeToProgramCode.class);
+        Root<GProgramCode> programCodeRoot = criteria.from(GProgramCode.class);
+
+        List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(chTypeToProgramRoot.get("chType"), chType));
+        predicates.add(builder.in(chTypeToProgramRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(
+                chTypeToProgramRoot.get("programCode"), programCodeRoot.get("programCode")));
+
+        criteria
+                .multiselect(chTypeToProgramRoot, programCodeRoot.get("programDesc"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).getResultList();
+    }
+
+    public List<ChTypeToProgramCodeDTO> getChTypeToProgramList(String chType, List<String> programCodeList, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChTypeToProgramCodeDTO> criteria = builder.createQuery(ChTypeToProgramCodeDTO.class);
+        Root<ChTypeToProgramCode> chTypeToProgramRoot = criteria.from(ChTypeToProgramCode.class);
+        Root<GProgramCode> programCodeRoot = criteria.from(GProgramCode.class);
+
+        List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(chTypeToProgramRoot.get("chType"), chType));
+        predicates.add(builder.in(chTypeToProgramRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.in(chTypeToProgramRoot.get("programCode")).value(programCodeList));
+        predicates.add(builder.equal(
+                chTypeToProgramRoot.get("programCode"), programCodeRoot.get("programCode")));
+
+        criteria
+                .multiselect(chTypeToProgramRoot, programCodeRoot.get("programDesc"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).getResultList();
+    }
+
+    public void saveUpdateChTypeToProgram(List<ChTypeToProgramCode> chTypeToProgramList) {
+        saveOrUpdateObjects(chTypeToProgramList);
+    }
+
+    public void deleteChTypeToProgram(ChTypeToProgramCode chTypeToProgram) {
+        deleteObject(chTypeToProgram);
+    }
+
+    public List<ChTypeToProductGroupDTO> getChTypeToProductGroupList(String chType, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChTypeToProductGroupDTO> criteria = builder.createQuery(ChTypeToProductGroupDTO.class);
+        Root<ChTypeToProductGroup> chTypeToProductGroupRoot = criteria.from(ChTypeToProductGroup.class);
+        Root<ChProductGroup> productGroupRoot = criteria.from(ChProductGroup.class);
+
+        List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(chTypeToProductGroupRoot.get("chType"), chType));
+        predicates.add(builder.in(chTypeToProductGroupRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(
+                chTypeToProductGroupRoot.get("productGroup"), productGroupRoot.get("productGroup")));
+
+        criteria
+                .multiselect(chTypeToProductGroupRoot, productGroupRoot.get("productGroupDesc"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).getResultList();
+    }
+
+    public List<ChTypeToProductGroupDTO> getChTypeToProductGroupList(String chType, List<String> productGroupList, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChTypeToProductGroupDTO> criteria = builder.createQuery(ChTypeToProductGroupDTO.class);
+        Root<ChTypeToProductGroup> chTypeToProductGroupRoot = criteria.from(ChTypeToProductGroup.class);
+        Root<ChProductGroup> productGroupRoot = criteria.from(ChProductGroup.class);
+
+        List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(chTypeToProductGroupRoot.get("chType"), chType));
+        predicates.add(builder.in(chTypeToProductGroupRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.in(chTypeToProductGroupRoot.get("productGroup")).value(productGroupList));
+        predicates.add(builder.equal(
+                chTypeToProductGroupRoot.get("productGroup"), productGroupRoot.get("productGroup")));
+
+        criteria
+                .multiselect(chTypeToProductGroupRoot, productGroupRoot.get("productGroupDesc"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).getResultList();
+    }
+
+    public void saveUpdateChTypeToProductGroup(List<ChTypeToProductGroup> chTypeToProductGroupList) {
+        saveOrUpdateObjects(chTypeToProductGroupList);
+    }
+
+    public void deleteChTypeToProductGroup(ChTypeToProductGroup chTypeToProductGroup) {
+        deleteObject(chTypeToProductGroup);
+    }
+
+    public List<ChTypeToProductSubgroupDTO> getChTypeToProductSubgroupList(String chType, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChTypeToProductSubgroupDTO> criteria = builder.createQuery(ChTypeToProductSubgroupDTO.class);
+        Root<ChTypeToProductSubgroup> chTypeToProductSubgroupRoot = criteria.from(ChTypeToProductSubgroup.class);
+        Root<ChProductSubgroup> productSubgroupRoot = criteria.from(ChProductSubgroup.class);
+
+        List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(chTypeToProductSubgroupRoot.get("chType"), chType));
+        predicates.add(builder.in(chTypeToProductSubgroupRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(
+                chTypeToProductSubgroupRoot.get("productSubgroup"), productSubgroupRoot.get("productSubgroup")));
+
+        criteria
+                .multiselect(chTypeToProductSubgroupRoot, productSubgroupRoot.get("productSubgroupDesc"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).getResultList();
+    }
+
+    public List<ChTypeToProductSubgroupDTO> getChTypeToProductSubgroupList(String chType, List<String> productSubgroupList, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChTypeToProductSubgroupDTO> criteria = builder.createQuery(ChTypeToProductSubgroupDTO.class);
+        Root<ChTypeToProductSubgroup> chTypeToProductSubgroupRoot = criteria.from(ChTypeToProductSubgroup.class);
+        Root<ChProductSubgroup> productSubgroupRoot = criteria.from(ChProductSubgroup.class);
+
+        List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(chTypeToProductSubgroupRoot.get("chType"), chType));
+        predicates.add(builder.in(chTypeToProductSubgroupRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.in(chTypeToProductSubgroupRoot.get("productSubgroup")).value(productSubgroupList));
+        predicates.add(builder.equal(
+                chTypeToProductSubgroupRoot.get("productSubgroup"), productSubgroupRoot.get("productSubgroup")));
+
+        criteria
+                .multiselect(chTypeToProductSubgroupRoot, productSubgroupRoot.get("productSubgroupDesc"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).getResultList();
+    }
+
+    public void saveUpdateChTypeToProductSubgroup(List<ChTypeToProductSubgroup> chTypeToProductSubgroupList) {
+        saveOrUpdateObjects(chTypeToProductSubgroupList);
+    }
+
+    public void deleteChTypeToProductSubgroup(ChTypeToProductSubgroup chTypeToProductSubgroup) {
+        deleteObject(chTypeToProductSubgroup);
     }
 }

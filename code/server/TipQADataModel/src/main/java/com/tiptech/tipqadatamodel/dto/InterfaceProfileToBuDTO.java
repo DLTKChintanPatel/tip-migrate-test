@@ -1,4 +1,4 @@
-// LINT_TAG 906FE520D7F934ADD22B3DDE6159094C5125B81F59CD7D88E6B80673EF7CEE33
+// LINT_TAG 6708E70CDE42BBF8E6BDDE427B63DBF632D99F871ADCA12857F33B271E3B787C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
+import java.util.Date;
 import org.springframework.beans.BeanUtils;
 
 /**
@@ -14,24 +15,37 @@ import org.springframework.beans.BeanUtils;
  * @author mob
  */
 public class InterfaceProfileToBuDTO extends GInterfaceProfile {
-    private String BusinessUnit;
+    private String businessUnit;
 
     public InterfaceProfileToBuDTO() {
         
     }
     
-    public InterfaceProfileToBuDTO(GInterfaceProfile interfaceProfile, String BusinessUnit) {
+    public InterfaceProfileToBuDTO(GInterfaceProfile interfaceProfile, String businessUnit) {
         BeanUtils.copyProperties(interfaceProfile, this);
-        this.BusinessUnit = BusinessUnit;
+        this.businessUnit = businessUnit;
+    }
+    
+    public InterfaceProfileToBuDTO(Object[] queryResult) {
+        this.businessUnit = (String)queryResult[0];
+        super.setProfileName((String)queryResult[1]);
+        super.setInterfaceDbType((String)queryResult[2]);
+        super.setMrpVersion((String)queryResult[3]);
+        super.setInterfaceDbType((String)queryResult[4]);
+        super.setDbDriver((String)queryResult[5]);
+        super.setDbConnUrl((String)queryResult[6]);
+        super.setSchemaName((String)queryResult[7]);
+        super.setRevisedBy((String)queryResult[9]);
+        super.setDateRevised((Date)queryResult[10]);
     }
     
     
     public String getBusinessUnit() {
-        return BusinessUnit;
+        return businessUnit;
     }
 
-    public void setBusinessUnit(String BusinessUnit) {
-        this.BusinessUnit = BusinessUnit;
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 
 }

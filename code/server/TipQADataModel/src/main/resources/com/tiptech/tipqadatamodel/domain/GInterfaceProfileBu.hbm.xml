@@ -3,22 +3,10 @@
 <!-- Generated Feb 07, 2019 1:02:12 PM -->
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu" optimistic-lock="version" table="G_INTERFACE_PROFILE_BU">
-        <comment>Interface Profile Master table.</comment>
-        <id name="profileBuId" type="long">
-            <column name="PROFILE_BU_ID" precision="10" scale="0"/>
-            <generator class="native">
-                <param name="sequence">G_INTERFACE_PROFILE_BU_SEQ</param>
-            </generator>
-        </id>
-        <property name="profileId" type="long">
-            <column name="PROFILE_ID" not-null="true" precision="10" scale="0"/>
-        </property>
-        <property name="businessUnit" type="string">
-            <column length="3" name="BUSINESS_UNIT" not-null="true"/>
-        </property>
-        <property name="rStatus" type="string">
-            <column length="1" name="R_STATUS" not-null="true"/>
-        </property>
+        <composite-id>
+            <key-property name="profileName" column="PROFILE_NAME" type="string" length="20"/>
+            <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3"/>
+        </composite-id>
         <property name="revisedBy" type="string">
             <column length="8" name="REVISED_BY" not-null="true">
                 <comment>Revised By: The Login ID of the person who made the revision.</comment>

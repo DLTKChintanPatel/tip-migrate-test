@@ -1,4 +1,4 @@
-// LINT_TAG 25B98E907F266807CF07884E225E46536495289B44872F73C42AB01DA18506D2
+// LINT_TAG BB3631AF550020FC1B61A169316C538F156C96B434739722921C0A80BE8F7C04
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -492,13 +492,17 @@ public class InspectionService {
         if ( ipsnList.size() > 0 ) {
             List<IpTransact> list = transactionDAO.getIpTransactList( busUnit, ipsnList );
             for ( IpTransact t : list ) {
-                sset.add( t.getSerialNum() );
+                if(!isNull(t.getSerialNum())){
+                    sset.add( t.getSerialNum() );
+                }
             }
         }
         List<String> serialList = new ArrayList<>();
-        if ( "T".equals( req.getReinspect() ) ) {
-            serialList.addAll( sset );
-            Collections.sort( serialList );
+        if ( "T".equals( req.getReinspect() )) {
+            if(sset.size() > 0){
+                serialList.addAll( sset );
+                Collections.sort( serialList );
+            }
         } else {
             AssignedSerialNumberForWorkOrderResponseDTO dto = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, busUnit, req.getWorkOrder() );
             if ( dto != null && dto.getAssignedSerialNumberList() != null ) {
@@ -843,7 +847,13 @@ public class InspectionService {
         List<InspectionCriteriaDTO> criteriaDTOList = getCriteria( ipRec, buList, userInfo.getLoginId(), procCodes, ipSetup, ipType );
         req.setSpecificCriteriaDTOList( criteriaDTOList );
         
-        response = saveIpRecord( req, true );
+        if(!isNull(req.getIsInitiating()) && req.getIsInitiating()){
+            response = saveIpRecord( req, false );
+        }
+        else{
+            response = saveIpRecord( req, true );
+        }
+        
         
         if ( !isNull( req.isIsFromSfe() ) && req.isIsFromSfe() == true && !isNull( req.getSerialList() ) && req.getSerialList().size() > 0 ) {
             BigDecimal inspectQty = BigDecimal.ZERO;
@@ -875,6 +885,7 @@ public class InspectionService {
         } else {
             ipRecord = inspectionDAO.getIpRecord( req.getIpRec().getBusinessUnit(), req.getIpRec().getIpsn() );
         }
+
         
         List<String> ignore = new ArrayList<>();
         ignore.add( "ipRecordPk" );
@@ -884,6 +895,7 @@ public class InspectionService {
         ignoreArray = ignore.toArray( ignoreArray );
         
         copyProperties( req.getIpRec(), ipRecord, ignoreArray );
+
         
         IpType ipType = inspectionDAO.getIpType( ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
         IpSetup ipSetup = inspectionDAO.getIpSetup( ipRecord.getBusinessUnit() );
@@ -898,6 +910,10 @@ public class InspectionService {
             Date dateModified = dateUtils.getCurrentDBDate();
             ipRecord.setWhoModified( userInfo.getLoginId() );
             ipRecord.setDateModified( dateModified );
+            if(!isNull(req.getIsInitiating()) && req.getIsInitiating()){
+                ipRecord.setInspStatus("S");
+                ipRecord.setDateInsp(dateUtils.getCurrentDBDate());
+            }
             
             inspectionDAO.saveIpRecord( ipRecord );
             inspectionDAO.saveIpRecordToProc( ipRecord, req.getProcessCodeList() );
@@ -921,17 +937,51 @@ public class InspectionService {
                 }
             }
             
+
+            if(!isNull(req.getIsInitiating()) && req.getIsInitiating()){
+                List<SerialDTO> listTemp = list;
+                List<IpTransact> ipTransactListFromDb = transactionDAO.getTransactionList(ipRecord.getBusinessUnit(), ipRecord.getIpsn());
+                 if(!isNull(ipTransactListFromDb)){
+                    ipTransactListFromDb.forEach((ipTransactFromDb) -> {
+                        boolean found = false;
+                        for(int i = 0; i < listTemp.size() && !found; i++) {
+                            found = ((!isNullorEmpty(listTemp.get(i).getSerialNum()) && listTemp.get(i).getSerialNum().equals(ipTransactFromDb.getSerialNum())) || 
+                                    (!isNullorEmpty(listTemp.get(i).getDateCode()) && listTemp.get(i).getDateCode().equals(ipTransactFromDb.getDateCode())) ||
+                                    (!isNullorEmpty(listTemp.get(i).getHeatCode()) && listTemp.get(i).getHeatCode().equals(ipTransactFromDb.getHeatCode())) ||
+                                    (!isNullorEmpty(listTemp.get(i).getLotCode()) && listTemp.get(i).getLotCode().equals(ipTransactFromDb.getLotCode())));
+                        }
+                        if (!found) {
+                            ipTransactFromDb.setRStatus("I");
+                            try {
+                                transactionDAO.saveIpTransact(ipTransactFromDb);
+                            } catch (Exception ex) {
+                                java.util.logging.Logger.getLogger(InspectionService.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+                            }
+                        }
+                    });
+                }
+            }
+            
             for ( int i = 0; i < list.size(); i++ ) {
                 SerialDTO t = list.get( i );
                 t.setIpsn( ipRecord.getIpsn() );
-                IpTransact ipTransact = new IpTransact();
-                BeanUtils.copyProperties( ipTransact, t );
-                transactionDAO.saveIpTransact( ipTransact );
+                if((!isNull(req.getIsInitiating()) && req.getIsInitiating())){
+                    if( isNull(transactionDAO.getIpTransactListByIpAndTrace(ipRecord.getBusinessUnit(), ipRecord.getIpsn(), t.getSerialNum(), t.getLotCode(), t.getHeatCode(), t.getDateCode()))){
+                        IpTransact ipTransact = new IpTransact();
+                        BeanUtils.copyProperties( ipTransact, t );
+                        transactionDAO.saveIpTransact( ipTransact );
+                    }
+                }
+                else{
+                    IpTransact ipTransact = new IpTransact();
+                    BeanUtils.copyProperties( ipTransact, t );
+                    transactionDAO.saveIpTransact( ipTransact );
+                }
             }
 
             //
             // create ip_setup records
-            if ( isCreate ) {
+            if ( isCreate || (!isNull(req.getIsInitiating()) && req.getIsInitiating())) {
                 String[] sList = new String[list.size()];
                 for ( int i = 0; i < list.size(); i++ ) {
                     sList[i] = list.get( i ).getSerialNum();

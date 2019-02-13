@@ -1,4 +1,4 @@
-// LINT_TAG 6AE082F8F8EB1549444678B66D625242530A0E15CD97F208D6C548C7A29F79C9
+// LINT_TAG 20465740AD2481EB37E11ED9264231D8DE9BE6FA533670CB122A302F27EE7DA7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,10 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.DMCategoryUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmCategoryDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmCategoryUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DMCategoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.DMCategoryRequestDTO;
@@ -33,11 +36,9 @@ public class DMCategoryController {
 
     @Autowired
     private DMCategoryService dmCategoryService;
-    
-    @Autowired
-    private DMCategoryDAO dmCategoryDAO;
 
-    @RequestMapping(value = "dm/getDMCategory", method = RequestMethod.PUT)
+    //#DM CATEGORY CRUDE
+    @RequestMapping(value = "dm/getDMCategoryList", method = RequestMethod.PUT)
     public DMCategoryListResponseDTO getDmCategory(@RequestBody DMCategoryRequestDTO req) {
         DMCategoryListResponseDTO response = null;
         try {
@@ -53,18 +54,16 @@ public class DMCategoryController {
         return response;
     }
 
-    @RequestMapping(value = "dm/getDMCategoryQueryResults", method = RequestMethod.PUT)
-    public @ResponseBody
-    DMCategoryListResponseDTO getDMCategoryQueryResults(@RequestBody DMCategoryRequestDTO req) {
-        DMCategoryListResponseDTO response = null;
+    @RequestMapping(value = "/dm/deleteOrReactivateDmCategory", method = RequestMethod.PUT)
+    public BaseDTO deleteOrReactivateDmCategory(@RequestBody DmCategoryDeleteOrReactivateRequestDTO req) {
+        BaseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = dmCategoryService.getDmCategory(req);
-
+                response = dmCategoryService.deleteOrReactivateDmCategory(req);
             }
-        } catch (Throwable e) {
-            logger.error(e.getMessage(), e);
-            response = new DMCategoryListResponseDTO();
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -72,30 +71,20 @@ public class DMCategoryController {
     }
 
     @RequestMapping(value = "dm/updateDMCategory", method = RequestMethod.PUT)
-    public ResultDTO updateDMCategory(@RequestBody DMCategoryRequestDTO req) {
-        ResultDTO response = new ResultDTO();
+    public DmCategoryUpdateResponseDTO updateDMCategory(@RequestBody DMCategoryUpdateRequestDTO req) {
+        DmCategoryUpdateResponseDTO response = new DmCategoryUpdateResponseDTO();
         try {
-
             if (req != null && req.validate()) {
-                if (req.getDmCategoryPk() == 0) {
-                    if (dmCategoryDAO.dmCategoryCheck(req.getDmCategory())!=null) {
-                            response.setMessage("DUPLICATE");
-                            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
-                    }else {
-                    response = dmCategoryService.updateDMCategory(req);
-                } 
-                }else {
-                    response = dmCategoryService.updateDMCategory(req);
-                } 
+                response = dmCategoryService.updateDMCategory(req);
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
-            response = new ResultDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
+//#END DM CATEGORY CRUDE
 
     @RequestMapping(value = "dm/getDmCategoryList", method = RequestMethod.PUT)
     public @ResponseBody
@@ -124,13 +113,13 @@ public class DMCategoryController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        
-        if(deleteResponse){
+
+        if (deleteResponse) {
             response.setSuccess(deleteResponse);
             response.setMessage("RECORD_DELETED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }
-        
+
         return response;
     }
 }

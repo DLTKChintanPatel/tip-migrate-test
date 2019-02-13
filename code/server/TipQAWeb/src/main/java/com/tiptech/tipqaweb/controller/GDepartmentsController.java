@@ -1,4 +1,4 @@
-// LINT_TAG 61BE031F87AA9B84787DC4FC35FE328C1C8AC1F00D0565D89CA07B277DE22142
+// LINT_TAG 2B3CFBC5F134C1C053CE0E31408E4E42FCDEDE8FCA74BEFDC4710261CBC62D02
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,11 +8,12 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dao.GDepartmentsDAO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.DmCatToApprovalsRequestDTO;
 import com.tiptech.tipqaservices.dto.GDepartmentToAprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.GDepartmentsListResponseDTO;
 import com.tiptech.tipqaservices.dto.GDepartmentsRequestDTO;
+import com.tiptech.tipqaservices.dto.GetDerpartmentToApprovalRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
+import com.tiptech.tipqaservices.dto.UpdateDerpartmentToApprovalRelationRequestDTO;
 import com.tiptech.tipqaservices.service.GDepartmentsService;
 import static com.tiptech.tipqaweb.controller.DMCategoryController.logger;
 import org.apache.logging.log4j.LogManager;
@@ -117,8 +118,38 @@ public class GDepartmentsController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        response.setMessage("RECORD_RETRIEVE");
-        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/getGDepartmentToApprovalList", method = RequestMethod.PUT)
+    public GetDerpartmentToApprovalRelationResponseDTO getGDepartmentToApprovalList(@RequestBody GDepartmentsRequestDTO req) {
+        GetDerpartmentToApprovalRelationResponseDTO response = new GetDerpartmentToApprovalRelationResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = gDepartmentsService.getGDepartmentToApprovalList(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new GetDerpartmentToApprovalRelationResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/updateGDepartmentToApprovalList", method = RequestMethod.PUT)
+    public GetDerpartmentToApprovalRelationResponseDTO updateGDepartmentToApprovalList(@RequestBody UpdateDerpartmentToApprovalRelationRequestDTO req) {
+        GetDerpartmentToApprovalRelationResponseDTO response = new GetDerpartmentToApprovalRelationResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = gDepartmentsService.updateGDepartmentToApprovalList(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetDerpartmentToApprovalRelationResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
         return response;
     }
     

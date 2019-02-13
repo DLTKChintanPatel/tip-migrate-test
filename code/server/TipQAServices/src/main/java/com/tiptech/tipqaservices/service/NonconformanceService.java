@@ -1,4 +1,4 @@
-// LINT_TAG F32E16280D332AAD09B416CDDC908CA511C637D92557FACF56B35A7D4D04A6DB
+// LINT_TAG 2752CAF8927EC809D0EF32B305766136F4A4520A38531A113EDEAEFED3512D42
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5416,4 +5416,10 @@ public class NonconformanceService {
         return response;
     }
 
+    public NcTypeListResponseDTO getNcTypeListForChildrenAndParentBU(NcTypeRequestDTO req) {
+        NcTypeListResponseDTO response = new NcTypeListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        response.setNcTypeList(ncTypeDAO.getNcTypeList(businessUnitList));
+        return response;
+    }
 }

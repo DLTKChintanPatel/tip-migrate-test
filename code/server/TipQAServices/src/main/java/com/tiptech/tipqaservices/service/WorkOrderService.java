@@ -1,4 +1,4 @@
-// LINT_TAG EBF8FDBE918502A6962276D761541E0883131C5A2B93B2B9AEC88D12E78872B
+// LINT_TAG 7D34090E4012C642C53A87B95A57D0F86DC8AF6511B34BD77EDEAB91489A94BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -646,37 +646,45 @@ public class WorkOrderService {
         return response;
     }
     
-    public ReportResponseDTO fillWorkOrderTravelerReport(String compiledReportFilePath, WorkOrderQueryRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+   public ReportResponseDTO fillWorkOrderTravelerReport(String compiledReportFilePath, WorkOrderQueryRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
          
-        //Work Order Traveler Report Data     
-        //ArrayList<WorkOrderQueryResult> workOrderTravelerReportData = new ArrayList<>();
-        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        ReportResponseDTO response = new ReportResponseDTO();
+         List<JasperPrint> reportList = new ArrayList();
+         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
-        List<WorkOrderQueryResult> workOrderTravelerReportData = workOrderDAO.getWorkOrderQueryList(request, buList);
-         List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailReportData = workOrderDAO.getWorkOrderTravelerDetailRepor(request.getWorkOrder(), request.getBusinessUnit());
+        List<WorkOrderQueryResult> workOrderTravelerReportList = workOrderDAO.getWorkOrderQueryList(request, buList);
+      
+        for(WorkOrderQueryResult  workORder : workOrderTravelerReportList ){
+         List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailReportData = workOrderDAO.getWorkOrderTravelerDetailRepor(workORder.getWorkOrder(), workORder.getBusinessUnit(),request.getSerialNmber(),request.getWorkCenter());
         JRBeanCollectionDataSource workOrderTravelerReportDataSource = new JRBeanCollectionDataSource(workOrderTravelerDetailReportData,false);
          
         Map parameters = new HashMap();
         parameters.put("reportHeader", "WORK ORDER TRAVELER");
-        parameters.put("workOrder", workOrderTravelerReportData.get(0).getWorkOrder());
-        parameters.put("partNumber", workOrderTravelerReportData.get(0).getPartNumber());
-        parameters.put("orderQty", workOrderTravelerReportData.get(0).getOrderQty());
-        parameters.put("woPriority", workOrderTravelerReportData.get(0).getWoPriority());
-        parameters.put("workOrderType", workOrderTravelerReportData.get(0).getWorkOrderType());
-        parameters.put("adddate", workOrderTravelerReportData.get(0).getAdddate());
-        parameters.put("schCompleteDate", workOrderTravelerReportData.get(0).getSchCompleteDate());
-        parameters.put("jobdate", workOrderTravelerReportData.get(0).getJobdate());
-        parameters.put("partRevision", workOrderTravelerReportData.get(0).getPartRevision());
-        parameters.put("project", workOrderTravelerReportData.get(0).getProject());
-        parameters.put("partDesc", workOrderTravelerReportData.get(0).getPartDesc());
+        parameters.put("workOrder", workORder.getWorkOrder());
+        parameters.put("partNumber", workORder.getPartNumber());
+        parameters.put("orderQty", workORder.getOrderQty());
+        parameters.put("woPriority", workORder.getWoPriority());
+        parameters.put("workOrderType", workORder.getWorkOrderType());
+        parameters.put("adddate", workORder.getAdddate());
+        parameters.put("schCompleteDate", workORder.getSchCompleteDate());
+        parameters.put("jobdate", workORder.getJobdate());
+        parameters.put("partRevision", workORder.getPartRevision());
+        parameters.put("project", workORder.getProject());
+        parameters.put("partDesc", workORder.getPartDesc());
 
-               
-        long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, workOrderTravelerReportDataSource);
+        if(jasperPrint != null){
+                        reportList.add(jasperPrint);
+                    }
+        }
+        if(reportList.isEmpty()){
+            logger.info("Can not find any workOrder based on your inputs.");
+            response.setMessage("WORK_ORDER_NOT_FOUND_TO_PRINT_REPORT");
+        }else{
+         long start = System.currentTimeMillis();
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "Work Order Traveler Report.pdf");
-        
+        reportService.exportToPdf(reportList, response, "Work Order Traveler Report.pdf");
+        }
         return response;
     }
 }
