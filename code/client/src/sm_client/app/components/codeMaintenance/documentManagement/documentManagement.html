@@ -11,11 +11,11 @@
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openDmTypeListGrid()" ng-disabled="vm.isCreateDm()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].CREATE_DM}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="vm.isReassignEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="vm.allowReverse()" ng-click="vm.reverseNc()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="vm.allowReverse()" ng-click="" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].OBOSOLETE}}" ng-disabled="vm.allowObosolete()" ng-click="vm.showDmObosolete()">{{vm.vari[0].OBOSOLETE}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].UPDATE}}" ng-disabled="vm.allowModifyKeyData()" ng-click="vm.showModifyKeyData()">{{vm.vari[0].UPDATE}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIBE}}" ng-disabled="vm.allowSubscription()" ng-click="vm.showNcSubscription()">{{vm.vari[0].SUBSCRIBE}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.onprocessClick()" ng-disabled="vm.allowProcess() || vm.domaain.processEnabled" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].UPDATE}}" ng-disabled="vm.allowModifyKeyData()" ng-click="">{{vm.vari[0].UPDATE}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIBE}}" ng-disabled="vm.allowSubscription()" ng-click="">{{vm.vari[0].SUBSCRIBE}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="" ng-disabled="vm.allowProcess() || vm.domaain.processEnabled" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
         </div>
     </div>
 
@@ -215,84 +215,6 @@
     </div>
 </div>
 
-<div class="modal" id="ncSubscriptionModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="width:80%;">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].NC_SUBSCRIPTIONS}}</h5>
-            </div>
-            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
-                <div class="row" style="margin-bottom: 15px;">
-                    <div class="col-md-1">
-                        <label for="ncSubscriptionNcsn" ng-attr-title="{{vm.vari[0].NCSN}}">{{vm.vari[0].NCSN}}</label>
-                    </div>
-                    <div class="col-md-2">
-                        <input type="text" id="ncSubscriptionNcsn" class="form-control input-sm" ng-model="vm.ncSubscriptionNcsn" readonly/>
-                    </div>
-                    <div class="col-md-9">
-                        <div class="pull-right">
-                            <button class="btn" title="Beginning" ng-disabled="!vm.allowNcSubscriptionFirst()" ng-click="vm.firstNcSubscription()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                            <button class="btn" title="Back" ng-disabled="!vm.allowNcSubscriptionPrev()" ng-click="vm.prevNcSubscription()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                            <button class="btn" title="Forward" ng-disabled="!vm.allowNcSubscriptionNext()" ng-click="vm.nextNcSubscription()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                            <button class="btn" title="End" ng-disabled="!vm.allowNcSubscriptionLast()" ng-click="vm.lastNcSubscription()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn" title="New" ng-disabled="!vm.canCreateNcSubscription()" ng-click="vm.createNcSubscription()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button class="btn" title="Delete" ng-disabled="!vm.canDeleteNcSubscription()" ng-click="vm.deleteNcSubscription()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                            <button class="btn" title="Save" ng-disabled="!vm.canSaveNcSubscription()" ng-click="vm.saveNcSubscription()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn" title="Cancel" ng-disabled="!vm.canCancelNcSubscription()" ng-click="vm.cancelNcSubscriptionChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <tipgrid
-                        gridcontainer="vm.dmSubscriptionGridContainer"
-                        gridconfig="vm.dmSubscriptionGridConfig"
-                        results="vm.dmSubscriptionGridData"
-                        gridcanedit="true">
-                    </tipgrid>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-click="vm.ncSubscriptionClickOk()">{{vm.vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.ncSubscriptionClickCancel()">{{vm.vari[0].CANCEL}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="modal" id="modifyKeyDataModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].MODIFY_KEY_DATA}}</h5>
-            </div>
-            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
-                <div class="row" style="margin-bottom: 15px;">
-                    <div class="pull-right">
-                        <button class="btn" title="Beginning" ng-disabled="!vm.allowKeyDataFirst()" ng-click="vm.firstKeyData()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                        <button class="btn" title="Back" ng-disabled="!vm.allowKeyDataPrev()" ng-click="vm.prevKeyData()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                        <button class="btn" title="Forward" ng-disabled="!vm.allowKeyDataNext()" ng-click="vm.nextKeyData()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button class="btn" title="End" ng-disabled="!vm.allowKeyDataLast()" ng-click="vm.lastKeyData()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                        <button class="btn" title="Save" ng-disabled="!vm.canSaveKeyData()" ng-click="vm.saveKeyData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                        <button class="btn" title="Cancel" ng-disabled="!vm.canCancelKeyData()" ng-click="vm.cancelKeyDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                    </div>
-                </div>
-                <div class="row">
-                    <tipgrid
-                        gridcontainer="vm.keyDataGridContainer"
-                        gridconfig="vm.keyDataGridConfig"
-                        results="vm.keyDataGridData"
-                        gridcanedit="true">
-                    </tipgrid>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-click="vm.modifyKeyDataClickOk()">{{vm.vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.modifyKeyDataClickCancel()">{{vm.vari[0].CANCEL}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- Yes/No Warning Model -->
 <div class="modal2" id="warningMessYesNoNc" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
@@ -303,126 +225,6 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- NC Process Print -->
-<div class="modal" id="processReport" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 850px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].NC_PROCESS_REPORTING}}</h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-6">
-                        <div class="tipitem margin-betn-divs">
-                            <p>{{vm.vari[0].REPORT_OPTION}}</p>
-                            <div class="row" style="margin-bottom:60px">
-                                <div class="col-sm-12">
-                                    <input type="radio" ng-model="vm.processReport.reportOption" value="selectedNc"/>
-                                    <label>{{vm.vari[0].PRINT_CURRENTLY_SELECTED_NONCONFORMANCE}}</label>
-                                </div>
-                            </div>
-                            <div class="row" style="margin-bottom:60px">
-                                <div class="col-sm-12">
-                                    <input type="radio" ng-model="vm.processReport.reportOption" value="listOfAllNc"/>
-                                    <label>{{vm.vari[0].PRINT_LIST_OF_ALL_NONCONFORMANCES_IN_CURRENT_QUERY}}</label>
-                                </div>
-                            </div>
-                            <div class="row" style="margin-bottom:60px">
-                                <div class="col-sm-12">
-                                    <input type="radio" ng-model="vm.processReport.reportOption" value="I"/>
-                                    <label>{{vm.vari[0].PRINT_ALL_NONCONFORMANCES_IN_CURRENT_QUERY}}</label>
-                                </div>
-                            </div>
-                            <div class="row" style="margin-bottom:5px">
-                                <div class="col-sm-12">
-                                    <input type="radio" ng-model="vm.processReport.reportOption" value="I"/>
-                                    <label>{{vm.vari[0].PRINT_SELECTED_NONCONFORMANCES}}</label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="tipitem margin-betn-divs">
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <div class="pull-right">
-                                        <label>{{vm.vari[0].REPORT_SETUP_TYPE}}</label>
-                                        <select class="form-control" ng-model="vm.processReport.reportType" ng-change="vm.domain.recordIsEdited()" ng-options="x for x in ['N','M','P']" style="width:auto; display:inline"></select>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <div class="pull-right">
-                                        <label>{{vm.vari[0].USE_SUPPLIER_EMAIL_DESTINATION}}</label>
-                                        <input type="checkbox" ng-model="vm.processReport.useEmail"/>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <div class="pull-right">
-                                        <label>{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
-                                        <input type="checkbox" ng-model="vm.processReport.headerImage"/>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_SUBASSY_COMPONENT_PART_INFORMATION}}</label>
-                                        <input type="checkbox" ng-model="vm.processReport.showSubassy"/>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <div class="tipitem margin-betn-divs">
-                                        <p>{{vm.vari[0].TRACEABILITY}}</p>
-                                        <div class="row">
-                                            <div class="col-sm-12">
-                                                <div class="pull-right">
-                                                    <label>{{vm.vari[0].INCLUDE_SERIAL_NUMBERS_IF_THEY_EXIST}}</label>
-                                                    <input type="checkbox" ng-model="vm.processReport.includeSerials"/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-sm-12">
-                                                <div class="pull-right">
-                                                    <label>{{vm.vari[0].INCLUDE_NON_SERIAL_TRACEABLE_ELEMENTS_IF_THEY_EXIST}}</label>
-                                                    <input type="checkbox" ng-model="vm.processReport.includeNonSerials"/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="pull-right">
-                            <label>{{vm.vari[0].ONLY_PRINT_SELECTED_LINES_ON_REPORT}}</label>
-                            <input type="checkbox" ng-model="vm.processReport.onlySelectedLines"/>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <textarea id="processReportText" ng-readonly='true' ng-model="vm.processReport.text" class="form-control" rows="2"></textarea>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -504,9 +306,3 @@
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
 
 <tiploginidfindform lang='vm.vari[0]' pagescope='vm'></tiploginidfindform>
-<!-- <style>
-    #myfile {
-  opacity: 0;
-  position: absolute;
-}
-</style> -->

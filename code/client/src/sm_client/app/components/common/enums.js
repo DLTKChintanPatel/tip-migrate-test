@@ -53,6 +53,9 @@ class Enums {
 
         this.SUPPLIER_BID_CALCULATOR_GENERIC_NAME = 'supplierbidcalc';
 
+        //DM Grids
+        this.DOCUMENT_MANAGMENT_LIST_GENERIC_NAME = 'dmlist';
+
         //CH Grids
         this.COMPLAINT_HANDLING_LIST_GENERIC_NAME = 'chlist';
         this.CH_TYPE_LIST_GRID_CONTAINER = 'chTypeListGridContainer';
