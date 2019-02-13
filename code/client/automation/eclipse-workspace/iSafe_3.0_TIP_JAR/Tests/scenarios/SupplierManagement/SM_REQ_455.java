@@ -61,8 +61,10 @@ public class SM_REQ_455 extends ApplicationKeywords{
 		queryPage.clickExportButton();
 		queryPage.clickExportSelectedDataButton();
 		
-		String filePath=windowsSaveDialogPopUpWindow("Test.xlsx", false);
-		deleteFile(filePath,false);
+		String filePath=windowsSaveDialogPopUpWindow("Test.xlsx", true);
+		int rowCount=getRowCountInFileLocation(filePath, "Test.xlsx");
+		System.out.println(rowCount);
+		deleteFile(filePath,true);
 		
 		if(accessControl.testFailure || queryPage.testFailure || businessUnit.testFailure) {
 			this.testFailure = true;

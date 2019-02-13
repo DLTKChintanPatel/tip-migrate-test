@@ -6,8 +6,7 @@ import pages.AccessControl;
 import pages.AccessControl_BusinessUnit;
 import pages.Administration;
 import pages.Login_Logout;
-import pages.SupplierManagementModule.QueryPage;
-import pages.SupplierManagementModule.SurveyResultsPage;
+import pages.SupplierManagementModule.*;
 
 public class SM_REQ_456 extends ApplicationKeywords{
 	BaseClass obj;
@@ -59,6 +58,9 @@ public class SM_REQ_456 extends ApplicationKeywords{
 		
 		queryPage.clickExportButton();
 		queryPage.clickExportAllDataButton();
+		
+		String filePath=windowsSaveDialogPopUpWindow("Test.xlsx", false);
+		deleteFile(filePath,false);
 		
 		if(accessControl.testFailure || queryPage.testFailure || businessUnit.testFailure) {
 			this.testFailure = true;
