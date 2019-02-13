@@ -1,4 +1,4 @@
-// LINT_TAG 5A4D182D2BBEA50ECCEB57F9047963F97C28C7F5CFD5AEE7F20C1ECC15B9E101
+// LINT_TAG 452DEAB1B73215D782F56132DA0E0A8ABFD284AE70D989A7CCB2681D60DECE3E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1277,20 +1277,24 @@ class AppController extends ComponentController {
     }
 
     getDefaultFavoriteMenu() {
-        this.favorite.acMenu = this.getACMenu();
-        this.favorite.amMenu = this.getAMMenu();
-        this.favorite.caMenu = this.getCAMenu();
-        this.favorite.chMenu = this.getCHMenu();
-        this.favorite.dmMenu = this.getDMMenu();
-        // this.favorite.gtMenu = this.getGTMenu();    //Need to remove GT menu set as favorite
-        this.favorite.ipMenu = this.getIPMenu();
-        this.favorite.ncMenu = this.getNCMenu();
-        this.favorite.riMenu = this.getRIMenu();
-        this.favorite.smMenu = this.getSMMenu();
-        this.favorite.snMenu = this.getSNMenu();
-        this.favorite.spcMenu = this.getSPCMenu();
-        this.favorite.tmMenu = this.getTMMenu();
-        this.favorite.mdMenu = this.getMDMenu();
+        this.favorite.acMenu = this.favorite.amMenu = this.favorite.caMenu = this.favorite.chMenu = this.favorite.dmMenu =
+        this.favorite.ipMenu = this.favorite.ncMenu = this.favorite.riMenu = this.favorite.smMenu =  this.favorite.snMenu =
+        this.favorite.spcMenu = this.favorite.tmMenu = this.favorite.mdMenu = [];
+        if (this.vari) {
+            this.favorite.acMenu = this.getACMenu();
+            this.favorite.amMenu = this.getAMMenu();
+            this.favorite.caMenu = this.getCAMenu();
+            this.favorite.chMenu = this.getCHMenu();
+            this.favorite.dmMenu = this.getDMMenu();
+            this.favorite.ipMenu = this.getIPMenu();
+            this.favorite.ncMenu = this.getNCMenu();
+            this.favorite.riMenu = this.getRIMenu();
+            this.favorite.smMenu = this.getSMMenu();
+            this.favorite.snMenu = this.getSNMenu();
+            this.favorite.spcMenu = this.getSPCMenu();
+            this.favorite.tmMenu = this.getTMMenu();
+            this.favorite.mdMenu = this.getMDMenu();
+        }
     }
 
     isAccessForMenuItem(clickedItem) {
@@ -2365,7 +2369,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('TMfrmTMPersonnelMaster571'),
                                         "name": lang.PERSONNEL_MASTER,
-                                        "url": "app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterquery",
+                                        "url": "app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist",
                                         "accessType": this.userData.menuAccessMap["TMfrmTMPersonnelMaster571"] ? this.userData.menuAccessMap["TMfrmTMPersonnelMaster571"].accessType : "N"
                                     },
                                     {

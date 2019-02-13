@@ -1,9 +1,14 @@
-// LINT_TAG 2F97C04E1859CA5CF91871E4E077EFE0371A9942CBE7237201493CA18AB80092
+// LINT_TAG 16D10252CB1025C750B5DB24E0781C378CA8DFD69959780521CFB659E5126AE8
 'use strict';
 import $log from 'hlog';
 import dmVoidDocumentController from '../dmVoidDocument.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
+import {
+    getGridInstance,
+    getToolBarConfig,
+    initGridStateStoring,
+    gridDoubleClick,
+} from '../../../grid/grid.controller';
 
 class dmVoidDocumentListController extends dmVoidDocumentController {
     constructor(dmVoidDocumentListService, dataService, $state, dmvoiddocumentdomain, $stateParams, $q, $scope, $timeout) {
@@ -17,11 +22,12 @@ class dmVoidDocumentListController extends dmVoidDocumentController {
         this.domain.voidDocumentDataEdited = false;
         this.domain.disabledNavigationBar = false;
         this.VoidDocumentListGridData = [];
-        this.gridListContainer = 'gridListContainer';
+        this.gridListContainer = this.enums.DM_VOID_DOCUMENT_LIST_GRID_CONTAINER;
+        this.genericName = this.enums.DM_VOID_DOCUMENT_LIST_GRID_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         var self = this;
-        $scope.$on('NONCONFORM_CHANGED', function (event, arg) {
+        $scope.$on('DM_VOID_DOCUMENT_RECORD_CHANGED', function (event, arg) {
             self.updateGridRow();
         });
 
@@ -39,14 +45,19 @@ class dmVoidDocumentListController extends dmVoidDocumentController {
             }
         });
 
-        this.activate();
+        this.loadGrid();
     }
 
 
-    activate() {
+    loadGrid() {
+        this.VoidDocumentListGridData = [];
         if (this.domain.VoidDocumentList) {
             this.VoidDocumentListGridData = this.domain.VoidDocumentList;
         }
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.VoidDocumentListGridData.slice(),
+            paginate: false
+        });
     }
 
     updateGridRow() {
@@ -55,48 +66,76 @@ class dmVoidDocumentListController extends dmVoidDocumentController {
     }
 
     getListGridConfigs(self) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'row'
+        gridConfig.export = {
+            enabled: true
         };
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        };
+        gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            'dataSource':            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
+            dataSource: 'vm.results'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && self.domain.selectedVoidDocument == null) {
-                e.component.selectRowsByIndexes(0);
-                self.domain.selectedVoidDocumentIndex = 0;
-                self.domain.selectedVoidDocument = (self.domain.VoidDocumentList && self.domain.VoidDocumentList.length > 0) ? self.domain.VoidDocumentList[0] : {};
-            } else {
-               // if (self.domain.VoidDocumentList.length > 0) {
-                    e.component.selectRowsByIndexes(self.domain.VoidDocumentList.indexOf(self.domain.selectedVoidDocument));
-                    self.domain.selectedVoidDocumentIndex = self.domain.VoidDocumentList.indexOf(self.domain.selectedVoidDocument);
-                    self.domain.selectedVoidDocument = self.domain.VoidDocumentList[self.domain.VoidDocumentList.indexOf(self.domain.selectedVoidDocument)];
-                //}
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(self.gridListContainer);
 
+            if (this.VoidDocumentListGridData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = dataGrid.getDataSource().sort();
+
+                let lastSelectedRow = self.domain.selectedVoidDocument;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                    e.component.selectRowsByIndexes(0);
+                    self.dmVoidComplaintRowData = e.component.getSelectedRowsData(0)[0];
+                    if (self.dmVoidComplaintRowData) {
+                        this.domain.selectedVoidDocument = self.dmVoidComplaintRowData
+                        this.domain.selectedVoidDocumentIndex = 0;
+                    }
+                } else if (lastSelectedRow) {
+                    this.updateGridRow();
+                }
+
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.currentGridDataResults = self.mapSource.store()._array;
+
+                if (filter || sortOptions) {
+                    self.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.currentGridDataResults = items;
+                            if (!self.domain.firstLoad) {
+                                self.domain.selectedVoidDocumentIndex = 0;
+                                self.domain.selectedVoidDocument = self.domain.currentGridDataResults[self.domain.selectedVoidDocumentIndex];
+                                self.updateGridRow();
+                            } else {
+                                self.domain.firstLoad = false;
+                            }
+                        });
+                }
             }
         };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            self.domain.selectedVoidDocumentIndex = self.domain.VoidDocumentList.indexOf(e.selectedRowsData[0]);
-            self.domain.selectedVoidDocument = self.domain.VoidDocumentList[self.domain.VoidDocumentList.indexOf(e.selectedRowsData[0])];
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.genericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.genericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
                 this.$state.go('app.dmvoiddocument.dmvoiddocumentformview');
-            } else {
-                self.domain.selectedVoidDocumentIndex = self.domain.VoidDocumentList.indexOf(e.data);
-                self.domain.selectedVoidDocument = e.data;
             }
+            this.domain.selectedVoidDocument = e.data;
+            this.domain.selectedVoidDocumentIndex = this.domain.currentGridDataResults.indexOf(e.data);
+            this.updateGridRow();
         };
         return gridConfig;
     }

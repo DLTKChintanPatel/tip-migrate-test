@@ -1,11 +1,7 @@
-// LINT_TAG 3776F410CE9A1CC0D758672E033A161AD780ECD0CC7933CD910DBAAB6EC1D7
+// LINT_TAG 4B27315288026A63580BA9F928CC27B3597787689C11CBCA91EE735042CAC3DC
 'use strict';
 import $log from 'hlog';
 import dmVoidDocumentController from '../dmVoidDocument.controller';
-import GridController from '../../../grid/grid.controller';
-import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
-import { openDMCategoryFindForm } from '../../../common/dmCategoryFindForm/dmCategoryFindForm.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class dmVoidDocumentFormViewController extends dmVoidDocumentController {
     constructor(dmVoidDocumentFormViewService, dataService, $state, dmvoiddocumentdomain, $stateParams, $q, $scope, $compile, $timeout) {
@@ -19,45 +15,20 @@ class dmVoidDocumentFormViewController extends dmVoidDocumentController {
         this.userData = this.dataService.getUser().getUserData();
         this.domain.voiddocumentDataEdited = false;
         this.domain.disabledNavigationBar = false;
-        this.queryData = null;
+        this.commentText = null;
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+        this.readOnly = true;
         if(this.domain.selectedVoidDocument){
             this.resultObject = this.domain.selectedVoidDocument;
-            this.copySelectedVoidDocument = this.domain.selectedVoidDocument;
-            this.nextEscDate = this.frmtDateToDate( this.resultObject.nextEscDate , true);
-            this.lastEscLoginid = this.resultObject.lastEscLoginid;
+            this.readOnly = false;
         }
+        this.readOnly |= this.domain.viewOnly;
         var self = this;
-        $scope.$on('NONCONFORM_CHANGED', function (event, arg) {
+        $scope.$on('DM_VOID_DOCUMENT_RECORD_CHANGED', function (event, arg) {
             self.resultObject = self.domain.selectedVoidDocument;
-            self.nextEscDate = self.frmtDateToDate( self.resultObject.nextEscDate, true );
-            self.lastEscLoginid = self.resultObject.lastEscLoginid;
-            self.domain.voiddocumentDataEdited = false;
         });
-
-        $scope.$on('SAVE_ESCALATION_DATA', function (event, arg) {
-            self.saveVoidDocumentResultData();
-            self.domain.disabledNavigationBar = false;
-        });
-
-        $scope.$on('CANCEL_ESCALATION_UPDATE', function (event, arg) {
-            self.resultObject = self.copySelectedVoidDocument;
-            self.nextEscDate = self.frmtDateToDate( self.resultObject.nextEscDate, true );
-            self.lastEscLoginid = self.resultObject.lastEscLoginid;
-            self.domain.voiddocumentDataEdited = false;
-            self.domain.disabledNavigationBar = false;
-        });
-
-
-        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
-            if (self.domain.voiddocumentDataEdited) {
-                event.preventDefault();
-                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                angular.element('#dmVoidDocumentWarningModal').modal('show');
-            }
-        }); 
 
         $scope.$on('tip:logout', () => {
             $log.info("dmVoidDocumentFormView tip:logout");
@@ -74,58 +45,40 @@ class dmVoidDocumentFormViewController extends dmVoidDocumentController {
         });
     }
 
-    voiddocumentUpdated(){
-        this.domain.voiddocumentDataEdited = true;
-        this.domain.disabledNavigationBar = true;
-    }
-
-    saveVoidDocumentResultData() {
-        let deffered = $.Deferred();
-        this.validateVoidDocumentId(deffered)
-        deffered.then(() => {
-            this.domain.selectedVoidDocument.whoModified = this.userData.loginId;
-            this.domain.selectedVoidDocument.dateModified = this.getCurrentDate();
-            this.domain.selectedVoidDocument.lastEscLoginid = this.lastEscLoginid;
-            this.domain.selectedVoidDocument.nextEscDate =  this.dateToFrmtDate(this.nextEscDate);
-            let params = {
-                nonconform:  this.domain.selectedVoidDocument,
-                ncType: this.domain.queriedData.ncType ? this.domain.queriedData.ncType: null,
-                ncnumber: this.domain.queriedData.ncnumber ? this.domain.queriedData.ncnumber: null,
-                nextEscDate: this.nextEscDate ? this.dateToFrmtDate(this.nextEscDate) : null,
-                businessUnit: this.userData.businessUnit,
-                selectedNcStatus: this.domain.queriedData.selectedStatus
-            }
-            this.dataService.saveVoidDocumentData(params)
-                .then(data => {
-                    $log.info('saveDMVoidDocumentData: ', data);
-                    if (data.data.message) {
-                        if( data.data.message= "INVALID_LOGINID"){
-                            this.warningMessage = this.vari[0].INVALID_LOGINID;
-                            angular.element('#dmVoidDocumentWarningModal').modal('show');
-                        }else{
-                            this.warningMessage = data.data.message;
-                            angular.element('#dmVoidDocumentWarningModal').modal('show');
-                        } 
-                    }
-                    else {
-                        this.domain.VoidDocumentList = data.data.ncList;
-                        this.domain.voiddocumentDataEdited = false;
-                        this.domain.disabledNavigationBar = false;
-                    }
-                });
-        })
-    }
-
     confirmVoid() {
-        if (this.copySelectedVoidDocument) {
-            this.warningMessage = this.vari[0].CONFIRM_VOID_NC;
+        if (this.voidAllowed()) {
+            this.warningMessage = this.vari[0].WARNING_VOID_DOCUMENT;
             angular.element('#warningVoidYesNo').modal('show');
         }
     }
 
+    voidAllowed() {
+        let type = {};
+        this.domain.dmTypeCodeList.forEach(row => {
+            if(this.resultObject.dmTypeCode == row.dmTypeCode) {
+                type = row;
+            }
+        });
+        let isValid = true;
+        if (this.resultObject.dmStatus == 'WE' && type.alwVdFromWe != 'T') {
+            isValid = false;
+        } else if (this.resultObject.dmStatus == 'WA' && type.alwVdFromApp != 'T') {
+            isValid = false;
+        } else if (this.resultObject.dmStatus == 'WR' && type.alwVdFromWrel != 'T') {
+            isValid = false;
+        } else if (this.resultObject.dmStatus == 'REL' && type.alwVdFromRel != 'T') {
+            isValid = false;
+        }
+        if(!isValid) {
+            this.warningMessage = this.getVariMessage('THIS_DM_TYPE_DOES_NOT_ALLOW_YOU_TO_VOID_A_DM_WHEN_THE_STATUS');
+            this.warningMessage = this.warningMessage.replace('%1%', this.resultObject.dmStatus);
+            angular.element('#dmVoidDocumentWarningModal').modal('show');
+        }
+        return isValid;
+    }
+
     clickWarningYes() {
         angular.element('#warningVoidYesNo').modal('hide');
-        //TODO 
         angular.element('#voidCommentModal').modal('show');
     }
 
@@ -135,75 +88,52 @@ class dmVoidDocumentFormViewController extends dmVoidDocumentController {
 
     voidCommentCancel() {
         angular.element('#voidCommentModal').modal('hide');
-        this.queryData = "";
+        this.commentText = null;
         this.doVoid();
     }
 
     voidCommentOK() {
         angular.element('#voidCommentModal').modal('hide');
+        if (this.commentText == "") {
+            this.commentText = null;
+        }
         this.doVoid()
     }
 
     doVoid() {
-        $log.info("doVoid", this.queryData);
-        let params = angular.copy(this.copySelectedVoidDocument);
-        params.dmStatus = "VD";
-        var self = this;
-        this.dataService.updateDmVoidDocument(params).then( data=>{
-            $log.info("updateDmVoidDocument - doVoid", data);
-            if ( data.message ) {
-                self.warningMessage = self.getVariMessage(data.message);
-                angular.element('#warningMessNcVoidForm').modal('show');
+        let params = {
+            dmDocument :{
+                ...this.resultObject
+            },
+            businessUnit: this.userData.businessUnit,
+            commentText: this.commentText,
+        };
+        this.dataService.voidDocument(params).then(result => {
+            let data = result.data;
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                this.warningMessage = this.warningMessage.replace('%1%', this.resultObject.dmStatus);
+                angular.element('#dmVoidDocumentWarningModal').modal('show');
             } else {
-                if ( data.success ) {
-                    // self.removeCurrentRecord();
-                    // if (self.domain.currentVoidIndex > -1) {
-                    //     this.navigateToPage("ncvoidlist", null, true);
-                    // } else {
-                    //     this.navigateToPage("ncvoidquery", null, true);
-                    // }
-                    this.$state.go('app.dmvoiddocument.dmvoiddocumentquery');
+                this.domain.VoidDocumentList = this.domain.VoidDocumentList.filter(row => ((row.dmsn != params.dmDocument.dmsn) || (row.businessUnit != params.dmDocument.businessUnit)));
+                this.domain.currentGridDataResults = this.domain.currentGridDataResults.filter(row => ((row.dmsn != params.dmDocument.dmsn) || (row.businessUnit != params.dmDocument.businessUnit)));
+                this.domain.selectedVoidDocumentIndex = 0;
+                this.domain.selectedVoidDocument = this.domain.currentGridDataResults[0] ? this.domain.currentGridDataResults[0] : {};
+                this.resultObject = this.domain.selectedVoidDocument;
+                this.commentText = '';
+                if (this.domain.VoidDocumentList.length == 0) {
+                    this.readOnly = false;
                 }
             }
         });
     }
-    //Find Form Start
-    openLoginIdFindForm() {
 
-        angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this, false);
+    lookupAuthor() {
+        this.viewInfoDrilldown(this.resultObject.docAuthor, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
-    loginIdFindFormGridClickOK(data) {
-        angular.element('#loginIdQuery').modal('hide');
-            this.lastEscLoginid = data[0].loginId;
-    }
-    //Find Form End
-
-    validateVoidDocumentId(deffered) {
-        if(this.domain.voiddocumentDataEdited && this.lastEscLoginid) {
-            let params = {
-                "loginId":      this.lastEscLoginid,
-                "businessUnit": this.userData.businessUnit
-            }
-            this.dmVoidDocumentFormViewService.validateAssignToDataForNc( params ).then( data =>{
-                if ( data.message ) {
-                    if ( data.message.includes( "INVALID" ) ) {
-                        this.warningMessage = this.vari[0].ENTER_VALID_LOGINID;
-                        angular.element( '#dmVoidDocumentWarningModal' ).modal( 'show' );
-                        deffered.reject();
-                    }
-                } else {
-                    deffered.resolve();
-                }
-            } );
-        } else {
-            deffered.resolve();
-        }
-    }
-
-    drilldownVoidDocumentId () {
-        this.viewInfoDrilldown( this.lastEscLoginid, this.vari[0].LAST_ESC_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+    lookupOwner() {
+        this.viewInfoDrilldown(this.resultObject.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 5D470E5EB3806D7693A8BEA3D94BBB20EE6787374F0CE3DA14760A99F5100C4D
+// LINT_TAG D5929A5B5FCAB622F2B4120EF8C4667E11885CB9EB9CAB32DF8E72761D82C20D
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -27,13 +27,16 @@ class CaListController extends CorrectiveActionController {
         this.domain.setProcessEnabled( false );
 
         this.autoload = (this.domain.getCurrentGridResults().length > 0 || this.passedQuery) ? false : true;
+        this.addCol = {};
+        this.addCol.showLine = { "val": this.domain.showDetailed === true, "display": "SHOW_LINE_DET" };
         this.queryArg = {
             "queryType":    'CA',
             "accessName":   '',
             "useDefault":   false,
             "loadFunction": this.loadCAList,
             "autoLoad":     this.autoload,
-            "ctx":          this
+            "ctx":          this,
+            "addCol":       this.addCol
         };
 
         if ( this.internalUser && this.userData.suppliers.length == 0 ) {
@@ -115,17 +118,26 @@ class CaListController extends CorrectiveActionController {
         }
     }
 
+    updateColumns(showDetailed, vari) {
+        this.domain.showDetailed = showDetailed;
+        if(showDetailed) {
+            this.columns = this.caListService.getDetailedListGridColumns( vari[0] );
+        } else {
+            this.columns = this.caListService.getSummaryListGridColumns( vari[0] );
+        }
+        this.baseColumnCount = this.columns.length;
+    }
+
     getListGridConfig ( vari ) {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.caListService.getListGridColumns( vari[0] );
-        this.baseColumnCount = gridConfig.columns.length;
+        this.updateColumns(this.domain.showDetailed, vari);
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row',
             'allowUpdating': false,
             'allowDeleting': false,
-            'allowAdding':   false
+            'allowAdding':   false,
         };
         gridConfig.export = {
             enabled: this.domain.getCaPwadmin().alwProcessGridExport == 'T',
@@ -135,7 +147,8 @@ class CaListController extends CorrectiveActionController {
             mode: this.domain.getCaPwadmin().alwProcessRptPrint == 'T' ? 'multiple' : 'single'
         };
         gridConfig.bindingOptions = {
-            "dataSource": 'vm.results'
+            dataSource: 'vm.results',
+            columns: 'vm.columns'
         };
         
         let superOnContentReady = gridConfig.onContentReady;
@@ -284,13 +297,14 @@ class CaListController extends CorrectiveActionController {
                         this.domain.setSelectedListRow(this.caListGridData[0]);
                         this.getDataAndGo(this.domain.getSelectedListRow());
                     }
+                    this.updateColumns(params.showLine, this.vari);
                 }
             } );
     }
 
     clearGridColumnsToBase(dataGrid) {
-        if ( this.caListGridConfig && this.caListGridConfig.columns ) {
-            for ( let i = (this.caListGridConfig.columns.length -1) ; i >= this.baseColumnCount ; i-- ) {
+        if ( this.columns ) {
+            for ( let i = (this.columns.length -1) ; i >= this.baseColumnCount ; i-- ) {
                 dataGrid.deleteColumn(i);
             }
         }

@@ -1,4 +1,4 @@
-// LINT_TAG D9C0432EA74412C7C5023FEF795CB40D146E59DA7434971D814DBEC6C9415D01
+// LINT_TAG B96FE51AEF9645A1ECD6723E2EB6901AEF11E23E69940207DB5B2881A08A5701
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2237,6 +2237,34 @@ class DataService {
     deleteChTypeToSource(params) {
         return this.doPut('ch/deleteChTypeToSource', params);
     }
+
+    getChTypeToProcessReportTypeList(params) {
+        return this.doPut('ch/getChTypeToProcessReportTypeList', params);
+    }
+
+    saveUpdateChTypeToProcessReportType(params) {
+        return this.doPut('ch/saveUpdateChTypeToProcessReportType', params);
+    }
+
+    deleteChTypeToProcessReportType(params) {
+        return this.doPut('ch/deleteChTypeToProcessReportType', params);
+    }
+
+    
+
+    getChTypeToProductGroupList(params) {
+        return this.doPut('ch/getChTypeToProductGroupList', params);
+    }
+
+    saveUpdateChTypeToProductGroup(params) {
+        return this.doPut('ch/saveUpdateChTypeToProductGroup', params);
+    }
+
+    deleteChTypeToProductGroup(params) {
+        return this.doPut('ch/deleteChTypeToProductGroup', params);
+    }
+
+
 
     getAllocatedBasedOnLetterForProduct(params) {
         return this.doPut('ch/getChSerialMasterFromChSerialProduct', params);
@@ -5245,7 +5273,11 @@ class DataService {
     }
     
     getDmCategoryList( params ){
-        return this.doPut('dm/getDMCategory', params);
+        return this.doPut('dm/getDMCategoryList', params);
+    }
+
+    deleteOrReactivateDmCategory(params){
+        return this.doPut( 'dm/deleteOrReactivateDmCategory', params );
     }
 
     getKeywordList( params ){
@@ -6309,6 +6341,10 @@ class DataService {
         return this.doPut('tm/getTmPersonnelMasterQueryList', params);
     }
 
+    queryPersonnelMaster(params) {
+        return this.doPut('tm/queryPersonnelMaster', params);
+    }
+
     queryTmCourseTemplate(params) {
         return this.doPut('tm/queryCourseTemplate', params);
     }
@@ -6423,6 +6459,28 @@ class DataService {
 
     deleteInterFaceProfile(params) {
         return this.doPut('interface/deleteProfile', params);
+    }
+
+    getDMCatToApprovalList(params) {
+        return this.doPut('dm/getDMCatToApprovalList', params);
+    }
+    updateDMCatToApproval(params) {
+        return this.doPut('dm/updateDMCatToApproval', params);
+    }
+    deleteDMCatToApprovalRecord(params) {
+        return this.doPut('dm/deleteDMCatToApprovalRecord', params);
+    }
+
+    fetchDmVoidDocumentList(params) {
+        return this.doPut('dm/fetchDmVoidDocumentList', params);
+    }
+
+    voidDocument(params) {
+        return this.doPut('dm/voidDocument', params);
+    }
+
+    getDmRecord(params) {
+        return this.doPut('dm/get', params);
     }
 
     static factory($q, $http, restService) {
