@@ -9202,3 +9202,4 @@ LOT_NUMBER = Lot Number
 DEFAULTS = Defaults
 DUPLICATE_CH_TYPE_TO_SOURCE_CD_REL = A duplicate CH Type to Source Code Relationship already exists in the database. Please re-enter.
 ENTER_VALID_SOURCE_CODE = Enter valid Source Code
+ONE_OR_MORE_OPEN_NC_EXIST_IN_INSPECTION = One or more open Nonconformance exist for one or more Serial Numbers associated with the inspection.
