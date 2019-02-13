@@ -1,3 +1,4 @@
+// LINT_TAG BC5BE44E1F3D1B378E9F3E1C9580DB35F70C6971307FB721F4437161C3512D14
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +19,9 @@ public class FindFormLoginIdRequestDTO extends BaseRequestDTO{
     private String countryCode;
     private String supervisor;
     private String securityGroup;
+
+    public FindFormLoginIdRequestDTO() {
+    }
 
     public String getLoginId() {
         return loginId;

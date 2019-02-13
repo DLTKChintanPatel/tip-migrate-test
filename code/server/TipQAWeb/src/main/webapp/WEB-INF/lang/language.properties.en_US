@@ -9248,3 +9248,6 @@ ENTER_VALID_SOURCE_CODE = Enter valid Source Code
 ONE_OR_MORE_OPEN_NC_EXIST_IN_INSPECTION = One or more open Nonconformance exist for one or more Serial Numbers associated with the inspection.
 PERSON_APPROVAL_GROUP = Person / Approval Group
 APPROVALS_NOTIFICATION =  Approvals / Notification
+WARNING_VOID_DOCUMENT = Warning: Once you void a Document, you CANNOT undo the void. Are you sure you want to void this record?
+THIS_DM_TYPE_DOES_NOT_ALLOW_YOU_TO_VOID_A_DM_WHEN_THE_STATUS = This DM type does not allow you to void a DM when the status = %1%
+DM_WARNING_PARENT_VOID_DOCUMENT = Warning! A Parent DM Document cannot be voided with one or more child documents associated. Please remove all child documents from this parent before voiding.

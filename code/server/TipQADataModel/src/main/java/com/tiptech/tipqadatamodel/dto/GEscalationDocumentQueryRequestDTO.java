@@ -1,4 +1,4 @@
-// LINT_TAG 8D3DE00F875BA70A8891E6B9B19908484DB63A3FE8807543A9C1CEFD130F782E
+// LINT_TAG C5254E25AABB5BA1FC079CA15D3427C0B5646ABE53FDDFF8E1C2ACD904CE4B59
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,7 +16,7 @@ import java.util.List;
 public class GEscalationDocumentQueryRequestDTO {
     
     private long dmDocumentPk;
-    private long dmsn;
+    private Long dmsn;
     private long revision;
     private String docRev;
     private String dmStatus;
@@ -104,11 +104,11 @@ public class GEscalationDocumentQueryRequestDTO {
         this.dmDocumentPk = dmDocumentPk;
     }
 
-    public long getDmsn() {
+    public Long getDmsn() {
         return dmsn;
     }
 
-    public void setDmsn(long dmsn) {
+    public void setDmsn(Long dmsn) {
         this.dmsn = dmsn;
     }
 

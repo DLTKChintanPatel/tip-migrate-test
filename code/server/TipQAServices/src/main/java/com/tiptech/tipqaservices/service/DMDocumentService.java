@@ -1,4 +1,4 @@
-// LINT_TAG 80ED7F44943D7D428544A4016C443FE9FAA65E43C4A28CF425ACFAEA032DE4A6
+// LINT_TAG A2C3BE656EC591B0A4F31EBA0A34B54E81343C482EA48DA6B499665345A3E444
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -75,6 +75,7 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.DMVoidDocumentRequestDTO;
 import com.tiptech.tipqaservices.dto.DmApprResponseListDTO;
 import com.tiptech.tipqaservices.dto.DmApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.DmDcoumentManagementResponseDTO;
@@ -529,6 +530,13 @@ public class DMDocumentService {
         List<DmDocument> result = dmTypeDAO.getDmVoidDocumentList(buList, req);
         response.setDmDocumentList(result);
 
+        return response;
+    }
+
+    public GEscalationResponseDTO fetchDmVoidDocumentList(GEscalationDocumentQueryRequestDTO req) {
+        GEscalationResponseDTO response = new GEscalationResponseDTO();
+        List<DmDocument> result = dmDocumentDAO.getDmVoidDocumentList(req);
+        response.setDmDocumentList(result);
         return response;
     }
 
@@ -1070,6 +1078,47 @@ public class DMDocumentService {
         DmDocument dmRecord = new DmDocument();
         dmRecord = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), businessUnits);
         response.setDmRecord(dmRecord);
+        return response;
+    }
+    
+    public BaseDTO voidDocument(DMVoidDocumentRequestDTO req) throws SQLException, Throwable {
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnitList = new ArrayList<>(1);
+        businessUnitList.add(req.getBusinessUnit());
+        DmDocument dmRecord = dmDocumentDAO.getDmDocumentRecord(req.getDmDocument().getDmsn(), businessUnitList);
+        DmType dmType = dmTypeDAO.getDmType(businessUnitList, dmRecord.getDmTypeCode());
+        boolean isValid = true;
+        String previousStatus = dmRecord.getDmStatus();
+        if (dmType != null) {
+            if ("WE".equals(dmRecord.getDmStatus()) && "F".equals(dmType.getAlwVdFromWe())) {
+                isValid = false;
+            } else if ("WA".equals(dmRecord.getDmStatus()) && "F".equals(dmType.getAlwVdFromApp())) {
+                isValid = false;
+            } else if ("WR".equals(dmRecord.getDmStatus()) && "F".equals(dmType.getAlwVdFromWrel())) {
+                isValid = false;
+            } else if ("REL".equals(dmRecord.getDmStatus()) && "F".equals(dmType.getAlwVdFromRel())) {
+                isValid = false;
+            }
+        }
+
+        if (isValid == false) {
+            response.setMessage("THIS_DM_TYPE_DOES_NOT_ALLOW_YOU_TO_VOID_A_DM_WHEN_THE_STATUS");
+        } else {
+            List<DmChildDocs> dmChildDocumentList = dmDocumentDAO.getDmChildDocumentList(dmRecord.getDmsn(), businessUnitList);
+            if (dmChildDocumentList != null && dmChildDocumentList.size() > 0) {
+                response.setMessage("DM_WARNING_PARENT_VOID_DOCUMENT");
+            } else {
+                dmRecord.setRevision(dmRecord.getRevision() + 1);
+                dmRecord.setWhoModified(userInfo.getLoginId());
+                dmRecord.setDateModified(dateUtils.getCurrentDBDate());
+                dmRecord.setDmStatus("VD");
+                dmDocumentDAO.saveOrUpdateDmDocument(dmRecord);
+                agingService.saveAgingInfo("DM", dmRecord.getDmsn(), previousStatus, dmRecord.getDmStatus(),
+                        dmRecord.getWhoResp(), "", dmRecord.getDocRev(),
+                        req.getCommentText(), userInfo.getLoginId(), dmRecord.getBusinessUnit());
+            }
+
+        }
         return response;
     }
 

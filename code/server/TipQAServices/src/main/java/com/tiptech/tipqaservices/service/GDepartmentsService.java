@@ -1,4 +1,4 @@
-// LINT_TAG 902B82EE35DDA32606BFFD0E2079E08DC81D343FD6E31779F43EC05E9C345BA1
+// LINT_TAG 664BB089C5D5F5637456DB499D64AEFFC1E526D0E6B78BC64DD40FD65BC86A12
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,9 +9,12 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.GDepartmentToAprovalsDAO;
 import com.tiptech.tipqadatamodel.dao.GDepartmentsDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
-import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
+import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovalsExt;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
+import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
+import com.tiptech.tipqadatamodel.dto.GDepartmentToAprovalRelationsDetailsDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.GDepartmentToAprovalRequestDTO;
@@ -20,6 +23,7 @@ import com.tiptech.tipqaservices.dto.GDepartmentsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetDerpartmentToApprovalRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.UpdateDerpartmentToApprovalRelationRequestDTO;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -53,7 +57,12 @@ public class GDepartmentsService {
     
     @Autowired
     private UserDAO userDAO;
-
+    
+    @Autowired
+    private UserInfo userInfo;
+    
+    @Autowired
+    private DateUtils dateUtils;
     
     public ResultDTO updateGDepartments(GDepartmentsRequestDTO req) throws Throwable {
         ResultDTO response = new ResultDTO();
@@ -204,8 +213,12 @@ public class GDepartmentsService {
     }
     
     public boolean deleteGDepartmentToApproval(GDepartmentToAprovalRequestDTO request) throws Exception {
-        boolean deleteResponse = gDepartmentsDAO.deleteGDeptToApproval(request.getGdepartmentToAprovalsPk());
-        // TODO: Delete Extension Table
+        boolean deleteResponse = false;
+        GDepartmentToAprovalsExt extension = gDepartmentToAprovalsDAO.getSingleDepartmentToApprovalExt(request.getGdepartmentToAprovalsPk());
+        if(extension != null) {
+            deleteResponse = gDepartmentsDAO.deleteGDeptToApproval(request.getGdepartmentToAprovalsPk());
+            gDepartmentToAprovalsDAO.deleteObject(extension);
+        }
         return deleteResponse;
     }
     
@@ -223,21 +236,22 @@ public class GDepartmentsService {
     public GetDerpartmentToApprovalRelationResponseDTO getGDepartmentToApprovalList(GDepartmentsRequestDTO req){
         GetDerpartmentToApprovalRelationResponseDTO response = new GetDerpartmentToApprovalRelationResponseDTO();
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        response.setRelationList(gDepartmentsDAO.getGDepartmentToApprovalList(req.getDeptNumber(), buList));
+        response.setRelationList(gDepartmentToAprovalsDAO.getGDepartmentToApprovalList(req.getDeptNumber(), buList));
         return response;
     }
     
-    public GetDerpartmentToApprovalRelationResponseDTO updateGDepartmentToApprovalList(UpdateDerpartmentToApprovalRelationRequestDTO req){
+    public GetDerpartmentToApprovalRelationResponseDTO updateGDepartmentToApprovalList(UpdateDerpartmentToApprovalRelationRequestDTO req) throws SQLException{
         GetDerpartmentToApprovalRelationResponseDTO response = new GetDerpartmentToApprovalRelationResponseDTO();
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        List<GDepartmentToAprovals> result = new ArrayList<>();
+        List<GDepartmentToAprovalRelationsDetailsDTO> result = new ArrayList<>();
         List<GDepartmentToAprovals> relationList = req.getRelationList();
         for(GDepartmentToAprovals relation: relationList){
+            FindFormLoginIdDTO apprGroup = null;
             if(relation.getApprovalGroup() == null ) {
                 response.setInvalidRecord(true);
                 continue;
             } else {
-                AcIds apprGroup = userDAO.getAcIds(relation.getApprovalGroup());
+                apprGroup = userDAO.getLoginIdDetails(relation.getApprovalGroup(), buList);
                 if(apprGroup == null) {
                     response.setInvalidRecord(true);
                     continue;
@@ -249,10 +263,26 @@ public class GDepartmentsService {
             } else if ((relationFromDb != null) && (req.isIsNew() != true) && (relationFromDb.getGdepartmentToAprovalsPk() != relation.getGdepartmentToAprovalsPk())){
                 response.setDuplicateRecord(true);
             } else {
-                // TODO: Extension Table
-                relation.setDeptNumber(req.getDeptNumber());
-                gDepartmentToAprovalsDAO.saveOrUpdate(relation);
-                result.add(gDepartmentsDAO.getSingleGDepartmentToApproval(req.getDeptNumber(), relation.getApprovalGroup(), buList));
+                GDepartmentToAprovals gDepartmentToAprovals = new GDepartmentToAprovals();
+                
+                gDepartmentToAprovals.setGdepartmentToAprovalsPk(relation.getGdepartmentToAprovalsPk());
+                gDepartmentToAprovals.setBusinessUnit(relation.getBusinessUnit());
+                gDepartmentToAprovals.setApprovalGroup(relation.getApprovalGroup());
+                gDepartmentToAprovals.setApprovals(relation.getApprovals());
+                gDepartmentToAprovals.setNotification(relation.getNotification());
+                gDepartmentToAprovals.setAsmntOrder(relation.getAsmntOrder());
+                gDepartmentToAprovals.setDeptNumber(req.getDeptNumber());
+                if(gDepartmentToAprovalsDAO.saveOrUpdate(gDepartmentToAprovals)) {
+                    GDepartmentToAprovalsExt gDepartmentToAprovalsExt = new GDepartmentToAprovalsExt();
+
+                    gDepartmentToAprovalsExt.setGdepartmentToAprovalsPk(gDepartmentToAprovalsDAO.getSingleGDepartmentToApproval(req.getDeptNumber(), relation.getApprovalGroup(), buList).getGdepartmentToAprovalsPk());
+                    gDepartmentToAprovalsExt.setBusinessUnit(relation.getBusinessUnit());
+                    gDepartmentToAprovalsExt.setRevisedBy(userInfo.getLoginId());
+                    gDepartmentToAprovalsExt.setDateRevised(dateUtils.getCurrentDBDate());
+    //                gDepartmentToAprovalsExt.setOrigBusinessUnit(apprGroup.getBusinessUnit()); // TODO: add it when originating business unit there
+                    gDepartmentToAprovalsDAO.saveOrUpdate(gDepartmentToAprovalsExt);
+                    result.add(gDepartmentToAprovalsDAO.getSingleGDepartmentToApproval(req.getDeptNumber(), relation.getApprovalGroup(), buList));
+                }
             }
         }
         response.setRelationList(result);
