@@ -1,4 +1,4 @@
-// LINT_TAG D43D4E6BDD1F29B8701C830D382EC93A5914418C729F166F50160349AF76E21A
+// LINT_TAG DC18D86B7BBC94E70B107A4B8161255EC51FB442E830B0D533EB144C570073F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,6 +57,7 @@ import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.DMVoidDocumentRequestDTO;
 import com.tiptech.tipqaservices.dto.DmApprResponseListDTO;
 import com.tiptech.tipqaservices.dto.DmApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.DmDcoumentManagementResponseDTO;
@@ -236,6 +237,38 @@ public class DMDocumentController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GEscalationResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/fetchDmVoidDocumentList", method = RequestMethod.PUT)
+    public GEscalationResponseDTO fetchDmVoidDocumentList(@RequestBody GEscalationDocumentQueryRequestDTO req) throws Exception {
+        GEscalationResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = dmDocumentService.fetchDmVoidDocumentList(req);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GEscalationResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/voidDocument", method = RequestMethod.PUT)
+    public BaseDTO voidDocument(@RequestBody DMVoidDocumentRequestDTO req) throws Exception, Throwable {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = dmDocumentService.voidDocument(req);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

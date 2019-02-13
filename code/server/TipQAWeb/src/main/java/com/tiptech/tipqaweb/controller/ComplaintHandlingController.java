@@ -1,4 +1,4 @@
-// LINT_TAG 45CB70867646C71E963A2F9C5B586F3CD9D8C5C0AA32238E4E3C14A4D69809F1
+// LINT_TAG F694351A64C6DF9E51509A6C16C1A7ED8743BA740AB619749DC195FEE3848E64
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,6 +67,11 @@ import com.tiptech.tipqaservices.dto.ChTypeToComplaintDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToComplaintListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToComplaintListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToComplaintSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProcessReportTypeDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProcessReportTypeListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProcessReportTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProcessReportTypeSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProcessReportTypeSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToProductGroupDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToProductGroupListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToProductGroupListResponseDTO;
@@ -501,6 +506,21 @@ public class ComplaintHandlingController {
         try{
             if(request != null && request.validate()) {
                 response = complaintHandlingService.getChTypeList(request);
+            }
+        } catch(Exception e) {
+            response = new ChTypeListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/getChTypeHistory", method = RequestMethod.PUT)
+    public ChTypeListResponseDTO getChTypeHistory(@RequestBody ChTypeListRequestDTO request) {
+        ChTypeListResponseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = complaintHandlingService.getChTypeHistory(request);
             }
         } catch(Exception e) {
             response = new ChTypeListResponseDTO();
@@ -971,6 +991,53 @@ public class ComplaintHandlingController {
             }
         } catch (Exception e) {
             response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/getChTypeToProcessReportTypeList", method = RequestMethod.PUT)
+    public ChTypeToProcessReportTypeListResponseDTO getChTypeToProcessReportTypeList(
+            @RequestBody ChTypeToProcessReportTypeListRequestDTO request) {
+        ChTypeToProcessReportTypeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.getChTypeToProcessReportTypeList(request);
+            }
+        } catch (Exception e) {
+            response = new ChTypeToProcessReportTypeListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/saveUpdateChTypeToProcessReportType", method = RequestMethod.PUT)
+    public ChTypeToProcessReportTypeSaveUpdateResponseDTO saveUpdateChTypeToProcessReportType(
+            @RequestBody ChTypeToProcessReportTypeSaveUpdateRequestDTO request) {
+        ChTypeToProcessReportTypeSaveUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.saveUpdateChTypeToProcessReportType(request);
+            }
+        } catch (Exception e) {
+            response = new ChTypeToProcessReportTypeSaveUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/deleteChTypeToProcessReportType", method = RequestMethod.PUT)
+    public BaseDTO deleteChTypeToProcessReportType(@RequestBody ChTypeToProcessReportTypeDeleteRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.deleteChTypeToProcessReportType(request);
+            }
+        } catch (Exception e) {
+            response = new ChTypeToCaTypeSaveUpdateResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

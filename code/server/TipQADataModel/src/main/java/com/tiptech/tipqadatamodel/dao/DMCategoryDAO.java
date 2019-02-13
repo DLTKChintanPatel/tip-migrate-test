@@ -1,4 +1,4 @@
-// LINT_TAG 5DB5B833136355578F383E4E9B42B2E6494F92595C2D2665D2723C1BBF172AC9
+// LINT_TAG F5F33B057F10D745DF6A5B28CCCDEC433B3CCF6C76FBD3DAEF1AA13D4092ABA5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +12,10 @@ import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Date;
+
 import java.util.List;
 import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
@@ -24,6 +27,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,7 +39,6 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class DMCategoryDAO extends BaseDAO {
 
-
 //    @Autowired
 //    private DmCatToApprovalDAO dmCatToApprovalDAO;
     //#DM CATEGORY CRUDE
@@ -45,56 +48,67 @@ public class DMCategoryDAO extends BaseDAO {
             String dmCategoryDesc,
             String rStatus) {
 
-        List<DmCategory> dmCategoryList = null;
-        List<DmCatToAprovals> dmCatToAprovalsList = null;
-        List<DmCategory> dmCategoryReturnList = new ArrayList<DmCategory>();
-        try {
-            Session session = sessionFactory.getCurrentSession();
-            CriteriaBuilder builder = session.getCriteriaBuilder();
-            CriteriaQuery<DmCategory> criteria = builder.createQuery(DmCategory.class);
-            Root<DmCategory> root = criteria.from(DmCategory.class);
+        StringBuilder sb = new StringBuilder();
+        Session session = sessionFactory.getCurrentSession();
+        sb.append(" SELECT DM_CATEGORY.DM_CATEGORY dmCategory, \n");
+        sb.append(" DM_CATEGORY.DM_CATEGORY_DESC dmCategoryDesc, \n");
+        sb.append(" DM_CATEGORY.R_STATUS RStatus, \n");
+        sb.append(" DM_CATEGORY.BUSINESS_UNIT businessUnit, \n");
+        sb.append(" DM_CATEGORY.APPLIES_TO_DM_VIEWER appliesToDmViewer, \n");
+        sb.append(" DM_CATEGORY.DM_CATEGORY_PK dmCategoryPk, \n");
+        sb.append(" DM_CATEGORY_EXT.DATE_REVISED dateRevised, \n");
+        sb.append(" DM_CATEGORY_EXT.REVISED_BY revisedBy\n");
+        sb.append(" FROM DM_CATEGORY \n");
+        sb.append(" LEFT JOIN DM_CATEGORY_EXT \n");
+        sb.append(" ON DM_CATEGORY.DM_CATEGORY_PK = DM_CATEGORY_EXT.DM_CATEGORY_PK \n");
+        sb.append(" AND DM_CATEGORY.BUSINESS_UNIT = DM_CATEGORY_EXT.BUSINESS_UNIT \n");
+        sb.append(" WHERE DM_CATEGORY.BUSINESS_UNIT IN (:businessUnits) \n");
 
-            /**
-             * Build Predicate List Begins
-             */
-            final List<Predicate> predicates = new ArrayList<>(6);
-            predicates.add(builder.equal(root.get("RStatus"), rStatus));
-            predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        sb.append("AND DM_CATEGORY.R_STATUS = :rStatus \n");
 
-            if (!StringHelper.isNullorEmpty(dmCategory)) {
-                if (dmCategory.contains("%") || dmCategory.contains("_")) {
-                    predicates.add(builder.like(root.<String>get("dmCategory"), dmCategory));
-                } else {
-                    predicates.add(builder.equal(root.get("dmCategory"), dmCategory));
-                }
+        if (!StringHelper.isNullorEmpty(dmCategory)) {
+            if (dmCategory.contains("%") || dmCategory.contains("_")) {
+                sb.append("AND DM_CATEGORY.DM_CATEGORY LIKE :dmCategory \n");
+            } else {
+                sb.append("AND DM_CATEGORY.DM_CATEGORY = :dmCategory \n");
             }
-
-            if (!StringHelper.isNullorEmpty(dmCategoryDesc)) {
-                if (dmCategoryDesc.contains("%") || dmCategoryDesc.contains("_")) {
-                    predicates.add(builder.like(root.<String>get("dmCategoryDesc"), dmCategoryDesc));
-                } else {
-                    predicates.add(builder.equal(root.get("dmCategoryDesc"), dmCategoryDesc));
-                }
-            }
-
-            /**
-             * Build Predicate List Ends
-             */
-            criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-            dmCategoryList = session.createQuery(criteria).getResultList();
-
-            for (DmCategory dmCategoryObject : dmCategoryList) {
-                Criteria cr = session.createCriteria(DmCatToAprovals.class);
-                dmCatToAprovalsList = cr.add(Restrictions.eq("dmCategory", dmCategoryObject.getDmCategory())).list();
-                dmCategoryObject.setDmCatToAprovalsList(dmCatToAprovalsList);
-                dmCategoryReturnList.add(dmCategoryObject);
-            }
-
-        } catch (Exception ex) {
-            logger.error("Unable to load all fields from the database.", ex);
         }
 
-        return dmCategoryList;
+        if (!StringHelper.isNullorEmpty(dmCategoryDesc)) {
+            if (dmCategoryDesc.contains("%") || dmCategoryDesc.contains("_")) {
+                sb.append("AND DM_CATEGORY.DM_CATEGORY_DESC LIKE :dmCategoryDesc \n");
+            } else {
+                sb.append("AND DM_CATEGORY.DM_CATEGORY_DESC = :dmCategoryDesc \n");
+            }
+        }
+
+        NativeQuery query = session.createSQLQuery(sb.toString());
+        query.setParameterList("businessUnits", businessUnitList);
+        query.setParameter("rStatus", rStatus);
+
+        if (!StringHelper.isNullorEmpty(dmCategory)) {
+            query.setParameter("dmCategory", dmCategory);
+        }
+
+        if (!StringHelper.isNullorEmpty(dmCategoryDesc)) {
+            query.setParameter("dmCategoryDesc", dmCategoryDesc);
+        }
+
+        List<Object[]> qlist = query.list();
+        ArrayList<DmCategory> response = new ArrayList<>();
+        for (Object item[] : qlist) {
+            DmCategory obj = new DmCategory();
+            obj.setDmCategory((String) item[0]);
+            obj.setDmCategoryDesc((String) item[1]);
+            obj.setRStatus((String) item[2]);
+            obj.setBusinessUnit((String) item[3]);
+            obj.setAppliesToDmViewer((String) item[4]);
+            obj.setDmCategoryPk(((BigDecimal)item[5]).longValue());
+            obj.setDateRevised((item[6] != null) ? (Date) item[6] : null);
+            obj.setRevisedBy((String) item[7]);
+            response.add(obj);
+        }
+        return response;
     }
 
     public BaseDTO deleteOrReactivateDmCategory(long dmCategoryPk) {
@@ -124,12 +138,65 @@ public class DMCategoryDAO extends BaseDAO {
         }
         return response;
     }
+    //#END DM CATEGORY CRUDE
+    
+    //#DM DmCatToAprovals CRUD
+    public List<DmCatToAprovals> getDMCatToApprovalList(
+            List<String> businessUnitList,
+            String dmCategory) {
 
-    public boolean saveDMCategory(DmCategory dmCategory, boolean isNew) throws Throwable {
-        saveOrUpdate(dmCategory);
+        List<DmCatToAprovals> dmCatToAprovalsList = null;
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<DmCatToAprovals> criteria = builder.createQuery(DmCatToAprovals.class);
+            Root<DmCatToAprovals> root = criteria.from(DmCatToAprovals.class);
+
+            /**
+             * Build Predicate List Begins
+             */
+            final List<Predicate> predicates = new ArrayList<>(2);
+            predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+            predicates.add(builder.in(root.get("dmCategory")).value(dmCategory));
+            /**
+             * Build Predicate List Ends
+             */
+            criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+            dmCatToAprovalsList = session.createQuery(criteria).getResultList();
+
+        } catch (Exception ex) {
+            logger.error("Unable to load all fields from the database.", ex);
+        }
+
+        return dmCatToAprovalsList;
+    }
+
+    public boolean saveDMCatToApproval(DmCatToAprovals dmCatToAprovals, boolean isNew) throws Throwable {
+        saveOrUpdate(dmCatToAprovals);
         return true;
     }
-    //#END DM CATEGORY CRUDE
+
+    public boolean deleteDmCatToApproval(long dmCatToAprovalsPk) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            DmCatToAprovals dmCatToAprovals = session.load(DmCatToAprovals.class, dmCatToAprovalsPk);
+            session.delete(dmCatToAprovals);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+        return true;
+    }
+
+    //#END DmCatToAprovals CRUD
 
     public DmCategory getDMCategory(List<String> businessUnitList, long dmCategoryPk, String rstatus) {
         Session session = sessionFactory.getCurrentSession();
@@ -179,25 +246,4 @@ public class DMCategoryDAO extends BaseDAO {
 
         return dmCategoryReturnList;
     }
-
-    public boolean deleteDmCatToApproval(long dmCatToAprovalsPk) throws Exception {
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            DmCatToAprovals dmCatToAprovals = session.load(DmCatToAprovals.class, dmCatToAprovalsPk);
-            session.delete(dmCatToAprovals);
-            tx.commit();
-            session.close();
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
-        }
-        return true;
-    }
-
 }

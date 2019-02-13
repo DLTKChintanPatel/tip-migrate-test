@@ -1,4 +1,4 @@
-// LINT_TAG 80ED7F44943D7D428544A4016C443FE9FAA65E43C4A28CF425ACFAEA032DE4A6
+// LINT_TAG A2C3BE656EC591B0A4F31EBA0A34B54E81343C482EA48DA6B499665345A3E444
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dao.EmailDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.DmAging;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmChildDocs;
@@ -50,12 +51,16 @@ import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmApprRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmCustomersDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentManagementRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmItemDTO;
 import com.tiptech.tipqadatamodel.dto.DmNotificationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmRecordGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmRecordGetResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmSupplierDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToAprovalsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToCatRelRequestDTO;
@@ -75,6 +80,7 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.DMVoidDocumentRequestDTO;
 import com.tiptech.tipqaservices.dto.DmApprResponseListDTO;
 import com.tiptech.tipqaservices.dto.DmApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.DmDcoumentManagementResponseDTO;
@@ -529,6 +535,13 @@ public class DMDocumentService {
         List<DmDocument> result = dmTypeDAO.getDmVoidDocumentList(buList, req);
         response.setDmDocumentList(result);
 
+        return response;
+    }
+
+    public GEscalationResponseDTO fetchDmVoidDocumentList(GEscalationDocumentQueryRequestDTO req) {
+        GEscalationResponseDTO response = new GEscalationResponseDTO();
+        List<DmDocument> result = dmDocumentDAO.getDmVoidDocumentList(req);
+        response.setDmDocumentList(result);
         return response;
     }
 
@@ -1068,8 +1081,68 @@ public class DMDocumentService {
         DmRecordGetResponseDTO response = new DmRecordGetResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         DmDocument dmRecord = new DmDocument();
-        dmRecord = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), businessUnits);
+        dmRecord = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), req.getRowBu());
         response.setDmRecord(dmRecord);
+        
+        List<DmAppr> approvals = dmDocumentDAO.getDmApprovalsList(dmRecord.getBusinessUnit(), dmRecord.getDmsn());
+        List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmRecord.getDmsn(), dmRecord.getBusinessUnit());
+        List<DmCustomersDTO> customers = dmDocumentDAO.getDmCustomerList(dmRecord.getDmDocumentPk(), dmRecord.getBusinessUnit());
+        List<DmSupplierDTO> suppliers = dmDocumentDAO.getDmSupplierList(dmRecord.getDmsn(), dmRecord.getBusinessUnit(), businessUnits);
+        List<DmItemDTO> items = dmDocumentDAO.getDmItemList(dmRecord.getDmsn(), businessUnits);
+        DmReleased released = dmDocumentDAO.getDmReleased(dmRecord.getBusinessUnit(), dmRecord.getDmsn(), dmRecord.getDocRev());
+        List<DmReleased> releasedList = dmDocumentDAO.getDmReleasedList(dmRecord.getBusinessUnit(), dmRecord.getDmsn());
+        List<DmAging> history = dmDocumentDAO.getDmDocumentActionList(dmRecord.getBusinessUnit(), dmRecord.getDmsn());
+
+        response.setApprovals(approvals);
+        response.setChildDocs(childDocs);
+        response.setCustomers(customers);
+        response.setSuppliers(suppliers);
+        response.setItems(items);
+        response.setReleased(released);
+        response.setReleasedList(releasedList);
+        response.setHistory(history);
+        
+        return response;
+    }
+
+    public BaseDTO voidDocument(DMVoidDocumentRequestDTO req) throws SQLException, Throwable {
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnitList = new ArrayList<>(1);
+        businessUnitList.add(req.getBusinessUnit());
+        DmDocument dmRecord = dmDocumentDAO.getDmDocumentRecord(req.getDmDocument().getDmsn(), businessUnitList);
+        DmType dmType = dmTypeDAO.getDmType(businessUnitList, dmRecord.getDmTypeCode());
+        boolean isValid = true;
+        String previousStatus = dmRecord.getDmStatus();
+        if (dmType != null) {
+            if ("WE".equals(dmRecord.getDmStatus()) && "F".equals(dmType.getAlwVdFromWe())) {
+                isValid = false;
+            } else if ("WA".equals(dmRecord.getDmStatus()) && "F".equals(dmType.getAlwVdFromApp())) {
+                isValid = false;
+            } else if ("WR".equals(dmRecord.getDmStatus()) && "F".equals(dmType.getAlwVdFromWrel())) {
+                isValid = false;
+            } else if ("REL".equals(dmRecord.getDmStatus()) && "F".equals(dmType.getAlwVdFromRel())) {
+                isValid = false;
+}
+        }
+
+        if (isValid == false) {
+            response.setMessage("THIS_DM_TYPE_DOES_NOT_ALLOW_YOU_TO_VOID_A_DM_WHEN_THE_STATUS");
+        } else {
+            List<DmChildDocs> dmChildDocumentList = dmDocumentDAO.getDmChildDocumentList(dmRecord.getDmsn(), businessUnitList);
+            if (dmChildDocumentList != null && dmChildDocumentList.size() > 0) {
+                response.setMessage("DM_WARNING_PARENT_VOID_DOCUMENT");
+            } else {
+                dmRecord.setRevision(dmRecord.getRevision() + 1);
+                dmRecord.setWhoModified(userInfo.getLoginId());
+                dmRecord.setDateModified(dateUtils.getCurrentDBDate());
+                dmRecord.setDmStatus("VD");
+                dmDocumentDAO.saveOrUpdateDmDocument(dmRecord);
+                agingService.saveAgingInfo("DM", dmRecord.getDmsn(), previousStatus, dmRecord.getDmStatus(),
+                        dmRecord.getWhoResp(), "", dmRecord.getDocRev(),
+                        req.getCommentText(), userInfo.getLoginId(), dmRecord.getBusinessUnit());
+            }
+
+        }
         return response;
     }
 
