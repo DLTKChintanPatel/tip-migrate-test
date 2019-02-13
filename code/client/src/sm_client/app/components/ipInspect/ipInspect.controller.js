@@ -264,6 +264,7 @@ class IpInspectController extends ComponentController {
     }
 
     cancelIpChanges () {
+        this.isInitiating = false;
         this.scope.$broadcast( 'IP_RECORD_CANCEL' );
     }
 
@@ -568,10 +569,10 @@ class IpInspectController extends ComponentController {
         this.createView = [
             {
                 "id":                "typeCode",
-                "elementType":       "dropdownOper",
+                "elementType":       this.isInitiating? "input":"dropdownOper",
                 "displayLabelID":    "IP_TYPE",
                 "isVisible":         true,
-                "isReadOnly":        false,
+                "isReadOnly":        this.isInitiating? true: false,
                 "isRequired":        true,
                 "drawRedBorder":     false,
                 "dataSourceName":    "newRec",
@@ -994,12 +995,8 @@ class IpInspectController extends ComponentController {
             processCodeList.push( this.inspectionProcessCodeGridData[i].processCode );
         }
         this.domain.ipDto.processCodeList = processCodeList;
-        if ( this.domain.locus == 'SFE' ) {
-            this.domain.ipDto.isFromSfe = true;
-        }
-        else{
-            this.domain.ipDto.isFromSfe = false;
-        }
+        this.domain.ipDto.isFromSfe = this.domain.locus == 'SFE' ? true: false;
+        this.domain.ipDto.isInitiating = this.isInitiating;
         this.saveFunc = this.saveNewIpRecord;
         if ( this.localCreateValidate() ) {
             this.createIpRecord( this.domain.ipDto ).then( data =>{
@@ -1022,21 +1019,39 @@ class IpInspectController extends ComponentController {
                     }
                 } else {
                     angular.element( "#ipCreateModal" ).modal( "hide" );
-                    if ( data.ipRec ) {
-                        self.domain.ipInspectListGridData.push( data.ipRec );
-                        self.domain.currentIpGridResults.push( data.ipRec );
-
+                    if(data.ipRec){
                         let idx = -1;
-                        for ( var i = 0;i < self.domain.currentIpGridResults.length;i++ ) {
-                            if ( self.domain.currentIpGridResults[i].ipsn == data.ipRec.ipsn ) {
-                                idx = i;
-                                break;
-                            }
-                        }
-                        self.domain.currentIpRecordIndex = idx < 0 ? 0 : idx;
-                        self.domain.ipSelectRow = self.domain.currentIpGridResults[self.domain.currentIpRecordIndex];
-                        self.scope.$broadcast( 'IP_RECORD_CHANGED' );
+                        if(this.domain.ipDto.isInitiating){
+                            this.domain.ipDto.isInitiating = false;
 
+                            for ( let i = 0;i < self.domain.currentIpGridResults.length;i++ ) {
+                                if ( self.domain.currentIpGridResults[i].ipsn == data.ipRec.ipsn ) {
+                                    idx = i;
+                                    break;
+                                }
+                            }
+                            self.domain.currentIpRecordIndex = idx < 0 ? 0 : idx;
+                            self.domain.currentIpGridResults[self.domain.currentIpRecordIndex] = data.ipRec;
+                            self.scope.$broadcast( 'IP_RECORD_CHANGED' );
+                            
+                        }
+                        else if ( data.ipRec ) {
+                            self.domain.ipInspectListGridData.push( data.ipRec );
+                            self.domain.currentIpGridResults.push( data.ipRec );
+
+
+                            for ( let i = 0;i < self.domain.currentIpGridResults.length;i++ ) {
+                                if ( self.domain.currentIpGridResults[i].ipsn == data.ipRec.ipsn ) {
+                                    idx = i;
+                                    break;
+                                }
+                            }
+                            self.domain.currentIpRecordIndex = idx < 0 ? 0 : idx;
+                            self.domain.ipSelectRow = self.domain.currentIpGridResults[self.domain.currentIpRecordIndex];
+                            self.scope.$broadcast( 'IP_RECORD_CHANGED' );
+
+                        }
+                        
                         if ( idx >= 0 ) {
                             this.domain.inspectDetails = null;
                             this.navigateToIdentTab();
@@ -1355,7 +1370,7 @@ class IpInspectController extends ComponentController {
             $log.info( "Get fai ip records if any" );
             self.dataService.findFaiIpRecords( ipparam ).then ( res => {
                 $log.info( "faiFindIpRecords data: ", res );
-                self.faiRecs = res.data.faiDetailList;
+                self.faiRecs = res.data.faiDetailList ? res.data.faiDetailList : [];
                 let fai_complete = false;
                 for ( let i = 0; i < self.faiRecs.length; i++ ) {
                     if ( self.faiRecs[i].faiComplete === 'T' ) {
@@ -1606,7 +1621,7 @@ class IpInspectController extends ComponentController {
         if ( opProm ) {
             opProm.then ( data => {
                 $log.info ( "data", data );
-                self.faiCheckAdjust( self );
+                this.faiCheckAdjust( this );
             } );
         } else {
             this.faiCheckAdjust( this );
@@ -1621,16 +1636,19 @@ class IpInspectController extends ComponentController {
 
     getWorkOrderData(){
         let ipType = this.getIPType(this.newRec.typeCode);
-        if(this.domain.locus != "SFE" && (ipType.woValidate == "V" || ipType.woValidate == "N") && this.workOrderModified){
-            if(this.newRec.workOrder){
+        if(this.domain.locus != "SFE"){
+            if(this.newRec.workOrder && this.workOrderModified){
                 let params = {
                     workOrder: this.newRec.workOrder,
                     businessUnit: this.userData.businessUnit
                 }
                 this.dataService.getWorkOrder(params).then(data =>{
                     if(data.data.message){
-                        this.setIpInspectMessage( this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message);
-                        angular.element( '#ipInspectWarn' ).modal( 'show' );
+                        this.traceBySerialGridData = [];
+                        if(ipType.woValidate == "V" || ipType.woValidate == "N"){
+                            this.setIpInspectMessage( this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message);
+                            angular.element( '#ipInspectWarn' ).modal( 'show' );
+                        }
                     }
                     else{
                         this.traceBySerialGridData = [];
@@ -1642,8 +1660,11 @@ class IpInspectController extends ComponentController {
                 })
             }
             else{
-                this.setIpInspectMessage( this.vari[0].ENTER_VALID_WORK_ORDER);
-                angular.element( '#ipInspectWarn' ).modal( 'show' );
+                if(ipType.woValidate == "V" || ipType.woValidate == "N"){
+                    this.setIpInspectMessage( this.vari[0].ENTER_VALID_WORK_ORDER);
+                    angular.element( '#ipInspectWarn' ).modal( 'show' );
+                }
+                
             }
 
         }
@@ -1655,22 +1676,26 @@ class IpInspectController extends ComponentController {
         this.newRec.lotQty = woRec.orderQty;
         this.newRec.project = woRec.project;
         // if ( this.isSerialized() ) {
-            this.getSerialNums().then( () => {
-                if ( this.unassigned.length == 1 ) {
-                    this.assigned.push( this.unassigned.pop() );
-                    this.setTpTrans( "ipCreate" );
-                    this.twoPaneDone();
-                }
-
-                if ( !this.domain.ipInspectListGridData || this.domain.ipInspectListGridData.length < 1 ) {
-                    this.setTpTrans ( "ipCreate" );
-                    // this.serialNum();
-                }
-            } );
+            this.getSerialNumbersData();
         // } else {
             // this.newRec.lotQty = rowData.orderQty;
         // }
         this.getPartNumberData();
+    }
+
+    getSerialNumbersData(){
+        this.getSerialNums().then( () => {
+            if ( this.unassigned.length == 1 ) {
+                this.assigned.push( this.unassigned.pop() );
+                this.setTpTrans( "ipCreate" );
+                this.twoPaneDone();
+            }
+
+            if ( !this.domain.ipInspectListGridData || this.domain.ipInspectListGridData.length < 1 ) {
+                this.setTpTrans ( "ipCreate" );
+                // this.serialNum();
+            }
+        } );
     }
 
     loadIpAndNcHistoryList(){
@@ -1689,52 +1714,68 @@ class IpInspectController extends ComponentController {
         }
     }
 
-    setDataForNewRecord(){
+    setDataForNewRecord(isInitiating){
+        this.invalidSerialRangeMessage = "";
+        this.invalidSerialRange = false;
         this.banner = "";
-
+        this.domain.ipDtoOrig = angular.copy(this.domain.ipDto);
         this.domain.ipDto = {};
         this.domain.ipDto.serialList = [];
-        this.newRec = {};
-        this.domain.ipDto.ipRec = this.newRec;
-        this.domain.ipDto.userAcceptedWarnings = [];
 
-        this.newRec.workOrder = "";
-        this.newRec.operationCode = "";
-        this.newRec.stepOrder = null;
-        this.newRec.stepOrderSub = null;
-        this.newRec.workCenter = null;
-
-        this.newRec.contract = null;
-        this.newRec.partNumber = "";
-        this.newRec.partDesc = "";
-        this.newRec.partRevision = "";
-        this.newRec.factoryCode = "";
-        this.newRec.warehouse = "";
-        this.newRec.project = "";
-        this.newRec.lotQty = 0;
-        this.newRec.reinspect = 'F';
-        this.newRec.qtyAccepted = 0;
-        this.newRec.qtyRejected = 0;
-        this.newRec.qtyMrb = 0;
-        this.newRec.inspStatus = 'S';
-        this.newRec.startedBy = this.userData.loginId;
-        this.newRec.inspBy = this.userData.loginId;
-        this.newRec.businessUnit = this.userData.businessUnit;
-        this.traceBySerialGridData = [];
-
+        this.newRec = {}
         this.newRec.ipTypes = [];
-        for ( let i = 0 ; i < this.domain.ipTypes.length; i++ ) {
-            this.newRec.ipTypes.push( { "id":   this.domain.ipTypes[i].typeCode,
-                "name": this.domain.ipTypes[i].typeDesc } );
-        }
-        if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
-            this.newRec.typeCode = this.userData.businessUnitObj.ipTypeCodeDefault;
-            let ipType = this.getIPType( this.newRec.typeCode );
-            if ( ipType ) {
-                this.newRec.iptype = ipType.dfltNewInspType;
+        this.newRec.enumTypes = this.enums.iptype
+        if(isInitiating){
+            this.newRec = this.domain.ipSelectRow;
+            if(this.domain.ipDtoOrig){
+                this.domain.ipDto = angular.copy(this.domain.ipDtoOrig);
+            }
+            this.domain.ipDto.ipRec = this.newRec;
+             
+        }else{
+            this.domain.ipDto.ipRec = this.newRec;
+            this.domain.ipDto.userAcceptedWarnings = [];
+    
+    
+            this.newRec.workOrder = "";
+            this.newRec.operationCode = "";
+            this.newRec.stepOrder = null;
+            this.newRec.stepOrderSub = null;
+            this.newRec.workCenter = null;
+    
+            this.newRec.contract = null;
+            this.newRec.partNumber = "";
+            this.newRec.partDesc = "";
+            this.newRec.partRevision = "";
+            this.newRec.factoryCode = "";
+            this.newRec.warehouse = "";
+            this.newRec.project = "";
+            this.newRec.lotQty = 0;
+            this.newRec.reinspect = 'F';
+            this.newRec.qtyAccepted = 0;
+            this.newRec.qtyRejected = 0;
+            this.newRec.qtyMrb = 0;
+            this.newRec.inspStatus = 'S';
+            this.newRec.startedBy = this.userData.loginId;
+            this.newRec.inspBy = this.userData.loginId;
+            this.newRec.businessUnit = this.userData.businessUnit;
+
+            for ( let i = 0 ; i < this.domain.ipTypes.length; i++ ) {
+                this.newRec.ipTypes.push( { "id":   this.domain.ipTypes[i].typeCode,
+                    "name": this.domain.ipTypes[i].typeDesc } );
+            }
+
+            if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
+                this.newRec.typeCode = this.userData.businessUnitObj.ipTypeCodeDefault;
+                let ipType = this.getIPType( this.newRec.typeCode );
+                if ( ipType ) {
+                    this.newRec.iptype = ipType.dfltNewInspType;
+                }
             }
         }
-
+        
+        this.traceBySerialGridData = [];
+        this.workOrderModified = false;
         this.iptypeChange();
 
     }
@@ -1768,6 +1809,7 @@ class IpInspectController extends ComponentController {
         this.assigned = [];
 
         //get serial numbers
+
         let params = {
             "workOrder":     this.newRec.workOrder,
             "businessUnit":  this.userData.businessUnit,
@@ -1782,12 +1824,14 @@ class IpInspectController extends ComponentController {
         this.resP = this.dataService.getWorkOrderSerialList( params ).then( data => {
             $log.info( "serialNum: ", data );
             if ( data.data.message ) {
-                if ( self.vari[0][data.data.message] ) {
-                    self.setIpInspectMessage( self.vari[0][data.data.message] );
-                } else {
-                    self.setIpInspectMessage( data.data.message );
+                if(this.newRec.workOrder){
+                    if ( self.vari[0][data.data.message] ) {
+                        self.setIpInspectMessage( self.vari[0][data.data.message] );
+                    } else {
+                        self.setIpInspectMessage( data.data.message );
+                    }
+                    angular.element( '#ipInspectWarn' ).modal( 'show' );
                 }
-                angular.element( '#ipInspectWarn' ).modal( 'show' );
             } else {
                 self.unassigned = data.data.serialList;
             }
@@ -2871,6 +2915,9 @@ class IpInspectController extends ComponentController {
         this.numberOfSn = null;
         this.clearTraceBySerialFields();
         this.loadTraceBySerialGrid();
+        if(this.isInitiating){
+            this.loadIpTransactSerialNum();
+        }
     }
 
     generateSerialNums() {
@@ -2915,7 +2962,7 @@ class IpInspectController extends ComponentController {
                 for (let i = 0; i < data.data.serialNumbers.length; i++) {
                     serialNum = data.data.serialNumbers[i];
                     let serialNumObj = {
-                        "serialNumber": serialNum
+                        "serialNum": serialNum
                     };
                     serialsList.push(serialNumObj);
                     this.disOkRemoveSerialBtn = false;
@@ -2930,7 +2977,7 @@ class IpInspectController extends ComponentController {
     removeSerialNum() {
         if (this.traceBySerialGridSelectedData) {
             for (var i = 0; i< this.traceBySerialGridData.length; i++) {
-                if (this.traceBySerialGridData[i].serialNumber === this.traceBySerialGridSelectedData) {
+                if (this.traceBySerialGridData[i].serialNum === this.traceBySerialGridSelectedData) {
                     this.traceBySerialGridData.splice(i, 1);
                 }
             }
@@ -2988,7 +3035,7 @@ class IpInspectController extends ComponentController {
             this.domain.ipDto.serialList = [];
             for ( let i = 0 ; i < this.traceBySerialGridData.length ; i++ ) {
                 let obj = {
-                    "serialNum": this.traceBySerialGridData[i].serialNumber,
+                    "serialNum": this.traceBySerialGridData[i].serialNum,
                     "quantity":  1
                 };
                 this.domain.ipDto.serialList.push( obj );
@@ -3065,12 +3112,30 @@ class IpInspectController extends ComponentController {
         let columns = [
             {
                 "alignment":    'center',
-                "dataField":    'serialNumber',
+                "dataField":    'serialNum',
                 "caption":      lang.SERIAL_NUMBER,
                 "allowEditing": false
             }
         ];
         return columns;
+    }
+
+    //Initiate IP
+    initiateIPModal(){
+        this.isInitiating =  true;
+        this.setDataForNewRecord(true);
+        this.loadHeaderAndLayout();
+        this.getSerialNumbersData();
+    }
+
+    loadIpTransactSerialNum(){
+        if(this.domain.ipSelectRow && this.domain.ipSelectRow.ipsn > 0){
+            this.traceBySerialGridData = this.domain.ipDto.serialList? this.domain.ipDto.serialList : [];
+        }
+    }
+
+    createIpCancel(){
+        this.isInitiating = false;
     }
 
 

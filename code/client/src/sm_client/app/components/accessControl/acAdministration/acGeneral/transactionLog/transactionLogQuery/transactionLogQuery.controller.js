@@ -9,17 +9,14 @@ class transactionLogQueryController extends transactionLogController {
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = transactionlogdomain;
+        this.queryData = {};
         this.transactionLogQueryService = transactionLogQueryService;
         this.userData = this.dataService.getUser().getUserData();
-        if(!$state.previousState.name.includes("app.accesscontrol.transactionlog")){
-            this.domain.clear();
-        }
-
         this.transactionType = ["", "Internal", "Supplier"];
     }
 
     clearQuery(){
-        this.domain.queryData = {};
+        this.queryData = {};
     }
 
     queryData() {

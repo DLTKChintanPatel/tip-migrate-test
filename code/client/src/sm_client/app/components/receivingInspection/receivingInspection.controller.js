@@ -279,6 +279,49 @@ class ReceivingInspectionController extends ComponentController {
         return this.domain.currentSelectedRI.isSerialized == 'T' || this.domain.currentSelectedRI.isLotControlled == 'T';
     }
 
+    processReport(){
+        let form = this.constructDownloadForm();
+        form.submit();
+        document.body.removeChild( form );
+        return;
+    }
+
+    constructDownloadForm() {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + 'ri/getRiReport';
+        var form = document.createElement( "form" );
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToDownloadForm( form );
+
+        document.body.appendChild( form );
+
+        return form;
+    }
+    addFieldsToDownloadForm ( form ) {
+        let params = this.prepParamsForReport();
+
+        Object.keys( params ).forEach( function ( key ) {
+            var value = params[key];
+
+            var hiddenField = document.createElement( "input" );
+            hiddenField.setAttribute( "type", "hidden" );
+            hiddenField.setAttribute( "name", key );
+            hiddenField.setAttribute( "value", value );
+
+            form.appendChild( hiddenField );
+        } );
+    }
+
+    prepParamsForReport () {
+        let params = {};
+        params.businessUnit = this.userData.businessUnit;
+        params.risn = this.domain.currentSelectedRI.risn;
+        return params;
+    }
+
 }
 
 export default ReceivingInspectionController;

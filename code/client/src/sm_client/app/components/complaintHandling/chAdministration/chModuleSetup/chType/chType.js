@@ -1,4 +1,4 @@
-// LINT_TAG A9675CC081458AD65AE24524048DE24C3F7ECE43299579F51BF05499AC4C9D55
+// LINT_TAG 8FB7E5D7130135192B2C4564378126D5335CD08163E276B08AEB3F528C300621
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -19,9 +19,12 @@ import chGeneralCodeUsage from './chCodeUsage/chGeneralCodeUsage/chGeneralCodeUs
 import chForceCodeusage from './chCodeUsage/chForceCodeUsage/chForceCodeUsage';
 import chVoidRevisionReassignment from './chVoidRevisionReassignment/chVoidRevisionReassignment';
 import chEscalation from './chEscalation/chEscalation';
+import chDefaults from './chDefaults/chDefaults';
+import chTypeComments from './chTypeComments/chTypeComments';
 import chTypeRelations from './chTypeRelations/chTypeRelations';
 import chTypeRelCaType from './chTypeRelations/chTypeRelCaType/chTypeRelCaType';
 import chTypeRelCauseCode from './chTypeRelations/chTypeRelCauseCode/chTypeRelCauseCode';
+import chTypeRelSourceCode from './chTypeRelations/chTypeRelSourceCode/chTypeRelSourceCode';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 let chType = angular.module('app.chType', [
@@ -35,9 +38,12 @@ let chType = angular.module('app.chType', [
         chForceCodeusage.name,
         chVoidRevisionReassignment.name,
         chEscalation.name,
+        chDefaults.name,
+        chTypeComments.name,
         chTypeRelations.name,
         chTypeRelCaType.name,
         chTypeRelCauseCode.name,
+        chTypeRelSourceCode.name,
         messageDialogBox.name
     ])
     .config(($stateProvider, $urlRouterProvider)=>{

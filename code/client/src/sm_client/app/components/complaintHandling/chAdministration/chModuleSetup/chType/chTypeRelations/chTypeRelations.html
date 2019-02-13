@@ -15,6 +15,12 @@
                         {{vm.vari[0].CAUSE_CODE}}
                     </a>
                 </li>
+                <li id="query" role="presentation" ui-sref-active="active">
+                    <a id="nav_sub_tab_source_code_rel" ng-attr-title="{{vm.vari[0].CAUSE_CODE}}" class="inner_tab wrap-lablel" ui-sref="app.chtype.chtyperelations.chtyperelsourcecode" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vm.vari[0].SOURCE_CODE}}
+                    </a>
+                </li>
             </ul>
             <ui-view></ui-view>
         </div>
