@@ -5,9 +5,9 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Setup;
+import pages.SupplierManagementModule.PartStatus;
+import pages.SupplierManagementModule.SuppilerManagement;
 import pages.Login_Logout;
-import pages.SuppilerManagement;
-import pages.PartStatus;
 
 public class SM_REQN_1566 extends ApplicationKeywords {
 

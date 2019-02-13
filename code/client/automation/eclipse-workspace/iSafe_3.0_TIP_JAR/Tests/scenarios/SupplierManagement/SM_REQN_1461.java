@@ -1,10 +1,13 @@
 package scenarios.SupplierManagement;
 
+import iSAFE.ApplicationKeywords;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
+import pages.Setup;
+import pages.SupplierManagementModule.SuppilerManagement;
+import pages.SupplierManagementModule.generalTabPage;
 import pages.Login_Logout;
-import pages.SuppilerManagement;
 
 
 public class SM_REQN_1461 extends ApplicationKeywords {
@@ -12,10 +15,9 @@ public class SM_REQN_1461 extends ApplicationKeywords {
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
-	
+	Setup setup;
 	SuppilerManagement supplierManagement;
-	
-	
+	generalTabPage gt;
 
 	public SM_REQN_1461(BaseClass obj) {
 		super(obj);
@@ -24,42 +26,30 @@ public class SM_REQN_1461 extends ApplicationKeywords {
 	}
 
 
-	public void sM_REQN_1461() {
+	public void tC_SM_REQN_1461() {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
+		setup = new Setup(obj);
 		supplierManagement =new SuppilerManagement(obj);
-	
-		
+		gt = new generalTabPage(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
+		String suppilerName = retrieve("SuppilerName");
 		String loginId = retrieve("LoginId");
-		
+
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("LogIn Id");
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
-		supplierManagement.selectFromSettingsDropDown("Change Business Unit");
-		supplierManagement.clickOnExistingBusinessUnitRow("Business Unit", "Submit", "submitBU");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
 		waitTime(20);
 		clickOnButton("Find");
-		/*waitLoadingSpinExist();*/
-		waitTime(20);
-		clickOnTab("Supplier Recovery");
-		supplierManagement.navigatedTabCheck("Supplier Recovery");
-		//supplierManagement.deleteDetailsinGrid();
-		supplierManagement.verifyTablePresent();
-		
+		waitLoadingSpinExist();
+		clickOnTab("General");
+		supplierManagement.navigatedTabCheck("General");  
+		gt.verifyLabelField("comments");
 
-
-
-
-		
-		
-		
-		
-		
-		if (accessControl.testFailure ||obj.testFailure || supplierManagement.testFailure) {
+		if (accessControl.testFailure || setup.testFailure || supplierManagement.testFailure) {
 			this.testFailure = true;
 		}
 
@@ -96,3 +86,4 @@ public class SM_REQN_1461 extends ApplicationKeywords {
 	}
 
 }
+

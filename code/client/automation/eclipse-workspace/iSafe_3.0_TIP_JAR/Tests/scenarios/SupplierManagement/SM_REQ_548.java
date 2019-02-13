@@ -5,9 +5,9 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
-
-import pages.SuppilerManagement;
-import pages.PartStatus;
+import pages.SupplierManagementModule.PartStatus;
+import pages.SupplierManagementModule.SuppilerManagement;
+import pages.SupplierManagementModule.*;
 
 public class SM_REQ_548 extends ApplicationKeywords {
 
@@ -16,7 +16,7 @@ public class SM_REQ_548 extends ApplicationKeywords {
 	Login_Logout login_logout;
 	Setup setup;
 	SuppilerManagement supplierManagement;
-
+	generalTabPage gt;
 	PartStatus partstatus;
 
 	public SM_REQ_548(BaseClass obj) {
@@ -26,15 +26,18 @@ public class SM_REQ_548 extends ApplicationKeywords {
 	}
 
 
-	public void tC_SM_REQ_548() {
+	public void tC_SM_REQ_548() 
+	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		setup = new Setup(obj);
 		supplierManagement =new SuppilerManagement(obj);
+		gt = new generalTabPage(obj);
 		partstatus = new PartStatus(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String suppilerName = retrieve("SuppilerName");
 		String loginId = retrieve("LoginId");
+
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("LogIn Id");
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
@@ -46,32 +49,16 @@ public class SM_REQ_548 extends ApplicationKeywords {
 		waitLoadingSpinExist();
 		clickOnTab("Part Status");
 		supplierManagement.navigatedTabCheck("Part Status");
-		supplierManagement.deleteDetailsinGrid();
-		//this method called bcz of multi delete operation 
+		supplierManagement.deleteDetailsinGrid(); 
 		clickOnTab("General");
 		clickOnTab("Part Status");
 		partstatus.manipulation();
-		//accessControl.enterQueryDetailsofProjectAccess("Part Number", "MBUTESTPART");
 		clickOnButton("Query");
 		supplierManagement.multiselectPartyStatus(3);
 		accessControl.clickOnOkButtonForFindProject("partNumberQuery","Ok");
 		supplierManagement.datasizeVerification("dx-datagrid-rowsview",4);
-		
-		//Creation be the Requirement
-		//supplierManagement.addDropdownandsupplierstatus("APPROVED", "Supplier Status","Part Number", "SMPartStatusParentId", "MBUTESTPART");
-		//supplierManagement.addDropdownandsupplierstatus("AM1", "Host Organization","Part Number", "SMPartStatusParentId", "MBUTESTPART");
-		//supplierManagement.saveButton();
-		//Requirement INsert and delete already existing Data
-		//supplierManagement.addDropdownandsupplierstatus("OLD", "Supplier Status","Part Number", "SMPartStatusParentId", "MBUTESTPART");
-		/// Delete will be created by nandhika
-		//supplierManagement.singleClickOnSuppilerMasterExistingRow("Part Number", "MBUTESTPART", "SMPartStatusParentId");
-		//supplierManagement.insertOrDeleteButton("minus");
-		//supplierManagement.deleteYesNo("Yes");
-		//waitTime(10);
-		
-		
-		
-		
+
+
 		if (accessControl.testFailure || setup.testFailure || supplierManagement.testFailure) {
 			this.testFailure = true;
 		}

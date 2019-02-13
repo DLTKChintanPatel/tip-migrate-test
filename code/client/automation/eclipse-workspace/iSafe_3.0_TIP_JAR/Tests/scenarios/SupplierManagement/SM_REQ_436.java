@@ -6,9 +6,9 @@ import pages.AccessControl;
 import pages.AccessControl_BusinessUnit;
 import pages.Administration;
 import pages.Login_Logout;
-import pages.SupplierManagementModule.SuppilerMaster.QueryPage;
-import pages.SupplierManagementModule.SuppilerMaster.RatingHistoryPage;
-import pages.SupplierManagementModule.SuppilerMaster.SurveyResultsPage;
+import pages.SupplierManagementModule.QueryPage;
+import pages.SupplierManagementModule.RatingHistoryPage;
+import pages.SupplierManagementModule.SurveyResultsPage;
 
 public class SM_REQ_436 extends ApplicationKeywords{
 

@@ -5,8 +5,8 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
 import pages.Login_Logout;
-import pages.SupplierManagementModule.SuppilerMaster.QueryPage;
-import pages.SupplierManagementModule.SuppilerMaster.SurveyResultsPage;
+import pages.SupplierManagementModule.QueryPage;
+import pages.SupplierManagementModule.SurveyResultsPage;
 import pages.AccessControl_BusinessUnit;
 
 public class SM_REQN_1537 extends ApplicationKeywords{

@@ -1,20 +1,30 @@
 package iSAFE;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.apache.poi.hssf.usermodel.HSSFWorkbook;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
-
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import automationFramework.APIKeywords;
 import baseClass.BaseClass;
 
 public class ApplicationKeywords extends APIKeywords {
-
+	Workbook wrkbook=null;
+	File file=null;
 	public ApplicationKeywords(BaseClass obj) {
 		super(obj);
 	}
@@ -42,8 +52,8 @@ public class ApplicationKeywords extends APIKeywords {
 		return tableRows;
 
 	}
-	
-	
+
+
 
 	/**
 	 * Retrieving table header index
@@ -61,7 +71,7 @@ public class ApplicationKeywords extends APIKeywords {
 			List<WebElement> tableHeadersXpath = findWebElementsFrom(tableXpath, tableHeader);
 			for (WebElement element : tableHeadersXpath) {
 				String textColumnHeader = element.getText().trim();
-				
+
 				if (textColumnHeader.equals(headerName)) {
 					break;
 				} else {
@@ -76,8 +86,8 @@ public class ApplicationKeywords extends APIKeywords {
 		}
 		return index;
 	}
-	
-	
+
+
 	public int getTableRowIndexs(String id, String tableHeader, String headerName,String expectedResult) {
 		int index = 1;
 		try { 
@@ -86,30 +96,30 @@ public class ApplicationKeywords extends APIKeywords {
 			WebElement tableXpath=findWebElement(table);
 			String rowvalue = "Rows#xpath=//tr[contains(@class,'dx-data-row')]//td["+columnIndex+"]";
 			List<WebElement> tableHeadersXpath = findWebElementsFrom(tableXpath, rowvalue);
-	       
-	        for (WebElement element : tableHeadersXpath) {
+
+			for (WebElement element : tableHeadersXpath) {
 				String rowData = element.getText().trim();
 				if(rowData.equals("")) {
 					scrolltoElement(id, index, columnIndex);
-						rowData = element.getText().trim();
-				        if (rowData.equals(expectedResult)) {
-				        	/*WebElement scrolltoBegining = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
+					rowData = element.getText().trim();
+					if (rowData.equals(expectedResult)) {
+						/*WebElement scrolltoBegining = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
 							((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", scrolltoBegining);
-							*/break;
-						} else {
-							index++;
-						}
+						 */break;
+					} else {
+						index++;
+					}
 				}
 				else {
 					if (rowData.equals(expectedResult)) {
 						/*WebElement scrolltoBegining = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
 						((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", scrolltoBegining);
-						*/break;
+						 */break;
 					} else {
 						index++;
 					}
 				}
-				
+
 
 			}
 
@@ -119,28 +129,28 @@ public class ApplicationKeywords extends APIKeywords {
 		}
 		return index;
 	}
-	
-	
+
+
 	public int getTableColumnIndexs(String id, String table, String tableHeader, String headerName) {
 		int index = 1;
 		try { 
-			
+
 			WebElement tableXpath=findWebElement(table);
 			List<WebElement> tableHeadersXpath = findWebElementsFrom(tableXpath, tableHeader);
-	       
-	        for (WebElement element : tableHeadersXpath) {
+
+			for (WebElement element : tableHeadersXpath) {
 				String textColumnHeader = element.getText().trim();
-				
+
 				if(textColumnHeader.equals("")) {
 					String element1 = ""+headerName+" field#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]//td["+index+"]";
 					moveToElement(element1);
-				        textColumnHeader = element.getText().trim();
-				        if (textColumnHeader.contains(headerName)) {
-				        	
-							break;
-						} else {
-							index++;
-						}
+					textColumnHeader = element.getText().trim();
+					if (textColumnHeader.contains(headerName)) {
+
+						break;
+					} else {
+						index++;
+					}
 				}
 				else {
 					if (textColumnHeader.contains(headerName)) {
@@ -149,7 +159,7 @@ public class ApplicationKeywords extends APIKeywords {
 						index++;
 					}
 				}
-				
+
 
 			}
 
@@ -159,25 +169,25 @@ public class ApplicationKeywords extends APIKeywords {
 		}
 		return index;
 	}
-//TODO add id	
- public int getTableRowIndex(String fieldName) {
-		 String columnData ="Grid Row#xpath= //tipgrid//td[contains(text(),'"+fieldName+"')]/..";
-		 int inputValue = 0;
-		 if(isElementPresent(columnData)) {
+	//TODO add id	
+	public int getTableRowIndex(String fieldName) {
+		String columnData ="Grid Row#xpath= //tipgrid//td[contains(text(),'"+fieldName+"')]/..";
+		int inputValue = 0;
+		if(isElementPresent(columnData)) {
 			WebElement columnDataValues=findWebElement(columnData);
 			inputValue = new Integer(columnDataValues.getAttribute("aria-rowindex"));
 
-		 }
-		 else{
-			 
-			 testStepFailed(fieldName+" row may not present in grid");
-		 }
-		 
-			return inputValue;
-	
-	 }
+		}
+		else{
 
-	
+			testStepFailed(fieldName+" row may not present in grid");
+		}
+
+		return inputValue;
+
+	}
+
+
 	/**
 	 * Click on button
 	 * 
@@ -196,7 +206,7 @@ public class ApplicationKeywords extends APIKeywords {
 		}
 
 	}
-	
+
 	public void clickOnRadioButton(String buttonName) {
 		try {
 			String buttonXpath = "" + buttonName + " RadioButton#xpath=//label[contains(text(),'" + buttonName + "')]//input[@type='radio']";
@@ -233,7 +243,7 @@ public class ApplicationKeywords extends APIKeywords {
 				} else {
 					flag = false;
 				}
-				
+
 			}
 			if (flag) {
 				testStepPassed("[" + optionName + "] is selected from the options");
@@ -255,36 +265,36 @@ public class ApplicationKeywords extends APIKeywords {
 		String btn_tabName = "" + tabName + " Tab name#xpath=//div[@id='megaMenu']//a[contains(text(),'" + tabName + "')]";
 		clickOn(btn_tabName);
 	}
-	
+
 	public void clickOnSideTab(String tabName) {
 		String lnk_sideTab = "Side tab#xpath=//span[contains(text(),'" + tabName + "')]";
 		clickOn(lnk_sideTab);
 		testStepPassed("Click on side tab "+tabName);
 	}
-	
+
 	public void moveToElement(String objectLocator) {
 		try {
 			Actions hover = new Actions(driver);
 			hover.moveToElement(findWebElement(objectLocator)).build().perform();
-			
+
 		}
 		catch(Exception e) {
 			e.printStackTrace();
 		}
 	}
-	
+
 	public void scrolltoElement(String id, int rowIndex, int columnIndex) {
-		
+
 		try {
 			WebElement scrolltoElement = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')][" + rowIndex + "]//td[" + columnIndex + "]"));
 			((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", scrolltoElement);
-				}
+		}
 		catch(Exception e) {
 			e.printStackTrace();
 		}
-		
+
 	}
-	
+
 	public void clickOnConfigurationButton(String titleName,String id) {
 
 		String buttonXpath = ""+titleName+" Button#xpath=//div[@id='"+id+"']//button[@title='"+titleName+"']";
@@ -298,14 +308,14 @@ public class ApplicationKeywords extends APIKeywords {
 		}
 
 	}
-	
+
 	public void clickOnAccessControlButton(String fieldLabel, String id) {
 
 		String okButtonXpath = ""+fieldLabel+" Button#xpath=//div[@id='"+id+"']//button[text()='"+fieldLabel+"']";
 		clickOn(okButtonXpath);
 
 	}
-	
+
 	public void verifyRecordIsInserted(String headerName, String expectedResult, String gridId) {
 		String actualResult = null;
 		try {
@@ -335,7 +345,7 @@ public class ApplicationKeywords extends APIKeywords {
 			e.printStackTrace();
 		}
 	}
-	
+
 	public void verifyRecordIsDeleted(String headerName, String expectedResult, String gridId) {
 		String actualResult = null;
 		try {
@@ -362,4 +372,221 @@ public class ApplicationKeywords extends APIKeywords {
 			e.printStackTrace();
 		}
 	}
+
+	public void validateActualWithExpected(String expectedValue,String actualValue)
+	{
+		try {
+			if(expectedValue.trim().equalsIgnoreCase(actualValue.trim())) {
+				testStepPassed("Expected value :"+expectedValue+" matched with Actual value:"+actualValue);
+			}
+			else {
+				testStepFailed("Expected value :"+expectedValue+" not matched with Actual value:"+actualValue);
+			}
+		}
+		catch (Exception e) {
+			// TODO: handle exception
+			e.printStackTrace();
+		}
+	}
+
+	public void navigatedTabCheck(String tabName)
+	{
+		String tab = ""+tabName+"#xpath=//li[@class='ng-scope active']/a[normalize-space()='"+tabName+"']";
+		try
+		{
+			if(isElementDisplayed(tab))
+			{
+				testStepPassed("Navigated to " + tabName +" tab successfully");
+			}
+			else
+			{
+				testStepFailed("Not Navigated to " + tabName +" tab");
+			}
+		}
+		catch(Exception e)
+		{
+			System.out.println(e);
+			testStepFailed(tabName +" tab is Missing");
+		}
+	}
+
+	public void clickOnModalTab(String tabName) {
+		String btn_tabName = "" + tabName + " Tab name#xpath=//div[@id='megaMenu']//a[contains(text(),'" + tabName
+				+ "')]";
+		clickOn(btn_tabName);
+	}
+
+	public void waitLoadingSpinExist() {
+		try {
+			WebDriverWait wait=new WebDriverWait(driver, 20);
+			wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(GOR.loadingSpin)));
+			wait.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath(GOR.loadingSpin)));
+		}
+		catch (Exception e) {
+			// TODO: handle exception
+			e.printStackTrace();
+		}
+	}
+
+
+
+	public String windowsSaveDialogPopUpWindow(String fileNameWithExtension,Boolean clickSave) {
+		String fileLocation=null;
+		try {
+			Path currentRelativePath = Paths.get(""); 
+			String absolutePath = currentRelativePath.toAbsolutePath().toString()+"\\AutoIt\\SaveAs.exe";
+			String filePathWithExtension=currentRelativePath.toAbsolutePath().toString()+"\\AutoIt\\"+fileNameWithExtension;
+			String[] inputArguments= {absolutePath, clickSave.toString(),filePathWithExtension};
+			fileLocation=inputArguments[2];
+			Process saveDialog= Runtime.getRuntime().exec(inputArguments);
+			saveDialog.waitFor();
+			if(clickSave) {
+				File file=new File(filePathWithExtension);
+				long filesize1,filesize2;
+				do {
+
+					filesize1 = file.length(); // check file size
+					Thread.sleep(2000); // wait for 5 seconds
+					filesize2 = file.length(); // check file size again
+
+				} while (filesize2 != filesize1); 
+			}
+		}
+		catch (Exception e) {
+			// TODO: handle exception
+			e.printStackTrace();
+		}
+		return fileLocation;
+	}
+
+	public int getRowCountInFileLocation(String fileLocation,String fileNameWithExtension)
+	{	int rowCount=0;
+	try {
+		//			Workbook wrkbook;
+		//			System.out.println(fileLocation);
+		//			File file=new File("C:\\Users\\AUTOTESTDEV\\Downloads\\Project\\eclipse-workspace\\iSafe_3.0_TIP_JAR\\AutoIt\\Test.xlxs");
+		//			wrkbook = Workbook.getWorkbook(file);
+		//			Sheet wrksheet = wrkbook.getSheet("Sheet1");
+		//			rowCount=wrksheet.getRows();
+		//			wrkbook.close();
+		file =new File(fileLocation);
+		FileInputStream inputStream = new FileInputStream(file);
+		Workbook workbook=null;
+		String fileExtensionName = fileNameWithExtension.substring(fileNameWithExtension.indexOf("."));
+		if(fileExtensionName.equals(".xlsx")){
+			workbook = new XSSFWorkbook(inputStream);
+		}
+		else if(fileExtensionName.equals(".xls")){
+			workbook = new HSSFWorkbook(inputStream);
+		}
+		Sheet workBookSheet = workbook.getSheet("Sheet");
+		rowCount = workBookSheet.getLastRowNum()-workBookSheet.getFirstRowNum();
+		System.out.println(rowCount);
+		workbook.close();
+	}
+	catch (Exception e) {
+		// TODO: handle exception
+		e.printStackTrace();
+	}
+	return rowCount;
+	}
+
+	public void selectpartPopUpValue(String data) {
+		clickOn("Select Part Status value#xpath=//div[@id='findPartNumberQuery']//button[normalize-space(text())='"+data+"']");
+	}
+
+	public void headerValueChecksPartStatusSection(String header,String headersubValue)
+	{
+		try {
+			//String headerIndexDecector123 = "Header #xpath=//div[@id='smPartStatusGridContainer']//div[@class='dx-datagrid-headers']//td";
+			List<WebElement> headerIndexDetector = driver.findElements(By.xpath("//div[@id='smPartStatusGridContainer']//div[@class='dx-datagrid-headers']//td"));
+			int size = headerIndexDetector.size();
+			int actualSizebfe =0;
+			for(int i = 0;i<size;i++)
+			{
+				if(headerIndexDetector.get(i).getText().equals(header))
+				{
+					break;
+				}
+				else
+				{
+					actualSizebfe++;
+				}
+			}
+			//D-PART-MBU
+			List<WebElement> headercolumnsubValue = driver.findElements(By.xpath("//div[@id='smPartStatusGridContainer']//div[@class='dx-scrollable-wrapper']//td['"+actualSizebfe+"'][text()='"+headersubValue+"']"));
+			int subValueSize = headercolumnsubValue.size();
+			int actualsize = 0;
+			for(int j=0;j<subValueSize;j++)
+			{
+				String value = headersubValue;
+				if(headercolumnsubValue.get(j).getText().equals(value))
+				{
+					actualsize++;
+				}
+				else
+				{
+					testStepFailed("Fails to update in all status");
+				}
+
+				if(actualsize == subValueSize)
+				{
+					testStepPassed("Successfully verified "+headersubValue+" is present under "+header+" fields");
+				}
+			}
+
+		}
+		catch(Exception e)
+		{
+			System.out.println(e);
+			testStepFailed("Failed in Header value Verification");
+		}
+
+	}
+
+	public void deleteFile(String fileLocation,boolean isSaveAction)
+	{
+		try {	
+			file = new File(fileLocation);
+			boolean existFile = file.exists();
+			if (existFile && isSaveAction) {
+				if(file.delete()) {
+					testStepPassed("File :"+fileLocation+" is deleted successfully");
+				}
+				else{
+					testStepFailed("File :"+fileLocation+" fail to delete download");
+				}
+			}
+			else if (!existFile && !isSaveAction) {
+				testStepPassed("File download cancelled successfully");
+			}
+			else{
+				testStepFailed("File :"+fileLocation+" fail to download");
+			}
+
+		}
+		catch (Exception e) {
+			// TODO: handle exception
+			e.printStackTrace();
+		}
+		//			try
+		//			{ 
+		//			Files.deleteIfExists(Paths.get(fileLocation)); 
+		//			} 
+		//			catch(NoSuchFileException e) 
+		//			{ 
+		//			System.out.println("No such file/directory exists"); 
+		//			} 
+		//			catch(DirectoryNotEmptyException e) 
+		//			{ 
+		//			System.out.println("Directory is not empty."); 
+		//			} 
+		//			catch(IOException e) 
+		//			{ 
+		//			System.out.println("Invalid permissions."); 
+		//			} 
+		//
+		//			System.out.println("Deletion successful."); 
+	}
+
 }

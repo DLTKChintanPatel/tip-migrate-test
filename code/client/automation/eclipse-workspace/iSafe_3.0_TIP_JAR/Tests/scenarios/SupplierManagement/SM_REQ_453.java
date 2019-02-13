@@ -5,7 +5,7 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
 import pages.Login_Logout;
-import pages.SupplierManagementModule.SuppilerMaster.QueryPage;
+import pages.SupplierManagementModule.QueryPage;
 
 public class SM_REQ_453 extends ApplicationKeywords{
 	

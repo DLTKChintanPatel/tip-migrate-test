@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><suite name="Suite" parallel="tests" thread-count="20">
   <test id="1" name="Desktop1">
     <parameter name="selenium.machinename" value="Desktop1"/>
-    <parameter name="selenium.host" value="10.0.1.127"/>
+    <parameter name="selenium.host" value="localhost"/>
     <parameter name="selenium.port" value="1234"/>
     <parameter name="selenium.browser" value="Chrome"/>
     <parameter id="1" name="selenium.url" value="http://10.0.1.189:8080/TipQAWeb/views/login.html"/>
@@ -95,7 +95,25 @@
         <exclude name="TC_019_01_CountryCode"/>
         <exclude name="TC_020_01_ApplicationWide"/>
         <exclude name="sM_REQ_496"/>
-        <include name="SM_REQN_1552"/>
+        <exclude name="SM_REQN_1552"/>
+        <exclude name="SM_REQ_453"/>
+        <exclude name="SM_REQ_500"/>
+        <exclude name="SM_REQ_501"/>
+        <exclude name="SM_REQ_502"/>
+        <exclude name="SM_REQ_503"/>
+        <exclude name="SM_REQN_1537"/>
+        <exclude name="SM_REQN_1538"/>
+        <exclude name="SM_REQN_1540"/>
+        <exclude name="SM_REQN_1541"/>
+        <exclude name="SM_REQN_1539"/>
+        <include name="SM_REQ_454"/>
+        <exclude name="SM_REQ_455"/>
+        <exclude name="SM_REQ_456"/>
+        <exclude name="SM_REQ_435"/>
+        <exclude name="SM_REQ_436"/>
+        <exclude name="SM_REQN_1566"/>
+        <exclude name="SM_REQN_1567"/>
+        <exclude name="SM_REQN_1569"/>
       </methods>
     </classes>
   </test>
