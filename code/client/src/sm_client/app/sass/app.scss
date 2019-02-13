@@ -4256,3 +4256,68 @@ input[type=checkbox], input[type=radio] {
 .active-box label{
   margin-bottom: 0px;
 }
+
+// left_side_menu_Style
+
+@media(max-width:992px){
+  .wrapper{
+   width:100%;
+ } 
+ }
+ .panel-heading {
+   padding: 0;
+   border:0;
+ }
+ .panel-title>a, .panel-title>a:active{
+   display:block;
+   padding:15px;
+   color:#555;
+   font-size:16px;
+   font-weight:bold;
+   text-transform:uppercase;
+   letter-spacing:1px;
+   word-spacing:3px;
+   text-decoration:none;
+ }
+ 
+ .panel-heading.active a:before {
+   -webkit-transform: rotate(180deg);
+   -moz-transform: rotate(180deg);
+   transform: rotate(180deg);
+ } 
+
+//  leftside menu styles
+//  page-sidebar-closed.page-sidebar-fixed>#accordion, .page-sidebar, #accordion:hover .page-sidebar-menu, #accordion > li > a, .page-sidebar.page-sidebar-menu, #accordion > li > a {
+//   border-top: 1px solid #3d4957;
+//   color: #b4bcc8;
+// }
+
+
+//   #accordion li  a, .page-sidebar-closed.page-sidebar-fixed,  #accordion, .page-sidebar>#accordion:hover, .page-sidebar-menu,   {
+//   display: block;
+//   position: relative;
+//   margin: 0;
+//   border: 0px;
+//   padding: 10px 15px;
+//   text-decoration: none;
+//   font-size: 14px;
+//   font-weight: 300;
+//   background-color: #364150;
+// }
+
+#accordion li a, .panel-body {
+  border: solid;
+  display: block;
+  position: relative;
+  margin: 0;
+  border: 0px;
+  padding: 10px 15px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 300;
+  background-color: #364150;
+  color: #BFC1C5;}
+ 
+  #accordion li :hover{
+  background-color:#2C3542
+}
