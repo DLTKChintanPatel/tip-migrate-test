@@ -5245,7 +5245,11 @@ class DataService {
     }
     
     getDmCategoryList( params ){
-        return this.doPut('dm/getDMCategory', params);
+        return this.doPut('dm/getDMCategoryList', params);
+    }
+
+    deleteOrReactivateDmCategory(params){
+        return this.doPut( 'dm/deleteOrReactivateDmCategory', params );
     }
 
     getKeywordList( params ){
@@ -6423,6 +6427,16 @@ class DataService {
 
     deleteInterFaceProfile(params) {
         return this.doPut('interface/deleteProfile', params);
+    }
+
+    getDMCatToApprovalList(params) {
+        return this.doPut('dm/getDMCatToApprovalList', params);
+    }
+    updateDMCatToApproval(params) {
+        return this.doPut('dm/updateDMCatToApproval', params);
+    }
+    deleteDMCatToApprovalRecord(params) {
+        return this.doPut('dm/deleteDMCatToApprovalRecord', params);
     }
 
     static factory($q, $http, restService) {

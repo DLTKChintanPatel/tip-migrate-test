@@ -883,6 +883,14 @@ class Enums {
         this.DM_DEPT_TO_APPROVAL_GRP_LIST_GENERIC_NAME = "dmDeptToApprGrpListGenericName";
         this.DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GRID_CONTAINER = "dmDeptToApprGrpRelationListGridContainer";
         this.DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GENERIC_NAME = "dmDeptToApprGrpRelationListGenericName";
+
+        // DM Category
+        this.FROM_MODE_NEW = "FROM_MODE_NEW";
+        this.FROM_MODE_EDIT = "FROM_MODE_EDIT";
+        this.FROM_MODE_BROWSE = "FROM_MODE_BROWSE";
+        this.DM_CATEGORY_GRID_CONTAINER = "dmCategoryGridContainer";
+        this.DM_CATEGORY_GRID_GENERIC_NAME = "dmCategoryGridGenericName";
+        
     }
 }
 
