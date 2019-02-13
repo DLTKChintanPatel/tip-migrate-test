@@ -1,4 +1,4 @@
-// LINT_TAG 5A4D182D2BBEA50ECCEB57F9047963F97C28C7F5CFD5AEE7F20C1ECC15B9E101
+// LINT_TAG F64775ABDA69B0FA268B77BFD844C320E21B18FDFFD8FCE0743AF333DF6E4D7E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2365,7 +2365,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('TMfrmTMPersonnelMaster571'),
                                         "name": lang.PERSONNEL_MASTER,
-                                        "url": "app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterquery",
+                                        "url": "app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist",
                                         "accessType": this.userData.menuAccessMap["TMfrmTMPersonnelMaster571"] ? this.userData.menuAccessMap["TMfrmTMPersonnelMaster571"].accessType : "N"
                                     },
                                     {

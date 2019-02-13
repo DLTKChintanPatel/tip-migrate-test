@@ -1,4 +1,4 @@
-// LINT_TAG C4B5FB0564CCDDE53D5DFA64B6EED7801B1789C80793E9818E4A95CCF1AEA819
+// LINT_TAG 543047E6413A9511F324F240E1315738AB481A80FC55E1EE6791BAC05DB01B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6339,6 +6339,10 @@ class DataService {
 
     getPersonnelMasterList(params) {
         return this.doPut('tm/getTmPersonnelMasterQueryList', params);
+    }
+
+    queryPersonnelMaster(params) {
+        return this.doPut('tm/queryPersonnelMaster', params);
     }
 
     queryTmCourseTemplate(params) {

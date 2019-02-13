@@ -1,4 +1,4 @@
-// LINT_TAG C477761938F9855515DEB5EF75DB415E3FD22CC974A0BE9693AA5BDC33372124
+// LINT_TAG ACFEBCBE121D761866EBB4B2D92A37D645B231172FCC723FA60E4080B3600570
 'use strict';
 
 class tmPersonnelMasterListService {
@@ -8,6 +8,10 @@ class tmPersonnelMasterListService {
 
     getMemoText ( request ) {
         return this.dataService.getMemo( request ).then( result => result.data );
+    }
+
+    listPersonnelMaster( params ) {
+        return this.dataService.queryPersonnelMaster(params).then(result => result.data);
     }
 
     static factory ( dataService ) {
