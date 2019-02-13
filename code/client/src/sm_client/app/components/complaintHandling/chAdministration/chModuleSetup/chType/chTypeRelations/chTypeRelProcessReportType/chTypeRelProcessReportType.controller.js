@@ -1,4 +1,4 @@
-// LINT_TAG E108D6FC9E2F91FDD0FAF20A28ABFE650FEB98A8A3FC887CD5561A327BD46C46
+// LINT_TAG 53C39ADD9EC94019B13930DD88F53920B025B6B167C04B81F203386EC16290F1
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -199,11 +199,11 @@ class ChTypeRelProcessReportTypeController extends ChTypeController {
                     }
                 })
             } else {
-                let warningMessage = this.vari[0].DUPLICATE_CH_TYPE_TO_CA_TYPE_REL;
+                let warningMessage = this.vari[0].DUPLICATE_CH_TYPE_TO_PROCESS_REPORT_TYPE_REL;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         } else {
-            let warningMessage = this.vari[0].ENTER_VALID_CA_TYPE;
+            let warningMessage = this.vari[0].ENTER_VALID_PROCESS_REPORT_TYPE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
