@@ -4060,9 +4060,21 @@ public void verifySecurityGroupAssociationWithLoginID(String headerName, String 
 
 }
 
+public void verifySideTabNotPresent(String tabName) {
+	String lnk_sideTab = "Side tab#xpath=//span[contains(text(),'" + tabName + "')]";
+	if (!isElementPresent(lnk_sideTab)) {
+		testStepPassed("The " + tabName + " is not present");
+	} else {
+		testStepFailed("The " + tabName + " is present");
+
+	}
+}
+
 public void verifyLockedRecordisDisplayed() {
 	
 }
+
+
 
 
 }
