@@ -98,7 +98,6 @@ class DMCategoryDomain {
 
                 New: false,
 
-                //@TODO:ARIF Here should be more restriction
                 Delete: (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
                     || (this.currentSelectedRecord.rstatus == 'I')
@@ -137,8 +136,6 @@ class DMCategoryDomain {
     }
 
     recordUpdated(row) {
-        //@TODO:ARIF After edit, the filter removed the field,
-        //that is filtered out/ What should be the behaviour then?
         let index = this.gridData.indexOf(this.currentSelectedRecord);
         this.gridData[index] = row;
         this.visibleItems[this.currentRecordIndex] = row;
@@ -146,9 +143,6 @@ class DMCategoryDomain {
     }
 
     recordInserted(row) {
-
-        //@TODO:ARIF User created a record but its not in the visibile list,
-        //that is filtered out/ What should be the behaviour then?
         this.gridData.push(row);
         this.visibleItems.push(row);
         this.currentSelectedRecord = row;

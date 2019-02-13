@@ -8,9 +8,7 @@ import {
     getGridInstance,
     getToolBarConfig,
     initGridStateStoring,
-    gridDoubleClick,
-    gridAddRow,
-    gridSaveEditData
+    gridDoubleClick
 } from '../../../grid/grid.controller';
 
 import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -151,7 +149,7 @@ class DMCategoryFormViewController extends DMCategoryController {
     setFormEditMode() {
         this.domain.setEditModeBtnState();
         this.domain.formMode = this.enums.FROM_MODE_EDIT;
-        //@TODO:ARIF Disable Tabs
+        //@TODO: Disable Tabs
     }
 
     setFormNewMode() {
@@ -206,7 +204,7 @@ class DMCategoryFormViewController extends DMCategoryController {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                         .then(response => {
-                            //@TODO:ARIF Set Focus on code 
+                            //@TODO Set Focus on code 
                         });
                 }
                 else {
@@ -238,15 +236,13 @@ class DMCategoryFormViewController extends DMCategoryController {
             let warningMessage = this.vari[0].PLEASE_ENTER_A_DM_CATEGORY_CODE_BEFORE_CONTINUING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 .then(response => {
-                    //@TODO:ARIF Set focus on code
+                    //@TODO Set focus on code
                 });
 
             return false;
         }
         return true;
     }
-
-
 
 
     /*Start Approval Grid*/
@@ -267,6 +263,16 @@ class DMCategoryFormViewController extends DMCategoryController {
         this.resetApprovalsDomain();
     }
 
+    resetApprovalsDomain() {
+
+        this.resetBtnState();
+        this.gridData = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
+        this.visibleItems = [];
+        this.customEditField = {};
+    }
+
     resetBtnState() {
         this.disableBtn = {
             First: true,
@@ -285,15 +291,6 @@ class DMCategoryFormViewController extends DMCategoryController {
             return true;
         }
         return this.readOnly;
-    }
-
-    resetApprovalsDomain() {
-
-        this.resetBtnState();
-        this.gridData = [];
-        this.currentRecordIndex = -1;
-        this.currentSelectedRecord = null;
-        this.visibleItems = [];
     }
 
     getListGridColumns(lang) {
@@ -318,6 +315,7 @@ class DMCategoryFormViewController extends DMCategoryController {
             },
             {
                 "alignment": 'center',
+                "dataType": 'number',
                 "dataField": 'asmntOrder',
                 "caption": lang.ASSIGNMENT_ORDER,
                 "allowEditing": true
@@ -362,35 +360,26 @@ class DMCategoryFormViewController extends DMCategoryController {
         gridConfig.columns = self.getListGridColumns(this.vari[0]);
 
         //Add custom Columns
-        // self.customEditField = {};
-        // let superCustomizeColumns = gridConfig.customizeColumns;
-        // gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-        //     superCustomizeColumns(columns);
-        //     if (refreshColumnOnly) {
-        //         return;
-        //     }
-        //     $.each(columns, function (index, col) {
-        //         if (col.dataField === 'approvalGroup') {
-        //             col.editCellTemplate = (container, options) => {
-        //                 if (options.data.businessUnit == self.userData.businessUnit) {
-        //                     let templtet = `<div class="row"><div class="col-sm-10"><input type="text" class="form-control"`;
-        //                     templtet += `class="form-control input-sm" ng-change="vm.gridValueChanged()"`;
-        //                     templtet += `ng-model="vm.customEditField.approvalGroup"/>`;
-        //                     templtet += `</div><div class="col-sm-2">`;
-        //                     templtet += `<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openFindForm(${options.rowIndex})"></i>`;
-        //                     templtet += `</div>`;
-        //                     container.append(self.$compile(templtet)(self.scope));
-        //                 }
-        //             };
-        //             col.validationRules = [
-        //                 {
-        //                     type: "required",
-        //                     message: self.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP
-        //                 },
-        //             ];
-        //         }
-        //     });
-        // };
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'approvalGroup') {
+                    col.editCellTemplate = (container, options) => {
+                        let templtet = `<div class="row"><div class="col-sm-11"><input type="text" class="form-control"`;
+                        templtet += `class="form-control input-sm" ng-change="vm.gridValueChanged()"`;
+                        templtet += `ng-model="vm.customEditField.approvalGroup"/>`;
+                        templtet += `</div><div class="col-sm-1 text-center">`;
+                        templtet += `<i class="fa fa-ellipsis-v text-center cell-findform" ng-click="vm.openFindForm(${options.rowIndex})">`;
+                        templtet += `</i></div>`;
+                        container.append(self.$compile(templtet)(self.scope));
+                    };
+                }
+            });
+        };
 
 
         //***Editing Start
@@ -492,7 +481,7 @@ class DMCategoryFormViewController extends DMCategoryController {
             }
 
             if (gridDoubleClick(e)) {
-                //self.customEditField.approvalGroup = e.data.approvalGroup;
+                self.customEditField.approvalGroup = e.data.approvalGroup;
                 self.oldDataForCancel = angular.copy(e.data);
                 e.component.editRow(e.rowIndex);
             }
@@ -523,7 +512,6 @@ class DMCategoryFormViewController extends DMCategoryController {
         gridConfig.scrolling = {
             mode: 'infinite'
         };
-        gridConfig.height = 450;
 
         gridConfig.bindingOptions = {
             dataSource: 'vm.results'
@@ -687,15 +675,11 @@ class DMCategoryFormViewController extends DMCategoryController {
     }
 
     saveAprovalRecord(data, e) {
-        //For custom fields
-        // let datagrid = getGridInstance(this.gridParameters.containerName);
-        // this.editData.approvalGroup = this.customEditField.approvalGroup;
 
         let saveParam = {
             isNew: this.formMode == this.enums.FROM_MODE_NEW,
             businessUnit: this.userData.businessUnit
         }
-
 
         if (this.formMode == this.enums.FROM_MODE_NEW) {
             saveParam.dmCatToAprovals = data;
@@ -705,6 +689,8 @@ class DMCategoryFormViewController extends DMCategoryController {
         else {
             saveParam.dmCatToAprovals = this.visibleItems[this.currentRecordIndex];
         }
+
+        saveParam.dmCatToAprovals.approvalGroup = this.customEditField.approvalGroup
 
         saveParam.dmCatToAprovals.approvals =
             saveParam.dmCatToAprovals.approvals ? 'T' : 'F';
@@ -726,10 +712,11 @@ class DMCategoryFormViewController extends DMCategoryController {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                         .then(response => {
-                            //@TODO:ARIF Set Focus on code 
+                            //@TODO Set Focus on code 
                         });
                 }
                 else {
+                    //this.curr
                     this.setApprovalsBrowseModeBtnState();
                 }
             });
@@ -740,7 +727,7 @@ class DMCategoryFormViewController extends DMCategoryController {
             let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 .then(response => {
-                    //@TODO:ARIF Set focus on code
+                    //@TODO Set focus on code
                 });
 
             return false;
@@ -753,7 +740,7 @@ class DMCategoryFormViewController extends DMCategoryController {
             let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 .then(response => {
-                    //@TODO:ARIF Set focus on code
+                    //@TODO Set focus on code
                 });
 
             return false;
@@ -764,12 +751,11 @@ class DMCategoryFormViewController extends DMCategoryController {
     acceptChange() {
         let datagrid = getGridInstance(this.gridParameters.containerName);
         let that = this;
-        datagrid.saveEditData().done(function (e) {
+        this.currentSelectedRecord.approvalGroup
+            = this.customEditField.approvalGroup;
+        datagrid.saveEditData().done((e) => {
             if (that.formMode == that.enums.FROM_MODE_EDIT) {
                 that.saveAprovalRecord().then(() => {
-                    that.timeout(() => {
-                        this.setApprovalsBrowseModeBtnState();
-                    }, 0)
                 })
             }
         });
@@ -778,10 +764,11 @@ class DMCategoryFormViewController extends DMCategoryController {
     cancelChange() {
         let datagrid = getGridInstance(this.gridParameters.containerName);
         datagrid.cancelEditData();
-        // if (this.formMode == this.enums.FROM_MODE_EDIT) {
-        //     this.approvalsRecordUpdated(this.oldDataForCancel)
-        // }
         this.formMode = this.enums.FROM_MODE_BROWSE;
+        this.currentSelectedRecord.approvalGroup
+            = this.oldDataForCancel.approvalGroup;
+        //this.visibleItems[this.currentRecordIndex] = this.oldDataForCancel;
+        //this.selectRow()
         this.timeout(() => {
             this.setApprovalsBrowseModeBtnState();
         }, 0)
@@ -789,6 +776,7 @@ class DMCategoryFormViewController extends DMCategoryController {
 
     newRecord() {
         this.formMode = this.enums.FROM_MODE_NEW;
+        this.customEditField.approvalGroup = '';
         this.timeout(() => {
             this.setApprovalsEditModeBtnState();
         }, 0)
@@ -803,6 +791,7 @@ class DMCategoryFormViewController extends DMCategoryController {
             this.setApprovalsEditModeBtnState();
         }, 0)
     }
+
     gridKeyDown(field, value) {
         if (this.formMode == this.enums.FROM_MODE_BROWSE)
             this.formMode = this.enums.FROM_MODE_EDIT;
@@ -814,13 +803,12 @@ class DMCategoryFormViewController extends DMCategoryController {
     //**Find Form Related */
 
     openFindForm(index) {
-        let datagrid = getGridInstance(this.gridParameters.containerName);
-        this.gridKey = datagrid.getKeyByRowIndex(index);
         openPersonApprovalGroupModal(this, "DM_CATEGORY_APPROVALS_NOTIFICATION");
     }
 
     reassignPersonGroup(data) {
-        //this.customEditField.approvalGroup = data;
+        this.customEditField.approvalGroup = data;
+        this.gridValueChanged('approvalGroup', data)
     }
 
     /*End Approval Grid */
