@@ -1,4 +1,4 @@
-// LINT_TAG 45FA886C79B6D80E1D89FD4326E7AC9BAABC3C78E6AC83C186914CB7CA21C4A3
+// LINT_TAG A63E0DBF89DB10DF645F468AB9572681FF1D2ECABA24D0F2DF7F153619606ADB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -662,12 +662,12 @@ public class TrainingManagementDAO extends BaseDAO {
             "TM_PERSONNEL_BUM.INSTRUCTOR_TYPE,\n" +
             "TM_PERSONNEL_BUM.SUPPLIER,"+ 
             "AC_IDS1.FIRSTNAME || '  ' || AC_IDS1.LASTNAME AS SUPERVISOR_FULLNAME ");
-        sb.append("  FROM TM_PERSONNEL TM_PERSONNEL,\n" +
-            "TM_PERSONNEL_BUM  TM_PERSONNEL_BUM,\n" +
-            "AC_IDS AC_IDS1 \n");
-        sb.append("WHERE     (TM_PERSONNEL.PISN = TM_PERSONNEL_BUM.PISN(+))\n" +
-            "AND (TM_PERSONNEL_BUM.SUPERVISOR = AC_IDS1.LOGINID(+))\n" +
-            "AND (TM_PERSONNEL_BUM.BUSINESS_UNIT = :businessUnit) \n");
+        sb.append("  FROM TM_PERSONNEL TM_PERSONNEL\n"
+                + " LEFT JOIN TM_PERSONNEL_BUM  TM_PERSONNEL_BUM \n"
+                + "  ON TM_PERSONNEL.PISN = TM_PERSONNEL_BUM.PISN \n"
+                + "  LEFT JOIN AC_IDS AC_IDS1 \n"
+                + "  ON     TM_PERSONNEL_BUM.SUPERVISOR = AC_IDS1.LOGINID \n");
+        sb.append("WHERE     (TM_PERSONNEL_BUM.BUSINESS_UNIT = :businessUnit)\n");
         if(personnelAccess == 0){
             sb.append( " AND ((TM_PERSONNEL.LOGINID = :loginId AND AND TM_PERSONNEL.LOGINID IS NOT NULL) OR (TM_PERSONNEL.PERSONNEL_ID = :personnelId AND TM_PERSONNEL.PERSONNEL_ID IS NOT NULL )) \n");
         }

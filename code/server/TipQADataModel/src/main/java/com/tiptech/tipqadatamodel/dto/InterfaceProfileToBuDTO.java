@@ -1,4 +1,4 @@
-// LINT_TAG 6708E70CDE42BBF8E6BDDE427B63DBF632D99F871ADCA12857F33B271E3B787C
+// LINT_TAG AC320F03165DBB2BB81017BC0C354D4B00D547AE23160905B6337993D2A74411
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,7 +29,7 @@ public class InterfaceProfileToBuDTO extends GInterfaceProfile {
     public InterfaceProfileToBuDTO(Object[] queryResult) {
         this.businessUnit = (String)queryResult[0];
         super.setProfileName((String)queryResult[1]);
-        super.setInterfaceDbType((String)queryResult[2]);
+        super.setMrpType((String)queryResult[2]);
         super.setMrpVersion((String)queryResult[3]);
         super.setInterfaceDbType((String)queryResult[4]);
         super.setDbDriver((String)queryResult[5]);

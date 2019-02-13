@@ -1,4 +1,4 @@
-// LINT_TAG 7C6AFC27F43EAAA627799A1A8BCB6D6C1D42B4598AD58A1859AB0E94879C920D
+// LINT_TAG 8FA2E4D6BC0EDFECC3B011219762766A9738A3773B5173E16BB146E6C5E7CB0C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GHostInfo;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
@@ -14,6 +15,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.commons.lang.StringUtils;
 //import javax.persistence.criteria.CriteriaBuilder;
 //import javax.persistence.criteria.CriteriaQuery;
 //import javax.persistence.criteria.Predicate;
@@ -25,6 +27,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -176,4 +179,28 @@ public class InterfaceDAO {
         return response;
     }
 
+    public List<String> getMrpTypes() {
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session
+                .createCriteria(GHostInfo.class)
+                .setProjection(Projections.distinct(Projections.property("mrpType")));
+        
+        List<String> qryResults = cr.list();
+        return qryResults;
+    }
+
+    public List<String> getMrpVersions(String mrpType) {
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session
+                .createCriteria(GHostInfo.class)
+                .setProjection(Projections.distinct(Projections.property("mrpVersion")))
+                .add(Restrictions.eq("mrpType", StringUtils.upperCase(mrpType)));
+                
+        List<String> qryResults = cr.list();
+        return qryResults;
+    }
+
+    
 }

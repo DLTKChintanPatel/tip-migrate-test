@@ -739,5 +739,6 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GInterfaceProfileBu.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/DmCategoryExt.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GDepartmentToAprovalsExt.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GHostInfo.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>
