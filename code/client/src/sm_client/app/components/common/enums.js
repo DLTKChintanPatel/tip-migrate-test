@@ -1,4 +1,4 @@
-// LINT_TAG 18EE4DDDBB50D43DAE8A049BBCB8E3EF0889A0C374C71F77BA2B231B36310FBC
+// LINT_TAG 2EF9D7A5C1EF7E63EFFC095883D376873041A0E912A98177DBE85811A77D3628
 'use strict';
 
 class Enums {
@@ -874,9 +874,32 @@ class Enums {
         this.CH_TYPE_REL_CA_TYPE_GRID_GENERIC_NAME = 'chTypeRelCaTypeGridGenericName';
         this.CH_TYPE_REL_CAUSE_CODE_GRID_CONTAINER = 'chTypeRelCauseCodeGridContainer';
         this.CH_TYPE_REL_CAUSE_CODE_GRID_GENERIC_NAME = 'chTypeRelCauseCodeGridGenericName';
+        this.CH_TYPE_REL_SOURCE_CODE_GRID_CONTAINER = 'chTypeRelSourceCodeGridContainer';
+        this.CH_TYPE_REL_SOURCE_CODE_GRID_GENERIC_NAME = 'chTypeRelSourceCodeGridGenericName';
+        this.CH_TYPE_REL_PROCESS_REPORT_TYPE_GRID_CONTAINER = 'chTypeRelProcessReportTypeGridContainer';
+        this.CH_TYPE_REL_PROCESS_REPORT_TYPE_GRID_GENERIC_NAME = 'chTypeRelProcessReportTypeGridGenericName';
+        this.CH_TYPE_REL_PRODUCT_GROUP_GRID_CONTAINER = 'chTypeRelProductGroupGridContainer';
+        this.CH_TYPE_REL_PRODUCT_GROUP_GRID_GENERIC_NAME = 'chTypeRelProductGroupGridGenericName';
 
         this.DM_ESCALATION_LIST_GRID_CONTAINER = "dmEscalationListGridContainer";
         this.DM_ESCALATION_LIST_GENERIC_NAME = "dmEscalationListGenericName";
+
+        this.CA_LINKED_DOCUMENT_GRID_CONTAINER = "caLinkedDocumentGridContainer";
+        this.CA_LINKED_DOCUMENT_GRID_GENERIC_NAME = "caLinkedDocumentGridGenericName";
+        this.DM_DEPT_TO_APPROVAL_GRP_LIST_GRID_CONTAINER = "dmDeptToApprGrpListGridContainer";
+        this.DM_DEPT_TO_APPROVAL_GRP_LIST_GENERIC_NAME = "dmDeptToApprGrpListGenericName";
+        this.DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GRID_CONTAINER = "dmDeptToApprGrpRelationListGridContainer";
+        this.DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GENERIC_NAME = "dmDeptToApprGrpRelationListGenericName";
+
+        // DM Category
+        this.FROM_MODE_NEW = "FROM_MODE_NEW";
+        this.FROM_MODE_EDIT = "FROM_MODE_EDIT";
+        this.FROM_MODE_BROWSE = "FROM_MODE_BROWSE";
+        this.DM_CATEGORY_GRID_CONTAINER = "dmCategoryGridContainer";
+        this.DM_CATEGORY_GRID_GENERIC_NAME = "dmCategoryGridGenericName";
+        
+        this.DM_VOID_DOCUMENT_LIST_GRID_CONTAINER = "dmVoidDocumentListGridContainer";
+        this.DM_VOID_DOCUMENT_LIST_GRID_GENERIC_NAME = "dmVoidDocumentListGenericName";
     }
 }
 

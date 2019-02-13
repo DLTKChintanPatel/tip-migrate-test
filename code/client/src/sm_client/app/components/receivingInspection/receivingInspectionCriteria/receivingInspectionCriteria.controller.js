@@ -1,4 +1,4 @@
-// LINT_TAG F716C04EB75E220213D5D32231B61522E4D2AC706B3F554633E1FD6393BBA1F5
+// LINT_TAG 89C0014CC94EB6BA776CC1AE1A742B93E946B784C46136968A436B2DCE01A2C3
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -1849,7 +1849,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         if (data.measurementType == "A") {
             let dupRows = [];
             for (var i = 0; i < this.domain.RICriteriaListData.length; i++) {
-                if (this.domain.RICriteriaListData[i].riResultPk == data.riResultPk) {
+                if (this.domain.RICriteriaListData[i].critCode == data.critCode) {
                     dupRows.push(this.domain.RICriteriaListData[i]);
                 }
             }

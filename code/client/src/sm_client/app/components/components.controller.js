@@ -1,4 +1,4 @@
-// LINT_TAG B47BD7268D00AF802CCA79C20687DF1EC28CDAB94358764772C4F3B2B59816E3
+// LINT_TAG 948BB61DBD1D7818C7600F19E7534051B22A4DAE1D407B7CFF527B8772DACEB6
 /**
  * Base controller class
  */
@@ -140,6 +140,7 @@ class ComponentController {
                     let langObj = {
                         "language": selectedLanguage
                     };
+                    this.locale = selectedLanguage;
                     tempLData = { "workorder": [], "language": selectedLanguage };
                     this.dataService.getLanguage(langObj).then(resultLang => {
                         this.language = resultLang.data;

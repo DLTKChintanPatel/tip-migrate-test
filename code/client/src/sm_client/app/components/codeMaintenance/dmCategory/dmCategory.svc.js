@@ -6,6 +6,10 @@ class DMCategoryService {
         this.dataService = dataService;
     }
 
+    deleteOrReactivateDmCategory(params){
+        return this.dataService.deleteOrReactivateDmCategory(params).then(result => result.data);
+    }
+
     static factory ( dataService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DMCategoryService( dataService );

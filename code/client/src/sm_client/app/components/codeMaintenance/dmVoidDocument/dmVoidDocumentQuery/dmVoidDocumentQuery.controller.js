@@ -1,4 +1,4 @@
-// LINT_TAG D35FC99375DAB1861909BDFC5EAAB8DEBD4DF19FBC5DDC77FA79E640AE09331
+// LINT_TAG E36EE58DAE003AE1CC5FE1EFB466BA6710A7ED57D8301303840CBE38EE07FE03
 'use strict';
 import $log from 'hlog';
 import dmVoidDocumentController from '../dmVoidDocument.controller';
@@ -7,6 +7,7 @@ import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFind
 import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
 import { openDMCategoryFindForm } from '../../../common/dmCategoryFindForm/dmCategoryFindForm.controller';
 import { openDmNumberFindForm } from '../../../common/dmNumberFindForm/dmNumberFindForm.controller.js';
+import {openReassignModal} from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class dmVoidDocumentQueryController extends dmVoidDocumentController {
     constructor(dmVoidDocumentQueryService, dataService, $state, dmvoiddocumentdomain, $stateParams, $q, $scope, $timeout) {
@@ -18,15 +19,17 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
         this.dmVoidDocumentQueryService = dmVoidDocumentQueryService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.domain.voidDocumentDataEdited = false;
-        this.domain.disabledNavigationBar = false;
-        this.queryData = [];
-        this.queryData.selectedStatus = ["WE", "WA", "WR"];
-        this.queryData.selectedType = ["710RESTRICTED","710UNRESTRICTED","CERTIFICATION","DMTYPE","TITLE","TEST","DOCUMENT","PRAP"];
         this.allOpenStatusSelected = true;
-        this.toggleBtn = this.vari[0].CLEAR;
-        this.toggleBtn2 = this.vari[0].CLEAR;
-        this.from = '';
+        this.allOpenTypeSelected = true;
+        if (!this.$state.previousState.name.includes("app.dmvoiddocument")) {
+            this.domain.clear();
+        }
+        if(!this.domain.toggleBtn){
+            this.domain.toggleBtn = this.vari[0].CLEAR;
+        }
+        if (!this.domain.toggleBtn2) {
+            this.domain.toggleBtn2 = this.vari[0].CLEAR;
+        }
         var self = this;
         $scope.$on('tip:logout', () => {
             $log.info("dmVoidDocumentQuery tip:logout");
@@ -41,51 +44,43 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
                 self.springlogout();
             }
         });
-        this.activate();
+        if (!this.domain.dmTypeList || this.domain.dmTypeList.length == 0) {
+            this.getDmTypeList();
+        }
     }
 
-    activate() {
-        this.getNcTypeList();
-    }
-
-    getNcTypeList() {
+    getDmTypeList() {
         let request = {
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.getNcTypeListForCodeMaintenance(request)
+        this.dataService.getDmTypeList(request)
             .then(data => {
-                $log.info('Received: ', data.data);
                 if (data.data.message) {
                     this.$state.go('error', { "data": data.data.message });
                 } else {
-                    this.ncTypeList = data.data.ncTypeList;
+                    this.domain.dmTypeCodeList = data.data.dmTypeList;
+                    this.domain.dmTypeList = data.data.dmTypeList.map(row => row.dmTypeCode);
                 }
             });
     }
 
-    NcTypeModified(ncType) {
-        this.selectedNcType = this.ncTypeList.find(t => t.typeCode === ncType);
-        this.queryData.typeDesc = this.selectedNcType.typeDesc;
-    }
-
     queryNonconform() {
-        if (this.queryData.dmStatusList) {
-            this.domain.queriedData = this.queryData;
+        if (this.domain.queryData.selectedStatus && this.domain.queryData.selectedStatus.length) {
             let params = {
-                dmsn: this.queryData.dmsn ? this.queryData.dmsn : null,
-                docTitle: this.queryData.docTitle ? this.queryData.docTitle : null,
-                dmReferenceDoc: this.queryData.dmReferenceDoc ? this.queryData.dmReferenceDoc : null,
-                dmCategory: this.queryData.dmCategory ? this.queryData.dmCategory : null,
-                deptNumber: this.queryData.deptNumber ? this.queryData.deptNumber : null,
-                docAuthor: this.queryData.docAuthor ? this.queryData.docAuthor : null,
-                owner: this.queryData.owner ? this.queryData.owner : null,
-                whoResp: this.queryData.whoResp ? this.queryData.whoResp : null,
-                documentIdentifier: this.queryData.documentIdentifier ? this.queryData.documentIdentifier : null,
+                dmsn: this.domain.queryData.dmsn ? this.domain.queryData.dmsn : null,
+                docTitle: this.domain.queryData.docTitle ? this.domain.queryData.docTitle : null,
+                filename: this.domain.queryData.filename ? this.domain.queryData.filename : null,
+                dmCategory: this.domain.queryData.dmCategory ? this.domain.queryData.dmCategory : null,
+                deptNumber: this.domain.queryData.deptNumber ? this.domain.queryData.deptNumber : null,
+                docAuthor: this.domain.queryData.docAuthor ? this.domain.queryData.docAuthor : null,
+                owner: this.domain.queryData.owner ? this.domain.queryData.owner : null,
+                whoResp: this.domain.queryData.whoResp ? this.domain.queryData.whoResp : null,
+                documentIdentifier: this.domain.queryData.documentIdentifier ? this.domain.queryData.documentIdentifier : null,
                 businessUnit: this.userData.businessUnit,
-                dmStatusList: this.queryData.dmStatusList ? this.queryData.dmStatusList : null,
-                dmTypeList: this.queryData.dmTypeList ? this.queryData.dmTypeList : []
+                dmStatusList: this.domain.queryData.selectedStatus ? this.domain.queryData.selectedStatus : null,
+                dmTypeList: this.domain.queryData.selectedType ? this.domain.queryData.selectedType : []
             }
-            this.dataService.getDmVoidDocumentList(params)
+            this.dataService.fetchDmVoidDocumentList(params)
                 .then(data => {
                     $log.info('getDmVoidDocumentList: ', data);
                     if (data.data.message) {
@@ -94,7 +89,7 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
                     }
                     else {
                         this.domain.VoidDocumentList = data.data.dmDocumentList;
-                        this.domain.selectedVoidDocument = null;
+                        this.domain.selectedVoidDocument = {};
                         this.navigateToListTab();
                     }
                 });
@@ -117,12 +112,10 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
     }
     loginIdFindFormGridClickOK(rows) {
         angular.element('#loginIdQuery').modal('hide');
-        if (this.from === 'whoResp') {
-            this.queryData.whoResp = rows[0].loginId;
-        } else if (this.from === 'docAuthor') {
-            this.queryData.docAuthor = rows[0].loginId;
+        if (this.from === 'docAuthor') {
+            this.domain.queryData.docAuthor = rows[0].loginId;
         } else if (this.from === 'owner') {
-            this.queryData.owner = rows[0].loginId;
+            this.domain.queryData.owner = rows[0].loginId;
         }
     }
 
@@ -133,7 +126,7 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
 
     departmentFindFormGridClickOK(selectedRows) {
         if (selectedRows != null && selectedRows[0] != null) {
-            this.queryData.deptNumber = selectedRows[0].deptNumber;
+            this.domain.queryData.deptNumber = selectedRows[0].deptNumber;
         }
         angular.element('#departmentQuery').modal('hide');
     }
@@ -145,7 +138,7 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
     
     dmCategoryFindFormGridClickOK(selectedRows) {
         if (selectedRows != null && selectedRows[0] != null) {
-            this.queryData.dmCategory = selectedRows[0].dmCategory;
+            this.domain.queryData.dmCategory = selectedRows[0].dmCategory;
         }
         angular.element('#dmCategoryQuery').modal('hide');
     }
@@ -154,12 +147,12 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
 
     selectAllOpenStatus() {
         if (!this.allOpenStatusSelected) {
-            this.queryData.selectedStatus = ["WE", "WA", "WR"];
+            this.domain.queryData.selectedStatus = ["WE", "WA", "WR"];
             this.allOpenStatusSelected = true;
-            this.toggleBtn = this.vari[0].CLEAR;
+            this.domain.toggleBtn = this.vari[0].CLEAR;
         } else {
-            this.queryData.selectedStatus = "";
-            this.toggleBtn = this.vari[0].ALL_OPEN;
+            this.domain.queryData.selectedStatus = [];
+            this.domain.toggleBtn = this.vari[0].ALL_OPEN;
             this.allOpenStatusSelected = false;
         }
 
@@ -167,12 +160,12 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
 
     selectAllOpenType() {
         if (!this.allOpenTypeSelected) {
-            this.queryData.selectedType = ["710RESTRICTED","710UNRESTRICTED","CERTIFICATION","DMTYPE","TITLE","TEST","DOCUMENT","PRAP"];
+            this.domain.queryData.selectedType = this.domain.dmTypeList.slice();
             this.allOpenTypeSelected = true;
-            this.toggleBtn2 = this.vari[0].CLEAR;
+            this.domain.toggleBtn2 = this.vari[0].CLEAR;
         } else {
-            this.queryData.selectedType = "";
-            this.toggleBtn2 = this.vari[0].ALL_TYPE;
+            this.domain.queryData.selectedType = [];
+            this.domain.toggleBtn2 = this.vari[0].ALL_TYPE;
             this.allOpenTypeSelected = false;
         }
 
@@ -183,10 +176,20 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
     }
 
     dmNumberFindFormGridClickOK(data) {
-        this.queryData.dmsn = data.dmsn;
+        this.domain.queryData.dmsn = data.dmsn;
     }
+
+    openReassignModal(){
+        angular.element('#findAssigneeModel').modal('show');
+        openReassignModal('DM', this, 'DM_VOID_DOCUMENT');
+    }
+
+    approvalGroupFindFormGridClickOK(data) {
+        this.domain.queryData.whoResp = data;
+    }
+
     clearQueryData() {
-        this.queryData = [];
+        this.domain.queryData = [];
     }
 }
 

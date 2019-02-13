@@ -1,4 +1,4 @@
-// LINT_TAG 313DE98B1CE1A8A3502F6780698A9CC553B35C61BA6B7CA6000CE1E395C12BEC
+// LINT_TAG 27538B1AC8065C809A244DD3982A9943E5B5A1FFBDC1AA1D8E9EF5C608453874
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
@@ -7,13 +7,17 @@ const AP = new WeakMap();
 class dmVoidDocumentDomain{
     constructor(){
         AP.set( this, {} );
-        this.VoidDocumentList = {};
+        this.clear();
     }
     
     
     clear () {
         AP.set( this, {} );
-        
+        this.VoidDocumentList = [];
+        this.queryData = {};
+        this.dmTypeList = [];
+        this.currentGridDataResults = [];
+        this.dmTypeCodeList = [];
     }
 
     dumpToLog () {

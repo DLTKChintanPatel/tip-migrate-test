@@ -1,4 +1,4 @@
-// LINT_TAG B9717046FD2D7DF8B30FD7774F6FC55992DF0FF180B38437B18F04A437E7C269
+// LINT_TAG D5929A5B5FCAB622F2B4120EF8C4667E11885CB9EB9CAB32DF8E72761D82C20D
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -27,13 +27,16 @@ class CaListController extends CorrectiveActionController {
         this.domain.setProcessEnabled( false );
 
         this.autoload = (this.domain.getCurrentGridResults().length > 0 || this.passedQuery) ? false : true;
+        this.addCol = {};
+        this.addCol.showLine = { "val": this.domain.showDetailed === true, "display": "SHOW_LINE_DET" };
         this.queryArg = {
             "queryType":    'CA',
             "accessName":   '',
             "useDefault":   false,
             "loadFunction": this.loadCAList,
             "autoLoad":     this.autoload,
-            "ctx":          this
+            "ctx":          this,
+            "addCol":       this.addCol
         };
 
         if ( this.internalUser && this.userData.suppliers.length == 0 ) {
@@ -65,11 +68,15 @@ class CaListController extends CorrectiveActionController {
 
         if ( this.vari ) {
         //    $log.info("this.vari", this.vari );
-            this.caListGridConfig = this.getListGridConfig( this.vari );
+            this.domain.pwadminLoaded.then(() => {
+                this.caListGridConfig = this.getListGridConfig( this.vari );
+            });
         } else {
             $scope.$on( 'LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
-                self.caListGridConfig = self.getListGridConfig( self.vari );
+                this.domain.pwadminLoaded.then(() => {
+                    this.caListGridConfig = this.getListGridConfig( this.vari );
+                });
             } );
         }
 
@@ -95,7 +102,7 @@ class CaListController extends CorrectiveActionController {
         } );
 
         $scope.$on( 'CA_RECORD_CHANGED', function () {
-            self.changeSelectedRow();
+            self.changeSelectedRow(false);
         } );
     }
 
@@ -111,20 +118,37 @@ class CaListController extends CorrectiveActionController {
         }
     }
 
+    updateColumns(showDetailed, vari) {
+        this.domain.showDetailed = showDetailed;
+        if(showDetailed) {
+            this.columns = this.caListService.getDetailedListGridColumns( vari[0] );
+        } else {
+            this.columns = this.caListService.getSummaryListGridColumns( vari[0] );
+        }
+        this.baseColumnCount = this.columns.length;
+    }
+
     getListGridConfig ( vari ) {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.caListService.getListGridColumns( vari[0] );
-        this.baseColumnCount = gridConfig.columns.length;
+        this.updateColumns(this.domain.showDetailed, vari);
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
-            "mode": 'row'
+            "mode": 'row',
+            'allowUpdating': false,
+            'allowDeleting': false,
+            'allowAdding':   false,
+        };
+        gridConfig.export = {
+            enabled: this.domain.getCaPwadmin().alwProcessGridExport == 'T',
+            allowExportSelectedData: this.domain.getCaPwadmin().alwProcessGridExport == 'T'
+        };
+        gridConfig.selection = {
+            mode: this.domain.getCaPwadmin().alwProcessRptPrint == 'T' ? 'multiple' : 'single'
         };
         gridConfig.bindingOptions = {
-            "dataSource":            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
+            dataSource: 'vm.results',
+            columns: 'vm.columns'
         };
         
         let superOnContentReady = gridConfig.onContentReady;
@@ -156,7 +180,7 @@ class CaListController extends CorrectiveActionController {
                         } );
                     }
                 } else if ( lastSelectedRow ) {
-                    this.changeSelectedRow();
+                    this.changeSelectedRow(true);
                 }
 
                 this.mapSource.filter( filter ? filter : null );
@@ -170,13 +194,13 @@ class CaListController extends CorrectiveActionController {
                         .done( function ( items ) {
                             $log.info( 'My filtered datasource', items );
                             self_.domain.setCurrentGridResults( items );
-                            if ( !self_.firstLoad ) {
-                                self_.domain.currentCaRecordIndex = 0;
-                                self_.setRecord( ( self_.domain.getCurrentGridResults()[self_.domain.currentCaRecordIndex] ), self_.parentScope );
-                                self.changeSelectedRow();
-                            } else {
-                                self_.firstLoad = false;
-                            }
+                            // if ( !self_.firstLoad ) {
+                            //     self_.domain.currentCaRecordIndex = 0;
+                            //     self_.setRecord( ( self_.domain.getCurrentGridResults()[self_.domain.currentCaRecordIndex] ), self_.parentScope );
+                            //     self.changeSelectedRow();
+                            // } else {
+                            //     self_.firstLoad = false;
+                            // }
                         } );
                 }
             }
@@ -186,6 +210,19 @@ class CaListController extends CorrectiveActionController {
             //Unlock ca record unselected row
             if ( e.currentDeselectedRowKeys.length > 0 ) {
                 super.unlockCa( e.currentDeselectedRowKeys[0].casn );
+            }
+            if(e.currentSelectedRowKeys.length > 0) {
+                this.domain.setSelectedListRow(e.currentSelectedRowKeys[0]);
+                this.caRowData = e.currentSelectedRowKeys[0];
+                this.caRowData.isCaViewOnly = true;
+                let defer = this.getCA(this.caRowData);
+                defer.then(data => {
+                    if (!data.message || data.messageType === 'INFO') {
+                        super.updateDomainData(data, this.parentScope);
+                    }
+
+                    this.caRowData.isCaViewOnly = false;
+                });
             }
         };
         gridConfig.onRowClick = ( e ) => {
@@ -260,13 +297,14 @@ class CaListController extends CorrectiveActionController {
                         this.domain.setSelectedListRow(this.caListGridData[0]);
                         this.getDataAndGo(this.domain.getSelectedListRow());
                     }
+                    this.updateColumns(params.showLine, this.vari);
                 }
             } );
     }
 
     clearGridColumnsToBase(dataGrid) {
-        if ( this.caListGridConfig && this.caListGridConfig.columns ) {
-            for ( let i = (this.caListGridConfig.columns.length -1) ; i >= this.baseColumnCount ; i-- ) {
+        if ( this.columns ) {
+            for ( let i = (this.columns.length -1) ; i >= this.baseColumnCount ; i-- ) {
                 dataGrid.deleteColumn(i);
             }
         }
@@ -309,9 +347,9 @@ class CaListController extends CorrectiveActionController {
         this.navigateToIdentification();
     }
 
-    changeSelectedRow () {
+    changeSelectedRow (preserve) {
         let dataGrid = getGridInstance( this.caListGridContainer );
-        dataGrid.selectRows( this.domain.selectedListRow, false );
+        dataGrid.selectRows( this.domain.selectedListRow, preserve );
     }
 }
 

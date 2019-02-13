@@ -28,6 +28,9 @@
             evt.target.style.height = "40px";
             evt.currentTarget.className += " active";
             // }
+
+
+             
         }
     
     </script>
@@ -144,6 +147,8 @@
     </div>
     <!-- END HEADER -->
     <div class="clearfix"> </div>
+
+
     <!-- BEGIN CONTAINER -->
     <div class="page-container">
         <!-- BEGIN SIDEBAR -->
@@ -156,6 +161,10 @@
                 <!-- DOC: Set data-auto-scroll="false" to disable the sidebar from auto scrolling/focusing -->
                 <!-- DOC: Set data-keep-expand="true" to keep the submenues expanded -->
                 <!-- DOC: Set data-auto-speed="200" to adjust the sub menu slide up/down speed -->
+                
+                
+ 
+                
                 <ul id="sideBarMenu" class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="true" data-slide-speed="200"
                     ng-class="{'page-sidebar-menu-closed': settings.layout.pageSidebarClosed}">
                     <!-- DOC: To remove the search box from the sidebar you just need to completely remove the below "sidebar-search-wrapper" LI element -->
@@ -181,25 +190,8 @@
                         </div> -->
                         <!-- END RESPONSIVE QUICK SEARCH FORM -->
                     </li>
-                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
-                        <a class="nav-link nav-toggle">
-                            <span class="left-menu-icon">
-                                <img src="images/icons/favorites.png" title="Favorites">
-                            </span>
-                            <span class="title arrow">{{vm.vari[0].FAVORITES}}</span>
-                        </a>
-                        <ul class="sub-menu">
-                            <li class="nav-item">
-                                <a ng-click="vm.manageFavorites()" class="nav-link nav-toggle"> &lt; {{vm.vari[0].MANAGE_FAVORITES}} &gt; </a>
-                            </li>
-                            <li class="nav-item" ng-repeat="fm in vm.selectedFavoriteMenu" ng-if="fm.isAMIAccess">
-                                <a ng-click="vm.isAccessForMenuItem(fm)" href="#"> 
-                                    {{fm.name}} 
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-                    <!-- <li class="nav-item" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE"> -->
+
+                     <!-- <li class="nav-item" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE"> -->
                     <!-- Master Data is Global -->
                     <li class="nav-item" ng-if="!vm.userData.restrictSupplier && vm.hasModuleAccess('MD')">
                         <a ng-click="vm.megaMenu('MASTER_DATA', 'images/icons/favorites.png')">
@@ -209,27 +201,40 @@
                             <span class="title">{{vm.vari[0].MASTER_DATA}}</span>
                         </a>
                     </li>
+
+                    <div class="wrapper center-block">
+                        <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+                        
+                        <div class="panel panel-default">
+                          <div class="panel-heading" role="tab" id="headingTwo">
+                            <h4 class="panel-title">
+                                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                                            <h4 class="panel-title">
+                                              <a class="nav-link nav-toggle collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                                    <span class="left-menu-icon">
+                                                            <img src="images/icons/access_control.png" title="Access Control">
+                                                        </span>
+                                                        <span class="title">{{vm.vari[0].MODULES}}</span>
+                                                
+                                              </a>
+                                            </h4>
+                                            </li>
+                            </h4>
+                          </div>
+                          <div id="collapseTwo" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingTwo">
+                            <div class="panel-body">
+                              
+                                    
+                   
                     <li class="nav-item" ng-if="(!vm.userData.restrictSupplier && vm.hasModuleAccess('AC') && vm.userData.licenseInfo.ac)">
-                        <a ng-click="vm.megaMenu('AC', 'images/icons/access_control.png')">
+                        <a ng-click="vm.megaMenu('AC', 'images/icons/access_control.png')" class="">
                             <span class="left-menu-icon">
                                 <img src="images/icons/access_control.png" title="Access Control">
                             </span>
                             <span class="title">{{vm.vari[0].ACCESS_CONTROL}}</span>
                         </a>
                     </li>
-                    <!-- <li class="nav-item">
-                        <a>
-                            <span class="title">{{vm.vari[0].MODULES}}</span>
-                        </a>
-                    </li>
-                    <ul class="sub-menu">
-                        <li class="nav-item" >
-                            <a ui-sref="app.shopfloorexecution.sfeserialassign">
-                                    <i class="glyphicon glyphicon-check"></i>
-                                <span class="title">{{vm.vari[0].MODULES}}</span>
-                            </a>
-                        </li>
-                    </ul> -->
+
                     <li class="nav-item"
                         ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('AM') && vm.userData.licenseInfo.am">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
@@ -345,6 +350,93 @@
                             <span class="title">{{vm.vari[0].TRAINING_MANAGEMENT}}</span>
                         </a>
                     </li>
+
+
+                            </div>
+                          </div>
+                        </div>
+                        <div class="panel panel-default">
+                          <div class="panel-heading" role="tab" id="headingThree">
+                                <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                            <h4 class="panel-title">
+                              <a class="nav-link nav-toggle collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    <span class="left-menu-icon">
+                                            <img src="images/icons/favorites.png" title="Favorites">
+                                        </span>
+                                        <span class="title arrow">{{vm.vari[0].FAVORITES}}</span>
+                                
+                              </a>
+                            </h4>
+                            </li>
+                          </div>
+                          <div id="collapseThree" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThree">
+                            <div class="panel-body">
+                              
+                                
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a class="nav-link nav-toggle">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/favorites.png" title="Favorites">
+                            </span>
+                            <span class="title arrow">{{vm.vari[0].FAVORITES}}</span>
+                        </a>
+                        <ul class="sub-menu">
+                            <li class="nav-item">
+                                <a ng-click="vm.manageFavorites()" class="nav-link nav-toggle"> &lt; {{vm.vari[0].MANAGE_FAVORITES}} &gt; </a>
+                            </li>
+                            <li class="nav-item" ng-repeat="fm in vm.selectedFavoriteMenu" ng-if="fm.isAMIAccess">
+                                <a ng-click="vm.isAccessForMenuItem(fm)" href="#"> 
+                                    {{fm.name}} 
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                            </div>
+                          </div>
+                          
+                          
+                        </div>
+                          
+                          
+                          
+                          <div class="panel panel-default">
+                          <div class="panel-heading" role="tab" id="headingThree">
+
+                                <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD' && vm.hasModuleAccess('TM') && vm.userData.licenseInfo.tm">
+                                        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseFour" aria-expanded="false" aria-controls="collapseFour" ng-click="vm.megaMenu('TM', 'images/icons/training_management.png')">
+                                            <span class="left-menu-icon">
+                                                <img src="images/icons/training_management.png" title="Training Management">
+                                            </span>
+                                            <span class="title">{{vm.vari[0].OPEN_ITEMS}}</span>
+                                        </a>
+                                    </li>
+
+                           
+                          </div>
+                          <div id="collapseFour" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThree">
+                            <div class="panel-body">
+                              
+                                <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD' && vm.hasModuleAccess('TM') && vm.userData.licenseInfo.tm">
+                                    <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseFour" aria-expanded="false" aria-controls="collapseFour" ng-click="vm.megaMenu('TM', 'images/icons/training_management.png')">
+                                        <span class="left-menu-icon">
+                                            <img src="images/icons/training_management.png" title="Training Management">
+                                        </span>
+                                        <span class="title">{{vm.vari[0].OPEN_ITEMS}}</span>
+                                    </a>
+                                </li>
+                                
+                            </div>
+                          </div>
+                          
+                          
+                        </div>
+                          
+                          
+                      </div>
+                      </div>
+
+
                     <li class="nav-item" id="sfeMenu">
                         <a ng-click="vm.megaMenu('SFE', 'images/icons/shop_floor_execution.png')">
                             <span class="left-menu-icon">
@@ -538,3 +630,14 @@
 
 <!--Operation find form-->
 <tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
+
+
+<script>
+ $('.panel-collapse').on('show.bs.collapse', function () {
+    $(this).siblings('.panel-heading').addClass('active');
+  });
+
+  $('.panel-collapse').on('hide.bs.collapse', function () {
+    $(this).siblings('.panel-heading').removeClass('active');
+  });
+  </script>

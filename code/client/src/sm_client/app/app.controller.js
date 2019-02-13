@@ -1,4 +1,4 @@
-// LINT_TAG 26F212AC7088B8373F2CCC6BF176DAD176D9A4C006DB8771A0332C1EAB53516C
+// LINT_TAG 3D6249F5ED1A0A6E2065ACC547AC66C8CD5EC28683E1E38009E932A3B92DD3C6
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1277,20 +1277,24 @@ class AppController extends ComponentController {
     }
 
     getDefaultFavoriteMenu() {
-        this.favorite.acMenu = this.getACMenu();
-        this.favorite.amMenu = this.getAMMenu();
-        this.favorite.caMenu = this.getCAMenu();
-        this.favorite.chMenu = this.getCHMenu();
-        this.favorite.dmMenu = this.getDMMenu();
-        // this.favorite.gtMenu = this.getGTMenu();    //Need to remove GT menu set as favorite
-        this.favorite.ipMenu = this.getIPMenu();
-        this.favorite.ncMenu = this.getNCMenu();
-        this.favorite.riMenu = this.getRIMenu();
-        this.favorite.smMenu = this.getSMMenu();
-        this.favorite.snMenu = this.getSNMenu();
-        this.favorite.spcMenu = this.getSPCMenu();
-        this.favorite.tmMenu = this.getTMMenu();
-        this.favorite.mdMenu = this.getMDMenu();
+        this.favorite.acMenu = this.favorite.amMenu = this.favorite.caMenu = this.favorite.chMenu = this.favorite.dmMenu =
+        this.favorite.ipMenu = this.favorite.ncMenu = this.favorite.riMenu = this.favorite.smMenu =  this.favorite.snMenu =
+        this.favorite.spcMenu = this.favorite.tmMenu = this.favorite.mdMenu = [];
+        if (this.vari) {
+            this.favorite.acMenu = this.getACMenu();
+            this.favorite.amMenu = this.getAMMenu();
+            this.favorite.caMenu = this.getCAMenu();
+            this.favorite.chMenu = this.getCHMenu();
+            this.favorite.dmMenu = this.getDMMenu();
+            this.favorite.ipMenu = this.getIPMenu();
+            this.favorite.ncMenu = this.getNCMenu();
+            this.favorite.riMenu = this.getRIMenu();
+            this.favorite.smMenu = this.getSMMenu();
+            this.favorite.snMenu = this.getSNMenu();
+            this.favorite.spcMenu = this.getSPCMenu();
+            this.favorite.tmMenu = this.getTMMenu();
+            this.favorite.mdMenu = this.getMDMenu();
+        }
     }
 
     isAccessForMenuItem(clickedItem) {
@@ -1676,12 +1680,6 @@ class AppController extends ComponentController {
                                         "name": lang.SERIALNUM_ASSIGNMENT,
                                         "url": "serialassign",
                                         "accessType": this.userData.menuAccessMap.SFEfrmGSerialAssignments822 ? this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('SFEfrmSfeProcess822'),
-                                        "name": lang.SHOP_FLOOR,
-                                        "url": "app.traceableelementtransactions.traceableelementtransactionslist",
-                                        "accessType": this.userData.menuAccessMap.SFEfrmSfeProcess822 ? this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmSfeProcess822'),
@@ -3286,6 +3284,12 @@ class AppController extends ComponentController {
                                 "url": "app.accesscontrol.globalproductparameters.globalproductparametersactivation",
                                 "isVisible": this.userCanViewPage('ACfrmGSetup332'),
                                 "accessType": this.userData.menuAccessMap.ACfrmGSetup332 ? this.userData.menuAccessMap.ACfrmGSetup332.accessType : "N"
+                            },
+                            {
+                                "name": lang.WORK_DAY,
+                                "url": "app.accesscontrol.acworkday.acworkdaylist",
+                                "isVisible": this.userCanViewPage('ACfrmGWorkDays332'),
+                                "accessType": this.userData.menuAccessMap.ACfrmGWorkDays332 ? this.userData.menuAccessMap.ACfrmGWorkDays332.accessType : "N"
                             }]
                         }]
                     }

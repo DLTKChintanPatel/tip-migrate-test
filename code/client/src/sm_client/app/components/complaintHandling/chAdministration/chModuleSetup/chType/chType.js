@@ -1,4 +1,4 @@
-// LINT_TAG 8425B4DC168D83A6AFDB23349F66F3236A1A993940923068D46FFA431E642358
+// LINT_TAG DA565E66D38E3DC9EA1B6659705F1EE40A442642CF5A29480E9E42E732DB72C1
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -17,9 +17,16 @@ import chIntegration from './chIntegration/chIntegration';
 import chCodeUsage from './chCodeUsage/chCodeUsage';
 import chGeneralCodeUsage from './chCodeUsage/chGeneralCodeUsage/chGeneralCodeUsage';
 import chForceCodeusage from './chCodeUsage/chForceCodeUsage/chForceCodeUsage';
+import chVoidRevisionReassignment from './chVoidRevisionReassignment/chVoidRevisionReassignment';
+import chEscalation from './chEscalation/chEscalation';
+import chDefaults from './chDefaults/chDefaults';
+import chTypeComments from './chTypeComments/chTypeComments';
 import chTypeRelations from './chTypeRelations/chTypeRelations';
 import chTypeRelCaType from './chTypeRelations/chTypeRelCaType/chTypeRelCaType';
 import chTypeRelCauseCode from './chTypeRelations/chTypeRelCauseCode/chTypeRelCauseCode';
+import chTypeRelSourceCode from './chTypeRelations/chTypeRelSourceCode/chTypeRelSourceCode';
+import chTypeRelProcessReportType from './chTypeRelations/chTypeRelProcessReportType/chTypeRelProcessReportType';
+import chTypeRelProductGroup from './chTypeRelations/chTypeRelProductGroup/chTypeRelProductGroup';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 let chType = angular.module('app.chType', [
@@ -31,9 +38,16 @@ let chType = angular.module('app.chType', [
         chCodeUsage.name,
         chGeneralCodeUsage.name,
         chForceCodeusage.name,
+        chVoidRevisionReassignment.name,
+        chEscalation.name,
+        chDefaults.name,
+        chTypeComments.name,
         chTypeRelations.name,
         chTypeRelCaType.name,
         chTypeRelCauseCode.name,
+        chTypeRelSourceCode.name,
+        chTypeRelProcessReportType.name,
+        chTypeRelProductGroup.name,
         messageDialogBox.name
     ])
     .config(($stateProvider, $urlRouterProvider)=>{

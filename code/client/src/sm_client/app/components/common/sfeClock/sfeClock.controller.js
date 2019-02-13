@@ -1,4 +1,4 @@
-// LINT_TAG BCC430335134A3595BAAB8E90796786EFC2F0A01B44C047C1D11CD3EC20F5D2D
+// LINT_TAG 9FE1E4BE475F8D1F399E5AAFDAE3A91F25E52DA425546C8F223AED19F4CF9DED
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -89,23 +89,29 @@ class SFEClockController extends ComponentController {
                 if (data.data.serializedWorkOrder == true) {
                     self.assigned = [];
                     self.unassigned = data.data.gSerialUnassigned;
-                    let minLeft = 0;
-                    let minRight = 1;
-                    let lrparams = {
-                        "title": self.vari[0].Allocated_SN_FROM_WO,
-                        "itemOneTitle": self.vari[0].PART_NUMBER,
-                        "itemOne": self.sfeDomain.selectedWorkOrderData.partNumber,
-                        "itemTwoTitle": self.vari[0].WORK_ORDER,
-                        "itemTwo": self.sfeDomain.selectedWorkOrderData.workOrder,
-                        "leftTitle": self.vari[0].UNASSIGNED,
-                        "leftItems": self.unassigned,
-                        "rightTitle": self.vari[0].ASSIGNED,
-                        "rightItems": self.assigned,
-                        "minLeft": minLeft,
-                        "minRight": minRight
-                    };
-                    openTwoPaneForm(self, lrparams);
-                    angular.element("#twoPaneForm").modal("show");
+                    //if only one unassigned serial number then don't open serial number selection(openTwoPaneForm)
+                    if(self.unassigned.length > 1){
+                        let minLeft = 0;
+                        let minRight = 1;
+                        let lrparams = {
+                            "title": self.vari[0].Allocated_SN_FROM_WO,
+                            "itemOneTitle": self.vari[0].PART_NUMBER,
+                            "itemOne": self.sfeDomain.selectedWorkOrderData.partNumber,
+                            "itemTwoTitle": self.vari[0].WORK_ORDER,
+                            "itemTwo": self.sfeDomain.selectedWorkOrderData.workOrder,
+                            "leftTitle": self.vari[0].UNASSIGNED,
+                            "leftItems": self.unassigned,
+                            "rightTitle": self.vari[0].ASSIGNED,
+                            "rightItems": self.assigned,
+                            "minLeft": minLeft,
+                            "minRight": minRight                       
+                        };
+                        openTwoPaneForm(self, lrparams);
+                        angular.element("#twoPaneForm").modal("show");
+                    }else{
+                        self.assigned = self.unassigned;
+                        self.clockOnValidateSerialNumbers();
+                    }
                 } else {
                     let priorOpCompleted = self.priorStepOrdersIncomplete(self.sfeDomain.currentOperationInfo.woOperationStepRecord, this.sfeDomain.originalOperationGridData);
                     if (self.sfeDomain.currentOperationInfo.operation && self.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && priorOpCompleted != null) {
@@ -159,8 +165,9 @@ class SFEClockController extends ComponentController {
                     self.warningMessage = self.vari[0].WARN_PREVENT_PRIOR_SERIALIZED.replace("%1%", data.data.compPriorSerial.toString());
                     self.failOnWarn = true;
                     angular.element('#sfeClockWarning').modal('show');
-                } else {
-                    if (self.sfeDomain.currentOperationInfo.operation.warnOfOpenNc == "T" && self.sfeDomain.currentOperationInfo.operation.allowProWOpennc == "T" && (data.data.openNcList.length > 0)) {
+                }
+                else {
+                    if (self.sfeDomain.currentOperationInfo.operation.warnOfOpenNc == "T" && (data.data.openNcList.length > 0)) {
                         self.warningMessage = self.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%1%", data.data.openNcList.toString());
                         self.ynBranch = 'WarnClockOn';
                         angular.element("#sfeClockYesNoModal").modal("show");

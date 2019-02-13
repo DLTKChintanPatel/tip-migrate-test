@@ -1,4 +1,4 @@
-// LINT_TAG B8E67DE601158E755D2B60D2C623AA3DFC7F2AA3CE9400C2BD4990742F79D3C8
+// LINT_TAG FD4D9DF5754A0029FD2D23B81E90C48EABF9FBDCFC08EA29519A8E0226F022FC
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -896,21 +896,26 @@ class IpInspectResultController extends IpInspectController {
                                 //TODO message indicates serial numbers, but we don't have them in this result set
                             }
                         }
-                        if ( ncsnList.length > 0 && this.inspectionData.ipTypeObj.checkForOpenNc == 'M' ) {
-                            this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE.replace( "%1%", ncsnList );
-                            this.modalContinue = () => {
-                                this.modalContinue = () => null;
-                                this.modalNo = () => null;
-                                this.continueWithOpenNc();
-                            };
-                            angular.element( '#warningMessageYesNo' ).modal( 'show' );
-                        }
-                        if ( ncsnList.length > 0 && this.inspectionData.ipTypeObj.checkForOpenNc == 'P' ) {
-                            this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION.replace( "%1%", ncsnList );
-                            angular.element( '#ipWarningMessageResult' ).modal( 'show' );
-                        }
-                        else {
-                            this.inspectionCompletion();
+                        if(this.domain.locus == "SFE" && this.domain.currentOperationInfo.operation.allowProWOpennc == 'F' && ncsnList.length > 0){
+                            this.warningMessage = this.vari[0].ONE_OR_MORE_OPEN_NC_EXIST_IN_INSPECTION;
+                            angular.element( '#warningMess' ).modal( 'show' );
+                        }else{
+                            if ( ncsnList.length > 0 && this.inspectionData.ipTypeObj.checkForOpenNc == 'M' ) {
+                                this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE.replace( "%1%", ncsnList );
+                                this.modalContinue = () => {
+                                    this.modalContinue = () => null;
+                                    this.modalNo = () => null;
+                                    this.continueWithOpenNc();
+                                };
+                                angular.element( '#warningMessageYesNo' ).modal( 'show' );
+                            }
+                            if ( ncsnList.length > 0 && this.inspectionData.ipTypeObj.checkForOpenNc == 'P' ) {
+                                this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION.replace( "%1%", ncsnList );
+                                angular.element( '#ipWarningMessageResult' ).modal( 'show' );
+                            }
+                            else {
+                                this.inspectionCompletion();
+                            }
                         }
                     } else {
                          //check for failed criteria without open nc's for nonTraceable because other check wont catch it

@@ -2032,6 +2032,18 @@ class DataService {
         return this.doPut('subscription/deleteCaSubscriptionRelation', params);
     }
 
+    getCaLinkedDocumentList(params) {
+        return this.doPut('linkedDocument/getCaLinkedDocumentList', params);
+    }
+
+    updateSaveCaLinkedDocument(params) {
+        return this.doPut('linkedDocument/updateSaveCaLinkedDocument', params);
+    }
+
+    deleteCaLinkedDocument(params) {
+        return this.doPut('linkedDocument/deleteCaLinkedDocument', params);
+    }
+
     getNcKeyData(params) {
         return this.doPut('nc/getKeyData', params);
     }
@@ -2050,6 +2062,22 @@ class DataService {
 
     getNextDateInRange(params) {
         return this.doPut('getNextDateInRange', params);
+    }
+
+    getAcWorkDays(params) {
+        return this.doPut('workday/getWorkDays', params);
+    }
+
+    deleteWorkDay(params) {
+        return this.doPut('workday/deleteWorkDay', params);
+    }
+
+    saveWorkDay(params) {
+        return this.doPut('workday/saveWorkDay', params);
+    }
+
+    newWorkDays(params) {
+        return this.doPut('workday/newWorkDays', params);
     }
 
     getCaTaskPlans(params) {
@@ -2197,6 +2225,46 @@ class DataService {
     deleteChTypeToCauseCode(params) {
         return this.doPut('ch/deleteChTypeToCauseCode', params);
     }
+
+    getChTypeToSourceList(params) {
+        return this.doPut('ch/getChTypeToSourceList', params);
+    }
+
+    saveUpdateChTypeToSource(params) {
+        return this.doPut('ch/saveUpdateChTypeToSource', params);
+    }
+
+    deleteChTypeToSource(params) {
+        return this.doPut('ch/deleteChTypeToSource', params);
+    }
+
+    getChTypeToProcessReportTypeList(params) {
+        return this.doPut('ch/getChTypeToProcessReportTypeList', params);
+    }
+
+    saveUpdateChTypeToProcessReportType(params) {
+        return this.doPut('ch/saveUpdateChTypeToProcessReportType', params);
+    }
+
+    deleteChTypeToProcessReportType(params) {
+        return this.doPut('ch/deleteChTypeToProcessReportType', params);
+    }
+
+    
+
+    getChTypeToProductGroupList(params) {
+        return this.doPut('ch/getChTypeToProductGroupList', params);
+    }
+
+    saveUpdateChTypeToProductGroup(params) {
+        return this.doPut('ch/saveUpdateChTypeToProductGroup', params);
+    }
+
+    deleteChTypeToProductGroup(params) {
+        return this.doPut('ch/deleteChTypeToProductGroup', params);
+    }
+
+
 
     getAllocatedBasedOnLetterForProduct(params) {
         return this.doPut('ch/getChSerialMasterFromChSerialProduct', params);
@@ -5205,7 +5273,11 @@ class DataService {
     }
     
     getDmCategoryList( params ){
-        return this.doPut('dm/getDMCategory', params);
+        return this.doPut('dm/getDMCategoryList', params);
+    }
+
+    deleteOrReactivateDmCategory(params){
+        return this.doPut( 'dm/deleteOrReactivateDmCategory', params );
     }
 
     getKeywordList( params ){
@@ -6363,6 +6435,44 @@ class DataService {
 
     checkRepairOrderClose(params) {
         return this.doPut('cm/checkRepairOrderClose', params);
+    }
+
+    getGDepartmentToApprovalList(params) {
+        return this.doPut('gd/getGDepartmentToApprovalList', params);
+    }
+
+    updateGDepartmentToApprovalList(params) {
+        return this.doPut('gd/updateGDepartmentToApprovalList', params);
+    }
+
+    getInterFaceProfile(params) {
+        return this.doPut('interface/getProfiles', params);
+    }
+
+    saveInterFaceProfile(params) {
+        return this.doPut('interface/saveProfile', params);
+    }
+
+    deleteInterFaceProfile(params) {
+        return this.doPut('interface/deleteProfile', params);
+    }
+
+    getDMCatToApprovalList(params) {
+        return this.doPut('dm/getDMCatToApprovalList', params);
+    }
+    updateDMCatToApproval(params) {
+        return this.doPut('dm/updateDMCatToApproval', params);
+    }
+    deleteDMCatToApprovalRecord(params) {
+        return this.doPut('dm/deleteDMCatToApprovalRecord', params);
+    }
+
+    fetchDmVoidDocumentList(params) {
+        return this.doPut('dm/fetchDmVoidDocumentList', params);
+    }
+
+    voidDocument(params) {
+        return this.doPut('dm/voidDocument', params);
     }
 
     getDmRecord(params) {

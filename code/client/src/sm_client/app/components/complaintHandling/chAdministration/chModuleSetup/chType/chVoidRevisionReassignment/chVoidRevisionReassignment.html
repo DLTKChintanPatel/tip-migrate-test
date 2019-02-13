@@ -1,0 +1,121 @@
+<div id="reporting" class="white-bk">
+    <div class="row">
+        <div class="col-sm-3">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vm.vari[0].ALLOW_VOID_FROM_STATUS}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-sm-8 text-right">
+                        <label>{{vm.vari[0].NEW_ONLY}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.alwVdFromNewValue"></div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-8 text-right">
+                        <label>{{vm.vari[0].WC_ONLY}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.alwVdFromWcValue"></div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-8 text-right">
+                        <label>{{vm.vari[0].WE_ONLY}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.activateWeValue'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.alwVdFromWeValue"></div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-8 text-right">
+                        <label>{{vm.vari[0].WCA_ONLY}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.activateWcaValue'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.alwVdFromWcaValue"></div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-8 text-right">
+                        <label>{{vm.vari[0].WA_ONLY}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.activateWaValue'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.alwVdFromWaValue"></div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-8 text-right">
+                        <label>{{vm.vari[0].WCL_ONLY}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.activateWclValue'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.alwVdFromWclValue"></div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-8 text-right">
+                        <label>{{vm.vari[0].CLS_ONLY}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.alwVdFromClsValue"></div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="col-sm-7">
+            <div class="row">
+                <div class="col-sm-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border">{{vm.vari[0].REVISION}}</legend>
+                        <div class="row equal-margin">
+                            <div class="col-sm-12 text-right">
+                                <label>{{vm.vari[0].RESTRICT_CLOSURE_EDITING_TO_ASSIGNED_TO_GROUP_USER}}</label>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.restrictClsValue"></div>
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-12 text-right">
+                                <label>{{vm.vari[0].WHEN_REVERSING_DOCUMENT_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.rvrsCmntPrmptValue"></div>
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-12 text-right">
+                                <label>{{vm.vari[0].FORCE_REVERSAL_COMMENT}}</label>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.rvrsCmntPrmptValue'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceReverseCommentValue"></div>
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-12 text-right">
+                                <label>{{vm.vari[0].ALLOW_COMPLAINT_TO_BE_REVERSED_FROM_CLS_CLOSED_STATUS}}</label>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.alwRvrsFromClsValue"></div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border">{{vm.vari[0].REASSIGNMENT}}</legend>
+                        <div class="row equal-margin">
+                            <div class="col-sm-12 text-right">
+                                <label>{{vm.vari[0].WHEN_REASSIGNING_DOCUMENT_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.reasCmntPrmptValue"></div>
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-12 text-right">
+                                <label>{{vm.vari[0].FORCE_REASSIGNMENT_COMMENT}}</label>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.reasCmntPrmptValue'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceReassignCommentValue"></div>
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-12 text-right">
+                                <label>{{vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION}}</label>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.resetEscIfReassignValue"></div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 equal-margin">
+            <fieldset class="scheduler-border">
+                <div class="row equal-margin">
+                    <div class="col-sm-8 text-right">
+                        <label>{{vm.vari[0].ALLOW_EDITING_OF_POP_UP_WHEN_SECURITY_GROUP_ALLOWS_EDIT_WITHOUT_REVERSING}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.alwEditWoRevPopupValue"></div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>

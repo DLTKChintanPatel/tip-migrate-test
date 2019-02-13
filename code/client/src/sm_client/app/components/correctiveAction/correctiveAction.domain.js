@@ -1,4 +1,4 @@
-// LINT_TAG 3D94F8E98DCD08458A15740C16C030C8846D3A1B491B80A351E481639C2690E0
+// LINT_TAG 4DB3C4E5232234CF319C5CA1A444693939E43CDDC49D99FC03B7A1020290CCE4
 'use strict';
 import $log from 'hlog';
 
@@ -20,6 +20,7 @@ class CorrectiveActionDomain {
         this.reassignEnabled = false;
         this.readyToUpdateHeader = false;
         this.caReturnState = null;
+        this.showDetailed = false;
     }
 
     clear () {

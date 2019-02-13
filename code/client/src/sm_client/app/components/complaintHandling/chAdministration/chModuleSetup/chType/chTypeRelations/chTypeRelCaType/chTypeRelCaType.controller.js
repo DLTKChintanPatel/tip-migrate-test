@@ -1,4 +1,4 @@
-// LINT_TAG 171E5A66808D5DE370771D8BA697772529F0F7E5C1995E78FE58FDB150B5EFC7
+// LINT_TAG F25C7F44522B7782304B1EB87F52BE6572BC5311A5CDECC9A61F9831C9FB1527
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -187,7 +187,7 @@ class ChTypeRelCaTypeController extends ChTypeController {
             businessUnit: this.userData.businessUnit
         };
 
-        if(params.chTypeCaTypeRel.chType) {
+        if(params.chTypeCaTypeRel.caType) {
             if(this.gridData.map(item => {return item.caType}).indexOf(this.selectedRelation.caType) == this.gridData.map(item => {return item.caType}).lastIndexOf(this.selectedRelation.caType)) {
                 this.chTypeRelCaTypeService.saveUpdateChTypeToCaType(params).then(data => {
                     if(data.message) {

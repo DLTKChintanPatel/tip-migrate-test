@@ -1,142 +1,140 @@
-// LINT_TAG CF81B636A49EEA87390A14106D2933B2BCBE64DF8D2D3D928CB3C9F50BA95AD1
+// LINT_TAG 3D06E4DDD3BE838EC9F0A4D292C48E81199FC9622A39EFC3B35A3BAE224B28BC
 'use strict';
 import $log from 'hlog';
-import lodash from 'lodash';
 import ComponentController from '../../components.controller';
-import GridController from '../../grid/grid.controller';
 
 class DMDepartmentToApprovalRelationController extends ComponentController {
-    constructor(name, dataService, dmdepartmenttoapprovalrelationdomain, dmdepartmenttoapprovalrelationservice, $state, $stateParams, $q, $scope, $timeout) {
+    constructor(name, dmDepartmentToApprovalRelationService, dataService, $state, dmDepartmentToApprovalRelationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
-        this.domain = dmdepartmenttoapprovalrelationdomain;
-        this.dmdepartmenttoapprovalrelationservice = dmdepartmenttoapprovalrelationservice;
+        this.domain = dmDepartmentToApprovalRelationDomain;
+        this.Scope = $scope.vm;
+        this.segmentScope = $scope;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
-        this.Scope = $scope;
+        this.dmDepartmentToApprovalRelationService = dmDepartmentToApprovalRelationService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
+        if (!this.vari) {
+            this.initLanguage($timeout);
+        }
 
-        // if ( this.userData.menuAccessMap.NCfrmNcProgramToLogin199.accessType == "V" || !this.userData.menuAccessMap.NCfrmNcProgramToLogin199.accessType ) {
-        //     this.domain.screenIsViewOnly = true;
-        // }
-        if (this.userData.menuAccessMap.DMfrmDepartmentToApproval657) {
-            if (this.userData.menuAccessMap.DMfrmDepartmentToApproval657.accessType == "E") {
-                this.domain.viewOnly = false;
-                this.domain.createNewDisable = false;
-            } else if (this.userData.menuAccessMap.DMfrmDepartmentToApproval657.accessType == "V") {
-                this.domain.viewOnly = true;
-                this.domain.createNewDisable = true;
+        let self = this;
+        $scope.$on('UPDATE_LANG', function (event, arg) {
+            self.vari = self.dataService.returnLanguage();
+        });
+
+        $scope.$on('tip:logout', (event) => {
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
             }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
+        this.domain.screenReadOnly = true;
+        if (this.userData.menuAccessMap["DMfrmDepartmentToApproval657"].accessType == 'E') {
+            this.domain.screenReadOnly = false;
         }
+
     }
 
-    getProgramData(programData, onClick) {
-        let params = {
-            businessUnit: this.userData.businessUnit,
-            programCode: programData.programCode,
-        }
-        this.dataService.getProgramNcrApprovalData(params)
-            .then(data => {
-                $log.info('programNcrApprovalData: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#generalProgramNcrApprovalWarningModal').modal('show');
-                }
-                else {
-                    if(data.data.programNcrApprovalData){
-                        this.domain.programCodeNcrApprovalData = data.data.programNcrApprovalData;
-                    }else{
-                        this.domain.programCodeNcrApprovalData = [];
-                    }
-                    
-                    if (onClick) {
-                        this.navigateToResultRelTab();
-                    } else {
-                        this.Scope.$broadcast('PROGRAM_CODE_CHANGED');
-                    }
-
-                }
-            });
-    }
-
-    navigateToListTab() {
-        this.$state.go('app.dmdepartmenttoapprovalrelation.dmdepartmenttoapprovalrelationlist');
-    }
-
-    navigateToResultRelTab() {
-        this.$state.go('app.dmdepartmenttoapprovalrelation.dmdepartmenttoapprovalrelationformview');
-    }
-    
-    //navigation
     prevRecord() {
-        if (this.domain.programCodeList && this.domain.programCodeList.length > 1 && this.domain.selectedProgramIndex > 0) {
-            this.domain.selectedProgramIndex--;
-            this.domain.selectedProgram = this.domain.programCodeList[this.domain.selectedProgramIndex]
-            this.getProgramData(this.domain.selectedProgram)
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.programCodeList && this.domain.programCodeList.length > 1 && this.domain.selectedProgramIndex < this.domain.programCodeList.length - 1) {
-            this.domain.selectedProgramIndex++;
-            this.domain.selectedProgram = this.domain.programCodeList[this.domain.selectedProgramIndex]
-            this.getProgramData(this.domain.selectedProgram)
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
-
     }
 
     firstRecord() {
-        if (this.domain.programCodeList && this.domain.programCodeList.length > 1) {
-            this.domain.selectedProgramIndex = 0;
-            this.domain.selectedProgram = this.domain.programCodeList[this.domain.selectedProgramIndex]
-            this.getProgramData(this.domain.selectedProgram)
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
-
     }
 
     lastRecord() {
-        if (this.domain.programCodeList && this.domain.programCodeList.length > 1) {
-            this.domain.selectedProgramIndex = this.domain.programCodeList.length - 1;
-            this.domain.selectedProgram = this.domain.programCodeList[this.domain.selectedProgramIndex]
-            this.getProgramData(this.domain.selectedProgram)
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
-    allowFirst() {
-        let result = (this.domain.selectedProgramIndex > 0 ? true : false);
-        if (this.domain.recordEdited == true) {
-            result = false;
-        }
-        return result;
-    }
-
-    allowPrev() {
-        let result = (this.domain.selectedProgramIndex > 0 ? true : false);
-        if (this.domain.recordEdited == true) {
-            result = false;
-        }
-        return result;
+    setRecord(record) {
+        this.domain.currentSelectedRecord = record;
+        this.segmentScope.$broadcast('DM_DEPARTMENT_RECORD_CHANGED');
     }
 
     allowNext() {
-        let result = false;
-        if (this.domain.programCodeList) {
-            result = (this.domain.selectedProgramIndex < (this.domain.programCodeList.length - 1) ? true : false);
-            if (this.domain.recordEdited == true) {
-                result = false;
-            }
-        }
-        return result;
+        return !this.domain.recordEdited && this.domain.currentGridResults.length && this.domain.currentRecordIndex != this.domain.currentGridResults.length - 1;
     }
 
-    allowLast() {
-        let result = false;
-        if (this.domain.programCodeList) {
-            result = (this.domain.selectedProgramIndex < (this.domain.programCodeList.length - 1) ? true : false);
-            if (this.domain.recordEdited == true) {
-                result = false;
-            }
-        }
-        return result;
+    allowPrev() {
+        return !this.domain.recordEdited && this.domain.currentGridResults.length && this.domain.currentRecordIndex;
     }
+
+    clearDomainFlags() {
+        this.domain.recordEdited = false;
+        this.domain.newRecord = false;
+    }
+
+    recordIsEdited() {
+        this.domain.recordEdited = true;
+    }
+
+    checkNavigationValidity() {
+        if (this.domain.recordEdited) {
+            if (this.name != "dmDepartmentToApprovalRelation") {
+                this.openSaveCancelWarningModal();
+            }
+            return true;
+        }
+        return false;
+    }
+
+    openSaveCancelWarningModal() {
+        this.showWarningMessage("SAVE_DATA_WARNING");
+    }
+
+    showWarningMessage(message) {
+        this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                if (this.checkNavigationValidity()) {
+                    event.preventDefault();
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info("unloadHandler");
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
+
 }
 export default DMDepartmentToApprovalRelationController;
