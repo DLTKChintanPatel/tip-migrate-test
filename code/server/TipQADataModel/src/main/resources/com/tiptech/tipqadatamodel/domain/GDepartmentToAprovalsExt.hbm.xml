@@ -5,16 +5,6 @@
     <class name="com.tiptech.tipqadatamodel.domain.GDepartmentToAprovalsExt" optimistic-lock="version" table="G_DEPARTMENT_TO_APROVALS_EXT">
         <comment>EXTENSION TABLE FOR NEW WEB G DEPARTMENT TO APROVALS  </comment>
         <composite-id>
-          <key-property name="revisedBy" type="string">
-            <column length="8" name="REVISED_BY" not-null="true">
-              <comment>Revised By</comment>
-            </column>
-          </key-property>
-          <key-property name="businessUnit" type="string">
-            <column length="3" name="BUSINESS_UNIT" not-null="true">
-              <comment>Business Unit</comment>
-            </column>
-          </key-property>
           <key-property name="gdepartmentToAprovalsPk" type="long">
             <column name="G_DEPARTMENT_TO_APROVALS_PK" precision="10" scale="0" not-null="true">
               <comment>Parent tables pk value</comment>
@@ -25,6 +15,16 @@
           <column length="7" name="DATE_REVISED" not-null="true">
             <comment>Date Revised</comment>
           </column>
+        </property>
+        <property name="revisedBy" type="string">
+            <column length="8" name="REVISED_BY" not-null="true">
+              <comment>Revised By</comment>
+            </column>
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true">
+              <comment>Business Unit</comment>
+            </column>
         </property>
     </class>
 </hibernate-mapping>

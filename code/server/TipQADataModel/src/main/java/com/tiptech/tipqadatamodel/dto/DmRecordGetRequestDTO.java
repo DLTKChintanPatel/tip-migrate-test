@@ -12,6 +12,15 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class DmRecordGetRequestDTO extends BaseRequestDTO {
     private Long dmsn;
+    private String rowBu;
+
+    public String getRowBu() {
+        return rowBu;
+    }
+
+    public void setRowBu(String rowBu) {
+        this.rowBu = rowBu;
+    }
 
     public Long getDmsn() {
         return dmsn;

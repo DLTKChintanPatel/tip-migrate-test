@@ -8,14 +8,18 @@ package com.tiptech.tipqadatamodel.domain;
 
 //import static java.lang.Math.log;
 //import static java.rmi.server.LogStream.log;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.sql.Clob;
+
 import java.util.Date;
+import javax.persistence.Lob;
 //import javax.persistence.Basic;
 //import javax.persistence.Column;
 //import javax.persistence.FetchType;
 //import javax.persistence.Lob;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 /**
  *
@@ -23,19 +27,27 @@ import org.apache.logging.log4j.Logger;
  */
 public class GTransactLog extends DomainBase {
     
-     final static Logger log = LogManager.getLogger(GTransactLog.class);
+//     final static Logger log = LogManager.getLogger(GTransactLog.class);
 
     private long transactId;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date transactDate;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date fromDate;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date toDate;
     private String loginId;
     private String businessUnit;
 
-//    @Lob
+    @Lob
 //    @Basic(fetch = FetchType.EAGER)
 //    @Column(name = "REQUEST", columnDefinition = "CLOB", nullable = true)
-    private Clob request;
+     private Clob request;
 
-//    @Lob
+    @Lob
 //    @Basic(fetch = FetchType.EAGER)
 //    @Column(name = "RESPONSE", columnDefinition = "CLOB", nullable = true)
     private Clob response;
@@ -116,6 +128,23 @@ public class GTransactLog extends DomainBase {
     public void setSourceKey(String sourceKey) {
         this.sourceKey = sourceKey;
     }
+    
+     public Date getFromDate() {
+        return fromDate;
+    }
+
+    public void setFromDate(Date fromDate) {
+        this.fromDate = fromDate;
+    }
+
+    public Date getToDate() {
+        return toDate;
+    }
+
+    public void setToDate(Date toDate) {
+        this.toDate = toDate;
+    }
+    
 
 //    public static String clobStringConversion(Clob clb) throws IOException, SQLException
 //     {
@@ -156,5 +185,29 @@ public class GTransactLog extends DomainBase {
 //
 //        return result;
 //    }
+    
+// private String clobToString(Clob data) {
+//    StringBuilder sb = new StringBuilder();
+//    try {
+//        Reader reader = data.getCharacterStream();
+//        BufferedReader br = new BufferedReader(reader);
+//
+//        String line;
+//        while(null != (line = br.readLine())) {
+//            sb.append(line);
+//        }
+//        br.close();
+//    } catch (SQLException e) {
+//        e.printStackTrace();
+//    } catch (IOException e) {
+//        e.printStackTrace();
+//        // handle this exception
+//    }
+//    return sb.toString();
+//}
+
+   
+
+ 
 
 }
