@@ -1,4 +1,4 @@
-// LINT_TAG FE1084EE1158B428536454858A09CAF59E23DBC3B6F2DDAEC8FF22F008201E10
+// LINT_TAG BFDE10942F054B8EE009885D11D672ABA3928E1D791215D4DD3B57150CE793B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
@@ -7,6 +7,7 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.sql.Blob;
+import java.sql.Clob;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.PreparedStatement;
@@ -145,7 +146,7 @@ public class TablesNameDAO {
 
     }
     
-    public void readCSVSaveToDatabse(String fileName) {
+    public void readCSVSaveToDatabse(String fileName, String businessUnit) {
         
         try {
             SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
@@ -186,7 +187,18 @@ public class TablesNameDAO {
             //DatabaseMetaData databaseMetaData = connection.getMetaData();
             // ResultSet result = databaseMetaData.getColumns(null, null, tableName,null);
             Statement stmt = connection.createStatement();
-            ResultSet rset = stmt.executeQuery("SELECT * FROM " + tableName);
+            ResultSet rset = stmt.executeQuery("SELECT * FROM " + tableName + " WHERE BUSINESS_UNIT = '" + businessUnit + "' ");
+            int numRecords = 0;
+            while (rset.next()) {
+                numRecords++;
+            }
+            if (numRecords > 0) {
+                rset.close();
+                stmt.close();
+                connection.close();
+                reader.close();
+                return;                
+            } 
             // ResultSet rset = stmt.executeQuery("select * from GT_COMM_TO_CRIT where BUSINESS_UNIT='DEM'");
             ResultSetMetaData rsmd = rset.getMetaData();
             int columnCount = rsmd.getColumnCount();
@@ -232,6 +244,10 @@ public class TablesNameDAO {
                     // Read the record 
                     String csvData = record[j];
                     
+                    if (("BUSINESS_UNIT".equals(columnName)) && (businessUnit != null)){
+                        csvData = businessUnit;
+                    }
+                    
                     if(columnWithTrigger.equals(columnName)){
                       Pstmt.setInt(i, 0);  
                     }
@@ -259,6 +275,23 @@ public class TablesNameDAO {
                             Date date = convertDate(strDate);
                             java.sql.Date dat=new java.sql.Date(date.getTime());
                             Pstmt.setDate(i,dat);
+                            }
+                            break;
+                        case "CLOB":
+                            Clob clobData = connection.createClob();
+                            clobData.setString(1, csvData);
+                            Pstmt.setClob(i, clobData);
+                            break;
+                        case "BLOB":
+                            if("null".equals(csvData)){
+                                Pstmt.setObject(i, csvData);                                  
+                            } else {
+                                Blob blobData = connection.createBlob();  
+                                String encodedBlob = csvData;
+                                Base32 encoder = new Base32();
+                                byte[] blobByteData = encoder.decode(encodedBlob);
+                                blobData.setBytes(1, blobByteData);
+                                Pstmt.setBlob(i, blobData);                                
                             }
                             break;
                         default:
