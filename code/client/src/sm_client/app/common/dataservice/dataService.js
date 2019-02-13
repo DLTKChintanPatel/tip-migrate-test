@@ -1,4 +1,4 @@
-// LINT_TAG 4B20F0411AD6344B222AA8626B94BFDA517CD2F48315021415899808BF52F4B6
+// LINT_TAG 7908003F2F0C734DFAC516C7DD9D42C821C9C4EB94990A9B715F2D36622C6478
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2236,6 +2236,18 @@ class DataService {
 
     deleteChTypeToSource(params) {
         return this.doPut('ch/deleteChTypeToSource', params);
+    }
+
+    getChTypeToProcessReportTypeList(params) {
+        return this.doPut('ch/getChTypeToProcessReportTypeList', params);
+    }
+
+    saveUpdateChTypeToProcessReportType(params) {
+        return this.doPut('ch/saveUpdateChTypeToProcessReportType', params);
+    }
+
+    deleteChTypeToProcessReportType(params) {
+        return this.doPut('ch/deleteChTypeToProcessReportType', params);
     }
 
     getAllocatedBasedOnLetterForProduct(params) {

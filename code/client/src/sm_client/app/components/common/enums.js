@@ -1,4 +1,4 @@
-// LINT_TAG 8A742E95A68235B4D0C7F5736EB9328746B81BB3D913B940E889DC272A2657F3
+// LINT_TAG F5EBC00C39827459BD8F10C1B0117B82C0A3196D7E5495B0049AAD07E2C24A18
 'use strict';
 
 class Enums {
@@ -873,6 +873,8 @@ class Enums {
         this.CH_TYPE_REL_CAUSE_CODE_GRID_GENERIC_NAME = 'chTypeRelCauseCodeGridGenericName';
         this.CH_TYPE_REL_SOURCE_CODE_GRID_CONTAINER = 'chTypeRelSourceCodeGridContainer';
         this.CH_TYPE_REL_SOURCE_CODE_GRID_GENERIC_NAME = 'chTypeRelSourceCodeGridGenericName';
+        this.CH_TYPE_REL_PROCESS_REPORT_TYPE_GRID_CONTAINER = 'chTypeRelProcessReportTypeGridContainer';
+        this.CH_TYPE_REL_PROCESS_REPORT_TYPE_GRID_GENERIC_NAME = 'chTypeRelProcessReportTypeGridGenericName';
 
         this.DM_ESCALATION_LIST_GRID_CONTAINER = "dmEscalationListGridContainer";
         this.DM_ESCALATION_LIST_GENERIC_NAME = "dmEscalationListGenericName";
