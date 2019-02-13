@@ -1,4 +1,4 @@
-// LINT_TAG BBCBDD2D20A4FC54C39EC6F8E36166C8019DECBCDBE0FA0F8FBBEE4D2DF5FB4A
+// LINT_TAG B98A2F960874E843257B83837E97A8BEE79AE7056A252DECEA18C17AEB2C2080
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -411,6 +411,25 @@ public class TrainingManagementController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new TmPersonnelMasterSaveUpdateDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tm/queryPersonnelMaster", method = RequestMethod.PUT)
+    public TmPersonnelMasterQueryListResponseDTO queryPersonnelMaster(@RequestBody QueryRequestDTO req) {
+        TmPersonnelMasterQueryListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = trainingManagementService.queryPersonnelMaster(req);
+            } else {
+                response = new TmPersonnelMasterQueryListResponseDTO();
+                response.setMessage("No request data received");
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new TmPersonnelMasterQueryListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG A63E0DBF89DB10DF645F468AB9572681FF1D2ECABA24D0F2DF7F153619606ADB
+// LINT_TAG 417D9D320A8528ACE0E7A01F3355C501C25C754307A4813A34EA42828F42D980
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -12,6 +12,8 @@ import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClassHist;
+import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.TmJobCodeToSkillLevelRelationDetailsDTO;
@@ -32,6 +34,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -647,6 +650,215 @@ public class TrainingManagementDAO extends BaseDAO {
         TmClassSchedule tmClassSchedule = (TmClassSchedule) cr.uniqueResult();   
         return tmClassSchedule;        
     }
+    
+    public List<TmPersonnelDTO> queryPersonnelMaster(QueryOptionsDTO qOptions, List<String> buList, String active, List<String> addCrit) {
+        
+        List<SelectDTO> selects = qOptions.getSelects();
+        
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT ");
+        sql.append("TM_PERSONNEL.ASSESSED_BY, \n");
+        sql.append("TM_PERSONNEL.DATE_ASSESSED, \n");
+        sql.append("TM_PERSONNEL.DATE_ASSIGNED, \n");
+        sql.append("TM_PERSONNEL.DATE_HIRED, \n");
+        sql.append("TM_PERSONNEL.DATE_MODIFIED, \n");
+        sql.append("TM_PERSONNEL.DEV_PLAN_CREATED, \n");
+        sql.append("TM_PERSONNEL.EMAIL, \n");
+        sql.append("TM_PERSONNEL.FIRSTNAME, \n");
+        sql.append("TM_PERSONNEL.FIRST_INITIAL, \n");
+        sql.append("TM_PERSONNEL.INSP_STAMP_ID, \n");
+        sql.append("TM_PERSONNEL.LASTNAME, \n");
+        sql.append("TM_PERSONNEL.LOGINID, \n");
+        sql.append("TM_PERSONNEL.NEXT_ASSESSMENT_DATE, \n");
+        sql.append("TM_PERSONNEL.PERSONNEL_CLASS, \n");
+        sql.append("TM_PERSONNEL.PERSONNEL_ID, \n");
+        sql.append("TM_PERSONNEL.PERSONNEL_TYPE, \n");
+        sql.append("TM_PERSONNEL.PHONE, \n");
+        sql.append("TM_PERSONNEL.PHONE_EXTENSION, \n");
+        sql.append("TM_PERSONNEL.PISN, \n");
+        sql.append("TM_PERSONNEL.REVISION, \n");
+        sql.append("TM_PERSONNEL.R_STATUS, \n");
+        sql.append("TM_PERSONNEL.TM_PERSONNEL_PK, \n");
+        sql.append("TM_PERSONNEL.VALID_DL, \n");
+        sql.append("TM_PERSONNEL.WHO_MODIFIED, \n");
+        sql.append("TM_PERSONNEL.WORK_CENTER, \n");
+        sql.append("TM_PERSONNEL_BUM.BUSINESS_UNIT, \n");
+        sql.append("TM_PERSONNEL_BUM.ALLOW_BU_ACCESS, \n");
+        sql.append("TM_PERSONNEL_BUM.SUPERVISOR, \n");
+        sql.append("TM_PERSONNEL_BUM.DEPT_NUM, \n");
+        sql.append("TM_PERSONNEL_BUM.JOB_CODE, \n");
+        sql.append("TM_PERSONNEL_BUM.LOCATION_CODE, \n");
+        sql.append("TM_PERSONNEL_BUM.WORK_SHIFT, \n");
+        sql.append("TM_PERSONNEL_BUM.INSTRUCTOR, \n");
+        sql.append("TM_PERSONNEL_BUM.INSTRUCTOR_TYPE, \n");
+        sql.append("TM_PERSONNEL_BUM.SUPPLIER, \n");
+        sql.append("AC_IDSS.FIRSTNAME AS SUPER_FIRST, \n");
+        sql.append("AC_IDSS.LASTNAME AS SUPER_LAST");
+        // handle selection additions here
+        for ( SelectDTO s : selects ) {
+            sql.append(", \n");
+            sql.append(s.getDbField());
+            sql.append(" AS ");
+            sql.append(s.getSelectAs());
+        }
+        sql.append(" \n");
+        
+        sql.append("FROM TM_PERSONNEL \n");
+        sql.append("LEFT JOIN TM_PERSONNEL_BUM ON TM_PERSONNEL_BUM.PISN = TM_PERSONNEL.PISN AND TM_PERSONNEL_BUM.BUSINESS_UNIT = :bu \n");
+        sql.append("LEFT JOIN AC_IDS AC_IDSS ON AC_IDSS.LOGINID = TM_PERSONNEL_BUM.SUPERVISOR \n");
+        for (String join : qOptions.getJoins()) {
+            sql.append(join);
+            sql.append("\n");
+        }
+        
+        sql.append("WHERE TM_PERSONNEL.R_STATUS = :status \n");
+        for (String item : addCrit) {
+            sql.append(item);
+            sql.append("\n");
+        }
+        
+        for (String crit : qOptions.getCriteria()) {
+            sql.append(crit);
+            sql.append("\n");
+        }
+        
+        String qStr = sql.toString();
+        logger.debug(qStr);
+                
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(qStr);
+        
+        query.setParameter("status", active);
+        query.setParameter("bu", buList.get(0));
+        if(qStr.contains("buList")) {
+            query.setParameterList("buList", buList);
+        }
+        
+        Map<String, List> vars = qOptions.getLists();
+        for (String key : vars.keySet()) {
+            query.setParameterList(key, vars.get(key));
+        }
+        Map<String, Date> dates = qOptions.getDates();
+        for (String key : dates.keySet()) {
+            query.setParameter(key, dates.get(key));
+        }
+        
+        List<Object[]> queryResponse = query.list();
+        List<TmPersonnelDTO> result = new ArrayList<>();
+        
+        for (Object item[] : queryResponse) {
+            TmPersonnelDTO dto = new TmPersonnelDTO();
+            int idx = 0;
+            dto.setAssessedBy((String) item[idx]);
+            idx++;
+            if (item[idx] != null) {
+                dto.setDateAssessed((Date) item[idx]);
+            }
+            idx++;
+            if (item[idx] != null) {
+                dto.setDateAssigned((Date) item[idx]);
+            }
+            idx++;
+            if (item[idx] != null) {
+                dto.setDateHired((Date) item[idx]);
+            }
+            idx++;
+            if (item[idx] != null) {
+                dto.setDateModified((Date) item[idx]);
+            }
+            idx++;
+            dto.setDevPlanCreated((String) item[idx]);
+            idx++;
+            dto.setEmail((String) item[idx]);
+            idx++;
+            dto.setFirstname((String) item[idx]);
+            idx++;
+            dto.setFirstInitial((String) item[idx]);
+            idx++;
+            dto.setInspStampId((String) item[idx]);
+            idx++;
+            dto.setLastname((String) item[idx]);
+            idx++;
+            dto.setLoginid((String) item[idx]);
+            idx++;
+            if (item[idx] != null) {
+                dto.setNextAssessmentDate((Date) item[idx]);
+            }
+            idx++;
+            dto.setPersonnelClass((String) item[idx]);
+            idx++;
+            dto.setPersonnelId((String) item[idx]);
+            idx++;
+            dto.setPersonnelType((String) item[idx]);
+            idx++;
+            dto.setPhone((String) item[idx]);
+            idx++;
+            dto.setPhoneExtension((String) item[idx]);
+            idx++;
+            dto.setPisn(((BigDecimal) item[idx]).longValue());
+            idx++;
+            dto.setRevision(((BigDecimal) item[idx]).longValue());
+            idx++;
+            dto.setRStatus((String) item[idx]);
+            idx++;
+            dto.setTmPersonnelPk(((BigDecimal) item[idx]).longValue());
+            idx++;
+            dto.setValidDl((String) item[idx]);
+            idx++;
+            dto.setWhoModified((String) item[idx]);
+            idx++;
+            dto.setWorkCenter((String) item[idx]);
+            idx++;
+            dto.setBusinessUnit((String) item[idx]);
+            idx++;
+            dto.setAllowBuAccess((String) item[idx]);
+            idx++;
+            dto.setSupervisor((String) item[idx]);
+            idx++;
+            dto.setDeptNum((String) item[idx]);
+            idx++;
+            dto.setJobCode((String) item[idx]);
+            idx++;
+            dto.setLocationCode((String) item[idx]);
+            idx++;
+            dto.setWorkShift((String) item[idx]);
+            idx++;
+            dto.setInstructor((String) item[idx]);
+            idx++;
+            dto.setInstructorType((String) item[idx]);
+            idx++;
+            dto.setSupplier((String) item[idx]);
+            List<String> nlist = new ArrayList<>();
+            idx++;
+            if(StringUtils.isNotEmpty((String)item[idx])) {
+                nlist.add((String)item[idx]);
+            }
+            idx++;
+            if(StringUtils.isNotEmpty((String)item[idx])) {
+                nlist.add((String)item[idx]);
+            }
+            dto.setSupervisorName(StringHelper.getConcatenatedString(nlist, " "));
+            
+            List<CustomDataDTO> addFields = new ArrayList<>();
+            if ( selects.size() > 0 ) {
+                int i = 60;
+                for ( SelectDTO s : selects ) {
+                    i++;
+                    CustomDataDTO data = new CustomDataDTO();
+                    data.setName(s.getSelectAs());
+                    data.setDisplayName(s.getDisplayKey());
+                    data.setCustomValue(item[i]);
+                    addFields.add(data);
+                }
+            }
+            dto.setAdditionalFields(addFields);
+            
+            result.add(dto);
+        }
+        
+        return result;
+    }
+    
     
     public List<TmPersonnelDTO> getPersonnelMasterQueryResult(TmPersonnelMasterQueryListRequestDTO req, long personnelAccess, String businessUnit, String loginId, String personnelId, String deptNum) {
         StringBuilder sb = new StringBuilder(1024);
