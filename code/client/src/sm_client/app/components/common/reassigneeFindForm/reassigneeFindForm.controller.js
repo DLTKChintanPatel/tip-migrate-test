@@ -1,4 +1,4 @@
-// LINT_TAG 36BBFED14C6F5D633CADA9852A9FE9C5250F7E87A6FC398F0D670AA31DF73B97
+// LINT_TAG 5203D589CCB1E27C91D5DB74257C084182B385A8DAE2C24C442A822BB1C7B997
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -52,7 +52,7 @@ class ReassigneeFindFormController {
 
     findAssigneeModalClickCancel() {
         angular.element('#findAssigneeModel').modal('hide');
-        if ((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen == "NC_APPROVALS") || (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM")) {
+        if ((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen == "NC_APPROVALS") || (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM") || (fromModuleScreen == "DM_VOID_DOCUMENT")) {
             angular.element('#reassignModel').modal('hide');
         }
         else {
@@ -383,15 +383,7 @@ class ReassigneeFindFormController {
                 parentScope.approvalGroupFindFormGridClickOK(assigneeRowData);
                 angular.element('#findAssigneeModel').modal('hide');
             } else if (fromModuleScreen == 'DM_VOID_DOCUMENT') {
-                if (this.searchBy == 'person') {
-                    parentScope.approvalGroupFindFormGridClickOK(assigneeRowData.loginId);
-                } else if (this.searchBy == 'apprGroup') {
-                    parentScope.approvalGroupFindFormGridClickOK(assigneeRowData.apprGrp);
-                } else if (this.searchBy == 'commCode') {
-                    parentScope.approvalGroupFindFormGridClickOK(assigneeRowData.commodityCode);
-                } else if (this.searchBy == 'endUsePartOrModelNum') {
-                    parentScope.approvalGroupFindFormGridClickOK(assigneeRowData.modelNumber);
-                }
+                parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
             }
             else {
                 if (this.newWhoResp) {
@@ -517,9 +509,6 @@ export function openReassignModal(parentType, pageScope, fromModule) {
         case "SI":
         case "RI":
         case "DM_CATEGORY_APPROVALS_NOTIFICATION":
-            $('#commentSection').hide();
-            break;
-        case "DM_VOID_DOCUMENT":
             $('#commentSection').hide();
             break;
         default:

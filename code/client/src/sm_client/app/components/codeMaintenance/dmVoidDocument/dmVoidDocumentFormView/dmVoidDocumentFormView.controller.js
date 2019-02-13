@@ -1,4 +1,4 @@
-// LINT_TAG BEA4B4E4A9E048FC049EAC5FD7598A5FDAFC93CC006732DEB5541BDB6D00E115
+// LINT_TAG 4B27315288026A63580BA9F928CC27B3597787689C11CBCA91EE735042CAC3DC
 'use strict';
 import $log from 'hlog';
 import dmVoidDocumentController from '../dmVoidDocument.controller';
@@ -15,7 +15,7 @@ class dmVoidDocumentFormViewController extends dmVoidDocumentController {
         this.userData = this.dataService.getUser().getUserData();
         this.domain.voiddocumentDataEdited = false;
         this.domain.disabledNavigationBar = false;
-        this.queryData = null;
+        this.commentText = null;
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -88,14 +88,14 @@ class dmVoidDocumentFormViewController extends dmVoidDocumentController {
 
     voidCommentCancel() {
         angular.element('#voidCommentModal').modal('hide');
-        this.queryData = null;
+        this.commentText = null;
         this.doVoid();
     }
 
     voidCommentOK() {
         angular.element('#voidCommentModal').modal('hide');
-        if (this.queryData == "") {
-            this.queryData = null;
+        if (this.commentText == "") {
+            this.commentText = null;
         }
         this.doVoid()
     }
@@ -106,7 +106,7 @@ class dmVoidDocumentFormViewController extends dmVoidDocumentController {
                 ...this.resultObject
             },
             businessUnit: this.userData.businessUnit,
-            commentText: this.queryData,
+            commentText: this.commentText,
         };
         this.dataService.voidDocument(params).then(result => {
             let data = result.data;
@@ -120,6 +120,7 @@ class dmVoidDocumentFormViewController extends dmVoidDocumentController {
                 this.domain.selectedVoidDocumentIndex = 0;
                 this.domain.selectedVoidDocument = this.domain.currentGridDataResults[0] ? this.domain.currentGridDataResults[0] : {};
                 this.resultObject = this.domain.selectedVoidDocument;
+                this.commentText = '';
                 if (this.domain.VoidDocumentList.length == 0) {
                     this.readOnly = false;
                 }
