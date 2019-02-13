@@ -1,4 +1,4 @@
-// LINT_TAG E5850AF833801F41E2392590227339AADF9E0BA9A90A60BE677B18945C835885
+// LINT_TAG CCFA3E5221B1BD85ECD7941F51B4391244AAEB706120ABB198510C2A1723DC4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.DmItemDTO;
 import com.tiptech.tipqadatamodel.dto.DmSupplierDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDmNumberRecordDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDmNumberRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -1578,6 +1579,108 @@ public List<String> getPartsByDoc(long dmsn, String busUnit) {
         return dmEscalationList;
     }
     
+    public List<DmDocument> getDmVoidDocumentList(GEscalationDocumentQueryRequestDTO req) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<DmDocument> criteria = builder.createQuery(DmDocument.class);
+        Root<DmDocument> root = criteria.from(DmDocument.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.equal(root.get("businessUnit"), req.getBusinessUnit()));
+
+        if (req.getDmsn() != null) {
+            predicates.add(builder.equal(root.get("dmsn"), req.getDmsn()));
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getDocTitle())) {
+            if (req.getDocTitle().contains("%") || req.getDocTitle().contains("_")) {
+                predicates.add(builder.like(root.get("docTitle"), req.getDocTitle()));
+            } else {
+                predicates.add(builder.equal(root.get("docTitle"), req.getDocTitle()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getFilename())) {
+            if (req.getFilename().contains("%") || req.getFilename().contains("_")) {
+                predicates.add(builder.like(root.get("filename"), req.getFilename()));
+            } else {
+                predicates.add(builder.equal(root.get("filename"), req.getFilename()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getDocumentIdentifier())) {
+            if (req.getDocumentIdentifier().contains("%") || req.getDocumentIdentifier().contains("_")) {
+                predicates.add(builder.like(root.get("documentIdentifier"), req.getDocumentIdentifier()));
+            } else {
+                predicates.add(builder.equal(root.get("documentIdentifier"), req.getDocumentIdentifier()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getDocAuthor())) {
+            if (req.getDocAuthor().contains("%") || req.getDocAuthor().contains("_")) {
+                predicates.add(builder.like(root.get("docAuthor"), req.getDocAuthor()));
+            } else {
+                predicates.add(builder.equal(root.get("docAuthor"), req.getDocAuthor()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getOwner())) {
+            if (req.getOwner().contains("%") || req.getOwner().contains("_")) {
+                predicates.add(builder.like(root.get("owner"), req.getOwner()));
+            } else {
+                predicates.add(builder.equal(root.get("owner"), req.getOwner()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getDmCategory())) {
+            if (req.getDmCategory().contains("%") || req.getDmCategory().contains("_")) {
+                predicates.add(builder.like(root.get("dmCategory"), req.getDmCategory()));
+            } else {
+                predicates.add(builder.equal(root.get("dmCategory"), req.getDmCategory()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getDeptNumber())) {
+            if (req.getDeptNumber().contains("%") || req.getDeptNumber().contains("_")) {
+                predicates.add(builder.like(root.get("deptNumber"), req.getDeptNumber()));
+            } else {
+                predicates.add(builder.equal(root.get("deptNumber"), req.getDeptNumber()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getWhoResp())) {
+            if (req.getWhoResp().contains("%") || req.getWhoResp().contains("_")) {
+                predicates.add(builder.like(root.get("whoResp"), req.getWhoResp()));
+            } else {
+                predicates.add(builder.equal(root.get("whoResp"), req.getWhoResp()));
+            }
+        }
+
+        predicates.add(builder.in(root.get("dmStatus")).value(req.getDmStatusList()));
+        if((req.getDmTypeList() != null) && req.getDmTypeList().size() > 0) {            
+            predicates.add(builder.in(root.get("dmTypeCode")).value(req.getDmTypeList()));
+        }
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()]))).orderBy(builder.asc(root.get("dmsn")));
+        List<DmDocument> dmEscalationList = session.createQuery(criteria).getResultList();
+        return dmEscalationList;
+    }
+    
+    public List<DmChildDocs> getDmChildDocumentList(long dmsn, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<DmChildDocs> criteria = builder.createQuery(DmChildDocs.class);
+        Root<DmChildDocs> root = criteria.from(DmChildDocs.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("dmsn"), dmsn));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<DmChildDocs> dmChildDocumentList = session.createQuery(criteria).list();
+        return dmChildDocumentList;
+    }
+
     public List<DmAppr> getDmApprovalsList ( String businessUnit, long dmsn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria( DmAppr.class );
@@ -1586,11 +1689,16 @@ public List<String> getPartsByDoc(long dmsn, String busUnit) {
         List<DmAppr> list = (List<DmAppr>) ca.list();
         if ( list == null ) {
             list = new ArrayList<>();
+
+
+
+
         }
+
         return list;
     }
    
-        public List<DmCustomersDTO> getDmCustomerList(long dmPk, String businessUnit) {
+    public List<DmCustomersDTO> getDmCustomerList(long dmPk, String businessUnit) {
 
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT G_DM_CUSTOMER_REL.DM_DOCUMENT_PK, \n"
@@ -1723,4 +1831,5 @@ public List<String> getPartsByDoc(long dmsn, String busUnit) {
         DmDocument dmDocument =(DmDocument) session.createQuery(criteria).uniqueResult();
         return dmDocument;
     }
+
 }

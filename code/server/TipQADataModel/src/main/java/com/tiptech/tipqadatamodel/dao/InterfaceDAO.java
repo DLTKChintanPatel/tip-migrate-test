@@ -1,4 +1,4 @@
-// LINT_TAG 2AD9C406CD0FF7E1E7141F82EB1DBD5258AF11BEF6DE17B0ED185BD943ECED31
+// LINT_TAG 8FA2E4D6BC0EDFECC3B011219762766A9738A3773B5173E16BB146E6C5E7CB0C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,13 +6,16 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GHostInfo;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
+import org.apache.commons.lang.StringUtils;
 //import javax.persistence.criteria.CriteriaBuilder;
 //import javax.persistence.criteria.CriteriaQuery;
 //import javax.persistence.criteria.Predicate;
@@ -24,6 +27,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -50,27 +54,30 @@ public class InterfaceDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GInterfaceProfile.class);
         cr.add(Restrictions.eq("profileName", profileName));
-        GInterfaceProfile interfaceProfile = (GInterfaceProfile) cr.uniqueResult();
-        return interfaceProfile;
+        GInterfaceProfile response = (GInterfaceProfile) cr.uniqueResult();
+        return response;
     }
 
-    public List<GInterfaceProfile> getInterfaceProfiles() {
+    public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) {
+        StringBuilder sql = new StringBuilder(1024);
+		sql.append("select B.BUSINESS_UNIT, P.* ");
+		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
+		sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
+		sql.append("  and B.PROFILE_NAME = :profileName");
+		sql.append("  and B.BUSINESS_UNIT = :businessUnit");
+		
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GInterfaceProfile.class);
-        List<GInterfaceProfile> interfaceProfiles = (List<GInterfaceProfile>) cr.list();
-        return interfaceProfiles;
-    }
-
-    public List<GInterfaceProfileBu> getInterfaceProfileBu(String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GInterfaceProfileBu.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<GInterfaceProfileBu> profiles = (List<GInterfaceProfileBu>) cr.list();
-        return profiles;
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("profileName", profileName);
+        query.setParameter("businessUnit", businessUnit);
+        Object queryResult = query.uniqueResult();
+        InterfaceProfileToBuDTO response = new InterfaceProfileToBuDTO((Object[]) queryResult);
+        return response;
     }
 
     public List<InterfaceProfileToBuDTO> getInterfaceProfiles(String businessUnit) {
-
+        List<InterfaceProfileToBuDTO> response = new ArrayList();
+        
         StringBuilder sql = new StringBuilder(1024);
 		sql.append("select B.BUSINESS_UNIT, P.* ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
@@ -81,8 +88,13 @@ public class InterfaceDAO {
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
 
-        List<InterfaceProfileToBuDTO> interfaceProfileList = (List<InterfaceProfileToBuDTO>) query.list();
-        return interfaceProfileList;
+        List<Object[]> profiles = query.list();
+        for (Object[] queryResult : profiles) {
+            InterfaceProfileToBuDTO dto = new InterfaceProfileToBuDTO(queryResult);
+            response.add(dto);
+        }    
+
+        return response;
     }
     
     //hibernate doesn't load composite key elements in interfaceProfileBuRoot and throw
@@ -110,6 +122,21 @@ public class InterfaceDAO {
 //        return interfaceProfileList;
 //    }
     
+    public List<GInterfaceProfile> getInterfaceProfiles() {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GInterfaceProfile.class);
+        List<GInterfaceProfile> response = (List<GInterfaceProfile>) cr.list();
+        return response;
+    }
+
+    public List<GInterfaceProfileBu> getInterfaceProfileBu(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GInterfaceProfileBu.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<GInterfaceProfileBu> response = (List<GInterfaceProfileBu>) cr.list();
+        return response;
+    }
+
     public Boolean saveInterfaceProfile(InterfaceProfileRequestDTO request, String revisedBy) throws SQLException {
         
         Boolean response = false;
@@ -152,4 +179,28 @@ public class InterfaceDAO {
         return response;
     }
 
+    public List<String> getMrpTypes() {
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session
+                .createCriteria(GHostInfo.class)
+                .setProjection(Projections.distinct(Projections.property("mrpType")));
+        
+        List<String> qryResults = cr.list();
+        return qryResults;
+    }
+
+    public List<String> getMrpVersions(String mrpType) {
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session
+                .createCriteria(GHostInfo.class)
+                .setProjection(Projections.distinct(Projections.property("mrpVersion")))
+                .add(Restrictions.eq("mrpType", StringUtils.upperCase(mrpType)));
+                
+        List<String> qryResults = cr.list();
+        return qryResults;
+    }
+
+    
 }

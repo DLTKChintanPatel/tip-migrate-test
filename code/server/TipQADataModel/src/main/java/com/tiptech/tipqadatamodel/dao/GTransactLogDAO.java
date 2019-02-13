@@ -61,21 +61,21 @@ public class GTransactLogDAO extends BaseDAO{
 //        }
          
             
-            if (req.getRequest() !=null) {
-                cr.add(Restrictions.like("request", req.getRequest()));
-            }
-            
-            if (req.getResponse() !=null) {
-                cr.add(Restrictions.like("response", req.getResponse()));
-            }
-            
+//            if (req.getRequest() !=null) {
+//                cr.add(Restrictions.like("request", req.getRequest()));
+//            }
+//            
+//            if (req.getResponse() !=null) {
+//                cr.add(Restrictions.like("response", req.getResponse()));
+//            }
+//            
            
              
               if (!StringHelper.isNullorEmpty(req.getOperation())) {
             if (req.getOperation().contains("%") || req.getOperation().contains("_")) {
                 cr.add(Restrictions.like("operation", req.getOperation()));
             } else {
-                cr.add(Restrictions.eq("toolNum", req.getOperation()));
+                cr.add(Restrictions.eq("operation", req.getOperation()));
             }
         }
              
@@ -109,6 +109,10 @@ public class GTransactLogDAO extends BaseDAO{
         public List<GTransactLog> getGTransactLog(String LoginId,List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GTransactLog.class);
+        String fromDate="7-FEB-2019";
+        String toDate="13-FEB-2019";
+       // String query = "Select * from G_TRANSACT_LOG where TRANSACT_DATE between"+fromDate+" AND "+ toDate;
+        String query = "Select * from G_TRANSACT_LOG where TRANSACT_DATE between '7-FEB-2019' AND '13-FEB-2019'";
         //cr.add(Restrictions.eq("deptNum", DeptNum));
         cr.add(Restrictions.eq("loginId", LoginId));
         cr.add(Restrictions.in("businessUnit", businessUnits));
@@ -117,5 +121,3 @@ public class GTransactLogDAO extends BaseDAO{
     }
         
 }
-        
-

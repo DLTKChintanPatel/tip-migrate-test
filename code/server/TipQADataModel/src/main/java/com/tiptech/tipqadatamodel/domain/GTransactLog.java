@@ -1,4 +1,4 @@
-// LINT_TAG 3894DCCD49A9B9D136A3729909DCC755DA7796A1DDB448FAAEF25081CB0278B9
+// LINT_TAG 2A27754B37094883CEAD8C0976E22072A7E1507414753A1AAFA832815D7270B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,17 +6,20 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-import static java.lang.Math.log;
-import static java.rmi.server.LogStream.log;
+//import static java.lang.Math.log;
+//import static java.rmi.server.LogStream.log;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.sql.Clob;
-import java.sql.SQLException;
+
 import java.util.Date;
-import javax.persistence.Basic;
-import javax.persistence.Column;
-import javax.persistence.FetchType;
 import javax.persistence.Lob;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+//import javax.persistence.Basic;
+//import javax.persistence.Column;
+//import javax.persistence.FetchType;
+//import javax.persistence.Lob;
 
 /**
  *
@@ -24,21 +27,29 @@ import org.apache.logging.log4j.Logger;
  */
 public class GTransactLog extends DomainBase {
     
-     final static Logger log = LogManager.getLogger(GTransactLog.class);
+//     final static Logger log = LogManager.getLogger(GTransactLog.class);
 
     private long transactId;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date transactDate;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date fromDate;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date toDate;
     private String loginId;
     private String businessUnit;
 
     @Lob
-    @Basic(fetch = FetchType.EAGER)
-    @Column(name = "REQUEST", columnDefinition = "CLOB", nullable = true)
-    private Clob request;
+//    @Basic(fetch = FetchType.EAGER)
+//    @Column(name = "REQUEST", columnDefinition = "CLOB", nullable = true)
+     private Clob request;
 
     @Lob
-    @Basic(fetch = FetchType.EAGER)
-    @Column(name = "RESPONSE", columnDefinition = "CLOB", nullable = true)
+//    @Basic(fetch = FetchType.EAGER)
+//    @Column(name = "RESPONSE", columnDefinition = "CLOB", nullable = true)
     private Clob response;
     private String operation;
     private String userType;
@@ -81,7 +92,7 @@ public class GTransactLog extends DomainBase {
     }
 
     public void setRequest(Clob request) {
-        tryClob2String(request);
+        //tryClob2String(request);
         this.request = request;
     }
 
@@ -90,7 +101,7 @@ public class GTransactLog extends DomainBase {
     }
 
     public void setResponse(Clob response) {
-        tryClob2String(response);
+        //tryClob2String(response);
         this.response = response;
     }
 
@@ -117,6 +128,23 @@ public class GTransactLog extends DomainBase {
     public void setSourceKey(String sourceKey) {
         this.sourceKey = sourceKey;
     }
+    
+     public Date getFromDate() {
+        return fromDate;
+    }
+
+    public void setFromDate(Date fromDate) {
+        this.fromDate = fromDate;
+    }
+
+    public Date getToDate() {
+        return toDate;
+    }
+
+    public void setToDate(Date toDate) {
+        this.toDate = toDate;
+    }
+    
 
 //    public static String clobStringConversion(Clob clb) throws IOException, SQLException
 //     {
@@ -134,27 +162,52 @@ public class GTransactLog extends DomainBase {
 //     
 //       return str.toString();
 //     } 
-    public static final String tryClob2String(final Object value) {
-        final Clob clobValue = (Clob) value;
-        String result = null;
+    
+//    public static final String tryClob2String(final Object value) {
+//        final Clob clobValue = (Clob) value;
+//        String result = null;
+//
+//        try {
+//            final long clobLength = clobValue.length();
+//            result = clobValue.getSubString(1, (int) clobValue.length());
+//
+//        } catch (SQLException e) {
+//            log.error("tryClob2String ERROR: {}", e);
+//        } finally {
+//            if (clobValue != null) {
+//                try {
+//                    clobValue.free();
+//                } catch (SQLException e) {
+//                    log.error("CLOB FREE ERROR: {}", e);
+//                }
+//            }
+//        }
+//
+//        return result;
+//    }
+    
+// private String clobToString(Clob data) {
+//    StringBuilder sb = new StringBuilder();
+//    try {
+//        Reader reader = data.getCharacterStream();
+//        BufferedReader br = new BufferedReader(reader);
+//
+//        String line;
+//        while(null != (line = br.readLine())) {
+//            sb.append(line);
+//        }
+//        br.close();
+//    } catch (SQLException e) {
+//        e.printStackTrace();
+//    } catch (IOException e) {
+//        e.printStackTrace();
+//        // handle this exception
+//    }
+//    return sb.toString();
+//}
 
-        try {
-            final long clobLength = clobValue.length();
-            result = clobValue.getSubString(1, (int) clobValue.length());
+   
 
-        } catch (SQLException e) {
-            log.error("tryClob2String ERROR: {}", e);
-        } finally {
-            if (clobValue != null) {
-                try {
-                    clobValue.free();
-                } catch (SQLException e) {
-                    log.error("CLOB FREE ERROR: {}", e);
-                }
-            }
-        }
-
-        return result;
-    }
+ 
 
 }

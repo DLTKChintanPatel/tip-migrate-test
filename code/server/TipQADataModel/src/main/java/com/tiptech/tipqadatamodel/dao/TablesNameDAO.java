@@ -1,4 +1,4 @@
-// LINT_TAG 6A17FA3D31DDF49ACB2998A0B7FD792D0AA14150033865DD80DFFEE395E007ED
+// LINT_TAG BFDE10942F054B8EE009885D11D672ABA3928E1D791215D4DD3B57150CE793B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
@@ -7,6 +7,7 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.sql.Blob;
+import java.sql.Clob;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.PreparedStatement;
@@ -113,12 +114,16 @@ public class TablesNameDAO {
                     //OpenCsv does not handle Blob fields, so we need to convert them to a string
                     if ("BLOB".equals(rsmd.getColumnTypeName(i + 1))) {
                         Blob blobDbData = rset.getBlob(i + 1);
-                        int blobLength = (int) blobDbData.length();
-                        byte[] blobByteData = blobDbData.getBytes(1, blobLength);
-                        blobDbData.free();
-                        Base32 encoder = new Base32();
-                        String encodedBlob = encoder.encodeToString(blobByteData);
-                        arr[i] = encodedBlob;
+                        if (blobDbData != null) {
+                            int blobLength = (int) blobDbData.length();
+                            byte[] blobByteData = blobDbData.getBytes(1, blobLength);
+                            blobDbData.free();
+                            Base32 encoder = new Base32();
+                            String encodedBlob = encoder.encodeToString(blobByteData);
+                            arr[i] = encodedBlob;
+                        } else {
+                            arr[i] = "";
+                        }
                     } else {
                         arr[i] = rset.getString(i + 1);
                     }
@@ -141,13 +146,16 @@ public class TablesNameDAO {
 
     }
     
-    public void readCSVSaveToDatabse(String fileName) {
+    public void readCSVSaveToDatabse(String fileName, String businessUnit) {
         
         try {
-             SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
+            SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
             Connection connection = sessionImpl.connection();
+            DatabaseMetaData databaseMetaData = connection.getMetaData();
+            String schemaName = connection.getSchema();
+            String catalogName = connection.getCatalog();
             //Reading csv file
-            File file = new File("D:\\pankaj\\Personal\\"+fileName+".csv");
+            File file = new File("C:\\TipQA\\csvFiles\\"+fileName+".csv");
          //   File file = new File("D:\\pankaj\\Personal\\GT_COMM_CRIT.csv");
             //Reading file at once
             //CSVReader reader = new CSVReader
@@ -158,19 +166,39 @@ public class TablesNameDAO {
             //Read table name from CSV file
             record = reader.readNext();
             String tableName = null;
-            for (String table : record) {
-                tableName = table;
-            //    break;
+            if(record.length > 0) {
+                tableName = record[0];
             }
-            //Make trigger column like PK
-            String columnWithTrigger=tableName+"_PK";
+            String columnWithTrigger = "";
+            //get list of primary key fields for the table
+            ResultSet primaryKeys = databaseMetaData.getPrimaryKeys(catalogName, schemaName, tableName);
+            int numPrimaryKeyFields = 0;
+            while (primaryKeys.next()) {
+                numPrimaryKeyFields++;
+                columnWithTrigger = primaryKeys.getString("COLUMN_NAME");
+            }
+            //if there is 0 or more than 1 primary key field, there are no auto-incremented fields
+            if (numPrimaryKeyFields != 1) {
+                columnWithTrigger = "";
+            }
             //Read Column name form CSV file  
             record = reader.readNext();
             
             //DatabaseMetaData databaseMetaData = connection.getMetaData();
             // ResultSet result = databaseMetaData.getColumns(null, null, tableName,null);
             Statement stmt = connection.createStatement();
-            ResultSet rset = stmt.executeQuery("SELECT * FROM " + tableName);
+            ResultSet rset = stmt.executeQuery("SELECT * FROM " + tableName + " WHERE BUSINESS_UNIT = '" + businessUnit + "' ");
+            int numRecords = 0;
+            while (rset.next()) {
+                numRecords++;
+            }
+            if (numRecords > 0) {
+                rset.close();
+                stmt.close();
+                connection.close();
+                reader.close();
+                return;                
+            } 
             // ResultSet rset = stmt.executeQuery("select * from GT_COMM_TO_CRIT where BUSINESS_UNIT='DEM'");
             ResultSetMetaData rsmd = rset.getMetaData();
             int columnCount = rsmd.getColumnCount();
@@ -216,15 +244,19 @@ public class TablesNameDAO {
                     // Read the record 
                     String csvData = record[j];
                     
+                    if (("BUSINESS_UNIT".equals(columnName)) && (businessUnit != null)){
+                        csvData = businessUnit;
+                    }
+                    
                     if(columnWithTrigger.equals(columnName)){
                       Pstmt.setInt(i, 0);  
                     }
                     else{
                     switch (columnType) {
-                        case "VARCHAR2":
+                        case "VARCHAR2": case "NVARCHAR":
                             Pstmt.setString(i, csvData);
                             break;
-                        case "NUMBER":
+                        case "NUMBER": case "NUMERIC":
                             Integer number=convertToInt(csvData);
                             if(number==null){
                                 Pstmt.setObject(i,number);
@@ -233,7 +265,7 @@ public class TablesNameDAO {
                             }
                             //int result = Integer.parseInt(csvData);                            
                             break;
-                        case "DATE":
+                        case "DATE": case "DATETIME":
                             if("null".equals(csvData)){
                               // Date date =null; 
                                Pstmt.setDate(i, null); 
@@ -243,6 +275,23 @@ public class TablesNameDAO {
                             Date date = convertDate(strDate);
                             java.sql.Date dat=new java.sql.Date(date.getTime());
                             Pstmt.setDate(i,dat);
+                            }
+                            break;
+                        case "CLOB":
+                            Clob clobData = connection.createClob();
+                            clobData.setString(1, csvData);
+                            Pstmt.setClob(i, clobData);
+                            break;
+                        case "BLOB":
+                            if("null".equals(csvData)){
+                                Pstmt.setObject(i, csvData);                                  
+                            } else {
+                                Blob blobData = connection.createBlob();  
+                                String encodedBlob = csvData;
+                                Base32 encoder = new Base32();
+                                byte[] blobByteData = encoder.decode(encodedBlob);
+                                blobData.setBytes(1, blobByteData);
+                                Pstmt.setBlob(i, blobData);                                
                             }
                             break;
                         default:

@@ -1,4 +1,4 @@
-// LINT_TAG B9943AB02F8E654BDF8B1CBA7D54EF57B12CC17268DB1746C1CB3AE24F822A16
+// LINT_TAG 2F5E2960F2E73D4A85DB983029B26A465B7347C76267A2F4852D80F42440308C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -572,7 +572,47 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("G_VENDOR.V_NAME, \n");
             sql.append("G_CUSTOMER.CUSTOMER_NAME, \n");
             sql.append( "G_ITEM_MASTER.PART_DESC, \n" );
-            sql.append( "G_ITEM_MASTER.PART_IS_ON_HOLD" );
+            sql.append( "G_ITEM_MASTER.PART_IS_ON_HOLD, \n");
+            sql.append("(SELECT SUM(CA_AGING.DELAY_MIN) FROM CA_AGING WHERE CA_AGING.CASN = CORRECT.CASN AND CA_AGING.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT) AS TOTAL_DELAY_MIN, \n");
+            sql.append("CALINE_D.CA_LETTER AS CALINE_D_CA_LETTER, \n");
+            sql.append("CALINE_D.CA_CATEGORY, \n");
+            sql.append("CA_CATEGORY.CA_CATEGORY_DESC, \n");
+            sql.append("CALINE_D.PROCESS_CODE, \n");
+            sql.append("G_PROCESS_CODES.PROCESS_DESC, \n");
+            sql.append("CALINE_D.DEFECT_LOCATION, \n");
+            sql.append("CALINE_D.D2_PROBLEM_DEFINED, \n");
+            sql.append("CALINE_D.ERA_IMPLEMENTED, \n");
+            sql.append("CALINE_D.ERA_PERFORMED_BY, \n");
+            sql.append("CALINE_D.DATE_ERA_COMPLETE, \n");
+            sql.append("CALINE_D.CONTAIN_IMPLEMENTED, \n");
+            sql.append("CALINE_D.CONTAIN_PERFORMED_BY, \n");
+            sql.append("CALINE_D.DATE_CONTAIN_COMPLETE, \n");
+            sql.append("CALINE_D.DATE_CONTAINMENT_DUE, \n");
+            sql.append("CALINE_CA_CO.CA_LETTER AS CALINE_CA_CO_CA_LETTER, \n");
+            sql.append("CALINE_CA_CO.CAUSE_CODE, \n");
+            sql.append("G_CAUSE_CODES.CAUSE_LONG_DESC, \n");
+            sql.append("CALINE_CA_CO.CORRECT_CODE, \n");
+            sql.append("G_CA_CODE.CORRECT_LONG_DESC, \n");
+            sql.append("CALINE_CA_CO.ACTION_DUE_DATE, \n");
+            sql.append("CALINE_CA_CO.COST_OF_QUALITY, \n");
+            sql.append("CALINE_CA_CO.DETAIL_TASK_PLAN_REQ, \n");
+            sql.append("CALINE_CA_CO.PREVENTIVE_ACTION, \n");
+            sql.append("CALINE_CA_CO.CORRECTIVE_ACTION, \n");
+            sql.append("CALINE_CA_CO.FIRST_PASS_YIELD, \n");
+            sql.append("CALINE_CA_CO.FIRST_PASS_APPROVAL_DATE, \n");
+            sql.append("CALINE_CA_CO.RCA_DEFINED, \n");
+            sql.append("CALINE_CA_CO.RCA_PERFORMED_BY, \n");
+            sql.append("CALINE_CA_CO.DATE_RCA_DEFINED, \n");
+            sql.append("CALINE_CA_CO.PCA_DEFINED, \n");
+            sql.append("CALINE_CA_CO.PCA_PERFORMED_BY, \n");
+            sql.append("CALINE_CA_CO.DATE_PCA_DEFINED, \n");
+            sql.append("CALINE_CA_CO.HUMAN_FACTOR_CONTRIBUTION, \n");
+            sql.append("CALINE_CA_CO.HUMAN_FACTOR_CATEGORY, \n");
+            sql.append("CALINE_CA_CO.SUBTIER_SUPPLIER, \n");
+            sql.append("CALINE_CLS.CA_LETTER AS CALINE_CLS_CA_LETTER, \n");
+            sql.append("CALINE_CLS.TEAM_RECOGNIZED, \n");
+            sql.append("CALINE_CLS.TEAM_RECOGNIZED_BY, \n");
+            sql.append("CALINE_CLS.DATE_TEAM_RECOGNIZED \n");
             
             // handle selection additions here
             for(SelectDTO s : selects) {
@@ -588,6 +628,9 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sql.append(join);
                 sql.append("\n");
             }
+            sql.append("LEFT JOIN CALINE_D CALINE_D ON CORRECT.CASN = CALINE_D.CASN AND CALINE_D.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+            sql.append("LEFT JOIN CALINE_CA_CO CALINE_CA_CO ON CORRECT.CASN = CALINE_CA_CO.CASN AND CALINE_D.CA_LETTER = CALINE_CA_CO.CA_LETTER AND CALINE_CA_CO.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+            sql.append("LEFT JOIN CALINE_CLS CALINE_CLS ON CORRECT.CASN = CALINE_CLS.CASN AND CALINE_D.CA_LETTER = CALINE_CLS.CA_LETTER AND CALINE_CLS.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (CORRECT.CA_WHO_RESP = AC_IDS1.LOGINID) \n");
             sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (CORRECT.CA_INSPECTOR = AC_IDS2.LOGINID) \n");
             sql.append("LEFT JOIN G_VENDOR ON (CORRECT.CA_SUPPLIER = G_VENDOR.V_NUMBER) \n");
@@ -595,6 +638,10 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("LEFT JOIN G_CUSTOMER ON (CORRECT.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
             sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (CORRECT.BUSINESS_UNIT, '')) \n");
             sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = CORRECT.CA_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n" );
+            sql.append("LEFT JOIN CA_CATEGORY CA_CATEGORY ON CALINE_D.CA_CATEGORY = CA_CATEGORY.CA_CATEGORY AND CA_CATEGORY.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+            sql.append("LEFT JOIN G_PROCESS_CODES G_PROCESS_CODES ON CALINE_D.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE AND G_PROCESS_CODES.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+            sql.append("LEFT JOIN G_CAUSE_CODES G_CAUSE_CODES ON CALINE_CA_CO.CAUSE_CODE = G_CAUSE_CODES.CAUSE_CODE AND G_CAUSE_CODES.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+            sql.append("LEFT JOIN G_CA_CODE G_CA_CODE ON CALINE_CA_CO.CORRECT_CODE = G_CA_CODE.CORRECT_CODE AND G_CA_CODE.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append(" WHERE (CORRECT.CA_TYPE IN (:caTypes))\n");
             sql.append(" AND (CORRECT.CA_STATUS <> 'VD') \n");
             sql.append(" AND (CORRECT.BUSINESS_UNIT = :businessUnit) \n");
@@ -691,11 +738,52 @@ public class CorrectiveActionDAO extends BaseDAO {
                 ca.setCustomerName((String) item[55]);
                 ca.setPartDescription((String) item[56]);
                 ca.setPartOnHold((String) item[57]);
+                ca.setTotalDelayMin(!isNull(item[58]) ? Long.valueOf(((Number)item[58]).toString()) : 0);
+                
+                ca.setNewCaLetter((String) item[59]);
+                ca.setCaCategory((String) item[60]);
+                ca.setCaCategoryDesc((String) item[61]);
+                ca.setProcessCode((String) item[62]);
+                ca.setProcessDesc((String) item[63]);
+                ca.setDefectLocation((String) item[64]);
+                ca.setD2ProblemDefined((String) item[65]);
+                ca.setEraImplemented((String) item[66]);
+                ca.setEraPerformedBy((String) item[67]);
+                ca.setDateEraComplete((Date) item[68]);
+                ca.setContainImplemented((String) item[69]);
+                ca.setContainPerformedBy((String) item[70]);
+                ca.setDateContainComplete((Date) item[71]);
+                ca.setDateContainmentDue((Date) item[72]);
+                ca.setWcaCaLetter((String) item[73]);
+                ca.setCauseCode((String) item[74]);
+                ca.setCauseLongDesc((String) item[75]);
+                ca.setCorrectCode((String) item[76]);
+                ca.setCorrectLongDesc((String) item[77]);
+                ca.setActionDueDate((Date) item[78]);
+                ca.setCostOfQuality(!isNull(item[79]) ? new BigDecimal(((Number)item[79]).toString()) : null);
+                ca.setDetailTaskPlanReq((String) item[80]);
+                ca.setPreventiveAction((String) item[81]);
+                ca.setCorrectiveAction((String) item[82]);
+                ca.setFirstPassYield((String) item[83]);
+                ca.setFirstPassApprovalDate((Date) item[84]);
+                ca.setRcaDefined((String) item[85]);
+                ca.setRcaPerformedBy((String) item[86]);
+                ca.setDateRcaDefined((Date) item[87]);
+                ca.setPcaDefined((String) item[88]);
+                ca.setPcaPerformedBy((String) item[89]);
+                ca.setDatePcaDefined((Date) item[90]);
+                ca.setHumanFactorContribution((String) item[91]);
+                ca.setHumanFactorCategory((String) item[92]);
+                ca.setSubtierSupplier((String) item[93]);
+                ca.setWclCaLetter((String) item[94]);
+                ca.setTeamRecognized((String) item[95]);
+                ca.setTeamRecognizedBy((String) item[96]);
+                ca.setDateTeamRecognized((Date) item[97]);
                 
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 57;
+                    int i = 97;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();

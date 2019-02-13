@@ -1,4 +1,4 @@
-// LINT_TAG E007AA8A2C4A4451ED5B3C36FB355F968DD9375EC0806EF0790D34D3559D9AA9
+// LINT_TAG B34C98F622AA4DD40AED4A2CD926E63FB2CE0442D84CE5C58155EB4AFE43C2DA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,7 +40,7 @@ public class WorkDayController {
 
     @Autowired
     private WorkDaysService workDaysService;
-    
+   
     @Loggable
     @RequestMapping(value = "/getNextDateInRange", method = RequestMethod.PUT)
     public DateResponseDTO getNextDateInRange(@RequestBody DateRequestDTO request) {

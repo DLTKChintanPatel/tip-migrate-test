@@ -15,17 +15,24 @@ import java.util.List;
  */
 public class GTransactLogResponseListDTO extends BaseDTO{
     
-    private List<GTransactLog> gtransactLogList;
+    private List<GTransactLogResponseDTO> gtransactLogList;
+  
 
-    public List<GTransactLog> getGtransactLogList() {
+//    public List<GTransactLog> getGtransactLogList() {
+//        return gtransactLogList;
+//    }
+//
+//    public void setGtransactLogList(List<GTransactLog> gtransactLogList) {
+//        this.gtransactLogList = gtransactLogList;
+//    }
+
+    public List<GTransactLogResponseDTO> getGtransactLogList() {
         return gtransactLogList;
     }
 
-    public void setGtransactLogList(List<GTransactLog> gtransactLogList) {
+    public void setGtransactLogList(List<GTransactLogResponseDTO> gtransactLogList) {
         this.gtransactLogList = gtransactLogList;
     }
-
-   
    
     
     

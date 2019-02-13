@@ -1,4 +1,4 @@
-// LINT_TAG 9DF1D94516F610FC0718DBB6C63D875FEFDD6F8826B28B7D4CF84946E3BDA133
+// LINT_TAG 86E45CE44F2ECE83D35FDFDBBEFF2EA64E1F6BF03D86FF556B816CC5633CFD1C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,9 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.DMCatToApprovalsListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DMCatToApprovalsUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DMCatToApprovalsUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMCategoryUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmCategoryDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmCategoryUpdateResponseDTO;
@@ -22,7 +25,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -84,24 +86,41 @@ public class DMCategoryController {
         }
         return response;
     }
-//#END DM CATEGORY CRUDE
+    //#END DM CATEGORY CRUDE
 
-    @RequestMapping(value = "dm/getDmCategoryList", method = RequestMethod.PUT)
-    public @ResponseBody
-    DMCategoryListResponseDTO getDmCategoryList() {
-        DMCategoryListResponseDTO response = null;
+
+    @RequestMapping(value = "dm/getDMCatToApprovalList", method = RequestMethod.PUT)
+    public DMCatToApprovalsListResponseDTO getDMCatToApprovalList(@RequestBody DMCategoryRequestDTO req) {
+        DMCatToApprovalsListResponseDTO response = null;
         try {
-            response = dmCategoryService.getDmCategoryList();
-        } catch (Exception e) {
+            if (req != null && req.validate()) {
+                response = dmCategoryService.getDMCatToApprovalList(req);
+            }
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
-            response = new DMCategoryListResponseDTO();
+            response = new DMCatToApprovalsListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-
         return response;
     }
-
+    
+    @RequestMapping(value = "dm/updateDMCatToApproval", method = RequestMethod.PUT)
+    public DMCatToApprovalsUpdateResponseDTO updateDMCatToApproval(
+            @RequestBody DMCatToApprovalsUpdateRequestDTO req) {
+        DMCatToApprovalsUpdateResponseDTO response = new DMCatToApprovalsUpdateResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = dmCategoryService.updateDMCatToApprovals(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "dm/deleteDMCatToApprovalRecord", method = RequestMethod.PUT)
     public ResultDTO deleteDMCatToApprovalRecord(@RequestBody DmCatToApprovalsRequestDTO request) {
         ResultDTO response = new ResultDTO();

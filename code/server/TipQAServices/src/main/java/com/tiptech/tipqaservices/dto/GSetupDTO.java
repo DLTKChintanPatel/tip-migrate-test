@@ -1,10 +1,9 @@
-// LINT_TAG D0EA32E95C350E35E0BE57713D134DCBBE71D769097F0B3DCDD2862C7B9809CC
+// LINT_TAG AD8A79E774F0F6D71F8512268574C1581C29A2613DDC0CED060C6E145FB3251B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -13,10 +12,10 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
-
+import java.util.List;
 
 public class GSetupDTO extends BaseDTO {
-    
+
     private long gsetupSn;
     private String menuHeading;
     private String companyId;
@@ -25,8 +24,8 @@ public class GSetupDTO extends BaseDTO {
     private String companyAdd2;
     private String companyAdd3;
     private String location;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date revisionDate;
     private String revisedBy;
     private String dbType;
@@ -63,7 +62,9 @@ public class GSetupDTO extends BaseDTO {
     private Short maxLoginComputers;
     private String overrideSsoForTi;
     private Long clientEnabledModules;
-    
+    private List<GSetupModule> clientModuleList;
+    private LicenseResponseDTO licenseInfo;
+
     //For update only
     private String loginId;
     private boolean isClientEnabledModuleUpdating;
@@ -414,6 +415,14 @@ public class GSetupDTO extends BaseDTO {
         this.clientEnabledModules = clientEnabledModules;
     }
 
+    public List<GSetupModule> getClientModuleList() {
+        return clientModuleList;
+    }
+
+    public void setClientModuleList(List<GSetupModule> clientModuleList) {
+        this.clientModuleList = clientModuleList;
+    }
+
     public String getCommentsText() {
         return commentsText;
     }
@@ -452,6 +461,14 @@ public class GSetupDTO extends BaseDTO {
 
     public void setDbVersionInfo(String dbVersionInfo) {
         this.dbVersionInfo = dbVersionInfo;
+    }
+
+    public LicenseResponseDTO getLicenseInfo() {
+        return licenseInfo;
+    }
+
+    public void setLicenseInfo(LicenseResponseDTO licenseInfo) {
+        this.licenseInfo = licenseInfo;
     }
 
 }

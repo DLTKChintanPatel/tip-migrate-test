@@ -1,4 +1,4 @@
-// LINT_TAG CDEDCC3FDDDDB34DF8CBB7FB9A7857A72F5EFB5A5143E1DD44AE753DA3D32580
+// LINT_TAG E554E2F697A823B6B944D3A716A73D3AE792BD20624E49194149A67A265C5350
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,7 +55,6 @@ import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterSaveUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.TmpersonnelJobDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.EmployeeToSkillRelationHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelRequestDTO;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelResponseDTO;
@@ -810,9 +809,11 @@ public class TrainingManagementService {
         return response;
     }
     
-    public TmPersonnelMasterQueryListResponseDTO getPersonnelMasterQueryResultList(TmPersonnelMasterQueryListRequestDTO req) {
+    public TmPersonnelMasterQueryListResponseDTO getPersonnelMasterQueryResultList(TmPersonnelMasterQueryListRequestDTO req) throws Exception {
         TmPersonnelMasterQueryListResponseDTO response = new TmPersonnelMasterQueryListResponseDTO();
-        List<TmPersonnelDTO> tmPersonnelDTOList =  trainingManagementDAO.getPersonnelMasterQueryResult(req);
+        TmPwadmin tmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), TmPwadmin.class);
+        //TODO: Get personnel ID. Need to ask Jim
+        List<TmPersonnelDTO> tmPersonnelDTOList =  trainingManagementDAO.getPersonnelMasterQueryResult(req, tmPwadmin.getPersonnelAccess(), req.getBusinessUnit(), userInfo.getLoginId(), null, userInfo.getDeptResp());
         if(tmPersonnelDTOList.size() > 0){
             List<TmPersonnelDTO> resultList = new ArrayList<>();
             for(TmPersonnelDTO tmPersonnelDTO: tmPersonnelDTOList){
@@ -871,7 +872,7 @@ public class TrainingManagementService {
                 BeanUtils.copyProperties(req.getTmpersonnelJobDTO().get(i), tmPersonnelBumJob);
                 trainingManagementDAO.deleteObject(tmPersonnelBumJob);
             }
-            if(StringHelper.isNullorEmpty(response.getMessage())) {
+            if(isNullorEmpty(response.getMessage())) {
                 List<TmpersonnelJobDTO> tmpersonnelJobDTOList = trainingManagementDAO.getTmPersonnelBumJob(req.getPisn(), req.getBusinessUnit());
                 response.setTmpersonnelJobDTO(tmpersonnelJobDTOList);
             }   
@@ -902,8 +903,9 @@ public class TrainingManagementService {
         trainingManagementDAO.saveUpdateObject(tmPersonnelBum);
         TmPersonnelMasterQueryListRequestDTO tmPersonnelMasterQueryListRequestDTO = new TmPersonnelMasterQueryListRequestDTO();
         BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnelMasterQueryListRequestDTO);
+        TmPwadmin tmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), TmPwadmin.class);
         
-        List<TmPersonnelDTO> tmPersonnelDTOList =  trainingManagementDAO.getPersonnelMasterQueryResult(tmPersonnelMasterQueryListRequestDTO);
+        List<TmPersonnelDTO> tmPersonnelDTOList =  trainingManagementDAO.getPersonnelMasterQueryResult(tmPersonnelMasterQueryListRequestDTO,  tmPwadmin.getPersonnelAccess(), request.getBusinessUnit(), userInfo.getLoginId(), null, userInfo.getDeptResp());
         response.setTmPersonnelDTO(tmPersonnelDTOList);
         return response;
     }

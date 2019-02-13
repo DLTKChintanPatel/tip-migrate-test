@@ -1,4 +1,4 @@
-// LINT_TAG D66B8BA88A4CC36BA256C97AE6785A1AF71682587811A7A7B54C0D26A232EA1C
+// LINT_TAG 9ABEA4611419F13118F458627690A7831F3D17768E0A48C5F9B6EEF336B1CB65
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,6 +40,7 @@ public class IPInspectionResponseDTO extends BaseDTO {
     private List<String> userAcceptedWarnings;
     private ipDuplicateDTO duplicateWarning;
     private boolean isFromSfe;
+    private Boolean isInitiating;
     
     //added for for grid of processCode's
     private List<IpRecordToProcDTO> processCodeRel;
@@ -182,6 +183,14 @@ public class IPInspectionResponseDTO extends BaseDTO {
 
     public void setDuplicateWarning(ipDuplicateDTO duplicateWarning) {
         this.duplicateWarning = duplicateWarning;
+    }
+
+    public Boolean getIsInitiating() {
+        return isInitiating;
+    }
+
+    public void setIsInitiating(Boolean isInitiating) {
+        this.isInitiating = isInitiating;
     }
     
     
