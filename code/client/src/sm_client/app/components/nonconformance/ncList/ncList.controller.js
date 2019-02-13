@@ -1,4 +1,4 @@
-// LINT_TAG 802F8BF7E26372DE340DEEF09E66BD50813AB294221F5EFF537A22DE28D753E
+// LINT_TAG E211D2B4696694A825A7275AE3E29CDB8F010ECF09B865917B26D1FFF1EEE3B0
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -136,6 +136,7 @@ class NcListController extends NonconformanceController {
 
         $scope.$on('NC_RECORD_CHANGED', function () {
             self.changeSelectedRow();
+            self.loadNCTypeObject(self.domain.ncData.ncType, self.domain.ncData.ncTypeRev);
         });
 
         $scope.$on('SFE_RECORD_CHANGED', function () {
@@ -479,13 +480,32 @@ class NcListController extends NonconformanceController {
                     if (!data.message || data.messageType === 'INFO') {
                         self.domain.setNcData(data.data);
                         super.setHeaderInfo(data.data.ncRecord, this.parentScope);
-                        this.domain.setNcType(data.data.ncRecord.ncType);
-                        if (navigateToPage) {
-                            self.navigateToIdentificationTab(rowData);
-                        }
+                        self.loadNCTypeObject(data.data.ncRecord.ncType, data.data.ncRecord.ncTypeRev, navigateToPage, rowData);
+
                     }
                 });
         }
+    }
+
+    loadNCTypeObject(ncType, ncTypeRev, navigateToPage, rowData) {
+
+        let params = {
+            "typeCode":                   ncType,
+            "businessUnit":               this.userData.businessUnit,
+            "typeRev":                    ncTypeRev
+        };
+        this.dataService.nonconformanceGetNcType(params)
+        .then( data => {
+            $log.info( 'Received: ', data.data );
+            if ( data.data.message ) {
+                this.$state.go( 'error', { "data": data.data.message } );
+            } else {
+                this.domain.setNcType(data.data);
+                if (navigateToPage && rowData) {
+                    self.navigateToIdentificationTab(rowData);
+                }
+            }
+        });
     }
 
     loadSelectedListRow(selectedListRow) {
@@ -506,7 +526,7 @@ class NcListController extends NonconformanceController {
                     if (!data.message || data.messageType === 'INFO') {
                         this.domain.setNcData(data.data);
                         super.setHeaderInfo(data.data.ncRecord, this.parentScope);
-                        this.domain.setNcType(data.data.ncRecord.ncType);
+                        this.loadNCTypeObject(data.data.ncRecord.ncType, data.data.ncRecord.ncTypeRev);
                     }
                 });
         }

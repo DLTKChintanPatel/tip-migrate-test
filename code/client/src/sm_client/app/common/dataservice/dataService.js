@@ -1,4 +1,4 @@
-// LINT_TAG 543047E6413A9511F324F240E1315738AB481A80FC55E1EE6791BAC05DB01B
+// LINT_TAG B96FE51AEF9645A1ECD6723E2EB6901AEF11E23E69940207DB5B2881A08A5701
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6477,6 +6477,10 @@ class DataService {
 
     voidDocument(params) {
         return this.doPut('dm/voidDocument', params);
+    }
+
+    getDmRecord(params) {
+        return this.doPut('dm/get', params);
     }
 
     static factory($q, $http, restService) {
