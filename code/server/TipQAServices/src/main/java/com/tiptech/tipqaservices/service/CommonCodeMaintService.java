@@ -4988,7 +4988,7 @@ public class CommonCodeMaintService {
     public GTransactLogResponseListDTO getGTransactLog(GTransactLogRequestDTO req) {
         GTransactLogResponseListDTO response = new GTransactLogResponseListDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GTransactLog> gttrans = gtransactLogDAO.getOutTransactions(businessUnits, req);
+        List<GTransactLog> gttrans = gtransactLogDAO.getGTransactLog(businessUnits, req);
         List<GTransactLogResponseDTO> gttranslist = new ArrayList<>();
 
         for (GTransactLog gtTranlog : gttrans) {
