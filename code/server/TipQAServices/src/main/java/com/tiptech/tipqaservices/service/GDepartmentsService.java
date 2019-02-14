@@ -1,4 +1,4 @@
-// LINT_TAG 664BB089C5D5F5637456DB499D64AEFFC1E526D0E6B78BC64DD40FD65BC86A12
+// LINT_TAG 2A8089CD3FCCB0CB3A5F57AA0676D607BCA6320E73E396CE20599293059FAE82
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -214,9 +214,9 @@ public class GDepartmentsService {
     
     public boolean deleteGDepartmentToApproval(GDepartmentToAprovalRequestDTO request) throws Exception {
         boolean deleteResponse = false;
+        deleteResponse = gDepartmentsDAO.deleteGDeptToApproval(request.getGdepartmentToAprovalsPk());
         GDepartmentToAprovalsExt extension = gDepartmentToAprovalsDAO.getSingleDepartmentToApprovalExt(request.getGdepartmentToAprovalsPk());
         if(extension != null) {
-            deleteResponse = gDepartmentsDAO.deleteGDeptToApproval(request.getGdepartmentToAprovalsPk());
             gDepartmentToAprovalsDAO.deleteObject(extension);
         }
         return deleteResponse;
