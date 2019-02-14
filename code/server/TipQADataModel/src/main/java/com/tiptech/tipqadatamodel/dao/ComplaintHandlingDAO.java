@@ -1,4 +1,4 @@
-// LINT_TAG 7A682544D9C0AAD6D594478A54A88EA98392D2A0387CA424C72B7DD144A1BF21
+// LINT_TAG FF1D19C6C8DB56958220D15844AA63D3BF6CFCCA93216C5B00A065C43E0F154E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1802,24 +1802,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return response;
     }
 
-    public ChType saveUpdateChType(ChType chType) throws Exception {
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.saveOrUpdate(chType);
-            tx.commit();
-            session.close();
-            return chType;
-        } catch (IllegalArgumentException e) {
-            tx.rollback();
-            session.close();
-            Exception exception = new Exception(e);
-            throw exception;
-        } finally {
-            session.close();
-        }
+    public void saveUpdateChType(ChType chType) throws Exception {
+        saveOrUpdate(chType);
     }
 
     public ChType getChType(String chType, String businessUnit) {
