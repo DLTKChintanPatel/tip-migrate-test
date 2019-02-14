@@ -1,15 +1,20 @@
-// LINT_TAG 84709C933A12007A4BD65163A0C34860C7EC0CB9C0143E59090AB53315EA966B
 'use strict';
-import KeywordController from './Keyword.controller'
+
+import KeywordController from './keyword.controller';
 
 class KeywordStateController extends KeywordController {
-    constructor(dataService, keywordDomain, keywordService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
-        super('keyword', keywordService, dataService, $state, keywordDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(dataService, $state, $q, $scope,
+        keywordDomain, keywordService, $timeout, messageDialogBoxService) {
+
+        super('keyword', dataService, $state, $q, $scope,
+            keywordDomain, keywordService, $timeout, messageDialogBoxService);
+
         this.scope = $scope;
         this.activate();
-    }
 
-    activate(){
+        this.domain.resetDomain();
+    }
+    activate() {
         super.activate();
     }
 }

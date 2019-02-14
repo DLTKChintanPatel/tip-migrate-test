@@ -1,48 +1,53 @@
+
+<style>
+    label{
+        padding-left: 8px;
+    }
+</style>
 <div class=" white-bk" style="padding:20px">
     <div class="row">
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].KEYWORD}}">{{vm.vari[0].KEYWORD}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.keyword" ng-disabled="!vm.domain.newRecord || vm.readOnly"
-                    maxlength="20" capitalize="true"/>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].KEYWORD}}">{{vm.vari[0].KEYWORD}}</label>
+                <input type="text" class="form-control" ng-disabled="vm.disabledState.keyword"
+                    class="form-control input-sm" ng-model="vm.record.keyword" ng-change="vm.valueChanged()"
+                    capitalize="true">
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-2 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled="true" maxlength="3" />
+                <label class="wrap-lablel"
+                    ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled="true"
+                    ng-disabled="vm.disabledState.keyword" maxlength="3" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-12">
-                <div class="flex-box">
-            <div dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.readOnly'}, text: vm.vari[0].ALLOW_KEYWOTD_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS}"
-                ng-model='vm.record.appliesToDmViewer' ng-change="vm.valueChanged()" class="dx-check-box-font-fix"></div>
+            <div class="flex-box">
+                <div dx-check-box="{value: false, bindingOptions: {disabled: 'vm.disabledState.appliesToDmViewer'}}"
+                    ng-model='vm.record.appliesToDmViewer' ng-change="vm.valueChanged()" class="dx-check-box-font-fix">
                 </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-4 col-sm-6">
-            <div class="equal-margin pl128">
-                <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}">{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
-                    <div class="col-md-12 col-sm-12">
-                        <div class="row" id="checkbox">
-                            <div class="col-md-6 col-sm-6">
-                                <div class="flex-box">
-                                <div dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.readOnly'}, text: vm.vari[0].DM}"
-                ng-model='vm.record.appliesToDm' ng-change="vm.valueChanged()" class="dx-check-box-font-fix"></div>&nbsp;
-                                <!-- <label ng-attr-title="{{vm.vari[0].DM}}">{{vm.vari[0].DM}}</label> -->
-                                <label ng-attr-title="{{vm.vari[0].DM}}"></label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </fieldset>
+                <label>{{ vm.vari[0].ALLOW_KEYWOTD_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS }}</label>
             </div>
         </div>
     </div>
+    <div class="row" style="padding-top:16px">
+        <div class="col-md-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}">{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
+                <div class=" flex-box">
+                    <div dx-check-box="{value: false, bindingOptions: {disabled: 'vm.disabledState.appliesToDm'}}"
+                        ng-model='vm.record.appliesToDm' ng-change="vm.valueChanged()" class="dx-check-box-font-fix">
+                    </div>
+                    <label>{{ vm.vari[0].DM }}</label>
+        </div>
+
+        </fieldset>
+    </div>
 </div>
+</div>
+                        

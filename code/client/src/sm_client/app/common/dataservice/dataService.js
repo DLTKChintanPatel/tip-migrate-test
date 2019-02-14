@@ -1,4 +1,4 @@
-// LINT_TAG B96FE51AEF9645A1ECD6723E2EB6901AEF11E23E69940207DB5B2881A08A5701
+// LINT_TAG 79D10905E739B6D919A18415DB67239B2296C5691F1DA0F6263097F2F55247
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5260,13 +5260,6 @@ class DataService {
    saveDmCategoryData(params) {
         return this.doPut('dm/updateDMCategory', params);
     }
-    saveKeywodFormView(params) {
-        return this.doPut('dm/updateKeyword', params);
-    }
-
-    saveUpdateCustomerContact(params) {
-        return this.doPut("dm/updateKeyword", params);
-    }
 
     saveUpdateDMTaskCode( params ){
         return this.doPut( 'cm/updateDMTaskCode', params );
@@ -5282,6 +5275,14 @@ class DataService {
 
     getKeywordList( params ){
         return this.doPut('dm/getGKeyword', params);
+    }
+
+    deleteOrReactivateKeywordRecord(params){
+        return this.doPut('dm/deleteKeywordRecord', params);
+    }
+
+    saveKeywodFormView(params) {
+        return this.doPut('dm/updateKeyword', params);
     }
 
     queryDmDocument(params) {

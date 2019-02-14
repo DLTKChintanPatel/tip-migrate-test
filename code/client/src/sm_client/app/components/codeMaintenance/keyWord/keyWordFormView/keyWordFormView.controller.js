@@ -2,173 +2,235 @@
 'use strict';
 import $log from 'hlog';
 import KeywordController from '../keyword.controller'
-import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class KeywordFormViewController extends KeywordController {
-    constructor(keywordFormViewService, dataService, $state, keywordDomain, $stateParams, $q, $scope, $location, $timeout, keywordService, messageDialogBoxService) {
-        super("keywordformview",keywordFormViewService, dataService, $state, keywordDomain, $stateParams, $q, $scope, messageDialogBoxService)
+    constructor(
+        //For Component
+        dataService, $state, $q, $scope,
+        //For Base
+        keywordDomain, keywordService, $timeout, messageDialogBoxService,
+
+        keywordFormViewService) {
+
+        super(
+            //For component
+            'keywordFormView', dataService, $state, $q, $scope,
+            //For Base
+            keywordDomain, keywordService, $timeout, messageDialogBoxService);
+
+        //Default params
         this.scope = $scope;
-        this.location = $location;
         this.$state = $state;
-        this.fromState = $stateParams.fromState;
-        this.keywordFormViewService = keywordFormViewService;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.parentScope = $scope.$parent.$parent.vm;
-        this.keywordService = keywordService;
-        this.domain = keywordDomain;
         this.timeout = $timeout;
-        this.record = {};
-        this.dataService = dataService;
-        
-        let newKeywordRecord = {
-            businessUnit: this.userData.businessUnit,
-            appliesToDmViewer: false,
-            keyword: this.record.keyword,
-        };
+        this.domain = keywordDomain;
 
-        if (this.domain.newRecord) {
-            this.domain.recordEdited = true;
-            this.domain.saveDataDisable = false;
-            this.changeRecordTo(newKeywordRecord)
-        } else {
-            this.changeRecordTo(this.domain.currentSelectedRecord);
-        }
+        this.keywordFormViewService = keywordFormViewService;
+        this.parentScope = $scope.$parent.$parent.vm;
         let self = this;
+        let accsessTypeObj = this.userData.menuAccessMap["DMfrmGKeyword649"];
+        this.accessType = accsessTypeObj ? accsessTypeObj.accessType : "N"
 
-        $scope.$on('DEPARTMENT_RECORD_CHANGED', function (event, arg) {
-            self.changeRecordTo(self.domain.currentSelectedRecord);
+        this.readOnly = this.accessType != 'E'
+
+        $scope.$on('LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
         });
 
-        $scope.$on('CANCEL_DEPARTMENT_CHANGES', function() {
-            self.changeRecordTo(self.domain.currentSelectedRecord);
+        //Setup record
+        this.record = {
+            keyword: '',
+            businessUnit: '',
+            appliesToDmViewer: false,
+            appliesToDm: false
+        }
+
+        this.disabledState = {
+            keyword: true,
+            businessUnit: true,
+            appliesToDmViewer: true,
+            appliesToDm: true
+        }
+
+
+        //BROWSE MODE
+        if (this.domain.formMode != this.enums.FROM_MODE_NEW) {
+            this.setFormBrowseMode();
+        }
+        $scope.$on('KEYWORD_RECORD_CHANGED', function (event, arg) {
+            self.setFormBrowseMode();
         });
 
-        $scope.$on('CREATE_RECORD', function (event, arg) {
-            self.domain.recordEdited = true;
-            self.domain.saveDataDisable = false;
-             self.changeRecordTo(newKeywordRecord);
+
+        //EDIT MODE/NEW MODE
+        $scope.$on('KEYWORD_ACCEPT', function (event, arg) {
+            self.saveChanges();
+        });
+        $scope.$on('KEYWORD_CANCEL', function (event, arg) {
+            self.cancelEditChanges();
         });
 
-        $scope.$on('DELETE_DEPARTMENT_RECORD', function (event, arg) {
-            self.changeRecordTo(self.domain.currentSelectedRecord);
+
+        //NEW MODE
+        if (this.domain.formMode == this.enums.FROM_MODE_NEW) {
+            self.setFormNewMode();
+        }
+        $scope.$on('KEYWORD_ADD', function (event, arg) {
+            self.setFormNewMode();
         });
-        
-        $scope.$on('SAVE_CHANGES', (event) => {
-            if (!this.record.keyword) {
-                let warningMessage = "Please Enter a Keyword Code before continuing.";
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                self.saveData();
-            }
+
+
+        //DELETE MODE
+        $scope.$on('KEYWORD_DELETED', function (event, arg) {
+            self.setFormBrowseMode();
         });
     }
 
-    changeRecordTo(record) {
-        this.timeout(()=>{
-            this.record = angular.copy(record);
-        },0);
+    checkBoxToggled() {
+        this.valueChanged();
     }
-    
+
     valueChanged() {
-        this.recordIsEdited();
-    }
 
-    validationCheck(){
-        if( !this.record.KeyNumber ) {
-            let warningMessage = this.vari[0].ENTER_DEPARTMENT_NUMBER;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return true
-        } else if( !this.record.deptCode ) {
-            let warningMessage = this.vari[0].ENTER_DEPARTMENT_CODE;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return true
+        if (this.domain.formMode == this.enums.FROM_MODE_BROWSE) {
+            this.setFormEditMode()
         }
-        return false;
+        else if (this.domain.formMode == this.enums.FROM_MODE_EDIT) {
+            //Not doing anyting
+
+        } else if (this.domain.formMode == this.enums.FROM_MODE_NEW) {
+            //Not doing anyting
+        }
     }
 
-    saveData(){
-        // if( this.validationCheck() ){
-        //     return;
-        // }
-        let params = {
-            keyword:this.record.keyword,
-            appliesToDm: "T",
-            businessUnit: this.userData.businessUnit,
-            appliesToDmViewer: "T",
-            rstatus: "A",
-            isDeleted : false
-        };
+    setFormBrowseMode() {
 
-        // if(this.domain.newRecord) {
-        //     params.keywordRecord = {
-        //         ...params.keywordRecord,
-        //         KeyNumber: this.record.KeyNumber
-        //     }
-        // }
+        let record = angular.copy(this.domain.currentSelectedRecord);
 
-        this.dataService.saveKeywodFormView(params).then(data => {
-            if(data.message){
-                let message = data.message;
-                let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                // if(!params.isNew) {
-                //     let keywordRecord = angular.copy(data.keywordRecord);
-                //     keywordRecord.appliesToDmViewer = (keywordRecord.appliesToDmViewer == 'T') ? true :false;
-                //     let index = this.domain.originalGridData.findIndex(row => angular.equals(row,this.domain.currentSelectedRecord));
-                //     if(index != -1){
-                //         this.domain.originalGridData[index] = keywordRecord;
-                //     }
-                //     if (angular.equals(this.domain.currentKeywordGridResults[this.domain.currentRecordIndex],this.domain.currentSelectedRecord)) {
-                //         this.domain.currentKeywordGridResults[this.domain.currentRecordIndex] = keywordRecord;
-                //     }
-                //     this.domain.currentSelectedRecord = keywordRecord;
-                //     this.record = data.keywordRecord;
-                // } else {
-                //     this.record = data.keywordRecord;
-                //     this.domain.currentKeywordGridResults.push(angular.copy(this.record));
-                //     this.domain.originalGridData.push(angular.copy(this.record));
-                //     this.domain.currentSelectedRecord = angular.copy(this.record);
-                //     this.domain.currentRecordIndex = this.domain.currentKeywordGridResults.length - 1;
-                // }
-                let warningMessage = this.getVariMessage(data.data.message);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-            .then(response => {
-                if (response === "Ok") {
-                    // if (this.domain.newRecord) {
-                        
-                    // })
-                    this.clearDomainFlags();
-                }
-            });  
+        if (record == null) record = {};
+        record.appliesToDmViewer =
+            record.appliesToDmViewer == 'T' ? true : false;
+        record.appliesToDm =
+            record.appliesToDm == 'T' ? true : false;
+
+        //Set enable/disable state
+        this.disabledState.keyword = true;
+
+        this.disabledState.appliesToDmViewer = this.readOnly
+            || record == null || record == {}
+            || this.domain.currentRecordIndex == -1
+            || record.rstatus == 'I'
+            || record.businessUnit != this.userData.businessUnit;
+
+        this.disabledState.appliesToDm
+            = this.disabledState.appliesToDmViewer;
+
+        this.disabledState.businessUnit = true;
+
+
+        this.timeout(() => {
+            this.record = record;
+            this.domain.setBrowseModeBtnState();
+        }, 0);
+
+        this.domain.formMode = this.enums.FROM_MODE_BROWSE;
+    }
+
+    setFormEditMode() {
+        this.domain.setEditModeBtnState();
+        this.domain.formMode = this.enums.FROM_MODE_EDIT;
+        //@TODO: Disable Tabs
+    }
+
+    setFormNewMode() {
+        //Set enable/disable state
+        this.disabledState.keyword = false;
+        this.disabledState.appliesToDmViewer = false;
+        this.disabledState.appliesToDm = false;
+        this.disabledState.businessUnit = true;
+
+
+        //Update model
+        this.timeout(() => {
+            this.record = {
+                keyword: '',
+                appliesToDm: true,
+                businessUnit: this.userData.businessUnit,
+                appliesToDmViewer: false
             }
-        })
+        }, 0);
     }
 
-    cleanup(eventType, event) {
-        $log.info("cleanup eventType =" + eventType);
-        var doLogout = true;
-        switch (eventType) {
-            case "stateChange":
-                super.cleanup();
-                $log.info("goingtostate=", super.getGoingToState());
-                if (this.checkNavigationValidity()) {
-                    event.preventDefault();
-                }
-                doLogout = false;
+    cancelEditChanges() {
+        this.setFormBrowseMode();
+    }
 
-                break;
-            case "tip:download":
-                doLogout = false;
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                $log.info("unloadHandler");
-                doLogout = false;
-                break;
+    saveChanges() {
+
+        let saveParam = {
+            gkeyword: this.record,
+            rStatus: this.record.rstatus,
+            businessUnit: this.userData.businessUnit,
+            isNew: this.domain.formMode == this.enums.FROM_MODE_NEW
         }
-        return doLogout;
+        saveParam.gkeyword.appliesToDmViewer =
+            saveParam.gkeyword.appliesToDmViewer == true ? 'T' : 'F';
+
+        saveParam.gkeyword.appliesToDm =
+            saveParam.gkeyword.appliesToDm == true ? 'T' : 'F';
+
+        if (this.domain.formMode == this.enums.FROM_MODE_EDIT
+            && !this.validateEditedRecord()) {
+            return;
+
+        } else if (this.domain.formMode == this.enums.FROM_MODE_NEW
+            && !this.validateNewRecord()) {
+            return;
+        }
+
+        this.keywordFormViewService.saveOrUpdateRecord(saveParam)
+            .then(data => {
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then(response => {
+                            //@TODO Set Focus on code 
+                        });
+                }
+                else {
+
+                    if (this.domain.formMode == this.enums.FROM_MODE_NEW) {
+
+                        this.domain.recordInserted(data.gkeyword);
+                    }
+                    else {
+                        this.domain.recordUpdated(data.gkeyword);
+                    }
+
+                    //Browse State
+                    this.domain.formMode == this.enums.FROM_MODE_BROWSE
+                    this.domain.setBrowseModeBtnState();
+                    this.setFormBrowseMode();
+
+                }
+            });
+    }
+
+    validateEditedRecord() {
+        return true;
+    }
+
+    validateNewRecord() {
+
+        if (!this.record.keyword) {
+            let warningMessage = this.vari[0].PLEASE_ENTER_A_KEYWORD_BEFORE_CONTINUING;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(response => {
+                    //@TODO Set focus on code
+                });
+
+            return false;
+        }
+        return true;
     }
 }
 
