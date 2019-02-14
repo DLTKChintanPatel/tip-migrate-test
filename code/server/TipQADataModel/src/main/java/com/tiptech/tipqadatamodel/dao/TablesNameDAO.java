@@ -180,7 +180,8 @@ public class TablesNameDAO {
             String catalogName = connection.getCatalog();
             String parentFieldName = "";
             String childsParentFieldName = "";
-            int oldParentFieldValue = 0;
+            // Change from int to Double to get decimal
+            Double oldParentFieldValue = 0.0;
             int newParentFieldValue = 0;
             //Reading csv file
             File file = new File("C:\\TipQA\\csvFiles\\"+fileName+".csv");
@@ -272,7 +273,8 @@ public class TablesNameDAO {
                     }
                     
                     if (columnName.equals(parentFieldName)) {
-                        Integer currentValue = convertToInt(csvData);
+                        // Change from int to Double to get decimal
+                        Double currentValue = convertToDouble(csvData);
                         oldParentFieldValue = currentValue;
                     }
                     
@@ -293,7 +295,8 @@ public class TablesNameDAO {
                             }
                             break;
                         case "NUMBER": case "NUMERIC":
-                            Integer number=convertToInt(csvData);
+                            // Change from int to Double to get decimal
+                            Double number=convertToDouble(csvData);
                             if(number==null){
                                 if (oraclePstmt != null){
                                     oraclePstmt.setObject(i,number);                                    
@@ -303,15 +306,15 @@ public class TablesNameDAO {
                             }else{
                                 childsParentFieldName = (String) childTables.get(tableName, columnName);
                                 if (childsParentFieldName != null) {
-                                    Integer newChildValue = (Integer) oldNewDataMap.get(childsParentFieldName, number);
+                                    Double newChildValue = (Double) oldNewDataMap.get(childsParentFieldName, number);
                                     if (newChildValue != null) {
                                         number = newChildValue;
                                     }
                                 }
                                 if (oraclePstmt != null){
-                                    oraclePstmt.setInt(i, number);                                    
+                                    oraclePstmt.setDouble(i, number);                                    
                                 } else {
-                                    Pstmt.setInt(i, number);
+                                    Pstmt.setDouble(i, number);
                                 }
                             }
                             //int result = Integer.parseInt(csvData);                            
@@ -426,13 +429,13 @@ public class TablesNameDAO {
         String[] arr=date.split(" ");
         return arr[0];
     }
-    public static Integer convertToInt(String value){
-        int number=0;
+    public static Double convertToDouble(String value){
+        Double number=0.0;
         if(value != null){
             if(value.isEmpty()){
                return null; 
             }
-           number = Integer.parseInt(value);
+           number = Double.parseDouble(value);
           //  return number;            
         }
        return number;
