@@ -15,16 +15,13 @@ class transactionLogQueryController extends transactionLogController {
         this.transactionType = ["", "Internal", "Supplier"];
     }
 
-    clearQuery(){
+    clearQuery() {
         this.queryData = {};
     }
 
-    queryData() {
+    getGTransactLogQuery() {
         let params = {
-            fromDate: this.dateToFrmtDate(this.queryData.fromDate),
-            toDate: this.dateToFrmtDate(this.queryData.toDate),
             loginId: this.queryData.loginId,
-            transactionType: this.queryData.transactionType,
             businessUnit: this.userData.businessUnit
         };
         this.transactionLogQueryService.getGTransactLog(params).then(data => {
