@@ -1,4 +1,4 @@
-// LINT_TAG 4CB0266DC90B4495337A40DDCC3F36D4037394BFCDFBBFD863E9E42850B17247
+// LINT_TAG D016EB6A6A4FDB0AA6AA0248CFB1793BCD1749115A041F527D8E60683422E754
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3531,6 +3531,15 @@ public class CommonCodeMaintController {
     public void cloneDataExport(@RequestBody CloneDataRequestDTO request) {
         try {
             commonCodeMaintService.cloneDataExport(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+        }
+    }
+    
+    @RequestMapping(value = "/cm/cloneDataImport", method = RequestMethod.PUT)
+    public void cloneDataImport(@RequestBody CloneDataRequestDTO request) {
+        try {
+            commonCodeMaintService.cloneDataImport(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
         }

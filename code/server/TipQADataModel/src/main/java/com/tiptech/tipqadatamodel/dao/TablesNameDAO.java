@@ -1,12 +1,14 @@
-// LINT_TAG BFDE10942F054B8EE009885D11D672ABA3928E1D791215D4DD3B57150CE793B
+// LINT_TAG EE4D1286C3B24C236D1830E5D9A521FC7BEAD3DA1CBD82F4A8F5D8638DD42B67
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
 import com.opencsv.CSVWriter;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.sql.Blob;
+import java.sql.CallableStatement;
 import java.sql.Clob;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
@@ -20,7 +22,10 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import oracle.jdbc.OracleTypes;
 import org.apache.commons.codec.binary.Base32;
+import org.apache.commons.collections.map.MultiKeyMap;
 import org.hibernate.SessionFactory;
 
 import org.hibernate.internal.SessionImpl;
@@ -146,7 +151,7 @@ public class TablesNameDAO {
 
     }
     
-    public void readCSVSaveToDatabse(String fileName, String businessUnit) {
+    public MultiKeyMap readCSVSaveToDatabse(String fileName, String businessUnit, Map<String, String> parentTables, MultiKeyMap childTables, MultiKeyMap oldNewDataMap) {
         
         try {
             SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
@@ -154,12 +159,13 @@ public class TablesNameDAO {
             DatabaseMetaData databaseMetaData = connection.getMetaData();
             String schemaName = connection.getSchema();
             String catalogName = connection.getCatalog();
+            String parentFieldName = "";
+            String childsParentFieldName = "";
+            int oldParentFieldValue = 0;
+            int newParentFieldValue = 0;
             //Reading csv file
             File file = new File("C:\\TipQA\\csvFiles\\"+fileName+".csv");
-         //   File file = new File("D:\\pankaj\\Personal\\GT_COMM_CRIT.csv");
-            //Reading file at once
-            //CSVReader reader = new CSVReader
-            // File file = new File(fileName);
+         
             CSVReader reader = new CSVReader(new FileReader(file), ',');
             // read line by line
             String[] record = null;
@@ -181,11 +187,12 @@ public class TablesNameDAO {
             if (numPrimaryKeyFields != 1) {
                 columnWithTrigger = "";
             }
+            
+            parentFieldName = parentTables.get(tableName);
+            
             //Read Column name form CSV file  
             record = reader.readNext();
             
-            //DatabaseMetaData databaseMetaData = connection.getMetaData();
-            // ResultSet result = databaseMetaData.getColumns(null, null, tableName,null);
             Statement stmt = connection.createStatement();
             ResultSet rset = stmt.executeQuery("SELECT * FROM " + tableName + " WHERE BUSINESS_UNIT = '" + businessUnit + "' ");
             int numRecords = 0;
@@ -197,27 +204,18 @@ public class TablesNameDAO {
                 stmt.close();
                 connection.close();
                 reader.close();
-                return;                
+                return oldNewDataMap;                
             } 
-            // ResultSet rset = stmt.executeQuery("select * from GT_COMM_TO_CRIT where BUSINESS_UNIT='DEM'");
+            
             ResultSetMetaData rsmd = rset.getMetaData();
             int columnCount = rsmd.getColumnCount();
-////            while(rset.next()){
-////                System.out.println(rsmd.getColumnName(columnCount));
-////                System.out.println(rsmd.getColumnTypeName(columnCount));//                
-////            }            
-//             for (int i = 1; i <= rsmd.getColumnCount(); i++) {
-//                 String s=rsmd.getColumnName(i);
-//               // System.out.print(rsmd.getColumnName(i) + " ");
-//                System.out.print(s);
-//                System.out.println(rsmd.getColumnType(i));
-//                System.out.println(rsmd.getColumnTypeName(i));
-//                
-//            }            
-//                        //  ResultSetMetaData rsmd=result.getMetaData();                      
-//                           
-//         // int length=columnCount;  
-            String query = "INSERT INTO " + tableName + " VALUES (";
+
+            String query = "";
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE) && (parentFieldName != null)){
+                query = " BEGIN INSERT INTO " + tableName + " VALUES (";
+            } else {
+                query = "INSERT INTO " + tableName + " VALUES (";                
+            }
             StringBuilder queryBuilder = new StringBuilder(query);
             for (int i = 0; i < columnCount; i++) {
                 queryBuilder.append(" ?");
@@ -226,14 +224,20 @@ public class TablesNameDAO {
                 }
             }
             queryBuilder.append(")");
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE) && (parentFieldName != null)){
+                queryBuilder.append(" returning " + parentFieldName + " into :newParentFieldValue; END;");
+            }
             query = queryBuilder.toString();
-            //  String query="insert into GT_COMM_TO_CRIT values(?,?,?,?,?)";
             PreparedStatement Pstmt = connection.prepareStatement(query);
+            CallableStatement oraclePstmt = null;
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE) && (parentFieldName != null)){
+                oraclePstmt = connection.prepareCall(query);
+                oraclePstmt.registerOutParameter(columnCount + 1, OracleTypes.NUMBER);
+            }
             System.out.println("Query created Successfully");
 
             int j = 0;
             //Read Record from CSV file
-            // record= reader.readNext();
             while ((record = reader.readNext()) != null) {
 
                 for (int i = 1; i <= columnCount; i++) {
@@ -248,50 +252,98 @@ public class TablesNameDAO {
                         csvData = businessUnit;
                     }
                     
+                    if (columnName.equals(parentFieldName)) {
+                        Integer currentValue = convertToInt(csvData);
+                        oldParentFieldValue = currentValue;
+                    }
+                    
                     if(columnWithTrigger.equals(columnName)){
-                      Pstmt.setInt(i, 0);  
+                        if (oraclePstmt != null){
+                            oraclePstmt.setInt(i, 0);
+                        } else {
+                            Pstmt.setInt(i, 0); 
+                        }
                     }
                     else{
                     switch (columnType) {
                         case "VARCHAR2": case "NVARCHAR":
-                            Pstmt.setString(i, csvData);
+                            if (oraclePstmt != null){
+                                oraclePstmt.setString(i, csvData);
+                            } else {
+                                Pstmt.setString(i, csvData);
+                            }
                             break;
                         case "NUMBER": case "NUMERIC":
                             Integer number=convertToInt(csvData);
                             if(number==null){
-                                Pstmt.setObject(i,number);
+                                if (oraclePstmt != null){
+                                    oraclePstmt.setObject(i,number);                                    
+                                } else {
+                                    Pstmt.setObject(i,number);
+                                }
                             }else{
-                                Pstmt.setInt(i, number);
+                                childsParentFieldName = (String) childTables.get(tableName, columnName);
+                                if (childsParentFieldName != null) {
+                                    Integer newChildValue = (Integer) oldNewDataMap.get(childsParentFieldName, number);
+                                    if (newChildValue != null) {
+                                        number = newChildValue;
+                                    }
+                                }
+                                if (oraclePstmt != null){
+                                    oraclePstmt.setInt(i, number);                                    
+                                } else {
+                                    Pstmt.setInt(i, number);
+                                }
                             }
                             //int result = Integer.parseInt(csvData);                            
                             break;
                         case "DATE": case "DATETIME":
                             if("null".equals(csvData)){
                               // Date date =null; 
-                               Pstmt.setDate(i, null); 
+                              if (oraclePstmt != null){
+                                  oraclePstmt.setDate(i, null);                                  
+                              } else {
+                                  Pstmt.setDate(i, null); 
+                              }
                             }
                             else{
                                 String strDate=stringDate(csvData);
-                            Date date = convertDate(strDate);
-                            java.sql.Date dat=new java.sql.Date(date.getTime());
-                            Pstmt.setDate(i,dat);
+                                Date date = convertDate(strDate);
+                                java.sql.Date dat=new java.sql.Date(date.getTime());
+                                if (oraclePstmt != null){
+                                    oraclePstmt.setDate(i,dat);
+                                } else {
+                                    Pstmt.setDate(i,dat);
+                                }
                             }
                             break;
                         case "CLOB":
                             Clob clobData = connection.createClob();
                             clobData.setString(1, csvData);
-                            Pstmt.setClob(i, clobData);
+                            if (oraclePstmt != null){
+                                oraclePstmt.setClob(i, clobData);
+                            } else {
+                                Pstmt.setClob(i, clobData);
+                            }
                             break;
                         case "BLOB":
                             if("null".equals(csvData)){
-                                Pstmt.setObject(i, csvData);                                  
+                                if (oraclePstmt != null){
+                                    oraclePstmt.setObject(i, csvData);
+                                } else {
+                                    Pstmt.setObject(i, csvData); 
+                                }
                             } else {
                                 Blob blobData = connection.createBlob();  
                                 String encodedBlob = csvData;
                                 Base32 encoder = new Base32();
                                 byte[] blobByteData = encoder.decode(encodedBlob);
                                 blobData.setBytes(1, blobByteData);
-                                Pstmt.setBlob(i, blobData);                                
+                                if (oraclePstmt != null){
+                                    oraclePstmt.setBlob(i, blobData);
+                                } else {
+                                    Pstmt.setBlob(i, blobData);  
+                                }
                             }
                             break;
                         default:
@@ -302,17 +354,27 @@ public class TablesNameDAO {
                         j++;
                     }
                 }//end of for Loop 
-                // Add it to the batch
-                Pstmt.addBatch();
+                if (oraclePstmt != null){
+                    oraclePstmt.execute();
+                    newParentFieldValue = oraclePstmt.getInt(columnCount + 1);  
+                    oldNewDataMap.put(parentFieldName, oldParentFieldValue, newParentFieldValue);
+                } else {
+                    // Add it to the batch
+                    Pstmt.addBatch();
+                }
                 j=0;
-                System.out.println("record added to the batch");
+                if (oraclePstmt == null){
+                    System.out.println("record added to the batch");
+                }
             }//end of while
-
-            System.out.println("Before executing the batch");
-            int[] updatedRowCount = Pstmt.executeBatch();
-            int len = updatedRowCount.length;
-            System.out.println("Batch executed successfully ");
-            System.out.println(len + " Row Updated");
+            
+            if (oraclePstmt == null){
+                System.out.println("Before executing the batch");
+                int[] updatedRowCount = Pstmt.executeBatch();
+                int len = updatedRowCount.length;
+                System.out.println("Batch executed successfully ");
+                System.out.println(len + " Row Updated");
+            }
             System.out.println("Csv Imported Successfully");
             
             rset.close();
@@ -320,9 +382,11 @@ public class TablesNameDAO {
             Pstmt.close();
             connection.close();
             reader.close();
+            return oldNewDataMap;
 
         } catch (Throwable e) {
             e.printStackTrace();
+            return oldNewDataMap;
         }
     }
     
