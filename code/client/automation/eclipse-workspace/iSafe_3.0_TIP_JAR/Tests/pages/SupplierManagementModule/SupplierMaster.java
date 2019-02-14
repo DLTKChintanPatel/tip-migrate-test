@@ -25,6 +25,8 @@ public class SupplierMaster extends ApplicationKeywords {
 	private static final String popUp_MassUpdate = "PopUp Mass Update#xpath=//div[@id='massUpdate']//div[@class='modal-content']";
 	private static final String txtbox_certRevCode ="Cert Rev Code#xpath=//input[@class='input-sm ng-pristine ng-valid ng-empty ng-touched']";
 	private static final String chkbox_clearExistingCert = "Clear Existing Cert#xpath=//label[text()='Clear Existing Cert Rev Code']/../following-sibling::div/input[@class='input-sm ng-pristine ng-valid ng-empty ng-touched']";
+	private static final String commentsBox = "Comments Box#xpath=//label[text()='Comments']/following-sibling::textarea";
+	private static final String NULL = null;
 	
 	public SupplierMaster(BaseClass obj) {
 		super(obj);
@@ -1186,5 +1188,460 @@ public void selectMultipleCheckBox() {
 				}
 			}
 			
-		 
+			
+			public void calSumQicScores(String record,String className) {
+				try {
+
+					String sumOfScores= driver.findElement(By.xpath("(//input[@class='"+className+"'])[1]")).getAttribute("value");
+					testStepPassed("Sum of QIC scores for the given record  "+record+" is "+sumOfScores);
+
+				}
+				catch(Exception e) {
+					testStepFailed("Exception occured");
+					e.printStackTrace();
+				}
+			}
+
+			public void verifyGridContainingData(String fieldName, String id) {
+				try {
+
+					String gridRow = "grid data is present#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]";
+					if (isElementPresent(gridRow)) {
+						testStepPassed("Internal User is allow to query recored by using "+fieldName+"");
+
+					} else {
+						testStepFailed("Internal User is not allow to query recored by using "+fieldName+"");
+
+
+
+					}
+				}
+				catch(Exception e) {
+					e.printStackTrace();
+				}
+			}
+			
+			public void enterDatainInputBox(String id, String inputData) {
+				try {
+					String textbox = "Textbox#xpath=//div[@id='"+id+"']//input[@type='text']";
+					typeIn(textbox, inputData);
+
+				}
+				catch(Exception e) {
+					e.printStackTrace();
+				}
+			}
+			
+			public void verifyDropdownValueisVisible(String className) {
+				try {
+
+					String dropdown = "Dropdown#xpath=//div[@class='"+className+"']/select/option";
+					List<WebElement> dropdownOptions = findWebElements(dropdown);
+					int dropdownSize = dropdownOptions.size();
+					if(dropdownSize > 0) {
+						testStepPassed("dropdown Value is present.");
+					}
+					else {
+						testStepFailed("No dropdown Value is exist");
+
+					}
+				}
+				catch(Exception e) {
+					e.printStackTrace();
+				}
+
+			}
+			
+			public void verifyDropdownValues(String optionDescriptionValue, String optionFieldValue, String className)
+			{
+				try {
+					if(isElementPresent("Dropdown#xpath=//div[@class='"+className+"']select"))
+					{
+						Select labeldropdown=new Select(driver.findElement(By.xpath("//div[@class='"+className+"']/select")));
+						labeldropdown.selectByValue("string:"+optionFieldValue);
+						String dropdownValue = findWebElement("//div[@class='"+className+"']/select").getAttribute("value");
+						if(dropdownValue.equalsIgnoreCase(optionDescriptionValue))
+							testStepPassed("Select "+optionDescriptionValue+" Description for SR Category");
+					}
+					else {
+						testStepFailed("Description for SR Category fail to display");
+					}
+				}catch(Exception e) {
+					e.printStackTrace();
+				}
+			}
+
+			public void verifyCommentsTextbox(String tabName) {
+				clickOnTab(tabName);
+
+				try {
+					if(isElementPresent(commentsBox)) {
+						testStepPassed(tabName+" Tab contains Comment Box");	
+					}else {
+						testStepFailed(tabName+" Tab does not contains Comment Box");
+					}
+
+				}catch(Exception e){
+					testStepFailed("Comment Box verification failed");
+				}
+			}
+			
+			public void selectDescriptionDropDown(String optionDescriptionValue, String className) {
+				try {
+					if(isElementPresent("Dropdown#xpath=//div[@class='"+className+"']/select")) {
+						Select labeldropdown=new Select(driver.findElement(By.xpath("//div[@class='"+className+"']/select")));
+						labeldropdown.selectByValue("string:"+optionDescriptionValue);
+						testStepPassed("Select \""+optionDescriptionValue+"\" Description for SR Category");
+					}
+					else {
+						testStepFailed("Description for SR Category fail to display");
+					}
+				}
+				catch(Exception e) {
+					e.printStackTrace();
+				}
+			}
+
+			public void toCheckEditable(String field, String aria_colindex, String columnIndex) {
+
+				try {
+					WebElement ele=driver.findElementByXPath("(//td[@aria-colindex='"+aria_colindex+"'])[columnIndex]");
+
+					if(ele.isEnabled())
+						testStepPassed(field+" column is not editable");
+					else 
+						testStepFailed(field+" column is editable");
+				}
+				catch(Exception e) {
+					e.printStackTrace();
+				}
+
+			}
+			
+			public void toCheckEnabled(String text ) {
+				try {
+
+					WebElement ele=driver.findElement(By.xpath("//label[normalize-space()='"+text+"']/span/input"));
+
+					if(ele.isEnabled())
+						testStepPassed(text+" is Enabled");
+					else
+						testStepFailed(text+" is Disabled");
+
+				}
+				catch(Exception e) {
+					e.printStackTrace();
+				}
+
+			}
+
+
+			public void getCommodityGridElements(String className ) {
+				testStepPassed("Grid Elements are ");
+				String gridElement=NULL;
+				try {
+					for(int i=1;i<=6;i++)
+					{
+						gridElement = getText("#xpath=(//div[@class='"+className+"'])["+i+"]");
+						testStepPassed(gridElement+" ");
+					}
+
+				}
+				catch(Exception e) {
+					e.printStackTrace();
+				}
+
+			}
+			
+			public void clickOnCommodityDropdownBoxIcon(String className ) {
+				try {
+					String dropdownXpath = "Dropdown Box#xpath=(//div[@class='"+className+"'])[2]";
+					clickOn(dropdownXpath);
+				}
+				catch(Exception e) {
+					e.printStackTrace();
+				}
+
+			}
+
+			public void clickOnCommodityTab(String aria_colindex ) {
+				try {
+					String dropdownXpath = "Dropdown Box#xpath=(//td[@aria-colindex='"+aria_colindex+"'])[2]";
+					clickOn(dropdownXpath);
+				}
+				catch(Exception e) {
+					e.printStackTrace();
+				}
+
+			}
+
+			
+			public void clickOnCommodityDropdownBox(String num ) {
+				String className="dx-item-content dx-list-item-content";
+			
+				try {
+					String dropdownXpath = "Dropdown Box#xpath=(//div[@class='"+className+"'])["+num+"]";
+					clickOn(dropdownXpath);
+				}
+				catch(Exception e) {
+					e.printStackTrace();
+				}
+
+			}
+
+			public void verifyDupCommodityCode(String className) {
+				try {
+
+					if(isElementPresent("Dropdown #xpath=(//div[@class='"+className+"'])/div"))
+						testStepPassed("Warning Message came due to Duplicate Commodity Code");
+					else
+						testStepFailed("Commodity Code accepted");	
+
+				}
+				catch(Exception e) {
+					e.printStackTrace();
+				}
+			}
+
+			public void calGridcontainingRecords(int num) {
+				int count=0;
+				String gridRow=NULL;
+				try {
+
+					for(int i=3;i<=(num+2);i++)
+					{   gridRow = "#xpath=//tr[@aria-rowindex='"+i+"']";
+					if(isElementPresent(gridRow)) 
+						count++;
+					else
+						break;
+
+					}
+					testStepPassed("Number of Records added "+count);
+					testStepPassed("Outbound commodity status records created successfully ");
+				}
+				catch(Exception e) {
+					e.printStackTrace();
+				}
+			}
+			
+			
+			public void listedOnlyMBURecords() {
+				//String ColumnField = null;
+				String actualResult = null;
+				String id = "smListGridContainer";
+				String table = "Table#xpath=//div[@id='"+id+"']";
+
+				try {
+					int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, "Business Unit");
+
+					int rowindex = getTableRowIndexs(id, tableHeader, "Business Unit", "MBU");
+					testStepInfo("Total number of Rows available :"+rowindex);
+					List<WebElement> tableRows = getTableRows(table, tableRow);
+					if(!tableRows.isEmpty()) {
+						for (WebElement tableRow : tableRows) {
+							actualResult = tableRow.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]")).getText();
+							if(actualResult.equals("MBU")) 		 {
+								testStepPassed("Record in the Business Unit field for "+rowindex+" Row MBU is :"+actualResult);
+								rowindex++;
+							}
+							else
+							{
+								testStepFailed("Record in the Business Unit field for MBU is :"+actualResult+" not as expected");
+								break;
+							}
+						}
+					}
+					else {
+						testStepFailed("No row may be present in grid containing table");
+					}
+				}catch(Exception e) {
+					testStepFailed("MBU record validation failed");
+				}
+
+			}
+			
+			public void generalTabFieldValidation() {
+				try {			
+					clickOnTab("General");
+					verifyTextFieldisEditable("Supplier","alphanumeric");
+					verifyDropDownEditable("Both","Sub-tier Type");
+					verifyDropDownEditable("DEFAULT","SR Category");		
+					testStepPassed("General Tab field is editable for the current logged in user");
+				}catch(Exception e) {
+					testStepFailed("General Tab field is Not editable for the current logged in user");
+				}
+			}
+
+			public void addressTabFieldValidation() {
+
+				try {			
+					clickOnTab("Address");
+					verifyTextFieldisEditable("Host Site ID","alphanumeric");
+					testStepPassed("Address Tab field is editable for the current logged in user");
+				}catch(Exception e) {
+					testStepFailed("Address Tab field is Not editable for the current logged in user");
+				}
+			}
+
+			public void surveyResultTabFieldValidation() {
+
+				try {			
+					clickOnTab("Survey Results");
+					verifyTextFieldisEditable("Survey By","alphanumeric");
+					verifyTextFieldisEditable("Sequence Number","numbers");
+
+					testStepPassed("Survey Results Tab field is editable for the current logged in user");
+				}catch(Exception e) {
+					testStepFailed("Survey Results Tab field is Not editable for the current logged in user");
+				}
+			}
+			
+			
+
+			public void reportSetupTabFieldValidation() {
+				try {			
+					clickOnTab("Report Setup");
+					verifyTextFieldisEditable("First Name","alphanumeric");
+					verifyTextFieldisEditable("Last Name","alphanumeric");
+
+					testStepPassed("Report setUp Tab field is editable for the current logged in user");
+				}catch(Exception e) {
+					testStepFailed("Report setUp Tab field is Not editable for the current logged in user");
+				}
+			}
+
+			
+			public void verifyDropDownEditable(String valueToSelect, String fieldLabel) {
+				String elementSelect = fieldLabel+" Input Field#xpath=//label[text()='"+fieldLabel+"']/following-sibling::select";
+				try {
+					selectFromDropdown(elementSelect, valueToSelect);
+					testStepPassed("DropDown field is editabl");
+				}catch(Exception e) {
+					testStepFailed("Dropdown field is Not editable");
+				}
+			}
+		
+
+
+			public void getAutoCommodityDescription(String str, String aria_colindex, String columnIndex) {
+				String text=NULL;
+				try {
+					if(isElementPresent("Dropdown #xpath=(//td[@aria-colindex='"+aria_colindex+"'])[columnIndex]"))
+					{
+						text = getText("Dropdown #xpath=(//td[@aria-colindex='"+aria_colindex+"'])[columnIndex]");
+						testStepPassed("Commodity Description for Commodity code "+str+"  "+text+" description is automatically loaded");
+					}
+					else 
+						testStepFailed("Commodity Description for Commodity code "+str+"  "+text+" description is not automatically loaded");
+
+				}
+				catch(Exception e) {
+					e.printStackTrace();
+				}
+			}
+			
+			
+			public String getCommodityCode(String aria_colindex,String columnIndex) {
+				String text=NULL;
+				try {
+					if(isElementPresent("Dropdown#xpath=(//td[@aria-colindex='"+aria_colindex+"'])[columnIndex]"))
+
+						text = getText("Dropdown#xpath=(//td[@aria-colindex='"+aria_colindex+"'])[columnIndex]");
+
+					else 
+						text="Commodity Code is not present";
+				}
+				catch(Exception e) {
+					e.printStackTrace();
+				}
+				return text;
+			}
+
+			public void calGridRecords(String field) {
+				int count=0;
+				String gridRow=NULL;
+				try {
+
+					for(int i=1;i<=10;i++)
+					{   gridRow ="#xpath=//tr[@aria-rowindex='"+i+"']";
+					if(isElementPresent(gridRow)) 
+						count++;
+					else
+						break;
+
+					}
+					testStepPassed("Number of Records present in "+field+" Grid : "+count);
+				}
+				catch(Exception e) {
+					testStepFailed("Exception occured");
+					e.printStackTrace();
+				}
+			}
+
+			public void getGridcontainingRecords(String field, String value) {
+				try {
+					String text=NULL;
+					String gridRow=NULL;
+					testStepPassed("Records in "+field+" column wise are ");
+
+					for(int i=1;i<=10;i++)
+					{  
+						gridRow = "(//tr[@aria-rowindex='"+i+"']/td)["+value+"]";
+						if(isElementPresent("#xpath="+gridRow))
+						{
+							text=(driver.findElement(By.xpath(gridRow))).getText();
+							testStepPassed(text);
+						}
+						else
+							break;
+
+					}
+
+				}
+				catch(Exception e) {
+					testStepFailed("Exception occured");
+					e.printStackTrace();
+				}
+			}
+			
+
+			public void calQualitativeScore(String rowIndex) {
+				try {
+
+					String qicCode=getText("#xpath=(//tr[@aria-rowindex='"+rowIndex+"']/td)["+1+"]");
+					String qicScore=getText("#xpath=(//tr[@aria-rowindex='"+rowIndex+"']/td)["+4+"]");
+					testStepPassed("QIC Score for  "+qicCode+" is changed to"+qicScore);
+				}
+				catch(Exception e) {
+					testStepFailed("Exception occured");
+					e.printStackTrace();
+				}
+			}
+
+
+			public void calSumQicWeights(String record,String className) {
+				try {
+
+					String sumOfWeights= driver.findElement(By.xpath("(//input[@class='"+className+"'])[2]")).getAttribute("value");
+					testStepPassed("Sum of QIC weights for the given record  "+record+" is "+sumOfWeights);
+
+				}
+				catch(Exception e) {
+					testStepFailed("Exception occured");
+					e.printStackTrace();
+				}
+			}
+
+
+
+
+
+
+
+
+
+
+
 }
+
+
