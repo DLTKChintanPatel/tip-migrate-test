@@ -53,6 +53,21 @@ public class ApplicationKeywords extends APIKeywords {
 		return tableRows;
 
 	}
+	
+	public void clickOnFindFormOK() {
+		waitTime(3);
+		String btn_ok = "OK#xpath=//div[@id='massUpdate']//div[contains(text(),'Ok')]";
+		clickOnSpecialElement(btn_ok);
+	}
+	
+	public void clickOnFindFormQuery() {
+		try {
+			String tab_Query = "Query Tab#xpath=//div[@id='partNumberFindForm']//a[contains(text(),'Query')]";
+			clickOn(tab_Query);
+		}catch(Exception e) {
+		writeToLogFile("Info", "Exception :"+e);	
+		}
+	}
 
 
 
@@ -727,5 +742,35 @@ public class ApplicationKeywords extends APIKeywords {
 		//
 		//			System.out.println("Deletion successful."); 
 	}
+	
+	public void verifyTextFieldisEditable(String fieldLabel, String fieldType) {
+		String elementInput = fieldLabel+" Input Field#xpath=//label[text()='"+fieldLabel+"']/following-sibling::input";
+	
+		if(fieldType.equalsIgnoreCase("alphabets")) {
+			typeIn(elementInput, "TestData");
+			if(getText(elementInput).equals("TestData")) {
+				testStepPassed(fieldLabel+" field is editable and accepts alphabets");
+			}else {
+				testStepFailed(fieldLabel+" field is Not editable");
+			}
+				
+		}else if(fieldType.equalsIgnoreCase("numbers")) {
+			try {
+			typeIn(elementInput, "123");
+			testStepPassed(fieldLabel+" field is editable and accepts numerical values");
+			}catch(Exception e) {
+				testStepFailed(fieldLabel+" field is Not editable");
+			}
+		}else if(fieldType.equalsIgnoreCase("alphanumeric")) {
+			try {
+			    typeIn(elementInput, "123Test");
+				testStepPassed(fieldLabel+" field is editable and accepts alphanumberic values");
+			}catch(Exception e) {
+				testStepFailed(fieldLabel+" field is Not editable");
+		
+			}
+		}
+	}
+	
 
 }
