@@ -22,7 +22,10 @@ class transactionLogQueryController extends transactionLogController {
     getGTransactLogQuery() {
         let params = {
             loginId: this.queryData.loginId,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            fromDate: this.dateTimeConvertion(this.queryData.fromDate),
+            toDate: this.dateTimeConvertion(this.queryData.toDate),
+            userType: this.queryData.userType
         };
         this.transactionLogQueryService.getGTransactLog(params).then(data => {
             if (data.gtransactLogList) {
@@ -38,6 +41,18 @@ class transactionLogQueryController extends transactionLogController {
             this.domain.currentSelectedRecord = null;
             this.$state.go("app.accesscontrol.transactionlog.transactionloglist");
         });
+    }
+
+    dateTimeConvertion(dateObj) {
+        if (dateObj) {
+            var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            let d = dateObj;
+            let year = d.getFullYear();
+            let mnth = months[d.getMonth() + 1];
+            let dat = d.getDate();
+            let date = String(dat + '-' + mnth + '-' + year);
+            return date;
+        }
     }
 
     lookupAssignedTo() {

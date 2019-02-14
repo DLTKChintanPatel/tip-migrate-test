@@ -22,8 +22,8 @@
                                 <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;"><label>{{query.businessUnit}}</label></div>
                                 <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;">
                                     <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].INTERFACE_DATABASE_TYPE}}"><i class="fa fa-database"></i></button>
-                                    <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].EDIT}}"><i class="fa fa-database"></i></button>
-                                    <button style="width:30px" class="btn btn-md btn-sm btn-default"  ng-attr-title="{{vm.vari[0].CLONE}}"><i class="fa fa-clone"></i></button>
+                                    <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].INTERFACE_DATABASE_TYPE}}"><i class="fa fa-database"></i></button>
+                                    <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].CLONE}}"><i class="fa fa-gears"></i></button>
                                     <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.removeQuery(query)" ng-attr-title="{{vm.vari[0].DELETE}}"><i class="fa fa-remove"></i></button>
                                 </div>
                             </div>
@@ -122,6 +122,11 @@
                     <div class="col-md-3">
                         <input type="text" class="form-control" ng-model="vm.queryData.schemaPassword"
                             >
+                    </div>
+                    <div class="col-md-3">
+                        <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
+                        <div style="width: 35px;">{{vm.vari[0].TEST_CONNECTION}}</div>
+                    </button>
                     </div>
                 </div>
 

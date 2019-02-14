@@ -50,13 +50,14 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     geMrpVersions() {
         let params = {
-            mrpType: 'INFOR'
+            mrpType: this.queryData.mrpType
         };
         this.dataService.geMrpVersions(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
             }
             else {
+                angular.element("#menuItemBuWarningModal").modal("hide")
                 this.mrpVersions = data.data.mrpVersions;
                 angular.element("#menuItemBuWarningModal").modal("show")
             }

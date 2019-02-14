@@ -46,7 +46,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].TRANSACTION_TYPE}}">{{vm.vari[0].TRANSACTION_TYPE
                     }}</label>
-                <select class="form-control" ng-disabled="vm.isScreenReadOnly" ng-model="vm.queryData.transactionType">
+                <select class="form-control" ng-disabled="vm.isScreenReadOnly" ng-model="vm.queryData.userType">
                     <option ng-repeat="select in vm.transactionType" value="{{select}}">{{select}}</option>
                 </select>
             </div>
