@@ -9282,3 +9282,4 @@ DUPLICATE_CH_TYPE_TO_PROCESS_REPORT_TYPE_REL = A duplicate CH Type to Process Re
 CLIENT_ENABLED_MODULES = Client Enabled Modules
 TM_PERSONNEL_GROUP = - TM Personnel -
 INSTRUCTOR_GROUP = - Instructor -
+PLEASE_ENTER_A_KEYWORD_BEFORE_CONTINUING =  Please enter a Keyword before continuing

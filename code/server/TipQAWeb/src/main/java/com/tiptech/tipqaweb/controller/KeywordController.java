@@ -1,4 +1,4 @@
-// LINT_TAG D31988F3A6A66C3509B7E53185BB68D4120A47722A9AECD565407FBB7EBAA89D
+// LINT_TAG D3D03B716D3AA14A8CC1255A4A43FF68E38488905158A38237361B1497E84031
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,11 +6,9 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dao.KeywordDAO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.KeywordListResponseDTO;
+import com.tiptech.tipqaservices.dto.KeywordResponseDTO;
 import com.tiptech.tipqaservices.dto.KeywordRequestDTO;
-import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.service.KeywordService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -33,45 +31,32 @@ public class KeywordController {
     
     @Autowired
     private KeywordService keywordService;
-    
-    @Autowired
-    private KeywordDAO keywordDAO;
-    
-    
 
-   @RequestMapping(value = "dm/getKeywordList", method = RequestMethod.PUT)
-    public @ResponseBody KeywordListResponseDTO getKeywordList(){
-        KeywordListResponseDTO response = null;
-        try {
-            response = keywordService.getKeywordList();
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new KeywordListResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        
-        return response;
-    }
+//   @RequestMapping(value = "dm/getKeywordList", method = RequestMethod.PUT)
+//    public @ResponseBody KeywordResponseDTO getKeywordList(){
+//        KeywordResponseDTO response = null;
+//        try {
+//            response = keywordService.getKeywordList();
+//        } catch (Exception e) {
+//            logger.error(e.getMessage(), e);
+//            response = new KeywordResponseDTO();
+//            response.setMessage(e.getMessage());
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//        }
+//        
+//        return response;
+//    }
     
      @RequestMapping(value = "dm/updateKeyword", method = RequestMethod.PUT)
-    public ResultDTO updateKeyword(@RequestBody KeywordRequestDTO req) {
-        ResultDTO response = new ResultDTO();
+    public KeywordResponseDTO updateKeyword(@RequestBody KeywordRequestDTO req) {
+        KeywordResponseDTO response = new KeywordResponseDTO();
         try {
-                if (req.getGkeywordPk()== 0) {
-                    if (keywordDAO.dmGKeywordCheck(req.getKeyword(),req.getBusinessUnit())!=null) {
-                            response.setMessage("DUPLICATE");
-                            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
-                    }else {
-                    response = keywordService.updateKeyword(req);
-                } 
-                }else {
-                    response = keywordService.updateKeyword(req);
-                }
-           
+            if(req != null && req.validate()) {
+                response = keywordService.updateKeyword(req);
+            }     
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
-            response = new ResultDTO();
+            response = new KeywordResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -79,13 +64,13 @@ public class KeywordController {
     }
     
     @RequestMapping(value = "dm/deleteKeywordRecord", method = RequestMethod.PUT)
-    public @ResponseBody KeywordListResponseDTO deleteKeywordRecord(@RequestBody KeywordRequestDTO request){
-        KeywordListResponseDTO response = null;
+    public @ResponseBody KeywordResponseDTO deleteKeywordRecord(@RequestBody KeywordRequestDTO request){
+        KeywordResponseDTO response = null;
         try {
             response = keywordService.deleteGKeywordRecord(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new KeywordListResponseDTO();
+            response = new KeywordResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -94,15 +79,15 @@ public class KeywordController {
     }
     
     @RequestMapping(value = "dm/getGKeyword", method = RequestMethod.PUT)
-    public KeywordListResponseDTO getGKeyword(@RequestBody KeywordRequestDTO req) {
-        KeywordListResponseDTO response = null;
+    public KeywordResponseDTO getGKeyword(@RequestBody KeywordRequestDTO req) {
+        KeywordResponseDTO response = null;
         try {
             if(req != null && req.validate()) {
                 response = keywordService.getGKeyword(req);
             } 
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
-            response = new KeywordListResponseDTO();
+            response = new KeywordResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
