@@ -7,6 +7,7 @@ import pages.Administration;
 import pages.Login_Logout;
 import pages.SupplierManagementModule.QueryPage;
 import pages.SupplierManagementModule.generalTabPage;
+import pages.SupplierManagementModule.ProcessCapabilityPage;
 
 public class SM_REQ_468 extends ApplicationKeywords{
 	BaseClass obj;
@@ -15,6 +16,7 @@ public class SM_REQ_468 extends ApplicationKeywords{
 	Administration administration;
 	QueryPage queryPage;
 	generalTabPage generalTab;
+	ProcessCapabilityPage processCapability;
 	
 	public SM_REQ_468(BaseClass obj) {
 		// TODO Auto-generated constructor stub
@@ -55,9 +57,7 @@ public class SM_REQ_468 extends ApplicationKeywords{
 		clickOnTab("Process Capability");
 		navigatedTabCheck("Process Capability");
 		
-		//
-		//
-		//
+		processCapability.clickFirstDataInGridTable();
 		
 		generalTab.uploadAttachment("Insert File", "Ok", "Yes");
 		administration.verifyFileMayInsert("Automation Test.txt");	
@@ -69,7 +69,7 @@ public class SM_REQ_468 extends ApplicationKeywords{
 		generalTab.deleteAttachedFile("Remove Attachment", "Ok");
 		administration.verifyFileInsertIsDelete("Automation Test.txt");
 		
-		if(accessControl.testFailure || queryPage.testFailure || administration.testFailure) {
+		if(accessControl.testFailure || queryPage.testFailure || administration.testFailure || generalTab.testFailure || processCapability.testFailure) {
 			this.testFailure = true;
 		}
 	}

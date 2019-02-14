@@ -19,6 +19,7 @@ public class SM_REQN_1563 extends ApplicationKeywords{
 	Administration administration;
 	QueryPage queryPage;
 	generalTabPage generalTab;
+	PartStatus partStatus;
 	
 	public SM_REQN_1563(BaseClass obj) {
 		// TODO Auto-generated constructor stub
@@ -35,6 +36,7 @@ public class SM_REQN_1563 extends ApplicationKeywords{
 		queryPage = new QueryPage(obj);
 		administration=new Administration(obj);
 		generalTab=new generalTabPage(obj);
+		partStatus=new PartStatus(obj);
 		
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
@@ -56,8 +58,10 @@ public class SM_REQN_1563 extends ApplicationKeywords{
 		waitLoadingSpinExist();
 		queryPage.verifyValuesInTableExist();
 		queryPage.clickFirstDataInGridTable();
-		clickOnTab("General");
-		navigatedTabCheck("General");
+		clickOnTab("Part Status");
+		navigatedTabCheck("Part Status");
+		
+		partStatus.clickFirstDataInGridTable();
 		
 		generalTab.uploadAttachment("Insert File", "Ok", "Yes");
 		administration.verifyFileMayInsert("Automation Test.txt");	
@@ -69,7 +73,7 @@ public class SM_REQN_1563 extends ApplicationKeywords{
 		generalTab.deleteAttachedFile("Remove Attachment", "Ok");
 		administration.verifyFileInsertIsDelete("Automation Test.txt");
 		
-		if(accessControl.testFailure || queryPage.testFailure || administration.testFailure) {
+		if(accessControl.testFailure || queryPage.testFailure || administration.testFailure || partStatus.testFailure || generalTab.testFailure) {
 			this.testFailure = true;
 		}
 	}

@@ -3592,6 +3592,26 @@ public class TestCases {
 		sM_REQ_485.logout();
 		TestEnd();
 	}
+	
+	@Test(alwaysRun = true)
+	public void SM_REQ_553(Method method) {
+
+		TestStart(method.getName());
+		SM_REQ_553 sM_REQ_553 = new SM_REQ_553(obj);
+		sM_REQ_553.login();
+		System.out.println(sM_REQ_553.iterationCount.size());
+		for (int i = 0; i < sM_REQ_553.iterationCount.size(); i++) {
+			
+			sM_REQ_553.dataRowNo = Integer.parseInt(sM_REQ_553.iterationCount.get(i).toString());
+			sM_REQ_553.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			sM_REQ_553.sM_REQ_553();
+		}
+		obj.testFailure = sM_REQ_553.testFailure;
+		sM_REQ_553.logout();
+		TestEnd();
+	}
+	
 	@Test(alwaysRun = true)
 	public void SQM_35371_0444(Method method) {
 

@@ -19,7 +19,7 @@ public class QueryPage extends ApplicationKeywords {
 	private static final String glyphicon_StepForward="Glyphicon to Step Forward #xpath=//i[contains(@class,'glyphicon-step-forward')]";
 	private static final String text_SupplierInSiteNavigation="\"Supplier\" value #xpath=//label[normalize-space(text())='Supplier:']/following-sibling::span[contains(@class,'ng-binding')]";
 	private static final String text_SiteInSiteNavigation="\"Site\" value #xpath=//div[normalize-space(text())='Site Code:']/span[contains(@class,'ng-binding')]";
-	private static final String clickFirstRowInGridSupplierMaster="First row in Grid Supplier Master Query page #xpath=//div[@id='smListGridContainer']//tr[contains(@class,'dx-data-row')]/td[1]";
+	private static final String clickFirstRowInGridSupplierMaster="First row in Grid Supplier Master Query page #xpath=//div[@id='smListGridContainer']//tr[contains(@class,'dx-data-row')][1]/td[1]";
 	private static final String verify_SiteNavigationDisplay="Site Navifation tool #xpath=//h4[@class='page-title']/div/p[contains(text(),'MRP Status:')]";
 	private static final String verify_SupplierWithIconInSiteNavigation="Supplier with icon in Site navigation #xpath=//label[contains(text(),'Supplier:')]/preceding-sibling::span/img";
 	private static final String btn_Export="Export button #xpath=//i[contains(@class,'dx-icon-export-to')]";

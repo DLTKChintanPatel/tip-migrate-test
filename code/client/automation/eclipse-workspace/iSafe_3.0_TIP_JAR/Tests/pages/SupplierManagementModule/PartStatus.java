@@ -4,6 +4,8 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 
 public class PartStatus extends ApplicationKeywords {
+	
+	private static final String clickFirstRowInGridPartStatus="First row value in Grid in Part status page #xpath=//div[@id='smPartStatusGridContainer']//tr[contains(@class,'dx-data-row')][1]/td[1]";
 	public static final String  Addbutton="Add button in commodity status#xpath=//span[@class='glyphicon glyphicon-plus']";
 
 	public PartStatus(BaseClass obj) {
@@ -11,12 +13,24 @@ public class PartStatus extends ApplicationKeywords {
 		super(obj);
 	}
 	
-	
+	public void clickFirstDataInGridTable()
+	{
+		try {
+			if(isElementPresent(clickFirstRowInGridPartStatus)) {
+				clickOn(clickFirstRowInGridPartStatus);
+			}
+			else {
+				testStepFailed("Data in Part Status grid fail to display");
+			}
+		}
+		catch (Exception e) {
+			// TODO: handle exception
+			e.printStackTrace();
+		}
+	}
 
 	public void manipulation() {
-		
 		clickOn(Addbutton);
-	
 		
 		}
 	

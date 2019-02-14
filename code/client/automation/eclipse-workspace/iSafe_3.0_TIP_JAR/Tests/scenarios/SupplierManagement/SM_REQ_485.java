@@ -7,6 +7,7 @@ import pages.Administration;
 import pages.Login_Logout;
 import pages.SupplierManagementModule.QueryPage;
 import pages.SupplierManagementModule.generalTabPage;
+import pages.SupplierManagementModule.CommodityStatusPage;
 
 public class SM_REQ_485 extends ApplicationKeywords{
 	BaseClass obj;
@@ -15,6 +16,7 @@ public class SM_REQ_485 extends ApplicationKeywords{
 	Administration administration;
 	QueryPage queryPage;
 	generalTabPage generalTab;
+	CommodityStatusPage commStatusPage;
 	
 	public SM_REQ_485(BaseClass obj) {
 		// TODO Auto-generated constructor stub
@@ -31,6 +33,7 @@ public class SM_REQ_485 extends ApplicationKeywords{
 		queryPage = new QueryPage(obj);
 		administration=new Administration(obj);
 		generalTab=new generalTabPage(obj);
+		commStatusPage=new CommodityStatusPage(obj);
 		
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
@@ -55,9 +58,7 @@ public class SM_REQ_485 extends ApplicationKeywords{
 		clickOnTab("Commodity Status");
 		navigatedTabCheck("Commodity Status");
 		
-		//
-		//
-		//
+		commStatusPage.clickFirstDataInGridTable();
 		
 		generalTab.uploadAttachment("Insert File", "Ok", "Yes");
 		administration.verifyFileMayInsert("Automation Test.txt");	
@@ -69,7 +70,7 @@ public class SM_REQ_485 extends ApplicationKeywords{
 		generalTab.deleteAttachedFile("Remove Attachment", "Ok");
 		administration.verifyFileInsertIsDelete("Automation Test.txt");
 		
-		if(accessControl.testFailure || queryPage.testFailure || administration.testFailure) {
+		if(accessControl.testFailure || queryPage.testFailure || administration.testFailure || generalTab.testFailure || commStatusPage.testFailure) {
 			this.testFailure = true;
 		}
 	}
