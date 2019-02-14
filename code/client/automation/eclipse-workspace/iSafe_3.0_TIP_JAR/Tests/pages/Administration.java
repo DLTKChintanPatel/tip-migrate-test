@@ -1660,7 +1660,29 @@ catch(Exception e) {
 			e.printStackTrace();
 		}
 	}
+	
+	public void clickOnFileInsertToDownload(String fileName) {
 
+		String fileSource = "" + fileName + " file#xpath=//button[contains(@title,'" + fileName + "')]";
+		if (isElementPresent(fileSource)) {
+			clickOn(fileSource);
+		} else {
+			testStepFailed(fileName + " file fail to display");
+
+		}
+	}
+	
+	public void verifyFileInsertIsDelete(String fileName) {
+
+		String fileSource = "" + fileName + " file#xpath=//button[contains(@title,'" + fileName + "')]";
+		if (!(isElementPresent(fileSource))) {
+			testStepPassed(fileName + " file delete successfully");
+		} else {
+			testStepFailed(fileName + " file fail to delete");
+
+		}
+	}
+	
 	public void verifyeExportLicenseMBUColumnData(String id,String headerName, String expectedResult) {
 		String actualResult = null;
 		try {
