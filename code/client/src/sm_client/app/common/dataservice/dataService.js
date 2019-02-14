@@ -1,4 +1,4 @@
-// LINT_TAG 79D10905E739B6D919A18415DB67239B2296C5691F1DA0F6263097F2F55247
+// LINT_TAG 2085C2C0BDACC6A7237017611FA217C7EDE42412445098B7CAA3BDE08BC210C3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6482,6 +6482,22 @@ class DataService {
 
     getDmRecord(params) {
         return this.doPut('dm/get', params);
+    }
+
+    getGTaskPlanTemplateUpperList(params) {
+        return this.doPut('g/getGTaskPlanTemplateUpperList', params);
+    }
+
+    getGTaskPlanTemplateLowerList(params) {
+        return this.doPut('g/getGTaskPlanTemplateLowerList', params);
+    }
+
+    saveOrUpdateGTaskPlanTemplateUpper(params) {
+        return this.doPut('g/saveOrUpdateGTaskPlanTemplateUpper', params);
+    }
+
+    saveOrUpdateOrDeleteGTaskPlanTemplateLowerList(params) {
+        return this.doPut('g/saveOrUpdateOrDeleteGTaskPlanTemplateLowerList', params);
     }
 
     static factory($q, $http, restService) {

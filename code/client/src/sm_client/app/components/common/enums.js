@@ -1,4 +1,4 @@
-// LINT_TAG FE5E53FCAF2483EDDA90CFA8678C6183E0B9A4D186EACC8DDF514084F8968F80
+// LINT_TAG 3F1D87F53F9B9ACD7A54050B0ECB3DDB9A79D7C2813AACDEED8EA8260DD79F12
 'use strict';
 
 class Enums {
@@ -900,6 +900,10 @@ class Enums {
         
         this.DM_VOID_DOCUMENT_LIST_GRID_CONTAINER = "dmVoidDocumentListGridContainer";
         this.DM_VOID_DOCUMENT_LIST_GRID_GENERIC_NAME = "dmVoidDocumentListGenericName";
+        this.DM_TASK_TEMPLATE_UPPER_LIST_GRID_CONTAINER = "dmTaskTemplateUpperListGridContainer";
+        this.DM_TASK_TEMPLATE_UPPER_LIST_GENERIC_NAME = "dmTaskTemplateUpperListGenericName";
+        this.DM_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER = "dmTaskTemplateLowerListGridContainer";
+        this.DM_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME = "dmTaskTemplateLowerListGenericName";
     }
 }
 

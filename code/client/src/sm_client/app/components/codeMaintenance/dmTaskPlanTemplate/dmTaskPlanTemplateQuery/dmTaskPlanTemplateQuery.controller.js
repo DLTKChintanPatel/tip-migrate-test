@@ -1,19 +1,15 @@
-// LINT_TAG 11C58325F8727BD6EFBC08512A6FE3D1F7810340E0983DDC6FE454DCDFFD555E
+// LINT_TAG F4CACE28540D82B50AD6A949B68D2B2C3A944E3D26ECDED391C77AF7BFB26A51
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
 
 class dmTaskPlanTemplateQueryController extends dmTaskPlanTemplateController {
-    constructor(dmTaskPlanTemplateQueryService, dataService, $state, dmtaskplantemplatedomain, $stateParams, $q, $scope, $timeout) {
-        super('dmTaskPlanTemplateQuery', dataService, dmtaskplantemplatedomain, dmTaskPlanTemplateQueryService, $state, $stateParams, $q, $scope, $timeout);
-        // super.activate();
+    constructor(dmTaskPlanTemplateQueryService, dmTaskPlanTemplateService, dataService, $state, dmTaskPlanTemplateDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('dmTaskPlanTemplateQuery', dmTaskPlanTemplateService, dataService, $state, dmTaskPlanTemplateDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.scope = $scope;
-        this.domain = dmtaskplantemplatedomain;
         this.dmTaskPlanTemplateQueryService = dmTaskPlanTemplateQueryService;
         this.userData = this.dataService.getUser().getUserData();
-        this.queryData = [];
-        this.domain.lastQueried = {};
         var self = this;
         $scope.$on( 'tip:logout', () => {
             $log.info("dmTaskPlanTemplateQuery tip:logout");
@@ -28,30 +24,33 @@ class dmTaskPlanTemplateQueryController extends dmTaskPlanTemplateController {
                 self.springlogout();
             }
         });
-
-        $scope.$on('DELETE_NEW_TEMPLATE', function (event, arg) {
-            self.deleteTaskPlanUpper();
-            self.DeleteTaskCodeUpperData = true;
-        });
+        if (!$state.previousState.name.includes("app.dmtaskplantemplate")) {
+            this.domain.clear();
+        }
     }
 
     queryTemplateName() {
         let params = {
             businessUnit: this.userData.businessUnit,
             rstatus: this.domain.active === true ? "A":"I",
-            templateName: this.queryData.templateName,
-            templateDesc: this.queryData.templateDesc,
+            templateName: this.domain.queryData.templateName,
+            templateDesc: this.domain.queryData.templateDesc,
+            appliesToDM: this.domain.queryData.appliesToDM == false ? 'F' : (this.domain.queryData.appliesToDM == true ? 'T' : null)
         }
-        this.dataService.getGTaskPlanTemplate(params)
+        this.dataService.getGTaskPlanTemplateUpperList(params)
             .then(data => {
-                $log.info('getGTaskPlanTemplate: ', data);
                 if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#generalTemplateNameWarningModal').modal('show');
+                    this.showWarningMessage(data.data.message);
                 }
                 else {
-                    this.domain.templateNameList = data.data.gtaskPlanTemplateUpper;
-                    this.domain.selectedTemplateName = null;
+                    let modifiedData = data.data.gtaskPlanTemplateUpper.map(row => {
+                        row.appliesToDM = row.appliesToDM == 'T' ? true : false;
+                        return row;
+                    });
+                    this.domain.originalGridData = modifiedData;
+                    this.domain.originalRelationData = {};
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = null;
                     this.navigateToListTab();
                 }
             });
@@ -62,44 +61,7 @@ class dmTaskPlanTemplateQueryController extends dmTaskPlanTemplateController {
     }
 
     clearTemplateName(){
-        this.queryData = [];
-    }
-
-    modelClickYes() {
-        if (this.DeleteTaskCodeUpperData) {
-            this.deleteTaskPlanUpperData();
-        }
-    }
-
-    deleteTaskPlanUpper() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
-        angular.element('#yesNoTaskCodeWarningModal').modal('show');
-        this.DeleteTaskCodeUpperData = true;
-    }
-
-    deleteTaskPlanUpperData() {
-        let params = {
-            "dmTaskPlanTemplateUppPk": this.domain.selectedTemplateName.dmTaskPlanTemplateUppPk,
-            "templateUlsn": this.domain.selectedTemplateName.templateUlsn
-        };
-        this.dataService.deleteTaskPlanUpperData(params).then(data => {
-            for (let i = 0; i < this.domain.templateNameList.length; i++) {
-                if (this.selectedTemplateName.templateName === this.domain.templateNameList[i].templateName) {
-                    this.domain.templateNameList.splice(i, 1);
-                    if (i === 0) {
-                        this.domain.selectedTemplateNameIndex = 0;
-                    } else {
-                        this.domain.selectedTemplateNameIndex = i - 1;
-                    }
-                    if (this.domain.templateNameList.length > 0) {
-                        this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex];
-                    }
-                    this.domain.disabledNavigationBar = false;
-                    break;
-                }
-            }
-        });
-        this.DeleteTaskCodeUpperData = false;
+        this.domain.queryData = {};
     }
 }
 
