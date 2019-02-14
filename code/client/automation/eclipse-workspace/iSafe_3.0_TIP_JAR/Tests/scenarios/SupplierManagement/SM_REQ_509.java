@@ -5,7 +5,7 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
 import pages.Setup;
-import pages.SupplierManagementModule.SuppilerManagement;
+import pages.SupplierManagementModule.SupplierManagement;
 import pages.SupplierManagementModule.generalTabPage;
 import pages.Login_Logout;
 
@@ -15,7 +15,7 @@ public class SM_REQ_509 extends ApplicationKeywords {
 	AccessControl accessControl;
 	Login_Logout login_logout;
 	Setup setup;
-	SuppilerManagement supplierManagement;
+	SupplierManagement supplierManagement;
 	generalTabPage gt;
 	
 
@@ -31,7 +31,7 @@ public class SM_REQ_509 extends ApplicationKeywords {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		setup = new Setup(obj); 
-		supplierManagement =new SuppilerManagement(obj);
+		supplierManagement =new SupplierManagement(obj);
 		gt = new generalTabPage(obj);
 	
 		

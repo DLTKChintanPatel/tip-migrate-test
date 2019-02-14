@@ -6,7 +6,7 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
-import pages.SupplierManagementModule.SuppilerManagement;
+import pages.SupplierManagementModule.SupplierManagement;
 import pages.SupplierManagementModule.generalTabPage;
 
 
@@ -16,7 +16,7 @@ public class SM_REQN_1578 extends ApplicationKeywords {
 		AccessControl accessControl;
 		Login_Logout login_logout;
 		Setup setup;
-		SuppilerManagement supplierManagement;
+		SupplierManagement supplierManagement;
 		generalTabPage gt;
 
 		public SM_REQN_1578(BaseClass obj) {
@@ -30,7 +30,7 @@ public class SM_REQN_1578 extends ApplicationKeywords {
 			obj.driver = driver;
 			accessControl = new AccessControl(obj);
 			setup = new Setup(obj);
-			supplierManagement =new SuppilerManagement(obj);
+			supplierManagement =new SupplierManagement(obj);
 			gt = new generalTabPage(obj);
 			String loginIdFieldName = retrieve("LoginIdFieldName");
 			String suppilerName = retrieve("SuppilerName");
