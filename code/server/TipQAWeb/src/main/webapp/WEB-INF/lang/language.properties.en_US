@@ -9292,3 +9292,4 @@ ENTER_VALID_COMPLAINT_CODE = Enter Valid Complaint Code
 DUPLICATE_CH_TYPE_TO_COMPLAINT_CODE_REL = A duplicate CH Type to Complaint Code Relationship already exists in the database. Please re-enter.
 DUPLICATE_CH_TYPE_TO_PROGRAM_CD_REL = A duplicate CH Type to Program Code Relationship already exists in the database. Please re-enter.
 ENTER_VALID_PROGRAM_CODE = Enter valid Program Code
+TEST_CONNECTION = Test Connection
