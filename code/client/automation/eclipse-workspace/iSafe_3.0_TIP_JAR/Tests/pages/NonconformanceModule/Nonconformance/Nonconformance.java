@@ -13,14 +13,24 @@ public class Nonconformance extends ApplicationKeywords {
 	
 	private static final String tableRow = "List Table Rows#xpath=//tr[contains(@class,'dx-data-row')]";
 	private static final String tableHeader = "Table Header Xpath#xpath=//div[@class='dx-datagrid-headers']//tr//td";
-	
+	public static final String drp_nonConformanceCategory="NonConformance Category Dropdown #xpath=(//div[@id='ncListNav']//div[contains(@*,'QBdropdown')]//select)[1]";
 	private static final String yesButton = "Button Yes#xpath=//div[@id='infoMess']//div[@class='fixed-length ng-binding'][contains(text(),'Yes')]";
 	private static final String noButton = "Button No#xpath=//div[@id='infoMess']//div[@class='fixed-length ng-binding'][contains(text(),'No')]";
+	public static final String drp_nonConformanceCategory_SearchOptions="NonConformance Category Search Options Dropdown #xpath=(//div[@id='ncListNav']//div[contains(@*,'QBdropdownOper')]//select)[1]";
 	
 	public Nonconformance(BaseClass obj) {
 
 		super(obj);
 	}
+	public void verifyButtonisDisabled(String fieldLabel, String id) {
+		WebElement button = driver.findElement(By.xpath("//div[@id='" + id + "']//button[normalize-space()='"+fieldLabel+"']"));
+		if (!button.isEnabled()) {
+			testStepPassed(fieldLabel + " button is disabled. Application shall allow a user to view only");
+		} else {
+			testStepFailed(fieldLabel + " button is not disabled. Application shall allow to edit");
+		}
+	}
+
 	
 	public void clickOnNonconformanceExistingRow(String headerName, String expectedResult, String id) {
 		String ColumnField = null;
@@ -124,6 +134,29 @@ public class Nonconformance extends ApplicationKeywords {
 			e.printStackTrace();
 		}
 	}
-	
 
+
+	public void selectNonConformanceCategory(String nonConformanceCategory) 
+	{
+		try {
+			selectFromDropdown(drp_nonConformanceCategory, nonConformanceCategory);
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+
+	public void selectNonConformanceCategorySearchOptions(String nonConformanceCategorySearchOptions) 
+	{
+		try {
+			selectFromDropdown(drp_nonConformanceCategory_SearchOptions, nonConformanceCategorySearchOptions);
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+
+	
 }
