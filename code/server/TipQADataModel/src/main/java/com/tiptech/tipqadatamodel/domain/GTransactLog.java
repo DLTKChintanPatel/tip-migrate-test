@@ -26,19 +26,13 @@ import javax.persistence.Lob;
  * @author mob
  */
 public class GTransactLog extends DomainBase {
-    
-//     final static Logger log = LogManager.getLogger(GTransactLog.class);
-
+ 
     private long transactId;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date transactDate;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
-    private Date fromDate;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
-    private Date toDate;
+//    private String fromDate;
+//    private String toDate;
     private String loginId;
     private String businessUnit;
 
@@ -55,6 +49,24 @@ public class GTransactLog extends DomainBase {
     private String userType;
     private String sourceKey;
 
+    public GTransactLog(Object[] element) {
+       this.transactId = ((Number)element[0]).longValue();
+       this.transactDate = (Date)element[1];
+        this.loginId = (String)element[2];
+        this.businessUnit = (String)element[3];
+        this.request = (Clob)element[4];
+        this.response = (Clob)element[5];
+        this.operation = (String)element[6];
+        this.userType = (String)element[7];
+        this.sourceKey = (String)element[8];
+    }
+
+    public GTransactLog() {
+    }
+    
+
+    
+    
     public long getTransactId() {
         return transactId;
     }
@@ -129,22 +141,22 @@ public class GTransactLog extends DomainBase {
         this.sourceKey = sourceKey;
     }
     
-     public Date getFromDate() {
-        return fromDate;
-    }
-
-    public void setFromDate(Date fromDate) {
-        this.fromDate = fromDate;
-    }
-
-    public Date getToDate() {
-        return toDate;
-    }
-
-    public void setToDate(Date toDate) {
-        this.toDate = toDate;
-    }
-    
+//     public String getFromDate() {
+//        return fromDate;
+//    }
+//
+//    public void setFromDate(String fromDate) {
+//        this.fromDate = fromDate;
+//    }
+//
+//    public String getToDate() {
+//        return toDate;
+//    }
+//
+//    public void setToDate(String toDate) {
+//        this.toDate = toDate;
+//    }
+//    
 
 //    public static String clobStringConversion(Clob clb) throws IOException, SQLException
 //     {
