@@ -1,4 +1,4 @@
-// LINT_TAG DA565E66D38E3DC9EA1B6659705F1EE40A442642CF5A29480E9E42E732DB72C1
+// LINT_TAG B79EFF1CEDD18B77EC6848237903544B3C18197AB6D005C1992FA5602331A7CE
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -25,8 +25,10 @@ import chTypeRelations from './chTypeRelations/chTypeRelations';
 import chTypeRelCaType from './chTypeRelations/chTypeRelCaType/chTypeRelCaType';
 import chTypeRelCauseCode from './chTypeRelations/chTypeRelCauseCode/chTypeRelCauseCode';
 import chTypeRelSourceCode from './chTypeRelations/chTypeRelSourceCode/chTypeRelSourceCode';
+import chTypeRelComplaintCode from './chTypeRelations/chTypeRelComplaintCode/chTypeRelComplaintCode';
 import chTypeRelProcessReportType from './chTypeRelations/chTypeRelProcessReportType/chTypeRelProcessReportType';
 import chTypeRelProductGroup from './chTypeRelations/chTypeRelProductGroup/chTypeRelProductGroup';
+import chTypeRelProgramCode from './chTypeRelations/chTypeRelProgramCode/chTypeRelProgramCode';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 let chType = angular.module('app.chType', [
@@ -46,8 +48,10 @@ let chType = angular.module('app.chType', [
         chTypeRelCaType.name,
         chTypeRelCauseCode.name,
         chTypeRelSourceCode.name,
+        chTypeRelComplaintCode.name,
         chTypeRelProcessReportType.name,
         chTypeRelProductGroup.name,
+        chTypeRelProgramCode.name,
         messageDialogBox.name
     ])
     .config(($stateProvider, $urlRouterProvider)=>{

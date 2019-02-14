@@ -1,4 +1,4 @@
-// LINT_TAG 2085C2C0BDACC6A7237017611FA217C7EDE42412445098B7CAA3BDE08BC210C3
+// LINT_TAG EE326A8EA8ACCC604A916AD8FA619E9BF621EE634A6B401C47C356A837787321
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2237,6 +2237,18 @@ class DataService {
     deleteChTypeToSource(params) {
         return this.doPut('ch/deleteChTypeToSource', params);
     }
+    
+    getChTypeToComplaintCodeList(params){
+        return this.doPut('/ch/getChTypeToComplaintList', params);
+    }
+
+    saveUpdateChTypeToComplaintCode(params){
+        return this.doPut('/ch/saveUpdateChTypeToComplaint', params);
+    }
+
+    deleteChTypeToComplaintCode(params){
+        return this.doPut('/ch/deleteChTypeToComplaint', params);
+    }
 
     getChTypeToProcessReportTypeList(params) {
         return this.doPut('ch/getChTypeToProcessReportTypeList', params);
@@ -2250,8 +2262,6 @@ class DataService {
         return this.doPut('ch/deleteChTypeToProcessReportType', params);
     }
 
-    
-
     getChTypeToProductGroupList(params) {
         return this.doPut('ch/getChTypeToProductGroupList', params);
     }
@@ -2264,7 +2274,17 @@ class DataService {
         return this.doPut('ch/deleteChTypeToProductGroup', params);
     }
 
+    getChTypeToProgramList(params) {
+        return this.doPut('ch/getChTypeToProgramList', params);
+    }
 
+    saveUpdateChTypeToProgram(params) {
+        return this.doPut('ch/saveUpdateChTypeToProgram', params);
+    }
+
+    deleteChTypeToProgram(params) {
+        return this.doPut('ch/deleteChTypeToProgram', params);
+    }
 
     getAllocatedBasedOnLetterForProduct(params) {
         return this.doPut('ch/getChSerialMasterFromChSerialProduct', params);
