@@ -10,6 +10,13 @@
                     <input type="text" class="form-control" readonly
                     ng-value="vm.domain.isCreatingNew ? vm.domain.currentSelectedLoginIdDetail.loginid : vm.domain.currentSelectedLoginIdRecord.loginid">
                 </div>
+                <div class="col-md-2">
+                    <label>{{vm.vari[0].PERSONNEL_ID}}</label>
+                </div>
+                <div class="col-md-5 has-feedback">
+                    <input type="text" class="form-control" id="personnelIdFld"
+                    ng-model="vm.domain.currentSelectedLoginIdDetail.personnelId" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.domain.loginIdDataModified = true;vm.dataModified()" ng-blur="!vm.domain.isScreenReadOnly && vm.personnelIdValidate()"><span ng-click="!vm.domain.isScreenReadOnly && vm.openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
             </div>
         </div>
         <div class="col-md-6 col-sm-6">
@@ -203,3 +210,7 @@
         </div>
     </div>
 </div>
+
+<!-- PersonnelId Find Form -->
+<tipskilllevelfindform lang="vm.vari[0]" pagescope="vm"></tipskilllevelfindform>
+

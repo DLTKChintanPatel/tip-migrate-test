@@ -6425,6 +6425,14 @@ class DataService {
         return this.doPut('interface/deleteProfile', params);
     }
 
+    validatePersonnelId(params){
+        return this.doPut('validate/personnelId', params);
+    }
+
+    findPersonnelIdList(params){
+        return this.doPut('find/getPersonnelIdList', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
