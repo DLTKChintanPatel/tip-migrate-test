@@ -1,4 +1,4 @@
-// LINT_TAG DA565E66D38E3DC9EA1B6659705F1EE40A442642CF5A29480E9E42E732DB72C1
+// LINT_TAG 46C2A5294E5B02E795AFF86CBF1009252DABD1D72D860BC5597C96FBBF810CBD
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -25,6 +25,7 @@ import chTypeRelations from './chTypeRelations/chTypeRelations';
 import chTypeRelCaType from './chTypeRelations/chTypeRelCaType/chTypeRelCaType';
 import chTypeRelCauseCode from './chTypeRelations/chTypeRelCauseCode/chTypeRelCauseCode';
 import chTypeRelSourceCode from './chTypeRelations/chTypeRelSourceCode/chTypeRelSourceCode';
+import chTypeRelComplaintCode from './chTypeRelations/chTypeRelComplaintCode/chTypeRelComplaintCode';
 import chTypeRelProcessReportType from './chTypeRelations/chTypeRelProcessReportType/chTypeRelProcessReportType';
 import chTypeRelProductGroup from './chTypeRelations/chTypeRelProductGroup/chTypeRelProductGroup';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
@@ -46,6 +47,7 @@ let chType = angular.module('app.chType', [
         chTypeRelCaType.name,
         chTypeRelCauseCode.name,
         chTypeRelSourceCode.name,
+        chTypeRelComplaintCode.name,
         chTypeRelProcessReportType.name,
         chTypeRelProductGroup.name,
         messageDialogBox.name
