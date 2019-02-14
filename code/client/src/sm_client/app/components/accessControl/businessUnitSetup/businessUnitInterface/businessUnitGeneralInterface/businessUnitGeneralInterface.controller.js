@@ -49,7 +49,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     }
 
     geMrpVersions() { 
-        let params = { 
+        let params = {
             mrpType: this.queryData.mrpType
         };
         this.dataService.geMrpVersions(params).then(data => {
@@ -57,9 +57,9 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 this.warningMessage = data.data.message;
             }
             else {
-                angular.element("#menuItemBuWarningModal").modal("hide")
                 this.mrpVersions = data.data.mrpVersions;
-                angular.element("#menuItemBuWarningModal").modal("show")
+                // angular.element("#menuItemBuWarningYesNoModal").modal("hide");
+                // angular.element("#menuItemBuWarningYesNoModal").modal("show");
             }
         })
     }
@@ -79,7 +79,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.dataService.saveInterFaceProfile(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
-                angular.element("#menuItemBuWarningModal").modal("show")
+                angular.element("#menuItemBuWarningModal").modal("show");
             }
             else {
                 angular.element("#menuItemBuWarningYesNoModal").modal("hide");
