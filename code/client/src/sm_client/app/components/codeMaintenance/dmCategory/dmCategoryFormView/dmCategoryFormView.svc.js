@@ -1,4 +1,4 @@
-// LINT_TAG DD82CA4BB3DC803345AA0A4CF0D84AE747B87DE6821FD47936B3FD852D8BDC01
+// LINT_TAG 99F83E8F01565903ABDCF73D99E009F17C6B9202D0013075C8D8DC5E2A1D138B
 'use strict';
 
 class dmCategoryFormViewService {
@@ -6,55 +6,30 @@ class dmCategoryFormViewService {
         this.dataService = dataService;
     }
 
+    getDMCatToApprovalList(params) {
+        return this.dataService
+                   .getDMCatToApprovalList(params)
+                   .then(result => result.data);
+    }
+    updateDMCatToApproval(params) {
+        return this.dataService
+                   .updateDMCatToApproval(params)
+                   .then(result => result.data);
+    }
+    deleteDMCatToApprovalRecord(params) {
+        return this.dataService
+                   .deleteDMCatToApprovalRecord(params)
+                   .then(result => result.data);
+    }
+
     static factory ( dataService ) {
         return new dmCategoryFormViewService( dataService );
     }
 
-    getListGridColumns ( lang, userData) {
-        let columns = [
-            {
-                "alignment":    'center',
-                "dataField":    'approvalGroup',
-                "caption":      lang.LOGIN_ID_APPROVAL_GROUP,
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'asmntOrder',
-                "caption":      lang.ASSIGNMENT_ORDER,
-                "allowEditing": true,
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'approvals',
-                "caption":      lang.APPROVAL,
-                "allowEditing": true,
-                "dataType": 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.approvals == 'T' || data.approvals == true) ? true : false;
-                    return cellvalue;
-                },
-                setCellValue: function (rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'notification',
-                "caption":      lang.NOTIFICATION,
-                "allowEditing": true,
-                "dataType": 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.notification == 'T' || data.notification == true) ? true : false;
-                    return cellvalue;
-                },
-                setCellValue: function (rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
-                }
-            },
-        ];
-        return columns;
+    updateSaveDmCategory(params) {
+        return this.dataService
+                   .saveDmCategoryData(params)
+                   .then(result => result.data);
     }
 }
 

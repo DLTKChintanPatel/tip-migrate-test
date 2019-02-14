@@ -1,4 +1,4 @@
-// LINT_TAG F9F565CD42457B627478AF4EF73AD02BE57D8080D787130021C4BD7ACB175B95
+// LINT_TAG 34EFEFA99CBA75280E7ED4F8CA82E367546487D5DD531366E6D14358931D92C5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -481,12 +481,14 @@ class NonconformanceController extends ComponentController {
         if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow() ) {
             this.domain.isNcUpdating = false;
             this.domain.isNcCreating = false;
+            this.domain.isNcCreateInit = false;
             this.setRecord( this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope );
             this.scope.$broadcast( 'NC_RECORD_CHANGED' );
         } else {
             this.domain.clear();
             this.domain.isNcUpdating = false;
             this.domain.isNcCreating = false;
+            this.domain.isNcCreateInit = false;
             this.navigateToPage( 'nclist' );
         }
     }
@@ -582,6 +584,7 @@ class NonconformanceController extends ComponentController {
                     } else {
                         this.ncTypeListGridData = data.ncTypeList;
                         this.domain.isNcCreating = true;
+                        this.domain.isNcCreateInit = true;
                         angular.element( '#NcTypeSelect' ).modal( 'show' );
                     }
                 } );
@@ -861,6 +864,7 @@ class NonconformanceController extends ComponentController {
                 }
             }
             if ( pass ) {
+                this.domain.isNcCreateInit = true;
                 this.domain.setNcType( ncType );
                 this.navigateToIdentification( null, true);
             }
@@ -869,6 +873,7 @@ class NonconformanceController extends ComponentController {
 
     ncTypeSelectCancelClick () {
         this.domain.isNcCreating = false;
+        this.domain.isNcCreateInit = false;
     }
 
     navigateToPage ( pageName, params, reloadPage ) {
@@ -940,6 +945,7 @@ class NonconformanceController extends ComponentController {
 
     ncDataWasSaved () {
         this.domain.isNcCreating = false;
+        this.domain.isNcCreateInit = false;
         this.domain.isNcUpdating = false;
         this.domain.ncTypeModified = false;
         if ( this.domain.externalDomain ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 8CC07C515F8274F6F186EB5B43EA0E0D60AA273CF12822399F3F8C8BF2EAA66
+// LINT_TAG 216861ADF9905B80CBF2903F2340FBEE5B9877790A9DB8E11D6575B541DB6178
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller'
@@ -20,12 +20,29 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         this.gridListGenericName = 'tmBusinessUnitSchedulingGridList';
         this.gridListConfig = this.getListGridConfigs(this);
 
-        let self = this;
+        this.queryArg = {
+            "queryType": 'TM_PM',
+            "accessName": '',
+            "useDefault": true,
+            "loadFunction": this.queryData,
+            "autoLoad": this.autoLoad,
+            "ctx": this
+        };
 
         this.tmPersonnelMasterListGridData = []
         if(this.domain.originalGridData){
             this.tmPersonnelMasterListGridData = this.domain.originalGridData;
+            this.queryArg.autoLoad = false;
+        } else if(this.domain.lastQuery) {
+            this.queryData(this.domain.lastQuery);
         }
+
+        let self = this;
+
+        $scope.$on('SEND_QB_PREP', function () {
+            $log.info("Broadcast for prep_querybuilder");
+            $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
+        });
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.updateGridRow();
@@ -87,6 +104,34 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
             getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
+    }
+
+    queryData(params){
+        $log.info( 'queryData' );
+        //let params = angular.copy(this.domain.queryData);
+        params.rStatus =  this.domain.active == true ? "A" : "I";
+        this.domain.lastQuery = params;
+        this.tmPersonnelMasterListService.listPersonnelMaster( params ).then( data => {
+            $log.info( 'listPersonnelMaster: ', data );
+            if ( data.message ) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#warningMessPersonnelMasterQuery').modal('show');
+            } else {
+                this.domain.originalGridData = data.tmPersonnelDTO;
+                if(this.domain.originalGridData){
+                    for(var i = 0; i < this.domain.originalGridData.size; i++){
+                        this.domain.originalGridData[i].dateHired = this.frmtDateToDate( this.domain.originalGridData[i].dateHired );
+                        this.domain.originalGridData[i].plannedEndDate = this.frmtDateToDate( this.domain.originalGridData[i].plannedEndDate );
+                        this.domain.originalGridData[i].dateAssessed = this.frmtDateToDate( this.domain.originalGridData[i].dateAssessed );
+                        this.domain.originalGridData[i].nextAssessmentDate = this.frmtDateToDate( this.domain.originalGridData[i].nextAssessmentDate );
+                        this.domain.originalGridData[i].dateModified = this.frmtDateToDate( this.domain.originalGridData[i].dateModified );
+                    }
+                }
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedRecord = this.domain.originalGridData[0];
+                this.tmPersonnelMasterListGridData = this.domain.originalGridData;
+            }
+        } );
     }
 
     getClassPurpose (ref) {

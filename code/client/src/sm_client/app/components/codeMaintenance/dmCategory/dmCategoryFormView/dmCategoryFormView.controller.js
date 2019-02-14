@@ -3,388 +3,363 @@
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
 import GridController from '../../../grid/grid.controller';
- import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
-import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+//import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
+import {
+    getGridInstance,
+    getToolBarConfig,
+    initGridStateStoring,
+    gridDoubleClick
+} from '../../../grid/grid.controller';
 
+import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 class DMCategoryFormViewController extends DMCategoryController {
-    constructor(dmCategoryFormViewService, dataService, $state, dmcategorydomain, $stateParams, $q, $scope, $location,$compile, $timeout, dmcategoryservice) {
-        super('dmCategoryFormView', dataService, dmcategorydomain, dmCategoryFormViewService, $state, $stateParams, $q, $scope, $timeout, $location);
+
+    constructor(
+        //For Component
+        dataService, $state, $q, $scope,
+        //For Base
+        dmcategorydomain, dmcategoryservice, $timeout, messageDialogBoxService,
+        /*For DM category form */
+        dmCategoryFormViewService, $compile) {
+
+        super(
+            //For component
+            'dmCategoryFormView', dataService, $state, $q, $scope,
+            //For Base
+            dmcategorydomain, dmcategoryservice, $timeout, messageDialogBoxService);
+
+        //Default params
+        this.$compile = $compile;
         this.scope = $scope;
-        this.location = $location;
-        this.redirectToState = $stateParams.redirectToState;
-        $log.info("redirectToState: ", this.redirectToState);
+        this.$state = $state;
+        this.timeout = $timeout;
+        this.domain = dmcategorydomain;
+
         this.dmCategoryFormViewService = dmCategoryFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.dmCategoryService = dmcategoryservice;
-        this.domain = dmcategorydomain;
-        super.activate();
-        this.relationDataEdited = false;
-        this.relationNewRecord = false;
-        this.disableDeleteButton = false;
-        this.$compile = $compile;
-        this.programToDMApprovalRelationGridData = [];
-        this.gridDataCopyBeforeInserting = [];
-        this.currentSelectedRecordOfApproval = null;
-        this.oldRecord = {};
-        this.approvalGroupClickIndex = null;
-        this.gridListContainer = 'gridListContainer';
-        this.gridListConfig = this.getListGridConfigs();
-        if (this.domain.currentSelectedRecord) {
-            this.changeRecordTo(this.domain.currentSelectedRecord);
-        }
         let self = this;
-        $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
+        let accsessTypeObj = this.userData.menuAccessMap["DMfrmDmCategoryCode649"];
+        this.accessType = accsessTypeObj ? accsessTypeObj.accessType : "N"
+
+        this.readOnly = this.accessType != 'E'
+
+        $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
-        } );
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            self.loadData();
-            self.setUserAccess();
-        } );
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            if (self.segmentRecord.dmCategory === '' && self.segmentRecord.dmCategory === null){
-                let warningMessage = "Please Enter a DM Category Code before continuing.";
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                self.saveFormData();
-                console.log('save: ' + 'dmCategoryFormView');
-            }
         });
-        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
-            self.cancelChanges();
-        } );
-        $scope.$on( 'CREATE_RECORD', function ( event, arg ) {
-            self.initNew();
-        } );
-        $scope.$on( 'DELETE_RECORD', function ( event, arg ) {
-            // self.deleteCustomElement();
-        } );
 
-        if (this.redirectToState == 'new') {
-            this.initNew();
-        } else {
-            this.loadData();
-            this.setUserAccess();
+        //Setup record
+        this.record = {
+            dmCategory: '',
+            dmCategoryDesc: '',
+            businessUnit: '',
+            appliesToDmViewer: false
         }
-    }
 
-    setUserAccess() {
-        this.screenIsViewOnly = false;
-        if(this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
-            this.screenIsViewOnly = (this.userData.businessUnit != this.segmentRecord.businessUnit);
-            this.domain.createNewDisable = false;
-            this.domain.deleteDisable = this.screenIsViewOnly? true : false;
-        } else {
-            // empty record
-            this.domain.deleteDisable = true;
-            if (this.isNew) {
-                this.screenIsViewOnly = false;
-                this.domain.createNewDisable = true;
-                
-            } else {
-                this.screenIsViewOnly = true;
-                this.domain.createNewDisable = false;
-            }
+        this.disabledState = {
+            dmCategory: true,
+            dmCategoryDesc: true,
+            businessUnit: true,
+            appliesToDmViewer: true
         }
-        
-        if (this.domain.viewOnly) {
-            this.screenIsViewOnly = true;
+
+
+        //BROWSE MODE
+        if (this.domain.formMode != this.enums.FROM_MODE_NEW) {
+            this.setFormBrowseMode();
         }
-    }
-    saveRecord(record) {
-        let idx = this.domain.dmCategoryGridData.findIndex( function(elem) {
-            return (elem.dmCategory == record.dmCategory && elem.businessUnit == record.businessUnit);
+        $scope.$on('DM_CATEGORY_RECORD_CHANGED', function (event, arg) {
+            self.setFormBrowseMode();
         });
-        let done = false;
-        let params = angular.copy(record);
-        params.isDeleted = false;
-        params.appliesToDmViewer = params.appliesToDmViewer === true ? 'T':'F';
-        return this.dataService.saveDmCategoryData(params).then( data => {
-            $log.info("saveDmCategoryData:", data);
-            if (data.data.message) {
-                this.warningMessage = this.getVariMessage(data.data.message);
-                angular.element("#agWarningModal").modal("show");
-            } else {
-                done = data.data.success;
-                if (done) {
-                    if (idx < 0) {
-                        let newrec = angular.copy(record);
-                        this.domain.dmCategoryGridData.push(newrec);
-                        this.domain.currentSelectedRecord = newrec;
-                        this.domain.currentRecordIndex = this.domain.dmCategoryGridData.length - 1;
-                    } else {
-                        this.domain.currentSelectedRecord = this.domain.dmCategoryGridData[idx];
-                        angular.copy(record, this.domain.currentSelectedRecord);
-                        this.domain.currentRecordIndex = idx;
-                    }
-                }
-            }
+
+
+        //EDIT MODE/NEW MODE
+        $scope.$on('DM_CATEGORY_ACCEPT', function (event, arg) {
+            self.saveChanges();
         });
+        $scope.$on('DM_CATEGORY_CANCEL', function (event, arg) {
+            self.cancelEditChanges();
+        });
+
+
+        //NEW MODE
+        if (this.domain.formMode == this.enums.FROM_MODE_NEW) {
+            self.setFormNewMode();
+        }
+        $scope.$on('DM_CATEGORY_ADD', function (event, arg) {
+            self.setFormNewMode();
+        });
+
+
+        //DELETE MODE
+        $scope.$on('DM_CATEGORY_DELETED', function (event, arg) {
+            self.setFormBrowseMode();
+        });
+
+        this.setupApprovalGrid();
     }
 
-    changeRecordTo(record) {
-            self.segmentRecord = angular.copy(record);
+    checkBoxToggled() {
+        this.valueChanged();
     }
 
-    loadData () {
-        $log.info("loadData");
-        if (this.domain.currentSelectedRecord) {
-            this.segmentRecord = angular.copy(this.domain.currentSelectedRecord);
-            if (this.domain.currentSelectedRecord.dmCatToAprovalsList.length > 0) {
-                this.programToDMApprovalRelationGridData = this.domain.currentSelectedRecord.dmCatToAprovalsList;
+    valueChanged() {
+
+        if (this.domain.formMode == this.enums.FROM_MODE_BROWSE) {
+            this.setFormEditMode()
+        }
+        else if (this.domain.formMode == this.enums.FROM_MODE_EDIT) {
+            //Not doing anyting
+
+        } else if (this.domain.formMode == this.enums.FROM_MODE_NEW) {
+            //Not doing anyting
+        }
+    }
+
+    setFormBrowseMode() {
+
+        let record = this.domain.currentSelectedRecord;
+
+        if (record == null) record = {};
+        record.appliesToDmViewer =
+            record.appliesToDmViewer == 'T' ? true : false;
+
+        //Set enable/disable state
+        this.disabledState.dmCategory = true;
+        this.disabledState.dmCategoryDesc = this.readOnly
+            || record == null || record == {}
+            || this.domain.currentRecordIndex == -1
+            || record.rstatus == 'I'
+            || record.businessUnit != this.userData.businessUnit;
+
+        this.disabledState.appliesToDmViewer
+            = this.disabledState.dmCategoryDesc;
+
+        this.disabledState.businessUnit = true;
+
+
+        this.timeout(() => {
+            this.record = angular.copy(record);
+            this.domain.setBrowseModeBtnState();
+            this.loadApprovalsList();
+        }, 0);
+
+        this.domain.formMode = this.enums.FROM_MODE_BROWSE;
+    }
+
+    setFormEditMode() {
+        this.domain.setEditModeBtnState();
+        this.domain.formMode = this.enums.FROM_MODE_EDIT;
+        //@TODO: Disable Tabs
+    }
+
+    setFormNewMode() {
+        //Set enable/disable state
+        this.disabledState.dmCategory = false;
+        this.disabledState.dmCategoryDesc = false;
+        this.disabledState.businessUnit = true;
+
+
+        //Update model
+        this.timeout(() => {
+            this.record = {
+                dmCategory: '',
+                dmCategoryDesc: '',
+                businessUnit: this.userData.businessUnit,
+                appliesToDmViewer: false
             }
-            this.segmentRecord.appliesToDmViewer = this.segmentRecord.appliesToDmViewer === 'T' ? true:false;
-        } else {
-            this.segmentRecord = {};
-        }
-        this.domain.saveDataDisable = true;
-        this.dataChanged = false;
+
+            //Disable/Clear the grid.
+            this.resetApprovalsDomain();
+        }, 0);
     }
 
-    initNew () {
-        $log.info("initNew");
-        this.segmentRecord = {};
-        this.segmentRecord.businessUnit = this.userData.businessUnit;
-        this.segmentRecord.rstatus = "A";
-        this.segmentRecord.appliesToDmViewer = "F";
-        this.segmentRecord.dmCatToApprovals = [];
-        this.isNew = true;
-        this.setUserAccess();
+    cancelEditChanges() {
+        this.setFormBrowseMode();
     }
 
-    saveFormData() {
-        if (!this.segmentRecord.dmCategory) {
-        } else {
-            this.saveRecord(this.segmentRecord).then( () => {
-                this.loadData();
-                this.setUserAccess();
-            });
-    
-        }
-    }
+    saveChanges() {
 
-    dataModified() {
-        this.dataChanged = true;
-        this.domain.saveDataDisable = false;
-    }
 
-    cancelChanges () {
-        if (this.isNew) {
-            this.isNew = false;
-        }
-        this.loadData();
-        this.setUserAccess();
-        this.dataChanged = false;
-        this.domain.saveDataDisable = true;
-    }
-
-    cleanup ( eventType, event ) {
-        $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
-        switch ( eventType ) {
-            case "stateChange":
-                super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
-                if ( !this.domain.saveDataDisable ) {
-                    event.preventDefault();
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#warningModal' ).modal( 'show' );
-                }
-                doLogout = false;
-                break;
-            case "tip:download":
-                doLogout = false;
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                $log.info( "unloadHandler" );
-                super.cleanup();
-                doLogout = false;
-                break;
-        }
-        return doLogout;
-    }
-
-    openGridloginIdFindForm(index) {
-        this.approvalGroupClickIndex = index;
-        this.addApprovalGrp = true;
-        openPersonApprovalGroupModal(this, "DM_APPROVALS");
-    }
-
-    approvalGroupClickOk(newWhoResp) {
-        this.programToDMApprovalRelationGridData[this.approvalGroupClickIndex].approvalGroup = newWhoResp;
-    }
-
-    addLoginIdlRelation() {
-        var self = this;
-        this.relationDataEdited = true;
-        this.relationNewRecord = true;
-        let params = {
-            approvalGroup: null,
+        let saveParam = {
+            dmCategory: this.record,
+            rStatus: this.record.rstatus,
             businessUnit: this.userData.businessUnit,
-            asmntOrder: "",
-            approvals: "T",
-            notification: "T",
-            dmCategory: this.segmentRecord.dmCategory
+            isNew: this.domain.formMode == this.enums.FROM_MODE_NEW
         }
-        this.programToDMApprovalRelationGridData.push(params);
-        this.selectedRelationIndex = this.programToDMApprovalRelationGridData.length - 1;
-        this.selectedRelation = this.programToDMApprovalRelationGridData[this.selectedRelationIndex];
-        this.newRec = this.selectedRelationIndex;
-        let dataGrid = getGridInstance(this.gridListContainer);
-        dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
-    }
+        saveParam.dmCategory.appliesToDmViewer =
+            saveParam.dmCategory.appliesToDmViewer == true ? 'T' : 'F';
 
-    deleteLoginIdRelation() {
-        let params = {
-            'dmCatToAprovalsPk': this.selectedRelation.dmCatToAprovalsPk
-        };
-        return this.dataService.deleteDMCatToApprovalRecord(params).then( data => {
-            $log.info("deleteDMCatToApprovalRecord:", data);
-            if (!data.data.success) {
-                this.warningMessage = this.getVariMessage(data.data.message);
-                angular.element("#agWarningModal").modal("show");
-            } else {
-                this.programToDMApprovalRelationGridData.splice(this.selectedRelationIndex, 1);
-            }
-        });
-    }
+        if (this.domain.formMode == this.enums.FROM_MODE_EDIT
+            && !this.validateEditedRecord()) {
+            return;
 
-    saveLoginIdRelation() {
-        // let idx = this.domain.dmCategoryGridData.findIndex( function(elem) {
-        //     return (elem.dmCategory == elem.dmCategory && elem.businessUnit == record.businessUnit);
-        // });
-
-        let params = angular.copy(this.segmentRecord);
-        params.isDeleted = false;
-        if (params.appliesToDmViewer === false) {
-            params.appliesToDmViewer = 'F'
-        } else if (params.appliesToDmViewer === true) {
-            params.appliesToDmViewer = 'T'
+        } else if (this.domain.formMode == this.enums.FROM_MODE_NEW
+            && !this.validateNewRecord()) {
+            return;
         }
-        if ( this.programToDMApprovalRelationGridData.length > 0) {
-            params.dmCatToAprovalsList = [];
-            params.dmCatToAprovalsList = this.programToDMApprovalRelationGridData;
-            return this.dataService.saveDmCategoryData(params).then( data => {
-                $log.info("saveDmCategoryData:", data);
-                if (!data.data.success) {
-                    this.warningMessage = this.getVariMessage(data.data.message);
-                    angular.element("#agWarningModal").modal("show");
-                } else {
-                    done = data.data.success;
-                    if (done) {
-                        if (idx < 0) {
-                            let newrec = angular.copy(record);
-                            this.domain.saveDmCategoryDataGridData.push(newrec);
-                            this.domain.currentSelectedRecord = newrec;
-                            this.domain.currentRecordIndex = this.domain.saveDmCategoryDataGridData.length - 1;
-                        } else {
-                            this.domain.currentSelectedRecord = this.domain.saveDmCategoryDataGridData[idx];
-                            angular.copy(record, this.domain.currentSelectedRecord);
-                            this.domain.currentRecordIndex = idx;
-                        }
-                    } else {
-                        // should never get here
-                        this.warningMessage = this.vari[0].UPDATE_FAILED;
-                        angular.element("#agWarningModal").modal("show");
+
+        this.dmCategoryFormViewService.updateSaveDmCategory(saveParam)
+            .then(data => {
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then(response => {
+                            //@TODO Set Focus on code 
+                        });
+                }
+                else {
+
+                    if (this.domain.formMode == this.enums.FROM_MODE_NEW) {
+
+                        this.domain.recordInserted(data.dmCategory);
                     }
+                    else {
+                        this.domain.recordUpdated(data.dmCategory);
+                    }
+
+                    //Browse State
+                    this.domain.formMode == this.enums.FROM_MODE_BROWSE
+                    this.domain.setBrowseModeBtnState();
+                    this.setFormBrowseMode();
+
                 }
             });
-        }
     }
 
-    rowCancelChanges() {
-        if (this.relationNewRecord == true) {
-            this.programToDMApprovalRelationGridData.splice(this.selectedRelationIndex, 1);
-            if (this.programToDMApprovalRelationGridData.length > 0) {
-                if (this.selectedRelationIndex == 0) {
-                    this.selectedRelation = this.programToDMApprovalRelationGridData[this.selectedRelationIndex];
-                } else {
-                    this.selectedRelationIndex--;
-                    this.newRec = this.selectedRelationIndex;
-                    this.selectedRelation = this.programToDMApprovalRelationGridData[this.selectedRelationIndex];
+    validateEditedRecord() {
+        return true;
+    }
+
+    validateNewRecord() {
+
+        if (!this.record.dmCategory) {
+            let warningMessage = this.vari[0].PLEASE_ENTER_A_DM_CATEGORY_CODE_BEFORE_CONTINUING;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(response => {
+                    //@TODO Set focus on code
+                });
+
+            return false;
+        }
+        return true;
+    }
+
+
+    /*Start Approval Grid*/
+    setupApprovalGrid() {
+        //APPROVALS/NOTIFICATION
+        this.gridListContainer = 'dmCategoryApprovalsGridContainer';
+        this.gridParameters = {
+            containerName: this.gridListContainer,
+            stateGenericName: 'dmCategoryApprovalsGridGenericName',
+            lang: this.vari[0],
+            securityGroups: this.securityGroups,
+            savestate: this.saveGridConfigOkClick,
+            deletestate: this.onGridConfigDeleteClick,
+            selectedgridlayoutconfig:
+                this.selectedGridLayoutConfig[this.gridListContainer]
+        }
+        this.gridParameters.gridConfig = this.getListGridConfig(this);
+        this.resetApprovalsDomain();
+    }
+
+    resetApprovalsDomain() {
+
+        this.resetBtnState();
+        this.gridData = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
+        this.visibleItems = [];
+        this.customEditField = {};
+    }
+
+    resetBtnState() {
+        this.disableBtn = {
+            First: true,
+            Prev: true,
+            Next: true,
+            Last: true,
+            New: this.isReadOnly(),
+            Delete: true,
+            Accept: true,
+            Cancel: true
+        };
+    }
+
+    isReadOnly(data) {
+        if (data && data.businessUnit != this.userData.businessUnit) {
+            return true;
+        }
+        return this.readOnly;
+    }
+
+    getListGridColumns(lang) {
+        let columns = [
+            {
+                "dataField": 'dmCategory',
+                "visible": false,
+            },
+            {
+                "dataField": 'businessUnit',
+                "visible": false,
+            },
+            {
+                "dataField": 'dmCatToAprovalsPk',
+                "visible": false,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "caption": lang.PERSON_APPROVAL_GROUP,
+                "allowEditing": true,
+            },
+            {
+                "alignment": 'center',
+                "dataType": 'number',
+                "dataField": 'asmntOrder',
+                "caption": lang.ASSIGNMENT_ORDER,
+                "allowEditing": true
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'approvals',
+                "caption": lang.APPROVAL,
+                "allowEditing": true,
+                "dataType": 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.approvals == 'T' || data.approvals == true) ? true : false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
                 }
-                let dataGrid = getGridInstance(this.gridListContainer);
-                dataGrid.selectRows(this.selectedRelation, false);
-            }
-        } else {
-            this.selectedRelation = this.selectedRelationCopy;
-            this.programToDMApprovalRelationGridData[this.selectedRelationIndex] = this.selectedRelationCopy;
-        }
-
-        this.relationDataEdited = false;
-        this.relationNewRecord = false;
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'notification',
+                "caption": lang.NOTIFICATION,
+                "allowEditing": true,
+                "dataType": 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.notification == 'T' || data.notification == true) ? true : false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
+                }
+            },
+        ];
+        return columns;
     }
 
-    // openLoginIdFindForm() {
+    getListGridConfig(self) {
 
-    // }
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.getListGridColumns(this.vari[0]);
 
-    getListGridConfigs() {
-        var self = this;
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = self.dmCategoryFormViewService.getListGridColumns(this.vari[0], this.userData);
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'cell',
-            "allowUpdating": true,
-        };
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && !self.newRec) {
-                e.component.selectRowsByIndexes(0);
-                self.selectedRelationIndex = 0;
-                self.selectedRelation = self.programToDMApprovalRelationGridData[self.selectedRelationIndex];
-            } else {
-                e.component.selectRowsByIndexes(self.newRec);
-            }
-        };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            if (self.relationDataEdited == false) {
-                self.selectedRelationIndex = self.programToDMApprovalRelationGridData.indexOf(e.selectedRowsData[0]);
-                self.selectedRelation = self.programToDMApprovalRelationGridData[self.selectedRelationIndex];
-            } else {
-                e.component.selectRowsByIndexes(self.selectedRelationIndex);
-            }
-            if ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
-                self.disableDeleteButton = true;
-            } else {
-                self.disableDeleteButton = false;
-            }
-
-        };
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-        };
-
-        gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
-                self.disableDeleteButton = true;
-                e.component.columnOption("approvalGroup", "allowEditing", false);
-                // e.component.columnOption("dmCatToAprovalsPk", "allowEditing", true);
-            } else {
-                self.disableDeleteButton = false;
-                e.component.columnOption("approvalGroup", "allowEditing", true);
-                // e.component.columnOption("dmCatToAprovalsPk", "allowEditing", true);
-            }
-            if (self.relationDataEdited == false) {
-                self.newRec = self.programToDMApprovalRelationGridData.indexOf(e.data);
-                e.component.selectRowsByIndexes(self.newRec);
-            } else {
-                e.cancel = true;
-            }
-            self.selectedRelationCopy = angular.copy(self.selectedRelation);
-
-        }
-
-        gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
-            var index = self.programToDMApprovalRelationGridData.indexOf(e.data);
-        };
-
+        //Add custom Columns
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
@@ -393,42 +368,450 @@ class DMCategoryFormViewController extends DMCategoryController {
             }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'approvalGroup') {
-                    col.cellTemplate = (container, options) => {
-                        if (options.data.approvalGroup) {
-                            container.append(`${options.data.approvalGroup} `);
-                        } else {
-                            container.append(`${""} `);
-                        }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridloginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
-                        }
+                    col.editCellTemplate = (container, options) => {
+                        let templtet = `<div class="row"><div class="col-sm-11"><input type="text" class="form-control"`;
+                        templtet += `class="form-control input-sm" ng-change="vm.gridValueChanged()"`;
+                        templtet += `ng-model="vm.customEditField.approvalGroup"/>`;
+                        templtet += `</div><div class="col-sm-1 text-center">`;
+                        templtet += `<i class="fa fa-ellipsis-v text-center cell-findform" ng-click="vm.openFindForm(${options.rowIndex})">`;
+                        templtet += `</i></div>`;
+                        container.append(self.$compile(templtet)(self.scope));
                     };
-                    col.validationRules = [
-                        {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_LOGIN_ID
-                        },
-                    ];
                 }
             });
         };
 
-        gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "loginid") {
+        //***Editing Start
+        gridConfig['editing'] = {
+            mode: 'row',
+        }
+
+        gridConfig.onInitNewRow = (e) => {
+            //Default values
+            e.data.approvals = true;
+            e.data.notification = true;
+        }
+
+        gridConfig.onRowInserting = (e) => {
+            self.saveAprovalRecord(e.data);
+        };
+
+        gridConfig.onRowUpdating = (e) => {
+            self.saveAprovalRecord(e.data);
+        };
+
+        gridConfig.onRowInserted = (e) => {
+            //self.saveAprovalRecord(e.data);
+        };
+
+        gridConfig.onRowRemoved = (e) => {
+            self.delete(e.data);
+        };
+
+        //**Editing End */
+
+        //For Accept/Cancel Button enable***
+        gridConfig.onEditorPreparing = (e) => {
+            if (e.dataField == "approvalGroup") {
+                e.editorOptions.onValueChanged = function (args) {
+                    e.row.data.approvalGroup = args.value;
+                    self.gridValueChanged('approvalGroup', args.value);
+                };
+                e.editorOptions.onKeyDown = function (args) {
+                    self.gridKeyDown('approvalGroup', args);
+                };
+            }
+            if (e.dataField == "asmntOrder") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
-                    e.row.data.loginid = args.value;
-                    self.relationDataEdited = true;
+                    e.row.data.asmntOrder = args.value;
+                    self.gridValueChanged('asmntOrder', args.value);
+                };
+                e.editorOptions.onKeyDown = function (args) {
+                    self.gridKeyDown('asmntOrder', args);
+                };
+            }
+            if (e.dataField == "approvals") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.approvals = args.value;
+                    self.gridValueChanged('approvals', args.value);
+                };
+            }
+            if (e.dataField == "notification") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.notification = args.value;
+                    self.gridValueChanged('notification', args.value);
                 };
             }
         };
+        //***End */
 
+        //Selection Handle/Double click editing***
+        gridConfig.onSelectionChanged = (e) => {
+            //Do not select/edit another row if there is already a row editing
+            if (self.formMode == self.enums.FROM_MODE_EDIT ||
+                self.formMode == self.enums.FROM_MODE_NEW) {
+                var selectedRows = e.selectedRowKeys;
+                e.component.deselectRows(selectedRows)
+            }
+
+        }
+        gridConfig.onRowClick = (e) => {
+
+            if (e.rowType !== "data") {
+                return;
+            }
+
+            //Do not select/edit another row if there is already a row editing
+            if (self.formMode == self.enums.FROM_MODE_EDIT ||
+                self.formMode == self.enums.FROM_MODE_NEW) {
+                return;
+            }
+
+            //Focus current row
+            this.currentRecordIndex = e.rowIndex;
+            self.selectRow(e.data);
+
+            //On double click enable, editing, check if its eligible to edit
+            if (self.isReadOnly()) {
+                return;
+            }
+
+            if (gridDoubleClick(e)) {
+                self.customEditField.approvalGroup = e.data.approvalGroup;
+                self.oldDataForCancel = angular.copy(e.data);
+                e.component.editRow(e.rowIndex);
+            }
+        }
+        //**End */
+
+        //Setup the data items
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
+
+            //On Editing mode, disable the filter/sort/grouping
+            $log.info('onContentReady', e);
+            let grid = getGridInstance(self.gridParameters.containerName);
+            let visibleItems = grid.getDataSource().items();
+            self.visibleItems = visibleItems;
+        };
 
         return gridConfig;
-    }   
-  
+    }
+
+    gridConfigCommonProperties(gridConfig, self) {
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            enabled: true
+        };
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        };
+
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results'
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self,
+            self.gridParameters.containerName,
+            self.gridParameters.stateGenericName);
+
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self,
+                self.gridParameters.containerName,
+                self.gridParameters.stateGenericName,
+                self.gridConfigList,
+                self.vari[0])
+        };
+    }
+
+    /*Navigations */
+    firstRecord() {
+        this.selectRow(this.visibleItems[0]);
+    }
+
+    prevRecord() {
+        let index = this.currentRecordIndex - 1;
+        this.selectRow(this.visibleItems[index]);
+    }
+
+    nextRecord() {
+        let index = this.currentRecordIndex + 1;
+        this.selectRow(this.visibleItems[index]);
+    }
+
+    lastRecord() {
+        let index = this.visibleItems.length - 1;
+        this.selectRow(this.visibleItems[index]);
+    }
+
+    /* Button States*/
+    setApprovalsBrowseModeBtnState() {
+
+        this.formMode == this.enums.FROM_MODE_BROWSE;
+
+        let index = this.currentRecordIndex;
+
+        if (this.visibleItems.length > 1) {
+
+            this.disableBtn = {
+                First: index == 0,
+                Prev: index == 0,
+                Next: index == (this.visibleItems.length - 1),
+                Last: index == (this.visibleItems.length - 1),
+
+                New: this.isReadOnly(),
+
+                Delete: (this.visibleItems.length == 0)
+                    || (this.currentRecordIndex == -1)
+                    || this.isReadOnly(this.currentSelectedRecord),
+
+                Accept: true,
+                Cancel: true
+            }
+        }
+        else {
+
+            this.disableBtn = {
+                First: true,
+                Prev: true,
+                Next: true,
+                Last: true,
+
+                New: this.isReadOnly(),
+
+                Delete: (this.visibleItems.length == 0)
+                    || (this.currentRecordIndex == -1)
+                    || this.isReadOnly(this.currentSelectedRecord),
+                Accept: true,
+                Cancel: true
+            }
+        }
+
+    }
+
+    setApprovalsEditModeBtnState() {
+
+        this.disableBtn = {
+            First: true,
+            Prev: true,
+            Next: true,
+            Last: true,
+            New: true,
+            Delete: true,
+            Accept: false,
+            Cancel: false
+        };
+
+
+    }
+
+    /*Utils */
+    selectRow(row) {
+        this.currentSelectedRecord = row;
+        this.currentRecordIndex = this.visibleItems.indexOf(row);
+        let dataGrid = getGridInstance(this.gridParameters.containerName);
+        dataGrid.selectRows(row, false);
+        this.setApprovalsBrowseModeBtnState();
+        this.formMode = this.enums.FROM_MODE_BROWSE;
+    }
+
+    /*CRUD Events */
+
+    loadApprovalsList() {
+        let params = {
+            dmCategory: this.record.dmCategory,
+            businessUnit: this.userData.businessUnit,
+        };
+
+        this.dmCategoryFormViewService.getDMCatToApprovalList(params)
+            .then(data => {
+
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+
+
+                    this.gridData = [];
+                    this.currentRecordIndex = -1;
+                    this.currentSelectedRecord = null;
+
+                    if (data.dmCatToAprovalsList != null) {
+                        this.gridData = data.dmCatToAprovalsList;
+
+                        this.currentRecordIndex = -1;
+                        this.currentSelectedRecord = {};
+                    }
+                }
+            });
+    }
+
+    delete() {
+        let record = this.currentSelectedRecord;
+        this.dmCategoryFormViewService
+            .deleteDMCatToApprovalRecord(record).then(response => {
+                if (response.message != 'RECORD_DELETED') {
+                    let warningMessage = response.message;
+                    this.messageDialogBoxService.show(warningMessage,
+                        this.enums.MESSAGE_DIALOG_BOX.OK)
+                }
+                else {
+                    this.currentRecordIndex = -1;
+                    this.resetBtnState();
+                    this.setApprovalsBrowseModeBtnState();
+                }
+            })
+    }
+
+    deleteRecord() {
+        let datagrid = getGridInstance(this.gridParameters.containerName);
+        datagrid.deleteRow(this.currentRecordIndex);
+    }
+
+    saveAprovalRecord(data, e) {
+
+        let saveParam = {
+            isNew: this.formMode == this.enums.FROM_MODE_NEW,
+            businessUnit: this.userData.businessUnit
+        }
+
+        if (this.formMode == this.enums.FROM_MODE_NEW) {
+            saveParam.dmCatToAprovals = data;
+            saveParam.dmCatToAprovals.dmCategory = this.record.dmCategory;
+            saveParam.dmCatToAprovals.businessUnit = this.userData.businessUnit;
+        }
+        else {
+            saveParam.dmCatToAprovals = this.visibleItems[this.currentRecordIndex];
+        }
+
+        saveParam.dmCatToAprovals.approvalGroup = this.customEditField.approvalGroup
+
+        saveParam.dmCatToAprovals.approvals =
+            saveParam.dmCatToAprovals.approvals ? 'T' : 'F';
+        saveParam.dmCatToAprovals.notification =
+            saveParam.dmCatToAprovals.notification ? 'T' : 'F';
+
+        if (this.formMode == this.enums.FROM_MODE_EDIT
+            && !this.validateApprovalEditedRecord()) {
+            return;
+
+        } else if (this.formMode == this.enums.FROM_MODE_NEW
+            && !this.validateApprovalNewRecord()) {
+            return;
+        }
+
+        return this.dmCategoryFormViewService.updateDMCatToApproval(saveParam)
+            .then(data => {
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then(response => {
+                            //@TODO Set Focus on code 
+                        });
+                }
+                else {
+                    //this.curr
+                    this.setApprovalsBrowseModeBtnState();
+                }
+            });
+    }
+
+    validateApprovalEditedRecord() {
+        if (!this.record.dmCategory) {
+            let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(response => {
+                    //@TODO Set focus on code
+                });
+
+            return false;
+        }
+        return true;
+    }
+
+    validateApprovalNewRecord() {
+        if (!this.record.dmCategory) {
+            let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(response => {
+                    //@TODO Set focus on code
+                });
+
+            return false;
+        }
+        return true;
+    }
+
+    acceptChange() {
+        let datagrid = getGridInstance(this.gridParameters.containerName);
+        let that = this;
+        this.currentSelectedRecord.approvalGroup
+            = this.customEditField.approvalGroup;
+        datagrid.saveEditData().done((e) => {
+            if (that.formMode == that.enums.FROM_MODE_EDIT) {
+                that.saveAprovalRecord().then(() => {
+                })
+            }
+        });
+    }
+
+    cancelChange() {
+        let datagrid = getGridInstance(this.gridParameters.containerName);
+        datagrid.cancelEditData();
+        this.formMode = this.enums.FROM_MODE_BROWSE;
+        this.currentSelectedRecord.approvalGroup
+            = this.oldDataForCancel.approvalGroup;
+        //this.visibleItems[this.currentRecordIndex] = this.oldDataForCancel;
+        //this.selectRow()
+        this.timeout(() => {
+            this.setApprovalsBrowseModeBtnState();
+        }, 0)
+    }
+
+    newRecord() {
+        this.formMode = this.enums.FROM_MODE_NEW;
+        this.customEditField.approvalGroup = '';
+        this.timeout(() => {
+            this.setApprovalsEditModeBtnState();
+        }, 0)
+        let datagrid = getGridInstance(this.gridParameters.containerName);
+        datagrid.addRow();
+    }
+
+    gridValueChanged(field, value) {
+        if (this.formMode == this.enums.FROM_MODE_BROWSE)
+            this.formMode = this.enums.FROM_MODE_EDIT;
+        this.timeout(() => {
+            this.setApprovalsEditModeBtnState();
+        }, 0)
+    }
+
+    gridKeyDown(field, value) {
+        if (this.formMode == this.enums.FROM_MODE_BROWSE)
+            this.formMode = this.enums.FROM_MODE_EDIT;
+        this.timeout(() => {
+            this.setApprovalsEditModeBtnState();
+        }, 0)
+    }
+
+    //**Find Form Related */
+
+    openFindForm(index) {
+        openPersonApprovalGroupModal(this, "DM_CATEGORY_APPROVALS_NOTIFICATION");
+    }
+
+    reassignPersonGroup(data) {
+        this.customEditField.approvalGroup = data;
+        this.gridValueChanged('approvalGroup', data)
+    }
+
+    /*End Approval Grid */
 }
 
 export default DMCategoryFormViewController;

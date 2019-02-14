@@ -1,4 +1,4 @@
-// LINT_TAG F66036E3A7CBA3B6A88765179868DFCC521E5CEB28D92EE37F37CD4455F7F118
+// LINT_TAG 2AB2059F43C064B7A5ED8A71E9B51033FCFF3728C1D1BA39C7F2BEED49537D6F
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -173,10 +173,10 @@ class NcIdentificationController extends NonconformanceController {
         this.isPaCommentsUpdating = false;
         this.paUpdatedComments = null;
 
-        if (this.domain.getNcType().typeCode) {
+        if (this.domain.isNcCreateInit || (this.domain.getNcType().typeCode && !this.domain.getNcData())) {
             console.log("ncTypeObj: ", this.domain.getNcType());
-            this.domain.isNcCreating = true;
             this.isTraceByNone = true;
+            this.domain.isNcCreating = true;
             this.isTraceByLotDateHeat = false;
             this.isTraceBySerial = false;
             super.emptyHeaderInfo(this.parentScope);

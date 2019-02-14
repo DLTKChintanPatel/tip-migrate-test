@@ -1,14 +1,10 @@
-// LINT_TAG 9C36548068807CCBFCDF1333B3D31B83B88B5BE1DF898BDD5CB50B1EC9FBA39
+// LINT_TAG 1D1133509AF674847285851A24C3AE8CB2006E7A06BE464EFE14B746A7CC2F00
 'use strict';
 import $log from 'hlog';
 
 class dmVoidDocumentFormViewService {
     constructor (dataService) {
         this.dataService = dataService;
-    }
-    
-	validateAssignToDataForNc(request){
-        return this.dataService.validateAssignToData(request).then(result => result.data);
     }
 
     static factory (dataService) {

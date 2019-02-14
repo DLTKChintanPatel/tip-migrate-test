@@ -1,4 +1,4 @@
-// LINT_TAG D83A504FDA445F270401BEEE0C8B3AB7BACA80CF66D4FE5E4D9B742EBBF5F33
+// LINT_TAG 5E11DDCF8C5C98E52F85A9232E8416342B27A0AB21F5F4BC1DB332355F519CA6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -49,6 +49,7 @@ class DMCategoryFindFormController {
             }
             else{
                 this.dmCategoryListGridData = data.data.dmCategoryList;
+                openTab(event, 'findDMCategoryQueryResult');
                 this.isOKDisabled = (!this.dmCategoryListGridData || (this.dmCategoryListGridData.length == 0));
             }
         });

@@ -49,7 +49,8 @@
                     <div class="row">
                         <div class="col-sm-9 col-md-9 col-lg-9">
                             <div class="active-box">
-                            <div dx-check-box='{value: true}' ng-model="vm.findForm.appliesToDm"></div><label> {{vm.vari[0].APPLIES_TO_DM}}</label>
+                            <div id="appliesToDmViewerFindform" dx-check-box='{bindingOptions:{ disabled: "vm.fromDmModule == true" }, value: undefined, onValueChanged: checkBoxToggled, text: vm.vari[0].APPLIES_TO_DM}'
+                                class="dx-check-box-font-fix" ng-model="vm.findForm.appliesToDM"></div>
                         </div>
                     </div>
                     </div>

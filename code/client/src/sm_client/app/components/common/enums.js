@@ -1,4 +1,4 @@
-// LINT_TAG F4F93E3D3E42EEAE55E9619BE59F0502C08651C984267A2ADD90198FA45A4088
+// LINT_TAG BCB615A5C7987CC842213C9929150C5D3698E22F4CCC7CA57EFFDF544852611D
 'use strict';
 
 class Enums {
@@ -52,6 +52,9 @@ class Enums {
         this.SUPPLIER_MASTER_SUBTIERS_GENERIC_NAME = 'smsubtiers';
 
         this.SUPPLIER_BID_CALCULATOR_GENERIC_NAME = 'supplierbidcalc';
+
+        //DM Grids
+        this.DOCUMENT_MANAGMENT_LIST_GENERIC_NAME = 'dmlist';
 
         //CH Grids
         this.COMPLAINT_HANDLING_LIST_GENERIC_NAME = 'chlist';
@@ -873,6 +876,12 @@ class Enums {
         this.CH_TYPE_REL_CAUSE_CODE_GRID_GENERIC_NAME = 'chTypeRelCauseCodeGridGenericName';
         this.CH_TYPE_REL_SOURCE_CODE_GRID_CONTAINER = 'chTypeRelSourceCodeGridContainer';
         this.CH_TYPE_REL_SOURCE_CODE_GRID_GENERIC_NAME = 'chTypeRelSourceCodeGridGenericName';
+        this.CH_TYPE_REL_PROCESS_REPORT_TYPE_GRID_CONTAINER = 'chTypeRelProcessReportTypeGridContainer';
+        this.CH_TYPE_REL_PROCESS_REPORT_TYPE_GRID_GENERIC_NAME = 'chTypeRelProcessReportTypeGridGenericName';
+        this.CH_TYPE_REL_PRODUCT_GROUP_GRID_CONTAINER = 'chTypeRelProductGroupGridContainer';
+        this.CH_TYPE_REL_PRODUCT_GROUP_GRID_GENERIC_NAME = 'chTypeRelProductGroupGridGenericName';
+        this.CH_TYPE_REL_PROGRAM_CODE_GRID_CONTAINER = 'chTypeRelProgramCodeGridContainer';
+        this.CH_TYPE_REL_PROGRAM_CODE_GRID_GENERIC_NAME = 'chTypeRelProgramCodeGridGenericName';
 
         this.DM_ESCALATION_LIST_GRID_CONTAINER = "dmEscalationListGridContainer";
         this.DM_ESCALATION_LIST_GENERIC_NAME = "dmEscalationListGenericName";
@@ -883,6 +892,20 @@ class Enums {
         this.DM_DEPT_TO_APPROVAL_GRP_LIST_GENERIC_NAME = "dmDeptToApprGrpListGenericName";
         this.DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GRID_CONTAINER = "dmDeptToApprGrpRelationListGridContainer";
         this.DM_DEPT_TO_APPROVAL_GRP_RELATION_LIST_GENERIC_NAME = "dmDeptToApprGrpRelationListGenericName";
+
+        // DM Category
+        this.FROM_MODE_NEW = "FROM_MODE_NEW";
+        this.FROM_MODE_EDIT = "FROM_MODE_EDIT";
+        this.FROM_MODE_BROWSE = "FROM_MODE_BROWSE";
+        this.DM_CATEGORY_GRID_CONTAINER = "dmCategoryGridContainer";
+        this.DM_CATEGORY_GRID_GENERIC_NAME = "dmCategoryGridGenericName";
+        
+        this.DM_VOID_DOCUMENT_LIST_GRID_CONTAINER = "dmVoidDocumentListGridContainer";
+        this.DM_VOID_DOCUMENT_LIST_GRID_GENERIC_NAME = "dmVoidDocumentListGenericName";
+        this.DM_TASK_TEMPLATE_UPPER_LIST_GRID_CONTAINER = "dmTaskTemplateUpperListGridContainer";
+        this.DM_TASK_TEMPLATE_UPPER_LIST_GENERIC_NAME = "dmTaskTemplateUpperListGenericName";
+        this.DM_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER = "dmTaskTemplateLowerListGridContainer";
+        this.DM_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME = "dmTaskTemplateLowerListGenericName";
     }
 }
 

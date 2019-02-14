@@ -1,62 +1,33 @@
 <div class="white-bk">
-    <div class="row">
-        <div class="col-md-8 col-sm-12">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_PLAN_TEMPLATE_NAME}}">{{vm.vari[0].TASK_PLAN_TEMPLATE_NAME}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.templateName" ng-disabled="vm.domain.screenIsViewOnly">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.templateDesc" ng-disabled="vm.domain.screenIsViewOnly">
-                            <div class="active-box">
-                                    <div dx-check-box='{value: true}' ng-model="vm.queryData.appliesToDM"></div><label> {{vm.vari[0].APPLIES_TO_DM}}</label>
-                                </div>
+    <form>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="pull-right">
+                    <label>
+                        <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.active" class="dx-check-box-font-fix"></div>
+                    </label>
+                    <button type="button" class="btn btn-md btn-primary" ng-click="vm.clearTemplateName()">{{vm.vari[0].CLEAR}}</button>
+                    <button type="submit" class="btn btn-md btn-primary" ng-click="vm.queryTemplateName()">{{vm.vari[0].OK}}</button>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-8 col-sm-12">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_PLAN_TEMPLATE_NAME}}">{{vm.vari[0].TASK_PLAN_TEMPLATE_NAME}}</label>
+                                <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.queryData.templateName">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                                <input type="text" class="form-control" ng-model="vm.domain.queryData.templateDesc">
+                                <div id="appliesToDmViewer" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled, text: vm.vari[0].APPLIES_TO_DM}'
+                                    class="dx-check-box-font-fix" ng-model="vm.domain.queryData.appliesToDM"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
-            <div class="pull-right">
-                    <label>
-                            <div dx-check-box='{value: true, text: vm.vari[0].INCLUDE_CHILD_BU}' class="dx-check-box-font-fix" ng-show="vm.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' " ng-model="vm.domain.includeChild"></div>
-                        </label>
-                        <label>
-                            <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.active" class="dx-check-box-font-fix"></div>
-                        </label>
-                <button class="btn btn-md btn-primary" ng-disabled="vm.domain.screenIsViewOnly" ng-click="vm.clearTemplateName()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-disabled="vm.domain.screenIsViewOnly" ng-click="vm.queryTemplateName()">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- General TemplateName Warning -->
-<div class="modal" id="generalTemplateNameWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- General routing yes model -->
-<div class="modal" id="yesNoTaskCodeWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.modelClickYes()" data-dismiss="modal">{{vm.vari[0].YES}}</button>
-            </div>
-        </div>
-    </div>
+    </form>
 </div>

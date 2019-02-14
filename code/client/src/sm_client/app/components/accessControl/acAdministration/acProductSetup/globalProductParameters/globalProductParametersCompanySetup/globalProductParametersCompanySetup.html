@@ -1,7 +1,7 @@
 <div id="reporting" class="white-bk">
     <div class="row">
-        <div class="col-sm-7 col-md-7">
-            <div>
+        <div class="col-sm-12">
+            <div class="col-md-7">
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].GENERAL}}</legend>
                     <div class="row margin-btn-rows">
@@ -52,8 +52,151 @@
                             <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.companyAdd3">
                         </div>
                     </div>
+                    <div class="row margin-btn-rows">
+                        <label for="lock">{{vm.vari[0].LOCK_USERS_OUT_IF_MAX_USER_EXCEEDED}}</label>
+                        <input id="lock" type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
+                            ng-model="vm.domain.currentSelectedRecord.denyOverMaxCnt" ng-change="vm.domain.recordIsEdited()">
+                    </div>
                 </fieldset>
+            </div>        
+            <div class="row margin-btn-rows">
+                <div class="col-sm-12 col-md-7">
+                    <div class="col-sm-12" ng-class="{'required-field': vm.element.drawRedBorder}" >
+                        
+                        <div class="row margin-btn-rows">
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border">{{ vm.vari[0].REGISTRATION}}</legend>
+                                <div class="row margin-btn-rows text-right">
+                                    <label>{{vm.vari[0].LICENSE_REGISTRATION}}</label>
+                                    <input type="text" readonly ng-model="vm.domain.currentSelectedRecord.licenseInfo.registration">
+                                </div>
+                                <div class="row margin-btn-rows text-right">
+                                    <label>{{vm.vari[0].LICENSED_NUM_TIP_USER}}</label>
+                                    <input type="number" readonly ng-model="vm.domain.currentSelectedRecord.licenseInfo.modSeats">
+                                </div>
+                                <div class="row margin-btn-rows text-right">
+                                    <label>{{vm.vari[0].LICENSE_EXPIRATION_DATE}}</label>
+                                    <input type="text" readonly ng-model="vm.domain.currentSelectedRecord.licenseInfo.expiration">
+                                </div>
+                                <div class="row margin-btn-rows text-right">
+                                    <label>{{vm.vari[0].LICENSED_NUM_TIPSFE_USER}}</label>
+                                    <input type="number" readonly ng-model="vm.domain.currentSelectedRecord.licenseInfo.sfeSeats">
+                                </div>
+                                <div class="row margin-btn-rows text-right">
+                                    <label>{{vm.vari[0].LICENSED_NUM_SUPPLIERS}}</label>
+                                    <input type="number" readonly ng-model="vm.domain.currentSelectedRecord.licenseInfo.sqmSeats">
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border">{{ vm.vari[0].REGISTERED_MODULE_AND_INTERFACE}}</legend>
+                                <div class="col-sm-2">
+                                    <div class="row margin-btn-rows">
+                                        <label for="ac">AC</label>
+                                        <input id="ac" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.ac">
+                                    </div>
+                                    <div class="row margin-btn-rows">
+                                        <label for="am">AM</label>
+                                        <input id="am" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.am">
+                                    </div>
+                                    <div class="row margin-btn-rows">
+                                        <label for="ca">CA</label>
+                                        <input id="ca" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.ca">
+                                    </div>
+                                    <div class="row margin-btn-rows">
+                                        <label for="ch">CH</label>
+                                        <input id="ch" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.ch">
+                                    </div>
+                                    <div class="row margin-btn-rows">
+                                        <label for="dm">DM</label>
+                                        <input id="dm" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.dm">
+                                    </div>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="row margin-btn-rows">
+                                        <label for="gt">GT</label>
+                                        <input id="gt" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.gt">
+                                    </div>
+                                    <div class="row margin-btn-rows">
+                                        <label for="ip">IP</label>
+                                        <input id="ip" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.ip">
+                                    </div>
+                                    <div class="row margin-btn-rows">
+                                        <label for="nc">NC</label>
+                                        <input id="nc" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.nc">
+                                    </div>
+                                    <div class="row margin-btn-rows">
+                                        <label for="ri">RI</label>
+                                        <input id="ri" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.ri">
+                                    </div>
+                                    <div class="row margin-btn-rows">
+                                        <label for="sn">SN</label>
+                                        <input id="sn" type="checkbox" ng-disabld="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.sn">
+                                    </div>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="row margin-btn-rows">
+                                        <label for="spc">SPC</label>
+                                        <input id="spc" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.spc">
+                                    </div>
+                                    <div class="row margin-btn-rows">
+                                        <label for="sr">SR</label>
+                                        <input id="sr" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.sr">
+                                    </div>
+                                    <div class="row margin-btn-rows">
+                                        <label for="tm">TM</label>
+                                        <input id="tm" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.tm">
+                                    </div>
+                                    <div class="row margin-btn-rows">
+                                        <label for="sfe">SFE</label>
+                                        <input id="sfe" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.sfe">
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="row margin-btn-rows">
+                                        <label for="iBaan">BAAN</label>
+                                        <input id="iBaan" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.iBaan">
+                                    </div>
+                                    <div class="row margin-btn-rows">
+                                        <label for="iDeltek">DELTEK</label>
+                                        <input id="iDeltek" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.iDeltek">
+                                    </div>
+                                    <div class="row margin-btn-rows">
+                                        <label for="iManu">MANUGISTICS</label>
+                                        <input id="iManu" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.iManu">
+                                    </div>
+                                    <div class="row margin-btn-rows">
+                                        <label for="iMSDAX">MSDAX</label>
+                                        <input id="iMSDAX" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.iMSDAX">
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="row margin-btn-rows">
+                                        <label for="iOracle">ORACLE</label>
+                                        <input id="iOracle" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.iOracle">
+                                    </div>
+                                    <div class="row margin-btn-rows">
+                                        <label for="iSAP">SAP</label>
+                                        <input id="iSAP" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.iSAP">
+                                    </div>
+                                    <div class="row margin-btn-rows">
+                                        <label for="iGeneric">TIPQA</label>
+                                        <input id="iGeneric" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.iGeneric">
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12 col-md-5" style="padding-left: 0;">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border">{{ vm.vari[0].CLIENT_ENABLED_MODULES}}</legend>
+                        <p>Grid here</p>
+                    </fieldset>
+                </div>
             </div>
+            
         </div>
     </div>
 </div>
