@@ -267,7 +267,16 @@ public class ApplicationKeywords extends APIKeywords {
 	}
 
 	public void clickOnSideTab(String tabName) {
+		boolean flag = true;
 		String lnk_sideTab = "Side tab#xpath=//span[contains(text(),'" + tabName + "')]";
+		String module_drpdwn = "module dropdown#xpath=//div[@id='headingTwo']//span[text()='Modules']";
+		if(isElementDisplayed(lnk_sideTab)) {
+			flag = false;
+		}
+		if(flag == true) {
+			clickOn(module_drpdwn);
+
+		}
 		clickOn(lnk_sideTab);
 		testStepPassed("Click on side tab "+tabName);
 	}
