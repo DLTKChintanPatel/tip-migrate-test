@@ -440,6 +440,9 @@ public class SupplierMaster extends ApplicationKeywords {
 
 			}
 		 
+		 
+		
+		 
 		 public void enterIntoCommentBox(String modelName, String inputData) {
 				try {
 					String fieldXpath = "TextBox#xpath=//textarea[@ng-model='"+modelName+"']";
@@ -468,4 +471,206 @@ public class SupplierMaster extends ApplicationKeywords {
 				}
 		 }
 		
+		 
+		 public void validateCheckBox(String checkboxId) {
+				try {
+					
+				String checkbox = "#xpath=//input[@id='"+checkboxId+"' and contains(@class,'empty')]";
+				clickOn(checkbox);
+				if(isCheckBoxSelected(checkbox)) {
+					testStepPassed("Checkbox is editable");
+				}
+					else {
+						testStepFailed("Checkbox is not editable");
+					
+				}
+				}
+				catch(Exception e) {
+					e.printStackTrace();
+				}
+			}
+		 
+		 public void TabCheck(String tabName) {
+				String tab = "" + tabName + "#xpath=//li[@class='active']/a[normalize-space(text())='" + tabName + "']";
+				try {
+					if (isElementDisplayed(tab)) {
+						testStepPassed("Navigated to " + tabName + " tab successfully");
+					} else {
+						testStepFailed("Not Navigated to " + tabName + " tab");
+					}
+				} catch (Exception e) {
+					System.out.println(e);
+					testStepFailed(tabName + " tab is Missing");
+				}
+			}
+		 
+			public void getTextVerification(String actual, String expected) {
+				try {
+					if (actual.contains(expected)) {
+						testStepPassed("Got " + actual + " text name");
+					} else
+						testStepFailed("Failed to get the text name");
+
+				} catch (Exception e) {
+					testStepFailed(expected + " text is missing");
+				}
+			}
+			
+			public void tableListCheck(String xpath) {
+
+				try {
+
+					List<WebElement> element = driver
+							.findElements(By.xpath(xpath));
+
+					if (element.size() > 0) {
+						testStepPassed("Table contains value");
+
+					} else {
+						testStepFailed("Table value not found");
+					}
+
+				} catch (Exception e) {
+
+					testStepFailed("Table is not found");
+				}
+			}
+			
+			public void verifyFieldisDisabled(String fieldLabel) {
+
+				try {
+					String[] fieldValues = fieldLabel.split(",");
+					for (String fieldValue : fieldValues) {
+						String attributeValue = driver
+								.findElement(By.xpath("//label[text()='" + fieldValue + "']/parent::div/input[@type='text']"))
+								.getAttribute("readonly");
+						if (attributeValue.equals("true")) {
+							testStepPassed("" + fieldValue + " field is disabled as we expected");
+
+						} else {
+							testStepFailed("" + fieldValue + " field is not disabled as we expected");
+
+						}
+					}
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+
+			public void tableListCheckStatusUpdate(String xpath, String TableName) {
+
+				try {
+
+
+					String element = "#xpath="+xpath+"";
+					
+
+					if (isElementPresent(element)) {
+						testStepPassed(TableName+ " present when status update tab is clicked");
+
+					} else {
+						testStepFailed(TableName+ " is not present when status update tab is clicked");
+					}
+
+				} catch (Exception e) {
+
+					testStepFailed("Table is not found");
+				}
+			}
+		 
+			
+			public void tableListCheckStatusUpdate() {
+
+				try {
+
+					List<WebElement> element = driver.findElements(
+							By.xpath("//div[@id='SMListParentId']//tr[contains(@class,'dx-row dx-data-row dx-column-lines')]"));
+
+					if (element.size() > 0) {
+						testStepPassed("Table contains value");
+						testStepPassed("Internal user can access Status Update function");
+
+					} else {
+						testStepPassed("Table doesn't contain any value");
+						testStepFailed("Internal user cannot access Status Update function");
+					}
+
+				} catch (Exception e) {
+
+					testStepFailed("Table is not found");
+				}
+			}
+			
+			public void elementIsClickable(String id, String headerName) {
+				try {
+				String table = "Table#xpath=//div[@id='"+id+"']";
+				int columnIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
+						String listValue = "#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')][1]//td["+columnIndex+"]";
+				String listValueText = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')][1]//td["+columnIndex+"]")).getText().trim();
+				
+				clickOn(listValue);
+				
+				String cellValue = "#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-selection')]";
+				
+					if (cellValue.contains("dx-selection")) {
+						testStepPassed(listValueText+ " element is Clickable");
+					} else
+						testStepFailed(listValueText+ "Element is not clickable");
+
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+			
+			
+			public void deleteExistingRow() {
+				try {
+					List<WebElement> element = driver.findElements(By.xpath("//div[@id='SMListParentId']//tr[contains(@class,'dx-row dx-data-row dx-column-lines')]"));
+
+					if (element.size() > 0) {
+						testStepInfo("Table contains value");	
+						waitTime(2);
+						
+					String minusButton = "#xpath=//button[@title='Delete']/i";
+					clickOn(minusButton);
+					String popUpOkBtn = "#xpath=//div[@id='confirmMess']//button[@title='Ok']";
+					clickOn(popUpOkBtn);
+					if (element.size() < 0) {
+						testStepPassed("Page is refreshed");
+
+					} else {
+						
+						testStepFailed("Page is not refreshed");
+					}
+					}
+					else {
+						String btnPlus = "Plus Button#xpath=//button[@title='New']";
+						clickOn(btnPlus);
+						String Querybutton = "Query button#xpath=//button[@title='Query']";
+						clickOn(Querybutton);
+						waitTime(5);
+						String btnOk = "OK Button#xpath=//div[@id='findSupplierQueryResult']//button[@type='button' and @title='Ok']";
+						clickOn(btnOk);
+						waitTime(3);
+						String minusButton = "Minus Button#xpath=//button[@title='Delete']";
+						clickOn(minusButton);
+						String popUpOkBtn = "Popup OK Button#xpath=//div[@id='confirmMess']//button[@title='Ok']";
+						clickOn(popUpOkBtn);
+						if (element.size() > 0) {
+							testStepFailed("Page is not refreshed");
+
+						} else {
+							testStepPassed("Page is refreshed");
+						}
+						
+								
+						
+					}
+				
+				} catch (Exception e) {
+					// TODO: handle exception
+				}
+			}
+			
+		 
 }
