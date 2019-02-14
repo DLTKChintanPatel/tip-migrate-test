@@ -36,7 +36,8 @@ public class SupplierManagement extends ApplicationKeywords {
 	private static final String saveButton = "Save#xpath=//div[@class='div-display-inline']/button[text()='Save']";
 	private static final String hostError = "Host error message#xpath=//div[@id='massUpdate']/following-sibling::div//div[contains(text(),'Host Organization can not be left blank')]";
 	private static final String errorOk = "Error Ok#xpath=//div[@id='massUpdate']/..//div[@id='warningMess']//button/div[text()='Ok']";
-
+	private static final String duplicatecommodittcodecheck="Checking the existing #xpath=//div[text()='Entered commodity code already exists.']";
+	private static final String txtBox_Commentbox ="Comment box#xpath=//textarea[@class='form-control ng-pristine ng-valid ng-empty ng-touched']";
 	
 
 	public SupplierManagement(BaseClass obj) {
@@ -44,6 +45,15 @@ public class SupplierManagement extends ApplicationKeywords {
 
 	}
 	
+	
+	public void verifyCommentbox() {
+		if (isElementPresent(txtBox_Commentbox)) {
+			testStepPassed("Comment Box is Present");
+		} else {
+			testStepFailed("Comment box is not Present");
+		}
+
+	}
 	
 	public void verifyBlankHostErrorMsg() {
 		if(isElementPresent(hostError)) {
@@ -76,8 +86,193 @@ public class SupplierManagement extends ApplicationKeywords {
 		}
 
 	}
+	
+	public void clickOnCommodityBox(String aria_colindex ) {
+		try {
+			String dropdownXpath = "Dropdown #xpath=(//td[@aria-colindex='"+aria_colindex+"'])[2]";
+			clickOn(dropdownXpath);
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+
+	}
 
 
+	public void clickOnCommodityDropdownBox(String className ) {
+		try {
+			String dropdownXpath = "Dropdown Box#xpath=(//div[@class='"+className+"'])[2]";
+			clickOn(dropdownXpath);
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+	
+	
+	public void verifyduplicatecommoditycode(String CommodityHeaderName, String commoditydropdown, String Approvalheader, String Approvalstatus) {
+		
+		try {
+			
+			List<WebElement> rowscount= driver.findElements(By.xpath("//div[@id='smCommodityGridContainer']//tr[contains(@class,'dx-data-row')]"));
+			int rowlist = rowscount.size();
+			
+			if (rowlist==0) {
+				
+				
+				
+				int columncount =getTableColumnIndex(commoditytable,tableHeader,CommodityHeaderName);			
+
+				String rowheader="Selecting header #xpath=	//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')][1]/td["+columncount+"]";
+				String commodropdown="Selecting from dropdown values in commodity#xpath=//div[@class='dx-scrollview-content']//div[text()='"+commoditydropdown+"']";
+				clickOn(rowheader);
+				
+				clickOn(commodropdown);
+				String addcommodropdowntext=getText(commodropdown);
+				System.out.println(addcommodropdowntext);
+				waitTime(3);
+
+				//Supplier 	status selection
+
+
+				int columncountsupplier =getTableColumnIndex(commoditytable,tableHeader,Approvalheader);
+
+				String rowheadesupplierr="Selecting header #xpath=	//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')][1]/td["+columncountsupplier+"]";
+				String Supplierdropdown="Selecting from dropdown values in Supplier status#xpath=//div[@class='dx-scrollview-content']//div[text()='"+Approvalstatus+"']";
+				clickOn(rowheadesupplierr);
+				clickOn(rowheadesupplierr);
+				clickOn(Supplierdropdown);
+				String Supplierdropdowntext=getText(Supplierdropdown);
+				System.out.println(Supplierdropdowntext);
+				waitTime(3);
+				clickOn(savebutton);
+
+			}
+
+				List<WebElement> rowscount1= driver.findElements(By.xpath("//div[@id='smCommodityGridContainer']//tr[contains(@class,'dx-data-row')]"));
+				int rowlist1 = rowscount1.size();
+				
+				if (rowlist1>0) {
+					
+					
+					
+					int columncount1 =getTableColumnIndex(commoditytable,tableHeader,CommodityHeaderName);			
+
+					String rowheader1="Selecting header #xpath=	//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')][1]/td["+columncount1+"]";
+					String commodropdown1="Selecting from dropdown values in commodity#xpath=//div[@class='dx-scrollview-content']//div[text()='"+commoditydropdown+"']";
+					clickOn(rowheader1);
+					
+					clickOn(commodropdown1);
+					String addcommodropdowntext1=getText(commodropdown1);
+					System.out.println(addcommodropdowntext1);
+				
+
+					if(isElementDisplayed(duplicatecommodittcodecheck)) {
+						System.out.println("Already commodity id exists");
+						testStepPassed("Already id exists");
+						
+						
+					}
+					else
+					{
+						
+					System.out.println("New commodity id");
+					testStepFailed("commodity id is new");
+						
+						
+					}
+				
+			}
+			
+			else {
+			int columncount2 =getTableColumnIndex(commoditytable,tableHeader,CommodityHeaderName);			
+
+			String rowheader2="Selecting header #xpath=	//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')][1]/td["+columncount2+"]";
+			String commodropdown2="Selecting from dropdown values in commodity#xpath=//div[@class='dx-scrollview-content']//div[text()='"+commoditydropdown+"']";
+			clickOn(rowheader2);
+			clickOn(commodropdown2);
+
+			
+			if(isElementDisplayed(duplicatecommodittcodecheck)) {
+				System.out.println("Already commodity id exists");
+				testStepPassed("Already id exists");
+				
+				
+			}
+			else
+			{
+				
+			System.out.println("New commodity id");
+			testStepFailed("commodity id is new");
+				
+				
+			}
+			
+			}
+			
+			
+			
+		
+	}catch (Exception e) {
+		e.printStackTrace();
+	testStepFailed("No duplicate commodity id exists");
+	}	
+
+		}
+
+
+	public void selectDropdownValueinCommodityStatus(String text , String fieldName) {
+
+		try {
+			String dropdownXpath = "Dropdown Box value " + fieldName + "#xpath=//div[text()='"+text +"']";
+			clickOn(dropdownXpath);
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+
+	
+	public void verifyGridColumn(String fieldName, String text) {
+		try {
+
+			String text1 = "grid is present#xpath=//div[text()='" + text + "']";
+			if (isElementPresent(text1)) {
+				testStepPassed("Internal User is allow to see "+fieldName+" column");
+
+			} else {
+				testStepFailed("Internal User is not allow to see "+fieldName+" column");
+
+
+
+			}
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
+	public void verifyGrid(String fieldName, String id) {
+		try {
+
+			String grid = "grid is present#xpath=//div[@id='" + id + "']";
+			if (isElementDisplayed(grid)) {
+				testStepPassed("Internal User is allow to see "+fieldName+"");
+
+			} else {
+				testStepFailed("Internal User is not allow to see "+fieldName+"");
+
+
+
+			}
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
 	public void enterSupplierCategorySearchKeyword(String supplierCategorySearchKeyword) 
 	{
 		try {
