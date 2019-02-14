@@ -4,6 +4,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
+import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
 import java.util.List;
 import com.tiptech.tipqadatamodel.domain.AcIdCountryCodeRel;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -18,6 +19,10 @@ import com.tiptech.tipqadatamodel.dto.AcIdsDTO;
 import com.tiptech.tipqadatamodel.dto.CurrentBusinessUnitDTO;
 
 import com.tiptech.tipqadatamodel.domain.GProjectIdRelAudit;
+import com.tiptech.tipqadatamodel.domain.TmPersonnel;
+import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
+import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
+import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdMassUpdateRequestDTO;
@@ -35,6 +40,7 @@ import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupRequest;
 import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessHistoryDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectAccessBusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectAccessLoginIdDTO;
 import com.tiptech.tipqaservices.dto.BaseLoginIdRequestDTO;
@@ -48,6 +54,7 @@ import com.tiptech.tipqaservices.dto.LoginIdProjectAccessSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessAllBusinessUnitsRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessAllBusinessUnitsResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessHistoryRequestDTO;
@@ -71,6 +78,7 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.stereotype.Service;
 
 import javax.inject.Singleton;
+import org.springframework.beans.BeanUtils;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -97,6 +105,9 @@ public class AccessControlService {
 
     @Autowired
     private CustomerDAO customerDAO;
+
+    @Autowired
+    private TmPersonnelDAO tmPersonnelDAO;
 
     public LoginIdQueryResponseDTO getLoginIdQueryResult(LoginIdQueryRequestDTO request) {
         LoginIdQueryResponseDTO response = new LoginIdQueryResponseDTO();
@@ -298,13 +309,15 @@ public class AccessControlService {
         boolean createNew = false;
         boolean isValid = true;
         String errorMessage = null;
+        AcIds existingAcIds = null;
+        PersonnelIdFindFormResponseListDTO personnelListWithLoginId = null;
         AcIds acIdsToSave = new AcIds();
-
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         if(!isNull(request)) {
 
             //Validation
+            existingAcIds = accessControlDAO.getLoginId(acIdsDTO.getLoginid(),acIdsDTO.getLoginidAlias());
             if(!isNull(acIdsDTO) && acIdsDTO.getAcIdsPk() == 0) {
-                AcIds existingAcIds = accessControlDAO.getLoginId(acIdsDTO.getLoginid(),acIdsDTO.getLoginidAlias());
                 if(!isNull(existingAcIds)) {
                     isValid = false;
                     if(existingAcIds.getRStatus().equals("A")) {
@@ -318,7 +331,29 @@ public class AccessControlService {
                     errorMessage = "LOGINID_MUST_HAVE_AT_LEAST_ONE_SECURITY_GROUP";
                     errorMessage += ":loginidsecuritygrouplist";
                 }
+                
             }
+            
+            if(isValid){
+                if(!isNullorEmpty(acIdsDTO.getPersonnelId()) && ((!isNull(acIdsDTO) && acIdsDTO.getAcIdsPk() == 0) || !acIdsDTO.getPersonnelId().equals(existingAcIds.getPersonnelId()))){
+                    PersonnelIdFindFormResponseListDTO personnelListValid = tmPersonnelDAO.getTmPersonnelRecordList(businessUnitList, null, null, acIdsDTO.getPersonnelId(), null, null, null, null, null, null, null, null);
+                    if(!isNull(personnelListValid.getPersonnelIdList()) && personnelListValid.getPersonnelIdList().size() > 0){
+                        personnelListWithLoginId = tmPersonnelDAO.getTmPersonnelRecordList(businessUnitList, "DO_NOT_CARE", acIdsDTO.getLoginid(), null, null, null, null, null, null, null, null, null);
+                        if(isNull(request.getIsPersonnelIdRecordModified()) || !request.getIsPersonnelIdRecordModified()){
+                            if(!isNull(personnelListWithLoginId.getPersonnelIdList()) && personnelListWithLoginId.getPersonnelIdList().size() > 0 && ( isNullorEmpty(personnelListWithLoginId.getPersonnelIdList().get(0).getPersonnelId()) || !personnelListWithLoginId.getPersonnelIdList().get(0).getPersonnelId().equals(acIdsDTO.getPersonnelId()))){
+                                isValid = false;
+                                errorMessage = "A_PERSONNEL_MASTER_RECORD_WITH_SAME_LOGIN_ID";
+                            }
+                        }
+                    }
+                    else{
+                        isValid = false;
+                        errorMessage = "PLEASE_ENTER_A_VALID_PERSONNEL_ID";
+                    }
+                }
+            }
+
+            
 
             if(isValid && !isNull(request.getCurrentBusinessUnit())) {
                CurrentBusinessUnitDTO currentBusinessUnitDTO = request.getCurrentBusinessUnit();
@@ -386,7 +421,7 @@ public class AccessControlService {
                         securityGroup.setWhoModified(userInfo.getLoginId());
                     }
                 } else {
-                    AcIds existingAcIds = accessControlDAO.getLoginId(acIdsToSave.getLoginid());
+                    existingAcIds = accessControlDAO.getLoginId(acIdsToSave.getLoginid());
                     acIdsToSave.setRevision(acIdsToSave.getRevision() + 1);
                     acIdsToSave.setPasswd(existingAcIds.getPasswd());
                     acIdsToSave.setPasswordSalt(existingAcIds.getPasswordSalt());
@@ -408,7 +443,10 @@ public class AccessControlService {
                     } else {
                         accessControlDAO.saveOrUpdateLoginId(acIdsToSave, createNew);
                     }
-
+                    if(!isNull(request.getIsPersonnelIdRecordModified()) && request.getIsPersonnelIdRecordModified() && !isNull(personnelListWithLoginId) && !isNull(personnelListWithLoginId.getPersonnelIdList()) && personnelListWithLoginId.getPersonnelIdList().size() > 0){
+                        this.saveTmPersonnelRelatedData(personnelListWithLoginId);
+                    }
+                    
                     acIdsDTO = new AcIdsDTO();
                     PropertyHelper.copyProperties(acIdsToSave, acIdsDTO, PropertyHelper.getNullPropertyNames(acIdsToSave));
                     response.setAcIds(acIdsDTO);
@@ -595,6 +633,30 @@ public class AccessControlService {
         AllBusinessUnitResponseDTO response = new AllBusinessUnitResponseDTO();
         response.setBusinessUnitList(accessControlDAO.getAllBusinessUnits(request.getLoginid()));
         return response;
+    }
+    
+    private void saveTmPersonnelRelatedData(PersonnelIdFindFormResponseListDTO personnelListWithLoginId) throws SQLException{
+        TmPersonnel tmPersonnel = tmPersonnelDAO.getTmPersonnelRecordByPk(personnelListWithLoginId.getPersonnelIdList().get(0).getTmPersonnelPk());
+        tmPersonnel.setLoginid("");
+        tmPersonnel.setRevision(tmPersonnel.getRevision() + 1);
+        tmPersonnel.setWhoModified(userInfo.getLoginId());
+        tmPersonnel.setDateModified(dateUtils.getCurrentDBDate());
+
+        TmPersonnelBum tmPersonnelBum = tmPersonnelDAO.getTmPersonnelBumRecordByPk(personnelListWithLoginId.getPersonnelIdList().get(0).getTmPersonnelBumPk());
+        tmPersonnelBum.setRevision(tmPersonnelBum.getRevision() + 1);
+        tmPersonnelBum.setWhoModified(userInfo.getLoginId());
+        tmPersonnelBum.setDateModified(dateUtils.getCurrentDBDate());
+
+        tmPersonnelDAO.saveOrUpdateObject(tmPersonnel);
+        tmPersonnelDAO.saveOrUpdateObject(tmPersonnelBum);
+
+        TmPersonnelAudit tmPersonnelAudit =  new TmPersonnelAudit();
+        BeanUtils.copyProperties(tmPersonnel, tmPersonnelAudit);
+        TmPersonnelBumAudit tmPersonnelBumAudit =  new TmPersonnelBumAudit();
+        BeanUtils.copyProperties(tmPersonnelBum, tmPersonnelBumAudit);
+
+        tmPersonnelDAO.saveOrUpdateObject(tmPersonnelAudit);
+        tmPersonnelDAO.saveOrUpdateObject(tmPersonnelBumAudit);
     }
     
 }

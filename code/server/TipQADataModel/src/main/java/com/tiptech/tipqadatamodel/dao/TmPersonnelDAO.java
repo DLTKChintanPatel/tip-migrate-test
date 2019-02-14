@@ -6,6 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.TmPersonnel;
+import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
+import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationObject;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationQueryResponseDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -14,8 +18,11 @@ import java.util.Date;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -28,7 +35,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "TmPersonnelDAO")
 @Transactional
 public class TmPersonnelDAO {
-    final static Logger logger = LogManager.getLogger(GInspSkillLevelDAO.class);
+    final static Logger logger = LogManager.getLogger(TmPersonnelDAO.class);
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -68,7 +75,7 @@ public class TmPersonnelDAO {
         
         if(!isNullorEmpty(personnelId)){
             if(personnelId.contains("%") || personnelId.contains("_")){
-                sb.append("    AND TM_PERSONNEL.PERSONNEL_ID like :personnelId '\n" );
+                sb.append("    AND TM_PERSONNEL.PERSONNEL_ID like :personnelId \n" );
             }
             else{
                 sb.append("    AND TM_PERSONNEL.PERSONNEL_ID = :personnelId \n" );
@@ -228,4 +235,208 @@ public class TmPersonnelDAO {
         responseList.setPersonnelToSkillRelList(resultList);
         return responseList;
     }
+
+
+    public PersonnelIdFindFormResponseListDTO getTmPersonnelRecordList (List<String> businessUnitList, String rStatus, String loginId, String personnelId, String firstname, String lastname, String deptNum, String supervisor, String jobCode, String instructorType, String supplier, String ignoreFld){
+        StringBuilder sb = new StringBuilder( 1024 );
+        sb.append( " SELECT TM_PERSONNEL.PERSONNEL_ID,\n" +
+            "       TM_PERSONNEL.LOGINID,\n" +
+            "       TM_PERSONNEL.FIRSTNAME,\n" +
+            "       TM_PERSONNEL.LASTNAME,\n" +
+            "       TM_PERSONNEL_BUM.DEPT_NUM,\n" +
+            "       TM_PERSONNEL_BUM.SUPERVISOR,\n" +
+            "       TM_PERSONNEL_BUM.JOB_CODE,\n" +
+            "       TM_PERSONNEL.PISN,\n" +
+            "       TM_PERSONNEL.FIRST_INITIAL,\n" +
+            "       TM_PERSONNEL.PHONE,\n" +
+            "	    TM_PERSONNEL.INSP_STAMP_ID,\n" +
+            "       TM_PERSONNEL_BUM.WORK_SHIFT,\n" +
+            "       TM_PERSONNEL_BUM.INSTRUCTOR,\n" +
+            "       TM_PERSONNEL_BUM.INSTRUCTOR_TYPE,\n" +
+            "       TM_PERSONNEL_BUM.SUPPLIER, \n" +
+            "       TM_PERSONNEL_BUM.BUSINESS_UNIT, \n" +
+            "       TM_PERSONNEL.EMAIL, \n" +
+            "       TM_PERSONNEL.TM_PERSONNEL_PK, \n" +
+            "       TM_PERSONNEL_BUM.TM_PERSONNEL_BUM_PK \n" +
+            "  FROM TM_PERSONNEL LEFT JOIN TM_PERSONNEL_BUM ON TM_PERSONNEL.PISN = TM_PERSONNEL_BUM.PISN ");
+                       
+        
+        sb.append(" WHERE TM_PERSONNEL_BUM.BUSINESS_UNIT IN (:businessUnitList) ");
+        if(!isNullorEmpty(rStatus)){
+            if(!("DO_NOT_CARE".equals(rStatus))){
+                sb.append(" AND TM_PERSONNEL.R_STATUS = :rStatus \n" );
+            }
+        }
+        else{
+            sb.append(" AND TM_PERSONNEL.R_STATUS = 'A' \n" );
+        }
+        
+        if(!isNullorEmpty(personnelId)){
+            if(personnelId.contains("%") || personnelId.contains("_")){
+                sb.append("    AND TM_PERSONNEL.PERSONNEL_ID like :personnelId \n" );
+            }
+            else{
+                sb.append("    AND TM_PERSONNEL.PERSONNEL_ID = :personnelId \n" );
+            }
+        }
+        
+        if(!isNullorEmpty(loginId)){
+            if(loginId.contains("%") || loginId.contains("_")){
+                sb.append("    AND TM_PERSONNEL.LOGINID like :loginId \n" );
+            }
+            else{
+                sb.append("    AND TM_PERSONNEL.LOGINID = :loginId \n" );
+            }
+        }
+        else{
+            if("LOGINID".equals(ignoreFld)){
+                sb.append("    AND TM_PERSONNEL.LOGINID IS NULL \n" );
+            }
+        }
+        
+        if(!isNullorEmpty(firstname)){
+             if(firstname.contains("%") || firstname.contains("_")){
+                sb.append(" AND TM_PERSONNEL.FIRSTNAME like :firstname) \n" );
+            }
+            else{
+                sb.append(" AND TM_PERSONNEL.FIRSTNAME = :firstname) \n" );
+            }
+        }
+        
+        if(!isNullorEmpty(lastname)){
+             if(lastname.contains("%") || lastname.contains("_")){
+                sb.append(" AND TM_PERSONNEL.LASTNAME like :lastname) \n" );
+            }
+            else{
+                sb.append(" AND TM_PERSONNEL.LASTNAME = :lastname) \n" );
+            }
+        }
+        
+        if(!isNullorEmpty(deptNum)){
+             if(deptNum.contains("%") || deptNum.contains("_")){
+                sb.append(" AND TM_PERSONNEL_BUM.DEPT_NUM like :deptNum) \n" );
+            }
+            else{
+                sb.append(" AND TM_PERSONNEL_BUM.DEPT_NUM = :deptNum) \n" );
+            }
+        }
+        
+        if(!isNullorEmpty(instructorType)){
+            sb.append(" AND TM_PERSONNEL_BUM.INSTRUCTOR_TYPE = :instructorType) \n" );
+        }
+        
+        if(!isNullorEmpty(supervisor)){
+             if(supervisor.contains("%") || supervisor.contains("_")){
+                sb.append(" AND TM_PERSONNEL_BUM.SUPERVISOR like :supervisor) \n" );
+            }
+            else{
+                sb.append(" AND TM_PERSONNEL_BUM.SUPERVISOR = :supervisor) \n" );
+            }
+        }
+        
+        if(!isNullorEmpty(supplier)){
+             if(supplier.contains("%") || supplier.contains("_")){
+                sb.append(" AND TM_PERSONNEL_BUM.SUPPLIER like :supplier) \n" );
+            }
+            else{
+                sb.append(" AND TM_PERSONNEL_BUM.SUPPLIER = :supplier) \n" );
+            }
+        }
+        
+        if(!isNullorEmpty(jobCode)){
+             if(jobCode.contains("%") || jobCode.contains("_")){
+                sb.append(" AND TM_PERSONNEL_BUM.JOB_CODE like :jobCode) \n" );
+            }
+            else{
+                sb.append(" AND TM_PERSONNEL_BUM.JOB_CODE = :jobCode) \n" );
+            }
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameterList( "businessUnitList", businessUnitList);
+        if(!isNullorEmpty(rStatus) && !("DO_NOT_CARE".equals(rStatus))){
+            query.setParameter( "rStatus", rStatus );
+        }
+        if(!isNullorEmpty(loginId)){
+            query.setParameter( "loginId", loginId );
+        }
+        if(!isNullorEmpty(personnelId)){
+            query.setParameter( "personnelId", personnelId );
+        }
+        if(!isNullorEmpty(firstname)){
+            query.setParameter( "firstName", firstname );
+        }
+        if(!isNullorEmpty(lastname)){
+            query.setParameter( "lastname", lastname );
+        }
+        if(!isNullorEmpty(deptNum)){
+            query.setParameter( "deptNum", deptNum );
+        }
+        if(!isNullorEmpty(supervisor)){
+            query.setParameter( "supervisor", supervisor );
+        }
+        if(!isNullorEmpty(jobCode)){
+            query.setParameter( "jobCode", jobCode );
+        }
+        if(!isNullorEmpty(supplier)){
+            query.setParameter( "supplier", supplier );
+        }
+        if(!isNullorEmpty(instructorType)){
+            query.setParameter( "instructorType", instructorType );
+        }
+        
+        PersonnelIdFindFormResponseListDTO responseList = new PersonnelIdFindFormResponseListDTO();
+        List<PersonnelIdResponseDTO> resultList = new ArrayList<>();
+        List<Object[]> result = query.list();
+        
+        for(Object[] element: result){
+            PersonnelIdResponseDTO record = new PersonnelIdResponseDTO(element);
+            resultList.add(record);
+        }
+
+        responseList.setPersonnelIdList(resultList);
+        return responseList;        
+    }
+    
+    public TmPersonnel getTmPersonnelRecordByPk(long tmPersonnelPk) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmPersonnel.class);
+        cr.add(Restrictions.eq("tmPersonnelPk", tmPersonnelPk));  
+        TmPersonnel tmPersonnel = (TmPersonnel) cr.uniqueResult();
+        session.detach(tmPersonnel);
+        return tmPersonnel;
+    }
+    
+    public TmPersonnelBum getTmPersonnelBumRecordByPk(long tmPersonnelBumPk) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmPersonnelBum.class);
+        cr.add(Restrictions.eq("tmPersonnelBumPk", tmPersonnelBumPk));  
+        TmPersonnelBum tmPersonnelBum = (TmPersonnelBum) cr.uniqueResult();
+        session.detach(tmPersonnelBum);
+        return tmPersonnelBum;
+    }
+    
+    public void saveOrUpdateObject(Object object){
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try{
+           tx = session.beginTransaction();
+           tx.setTimeout(1000);
+           session.saveOrUpdate(object);
+
+           tx.commit();
+           session.close();
+        }catch(Exception e){
+            if(tx != null){
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+    }
+    
+    
 }

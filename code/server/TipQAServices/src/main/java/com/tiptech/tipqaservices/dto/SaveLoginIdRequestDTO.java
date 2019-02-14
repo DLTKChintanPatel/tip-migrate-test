@@ -15,6 +15,7 @@ public class SaveLoginIdRequestDTO {
     private List<GCountryCode> deletedCountryCodeList;
     private CurrentBusinessUnitDTO currentBusinessUnit;
     private List<AcIdSecgrpRel> securityGroups;
+    private Boolean isPersonnelIdRecordModified;
 
     public void setLoginid(String loginid) {
         this.loginid = loginid;
@@ -63,4 +64,14 @@ public class SaveLoginIdRequestDTO {
     public void setSecurityGroups(List<AcIdSecgrpRel> securityGroups) {
         this.securityGroups = securityGroups;
     }
+
+    public Boolean getIsPersonnelIdRecordModified() {
+        return isPersonnelIdRecordModified;
+    }
+
+    public void setIsPersonnelIdRecordModified(Boolean isPersonnelIdRecordModified) {
+        this.isPersonnelIdRecordModified = isPersonnelIdRecordModified;
+    }
+    
+    
 }

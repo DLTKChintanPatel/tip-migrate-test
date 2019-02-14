@@ -9200,3 +9200,5 @@ LOT_NUMBER = Lot Number
 DEFAULTS = Defaults
 DUPLICATE_CH_TYPE_TO_SOURCE_CD_REL = A duplicate CH Type to Source Code Relationship already exists in the database. Please re-enter.
 ENTER_VALID_SOURCE_CODE = Enter valid Source Code
+PLEASE_ENTER_A_VALID_PERSONNEL_ID = Please Enter a valid Personnel Id.
+A_PERSONNEL_MASTER_RECORD_WITH_SAME_LOGIN_ID = A Personnel Master record exists with the same login ID and the login ID will be removed from the Personnel Master Record. Do you wish to continue?
