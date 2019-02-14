@@ -4,9 +4,11 @@ package com.tiptech.tipqadatamodel.dao;
 import com.opencsv.CSVReader;
 import com.opencsv.CSVWriter;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
+import java.io.Reader;
 import java.sql.Blob;
 import java.sql.CallableStatement;
 import java.sql.Clob;
@@ -119,7 +121,10 @@ public class TablesNameDAO {
                 String[] arr = new String[rsmd.getColumnCount()];
                 for (int i = 0; i < rsmd.getColumnCount(); i++) {
                     //OpenCsv does not handle Blob fields, so we need to convert them to a string
-                    if ("BLOB".equals(rsmd.getColumnTypeName(i + 1))) {
+                    if ("BLOB".equals(rsmd.getColumnTypeName(i + 1)) || "CLOB".equals(rsmd.getColumnTypeName(i + 1))) {
+                       
+                        if("BLOB".equals(rsmd.getColumnTypeName(i + 1))){
+                            
                         Blob blobDbData = rset.getBlob(i + 1);
                         if (blobDbData != null) {
                             int blobLength = (int) blobDbData.length();
@@ -130,7 +135,19 @@ public class TablesNameDAO {
                             arr[i] = encodedBlob;
                         } else {
                             arr[i] = "";
+                            }
                         }
+                        else if("CLOB".equals(rsmd.getColumnTypeName(i + 1))){
+                            Clob clobDbData = rset.getClob(i + 1);
+                        if (clobDbData != null) {
+                            
+                                    String clobAsString=clobToString(clobDbData);
+                                    arr[i] = clobAsString;
+                                    
+                             }else {
+                                    arr[i] = "";
+                                   }
+                             }
                     } else {
                         arr[i] = rset.getString(i + 1);
                     }
@@ -320,13 +337,17 @@ public class TablesNameDAO {
                             }
                             break;
                         case "CLOB":
+                            
                             Clob clobData = connection.createClob();
                             clobData.setString(1, csvData);
-                            if (oraclePstmt != null){
-                                oraclePstmt.setClob(i, clobData);
-                            } else {
-                                Pstmt.setClob(i, clobData);
-                            }
+                            Pstmt.setClob(i, clobData);
+//                            Clob clobData = connection.createClob();
+//                            clobData.setString(1, csvData);
+//                            if (oraclePstmt != null){
+//                                oraclePstmt.setClob(i, clobData);
+//                            } else {
+//                                Pstmt.setClob(i, clobData);
+//                            }
                             break;
                         case "BLOB":
                             if("null".equals(csvData)){
@@ -416,7 +437,25 @@ public class TablesNameDAO {
         }
        return number;
     }
-    
+     public static String clobToString(Clob clobData) {
+        StringBuilder sb = new StringBuilder();
+        
+        try {
+            Reader reader = clobData.getCharacterStream();
+            BufferedReader br = new BufferedReader(reader);
+
+            String line;
+            while (null != (line = br.readLine())) {
+                sb.append(line);
+            }
+            br.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return sb.toString();
+    }
 
     private static void close(ResultSet resultSet, SessionImpl session, Connection connection) {
         if (resultSet != null) {
