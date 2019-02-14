@@ -17,11 +17,13 @@ import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import oracle.jdbc.OracleTypes;
 import org.apache.commons.codec.binary.Base32;
@@ -391,8 +393,11 @@ public class TablesNameDAO {
     }
     
     public static Date convertDate(String date) throws ParseException{
-       Date dbDate=new SimpleDateFormat("MM/dd/yyyy").parse(date);
+      // Date dbDate=new SimpleDateFormat("MM/dd/yyyy").parse(date);
      // Date dbDate=new SimpleDateFormat("MM/dd/yyyy HH:mm").parse(date);
+     
+        DateFormat df = new SimpleDateFormat("yyyy-MM-dd", Locale.US); 
+        Date dbDate = new java.sql.Date(df.parse(date).getTime());
         
         return dbDate;
     }
