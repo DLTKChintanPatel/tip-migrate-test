@@ -48,8 +48,8 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         })
     }
 
-    geMrpVersions() {
-        let params = {
+    geMrpVersions() { 
+        let params = { 
             mrpType: this.queryData.mrpType
         };
         this.dataService.geMrpVersions(params).then(data => {

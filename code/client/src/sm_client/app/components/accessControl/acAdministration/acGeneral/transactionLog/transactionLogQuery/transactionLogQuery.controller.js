@@ -19,7 +19,7 @@ class transactionLogQueryController extends transactionLogController {
         this.queryData = {};
     }
 
-    getGTransactLogQuery() {
+    getGTransactLogQuery() { 
         let params = {
             loginId: this.queryData.loginId,
             businessUnit: this.userData.businessUnit,
