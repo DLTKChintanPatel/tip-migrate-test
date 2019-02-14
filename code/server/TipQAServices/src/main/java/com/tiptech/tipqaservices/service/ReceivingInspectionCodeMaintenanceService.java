@@ -1,4 +1,4 @@
-// LINT_TAG B03EE9D9AD9B6DB8DA8E876C63430BE0DA3B77A3E04295EA1D5CAB89D4591F0E
+// LINT_TAG 52BDAE714A8C3B8899FD93838589F6CF77722841FE9B0AB783E25928634069BA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1439,13 +1439,11 @@ public class ReceivingInspectionCodeMaintenanceService {
         //ReceivingInspectionRecordReportDTO scheduleData = new ReceivingInspectionRecordReportDTO();
         scheduleData = fillRi(request);
         BigDecimal risn=null;
-        String businessUnit=null;
         String receiverNu=null;
         Map parameters = new HashMap();
         if(!scheduleData.isEmpty())
         {
          risn = scheduleData.get(0).getRisn();
-         businessUnit = scheduleData.get(0).getBusinessUnit();
          receiverNu = scheduleData.get(0).getReceiverNum();
         parameters.put("receiverNum", scheduleData.get(0).getReceiverNum());
         parameters.put("businessUnit", scheduleData.get(0).getBusinessUnit());
@@ -1475,7 +1473,7 @@ public class ReceivingInspectionCodeMaintenanceService {
 
             BigDecimal attachmentGr = pusData.get(0).getAttachmentGrp();
 
-            obj.setAttlist(fillAttachments(request, risn, receiverNu, attachmentGr));
+            obj.setAttlist(fillAttachments(request, attachmentGr));
             pusData1.add(obj);
         }
          if(pusData1.size()==0)
@@ -1515,7 +1513,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         JRBeanCollectionDataSource receivingLotResultDataSource = new JRBeanCollectionDataSource(receivingLotResultData1);
         
         List<SrReceiver> srReceiverData = new ArrayList<>();
-        srReceiverData= fillSrReceiver(request, risn, receiverNu);
+        srReceiverData= fillSrReceiver(request, receiverNu);
         if(srReceiverData.size()==0)
         {
             srReceiverData.add(new SrReceiver());
@@ -1567,16 +1565,15 @@ public class ReceivingInspectionCodeMaintenanceService {
         response = riRecordDAO.queryReceivingLotResultList(req, businessUnits,risn,receiverNu);
         return response;
     }
-    private List<SrReceiver> fillSrReceiver(ReceivingInspectionRecordRequestDTO req,BigDecimal risn,String receiverNu)throws Exception {
+    private List<SrReceiver> fillSrReceiver(ReceivingInspectionRecordRequestDTO req, String receiverNu)throws Exception {
         List<SrReceiver> response =  new ArrayList<>();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         response = srReceiverDAO.getSrReceiverList(receiverNu, businessUnits);
         return response;
     }
     
-    private List<ReceivingInspectionAttachmentReportDTO> fillAttachments(ReceivingInspectionRecordRequestDTO req,BigDecimal risn,String receiverNu,BigDecimal attachmentGr)throws Exception {
+    private List<ReceivingInspectionAttachmentReportDTO> fillAttachments(ReceivingInspectionRecordRequestDTO req, BigDecimal attachmentGr)throws Exception {
         List<ReceivingInspectionAttachmentReportDTO> response =  new ArrayList<>();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         response = riRecordDAO.getRiAttachmentsList(req, attachmentGr);
         return response;
     }

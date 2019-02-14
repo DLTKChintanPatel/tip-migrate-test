@@ -1,4 +1,4 @@
-// LINT_TAG 5C4203F6E730BB666D9F7726808B3450E0A3C80851CE9086FF32719EEFF9AFD
+// LINT_TAG CCFA3E5221B1BD85ECD7941F51B4391244AAEB706120ABB198510C2A1723DC4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
+import com.tiptech.tipqadatamodel.domain.DmReleased;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.GContract;
@@ -22,9 +23,13 @@ import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMLowerLevelDocumentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmCustomersDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
+import com.tiptech.tipqadatamodel.dto.DmItemDTO;
+import com.tiptech.tipqadatamodel.dto.DmSupplierDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDmNumberRecordDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDmNumberRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -1572,6 +1577,259 @@ public List<String> getPartsByDoc(long dmsn, String busUnit) {
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()]))).orderBy(builder.asc(root.get("dmsn")));
         List<DmDocument> dmEscalationList = session.createQuery(criteria).getResultList();
         return dmEscalationList;
+    }
+    
+    public List<DmDocument> getDmVoidDocumentList(GEscalationDocumentQueryRequestDTO req) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<DmDocument> criteria = builder.createQuery(DmDocument.class);
+        Root<DmDocument> root = criteria.from(DmDocument.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.equal(root.get("businessUnit"), req.getBusinessUnit()));
+
+        if (req.getDmsn() != null) {
+            predicates.add(builder.equal(root.get("dmsn"), req.getDmsn()));
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getDocTitle())) {
+            if (req.getDocTitle().contains("%") || req.getDocTitle().contains("_")) {
+                predicates.add(builder.like(root.get("docTitle"), req.getDocTitle()));
+            } else {
+                predicates.add(builder.equal(root.get("docTitle"), req.getDocTitle()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getFilename())) {
+            if (req.getFilename().contains("%") || req.getFilename().contains("_")) {
+                predicates.add(builder.like(root.get("filename"), req.getFilename()));
+            } else {
+                predicates.add(builder.equal(root.get("filename"), req.getFilename()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getDocumentIdentifier())) {
+            if (req.getDocumentIdentifier().contains("%") || req.getDocumentIdentifier().contains("_")) {
+                predicates.add(builder.like(root.get("documentIdentifier"), req.getDocumentIdentifier()));
+            } else {
+                predicates.add(builder.equal(root.get("documentIdentifier"), req.getDocumentIdentifier()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getDocAuthor())) {
+            if (req.getDocAuthor().contains("%") || req.getDocAuthor().contains("_")) {
+                predicates.add(builder.like(root.get("docAuthor"), req.getDocAuthor()));
+            } else {
+                predicates.add(builder.equal(root.get("docAuthor"), req.getDocAuthor()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getOwner())) {
+            if (req.getOwner().contains("%") || req.getOwner().contains("_")) {
+                predicates.add(builder.like(root.get("owner"), req.getOwner()));
+            } else {
+                predicates.add(builder.equal(root.get("owner"), req.getOwner()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getDmCategory())) {
+            if (req.getDmCategory().contains("%") || req.getDmCategory().contains("_")) {
+                predicates.add(builder.like(root.get("dmCategory"), req.getDmCategory()));
+            } else {
+                predicates.add(builder.equal(root.get("dmCategory"), req.getDmCategory()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getDeptNumber())) {
+            if (req.getDeptNumber().contains("%") || req.getDeptNumber().contains("_")) {
+                predicates.add(builder.like(root.get("deptNumber"), req.getDeptNumber()));
+            } else {
+                predicates.add(builder.equal(root.get("deptNumber"), req.getDeptNumber()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getWhoResp())) {
+            if (req.getWhoResp().contains("%") || req.getWhoResp().contains("_")) {
+                predicates.add(builder.like(root.get("whoResp"), req.getWhoResp()));
+            } else {
+                predicates.add(builder.equal(root.get("whoResp"), req.getWhoResp()));
+            }
+        }
+
+        predicates.add(builder.in(root.get("dmStatus")).value(req.getDmStatusList()));
+        if((req.getDmTypeList() != null) && req.getDmTypeList().size() > 0) {            
+            predicates.add(builder.in(root.get("dmTypeCode")).value(req.getDmTypeList()));
+        }
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()]))).orderBy(builder.asc(root.get("dmsn")));
+        List<DmDocument> dmEscalationList = session.createQuery(criteria).getResultList();
+        return dmEscalationList;
+    }
+    
+    public List<DmChildDocs> getDmChildDocumentList(long dmsn, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<DmChildDocs> criteria = builder.createQuery(DmChildDocs.class);
+        Root<DmChildDocs> root = criteria.from(DmChildDocs.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("dmsn"), dmsn));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<DmChildDocs> dmChildDocumentList = session.createQuery(criteria).list();
+        return dmChildDocumentList;
+    }
+
+    public List<DmAppr> getDmApprovalsList ( String businessUnit, long dmsn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria( DmAppr.class );
+        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        ca.add( Restrictions.eq( "dmsn", dmsn ) );
+        List<DmAppr> list = (List<DmAppr>) ca.list();
+        if ( list == null ) {
+            list = new ArrayList<>();
+
+
+
+
+        }
+
+        return list;
+    }
+   
+    public List<DmCustomersDTO> getDmCustomerList(long dmPk, String businessUnit) {
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT G_DM_CUSTOMER_REL.DM_DOCUMENT_PK, \n"
+                + " G_DM_CUSTOMER_REL.SITE_ID, \n"
+                + " G_DM_CUSTOMER_REL.WHO_MODIFIED, \n"
+                + " G_DM_CUSTOMER_REL.DATE_MODIFIED, \n"
+                + " G_CUSTOMER.*, \n"
+                + " G_CUSTOMER_SITES.INSTITUTION, \n"
+                + " G_CUSTOMER_SITES.State, \n"
+                + " G_CUSTOMER_SITES.ADDRESS1, \n"
+                + " G_CUSTOMER_SITES.ADDRESS2, \n"
+                + " G_CUSTOMER_SITES.ADDRESS3, \n"
+                + " G_CUSTOMER_SITES.ADDRESS4 \n"
+                + " FROM G_DM_CUSTOMER_REL G_DM_CUSTOMER_REL \n"
+                + " LEFT JOIN DM_DOCUMENT DM_DOCUMENT \n"
+                + " ON (G_DM_CUSTOMER_REL.DM_DOCUMENT_PK = DM_DOCUMENT.DM_DOCUMENT_PK ) \n"
+                + " LEFT JOIN G_CUSTOMER G_CUSTOMER \n"
+                + " ON (G_DM_CUSTOMER_REL.G_CUSTOMER_PK = G_CUSTOMER.G_CUSTOMER_PK) \n"
+                + " LEFT JOIN G_CUSTOMER_SITES G_CUSTOMER_SITES \n"
+                + " ON (    G_CUSTOMER.CUSTOMER_NUMBER = \n"
+                + " G_CUSTOMER_SITES.CUSTOMER_NUMBER \n"
+                + " AND G_CUSTOMER.BUSINESS_UNIT = G_CUSTOMER_SITES.BUSINESS_UNIT \n"
+                + " AND G_DM_CUSTOMER_REL.SITE_ID = G_CUSTOMER_SITES.SITE_ID) \n"
+                + " WHERE     (G_DM_CUSTOMER_REL.DM_DOCUMENT_pk = :dmPk) \n"
+                + " AND (G_DM_CUSTOMER_REL.BUSINESS_UNIT = :businessUnit) \n"
+                + " ORDER BY G_DM_CUSTOMER_REL.DM_DOCUMENT_pk ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        List<DmCustomersDTO> result = new ArrayList<>();
+        query.setParameter("dmPk", dmPk);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> resultList = query.list();
+        for (Object[] element : resultList) {
+            DmCustomersDTO record = new DmCustomersDTO(element);
+            result.add(record);
+        }
+        return result;
+    }
+        
+    public List<DmSupplierDTO> getDmSupplierList(long dmsn, String businessUnit, List<String> businessUnitList) {
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT R.*, \n"
+                + " V.V_NAME, \n"
+                + " V.V_TYPE, \n"
+                + " V.SR_CATEGORY \n"
+                + " FROM G_DM_VENDOR_REL R, G_VENDOR V \n"
+                + " WHERE     (R.SUPPLIER = V.V_NUMBER) \n"
+                + " AND (R.DMSN = :dmsn) \n"
+                + " AND (R.BUSINESS_UNIT = :businessUnit) \n"
+                + " AND (V.BUSINESS_UNIT IN (:businessUnitList)) \n"
+                + " ORDER BY R.SUPPLIER ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        List<DmSupplierDTO> result = new ArrayList<>();
+        query.setParameter("dmsn", dmsn);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> resultList = query.list();
+        for (Object[] element : resultList) {
+            DmSupplierDTO record = new DmSupplierDTO(element);
+            result.add(record);
+        }
+        return result;
+    }
+    
+    public List<DmItemDTO> getDmItemList(long dmsn, List<String> businessUnitList) {
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT R.*, \n"
+                + " ITEM.PART_DESC, \n"
+                + " ITEM.DESIGN_AUTHORITY, \n"
+                + " ITEM.PART_CRITICALITY_CODE, \n"
+                + " ITEM.PART_GROUP, \n"
+                + " ITEM.PART_BUYER, \n"
+                + " ITEM.PART_PLANNER, \n"
+                + " ITEM.COMM_REF_NUM \n"
+                + " FROM G_DM_ITEM_MASTER_REL R, G_ITEM_MASTER ITEM \n"
+                + " WHERE     (R.PART_NUMBER = ITEM.PART_NUMBER) \n"
+                + " AND (ITEM.BUSINESS_UNIT IN (:businessUnitList)) \n"
+                + " AND (R.DMSN = :dmsn) \n"
+                + " AND (R.BUSINESS_UNIT IN (:businessUnitList)) \n"
+                + " ORDER BY R.PART_NUMBER ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        List<DmItemDTO> result = new ArrayList<>();
+        query.setParameter("dmsn", dmsn);
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> resultList = query.list();
+        for (Object[] element : resultList) {
+            DmItemDTO record = new DmItemDTO(element);
+            result.add(record);
+        }
+        return result;
+    }
+    
+    public DmReleased getDmReleased ( String businessUnit, long dmsn, String docRev) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria( DmReleased.class );
+        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        ca.add( Restrictions.eq( "dmsn", dmsn ) );
+        ca.add( Restrictions.eq( "docRev", docRev ) );
+        DmReleased result = (DmReleased) ca.uniqueResult();
+        return result;
+    }
+    
+    public List<DmReleased> getDmReleasedList ( String businessUnit, long dmsn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria( DmReleased.class );
+        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        ca.add( Restrictions.eq( "dmsn", dmsn ) );
+        List<DmReleased> result = ca.list();
+        return result;
+    }
+    
+    public DmDocument getDmDocumentRecord(long dmsn, String businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<DmDocument> criteria = builder.createQuery(DmDocument.class);
+        Root<DmDocument> root = criteria.from(DmDocument.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnitList));
+        predicates.add(builder.equal(root.get("dmsn"), dmsn));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        DmDocument dmDocument =(DmDocument) session.createQuery(criteria).uniqueResult();
+        return dmDocument;
     }
 
 }

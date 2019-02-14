@@ -1,3 +1,4 @@
+// LINT_TAG 52DAD497E49AA4D4E79CAC41FAE981A8E4D1022A6FDAA552AABA6AC187EBE3D4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +21,7 @@ public class FindFormLoginIdDTO {
     private String email;
     private String partBuyer;
     private String partPlanner;
+    private String businessUnit;
 
     public String getLoginId() {
         return loginId;
@@ -99,6 +101,14 @@ public class FindFormLoginIdDTO {
 
     public void setPartPlanner(String partPlanner) {
         this.partPlanner = partPlanner;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
     
 }

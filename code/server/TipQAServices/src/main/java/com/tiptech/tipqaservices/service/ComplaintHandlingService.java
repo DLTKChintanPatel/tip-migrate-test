@@ -1,4 +1,4 @@
-// LINT_TAG DD3AF399A10E36DCC367D434F7CDAB4AD086EE61E766F148CBB853E3FC3395C7
+// LINT_TAG 6B46A5EA8A233A001EE7B16A3A4F81DA8E96C2F50727D3DC4E2B8A541984DED7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,6 +52,7 @@ import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
 import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.ChTypeCaTypeRel;
+import com.tiptech.tipqadatamodel.domain.ChTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.ChTypeToCause;
 import com.tiptech.tipqadatamodel.domain.ChTypeToComplaint;
 import com.tiptech.tipqadatamodel.domain.ChTypeToProductGroup;
@@ -149,6 +150,11 @@ import com.tiptech.tipqaservices.dto.ChTypeToComplaintDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToComplaintListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToComplaintListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToComplaintSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProcessReportTypeDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProcessReportTypeListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProcessReportTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProcessReportTypeSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToProcessReportTypeSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToProductGroupDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToProductGroupListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToProductGroupListResponseDTO;
@@ -186,11 +192,14 @@ import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
+
+import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.apache.commons.lang.ArrayUtils;
@@ -2571,20 +2580,71 @@ public class ComplaintHandlingService {
         ChTypeSaveUpdateResponseDTO response = new ChTypeSaveUpdateResponseDTO();
 
         ChType chType = request.getChType();
-        chType.setBusinessUnit(request.getBusinessUnit());
-        chType.setWhoModified(userInfo.getLoginId());
-        chType.setDateRevised(dateUtils.getCurrentDBDate());
-        chType.setTypeRev(chType.getTypeRev() + 1);
+        String businessUnit = request.getBusinessUnit();
 
-        if (request.isMemoTextEdited()) {
-            chType.setCommentsMtsn(memoService.saveMemoHtml("CH", request.getBusinessUnit(), request.getMemoText(), chType.getCommentsMtsn()));
+        if (request.getHistReactivate()) {
+            ChType chTypeFromHistory = complaintHandlingDAO.getChType(chType.getChType(), businessUnit);
+            chTypeFromHistory.setRStatus("A");
+            complaintHandlingDAO.saveUpdateChType(chTypeFromHistory);
+        } else {
+            validateChTypeAndAssignee(chType, businessUnit);
+
+            chType.setBusinessUnit(businessUnit);
+            chType.setWhoModified(userInfo.getLoginId());
+            chType.setDateRevised(dateUtils.getCurrentDBDate());
+            chType.setTypeRev(chType.getTypeRev() + 1);
+
+            if (request.isMemoTextEdited()) {
+                chType.setCommentsMtsn(memoService
+                        .saveMemoHtml("CH", businessUnit, request.getMemoText(), chType.getCommentsMtsn()));
+            }
+
+            complaintHandlingDAO.saveUpdateChType(chType);
         }
 
-        complaintHandlingDAO.saveUpdateChType(chType);
-
-        ChType updatedChType = complaintHandlingDAO.getChType(request.getChType().getChType(), request.getBusinessUnit());
+        ChType updatedChType = complaintHandlingDAO.getChType(chType.getChType(), businessUnit);
         response.setChType(updatedChType);
         return response;
+    }
+
+    private void validateChTypeAndAssignee(ChType chType, String businessUnit) throws Exception {
+        if (complaintHandlingDAO.getChType(chType.getChType(), businessUnit) != null) {
+            throw new Exception("DUPLICATE_RECORD_EXIST");
+        }
+
+        List<String> assigneePersonOrApprGroups = Arrays
+                .asList(
+                        chType.getDfltApprGrpWc(),
+                        chType.getDfltApprGrpWe(),
+                        chType.getDfltApprGrpWca(),
+                        chType.getDfltApprGrpWcl()
+                )
+                .stream()
+                .filter(s -> !isNullorEmpty(s))
+                .collect(Collectors.toList());
+
+        Set<String> apprGroupOrPersonSet = complaintHandlingDAO.getPersonOrApprGroupSet(assigneePersonOrApprGroups, businessUnit);
+
+        if(!apprGroupOrPersonSet.containsAll(assigneePersonOrApprGroups)) {
+            throw new Exception("ENTER_VALID_LOGINID_OR_APPROVAL_GROUP");
+        }
+
+        List<String> assigneeCc = Arrays
+                .asList(
+                        chType.getDfltApprGrpWcCc(),
+                        chType.getDfltApprGrpWeCc(),
+                        chType.getDfltApprGrpWcaCc(),
+                        chType.getDfltApprGrpWclCc()
+                )
+                .stream()
+                .filter(s -> !isNullorEmpty(s))
+                .collect(Collectors.toList());
+
+        Set<String> ccPersonSet = complaintHandlingDAO.getLoginidSet(assigneeCc, businessUnit);
+
+        if(!ccPersonSet.containsAll(ccPersonSet)) {
+            throw new Exception("ENTER_VALID_LOGIN_ID");
+        }
     }
 
     public ChTypeToCaTypeListResponseDTO getChTypeToCaTypeList(ChTypeToCaTypeListRequestDTO request) {
@@ -2946,5 +3006,52 @@ public class ComplaintHandlingService {
     public BaseDTO deleteChTypeToProductSubgroup(ChTypeToProductSubgroupDeleteRequestDTO request) {
         complaintHandlingDAO.deleteChTypeToProductSubgroup(request.getChTypeToProductSubgroup());
         return new BaseDTO();
+    }
+
+    public ChTypeToProcessReportTypeListResponseDTO getChTypeToProcessReportTypeList(
+            ChTypeToProcessReportTypeListRequestDTO request) {
+        ChTypeToProcessReportTypeListResponseDTO response = new ChTypeToProcessReportTypeListResponseDTO();
+        String chType = request.getChType();
+        String businessUnit = request.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+
+        List<ChTypeRptTypeRel> chTypeRptTypeRelList = complaintHandlingDAO
+                .getChTypeToProcessReportTypeList(chType, businessUnitList);
+        
+        response.setChTypeRptTypeRelList(chTypeRptTypeRelList);
+        return response;
+    }
+
+    public ChTypeToProcessReportTypeSaveUpdateResponseDTO saveUpdateChTypeToProcessReportType(
+            ChTypeToProcessReportTypeSaveUpdateRequestDTO request) {
+        ChTypeToProcessReportTypeSaveUpdateResponseDTO response = new ChTypeToProcessReportTypeSaveUpdateResponseDTO();
+        String businessUnit = request.getBusinessUnit();
+        ChTypeRptTypeRel chTypeRptTypeRel = request.getChTypeRptTypeRel();
+        chTypeRptTypeRel.setBusinessUnit(businessUnit);
+
+        complaintHandlingDAO.saveUpdateChTypeToProcessReportType(chTypeRptTypeRel);
+
+        ChTypeRptTypeRel updatedChTypeRptTypeRel = complaintHandlingDAO.getChTypeRptTypeRel(
+                chTypeRptTypeRel.getChRptType(), businessUnit);
+        response.setChTypeRptTypeRel(updatedChTypeRptTypeRel);
+
+        return response;
+    }
+
+    public BaseDTO deleteChTypeToProcessReportType(ChTypeToProcessReportTypeDeleteRequestDTO request) {
+        complaintHandlingDAO.deleteChTypeToProcessReportType(request.getChTypeRptTypeRel());
+        return new BaseDTO();
+    }
+
+    public ChTypeListResponseDTO getChTypeHistory(ChTypeListRequestDTO request) {
+        ChTypeListResponseDTO response = new ChTypeListResponseDTO();
+        String chType = request.getChType();
+        String businessUnit = request.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+
+        List<ChType> chTypeList = chTypeDAO.getChTypeList(chType, "I", businessUnitList);
+        response.setChTypeList(chTypeList);
+
+        return response;
     }
 }

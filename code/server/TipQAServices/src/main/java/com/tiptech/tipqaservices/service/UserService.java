@@ -1,4 +1,4 @@
-// LINT_TAG 5D63FB8D0071ED58D7826B30D168FBC521975AE1484A5D8C7D82B4A447022B52
+// LINT_TAG D15179C74A931546513618D5DDE1DDDB88427BFE7DDB4BE1AD9F81D0434C0D11
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -172,7 +172,7 @@ public class UserService {
         AcIdSupplierRel defaultAcIdSupplierRel = null ;//new AcIdSupplierRel();
         String loginId = userLoginRequestDTO.getLoginId();
         final String password = userLoginRequestDTO.getPassword();
-        String businessUnitName = userLoginRequestDTO.getBusinessUnit();        
+        String businessUnitName = userLoginRequestDTO.getBusinessUnit();
         AcIds acIds =  businessUnitDAO.getLoginAlias(loginId);
         if ( acIds != null ) {
             loginId = acIds.getLoginid();
@@ -201,13 +201,12 @@ public class UserService {
         }
         defaultBU = acIds.getDfltBusinessUnit();
         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, businessUnitName);
-        userLoginResponseDTO.setDeptResp(acIdsBum.getDeptNum());
         if (isNull(acIdsBum)) {
             userLoginResponseDTO.setLoginId(loginId);
             userLoginResponseDTO.setMessage("User does not have access to business unit, " + businessUnitName + ".");
             return userLoginResponseDTO;
         }
-
+        userLoginResponseDTO.setDeptResp(acIdsBum.getDeptNum());
         
         List<AcIdSupplierRel> acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, businessUnitName);
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnitName);

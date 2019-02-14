@@ -1,4 +1,4 @@
-// LINT_TAG B4901A560866ED95B7D14FD3759E4E0359D337D09946B06EB54322035A0BC599
+// LINT_TAG FF1D19C6C8DB56958220D15844AA63D3BF6CFCCA93216C5B00A065C43E0F154E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.ChAging;
 import com.tiptech.tipqadatamodel.domain.ChAppr;
 import com.tiptech.tipqadatamodel.domain.ChApprovals;
@@ -36,6 +37,7 @@ import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
 import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.ChTypeCaTypeRel;
+import com.tiptech.tipqadatamodel.domain.ChTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.ChTypeToCause;
 import com.tiptech.tipqadatamodel.domain.ChTypeToComplaint;
 import com.tiptech.tipqadatamodel.domain.ChTypeToProductGroup;
@@ -75,6 +77,9 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+
 import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
@@ -1797,24 +1802,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return response;
     }
 
-    public ChType saveUpdateChType(ChType chType) throws Exception {
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.saveOrUpdate(chType);
-            tx.commit();
-            session.close();
-            return chType;
-        } catch (IllegalArgumentException e) {
-            tx.rollback();
-            session.close();
-            Exception exception = new Exception(e);
-            throw exception;
-        } finally {
-            session.close();
-        }
+    public void saveUpdateChType(ChType chType) throws Exception {
+        saveOrUpdate(chType);
     }
 
     public ChType getChType(String chType, String businessUnit) {
@@ -1869,6 +1858,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         predicates.add(builder.equal(chTypeToCauseRoot.get("chType"), chType));
         predicates.add(builder.in(chTypeToCauseRoot.get("businessUnit")).value(businessUnitList));
         predicates.add(builder.equal(chTypeToCauseRoot.get("causeCode"), causeCodesRoot.get("causeCode")));
+        predicates.add(builder.equal(chTypeToCauseRoot.get("businessUnit"), causeCodesRoot.get("businessUnit")));
 
         criteria
                 .multiselect(chTypeToCauseRoot, causeCodesRoot.get("causeLongDesc"))
@@ -1889,6 +1879,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         predicates.add(builder.in(chTypeToCauseRoot.get("businessUnit")).value(businessUnitList));
         predicates.add(builder.in(chTypeToCauseRoot.get("causeCode")).value(causeCodeList));
         predicates.add(builder.equal(chTypeToCauseRoot.get("causeCode"), causeCodesRoot.get("causeCode")));
+        predicates.add(builder.equal(chTypeToCauseRoot.get("businessUnit"), causeCodesRoot.get("businessUnit")));
 
         criteria
                 .multiselect(chTypeToCauseRoot, causeCodesRoot.get("causeLongDesc"))
@@ -1917,6 +1908,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
         predicates.add(builder.in(chTypeToApprovalGroupRoot.get("businessUnit")).value(businessUnitList));
         predicates.add(builder.equal(
                 chTypeToApprovalGroupRoot.get("groupId"), apprGroupsRoot.get("approvalGroup")));
+        predicates.add(builder.equal(
+                chTypeToApprovalGroupRoot.get("businessUnit"), apprGroupsRoot.get("businessUnit")));
 
         criteria
                 .multiselect(chTypeToApprovalGroupRoot, apprGroupsRoot.get("groupName"))
@@ -1940,6 +1933,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
         predicates.add(builder.in(chTypeToApprovalGroupRoot.get("groupId")).value(approvalGroupList));
         predicates.add(builder.equal(
                 chTypeToApprovalGroupRoot.get("groupId"), apprGroupsRoot.get("approvalGroup")));
+        predicates.add(builder.equal(
+                chTypeToApprovalGroupRoot.get("businessUnit"), apprGroupsRoot.get("businessUnit")));
 
         criteria
                 .multiselect(chTypeToApprovalGroupRoot, apprGroupsRoot.get("groupName"))
@@ -1968,6 +1963,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
         predicates.add(builder.in(chTypeToComplaintRoot.get("businessUnit")).value(businessUnitList));
         predicates.add(builder.equal(
                 chTypeToComplaintRoot.get("complaintCode"), complaintCodeRoot.get("complaintCode")));
+        predicates.add(builder.equal(
+                chTypeToComplaintRoot.get("businessUnit"), complaintCodeRoot.get("businessUnit")));
 
         criteria
                 .multiselect(chTypeToComplaintRoot, complaintCodeRoot.get("complaintDesc"))
@@ -1989,6 +1986,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
         predicates.add(builder.in(chTypeToComplaintRoot.get("complaintCode")).value(complaintCodeList));
         predicates.add(builder.equal(
                 chTypeToComplaintRoot.get("complaintCode"), complaintCodeRoot.get("complaintCode")));
+        predicates.add(builder.equal(
+                chTypeToComplaintRoot.get("businessUnit"), complaintCodeRoot.get("businessUnit")));
 
         criteria
                 .multiselect(chTypeToComplaintRoot, complaintCodeRoot.get("complaintDesc"))
@@ -2015,8 +2014,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
         List<Predicate> predicates = new ArrayList<>(2);
         predicates.add(builder.equal(chTypeToSourceRoot.get("chType"), chType));
         predicates.add(builder.in(chTypeToSourceRoot.get("businessUnit")).value(businessUnitList));
-        predicates.add(builder.equal(
-                chTypeToSourceRoot.get("sourceCode"), sourceCodeRoot.get("sourceCode")));
+        predicates.add(builder.equal(chTypeToSourceRoot.get("sourceCode"), sourceCodeRoot.get("sourceCode")));
+        predicates.add(builder.equal(chTypeToSourceRoot.get("businessUnit"), sourceCodeRoot.get("businessUnit")));
 
         criteria
                 .multiselect(chTypeToSourceRoot, sourceCodeRoot.get("sourceDesc"))
@@ -2036,8 +2035,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
         predicates.add(builder.equal(chTypeToSourceRoot.get("chType"), chType));
         predicates.add(builder.in(chTypeToSourceRoot.get("businessUnit")).value(businessUnitList));
         predicates.add(builder.in(chTypeToSourceRoot.get("sourceCode")).value(sourceCodeList));
-        predicates.add(builder.equal(
-                chTypeToSourceRoot.get("sourceCode"), sourceCodeRoot.get("sourceCode")));
+        predicates.add(builder.equal(chTypeToSourceRoot.get("sourceCode"), sourceCodeRoot.get("sourceCode")));
+        predicates.add(builder.equal(chTypeToSourceRoot.get("businessUnit"), sourceCodeRoot.get("businessUnit")));
 
         criteria
                 .multiselect(chTypeToSourceRoot, sourceCodeRoot.get("sourceDesc"))
@@ -2064,8 +2063,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
         List<Predicate> predicates = new ArrayList<>(2);
         predicates.add(builder.equal(chTypeToProgramRoot.get("chType"), chType));
         predicates.add(builder.in(chTypeToProgramRoot.get("businessUnit")).value(businessUnitList));
-        predicates.add(builder.equal(
-                chTypeToProgramRoot.get("programCode"), programCodeRoot.get("programCode")));
+        predicates.add(builder.equal(chTypeToProgramRoot.get("programCode"), programCodeRoot.get("programCode")));
+        predicates.add(builder.equal(chTypeToProgramRoot.get("businessUnit"), programCodeRoot.get("businessUnit")));
 
         criteria
                 .multiselect(chTypeToProgramRoot, programCodeRoot.get("programDesc"))
@@ -2085,8 +2084,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
         predicates.add(builder.equal(chTypeToProgramRoot.get("chType"), chType));
         predicates.add(builder.in(chTypeToProgramRoot.get("businessUnit")).value(businessUnitList));
         predicates.add(builder.in(chTypeToProgramRoot.get("programCode")).value(programCodeList));
-        predicates.add(builder.equal(
-                chTypeToProgramRoot.get("programCode"), programCodeRoot.get("programCode")));
+        predicates.add(builder.equal(chTypeToProgramRoot.get("programCode"), programCodeRoot.get("programCode")));
+        predicates.add(builder.equal(chTypeToProgramRoot.get("businessUnit"), programCodeRoot.get("businessUnit")));
 
         criteria
                 .multiselect(chTypeToProgramRoot, programCodeRoot.get("programDesc"))
@@ -2115,6 +2114,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
         predicates.add(builder.in(chTypeToProductGroupRoot.get("businessUnit")).value(businessUnitList));
         predicates.add(builder.equal(
                 chTypeToProductGroupRoot.get("productGroup"), productGroupRoot.get("productGroup")));
+        predicates.add(builder.equal(
+                chTypeToProductGroupRoot.get("businessUnit"), productGroupRoot.get("businessUnit")));
 
         criteria
                 .multiselect(chTypeToProductGroupRoot, productGroupRoot.get("productGroupDesc"))
@@ -2136,6 +2137,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
         predicates.add(builder.in(chTypeToProductGroupRoot.get("productGroup")).value(productGroupList));
         predicates.add(builder.equal(
                 chTypeToProductGroupRoot.get("productGroup"), productGroupRoot.get("productGroup")));
+        predicates.add(builder.equal(
+                chTypeToProductGroupRoot.get("businessUnit"), productGroupRoot.get("businessUnit")));
 
         criteria
                 .multiselect(chTypeToProductGroupRoot, productGroupRoot.get("productGroupDesc"))
@@ -2164,6 +2167,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
         predicates.add(builder.in(chTypeToProductSubgroupRoot.get("businessUnit")).value(businessUnitList));
         predicates.add(builder.equal(
                 chTypeToProductSubgroupRoot.get("productSubgroup"), productSubgroupRoot.get("productSubgroup")));
+        predicates.add(builder.equal(
+                chTypeToProductSubgroupRoot.get("businessUnit"), productSubgroupRoot.get("businessUnit")));
 
         criteria
                 .multiselect(chTypeToProductSubgroupRoot, productSubgroupRoot.get("productSubgroupDesc"))
@@ -2185,6 +2190,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
         predicates.add(builder.in(chTypeToProductSubgroupRoot.get("productSubgroup")).value(productSubgroupList));
         predicates.add(builder.equal(
                 chTypeToProductSubgroupRoot.get("productSubgroup"), productSubgroupRoot.get("productSubgroup")));
+        predicates.add(builder.equal(
+                chTypeToProductSubgroupRoot.get("businessUnit"), productSubgroupRoot.get("businessUnit")));
 
         criteria
                 .multiselect(chTypeToProductSubgroupRoot, productSubgroupRoot.get("productSubgroupDesc"))
@@ -2199,5 +2206,59 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     public void deleteChTypeToProductSubgroup(ChTypeToProductSubgroup chTypeToProductSubgroup) {
         deleteObject(chTypeToProductSubgroup);
+    }
+
+    public Set<String> getPersonOrApprGroupSet(List<String> assigneePersonOrApprGroups, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>(3);
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "approvalGroup", assigneePersonOrApprGroups));
+
+        List<GApprGroups> approvals = queryList(GApprGroups.class, conditions);
+
+        Set<String> apprSet = approvals
+                .stream()
+                .map(approval -> approval.getApprovalGroup())
+                .collect(Collectors.toSet());
+
+        Set<String> personSet = getLoginidSet(assigneePersonOrApprGroups, businessUnit);
+
+        apprSet.addAll(personSet);
+        return apprSet;
+    }
+
+    public Set<String> getLoginidSet(List<String> loginids, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>(3);
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "loginid", loginids));
+
+        List<AcIds> persons = queryList(AcIds.class, conditions);
+        return persons
+                .stream()
+                .map(p -> p.getLoginid())
+                .collect(Collectors.toSet());
+    }
+
+    public List<ChTypeRptTypeRel> getChTypeToProcessReportTypeList(String chType, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>(3);
+        conditions.add(new QueryCondition(ConditionType.EQ, "chType", chType));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+
+        return queryList(ChTypeRptTypeRel.class, conditions);
+    }
+
+    public void saveUpdateChTypeToProcessReportType(ChTypeRptTypeRel chTypeRptTypeRel) {
+        saveOrUpdate(chTypeRptTypeRel);
+    }
+
+    public ChTypeRptTypeRel getChTypeRptTypeRel(String chRptType, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>(3);
+        conditions.add(new QueryCondition(ConditionType.EQ, "chRptType", chRptType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        return querySingle(ChTypeRptTypeRel.class, conditions);
+    }
+
+    public void deleteChTypeToProcessReportType(ChTypeRptTypeRel chTypeRptTypeRel) {
+        deleteObject(chTypeRptTypeRel);
     }
 }

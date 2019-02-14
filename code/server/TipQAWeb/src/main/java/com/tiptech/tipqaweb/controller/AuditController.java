@@ -1,4 +1,4 @@
-// LINT_TAG C69E6B38315E8C0A2740E2936011C6C04921A3BA863DD0B373315BCCAD2545ED
+// LINT_TAG F1684DDFEAE49A64982DF8DE694540D0FBAE9963ED556EBB9423C6FFCFBBE32F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1044,7 +1044,7 @@ public class AuditController {
         }   
         return response;
     }
-    @Loggable
+//    @Loggable
     @RequestMapping(value = "/audit/getAmPwadmin", method = RequestMethod.PUT)
     public @ResponseBody AmPwadmin getAmPwadmin() {
         AmPwadmin response = null;

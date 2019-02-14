@@ -1,24 +1,24 @@
-// LINT_TAG A5E483656EBFA9FE37525C9FAF4041DAD149D735B932A6CDC888170995F5BF10
+// LINT_TAG 6D8B6708FC1D535D1987572145D2734A019C4389A9489197BFCF94F8C9FB6FA1
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.GDepartmentToAprovalRelationsDetailsDTO;
 import java.util.List;
 
 public class GetDerpartmentToApprovalRelationResponseDTO extends BaseDTO {
 
-    List<GDepartmentToAprovals> relationList;
+    List<GDepartmentToAprovalRelationsDetailsDTO> relationList;
     private boolean invalidRecord;
     private boolean duplicateRecord;
 
     public GetDerpartmentToApprovalRelationResponseDTO() {
     }
 
-    public List<GDepartmentToAprovals> getRelationList() {
+    public List<GDepartmentToAprovalRelationsDetailsDTO> getRelationList() {
         return relationList;
     }
 
-    public void setRelationList(List<GDepartmentToAprovals> relationList) {
+    public void setRelationList(List<GDepartmentToAprovalRelationsDetailsDTO> relationList) {
         this.relationList = relationList;
     }
 

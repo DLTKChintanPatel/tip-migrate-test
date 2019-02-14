@@ -14,11 +14,23 @@ import java.util.List;
  *
  * @author Ryali
  */
-public class KeywordListResponseDTO extends BaseDTO{
-    
+public class KeywordResponseDTO extends BaseDTO {
+
+    //For Query
     private List<GKeyword> gKeywordList;
 
-    public KeywordListResponseDTO() {
+    //For update
+    private GKeyword gKeyword;
+
+    public KeywordResponseDTO() {
+    }
+
+    public GKeyword getGKeyword() {
+        return gKeyword;
+    }
+
+    public void setGKeyword(GKeyword gKeyword) {
+        this.gKeyword = gKeyword;
     }
 
     public List<GKeyword> getgKeywordList() {
@@ -28,7 +40,5 @@ public class KeywordListResponseDTO extends BaseDTO{
     public void setgKeywordList(List<GKeyword> gKeywordList) {
         this.gKeywordList = gKeywordList;
     }
-    
-    
-    
+
 }

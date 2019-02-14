@@ -1,4 +1,4 @@
-// LINT_TAG 5A3B57F872BC96621981BF813ABFDD227BE1A2947A06F9ECDEB2CD6050B57675
+// LINT_TAG F6665E732D1374CD1950E91169218BD3AFA16E0F87D10F3041F8AC83173F3248
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -499,7 +499,6 @@ public class RiRecordDAO extends BaseDAO{
         query.setParameter("RISN", req.getRisn());
         query.setParameter("businessUnitLis", buList); 
         query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
-        String finalQry1 =query.getQueryString();
         List<Object[]> resultList = query.list();
         String SEPARATOR = ",";
         StringBuilder commaBuilder = new StringBuilder();

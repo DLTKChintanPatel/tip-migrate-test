@@ -17,8 +17,8 @@
                 </column>
             </key-property>
         </composite-id>
-        <property name="serviceType" type="string">
-            <column length="20" name="SERVICE_TYPE" not-null="true">
+        <property name="mrpType" type="string">
+            <column length="20" name="MRP_TYPE" not-null="true">
                 <comment>Interface Type of the ERP system.</comment>
             </column>
         </property>

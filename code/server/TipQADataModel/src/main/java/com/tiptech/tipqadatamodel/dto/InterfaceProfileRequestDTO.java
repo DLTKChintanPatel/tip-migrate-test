@@ -1,4 +1,4 @@
-// LINT_TAG 8F35E3076151D232542F159AA4D9E1017DA158046638CE6FF5B6B28D876EF839
+// LINT_TAG 4C5ED51B9198918A31063DE6ED7164003AB87ACA4CB36673D7A8F03D0E6A43F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +14,7 @@ public class InterfaceProfileRequestDTO extends BaseDTO {
     
     private String businessUnit;
     private String profileName;
-    private String serviceType;
+    private String mrpType;
     private String mrpVersion;
     private String interfaceDbType;
     private String dbDriver;
@@ -39,12 +39,12 @@ public class InterfaceProfileRequestDTO extends BaseDTO {
         this.profileName = profileName;
     }
 
-    public String getServiceType() {
-        return serviceType;
+    public String getMrpType() {
+        return mrpType;
     }
 
-    public void setServiceType(String serviceType) {
-        this.serviceType = serviceType;
+    public void setMrpType(String mrpType) {
+        this.mrpType = mrpType;
     }
 
     public String getMrpVersion() {
