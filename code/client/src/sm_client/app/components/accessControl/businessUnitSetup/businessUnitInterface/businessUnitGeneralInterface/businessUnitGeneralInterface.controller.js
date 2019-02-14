@@ -71,21 +71,26 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     softWarningMessageClickYes() {
         let params = angular.copy(this.queryData);
-        params.deleteProfile = false;
-        params.dbConnUrl = 'string';
-        params.revisedBy = this.userData.loginId;
-        params.dateRevised = new Date();
-        params.businessUnit = this.userData.businessUnit;
-        this.dataService.saveInterFaceProfile(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element("#menuItemBuWarningModal").modal("show");
-            }
-            else {
-                angular.element("#menuItemBuWarningYesNoModal").modal("hide");
-                this.getInterfaceProfile();
-            }
-        })
+        if (params.profileName) {
+            params.deleteProfile = false;
+            params.dbConnUrl = 'string';
+            params.revisedBy = this.userData.loginId;
+            params.dateRevised = new Date();
+            params.businessUnit = this.userData.businessUnit;
+            this.dataService.saveInterFaceProfile(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element("#menuItemBuWarningModal").modal("show");
+                }
+                else {
+                    angular.element("#menuItemBuWarningYesNoModal").modal("hide");
+                    this.getInterfaceProfile();
+                }
+            })
+        } else {
+            this.warningMessage = this.vari[0].PROFILE_NAME;
+            angular.element("#menuItemBuWarningModal").modal("show");
+        }
     }
 
     removeQuery(query) {
