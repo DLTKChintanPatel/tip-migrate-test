@@ -106,7 +106,7 @@
         <exclude name="SM_REQN_1540"/>
         <exclude name="SM_REQN_1541"/>
         <exclude name="SM_REQN_1539"/>
-        <include name="SM_REQ_454"/>
+        <exclude name="SM_REQ_454"/>
         <exclude name="SM_REQ_455"/>
         <exclude name="SM_REQ_456"/>
         <exclude name="SM_REQ_435"/>
