@@ -6,7 +6,7 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Setup;
 import pages.SupplierManagementModule.PartStatus;
-import pages.SupplierManagementModule.SuppilerManagement;
+import pages.SupplierManagementModule.SupplierManagement;
 import pages.Login_Logout;
 
 public class SM_REQN_1566 extends ApplicationKeywords {
@@ -15,7 +15,7 @@ public class SM_REQN_1566 extends ApplicationKeywords {
 	AccessControl accessControl;
 	Login_Logout login_logout;
 	Setup setup;
-	SuppilerManagement supplierManagement;
+	SupplierManagement supplierManagement;
 	
 	PartStatus partstatus;
 
@@ -29,7 +29,7 @@ public class SM_REQN_1566 extends ApplicationKeywords {
 	public void sM_REQN_1566() {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
-		supplierManagement =new SuppilerManagement(obj);
+		supplierManagement =new SupplierManagement(obj);
 	
 		partstatus = new PartStatus(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");

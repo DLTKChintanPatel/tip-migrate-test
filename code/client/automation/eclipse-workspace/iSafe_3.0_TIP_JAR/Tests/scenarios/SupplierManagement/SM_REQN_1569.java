@@ -4,14 +4,14 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Login_Logout;
-import pages.SupplierManagementModule.SuppilerManagement;
+import pages.SupplierManagementModule.SupplierManagement;
 
 public class SM_REQN_1569 extends ApplicationKeywords {
 
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
-	SuppilerManagement supplierManagement;
+	SupplierManagement supplierManagement;
 
 
 
@@ -25,7 +25,7 @@ public class SM_REQN_1569 extends ApplicationKeywords {
 	public void sM_REQN_1569() {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
-		supplierManagement =new SuppilerManagement(obj);
+		supplierManagement =new SupplierManagement(obj);
 
 
 		String loginIdFieldName = retrieve("LoginIdFieldName");

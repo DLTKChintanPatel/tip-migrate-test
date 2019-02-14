@@ -5,7 +5,7 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
 import pages.Login_Logout;
-import pages.SupplierManagementModule.SuppilerManagement;
+import pages.SupplierManagementModule.SupplierManagement;
 import pages.SupplierManagementModule.SupplierMaster;
 import pages.*;
 public class SQM_35371_0442 extends ApplicationKeywords{
@@ -15,7 +15,7 @@ public class SQM_35371_0442 extends ApplicationKeywords{
 	Login_Logout login_logout;
 	Administration administration;
 	SupplierMaster supplierMaster;
-	SuppilerManagement supplierManagement;
+	SupplierManagement supplierManagement;
 
 	public SQM_35371_0442(BaseClass obj) 
 	{
@@ -28,7 +28,7 @@ public class SQM_35371_0442 extends ApplicationKeywords{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		supplierMaster = new SupplierMaster(obj);
-		supplierManagement = new SuppilerManagement(obj);
+		supplierManagement = new SupplierManagement(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String id="ncApprovalsGridContainer";

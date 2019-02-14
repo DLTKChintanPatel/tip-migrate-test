@@ -1,5 +1,6 @@
 package pages.SupplierManagementModule;
 import java.util.List;
+import java.util.Random;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -441,7 +442,254 @@ public class SupplierMaster extends ApplicationKeywords {
 			}
 		 
 		 
-		
+		 public void verifyFieldLabel(String fieldName1,String fieldName2,String titleName, String id) {
+				String textFieldlabel1 = null;
+				String textFieldlabel2 = null;
+				String textFieldlabel3 = null;
+				String textFieldlabel4 = null;
+				try {
+					textFieldlabel1 = driver.findElement(By.xpath("//label[normalize-space(text())='"+fieldName1+"']/following-sibling::span[@class='blue-text ng-binding']")).getText();
+					textFieldlabel2 = driver.findElement(By.xpath("//div[normalize-space(text())='"+fieldName2+"']/span")).getText();
+
+
+					clickOnConfigurationButton(titleName, id);
+
+					textFieldlabel3 = driver.findElement(By.xpath("//label[normalize-space(text())='"+fieldName1+"']/following-sibling::span[@class='blue-text ng-binding']")).getText();
+					textFieldlabel4 = driver.findElement(By.xpath("//div[normalize-space(text())='"+fieldName2+"']/span")).getText();
+					if (!textFieldlabel1.equals(textFieldlabel3)) {
+						testStepPassed("The element is rollup");
+
+					} else {
+						if (!textFieldlabel2.equals(textFieldlabel4)) {
+							testStepPassed("The element is rollup");
+						}
+						else {
+							testStepFailed("Not rollup");
+						}
+					}
+				}
+				catch (Exception e) {
+					e.printStackTrace();			}
+
+			}
+		 
+		 public void labelsCheck(String Setoflabels,String Section)
+			{
+				String GeneralLabels[] = Setoflabels.split(";");
+				int labelsize = GeneralLabels.length;
+				String labels = null;
+				if(labelsize==0)
+				{
+					testStepFailed("Enter the Vaild Data set");
+				}
+				else
+				{
+					for(int i = 0 ;i<labelsize;i++)
+					{
+						switch (Section) {
+						case "Part Status":
+							labels = "Label #xpath=//div[text()='"+GeneralLabels[i]+"']";
+							break;
+						case "General Section":
+							labels = "Label #xpath=//label[text()='"+GeneralLabels[i]+"']";
+							break;
+						case "Address Section":
+							labels = "Label #xpath=//label[text()='"+GeneralLabels[i]+"']";
+							break;
+						case "Report Setup Section":
+							labels = "Label #xpath=//label[text()='"+GeneralLabels[i]+"']";
+							break;
+							
+						default:
+							testStepFailed("Intialize which Section as to be verified");
+							break;
+						}
+
+						if(isElementPresent(labels))
+						{
+							String labelName = getText(labels);
+							testStepPassed(labelName+" Label is Present");
+						}
+						else 
+						{
+							testStepFailed(GeneralLabels[i]+" Label is not  Present");
+						}
+					}
+				}
+			}
+		 
+		 public static String getAlphaNumericString(int n) 
+			{ 
+				int lowerLimit = 97; 
+				int upperLimit = 122;   
+				Random random = new Random();         
+				StringBuffer r = new StringBuffer(n);   
+				for (int i = 0; i < n; i++) {             
+					int nextRandomChar = lowerLimit+ (int)(random.nextFloat()* (upperLimit - lowerLimit + 1)); 
+					r.append((char)nextRandomChar); 
+				} 
+				return r.toString(); 
+			} 
+		 
+		 public void clickButton(String button) {
+				String buttonClick = button+"#xpath=//*[@name='button' and text()='"+button+"']";
+				clickOn(buttonClick);
+			}
+		 
+			public int retrieveColumnPositionINSupplierRecoveryTable(String columnName) {
+				int columnIndex=0;
+				int iterColumnName=0;
+				try {
+					List<WebElement> listColumnName=driver.findElementsByXPath("//div[@id='gridContainer']//tr[contains(@class,'dx-header-row')]/td/div[3]");
+					if(listColumnName.size()==0) {
+						testStepFailed("No column names exist in Supplier table");
+					}
+					for(iterColumnName=0;iterColumnName<listColumnName.size();iterColumnName++) {
+//						testStepInfo(listColumnName.get(iterColumnName).getAttribute("innerHTML"));
+						if(columnName.equalsIgnoreCase(listColumnName.get(iterColumnName).getAttribute("innerHTML"))) {
+							columnIndex=iterColumnName+1;
+							testStepInfo("\""+columnName+"\" present in Supplier Recovery table");
+							break;
+						}
+						else {
+							if(iterColumnName==(listColumnName.size()-1)) {
+								testStepFailed("\""+columnName+"\" failed to display in Supplier Recovery table");
+							}
+						}
+					}
+				}
+				catch (Exception e) {
+					// TODO: handle exception
+					e.printStackTrace();
+				}
+				return columnIndex;
+			}
+			
+			public void clickOnTheSuppilerMasterExistingRow(String headerName, String expectedResult, String id) {
+				String ColumnField = null;
+				String actualResult = null;
+				String table = "Table#xpath=//div[@id='"+id+"']";
+				try {
+					int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
+					int rowindex = getTableRowIndexs(id, tableHeader, headerName,expectedResult);
+					List<WebElement> tableRows = getTableRows(table, tableRow);
+					if(!tableRows.isEmpty()) {
+						for (WebElement tableRow : tableRows) {
+							ColumnField = " Column#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]";
+							actualResult = tableRow.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]")).getText();
+							if(!actualResult.equals("")) 		 {
+								clickOn(ColumnField);
+								clickOn(ColumnField);
+								Actions action = new Actions(driver);
+								WebElement ele = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]"));
+								action.doubleClick(ele).build().perform();
+								break;
+							}
+							else
+							{
+								JavascriptExecutor js = (JavascriptExecutor) driver;
+								WebElement scrollBar = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]"));
+								js.executeScript("arguments[0].scrollIntoView();", scrollBar);
+							}
+						}
+					}
+					else {
+						testStepFailed("No row may be present in grid containing table");
+					}
+				}
+
+				catch (Exception e) {
+					testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+					e.printStackTrace();
+				}
+
+			}
+
+			public void manipulationAdd(String className)
+			{
+				String tab = ""+className+"#xpath=//span[@class='"+ className +"']";
+				try
+				{
+					if(isElementDisplayed(tab))
+					{
+						testStepPassed("Navigated to " + className +" tab successfully");
+					}
+					else
+					{
+						testStepFailed("Not Navigated to " + className +" tab");
+					}
+				}
+				catch(Exception e)
+				{
+					System.out.println(e);
+					testStepFailed(className +" tab is Missing");
+				}
+			}
+			
+			public void manipulationDelete(String className)
+			{
+				String tab = ""+className+"#xpath=//span[@class='"+ className +"']";
+				try
+				{
+					if(isElementDisplayed(tab))
+					{
+						testStepPassed("Navigated to " + className +" tab successfully");
+					}
+					else
+					{
+						testStepFailed("Not Navigated to " + className +" tab");
+					}
+				}
+				catch(Exception e)
+				{
+					System.out.println(e);
+					testStepFailed(className +" tab is Missing");
+				}
+			}
+			
+
+			public void manipulationEdit(String className)
+			{
+				String tab = ""+className+"#xpath=//span[@class='"+ className +"']";
+				try
+				{
+					if(isElementDisplayed(tab))
+					{
+						testStepPassed("Navigated to " + className +" tab successfully");
+					}
+					else
+					{
+						testStepFailed("Not Navigated to " + className +" tab");
+					}
+				}
+				catch(Exception e)
+				{
+					System.out.println(e);
+					testStepFailed(className +" tab is Missing");
+				}
+			}
+
+	
+			
+		 public void enterText(String fieldName, String value) {
+				try {
+					String textEnter = "" + fieldName + " Tab name#xpath=//label[text()='"+fieldName+"']/parent::div/input";
+					clickOn(textEnter);
+					typeIn(textEnter, value);
+					String txt_value =  driver.findElement(By.xpath("//label[text()='"+fieldName+"']/parent::div/input")).getAttribute("value");
+					if(txt_value.equalsIgnoreCase(value)) {
+						testStepPassed("Successfully verified that the '"+fieldName+"' is editable");
+
+					}else
+					{
+						testStepFailed("Not able to edit '"+fieldName+"' field");
+					}
+				}
+				catch (Exception e) {
+					e.printStackTrace();
+				}
+
+			}
 		 
 		 public void enterIntoCommentBox(String modelName, String inputData) {
 				try {

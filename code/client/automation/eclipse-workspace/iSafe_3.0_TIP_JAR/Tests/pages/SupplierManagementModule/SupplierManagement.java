@@ -1,0 +1,1099 @@
+package pages.SupplierManagementModule;
+
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
+
+import baseClass.BaseClass;
+import iSAFE.ApplicationKeywords;
+import net.sourceforge.htmlunit.corejs.javascript.ast.CatchClause;
+
+public class SupplierManagement extends ApplicationKeywords {
+
+	private static final String tableHeader = "Table Header Xpath#xpath=//tr[contains(@class,'dx-header-row')]//div[contains(@class,'dx-datagrid-text-content')]";
+	private static final String tableRow = "List Table Rows#xpath=//tr[contains(@class,'dx-data-row')]";
+	private static final String  Addbutton="Add button in commodity status#xpath=//span[@class='glyphicon glyphicon-plus']";
+	private static final String commoditytable="Id of the commodity table #xpath=//div[@id='SMListParentId']";
+	private static final String countrows="Getting the count of rows #xpath=//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')]";
+	private static final String savebutton="Saving the added commodity #xpath=//*[@name='button' and text()='Save']";
+	private static final String btn_StatusUpdate_AddtableRow = "Add Row Button in Status Update#xpath=//div[contains(@role,'tabpanel')]//button//span[contains(@class,'plus')]";
+	private static final String txt_StatusUpdate_ReasonStatusChange = "Reason Status Change Status Update Save Textbox#xpath=(//table[contains(@class,'datagrid-table')]//tr)[2]//td[5]//input";
+	private static final String btn_StatusUpdate_Save = "Status Update Save Button#xpath=//button[contains(@title,'Save')]";
+	private static final String btn_supplierAssociatedTierPage_Results_ListTab_Ok="Ok Button in List Tab inSupplier Associated Tier page#xpath=//div[contains(@id,'findSupplierQueryResult')]//button[contains(@title,'Ok')]";
+	private static final String btn_supplierAssociatedTierCategory_New="New record Button in Supplier Associated Tier page#xpath=//div[contains(@role,'tabpanel')]//button[contains(@title,'New')]";
+	private static final String btn_supplierAssociatedTierCategory_Delete="Delete record Button in Supplier Associated Tier page#xpath=//div[contains(@role,'tabpanel')]//button[contains(@title,'Delete')]";
+	private static final String btn_supplierAssociatedTierPage_Results_QueryTab_Query="Query Button in Query Tab in Search Query Page of Supplier Associated Tier page#xpath=//div[contains(@id,'findSupplierQuery')]//button[contains(text(),'Query')]";
+	private static final String drp_supplierCategory="Supplier Category Dropdown #xpath=(//div[contains(@id,'queryFind')]//div[contains(@*,'QBdropdown')]//select)[1]";
+	private static final String drp_supplierCategory_SearchOptions="Supplier Category Search Options Dropdown #xpath=(//div[contains(@id,'queryFind')]//div[contains(@*,'QBdropdownOper')]//select)[1]";
+	private static final String txt_supplierCategory_SearchKeyword="Supplier Category Search Keyword Textbox #xpath=//div[contains(@id,'queryFind')]//input[contains(@type,'text')]";
+	private static final String drp_supplierNotEmptyCategory="Supplier Not Empty Dropdown #xpath=(//div[contains(@id,'queryFind')]//div[contains(@*,'QBchoicemulti')]//select)[1]";
+
+	private static final String lbl_supplierCategorySearchResults_FirstRow="Supplier Category Search Results First Row#xpath=(//div[contains(@id,'smListGridContainer')]//div[contains(@class,'datagrid-headers')]//div[contains(text(),'Supplier Name')]/following::tr)[1]";
+	private static final String lnk_AssociatedSubTierTab="Associated Sub Tier Tab#xpath=//a[contains(text(),'Associated Sub-tiers')]";
+	private static final String saveButton = "Save#xpath=//div[@class='div-display-inline']/button[text()='Save']";
+	private static final String hostError = "Host error message#xpath=//div[@id='massUpdate']/following-sibling::div//div[contains(text(),'Host Organization can not be left blank')]";
+	private static final String errorOk = "Error Ok#xpath=//div[@id='massUpdate']/..//div[@id='warningMess']//button/div[text()='Ok']";
+
+	
+
+	public SupplierManagement(BaseClass obj) {
+		super(obj);
+
+	}
+	
+	
+	public void verifyBlankHostErrorMsg() {
+		if(isElementPresent(hostError)) {
+			clickOn(errorOk);
+			testStepPassed("Verified that the Host Part Status throws error on saving without Host Organisation");
+		}
+		else{
+			testStepFailed("Error message did not display on saving Part Status without Host Organisation");
+		}
+	}
+	
+	public void selectSupplierCategory(String supplierCategory) 
+	{
+		try {
+			selectFromDropdown(drp_supplierCategory, supplierCategory);
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+
+	public void selectSupplierCategorySearchOptions(String supplierCategorySearchOption) 
+	{
+		try {
+			selectFromDropdown(drp_supplierCategory_SearchOptions, supplierCategorySearchOption);
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+
+
+	public void enterSupplierCategorySearchKeyword(String supplierCategorySearchKeyword) 
+	{
+		try {
+
+			typeIn(txt_supplierCategory_SearchKeyword, supplierCategorySearchKeyword);
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+
+	public void selectSupplierCategorynotEmpty(String supplierCategory) 
+	{
+		try {
+			selectFromDropdown(drp_supplierNotEmptyCategory, supplierCategory);
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+
+	public void verifyPartStatusEffectiveToFromEditable(String id,String date, String headerName) {
+		//clickOn(selectGridFirstElement);
+		String table = "table#xpath=//div[@id='"+id+"']";
+		int columnIndex = getTableColumnIndexs(id, table, tableHeader,headerName );
+		clickOn("#xpath=//div[@id='SMPartStatusParentId']//tr[1][contains(@class,'dx-data-row')]/td["+columnIndex+"]");
+		driver.findElement(By.xpath("//div[@id='SMPartStatusParentId']//tr[1][contains(@class,'dx-data-row')]/td["+columnIndex+"]//div[@class='dx-texteditor-container']/input")).sendKeys(date);
+	}
+	
+	public void verifyTierColumnisnotEmptyforAlRowData(String columnHeading) 
+	{
+				
+		List<WebElement>results = driver.findElements(By.xpath("//tr[contains(@class,'header-row')]//div[contains(text(),'"+columnHeading+"')]//following::tr//td[2]"));
+
+		int resultsCount = results.size();
+
+		for (int i = 1; i <= resultsCount; i++) 
+		{
+			moveToTheElement("(//tr[contains(@class,'header-row')]//div[contains(text(),'"+columnHeading+"')]//following::tr//td[2])["+i+"]");
+			
+			String valuefromApp = driver.findElement(By.xpath("(//tr[contains(@class,'header-row')]//div[contains(text(),'"+columnHeading+"')]//following::tr//td[2])["+i+"]")).getText();
+
+			if (valuefromApp.equalsIgnoreCase(" ")) 
+			{
+				testStepFailed("No Data is found in the "+columnHeading+" column of row "+i);
+			} 
+			else 
+			{
+				testStepPassed("Data is found in the "+columnHeading+" column of row "+i+". Value displayed : "+valuefromApp);
+			}
+		}
+	}
+	
+	public void verifyAssociatedTierColumnisNonSortable() 
+	{
+				
+		List<WebElement>cols = driver.findElements(By.xpath("//div[contains(@id,'smAssociatedSubtiersGridContainer')]//tr[contains(@class,'header-row')]//td//div[contains(@class,'content')]"));
+
+		int colsCount = cols.size();
+
+		for (int i = 1; i <= colsCount; i++) 
+		{
+			moveToTheElement("(//div[contains(@id,'smAssociatedSubtiersGridContainer')]//tr[contains(@class,'header-row')]//td//div[contains(@class,'content')])["+i+"]");
+			
+			String colHeading = driver.findElement(By.xpath("(//div[contains(@id,'smAssociatedSubtiersGridContainer')]//tr[contains(@class,'header-row')]//td//div[contains(@class,'content')])["+i+"]")).getText();
+
+			testStepInfo("Column "+i+" heading : "+colHeading);
+			
+			String sortValue = driver.findElement(By.xpath("(//div[contains(@id,'smAssociatedSubtiersGridContainer')]//tr[contains(@class,'header-row')]//td//div[contains(@class,'content')])["+i+"]/parent::td")).getAttribute("aria-sort");
+			
+			if (sortValue.equalsIgnoreCase("none")) 
+			{
+				testStepPassed("Column "+colHeading+" is in non sortable state as expected");
+			} 
+			else 
+			{
+				testStepFailed("Column "+colHeading+" is in sortable state as not expected");
+			}
+		}
+	}
+	
+	public void verifyValuesareDisplayedforSupplierSubTiersTable() 
+	{
+		List<WebElement> values = driver.findElements(By.xpath("//div[contains(@id,'smAssociatedSubtiersGridContainer')]//div[contains(@class,'datagrid-headers')]//div[contains(text(),'Supplier Name')]/following::tr"));
+
+		int valuesCount = values.size();
+
+		if (valuesCount>=1) 
+		{
+			testStepPassed("Values are displayed in Grid Table of Sub Tier Page. No.of rows displayed : "+valuesCount);
+		} 
+		else 
+		{
+			testStepFailed("Values are not displayed in Grid Table of Sub Tier Page No.of rows displayed : "+valuesCount);
+		}
+	}
+	
+	public void verifyitNavigatedTocorrespondingSupplierSubTiers() 
+	{
+		try 
+		{
+			String supplierNameinSearchResultsGrid = driver.findElement(By.xpath("//div[contains(@id,'smListGridContainer')]//div[contains(@class,'datagrid-headers')]//div[contains(text(),'Supplier Name')]/following::tr[1]//td[3]")).getText();
+			clickOn(lbl_supplierCategorySearchResults_FirstRow);
+			clickOn(lnk_AssociatedSubTierTab);
+			waitForElementFast("//div[contains(@class,'title')]//label[contains(text(),'Supplier')]", 20);
+			String supplierNameinSubTierPage = driver.findElement(By.xpath("(//div[contains(@class,'title')]//label[contains(text(),'Supplier')]/following::span)[1]")).getText();
+			if (supplierNameinSubTierPage.contains(supplierNameinSearchResultsGrid)) 
+			{
+				testStepPassed("It Navigated to the Corresponding Supplier Sub Tier Page");
+			} 
+			else 
+			{
+				testStepFailed("It is not Navigated to the Corresponding Supplier Sub Tier Page");
+			}
+
+			if (driver.findElement(By.xpath("//div[@id='smAssociatedSubtiersGridContainer']")).isDisplayed()) 
+			{
+				testStepPassed("Grid is displayed in Sub Tier Page");
+			} 
+			else 
+			{
+				testStepFailed("Grid is not displayed in Sub Tier Page");
+			}
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+
+	
+	public void verifySupplierAssociateSubCategoryFieldsareNonEditable() 
+	{
+		clickOn(btn_supplierAssociatedTierCategory_New);
+
+		clickOn(btn_supplierAssociatedTierPage_Results_QueryTab_Query);
+
+		driver.findElement(By.xpath("(//div[contains(@id,'supplierListGridContainer')]//tr//td//div[contains(text(),'Number')]/following::tr)[1]")).click();
+
+		clickOn(btn_supplierAssociatedTierPage_Results_ListTab_Ok);
+
+		waitForElementFast2("//div[contains(@class,'footer-button')]//button[contains(text(),'Save')]", 20);
+
+		List<WebElement>results = driver.findElements(By.xpath("//tr[contains(@class,'header-row')]//td[contains(@title,'Tier')]//following::tr//td[2]"));
+
+		int resultsCount = results.size();
+
+		for (int i = 1; i <= resultsCount; i++) 
+		{
+			String nofromApp = driver.findElement(By.xpath("(//tr[contains(@class,'header-row')]//td[contains(@title,'Tier')]//following::tr//td[2])["+i+"]")).getAttribute("class");
+
+			if (nofromApp.contains("readOnly")) 
+			{
+				testStepPassed("The Supplier Tier No cannot be edited. Its in read Only Mode");
+			} 
+			else 
+			{
+				testStepFailed("The Supplier Tier No can be edited. Its not in read Only Mode");
+			}
+
+		}
+	}
+	
+	public void verifySupplierResultsRowisSelected(int rowNo) 
+	{
+		try {
+
+			moveToTheElement("(//div[contains(@id,'smListGridContainer')]//div[contains(@class,'rowsview')]//div[contains(@class,'datagrid-content')]//tr)["+rowNo+"]");
+			
+			driver.findElement(By.xpath("(//div[contains(@id,'smListGridContainer')]//div[contains(@class,'rowsview')]//div[contains(@class,'datagrid-content')]//tr)["+rowNo+"]")).click();
+			
+			testStepPassed("Clicked the Data Result row no : "+rowNo);
+			
+			String rowselectedStatus = driver.findElement(By.xpath("(//div[contains(@id,'smListGridContainer')]//div[contains(@class,'rowsview')]//div[contains(@class,'datagrid-content')]//tr)["+rowNo+"]")).getAttribute("aria-selected");
+			
+			if (rowselectedStatus.equalsIgnoreCase("true")) 
+			{
+				testStepPassed("The Data Result row no "+rowNo+" clicked is in Selected Status");
+			} 
+			else 
+			{
+				testStepFailed("The Data Result row no "+rowNo+" clicked is not in Selected Status");
+			}
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+	
+	public void clickOnField(String tabName) {
+		String btn_tabName = "" + tabName + " Tab name#xpath=//td[@class='" + tabName + "']";
+		clickOn(btn_tabName);
+	}	
+	
+	public void verifyStatusUpdateRecordAddedSuccesfully() 
+	{
+		List<WebElement> statusrecordlist = driver.findElements(By.xpath("//div[contains(@id,'smSupplierStatusGridContainer')]//div[contains(@class,'datagrid-rowsview')]//tr"));
+		
+		int statusrecordlistCount = statusrecordlist.size();
+		
+		int expectedCount = statusrecordlistCount-1;
+		
+		clickOn(btn_StatusUpdate_Save);
+		
+		waitTime(5);
+		
+		List<WebElement> statusrecordlistAfterAdding = driver.findElements(By.xpath("//div[contains(@id,'smSupplierStatusGridContainer')]//div[contains(@class,'datagrid-rowsview')]//tr"));
+		
+		int statusrecordlistAfterAddingCount = statusrecordlistAfterAdding.size();
+		
+		if (statusrecordlistAfterAddingCount==expectedCount) 
+		{
+			testStepPassed("New Status Update record is added successfully");
+		} 
+		else 
+		{
+			testStepFailed("New Status Update record is not added successfully");
+		}
+	}
+	
+	
+	public void verifyOtherThan1TierUserCouldNotabletoDeleteOtherTiers(String expectedNo) 
+	{
+		int noexpectedNo = Integer.parseInt(expectedNo);
+
+		clickOnSpecialElement(btn_supplierAssociatedTierCategory_New);
+
+		clickOnSpecialElement(btn_supplierAssociatedTierPage_Results_QueryTab_Query);
+
+		driver.findElement(By.xpath("(//div[contains(@id,'supplierListGridContainer')]//tr//td//div[contains(text(),'Number')]/following::tr)[1]")).click();
+
+		clickOn(btn_supplierAssociatedTierPage_Results_ListTab_Ok);
+
+		waitForElementFast2("//div[contains(@class,'footer-button')]//button[contains(text(),'Save')]", 20);
+
+		List<WebElement>results = driver.findElements(By.xpath("//tr[contains(@class,'header-row')]//td[contains(@title,'Tier')]//following::tr//td[2]"));
+
+		int resultsCount = results.size();
+
+		boolean flag = false;
+
+		for (int i = 1; i <= resultsCount; i++) 
+		{
+			String nofromApp = driver.findElement(By.xpath("(//tr[contains(@class,'header-row')]//td[contains(@title,'Tier')]//following::tr//td[2])["+i+"]")).getText();
+
+			int nofromAppno = Integer.parseInt(nofromApp);
+
+			if (nofromAppno!=noexpectedNo) 
+			{
+				testStepPassed("No other than expected no is found");
+
+				driver.findElement(By.xpath("(//tr[contains(@class,'header-row')]//td[contains(@title,'Tier')]//following::tr//td[2])["+i+"]")).click();
+
+				flag = true;
+
+				break;
+			} 
+			else 
+			{
+				testStepPassed("No other than expected no is not found");
+			}
+		}
+
+		clickOn(btn_supplierAssociatedTierCategory_Delete);
+	}
+
+	
+	public void clickAddStatusFormButton() 
+	{
+		clickOn(btn_StatusUpdate_AddtableRow);
+	}
+	
+	public void verifyStatusUpdateRecordNotAddedSuccesfully() 
+	{
+		List<WebElement> statusrecordlist = driver.findElements(By.xpath("//div[contains(@id,'smSupplierStatusGridContainer')]//div[contains(@class,'datagrid-rowsview')]//tr"));
+		
+		int statusrecordlistCount = statusrecordlist.size();
+		
+		int expectedCount = statusrecordlistCount;
+		
+		clickOn(btn_StatusUpdate_Save);
+		
+		waitTime(2);
+		
+		List<WebElement> statusrecordlistAfterAdding = driver.findElements(By.xpath("//div[contains(@id,'smSupplierStatusGridContainer')]//div[contains(@class,'datagrid-rowsview')]//tr"));
+		
+		int statusrecordlistAfterAddingCount = statusrecordlistAfterAdding.size();
+		
+		if (statusrecordlistAfterAddingCount==expectedCount) 
+		{
+			testStepPassed("New Status Update record is not added successfully");
+		} 
+		else 
+		{
+			testStepFailed("New Status Update record is added successfully");
+		}
+	}
+	
+	public void verifySupplierStatusDropdownValuesarelistedByDefault() 
+	{
+
+		try {
+			List<WebElement> optionsList = driver.findElements(By.xpath("//div[contains(@class,'overlay-content')]//div[contains(@class,'list-item-content')]"));
+			
+			int optionsListCount = optionsList.size();
+			
+			testStepPassed("Following are the vakues listed in dropdown");
+			
+			for (int i = 1; i <= optionsListCount; i++) 
+			{
+				String optionvalue = driver.findElement(By.xpath("//div[contains(@class,'overlay-content')]//div[contains(@class,'list-item-content')]")).getText();
+				
+				testStepPassed("Option "+i+" : "+optionvalue);
+			}
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+	
+	public void verifyMRPStatusandMRPDescriptionisinDisableStatus() 
+	{
+
+		try {
+			String mrpStatus = driver.findElement(By.xpath("//div[contains(@id,'smSupplierStatusGridContainer')]//div[contains(@class,'datagrid-rowsview')]//tr//td[3]")).getAttribute("class");
+			
+			if (mrpStatus.contains("readonly")) 
+			{
+				testStepPassed("Mrp Status Textbox is in Disable Mode");
+			} 
+			else 
+			{
+				testStepFailed("Mrp Status Textbox is not in Disable Mode");
+			}
+			
+			String mrpDescription = driver.findElement(By.xpath("//div[contains(@id,'smSupplierStatusGridContainer')]//div[contains(@class,'datagrid-rowsview')]//tr//td[4]")).getAttribute("class");
+			
+			if (mrpDescription.contains("readonly")) 
+			{
+				testStepPassed("Mrp Description Textbox is in Disable Mode");
+			} 
+			else 
+			{
+				testStepFailed("Mrp Description Textbox is not in Disable Mode");
+			}
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+	
+	public void verifyMRPStatusandMRPDescriptionValueisAutoFilled() 
+	{
+
+		try {
+			String mrpStatus = driver.findElement(By.xpath("//div[contains(@id,'smSupplierStatusGridContainer')]//div[contains(@class,'datagrid-rowsview')]//tr//td[3]//div")).getText();
+			
+			waitTime(2);
+			
+			String Description = driver.findElement(By.xpath("//div[contains(@id,'smSupplierStatusGridContainer')]//div[contains(@class,'datagrid-rowsview')]//tr//td[4]//div")).getText();
+			
+			if (mrpStatus.equalsIgnoreCase(" ")) 
+			{
+				testStepFailed("Mrp Status value is not filled automatically based on status");
+			} 
+			else 
+			{
+				testStepPassed("Mrp Status value is filled automatically based on status. MRP Status : "+mrpStatus);
+			}
+			
+			if (Description.equalsIgnoreCase(" ")) 
+			{
+				testStepFailed("Mrp Description value is not filled automatically based on status");
+			} 
+			else 
+			{
+				testStepPassed("Mrp Description value is filled automatically based on status. MRP Status : "+Description);
+			}
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+	
+	public void enterReasonStatusChangedTextboxisDisplayed(String reasons) 
+	{
+		driver.findElement(By.xpath("(//table[contains(@class,'datagrid-table')]//tr)[2]//td[5]")).click();
+		
+		typeIn(txt_StatusUpdate_ReasonStatusChange, reasons);
+	}
+	
+	public void verifyReasonStatusChangedTextboxisDisplayed() 
+	{
+
+		try {
+			if (driver.findElement(By.xpath("(//table[contains(@class,'datagrid-table')]//tr)[2]//input[contains(@type,'text')]")).isDisplayed()) 
+			{
+				testStepPassed("Reason Status Changed Textbox is Displayed");
+			} 
+			else 
+			{
+				testStepFailed("Reason Status Changed Textbox is not Displayed");
+			}
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+	
+	public void selectDropdownValueinGrid(String dropDownValue) 
+	{
+
+		try {
+			String dropdownXpath = "Dropdown Box value#xpath=//div[contains(@class,'overlay-content')]//div[contains(@class,'list-item-content') and text()='"+dropDownValue+"']";
+			clickOn(dropdownXpath);
+			testStepPassed("Selected option : "+dropDownValue);
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+	
+	public void clickOnDropdownBoxinGrid(int number) 
+	{
+		try {
+			String dropdownXpath = "Dropdown Box#xpath=(//table[contains(@class,'datagrid-table')]//tr)["+number+"]//input[contains(@type,'text')]/following::div[contains(@role,'button')]";
+			clickOn(dropdownXpath);
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+	
+	public void supplierManagementPageNavigation(String navigation) 
+	{
+		driver.findElement(By.xpath("//button/i[contains(@class, '"+navigation+"')]")).click();
+	}
+
+	public void clickOnSuppilerMasterExistingRow(String headerName, String expectedResult, String id) {
+		String ColumnField = null;
+		String actualResult = null;
+		String table = "Table#xpath=//div[@id='"+id+"']";
+		try {
+			int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
+			int rowindex = getTableRowIndexs(id, tableHeader, headerName,expectedResult);
+			List<WebElement> tableRows = getTableRows(table, tableRow);
+			if(!tableRows.isEmpty()) {
+				for (WebElement tableRow : tableRows) {
+					ColumnField = " Column#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]";
+					actualResult = tableRow.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]")).getText();
+					if(!actualResult.equals("")) {
+						clickOn(ColumnField);
+						clickOn(ColumnField);
+						Actions action = new Actions(driver);
+						WebElement ele = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]"));
+						action.doubleClick(ele).build().perform();
+						break;
+					}
+					else
+					{
+						JavascriptExecutor js = (JavascriptExecutor) driver;
+						WebElement scrollBar = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]"));
+						js.executeScript("arguments[0].scrollIntoView();", scrollBar);
+					}
+				}
+			}
+			else {
+				testStepFailed("No row may be present in grid containing table");
+			}
+		}
+
+		catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+			e.printStackTrace();
+		}
+
+	}
+
+
+	public void navigatedTabCheck(String tabName)
+	{
+		String tab = ""+tabName+"#xpath=//li[@class='ng-scope active']/a[normalize-space()='"+tabName+"']";
+		try
+		{
+			if(isElementDisplayed(tab))
+			{
+				testStepPassed("Navigated to " + tabName +" tab successfully");
+			}
+			else
+			{
+				testStepFailed("Not Navigated to " + tabName +" tab");
+			}
+		}
+		catch(Exception e)
+		{
+			System.out.println(e);
+			testStepFailed(tabName +" tab is Missing");
+		}
+	}
+
+
+	public void verifyFieldisDisabled(String fieldLabel) {
+
+		try {
+			String[] fieldValues = fieldLabel.split(",");
+			for (String fieldValue: fieldValues) {
+				String attributeValue = findWebElement("//label[text()='"+fieldValue+"']/parent::div/input[@type='text']").getAttribute("readonly");
+				if(attributeValue.equals("readonly")) {
+					testStepPassed("The field is disabled as we expected");
+
+				}
+				else {
+					testStepFailed("Description for SR Category fail to display");
+
+				}
+			}
+		}
+		catch (Exception e) {
+		}
+	}
+
+
+
+	public void manipulation() {
+		try {
+			clickOn(Addbutton);
+		}
+		catch(Exception e)
+		{
+			testStepFailed("Add Button Failed");
+			System.out.println(e);
+		}
+
+
+	}
+
+	public void clickOnDropdownBox(String id) {
+		try {
+			String dropdownXpath = "Dropdown Box#xpath=//select[@id='"+id+"']";
+			clickOn(dropdownXpath);
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+
+	public void selectDropdownValueinSuppilerManagement(String id, String fieldName) {
+
+		try {
+			String dropdownXpath = "Dropdown Box value " + fieldName + "#xpath=//select[@id='"+id+"']/option[text()='"+fieldName+"']";
+			clickOn(dropdownXpath);
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+
+
+	public void addDropdownandsupplierstatus(String dropdown,String headerName,String partNumberHeaderName, String id, String expectedResult) {
+		try {
+			String table = "Table#xpath=//div[@id='"+id+"']";
+			int columncount = getTableColumnIndex(table,tableHeader,headerName);		
+			int rowindex = getTableRowIndexs(id, tableHeader, partNumberHeaderName,expectedResult);
+			String rowheader="Selecting header #xpath=	//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]/td["+columncount+"]";
+			String commodropdown="Selecting from dropdown values in commodity#xpath=//div[@class='dx-scrollview-content']//div[text()='"+dropdown+"']";
+			clickOn(rowheader);
+			clickOn(rowheader);
+			clickOn(commodropdown);
+		}
+		catch(Exception e) {
+			testStepFailed("addDropdownandsupplierstatus");
+			e.printStackTrace();
+		}	
+	}
+
+	public void saveButton()
+	{
+		try {
+			clickOn(savebutton);
+		}
+		catch(Exception e)
+		{
+			System.out.println(e);
+			testStepFailed("Fail in click save Button");
+
+		}
+	}
+
+
+	public void deleteYesNo(String value)
+	{
+		try {
+			List<WebElement> popUpInstance= driver.findElements(By.xpath("//*[@class='dx-item dx-toolbar-item dx-toolbar-button']//span[text()='Yes']"));
+			for(int instanceIter=popUpInstance.size()-1;instanceIter>=0;instanceIter--) {
+				for(int popUpIter=popUpInstance.size()-1;popUpIter>=0;popUpIter--) {
+					if(popUpInstance.get(popUpIter).isDisplayed()) {
+						waitTime(2);
+						JavascriptExecutor clickYes=(JavascriptExecutor) driver;
+						clickYes.executeScript("arguments[0].click();",popUpInstance.get(popUpIter) );
+						popUpInstance= driver.findElements(By.xpath("//*[@class='dx-item dx-toolbar-item dx-toolbar-button']//span[text()='Yes']"));
+						break;
+					}
+				}
+			}
+
+			waitTime(5);
+
+		}
+		catch(Exception e)
+		{
+			System.out.println(e);
+			testStepFailed("Failed to select Yes/No");		}
+	}
+
+	public void singleClickOnSuppilerMasterExistingRow(String headerName, String expectedResult, String id) {
+		String ColumnField = null;
+		String actualResult = null;
+		String table = "Table#xpath=//div[@id='"+id+"']";
+		try {
+			int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
+			int rowindex = getTableRowIndexs(id, tableHeader, headerName,expectedResult);
+			List<WebElement> tableRows = getTableRows(table, tableRow);
+			if(!tableRows.isEmpty()) {
+				for (WebElement tableRow : tableRows) {
+					ColumnField = " Column#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]";
+					actualResult = tableRow.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]")).getText();
+					if(!actualResult.equals("")) {
+						clickOn(ColumnField);
+						break;
+					}
+					else
+					{
+						JavascriptExecutor js = (JavascriptExecutor) driver;
+						WebElement scrollBar = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]"));
+						js.executeScript("arguments[0].scrollIntoView();", scrollBar);
+					}
+				}
+			}
+			else {
+				testStepFailed("No row may be present in grid containing table");
+			}
+		}
+
+		catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+			e.printStackTrace();
+		}
+
+	}
+
+	public void insertOrDeleteButton(String action) {
+		try {
+			String addDeleteButton = "Add/Minus Button#xpath=//span[@class='glyphicon glyphicon-"+action+"']";
+			waitTime(5);
+			clickOn(addDeleteButton);
+		}
+		catch(Exception e)
+		{
+			testStepFailed("Delete operation failed");
+			System.out.println(e);
+		}
+	}
+
+	public void datasizeVerification(String gridName,int size)
+	{
+		List<WebElement> element = driver.findElements(By.xpath("//div[@id='SMPartStatusParentId']//div[@class='dx-datagrid-rowsview dx-scrollable dx-visibility-change-handler dx-scrollable-both dx-scrollable-simulated dx-scrollable-customizable-scrollbars']//tr"));
+		int gridValuesize  = element.size()-1;
+		int datacolumnsize =size;
+		if(gridValuesize == datacolumnsize)
+		{
+			testStepInfo("List as been Verified");
+		}
+		else
+		{
+			testStepFailed("List Mismatching");
+		}
+	}
+
+	public void multiselectPartyStatus()
+	{
+		try
+		{
+			String multiCheckBox = "MultiCheckBox #xpath=//input[@id='multipleSelection']";
+			clickOn(multiCheckBox);
+			String multicheck = "Multicheck #xpath=//div[@id='SMPartStatusParentId']//tr[contains(@class,'dx-header-row')]/td/div[@aria-checked]";
+			clickOn(multicheck);
+			testStepPassed("Multiselect operation is successfull");
+		}
+		catch (Exception e) {
+			testStepFailed("Failed to Multiselect");
+		}
+	}
+
+	public void selectbytext(String textValue)
+	{
+		String text = "'"+textValue+" #xpath=//div[text()='"+textValue+"']";
+		clickOn(text);
+	}
+	
+	public void buttonSave() {
+		clickOn(saveButton);
+	}
+	
+	public void statusconfirmation(String value)
+	{try
+	{
+
+		String statusValue = "Status Confirmation #xpath=//label[text()='Status']/../../parent::div/../div[@class='modal-footer']/button/div[normalize-space()='"+value+"']";
+		clickOn(statusValue);
+	}
+	catch (Exception e) {
+		testStepFailed("Failed to accept the Massupadte");
+		// TODO: handle exception
+	}
+	}
+
+	public void deleteDetailsinGrid()
+	{
+		List<WebElement> element = driver.findElements(By.xpath("//tr[@class='dx-row dx-data-row dx-column-lines dx-selection']"));
+		int gridValuesize  = element.size();
+		int elementsize = 0;
+		if(gridValuesize == 0)
+		{
+			testStepInfo("No Data to Delete");
+		}
+		else
+		{
+			String multiCheckBox = "MultiCheckBox #xpath=//input[@id='multipleSelection']";	
+			clickOn(multiCheckBox);
+			String multicheck = "Multicheck #xpath=//div[@id='SMPartStatusParentId']//tr[contains(@class,'dx-header-row')]/td/div[@aria-checked]";
+			clickOn(multicheck);
+			List<WebElement> element1 = driver.findElements(By.xpath("//div[@id='SMPartStatusParentId']//tbody[@role='presentation']//span[@class='dx-checkbox-icon']"));	
+			elementsize = element1.size();
+			String actualheaderName;
+			String exceptedHeaderName;
+		}
+		insertOrDeleteButton("minus");
+		for(int j= 1 ; j<elementsize;j++)
+		{
+			deleteYesNo("Yes");
+			waitTime(5);
+
+		}
+
+	}
+
+
+	public void multiselectPartyStatus(int size)
+	{
+		List<WebElement> element = driver.findElements(By.xpath("//td[@class='dx-command-select dx-editor-cell dx-editor-inline-block dx-cell-focus-disabled']"));	
+		int elementsize = element.size();
+
+		String actualheaderName;
+		String exceptedHeaderName;
+		if(elementsize>size)
+		{ 
+			int valuebreak = size;
+			for(int checkBoxIndex=1;checkBoxIndex<=valuebreak;checkBoxIndex++)
+			{
+				element.get(checkBoxIndex).click();
+			}
+		}
+	}
+
+	public void massupdateDropDown()
+	{
+		try
+		{
+			String dropDown = "MassUpdate Dropdown #xpath=//select[@id='multiStatus']";
+			selectFromDropdown(dropDown, "DISAPPROVE");
+		}
+		catch (Exception e) {
+			// TODO: handle exception
+			System.out.println(e);
+			testStepFailed("Failed to select dropdown values under Massupdate dropdown");
+		}
+	}
+
+
+	public void headerValueChecksPartStatusSection(String headersubValue)
+	{
+		try {
+			List<WebElement> headerIndexDetector = driver.findElements(By.xpath("//div[@id='smPartStatusGridContainer']//div[@class='dx-datagrid-headers']//td"));
+			int size = headerIndexDetector.size();
+			int actualSizebfe =0;
+			for(int i = 0;i<size;i++)
+			{
+				if(headerIndexDetector.get(i).getText().equals("Supplier Status"))
+				{
+					break;
+				}
+				else
+				{
+					actualSizebfe++;
+				}
+			}
+			List<WebElement> headercolumnsubValue = driver.findElements(By.xpath("//div[@id='smPartStatusGridContainer']//div[@class='dx-scrollable-wrapper']//td['"+actualSizebfe+"'][text()='"+headersubValue+"']"));
+			int subValueSize = headercolumnsubValue.size();
+			int actualsize = 0;
+			for(int j=0;j<subValueSize;j++)
+			{
+				String value = headersubValue;
+				if(headercolumnsubValue.get(j).getText().equals(value))
+				{
+					actualsize++;
+				}
+				else
+				{
+					testStepFailed("Fails to update in all status");
+				}
+
+				if(actualsize == subValueSize)
+				{
+					testStepPassed("Successfull Updated in all Status fields");
+				}
+			}
+
+		}
+		catch(Exception e)
+		{
+			System.out.println(e);
+			testStepFailed("Failed in Header value Verification");
+		}
+	}
+
+
+
+	public void verifyDataPresentDeletesSubTierValue()
+	{
+		try {
+			List<WebElement> headerIndexDetector = driver.findElements(By.xpath("//div[@id='smAssociatedSubtiersGridContainer']//div[@class='dx-datagrid-headers']//td"));
+			int size = headerIndexDetector.size();
+			int actualSizebfe =0;
+			for(int i = 0;i<size;i++)
+			{
+				if(headerIndexDetector.get(i).getText().equals("Tier"))
+				{
+					break;
+				}
+				else
+				{
+					actualSizebfe++;
+				}
+			}
+			List<WebElement> headercolumnsubValue = driver.findElements(By.xpath("//div[@id='smAssociatedSubtiersGridContainer']//div[@class='dx-scrollable-wrapper']//td['"+actualSizebfe+"'][text()='1']"));
+			int subValueSize = headercolumnsubValue.size();
+			int actualsize = 0;
+			if(isElementPresent("#xpath=//div[@id='smAssociatedSubtiersGridContainer']//div[@class='dx-scrollable-wrapper']//td['"+actualSizebfe+"'][text()='1']")) {
+				for(int j=0;j<subValueSize;j++)
+				{
+					if(headercolumnsubValue.get(j).getText().equals("1"))
+					{
+						actualsize++;
+					}
+					else
+					{
+						testStepFailed("Fails to update in all status");
+					}
+				}
+				for(WebElement ele:headercolumnsubValue) {
+					testStepInfo("Click On: First Data");
+					ele.click();
+					break;
+				}
+				insertOrDeleteButton("minus");
+				deleteYesNo("yes");
+				List<WebElement> headercolumnsubValues = driver.findElements(By.xpath("//div[@id='smAssociatedSubtiersGridContainer']//div[@class='dx-scrollable-wrapper']//td['"+actualSizebfe+"'][text()='1']"));
+				int updateListSize = headercolumnsubValues.size();
+				if(updateListSize == subValueSize-1)
+				{
+					testStepPassed("Successfully verified that the Application allows internal user to remove the 'Sub-tier Association'");
+				}else {
+					testStepFailed("Failed to verify that the application allows internal user to remove the 'Sub-tier' Association");
+				}
+			}else {
+				testStepFailed("Failed to find data inside the table and unable to insert data as it is disabled");
+				testStepInfo("Work around: Since there is no data present inside we are just switching tabs so that data is loaded");
+				clickOnTab("Associated Documents");
+				clickOnTab("Associated Sub-tiers");
+				headerIndexDetector = driver.findElements(By.xpath("//div[@id='smAssociatedSubtiersGridContainer']//div[@class='dx-datagrid-headers']//td"));
+				size = headerIndexDetector.size();
+				actualSizebfe =0;
+				for(int i = 0;i<size;i++)
+				{
+					if(headerIndexDetector.get(i).getText().equals("Tier"))
+					{
+						break;
+					}
+					else
+					{
+						actualSizebfe++;
+					}
+				}
+				headercolumnsubValue = driver.findElements(By.xpath("//div[@id='smAssociatedSubtiersGridContainer']//div[@class='dx-scrollable-wrapper']//td['"+actualSizebfe+"'][text()='1']"));
+				subValueSize = headercolumnsubValue.size();
+				if(subValueSize==0) {
+					testStepFailed("After Navigating couldnt find data so the test case gets skipped");
+					return;
+				}
+
+				for(int j=0;j<subValueSize;j++)
+				{
+					if(headercolumnsubValue.get(j).getText().equals("1"))
+					{
+						actualsize++;
+					}
+					else
+					{
+						testStepFailed("Fails to update in all status");
+					}
+
+				}
+				for(WebElement ele:headercolumnsubValue) {
+					testStepInfo("Click On: First Data");
+					ele.click();
+					break;
+				}
+				insertOrDeleteButton("minus");
+				deleteYesNo("yes");
+				List<WebElement> headercolumnsubValues = driver.findElements(By.xpath("//div[@id='smAssociatedSubtiersGridContainer']//div[@class='dx-scrollable-wrapper']//td['"+actualSizebfe+"'][text()='1']"));
+				int updateListSize = headercolumnsubValues.size();
+				if(updateListSize == subValueSize-1)
+				{
+					testStepPassed("Successfully verified that the Application allows internal user to remove the 'Sub-tier Association'");
+				}else {
+					testStepFailed("Failed to verify that the application allows internal user to remove the 'Sub-tier' Association");
+				}
+			}
+		}catch(Exception e)
+		{
+			System.out.println(e);
+			testStepFailed("Failed in Header value Verification");
+		}
+	}	
+
+	public void headerValueChecksdrpValueChanged(String header,String partNumber,String changedValue)
+	{
+		try {
+			//String headerIndexDecector123 = "Header #xpath=//div[@id='smPartStatusGridContainer']//div[@class='dx-datagrid-headers']//td";
+			List<WebElement> headerIndexDetector = driver.findElements(By.xpath("//div[@id='smPartStatusGridContainer']//div[@class='dx-datagrid-headers']//td"));
+			int size = headerIndexDetector.size();
+			int actualSizebfe =0;
+			for(int i = 0;i<size;i++)
+			{
+				if(headerIndexDetector.get(i).getText().equals(header))
+				{
+					break;
+				}
+				else
+				{
+					actualSizebfe++;
+				}
+			}
+			//D-PART-MBU
+			String txt_changeValue = "Changed Drop Value#xpath=//div[@id='smPartStatusGridContainer']//div[@class='dx-scrollable-wrapper']//td['4'][text()='"+partNumber+"']/following-sibling::td//input[contains(@role,'combobox')]";
+			String subValue = getText(txt_changeValue);
+
+
+			if(subValue == changedValue)
+			{
+				testStepPassed("Successfully verified the value has been changed");
+			}else {
+				testStepFailed("Failed to verify the value is changed or not");
+			}
+
+		}
+		catch(Exception e)
+		{
+			System.out.println(e);
+			testStepFailed("Failed in Header value Verification");
+		}
+
+	}
+
+	public void clickOnExistingBusinessUnitRow(String headerName, String fieldLabel, String id) {
+		String table_ChangeBusinessUnit="Table #xpath=//div[@id='selectBU']";
+		String ColumnField = null;
+		String actualResult = null;
+		String Buttonxpath = "Grid button#xpath=//button[@id='" + id + "']//div[contains(text(),'" + fieldLabel + "')]";
+		try {
+			List < WebElement > tableRows = getTableRows(table_ChangeBusinessUnit, tableRow);
+			if (!tableRows.isEmpty()) {
+				int rowSize = tableRows.size();
+				for (WebElement tableRow: tableRows) {
+					ColumnField = " Column#xpath=//div[@id='gridContainerBU']//tr[contains(@class,'dx-data-row')][" + rowSize + "]//td[2]";
+					actualResult = tableRow.findElement(By.xpath("//div[@id='gridContainerBU']//tr[contains(@class,'dx-data-row')][" + rowSize + "]//td[2]")).getText();
+					if (!actualResult.contains(" ")) {
+						clickOnSpecialElement(ColumnField);
+						clickOnSpecialElement(Buttonxpath);
+						//			clickOn(ColumnField);
+						//			clickOn(Buttonxpath);
+						break;
+					} else {
+						testStepFailed("The field is be contains no any value");
+					}
+				}
+			} else {
+				testStepFailed("No row is be present in grid containing table");
+			}
+		} catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+			e.printStackTrace();
+		}
+
+	}
+	
+	
+}
