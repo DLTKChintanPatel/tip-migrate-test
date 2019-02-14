@@ -4,14 +4,14 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Login_Logout;
-import pages.SupplierManagementModule.QueryPage;
+import pages.SupplierManagementModule.*;
 
 public class SM_REQ_450 extends ApplicationKeywords {
 
 	BaseClass obj;
 	Login_Logout login_logout;
 	AccessControl accessControl;
-	QueryPage supplierMaster;
+	SupplierMaster supplierMaster;
 	public SM_REQ_450(BaseClass obj) {
 		super(obj);
 		this.obj = obj;
@@ -20,7 +20,7 @@ public class SM_REQ_450 extends ApplicationKeywords {
 	public void sM_REQ_450() {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
-		supplierMaster = new QueryPage(obj);
+		supplierMaster = new SupplierMaster(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String dropdown1WireFrame  = retrieve("Dropdown1WireFrame");
