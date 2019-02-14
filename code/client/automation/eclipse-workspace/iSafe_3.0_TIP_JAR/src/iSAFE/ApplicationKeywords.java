@@ -53,6 +53,21 @@ public class ApplicationKeywords extends APIKeywords {
 		return tableRows;
 
 	}
+	
+	public void clickOnFindFormOK() {
+		waitTime(3);
+		String btn_ok = "OK#xpath=//div[@id='massUpdate']//div[contains(text(),'Ok')]";
+		clickOnSpecialElement(btn_ok);
+	}
+	
+	public void clickOnFindFormQuery() {
+		try {
+			String tab_Query = "Query Tab#xpath=//div[@id='partNumberFindForm']//a[contains(text(),'Query')]";
+			clickOn(tab_Query);
+		}catch(Exception e) {
+		writeToLogFile("Info", "Exception :"+e);	
+		}
+	}
 
 
 

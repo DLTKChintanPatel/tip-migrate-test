@@ -108,7 +108,18 @@ public class AccessControl extends ApplicationKeywords {
 		}
 	}
 
-
+	public void selectProjectClickOK(String containerID, String fieldName,String partNumber) {
+		try {
+			String slct_project = " "+partNumber+" Project#xpath=//td[contains(text(),'"+partNumber+"')]";
+			String okbutton = "" + fieldName + " button#xpath=//div[@id='" + containerID + "']//div[contains(text(),'" + fieldName + "')]";
+			
+			clickOnSpecialElement(slct_project);
+			clickOn(okbutton);
+			
+		}catch(Exception e) {
+			writeToLogFile("INFO", "Exception :"+e);
+		}
+	}
 
 	/**
 	 * Validating query details in list table
