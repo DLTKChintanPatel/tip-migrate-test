@@ -1,4 +1,4 @@
-// LINT_TAG 43BD75C4D28C0E6DBCA7C17FD13A3A6A4893266CDB0B75824F880BA6266CA83D
+// LINT_TAG 6E8F78A0F22C9488245A137C206FBD7C3574A076ABDEB1E7E46D52A6FDFD5E86
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -129,6 +129,8 @@ class GTMasterGridViewController extends GTMasterController {
     }
     loadGTMasterData(params) {
         let self = this;
+        params.stockRoom = this.userData.gtData.stockRoom;
+        params.toolType = this.userData.gtData.gtype;
         this.queryGtMaster(params).then( data => {
             $log.info("loadGTMasterData results: ", data);
             if ( data.message ) {

@@ -52,6 +52,8 @@ class transactionLogQueryController extends transactionLogController {
             let dat = d.getDate();
             let date = String(dat + '-' + mnth + '-' + year);
             return date;
+        } else {
+            return null;
         }
     }
 

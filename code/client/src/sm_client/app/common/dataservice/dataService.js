@@ -1,4 +1,4 @@
-// LINT_TAG EE326A8EA8ACCC604A916AD8FA619E9BF621EE634A6B401C47C356A837787321
+// LINT_TAG 79EB08C79E4EE3C28B1CE870136DB78305947D3DCAD200AF60760FCC6450D3A5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2237,7 +2237,7 @@ class DataService {
     deleteChTypeToSource(params) {
         return this.doPut('ch/deleteChTypeToSource', params);
     }
-    
+
     getChTypeToComplaintCodeList(params){
         return this.doPut('/ch/getChTypeToComplaintList', params);
     }
@@ -5688,6 +5688,9 @@ class DataService {
     getgtMasterRevisiomHistory(params) {
         return this.doPut("gt/getGtMasterHist", params);
     }
+    deleteReactiveGtMaster(params) {
+        return this.doPut("gt/deleteReactiveGtMaster", params);
+    }
     getgtMasterToolUsage(params) {
         return this.doPut("gt/getGtMasterUsage", params);
     }
@@ -5739,7 +5742,9 @@ class DataService {
     getAssetNumberList(params) {
         return this.doPut('gt/getGtMaster', params);
     }
-
+    getGtType(params) {
+        return this.doPut('gt/getGtType', params);
+    }
     getDmDocumentHistoryList(params) {
         return this.doPut("dm/getDmDocumentHistoryList", params);
     }
@@ -6271,6 +6276,10 @@ class DataService {
         return this.doPut('tm/getTmClassSchedulingList', params);
     }
 
+    queryClassSchedule(params) {
+        return this.doPut('tm/queryClassSchedule', params);
+    }
+
     saveOrUpdateReceivingInspectionModule(params) {
         return this.doPut('savereceivinginspectionmoduledata', params);
     }
@@ -6458,6 +6467,10 @@ class DataService {
         return this.doPut('cm/cloneDataExport', params);
     }
 
+    cloneDataImport(params) {
+        return this.doPut('cm/cloneDataImport', params);
+    }
+
     checkRepairOrderClose(params) {
         return this.doPut('cm/checkRepairOrderClose', params);
     }
@@ -6543,6 +6556,12 @@ class DataService {
     updatePersonnelToSkillFromWhenChangingLoginId(params){
         return this.doPut('tm/updatePersonnelToSkillFromWhenChangingLoginId', params);
     }
+
+    testDbConnection(params) {
+        return this.doPut('interface/testDbConnection', params);
+    }
+
+
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
