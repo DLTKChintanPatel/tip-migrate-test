@@ -1,4 +1,4 @@
-// LINT_TAG 5F154496526C7F90C6364B2338769AC31BB5E5379C503057CF17CD4E5B491E06
+// LINT_TAG 79EB08C79E4EE3C28B1CE870136DB78305947D3DCAD200AF60760FCC6450D3A5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2238,6 +2238,18 @@ class DataService {
         return this.doPut('ch/deleteChTypeToSource', params);
     }
 
+    getChTypeToComplaintCodeList(params){
+        return this.doPut('/ch/getChTypeToComplaintList', params);
+    }
+
+    saveUpdateChTypeToComplaintCode(params){
+        return this.doPut('/ch/saveUpdateChTypeToComplaint', params);
+    }
+
+    deleteChTypeToComplaintCode(params){
+        return this.doPut('/ch/deleteChTypeToComplaint', params);
+    }
+
     getChTypeToProcessReportTypeList(params) {
         return this.doPut('ch/getChTypeToProcessReportTypeList', params);
     }
@@ -2249,8 +2261,6 @@ class DataService {
     deleteChTypeToProcessReportType(params) {
         return this.doPut('ch/deleteChTypeToProcessReportType', params);
     }
-
-    
 
     getChTypeToProductGroupList(params) {
         return this.doPut('ch/getChTypeToProductGroupList', params);
@@ -2264,7 +2274,17 @@ class DataService {
         return this.doPut('ch/deleteChTypeToProductGroup', params);
     }
 
+    getChTypeToProgramList(params) {
+        return this.doPut('ch/getChTypeToProgramList', params);
+    }
 
+    saveUpdateChTypeToProgram(params) {
+        return this.doPut('ch/saveUpdateChTypeToProgram', params);
+    }
+
+    deleteChTypeToProgram(params) {
+        return this.doPut('ch/deleteChTypeToProgram', params);
+    }
 
     getAllocatedBasedOnLetterForProduct(params) {
         return this.doPut('ch/getChSerialMasterFromChSerialProduct', params);
@@ -5260,13 +5280,6 @@ class DataService {
    saveDmCategoryData(params) {
         return this.doPut('dm/updateDMCategory', params);
     }
-    saveKeywodFormView(params) {
-        return this.doPut('dm/updateKeyword', params);
-    }
-
-    saveUpdateCustomerContact(params) {
-        return this.doPut("dm/updateKeyword", params);
-    }
 
     saveUpdateDMTaskCode( params ){
         return this.doPut( 'cm/updateDMTaskCode', params );
@@ -5282,6 +5295,14 @@ class DataService {
 
     getKeywordList( params ){
         return this.doPut('dm/getGKeyword', params);
+    }
+
+    deleteOrReactivateKeywordRecord(params){
+        return this.doPut('dm/deleteKeywordRecord', params);
+    }
+
+    saveKeywodFormView(params) {
+        return this.doPut('dm/updateKeyword', params);
     }
 
     queryDmDocument(params) {
@@ -5667,6 +5688,9 @@ class DataService {
     getgtMasterRevisiomHistory(params) {
         return this.doPut("gt/getGtMasterHist", params);
     }
+    deleteReactiveGtMaster(params) {
+        return this.doPut("gt/deleteReactiveGtMaster", params);
+    }
     getgtMasterToolUsage(params) {
         return this.doPut("gt/getGtMasterUsage", params);
     }
@@ -5718,7 +5742,9 @@ class DataService {
     getAssetNumberList(params) {
         return this.doPut('gt/getGtMaster', params);
     }
-
+    getGtType(params) {
+        return this.doPut('gt/getGtType', params);
+    }
     getDmDocumentHistoryList(params) {
         return this.doPut("dm/getDmDocumentHistoryList", params);
     }
@@ -6250,6 +6276,10 @@ class DataService {
         return this.doPut('tm/getTmClassSchedulingList', params);
     }
 
+    queryClassSchedule(params) {
+        return this.doPut('tm/queryClassSchedule', params);
+    }
+
     saveOrUpdateReceivingInspectionModule(params) {
         return this.doPut('savereceivinginspectionmoduledata', params);
     }
@@ -6339,6 +6369,10 @@ class DataService {
 
     getPersonnelMasterList(params) {
         return this.doPut('tm/getTmPersonnelMasterQueryList', params);
+    }
+
+    queryPersonnelMaster(params) {
+        return this.doPut('tm/queryPersonnelMaster', params);
     }
 
     queryTmCourseTemplate(params) {
@@ -6433,6 +6467,10 @@ class DataService {
         return this.doPut('cm/cloneDataExport', params);
     }
 
+    cloneDataImport(params) {
+        return this.doPut('cm/cloneDataImport', params);
+    }
+
     checkRepairOrderClose(params) {
         return this.doPut('cm/checkRepairOrderClose', params);
     }
@@ -6457,6 +6495,14 @@ class DataService {
         return this.doPut('interface/deleteProfile', params);
     }
 
+    validatePersonnelId(params){
+        return this.doPut('validate/personnelId', params);
+    }
+
+    findPersonnelIdList(params){
+        return this.doPut('find/getPersonnelIdList', params);
+    }
+
     getDMCatToApprovalList(params) {
         return this.doPut('dm/getDMCatToApprovalList', params);
     }
@@ -6478,6 +6524,36 @@ class DataService {
     getDmRecord(params) {
         return this.doPut('dm/get', params);
     }
+
+    getGTaskPlanTemplateUpperList(params) {
+        return this.doPut('g/getGTaskPlanTemplateUpperList', params);
+    }
+
+    getGTaskPlanTemplateLowerList(params) {
+        return this.doPut('g/getGTaskPlanTemplateLowerList', params);
+    }
+
+    saveOrUpdateGTaskPlanTemplateUpper(params) {
+        return this.doPut('g/saveOrUpdateGTaskPlanTemplateUpper', params);
+    }
+
+    saveOrUpdateOrDeleteGTaskPlanTemplateLowerList(params) {
+        return this.doPut('g/saveOrUpdateOrDeleteGTaskPlanTemplateLowerList', params);
+    }
+
+    getMrpTypes() {
+        return this.doPut('interface/getMrpTypes');
+    }
+
+    geMrpVersions(params) {
+        return this.doPut('interface/getMrpVersions', params);
+    }
+
+    testDbConnection(params) {
+        return this.doPut('interface/testDbConnection', params);
+    }
+
+
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

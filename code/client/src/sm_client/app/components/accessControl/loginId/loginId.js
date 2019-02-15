@@ -16,6 +16,8 @@ import securityGroupList from './securityGroupList/securityGroupList';
 import exportLicenseList from './exportLicenseList/exportLicenseList';
 import loginIdProjectAccess from './loginIdProjectAccess/loginIdProjectAccess';
 import messageDialogBox from '../../messageDialogBox/messageDialogBox';
+import personnelIdFindForm from '../../common/personnelIdFindForm/personnelIdFindForm';
+
 
 import 'angular-ui-sortable';
 
@@ -30,7 +32,8 @@ let loginId = angular.module('app.accessControl.loginId', [
     securityGroupList.name,
     exportLicenseList.name,
     loginIdProjectAccess.name,
-    messageDialogBox.name
+    messageDialogBox.name,
+    personnelIdFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

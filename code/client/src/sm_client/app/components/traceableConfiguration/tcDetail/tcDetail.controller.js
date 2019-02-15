@@ -1,4 +1,4 @@
-// LINT_TAG 85B7C8C06AD712438FC6B36B45CC021990FE4718D67AD4889673A892311680C2
+// LINT_TAG 716E5CFF8C417F2F87201C59623A77E0954C7FCC9D102BC43312A44B1D7AA19
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -525,42 +525,42 @@ class TcDetailController extends TraceableConfigurationController {
         }
         if ( self.tiOnly ) {
             tiOnlyFilter = [
-                [ "traceByDateCode", "T" ],
+                [ "traceByDateCode", true ],
                 "or",
-                [ "traceByHeatCode", "T" ],
+                [ "traceByHeatCode", true ],
                 "or",
-                [ "traceByLotCode", "T" ],
+                [ "traceByLotCode", true ],
                 "or",
-                [ "traceByReceiverNumber", "T" ],
+                [ "traceByReceiverNumber", true ],
                 "or",
-                [ "traceBySerialNumber", "T" ],
+                [ "traceBySerialNumber", true ],
                 "or",
-                [ "traceByShelfLife", "T" ],
+                [ "traceByShelfLife", true ],
                 "or",
-                [ "traceByTraceCode", "T" ],
+                [ "traceByTraceCode", true ],
                 "or",
-                [ "traceByUid", "T" ],
+                [ "traceByUid", true ],
                 "or",
-                [ "traceByWorkOrder", "T" ]
+                [ "traceByWorkOrder", true ]
             ];
         }
         if ( self.tiMissing ) {
             tiMissingFilter = [
-                [ [ "traceByDateCode", "T" ], [ "dateCode", "" ] ],
+                [ [ "traceByDateCode", true ], [ "dateCode", "" ] ],
                 "or",
-                [ [ "traceByHeatCode", "T" ], [ "heatCode", "" ] ],
+                [ [ "traceByHeatCode", true ], [ "heatCode", "" ] ],
                 "or",
-                [ [ "traceByLotCode", "T" ], [ "lotCode", "" ] ],
+                [ [ "traceByLotCode", true ], [ "lotCode", "" ] ],
                 "or",
-                [ [ "traceByReceiverNumber", "T" ], [ "receiverNumber", "" ] ],
+                [ [ "traceByReceiverNumber", true ], [ "receiverNumber", "" ] ],
                 "or",
-                [ [ "traceBySerialNumber", "T" ], [ "llSerialNumber", "" ] ],
+                [ [ "traceBySerialNumber", true ], [ "llSerialNumber", "" ] ],
                 "or",
-                [ [ "traceByTraceCode", "T" ], [ "traceCode", "" ] ],
+                [ [ "traceByTraceCode", true ], [ "traceCode", "" ] ],
                 "or",
-                [ [ "traceByUid", "T" ], [ "storedUid", "" ] ],
+                [ [ "traceByUid", true ], [ "storedUid", "" ] ],
                 "or",
-                [ [ "traceByWorkOrder", "T" ], [ "workOrder", "" ] ]
+                [ [ "traceByWorkOrder", true ], [ "workOrder", "" ] ]
             ];
         }
         if ( self.partNumFilter ) {

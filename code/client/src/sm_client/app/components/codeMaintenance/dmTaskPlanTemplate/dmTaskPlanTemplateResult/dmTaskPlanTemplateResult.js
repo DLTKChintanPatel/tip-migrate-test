@@ -1,4 +1,4 @@
-// LINT_TAG 77BD485F16098723C55ACF4F1544812F96D12862C5F14B8EDC63BAE0067C797D
+// LINT_TAG 28002CA01701032FB23179EFEDCC6969F3D5EFBE776DBB87A4D3A27F75B97AB7
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -7,11 +7,13 @@ import 'angular-sanitize';
 import dmTaskPlanTemplateResultComponent from './dmTaskPlanTemplateResult.component';
 import dmTaskPlanTemplateResultService from './dmTaskPlanTemplateResult.svc';
 import dmtaskplanfindform from '../../../common/dmTaskCodeFindForm/dmTaskCodeFindForm';
+import reassigneeFindForm from '../../../common/reassigneeFindForm/reassigneeFindForm';
 
 let dmtaskplantemplateresult = angular.module( 'dmtaskplantemplateresult', [
     'ui.router',
     'ui.bootstrap',
-    dmtaskplanfindform.name
+    dmtaskplanfindform.name,
+    reassigneeFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

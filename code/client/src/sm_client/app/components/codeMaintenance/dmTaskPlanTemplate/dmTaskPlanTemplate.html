@@ -4,34 +4,24 @@
         </div>
         <div class="col-md-6">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowFirst() || vm.domain.disabledNavigationBar" ng-click="vm.firstRecord()">
-                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev() || vm.domain.disabledNavigationBar" ng-click="vm.prevRecord()">
-                    <i class="glyphicon glyphicon-backward noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext() || vm.domain.disabledNavigationBar" ng-click="vm.nextRecord()">
-                    <i class="glyphicon glyphicon-forward noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowLast() || vm.domain.disabledNavigationBar" ng-click="vm.lastRecord()">
-                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.templateNameDataEdited == true || vm.domain.viewOnly"
-                    ng-click="vm.addTemplateNameData()">
-                    <i class="glyphicon glyphicon-plus noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.templateNameDataEdited == true  || vm.domain.viewOnly"
-                    ng-click="vm.deleteTemplateNameData()">
-                    <i class="glyphicon glyphicon-minus noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.templateNameDataEdited == false || vm.domain.viewOnly"
-                    ng-click="vm.saveTemplateNameData()">
-                    <i class="glyphicon glyphicon-ok noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.domain.templateNameDataEdited == false || vm.domain.viewOnly"
-                    ng-click="vm.templateCancelChanges()">
-                    <i class="glyphicon glyphicon-remove noMargin"></i>
-                </button>
+                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i
+                        class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+
+                <button class="btn" title="New" ng-disabled="!vm.canAdd()" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'"
+                    ng-click="vm.createNewChLetterType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'"
+                    ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+
+                <button class="btn" title="Save" ng-disabled="!vm.canSaveOrCancel()" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'"
+                    ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-disabled="!vm.canSaveOrCancel()" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'"
+                    ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+
+                <button class="btn btn-primary" title="Reactivate" ng-disabled="!vm.canReactivate()" ng-hide="!vm.domain.currentSelectedRecord.rstatus || vm.domain.currentSelectedRecord.rstatus != 'I'"
+                    ng-click="vm.reactivateSelectedRecord()"> {{ vm.vari[0].REACTIVATE }} </i></button>
             </div>
         </div>
     </div>
@@ -62,18 +52,4 @@
         </div>
     </div>
     <ui-view></ui-view>
-</div>
-
-<!-- General routing Warning -->
-<div class="modal" id="generalTaskPlanWarningModal" style="z-index:4000;" tabindex="1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
 </div>

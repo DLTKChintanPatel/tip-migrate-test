@@ -1,4 +1,4 @@
-// LINT_TAG BB2D42E3C637DE68C8A917080EAE84863F9125BC1AB18989A7F8A4A58DD7E149
+// LINT_TAG 99F83E8F01565903ABDCF73D99E009F17C6B9202D0013075C8D8DC5E2A1D138B
 'use strict';
 
 class dmCategoryFormViewService {
@@ -27,7 +27,9 @@ class dmCategoryFormViewService {
     }
 
     updateSaveDmCategory(params) {
-        
+        return this.dataService
+                   .saveDmCategoryData(params)
+                   .then(result => result.data);
     }
 }
 

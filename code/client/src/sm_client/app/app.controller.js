@@ -1,4 +1,4 @@
-// LINT_TAG 3D6249F5ED1A0A6E2065ACC547AC66C8CD5EC28683E1E38009E932A3B92DD3C6
+// LINT_TAG 1DF6A2F4E6E4CFF5587D73979F99D5D314FCCA97349320FFFF42726DCA023C55
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2363,13 +2363,13 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('TMfrmTMClassSchedule571'),
                                         "name": lang.CLASS_SCHEDULING,
-                                        "url": "app.trainingmanagement.tmclassscheduling.classschedulingquery",
+                                        "url": "app.trainingmanagement.tmclassscheduling.classschedulinglist",
                                         "accessType": this.userData.menuAccessMap["TMfrmTMClassSchedule571"] ? this.userData.menuAccessMap["TMfrmTMClassSchedule571"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('TMfrmTMPersonnelMaster571'),
                                         "name": lang.PERSONNEL_MASTER,
-                                        "url": "app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterquery",
+                                        "url": "app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist",
                                         "accessType": this.userData.menuAccessMap["TMfrmTMPersonnelMaster571"] ? this.userData.menuAccessMap["TMfrmTMPersonnelMaster571"].accessType : "N"
                                     },
                                     {

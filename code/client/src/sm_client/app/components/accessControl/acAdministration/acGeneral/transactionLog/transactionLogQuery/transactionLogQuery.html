@@ -4,7 +4,8 @@
             <div class="pull-right">
                 <!-- <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div><label> {{vm.vari[0].ACTIVE}}</label> -->
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.getGTransactLogQuery()">{{vm.vari[0].OK}}</button>
+                <!-- <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button> -->
             </div>
         </div>
     </div>
@@ -45,11 +46,11 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].TRANSACTION_TYPE}}">{{vm.vari[0].TRANSACTION_TYPE
                     }}</label>
-                <select class="form-control" ng-disabled="vm.isScreenReadOnly" ng-model="vm.queryData.transactionType">
+                <select class="form-control" ng-disabled="vm.isScreenReadOnly" ng-model="vm.queryData.userType">
                     <option ng-repeat="select in vm.transactionType" value="{{select}}">{{select}}</option>
                 </select>
             </div>
         </div>
     </div>
-    <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+    <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform> 
 </div>

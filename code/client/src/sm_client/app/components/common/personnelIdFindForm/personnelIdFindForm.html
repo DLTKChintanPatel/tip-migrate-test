@@ -1,0 +1,124 @@
+<!-- personnelId Code Find Form -->
+<div class="modal" id="personnelIdQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].FIND_SKILL_LEVEL}}</h5>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li id="findPersonnelIdQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findPersonnelIdQuery')">
+                        <a id="personnelIdQueryTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].QUERY}}
+                        </a>
+                    </li>
+                    <li id="findPersonnelIdQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findPersonnelIdQueryResult')">
+                        <a id="personnelIdListTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].LIST}}
+                        </a>
+                    </li>
+                </ul>
+                <div id="findPersonnelIdQuery" class="tabcontent white-bk" style="display: block;">
+                    <div class="row margin-btn-rows">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" >{{vm.vari[0].CLEAR }}</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.findPersonnelId()" ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY }}</button>
+                        </div>
+                    </div>
+                    </br> 
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].PERSONNEL_ID}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.personnelId" />
+                        </div>
+                    </div>  
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].LOGIN_ID}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.loginId" ng-disabled="vm.ignoreFld == 'LOGINID'"/>
+                        </div>
+                    </div> 
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].FIRST_NAME}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.firstName" />
+                        </div>
+                    </div>   
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].LAST_NAME}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.lastName" />
+                        </div>
+                    </div>   
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.deptNumber" />
+                        </div>
+                    </div>       
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].SUPERVISOR}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.supervisor" />
+                        </div>
+                    </div>  
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].JOB_CODE}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.jobCode" />
+                        </div>
+                    </div>   
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].INSTRUCTOR_TYPE}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <select ng-model="vm.findForm.instructorType" class="form-control">
+                                <option value=''></option>
+                                <option value="I">I</option>
+                                <option value="E">E</option>
+                            </select>
+                        </div>
+                    </div>   
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].SUPPLIER}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.supplier" />
+                        </div>
+                    </div>   
+                </div>
+                <div id="findPersonnelIdQueryResult" class="tabcontent white-bk">
+                    <div class="row margin-btn-rows">
+                        <div class="pull-right">
+                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.personnelIdGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>                
+                            <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.personnelIdGridClickOK()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>                            
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <tipgrid gridcontainer="vm.personnelIdListGridContainer" gridconfig="vm.personnelIdListGridConfig" results="vm.personnelIdListGridData"></tipgrid>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
