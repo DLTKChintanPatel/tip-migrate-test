@@ -1,4 +1,4 @@
-// LINT_TAG 2F5E2960F2E73D4A85DB983029B26A465B7347C76267A2F4852D80F42440308C
+// LINT_TAG FC3626BA584AEE65F77F9B2CDCAF97B7603F76226B865851D80A5C202C303DE4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -598,8 +598,8 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("CALINE_CA_CO.DETAIL_TASK_PLAN_REQ, \n");
             sql.append("CALINE_CA_CO.PREVENTIVE_ACTION, \n");
             sql.append("CALINE_CA_CO.CORRECTIVE_ACTION, \n");
-            sql.append("CALINE_CA_CO.FIRST_PASS_YIELD, \n");
-            sql.append("CALINE_CA_CO.FIRST_PASS_APPROVAL_DATE, \n");
+            sql.append("CALINE_CA_CO.FIRST_PASS_YIELD AS WCA_FIRST_PASS_YIELD, \n");
+            sql.append("CALINE_CA_CO.FIRST_PASS_APPROVAL_DATE AS WCA_FIRST_PASS_DATE, \n");
             sql.append("CALINE_CA_CO.RCA_DEFINED, \n");
             sql.append("CALINE_CA_CO.RCA_PERFORMED_BY, \n");
             sql.append("CALINE_CA_CO.DATE_RCA_DEFINED, \n");
@@ -612,8 +612,44 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("CALINE_CLS.CA_LETTER AS CALINE_CLS_CA_LETTER, \n");
             sql.append("CALINE_CLS.TEAM_RECOGNIZED, \n");
             sql.append("CALINE_CLS.TEAM_RECOGNIZED_BY, \n");
-            sql.append("CALINE_CLS.DATE_TEAM_RECOGNIZED \n");
+            sql.append("CALINE_CLS.DATE_TEAM_RECOGNIZED, \n");
             
+            sql.append("CORRECT.CA_DEPT_RESP, \n");
+            sql.append("CORRECT.CA_MODEL_NUMBER, \n");
+            sql.append("CORRECT.CA_DRAW_NUM, \n");
+            sql.append("CORRECT.CA_DRAW_REV, \n");
+            sql.append("CORRECT.CA_EFFECT_QTY, \n");
+            sql.append("CORRECT.CA_REIN_OH, \n");
+            sql.append("CORRECT.CA_REIN_ACC, \n");
+            sql.append("CORRECT.CA_REIN_DISCR, \n");
+            sql.append("CORRECT.CA_FLW_WHO, \n");
+            sql.append("CORRECT.CUSTOMER_DUE_DATE, \n");
+            sql.append("CORRECT.DATE_SUBMIT_TO_CUST, \n");
+            sql.append("CORRECT.MOD_LINK_FROM, \n");
+            sql.append("CORRECT.MOD_LINK_SN, \n");
+            sql.append("CORRECT.CA_END_ITEM_SN, \n");
+            sql.append("CORRECT.FRACAS_IDENTIFIER, \n");
+            sql.append("CORRECT.NEXT_ESC_DATE, \n");
+            sql.append("CORRECT.LAST_ESC_LOGINID, \n");
+            sql.append("CORRECT.CUSTOMER_CANUMBER, \n");
+            sql.append("CORRECT.CA_PART_CRITICALITY, \n");
+            sql.append("CORRECT.PRODUCT_GROUP, \n");
+            sql.append("CORRECT.PRODUCT_SUBGROUP, \n");
+            sql.append("CORRECT.WORK_SUPERVISOR, \n");
+            sql.append("CORRECT.LOT_NUMBER, \n");
+            sql.append("CORRECT.FIRST_PASS_YIELD AS CORRECT_FIRST_PASS_YIELD, \n");
+            sql.append("CORRECT.FIRST_PASS_APPROVAL_DATE AS CORRECT_FIRST_PASS_DATE, \n");
+            sql.append("CORRECT.WORK_CENTER, \n");
+            sql.append("CORRECT.PCA_EFFECTIVITY_VERIFIED, \n");
+            sql.append("CORRECT.PCA_VERIFIED_BY, \n");
+            sql.append("CORRECT.DATE_PCA_VERIFIED, \n");
+            sql.append("CORRECT.EFFECT_VERIFIED, \n");
+            sql.append("CORRECT.EFFECT_VERIFIED_BY, \n");
+            sql.append("CORRECT.DATE_EFFECT_VERIFIED, \n");
+            sql.append("CORRECT.CA_DOCUMENT_PRIORITY, \n");
+            sql.append("CORRECT.SALES_ORDER_NUMBER, \n");
+            sql.append("CORRECT.SALES_ORDER_LINE_NUMBER \n");
+    
             // handle selection additions here
             for(SelectDTO s : selects) {
                 sql.append(", \n");
@@ -764,8 +800,8 @@ public class CorrectiveActionDAO extends BaseDAO {
                 ca.setDetailTaskPlanReq((String) item[80]);
                 ca.setPreventiveAction((String) item[81]);
                 ca.setCorrectiveAction((String) item[82]);
-                ca.setFirstPassYield((String) item[83]);
-                ca.setFirstPassApprovalDate((Date) item[84]);
+                ca.setWcaFirstPassYield((String) item[83]);
+                ca.setWcaFirstPassApprovalDate((Date) item[84]);
                 ca.setRcaDefined((String) item[85]);
                 ca.setRcaPerformedBy((String) item[86]);
                 ca.setDateRcaDefined((Date) item[87]);
@@ -780,10 +816,46 @@ public class CorrectiveActionDAO extends BaseDAO {
                 ca.setTeamRecognizedBy((String) item[96]);
                 ca.setDateTeamRecognized((Date) item[97]);
                 
+                ca.setCaDeptResp((String) item[98]);
+                ca.setCaModelNumber((String) item[99]);
+                ca.setCaDrawNum((String) item[100]);
+                ca.setCaDrawRev((String) item[101]);
+                ca.setCaEffectQty(!isNull(item[102]) ? new BigDecimal(((Number)item[102]).toString()) : null);
+                ca.setCaReinOh(!isNull(item[103]) ? new BigDecimal(((Number)item[103]).toString()) : null);
+                ca.setCaReinAcc(!isNull(item[104]) ? new BigDecimal(((Number)item[104]).toString()) : null);
+                ca.setCaReinDiscr(!isNull(item[105]) ? new BigDecimal(((Number)item[105]).toString()) : null);
+                ca.setCaFlwWho((String) item[106]);
+                ca.setCustomerDueDate((Date) item[107]);
+                ca.setDateSubmitToCust((Date) item[108]);
+                ca.setModLinkFrom((String) item[109]);
+                ca.setModLinkSn(!isNull(item[110]) ? Long.valueOf(((Number)item[110]).toString()) : null);
+                ca.setCaEndItemSn((String) item[111]);
+                ca.setFracasIdentifier((String) item[112]);
+                ca.setNextEscDate((Date) item[113]);
+                ca.setLastEscLoginid((String) item[114]);
+                ca.setCustomerCanumber((String) item[115]);
+                ca.setCaPartCriticality((String) item[116]);
+                ca.setProductGroup((String) item[117]);
+                ca.setProductSubgroup((String) item[118]);
+                ca.setWorkSupervisor((String) item[119]);
+                ca.setLotNumber((String) item[120]);
+                ca.setFirstPassYield((String) item[121]);
+                ca.setFirstPassApprovalDate((Date) item[122]);
+                ca.setWorkCenter((String) item[123]);
+                ca.setPcaEffectivityVerified((String) item[124]);
+                ca.setPcaVerifiedBy((String) item[125]);
+                ca.setDatePcaVerified((Date) item[126]);
+                ca.setEffectVerified((String) item[127]);
+                ca.setEffectVerifiedBy((String) item[128]);
+                ca.setDateEffectVerified((Date) item[129]);
+                ca.setCaDocumentPriority((String) item[130]);
+                ca.setSalesOrderNumber((String) item[131]);
+                ca.setSalesOrderLineNumber((String) item[132]);
+                
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 97;
+                    int i = 132;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();

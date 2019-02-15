@@ -1,4 +1,4 @@
-// LINT_TAG 9044EB44643D3ADF2B903661FD2FCEF48687ABD65E3D6C951B743C9FB8D392F4
+// LINT_TAG DF513E173903140601660D42B9DE7EA1227868AD28D483A0E02541ADB2FBFCF4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,10 +61,10 @@ public class CAListResultDTO extends Correct{
     private String detailTaskPlanReq;
     private String preventiveAction;
     private String correctiveAction;
-    private String firstPassYield;
+    private String wcaFirstPassYield;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
-    private Date firstPassApprovalDate;
+    private Date wcaFirstPassApprovalDate;
     private String rcaDefined;
     private String rcaPerformedBy;
     @JsonSerialize(using=JsonDateSerializer.class)
@@ -84,6 +84,54 @@ public class CAListResultDTO extends Correct{
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateTeamRecognized;
+    
+//    private String caDeptResp;
+//    private String caModelNumber;
+//    private String caDrawNum;
+//    private String caDrawRev;
+//    private BigDecimal caEffectQty;
+//    private BigDecimal caReinOh;
+//    private BigDecimal caReinAcc;
+//    private BigDecimal caReinDiscr;
+//    private String caFlwWho;
+//    @JsonSerialize(using=JsonDateSerializer.class)
+//    @JsonDeserialize(using=JsonDateDeserializer.class)
+//    private Date customerDueDate;
+//    @JsonSerialize(using=JsonDateSerializer.class)
+//    @JsonDeserialize(using=JsonDateDeserializer.class)
+//    private Date dateSubmitToCust;
+//    private String modLinkFrom;
+//    private Long modLinkSn;
+//    private String caEndItemSn;
+//    private String fracasIdentifier;
+//    @JsonSerialize(using=JsonDateSerializer.class)
+//    @JsonDeserialize(using=JsonDateDeserializer.class)
+//    private Date nextEscDate;
+//    private String lastEscLoginid;
+//    private String customerCanumber;
+//    private String caPartCriticality;
+//    private String productGroup;
+//    private String productSubgroup;
+//    private String workSupervisor;
+//    private String lotNumber;
+//    private String firstPassYield;
+//    @JsonSerialize(using=JsonDateSerializer.class)
+//    @JsonDeserialize(using=JsonDateDeserializer.class)
+//    private Date firstPassApprovalDate;
+//    private String workCenter;
+//    private String pcaEffectivityVerified;
+//    private String pcaVerifiedBy;
+//    @JsonSerialize(using=JsonDateSerializer.class)
+//    @JsonDeserialize(using=JsonDateDeserializer.class)
+//    private Date datePcaVerified;
+//    private String effectVerified;
+//    private String effectVerifiedBy;
+//    @JsonSerialize(using=JsonDateSerializer.class)
+//    @JsonDeserialize(using=JsonDateDeserializer.class)
+//    private Date dateEffectVerified;
+//    private String caDocumentPriority;
+//    private String salesOrderNumber;
+//    private String salesOrderLineNumber;
     
     private List<CustomDataDTO> additionalFields;
 
@@ -335,20 +383,20 @@ public class CAListResultDTO extends Correct{
         this.correctiveAction = correctiveAction;
     }
 
-    public String getFirstPassYield() {
-        return firstPassYield;
+    public String getWcaFirstPassYield() {
+        return wcaFirstPassYield;
     }
 
-    public void setFirstPassYield(String firstPassYield) {
-        this.firstPassYield = firstPassYield;
+    public void setWcaFirstPassYield(String wcaFirstPassYield) {
+        this.wcaFirstPassYield = wcaFirstPassYield;
     }
 
-    public Date getFirstPassApprovalDate() {
-        return firstPassApprovalDate;
+    public Date getWcaFirstPassApprovalDate() {
+        return wcaFirstPassApprovalDate;
     }
 
-    public void setFirstPassApprovalDate(Date firstPassApprovalDate) {
-        this.firstPassApprovalDate = firstPassApprovalDate;
+    public void setWcaFirstPassApprovalDate(Date wcaFirstPassApprovalDate) {
+        this.wcaFirstPassApprovalDate = wcaFirstPassApprovalDate;
     }
 
     public String getRcaDefined() {
@@ -454,6 +502,286 @@ public class CAListResultDTO extends Correct{
     public void setDateTeamRecognized(Date dateTeamRecognized) {
         this.dateTeamRecognized = dateTeamRecognized;
     }
+//
+//    public String getCaDeptResp() {
+//        return caDeptResp;
+//    }
+//
+//    public void setCaDeptResp(String caDeptResp) {
+//        this.caDeptResp = caDeptResp;
+//    }
+//
+//    public String getCaModelNumber() {
+//        return caModelNumber;
+//    }
+//
+//    public void setCaModelNumber(String caModelNumber) {
+//        this.caModelNumber = caModelNumber;
+//    }
+//
+//    public String getCaDrawNum() {
+//        return caDrawNum;
+//    }
+//
+//    public void setCaDrawNum(String caDrawNum) {
+//        this.caDrawNum = caDrawNum;
+//    }
+//
+//    public String getCaDrawRev() {
+//        return caDrawRev;
+//    }
+//
+//    public void setCaDrawRev(String caDrawRev) {
+//        this.caDrawRev = caDrawRev;
+//    }
+//
+//    public BigDecimal getCaEffectQty() {
+//        return caEffectQty;
+//    }
+//
+//    public void setCaEffectQty(BigDecimal caEffectQty) {
+//        this.caEffectQty = caEffectQty;
+//    }
+//
+//    public BigDecimal getCaReinOh() {
+//        return caReinOh;
+//    }
+//
+//    public void setCaReinOh(BigDecimal caReinOh) {
+//        this.caReinOh = caReinOh;
+//    }
+//
+//    public BigDecimal getCaReinAcc() {
+//        return caReinAcc;
+//    }
+//
+//    public void setCaReinAcc(BigDecimal caReinAcc) {
+//        this.caReinAcc = caReinAcc;
+//    }
+//
+//    public BigDecimal getCaReinDiscr() {
+//        return caReinDiscr;
+//    }
+//
+//    public void setCaReinDiscr(BigDecimal caReinDiscr) {
+//        this.caReinDiscr = caReinDiscr;
+//    }
+//
+//    public String getCaFlwWho() {
+//        return caFlwWho;
+//    }
+//
+//    public void setCaFlwWho(String caFlwWho) {
+//        this.caFlwWho = caFlwWho;
+//    }
+//
+//    public Date getCustomerDueDate() {
+//        return customerDueDate;
+//    }
+//
+//    public void setCustomerDueDate(Date customerDueDate) {
+//        this.customerDueDate = customerDueDate;
+//    }
+//
+//    public Date getDateSubmitToCust() {
+//        return dateSubmitToCust;
+//    }
+//
+//    public void setDateSubmitToCust(Date dateSubmitToCust) {
+//        this.dateSubmitToCust = dateSubmitToCust;
+//    }
+//
+//    public String getModLinkFrom() {
+//        return modLinkFrom;
+//    }
+//
+//    public void setModLinkFrom(String modLinkFrom) {
+//        this.modLinkFrom = modLinkFrom;
+//    }
+//
+//    public Long getModLinkSn() {
+//        return modLinkSn;
+//    }
+//
+//    public void setModLinkSn(Long modLinkSn) {
+//        this.modLinkSn = modLinkSn;
+//    }
+//
+//    public String getCaEndItemSn() {
+//        return caEndItemSn;
+//    }
+//
+//    public void setCaEndItemSn(String caEndItemSn) {
+//        this.caEndItemSn = caEndItemSn;
+//    }
+//
+//    public String getFracasIdentifier() {
+//        return fracasIdentifier;
+//    }
+//
+//    public void setFracasIdentifier(String fracasIdentifier) {
+//        this.fracasIdentifier = fracasIdentifier;
+//    }
+//
+//    public Date getNextEscDate() {
+//        return nextEscDate;
+//    }
+//
+//    public void setNextEscDate(Date nextEscDate) {
+//        this.nextEscDate = nextEscDate;
+//    }
+//
+//    public String getLastEscLoginid() {
+//        return lastEscLoginid;
+//    }
+//
+//    public void setLastEscLoginid(String lastEscLoginid) {
+//        this.lastEscLoginid = lastEscLoginid;
+//    }
+//
+//    public String getCustomerCanumber() {
+//        return customerCanumber;
+//    }
+//
+//    public void setCustomerCanumber(String customerCanumber) {
+//        this.customerCanumber = customerCanumber;
+//    }
+//
+//    public String getCaPartCriticality() {
+//        return caPartCriticality;
+//    }
+//
+//    public void setCaPartCriticality(String caPartCriticality) {
+//        this.caPartCriticality = caPartCriticality;
+//    }
+//
+//    public String getProductGroup() {
+//        return productGroup;
+//    }
+//
+//    public void setProductGroup(String productGroup) {
+//        this.productGroup = productGroup;
+//    }
+//
+//    public String getProductSubgroup() {
+//        return productSubgroup;
+//    }
+//
+//    public void setProductSubgroup(String productSubgroup) {
+//        this.productSubgroup = productSubgroup;
+//    }
+//
+//    public String getWorkSupervisor() {
+//        return workSupervisor;
+//    }
+//
+//    public void setWorkSupervisor(String workSupervisor) {
+//        this.workSupervisor = workSupervisor;
+//    }
+//
+//    public String getLotNumber() {
+//        return lotNumber;
+//    }
+//
+//    public void setLotNumber(String lotNumber) {
+//        this.lotNumber = lotNumber;
+//    }
+//
+//    public String getFirstPassYield() {
+//        return firstPassYield;
+//    }
+//
+//    public void setFirstPassYield(String firstPassYield) {
+//        this.firstPassYield = firstPassYield;
+//    }
+//
+//    public Date getFirstPassApprovalDate() {
+//        return firstPassApprovalDate;
+//    }
+//
+//    public void setFirstPassApprovalDate(Date firstPassApprovalDate) {
+//        this.firstPassApprovalDate = firstPassApprovalDate;
+//    }
+//
+//    public String getWorkCenter() {
+//        return workCenter;
+//    }
+//
+//    public void setWorkCenter(String workCenter) {
+//        this.workCenter = workCenter;
+//    }
+//
+//    public String getPcaEffectivityVerified() {
+//        return pcaEffectivityVerified;
+//    }
+//
+//    public void setPcaEffectivityVerified(String pcaEffectivityVerified) {
+//        this.pcaEffectivityVerified = pcaEffectivityVerified;
+//    }
+//
+//    public String getPcaVerifiedBy() {
+//        return pcaVerifiedBy;
+//    }
+//
+//    public void setPcaVerifiedBy(String pcaVerifiedBy) {
+//        this.pcaVerifiedBy = pcaVerifiedBy;
+//    }
+//
+//    public Date getDatePcaVerified() {
+//        return datePcaVerified;
+//    }
+//
+//    public void setDatePcaVerified(Date datePcaVerified) {
+//        this.datePcaVerified = datePcaVerified;
+//    }
+//
+//    public String getEffectVerified() {
+//        return effectVerified;
+//    }
+//
+//    public void setEffectVerified(String effectVerified) {
+//        this.effectVerified = effectVerified;
+//    }
+//
+//    public String getEffectVerifiedBy() {
+//        return effectVerifiedBy;
+//    }
+//
+//    public void setEffectVerifiedBy(String effectVerifiedBy) {
+//        this.effectVerifiedBy = effectVerifiedBy;
+//    }
+//
+//    public Date getDateEffectVerified() {
+//        return dateEffectVerified;
+//    }
+//
+//    public void setDateEffectVerified(Date dateEffectVerified) {
+//        this.dateEffectVerified = dateEffectVerified;
+//    }
+//
+//    public String getCaDocumentPriority() {
+//        return caDocumentPriority;
+//    }
+//
+//    public void setCaDocumentPriority(String caDocumentPriority) {
+//        this.caDocumentPriority = caDocumentPriority;
+//    }
+//
+//    public String getSalesOrderNumber() {
+//        return salesOrderNumber;
+//    }
+//
+//    public void setSalesOrderNumber(String salesOrderNumber) {
+//        this.salesOrderNumber = salesOrderNumber;
+//    }
+//
+//    public String getSalesOrderLineNumber() {
+//        return salesOrderLineNumber;
+//    }
+//
+//    public void setSalesOrderLineNumber(String salesOrderLineNumber) {
+//        this.salesOrderLineNumber = salesOrderLineNumber;
+//    }
 
     public List<CustomDataDTO> getAdditionalFields() {
         return additionalFields;
@@ -462,5 +790,5 @@ public class CAListResultDTO extends Correct{
     public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
         this.additionalFields = additionalFields;
     }
-     
+    
 }
