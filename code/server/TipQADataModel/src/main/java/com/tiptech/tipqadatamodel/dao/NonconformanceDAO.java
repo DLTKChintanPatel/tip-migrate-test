@@ -1,4 +1,4 @@
-// LINT_TAG A8C342F62F2A173249D18DBEF056CF0E26D9B9BB48CB8E167E65CE310D5AE587
+// LINT_TAG 68CC113DDC1664F74A042A608FC2F22A5A16A7FD88FFE5960795DBD5890B1040
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -373,6 +373,40 @@ public class NonconformanceDAO extends BaseDAO {
             }
             anNcline.setInvestigationMtsn(mtsn);
 
+            if(isNewRecord) {
+                session.save(anNcline);
+            } else {
+                session.update(anNcline);
+            }
+
+            BeanUtils.copyProperties(anNcline, nclineHist);
+            session.save(nclineHist);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+
+    public void saveNcLine(Ncline anNcline) throws IllegalAccessException, InvocationTargetException {
+        writeNcLine(anNcline, true);
+    }
+
+    public void updateNcLine(Ncline anNcline) throws IllegalAccessException, InvocationTargetException {
+        writeNcLine(anNcline, false);
+    }
+
+    private void writeNcLine(Ncline anNcline, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        NclineHist nclineHist = new NclineHist();
+
+        try {
             if(isNewRecord) {
                 session.save(anNcline);
             } else {
