@@ -1,5 +1,4 @@
-// LINT_TAG C8EB7929B4F95FEFF541E8A430C93622DCF0C0F25AA87234F9E5BC8789B86530
-
+// LINT_TAG CE90EDF5D426D6AA6F78C763DCB2DFC3060E0D54F314914FD6B2A570EB078FC0
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -12,7 +11,7 @@ import java.util.List;
  * @author Anand
  */
 public class TmClassScheduleDTO {
-    
+
     //TmTrainingClass
     private long tmTrainingClassPk;
     private long trainingClassSn;
@@ -59,8 +58,9 @@ public class TmClassScheduleDTO {
     private String courseDesc;
     //GInspSkillLevel
     private String skillDesc;
-    
+
     private List<TmSchedulingDTO> tmSchedulingDTO;
+    List<CustomDataDTO> additionalFields;
 
     public long getTmTrainingClassPk() {
         return tmTrainingClassPk;
@@ -405,5 +405,13 @@ public class TmClassScheduleDTO {
     public void setTmSchedulingDTO(List<TmSchedulingDTO> tmSchedulingDTO) {
         this.tmSchedulingDTO = tmSchedulingDTO;
     }
-    
+
+    public List<CustomDataDTO> getAdditionalFields() {
+        return additionalFields;
+    }
+
+    public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
+        this.additionalFields = additionalFields;
+    }
+
 }

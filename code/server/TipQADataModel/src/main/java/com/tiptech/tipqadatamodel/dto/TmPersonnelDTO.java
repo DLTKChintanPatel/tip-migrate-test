@@ -1,7 +1,6 @@
-
+// LINT_TAG 2F06AB4F6A883CBB89F1875E350C5BE0756F8CDF688B0B6EE2FE12D14696FDBE
 package com.tiptech.tipqadatamodel.dto;
 
-import java.sql.Clob;
 import java.util.Date;
 import java.util.List;
 
@@ -10,7 +9,7 @@ import java.util.List;
  * @author Anand
  */
 public class TmPersonnelDTO {
-    
+
     //Tm Personnel
     private long tmPersonnelPk;
     private long pisn;
@@ -38,13 +37,14 @@ public class TmPersonnelDTO {
     private String whoModified;
     private Date dateModified;
     private String commentsText;
-    
+
     //Tm Personnel Bum
     private long tmPersonnelBumPk;
 //    private long pisn;
     private String businessUnit;
     private String allowBuAccess;
     private String supervisor;
+    private String supervisorName;
     private String deptNum;
     private String jobCode;
     private String locationCode;
@@ -55,8 +55,12 @@ public class TmPersonnelDTO {
     private String instructor;
     private String instructorType;
     private String supplier;
-    
+
     List<TmpersonnelJobDTO> tmpersonnelJobDTO;
+    List<CustomDataDTO> additionalFields;
+
+    public TmPersonnelDTO() {
+    }
 
     public long getTmPersonnelPk() {
         return tmPersonnelPk;
@@ -265,7 +269,7 @@ public class TmPersonnelDTO {
     public void setCommentsText(String commentsText) {
         this.commentsText = commentsText;
     }
-    
+
     public long getTmPersonnelBumPk() {
         return tmPersonnelBumPk;
     }
@@ -296,6 +300,14 @@ public class TmPersonnelDTO {
 
     public void setSupervisor(String supervisor) {
         this.supervisor = supervisor;
+    }
+
+    public String getSupervisorName() {
+        return supervisorName;
+    }
+
+    public void setSupervisorName(String supervisorName) {
+        this.supervisorName = supervisorName;
     }
 
     public String getDeptNum() {
@@ -361,6 +373,13 @@ public class TmPersonnelDTO {
     public void setTmpersonnelJobDTO(List<TmpersonnelJobDTO> tmpersonnelJobDTO) {
         this.tmpersonnelJobDTO = tmpersonnelJobDTO;
     }
-    
-    
+
+    public List<CustomDataDTO> getAdditionalFields() {
+        return additionalFields;
+    }
+
+    public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
+        this.additionalFields = additionalFields;
+    }
+
 }

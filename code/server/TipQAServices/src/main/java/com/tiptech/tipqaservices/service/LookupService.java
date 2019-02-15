@@ -49,6 +49,7 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.StandardRemarkDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
+import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
@@ -141,6 +142,7 @@ import com.tiptech.tipqadatamodel.dto.ListDMTemplatesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListDMTemplatesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskCodeDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
@@ -196,6 +198,7 @@ import com.tiptech.tipqaservices.dto.ComplaintFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDmNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDmTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormDmTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.PersonnelIdFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeFindFormResponseDTO;
@@ -372,6 +375,9 @@ public class LookupService {
     
     @Autowired
     private DMDocumentDAO dmDocumentDao;
+    
+    @Autowired
+    private TmPersonnelDAO tmPersonnelDAO;
     
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
@@ -1073,6 +1079,13 @@ public class LookupService {
         FindFormDmTypeResponseDTO response = new FindFormDmTypeResponseDTO();
         List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setDmTypeList(dmDocumentDao.getDmTypeList(request.getDmTypeCode(), request.getTypeDesc(), businessUnitsWithMBU));
+        return response;
+    }
+    
+    public PersonnelIdFindFormResponseListDTO getPersonnelIdListData(PersonnelIdFindFormRequestDTO request) {
+        PersonnelIdFindFormResponseListDTO response = null;
+        List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response = tmPersonnelDAO.getTmPersonnelRecordList(businessUnitsWithMBU, null, request.getLoginId(), request.getPersonnelId(), request.getFirstName(), request.getLastName(), request.getDeptNum(), request.getSupervisor(), request.getJobCode(), request.getInstructorType(), request.getSupplier(), request.getIgnoreFld());
         return response;
     }
 }

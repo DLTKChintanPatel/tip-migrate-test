@@ -59,6 +59,7 @@ import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ListDMTemplatesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListDMTemplatesResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -112,6 +113,8 @@ import com.tiptech.tipqaservices.dto.FindFormDmNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDmTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormDmTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGAutoLevelListResponseDTO;
+import com.tiptech.tipqaservices.dto.PersonnelIdFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.PersonnelIdRecordResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeFindFormResponseDTO;
@@ -127,6 +130,7 @@ import com.tiptech.tipqaservices.service.FactoryService;
 import com.tiptech.tipqaservices.service.FracasIdentifierService;
 import com.tiptech.tipqaservices.service.LocationService;
 import com.tiptech.tipqaservices.service.LookupService;
+import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -152,6 +156,9 @@ public class LookupController {
     
     @Autowired
     private FactoryService factoryService;
+        
+    @Autowired
+    private ValidationService validationService;
     
     @Autowired
     private LocationService locationCodeService;
@@ -1106,4 +1113,36 @@ public class LookupController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/find/getPersonnelIdList", method = RequestMethod.PUT)
+    public PersonnelIdFindFormResponseListDTO getPersonnelIdListData(@RequestBody PersonnelIdFindFormRequestDTO request) {
+        PersonnelIdFindFormResponseListDTO response = null;
+        try {
+//            if (request != null && request.validate()) {
+                response = lookupService.getPersonnelIdListData(request);
+//            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new PersonnelIdFindFormResponseListDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/validate/personnelId", method = RequestMethod.PUT)
+    public PersonnelIdRecordResponseDTO validatePersonnelId(@RequestBody PersonnelIdFindFormRequestDTO request) {
+        PersonnelIdRecordResponseDTO response = null;
+        try {
+//            if (request != null && request.validate()) {
+                response = validationService.validatePersonnelId(request);
+//            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new PersonnelIdRecordResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    
 }

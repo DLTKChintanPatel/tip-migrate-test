@@ -1,4 +1,4 @@
-// LINT_TAG 65E4B1318C9F15DBE4471DDF047AF233280D58590BC96889DFCA2063DA15519D
+// LINT_TAG 8F2855F458D296A5F9816A0B1E13797CDAD316D39BC93DCB2713AD700AF978
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -82,7 +82,7 @@ public class GtStockRoomDAO extends BaseDAO {
         return response;
     }
 
-    public GtStockRoom getStockRoom(String stockRoom, String rstatus,List<String> businessUnits) {
+    public GtStockRoom getStockRoom(String stockRoom, String rstatus, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtStockRoom.class);
         cr.add(Restrictions.eq("stockRoom", stockRoom));

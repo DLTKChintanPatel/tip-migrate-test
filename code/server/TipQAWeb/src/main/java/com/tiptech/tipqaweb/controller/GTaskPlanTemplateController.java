@@ -1,4 +1,4 @@
-// LINT_TAG 6AE082F8F8EB1549444678B66D625242530A0E15CD97F208D6C548C7A29F79C9
+// LINT_TAG D9A03A852C63E6526EA8265E3E65A985CB5A461DBFE59E613274132FB174A571
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,9 @@ import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
 import com.tiptech.tipqadatamodel.dto.GTaskPlanTemplateUpperRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.GTaskPlanTemplateListResponseDTO;
+import com.tiptech.tipqaservices.dto.GTaskPlanTemplateLowerListResponseDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanTemplateLowerRequestDTO;
+import com.tiptech.tipqaservices.dto.GTaskPlanTemplateUpperResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.service.GTaskPlanTemplateService;
 import org.apache.logging.log4j.LogManager;
@@ -52,6 +54,38 @@ public class GTaskPlanTemplateController {
         return response;
     }
 
+    @RequestMapping(value = "g/getGTaskPlanTemplateUpperList", method = RequestMethod.PUT)
+    public GTaskPlanTemplateListResponseDTO getGTaskPlanTemplateUpperList(@RequestBody GTaskPlanTemplateUpperRequestDTO req) {
+        GTaskPlanTemplateListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = gTaskPlanTemplateService.getGTaskPlanTemplateUpperList(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new GTaskPlanTemplateListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "g/getGTaskPlanTemplateLowerList", method = RequestMethod.PUT)
+    public GTaskPlanTemplateLowerListResponseDTO getGTaskPlanTemplateLowerList(@RequestBody GTaskPlanTemplateUpperRequestDTO req) {
+        GTaskPlanTemplateLowerListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = gTaskPlanTemplateService.getGTaskPlanTemplateLowerList(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new GTaskPlanTemplateLowerListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     @RequestMapping(value = "g/SaveOrUpdateGTaskPlanTemplate", method = RequestMethod.PUT)
     public ResultDTO saveOrUpdateGTaskPlanTemplate(@RequestBody GTaskPlanTemplateUpperRequestDTO req) {
         ResultDTO response = new ResultDTO();
@@ -63,6 +97,40 @@ public class GTaskPlanTemplateController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new ResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "g/saveOrUpdateGTaskPlanTemplateUpper", method = RequestMethod.PUT)
+    public GTaskPlanTemplateUpperResponseDTO saveOrUpdateGTaskPlanTemplateUpper(@RequestBody GTaskPlanTemplateUpperResponseDTO req) {
+        GTaskPlanTemplateUpperResponseDTO response = new GTaskPlanTemplateUpperResponseDTO();
+        try {
+
+            if (req != null && req.validate()) {
+                response = gTaskPlanTemplateService.saveOrUpdateGTaskPlanTemplateUpper(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new GTaskPlanTemplateUpperResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "g/saveOrUpdateOrDeleteGTaskPlanTemplateLowerList", method = RequestMethod.PUT)
+    public GTaskPlanTemplateLowerListResponseDTO saveOrUpdateOrDeleteGTaskPlanTemplateLowerList(@RequestBody GTaskPlanTemplateLowerListResponseDTO req) {
+        GTaskPlanTemplateLowerListResponseDTO response = new GTaskPlanTemplateLowerListResponseDTO();
+        try {
+
+            if (req != null && req.validate()) {
+                response = gTaskPlanTemplateService.saveOrUpdateOrDeleteGTaskPlanTemplateLowerList(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GTaskPlanTemplateLowerListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

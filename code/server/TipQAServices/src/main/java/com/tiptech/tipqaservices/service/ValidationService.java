@@ -1,4 +1,4 @@
-// LINT_TAG 1269B5AAAEBDA4EE07FEC0540FED46BC139C4D77F81E9167931F50D7A28B839
+// LINT_TAG EE0A8BB4BA080506A613FF38BB752F4A072DBC745780EA4F94E86BED9FCB80DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,8 @@ import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
+import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.LocationDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
@@ -29,6 +31,7 @@ import com.tiptech.tipqadatamodel.dao.RiPoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
+import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
@@ -74,6 +77,8 @@ import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.GtVendUse;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
+import com.tiptech.tipqadatamodel.domain.GtLocation;
+import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
@@ -82,6 +87,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -90,6 +96,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.AssetRequestDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
+import com.tiptech.tipqaservices.dto.PersonnelIdFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.PersonnelIdRecordResponseDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateRequestDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeRequestDTO;
@@ -251,6 +259,16 @@ public class ValidationService {
     
     @Autowired
     private ChManufacturerSiteDao chManufacturerSiteDao;
+    
+        
+    @Autowired
+    private TmPersonnelDAO tmPersonnelDAO;
+    
+    @Autowired
+    private GtStockRoomDAO gtStockRoomDao;
+    
+    @Autowired
+    private GtLocationDAO gtLocationDao;
     
     public ValidationType convertNMPtoValidationType(String in) {
         ValidationType validationType;
@@ -2345,5 +2363,48 @@ public class ValidationService {
         return resultAndMessage;
 
     }
-
+    
+    
+    public PersonnelIdRecordResponseDTO validatePersonnelId(PersonnelIdFindFormRequestDTO request) {
+        PersonnelIdRecordResponseDTO response = new PersonnelIdRecordResponseDTO();
+        List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        PersonnelIdFindFormResponseListDTO responseList = tmPersonnelDAO.getTmPersonnelRecordList(businessUnitsWithMBU, null, null, request.getPersonnelId(), null, null, null, null, null, null, null, null);
+        if(isNull(responseList) || isNull(responseList.getPersonnelIdList()) || responseList.getPersonnelIdList().isEmpty()){
+            response.setMessage("PLEASE_ENTER_A_VALID_PERSONNEL_ID");
+        }
+        else if(responseList.getPersonnelIdList().size() > 0){
+            response.setPersonnelMasterRecord(responseList.getPersonnelIdList().get(0));
+        }
+        return response;
+    }
+    public ResultAndMessage validateStockRoom(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        if (commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GtStockRoom aRecord;
+            aRecord = gtStockRoomDao.getStockRoom(value, "A", aBusinessUnits);
+            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getStockRoom()));
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Stock Room", value);
+            }
+        }
+        return resultPair;
+    }
+    
+    public ResultAndMessage validateStockRoomLocation(String stockRoomLocation, String stockRoom, String gtype, List<String> aBusinessUnits, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        if (commonValidate(stockRoomLocation, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GtLocation aRecord;
+            aRecord = gtLocationDao.getStockRoomLocation(stockRoomLocation, gtype, stockRoom, "A", aBusinessUnits);
+            resultPair.isSuccessful = (!isNull(aRecord) && stockRoomLocation.equals(aRecord.getLocation()));
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Stock Room Location", stockRoomLocation);
+            }
+        }
+        return resultPair;
+    }
+    
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 4CB0266DC90B4495337A40DDCC3F36D4037394BFCDFBBFD863E9E42850B17247
+// LINT_TAG 3C91E72293870AC0D94BE094EB1EB56A0DF19B30A6E4074736005B3AA23DC8DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -284,7 +284,6 @@ import com.tiptech.tipqaservices.dto.GtLocationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtMasterCalibrationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterHistResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtMasterPropertyRecordResponseDTO;
-import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtMasterUsageResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterUsageResponseListDTO;
@@ -2534,20 +2533,6 @@ public class CommonCodeMaintController {
         return response;
     }
 
-    @RequestMapping(value = "/gt/saveOrUpdateGtmaster", method = RequestMethod.PUT)
-    public GtMasterResponseDTO saveOrupdateGtmaster(@RequestBody GtMasterRequestDTO request) {
-        GtMasterResponseDTO response = null;
-        try {
-            response = commonCodeMaintService.saveOrUpdateGtMaster(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new GtMasterResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
     @RequestMapping(value = "/gt/getGtMasterHist", method = RequestMethod.PUT)
     public GtMasterHistResponseListDTO getGtMasterHist(@RequestBody GtMasterHistRequestDTO req) {
         GtMasterHistResponseListDTO response = null;
@@ -3531,6 +3516,15 @@ public class CommonCodeMaintController {
     public void cloneDataExport(@RequestBody CloneDataRequestDTO request) {
         try {
             commonCodeMaintService.cloneDataExport(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+        }
+    }
+    
+    @RequestMapping(value = "/cm/cloneDataImport", method = RequestMethod.PUT)
+    public void cloneDataImport(@RequestBody CloneDataRequestDTO request) {
+        try {
+            commonCodeMaintService.cloneDataImport(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
         }

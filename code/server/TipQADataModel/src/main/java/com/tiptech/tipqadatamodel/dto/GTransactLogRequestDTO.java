@@ -26,20 +26,14 @@ public class GTransactLogRequestDTO extends BaseDTO{
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date transactDate;
-     @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
-    private Date fromDate;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
-    private Date toDate;
+    private String fromDate;
+    private String toDate;
     private String loginId;
-    private String businessUnit;
-    
+    private String businessUnit; 
     @Lob 
     @Basic(fetch = FetchType.EAGER) 
     @Column(name="REQUEST", columnDefinition="CLOB", nullable=true)
     private Clob request;
-    
     @Lob 
     @Basic(fetch = FetchType.EAGER) 
     @Column(name="RESPONSE", columnDefinition="CLOB", nullable=true)
@@ -119,5 +113,23 @@ public class GTransactLogRequestDTO extends BaseDTO{
     public void setSourceKey(String sourceKey) {
         this.sourceKey = sourceKey;
     }
+
+    public String getFromDate() {
+        return fromDate;
+    }
+
+    public void setFromDate(String fromDate) {
+        this.fromDate = fromDate;
+    }
+
+    public String getToDate() {
+        return toDate;
+    }
+
+    public void setToDate(String toDate) {
+        this.toDate = toDate;
+    }
+    
+    
     
 }

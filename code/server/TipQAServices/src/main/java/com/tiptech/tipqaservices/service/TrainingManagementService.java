@@ -1,4 +1,4 @@
-// LINT_TAG E554E2F697A823B6B944D3A716A73D3AE792BD20624E49194149A67A265C5350
+// LINT_TAG 5BDD4F04FFC52F9D1EBD2B71DE1BC3DB85EC928F3A2A63E7AD5256DA33F15C68
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,12 +6,15 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
 import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
 import com.tiptech.tipqadatamodel.domain.GInspSkillClass;
 import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevelAudit;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
@@ -55,6 +58,7 @@ import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterSaveUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.TmpersonnelJobDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.stringToSQLString;
 import com.tiptech.tipqaservices.dto.EmployeeToSkillRelationHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelRequestDTO;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelResponseDTO;
@@ -103,6 +107,9 @@ import org.springframework.stereotype.Service;
 public class TrainingManagementService {
         
     final static Logger logger = LogManager.getLogger(TrainingManagementService.class);
+    
+    @Autowired
+    private AccessControlDAO accessControlDAO;
     
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -907,6 +914,89 @@ public class TrainingManagementService {
         
         List<TmPersonnelDTO> tmPersonnelDTOList =  trainingManagementDAO.getPersonnelMasterQueryResult(tmPersonnelMasterQueryListRequestDTO,  tmPwadmin.getPersonnelAccess(), request.getBusinessUnit(), userInfo.getLoginId(), null, userInfo.getDeptResp());
         response.setTmPersonnelDTO(tmPersonnelDTOList);
+        return response;
+    }
+    
+    
+    
+    public TmPersonnelMasterQueryListResponseDTO queryPersonnelMaster(QueryRequestDTO req) throws Throwable {
+        TmPersonnelMasterQueryListResponseDTO response = new TmPersonnelMasterQueryListResponseDTO();
+        
+        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        TmPwadmin tmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), buList.get(0), TmPwadmin.class);
+        
+        QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
+        int personnelAccess = (int) tmPwadmin.getPersonnelAccess();
+        
+        List<String> additionalCriteria = new ArrayList<>();
+        
+        StringBuilder sb;
+        switch(personnelAccess) {
+            case 0:
+                AcIds acIds = accessControlDAO.getLoginId(userInfo.getLoginId());
+                sb = new StringBuilder(128);
+                sb.append("AND ((TM_PERSONNEL.LOGINID = ").append(stringToSQLString(acIds.getLoginid())).append(" AND TM_PERSONNEL.LOGINID IS NOT NULL) ");
+                if (StringUtils.isNotEmpty(acIds.getPersonnelId())) {
+                    sb.append("OR (TM_PERSONNEL.PERSONNEL_ID = ").append(stringToSQLString(acIds.getPersonnelId())).append(" AND TM_PERSONNEL.PERSONNEL_ID IS NOT NULL )");
+                }
+                sb.append(")");
+                additionalCriteria.add(sb.toString());
+                break;
+            case 1:
+                AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(), buList.get(0));
+                if(acIdsBum == null || StringUtils.isEmpty(acIdsBum.getDeptNum())) {
+                    response.setMessage("Department required but you do not have a department assigned.");
+                    return response;
+                }
+                sb = new StringBuilder(128);
+                sb.append("AND (TM_PERSONNEL_BUM.DEPT_NUM = ").append(stringToSQLString(acIdsBum.getDeptNum())).append(" AND TM_PERSONNEL_BUM.DEPT_NUM IS NOT NULL )");
+                additionalCriteria.add(sb.toString());
+                break;
+            case 2:
+                // no restrictions
+                break;
+            default:
+                break;
+        }
+        
+        // no special handling at this time
+        
+        String active = StringUtils.isNotEmpty(req.getrStatus()) ? req.getrStatus() : "A";
+        
+        List<TmPersonnelDTO> list = trainingManagementDAO.queryPersonnelMaster(qOptions, buList, active, additionalCriteria);
+        
+        for(TmPersonnelDTO tmPersonnelDTO: list){
+            List<TmpersonnelJobDTO> jobList = trainingManagementDAO.getTmPersonnelBumJob(tmPersonnelDTO.getPisn(), tmPersonnelDTO.getBusinessUnit());
+            tmPersonnelDTO.setTmpersonnelJobDTO(jobList);
+        }
+        
+        response.setTmPersonnelDTO(list);
+        
+        return response;
+    }
+    
+    public TmClassListResponseDTO queryClassSchedule(QueryRequestDTO req) throws Throwable {
+        TmClassListResponseDTO response = new TmClassListResponseDTO();
+        
+        List<String> buList = businessUnitService.getListOfCBUAndMBU();
+        
+        QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
+        
+        List<String> additionalCriteria = new ArrayList<>();
+        
+        // no special handling at this time
+        
+        String active = StringUtils.isNotEmpty(req.getrStatus()) ? req.getrStatus() : "A";
+        
+        List<TmClassScheduleDTO> list = trainingManagementDAO. queryClassSchedule(active, buList, qOptions, additionalCriteria);
+        
+        for(TmClassScheduleDTO dto : list){
+            List<TmSchedulingDTO> scheduleResult= trainingManagementDAO.getTrainingScheduleQueryResult(dto.getTrainingClassSn(), dto.getSkillLevel(), dto.getBusinessUnit());
+            dto.setTmSchedulingDTO(scheduleResult);
+        }
+        
+        response.setTmClassScheduleDTO(list);
+        
         return response;
     }
 }

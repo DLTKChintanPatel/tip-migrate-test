@@ -1,16 +1,25 @@
-// LINT_TAG 7437EF0FE62146EB292DF80E6258CE369BFFCBE09DEC8E306515D754C289DE26
+// LINT_TAG A2DBCE77D16B6F62E32A1DA2E4162F848FA1F0714D2C526E9EE77836B8EDC4D8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
+import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.GTaskPlanTemplateLowerDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.GTaskPlanTemplateUpperRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GTaskPlanTemplateListResponseDTO;
+import com.tiptech.tipqaservices.dto.GTaskPlanTemplateLowerListResponseDTO;
+import com.tiptech.tipqaservices.dto.GTaskPlanTemplateUpperResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
+import java.lang.reflect.InvocationTargetException;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -43,6 +52,12 @@ public class GTaskPlanTemplateService {
 
     @Autowired
     private MemoService memoService;
+    
+    @Autowired
+    private DateUtils dateUtils;
+    
+    @Autowired
+    private UserInfo userInfo;
 
     public ResultDTO saveOrUpdateGTaskPlanTempalte(GTaskPlanTemplateUpperRequestDTO req) throws Throwable {
         ResultDTO response = new ResultDTO();
@@ -131,6 +146,120 @@ public class GTaskPlanTemplateService {
         response.setGtaskPlanTemplateUpper(finalResult);
 
         return response;
+    }
+    
+    public GTaskPlanTemplateListResponseDTO getGTaskPlanTemplateUpperList(GTaskPlanTemplateUpperRequestDTO req) {
+        GTaskPlanTemplateListResponseDTO response = new GTaskPlanTemplateListResponseDTO();
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        String rstat = req.getRstatus();
+        if (StringUtils.isEmpty(rstat)) {
+            rstat = "A";
+        }
+        List<GTaskPlanTemplateUpper> result = gTaskPlanTemplateDAO.getGTaskPlanTemplateUpperList(req.getTemplateName(), req.getTemplateDesc(), req.getAppliesToDM(), rstat, buList);
+        response.setGtaskPlanTemplateUpper(result);
+        return response;
+    }
+    
+    public GTaskPlanTemplateUpperResponseDTO saveOrUpdateGTaskPlanTemplateUpper(GTaskPlanTemplateUpperResponseDTO req) throws Throwable {
+        GTaskPlanTemplateUpperResponseDTO response = new GTaskPlanTemplateUpperResponseDTO();
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        GTaskPlanTemplateUpper gTaskPlanTemplateUpper = new GTaskPlanTemplateUpper();
+        gTaskPlanTemplateUpper = gTaskPlanTemplateDAO.getGTaskPlanTemplate(buList, req.getTaskTemplate().getTemplateName(), req.getTaskTemplate().getTemplateULSN(), req.getTaskTemplate().getRStatus());
+        if (gTaskPlanTemplateUpper != null && (req.getTaskTemplate().getTemplateULSN() == 0 || req.isIsNew() == true)) {
+            response.setMessage("DUPLICATE_TEMPLATE_NAME");
+        } else {
+            gTaskPlanTemplateUpper = req.getTaskTemplate();
+            gTaskPlanTemplateUpper.setDateModified(dateUtils.getCurrentDBDate());
+            gTaskPlanTemplateUpper.setWhoModified(userInfo.getLoginId());
+            if(req.isIsNew()) {
+                ZNextId gTaskPlanTemplateUpperNext = null;
+                gTaskPlanTemplateUpperNext = gTaskPlanTemplateDAO.getNext("G_TASK_PLAN_TEMPLATE_UPPER", gTaskPlanTemplateUpper.getBusinessUnit(), "TEMPLATE_ULSN");
+                gTaskPlanTemplateUpper.setTemplateULSN(gTaskPlanTemplateUpperNext.getNextId());
+                gTaskPlanTemplateDAO.saveOrUpdate(gTaskPlanTemplateUpper);
+            } else {  
+                gTaskPlanTemplateDAO.saveOrUpdate(gTaskPlanTemplateUpper);
+            }
+            gTaskPlanTemplateUpper = gTaskPlanTemplateDAO.getGTaskPlanTemplate(buList, req.getTaskTemplate().getTemplateName(), req.getTaskTemplate().getTemplateULSN(), req.getTaskTemplate().getRStatus());
+            response.setTaskTemplate(gTaskPlanTemplateUpper);
+        }
+        return response;
+    }
+    
+    public GTaskPlanTemplateLowerListResponseDTO getGTaskPlanTemplateLowerList(GTaskPlanTemplateUpperRequestDTO req) {
+        GTaskPlanTemplateLowerListResponseDTO response = new GTaskPlanTemplateLowerListResponseDTO();
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<GTaskPlanTemplateLowerDetailsDTO> result = gTaskPlanTemplateDAO.getGTaskPlanTemplateLowerList(req.getTemplateULSN(), buList);
+        response.setLowerTemplateList(result);
+        return response;
+    }
+    
+    public GTaskPlanTemplateLowerListResponseDTO saveOrUpdateOrDeleteGTaskPlanTemplateLowerList(GTaskPlanTemplateLowerListResponseDTO req) throws IllegalAccessException, InvocationTargetException, SQLException {
+        GTaskPlanTemplateLowerListResponseDTO response = new GTaskPlanTemplateLowerListResponseDTO();
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<GTaskPlanTemplateLowerDetailsDTO> relationList = req.getLowerTemplateList();
+        List<GTaskPlanTemplateLowerDetailsDTO> resultList = new ArrayList<>();
+        for(GTaskPlanTemplateLowerDetailsDTO relation: relationList){
+            GTaskPlanTemplateLower lowerRecord = new GTaskPlanTemplateLower();
+            org.apache.commons.beanutils.BeanUtils.copyProperties(lowerRecord, relation);
+            if(req.isIsDeleting()) {
+                gTaskPlanTemplateDAO.deleteObject(lowerRecord);
+            } else {
+                GTaskCode currentTaskCode = new GTaskCode();
+                if(StringHelper.isNullorEmpty(lowerRecord.getTaskCode())) {
+                    response.setMessage("INVALID_TASK_CODE");
+                    continue;
+                } else {
+                    currentTaskCode = gTaskPlanTemplateDAO.getUniqueGTaskCode(lowerRecord.getTaskCode(), buList);
+                    if(currentTaskCode == null) {
+                        response.setMessage("INVALID_TASK_CODE");
+                        continue;
+                    }
+                }
+                
+                GTaskPlanTemplateLowerDetailsDTO duplicateLower = gTaskPlanTemplateDAO.getSingleGTaskPlanTemplateLower(
+                        lowerRecord.getTemplateULSN(), lowerRecord.getTaskCode(), buList);
+                if((req.isIsNew() || req.isMultipleInsert()) && duplicateLower != null) {
+                    response.setIsDuplicate(true);
+                    continue;
+                } else if ((!(req.isIsNew() || req.isMultipleInsert())) && lowerRecord.getTemplateLLSN() != duplicateLower.getTemplateLLSN()) {
+                    response.setIsDuplicate(true);
+                    continue;
+                }
+                
+                lowerRecord.setDateModified(dateUtils.getCurrentDBDate());
+                lowerRecord.setWhoModified(userInfo.getLoginId());
+                lowerRecord.setTaskDesc(currentTaskCode.getTaskDesc());
+                lowerRecord.setTaskPlanMTSN(handleMemoTextForSaveOrUpdateTaskPlanLower(lowerRecord, currentTaskCode, req));
+                if (req.isIsNew() || req.isMultipleInsert()) {
+                    ZNextId gTaskPlanTemplateLowerNext = null;
+                    gTaskPlanTemplateLowerNext = gTaskPlanTemplateDAO.getNext("G_TASK_PLAN_TEMPLATE_LOWER", lowerRecord.getBusinessUnit(), "TEMPLATE_LLSN");
+                    lowerRecord.setTemplateLLSN(gTaskPlanTemplateLowerNext.getNextId());
+                    gTaskPlanTemplateDAO.saveOrUpdate(lowerRecord);
+                } else {
+                    gTaskPlanTemplateDAO.saveOrUpdate(lowerRecord);
+                }
+                resultList.add(gTaskPlanTemplateDAO.getSingleGTaskPlanTemplateLower(
+                        lowerRecord.getTemplateULSN(), lowerRecord.getTaskCode(), buList));
+            }
+        }
+        response.setLowerTemplateList(resultList);
+        return response;
+    }
+    
+    public long handleMemoTextForSaveOrUpdateTaskPlanLower(GTaskPlanTemplateLower lowerRecord, GTaskCode taskCode, GTaskPlanTemplateLowerListResponseDTO req) {
+        long mtsn = 0;
+        if(req.isMultipleInsert()) {
+            MemoRequestDTO memoRequestDTO = new MemoRequestDTO("G", "A", taskCode.getTaskPlanMtsn());
+            memoRequestDTO.setBusinessUnit(taskCode.getBusinessUnit());
+            String memoText = memoService.getMemoText(memoRequestDTO, taskCode.getBusinessUnit()).getText();
+            mtsn = memoService.saveMemo("G", taskCode.getBusinessUnit(), memoText, 0L);
+        } else {
+            mtsn = lowerRecord.getTaskPlanMTSN() == null ? 0L: ((Number)lowerRecord.getTaskPlanMTSN()).longValue();
+            if(req.isTemplateTextUpdated()) {
+                mtsn = memoService.saveMemo("G", taskCode.getBusinessUnit(), req.getTemplateText(), lowerRecord.getTaskPlanMTSN());
+            }
+        }
+        return mtsn;
     }
 
     public ResultDTO forAllmessages(GTaskPlanTemplateUpperRequestDTO req) {
