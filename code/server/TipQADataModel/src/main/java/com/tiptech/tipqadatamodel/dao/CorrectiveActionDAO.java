@@ -1,4 +1,4 @@
-// LINT_TAG FC3626BA584AEE65F77F9B2CDCAF97B7603F76226B865851D80A5C202C303DE4
+// LINT_TAG C91523C2FFCA16276279967BEA0DE81A41419AD27A181BE20914EF50BD49BC38
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -648,7 +648,10 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("CORRECT.DATE_EFFECT_VERIFIED, \n");
             sql.append("CORRECT.CA_DOCUMENT_PRIORITY, \n");
             sql.append("CORRECT.SALES_ORDER_NUMBER, \n");
-            sql.append("CORRECT.SALES_ORDER_LINE_NUMBER \n");
+            sql.append("CORRECT.SALES_ORDER_LINE_NUMBER, \n");
+            sql.append("SUPREC.TOTAL_COST_INCURRED, \n");
+            sql.append("SUPREC.TOTAL_COST_RECOVERED, \n");
+            sql.append("SUPREC.RECOVERY_PCT \n");
     
             // handle selection additions here
             for(SelectDTO s : selects) {
@@ -678,6 +681,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("LEFT JOIN G_PROCESS_CODES G_PROCESS_CODES ON CALINE_D.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE AND G_PROCESS_CODES.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append("LEFT JOIN G_CAUSE_CODES G_CAUSE_CODES ON CALINE_CA_CO.CAUSE_CODE = G_CAUSE_CODES.CAUSE_CODE AND G_CAUSE_CODES.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append("LEFT JOIN G_CA_CODE G_CA_CODE ON CALINE_CA_CO.CORRECT_CODE = G_CA_CODE.CORRECT_CODE AND G_CA_CODE.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+            sql.append("LEFT JOIN CA_SUPREC_POP_HEADER SUPREC ON CORRECT.CASN = SUPREC.CASN AND CALINE_D.CA_LETTER = SUPREC.CA_LETTER AND SUPREC.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append(" WHERE (CORRECT.CA_TYPE IN (:caTypes))\n");
             sql.append(" AND (CORRECT.CA_STATUS <> 'VD') \n");
             sql.append(" AND (CORRECT.BUSINESS_UNIT = :businessUnit) \n");
@@ -852,10 +856,14 @@ public class CorrectiveActionDAO extends BaseDAO {
                 ca.setSalesOrderNumber((String) item[131]);
                 ca.setSalesOrderLineNumber((String) item[132]);
                 
+                ca.setTotalCostIncurred(!isNull(item[133]) ? new BigDecimal(((Number)item[133]).toString()) : null);
+                ca.setTotalCostRecovered(!isNull(item[134]) ? new BigDecimal(((Number)item[134]).toString()) : null);
+                ca.setRecoveryPct(!isNull(item[135]) ? new BigDecimal(((Number)item[135]).toString()) : null);
+                
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 132;
+                    int i = 135;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();

@@ -9310,10 +9310,13 @@ DOCUMENT_PRIORITY = Document Priority
 PCA_EFFECTIVITY_VERIFIED_1 = PCA Effectivity Verified
 PCA_VERIFIED_BY_1 = PCA Verified By
 DATE_PCA_VERIFIED_1 = Date PCA Verified
+TOTAL_COST_INCURRED_POP_UP = Total Cost Incurred [Pop Up]
+TOTAL_COST_RECOVERED_POP_UP = Total Cost Recovered [Pop Up]
+RECOVERY_PERCENTAGE_POP_UP = Recovery Percentage [Pop Up]
 TEST_CONNECTION = Test Connection
 PROFILE_WARNING = Please Enter Profile Name
 EDIT_INTERFACE_PROFILE = Edit Interface Profile
 CONFIGURE_SCHEMA = Configure Schema
 CONFIGURE_AGENTS = Configure Agents`
 DELETE_CONFIGURATION = Delete Configuration
-TRAIN_CLASS_GROUP = - Training Class -
+TRAIN_CLASS_GROUP = - Training Class -DELETE_CONFIGURATION = Delete Configuration

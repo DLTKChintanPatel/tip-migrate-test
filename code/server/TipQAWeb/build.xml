@@ -86,6 +86,7 @@
                   <include name="com.tiptech.tipqaservices.dto."/>
                   <include name="com.tiptech.tipqadatamodel.domain."/>
                   <include name="com.tiptech.tipqaweb.security."/>
+                  <include name="com.tiptech.tipqaweb.aspect."/>
                 </patternset>
               </class>
               <package>

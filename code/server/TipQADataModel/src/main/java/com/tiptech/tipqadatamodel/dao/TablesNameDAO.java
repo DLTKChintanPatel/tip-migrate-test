@@ -1,4 +1,4 @@
-// LINT_TAG 592D33F0E91D7ADB5D4AF51F379659FAC74067404873F15F08C02EEFE040CA72
+// LINT_TAG 30C4EDD470C1DB91D0F74FA8E43E6CC15C1B1C927A6128E24F8ABB0DEF4CA43
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
@@ -19,7 +19,6 @@ import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -344,8 +343,8 @@ public class TablesNameDAO {
                               }
                             }
                             else{
-                                String strDate=stringDate(csvData);
-                                Date date = convertDate(strDate);
+                                //String strDate=stringDate(csvData);
+                                Date date = convertDate(csvData);
                                 java.sql.Date dat=new java.sql.Date(date.getTime());
                                 if (oraclePstmt != null){
                                     oraclePstmt.setDate(i,dat);
@@ -428,13 +427,16 @@ public class TablesNameDAO {
         }
     }
     
-    public static Date convertDate(String date) throws ParseException{
-      // Date dbDate=new SimpleDateFormat("MM/dd/yyyy").parse(date);
-     // Date dbDate=new SimpleDateFormat("MM/dd/yyyy HH:mm").parse(date);
-     
-        DateFormat df = new SimpleDateFormat("yyyy-MM-dd", Locale.US); 
-        Date dbDate = new java.sql.Date(df.parse(date).getTime());
-        
+    public static Date convertDate(String date) throws ParseException {
+        Date dbDate = null;
+        // Date dbDate=new SimpleDateFormat("MM/dd/yyyy").parse(date);
+        // Date dbDate=new SimpleDateFormat("MM/dd/yyyy HH:mm").parse(date);
+        SimpleDateFormat formatter = new SimpleDateFormat("MM/dd/yyyy HH:mm", new Locale("es", "ES"));
+        //  dbDate=new SimpleDateFormat("yyyy-MM-dd H:mm:ss", new Locale("es", "ES")).parse(date);
+        dbDate = formatter.parse(date);
+//        DateFormat df = new SimpleDateFormat("yyyy-MM-dd", Locale.US); 
+//        Date dbDate = new java.sql.Date(df.parse(date).getTime());
+
         return dbDate;
     }
     public static String stringDate(String date){
