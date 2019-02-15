@@ -1,4 +1,4 @@
-// LINT_TAG A04AADF1C4857D3153907FED735104CEACBB6FDC7FCCD48FBC7EFFAAC8CC0F08
+// LINT_TAG E240BD93D431F99F4E9F677B38681C8D5FF5E1596891EA99F2890C78A289E2B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -164,6 +164,9 @@ public class GtMasterRequestDTO extends BaseDTO {
     private String toolCriticalityCode;
     private Long priority;
     private boolean isNew;
+    private boolean isDeleting;
+    private boolean isReactivating;
+    private boolean userAcceptedAllWarnings;
 
     /**
      * @return the toolNum
@@ -1801,6 +1804,30 @@ public class GtMasterRequestDTO extends BaseDTO {
      */
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
+    }
+
+    public boolean isIsDeleting() {
+        return isDeleting;
+    }
+
+    public void setIsDeleting(boolean isDeleting) {
+        this.isDeleting = isDeleting;
+    }
+
+    public boolean isIsReactivating() {
+        return isReactivating;
+    }
+
+    public void setIsReactivating(boolean isReactivating) {
+        this.isReactivating = isReactivating;
+    }
+
+    public boolean isUserAcceptedAllWarnings() {
+        return userAcceptedAllWarnings;
+    }
+
+    public void setUserAcceptedAllWarnings(boolean userAcceptedAllWarnings) {
+        this.userAcceptedAllWarnings = userAcceptedAllWarnings;
     }
 
 }

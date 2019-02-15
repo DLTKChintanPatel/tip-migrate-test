@@ -1,4 +1,4 @@
-// LINT_TAG 6ABE48D27986ADE21EE7AB544E803E61D0468840B8868B52113A0283A1BC37EF
+// LINT_TAG FC158DD209C42647CFF1AE19963C0803F904E855E14BBC98C719531BD0085881
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3346,7 +3346,7 @@ public class CommonCodeMaintService {
         if(StringUtils.isNotEmpty(req.getrStatus())) {
             active = req.getrStatus();
         }
-        List<GtMasterDTO> tlist = gtMasterDAO.queryGtMaster(buList, qOptions, active);
+        List<GtMasterDTO> tlist = gtMasterDAO.queryGtMaster(buList, qOptions, active, req.getStockRoom(), req.getToolType());
 
         List<GtMasterResponseDTO> reslist = new ArrayList<>();
 
@@ -3529,95 +3529,7 @@ public class CommonCodeMaintService {
 
         return response;
     }
-
-    public GtMasterResponseDTO saveOrUpdateGtMaster(GtMasterRequestDTO req) {
-        GtMasterResponseDTO response = new GtMasterResponseDTO();
-        GtMaster gtMaster = null;
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        gtMaster = gtMasterDAO.getGtMaster(businessUnits, req.getToolNum());
-
-        GtMaster newGtMaster = new GtMaster();
-        if(gtMaster != null && req.isIsNew()) {
-            response.setMessage("DUPLICATE_GTMASTER");
-        } else {
-            String[] excluded = {"gtMasterPk", "whoModified"};
-            req.setRStatus("A");
-            if(!StringHelper.isNullorEmpty(req.getStockRoom())) {
-                GtStockRoom gtStockRoom = gtStockRoomDAO.getStockRoom(req.getStockRoom(), "A", businessUnits);
-                if(gtStockRoom == null) {
-                    response.setMessage("WRONG STOCKROOM");
-                }
-            }
-            if(!StringHelper.isNullorEmpty(req.getLocation())) {
-                GtLocation location = gtLocationDAO.getStockRoomLocation(req.getLocation(), "A", businessUnits);
-                if(location == null) {
-                    response.setMessage("WRONG STOCKROOM lOCATION");
-                }
-            }
-            if(!StringHelper.isNullorEmpty(req.getGtStatusCode())) {
-                GtStatus gtStatus = gtStatusDAO.getAssetStatus(req.getGtStatusCode(), "A", businessUnits);
-                if(gtStatus == null) {
-                    response.setMessage("WRONG TOOL STATUS");
-                }
-            }
-            if(!StringHelper.isNullorEmpty(req.getToolCriticalityCode())) {
-                GtToolCriticality gtToolCriticality = gtToolCriticalityDAO.getAssetCriticalityCode(req.getToolCriticalityCode(), "A", businessUnits);
-                if(gtToolCriticality == null) {
-                    response.setMessage("WRONG TOOL CRITICALITY CODE");
-                }
-
-            }
-            if(!StringHelper.isNullorEmpty(req.getToolClass())) {
-                GtToolClass gtToolClass = gtToolClassDAO.getAssetClassification(req.getToolClass(), "A", businessUnits);
-
-                if(gtToolClass == null) {
-                    response.setMessage("WRONG TOOL CLASSIFICATION CODE");
-                }
-
-            }
-
-            if(!StringHelper.isNullorEmpty(req.getToolLimitationCode())) {
-                GtToolLimitations gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(), "A", businessUnits);
-                if(gtToolLimitations == null) {
-                    response.setMessage("WRONG TOOL LIMITATION CODE");
-                }
-
-            }
-
-            if(!StringHelper.isNullorEmpty(req.getToolFamily())) {
-                GtToolFamily gtToolFamily = gtToolFamilyDAO.getGtToolFamily(req.getToolFamily(), "A", businessUnits);
-                if(gtToolFamily == null) {
-                    response.setMessage("WRONG TOOL FAMILY");
-                }
-            }
-            if(!StringHelper.isNullorEmpty(req.getGtype())) {
-                GtType gtType = gtTypeDAO.getGtType(req.getGtype(), businessUnits);
-                if(gtType == null) {
-                    response.setMessage("WRONG TOOL TYPE");
-                }
-            }
-
-            PropertyHelper.copyProperties(req, newGtMaster, excluded);
-            newGtMaster.setWhoModified(userInfo.getLoginId());
-
-            if(req.isIsNew()) {
-                newGtMaster.setToolNumRev(new Long(1));
-                gtMasterDAO.saveOrUpdateGtMaster(newGtMaster, req.isIsNew());
-            } else {
-                req.setWhoModified(userInfo.getLoginId());
-                req.setToolNumRev(gtMaster.getToolNumRev() + 1);
-                PropertyHelper.copyProperties(req, gtMaster);
-                gtMasterDAO.saveOrUpdateGtMaster(gtMaster, req.isIsNew());
-            }
-        }
-        //gtTypeDAO.saveOrUpdateGtType(newgtType, req.isIsNew());
-        gtMaster = gtMasterDAO.getGtMaster(businessUnits, req.getToolNum());
-        response.setGtMaster(gtMaster);
-        return response;
-        //PropertyHelper.copyProperties(newGtMaster, response);
-        //return response;
-    }
-
+    
     public OperationStatusListResponseDTO getOperationStatusList(OperationStatusListRequestDTO req) {
         OperationStatusListResponseDTO response = new OperationStatusListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
