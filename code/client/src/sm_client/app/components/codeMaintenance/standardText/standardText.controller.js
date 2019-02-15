@@ -1,4 +1,4 @@
-// LINT_TAG FCEAF4272614D76F0E225C8245D4AF028CAFE2E466435DCE8B091FA1D29C4064
+// LINT_TAG 2B57F293BADF9B34A4FE904367BDC8EEAC7F5CA8456508FE92D9F80011A38E36
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -175,6 +175,8 @@ class StandardTextController extends ComponentController {
         item.appliesToIpFaiScopeValue = item.appliesToIpFaiScope == 'T' ? true : false;
         item.appliesToRiCriteriaValue = item.appliesToRiCriteria == 'T' ? true : false;
         item.appliesToRiResultValue = item.appliesToRiResult == 'T' ? true : false;
+        item.appliesToCaDiscrepancyValue = item.appliesToCaDiscrepancy == 'T' ? true : false;
+        item.appliesToCaCauseValue = item.appliesToCaCause == 'T' ? true : false;
     }
 
     convertDataForServer(item) {
@@ -193,6 +195,8 @@ class StandardTextController extends ComponentController {
         item.appliesToIpFaiScope = item.appliesToIpFaiScopeValue == true ? 'T' : 'F';
         item.appliesToRiCriteria = item.appliesToRiCriteriaValue == true ? 'T' : 'F';
         item.appliesToRiResult = item.appliesToRiResultValue == true ? 'T' : 'F';
+        item.appliesToCaDiscrepancy = item.appliesToCaDiscrepancyValue == true ? 'T' : 'F';
+        item.appliesToCaCause = item.appliesToCaCauseValue == true ? 'T' : 'F';
     }
 }
 

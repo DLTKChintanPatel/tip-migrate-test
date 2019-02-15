@@ -1,20 +1,19 @@
   <div class="white-bk" style="padding:20px">
  
-                    <div class="row">
-                        <!-- Left col-->
+   <!--                 <div class="row">
                         <div class="col-md-6">
                             <div class="col-md-12">
                                 <div class="equal-margin has-feedback form-group">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE}}">{{vm.vari[0].TOOL_TYPE}}</label>
                                     <input type="text" maxlength="" class="form-control" ng-model="vm.record.toolNum"
-                                        capitalize="true" id="toolNum">
+                                        capitalize="true" ng-disabled="vm.isToolNumDisabled" id="toolNum">
                                 </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="equal-margin has-feedback form-group">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
                                     <input type="text" maxlength="20" class="form-control" ng-model="vm.record.stockRoom"
-                                        id="stockRoom">
+                                    disabled="true" id="stockRoom">
                                 </div>
                             </div>
                             <div class="col-md-12">
@@ -296,9 +295,9 @@
                                     </div>
                                 </div>
                         </div>
-                    </div>
+                    </div>  -->
                 </div>
-                <div class="modal" id="warningMessGTMasterQuery" tabindex="-1" role="dialog" data-backdrop="static">
+                <div class="modal" id="warningMessGTMasterIdentification" tabindex="-1" role="dialog" data-backdrop="static">
                     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
                         <div class="modal-content">
                             <div class="modal-body">

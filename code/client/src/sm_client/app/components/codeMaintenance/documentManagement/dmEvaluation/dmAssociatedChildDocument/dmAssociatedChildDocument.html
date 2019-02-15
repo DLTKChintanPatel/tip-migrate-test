@@ -1,7 +1,8 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="repor">
     <div class="row ">
-        <div class="col-md-8 col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.relationIsScreenReadOnly || vm.domain.relationDataEdited" ng-click="vm.insertMultipleRelation()">{{vm.vari[0].AUDIT_TRIAL}}</button>
+        <div class="col-md-8">
+            <label>{{vm.vari[0].PARENT_DOCUMENT_BOX_NEEDS_TO_BE_CHECKED_TO_ADD_ASSOCIATED_CHILD_DOCUMENTS}}</label>
+            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.domain.relationDataEdited" ng-click="vm.auditTrail()">{{vm.vari[0].AUDIT_TRAIL}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
@@ -22,11 +23,6 @@
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-12">
-            <label>{{vm.vari[0].PARENT_DOCUMENT_BOX_NEEDS_TO_BE_CHECKED_TO_ADD_ASSOCIATED_CHILD_DOCUMENTS}}</label>
         </div>
     </div>
     <div class="row">

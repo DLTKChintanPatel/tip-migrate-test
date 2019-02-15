@@ -1,4 +1,4 @@
-// LINT_TAG 833BC9A1331E01FFC64F13BE1450474516F153CD2FF3AD0BC1D4672446D6D083
+// LINT_TAG 27BD61256CCC375B8255DE7742F55790A9460B62B9C1EEBE6F060754146495C2
 'use strict';
 
 import $log from 'hlog';
@@ -46,26 +46,33 @@ class DmAssociatedChildDocumentController extends DocumentManagementController {
         this.loadGridData();
     }
 
+    // loadGridData() {
+    //     this.gridConfig = this.getGridConfig();
+    //     if(this.domain.documentBean && this.domain.documentBean.dmsn > 0) {
+    //         let params = {
+    //             dmsn: this.domain.documentBean.dmsn,
+    //             businessUnit: this.domain.documentBean.businessUnit
+    //         }
+
+    //         this.dataService.getDmChildDocumentList(params).then(data => {
+    //             if(data.message) {
+    //                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+    //                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //             } else {
+    //                 if(data.data.length > 0) {
+    //                     this.gridData = data.data;
+    //                 } else {
+    //                     this.gridData = [];
+    //                 }
+    //             }
+    //         })
+    //     }
+    // }
+
     loadGridData() {
         this.gridConfig = this.getGridConfig();
-        if(this.domain.documentBean && this.domain.documentBean.dmsn > 0) {
-            let params = {
-                dmsn: this.domain.documentBean.dmsn,
-                businessUnit: this.domain.documentBean.businessUnit
-            }
-
-            this.dataService.getDmChildDocumentList(params).then(data => {
-                if(data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if(data.data.length > 0) {
-                        this.gridData = data.data;
-                    } else {
-                        this.gridData = [];
-                    }
-                }
-            })
+        if(this.domain.dmData.childDocs){
+            this.gridData = this.domain.dmData.childDocs;
         }
     }
 
@@ -237,12 +244,6 @@ class DmAssociatedChildDocumentController extends DocumentManagementController {
             this.domain.currentBusinessUnitDetail.deptNumDescription = selectedRow[0].deptName;
             this.currentBusinessUnitDataChanged();
         }
-    }
-
-    insertMultipleRelation() {
-        this.selectMultipleRelation = true;
-        this.isAddingApprovalGroupRelation = true;
-        openPersonApprovalGroupModal(this, "CA_APPROVALS", true, this.selectMultipleRelation);
     }
 
     approvalGroupFindFormGridClickOK(selectedRows) {

@@ -1,4 +1,4 @@
-// LINT_TAG 68AC1839B85B2A3AB999B1C19F1D3990F5B1497E0F67CB57BA4168AB4841C1EF
+// LINT_TAG F39089B0E345F0EFD2197484DFB97E67896BEBB9EE7D96E202324F48D4A79926
 'use strict';
 import $log from 'hlog';
 import DocumentManagementController from '../../documentManagement.controller'
@@ -43,26 +43,33 @@ class DmAssociatedCustomersController extends DocumentManagementController {
         this.loadGridData();
     }
 
+    // loadGridData() {
+    //     this.gridConfig = this.getGridConfig();
+    //     if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
+    //         let params = {
+    //             dmDocumentPk: this.domain.documentBean.dmDocumentPk,
+    //             //businessUnit: this.userData.businessUnit
+    //         }
+
+    //         this.dmAssociatedCustomersService.getAssoCustList(params).then(data => {
+    //             if(data.message) {
+    //                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+    //                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //             } else {
+    //                 if(data!= null) {
+    //                     this.gridData = data;
+    //                 } else {
+    //                     this.gridData = [];
+    //                 }
+    //             }
+    //         })
+    //     }
+    // }
+
     loadGridData() {
         this.gridConfig = this.getGridConfig();
-        if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
-            let params = {
-                dmDocumentPk: this.domain.documentBean.dmDocumentPk,
-                //businessUnit: this.userData.businessUnit
-            }
-
-            this.dmAssociatedCustomersService.getAssoCustList(params).then(data => {
-                if(data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if(data!= null) {
-                        this.gridData = data;
-                    } else {
-                        this.gridData = [];
-                    }
-                }
-            })
+        if(this.domain.dmData.customers){
+            this.gridData = this.domain.dmData.customers;
         }
     }
 

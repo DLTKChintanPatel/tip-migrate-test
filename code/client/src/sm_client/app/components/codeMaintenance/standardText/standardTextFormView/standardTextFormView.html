@@ -123,7 +123,18 @@
                         </div>
                     </div>
                     <div class="col-sm-3">
-                        
+                        <div class="row">
+                            <div class="col-sm-12 text-right">
+                                <label>{{vm.vari[0].CA_DISCREPANCY}}</label>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.appliesToCaDiscrepancyValue"></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 text-right">
+                                <label>{{vm.vari[0].CA_CAUSE}}</label>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.appliesToCaCauseValue"></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </fieldset>

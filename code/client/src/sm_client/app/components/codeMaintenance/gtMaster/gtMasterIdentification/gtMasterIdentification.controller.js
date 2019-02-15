@@ -1,4 +1,4 @@
-// LINT_TAG FCF6EFB9D8AF3ADAF8CF5C1B4743E2E3F7AC1CE41C72D5B52818E9850C92FDF7
+// LINT_TAG A20E84F9598757C1A30568B6E235047B4FA78872162DD6803FB5A84DF8ECA0AF
 'use strict';
 import GTMasterController from '../gtMaster.controller'
 
@@ -37,7 +37,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 self.saveData(self.record);
             }else{
                 self.warningMessage = self.vari[0].ENTER_CATEGORY_CODE;
-                this.warningMessOkClickAction = () => {
+                self.warningMessOkClickAction = () => {
                     setTimeout(() => { $('#category').focus(); }, 500);
                 }
                 angular.element('#warningMessGTMasterIdentification').modal('show');
@@ -47,10 +47,19 @@ class GTMasterIdentificationController extends GTMasterController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         });
         $scope.$on( 'CREATE_DATA', function ( ) {
-            self.record = [];
-             self.record = {
-                 businessUnit: self.userData.businessUnit,
-             }
+            self.record = {};
+            self.record.businessUnit = self.userData.businessUnit;
+            if(self.record && self.userData.gtData.gtTypeObj.autoSequenceToolnumbers == "T" && self.userData.gtData.gtTypeObj.forceAutoSequenceUse == "T") {
+                self.isToolNumDisabled = true;
+                if(self.userData.gtData.gtTypeObj.toolNumPrefix) {
+                    self.record.toolNum = self.userData.gtData.gtTypeObj.toolNumPrefix + '-';
+                } 
+                self.record.toolNum = self.record.toolNum + 'NEW';
+            } else if(self.userData.gtData.gtTypeObj && self.userData.gtData.gtTypeObj.autoSequenceToolnumbers == "T" && self.userData.gtData.gtTypeObj.forceAutoSequenceUse == "F") {
+                self.isToolNumDisabled = false;
+            }
+            self.record.gtype = self.userData.gtData.gtype;
+            self.record.stockRoom = self.userData.gtData.stockRoom;
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);

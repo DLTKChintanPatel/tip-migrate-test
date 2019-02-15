@@ -1,11 +1,11 @@
-// LINT_TAG AA3FEA8B610DE3EA78355113A18B34490AD301394BFA1E737A4936716E8DCE05
+// LINT_TAG 9A66E2EF85299E7FBA2B19D1CCB5B4DA999F4B121EC6A2960DF4083A5893F222
 'use strict';
 import $log from 'hlog';
 import DMTaskPlanTemplateController from './dmTaskPlanTemplate.controller';
 
 class DMTaskPlanTemplateStateController extends DMTaskPlanTemplateController{
-      constructor(dataService, dmtaskplantemplatedomain,dmtaskplantemplateservice, $state, $stateParams, $q, $scope, $timeout){
-        super('dmTaskPlanTemplate', dataService, dmtaskplantemplatedomain,dmtaskplantemplateservice, $state, $stateParams, $q, $scope, $timeout);
+      constructor(dataService, dmTaskPlanTemplateService, $state, dmTaskPlanTemplateDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('dmTaskPlanTemplate', dmTaskPlanTemplateService, dataService, $state, dmTaskPlanTemplateDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
     }   
