@@ -1,4 +1,4 @@
-// LINT_TAG DC18D86B7BBC94E70B107A4B8161255EC51FB442E830B0D533EB144C570073F2
+// LINT_TAG 80F4E5C0D0998B504A57515F8493C2463377AA433B6FB645160DB78EC29F03DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -522,7 +522,6 @@ public class DMDocumentController {
 
     @RequestMapping(value = "/dm/saveOrUpdateDmDocument", method = RequestMethod.PUT)
     public DmDcoumentManagementResponseDTO saveOrUpdateDmDocument(@RequestBody DmDocumentManagementRequestDTO request) throws Throwable {
-        ResultDTO response = new ResultDTO();
         DmDcoumentManagementResponseDTO dmDocument = null;
         try {
             if (request != null) {
@@ -530,9 +529,9 @@ public class DMDocumentController {
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new ResultDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            dmDocument = new DmDcoumentManagementResponseDTO();
+            dmDocument.setMessage(e.getMessage());
+            dmDocument.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return dmDocument;
     }

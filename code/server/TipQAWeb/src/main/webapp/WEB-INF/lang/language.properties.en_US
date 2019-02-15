@@ -9240,7 +9240,7 @@ ENTER_START_END = Please enter a Starting and Ending Date before continuing
 END_BEFORE_START = Date Ending cannot be before Date Starting
 ENTER_PART_NUMBER = Please enter a Part Number
 DOCUMENT_REVIEW_DATE = Document Review Date
-ONE_MORE_OPEN_NC_EXIST_SN_ASSOCIATED_WO =
+ONE_MORE_OPEN_NC_EXIST_SN_ASSOCIATED_WO = 
 DOCUMENT_REVIEW_DATE = Document Review Date
 PRODUCT_TAB = Product Tab
 COMPLAINT_TAB = Complaint Tab
@@ -9323,3 +9323,7 @@ CA_DISCREPANCY = CA Discrepancy Tab
 CA_CAUSE = CA Cause Tab
 APPLIES_TO_CA_DISCREPANCY = Applies to CA Discrepancy Tab
 APPLIES_TO_CA_CAUSE = Applies to CA Cause Tab
+TRAIN_CLASS_GROUP = - Training Class -DELETE_CONFIGURATION = Delete Configuration
+AUTO_LINK = Auto-Link
+ASSOCIATED_KEYS = Associated Keys
+DUPLICATE_DM_DOCUMENT = Duplicate Dm Document

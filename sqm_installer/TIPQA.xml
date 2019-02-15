@@ -1205,7 +1205,7 @@ SMPP_PASSWORD = ${smppPassword}
             <file>${catalinaDir}\TipQAWeb.xml</file>
             <insertAt>beginning</insertAt>
             <text>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;Context docBase="${installdir}\TipQAWeb" path="/TipQAWeb"&gt;
+&lt;Context docBase="${installdir}\TipQAWeb.war" path="/TipQAWeb"&gt;
 	&lt;Resource name="jdbc/tipqa"
 		auth="Container"
 		factory="com.tiptech.tipqadatamodel.util.EncryptedDataSourceFactory"
@@ -1249,7 +1249,7 @@ SMPP_PASSWORD = ${smppPassword}
             <file>${catalinaDir}\TipQAWeb.xml</file>
             <insertAt>beginning</insertAt>
             <text>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;Context docBase="${installdir}\TipQAWeb" reloadable="true" path="/TipQAWeb"&gt;
+&lt;Context docBase="${installdir}\TipQAWeb.war" reloadable="true" path="/TipQAWeb"&gt;
 	&lt;Resource name="jdbc/tipqa"
 		auth="Container"
 		factory="com.tiptech.tipqadatamodel.util.EncryptedDataSourceFactory"
