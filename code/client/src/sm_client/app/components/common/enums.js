@@ -1,4 +1,4 @@
-// LINT_TAG 2EF9D7A5C1EF7E63EFFC095883D376873041A0E912A98177DBE85811A77D3628
+// LINT_TAG BCB615A5C7987CC842213C9929150C5D3698E22F4CCC7CA57EFFDF544852611D
 'use strict';
 
 class Enums {
@@ -880,6 +880,8 @@ class Enums {
         this.CH_TYPE_REL_PROCESS_REPORT_TYPE_GRID_GENERIC_NAME = 'chTypeRelProcessReportTypeGridGenericName';
         this.CH_TYPE_REL_PRODUCT_GROUP_GRID_CONTAINER = 'chTypeRelProductGroupGridContainer';
         this.CH_TYPE_REL_PRODUCT_GROUP_GRID_GENERIC_NAME = 'chTypeRelProductGroupGridGenericName';
+        this.CH_TYPE_REL_PROGRAM_CODE_GRID_CONTAINER = 'chTypeRelProgramCodeGridContainer';
+        this.CH_TYPE_REL_PROGRAM_CODE_GRID_GENERIC_NAME = 'chTypeRelProgramCodeGridGenericName';
 
         this.DM_ESCALATION_LIST_GRID_CONTAINER = "dmEscalationListGridContainer";
         this.DM_ESCALATION_LIST_GENERIC_NAME = "dmEscalationListGenericName";
@@ -900,6 +902,10 @@ class Enums {
         
         this.DM_VOID_DOCUMENT_LIST_GRID_CONTAINER = "dmVoidDocumentListGridContainer";
         this.DM_VOID_DOCUMENT_LIST_GRID_GENERIC_NAME = "dmVoidDocumentListGenericName";
+        this.DM_TASK_TEMPLATE_UPPER_LIST_GRID_CONTAINER = "dmTaskTemplateUpperListGridContainer";
+        this.DM_TASK_TEMPLATE_UPPER_LIST_GENERIC_NAME = "dmTaskTemplateUpperListGenericName";
+        this.DM_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER = "dmTaskTemplateLowerListGridContainer";
+        this.DM_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME = "dmTaskTemplateLowerListGenericName";
     }
 }
 

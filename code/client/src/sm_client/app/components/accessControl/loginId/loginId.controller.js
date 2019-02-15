@@ -2,6 +2,8 @@
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
+import { openPersonnelIdFindForm } from '../../common/personnelIdFindForm/personnelIdFindForm.controller';
+
 
 class LoginIdController extends ComponentController {
     constructor ( name, dataService, loginIdDomain, loginIdService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -306,7 +308,8 @@ class LoginIdController extends ComponentController {
             acIds: acIdsToSave,
             addedCountryCodeList:  countryCodeToAdd,
             deletedCountryCodeList: countryCodeToDelete,
-            currentBusinessUnit: currentBusinessUnitToSave
+            currentBusinessUnit: currentBusinessUnitToSave,
+            isPersonnelIdRecordModified: this.isPersonnelIdRecordModified
         }
 
         if(this.domain.isCreatingNew) {
@@ -341,7 +344,15 @@ class LoginIdController extends ComponentController {
                                     self.activateDuplicateLoginIdRecord.call(self);
                                 }
                             });
-                    } else {
+                    } else if(message === "A_PERSONNEL_MASTER_RECORD_WITH_SAME_LOGIN_ID") {
+                        self.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if(response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    self.activatePersonnelIdModified.call(self);
+                                }
+                            });
+                    }
+                    else {
                         self.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     if(erroneousTab) {
@@ -371,6 +382,7 @@ class LoginIdController extends ComponentController {
                     self.domain.addedCountryCodeList = [];
                     self.domain.deletedCountryCodeList = [];
                     self.resetEditStatus.call(self);
+                    self.isPersonnelIdRecordModified = null;
                 }
             })
         }
@@ -480,6 +492,11 @@ class LoginIdController extends ComponentController {
         }
     }
 
+    activatePersonnelIdModified(){
+        this.isPersonnelIdRecordModified = true;
+        this.saveLoginIdData();
+    }
+
     clearPreserveRecords() {
         this.domain.preserveCurrentSelectedLoginIdDetail = {};
         this.domain.preserveLoginIdCountryCodeGridData = {};
@@ -492,6 +509,7 @@ class LoginIdController extends ComponentController {
         this.domain.currentBusinessUnitDataModified = false;
         this.domain.loginIdDataModified = false;
         this.domain.countryCodeDataModified = false;
+        this.isPersonnelIdRecordModified = null;
     }
 
     updateloginIdGridData () {
@@ -572,6 +590,7 @@ class LoginIdController extends ComponentController {
 
     setRecord(record){
         this.domain.currentSelectedLoginIdRecord = record;
+        this.isPersonnelIdRecordModified = null;
         this.Scope.$broadcast('LOGIN_ID_RECORD_CHANGED');
     }
 
@@ -678,6 +697,55 @@ class LoginIdController extends ComponentController {
 
         return !(freeSwitchableStates.includes(leavingState) && freeSwitchableStates.includes(goingToState));
     }
+
+    openPersonnelIdFindFormModal(){
+        angular.element("#personnelIdQuery").modal("show");
+        openPersonnelIdFindForm(this,false);
+    }
+
+    personnelIdFindFormGridClickOK(selectedRowData){
+        if(selectedRowData){
+            this.domain.currentSelectedLoginIdDetail.personnelId = selectedRowData.personnelId
+            this.domain.loginIdDataModified = true;
+            this.dataModified()
+        }
+        setTimeout(function(){$("#personnelIdFld").focus()},200);
+    }
+
+
+    personnelIdValidate(){
+        if(this.domain.currentSelectedLoginIdDetail && this.domain.currentSelectedLoginIdDetail.personnelId){
+            let params ={
+                businessUnit: this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit,
+                personnelId: this.domain.currentSelectedLoginIdDetail.personnelId
+            }
+            this.dataService.validatePersonnelId(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessage = this.vari[0][data.data.message]? this.vari[0][data.data.message]: data.data.message;
+                    angular.element('#loginIdModal').modal( 'show' );
+                }
+                else{
+                    this.personnelIdRecord = data.data.personnelMasterRecord;
+                    this.updateLoginIdRecord();
+                }
+            })
+        }
+    }
+
+    updateLoginIdRecord(){
+        this.domain.currentSelectedLoginIdDetail.firstname = this.personnelIdRecord.firstname? this.personnelIdRecord.firstname: this.domain.currentSelectedLoginIdDetail.firstname;
+        this.domain.currentSelectedLoginIdDetail.lastname = this.personnelIdRecord.lastname? this.personnelIdRecord.lastname: this.domain.currentSelectedLoginIdDetail.lastname;
+        this.domain.currentSelectedLoginIdDetail.firstInitial = this.personnelIdRecord.firstInitial? this.personnelIdRecord.firstInitial : this.domain.currentSelectedLoginIdDetail.firstInitial;
+        this.domain.currentSelectedLoginIdDetail.phoneExtension = this.personnelIdRecord.phoneExtension ? this.personnelIdRecord.phoneExtension : this.domain.currentSelectedLoginIdDetail.phoneExtension;
+        this.domain.currentSelectedLoginIdDetail.phone = this.personnelIdRecord.phone? this.personnelIdRecord.phone : this.domain.currentSelectedLoginIdDetail.phone;
+        this.domain.currentSelectedLoginIdDetail.email = this.personnelIdRecord.email? this.personnelIdRecord.email : this.domain.currentSelectedLoginIdDetail.email;
+        this.domain.currentSelectedLoginIdDetail.inspStampId = this.personnelIdRecord.inspStampId? this.personnelIdRecord.inspStampId : this.domain.currentSelectedLoginIdDetail.inspStampId;
+        this.domain.currentBusinessUnitDetail.deptNum = this.personnelIdRecord.deptNum? this.personnelIdRecord.deptNum : this.domain.currentBusinessUnitDetail.deptNum;
+        this.domain.currentBusinessUnitDataModified = this.personnelIdRecord.deptNum ? true: false;
+        this.isPersonnelIdRecordModified = false;
+    }
+
+    //TODO for Personnel ID FindForm
 
     cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );

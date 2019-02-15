@@ -1,9 +1,10 @@
-// LINT_TAG D6ADB1CBC823A5B0C539C9096D50099C58AF83F79439741C56475A3F81FC457B
+// LINT_TAG 6E69317BE64DEBEE81C91F746429BB0F3E779325C8A17B95CA4231C3B7A147DB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
+var childScope = {};
 var multiSelect = false;
 //TODO Not used as of 4/6/2018, remove this all if still not used in a year.
 
@@ -15,8 +16,37 @@ class DmTaskCodeFindFormController {
         this.taskCodeListGridContainer = 'taskCodeListGridContainer'
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        childScope = this;
         this.initialize();
 
+        $scope.checkBoxToggled = function (e) {
+            $log.info(e);
+            if (e.value == undefined) {
+                /**
+                 * Return - in this case, else we get into a loop
+                 *  and go out of stack.
+                 */
+                return;
+            }
+            if (e.previousValue) {
+                /** Handles the case when the previous value is true */
+                $("#" + e.element.context.id).dxCheckBox({
+                    "value": false
+                });
+            } else {
+                if (e.previousValue === false) {
+                    /** Handles the case when the previous value is defined and is false */
+                    $("#" + e.element.context.id).dxCheckBox({
+                        "value": undefined
+                    });
+                } else {
+                    /** Handles the case when the previous value is undefined */
+                    $("#" + e.element.context.id).dxCheckBox({
+                        "value": true
+                    });
+                }
+            }
+        };
 
         this.taskCodeAttachSettings = {
             "isViewOnly": true,
@@ -67,6 +97,7 @@ class DmTaskCodeFindFormController {
             taskDesc: this.findForm.taskDesc,
             rStatus: "A",
             businessUnit: this.userData.businessUnit,
+            appliesToDM: this.findForm.appliesToDM == false ? 'F' : (this.findForm.appliesToDM == true ? 'T' : null)
         };
         this.dataService.getDMTaskCode(params).then(data => {
             if (data.data.message) {
@@ -184,7 +215,7 @@ class DmTaskCodeFindFormController {
 
 }
 
-export function openDmTaskCodeFindForm(pageScope, selectionModeMultiple) {
+export function openDmTaskCodeFindForm(pageScope, selectionModeMultiple, fromDmModule) {
     angular.element('#taskCodeQuery').trigger('click');
     
     parentScope = pageScope;
@@ -198,8 +229,11 @@ export function openDmTaskCodeFindForm(pageScope, selectionModeMultiple) {
     } else {
         multiSelect = false;
     }
-
-    angular.element('#findtaskCodeQuery').trigger('click');
+    childScope.fromDmModule = fromDmModule;
+    if (fromDmModule) {
+        childScope.findForm.appliesToDM = true;
+    }
+    angular.element('#fndtaskCodeQuery').trigger('click');
 }
 
 export default DmTaskCodeFindFormController;

@@ -4,19 +4,20 @@
             <label>{{vm.vari[0].TASK_PLAN_TEMPLATE_NAME}}</label>
         </div>
         <div class="col-sm-6 col-md-3 col-lg-3">
-            <input type="text" class="form-control" ng-model="vm.dataObject.templateName" ng-disabled="vm.disabledUpperDataField || vm.domain.screenIsViewOnly" capitalize="true">
+            <input type="text" class="form-control" ng-model="vm.record.templateName" ng-disabled="!vm.domain.newRecord"
+                capitalize="true">
         </div>
         <div class="col-sm-6 col-md-1 col-lg-1">
             <label>{{vm.vari[0].REVISED_BY}}</label>
         </div>
         <div class="col-sm-6 col-md-2 col-lg-2">
-            <input type="text" class="form-control" ng-model="vm.dataObject.whoModified" readonly>
+            <input type="text" class="form-control" ng-model="vm.record.whoModified" readonly>
         </div>
         <div class="col-sm-6 col-md-1 col-lg-1">
             <label>{{vm.vari[0].DATE_REVISED}}</label>
         </div>
         <div class="col-sm-6 col-md-2 col-lg-2">
-            <input type="date" class="form-control" ng-model="vm.dateModified" readonly>
+            <input type="text" class="form-control" ng-model="vm.record.dateModified" readonly>
         </div>
     </div>
     <div class="row">
@@ -24,35 +25,37 @@
             <label>{{vm.vari[0].DESCRIPTION}}</label>
         </div>
         <div class="col-sm-9 col-md-6 col-lg-6">
-            <input ng-change="vm.updateTemplateDesc()" type="text" class="form-control" ng-disabled="vm.domain.screenIsViewOnly" ng-model="vm.dataObject.templateDesc">
+            <input ng-change="vm.valueChanged()" type="text" class="form-control" ng-disabled="vm.isFieldReadOnly()"
+                ng-model="vm.record.templateDesc">
         </div>
         <div class="col-sm-6 col-md-4 col-lg-4">
-            <div class="active-box">
-            <div dx-check-box='{value: true}' ng-model="vm.dataObject.appliesToDM"></div><label> {{vm.vari[0].APPLIES_TO_DM}}</label>
+            <div dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"}, text: vm.vari[0].APPLIES_TO_DM}'
+                ng-model="vm.record.appliesToDM" ng-change="vm.valueChanged()" class="dx-check-box-font-fix">
+            </div>
         </div>
     </div>
-    </div>
-    <hr/>
+    <hr />
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.domain.screenIsViewOnly || vm.disabledLowerDataField" ng-click="vm.openTaskCodeFindForm()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="!vm.canInsert()" ng-click="vm.openInsertMultiple()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.taskCodeDataEdited == true || vm.domain.screenIsViewOnly || vm.disabledLowerDataField || !vm.dataObject"
-                    ng-click="vm.addTaskCodeData()">
+                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i
+                        class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canInsert()" ng-click="vm.createNewRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.taskCodeDataEdited == true  || vm.domain.screenIsViewOnly || vm.disableDeleteButton || vm.disabledLowerDataField || !vm.dataObject"
-                    ng-click="vm.deleteTaskCodeData()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="!vm.canDelete()" ng-click="vm.openDeleteConfirmModal()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.taskCodeDataEdited == false || vm.domain.screenIsViewOnly || vm.disabledLowerDataField || !vm.dataObject"
-                    ng-click="vm.saveTaskCodeData()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.canSaveOrCancel()" ng-click="vm.saveChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.taskCodeDataEdited == false || vm.domain.screenIsViewOnly || vm.disabledLowerDataField || !vm.dataObject"
-                    ng-click="vm.rowCancelChanges()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.canSaveOrCancel()" ng-click="vm.cancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
@@ -60,56 +63,51 @@
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <tipgrid gridcontainer="vm.gridListContainer" gridconfig="vm.gridListConfig" results="vm.templateTaskCodeGridData" selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridContainer]"
+            <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.gridListData"
+                stategenericname="vm.genericName" selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridContainer]"
                 lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick" deletestate="vm.onGridConfigDeleteClick"
                 pagescope="vm"></tipgrid>
         </div>
     </div>
-    <div class="row">
-        <div class="col-xs-12">
-            <label>{{vm.vari[0].DISP_TASK_INSTR}}</label>
+    <fieldset class="scheduler-border">
+        <legend class="scheduler-border">{{vm.vari[0].TASK_INSTRUCTIONS}}</legend>
+        <div class="row">
+            <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
+                <div contenteditable="true" ng-change="vm.updateText()" ng-disabled="!vm.canEditMemo()" id="templateText"
+                    class="form-control textarea-smaller" rows="3" ng-model="vm.templateText" style="height: 84px"></div>
+            </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
-            <textarea ng-change="vm.updateText()" ng-disabled="vm.domain.screenIsViewOnly == true || vm.disabledLowerDataField" id="instructionsMemo" class="form-control textarea-smaller"
-                rows="7" ng-model="vm.taskCodeNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+        <div class="row">
+            <div class="col-sm-12 col-md-12 col-lg-12">
+                <attachmentbar settings="vm.taskCodeAttachSettings" save-parent="vm.saveAttachments(attachmentGrp)"
+                    ng-disabled="vm.domain.screenIsViewOnly == true || vm.disabledLowerDataField"></attachmentbar>
+            </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-sm-12 col-md-12 col-lg-12">
-            <attachmentbar settings="vm.taskCodeAttachSettings" save-parent="vm.saveAttachments(attachmentGrp)" ng-disabled="vm.domain.screenIsViewOnly == true || vm.disabledLowerDataField"></attachmentbar>
-        </div>
-    </div>
+    </fieldset>
 </div>
 
 <!-- Find Form -->
 <tipdmtaskcodefindform lang="vm.vari[0]" pagescope="vm"></tipdmtaskcodefindform>
-<!-- <tipdmcategoryfindform lang="vm.vari[0]" pagescope="vm"></tipdmcategoryfindform> -->
-<!-- General Warning -->
-<div class="modal" id="taskCodeDataWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
+<tipreassigneefindform lang="vm.vari[0]" pagescope="vm"></tipreassigneefindform>
 
-<!-- General routing yes model -->
-<div class="modal" id="yesNoTaskCodeWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+
+<!-- CM Delete Warning -->
+<div class="modal" id="dmWarningMemo" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
+            <div class="modal-header text-center">
+                {{vm.vari[0].UPDATE_MEMO_TEXT}}
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.modelClickYes()" data-dismiss="modal">{{vm.vari[0].YES}}</button>
+            <div class="modal-body text-center">
+                <h3 class="text-center">
+                    {{vm.vari[0].TASK_INSTRUCTIONS}}
+                </h3>
+                {{vm.vari[0].REPLACE_DESCRIPTION_TEXT_WITH_NEW_TASK_INSTRUCTION}}
+            </div>
+            <div class="modal-footer text-center">
+                <button type="button" class="btn btn-primary" ng-click="vm.replaceText()">{{vm.vari[0].REPLACE}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.appendText()">{{vm.vari[0].APPEND}}</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 2FD867FC2F707F85608FD4636950731559E8DDFAFCA9AFC12B5B2E80F6B0973
+// LINT_TAG 9EAA97A54277760DB6FDEC22612CDEFC8C69F0F0DFF997A01C30C9C5235A6B53
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,28 +11,28 @@ import 'angular-ui-sortable';
 import dmTaskPlanTemplateQuery from './dmTaskPlanTemplateQuery/dmTaskPlanTemplateQuery';
 import dmTaskPlanTemplateList from './dmTaskPlanTemplateList/dmTaskPlanTemplateList';
 import dmTaskPlanTemplateResult from './dmTaskPlanTemplateResult/dmTaskPlanTemplateResult';
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 
 
-
-let dmTaskPlanTemplate = angular.module( 'app.dmtaskplantemplate', [
-    'ui.router',
-    'ui.bootstrap',
-    dmTaskPlanTemplateList.name,
-    dmTaskPlanTemplateQuery.name,
-    dmTaskPlanTemplateResult.name
-    
-] )
-    .config( ( $stateProvider, $urlRouterProvider )=>{
-        $urlRouterProvider.otherwise( '/' );
+let dmTaskPlanTemplate = angular.module('app.dmtaskplantemplate', [
+        'ui.router',
+        'ui.bootstrap',
+        dmTaskPlanTemplateList.name,
+        dmTaskPlanTemplateQuery.name,
+        dmTaskPlanTemplateResult.name,
+        messageDialogBox.name
+    ])
+    .config(($stateProvider, $urlRouterProvider) => {
+        $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state( 'app.dmtaskplantemplate', {
+            .state('app.dmtaskplantemplate', {
                 "abstract": true,
-                "url":      '/dmtaskplantemplate',
+                "url": '/dmtaskplantemplate',
                 "template": '<dmtaskplantemplate></dmtaskplantemplate>'
-            } );
-    } )
-    .directive( 'dmtaskplantemplate', dmTaskPlanTemplateComponent )
-    .factory( 'dmtaskplantemplatedomain', dmTaskPlanTemplateDomain.factory )
-    .factory( 'dmtaskplantemplateservice', dmTaskPlanTemplateService.factory );
+            });
+    })
+    .directive('dmtaskplantemplate', dmTaskPlanTemplateComponent)
+    .factory('dmTaskPlanTemplateDomain', dmTaskPlanTemplateDomain.factory)
+    .factory('dmTaskPlanTemplateService', dmTaskPlanTemplateService.factory);
 export default dmTaskPlanTemplate;

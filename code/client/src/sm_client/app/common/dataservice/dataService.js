@@ -2238,6 +2238,18 @@ class DataService {
         return this.doPut('ch/deleteChTypeToSource', params);
     }
 
+    getChTypeToComplaintCodeList(params){
+        return this.doPut('/ch/getChTypeToComplaintList', params);
+    }
+
+    saveUpdateChTypeToComplaintCode(params){
+        return this.doPut('/ch/saveUpdateChTypeToComplaint', params);
+    }
+
+    deleteChTypeToComplaintCode(params){
+        return this.doPut('/ch/deleteChTypeToComplaint', params);
+    }
+
     getChTypeToProcessReportTypeList(params) {
         return this.doPut('ch/getChTypeToProcessReportTypeList', params);
     }
@@ -2249,8 +2261,6 @@ class DataService {
     deleteChTypeToProcessReportType(params) {
         return this.doPut('ch/deleteChTypeToProcessReportType', params);
     }
-
-    
 
     getChTypeToProductGroupList(params) {
         return this.doPut('ch/getChTypeToProductGroupList', params);
@@ -2264,7 +2274,17 @@ class DataService {
         return this.doPut('ch/deleteChTypeToProductGroup', params);
     }
 
+    getChTypeToProgramList(params) {
+        return this.doPut('ch/getChTypeToProgramList', params);
+    }
 
+    saveUpdateChTypeToProgram(params) {
+        return this.doPut('ch/saveUpdateChTypeToProgram', params);
+    }
+
+    deleteChTypeToProgram(params) {
+        return this.doPut('ch/deleteChTypeToProgram', params);
+    }
 
     getAllocatedBasedOnLetterForProduct(params) {
         return this.doPut('ch/getChSerialMasterFromChSerialProduct', params);
@@ -5260,13 +5280,6 @@ class DataService {
    saveDmCategoryData(params) {
         return this.doPut('dm/updateDMCategory', params);
     }
-    saveKeywodFormView(params) {
-        return this.doPut('dm/updateKeyword', params);
-    }
-
-    saveUpdateCustomerContact(params) {
-        return this.doPut("dm/updateKeyword", params);
-    }
 
     saveUpdateDMTaskCode( params ){
         return this.doPut( 'cm/updateDMTaskCode', params );
@@ -5282,6 +5295,14 @@ class DataService {
 
     getKeywordList( params ){
         return this.doPut('dm/getGKeyword', params);
+    }
+
+    deleteOrReactivateKeywordRecord(params){
+        return this.doPut('dm/deleteKeywordRecord', params);
+    }
+
+    saveKeywodFormView(params) {
+        return this.doPut('dm/updateKeyword', params);
     }
 
     queryDmDocument(params) {
@@ -6346,6 +6367,10 @@ class DataService {
         return this.doPut('tm/getTmPersonnelMasterQueryList', params);
     }
 
+    queryPersonnelMaster(params) {
+        return this.doPut('tm/queryPersonnelMaster', params);
+    }
+
     queryTmCourseTemplate(params) {
         return this.doPut('tm/queryCourseTemplate', params);
     }
@@ -6462,6 +6487,14 @@ class DataService {
         return this.doPut('interface/deleteProfile', params);
     }
 
+    validatePersonnelId(params){
+        return this.doPut('validate/personnelId', params);
+    }
+
+    findPersonnelIdList(params){
+        return this.doPut('find/getPersonnelIdList', params);
+    }
+
     getDMCatToApprovalList(params) {
         return this.doPut('dm/getDMCatToApprovalList', params);
     }
@@ -6482,6 +6515,30 @@ class DataService {
 
     getDmRecord(params) {
         return this.doPut('dm/get', params);
+    }
+
+    getGTaskPlanTemplateUpperList(params) {
+        return this.doPut('g/getGTaskPlanTemplateUpperList', params);
+    }
+
+    getGTaskPlanTemplateLowerList(params) {
+        return this.doPut('g/getGTaskPlanTemplateLowerList', params);
+    }
+
+    saveOrUpdateGTaskPlanTemplateUpper(params) {
+        return this.doPut('g/saveOrUpdateGTaskPlanTemplateUpper', params);
+    }
+
+    saveOrUpdateOrDeleteGTaskPlanTemplateLowerList(params) {
+        return this.doPut('g/saveOrUpdateOrDeleteGTaskPlanTemplateLowerList', params);
+    }
+
+    getMrpTypes() {
+        return this.doPut('interface/getMrpTypes');
+    }
+
+    geMrpVersions(params) {
+        return this.doPut('interface/getMrpVersions', params);
     }
 
     static factory($q, $http, restService) {
