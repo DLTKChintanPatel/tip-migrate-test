@@ -1,4 +1,4 @@
-// LINT_TAG 2E4C18515B0BB6726AA8EA8E3CC376465F4ACA2EBADB1E41291D722F8D416E0D
+// LINT_TAG 4B8E5DBDA15DDBB67C394C2B8282098F00B6157D2AA42A09C57C472785CC3D53
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6463,6 +6463,10 @@ class DataService {
         return this.doPut('cm/cloneDataExport', params);
     }
 
+    cloneDataImport(params) {
+        return this.doPut('cm/cloneDataImport', params);
+    }
+
     checkRepairOrderClose(params) {
         return this.doPut('cm/checkRepairOrderClose', params);
     }
@@ -6540,6 +6544,12 @@ class DataService {
     geMrpVersions(params) {
         return this.doPut('interface/getMrpVersions', params);
     }
+
+    testDbConnection(params) {
+        return this.doPut('interface/testDbConnection', params);
+    }
+
+
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
