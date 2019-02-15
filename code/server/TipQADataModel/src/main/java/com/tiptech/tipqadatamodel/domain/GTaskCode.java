@@ -1,4 +1,4 @@
-// LINT_TAG C507E9DD29EB8AA58B7E2240DBE60C22009736DAF68A31D915238980A87B562C
+// LINT_TAG 4AA8A26024DFAB13D49292C8F905915B4D0780AFFF77863C2D6D25B36084A9F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,11 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
 
 /**
  *
@@ -23,6 +27,10 @@ public class GTaskCode extends DomainBase {
      private String appliesToDM;
      private String taskPlanCompletion;
      private String stringTaskPlanMtsn;
+    private String whoModified;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date dateModified;
 
     public GTaskCode() {
     }
@@ -49,7 +57,21 @@ public class GTaskCode extends DomainBase {
        this.stringTaskPlanMtsn = stringTaskPlanMtsn;
     }
 
-    
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
 
     public String getTaskCode() {
         return taskCode;

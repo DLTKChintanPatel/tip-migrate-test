@@ -1,4 +1,4 @@
-// LINT_TAG 30C4EDD470C1DB91D0F74FA8E43E6CC15C1B1C927A6128E24F8ABB0DEF4CA43
+// LINT_TAG 27492555AF96873E18BB6BB34382FC6E5CCF525547CC912BC96B4D07643CD025
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
@@ -168,7 +168,7 @@ public class TablesNameDAO {
 
     }
     
-    public MultiKeyMap readCSVSaveToDatabse(File file, String businessUnit, Map<String, String> parentTables, MultiKeyMap childTables, MultiKeyMap oldNewDataMap, Boolean okToProcess) {
+    public MultiKeyMap readCSVSaveToDatabse(File file, String businessUnit, Map<String, String> parentTables, MultiKeyMap childTables, Map<String, String> sequenceOnlyTables, MultiKeyMap oldNewDataMap, Boolean okToProcess) {
         SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
         
         try (Connection connection = sessionImpl.connection()){
@@ -218,7 +218,13 @@ public class TablesNameDAO {
             while (rset.next()) {
                 numRecords++;
             }
+            //We want to skip some table for now.  For G_DASHBOARD_VALUE_TO_DRILLDOWN, the linking tables do not have business unit,
+            //so we are not currenlty pulling the linked data.  G_AGENT_STATUS_V is a view, so does not need to be udpated.
+            //The G_UI tables do not need to be inserted for now.  When we do decide to add these, we need to figure out how to update
+            //the ELEMENT_ID or we need to change the index on the G_UI_ELEMENTS table.
+            //We process G_SKILL_LEVEL_OVERRIDE after all the other tables which is why we are checking the okToProcess flag for that one.
             if ((numRecords > 0) || ("G_DASHBOARD_VALUE_TO_DRILLDOWN".equals(tableName)) || ("G_AGENT_STATUS_V".equals(tableName)) || 
+                    ("G_UI_ELEMENTS".equals(tableName)) || ("G_UI_ELEMENTS_REVISIONS".equals(tableName)) || 
                     (("G_SKILL_LEVEL_OVERRIDE".equals(tableName)) && !okToProcess)) {
                 rset.close();
                 stmt.close();
@@ -286,10 +292,23 @@ public class TablesNameDAO {
                     }
                     
                     if(columnWithTrigger.equals(columnName)){
+                        int primaryKeyValue = 0;
+                        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                            String sequenceName = sequenceOnlyTables.get(tableName);
+                            if (sequenceName != null) {
+                                Statement sequenceStmt = connection.createStatement();
+                                ResultSet sequenceValue = sequenceStmt.executeQuery("SELECT " + sequenceName + ".NEXTVAL from dual");
+                                if (sequenceValue.next()) {
+                                    primaryKeyValue = sequenceValue.getInt(1);
+                                } 
+                                sequenceValue.close();
+                                sequenceStmt.close();
+                            }
+                        }
                         if (oraclePstmt != null){
-                            oraclePstmt.setInt(i, 0);
+                            oraclePstmt.setInt(i, primaryKeyValue);
                         } else {
-                            Pstmt.setInt(i, 0); 
+                            Pstmt.setInt(i, primaryKeyValue); 
                         }
                     }
                     else{
@@ -431,7 +450,8 @@ public class TablesNameDAO {
         Date dbDate = null;
         // Date dbDate=new SimpleDateFormat("MM/dd/yyyy").parse(date);
         // Date dbDate=new SimpleDateFormat("MM/dd/yyyy HH:mm").parse(date);
-        SimpleDateFormat formatter = new SimpleDateFormat("MM/dd/yyyy HH:mm", new Locale("es", "ES"));
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ENGLISH);
+        //SimpleDateFormat formatter = new SimpleDateFormat("MM/dd/yyyy HH:mm", new Locale("es", "ES"));
         //  dbDate=new SimpleDateFormat("yyyy-MM-dd H:mm:ss", new Locale("es", "ES")).parse(date);
         dbDate = formatter.parse(date);
 //        DateFormat df = new SimpleDateFormat("yyyy-MM-dd", Locale.US); 

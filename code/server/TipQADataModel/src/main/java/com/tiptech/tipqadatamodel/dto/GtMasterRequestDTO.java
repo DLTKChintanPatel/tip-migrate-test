@@ -1,4 +1,4 @@
-// LINT_TAG E240BD93D431F99F4E9F677B38681C8D5FF5E1596891EA99F2890C78A289E2B6
+// LINT_TAG 28DDE992BD7CF5B06C8C8A5CB9BE2F8481B90745EE6D600FBB4C7E748C5D40E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -167,6 +167,9 @@ public class GtMasterRequestDTO extends BaseDTO {
     private boolean isDeleting;
     private boolean isReactivating;
     private boolean userAcceptedAllWarnings;
+    private boolean isCommentUpdated;
+    private boolean isCommentText;
+    private boolean isAttachmentUpdated;
 
     /**
      * @return the toolNum
@@ -1828,6 +1831,30 @@ public class GtMasterRequestDTO extends BaseDTO {
 
     public void setUserAcceptedAllWarnings(boolean userAcceptedAllWarnings) {
         this.userAcceptedAllWarnings = userAcceptedAllWarnings;
+    }
+
+    public boolean isIsCommentUpdated() {
+        return isCommentUpdated;
+    }
+
+    public void setIsCommentUpdated(boolean isCommentUpdated) {
+        this.isCommentUpdated = isCommentUpdated;
+    }
+
+    public boolean isIsCommentText() {
+        return isCommentText;
+    }
+
+    public void setIsCommentText(boolean isCommentText) {
+        this.isCommentText = isCommentText;
+    }
+
+    public boolean isIsAttachmentUpdated() {
+        return isAttachmentUpdated;
+    }
+
+    public void setIsAttachmentUpdated(boolean isAttachmentUpdated) {
+        this.isAttachmentUpdated = isAttachmentUpdated;
     }
 
 }
