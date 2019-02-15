@@ -15,7 +15,6 @@ public class GeneralTabPage extends ApplicationKeywords {
 	private static final String tableHeader = "Table Header Xpath#xpath=//tr[contains(@class,'dx-header-row')]//div[contains(@class,'dx-datagrid-text-content')]";
 	private static final String tableRow = "List Table Rows#xpath=//tr[contains(@class,'dx-data-row')]";
 
-	//checking
 
 	public GeneralTabPage(BaseClass obj) {
 		super(obj);
@@ -25,7 +24,7 @@ public class GeneralTabPage extends ApplicationKeywords {
 	public void uploadAttachment(String option, String fieldValue, String warningPopup) {
 		String radioButton = "" + option + " radio Button name#xpath=//div[@id='pageContent']//div[@class='btn-group dropdown open']//label[normalize-space(text()) ='" + option + "']/preceding-sibling::input[@type='radio']";
 		String okButton = "" + fieldValue + " button#xpath=//div[@class='btn-group dropdown open']//fieldset//button[contains(text(),'" + fieldValue + "')]";
-		String yesButton = "" + warningPopup + " button#xpath=//button[contains(text(),'" + warningPopup + "')]";
+		//String yesButton = "" + warningPopup + " button#xpath=//button[contains(text(),'" + warningPopup + "')]";
 		String configButton = " Configuration button#xpath=//div[@class='btn-group dropdown open']/button[@id='attachment-management' and @title='Maintain Attachments']";
 
 		try {
