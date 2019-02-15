@@ -1,4 +1,4 @@
-// LINT_TAG FE630F10E962F05789D2BEBED5785E47E186C2E0935FB3F2167FBEC441EEAFF
+// LINT_TAG B6791BD328DF32AE11E14A6D8D3C4EED73DBD7BA89F474044D974D224B4708D2
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
@@ -13,7 +13,7 @@ class dmListController extends documentManagementController {
         this.dmListGridContainer = 'dmListGridContainer';
         this.dmListGenericName = this.enums.DOCUMENT_MANAGMENT_LIST_GENERIC_NAME;
         this.dmListService = dmListService;
-
+        this.domain = documentManagementdomain;
         this.qyeryButton = false;
 
         this.autoload = (this.domain.dmResults.length > 0 || this.passedQuery) ? false : true;
@@ -280,6 +280,7 @@ class dmListController extends documentManagementController {
                         // if (navigateToPage) {
                         //     self.navigateToIdentificationTab(rowData);
                         // }
+                        console.log(self.domain.dmData)
                     }
                 });
         }
