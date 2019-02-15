@@ -1,4 +1,4 @@
-// LINT_TAG 73C4294E77AF2E21638052598303D2925262A87B564EE9A6743267FA93025D86
+// LINT_TAG DD86DB3F422432F9CD546AFCEF99E91F3F6AF0211271217D670B355947E6BB11
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -189,6 +189,26 @@ public class TrainingManagementController {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "tm/queryPersonnelToSkillRel", method = RequestMethod.PUT)
+    public @ResponseBody
+    PersonnelToSkillRelationQueryResponseDTO queryPersonnelToSkillRel(@RequestBody QueryRequestDTO req) {
+        PersonnelToSkillRelationQueryResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = trainingManagementService.queryPersonnelToSkillRel(req);
+            } else {
+                response = new PersonnelToSkillRelationQueryResponseDTO();
+                response.setMessage("No request data received");
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new PersonnelToSkillRelationQueryResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
