@@ -1,4 +1,4 @@
-// LINT_TAG 139E05E5AEF5726EF48BA4F90B11A7DE232B64BD58EDC49EFA82E6FA8A67CB2E
+// LINT_TAG CF832A34AADBCF8AC1D8701DDE6BEB3E47158F04F2C0AC077FA08649F48AE6BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ public class CloneDataRequestDTO extends BaseDTO {
     private String connectionName;
     private String fieldName;
     private String fieldValue;
+    private String fileLocation;
 
     public String getConnectionName() {
         return connectionName;
@@ -38,7 +39,14 @@ public class CloneDataRequestDTO extends BaseDTO {
     public void setFieldValue(String fieldValue) {
         this.fieldValue = fieldValue;
     }
+
+    public String getFileLocation() {
+        return fileLocation;
+    }
+
+    public void setFileLocation(String fileLocation) {
+        this.fileLocation = fileLocation;
+    }
     
-    
-    
+       
 }

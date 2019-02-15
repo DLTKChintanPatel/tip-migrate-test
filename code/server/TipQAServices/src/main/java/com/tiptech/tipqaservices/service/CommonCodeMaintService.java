@@ -1,4 +1,4 @@
-// LINT_TAG FC158DD209C42647CFF1AE19963C0803F904E855E14BBC98C719531BD0085881
+// LINT_TAG 35041B55FC0197DFECE8BCB8DE1ABEC914B76D99870339ABFE1A8AC857A228C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -546,8 +546,10 @@ import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
+import java.io.File;
 import java.security.InvalidParameterException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import static java.util.Objects.isNull;
@@ -4855,9 +4857,29 @@ public class CommonCodeMaintService {
         
         MultiKeyMap oldNewDataMap = new MultiKeyMap();
         
-        tablesNameDAO.readCSVSaveToDatabse("RI_CRIT_ATTACH", "MWI", parentTables, childTables, oldNewDataMap);
-        tablesNameDAO.readCSVSaveToDatabse("DM_CATEGORY", "MWI", parentTables, childTables, oldNewDataMap);
-        tablesNameDAO.readCSVSaveToDatabse("DM_CATEGORY_EXT", "MWI", parentTables, childTables, oldNewDataMap);
+        String folderName = request.getFileLocation();
+        String businessUnit = request.getFieldValue();
+        
+        File folder = new File(folderName);
+        File[] listOfFiles = folder.listFiles();
+        Arrays.sort(listOfFiles);
+        
+        Boolean gSkillLevelOverrideExists = false;
+        File gSkillLevelOverrideFile = null;
+        String fileName = "";
+        
+        for (int i = 0; i < listOfFiles.length; i++) {
+            tablesNameDAO.readCSVSaveToDatabse(listOfFiles[i], businessUnit, parentTables, childTables, oldNewDataMap, false);
+            fileName = listOfFiles[i].getName();
+            if ("G_SKILL_LEVEL_OVERRIDE.csv".equals(fileName)) {
+                gSkillLevelOverrideExists = true;
+                gSkillLevelOverrideFile = listOfFiles[i];
+    }
+        }
+        if ((gSkillLevelOverrideExists) && (gSkillLevelOverrideFile != null)) {
+            tablesNameDAO.readCSVSaveToDatabse(gSkillLevelOverrideFile, businessUnit, parentTables, childTables, oldNewDataMap, true);            
+        }
+        
     }
 
     @Transactional
