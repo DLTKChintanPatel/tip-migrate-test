@@ -110,6 +110,7 @@ public class QueryPage extends ApplicationKeywords {
 		}
 		catch (Exception e) {
 			// TODO: handle exception
+			testStepFailed("Values in supplier table is empty");
 			e.printStackTrace();
 		}
 	}
@@ -173,6 +174,7 @@ public class QueryPage extends ApplicationKeywords {
 		}
 		catch (Exception e) {
 			// TODO: handle exception
+			testStepFailed("Data in grid Supplier Master is fail to display");
 			e.printStackTrace();
 		}
 	}

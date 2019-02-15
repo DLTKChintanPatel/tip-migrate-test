@@ -43,8 +43,9 @@ public class SM_REQN_1548 extends ApplicationKeywords {
 		supplierMaster.selectDropdownValueinSuppilerManagement("-3",dropdown1WireFrame);
 		supplierMaster.clickOnDropdownBox("-2");
 		supplierMaster.selectDropdownValueinSuppilerManagement("-2",dropdown2WireFrame);
-	    waitTime(5);
+	    waitTime(8);
 		clickOnButton("Find");
+	    waitTime(5);
 		supplierMaster.clickOnSuppilerMasterExistingRow("Supplier Name", suppilerName, "smListGridContainer");
 		//clickOnTab("General");
 		supplierMaster.verifyFieldisDisabled(textbox);
