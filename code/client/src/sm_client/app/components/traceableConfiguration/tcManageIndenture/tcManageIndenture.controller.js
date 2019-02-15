@@ -1,3 +1,4 @@
+// LINT_TAG AE62C7CA26B68BF0461A5519B643C89F31B437D2DEE60B30AA086EE4DC65017
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -26,8 +27,10 @@ class TcManageIndentureController extends TraceableConfigurationController {
         this.tcIndenturedNodeList = traceableconfigurationdomain.manageIndenturedList.traceableIndenturedChartView;
 
         this.treeListOptions = this.getTreeListGridConfig();
-        let nodeView = new NodeViewController();
-        nodeView.nodeViewConfig(this.tcIndenturedNodeList);
+
+        if(this.tcIndenturedNodeList){
+            this.removeNcNode(this.tcIndenturedNodeList);
+        }
         this.showNc = "hide";
 
         $scope.$on( 'tip:logout', () => {
@@ -47,10 +50,27 @@ class TcManageIndentureController extends TraceableConfigurationController {
 
     ncNodeView(value){
         if(value == "show"){
+            
+            this.nodeView.nodeViewConfig(this.tcIndenturedNodeList, true);
             $(".hasNc").css("background-color", "#ff3333");
+            $(".isNc").addClass("ncOrgchart");
         }else{
+            if(this.tcIndenturedNodeList){
+                this.removeNcNode(this.tcIndenturedNodeList);
+            }
             $(".hasNc").css("background-color", "steelblue");
+
         }
+    }
+
+    removeNcNode(listData){
+        let tcIndenturedNodeListWithoutNc = [];
+        tcIndenturedNodeListWithoutNc = angular.copy(listData);
+        var filtered = tcIndenturedNodeListWithoutNc.children.filter(function(value, index, arr){
+            return value.ncnumber == null;
+        });
+        tcIndenturedNodeListWithoutNc.children = angular.copy(filtered);
+        this.nodeView.nodeViewConfig(tcIndenturedNodeListWithoutNc, true);
     }
 
     getTreeListGridConfig(){
@@ -98,13 +118,13 @@ class TcManageIndentureController extends TraceableConfigurationController {
         }
         
         this.tcManageIndentureService.getTraceableIndenturedLists(params)
-        .then(data => {
-            if (data.message) {
-                this.warningMessage = data.message;
+        .then(data1 => {
+            if (data1.message) {
+                this.warningMessage = data1.message;
                 angular.element('#warningMessageTcDetail').modal('show');
             } else {
-                this.traceableconfigurationdomain.manageIndenturedListsData = data;
-                if(data.serialRelation){
+                this.traceableconfigurationdomain.manageIndenturedListsData = data1;
+                if(data1.serialRelation){
                     this.getMemoData();
                 }else{
                     this.traceableconfigurationdomain.manageIndenturedMemoText = "";
