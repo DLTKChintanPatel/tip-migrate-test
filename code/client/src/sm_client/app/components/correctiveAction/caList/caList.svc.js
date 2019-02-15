@@ -1,4 +1,4 @@
-// LINT_TAG C1A617DE11139CCA9D77208F1A28C763A1BB365C7094F88B4F6DE6F27DDC2A28
+// LINT_TAG 1D3ECF1727A6BBCE3755CD511108DE7347E81DAB3A0B90CDFC09CEB145744EE2
 'use strict';
 
 class caListService {
@@ -767,8 +767,22 @@ class caListService {
                 alignment: 'center',
                 dataField: 'dateTeamRecognized',
                 caption:   lang.WCL_DATE_TEAM_RECOGNIZED
+            },
+            {
+                alignment: 'center',
+                dataField: 'totalCostIncurred',
+                caption:   lang.TOTAL_COST_INCURRED_POP_UP
+            },
+            {
+                alignment: 'center',
+                dataField: 'totalCostRecovered',
+                caption:   lang.TOTAL_COST_RECOVERED_POP_UP
+            },
+            {
+                alignment: 'center',
+                dataField: 'recoveryPct',
+                caption:   lang.RECOVERY_PERCENTAGE_POP_UP
             }
-    
         ];
     }
 
