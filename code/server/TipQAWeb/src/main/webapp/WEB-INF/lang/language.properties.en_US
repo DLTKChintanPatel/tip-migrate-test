@@ -9316,3 +9316,4 @@ EDIT_INTERFACE_PROFILE = Edit Interface Profile
 CONFIGURE_SCHEMA = Configure Schema
 CONFIGURE_AGENTS = Configure Agents`
 DELETE_CONFIGURATION = Delete Configuration
+TRAIN_CLASS_GROUP = - Training Class -

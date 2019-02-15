@@ -1,4 +1,4 @@
-// LINT_TAG 6452D3E3981959AE2A0D962AE6547D768C830FB9C6F1DB0243B7F257D174224F
+// LINT_TAG D5720D2A32315D82093ECCB1FAD61AB56F24F9251D4F055775664F13AD98A8B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -172,6 +172,28 @@ public class BusinessUnitService {
                 childBus.retainAll( allowed );
                 buList.addAll( childBus );
             }
+        }
+        return buList;
+    }
+    
+    public List<String> getListOfCBUAndMBU() {
+        List<String> buList = new ArrayList<>();
+        String loginId = userInfo.getLoginId();
+        String parentBu = userInfo.getMasterBusinessUnit();
+        String childBu = userInfo.getBusinessUnit();
+        String allowQueryLbuCodeMaint = userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint();
+        List<String> groupList = userInfo.getSecurityGroups();
+        if(StringUtils.isNotEmpty(parentBu) && parentBu.equals(childBu)) {
+            if( "T".equals(allowQueryLbuCodeMaint) ) {
+                buList = businessUnitDao.getAllowedChildren( loginId, parentBu, groupList);
+            } else{
+                buList.add(parentBu);
+            }
+        } else if(StringUtils.isNotEmpty(parentBu) && !parentBu.equals(childBu)) {
+            buList.add(childBu);
+            buList.add(parentBu);
+        } else {
+            buList.add(childBu);
         }
         return buList;
     }
