@@ -15,9 +15,15 @@
         <div class="col-md-12">
             <ul class="nav nav-tabs" role="tablist">
                 <li id="export" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_0" ng-attr-title="{{vm.vari[0].EXPORTDATA}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.cloneData.exportdata"
+                    <a id="tab_0" ng-attr-title="{{vm.vari[0].EXPORT_DATA}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.clonedata.exportdata"
                         aria-controls="" role="tab">
                         {{vm.vari[0].EXPORT_DATA}}
+                    </a>
+                </li>
+                <li id="import" role="presentation" ui-sref-active="active" style="max-width:18em">
+                    <a id="tab_0" ng-attr-title="{{vm.vari[0].IMPORT_DATA}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.clonedata.importdata"
+                        aria-controls="" role="tab">
+                        {{vm.vari[0].IMPORT_DATA}}
                     </a>
                 </li>
             </ul>
