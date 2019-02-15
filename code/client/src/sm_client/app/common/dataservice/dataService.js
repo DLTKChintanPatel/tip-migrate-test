@@ -1,4 +1,4 @@
-// LINT_TAG 79EB08C79E4EE3C28B1CE870136DB78305947D3DCAD200AF60760FCC6450D3A5
+// LINT_TAG B38D40E82C5409F02DB87AACCBD6EEB964A512ADC8505D175BD498ACD81B8A9C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6318,6 +6318,10 @@ class DataService {
         return this.doPut('/tm/getPersonnelToSkillRelQueryResult', params);
     }
 
+    queryPersonnelToSkillRel(params){
+        return this.doPut('tm/queryPersonnelToSkillRel', params);
+    }
+    
     getSkillLevelListByPersonnel(params){
         return this.doPut('/tm/getSkillLevelListByPersonnel', params);
     }
