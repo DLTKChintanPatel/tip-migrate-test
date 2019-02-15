@@ -48,7 +48,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         })
     }
 
-    geMrpVersions() { 
+    geMrpVersions() {
         let params = {
             mrpType: this.queryData.mrpType
         };
@@ -108,8 +108,32 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 angular.element("#menuItemBuWarningYesNoModal").modal("hide");
                 this.getInterfaceProfile();
             }
-        })        
+        })
     }
+
+    editProfile(query) {
+        this.queryData = query;
+    }
+
+    testConnection() {
+        const params = {
+            "dbConnUrl": "jdbc:oracle:thin:@ora12c:1521:ORA12C",
+            "schemaName": "dev_710",
+            "schemaPassword": "dev_710"
+        }
+        this.dataService.testDbConnection(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element("#menuItemBuWarningModal").modal("show")
+            }
+            else {
+                angular.element("#menuItemBuWarningYesNoModal").modal("hide");
+                this.getInterfaceProfile();
+            }
+        })
+    }
+
+
 }
 
 export default businessUnitGeneralInterfaceController;

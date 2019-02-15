@@ -6545,6 +6545,12 @@ class DataService {
         return this.doPut('interface/getMrpVersions', params);
     }
 
+    testDbConnection(params) {
+        return this.doPut('interface/testDbConnection', params);
+    }
+
+
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
