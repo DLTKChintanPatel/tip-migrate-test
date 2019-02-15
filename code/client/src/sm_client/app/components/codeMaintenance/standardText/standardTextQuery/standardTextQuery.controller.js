@@ -1,4 +1,4 @@
-// LINT_TAG ECF791582437F9FCA6DDF4D19591351F111A215782497C4DC39DA16A9B0F04D6
+// LINT_TAG 8DAB2535A4701E4EDCF14A20BF4515EBD6773A3CA0C908B32DDA2D085D308012
 'use strict';
 import $log from 'hlog';
 import StandardTextController from '../standardText.controller'
@@ -35,6 +35,8 @@ class StandardTextQueryController extends StandardTextController {
         item.appliesToIpFaiScope = item.appliesToIpFaiScopeValue == null ? null : (item.appliesToIpFaiScopeValue == true ? 'T' : 'F');
         item.appliesToRiCriteria = item.appliesToRiCriteriaValue == null ? null : (item.appliesToRiCriteriaValue == true ? 'T' : 'F');
         item.appliesToRiResult = item.appliesToRiResultValue == null ? null : (item.appliesToRiResultValue == true ? 'T' : 'F');
+        item.appliesToCaDiscrepancy = item.appliesToCaDiscrepancy == null ? null : (item.appliesToCaDiscrepancy == true ? 'T' : 'F');
+        item.appliesToCaCause = item.appliesToCaCause == null ? null : (item.appliesToCaCause == true ? 'T' : 'F');
     }
 
     queryData(){
