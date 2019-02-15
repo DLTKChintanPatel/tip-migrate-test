@@ -13,7 +13,7 @@ class dmListController extends documentManagementController {
         this.dmListGridContainer = 'dmListGridContainer';
         this.dmListGenericName = this.enums.DOCUMENT_MANAGMENT_LIST_GENERIC_NAME;
         this.dmListService = dmListService;
-
+        this.domain = documentManagementdomain;
         this.qyeryButton = false;
 
         this.autoload = (this.domain.dmResults.length > 0 || this.passedQuery) ? false : true;
@@ -280,6 +280,7 @@ class dmListController extends documentManagementController {
                         // if (navigateToPage) {
                         //     self.navigateToIdentificationTab(rowData);
                         // }
+                        console.log(self.domain.dmData)
                     }
                 });
         }

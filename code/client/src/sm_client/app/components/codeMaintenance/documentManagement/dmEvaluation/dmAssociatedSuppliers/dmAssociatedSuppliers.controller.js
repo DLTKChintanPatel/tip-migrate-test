@@ -1,4 +1,4 @@
-// LINT_TAG DA06457431BA9A3DD53D3FF32041E99EB287712C02120D5B0CDF2CBC7B0B3E5B
+// LINT_TAG 81FBC18789EA890F6340E2AB950C2617D44C7A26D8C276E71913E5B775417621
 'use strict';
 import $log from 'hlog';
 import DocumentManagementController from '../../documentManagement.controller'
@@ -22,7 +22,8 @@ class DmAssociatedSuppliersController extends DocumentManagementController {
         this.dmAssociatedSuppliersService = dmAssociatedSuppliersService;
         this.parentScope = $scope.$parent.$parent;
         let self = this;
-        this.gridData = [];
+        this.gridData = {};
+        this.domain = documentManagementdomain;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
         this.selectedRelationIndex = 0;
@@ -43,28 +44,35 @@ class DmAssociatedSuppliersController extends DocumentManagementController {
         this.loadGridData();
     }
 
+    // loadGridData() {
+    //     this.gridConfig = this.getGridConfig();
+    //     //if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
+    //         let params = {
+    //             //type: this.domain.currentSelectedRecord.type,
+    //             dmsn:this.domain.documentBean.dmsn,
+    //             businessUnit: this.userData.businessUnit
+    //         };
+
+    //         this.dmAssociatedSuppliersService.getdmAssociateRelList(params).then(data => {
+    //             if(data.message) {
+    //                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+    //                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //             } else {
+    //                 if(data != null) {
+    //                     this.gridData = data;
+    //                 } else {
+    //                     this.gridData = [];
+    //                 }
+    //             }
+    //         })
+    //     //}
+    // }
+
     loadGridData() {
         this.gridConfig = this.getGridConfig();
-        //if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
-            let params = {
-                //type: this.domain.currentSelectedRecord.type,
-                dmsn:this.domain.documentBean.dmsn,
-                businessUnit: this.userData.businessUnit
-            };
-
-            this.dmAssociatedSuppliersService.getdmAssociateRelList(params).then(data => {
-                if(data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if(data != null) {
-                        this.gridData = data;
-                    } else {
-                        this.gridData = [];
-                    }
-                }
-            })
-        //}
+        if(this.domain.dmData.suppliers){
+            this.gridData = this.domain.dmData.suppliers;
+        }
     }
 
     getGridConfig() {
@@ -222,48 +230,6 @@ class DmAssociatedSuppliersController extends DocumentManagementController {
         this.gridData[this.selectedRelationIndex].supplierType=selectedRow.vType;
         this.domain.relationDataEdited = true;
         this.domain.relationDataEdited1 = false;
-    }
-    caCategoryFindFormGridMutipleClickOK(selectedRows) {
-        if(selectedRows && selectedRows.length > 0) {
-            let exist = selectedRows.some(item => this.gridData.some(item2 => item2.caCategory == item.caCategory));
-            if(exist) {
-                let warningMessage = this.vari[0].DUPLICATE_CA_TYPE_TO_CATEGORY_CD_REL;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                let self = this;
-                selectedRows.forEach(function(element){
-                    if(element.caCategory) {
-                        let params = {
-                            caTypeCategoryCdRelRecord: {
-                                caType: self.domain.currentSelectedRecord.type,
-                                caCategory: element.caCategory,
-                                origBusinessUnit: element.businessUnit,
-                                businessUnit: self.userData.businessUnit
-                            },
-                            isNew: true
-                        }
-
-                        self.dmAssociatedSuppliersService.updateSaveCaTypeCategoryCdRelRecord(params).then(data => {
-                            if(data.message) {
-                                let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
-                                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else {
-                                self.gridData.push(data.caTypeCategoryCdRelRecord);
-                            }
-                        });
-                    }
-                });
-            }
-        }
-    }
-
-    caCategoryFindFormGridClickOK(selectedRow) {
-        if(selectedRow && selectedRow.caCategory) {
-            this.selectedRelation.caCategory = selectedRow.caCategory;
-            this.selectedRelation.origBusinessUnit= selectedRow.businessUnit;
-            this.selectedRelation.categoryDesc = selectedRow.caCategoryDesc;
-            this.domain.relationDataEdited = true;
-        }
     }
 
     addRelation() {

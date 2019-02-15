@@ -1,4 +1,4 @@
-// LINT_TAG 5C142C58713E3F15FFDB805FF5B23CB854BD08A67A5470AC59EC8DD37CA985B
+// LINT_TAG EAA9744B5BF0813DEBEB702E1F021B082AF3C8EFBB09433903BF352DE2AF250F
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1518,11 +1518,32 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 if ( data.message ) {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
-                    if ( data.standardTexts ) {
-                        this.standardTextGridData = data.standardTexts;
-                    } else {
-                        this.standardTextGridData = [];
-                    }
+                    this.standardTextGridData = data.standardTexts;
+                    let params1 = {
+                        standardText: {
+                            businessUnit: this.userData.businessUnit,
+                            RStatus: 'A'
+                        },
+                        businessUnit: this.userData.businessUnit,
+                        rStatus: 'A'
+                    };
+                    this.caCauseCorrectiveActionService.getStandardTextList(params1).then(data1 => {
+                        if ( data1.message ) {
+                            this.$state.go( 'error', { "data": data1.message } );
+                        } else {
+                            for(let standardText of data1.standardTextList) {
+                                if (standardText.appliesToCaCause == 'T') {
+                                    this.standardTextGridData.push({
+                                        messagenum: standardText.shortDesc,
+                                        standMessMtsn: standardText.standardTextMtsn,
+                                        attachmentGrp: standardText.attachmentGrp,
+                                        attachmentGrpTemmplate: standardText.attachmentGrpTemplate,
+                                        businessUnit: standardText.businessUnit
+                                    });
+                                }
+                            }
+                        }
+                    });
                     // this.domain.setCAList(this.caListGridData);
                 }
             } );

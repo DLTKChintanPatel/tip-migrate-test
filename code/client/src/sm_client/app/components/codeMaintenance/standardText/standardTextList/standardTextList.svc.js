@@ -1,4 +1,4 @@
-// LINT_TAG 203064CF491C8CBBF7453FBB931911FB342DF258C53B1988290340154FE1A259
+// LINT_TAG E95FF619739FA65C7704B5F0D284EACC871F96F61DE19F1B0BFFA893ED5A0713
 'use strict';
 
 class StandardTextListService {
@@ -97,6 +97,16 @@ class StandardTextListService {
                 alignment: 'center',
                 dataField: 'appliesToRiResult',
                 caption: lang.APPLIES_TO_RI_RESULTS_TAB_REMARKS
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToCaDiscrepancy',
+                caption: lang.APPLIES_TO_CA_DISCREPANCY
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToCaCause',
+                caption: lang.APPLIES_TO_CA_CAUSE
             },
             {
                 alignment: 'center',

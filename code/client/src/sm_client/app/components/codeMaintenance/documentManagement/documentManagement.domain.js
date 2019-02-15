@@ -7,12 +7,10 @@ class DocumentManagementDomain {
     constructor() {
         DM.set(this, {});
         this.dmResults = [];
-        //this.dmData = {};
-        this.siState = null;
         this.dmType = {};
         this.dmSerailMasterList = {};
         this.dmTypeInDM = {};
-        this.currentNcRecordIndex = 0;
+        this.currentDmRecordIndex = 0;
         this.currentGridResults = [];
         this.selectedListRow = null;
         this.pwAdmin = [];
@@ -20,7 +18,6 @@ class DocumentManagementDomain {
         this.reassignEnabled = false;
         this.documentBean = {};
         this.fracasIdentifierList = [];
-        this.todayDate = new Date();
         this.isProcessEnable = false;
         this.createNewDisable = false;
         this.saveDataDisable = true;
@@ -37,6 +34,8 @@ class DocumentManagementDomain {
             releasedList: {},
             history: {}
         }
+
+        this.copyDmData = null;
     }
 
     dumpToLog() {
@@ -134,14 +133,10 @@ class DocumentManagementDomain {
 
     clear() {
         DM.set(this, {});
-        // this.setNcList({});
-        // this.setNcData({});
         this.dmType = {};
         this.dmData = {};
-        this.siState = null;
         this.dmRecord = {};
         this.dmSerailMasterList = {};
-        this.highestLetter = '';
         this.clearMemoText();
     }
 
@@ -161,6 +156,13 @@ class DocumentManagementDomain {
 
     setDmData(data){
         this.dmData = data;
+        this.documentBean = data.dmRecord;
+        this.copyDmData = angular.copy(data);
+    }
+
+    resetDmData(){
+        let data = angular.copy(this.copyDmData);
+        this.setDmData(data);
     }
 
     setPwadmin(pwadmin) {
@@ -189,14 +191,6 @@ class DocumentManagementDomain {
 
     setSelectedListRow(selectedListRow) {
         this.selectedListRow = selectedListRow;
-    }
-
-    setSiStateData(result) {
-        this.siState = result;
-    }
-
-    getSiStateData() {
-        return this.siState;
     }
 
     getMemoText(keyString) {

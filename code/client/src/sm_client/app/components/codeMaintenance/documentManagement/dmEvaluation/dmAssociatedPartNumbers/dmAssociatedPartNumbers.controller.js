@@ -1,4 +1,4 @@
-// LINT_TAG F4EE53A2371CEE186207516940AD6D2822E4B3BFF00FE64D55A729F16B257511
+// LINT_TAG 54A866A970BC3820837FD6A3DB0305F314BE88E538FE010715802DC41FF89B5A
 'use strict';
 import $log from 'hlog';
 import DocumentManagementController from '../../documentManagement.controller'
@@ -43,28 +43,35 @@ class DmAssociatedPartNumbersController extends DocumentManagementController {
         this.loadGridData();
     }
 
+    // loadGridData() {
+    //     this.gridConfig = this.getGridConfig();
+    //     //if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
+    //         let params = {
+    //             dmsn: this.domain.documentBean.dmsn,
+    //             //dmsn: 19,
+    //             businessUnit: this.userData.businessUnit
+    //         }
+
+    //         this.dmAssociatedPartNumbersService.getdmAssocPartNumist(params).then(data => {
+    //             if(data.message) {
+    //                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+    //                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //             } else {
+    //                 if(data != null) {
+    //                     this.gridData = data;
+    //                 } else {
+    //                     this.gridData = [];
+    //                 }
+    //             }
+    //         })
+    //     //}
+    // }
+
     loadGridData() {
         this.gridConfig = this.getGridConfig();
-        //if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
-            let params = {
-                dmsn: this.domain.documentBean.dmsn,
-                //dmsn: 19,
-                businessUnit: this.userData.businessUnit
-            }
-
-            this.dmAssociatedPartNumbersService.getdmAssocPartNumist(params).then(data => {
-                if(data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if(data != null) {
-                        this.gridData = data;
-                    } else {
-                        this.gridData = [];
-                    }
-                }
-            })
-        //}
+        if(this.domain.dmData.items){
+            this.gridData = this.domain.dmData.items;
+        }
     }
 
     getGridConfig() {
