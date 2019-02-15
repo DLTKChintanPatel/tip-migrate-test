@@ -46,7 +46,7 @@ public class SM_REQN_1560 extends ApplicationKeywords{
 		clickOnAccessControlTab(subMenu);	
 		clickOnButton(find);
 		clickOnTab(tabName);
-		supplierManagement.verifyAttachementBar();
+		supplierManagement.verifyAttachementBar("Comments");
 
 		if (accessControl.testFailure||supplierManagement.testFailure) {
 			this.testFailure = true;
