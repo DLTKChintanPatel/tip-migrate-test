@@ -1,0 +1,161 @@
+// LINT_TAG B94322EC8C2C1E1D00AC7B43E5DB31A4FA07CA17F44F016EECDD43247F42D1B7
+'use strict';
+import $log from 'hlog';
+import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+var parentScope = {};
+var currentScope = null;
+
+class PersonnelToSkillRelPrompt{
+	constructor($stateParams, $state, $q, $scope, dataService){
+        this.name = 'personnelToSkillRelPrompt';
+        this.dataService = dataService
+        this.skillRelationListGridContainer = 'skillRelationListGridContainer'
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.initialize();
+        currentScope = this;
+    }
+    
+    initialize(){
+        this.skillRelationListGridConfig = this.getSkillRelationListGridConfig();
+        this.skillRelationListGridData = [];
+        this.findForm = {};
+    }
+
+    isNullOrEmpty(field){
+        if(field == '' || field == null || field == 0){
+            return true
+        }
+        return false
+    }
+
+    getSkillRelationListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getSkillRelationListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results'
+        }
+        gridConfig['height'] = 320
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            $log.info('onContentReady');
+            superOnContentReady(e);
+        }
+        return gridConfig; 
+    }
+
+    getSkillRelationListGridColumns(lang){
+        this.columns = [
+            {
+                alignment: 'center',
+                dataField: 'skillLevel',
+                caption: lang.SKILL_LEVEL,
+            },
+            {
+                alignment: 'center',
+                dataField: 'skillReq',
+                caption: lang.SKILL_REQUIRED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'skillDesc',
+                caption: lang.DESCRIPTION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateSkillObtained',
+                caption: lang.DATE_SKILL_OBTAINED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateSkillExpires',
+                caption: lang.DATE_SKILL_EXPIRES,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateExtended',
+                caption: lang.DATE_EXTENDED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'reasonModified',
+                caption: lang.REASON_FOR_REVISION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'testScore',
+                caption: lang.TEST_SCORE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateTested',
+                caption: lang.DATE_TESTED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'testResult',
+                caption: lang.TEST_RESULT,
+            }
+        ]
+
+        return this.columns;
+    }
+
+    updateRelation(){
+        if(this.updateType == "U"){
+            let params ={
+                businessUnit: currentScope.businessUnit,
+                pisn: currentScope.pisn,
+                loginid: currentScope.currentLoginId
+            }
+            this.dataService.updatePersonnelToSkillRealtionByPrompt(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessageForPrompt = this.vari[0][data.data.message]? this.vari[0][data.data.message]: data.data.message;
+                    angular.element("#warningMessageForPromptModal").modal("show");
+                }
+                else{
+                    angular.element("#personnelToSkillRelationRelUpdatePrompt").modal("hide")
+                }
+            })
+        }
+        else if(this.updateType == "D"){
+            angular.element("#personnelToSkillRelationRelUpdatePrompt").modal("hide")
+        }
+
+    }
+}
+
+export function showPersonnelToSkillRelPromptModal(pageScope, oldRecord, newRecord){
+    parentScope = pageScope;
+   
+    currentScope.currentLoginId = oldRecord.loginid;
+    currentScope.currentPersonnelId = oldRecord.personnelId;
+    currentScope.updatedLoginId = newRecord.loginid;
+    currentScope.updatedPersonnelId = newRecord.personnelId;
+    currentScope.businessUnit = oldRecord.businessUnit;
+    currentScope.pisn = oldRecord.pisn;
+
+    let params = {
+        businessUnit: oldRecord.businessUnit,
+        loginId: oldRecord.currentLoginId,
+        pisn: oldRecord.pisn
+    }
+    pageScope.dataService.getSkillLevelListByPersonnelAndLoginId(params).then(data =>{
+        if(data.data.message){
+            currentScope.warningMessageForPrompt = parentScope.vari[0][data.data.message]? parentScope.vari[0][data.data.message]: data.data.message;
+            angular.element("#warningMessageForPromptModal").modal("show");
+        }
+        else{
+            currentScope.skillRelationListGridData = data.data.skillRealtionList ? data.data.skillRealtionList : [];
+            if(currentScope.skillRelationListGridData && currentScope.skillRelationListGridData.length > 0){
+                currentScope.updateType = "U";
+                angular.element("#personnelToSkillRelationRelUpdatePrompt").modal("show");
+            }
+        }
+    })
+}
+
+export default PersonnelToSkillRelPrompt;

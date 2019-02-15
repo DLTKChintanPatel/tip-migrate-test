@@ -3,6 +3,8 @@
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
 import ComponentController from '../../../components.controller';
+import { showPersonnelToSkillRelPromptModal } from '../../../common/personnelToSkillRelPrompt/personnelToSkillRelPrompt.controller';
+
 
 
 class TmPersonnelMasterController extends ComponentController {
@@ -66,6 +68,10 @@ class TmPersonnelMasterController extends ComponentController {
                         this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         angular.element("#warningMessTmClassScheduling").modal("show");
                     } else {
+                        if(this.loginIdModified){
+                            let oldRecord = this.domain.currentSelectedRecord;
+                            this.showPersonnelToSkillRelPrompt(oldRecord, data.tmPersonnelDTO[0])
+                        }
                         this.domain.currentSelectedRecord = data.tmPersonnelDTO[0];
                         if ( this.domain.newRecord == true ) {
                             this.domain.originalGridData.push( data.tmPersonnelDTO[0] );
@@ -75,6 +81,7 @@ class TmPersonnelMasterController extends ComponentController {
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('RECORD_CHANGED');
+                        this.loginIdModified = false;
                     }
                 } );
     }
@@ -92,6 +99,7 @@ class TmPersonnelMasterController extends ComponentController {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
+        this.loginIdModified = false;
         
     }
 
@@ -244,6 +252,15 @@ class TmPersonnelMasterController extends ComponentController {
 
     saveOrUpdatePersonnelMaster(params) {
         return this.dataService.saveOrUpdatePersonnelMaster(params).then(result => result.data);
+    }
+
+    
+    loginIdModified(){
+        this.loginIdModified = true;
+    }
+
+    showPersonnelToSkillRelPrompt(oldRecord, newRecord){
+        showPersonnelToSkillRelPromptModal(this, oldRecord, newRecord);
     }
 }
 

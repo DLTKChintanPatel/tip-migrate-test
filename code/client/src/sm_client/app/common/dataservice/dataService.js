@@ -6536,6 +6536,14 @@ class DataService {
         return this.doPut('interface/getMrpVersions', params);
     }
 
+    getSkillLevelListByPersonnelAndLoginId(params){
+        return this.doPut('tm/getSkillLevelListByPersonnelAndLoginId', params);
+    }
+
+    updatePersonnelToSkillFromWhenChangingLoginId(params){
+        return this.doPut('tm/updatePersonnelToSkillFromWhenChangingLoginId', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
