@@ -456,6 +456,7 @@ import com.tiptech.tipqaservices.dto.EnvironmentUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.GTransactLogResponseDTO;
 import com.tiptech.tipqaservices.dto.GTransactLogResponseListDTO;
 import com.tiptech.tipqaservices.dto.GetGAutoLevelListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
@@ -547,7 +548,10 @@ import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
 import java.security.InvalidParameterException;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 import static java.util.Objects.isNull;
+import org.apache.commons.collections.map.MultiKeyMap;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -4800,6 +4804,62 @@ public class CommonCodeMaintService {
         }
     }
 
+    public void cloneDataImport(CloneDataRequestDTO request) {
+        //create a map of the parent tables and fields
+        Map<String, String> parentTables = new HashMap<String, String>();
+        parentTables.put("CA_6M_POPUP", "CA_6M_POPUP_PK");
+        parentTables.put("DM_CATEGORY", "DM_CATEGORY_PK");
+        parentTables.put("DM_DOCUMENT", "DM_DOCUMENT_PK");
+        parentTables.put("G_AQL_SAMPLE", "G_AQL_SAMPLE_PK");
+        parentTables.put("G_CLASS_CODE", "G_CLASS_CODE_PK");
+        parentTables.put("G_CUSTOMER", "G_CUSTOMER_PK");
+        parentTables.put("G_DEPARTMENT_TO_APROVALS", "G_DEPARTMENT_TO_APROVALS");
+        parentTables.put("G_HOST_TRANS", "G_HOST_TRANS_PK");
+        parentTables.put("G_MANUFACTURER", "G_MANUFACTURER_PK");
+        parentTables.put("G_SAMPLE_LETTERS", "G_SAMPLE_LETTERS_PK");
+        parentTables.put("G_SAMPLE_LEVELS", "G_SAMPLE_LEVELS_PK");
+        parentTables.put("G_SAMPLE_PLANS", "G_SAMPLE_PLANS_PK");
+        parentTables.put("G_UI_ELEMENTS", "G_UI_ELEMENTS_PK");
+        parentTables.put("IP_MASTER", "IP_MASTER_PK");
+        parentTables.put("IP_RESULT", "IP_RESULT_PK");
+        parentTables.put("RI_CLAUSE_TO_CRIT", "RI_CLAUSE_TO_CRIT_PK");
+        parentTables.put("RI_COMM_TO_CRIT", "RI_COMM_TO_CRIT_PK");
+        parentTables.put("RI_MASTER", "RI_MASTER_PK");
+        parentTables.put("RI_PGRP_TO_CRIT", "RI_PGRP_TO_CRIT_PK");
+        parentTables.put("RI_RESULT", "RI_RESULT_PK");
+        parentTables.put("SR_VENDOR_LETTER", "SR_VENDOR_LETTER_PK");
+        
+        //create a map of the child tables and fields
+        MultiKeyMap childTables = new MultiKeyMap();
+        childTables.put("DM_CATEGORY_EXT", "DM_CATEGORY_PK", "DM_CATEGORY_PK");
+        childTables.put("G_AQL_SAMPLE_EXT", "G_AQL_SAMPLE_PK", "G_AQL_SAMPLE_PK");
+        childTables.put("G_CLASS_CODE_EXT", "G_CLASS_CODE_PK", "G_CLASS_CODE_PK");
+        childTables.put("G_DEPARTMENT_TO_APROVALS_EXT", "G_DEPARTMENT_TO_APROVALS_PK", "G_DEPARTMENT_TO_APROVALS_PK");
+        childTables.put("G_DLL_CODES", "PARENT_PK", "CA_6M_POPUP_PK");
+        childTables.put("G_DM_CUSTOMER_REL", "DM_DOCUMENT_PK", "DM_DOCUMENT_PK");
+        childTables.put("G_DM_CUSTOMER_REL", "G_CUSTOMER_PK", "G_CUSTOMER_PK");
+        childTables.put("G_HOST_TRANS_DISP", "G_HOST_TRANS_PK", "G_HOST_TRANS_PK");
+        childTables.put("G_MANUFACTURER_EXT", "G_MANUFACTURER_PK", "G_MANUFACTURER_PK");
+        childTables.put("G_SAMPLE_LETTERS_EXT", "G_SAMPLE_LETTERS_PK", "G_SAMPLE_LETTERS_PK");
+        childTables.put("G_SAMPLE_LEVELS_EXT", "G_SAMPLE_LEVELS_PK", "G_SAMPLE_LEVELS_PK");
+        childTables.put("G_SAMPLE_PLANS_EXT", "G_SAMPLE_PLANS_PK", "G_SAMPLE_PLANS_PK");
+        childTables.put("G_UI_ELEMENTS_REVISIONS", "ELEMENT_PK", "G_UI_ELEMENTS_PK");
+        childTables.put("IP_SAMP_LEVEL", "IP_MASTER_PK", "IP_MASTER_PK");
+        childTables.put("IP_SAMP_LEVEL_HIST", "IP_MASTER_PK", "IP_MASTER_PK");
+        childTables.put("RI_CLAUSE_TO_CRIT_EXT", "RI_CLAUSE_TO_CRIT_PK", "RI_CLAUSE_TO_CRIT_PK");
+        childTables.put("RI_COMM_TO_CRIT_EXT", "RI_COMM_TO_CRIT_PK", "RI_COMM_TO_CRIT_PK");
+        childTables.put("RI_PGRP_TO_CRIT_EXT", "RI_PGRP_TO_CRIT_PK", "RI_PGRP_TO_CRIT_PK");
+        childTables.put("RI_SAMP_LEVEL", "RI_MASTER_PK", "RI_MASTER_PK");
+        childTables.put("RI_SAMP_LEVEL_HIST", "RI_MASTER_PK", "RI_MASTER_PK");
+        childTables.put("SR_VENDOR_LETTER_QM", "SR_VENDOR_LETTER_PK", "SR_VENDOR_LETTER_PK");
+        
+        MultiKeyMap oldNewDataMap = new MultiKeyMap();
+        
+        tablesNameDAO.readCSVSaveToDatabse("RI_CRIT_ATTACH", "MWI", parentTables, childTables, oldNewDataMap);
+        tablesNameDAO.readCSVSaveToDatabse("DM_CATEGORY", "MWI", parentTables, childTables, oldNewDataMap);
+        tablesNameDAO.readCSVSaveToDatabse("DM_CATEGORY_EXT", "MWI", parentTables, childTables, oldNewDataMap);
+    }
+
     @Transactional
     public GtProcessAllowedListDTO getAllowedPairs() {
         GtProcessAllowedListDTO response = new GtProcessAllowedListDTO();
@@ -4840,7 +4900,25 @@ public class CommonCodeMaintService {
     public GTransactLogResponseListDTO getGTransactLog(GTransactLogRequestDTO req) {
         GTransactLogResponseListDTO response = new GTransactLogResponseListDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GTransactLog> gttrans = gtransactLogDAO.getOutTransactions(businessUnits, req);
+        List<GTransactLog> gttrans = gtransactLogDAO.getGTransactLog(businessUnits, req);
+        List<GTransactLogResponseDTO> gttranslist = new ArrayList<>();
+
+        for (GTransactLog gtTranlog : gttrans) {
+            GTransactLogResponseDTO responseDto = new GTransactLogResponseDTO();
+
+            responseDto.setBusinessUnit(gtTranlog.getBusinessUnit());
+            responseDto.setTransactId(gtTranlog.getTransactId());
+            responseDto.setLoginId(gtTranlog.getLoginId());
+            responseDto.setOperation(gtTranlog.getOperation());
+            System.out.println("----" + GTransactLogResponseDTO.clobToString(gtTranlog.getRequest()) + "...." + GTransactLogResponseDTO.clobToString(gtTranlog.getResponse()));
+            responseDto.setRequest(GTransactLogResponseDTO.clobToString(gtTranlog.getRequest()));
+            responseDto.setResponse(GTransactLogResponseDTO.clobToString(gtTranlog.getResponse()));
+            responseDto.setSourceKey(gtTranlog.getSourceKey());
+            responseDto.setTransactDate(gtTranlog.getTransactDate());
+            responseDto.setUserType(gtTranlog.getUserType());
+            gttranslist.add(responseDto);
+
+        }
 //List<GTransactLog> transList = new ArrayList<GTransactLog>();
 
 // for (Object object : gttrans) {
@@ -4860,7 +4938,7 @@ public class CommonCodeMaintService {
 //
 // transList.add(gTransactLog);
 // }
-        response.setGtransactLogList(gttrans);
+        response.setGtransactLogList(gttranslist);
         System.out.println("" + response.getGtransactLogList());
 
         return response;

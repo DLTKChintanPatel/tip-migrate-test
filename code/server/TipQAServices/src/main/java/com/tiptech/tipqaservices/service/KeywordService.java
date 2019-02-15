@@ -1,4 +1,4 @@
-// LINT_TAG 5B8B5DE39426EC8DC0DF7818C2C29B73CF9E110D91DAA78517E4F030D76095C8
+// LINT_TAG 5CB65553E45D54E2B712FC37C9A435FFE57A40378F77DCA0897DDF323175B59D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,15 +7,12 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.KeywordDAO;
-import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.GKeyword;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqaservices.dto.KeywordListResponseDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.KeywordResponseDTO;
 import com.tiptech.tipqaservices.dto.KeywordRequestDTO;
-import com.tiptech.tipqaservices.dto.ResultDTO;
+import java.util.ArrayList;
 import java.util.List;
-import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -39,103 +36,76 @@ public class KeywordService {
     @Autowired
     private KeywordDAO keywordDAO;
 
-    public ResultDTO updateKeyword(KeywordRequestDTO req) throws Throwable {
-        ResultDTO response = new ResultDTO();
+    @Autowired
+    private DateUtils dateUtils;
 
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GKeyword gKeyword = null;
-        boolean isNew = false;
-        if (req.getGkeywordPk() != 0) {
-            gKeyword = keywordDAO.getGKeyword(buList, req.getGkeywordPk(), req.getRstatus());
-        } else {
-            gKeyword = keywordDAO.getGKeyword(buList, req.getGkeywordPk(), null);
-        }
-        if (gKeyword == null) {
-            gKeyword = new GKeyword();
-            PropertyHelper.copyProperties(req, gKeyword);
-            isNew = true;
-        } else {
-            gKeyword.setKeyword(req.getKeyword());
-            if(req.isIsDeleted()){
-                if(req.getRstatus().equals("A"))
-                    gKeyword.setRStatus("I");
-                if(req.getRstatus().equals("I"))
-                    gKeyword.setRStatus("A");  
-            }
-        }
+    @Autowired
+    private UserInfo userInfo;
 
-
-        if (req.getRstatus() == null || isNew) {
-            gKeyword.setRStatus("A");
-        }
-
-        if (req.getAppliesToDmViewer() == null || isNew) {
-            gKeyword.setAppliesToDmViewer("F");
-        } else if (req.getAppliesToDmViewer() != null) {
-            gKeyword.setAppliesToDmViewer(req.getAppliesToDmViewer());
-        }
-        boolean res = keywordDAO.saveKeyword(gKeyword, isNew);
-        
-        if(res){
-            if(req.getGkeywordPk()!=0){
-                if(req.isIsDeleted()){
-                    if(req.getRstatus().equals("I")){
-                        response.setMessage("RECORD_RE_ACTIVE");
-                        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                        response.setSuccess(res);
-                    }else{
-                    response.setMessage("RECORD_DELETED");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                     response.setSuccess(res);
-                    }
-                }else{
-                    response.setMessage("RECORD_UPDATED");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                    response.setSuccess(res);
-                }
-            }else{
-                response.setMessage("RECORD_SAVE");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                response.setSuccess(res);
-            }
-        }
-        
-        response.setSuccess(res);
-        return response;
-    }
-
-    public KeywordListResponseDTO getGKeyword(KeywordRequestDTO req) {
-        KeywordListResponseDTO response = new KeywordListResponseDTO();
-
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        String rstat = req.getRstatus();
+    public KeywordResponseDTO getGKeyword(KeywordRequestDTO req) {
+        KeywordResponseDTO response = new KeywordResponseDTO();
+        List<String> buList = businessUnitService
+                .getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        String rstat = req.getrStatus();
         if (StringUtils.isEmpty(rstat)) {
             rstat = "A";
         }
         List<GKeyword> result = keywordDAO.getGKeyword(buList, req.getKeyword(), rstat);
-
         response.setgKeywordList(result);
 
         return response;
     }
 
-    public KeywordListResponseDTO deleteGKeywordRecord(KeywordRequestDTO request) throws Exception {
-        KeywordListResponseDTO response = new KeywordListResponseDTO();
+    public KeywordResponseDTO deleteGKeywordRecord(KeywordRequestDTO request) throws Exception {
+        KeywordResponseDTO response = new KeywordResponseDTO();
+        GKeyword keyword = request.getGKeyword();
+        keywordDAO.deleteOrReactivateGKeyword(keyword.getGKeywordPk());
+        return response;
+    }
 
-        List<GKeyword> gKeywordList = keywordDAO.deleteGKeyword(request.getGkeywordPk());
-        if (!isNull(gKeywordList) && !gKeywordList.isEmpty()) {
+    public KeywordResponseDTO updateKeyword(KeywordRequestDTO request) throws Throwable {
+        KeywordResponseDTO response = new KeywordResponseDTO();
 
-            response.setgKeywordList(gKeywordList);
+        GKeyword keyword = request.getGKeyword();
 
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(keyword.getBusinessUnit());
+        String rstat = keyword.getRStatus();
+        if (StringUtils.isEmpty(rstat)) {
+            rstat = "A";
         }
+
+        //Prevent duplicate on new
+        if (request.isIsNew()) {
+            //Check for duplicate
+            List<GKeyword> list = keywordDAO.getGKeyword(businessUnits, keyword.getKeyword(), rstat);
+            if (!list.isEmpty() && request.isIsNew()) {
+                response.setMessage("DUPLICATE_RECORD_EXIST");
+                return response;
+            }
+            keyword.setRStatus(rstat);
+        }
+        keyword.setWhoModified(userInfo.getLoginId());
+        keyword.setDateModified(dateUtils.getCurrentDBDate());
+        keywordDAO.saveOrUpdate(keyword);
+
+        //Get again
+        List<GKeyword> list = keywordDAO.getGKeyword(businessUnits, keyword.getKeyword(), rstat);
+
+        if (list.isEmpty()) {
+            response.setMessage("ERROR");
+            return response;
+        }
+        GKeyword updated = list.get(0);
+        response.setGKeyword(updated);
+        
         return response;
     }
 
-    public KeywordListResponseDTO getKeywordList() {
-        KeywordListResponseDTO response = new KeywordListResponseDTO();
-        List<GKeyword> gKeywordList = keywordDAO.getGKeywordList();
-        response.setgKeywordList(gKeywordList);
-        return response;
-    }
-
+//    public KeywordResponseDTO getKeywordList() {
+//        KeywordResponseDTO response = new KeywordResponseDTO();
+//        List<GKeyword> gKeywordList = keywordDAO.getGKeywordList();
+//        response.setgKeywordList(gKeywordList);
+//        return response;
+//    }
 }

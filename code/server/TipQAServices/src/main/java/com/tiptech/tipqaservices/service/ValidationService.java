@@ -31,6 +31,7 @@ import com.tiptech.tipqadatamodel.dao.RiPoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
+import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
@@ -86,6 +87,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -94,6 +96,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.AssetRequestDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
+import com.tiptech.tipqaservices.dto.PersonnelIdFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.PersonnelIdRecordResponseDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateRequestDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeRequestDTO;
@@ -255,6 +259,10 @@ public class ValidationService {
     
     @Autowired
     private ChManufacturerSiteDao chManufacturerSiteDao;
+    
+        
+    @Autowired
+    private TmPersonnelDAO tmPersonnelDAO;
     
     @Autowired
     private GtStockRoomDAO gtStockRoomDao;
@@ -2356,6 +2364,19 @@ public class ValidationService {
 
     }
     
+    
+    public PersonnelIdRecordResponseDTO validatePersonnelId(PersonnelIdFindFormRequestDTO request) {
+        PersonnelIdRecordResponseDTO response = new PersonnelIdRecordResponseDTO();
+        List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        PersonnelIdFindFormResponseListDTO responseList = tmPersonnelDAO.getTmPersonnelRecordList(businessUnitsWithMBU, null, null, request.getPersonnelId(), null, null, null, null, null, null, null, null);
+        if(isNull(responseList) || isNull(responseList.getPersonnelIdList()) || responseList.getPersonnelIdList().isEmpty()){
+            response.setMessage("PLEASE_ENTER_A_VALID_PERSONNEL_ID");
+        }
+        else if(responseList.getPersonnelIdList().size() > 0){
+            response.setPersonnelMasterRecord(responseList.getPersonnelIdList().get(0));
+        }
+        return response;
+    }
     public ResultAndMessage validateStockRoom(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
         if (commonValidate(value, aValidationType)) {

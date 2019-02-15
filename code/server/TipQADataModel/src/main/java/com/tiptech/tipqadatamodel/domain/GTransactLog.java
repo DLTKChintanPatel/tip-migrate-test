@@ -8,34 +8,40 @@ package com.tiptech.tipqadatamodel.domain;
 
 //import static java.lang.Math.log;
 //import static java.rmi.server.LogStream.log;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.sql.Clob;
+
 import java.util.Date;
+import javax.persistence.Lob;
 //import javax.persistence.Basic;
 //import javax.persistence.Column;
 //import javax.persistence.FetchType;
 //import javax.persistence.Lob;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 /**
  *
  * @author mob
  */
 public class GTransactLog extends DomainBase {
-    
-     final static Logger log = LogManager.getLogger(GTransactLog.class);
-
+ 
     private long transactId;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date transactDate;
+//    private String fromDate;
+//    private String toDate;
     private String loginId;
     private String businessUnit;
 
-//    @Lob
+    @Lob
 //    @Basic(fetch = FetchType.EAGER)
 //    @Column(name = "REQUEST", columnDefinition = "CLOB", nullable = true)
-    private Clob request;
+     private Clob request;
 
-//    @Lob
+    @Lob
 //    @Basic(fetch = FetchType.EAGER)
 //    @Column(name = "RESPONSE", columnDefinition = "CLOB", nullable = true)
     private Clob response;
@@ -43,6 +49,24 @@ public class GTransactLog extends DomainBase {
     private String userType;
     private String sourceKey;
 
+    public GTransactLog(Object[] element) {
+       this.transactId = ((Number)element[0]).longValue();
+       this.transactDate = (Date)element[1];
+        this.loginId = (String)element[2];
+        this.businessUnit = (String)element[3];
+        this.request = (Clob)element[4];
+        this.response = (Clob)element[5];
+        this.operation = (String)element[6];
+        this.userType = (String)element[7];
+        this.sourceKey = (String)element[8];
+    }
+
+    public GTransactLog() {
+    }
+    
+
+    
+    
     public long getTransactId() {
         return transactId;
     }
@@ -116,6 +140,23 @@ public class GTransactLog extends DomainBase {
     public void setSourceKey(String sourceKey) {
         this.sourceKey = sourceKey;
     }
+    
+//     public String getFromDate() {
+//        return fromDate;
+//    }
+//
+//    public void setFromDate(String fromDate) {
+//        this.fromDate = fromDate;
+//    }
+//
+//    public String getToDate() {
+//        return toDate;
+//    }
+//
+//    public void setToDate(String toDate) {
+//        this.toDate = toDate;
+//    }
+//    
 
 //    public static String clobStringConversion(Clob clb) throws IOException, SQLException
 //     {
@@ -156,5 +197,29 @@ public class GTransactLog extends DomainBase {
 //
 //        return result;
 //    }
+    
+// private String clobToString(Clob data) {
+//    StringBuilder sb = new StringBuilder();
+//    try {
+//        Reader reader = data.getCharacterStream();
+//        BufferedReader br = new BufferedReader(reader);
+//
+//        String line;
+//        while(null != (line = br.readLine())) {
+//            sb.append(line);
+//        }
+//        br.close();
+//    } catch (SQLException e) {
+//        e.printStackTrace();
+//    } catch (IOException e) {
+//        e.printStackTrace();
+//        // handle this exception
+//    }
+//    return sb.toString();
+//}
+
+   
+
+ 
 
 }

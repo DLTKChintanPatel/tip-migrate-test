@@ -1,4 +1,4 @@
-// LINT_TAG 305DE1F61097BCC53160C804A7AE41B8E7452B9FDC980E4F7D86FB12163E003F
+// LINT_TAG 390F21E59E0B3E7321E7CAAD2CF0D3D9836E49908D69999990D62ADC96045F8B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,12 +10,19 @@ import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.enums.ModuleMask;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.GSetupDTO;
 import com.tiptech.tipqaservices.dto.GSetupHistDTO;
+import com.tiptech.tipqaservices.dto.GSetupModule;
+import com.tiptech.tipqaservices.dto.LicenseRequestDTO;
+import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
+import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import javax.servlet.ServletContext;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -34,20 +41,73 @@ public class GlobalProductSetupService {
 
     @Autowired
     private GSetupDAO gSetupDao;
+    
+    @Autowired
+    private LicenseService licenseService;
 
     @Autowired
     private MemosDAO memosDAO;
 
     @Autowired
+    private ServletContext context;
+    
+    @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private UserInfo userInfo;
 
     @Autowired
     private UtilDAO utilDAO;
+    
+    private List<GSetupModule> modulesToList(Long clientModules) {
+        long modules = 0;
+        if(clientModules != null) {
+            modules = clientModules;
+        }
+        
+        List<GSetupModule> result = new ArrayList<>();
+        for(ModuleMask mask : ModuleMask.values()) {
+            GSetupModule dto = new GSetupModule();
+            dto.setName(mask.name());
+            dto.setDisplayKey(mask.getDisplayKey());
+            dto.setEnabled((modules & mask.getMask()) > 0 ? true : false);
+            result.add(dto);
+        }
+        return result;
+    }
+    
+    private long moduleListToLong(List<GSetupModule> list) {
+        long result = 0;
+        for(GSetupModule dto : list) {
+            ModuleMask mask = ModuleMask.valueOf(dto.getName());
+            result += mask.getMask();
+        }
+        return result;
+    }
+    
+    private LicenseResponseDTO getLicenseInfo(String client) throws Exception {
+        String absoluteContextPath = context.getRealPath("");
+        LicenseRequestDTO licenseRequestDTO = new LicenseRequestDTO();
+        licenseRequestDTO.setLoginId(userInfo.getLoginId());
+        licenseRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
+        licenseRequestDTO.setClient(client);
+        licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.TIPQA.toString());
+        licenseRequestDTO.setIsSupplierRestricted(userInfo.getRestrictSupplier() != null);
+        licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
+        LicenseResponseDTO response = licenseService.verifyLicense(licenseRequestDTO, absoluteContextPath);
+        return response;
+    }
 
-    public GSetupDTO getGSetup() {
+    public GSetupDTO getGSetup(String client) throws Exception {
         GSetupDTO response = new GSetupDTO();
         GSetup gSetup = gSetupDao.getGSetup();
         BeanUtils.copyProperties(gSetup, response);
+        
+        response.setClientModuleList(modulesToList(response.getClientEnabledModules()));
+        
+        response.setLicenseInfo(getLicenseInfo(client));
+        
         return response;
     }
 
@@ -65,7 +125,7 @@ public class GlobalProductSetupService {
     }
 
     @Transactional
-    public GSetupDTO updateGSetup(GSetupDTO request) throws Exception {
+    public GSetupDTO updateGSetup(GSetupDTO request, String client) throws Exception {
         // there is no 'update', we always create a new record
         Session session = sessionFactory.getCurrentSession();
 
@@ -88,9 +148,10 @@ public class GlobalProductSetupService {
             long mtsn = memosDAO.updateMemo(session, "AC", request.getCommentsText(), "???", request.getCommentsMtsn());
             newSetup.setCommentsMtsn(mtsn);
         }
-        if(request.isIsClientEnabledModuleUpdating()) {
-            //TODO - Save updates
-        }
+        
+        long val = moduleListToLong(request.getClientModuleList());
+        newSetup.setClientEnabledModules(val);
+        
         //Update the revision
         newSetup.setGsetupSn(newRevision);
         newSetup.setRevisedBy(request.getLoginId());
@@ -101,6 +162,13 @@ public class GlobalProductSetupService {
         gSetupDao.saveGSetup(session, newSetup);
         //Copy updated property to DTO to send back to client. we must not send serial num back to client
         BeanUtils.copyProperties(newSetup, response);
+        
+        response.setClientModuleList(modulesToList(response.getClientEnabledModules()));
+        if(request.getLicenseInfo() != null) {
+            response.setLicenseInfo(request.getLicenseInfo());
+        } else {
+            response.setLicenseInfo(getLicenseInfo(client));
+        }
 
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 1153184BA76471BDAECD66500D33C08ECAFA8A91BD0401CABA63E115D432960C
+// LINT_TAG 98570C7D1482EBF74B1FCD0C6CA2279018ABD6602B015A0ABA048A275A7780
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,14 +13,12 @@ import com.tiptech.tipqadatamodel.dto.GDepartmentToAprovalRelationsDetailsDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -118,16 +116,9 @@ public class GDepartmentToAprovalsDAO extends BaseDAO {
     
     public GDepartmentToAprovalsExt getSingleDepartmentToApprovalExt(long gdepartmentToAprovalsPk) {
         Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<GDepartmentToAprovalsExt> criteria = builder.createQuery(GDepartmentToAprovalsExt.class);
-        Root<GDepartmentToAprovalsExt> root = criteria.from(GDepartmentToAprovalsExt.class);
-
-        List<Predicate> predicates = new ArrayList<>();
-
-        predicates.add(builder.equal(root.get("gdepartmentToAprovalsPk"), gdepartmentToAprovalsPk));
-
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        return (GDepartmentToAprovalsExt) session.createQuery(criteria).uniqueResult();
+        Criteria ca = session.createCriteria(GDepartmentToAprovalsExt.class);
+        ca.add(Restrictions.eq("gdepartmentToAprovalsPk", gdepartmentToAprovalsPk));
+        return (GDepartmentToAprovalsExt) ca.uniqueResult();
     }
     
 }

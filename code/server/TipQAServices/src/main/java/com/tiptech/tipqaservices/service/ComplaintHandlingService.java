@@ -1,4 +1,4 @@
-// LINT_TAG ADCF8CD4EEAB1B1429A4F075FF328DBF8862099075209E337424A835F3DE56AA
+// LINT_TAG 6B46A5EA8A233A001EE7B16A3A4F81DA8E96C2F50727D3DC4E2B8A541984DED7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2580,21 +2580,29 @@ public class ComplaintHandlingService {
         ChTypeSaveUpdateResponseDTO response = new ChTypeSaveUpdateResponseDTO();
 
         ChType chType = request.getChType();
+        String businessUnit = request.getBusinessUnit();
 
-        validateChTypeAndAssignee(chType, request.getBusinessUnit());
+        if (request.getHistReactivate()) {
+            ChType chTypeFromHistory = complaintHandlingDAO.getChType(chType.getChType(), businessUnit);
+            chTypeFromHistory.setRStatus("A");
+            complaintHandlingDAO.saveUpdateChType(chTypeFromHistory);
+        } else {
+            validateChTypeAndAssignee(chType, businessUnit);
 
-        chType.setBusinessUnit(request.getBusinessUnit());
-        chType.setWhoModified(userInfo.getLoginId());
-        chType.setDateRevised(dateUtils.getCurrentDBDate());
-        chType.setTypeRev(chType.getTypeRev() + 1);
+            chType.setBusinessUnit(businessUnit);
+            chType.setWhoModified(userInfo.getLoginId());
+            chType.setDateRevised(dateUtils.getCurrentDBDate());
+            chType.setTypeRev(chType.getTypeRev() + 1);
 
-        if (request.isMemoTextEdited()) {
-            chType.setCommentsMtsn(memoService.saveMemoHtml("CH", request.getBusinessUnit(), request.getMemoText(), chType.getCommentsMtsn()));
+            if (request.isMemoTextEdited()) {
+                chType.setCommentsMtsn(memoService
+                        .saveMemoHtml("CH", businessUnit, request.getMemoText(), chType.getCommentsMtsn()));
+            }
+
+            complaintHandlingDAO.saveUpdateChType(chType);
         }
 
-        complaintHandlingDAO.saveUpdateChType(chType);
-
-        ChType updatedChType = complaintHandlingDAO.getChType(request.getChType().getChType(), request.getBusinessUnit());
+        ChType updatedChType = complaintHandlingDAO.getChType(chType.getChType(), businessUnit);
         response.setChType(updatedChType);
         return response;
     }

@@ -3521,6 +3521,15 @@ public class CommonCodeMaintController {
         }
     }
     
+    @RequestMapping(value = "/cm/cloneDataImport", method = RequestMethod.PUT)
+    public void cloneDataImport(@RequestBody CloneDataRequestDTO request) {
+        try {
+            commonCodeMaintService.cloneDataImport(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+        }
+    }
+    
     @RequestMapping(value = "/cm/getGTransactLog", method = RequestMethod.PUT)
     public GTransactLogResponseListDTO getGTransactLog(@RequestBody GTransactLogRequestDTO req) {
         GTransactLogResponseListDTO response = null;
