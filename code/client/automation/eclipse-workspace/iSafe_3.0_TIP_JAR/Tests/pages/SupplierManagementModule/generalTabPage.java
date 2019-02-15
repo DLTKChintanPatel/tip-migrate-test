@@ -20,6 +20,43 @@ public class generalTabPage extends ApplicationKeywords {
 		super(obj);
 
 	}
+
+	public void uploadAttachment(String option, String fieldValue, String warningPopup) {
+		String radioButton = "" + option + " radio Button name#xpath=//div[@id='pageContent']//div[@class='btn-group dropdown open']//label[normalize-space(text()) ='" + option + "']/preceding-sibling::input[@type='radio']";
+		String okButton = "" + fieldValue + " button#xpath=//div[@class='btn-group dropdown open']//fieldset//button[contains(text(),'" + fieldValue + "')]";
+		String yesButton = "" + warningPopup + " button#xpath=//button[contains(text(),'" + warningPopup + "')]";
+		String configButton = " Configuration button#xpath=//div[@class='btn-group dropdown open']/button[@id='attachment-management' and @title='Maintain Attachments']";
+
+		try {
+			clickOn(configButton);
+			clickOn(radioButton);
+			clickOn(okButton);
+			String currentDirectory = System.getProperty("user.dir");
+			Process p = Runtime.getRuntime().exec("" + currentDirectory + "\\AutoIt\\fileupload.exe" + " " + currentDirectory + "\\ToUpload\\Automation Test.txt");
+			p.waitFor();
+			//clickOn(yesButton);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+
+	public void deleteAttachedFile(String option, String fieldValue) {
+		String radioButton = "" + option + " radio Button name#xpath=//div[@id='pageContent']//div[@class='btn-group dropdown open']//label[normalize-space(text()) ='" + option + "']/preceding-sibling::input[@type='radio']";
+		String okButton = "" + fieldValue + " button#xpath=//div[@class='btn-group dropdown open']//fieldset//button[contains(text(),'" + fieldValue + "')]";
+		String configButton = " Configuration button#xpath=//div[@class='btn-group dropdown open']/button[@id='attachment-management' and @title='Maintain Attachments']";
+
+		try {
+			clickOn(configButton);
+			clickOn(radioButton);
+			clickOn(okButton);
+			waitTime(1);
+			clickOn(okButton);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+	}
 	/*
 	public void clickOnCheckBox(String id) {
 		String btn_tabName = "" + tabName + " Tab name#xpath=//input[@id='" + id + "']";
@@ -225,9 +262,9 @@ public class generalTabPage extends ApplicationKeywords {
 
 	}
 
-	 public void checkBoxVerification(String value, String checkoruncheck)
-	 {
-		 /*String check ="CheckBox #xpath=//input[@id='"+value+"']";
+	public void checkBoxVerification(String value, String checkoruncheck)
+	{
+		/*String check ="CheckBox #xpath=//input[@id='"+value+"']";
 		 boolean statusValue = runtimeValue != null;  
 		 boolean status = isCheckBoxSelected(check);
 		 isChe
@@ -238,8 +275,8 @@ public class generalTabPage extends ApplicationKeywords {
 		 {
 			 testStepFailed("");
 		 }*/
-		 String checkBox ="CheckBox #xpath=//input[@id='"+value+"']";
-		 switch (checkoruncheck) {
+		String checkBox ="CheckBox #xpath=//input[@id='"+value+"']";
+		switch (checkoruncheck) {
 		case "Select":
 			verifyCheckBoxIsChecked(checkBox);
 			break;
@@ -250,29 +287,29 @@ public class generalTabPage extends ApplicationKeywords {
 		default:
 			break;
 		}
-		
-	 }
-	
-	 
-	 public void clickOnCheckBox(String id) {
-			String btn_tabName = " Label name#xpath=//input[@id='" + id + "']";
-			clickOn(btn_tabName);
+
 	}
-	 
-	 public void labelsCheck(String Setoflabels,String Section)
-	 {
-		 String GeneralLabels[] = Setoflabels.split(";");
-		 int labelsize = GeneralLabels.length;
-		 String labels = null;
-		 if(labelsize==0)
-		 {
-			 testStepFailed("Enter the Vaild Data set");
-		 }
-		 else
-		 {
-			 for(int i = 0 ;i<labelsize;i++)
-			 {
-				 switch (Section) {
+
+
+	public void clickOnCheckBox(String id) {
+		String btn_tabName = " Label name#xpath=//input[@id='" + id + "']";
+		clickOn(btn_tabName);
+	}
+
+	public void labelsCheck(String Setoflabels,String Section)
+	{
+		String GeneralLabels[] = Setoflabels.split(";");
+		int labelsize = GeneralLabels.length;
+		String labels = null;
+		if(labelsize==0)
+		{
+			testStepFailed("Enter the Vaild Data set");
+		}
+		else
+		{
+			for(int i = 0 ;i<labelsize;i++)
+			{
+				switch (Section) {
 				case "Part Status":
 					labels = "Label #xpath=//div[text()='"+GeneralLabels[i]+"']";
 					break;
@@ -283,28 +320,28 @@ public class generalTabPage extends ApplicationKeywords {
 					testStepFailed("Intialize which Section as to be verified");
 					break;
 				}
-				
-				 if(isElementPresent(labels))
-				 {
-					 String labelName = getText(labels);
-					 testStepPassed(labelName+" Label is Present");
-				 }
-				 else 
-				 {
-					 testStepFailed(GeneralLabels[i]+" Label is not  Present");
-				 }
-			 }
-		 }
-	 }
-	 
-	
-	 
+
+				if(isElementPresent(labels))
+				{
+					String labelName = getText(labels);
+					testStepPassed(labelName+" Label is Present");
+				}
+				else 
+				{
+					testStepFailed(GeneralLabels[i]+" Label is not  Present");
+				}
+			}
+		}
+	}
+
+
+
 	/* public void clickOnField(String tabName) {
 			String btn_tabName = "" + tabName + " Tab name#xpath=//td[@class='" + tabName + "']";
 			clickOn(btn_tabName);
 		}*/	
 
-		/*public void clickOnSuppilerMasterExistingRow(String headerName, String expectedResult, String id) {
+	/*public void clickOnSuppilerMasterExistingRow(String headerName, String expectedResult, String id) {
 			String ColumnField = null;
 			String actualResult = null;
 			String table = "Table#xpath=//div[@id='"+id+"']";
@@ -344,7 +381,7 @@ public class generalTabPage extends ApplicationKeywords {
 
 		}*/
 
-/*
+	/*
 		public void navigatedTabCheck(String tabName)
 		{
 			String tab = ""+tabName+"#xpath=//li[@class='ng-scope active']/a[normalize-space()='"+tabName+"']";
@@ -365,10 +402,10 @@ public class generalTabPage extends ApplicationKeywords {
 				testStepFailed(tabName +" tab is Missing");
 			}
 		}
-*/
+	 */
 
 
-		/*public void labelsCheck(String Setoflabels,String Section)
+	/*public void labelsCheck(String Setoflabels,String Section)
 		{
 			String GeneralLabels[] = Setoflabels.split(";");
 			int labelsize = GeneralLabels.length;
@@ -427,7 +464,7 @@ public class generalTabPage extends ApplicationKeywords {
 			String btn_tabName = " Tab name#xpath=//input[@id='" + id + "']";
 			clickOn(btn_tabName);
 		}
-*/
+	 */
 
 
 }
