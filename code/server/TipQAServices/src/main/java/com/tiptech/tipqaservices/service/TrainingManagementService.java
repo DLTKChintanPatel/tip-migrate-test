@@ -1,4 +1,4 @@
-// LINT_TAG 492F396F6B67FFADF7336CA5D46F7EDD96360E0D0ACB59920B3C03E71737A6B7
+// LINT_TAG CA5C038E4EB877F02A19B0FC89AA63D08E81240E0688989ADD0AA63EFAF158E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -971,6 +971,31 @@ public class TrainingManagementService {
         }
         
         response.setTmPersonnelDTO(list);
+        
+        return response;
+    }
+    
+    public TmClassListResponseDTO queryClassSchedule(QueryRequestDTO req) throws Throwable {
+        TmClassListResponseDTO response = new TmClassListResponseDTO();
+        
+        List<String> buList = businessUnitService.getListOfCBUAndMBU();
+        
+        QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
+        
+        List<String> additionalCriteria = new ArrayList<>();
+        
+        // no special handling at this time
+        
+        String active = StringUtils.isNotEmpty(req.getrStatus()) ? req.getrStatus() : "A";
+        
+        List<TmClassScheduleDTO> list = trainingManagementDAO. queryClassSchedule(active, buList, qOptions, additionalCriteria);
+        
+        for(TmClassScheduleDTO dto : list){
+            List<TmSchedulingDTO> scheduleResult= trainingManagementDAO.getTrainingScheduleQueryResult(dto.getTrainingClassSn(), dto.getSkillLevel(), dto.getBusinessUnit());
+            dto.setTmSchedulingDTO(scheduleResult);
+        }
+        
+        response.setTmClassScheduleDTO(list);
         
         return response;
     }

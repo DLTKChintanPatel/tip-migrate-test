@@ -1,4 +1,4 @@
-// LINT_TAG A320F1DDE45AF54B0173F980B07DF72DE3634BF8FE39E5579244343373F27334
+// LINT_TAG 87C529961FC8E04D4D2CC869814DE2285657E401D76615590CEEA1C68AB2F394
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -137,6 +137,32 @@ public class BusinessUnitDAO extends BaseDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         List<GBusinessUnit> children = cr.list();
         return children;
+    }
+    
+    @Transactional
+    public List<String> getAllowedChildren(String loginId, String parentBU, List<String> groupList) {
+        
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("select BUSINESS_UNIT \n");
+        sql.append("from G_BUSINESS_UNIT \n");
+        sql.append("where (R_STATUS = 'A') \n");
+        sql.append("and (PARENT_BU  = :businessUnit) \n");
+        sql.append("and (BUSINESS_UNIT in (select business_unit from AC_IDS_BUM where LOGINID = :login and ALLOW_BU_ACCESS = 'T') ) \n ");
+        
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", parentBU);
+        query.setParameter("login", loginId);
+        
+        List<String> response = query.list();
+        if(response == null) {
+            response = new ArrayList<>();
+        }
+        if(!response.contains(parentBU)) {
+            response.add(parentBU);
+        }
+        return response;
     }
     
     @Transactional

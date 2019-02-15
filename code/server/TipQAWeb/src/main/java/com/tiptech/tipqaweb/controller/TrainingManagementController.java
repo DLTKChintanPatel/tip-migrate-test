@@ -1,4 +1,4 @@
-// LINT_TAG B98A2F960874E843257B83837E97A8BEE79AE7056A252DECEA18C17AEB2C2080
+// LINT_TAG D890DD661677240E0574B20E0B17E763AC26CACA091CCE7332722A17833BD2E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -111,6 +111,24 @@ public class TrainingManagementController {
             response = new TmSkillLevelSaveUpdateDeleteRequestDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tm/queryClassSchedule", method = RequestMethod.PUT)
+    public TmClassListResponseDTO queryClassSchedule(@RequestBody QueryRequestDTO request) {
+        TmClassListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = trainingManagementService.queryClassSchedule(request);
+            } else if (request == null) {
+                response = new TmClassListResponseDTO();
+                response.setMessage("No request body received.");
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new TmClassListResponseDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }

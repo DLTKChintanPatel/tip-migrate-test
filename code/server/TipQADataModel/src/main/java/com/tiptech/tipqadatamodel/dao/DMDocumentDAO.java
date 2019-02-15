@@ -1,4 +1,4 @@
-// LINT_TAG CCFA3E5221B1BD85ECD7941F51B4391244AAEB706120ABB198510C2A1723DC4E
+// LINT_TAG A60C673C02EA47D07F3D54C72AA35D3286624B23B8E4CBC03946E3A22B2675E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1105,6 +1105,9 @@ public class DMDocumentDAO extends BaseDAO {
     public DmDocument saveOrUpdateDmDocument(DmDocument dmDocument) throws Throwable {
         Transaction tx = null;
         try (Session session = sessionFactory.openSession()) {
+            if(dmDocument.getDmsn() == 0){
+                dmDocument.setDmsn(getNextDmsn(dmDocument.getBusinessUnit()));
+            }
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(dmDocument);

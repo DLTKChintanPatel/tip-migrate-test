@@ -1,4 +1,4 @@
-// LINT_TAG 31BA459B60AAA1543121D3270737EE311B0125254519F42F099CE7D8D868656E
+// LINT_TAG 88F67C41B4DCC0634F70D32A485735CDAC70127243B88BEB24FC8C5B36309429
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -135,7 +135,15 @@ public class GStandardTextDAO extends BaseDAO{
         }
         
         if(!StringHelper.isNullorEmpty(standardText.getAppliesToRiResult())){
-            predicates.add(builder.equal(root.get("appliesToRiResult"), standardText.getAppliesToRiCriteria()));
+            predicates.add(builder.equal(root.get("appliesToRiResult"), standardText.getAppliesToRiResult()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(standardText.getAppliesToCaDiscrepancy())){
+            predicates.add(builder.equal(root.get("appliesToCaDiscrepancy"), standardText.getAppliesToCaDiscrepancy()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(standardText.getAppliesToCaCause())){
+            predicates.add(builder.equal(root.get("aappliesToCaCause"), standardText.getAppliesToCaCause()));
         }
         
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
