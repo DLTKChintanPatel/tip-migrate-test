@@ -7,6 +7,11 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
 
 /**
  *
@@ -23,6 +28,10 @@ public class GTaskCode extends DomainBase {
      private String appliesToDM;
      private String taskPlanCompletion;
      private String stringTaskPlanMtsn;
+    private String whoModified;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date dateModified;
 
     public GTaskCode() {
     }
@@ -49,7 +58,21 @@ public class GTaskCode extends DomainBase {
        this.stringTaskPlanMtsn = stringTaskPlanMtsn;
     }
 
-    
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
 
     public String getTaskCode() {
         return taskCode;
