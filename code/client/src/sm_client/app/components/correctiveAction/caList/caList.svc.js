@@ -1,4 +1,4 @@
-// LINT_TAG 492A21DE702B3F1C740BFB8F4C445AF4931023EF486FF05C47130AE9CEDC68B4
+// LINT_TAG C1A617DE11139CCA9D77208F1A28C763A1BB365C7094F88B4F6DE6F27DDC2A28
 'use strict';
 
 class caListService {
@@ -46,33 +46,13 @@ class caListService {
         return [
             {
                 "alignment": 'center',
-                "dataField": 'caSupplier',
-                "caption":   lang.SUPPLIER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'siteCode',
-                "caption":   lang.SITE_CODE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'supplierName',
-                "caption":   lang.SUPPLIER_NAME
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'caType',
-                "caption":   lang.TYPE
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'canumber',
                 "caption":   lang.CA_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang.REVISION
             },
             {
                 "alignment": 'center',
@@ -81,8 +61,63 @@ class caListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'mfgPartNumber',
-                "caption":   lang.MFG_PART_NUMBER
+                "dataField": 'caWhoResp',
+                "caption":   lang.ASSIGNED_TO
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'assignedToName',
+                "caption":   lang.ASSIGNED_TO_NAME
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'caDeptResp',
+                "caption":   lang.ASSIGNEE_DEPARTMENT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'caSummary',
+                "caption":   lang.SUMMARY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'caPn',
+                "caption":   lang.PART_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partDescription',
+                "caption":   lang.PART_DESCRIPTION
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'caModelNumber',
+                "caption":   lang.END_USE_PART_MODEL_NUM
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'customerNumber',
+                "caption":   lang.CUSTOMER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'customerName',
+                "caption":   lang.CUSTOMER_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'caQtyNc',
+                "caption":   lang.QUANTITY_NONCONFORMING
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'caLotQty',
+                "caption":   lang.LOT_QUANTITY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'caQtyInsp',
+                "caption":   lang.QUANTITY_INSPECTED
             },
             {
                 "alignment": 'center',
@@ -114,93 +149,6 @@ class caListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'processDateCls',
-                "dataType":  "date",
-                "caption":   lang.DATE_COMPLETED
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'caDateReq',
-                "dataType":  "date",
-                "caption":   lang.DATE_RESPONSE_DUE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'caSummary',
-                "caption":   lang.CA_SUMMARY
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'caPn',
-                "caption":   lang.PART_NUMBER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'partDescription',
-                "caption":   lang.PART_DESCRIPTION
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'partOnHold',
-                "caption":   lang.PART_ON_HOLD
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'caPo',
-                "caption":   lang.PO_NUMBER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'caLn',
-                "caption":   lang.PO_LINE_NUMBER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'releaseNum',
-                "caption":   lang.RELEASE_NUM
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'revision',
-                "caption":   lang.REVISION
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'caWhoResp',
-                "caption":   lang.ASSIGNED_TO
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'assignedToName',
-                "caption":   lang.ASSIGNED_TO_NAME
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'customerNumber',
-                "caption":   lang.CUSTOMER_NUM
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'customerName',
-                "caption":   lang.CUSTOMER_NAME
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'caQtyNc',
-                "caption":   lang.QUANTITY_NC
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'caLotQty',
-                "caption":   lang.LOT_QUANTITY
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'caQtyInsp',
-                "caption":   lang.QUANTITY_INSPECTED
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'dateIdentified',
                 "dataType":  "date",
                 "caption":   lang.DATE_IDENTIFIED
@@ -209,6 +157,21 @@ class caListService {
                 "alignment": 'center',
                 "dataField": 'workOrder',
                 "caption":   lang.WORK_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'caPo',
+                "caption":   lang.PO_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'releaseNum',
+                "caption":   lang.RELEASE_NUM
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'caLn',
+                "caption":   lang.PO_LINE_NUMBER
             },
             {
                 "alignment": 'center',
@@ -222,25 +185,56 @@ class caListService {
             },
             {
                 "alignment": 'center',
+                "dataField": 'caSupplier',
+                "caption":   lang.SUPPLIER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'supplierName',
+                "caption":   lang.SUPPLIER_NAME
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'caSupPn',
                 "caption":   lang.SUPPLIER_PART_NUMBER
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'caDrawNum',
+                "caption":   lang.DRAWING_NUMBER
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'caDrawRev',
+                "caption":   lang.DRAWING_REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'caDateReq',
+                // "dataType":  "date",
+                "caption":   lang.DATE_RESPONSE_DUE
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateResponseReceived',
-                "dataType":  "date",
+                // "dataType":  "date",
                 "caption":   lang.DATE_RESPONSE_RECEIVED
             },
             {
                 "alignment": 'center',
                 "dataField": 'caFlwActionDue',
-                "dataType":  "date",
+                // "dataType":  "date",
                 "caption":   lang.DATE_ACTION_DUE
             },
             {
                 "alignment": 'center',
+                "dataField": 'caType',
+                "caption":   lang.CA_TYPE
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'typeRev',
-                "caption":   lang.TYPE_REVISION
+                "caption":   lang.CA_TYPE_REVISION
             },
             {
                 "alignment": 'center',
@@ -280,7 +274,7 @@ class caListService {
             {
                 "alignment": 'center',
                 "dataField": 'caEffectivity',
-                "dataType":  "date",
+                // "dataType":  "date",
                 "caption":   lang.DATE_EFFECTIVE
             },
             {
@@ -288,10 +282,32 @@ class caListService {
                 "dataField": 'caEffectUnit',
                 "caption":   lang.UNIT_EFFECTIVE
             },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'caEffectQty',
+                "caption":   lang.QUANTITY_EFFECTIVE
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'caReinOh',
+                "caption":   lang.REINSPECTION_ON_HAND
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'caReinAcc',
+                "caption":   lang.REINSPECTION_ACCEPTABLE
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'caReinDiscr',
+                "caption":   lang.REINSPECTION_DISCREPANT
+            },
             {
                 "alignment": 'center',
                 "dataField": 'caFlwOk',
-                "caption":   lang.VERIFIED
+                "caption":   lang.VERIFIED,
+                "dataType":  'boolean',
+                "calculateCellValue": data => data.caFlwOk == 'T'
             },
             {
                 "alignment": 'center',
@@ -299,11 +315,28 @@ class caListService {
                 "dataType":  "date",
                 "caption":   lang.DATE_VERIFIED
             },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'caFlwWho',
+                "caption":   lang.VERIFIED_BY
+            },
             {
                 "alignment": 'center',
                 "dataField": 'caExtension',
-                "dataType":  "date",
+                // "dataType":  "date",
                 "caption":   lang.DATE_EXTENDED
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'customerDueDate',
+                // "dataType":  "date",
+                "caption":   lang.CUSTOMER_DUE_DATE
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'dateSubmitToCust',
+                // "dataType":  "date",
+                "caption":   lang.DATE_SUBMITTED_TO_CUSTOMER
             },
             {
                 "alignment": 'center',
@@ -323,17 +356,115 @@ class caListService {
             {
                 "alignment": 'center',
                 "dataField": 'caProgramcode',
-                "caption":   lang.PROGRAM_CODE
+                "caption":   lang.PROGRAM
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'modLinkFrom',
+                "caption":   lang.GENERATED_FROM
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'modLinkSn',
+                "caption":   lang.SEQUENCE_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'casn',
+                "caption":   lang.CASN
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'processDateCls',
+                // "dataType":  "date",
+                "caption":   lang.DATE_COMPLETED
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'caEndItemSn',
+                "caption":   lang.END_ITEM_SN
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'siteCode',
+                "caption":   lang.SITE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'repeatDiscrepancy',
-                "caption":   lang.REPEAT_DISCREPANCY
+                "caption":   lang.REPEAT_DISCREPANCY,
+                "dataType":  'boolean',
+                "calculateCellValue": data => data.repeatDiscrepancy == 'T'
             },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'fracasIdentifier',
+                "caption":   lang.FRACAS_IDENTIFIER
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'nextEscDate',
+                "caption":   lang.DATE_NEXT_ESCALATION_DUE
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'lastEscLoginid',
+                "caption":   lang.LAST_ESCALATION_LOGINID
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'customerCanumber',
+                "caption":   lang.CUSTOMER_CA_NUMBER
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'caPartCriticality',
+                "caption":   lang.PART_CRITICALITY_CODE
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'productGroup',
+                "caption":   lang.PRODUCT_GROUP
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'productSubgroup',
+                "caption":   lang.PRODUCT_SUB_GROUP
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'workSupervisor',
+                "caption":   lang.WORK_SUPERVISOR
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'lotNumber',
+                "caption":   lang.LOT_CODE
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'firstPassYield',
+                "caption":   lang.FIRST_PASS_YIELD
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'firstPassApprovalDate',
+                "caption":   lang.FIRST_PASS_YIELD_APPROVAL_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'mfgPartNumber',
+                "caption":   lang.MFG_PART_NUMBER
+            },          
             {
                 "alignment": 'center',
                 "dataField": 'planner',
                 "caption":   lang.PLANNER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang.REVISION
             },
             {
                 "alignment": 'center',
@@ -354,9 +485,68 @@ class caListService {
             {
                 "alignment": 'center',
                 "dataField": 'flwDateModified',
-                "dataType":  "date",
+                // "dataType":  "date",
                 "caption":   lang.FLW_DATE_MODIFIED
-            }
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'workCenter',
+                "caption":   lang.WORK_CENTER
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'pcaEffectivityVerified',
+                "caption":   lang.PCA_EFFECTIVITY_VERIFIED_1,
+                "dataType":  'boolean',
+                "calculateCellValue": data => data.pcaEffectivityVerified == 'T'
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'pcaVerifiedBy',
+                "caption":   lang.PCA_VERIFIED_BY_1
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'datePcaVerified',
+                "caption":   lang.DATE_PCA_VERIFIED_1
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'effectVerified',
+                "caption":   lang.EFFECTIVENESS_VERIFIED,
+                "dataType":  'boolean',
+                "calculateCellValue": data => data.effectVerified == 'T'
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'effectVerifiedBy',
+                "caption":   lang.EFFECTIVENESS_VERIFIED_BY
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'dateEffectVerified',
+                "caption":   lang.DATE_EFFECTIVENESS_VERIFIED
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'caDocumentPriority',
+                "caption":   lang.DOCUMENT_PRIORITY
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'salesOrderNumber',
+                "caption":   lang.SALES_ORDER_NUMBER
+            },
+            { // NEWLY ADDED
+                "alignment": 'center',
+                "dataField": 'salesOrderLineNumber',
+                "caption":   lang.SALES_ORDER_LINE_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
         ];
     }
 
@@ -497,12 +687,12 @@ class caListService {
             },
             {
                 alignment: 'center',
-                dataField: 'firstPassYield',
+                dataField: 'wcaFirstPassYield',
                 caption:   lang.WCA_FIRST_PASS_YIELD
             },
             {
                 alignment: 'center',
-                dataField: 'firstPassApprovalDate',
+                dataField: 'wcaFirstPassApprovalDate',
                 caption:   lang.WCA_FIRST_PASS_YIELD_APPROVAL_DATE
             },
             {
@@ -524,19 +714,19 @@ class caListService {
             },
             {
                 alignment: 'center',
-                dataField: 'pcaDefined',
+                dataField: 'wcaPcaDefined',
                 caption:   lang.WCA_PCA_DEFINED,
                 dataType:  'boolean',
                 calculateCellValue: data => data.pcaDefined == 'T'
             },
             {
                 alignment: 'center',
-                dataField: 'pcaPerformedBy',
+                dataField: 'wcaPcaPerformedBy',
                 caption:   lang.WCA_PCA_PERFORMED_BY
             },
             {
                 alignment: 'center',
-                dataField: 'datePcaDefined',
+                dataField: 'wcaDatePcaDefined',
                 caption:   lang.WCA_DATE_PCA_DEFINED
             },
             {
