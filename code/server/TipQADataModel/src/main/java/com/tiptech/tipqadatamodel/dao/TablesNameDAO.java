@@ -344,8 +344,8 @@ public class TablesNameDAO {
                               }
                             }
                             else{
-                                String strDate=stringDate(csvData);
-                                Date date = convertDate(strDate);
+                                //String strDate=stringDate(csvData);
+                                Date date = convertDate(csvData);
                                 java.sql.Date dat=new java.sql.Date(date.getTime());
                                 if (oraclePstmt != null){
                                     oraclePstmt.setDate(i,dat);
@@ -428,13 +428,16 @@ public class TablesNameDAO {
         }
     }
     
-    public static Date convertDate(String date) throws ParseException{
-      // Date dbDate=new SimpleDateFormat("MM/dd/yyyy").parse(date);
-     // Date dbDate=new SimpleDateFormat("MM/dd/yyyy HH:mm").parse(date);
-     
-        DateFormat df = new SimpleDateFormat("yyyy-MM-dd", Locale.US); 
-        Date dbDate = new java.sql.Date(df.parse(date).getTime());
-        
+    public static Date convertDate(String date) throws ParseException {
+        Date dbDate = null;
+        // Date dbDate=new SimpleDateFormat("MM/dd/yyyy").parse(date);
+        // Date dbDate=new SimpleDateFormat("MM/dd/yyyy HH:mm").parse(date);
+        SimpleDateFormat formatter = new SimpleDateFormat("MM/dd/yyyy HH:mm", new Locale("es", "ES"));
+        //  dbDate=new SimpleDateFormat("yyyy-MM-dd H:mm:ss", new Locale("es", "ES")).parse(date);
+        dbDate = formatter.parse(date);
+//        DateFormat df = new SimpleDateFormat("yyyy-MM-dd", Locale.US); 
+//        Date dbDate = new java.sql.Date(df.parse(date).getTime());
+
         return dbDate;
     }
     public static String stringDate(String date){
