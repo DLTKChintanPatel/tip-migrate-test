@@ -1,4 +1,4 @@
-// LINT_TAG DF513E173903140601660D42B9DE7EA1227868AD28D483A0E02541ADB2FBFCF4
+// LINT_TAG 1DA22C388FEE73CDD4053C7B61F86B6C0417EA60EE9DDC8DA0F4AB225393AF14
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -84,6 +84,10 @@ public class CAListResultDTO extends Correct{
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateTeamRecognized;
+    
+    private BigDecimal totalCostIncurred;
+    private BigDecimal totalCostRecovered;
+    private BigDecimal recoveryPct;
     
 //    private String caDeptResp;
 //    private String caModelNumber;
@@ -502,6 +506,32 @@ public class CAListResultDTO extends Correct{
     public void setDateTeamRecognized(Date dateTeamRecognized) {
         this.dateTeamRecognized = dateTeamRecognized;
     }
+
+    public BigDecimal getTotalCostIncurred() {
+        return totalCostIncurred;
+    }
+
+    public void setTotalCostIncurred(BigDecimal totalCostIncurred) {
+        this.totalCostIncurred = totalCostIncurred;
+    }
+
+    public BigDecimal getTotalCostRecovered() {
+        return totalCostRecovered;
+    }
+
+    public void setTotalCostRecovered(BigDecimal totalCostRecovered) {
+        this.totalCostRecovered = totalCostRecovered;
+    }
+
+    public BigDecimal getRecoveryPct() {
+        return recoveryPct;
+    }
+
+    public void setRecoveryPct(BigDecimal recoveryPct) {
+        this.recoveryPct = recoveryPct;
+    }
+    
+    
 //
 //    public String getCaDeptResp() {
 //        return caDeptResp;
