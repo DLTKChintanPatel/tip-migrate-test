@@ -1,4 +1,4 @@
-// LINT_TAG 2B20499A08C51FE3D6890EC79FD06BA2688C766857EBD0ADB513E44AC5AE3FF7
+// LINT_TAG A24C93A440141372B1D5A6E927CD0DB7BACC966D59145A99E6D0904E4FCF1F10
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -102,13 +102,33 @@ class GTMasterController extends CodeMaintenanceController {
 
     createNewSegment() {
         this.domain.createRecord();
-        this.navToFormViewTab();
-        this.segmentScope.$broadcast('CREATE_DATA');
+        this.getGtType().then(() => {
+            this.navToFormViewTab();
+            this.segmentScope.$broadcast('CREATE_DATA');
+        })
     }
 
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#cmWarningDelete').modal('show');
+    }
+
+    getGtType() {
+        let params = {
+            gtType: this.userData.gtData.gtype,
+            businessUnit: this.userData.businessUnit
+        }
+        return this.dataService.getGtType(params)
+            .then(data => {
+                data = angular.copy(data.data);
+                $log.info('deleteReactiveGtMaster: ', data);
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessGTMasterFormView').modal('show');
+                } else {
+                    this.userData.gtData.gtTypeObj = data.gtType;
+                }
+            })
     }
 
     deleteSegment() {
@@ -121,9 +141,9 @@ class GTMasterController extends CodeMaintenanceController {
             status: "I"
         }
 
-        this.deleteGTMaster(params)
+        this.deleteReactiveGtMaster(params)
             .then(data => {
-                $log.info('deleteGTMaster: ', data);
+                $log.info('deleteReactiveGtMaster: ', data);
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessGTMasterFormView').modal('show');
@@ -156,9 +176,9 @@ class GTMasterController extends CodeMaintenanceController {
             categoryDesc: this.domain.currentSelectedRecord.categoryDesc,
             status: "A"
         }
-        this.deleteGTMaster(params)
+        this.deleteReactiveGtMaster(params)
             .then(data => {
-                $log.info('deleteGTMaster: ', data);
+                $log.info('deleteReactiveGtMaster: ', data);
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessGTMaster').modal('show');
@@ -232,7 +252,7 @@ class GTMasterController extends CodeMaintenanceController {
     }
 
     navToFormViewTab() {
-        this.$state.go('app.codemaintenance.gtmaster.gtmasterformview');
+        this.$state.go('app.gtmaster.gtmasteridentification');
     }
 
     convertCheckbox(value) {
@@ -249,8 +269,8 @@ class GTMasterController extends CodeMaintenanceController {
         return this.dataService.saveUpdateGTMaster(params).then(result => result.data);
     }
 
-    deleteGTMaster(params) {
-        return this.dataService.deleteGTMaster(params).then(result => result.data);
+    deleteReactiveGtMaster(params) {
+        return this.dataService.deleteReactiveGtMaster(params).then(result => result.data);
     }
 }
 

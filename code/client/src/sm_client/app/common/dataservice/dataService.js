@@ -1,4 +1,4 @@
-// LINT_TAG 5F154496526C7F90C6364B2338769AC31BB5E5379C503057CF17CD4E5B491E06
+// LINT_TAG 2E4C18515B0BB6726AA8EA8E3CC376465F4ACA2EBADB1E41291D722F8D416E0D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5667,6 +5667,9 @@ class DataService {
     getgtMasterRevisiomHistory(params) {
         return this.doPut("gt/getGtMasterHist", params);
     }
+    deleteReactiveGtMaster(params) {
+        return this.doPut("gt/deleteReactiveGtMaster", params);
+    }
     getgtMasterToolUsage(params) {
         return this.doPut("gt/getGtMasterUsage", params);
     }
@@ -5718,7 +5721,9 @@ class DataService {
     getAssetNumberList(params) {
         return this.doPut('gt/getGtMaster', params);
     }
-
+    getGtType(params) {
+        return this.doPut('gt/getGtType', params);
+    }
     getDmDocumentHistoryList(params) {
         return this.doPut("dm/getDmDocumentHistoryList", params);
     }
