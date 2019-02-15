@@ -13,6 +13,19 @@ import net.sourceforge.htmlunit.corejs.javascript.ast.CatchClause;
 
 public class SupplierManagement extends ApplicationKeywords {
 
+	public static final String minusbutton="Selectind the delete button #xpath=//i[@class='glyphicon glyphicon-minus']";
+	public static final String deleteconfirmokbutton = "#xpath=//div[@id='confirmMess']//button[@title='Ok']";
+
+	public static final String warningokbutton="Duplicate ok button #xpath=//div[@class='modal in']//div[text()='Ok']";
+	public static final String Firstgridrow="Selecting the first row from the grid #xpath=//tr[contains(@class,'dx-data-row')][1]";
+	public static final String popupqueryselect="Selecting query in the pop up #xpath=//button[@title='Query']";
+	public static final String modalpart_Number="Checking the number of rows in the modal to check #xpath= //div[@class='modal-body']//div[text()='Part Number']";
+	public static final String massupdateokbutton="Clicking on ok button in the mass update #xpath=//div[@id='massUpdate']//button[@title='Ok']";
+	public static final String part_certificationtable="Parent id of part certification #xpath=//div[@id='findPartQueryResult']";
+	public static final String thirddropdown="Selecting the thirddrop down #xpath=//div[@class='col-xs-12']";
+	public static final String thirddropdownvalue="Selectng the values from the dropdown #xpath=//select[@class='form-control ng-pristine ng-valid ng-isolate-scope ng-empty ng-touched']//option[@label='True']";
+	public static final String confirmdelete="Confirmdelete #xpath=//span[text()='Yes']";
+	public static final String deletebutton="Selecting a record and deleting it #xpath=//div[@class='col-sm-7']//button[2]";
 	private static final String tableHeader = "Table Header Xpath#xpath=//tr[contains(@class,'dx-header-row')]//div[contains(@class,'dx-datagrid-text-content')]";
 	private static final String tableRow = "List Table Rows#xpath=//tr[contains(@class,'dx-data-row')]";
 	private static final String  Addbutton="Add button in commodity status#xpath=//span[@class='glyphicon glyphicon-plus']";
@@ -30,7 +43,7 @@ public class SupplierManagement extends ApplicationKeywords {
 	private static final String drp_supplierCategory_SearchOptions="Supplier Category Search Options Dropdown #xpath=(//div[contains(@id,'queryFind')]//div[contains(@*,'QBdropdownOper')]//select)[1]";
 	private static final String txt_supplierCategory_SearchKeyword="Supplier Category Search Keyword Textbox #xpath=//div[contains(@id,'queryFind')]//input[contains(@type,'text')]";
 	private static final String drp_supplierNotEmptyCategory="Supplier Not Empty Dropdown #xpath=(//div[contains(@id,'queryFind')]//div[contains(@*,'QBchoicemulti')]//select)[1]";
-
+	public static final String bar_AttachementBar ="Attachement bar#xpath=//textarea[@class='form-control ng-pristine ng-valid ng-empty ng-touched']/..//div[@class='well well-sm']";
 	private static final String lbl_supplierCategorySearchResults_FirstRow="Supplier Category Search Results First Row#xpath=(//div[contains(@id,'smListGridContainer')]//div[contains(@class,'datagrid-headers')]//div[contains(text(),'Supplier Name')]/following::tr)[1]";
 	private static final String lnk_AssociatedSubTierTab="Associated Sub Tier Tab#xpath=//a[contains(text(),'Associated Sub-tiers')]";
 	private static final String saveButton = "Save#xpath=//div[@class='div-display-inline']/button[text()='Save']";
@@ -38,13 +51,304 @@ public class SupplierManagement extends ApplicationKeywords {
 	private static final String errorOk = "Error Ok#xpath=//div[@id='massUpdate']/..//div[@id='warningMess']//button/div[text()='Ok']";
 	private static final String duplicatecommodittcodecheck="Checking the existing #xpath=//div[text()='Entered commodity code already exists.']";
 	private static final String txtBox_Commentbox ="Comment box#xpath=//textarea[@class='form-control ng-pristine ng-valid ng-empty ng-touched']";
-	
+	public static final String modalokbutton="Selecting ok button #xpath=//div[@id='partNumberFindForm']//button[@title='Ok']";
+	public static final String warningduplicate="Validating the duplicate #xpath=//div[@id='warningMess']//div[normalize-space()='Can not save duplicate Part Number/Manufacturer Part Number/Host Org/BU combination.']";
+	public static final String emptycomments="Selecting and entering data in the comment box #xpath=//div[@class='col-sm-12']//textarea[contains(@class,'ng-empty')]";
+	public static final String nonemptycomments="Selecting and getting the text from the comment box #xpath=//div[@class='col-sm-12']//textarea[contains(@class,'ng-not-empty')]";
+	public static final String newbutton="Adding new record #xpath=//i[@class='glyphicon glyphicon-plus']";
+	public static final String documentpartlegth="Getting the length of the row #xpath=//div[@id='supplierListGridContainer']//div[@class='dx-datagrid-content']//tbody[@role='presentation']/tr";
+	public static final String modalokbuttonquery ="Clicking Ok button in the query #xpath=//div[@id='findSupplierQueryResult']//button[@type='button' and @title='Ok']";
 
+	
+	
+	
+	
 	public SupplierManagement(BaseClass obj) {
 		super(obj);
 
 	}
+
+	public void addpart(String Value,String Value2, String Comments) {
+		 
+		 try {
+			 
+			 List<WebElement> rowcount =driver.findElements(By.xpath("//table[@class='dx-datagrid-table dx-datagrid-table-fixed']//tr[contains(@class,'dx-data-row')]"));
+			 int countrows = rowcount.size();
+			 
+			 if(countrows==0 && rowcount.isEmpty()) {
+					manipulation();
+					popup_query();
+					multiselectPartStatus(Value2);
+					selectDropdownValueinSuppilerManagement("hostOrganization",Value);
+					anotherquerypopup();
+					 clickOn(Firstgridrow);
+					 waitTime(5);
+				 
+					 if(isElementPresent(emptycomments)) {
+						 
+						 	clickOn(emptycomments);
+							typeIn(emptycomments, Comments);
+							String data= getAttributeValue(nonemptycomments,"value");
+							System.out.println(data);
+							clickOn(savebutton);
+							waitTime(5);
+						
+							if(data.equals(Comments))
+							{
+								
+								System.out.println("Added comments are same and verified");
+								testStepPassed("Both the text are same and verified");
+								
+							}
+							 else {
+								 testStepFailed("Comments are different");
+							 }
+						
+						 
+						 System.out.println("Comments textbox is available");
+						 testStepPassed("Comment text box is visible");
+					 }
+
+					 else
+					 {testStepFailed("No comments box present and no data is added ");
+					 }
+							
+
+				 
+			 }
+			 
+			 
+			 
+			 if (countrows>0) {
+				 System.out.println("Data are present in the grid");
+				 
+				 clickOn(Firstgridrow);
+				 waitTime(5);
+			 
+				 if(isElementPresent(emptycomments)) {
+					 
+					 	clickOn(emptycomments);
+						typeIn(emptycomments, Comments);
+						String data= getAttributeValue(nonemptycomments,"value");
+						System.out.println(data);
+						clickOn(savebutton);
+						waitTime(5);
+					
+						if(data.equals(Comments))
+						{
+							
+							System.out.println("Added comments are same and verified");
+							testStepPassed("Both the text are same and verified");
+							
+						}
+						 else {
+							 testStepFailed("Comments are different");
+						 }
+					
+					 
+					 System.out.println("Comments textbox is available");
+					 testStepPassed("Comment text box is visible");
+				 }
+			 }
+				 
+				 
+					 if(isElementPresent(nonemptycomments)) {
+						 
+						 	clickOn(nonemptycomments);
+							typeIn(nonemptycomments, Comments);
+							String data= getAttributeValue(nonemptycomments,"value");
+							System.out.println(data);
+							clickOn(savebutton);
+							waitTime(5);
+						
+							if(data.equals(Comments))
+							{
+								
+								System.out.println("Added comments are same and verified");
+								testStepPassed("Both the text are same and verified");
+								
+							}
+							 else {
+								 testStepFailed("Comments are different");
+							 }
+						
+						 
+				
+				 }
+
+			
+			 
+			 
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		 
+		 
+	}
 	
+	
+	
+public void newbutton() {
+		
+		clickOn(newbutton);
+	}
+	
+
+
+public void verifytierdata(String value, String suppliername, String tireHeaderName, String id) {
+	
+	try {
+		int index = 1;
+		String table ="Table#xpath=//div[@id='"+id+"']";
+		int  suppliercolumnindex = getTableColumnIndex(table, tableHeader, suppliername);
+		int tirecolumnindex = getTableColumnIndex(table, tableHeader, tireHeaderName);
+
+	List<WebElement> data = driver.findElements(By.xpath("//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')]"));
+	int actualcount= data.size();
+	System.out.println(actualcount);
+	
+		for(WebElement sampleData : data) {
+			String verificationdata="Verifying the added data #xpath =//tr[@class='dx-row dx-data-row dx-column-lines dx-selection']["+index+"]//td["+suppliercolumnindex+"]";
+			String data1 = driver.findElement(By.xpath("//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')]["+index+"]/td["+suppliercolumnindex+"]")).getText().trim();
+			System.out.println(data1);
+			String verificationdata1="Verifying the tier 1 data #xpath=//tr[@class='dx-row dx-data-row dx-column-lines dx-selection']//td["+tirecolumnindex+"]";
+			String data2=getText(verificationdata1);  
+			
+			int tireValue = Integer.parseInt(data2);
+		if(data1.equalsIgnoreCase(value)  && tireValue==1) {
+			testStepInfo("Same data is been addded and verified");
+			testStepPassed("Data is beena added and verified");
+			break;
+			
+		}
+		
+		else
+		{
+			index++;
+		}
+		
+	}
+	
+
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+
+
+
+	
+	public void multiSelectPartCertification() 
+	{
+		try {		
+		List<WebElement> els = driver.findElements(By.xpath("//div[contains(@class, 'scrollable-wrapper')]//td[contains(@class, 'cell-focus-disabled')]"));
+		for (WebElement el : els) {
+		    if ( !el.isSelected() ) {
+		        el.click();
+		    }
+		}}
+		catch (Exception e) {
+			testStepFailed("Failed to Multiselect");
+		}
+	}
+
+
+	public void existingdatacheck(String suppliername, String Tierheader, String id) {
+		
+		try {
+			
+			int index = 1;
+
+			List<WebElement> data = driver.findElements(By.xpath("//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')]"));
+			int actualcount= data.size();
+			System.out.println(actualcount);
+			
+			String table ="Table#xpath=//div[@id='"+id+"']";
+			int  suppliercolumnindex = getTableColumnIndex(table, tableHeader, suppliername);
+			int tirecolumnindex = getTableColumnIndex(table, tableHeader, Tierheader);
+
+			
+			for(WebElement sampleData : data) {
+				List<WebElement> data1 = driver.findElements(By.xpath("//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')]"));
+				int actualcount1= data1.size();
+				
+				if (data1.isEmpty()) {
+					break;
+					
+				}
+				
+				if(actualcount1>0) {
+			String verificationdata1="Verifying the tier 1 data #xpath=//tr[@class='dx-row dx-data-row dx-column-lines dx-selection']//td["+tirecolumnindex+"]";
+			String data2=getText(verificationdata1);  
+			
+			int tireValue = Integer.parseInt(data2);
+			
+			if( tireValue==1) {
+				
+				clickOn(verificationdata1);
+				clickOn(minusbutton);
+				clickOn(deleteconfirmokbutton);
+				
+				
+			}
+			else {
+				index++;
+			}
+			}
+			}
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+			
+		}
+}
+	
+	
+	
+	public void multiselectPartyStatus1(int size)
+	{
+		List<WebElement> element = driver.findElements(By.xpath("//td[@class='dx-command-select dx-editor-cell dx-editor-inline-block dx-cell-focus-disabled']"));	
+		int elementsize = element.size();
+		int i = 0;
+		String actualheaderName;
+		String exceptedHeaderName;
+		if(elementsize>size)
+		{ 
+			int valuebreak = size;
+			for(int checkBoxIndex=1;checkBoxIndex<=valuebreak;checkBoxIndex++)
+			{
+				element.get(checkBoxIndex).click();
+			}
+		}
+		for(WebElement w : element)
+	{
+		actualheaderName = w.getText();
+		i++;
+	}
+	}
+
+
+	
+	
+	
+	
+	
+	
+	
+	 
+
+	
+	public void verifyAttachementBar() {
+
+		if (isElementPresent(bar_AttachementBar)) {
+		testStepPassed("Attachement Bar is Present below Comment box");
+		} else {
+		testStepFailed("Attachement Bar is not Present below Comment box");
+		}
+		}
 	
 	public void verifyCommentbox() {
 		if (isElementPresent(txtBox_Commentbox)) {
@@ -859,6 +1163,38 @@ public class SupplierManagement extends ApplicationKeywords {
 		}	
 	}
 
+public void associatesubtierscheck(String Value) {
+		
+		try {
+			
+			int count = documentpartlegth.length();
+			
+			if(count >=1) {
+				
+				//String optionselection="Selecting the first row #xpath=//td[text()='"+Value+"'][1]";
+						//tr[@class='dx-row dx-data-row dx-column-lines dx-selection']/td[text()='']";
+				String optionselection="Selecting the record #xpath=//tr[@class='dx-row dx-data-row dx-column-lines dx-selection']";
+				clickOn(optionselection);
+				clickOn(modalokbuttonquery);
+			}
+			
+			
+			else
+			{
+				
+				System.out.println("There is no data to add to the grid");
+				testStepFailed("No data to add to the table");
+			}
+			
+			
+			
+		} catch (Exception e) {
+			
+		}
+	}
+
+
+	
 	public void saveButton()
 	{
 		try {
@@ -1290,5 +1626,573 @@ public class SupplierManagement extends ApplicationKeywords {
 
 	}
 	
+	public void Addcomoditydropdownandsupplierstatus(String commoditydrpdown,String CommodityHeaderName,String Approvalstatus,String Approvalheader) {
+		try {
+			
+		List<WebElement> rowscount= driver.findElements(By.xpath("//div[@id='smCommodityGridContainer']//tr[contains(@class,'dx-data-row')]"));
+		int rowlist = rowscount.size();
+		
+		manipulation();
+		
+			int columncount =getTableColumnIndex(commoditytable,tableHeader,CommodityHeaderName);			
+
+			String rowheader="Selecting header #xpath=	//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')][1]/td["+columncount+"]";
+			String commodropdown="Selecting from dropdown values in commodity#xpath=//div[@class='dx-scrollview-content']//div[text()='"+commoditydrpdown+"']";
+			clickOn(rowheader);
+			//clickOn(rowheader);
+			clickOn(commodropdown);
+			String addcommodropdowntext=getText(commodropdown);
+			System.out.println(addcommodropdowntext);
+			waitTime(3);
+
+			//Supplier 	status selection
+
+
+			int columncountsupplier =getTableColumnIndex(commoditytable,tableHeader,Approvalheader);
+
+			String rowheadesupplier="Selecting header #xpath=	//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')][1]/td["+columncountsupplier+"]";
+			String Supplierdropdown="Selecting from dropdown values in Supplier status#xpath=//div[@class='dx-scrollview-content']//div[text()='"+Approvalstatus+"']";
+			clickOn(rowheadesupplier);
+			clickOn(rowheadesupplier);
+			clickOn(Supplierdropdown);
+			String Supplierdropdowntext=getText(Supplierdropdown);
+			System.out.println(Supplierdropdowntext);
+			waitTime(3);
+			clickOn(savebutton);
+
+		
+
+	}catch(Exception e) {
+			e.printStackTrace();
+		}	}
+
+
+public void Editcomoditydropdownandsupplierstatus(String commoditydrpdown,String CommodityHeaderName,String Approvalstatus,String Approvalheader,String anothercommoditydrpdown ,String anothercommoditydropdown) 
+	
+	{
+
+		try {
+			
+			List<WebElement> rowscount= driver.findElements(By.xpath("//div[@id='smCommodityGridContainer']//tr[contains(@class,'dx-data-row')]"));
+			int rowlist = rowscount.size();
+			System.out.println(rowlist);
+			
+			if(rowlist>0) {
+				
+/*				int columncount =getTableColumnIndex(commoditytable,tableHeader,CommodityHeaderName);			
+
+				String rowheader="Selecting header #xpath=	//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')][1]/td["+columncount+"]";
+				String commodropdown="Selecting from dropdown values in commodity#xpath=//div[@class='dx-scrollview-content']//div[text()='"+commoditydrpdown+"']";
+				clickOn(rowheader);
+				//clickOn(rowheader);
+				clickOn(commodropdown);
+				String addcommodropdowntext=getText(commodropdown);
+				System.out.println(addcommodropdowntext);
+				waitTime(3);
+*/
+				
+				
+				
+				
+				int columncount1 =getTableColumnIndex(commoditytable,tableHeader,CommodityHeaderName);
+				String rowheadesupplier1="Selecting header #xpath=	//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')][1]/td["+columncount1+"]";
+
+				String commodropdown1="Selecting from dropdown values in commodity#xpath=(//tr[contains(@class,'dx-data-row')]["+rowlist+"]/td["+columncount1+"]//input)[1]";
+				String sample = findWebElement(commodropdown1).getAttribute("value");
+				
+				String commodropdown2="Selecting from dropdown values in commodity#xpath=(//tr[contains(@class,'dx-data-row')]["+rowlist+"]/td["+columncount1+"]//input)[1]";
+				String sample1 = findWebElement(commodropdown2).getAttribute("value");
+				List<WebElement> countrows1= driver.findElements(By.xpath("//div[@id='smCommodityGridContainer']//tr[contains(@class,'dx-data-row')]"));
+				int countrows2 = countrows1.size();
+				String countrosw3=Integer.toString(countrows2);
+				System.out.println(countrows2);
+				
+				if(countrows2>0) {
+
+				for (int i =1; i <=countrows2; i++)
+				{
+
+					if (sample.equals(countrosw3)) {
+
+						clickOn(rowheadesupplier1);
+
+						clickOn(commodropdown2);
+						System.out.println("Commodity drown is selectable");
+
+					}	
+
+					else {
+						System.out.println("Commodity is not selectable");
+//						testStepFailed("Not equal records to select and change the id");
+					}
+
+				}
+				clickOn(savebutton);
+				}
+				
+				
+				
+				else
+				{
+					System.out.println("No data is there in the grid");
+					testStepFailed("No data in the grid to edit");
+				}
+
+				
+
+				
+		}
+				
+			
+			
+			
+			else			{
+				
+				
+			int columncount =getTableColumnIndex(commoditytable,tableHeader,CommodityHeaderName);
+			String rowheadesupplier="Selecting header #xpath=	//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')][1]/td["+columncount+"]";
+
+			String commodropdown="Selecting from dropdown values in commodity#xpath=//div[@class='dx-scrollview-content']//div[text()='"+anothercommoditydrpdown+"']";
+			getText(commodropdown);
+			int count =countrows.length();
+			System.out.println(count);
+			
+			if(count>0) {
+
+			for (int i =1; i <=count; i++)
+			{
+
+				if (commodropdown.equals(countrows)) {
+
+					clickOn(rowheadesupplier);
+
+					clickOn(commodropdown);
+					System.out.println("Commodity drown is selectable");
+
+				}	
+
+				else {
+					System.out.println("Commodity is not selectable");
+				}
+
+			}
+			}
+			
+			else
+			{
+				System.out.println("No data is there in the grid");
+				testStepFailed("No data in the grid to edit");
+			}
+
+			}	
+		
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}							
+	}
+
+
+public void addVerify(String CommodityHeaderName, String Approvalstatus, String Approvalheader,String commoditydropdown) {
+	
+	try {
+	List<WebElement> tableRows = getTableRows(commoditytable, tableRow);		
+	int count =tableRows.size();
+	System.out.println(count);
+	
+	int columncount =getTableColumnIndex(commoditytable,tableHeader,CommodityHeaderName);
+	String rowheadesupplier="Selecting header #xpath=//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')]["+count+"]/td["+columncount+"]";
+	String commodropdown1=getText(rowheadesupplier);
+	clickOn(rowheadesupplier);
+	clickOn(rowheadesupplier);
+
+	String commodropdown="Selecting from dropdown values in commodity#xpath=//div[@class='dx-scrollview-content']//div[text()='"+commoditydropdown+"']";
+	String commodropdowntext= getText(commodropdown);
+	clickOn(commodropdown);
+
+	if(commodropdown1.equals(commodropdowntext)) {
+		
+		testStepPassed("New record has been added");
+	}
+	
+	else
+	{
+		
+	testStepFailed("New data isnt added");
+	}
+	
+	
+
+
+
+} catch(Exception e) {
+	e.printStackTrace();
+	testStepFailed("Test step failed");
+}
+
+}
+
+
+public void thirddropdown(String dropdown3) {
+	try {
+		
+		clickOn(thirddropdown);	
+		clickOn(thirddropdown);			
+
+		String dropdownXpath = "Dropdown Box value#xpath=//select/option[text()='True']";
+		clickOn(dropdownXpath);
+		
+	} catch (Exception e) {
+	testStepFailed("Third drop down not available");
+	}
+
+
+}
+
+
+
+public void delete(String CommodityHeaderName, String commoditydropdown) {
+	
+	
+	
+	try {
+		waitTime(3);
+		List<WebElement> tableRows = getTableRows(commoditytable, tableRow);		
+		int count =tableRows.size();
+		System.out.println(count);
+	
+		
+		int columncount =getTableColumnIndex(commoditytable,tableHeader,CommodityHeaderName);			
+
+		String rowheader="Selecting header #xpath=	//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')]["+count+"]/td["+columncount+"]";
+		String commodropdown="Selecting from dropdown values in commodity#xpath=//div[@class='dx-scrollview-content']//div[text()='"+commoditydropdown+"']";
+		clickOn(rowheader);
+		waitTime(2);
+			
+		clickOn(deletebutton);
+		waitTime(2);
+		
+
+		clickOn(confirmdelete);
+		waitTime(5);
+		
+		
+
+		clickOn(savebutton);
+		
+		List<WebElement> tableRows1 = getTableRows(commoditytable, tableRow);		
+		int count1 =tableRows1.size();
+		System.out.println(count1);
+	
+		if(count != count1) {
+			System.out.println("Record successfully deleted");
+			testStepPassed("Record deleted successfully");
+			
+		}
+		
+		else
+		{
+			System.out.println("No Record has been deleted");
+			testStepPassed("Verifying the records deleted after logining in again");
+		}
+		
+	}catch (Exception e) {
+		e.printStackTrace();
+	testStepFailed("Delete button not found and action didnt perfrom");
+	}	
+		
+	}
+	
+public void popup_query() {
+	
+	clickOn(popupqueryselect);
+	waitTime(5);
+	
+}
+
+public void multiselectPartStatus(String Value2)
+{
+	
+	
+	List<WebElement> tableRows = getTableRows(part_certificationtable, tableRow);		
+	int count =tableRows.size();
+	System.out.println(count);
+
+	if(count!=0) {
+		
+		String selectoneinfindquery= "Selecting the first value #xpath=//div[@id='findPartQueryResult']//td[text()='"+Value2+"']";
+		clickOn(selectoneinfindquery);
+	}
+	
+	else
+	{
+		
+		System.out.println("No data available in the grid");
+		testStepFailed("No records to select");
+	}
+	
+clickOn(modalokbutton);
+
+}
+
+
+
+
+
+public void anotherquerypopup() {
+	try {
+		
+		clickOn(massupdateokbutton);
+
+		
+		
+	} catch (Exception e) {
+	}
+	
+}
+
+
+
+
+public void partcertificatevalidation(String Value , String Value2, String Value3) {
+	 
+	 try {
+		 
+		 List<WebElement>	 gridrowscount= driver.findElements(By.xpath("//table[@class='dx-datagrid-table dx-datagrid-table-fixed']//tr[contains(@class,'dx-data-row')]"));
+		 int rowcount = gridrowscount.size();
+		
+			manipulation();
+			popup_query();
+			multiselectPartStatus(Value2);
+			selectDropdownValueinSuppilerManagement("hostOrganization",Value);
+			anotherquerypopup();
+			
+			if(isElementPresent(warningduplicate)) {
+				
+				clickOn(warningokbutton);
+				manipulation();
+				popup_query();
+				multiselectPartStatus2(Value3);
+				
+				selectDropdownValueinSuppilerManagement("hostOrganization",Value);
+				anotherquerypopup();
+				clickOn(savebutton);
+				 
+				 List<WebElement>	 gridrowscount1= driver.findElements(By.xpath("//table[@class='dx-datagrid-table dx-datagrid-table-fixed']//tr[contains(@class,'dx-data-row')]"));
+				 int rowcount1 = gridrowscount1.size();
+				 
+				 if(rowcount!=rowcount1) {
+					 System.out.println("New data has been added");
+					 testStepPassed("New data has been added");
+					 
+						 
+				 }
+				 
+				 else
+				 {
+					 
+					 System.out.println("No data has been added");
+					 testStepFailed("No new data has been added to the list");
+				 }
+				 	
+				
+			}
+			
+			else
+			{
+			
+			
+		 clickOn(savebutton);
+		 
+		 List<WebElement>	 gridrowscount1= driver.findElements(By.xpath("//table[@class='dx-datagrid-table dx-datagrid-table-fixed']//tr[contains(@class,'dx-data-row')]"));
+		 int rowcount1 = gridrowscount1.size();
+		 
+		 if(rowcount!=rowcount1) {
+			 System.out.println("New data has been added");
+			 testStepPassed("New data has been added");
+			 
+				 
+		 }
+		 
+		 else
+		 {
+			 
+			 System.out.println("No data has been added");
+			 testStepFailed("No new data has been added to the list");
+		 }
+		 
+		 
+			}	
+	} catch (Exception e) {
+		 e.printStackTrace();
+	}
+	 
+	 
+}
+
+
+public void multiselectPartStatus2(String Value3)
+{
+	try {
+	
+	List<WebElement> tableRows = getTableRows(part_certificationtable, tableRow);		
+	int count =tableRows.size();
+	System.out.println(count);
+
+	if(count!=0) {
+		
+		String selectoneinfindquery= "Selecting the first value #xpath=//div[@id='findPartQueryResult']//td[text()='"+Value3+"']";
+		clickOn(selectoneinfindquery);
+	}
+	
+	else
+	{
+		
+		System.out.println("No data available in the grid");
+		testStepFailed("No records to select");
+	}
+	
+clickOn(modalokbutton);
+
+
+
+
+}catch (Exception e) {
+	e.printStackTrace();
+}
+
+
+}
+
+public void gridvalidation(String id ,String Value, String Comments, String Value2) {
+	 try {
+	 
+	 List<WebElement>	 gridrowscount= driver.findElements(By.xpath("//tr[contains(@class,'dx-data-row')]"));
+	 int rowcount = gridrowscount.size();
+	 
+	 if (rowcount>0) {
+		 System.out.println("Data are present in the grid");
+		 
+		 clickOn(Firstgridrow);
+		 waitTime(5);
+	 
+		 if(isElementPresent(emptycomments)) {
+			 
+			 	clickOn(emptycomments);
+				typeIn(emptycomments, Comments);
+				String data= getAttributeValue(nonemptycomments,"value");
+				System.out.println(data);
+				clickOn(savebutton);
+				waitTime(5);
+			
+				if(data.equals(Comments))
+				{
+					
+					System.out.println("Added comments are same and verified");
+					testStepPassed("Both the text are same and verified");
+					
+				}
+				 else {
+					 testStepFailed("Comments are different");
+				 }
+			
+			 
+			 System.out.println("Comments textbox is available");
+			 testStepPassed("Comment text box is visible");
+		 } 
+		 
+		 else {
+			 
+			 if(isElementPresent(nonemptycomments)) {
+				 
+				 String data= getAttributeValue(nonemptycomments, "value");
+					System.out.println(data);
+				 
+				 if(data.equals(Comments))
+					{
+						
+						System.out.println("Added comments are same and verified");
+						testStepPassed("Both the text are same and verified");
+						
+					}
+				 else {
+					 System.out.println("Comments fetched" + data);
+				 }
+				 
+			 }
+			 
+			 
+			 
+			 
+			 
+		 }
+			
+		 }
+				
+		 
+
+else {
+		
+		manipulation();
+		popup_query();
+		multiselectPartStatus(Value2);
+		selectDropdownValueinSuppilerManagement("hostOrganization",Value);
+		anotherquerypopup();
+		 List<WebElement>	 gridrowscounts= driver.findElements(By.xpath("//tr[contains(@class,'dx-data-row')]"));
+		 int rowcounts = gridrowscounts.size();
+		 
+		
+		 if(rowcounts>0) {
+			 
+		 System.out.println("Data are available in the grid");
+		 clickOn(Firstgridrow);	 
+		 
+		 if(isElementPresent(nonemptycomments)) {
+			 
+			 String data= getAttributeValue(nonemptycomments, "value");
+				System.out.println(data);
+			 
+			 if(data.equals(Comments))
+				{
+					
+					System.out.println("Added comments are same and verified");
+					testStepPassed("Both the text are same and verified");
+					
+				}
+			 
+		 }
+		 
+			 
+			 else {
+
+				 	clickOn(emptycomments);
+					typeIn(emptycomments, Comments);
+					String data= getAttributeValue(nonemptycomments, "value");
+					System.out.println(data);
+					clickOn(savebutton);
+					waitTime(5);
+					
+				
+					if(data.equals(Comments))
+					{
+						
+						System.out.println("Added comments are same and verified");
+						testStepPassed("Both the text are same and verified");
+						
+					}
+			 }
+		 
+
+		 }	 
+}
+	 }catch (Exception e) {
+	 e.printStackTrace();
+}
+	 }
+
+
+
+
+
 	
 }
