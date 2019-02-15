@@ -1,4 +1,4 @@
-// LINT_TAG DF093D345F4858DD575EB005740C5C604537361B759C7348AFB780781B07CE25
+// LINT_TAG D57D1C18F3497F0BEBC365BB1CACED4578980BE2B619CAA43ADCC2A38CD60263
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4855,6 +4855,17 @@ public class CommonCodeMaintService {
         childTables.put("RI_SAMP_LEVEL_HIST", "RI_MASTER_PK", "RI_MASTER_PK");
         childTables.put("SR_VENDOR_LETTER_QM", "SR_VENDOR_LETTER_PK", "SR_VENDOR_LETTER_PK");
         
+        Map<String, String> sequenceOnlyTables = new HashMap<String, String>();
+        sequenceOnlyTables.put("G_DASHBOARD_USER_WEB", "G_DASHBOARD_USER_WEB_SEQ");
+        sequenceOnlyTables.put("G_NOTIFICATION", "G_NOTIFICATION_SEQ");
+        sequenceOnlyTables.put("G_TRANSACT_LOG", "G_TRANSACT_LOG_SEQ");
+        sequenceOnlyTables.put("NC_CUSTOM_DATA", "NC_CUSTOM_DATA_SEQ");
+        sequenceOnlyTables.put("SN_CUSTOM_DATA", "SN_CUSTOM_DATA_SEQ");
+        sequenceOnlyTables.put("SPC_CRITERIA_EXT", "SPC_CRITERIA_EXT_SEQ"); 
+        sequenceOnlyTables.put("SPC_CRITERIA_EXT_HIST", "SPC_CRITERIA_EXT_HIST_SEQ"); 
+        sequenceOnlyTables.put("SPC_WECO_RESULT", "SPC_WECO_RESULT_SEQ");
+        sequenceOnlyTables.put("SPC_WECO_SETUP", "SPC_WECO_SETUP_SEQ");        
+        
         MultiKeyMap oldNewDataMap = new MultiKeyMap();
         
         String folderName = request.getFileLocation();
@@ -4869,7 +4880,7 @@ public class CommonCodeMaintService {
         String fileName = "";
         
         for (int i = 0; i < listOfFiles.length; i++) {
-            tablesNameDAO.readCSVSaveToDatabse(listOfFiles[i], businessUnit, parentTables, childTables, oldNewDataMap, false);
+            tablesNameDAO.readCSVSaveToDatabse(listOfFiles[i], businessUnit, parentTables, childTables, sequenceOnlyTables, oldNewDataMap, false);
             fileName = listOfFiles[i].getName();
             if ("G_SKILL_LEVEL_OVERRIDE.csv".equals(fileName)) {
                 gSkillLevelOverrideExists = true;
@@ -4877,7 +4888,7 @@ public class CommonCodeMaintService {
     }
         }
         if ((gSkillLevelOverrideExists) && (gSkillLevelOverrideFile != null)) {
-            tablesNameDAO.readCSVSaveToDatabse(gSkillLevelOverrideFile, businessUnit, parentTables, childTables, oldNewDataMap, true);            
+            tablesNameDAO.readCSVSaveToDatabse(gSkillLevelOverrideFile, businessUnit, parentTables, childTables, sequenceOnlyTables, oldNewDataMap, true);            
         }
         
     }
