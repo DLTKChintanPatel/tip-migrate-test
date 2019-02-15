@@ -341,21 +341,29 @@ public void verifytierdata(String value, String suppliername, String tireHeaderN
 	 
 
 	
-	public void verifyAttachementBar() {
-
-		if (isElementPresent(bar_AttachementBar)) {
+	public void verifyAttachementBar(String fieldLabel) {
+		String attachmentBar = "Comment Box#xpath=//div[normalize-space()='"+fieldLabel+"']/parent::div/div[@class='row']/div/attachmentbar";
+		if (isElementPresent(attachmentBar)) {
 		testStepPassed("Attachement Bar is Present below Comment box");
 		} else {
 		testStepFailed("Attachement Bar is not Present below Comment box");
 		}
 		}
 	
-	public void verifyCommentbox() {
-		if (isElementPresent(txtBox_Commentbox)) {
-			testStepPassed("Comment Box is Present");
-		} else {
-			testStepFailed("Comment box is not Present");
+	public void verifyCommentbox(String fieldLabel) {
+		String commentBox = "Comment Box#xpath=//div[normalize-space()='"+fieldLabel+"']/parent::div/div[@class='row']/div/textarea";
+		try {
+			if (isElementPresent(commentBox)) {
+				testStepPassed("Comment Box is Present");
+			} else {
+				testStepFailed("Comment box is not Present");
+			}
 		}
+		
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+		
 
 	}
 	
