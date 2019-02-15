@@ -6,7 +6,7 @@ import pages.AccessControl;
 import pages.Login_Logout;
 import pages.Setup;
 import pages.SupplierManagementModule.SupplierManagement;
-import pages.SupplierManagementModule.generalTabPage;
+import pages.SupplierManagementModule.GeneralTabPage;
 
 public class SM_REQN_1585 extends ApplicationKeywords{
 
@@ -15,7 +15,7 @@ public class SM_REQN_1585 extends ApplicationKeywords{
 	AccessControl accessControl;
 	Login_Logout login_logout;
 	SupplierManagement supplierManagement;
-	generalTabPage gt;
+	GeneralTabPage gt;
 
 	public SM_REQN_1585(BaseClass obj) {
 		super(obj);
@@ -28,7 +28,7 @@ public class SM_REQN_1585 extends ApplicationKeywords{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		supplierManagement =new SupplierManagement(obj);
-		gt = new generalTabPage(obj);
+		gt = new GeneralTabPage(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String suppilerName = retrieve("SuppilerName");
 		String loginId = retrieve("LoginId");

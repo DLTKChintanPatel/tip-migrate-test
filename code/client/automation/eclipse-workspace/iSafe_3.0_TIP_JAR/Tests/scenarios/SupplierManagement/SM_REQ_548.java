@@ -16,7 +16,7 @@ public class SM_REQ_548 extends ApplicationKeywords {
 	Login_Logout login_logout;
 	Setup setup;
 	SupplierManagement supplierManagement;
-	generalTabPage gt;
+	GeneralTabPage gt;
 	PartStatus partstatus;
 
 	public SM_REQ_548(BaseClass obj) {
@@ -32,7 +32,7 @@ public class SM_REQ_548 extends ApplicationKeywords {
 		accessControl = new AccessControl(obj);
 		setup = new Setup(obj);
 		supplierManagement =new SupplierManagement(obj);
-		gt = new generalTabPage(obj);
+		gt = new GeneralTabPage(obj);
 		partstatus = new PartStatus(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String suppilerName = retrieve("SuppilerName");

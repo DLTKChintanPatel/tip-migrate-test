@@ -6,6 +6,7 @@ import pages.AccessControl;
 import pages.Login_Logout;
 import pages.Administration;
 import pages.SupplierManagementModule.SupplierMaster;
+import pages.SupplierManagementModule.PartCertificationPage;
 
 public class SM_REQ_538 extends ApplicationKeywords {
 
@@ -14,6 +15,7 @@ public class SM_REQ_538 extends ApplicationKeywords {
 	AccessControl accessControl;
 	SupplierMaster supplierMaster;
 	Administration administration;
+	PartCertificationPage partCertificate;
 	
 	public SM_REQ_538(BaseClass obj) {
 		super(obj);
@@ -26,6 +28,7 @@ public class SM_REQ_538 extends ApplicationKeywords {
 		accessControl = new AccessControl(obj);
 		supplierMaster = new SupplierMaster(obj);
 		administration = new Administration(obj);
+		partCertificate = new PartCertificationPage(obj);
 		
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
@@ -71,7 +74,7 @@ public class SM_REQ_538 extends ApplicationKeywords {
 		supplierMaster.selectMassUpdate();
 		supplierMaster.typeInCertRevCode(retrieve("certRevCode")); //78
 		clickOnFindFormOK();
-		clickOnButton(button);
+		partCertificate.clickOnButton(button);
 		supplierMaster.verifyModifiedCertRevCodeForMassUpdate(retrieve(tableHeader), retrieve(certRevCode)); //78
 		
 		supplierMaster.singleClickOnSuppilerMasterExistingRow(tableHeader, txt_Value, gridId);
@@ -80,7 +83,7 @@ public class SM_REQ_538 extends ApplicationKeywords {
 
 	
 	
-	if (login_logout.testFailure || accessControl.testFailure || supplierMaster.testFailure) {
+	if (login_logout.testFailure || accessControl.testFailure || supplierMaster.testFailure || partCertificate.testFailure) {
 		this.testFailure = true;
 	}
 

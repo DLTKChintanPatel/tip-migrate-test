@@ -6,7 +6,7 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Setup;
 import pages.SupplierManagementModule.SupplierManagement;
-import pages.SupplierManagementModule.generalTabPage;
+import pages.SupplierManagementModule.GeneralTabPage;
 import pages.Login_Logout;
 
 
@@ -17,7 +17,7 @@ public class SM_REQN_1461 extends ApplicationKeywords {
 	Login_Logout login_logout;
 	Setup setup;
 	SupplierManagement supplierManagement;
-	generalTabPage gt;
+	GeneralTabPage gt;
 
 	public SM_REQN_1461(BaseClass obj) {
 		super(obj);
@@ -31,25 +31,25 @@ public class SM_REQN_1461 extends ApplicationKeywords {
 		accessControl = new AccessControl(obj);
 		setup = new Setup(obj);
 		supplierManagement =new SupplierManagement(obj);
-		gt = new generalTabPage(obj);
+		gt = new GeneralTabPage(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String suppilerName = retrieve("SuppilerName");
+//		String suppilerName = retrieve("SuppilerName");
 		String loginId = retrieve("LoginId");
 
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");
+		obj.clickOnSideTab("Access Control");
+		obj.clickOnAccessControlTab("LogIn Id");
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
-		clickOnSideTab("Supplier Management");
-		clickOnAccessControlTab("Supplier Master");
-		waitTime(20);
-		clickOnButton("Find");
-		waitLoadingSpinExist();
-		clickOnTab("General");
+		obj.clickOnButton("Ok");
+		obj.clickOnSideTab("Supplier Management");
+		obj.clickOnAccessControlTab("Supplier Master");
+		obj.waitTime(20);
+		obj.clickOnButton("Find");
+		obj.waitLoadingSpinExist();
+		obj.clickOnTab("General");
 		supplierManagement.navigatedTabCheck("General");  
 		gt.verifyLabelField("comments");
 
-		if (accessControl.testFailure || setup.testFailure || supplierManagement.testFailure) {
+		if (obj.testFailure|| gt.testFailure||accessControl.testFailure || setup.testFailure || supplierManagement.testFailure) {
 			this.testFailure = true;
 		}
 

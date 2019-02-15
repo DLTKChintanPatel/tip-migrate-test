@@ -32,27 +32,27 @@ public class SM_REQ_559 extends ApplicationKeywords{
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		//String expected = retrieve("Expected");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");	
+		obj.clickOnSideTab("Access Control");
+		obj.clickOnAccessControlTab("LogIn Id");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
-		clickOnSideTab("Supplier Management");
-		clickOnAccessControlTab("Supplier Master");	
-		clickOnButton("Find");
-		waitTime(5);
+		obj.clickOnButton("Ok");
+		obj.clickOnSideTab("Supplier Management");
+		obj.clickOnAccessControlTab("Supplier Master");	
+		obj.clickOnButton("Find");
+		obj.waitTime(5);
 		supplierMaster.clickOnSuppilerMasterExistingRow("Supplier Name", "Norris Precision Manufacturing", "smListGridContainer");
 		JavascriptExecutor js = (JavascriptExecutor) driver;
 		WebElement scrollBar = driver
 				.findElement(By.xpath("//a[@title='Rating History']"));
 		js.executeScript("arguments[0].scrollIntoView(false);", scrollBar);
-		clickOnTab("Status Update");
+		obj.clickOnTab("Status Update");
 		supplierMaster.tableListCheckStatusUpdate("//div[contains(text(),'Supplier Status')]","Supplier Status");
 		supplierMaster.tableListCheckStatusUpdate("//div[contains(text(),'MRP Status')]","MRP Status");
 		supplierMaster.tableListCheckStatusUpdate("//div[contains(text(),'MRP Description')]","MRP Description");
 		
 		
 		
-		if(accessControl.testFailure || supplierMaster.testFailure) {
+		if(accessControl.testFailure || supplierMaster.testFailure || obj.testFailure) {
 			this.testFailure = true;
 		}
 

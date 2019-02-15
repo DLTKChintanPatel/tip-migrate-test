@@ -6,6 +6,7 @@ import pages.AccessControl;
 import pages.Login_Logout;
 import pages.Administration;
 import pages.SupplierManagementModule.SupplierMaster;
+import pages.SupplierManagementModule.PartCertificationPage;
 
 public class SM_REQ_534 extends ApplicationKeywords {
 
@@ -14,6 +15,7 @@ public class SM_REQ_534 extends ApplicationKeywords {
 	AccessControl accessControl;
 	SupplierMaster supplierMaster;
 	Administration administration;
+	PartCertificationPage partCertification;
 	
 	public SM_REQ_534(BaseClass obj) {
 		super(obj);
@@ -26,6 +28,7 @@ public class SM_REQ_534 extends ApplicationKeywords {
 		accessControl = new AccessControl(obj);
 		supplierMaster = new SupplierMaster(obj);
 		administration = new Administration(obj);
+		partCertification=new PartCertificationPage(obj);
 		
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
@@ -70,7 +73,7 @@ public class SM_REQ_534 extends ApplicationKeywords {
 		
 		supplierMaster.insertOrDeleteButton(insert);
 		accessControl.enterQueryDetailsofProjectAccess(tableHeader, newPartValue);
-		clickOnButton(button);
+		partCertification.clickOnButton(button);
 		supplierMaster.clickOnDropdownBox(host);
 		supplierMaster.selectDropdownValueinSuppilerManagement(host,drpValue);
 		clickOnFindFormOK();
@@ -85,11 +88,11 @@ public class SM_REQ_534 extends ApplicationKeywords {
 
 		supplierMaster.insertOrDeleteButton(remove);
 		
-		logout();
+//		logout();
 
 	
 	
-	if (login_logout.testFailure || accessControl.testFailure || supplierMaster.testFailure) {
+	if (login_logout.testFailure || accessControl.testFailure || supplierMaster.testFailure || partCertification.testFailure) {
 		this.testFailure = true;
 	}
 

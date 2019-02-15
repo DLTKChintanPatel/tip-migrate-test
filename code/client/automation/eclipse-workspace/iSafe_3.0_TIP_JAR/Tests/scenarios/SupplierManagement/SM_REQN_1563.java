@@ -9,7 +9,7 @@ import pages.Administration;
 import pages.Login_Logout;
 import pages.SupplierManagementModule.*;
 import pages.SupplierManagementModule.QueryPage;
-import pages.SupplierManagementModule.generalTabPage;
+import pages.SupplierManagementModule.GeneralTabPage;
 
 public class SM_REQN_1563 extends ApplicationKeywords{
 	
@@ -18,7 +18,7 @@ public class SM_REQN_1563 extends ApplicationKeywords{
 	Login_Logout login_logout;
 	Administration administration;
 	QueryPage queryPage;
-	generalTabPage generalTab;
+	GeneralTabPage generalTab;
 	PartStatus partStatus;
 	
 	public SM_REQN_1563(BaseClass obj) {
@@ -35,7 +35,7 @@ public class SM_REQN_1563 extends ApplicationKeywords{
 		accessControl = new AccessControl(obj);
 		queryPage = new QueryPage(obj);
 		administration=new Administration(obj);
-		generalTab=new generalTabPage(obj);
+		generalTab=new GeneralTabPage(obj);
 		partStatus=new PartStatus(obj);
 		
 		String loginIdFieldName = retrieve("LoginIdFieldName");

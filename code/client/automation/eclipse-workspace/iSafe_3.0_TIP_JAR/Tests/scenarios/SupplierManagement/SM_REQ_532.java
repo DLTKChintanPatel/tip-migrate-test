@@ -43,8 +43,8 @@ public class SM_REQ_532 extends ApplicationKeywords {
 	    String findForm = retrieve("findForm");
 	    String host = retrieve("host");
 	    String drpValue = retrieve("drpValue");
-	    String booleanValue = retrieve("booleanValue");
-	    String rowvalue = retrieve("rowvalue");
+//	    String booleanValue = retrieve("booleanValue");
+//	    String rowvalue = retrieve("rowvalue");
 	    String remove = retrieve("remove");
 	    String gridId = retrieve("Grid Id");
 	    String revCode = retrieve("Rev Code");

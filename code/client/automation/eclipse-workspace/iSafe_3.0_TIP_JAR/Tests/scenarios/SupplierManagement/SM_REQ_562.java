@@ -43,31 +43,31 @@ public class SM_REQ_562 extends ApplicationKeywords {
 		//String suppilerName = retrieve("SuppilerName");
 
 
-		login(username,password);
+		obj.login(username,password);
 		
-		clickOnSideTab("Access Control");
+		obj.clickOnSideTab("Access Control");
 		
-		clickOnAccessControlTab("LogIn Id");
+		obj.clickOnAccessControlTab("LogIn Id");
 		
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		
-		clickOnButton("Ok");
+		obj.clickOnButton("Ok");
 		
-		clickOnSideTab("Supplier Management");
+		obj.clickOnSideTab("Supplier Management");
 		
-		clickOnAccessControlTab("Supplier Master");
+		obj.clickOnAccessControlTab("Supplier Master");
 		
 		//waitForElementFast2("(//div[contains(@id,'queryFind')]//div[contains(@*,'QBdropdown')]//select)[1]", 50);
 		
-		waitTime(5);
+		obj.waitTime(5);
 		
-		verifytheSpecifiedTabisAvailable("Status Update");
+		obj.verifytheSpecifiedTabisAvailable("Status Update");
 		
 		SupplierManagement.supplierManagementPageNavigation("right");
 		
-		navigatetoSpecificTabinSupplyManagement("Status Update");
+		obj.navigatetoSpecificTabinSupplyManagement("Status Update");
 		
-		verifytheSpecifiedTabisSelectedandinActiveState("Status Update");
+		obj.verifytheSpecifiedTabisSelectedandinActiveState("Status Update");
 		
 		SupplierManagement.clickAddStatusFormButton();
 		
@@ -79,9 +79,9 @@ public class SM_REQ_562 extends ApplicationKeywords {
 		
 		SupplierManagement.verifyReasonStatusChangedTextboxisDisplayed();
 								
-		logout();
+		obj.logout();
 		
-		if ( accessControl.testFailure || SupplierManagement.testFailure) {
+		if (obj.testFailure || accessControl.testFailure || SupplierManagement.testFailure) {
 			this.testFailure = true;
 		}
 	}	
