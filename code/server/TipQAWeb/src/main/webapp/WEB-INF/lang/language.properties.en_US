@@ -9265,6 +9265,9 @@ THIS_DM_TYPE_DOES_NOT_ALLOW_YOU_TO_VOID_A_DM_WHEN_THE_STATUS = This DM type does
 DM_WARNING_PARENT_VOID_DOCUMENT = Warning! A Parent DM Document cannot be voided with one or more child documents associated. Please remove all child documents from this parent before voiding.
 ENTER_VALID_LOGINID_OR_APPROVAL_GROUP = Please enter a valid Login ID or Approval Group
 WORK_ORDER_TRAVELER = Work Order Traveler
+GT_MASTER_RECORD_NOT_FOUND = GT Master record not found
+ENTER_ASSET_NUMBER_VALUE = Please enter an Asset Number Value
+
 INTERFACE = Interface
 GENERAL = General
 AUTOMATION = Automation
