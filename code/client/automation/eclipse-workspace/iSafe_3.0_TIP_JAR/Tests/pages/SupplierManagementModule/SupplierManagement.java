@@ -35,7 +35,7 @@ public class SupplierManagement extends ApplicationKeywords {
 	private static final String btn_StatusUpdate_AddtableRow = "Add Row Button in Status Update#xpath=//div[contains(@role,'tabpanel')]//button//span[contains(@class,'plus')]";
 	private static final String txt_StatusUpdate_ReasonStatusChange = "Reason Status Change Status Update Save Textbox#xpath=(//table[contains(@class,'datagrid-table')]//tr)[2]//td[5]//input";
 	private static final String btn_StatusUpdate_Save = "Status Update Save Button#xpath=//button[contains(@title,'Save')]";
-	private static final String btn_supplierAssociatedTierPage_Results_ListTab_Ok="Ok Button in List Tab inSupplier Associated Tier page#xpath=//div[contains(@id,'findSupplierQueryResult')]//button[contains(@title,'Ok')]";
+	private static final String btn_supplierAssociatedTierPage_Results_ListTab_Ok="Ok Button in List Tab inSupplier Associated Tier page#xpath=//div[contains(@id,'supplierQuery')]//button[contains(@title,'Ok')]";
 	private static final String btn_supplierAssociatedTierCategory_New="New record Button in Supplier Associated Tier page#xpath=//div[contains(@role,'tabpanel')]//button[contains(@title,'New')]";
 	private static final String btn_supplierAssociatedTierCategory_Delete="Delete record Button in Supplier Associated Tier page#xpath=//div[contains(@role,'tabpanel')]//button[contains(@title,'Delete')]";
 	private static final String btn_supplierAssociatedTierPage_Results_QueryTab_Query="Query Button in Query Tab in Search Query Page of Supplier Associated Tier page#xpath=//div[contains(@id,'findSupplierQuery')]//button[contains(text(),'Query')]";
@@ -58,10 +58,12 @@ public class SupplierManagement extends ApplicationKeywords {
 	public static final String newbutton="Adding new record #xpath=//i[@class='glyphicon glyphicon-plus']";
 	public static final String documentpartlegth="Getting the length of the row #xpath=//div[@id='supplierListGridContainer']//div[@class='dx-datagrid-content']//tbody[@role='presentation']/tr";
 	public static final String modalokbuttonquery ="Clicking Ok button in the query #xpath=//div[@id='findSupplierQueryResult']//button[@type='button' and @title='Ok']";
-
-	
-	
-	
+	public static final String savebutton1="Saving the added commodity #xpath=//div[@class='div-display-inline']//button[@class='btn btn-primary btn-md ng-binding']";
+	public static final String alertmessage="Alertmessage #xpath=//div[@id='warningMess']//div[@class='modal-content']//div[normalize-space(text())='Warning: Please enter Commodity Code and Supplier Status before continuing.']";
+	public static final String  okbuttonalert ="Click on ok button from the pop up #xpath=//button[@class='btn btn-primary ng-binding' and text()='Ok']";
+	public static final String supplierrecoverygridfirstvalues="Selecting the first option from the grid #xpath='//div[@id='gridContainer']//tr[contains(@class,'dx-data-row')][1]";
+	public static final String itemspecificremakrstext="Getting the text #xpath=//div[@class='col-sm-12 ng-binding']";
+	public static final String itemspecificremarkcomments="Getting the value from the text box #xpath=//div[@class='col-sm-12']//textarea[contains(@class,'ng-not-empty')]";
 	
 	public SupplierManagement(BaseClass obj) {
 		super(obj);
@@ -730,13 +732,13 @@ public void verifytierdata(String value, String suppliername, String tireHeaderN
 
 		waitForElementFast2("//div[contains(@class,'footer-button')]//button[contains(text(),'Save')]", 20);
 
-		List<WebElement>results = driver.findElements(By.xpath("//tr[contains(@class,'header-row')]//td[contains(@title,'Tier')]//following::tr//td[2]"));
+		List<WebElement>results = driver.findElements(By.xpath("//div[contains(@id,'supplierListGridContainer')]//tr//td[2]"));
 
 		int resultsCount = results.size();
 
 		for (int i = 1; i <= resultsCount; i++) 
 		{
-			String nofromApp = driver.findElement(By.xpath("(//tr[contains(@class,'header-row')]//td[contains(@title,'Tier')]//following::tr//td[2])["+i+"]")).getAttribute("class");
+			String nofromApp = driver.findElement(By.xpath("(//div[contains(@id,'SMListParentId')]//tr[contains(@class,'dx-data-row')]//td[2])["+i+"]")).getAttribute("class");
 
 			if (nofromApp.contains("readOnly")) 
 			{
@@ -2199,6 +2201,71 @@ else {
 	 }
 
 
+
+public void validation_check_incommodity() {
+	try {
+		clickOn(savebutton1);
+
+		getText(alertmessage);
+		if(isElementDisplayed(alertmessage)) {
+			waitTime(4);
+			clickOn(okbuttonalert);
+			
+			System.out.println("Alert box present");
+			testStepPassed("Warning message is displayed for the user to add the commodity and supplier status");
+		}
+
+
+	}catch(Exception e) {
+		e.printStackTrace();
+		testStepFailed("Test step failed");
+	}
+
+}
+
+public void supplierRecoverytextbox() {
+	
+	try {
+		List<WebElement> countrows= driver.findElements(By.xpath("//div[@id='gridContainer']//tr[contains(@class,'dx-data-row')]"));
+		int rowcount= countrows.size();
+		
+		if(rowcount==0 && countrows.isEmpty()){
+			System.out.println("No data is present in the grid");
+			testStepFailed("No data to check the item specific remarks");
+		}
+		
+		else
+		{
+			clickOn(supplierrecoverygridfirstvalues);
+			String datatext= getAttributeValue(itemspecificremakrstext, "value");
+			System.out.println(datatext);
+			String text=getAttributeValue(itemspecificremarkcomments, "value");
+			System.out.println(text);
+			if(isElementPresent(datatext) && isElementPresent(text)) {
+			
+				System.out.println(" The value of the itemspecific remarks" + text);
+				testStepPassed("The value of the item remark specific");
+				
+			} 
+			else
+			{
+				
+				System.out.println("No item specific remark text box is available or no comments avilable");
+				testStepFailed("No text box or no comments are available");
+				
+			}
+			
+			
+			
+			
+		}
+		
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+	
+}
 
 
 

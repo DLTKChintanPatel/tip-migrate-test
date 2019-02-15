@@ -5,7 +5,7 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
 import pages.Login_Logout;
-import pages.SupplierManagementModule.*;;
+import pages.SupplierManagementModule.SupplierManagement;
 
 public class SM_REQ_483 extends ApplicationKeywords 
 {
@@ -40,9 +40,8 @@ public class SM_REQ_483 extends ApplicationKeywords
 			String commoditydropdown= retrieve("commoditydropdown");
 			String CommodityHeaderName= retrieve("CommodityHeaderName");
 			String Approvalstatus= retrieve("Approvalstatus");
-			String Approvalheader=retrieve("Supplierheader");
-		//	String commoditydropdown2= retrieve("commoditydropdown2");
-
+			String Approvalheader=retrieve("Approvalheader");
+		
 			clickOnSideTab("Access Control");
 			clickOnAccessControlTab("LogIn Id");	
 			accessControl.enterQueryDetails(loginIdFieldName, loginId);
@@ -57,7 +56,7 @@ public class SM_REQ_483 extends ApplicationKeywords
 			clickOnButton("Find");
 			clickOnTab("Commodity Status");
 			waitTime(5);
-		 	supplierManagement.manipulation();
+		 	//supplierManagement.manipulation();
 			supplierManagement.Addcomoditydropdownandsupplierstatus(commoditydropdown, CommodityHeaderName, Approvalstatus, Approvalheader);
 			supplierManagement.addVerify(CommodityHeaderName, Approvalstatus, Approvalheader, commoditydropdown);
 	

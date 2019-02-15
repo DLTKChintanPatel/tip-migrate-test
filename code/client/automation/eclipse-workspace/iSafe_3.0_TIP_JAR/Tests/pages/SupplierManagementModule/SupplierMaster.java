@@ -1305,7 +1305,7 @@ public void selectMultipleCheckBox() {
 			public void toCheckEditable(String field, String aria_colindex, String columnIndex) {
 
 				try {
-					WebElement ele=driver.findElementByXPath("(//td[@aria-colindex='"+aria_colindex+"'])[columnIndex]");
+					WebElement ele=driver.findElementByXPath("(//td[@aria-colindex='"+aria_colindex+"'])["+columnIndex+"]");
 
 					if(ele.isEnabled())
 						testStepPassed(field+" column is not editable");
@@ -1587,8 +1587,10 @@ public void selectMultipleCheckBox() {
 					for(int i=1;i<=10;i++)
 					{  
 						gridRow = "(//tr[@aria-rowindex='"+i+"']/td)["+value+"]";
+						
 						if(isElementPresent("#xpath="+gridRow))
 						{
+							
 							text=(driver.findElement(By.xpath(gridRow))).getText();
 							testStepPassed(text);
 						}

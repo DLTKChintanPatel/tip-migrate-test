@@ -1,5 +1,9 @@
 package scenarios.Nonconformance;
 
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebElement;
+
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
@@ -35,6 +39,10 @@ public class SQM_35371_0431 extends ApplicationKeywords {
 		clickOnButton("Find");
 		waitTime(5);
 		nonconformance.clickOnNonconformanceExistingRow("NC Number", "WW00001761", "ncListGridContainer");
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+		WebElement scrollBar = driver
+				.findElement(By.xpath("//a[@title='Approvals']"));
+		js.executeScript("arguments[0].scrollIntoView(false);", scrollBar);
 		clickOnTab("Approvals");
 		nonconformance.isButtonPresent(btn);
 		
