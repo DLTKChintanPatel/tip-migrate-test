@@ -9279,3 +9279,6 @@ ENTER_VALID_PRODUCT_GROUP = Enter Valid Product Group
 DUPLICATE_CH_TYPE_TO_PRODUCT_GROUP_REL = A duplicate CH Type to Product Group Relationship already exists in the database. Please re-enter.
 ENTER_VALID_PROCESS_REPORT_TYPE = Please Enter Valid Process Report Type
 DUPLICATE_CH_TYPE_TO_PROCESS_REPORT_TYPE_REL = A duplicate CH Type to Process Report Type Relationship already exists in the database. Please re-enter.
+AUTO_LINK = Auto-Link
+ASSOCIATED_KEYS = Associated Keys
+DUPLICATE_DM_DOCUMENT = Duplicate Dm Document

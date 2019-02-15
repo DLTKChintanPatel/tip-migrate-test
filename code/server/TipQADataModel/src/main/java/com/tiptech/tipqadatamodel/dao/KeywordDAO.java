@@ -1,4 +1,4 @@
-// LINT_TAG 2CF48827EFB8AF1C6A4EC0992651654C9DC993CD0242CCCADB30F7B19908651C
+// LINT_TAG 979813B12EDAE86C26015A925B8A6590862730690E569D7432AD28E8FE636257
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,6 +86,19 @@ public class KeywordDAO extends BaseDAO{
             cr.add(Restrictions.eq("RStatus", rstatus));
         }
         cr.add(Restrictions.eq("GKeywordPk", gKeywordPk));
+        GKeyword gKeywordRecord = (GKeyword) cr.uniqueResult();
+        if(isNull(gKeywordRecord)){
+            return null;
+        }
+        return gKeywordRecord;
+    }
+    
+    public GKeyword getGKeyword(List<String> businessUnitList, String keyword) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GKeyword.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("keyword", keyword));
         GKeyword gKeywordRecord = (GKeyword) cr.uniqueResult();
         if(isNull(gKeywordRecord)){
             return null;
