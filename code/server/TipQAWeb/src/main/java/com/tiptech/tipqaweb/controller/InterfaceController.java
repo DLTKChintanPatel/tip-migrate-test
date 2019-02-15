@@ -1,4 +1,4 @@
-// LINT_TAG BCE8409C510840927AC91F15240382F6C439E955A5C26E7DCDD8998D6006553B
+// LINT_TAG 36292F0A11DD05269EB241FC86A7BFAA96B9CB5F8593DFF8590537DF3C4D27B1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,11 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
+import com.tiptech.tipqadatamodel.dto.AgentInfoListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AgentsInfoRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.DbConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -118,9 +123,11 @@ public class InterfaceController {
     @RequestMapping(value = "/interface/getMrpVersions", method = RequestMethod.PUT)
     public @ResponseBody
     MrpVersionsResponseDTO getMrpVersions(@RequestBody MrpVersionsRequestDTO request) {
-        MrpVersionsResponseDTO response;
+        MrpVersionsResponseDTO response = null;
         try {
-            response = interfaceService.getMrpVersions(request.getMrpType());
+            if (request != null && request.validate()) {
+                response = interfaceService.getMrpVersions(request.getMrpType());
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new MrpVersionsResponseDTO();
@@ -129,6 +136,51 @@ public class InterfaceController {
         return response;
     }
 
+    @RequestMapping(value = "/interface/testDbConnection", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO testDbConnection(@RequestBody DbConnectionRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = interfaceService.testDbConnection(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/getAgentServers", method = RequestMethod.PUT)
+    public @ResponseBody
+    AgentServersResponseDTO getAgentServers() {
+        AgentServersResponseDTO response;
+        try {
+            response = interfaceService.getAgentServers();
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AgentServersResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/getAgentsInfo", method = RequestMethod.PUT)
+    public @ResponseBody
+    AgentInfoListResponseDTO getAgentsInfo(@RequestBody AgentsInfoRequestDTO request) {
+        AgentInfoListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = interfaceService.getAgentsInfo(request.getAgentServer(), request.getBusinessUnit(), request.getMrpType());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AgentInfoListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 
     //for debugging
     @RequestMapping(value = "/interface/getProfileBu", method = RequestMethod.PUT)

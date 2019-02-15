@@ -31,9 +31,6 @@
         <property name="interfaceDbType" type="string">
             <column length="20" name="INTERFACE_DB_TYPE" not-null="true"/>
         </property>
-        <property name="dbDriver" type="string">
-            <column length="100" name="DB_DRIVER" not-null="true"/>
-        </property>
         <property name="dbConnUrl" type="string">
             <column length="100" name="DB_CONN_URL" not-null="true"/>
         </property>

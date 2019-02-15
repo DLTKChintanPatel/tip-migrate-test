@@ -1,4 +1,4 @@
-// LINT_TAG AC320F03165DBB2BB81017BC0C354D4B00D547AE23160905B6337993D2A74411
+// LINT_TAG B5C82CD755E8AD5BE4C830273EB6FB99710FDA84AE68DC021BC6BF449A776C48
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,11 +32,10 @@ public class InterfaceProfileToBuDTO extends GInterfaceProfile {
         super.setMrpType((String)queryResult[2]);
         super.setMrpVersion((String)queryResult[3]);
         super.setInterfaceDbType((String)queryResult[4]);
-        super.setDbDriver((String)queryResult[5]);
-        super.setDbConnUrl((String)queryResult[6]);
-        super.setSchemaName((String)queryResult[7]);
-        super.setRevisedBy((String)queryResult[9]);
-        super.setDateRevised((Date)queryResult[10]);
+        super.setDbConnUrl((String)queryResult[5]);
+        super.setSchemaName((String)queryResult[6]);
+        super.setRevisedBy((String)queryResult[8]);
+        super.setDateRevised((Date)queryResult[9]);
     }
     
     
