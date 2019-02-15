@@ -1,4 +1,4 @@
-// LINT_TAG 23E1EBEFD91E1A8DCF29CA9B7694CBCC41E158DA3C42CF0E40711E05492D5615
+// LINT_TAG 7095C1A45C9E76EC96CE7333CECC428D160A700878B193D0CD06A53850EABDCC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,19 +6,32 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtTransactionsDAO;
+import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtAllowPairDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransRecordDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GtAssetTransactionsResponseDTO;
+import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
+import com.tiptech.tipqaservices.dto.GtTypeGetRequestDTO;
+import com.tiptech.tipqaservices.dto.GtTypeRespDTO;
+import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -56,6 +69,21 @@ public class GageAndToolService {
 
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private GtMasterDAO gtMasterDao;
+    
+    @Autowired
+    private GtTypeDOA gtTypeDao;
+    
+    @Autowired
+    private GtMasterDAO gtMasterDAO;
+    
+    @Autowired
+    private ValidationService validationService;
 
     public GtStockRoomListResponse getToolTypeToStockRoomLocation(BaseRequestDTO req) {
         GtStockRoomListResponse response = new GtStockRoomListResponse();
@@ -490,5 +518,206 @@ public class GageAndToolService {
             sb.append(") \n");
             return sb.toString();
         }
+    }
+    
+    public GtMasterResponseDTO deleteReactiveGtMaster(GtMasterRequestDTO req) {
+        GtMasterResponseDTO response = new GtMasterResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        GtMaster gtMaster = gtMasterDao.getGtMaster(businessUnits, req.getToolNum());
+
+        if(gtMaster == null) {
+            response.setMessage("RECORD_NOT_FOUND");
+        } else {
+            if(req.isIsDeleting()) {
+                req.setRStatus("I");
+            } else if(req.isIsReactivating()){
+                req.setRStatus("A");
+            }
+            req.setWhoModified(userInfo.getLoginId());
+            req.setToolNumRev(gtMaster.getToolNumRev() + 1);
+            PropertyHelper.copyProperties(req, gtMaster);
+            gtMasterDao.saveOrUpdateGtMaster(gtMaster, false);
+        }
+        response.setGtMaster(gtMaster);
+        return response;
+    }
+    
+    public GtTypeRespDTO getGtType(GtTypeGetRequestDTO req) {
+        GtTypeRespDTO response = new GtTypeRespDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        GtType gtType = gtTypeDao.getGtType(req.getGtType(), buList);
+        response.setGtType(gtType);
+        return response;
+    }
+    
+    
+    public GtMasterResponseDTO saveOrUpdateGtMaster(GtMasterRequestDTO req) throws Exception {
+        GtMasterResponseDTO response = new GtMasterResponseDTO();
+        GtMaster gtMaster = null;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        gtMaster = gtMasterDAO.getGtMaster(businessUnits, req.getToolNum());
+
+        GtMaster newGtMaster = new GtMaster();
+        if(gtMaster != null && req.isIsNew()) {
+            response.setMessage("DUPLICATE_GTMASTER");
+        } else {
+            String[] excluded = {"gtMasterPk", "whoModified"};
+            req.setRStatus("A");
+
+            PropertyHelper.copyProperties(req, newGtMaster, excluded);
+            newGtMaster.setWhoModified(userInfo.getLoginId());
+            
+            List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+            GtType gtType = gtTypeDao.getGtType(req.getGtype(), buList);
+            
+            String resp = validateGtMasterData(req, gtType, req.isUserAcceptedAllWarnings());
+            if (!("".equals(resp))) {
+                response.setMessage(resp);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+            
+            if(req.isIsNew()) {
+                newGtMaster.setToolNumRev(new Long(1));
+                this.initializeGtMaster(newGtMaster);
+                this.generateToolNumber(gtMaster, gtType);
+                gtMasterDAO.saveOrUpdateGtMaster(newGtMaster, req.isIsNew());
+            } else {
+                req.setToolNumRev(gtMaster.getToolNumRev() + 1);
+                PropertyHelper.copyProperties(req, gtMaster);
+                gtMasterDAO.saveOrUpdateGtMaster(gtMaster, req.isIsNew());
+            }
+        }
+        gtMaster = gtMasterDAO.getGtMaster(businessUnits, req.getToolNum());
+        response.setGtMaster(gtMaster);
+        return response;
+    }
+    
+    private String getPaddedSn(long toolNum) {
+        String tool = String.valueOf(toolNum);
+        String paddedSn = "00000000".substring(tool.length()) + toolNum;
+        return paddedSn;
+    }
+    
+    private void generateToolNumber(GtMaster gtMaster, GtType gtype) {
+        String toolNum = null;
+        if(gtype.getAutoSequenceToolnumbers().equals("T") && gtype.getForceAutoSequenceUse().equals("T")) {
+            toolNum = StringHelper.isNullorEmpty(gtype.getToolNumPrefix())? toolNum : gtype.getToolNumPrefix();
+            toolNum = toolNum + getPaddedSn(gtype.getToolNumIndex());
+            gtMaster.setToolNum(toolNum);
+        } 
+        
+        if(gtype.getAutoSequenceToolnumbers().equals("T") && gtype.getForceAutoSequenceUse().equals("F")) {
+            
+        }
+        
+    }
+    
+    private void initializeGtMaster(GtMaster gtMaster) {
+        if(StringHelper.isNullorEmpty(gtMaster.getCalStandard())) {
+            gtMaster.setCalStandard("F");    
+        }
+        if(StringHelper.isNullorEmpty(gtMaster.getDelinqNoticeSent())) {
+            gtMaster.setDelinqNoticeSent("F");
+        }
+        if(StringHelper.isNullorEmpty(gtMaster.getCalStatus())) {
+            gtMaster.setCalStatus("N");
+        }
+        if(StringHelper.isNullorEmpty(gtMaster.getUseAsTstStation())) {
+            gtMaster.setUseAsTstStation("F");
+        }
+        if(StringHelper.isNullorEmpty(gtMaster.getRStatus())) {
+            gtMaster.setRStatus("A");
+        }
+        if(StringHelper.isNullorEmpty(gtMaster.getUseAsFreqAdj())) {
+            gtMaster.setUseAsFreqAdj("A");
+        }
+        if(StringHelper.isNullorEmpty(gtMaster.getPmStatus())) {
+            gtMaster.setPmStatus("N");
+        }
+        if(StringHelper.isNullorEmpty(gtMaster.getInvLastAccounted())) {
+            gtMaster.setInvLastAccounted("F");
+        }
+        if(StringHelper.isNullorEmpty(gtMaster.getRecalcCalDue())) {
+            gtMaster.setRecalcCalDue("F");
+        }
+        if(StringHelper.isNullorEmpty(gtMaster.getUidConfirmed())) {
+            gtMaster.setUidConfirmed("F");
+        }
+    }
+    
+    private String validateGtMasterData(GtMasterRequestDTO gtMaster, GtType gtType, boolean userAcceptedWarnings) throws Exception {
+        ResultAndMessage resultPair;
+        Map<String, String> fails = new HashMap();
+        String businessUnit = gtMaster.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+
+        ValidationType validation = ValidationType.Off;
+
+        validation = ValidationType.fromString(gtType.getLocValidate());
+        resultPair = validationService.validateStockRoom(gtMaster.getStockRoom(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("stockRoom", validation.getText());
+        }
+        
+        validation = ValidationType.fromString(gtType.getLocValidate());
+        resultPair = validationService.validateStockRoomLocation(gtMaster.getLocation(), gtMaster.getStockRoom(), gtMaster.getGtype(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("location", validation.getText());
+        }
+ 
+//        if(!StringHelper.isNullorEmpty(req.getGtStatusCode())) {
+//                GtStatus gtStatus = gtStatusDAO.getAssetStatus(req.getGtStatusCode(), "A", businessUnits);
+//                if(gtStatus == null) {
+//                    response.setMessage("WRONG TOOL STATUS");
+//                }
+//            }
+//            if(!StringHelper.isNullorEmpty(req.getToolCriticalityCode())) {
+//                GtToolCriticality gtToolCriticality = gtToolCriticalityDAO.getAssetCriticalityCode(req.getToolCriticalityCode(), "A", businessUnits);
+//                if(gtToolCriticality == null) {
+//                    response.setMessage("WRONG TOOL CRITICALITY CODE");
+//                }
+//
+//            }
+//            if(!StringHelper.isNullorEmpty(req.getToolClass())) {
+//                GtToolClass gtToolClass = gtToolClassDAO.getAssetClassification(req.getToolClass(), "A", businessUnits);
+//
+//                if(gtToolClass == null) {
+//                    response.setMessage("WRONG TOOL CLASSIFICATION CODE");
+//                }
+//
+//            }
+//
+//            if(!StringHelper.isNullorEmpty(req.getToolLimitationCode())) {
+//                GtToolLimitations gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(), "A", businessUnits);
+//                if(gtToolLimitations == null) {
+//                    response.setMessage("WRONG TOOL LIMITATION CODE");
+//                }
+//
+//            }
+//
+//            if(!StringHelper.isNullorEmpty(req.getToolFamily())) {
+//                GtToolFamily gtToolFamily = gtToolFamilyDAO.getGtToolFamily(req.getToolFamily(), "A", businessUnits);
+//                if(gtToolFamily == null) {
+//                    response.setMessage("WRONG TOOL FAMILY");
+//                }
+//            }
+//            if(!StringHelper.isNullorEmpty(req.getGtype())) {
+//                GtType gtType = gtTypeDAO.getGtType(req.getGtype(), businessUnits);
+//                if(gtType == null) {
+//                    response.setMessage("WRONG TOOL TYPE");
+//                }
+//            }
+        
+        String tempMessage = "";
+        if (fails.size() > 0) {
+            tempMessage = new ObjectMapper().writeValueAsString(fails);
+        }
+        return tempMessage.trim();
+    }
+    
+    private boolean addThisFailure(ResultAndMessage resultPair, ValidationType validation, boolean userAcceptedWarnings) {
+        boolean fail = (!resultPair.isSuccessful && (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings)));
+        return fail;
     }
 }

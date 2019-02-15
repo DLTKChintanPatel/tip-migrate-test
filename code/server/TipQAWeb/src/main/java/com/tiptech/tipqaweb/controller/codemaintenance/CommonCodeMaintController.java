@@ -1,4 +1,4 @@
-// LINT_TAG D016EB6A6A4FDB0AA6AA0248CFB1793BCD1749115A041F527D8E60683422E754
+// LINT_TAG 3C91E72293870AC0D94BE094EB1EB56A0DF19B30A6E4074736005B3AA23DC8DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -284,7 +284,6 @@ import com.tiptech.tipqaservices.dto.GtLocationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtMasterCalibrationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterHistResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtMasterPropertyRecordResponseDTO;
-import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtMasterUsageResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterUsageResponseListDTO;
@@ -2528,20 +2527,6 @@ public class CommonCodeMaintController {
         } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtProcessResponseListDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "/gt/saveOrUpdateGtmaster", method = RequestMethod.PUT)
-    public GtMasterResponseDTO saveOrupdateGtmaster(@RequestBody GtMasterRequestDTO request) {
-        GtMasterResponseDTO response = null;
-        try {
-            response = commonCodeMaintService.saveOrUpdateGtMaster(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new GtMasterResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
