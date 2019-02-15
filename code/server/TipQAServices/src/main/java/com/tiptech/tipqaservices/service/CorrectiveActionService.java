@@ -1,4 +1,4 @@
-// LINT_TAG AE552F5AC4657D229BAD45C115EE1A6EAFA0EAD2451B0E9695F799DA3C03050C
+// LINT_TAG E6417B855B1BF3DC1CF59B45E617ADFAF78634E2AFE02E84F2B2BB67B77A21FA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -52,6 +52,7 @@ import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
+import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
@@ -63,6 +64,7 @@ import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -2697,6 +2699,8 @@ public class CorrectiveActionService extends BaseDAO {
 
     public ResultDTO voidCorrectiveAction(CaVoidDTO req) throws Exception {
         ResultDTO response = new ResultDTO();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(req.getBusinessUnit());
 
         RecordLockingResponseDTO lock = recordLockingService.lockRecord(req.getCasn(), "CA", userInfo.getLoginId(), req.getBusinessUnit(), false);
         if (!lock.isSuccess()) {
@@ -2721,6 +2725,33 @@ public class CorrectiveActionService extends BaseDAO {
             ca.setCaStatus("VD");
             ca.setWhoModified(userInfo.getLoginId());
             ca.setDateModified(now);
+
+            if("AM".equals(ca.getModLinkFrom())) {
+                List<AmResult> results = auditDAO.getSavedCriteriaList(ca.getModLinkSn(), businessUnitList);
+                for(AmResult result : results) {
+                    result.setCaNumber(null);
+                    result.setCaRequired("F");
+                    auditDAO.updateAmResult(result, false);
+                }
+            } else if("CH".equals(ca.getModLinkFrom())) {
+                List<ChProduct> results = complaintHandlingDAO.getChProducts(ca.getModLinkSn(), req.getBusinessUnit());
+                for(ChProduct result : results) {
+                    result.setCasn(null);
+                    complaintHandlingDAO.updateChProduct(result);
+                }
+            } else if("NC".equals(ca.getModLinkFrom())) {
+                List<Ncline> results = nonconformanceDAO.getNclines(ca.getModLinkSn(), req.getBusinessUnit());
+                for(Ncline result : results) {
+                    result.setCanumber(null);
+                    nonconformanceDAO.updateNcLine(result);
+                }
+            } else if("CA".equals(ca.getModLinkFrom())) {
+                List<CaLinkedDocuments> results = correctiveActionDAO.getCaLinkedDocumentList(ca.getModLinkSn(), null, null, businessUnitList);
+                for(CaLinkedDocuments result : results) {
+                    correctiveActionDAO.deleteCaLinkedDocument(result);
+                }
+            }
+
             if (ca.getModLinkSn() != null) {
                 ca.setModLinkSn(0L);
                 ca.setModLinkFrom(null);
@@ -2745,7 +2776,7 @@ public class CorrectiveActionService extends BaseDAO {
             throw (e);
         } finally {
             if (lock.isSuccess()) {
-                recordLockingService.unLockRecord(req.getCasn(), "NC", userInfo.getLoginId(), req.getBusinessUnit());
+                recordLockingService.unLockRecord(req.getCasn(), "CA", userInfo.getLoginId(), req.getBusinessUnit());
             }
         }
         return response;
