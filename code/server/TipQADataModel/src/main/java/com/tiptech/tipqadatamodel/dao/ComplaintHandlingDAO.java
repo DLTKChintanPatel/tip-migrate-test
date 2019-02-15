@@ -1,4 +1,4 @@
-// LINT_TAG 7A682544D9C0AAD6D594478A54A88EA98392D2A0387CA424C72B7DD144A1BF21
+// LINT_TAG D95CD35BA633D03964939F26B4C7265C1F68D7983C9BD711F7CF0602E4568FB7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -436,6 +436,38 @@ public class ComplaintHandlingDAO extends BaseDAO {
             BeanUtils.copyProperties(chProductStd, chProductStdHist);
             session.save(chProductHist);
             session.save(chProductStd);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void saveChProduct(ChProduct chProduct) throws IllegalAccessException, InvocationTargetException {
+        writeChProduct(chProduct, true);
+    }
+
+    public void updateChProduct(ChProduct chProduct) throws IllegalAccessException, InvocationTargetException {
+        writeChProduct(chProduct, false);
+    }
+    private void writeChProduct(ChProduct chProduct, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        ChProductAudit chProductHist = new ChProductAudit();
+
+        try {
+            if(isNewRecord) {
+                session.save(chProduct);
+            } else {
+                session.update(chProduct);
+            }
+
+            BeanUtils.copyProperties(chProduct, chProductHist);
+            session.save(chProductHist);
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -1802,24 +1834,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return response;
     }
 
-    public ChType saveUpdateChType(ChType chType) throws Exception {
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.saveOrUpdate(chType);
-            tx.commit();
-            session.close();
-            return chType;
-        } catch (IllegalArgumentException e) {
-            tx.rollback();
-            session.close();
-            Exception exception = new Exception(e);
-            throw exception;
-        } finally {
-            session.close();
-        }
+    public void saveUpdateChType(ChType chType) throws Exception {
+        saveOrUpdate(chType);
     }
 
     public ChType getChType(String chType, String businessUnit) {

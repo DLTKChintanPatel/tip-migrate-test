@@ -1,4 +1,4 @@
-// LINT_TAG 417D9D320A8528ACE0E7A01F3355C501C25C754307A4813A34EA42828F42D980
+// LINT_TAG 11ED1D45F65004E2F550AE9821A7B1071F8EC3A69E43B6B15BEA8DE12F2C79D6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -61,6 +61,212 @@ public class TrainingManagementDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+    
+    public List<TmClassScheduleDTO> queryClassSchedule(String active, List<String> buList, QueryOptionsDTO qOptions, List<String> addCrit) {
+        StringBuilder sql = new StringBuilder(1024);
+        
+        List<SelectDTO> selects = qOptions.getSelects();
+        
+        sql.append("SELECT ");
+        sql.append("TM_TRAINING_CLASS.ACTUAL_COST, \n");
+        sql.append("TM_TRAINING_CLASS.ATTACHMENT_GRP, \n");
+        sql.append("TM_TRAINING_CLASS.ATTACHMENT_GRP2, \n");
+        sql.append("TM_TRAINING_CLASS.BUDGET_APPROVED, \n");
+        sql.append("TM_TRAINING_CLASS.BUSINESS_UNIT, \n");
+        sql.append("TM_TRAINING_CLASS.CERTIFICATE_REQ, \n");
+        sql.append("TM_TRAINING_CLASS.COURSE_BUDGET, \n");
+        sql.append("TM_TRAINING_CLASS.COURSE_DURATION, \n");
+        sql.append("TM_TRAINING_CLASS.COURSE_DURATION_TYPE, \n");
+        sql.append("TM_TRAINING_CLASS.COURSE_ID, \n");
+        sql.append("TM_TRAINING_CLASS.DATE_COMPLETED, \n");
+        sql.append("TM_TRAINING_CLASS.DATE_MODIFIED, \n");
+        sql.append("TM_TRAINING_CLASS.END_TIME, \n");
+        sql.append("TM_TRAINING_CLASS.FOLLOWUP_SURVEY_REQ, \n");
+        sql.append("TM_TRAINING_CLASS.GRADE_PARAMS, \n");
+        sql.append("TM_TRAINING_CLASS.GRADE_REQ, \n");
+        sql.append("TM_TRAINING_CLASS.INSTRUCTOR_ID, \n");
+        sql.append("TM_TRAINING_CLASS.MAX_ATTENDEES, \n");
+        sql.append("TM_TRAINING_CLASS.MIN_ATTENDEES, \n");
+        sql.append("TM_TRAINING_CLASS.PLANNED_END_DATE, \n");
+        sql.append("TM_TRAINING_CLASS.PLANNED_START_DATE, \n");
+        sql.append("TM_TRAINING_CLASS.REFRESHER_COURSE_ONLY, \n");
+        sql.append("TM_TRAINING_CLASS.REGISTRATION_NOTIFICATION_SENT, \n");
+        sql.append("TM_TRAINING_CLASS.REVISION, \n");
+        sql.append("TM_TRAINING_CLASS.ROOM_SETUP, \n");
+        sql.append("TM_TRAINING_CLASS.R_STATUS, \n");
+        sql.append("TM_TRAINING_CLASS.SKILL_LEVEL, \n");
+        sql.append("TM_TRAINING_CLASS.START_TIME, \n");
+        sql.append("TM_TRAINING_CLASS.SURVEY_FREQ, \n");
+        sql.append("TM_TRAINING_CLASS.SURVEY_REQ, \n");
+        sql.append("TM_TRAINING_CLASS.TC_MTSN, \n");
+        sql.append("TM_TRAINING_CLASS.TESTING_REQ, \n");
+        sql.append("TM_TRAINING_CLASS.TI_MTSN, \n");
+        sql.append("TM_TRAINING_CLASS.TM_TRAINING_CLASS_PK, \n");
+        sql.append("TM_TRAINING_CLASS.TRAINING_CLASS_DESC, \n");
+        sql.append("TM_TRAINING_CLASS.TRAINING_CLASS_SN, \n");
+        sql.append("TM_TRAINING_CLASS.TRAINING_LOCATION, \n");
+        sql.append("TM_TRAINING_CLASS.TRAINING_METHOD, \n");
+        sql.append("TM_TRAINING_CLASS.UPDATE_PERSONNEL_TO_SKILL_REL, \n");
+        sql.append("TM_TRAINING_CLASS.WHO_MODIFIED, \n");
+        sql.append("TM_COURSE_TEMPLATES.COURSE_DESC, \n");
+        sql.append("G_INSP_SKILL_LEVEL.SKILL_DESC");
+        // handle selection additions here
+        for ( SelectDTO s : selects ) {
+            sql.append(", \n");
+            sql.append(s.getDbField());
+            sql.append(" AS ");
+            sql.append(s.getSelectAs());
+        }
+        sql.append(" \n");
+        
+        sql.append("FROM TM_TRAINING_CLASS \n");
+        sql.append("LEFT JOIN TM_COURSE_TEMPLATES ON TM_COURSE_TEMPLATES.COURSE_ID = TM_TRAINING_CLASS.COURSE_ID AND TM_COURSE_TEMPLATES.BUSINESS_UNIT = TM_TRAINING_CLASS.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN G_INSP_SKILL_LEVEL ON G_INSP_SKILL_LEVEL.SKILL_LEVEL = TM_TRAINING_CLASS.SKILL_LEVEL AND G_INSP_SKILL_LEVEL.BUSINESS_UNIT = TM_TRAINING_CLASS.BUSINESS_UNIT \n");
+        for (String join : qOptions.getJoins()) {
+            sql.append(join);
+            sql.append("\n");
+        }
+        
+        sql.append("WHERE TM_TRAINING_CLASS.R_STATUS = :status \n");
+        sql.append("AND TM_TRAINING_CLASS.BUSINESS_UNIT IN ( :buList ) \n");
+        for (String item : addCrit) {
+            sql.append(item);
+            sql.append("\n");
+        }
+        
+        for (String crit : qOptions.getCriteria()) {
+            sql.append(crit);
+            sql.append("\n");
+        }
+        
+        String qStr = sql.toString();
+        logger.debug(qStr);
+                
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(qStr);
+        
+        query.setParameter("status", active);
+        query.setParameterList("buList", buList);
+        
+        Map<String, List> vars = qOptions.getLists();
+        for (String key : vars.keySet()) {
+            query.setParameterList(key, vars.get(key));
+        }
+        Map<String, Date> dates = qOptions.getDates();
+        for (String key : dates.keySet()) {
+            query.setParameter(key, dates.get(key));
+        }
+        
+        List<Object[]> queryResponse = query.list();
+        List<TmClassScheduleDTO> result = new ArrayList<>();
+        
+        for (Object item[] : queryResponse) {
+            TmClassScheduleDTO dto = new TmClassScheduleDTO();
+            
+            int idx = 0;
+            dto.setActualCost(item[idx] != null ? (BigDecimal)item[idx] : null);
+            idx++;
+            dto.setAttachmentGrp(((BigDecimal)item[idx]).longValue());
+            idx++;
+            dto.setAttachmentGrp2(((BigDecimal)item[idx]).longValue());
+            idx++;
+            dto.setBudgetApproved((String)item[idx]);
+            idx++;
+            dto.setBusinessUnit((String)item[idx]);
+            idx++;
+            dto.setCertificateReq((String)item[idx]);
+            idx++;
+            dto.setCourseBudget(item[idx] != null ? (BigDecimal)item[idx] : null);
+            idx++;
+            dto.setCourseDuration(item[idx] != null ? (BigDecimal)item[idx] : null);
+            idx++;
+            dto.setCourseDurationType((String)item[idx]);
+            idx++;
+            dto.setCourseId((String)item[idx]);
+            idx++;
+            dto.setDateCompleted(item[idx] != null ? (Date)item[idx] : null);
+            idx++;
+            dto.setDateModified(item[idx] != null ? (Date)item[idx] : null);
+            idx++;
+            dto.setEndTime((String)item[idx]);
+            idx++;
+            dto.setFollowupSurveyReq((String)item[idx]);
+            idx++;
+            dto.setGradeParams((String)item[idx]);
+            idx++;
+            dto.setGradeReq((String)item[idx]);
+            idx++;
+            dto.setInstructorId((String)item[idx]);
+            idx++;
+            dto.setMaxAttendees(item[idx] != null ? ((BigDecimal)item[idx]).intValue() : null);
+            idx++;
+            dto.setMinAttendees(item[idx] != null ? ((BigDecimal)item[idx]).intValue() : null);
+            idx++;
+            dto.setPlannedEndDate(item[idx] != null ? (Date)item[idx] : null);
+            idx++;
+            dto.setPlannedStartDate(item[idx] != null ? (Date)item[idx] : null);
+            idx++;
+            dto.setRefresherCourseOnly((String)item[idx]);
+            idx++;
+            dto.setRegistrationNotificationSent((String)item[idx]);
+            idx++;
+            dto.setRevision(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+            idx++;
+            dto.setRoomSetup((String)item[idx]);
+            idx++;
+            dto.setRStatus((String)item[idx]);
+            idx++;
+            dto.setSkillLevel((String)item[idx]);
+            idx++;
+            dto.setStartTime((String)item[idx]);
+            idx++;
+            dto.setSurveyFreq((String)item[idx]);
+            idx++;
+            dto.setSurveyReq((String)item[idx]);
+            idx++;
+            dto.setTcMtsn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+            idx++;
+            dto.setTestingReq((String)item[idx]);
+            idx++;
+            dto.setTiMtsn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+            idx++;
+            dto.setTmTrainingClassPk(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+            idx++;
+            dto.setTrainingClassDesc((String)item[idx]);
+            idx++;
+            dto.setTrainingClassSn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+            idx++;
+            dto.setTrainingLocation((String)item[idx]);
+            idx++;
+            dto.setTrainingMethod((String)item[idx]);
+            idx++;
+            dto.setUpdatePersonnelToSkillRel((String)item[idx]);
+            idx++;
+            dto.setWhoModified((String)item[idx]);
+            idx++;
+            dto.setCourseDesc((String)item[idx]);
+            idx++;
+            dto.setSkillDesc((String)item[idx]);
+            
+            List<CustomDataDTO> addFields = new ArrayList<>();
+            if ( selects.size() > 0 ) {
+                int i = idx;
+                for ( SelectDTO s : selects ) {
+                    i++;
+                    CustomDataDTO data = new CustomDataDTO();
+                    data.setName(s.getSelectAs());
+                    data.setDisplayName(s.getDisplayKey());
+                    data.setCustomValue(item[i]);
+                    addFields.add(data);
+                }
+            }
+            dto.setAdditionalFields(addFields);
+            
+            result.add(dto);
+        }
+        
+        return result;
+    }
 
     public List<TmClassScheduleDTO> getTrainingClassQueryResult(TmClassListRequestDTO req, List<String> businessUnits) {
         StringBuilder sb = new StringBuilder(1024);
@@ -841,7 +1047,7 @@ public class TrainingManagementDAO extends BaseDAO {
             
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {
-                int i = 60;
+                int i = idx;
                 for ( SelectDTO s : selects ) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();

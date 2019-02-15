@@ -1,4 +1,4 @@
-// LINT_TAG 4C5ED51B9198918A31063DE6ED7164003AB87ACA4CB36673D7A8F03D0E6A43F9
+// LINT_TAG 45C1DDD7CC7039BE3ACAC7DDD0E859EDF11B34742CB37B067B7D24FF0670B1F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +17,6 @@ public class InterfaceProfileRequestDTO extends BaseDTO {
     private String mrpType;
     private String mrpVersion;
     private String interfaceDbType;
-    private String dbDriver;
     private String dbConnUrl;
     private String schemaName;
     private String schemaPassword;
@@ -61,14 +60,6 @@ public class InterfaceProfileRequestDTO extends BaseDTO {
 
     public void setInterfaceDbType(String interfaceDbType) {
         this.interfaceDbType = interfaceDbType;
-    }
-
-    public String getDbDriver() {
-        return dbDriver;
-    }
-
-    public void setDbDriver(String dbDriver) {
-        this.dbDriver = dbDriver;
     }
 
     public String getDbConnUrl() {

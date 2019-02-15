@@ -1,3 +1,4 @@
+// LINT_TAG B0612AB5E92099DBF4D11A5B65501077F5E722A69B4B1686D06D68ACBACC86C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -128,6 +129,25 @@ public class DmDocumentManagementRequestDTO {
     private boolean isDeleted;
     
     private List<DmDocumentToKeyword> dmDocumentToKeywordList;
+    
+    private boolean evalMtsnEdited = false;
+    private boolean relMtsnEdited = false;
+
+    public boolean isEvalMtsnEdited() {
+        return evalMtsnEdited;
+    }
+
+    public void setEvalMtsnEdited(boolean evalMtsnEdited) {
+        this.evalMtsnEdited = evalMtsnEdited;
+    }
+
+    public boolean isRelMtsnEdited() {
+        return relMtsnEdited;
+    }
+
+    public void setRelMtsnEdited(boolean relMtsnEdited) {
+        this.relMtsnEdited = relMtsnEdited;
+    }
 
     public long getDmDocumentPk() {
         return dmDocumentPk;

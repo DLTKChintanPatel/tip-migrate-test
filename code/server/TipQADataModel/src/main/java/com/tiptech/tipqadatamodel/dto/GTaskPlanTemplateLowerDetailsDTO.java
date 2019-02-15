@@ -1,0 +1,134 @@
+// LINT_TAG F2285AF8D686EBE4D99D894FEAF876B8B9BCFF2509CF8E6CF3E3F71B69F9B4C9
+package com.tiptech.tipqadatamodel.dto;
+
+import java.util.Date;
+
+public class GTaskPlanTemplateLowerDetailsDTO {
+     private long templateLLSN;
+     private String businessUnit;
+     private long templateULSN;
+     private String taskCode;
+     private String taskDesc;
+     private Long taskPlanMTSN;
+     private long attachGrpTaskPlan;
+     private String whoModified;
+     private Date dateModified;
+     private Long taskSequence;
+     private String assignTo;
+     private String taskCompletion;
+
+    public GTaskPlanTemplateLowerDetailsDTO() {
+    }
+
+    public GTaskPlanTemplateLowerDetailsDTO(Object[] element) {
+        this.templateLLSN = element[0] == null ? null : ((Number) element[0]).longValue();
+        this.businessUnit = (String) element[1];
+        this.templateULSN = element[2] == null ? null : ((Number) element[2]).longValue();
+        this.taskCode = (String) element[3];
+        this.taskDesc = (String) element[4];
+        this.taskPlanMTSN = element[5] == null ? null : ((Number) element[5]).longValue();
+        this.attachGrpTaskPlan = element[6] == null ? null : ((Number) element[6]).longValue();
+        this.whoModified = (String) element[7];
+        this.dateModified = (Date) element[8];
+        this.taskSequence = element[9] == null ? null : ((Number) element[9]).longValue();
+        this.assignTo = (String) element[10];
+        this.taskCompletion = (String) element[11];
+    }
+    
+
+    public long getTemplateLLSN() {
+        return templateLLSN;
+    }
+
+    public void setTemplateLLSN(long templateLLSN) {
+        this.templateLLSN = templateLLSN;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public long getTemplateULSN() {
+        return templateULSN;
+    }
+
+    public void setTemplateULSN(long templateULSN) {
+        this.templateULSN = templateULSN;
+    }
+
+    public String getTaskCode() {
+        return taskCode;
+    }
+
+    public void setTaskCode(String taskCode) {
+        this.taskCode = taskCode;
+    }
+
+    public String getTaskDesc() {
+        return taskDesc;
+    }
+
+    public void setTaskDesc(String taskDesc) {
+        this.taskDesc = taskDesc;
+    }
+
+    public Long getTaskPlanMTSN() {
+        return taskPlanMTSN;
+    }
+
+    public void setTaskPlanMTSN(Long taskPlanMTSN) {
+        this.taskPlanMTSN = taskPlanMTSN;
+    }
+
+    public long getAttachGrpTaskPlan() {
+        return attachGrpTaskPlan;
+    }
+
+    public void setAttachGrpTaskPlan(long attachGrpTaskPlan) {
+        this.attachGrpTaskPlan = attachGrpTaskPlan;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public Long getTaskSequence() {
+        return taskSequence;
+    }
+
+    public void setTaskSequence(Long taskSequence) {
+        this.taskSequence = taskSequence;
+    }
+
+    public String getAssignTo() {
+        return assignTo;
+    }
+
+    public void setAssignTo(String assignTo) {
+        this.assignTo = assignTo;
+    }
+
+    public String getTaskCompletion() {
+        return taskCompletion;
+    }
+
+    public void setTaskCompletion(String taskCompletion) {
+        this.taskCompletion = taskCompletion;
+    }
+}

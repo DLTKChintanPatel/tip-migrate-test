@@ -1,4 +1,4 @@
-// LINT_TAG C024CED98DDF8BAD2B23FB1346792F20FFE79EE7457B44AEE15F957A8A5A0FBC
+// LINT_TAG 51B9C8A295A9E8A2958E52ABBDF8A7BFC534C051AB40C7EAF966C0A22A89A83A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,40 +6,34 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.dto.RequestDTO;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
-import java.util.Date;
-import org.apache.commons.lang3.StringUtils;
+import com.tiptech.tipqadatamodel.domain.GKeyword;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 /**
  *
  * @author Ryali
  */
-public class KeywordRequestDTO extends RequestDTO {
+public class KeywordRequestDTO extends BaseRequestDTO {
 
-    private long gkeywordPk;
+    private boolean isNew;
     private String keyword;
-    private String appliesToDm;
-    private String businessUnit;
-    private String appliesToDmViewer;
-    private String rstatus;
-    private boolean isDeleted;
-    private String whoModified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
-    private Date dateModified;
+    private GKeyword gKeyword;
 
-    public long getGkeywordPk() {
-        return gkeywordPk;
+    public GKeyword getGKeyword() {
+        return gKeyword;
     }
 
-    public void setGkeywordPk(long gkeywordPk) {
-        this.gkeywordPk = gkeywordPk;
+    public void setGKeyword(GKeyword gKeyword) {
+        this.gKeyword = gKeyword;
     }
 
+    public boolean isIsNew() {
+        return isNew;
+    }
+
+    public void setIsNew(boolean isNew) {
+        this.isNew = isNew;
+    }
     
 
     public String getKeyword() {
@@ -49,72 +43,4 @@ public class KeywordRequestDTO extends RequestDTO {
     public void setKeyword(String keyword) {
         this.keyword = keyword;
     }
-
-    public String getAppliesToDm() {
-        return appliesToDm;
-    }
-
-    public void setAppliesToDm(String appliesToDm) {
-        this.appliesToDm = appliesToDm;
-    }
-
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
-    }
-
-    public String getAppliesToDmViewer() {
-        return appliesToDmViewer;
-    }
-
-    public void setAppliesToDmViewer(String appliesToDmViewer) {
-        this.appliesToDmViewer = appliesToDmViewer;
-    }
-
-    public String getRstatus() {
-        return rstatus;
-    }
-
-    public void setRstatus(String rstatus) {
-        this.rstatus = rstatus;
-    }
-
-    public boolean isIsDeleted() {
-        return isDeleted;
-    }
-
-    public void setIsDeleted(boolean isDeleted) {
-        this.isDeleted = isDeleted;
-    }
-
-    public String getWhoModified() {
-        return whoModified;
-    }
-
-    public void setWhoModified(String whoModified) {
-        this.whoModified = whoModified;
-    }
-
-    public Date getDateModified() {
-        return dateModified;
-    }
-
-    public void setDateModified(Date dateModified) {
-        this.dateModified = dateModified;
-    }
-
-
-    @Override
-    protected StringBuffer validateMsg() {
-        StringBuffer message = null;
-        if (StringUtils.isEmpty(businessUnit)) {
-            message = addMessage(message, "\nBusiness Unit : ");
-            message.append(businessUnit);
-        }
-        return message;
-    }
-
 }

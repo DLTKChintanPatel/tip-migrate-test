@@ -1,0 +1,203 @@
+// LINT_TAG 9852104F39B84D3EA233518F87FA4F57CA42FF99322127C136921851A20E638E
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dto;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import java.math.BigDecimal;
+import java.sql.Clob;
+import java.util.Date;
+
+/**
+ *
+ * @author mob
+ */
+public class AgentInfoDTO {
+    
+    private long agentStatusPk;
+    private long agentServersPk;
+    private String agentServer;
+    private long agentPk;
+    private String businessUnit;
+    private String mrpType;
+    private String interfaceType;
+    private String agentType;
+    private String agentStatus;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date nextStartTime;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date lastRunTime;
+    private long interfaceOptionsPk;
+    private Clob interfaceOptions;
+    private long agentOprionsPk;
+    private Clob agentOptions;
+    private String revisedBy;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date dateRevised;
+
+    public AgentInfoDTO(Object[] queryResult) {
+        this.agentStatusPk = ((BigDecimal)queryResult[0]).longValue();
+        this.agentServersPk = ((BigDecimal)queryResult[1]).longValue();
+        this.agentServer = (String)queryResult[2];
+        this.agentPk = ((BigDecimal)queryResult[3]).longValue();
+        this.businessUnit = (String)queryResult[4];
+        this.mrpType = (String)queryResult[5];
+        this.interfaceType = (String)queryResult[6];
+        this.agentType = (String)queryResult[7];
+        this.agentStatus = (String)queryResult[8];
+        this.nextStartTime = (Date)queryResult[9];
+        this.lastRunTime = (Date)queryResult[10];
+        this.interfaceOptionsPk = ((BigDecimal)queryResult[11]).longValue();
+        //this.interfaceOptions = (Clob)queryResult[12];
+        this.agentOprionsPk = ((BigDecimal)queryResult[13]).longValue();
+        //this.agentOptions = (Clob)queryResult[14];
+        this.revisedBy = (String)queryResult[15];
+        this.dateRevised = (Date)queryResult[16];
+    }
+
+    public long getAgentStatusPk() {
+        return agentStatusPk;
+    }
+
+    public void setAgentStatusPk(long agentStatusPk) {
+        this.agentStatusPk = agentStatusPk;
+    }
+
+    public long getAgentServersPk() {
+        return agentServersPk;
+    }
+
+    public void setAgentServersPk(long agentServersPk) {
+        this.agentServersPk = agentServersPk;
+    }
+
+    public String getAgentServer() {
+        return agentServer;
+    }
+
+    public void setAgentServer(String agentServer) {
+        this.agentServer = agentServer;
+    }
+
+    public long getAgentPk() {
+        return agentPk;
+    }
+
+    public void setAgentPk(long agentPk) {
+        this.agentPk = agentPk;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getMrpType() {
+        return mrpType;
+    }
+
+    public void setMrpType(String mrpType) {
+        this.mrpType = mrpType;
+    }
+
+    public String getInterfaceType() {
+        return interfaceType;
+    }
+
+    public void setInterfaceType(String interfaceType) {
+        this.interfaceType = interfaceType;
+    }
+
+    public String getAgentType() {
+        return agentType;
+    }
+
+    public void setAgentType(String agentType) {
+        this.agentType = agentType;
+    }
+
+    public String getAgentStatus() {
+        return agentStatus;
+    }
+
+    public void setAgentStatus(String agentStatus) {
+        this.agentStatus = agentStatus;
+    }
+
+    public Date getNextStartTime() {
+        return nextStartTime;
+    }
+
+    public void setNextStartTime(Date nextStartTime) {
+        this.nextStartTime = nextStartTime;
+    }
+
+    public Date getLastRunTime() {
+        return lastRunTime;
+    }
+
+    public void setLastRunTime(Date lastRunTime) {
+        this.lastRunTime = lastRunTime;
+    }
+
+    public long getInterfaceOptionsPk() {
+        return interfaceOptionsPk;
+    }
+
+    public void setInterfaceOptionsPk(long interfaceOptionsPk) {
+        this.interfaceOptionsPk = interfaceOptionsPk;
+    }
+
+    public Clob getInterfaceOptions() {
+        return interfaceOptions;
+    }
+
+    public void setInterfaceOptions(Clob interfaceOptions) {
+        this.interfaceOptions = interfaceOptions;
+    }
+
+    public long getAgentOptionsPk() {
+        return agentOprionsPk;
+    }
+
+    public void setAgentOptionsPk(long agentOptionsPk) {
+        this.agentOprionsPk = agentOptionsPk;
+    }
+
+    public Clob getAgentOptions() {
+        return agentOptions;
+    }
+
+    public void setAgentOptions(Clob agentOptions) {
+        this.agentOptions = agentOptions;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
+    
+}

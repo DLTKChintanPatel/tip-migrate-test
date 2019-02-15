@@ -1,4 +1,4 @@
-// LINT_TAG FE5441A49C1791FD282C5353930C0832B396DAE9D360799360F3B879BD789FB2
+// LINT_TAG 99DDB6338548B6F2634CD204725C6B795FC69972A53ADF00A6D4EDF927CD0A25
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.GTaskPlanTemplateLowerDetailsDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -170,5 +171,99 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
             return null;
         }
         return dmTaskCodeRecord;
+    }
+     
+    public List<GTaskPlanTemplateUpper> getGTaskPlanTemplateUpperList(String templateName, String templateDesc, String appliesToDM, String rStatus, List<String> businessUnitList) {
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GTaskPlanTemplateUpper.class);
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        ca.add(Restrictions.eq("RStatus", rStatus));
+
+        if (!StringHelper.isNullorEmpty(templateName)) {
+            if (templateName.contains("%") || templateName.contains("_")) {
+                ca.add(Restrictions.like("templateName", templateName));
+            } else {
+                ca.add(Restrictions.eq("templateName", templateName));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(templateDesc)) {
+            if (templateDesc.contains("%") || templateDesc.contains("_")) {
+                ca.add(Restrictions.like("templateDesc", templateDesc));
+            } else {
+                ca.add(Restrictions.eq("templateDesc", templateDesc));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(appliesToDM)) {
+                ca.add(Restrictions.eq("appliesToDM", appliesToDM));
+        }
+        List<GTaskPlanTemplateUpper> dmTaskPlanList = ca.list();
+        return dmTaskPlanList;
+    }
+    
+    public GTaskCode getUniqueGTaskCode(String taskCode, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GTaskCode.class);
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        ca.add(Restrictions.eq("RStatus", "A"));
+        ca.add(Restrictions.eq("appliesToDM", "T"));
+        ca.add(Restrictions.eq("taskCode", taskCode));
+
+        return (GTaskCode) ca.uniqueResult();
+    }
+    
+    public List<GTaskPlanTemplateLowerDetailsDTO> getGTaskPlanTemplateLowerList(long templateULSN, List<String> businessUnitList) {
+        return getGTaskPlanTemplateLowerList(templateULSN, null, businessUnitList);
+    }
+    
+    public GTaskPlanTemplateLowerDetailsDTO getSingleGTaskPlanTemplateLower(long templateULSN, String taskCode, List<String> businessUnitList) {
+        List<GTaskPlanTemplateLowerDetailsDTO> response = getGTaskPlanTemplateLowerList(templateULSN, taskCode, businessUnitList);
+        GTaskPlanTemplateLowerDetailsDTO result = null;
+        if(response != null && !response.isEmpty()) {
+            result = response.get(0);
+        }
+        return result;
+    }
+     
+    public List<GTaskPlanTemplateLowerDetailsDTO> getGTaskPlanTemplateLowerList(long templateULSN, String taskCode, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT  G_TASK_PLAN_TEMPLATE_LOWER.TEMPLATE_LLSN,");
+        sql.append(" G_TASK_PLAN_TEMPLATE_LOWER.BUSINESS_UNIT,");
+        sql.append(" G_TASK_PLAN_TEMPLATE_LOWER.TEMPLATE_ULSN,");
+        sql.append(" G_TASK_PLAN_TEMPLATE_LOWER.TASK_CODE,");
+        sql.append(" G_TASK_PLAN_TEMPLATE_LOWER.TASK_DESC,");
+        sql.append(" G_TASK_PLAN_TEMPLATE_LOWER.TASK_PLAN_MTSN,");
+        sql.append(" G_TASK_PLAN_TEMPLATE_LOWER.ATTACH_GRP_TASK_PLAN,");
+        sql.append(" G_TASK_PLAN_TEMPLATE_LOWER.WHO_MODIFIED,");
+        sql.append(" G_TASK_PLAN_TEMPLATE_LOWER.DATE_MODIFIED,");
+        sql.append(" G_TASK_PLAN_TEMPLATE_LOWER.TASK_SEQUENCE,");
+        sql.append(" G_TASK_PLAN_TEMPLATE_LOWER.ASSIGN_TO,");
+        sql.append(" G_TASK_CODE.TASK_COMPLETION");
+        sql.append(" FROM G_TASK_PLAN_TEMPLATE_LOWER");
+        sql.append(" LEFT JOIN G_TASK_CODE");
+        sql.append(" ON  G_TASK_PLAN_TEMPLATE_LOWER.TASK_CODE = G_TASK_CODE.TASK_CODE AND G_TASK_PLAN_TEMPLATE_LOWER.BUSINESS_UNIT = G_TASK_CODE.BUSINESS_UNIT");
+        sql.append(" WHERE G_TASK_PLAN_TEMPLATE_LOWER.TEMPLATE_ULSN = :templateULSN");
+        sql.append(" AND G_TASK_PLAN_TEMPLATE_LOWER.BUSINESS_UNIT IN (:businessUnitList) ");
+        
+        if(!StringHelper.isNullorEmpty(taskCode)) {
+            sql.append("AND ( G_TASK_PLAN_TEMPLATE_LOWER.TASK_CODE = :taskCode)");
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("templateULSN", templateULSN);
+        if(!StringHelper.isNullorEmpty(taskCode)) {
+            query.setParameter("taskCode", taskCode);
+        }
+        
+        List<Object[]> queryResult = query.list();
+        List<GTaskPlanTemplateLowerDetailsDTO> response = new ArrayList();
+        for (Object[] element : queryResult) {
+            GTaskPlanTemplateLowerDetailsDTO record = new GTaskPlanTemplateLowerDetailsDTO(element);
+            response.add(record);
+        }
+        return response;
     }
 }

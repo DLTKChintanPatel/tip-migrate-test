@@ -1,4 +1,4 @@
-// LINT_TAG 8FA2E4D6BC0EDFECC3B011219762766A9738A3773B5173E16BB146E6C5E7CB0C
+// LINT_TAG 38565E092BDE686BA676549E6EFE60A5CCC887A7E2EB98BEE93E10D9E5CFFD4A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,9 +6,11 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GAgentServers;
 import com.tiptech.tipqadatamodel.domain.GHostInfo;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -202,5 +204,39 @@ public class InterfaceDAO {
         return qryResults;
     }
 
+    public List<String> getAgentServers() {
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session
+                .createCriteria(GAgentServers.class)
+                .setProjection(Projections.property("agentServer"));
+        List<String> qryResults = cr.list();
+        return qryResults;
+    }
+
+    public List<AgentInfoDTO> getAgentsInfo(String agentServer, String businessUnit, String mrpType) {
+        List<AgentInfoDTO> response = new ArrayList();
+        
+        StringBuilder sql = new StringBuilder(1024);
+		sql.append("select * ");
+		sql.append("from G_AGENT_STATUS_V ");
+		sql.append("where AGENT_SERVER = :agentServer ");
+		sql.append("  and BUSINESS_UNIT = :businessUnit");
+		sql.append("  and SERVICE_TYPE = :mrpType");
+		
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("agentServer", agentServer);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("mrpType", mrpType);
+
+        List<Object[]> agentsInfo = query.list();
+        for (Object[] queryResult : agentsInfo) {
+            AgentInfoDTO dto = new AgentInfoDTO(queryResult);
+            response.add(dto);
+        }    
+
+        return response;
+    }
     
 }
