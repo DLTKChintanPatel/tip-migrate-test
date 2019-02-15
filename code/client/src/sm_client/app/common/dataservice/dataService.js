@@ -1,4 +1,4 @@
-// LINT_TAG 4B8E5DBDA15DDBB67C394C2B8282098F00B6157D2AA42A09C57C472785CC3D53
+// LINT_TAG 79EB08C79E4EE3C28B1CE870136DB78305947D3DCAD200AF60760FCC6450D3A5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6274,6 +6274,10 @@ class DataService {
 
     getClassSchedulingList(params) {
         return this.doPut('tm/getTmClassSchedulingList', params);
+    }
+
+    queryClassSchedule(params) {
+        return this.doPut('tm/queryClassSchedule', params);
     }
 
     saveOrUpdateReceivingInspectionModule(params) {
