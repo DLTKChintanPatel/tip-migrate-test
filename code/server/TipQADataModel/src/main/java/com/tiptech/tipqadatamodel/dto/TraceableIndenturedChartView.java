@@ -18,6 +18,9 @@ public class TraceableIndenturedChartView {
     private int ncCount;
     private int riCount;
     private int tiCount;
+    private String ncnumber;
+    private String ncStatus;
+    private String ncWhoResp;
     private List<TraceableIndenturedChartView> children;
 
     public String getClassName() {
@@ -76,6 +79,28 @@ public class TraceableIndenturedChartView {
         this.tiCount = tiCount;
     }
 
+    public String getNcnumber() {
+        return ncnumber;
+    }
 
+    public void setNcnumber(String ncnumber) {
+        this.ncnumber = ncnumber;
+    }
+
+    public String getNcStatus() {
+        return ncStatus;
+    }
+
+    public void setNcStatus(String ncStatus) {
+        this.ncStatus = ncStatus;
+    }
+
+    public String getNcWhoResp() {
+        return ncWhoResp;
+    }
+
+    public void setNcWhoResp(String ncWhoResp) {
+        this.ncWhoResp = ncWhoResp;
+    }
     
 }

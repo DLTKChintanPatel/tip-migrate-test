@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
@@ -1167,8 +1168,8 @@ public class TraceableConfigurationListService {
 
         TraceableIndenturedChartView responseChart = new TraceableIndenturedChartView();
         TraceableIndenturedChartView childChart = new TraceableIndenturedChartView();
+        TraceableIndenturedChartView ncChildChart = new TraceableIndenturedChartView();
         List<TraceableIndenturedChartView> chartChildren = new ArrayList<>();
-
         List<TraceableIndenturedTreeView> responseTree = new ArrayList<>();
 
         List<String> businessUnits = null;
@@ -1206,7 +1207,7 @@ public class TraceableConfigurationListService {
                 tempChart.setTiCount(0);
             }
 
-            tempChart.setDescription(traceableConfigurationChartStgGen(lowerList1.getLlSerialNumber(), lowerList1.getLlPartNumber(), lowerList1.getPartDesc(), null, tempChart.getNcCount(), tempChart.getIpCount(), tempChart.getRiCount(), tempChart.getTiCount(), null, lowerList1.getLotCode()));
+            tempChart.setDescription(traceableConfigurationChartStgGen(lowerList1.getLlSerialNumber(), lowerList1.getLlPartNumber(), lowerList1.getPartDesc(), null, tempChart.getNcCount(), tempChart.getIpCount(), tempChart.getRiCount(), tempChart.getTiCount(), null, lowerList1.getLotCode(), null ,null, null));
 
             boolean isSerialized = isNull(lowerList1.getLlSerialNumber()) ? false : true;
             SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(lowerList1.getBusinessUnit(), lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getTraceBySerialNumber(), lowerList1.getWorkOrder(), null, isSerialized, lowerList1.getLotCode());
@@ -1234,10 +1235,23 @@ public class TraceableConfigurationListService {
         
          if(StringUtils.isNotEmpty( req.getUlSerialNumber()) || StringUtils.isNotEmpty( req.getUlLotCode()) || StringUtils.isNotEmpty( req.getUlHeatCode()) || StringUtils.isNotEmpty( req.getUlDateCode())){
             //temp till further requirements 
-            List<Long> ncList = itemDAO.getNc(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit());
-            responseChart.setNcCount(ncList.size());
+            //List<Long> ncList = itemDAO.getNc(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit());
+            
             responseChart.setClassName("default");
+            List<Nonconform> ncList = nonconformanceDAO.getNcList(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit());
+            responseChart.setNcCount(ncList.size());
             if (ncList.size() > 0) {
+                for(Nonconform nc: ncList){
+                    if(!nc.getNcStatus().equals("VD")){ 
+                      ncChildChart.setNcCount(ncList.size());
+                      ncChildChart.setClassName("isNc");
+                      ncChildChart.setNcnumber(nc.getNcnumber());
+                      ncChildChart.setNcStatus(nc.getNcStatus());
+                      ncChildChart.setNcWhoResp(nc.getNcWhoResp());
+                    }
+                    ncChildChart.setDescription(traceableConfigurationChartStgGen(null, null, null, null, 0, 0, 0, 0, null, null, nc.getNcnumber() , nc.getNcStatus(), nc.getNcWhoResp()));
+                    chartChildren.add(ncChildChart);
+                }
                 responseChart.setClassName("hasNc");
             }
             List<Long> ipList = itemDAO.getIp(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit());
@@ -1252,9 +1266,9 @@ public class TraceableConfigurationListService {
                 responseChart.setTiCount(0);
             }
 
-        responseChart.setDescription(traceableConfigurationChartStgGen(req.getUlSerialNumber(), req.getUlPartNumber(), null, req.getUlOperation(), responseChart.getNcCount(), responseChart.getIpCount(), responseChart.getRiCount(), responseChart.getTiCount(), req.getWorkOrder(), req.getUlLotCode()));
+        responseChart.setDescription(traceableConfigurationChartStgGen(req.getUlSerialNumber(), req.getUlPartNumber(), null, req.getUlOperation(), responseChart.getNcCount(), responseChart.getIpCount(), responseChart.getRiCount(), responseChart.getTiCount(), req.getWorkOrder(), req.getUlLotCode(), null, null, null));
         responseChart.setChildren(chartChildren);
-
+        
         response.setTraceableIndenturedTreeView(responseTree);
 
         response.setTraceableIndenturedChartView(responseChart);
@@ -1262,7 +1276,7 @@ public class TraceableConfigurationListService {
         return response;
     }
 
-    public String traceableConfigurationChartStgGen(String sn, String pn, String partDesc, String op, int nc, int ip, int ri, int ti, String wo, String lotCode) {
+    public String traceableConfigurationChartStgGen(String sn, String pn, String partDesc, String op, int nc, int ip, int ri, int ti, String wo, String lotCode, String ncnumber, String ncStatus, String ncWhoResp) {
         String response = "";
         if (!StringHelper.isNullorEmpty(sn)) {
             response += ("S/N: " + sn + "</br>");
@@ -1295,6 +1309,16 @@ public class TraceableConfigurationListService {
 //        if(wo != null){
 //            response += ("</br>" + "Work Order: " + wo + "</br>"); 
 //        }
+
+        if (!StringHelper.isNullorEmpty(ncnumber)) {
+            response += ("Nc Number: " + ncnumber + "</br>");
+        }
+        if (!StringHelper.isNullorEmpty(ncStatus)) {
+            response += ("Status: " + ncStatus + "</br>");
+        }
+        if (!StringHelper.isNullorEmpty(ncWhoResp)) {
+            response += ("Assigned To: " + ncWhoResp + "</br>");
+        }
 
         return response;
     }
