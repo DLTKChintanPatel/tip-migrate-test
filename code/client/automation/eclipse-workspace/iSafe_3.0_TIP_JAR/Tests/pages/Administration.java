@@ -3707,6 +3707,7 @@ try {
 					ColumnField = " Column#xpath=//div[@id='gridContainerBU']//tr[contains(@class,'dx-data-row')][" + rowSize + "]//td[2]";
 					actualResult = tableRow.findElement(By.xpath("//div[@id='gridContainerBU']//tr[contains(@class,'dx-data-row')][" + rowSize + "]//td[2]")).getText();
 					if (!actualResult.contains(" ")) {
+						waitTime(10);
 						clickOn(ColumnField);
 						clickOn(Buttonxpath);
 						break;

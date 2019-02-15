@@ -3193,6 +3193,8 @@ public class TestCases {
 		sm_req_469.logout();
 		TestEnd();
 	}
+	
+	
 	@Test(alwaysRun = true)
 	public void SM_REQN_1564(Method method) {
 

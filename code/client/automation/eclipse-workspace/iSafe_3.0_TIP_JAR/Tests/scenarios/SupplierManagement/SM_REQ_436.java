@@ -15,10 +15,7 @@ public class SM_REQ_436 extends ApplicationKeywords{
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
-	Administration administration;
 	QueryPage queryPage;
-	SurveyResultsPage surveyPage;
-	AccessControl_BusinessUnit businessUnit;
 	RatingHistoryPage ratingHistoryPage;
 	
 	public SM_REQ_436(BaseClass obj) {
@@ -33,8 +30,6 @@ public class SM_REQ_436 extends ApplicationKeywords{
 
 		accessControl = new AccessControl(obj);
 		queryPage = new QueryPage(obj);
-		surveyPage= new SurveyResultsPage(obj);
-		businessUnit = new AccessControl_BusinessUnit(obj);
 		ratingHistoryPage= new RatingHistoryPage(obj);
 		
 		String loginIdFieldName = retrieve("LoginIdFieldName");
@@ -67,7 +62,7 @@ public class SM_REQ_436 extends ApplicationKeywords{
 		ratingHistoryPage.retrieveFromDateInProcessMonthly();
 		ratingHistoryPage.retrieveToDateInProcessMonthly();
 		
-		if(accessControl.testFailure || queryPage.testFailure || businessUnit.testFailure || ratingHistoryPage.testFailure) {
+		if(accessControl.testFailure || queryPage.testFailure || obj.testFailure || ratingHistoryPage.testFailure) {
 			this.testFailure = true;
 		}
 	}

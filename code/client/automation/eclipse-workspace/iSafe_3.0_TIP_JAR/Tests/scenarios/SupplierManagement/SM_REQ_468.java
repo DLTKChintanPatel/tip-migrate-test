@@ -69,7 +69,7 @@ public class SM_REQ_468 extends ApplicationKeywords{
 		generalTab.deleteAttachedFile("Remove Attachment", "Ok");
 		administration.verifyFileInsertIsDelete("Automation Test.txt");
 		
-		if(accessControl.testFailure || queryPage.testFailure || administration.testFailure || generalTab.testFailure || processCapability.testFailure) {
+		if(accessControl.testFailure || queryPage.testFailure || administration.testFailure || generalTab.testFailure || processCapability.testFailure || obj.testFailure) {
 			this.testFailure = true;
 		}
 	}

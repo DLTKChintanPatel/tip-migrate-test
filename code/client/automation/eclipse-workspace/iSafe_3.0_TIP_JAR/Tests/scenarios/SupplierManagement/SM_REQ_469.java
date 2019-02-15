@@ -13,7 +13,6 @@ public class SM_REQ_469 extends ApplicationKeywords{
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
-	Administration administration;
 	SupplierMaster supplierMaster;
 	SupplierManagement supplierManagement;
 	public SM_REQ_469(BaseClass obj) 
@@ -81,7 +80,8 @@ public class SM_REQ_469 extends ApplicationKeywords{
 		
 		columnPosi=supplierMaster.retrieveColumnPositionINTable("Host Organization",id);
 		supplierMaster.retrieveStatusInTable("Host Organization",columnPosi,status,id);
-		if(accessControl.testFailure || supplierMaster.testFailure || supplierManagement.testFailure) {
+		
+		if(accessControl.testFailure || supplierMaster.testFailure || supplierManagement.testFailure || obj.testFailure) {
 			this.testFailure = true;
 		}
 	}
