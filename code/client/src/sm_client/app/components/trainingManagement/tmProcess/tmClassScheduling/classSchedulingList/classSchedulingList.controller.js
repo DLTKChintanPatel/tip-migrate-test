@@ -1,4 +1,4 @@
-// LINT_TAG B6352D0D5B291F2F16FDB29D250B52D38432313C6E433D245F7816C370651F9A
+// LINT_TAG FF78E28E81AEB15059F25314BAA7B594BCFD1F71EC17CC3BFE09C8F935E9E008
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller'
@@ -20,13 +20,31 @@ class ClassSchedulingListController extends TmClassSchedulingController {
         this.gridListGenericName = 'tmClassSchedulingGridList';
         this.gridListConfig = this.getListGridConfigs(this);
 
-        let self = this;
+        this.queryArg = {
+            "queryType": 'TM_CLS',
+            "accessName": '',
+            "useDefault": true,
+            "loadFunction": this.queryData,
+            "autoLoad": this.autoLoad,
+            "ctx": this
+        };
 
+
+        
         this.classSchedulingListGridData = []
-        if(this.domain.originalGridData){
+        if(this.domain.originalGridData) {
             this.classSchedulingListGridData = this.domain.originalGridData;
+            this.queryArg.autoLoad = false;
+        } else if(this.domain.lastQuery) {
+            this.queryData(this.domain.lastQuery);
         }
 
+        let self = this;
+
+        $scope.$on('SEND_QB_PREP', function () {
+            $log.info("Broadcast for prep_querybuilder");
+            $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
+        });
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.updateGridRow();
         } );
@@ -87,6 +105,32 @@ class ClassSchedulingListController extends TmClassSchedulingController {
             getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
+    }
+
+    queryData(params){
+        params.rStatus =  this.domain.active == true ? "A" : "I";
+        $log.info( 'queryData: ', params );
+        //let params = angular.copy(this.domain.queryData);
+        this.domain.lastQuery = params;
+        this.classSchedulingListService.queryClassSchedule( params ).then( data => {
+            $log.info( 'queryClassSchedule: ', data );
+            if ( data.message ) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#warningMessClassScheduleList').modal('show');
+            } else {
+                this.domain.originalGridData = data.tmClassScheduleDTO;
+                if(this.domain.originalGridData){
+                    for(var i = 0; i < this.domain.originalGridData.size; i++){
+                        this.domain.originalGridData[i].plannedStartDate = this.frmtDateToDate( this.domain.originalGridData[i].plannedStartDate );
+                        this.domain.originalGridData[i].plannedEndDate = this.frmtDateToDate( this.domain.originalGridData[i].plannedEndDate );
+                        this.domain.originalGridData[i].dateModified = this.frmtDateToDate( this.domain.originalGridData[i].dateModified );
+                    }
+                }
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedRecord = this.domain.originalGridData[0];
+                this.classSchedulingListGridData = this.domain.originalGridData;
+            }
+        } );
     }
 
     getClassPurpose (ref) {

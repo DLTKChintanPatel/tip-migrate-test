@@ -2,96 +2,94 @@
     <div ng-class="form-group">
         <div class="row">
             <div class="col-md-2">
-                <button class="btn" title="Save" ng-click="vm.saveData()" ng-disable="vm.domain.saveDataDisable"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-click="vm.cancelChanges()" ng-disable="vm.domain.saveDataDisable"><i
+                <button class="btn" title="Save" ng-click="vm.saveData()" ng-disabled="vm.domain.saveDataDisable"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-click="vm.cancelChanges()" ng-disabled="vm.domain.saveDataDisable"><i
                         class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
             <div class="col-md-10">
                 <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()"
-                        ng-disabled="!vm.isCreateDm()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].CHECK_OUT}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()"
-                        ng-disabled="!vm.isCreateDm()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].CHECK_IN}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()"
-                        ng-disabled="!vm.isCreateDm()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].UNDO_CHECK_OUT}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()"
-                        ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].VIEW_DOCUMENT_FAMILY}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}"
-                        ng-disabled="!vm.allowReverse()" ng-click="vm.reverseNc()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].GENERAL_NC}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].OBOSOLETE}}"
-                        ng-disabled="!vm.allowObosolete()" ng-click="vm.showNcObosolete()">{{vm.vari[0].TASK_PLANNING}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.checkIn()"
+                        ng-disabled="!vm.allowCheckIn()" >{{vm.vari[0].CHECK_OUT}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.checkIn()"
+                        ng-disabled="!vm.allowCheckOut()">{{vm.vari[0].CHECK_IN}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.undoCheckOut()"
+                        ng-disabled="!vm.allowUndoCheckout()">{{vm.vari[0].UNDO_CHECK_OUT}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.viewDocumentFamily()"
+                        ng-disabled="!vm.allowViewFamily()">{{vm.vari[0].VIEW_DOCUMENT_FAMILY}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].GENERATE_NC}}"
+                        ng-disabled="!vm.allowNc()" ng-click="vm.generateNc()">{{vm.vari[0].GENERATE_NC}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].TASK_PLANNING}}"
+                        ng-disabled="!vm.allowTaskPlanning()" ng-click="vm.showTaskPlanning()">{{vm.vari[0].TASK_PLANNING}}</button>
                 </div>
             </div>
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="title">{{vm.vari[0].TITLE}}</label>
-                <input class="form-control   input-sm" ng-model="vm.domain.documentBean.docTitle" capitalize="true">
+                <input class="form-control   input-sm" ng-change="vm.recordEdited()" ng-model="vm.domain.documentBean.docTitle" capitalize="true">
                 <label for="filename">{{vm.vari[0].PRIMARY_DOCUMENT}}</label>
-                <input class="form-control input-sm" ng-model="vm.domain.documentBean.filename" capitalize="true">
+                <input class="form-control input-sm" ng-model="vm.domain.documentBean.filename" capitalize="true" readonly>
                 <label for="identifier">{{vm.vari[0].IDENTIFIER}}</label>
-                <input class="form-control   input-sm" ng-model="vm.domain.documentBean.documentIdentifier" capitalize="true">
+                <input class="form-control   input-sm" ng-change="vm.recordEdited()" ng-model="vm.domain.documentBean.documentIdentifier" capitalize="true">
                 <label for="referenceDocument">{{vm.vari[0].DOCUMENT_REVISION}}</label>
-                <input class="form-control   input-sm" ng-model="vm.domain.documentBean.documentRevision" capitalize="true">
+                <input class="form-control   input-sm" ng-change="vm.recordEdited()" ng-model="vm.domain.documentBean.documentRevision" capitalize="true">
                 <div class="has-feedback">
                     <label for="author">{{vm.vari[0].AUTHOR}}</label>
-                    <input class="form-control input-sm" id="docAuthor" ng-model="vm.domain.documentBean.docAuthor"
+                    <input class="form-control input-sm" ng-change="vm.recordEdited()" id="docAuthor" ng-model="vm.domain.documentBean.docAuthor"
                         capitalize="true"><span ng-click="vm.openAuthorFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label for="owner">{{vm.vari[0].OWNER}}</label>
-                    <input class="form-control   input-sm" maxlength="8" ng-model="vm.domain.documentBean.owner"
+                    <input class="form-control   input-sm" ng-change="vm.recordEdited()" maxlength="8" ng-model="vm.domain.documentBean.owner"
                         capitalize="true"><span ng-click="vm.openOwnerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label for="factoryCode">{{vm.vari[0].FACTORY_CODE}}</label>
-                    <input class="form-control input-sm" maxlength="10" ng-model="vm.domain.documentBean.factoryCode"
+                    <input class="form-control input-sm" ng-change="vm.recordEdited()" maxlength="10" ng-model="vm.domain.documentBean.factoryCode"
                         capitalize="true"><span ng-click="vm.openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
-                <label for="dateCreate">{{vm.vari[0].DATE_CREATED}}</label>
-                <input type="date" class="form-control   input-sm" ng-model="vm.domain.documentBean.dateCreate"
-                    capitalize="true">
-                <div style="margin-top: 10px;">
-                    <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
+                <div class="has-feedback">
+                    <label for="dateCreate">{{vm.vari[0].DATE_CREATED}}</label>
+                    <input type="text" ng-change="vm.recordEdited()" class="form-control   input-sm" ng-model="vm.domain.documentBean.dateCreate"
+                        capitalize="true" readonly>
+                </div>
+                <div class="has-feedback">
+                    <label >{{vm.vari[0].PARENT_DOCUMENT}}</label>
+                    <input type="checkbox" ng-change="vm.recordEdited()" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
                         ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmType.parentDocument" />
                 </div>
-
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <div class="has-feedback">
                     <label for="checkedoutBy">{{vm.vari[0].CHECKED_OUT_BY}}</label>
-                    <input class="form-control   input-sm" ng-model="vm.domain.documentBean.checkedoutBy" capitalize="true"
-                        readonly><span ng-click="vm.openLocationForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input class="form-control   input-sm" ng-change="vm.recordEdited()" ng-model="vm.domain.documentBean.checkedoutBy" capitalize="true" readonly>
                 </div>
                 <div class="has-feedback">
                     <label for="programCode">{{vm.vari[0].CHECKED_OUT_LOCATION}}</label>
-                    <input class="form-control input-sm" ng-model="vm.domain.documentBean.docPath" capitalize="true"
-                        readonly><span style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i
-                            class="fa fa-ellipsis-v"></i></span>
+                    <input class="form-control input-sm" ng-change="vm.recordEdited()" ng-model="vm.domain.documentBean.docPath" capitalize="true" readonly>
                 </div>
                 <label for="dateCheckedout">{{vm.vari[0].DATE_CHECKED_OUT}}</label>
-                <input type="text" class="form-control   input-sm" ng-model="vm.domain.documentBean.dateCheckedout"
+                <input type="text" class="form-control   input-sm" ng-change="vm.recordEdited()" ng-model="vm.domain.documentBean.dateCheckedout"
                     capitalize="true" readonly>
                 <label for="datePeriodicReviewDue">{{vm.vari[0].FILES_DATE_MODIFIED}}</label>
-                <input type="text" class="form-control   input-sm" ng-model="vm.domain.documentBean.datePeriodicReviewDue"
+                <input type="text" class="form-control   input-sm" ng-change="vm.recordEdited()" ng-model="vm.domain.documentBean.datePeriodicReviewDue"
                     capitalize="true" readonly>
 
                 <div class="has-feedback">
                     <label for="location">{{vm.vari[0].LOCATION_CODE}}</label>
-                    <input class="form-control input-sm" maxlength="60" ng-model="vm.domain.documentBean.location"
+                    <input class="form-control input-sm" maxlength="60" ng-change="vm.recordEdited()" ng-model="vm.domain.documentBean.location"
                         capitalize="true"><span ng-click="vm.openLocationForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <label for="dmReferenceDoc">{{vm.vari[0].REFERENCE_DOCUMENT}}</label>
-                <input class="form-control   input-sm" ng-model="vm.domain.documentBean.dmReferenceDoc" capitalize="true">
+                <input class="form-control   input-sm" ng-change="vm.recordEdited()" ng-model="vm.domain.documentBean.dmReferenceDoc" capitalize="true">
                 <div style="margin-top: 10px;">
                     <label style="margin-left:5px;">{{vm.vari[0].TASK_PLAN_REQ}}</label>
                     <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmType.detailTaskPlanReq" />
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.recordEdited()" ng-model="vm.domain.dmType.detailTaskPlanReq" />
                 </div>
 
             </div>
@@ -99,39 +97,39 @@
                 <div class="has-feedback">
                     <label for="project">{{vm.vari[0].PROJECT}}</label>
                     <input class="form-control input-sm" maxlength="50" id="project" ng-model="vm.domain.documentBean.project"
-                        capitalize="true" ng-disable="this.domain.dmTypeInDM.lockProjectFld === 'T' || this.domain.dmTypeInDM.projectValidate === 'D'"><span ng-click="
+                        capitalize="true" ng-change="vm.recordEdited()" ng-disable="this.domain.dmTypeInDM.lockProjectFld === 'T' || this.domain.dmTypeInDM.projectValidate === 'D'"><span ng-click="
                         vm.openProjectFindForm()" ng-disable="this.domain.dmTypeInDM.lockProjectFld === 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback" ng-disable="this.domain.dmTypeInDM.lockContractFld === 'T'">
                     <label for="contract">{{vm.vari[0].CONTRACT}}</label>
-                    <input class="form-control input-sm" ng-model="vm.domain.documentBean.contract" capitalize="true"><span
+                    <input class="form-control input-sm" ng-change="vm.recordEdited()" ng-model="vm.domain.documentBean.contract" capitalize="true"><span
                         ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <label for="siteCode">{{vm.vari[0].PRIORITY_RATING}}</label>
-                <input class="form-control input-sm" ng-disable="this.domain.dmTypeInDM.lockContractFld === 'T' || this.domain.dmTypeInDM.priorityValidate === 'D'"
+                <input class="form-control input-sm" ng-change="vm.recordEdited()" ng-disable="this.domain.dmTypeInDM.lockContractFld === 'T' || this.domain.dmTypeInDM.priorityValidate === 'D'"
                     ng-model="vm.domain.documentBean.priorityRating" capitalize="true">
                 <div class="has-feedback">
                     <label for="fracasIdentifier">{{vm.vari[0].FRACAS_IDENTIFIER}}</label>
-                    <select ng-model="vm.domain.documentBean.fracasIdentifier" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState"
+                    <select ng-model="vm.domain.documentBean.fracasIdentifier" ng-change="vm.recordEdited()" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState"
                         class="form-control input-sm" ng-options="fracasId for fracasId in vm.domain.fracasIdentifierList"></select>
                 </div>
                 <div class="has-feedback">
                     <label for="productGroup    ">{{vm.vari[0].PRODUCT_GROUP}}</label>
-                    <input class="form-control  input-sm" id="productGroup" ng-model="vm.domain.documentBean.productGroup"
+                    <input class="form-control  input-sm" id="productGroup" ng-change="vm.recordEdited()" ng-model="vm.domain.documentBean.productGroup"
                         capitalize="true"><span ng-click="vm.openProductgroup()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label for="productSubgroup">{{vm.vari[0].PRODUCT_SUB_GROUP}}</label>
-                    <input class="form-control  input-sm" id="productSubgroup" ng-model="vm.domain.documentBean.productSubgroup"
+                    <input class="form-control  input-sm" id="productSubgroup" ng-change="vm.recordEdited()" ng-model="vm.domain.documentBean.productSubgroup"
                         capitalize="true"><span ng-click="vm.openProductSubgroup()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label for="programCode">{{vm.vari[0].PROGRAM_CODE}}</label>
-                    <input class="form-control  input-sm" id="programCode" ng-model="vm.domain.documentBean.programCode"
+                    <input class="form-control  input-sm" id="programCode" ng-change="vm.recordEdited()" ng-model="vm.domain.documentBean.programCode"
                         capitalize="true"><span ng-click="vm.openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
@@ -139,18 +137,18 @@
         </div>
         <div class="row">
             <div class="col-md-12">
-                <fieldset>
-                    <label>{{vm.vari[0].DOCUMENT_CLASIFICATION }}</label>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DOCUMENT_CLASIFICATION}}">{{vm.vari[0].DOCUMENT_CLASIFICATION}}</legend>
                     <div class="row">
                         <div class="col-md-4">
                             <label for="siteCode">{{vm.vari[0].DM_TYPE_CODE}}</label>
-                            <input class="form-control   input-sm" ng-model="vm.domain.documentBean.dmTypeCode"
+                            <input class="form-control   input-sm" ng-change="vm.recordEdited()" ng-model="vm.domain.documentBean.dmTypeCode"
                                 capitalize="true">
                         </div>
                         <div class="col-md-4">
                             <div class="has-feedback">
                                 <label for="dmCategory">{{vm.vari[0].DM_CATEGORY_CODE}}</label>
-                                <input class="form-control  input-sm" id="dmCategory" ng-model="vm.domain.documentBean.dmCategory"
+                                <input class="form-control  input-sm" id="dmCategory" ng-change="vm.recordEdited()" ng-model="vm.domain.documentBean.dmCategory"
                                     capitalize="true"><span ng-click="vm.openDmCategory()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -158,43 +156,45 @@
                         <div class="col-md-4">
                             <div class="has-feedback">
                                 <label for="deptNumber">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
-                                <input class="form-control  input-sm" id="deptNumber" ng-model="vm.domain.documentBean.deptNumber"
+                                <input class="form-control  input-sm" id="deptNumber" ng-change="vm.recordEdited()" ng-model="vm.domain.documentBean.deptNumber"
                                     capitalize="true"><span ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                     </div>
-                </fieldset>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-12">
-                <fieldset>
-                    <label>{{vm.vari[0].AUTO_LINK}}</label>
                     <div class="row">
-                        <div class="col-md-4">
-                            <label for="docLinkFrom">{{vm.vari[0].MOBILE_CODE}}</label>
-                            <input class="form-control   input-sm" ng-model="vm.domain.documentBean.docLinkFrom"
-                                capitalize="true">
+                        <div class="form-group col-xs-12 col-sm-6 col-md-6">
+                            <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ASSOCIATED_KEYS}}">{{vm.vari[0].ASSOCIATED_KEYS}}</legend>
+                            <div>
+                                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-click="vm.addKeywordRelation()">
+                                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                                </button>
+                                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-click="vm.deleteKeywordRelation()">
+                                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                                </button>
+                                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-click="vm.saveKeywordRelation()">
+                                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                                </button>
+                                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.cancelKeywordChanges()">
+                                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                                </button>
+                            </div>
+                            <tipgrid gridcontainer="vm.keywordDmGridContainer" gridconfig="vm.keywordDmGridConfig" results="vm.dmDocumentToKeywordList"></tipgrid>
                         </div>
-                        <div class="col-md-4">
-                            <label for="poNumber">{{vm.vari[0].PO_NUMBER}}</label>
-                            <input class="form-control   input-sm" ng-model="vm.domain.documentBean.poNumber"
-                                capitalize="true">
-                        </div>
-                        <div class="col-md-4">
-                            <label for="releaseNum">{{vm.vari[0].RELEASE_NUMBER}}</label>
-                            <input class="form-control input-sm" ng-model="vm.domain.documentBean.releaseNum"
-                                capitalize="true">
-                        </div>
-                        <div class="col-md-4">
-                            <label for="docLinkSn">{{vm.vari[0].SEQ_NUMBER}}</label>
-                            <input class="form-control   input-sm" ng-model="vm.domain.documentBean.docLinkSn"
-                                capitalize="true">
-                        </div>
-                        <div class="col-md-4">
-                            <label for="poLine">{{vm.vari[0].PO_LINE}}</label>
-                            <input class="form-control   input-sm" ng-model="vm.domain.documentBean.poLine" capitalize="true">
+                        <div class="col-xs-12 col-sm-6 col-md-6">
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
+                                <div>
+                                    <textarea id="commentsText" contenteditable="false" ng-model="vm.commentsForType" ng-change="vm.commentChanged()"
+                                        class="form-control input-md input-sm" style="overflow:auto;resize:both;height:300px"></textarea>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <attachmentbar class="dropdown" settings="vm.commentAttachmentSetting" save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)"></attachmentbar>
+                                    </div>
+                                </div>
+                            </fieldset>
                         </div>
                     </div>
                 </fieldset>
@@ -202,82 +202,66 @@
         </div>
         <div class="row">
             <div class="col-md-12">
-                <fieldset>
-                    <label>{{vm.vari[0].NONCONFORMANCE}}</label>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].AUTO_LINK}}">{{vm.vari[0].AUTO_LINK}}</legend>
                     <div class="row">
-
+                        <div class="col-md-4">
+                            <label for="docLinkFrom">{{vm.vari[0].MOBILE_CODE}}</label>
+                            <input class="form-control   input-sm" ng-change="vm.recordEdited()" ng-model="vm.domain.documentBean.docLinkFrom"
+                                capitalize="true">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="poNumber">{{vm.vari[0].PO_NUMBER}}</label>
+                            <input class="form-control   input-sm" ng-change="vm.recordEdited()" ng-model="vm.domain.documentBean.poNumber"
+                                capitalize="true">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="releaseNum">{{vm.vari[0].RELEASE_NUMBER}}</label>
+                            <input class="form-control input-sm" ng-change="vm.recordEdited()" ng-model="vm.domain.documentBean.releaseNum"
+                                capitalize="true">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="docLinkSn">{{vm.vari[0].SEQ_NUMBER}}</label>
+                            <input class="form-control   input-sm" ng-change="vm.recordEdited()" ng-model="vm.domain.documentBean.docLinkSn"
+                                capitalize="true">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="poLine">{{vm.vari[0].PO_LINE}}</label>
+                            <input class="form-control   input-sm" ng-change="vm.recordEdited()" ng-model="vm.domain.documentBean.poLine" capitalize="true">
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].NONCONFORMANCE}}">{{vm.vari[0].NONCONFORMANCE}}</legend>
+                    <div class="row">
                         <div class="col-md-3">
                             <div class="has-feedback">
                                 <label for="partNumber">{{vm.vari[0].NC_NUMBER}}</label>
                                 <input class="form-control  input-sm" id="partNumber" ng-model="vm.domain.documentBean.partNumber"
-                                    capitalize="true"><span ng-click="vm.insertPartNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    capitalize="true" readonly>
                             </div>
                         </div>
                         <div class="col-md-3">
                             <label for="siteCode">{{vm.vari[0].DATE_CREATED}}</label>
                             <input type="text" class="form-control input-sm" ng-model="vm.domain.documentBean.siteCode"
-                                capitalize="true">
+                                capitalize="true" readonly>
                         </div>
                         <div class="col-md-3">
                             <label for="siteCode">{{vm.vari[0].STATUS}}</label>
                             <input class="form-control   input-sm" ng-model="vm.domain.documentBean.siteCode"
-                                capitalize="true">
+                                capitalize="true" readonly>
                         </div>
                         <div class="col-md-3">
                             <label for="siteCode">{{vm.vari[0].DATE_CLOSED}}</label>
                             <input class="form-control   input-sm" ng-model="vm.domain.documentBean.siteCode"
-                                capitalize="true">
+                                capitalize="true" readonly>
                         </div>
                     </div>
                 </fieldset>
-            </div>
-        </div>
-        <div class="row">
-            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView">
-
-                <div class="form-group col-xs-12 col-sm-6 col-md-6">
-                    <div>
-                        <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-click="vm.addLoginIdlRelation()">
-                            <i class="glyphicon glyphicon-plus noMargin"></i>
-                        </button>
-                        <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-click="vm.deleteLoginIdRelation()">
-                            <i class="glyphicon glyphicon-minus noMargin"></i>
-                        </button>
-                        <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-click="vm.saveLoginIdRelation()">
-                            <i class="glyphicon glyphicon-ok noMargin"></i>
-                        </button>
-                        <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.rowCancelChanges()">
-                            <i class="glyphicon glyphicon-remove noMargin"></i>
-                        </button>
-                    </div>
-                    <tipgrid gridcontainer="vm.keywordDmGridContainer" gridconfig="vm.serialAssignGridConfig" results="vm.dmDocumentToKeywordList"></tipgrid>
-                </div>
-                <div class="col-xs-12 col-sm-6 col-md-6">
-                    <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
-                        <div>
-                            <textarea id="commentsText" contenteditable="false" ng-model="vm.commentsForType" ng-change="vm.commentChanged()"
-                                class="form-control input-md input-sm" style="overflow:auto;resize:both;height:200px"></textarea>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <attachmentbar class="dropdown" settings="vm.commentAttachmentSetting" save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)"></attachmentbar>
-                            </div>
-                        </div>
-                    </fieldset>
-                </div>
-                <!-- <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-6': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
-                    ng-if="element.isVisible" ng-repeat="element in vm.standardView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                </div> -->
-                <div style="clear: both;"></div>
-            </div>
-
-            <div class="fixed-footer-button" ng-show="vm.isFromNcUIConfig && vm.userData.isWebAdmin">
-                <div class="div-display-inline">
-                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
-                </div>
             </div>
         </div>
     </div>
