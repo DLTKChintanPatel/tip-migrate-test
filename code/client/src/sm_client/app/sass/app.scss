@@ -3854,6 +3854,12 @@ div[dx-chart] {
   background-color: $tipweb-attach-enabled-clr !important;
 }
 
+.ncOrgchart{
+  height: auto !important;
+  width: auto !important;
+  color: $tipweb-red-clr !important;
+}
+
 .btn-inline {
   margin: 1px;
   float: left;
