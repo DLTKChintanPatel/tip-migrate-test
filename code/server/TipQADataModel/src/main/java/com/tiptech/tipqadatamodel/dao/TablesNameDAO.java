@@ -1,4 +1,4 @@
-// LINT_TAG 27492555AF96873E18BB6BB34382FC6E5CCF525547CC912BC96B4D07643CD025
+// LINT_TAG 18E38228720ED79E0721E103C41E00426507698136EDE10E198CD0288A02D2F4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
@@ -222,9 +222,10 @@ public class TablesNameDAO {
             //so we are not currenlty pulling the linked data.  G_AGENT_STATUS_V is a view, so does not need to be udpated.
             //The G_UI tables do not need to be inserted for now.  When we do decide to add these, we need to figure out how to update
             //the ELEMENT_ID or we need to change the index on the G_UI_ELEMENTS table.
+            //G_AGENTS does not need to be inserted.  We are not currently exporting enough data to recreate the agents.
             //We process G_SKILL_LEVEL_OVERRIDE after all the other tables which is why we are checking the okToProcess flag for that one.
             if ((numRecords > 0) || ("G_DASHBOARD_VALUE_TO_DRILLDOWN".equals(tableName)) || ("G_AGENT_STATUS_V".equals(tableName)) || 
-                    ("G_UI_ELEMENTS".equals(tableName)) || ("G_UI_ELEMENTS_REVISIONS".equals(tableName)) || 
+                    ("G_UI_ELEMENTS".equals(tableName)) || ("G_UI_ELEMENTS_REVISIONS".equals(tableName)) || ("G_AGENTS".equals(tableName)) ||
                     (("G_SKILL_LEVEL_OVERRIDE".equals(tableName)) && !okToProcess)) {
                 rset.close();
                 stmt.close();
