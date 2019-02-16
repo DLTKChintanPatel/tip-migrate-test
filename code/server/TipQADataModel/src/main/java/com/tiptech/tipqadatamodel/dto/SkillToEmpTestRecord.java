@@ -1,4 +1,4 @@
-// LINT_TAG BE230A29B5FB1881AD6280F41376CA45D2EA9BDC9D431F8E7E09811E9A87F467
+// LINT_TAG 13A8E83BACFD0081EBD710ED058CEFEAE16ED08421F046309F60E56FF85BBCF0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,7 +34,7 @@ public class SkillToEmpTestRecord extends GSkillsToEmpTest{
         this.testResults = (String)element[13];
         this.GSkillsToEmpTestPk = element[14] != null? ((Number)element[14]).longValue() : 0;
         this.courseDesc = (String)element[15];
-        this.classId = (String)element[16];pwd
+        this.classId = (String)element[16];
                 
 
     }
