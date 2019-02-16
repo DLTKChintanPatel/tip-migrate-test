@@ -1,4 +1,4 @@
-// LINT_TAG 80497948FD32F5E1E0C854F9E4686962426C2AC0482A8F82C009E4DF36CDDD81
+// LINT_TAG DC6D2DAB15AD4C5B7FF5EAF9A70F2D2A697A23AE2E2E06381B633F51D51994F3
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -53,6 +53,9 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
     }
 
     loadRIListGrid(params) {
+        if(!params) {
+            params = {};
+        }
         params.waitingInspection = this.domain.queryCheckBoxData.waitingInspection;
         params.startedInspection = this.domain.queryCheckBoxData.startedInspection;
         params.completedInspection = this.domain.queryCheckBoxData.completedInspection;

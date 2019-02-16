@@ -1,4 +1,4 @@
-// LINT_TAG 9B9C3AA3B57ABC04D9CEBDEF16155700542B76C9D447D3581BDB8BC4DAD1E97
+// LINT_TAG 27DCE02DF62D4FFD96019066D67CC8F73017F0210A27D3BDC1A69C1143E363B4
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -101,7 +101,7 @@ class RiCommonCriteriaReviewController extends RiCommonCriteriaController {
     }
 
     isLoginIdApprGrpInRiSetupApprGrp(){
-        if(this.domain.riSetup.approvalGroup && (this.userData.approvalGroups.RI.indexOf(this.domain.riSetup.approvalGroup) == -1)){
+        if(this.domain.riSetup.approvalGroup && (this.userData.approvalGroups.IP.indexOf(this.domain.riSetup.approvalGroup) == -1)){
             this.warningMessage = this.vari[0].YOU_DO_NOT_BELONG_TO_THE_APPROVAL_GROUP_AS_REQUIRED_IN_THE_SETUP_PARAMETERS;
             this.warningMessage = this.warningMessage.replace( "%1%", this.domain.riSetup.approvalGroup );
             angular.element( '#riCommonCriteriaReviewWarningModal' ).modal( 'show' );
