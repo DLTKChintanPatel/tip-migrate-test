@@ -45,7 +45,7 @@ import partGroup from './partGroup/partGroup';
 import exportLicense from './exportLicense/exportLicense';
 import assetStatus from './assetStatus/assetStatus';
 import keyword from './keyword/keyword';
-//import dmTaskCode from './dmTaskCode/dmTaskCode';
+import dmTaskCode from './dmTaskCode/dmTaskCode';
 
 // import assetStatus from './assetStatus/assetStatus';
 // import assetstatusQuery from './assetStatus/assetStatusQuery';
@@ -150,8 +150,8 @@ let codemaintenance = angular.module('app.codemaintenance', [
         customerType.name,
         manufacturerSite.name,
         sourceCode.name,
-        repairOrder.name
-        //dmTaskCode.name
+        repairOrder.name,
+        dmTaskCode.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

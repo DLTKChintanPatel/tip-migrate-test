@@ -6,6 +6,10 @@ class dmTaskCodeQueryService {
         this.dataService = dataService;
     }
 
+    getDMTaskCode(params) {
+        return this.dataService.getDMTaskCode(params).then(result => result.data);
+    }
+
     static factory ( dataService ) {
         return new dmTaskCodeQueryService( dataService );
     }

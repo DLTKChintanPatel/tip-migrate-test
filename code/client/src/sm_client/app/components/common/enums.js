@@ -743,6 +743,8 @@ class Enums {
         this.DM_TYPE_HISTORY_LIST_GRID_GENERIC_NAME = "dmTypeHistoryListGeneraicName";
         this.CATEGORY_DM_TYPE_LIST_GRID_CONTAINER = "dmcategoryTypeListGridContainer";
         this.CATEGORY_DM_TYPE_TYPE_LIST_GRID_GENERIC_NAME = "dmcategoryTypeListGridGenericName";
+        this.TASK_CODE_GRID_CONTAINER = 'taskCodeGridContainer';
+        this.TASK_CODE_GRID_GENERIC_NAME = 'taskCodeGridGenericName';
 
         // DM DOC LIST
         this.DM_DOC_LIST_GRID_CONTAINER = "dmListGridContainer"
