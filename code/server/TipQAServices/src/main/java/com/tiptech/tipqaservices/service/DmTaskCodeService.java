@@ -1,4 +1,4 @@
-// LINT_TAG 930210DB166ABB410F6078447927A4B96D34F6C9DE614B23B3F63EA5FBAFDAD0
+// LINT_TAG 9D9ED531733EF695F8939455DC8BF7404219EAE560CF9B9C89FCF9C831B6683F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,19 +9,17 @@ package com.tiptech.tipqaservices.service;
 //import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 //import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DmTaskCodeDAO;
-import com.tiptech.tipqadatamodel.domain.DmCategory;
 //import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
 //import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 //import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
 //import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.DmTaskCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTaskCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
-import com.tiptech.tipqaservices.dto.ResultDTO;
+import com.tiptech.tipqaservices.dto.SaveOrUpdateDmTaskCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveOrUpdateDmTaskCodeResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -51,73 +49,29 @@ public class DmTaskCodeService {
     @Autowired
     private MemoService memoService;
 
-    public ResultDTO updateDmTaskCode(DmTaskCodeRequestDTO req) throws Throwable {
-        ResultDTO response = new ResultDTO();
-
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GTaskCode gTaskCode = null;
-        boolean isNew = false;
-        boolean updateInd = false;
+    public SaveOrUpdateDmTaskCodeResponseDTO updateDmTaskCode(SaveOrUpdateDmTaskCodeRequestDTO request) {
+        SaveOrUpdateDmTaskCodeResponseDTO response = new SaveOrUpdateDmTaskCodeResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        //List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        GTaskCode gTaskCode = dmTaskCodeDAO.getDMTaskCode(businessUnitList, request.getGTaskCode().getTaskCode(), request.getGTaskCode().getRStatus());
         
-        gTaskCode = dmTaskCodeDAO.getDMTaskCode(buList, req.getTaskCode(), req.getRStatus());
-       
-        if (gTaskCode == null) {
-            gTaskCode = new GTaskCode();
-            gTaskCode.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), req.getTaskPlanMtsn(), Long.MIN_VALUE));
-            PropertyHelper.copyProperties(req, gTaskCode);
-            isNew = true;
+        if(gTaskCode != null && request.isIsNew()) {
+           response.setMessage("DUPLICATE_TASK_CODE");
+        } else if(gTaskCode == null && !request.isIsNew()) {
+            response.setMessage("RECORD_NOT_FOUND");
         } else {
-                gTaskCode.setTaskDesc(req.getTaskDesc());
-                gTaskCode.setTaskPlanCompletion(req.getTaskPlanCompletion());
-                gTaskCode.setTaskPlanMtsn(memoService.saveMemo("G", req.getBusinessUnit(), req.getTaskPlanMtsn(), Long.MIN_VALUE));
-                updateInd = true;
-            if (req.isIsDeleted()) {
-                if (req.getRStatus().equals("A")) {
-                    gTaskCode.setRStatus("I");
-                }
-                if (req.getRStatus().equals("I")) {
-                    gTaskCode.setRStatus("A");
-                }
+            gTaskCode = request.getGTaskCode();
+            
+            if(request.isTaskPlanUpdated()){
+                gTaskCode.setTaskPlanMtsn(memoService.saveMemo("G", request.getBusinessUnit(), request.getTaskPlanText(), request.getGTaskCode().getTaskPlanMtsn()));
             }
+            
+            dmTaskCodeDAO.saveOrUpdate(gTaskCode);
+            response.setGTaskCode(dmTaskCodeDAO.getDMTaskCode(businessUnitList, gTaskCode.getTaskCode(), gTaskCode.getRStatus()));
         }
         
-        
-        if (req.getRStatus()== null || isNew) {
-            gTaskCode.setRStatus("A");
-        }
-        if (req.getAppliesToDM()== null || isNew) {
-            gTaskCode.setAppliesToDM("F");
-        } else if (req.getAppliesToDM() != null) {
-            gTaskCode.setAppliesToDM(req.getAppliesToDM());
-        }
-
-        boolean res = dmTaskCodeDAO.saveDMTaskCode(gTaskCode, isNew);
-        
-        if (res) {
-            if (updateInd) {
-                if (req.isIsDeleted()) {
-                    if (req.getRStatus().equals("I")) {
-                        response.setMessage("RECORD_RE_ACTIVE");
-                        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                        response.setSuccess(res);
-                    } else {
-                        response.setMessage("RECORD_DELETED");
-                        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                        response.setSuccess(res);
-                    }
-                } else {
-                    response.setMessage("RECORD_UPDATED");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                    response.setSuccess(res);
-                }
-            } else {
-                response.setMessage("RECORD_SAVE");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                response.setSuccess(res);
-            }
-        }
-        response.setSuccess(res);
         return response;
+
     }
 
     public DmTaskCodeResponseDTO getDmTaskCode(DmTaskCodeRequestDTO req) {
@@ -130,7 +84,6 @@ public class DmTaskCodeService {
             rstat = "A";
         }
         List<GTaskCode> result = dmTaskCodeDAO.getDMTaskCode(buList, req.getTaskCode(), req.getTaskDesc(), req.getTaskPlanCompletion(), req.getAppliesToDM(), rstat);
-       int i = 0;
         if(result.size()>0){
             for(GTaskCode gTaskCodeObj:result){
                 gTaskCodeObj.setStringTaskPlanMtsn(getConvertedTextOfMemo("G", gTaskCodeObj.getBusinessUnit(), gTaskCodeObj.getTaskPlanMtsn(), gTaskCodeObj.getRStatus()));
