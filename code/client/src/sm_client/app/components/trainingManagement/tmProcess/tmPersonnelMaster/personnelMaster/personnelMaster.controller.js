@@ -72,6 +72,10 @@ class PersonnelMasterController extends TmPersonnelMasterController {
         this.domain.setCurrentModified();
     }
 
+    loginIdValModified(){
+        this.domain.loginIdModified = true
+    }
+
     openLoginIdFindFormModal() {
         angular.element('#loginIdQuery').modal('show');
         openLoginIdFindForm(this);
@@ -79,6 +83,8 @@ class PersonnelMasterController extends TmPersonnelMasterController {
     loginIdFindFormGridClickOK(rowData){
         angular.element('#loginIdQuery').modal('hide');
         this.record.loginid = rowData[0].loginId;
+        // this.loginIdModified();
+        this.domain.loginIdModified = true
     }
 
 }

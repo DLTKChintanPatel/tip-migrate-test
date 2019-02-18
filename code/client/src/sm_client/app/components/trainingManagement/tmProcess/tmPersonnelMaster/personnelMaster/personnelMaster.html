@@ -31,7 +31,7 @@
                 <div class="col-md-2 col-sm-6 has-feedback">
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
-                        <input type="text" maxlength="20" class="form-control" ng-model="vm.record.loginid" ng-change="vm.loginIdModified()"><span ng-click="!vm.domain.isScreenReadOnly && vm.openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" maxlength="20" class="form-control" ng-model="vm.record.loginid" ng-change="vm.loginIdValModified()"><span ng-click="vm.openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>

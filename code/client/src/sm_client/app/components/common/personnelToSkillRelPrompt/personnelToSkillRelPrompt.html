@@ -1,5 +1,5 @@
 
-<div class="modal" id="personnelToSkillLevelRelUpdatePrompt" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="personnelToSkillRelationRelUpdatePrompt" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document" style="margin-top: 90px;">
             <div class="modal-content">
                 <div class="modal-header">
@@ -72,5 +72,19 @@
             </div>
         </div>
     </div>
+
+    <div class="modal2" id="warningMessageForPromptModal" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-body">
+                    {{vm.warningMessageForPrompt}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
     
     

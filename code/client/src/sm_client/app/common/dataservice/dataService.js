@@ -6553,7 +6553,7 @@ class DataService {
         return this.doPut('tm/getSkillLevelListByPersonnelAndLoginId', params);
     }
 
-    updatePersonnelToSkillFromWhenChangingLoginId(params){
+    updatePersonnelToSkillRealtionByPrompt(params){
         return this.doPut('tm/updatePersonnelToSkillFromWhenChangingLoginId', params);
     }
 

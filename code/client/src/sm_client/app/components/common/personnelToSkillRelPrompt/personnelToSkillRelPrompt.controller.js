@@ -68,6 +68,7 @@ class PersonnelToSkillRelPrompt{
                 alignment: 'center',
                 dataField: 'dateSkillObtained',
                 caption: lang.DATE_SKILL_OBTAINED,
+                dataType: 'date'
             },
             {
                 alignment: 'center',
@@ -109,7 +110,9 @@ class PersonnelToSkillRelPrompt{
             let params ={
                 businessUnit: currentScope.businessUnit,
                 pisn: currentScope.pisn,
-                loginid: currentScope.currentLoginId
+                loginid: currentScope.currentLoginId,
+                includeHistory: this.includeHistory,
+                newLoginId: currentScope.updatedLoginId
             }
             this.dataService.updatePersonnelToSkillRealtionByPrompt(params).then(data =>{
                 if(data.data.message){
@@ -130,32 +133,36 @@ class PersonnelToSkillRelPrompt{
 
 export function showPersonnelToSkillRelPromptModal(pageScope, oldRecord, newRecord){
     parentScope = pageScope;
-   
-    currentScope.currentLoginId = oldRecord.loginid;
-    currentScope.currentPersonnelId = oldRecord.personnelId;
-    currentScope.updatedLoginId = newRecord.loginid;
-    currentScope.updatedPersonnelId = newRecord.personnelId;
-    currentScope.businessUnit = oldRecord.businessUnit;
-    currentScope.pisn = oldRecord.pisn;
 
-    let params = {
-        businessUnit: oldRecord.businessUnit,
-        loginId: oldRecord.currentLoginId,
-        pisn: oldRecord.pisn
-    }
-    pageScope.dataService.getSkillLevelListByPersonnelAndLoginId(params).then(data =>{
-        if(data.data.message){
-            currentScope.warningMessageForPrompt = parentScope.vari[0][data.data.message]? parentScope.vari[0][data.data.message]: data.data.message;
-            angular.element("#warningMessageForPromptModal").modal("show");
-        }
-        else{
-            currentScope.skillRelationListGridData = data.data.skillRealtionList ? data.data.skillRealtionList : [];
-            if(currentScope.skillRelationListGridData && currentScope.skillRelationListGridData.length > 0){
-                currentScope.updateType = "U";
-                angular.element("#personnelToSkillRelationRelUpdatePrompt").modal("show");
+    if(oldRecord && newRecord){
+        currentScope.currentLoginId = oldRecord.loginid;
+        currentScope.currentPersonnelId = oldRecord.personnelId;
+        currentScope.updatedLoginId = newRecord.loginid;
+        currentScope.updatedPersonnelId = newRecord.personnelId;
+        currentScope.businessUnit = oldRecord.businessUnit;
+        currentScope.pisn = oldRecord.pisn;
+        currentScope.includeHistory = true;
+        if(oldRecord.loginid && oldRecord.businessUnit && oldRecord.pisn > 0){
+            let params = {
+                businessUnit: oldRecord.businessUnit,
+                loginId: oldRecord.loginid,
+                pisn: oldRecord.pisn
             }
+            pageScope.dataService.getSkillLevelListByPersonnelAndLoginId(params).then(data =>{
+                if(data.data.message){
+                    currentScope.warningMessageForPrompt = parentScope.vari[0][data.data.message]? parentScope.vari[0][data.data.message]: data.data.message;
+                    angular.element("#warningMessageForPromptModal").modal("show");
+                }
+                else{
+                    currentScope.skillRelationListGridData = data.data.skillRealtionList ? data.data.skillRealtionList : [];
+                    if(currentScope.skillRelationListGridData && currentScope.skillRelationListGridData.length > 0){
+                        currentScope.updateType = "U";
+                        angular.element("#personnelToSkillRelationRelUpdatePrompt").modal("show");
+                    }
+                }
+            })
         }
-    })
+    }
 }
 
 export default PersonnelToSkillRelPrompt;
