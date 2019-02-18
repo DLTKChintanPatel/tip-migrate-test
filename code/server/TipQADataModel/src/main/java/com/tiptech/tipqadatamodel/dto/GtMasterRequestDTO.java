@@ -1,4 +1,4 @@
-// LINT_TAG A04AADF1C4857D3153907FED735104CEACBB6FDC7FCCD48FBC7EFFAAC8CC0F08
+// LINT_TAG 28DDE992BD7CF5B06C8C8A5CB9BE2F8481B90745EE6D600FBB4C7E748C5D40E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -164,6 +164,12 @@ public class GtMasterRequestDTO extends BaseDTO {
     private String toolCriticalityCode;
     private Long priority;
     private boolean isNew;
+    private boolean isDeleting;
+    private boolean isReactivating;
+    private boolean userAcceptedAllWarnings;
+    private boolean isCommentUpdated;
+    private boolean isCommentText;
+    private boolean isAttachmentUpdated;
 
     /**
      * @return the toolNum
@@ -1801,6 +1807,54 @@ public class GtMasterRequestDTO extends BaseDTO {
      */
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
+    }
+
+    public boolean isIsDeleting() {
+        return isDeleting;
+    }
+
+    public void setIsDeleting(boolean isDeleting) {
+        this.isDeleting = isDeleting;
+    }
+
+    public boolean isIsReactivating() {
+        return isReactivating;
+    }
+
+    public void setIsReactivating(boolean isReactivating) {
+        this.isReactivating = isReactivating;
+    }
+
+    public boolean isUserAcceptedAllWarnings() {
+        return userAcceptedAllWarnings;
+    }
+
+    public void setUserAcceptedAllWarnings(boolean userAcceptedAllWarnings) {
+        this.userAcceptedAllWarnings = userAcceptedAllWarnings;
+    }
+
+    public boolean isIsCommentUpdated() {
+        return isCommentUpdated;
+    }
+
+    public void setIsCommentUpdated(boolean isCommentUpdated) {
+        this.isCommentUpdated = isCommentUpdated;
+    }
+
+    public boolean isIsCommentText() {
+        return isCommentText;
+    }
+
+    public void setIsCommentText(boolean isCommentText) {
+        this.isCommentText = isCommentText;
+    }
+
+    public boolean isIsAttachmentUpdated() {
+        return isAttachmentUpdated;
+    }
+
+    public void setIsAttachmentUpdated(boolean isAttachmentUpdated) {
+        this.isAttachmentUpdated = isAttachmentUpdated;
     }
 
 }

@@ -1,3 +1,4 @@
+// LINT_TAG 393FE351DB1BBF59B6EDF3A721BAA998105A088C8D48557CB958C495CA015942
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,14 +6,11 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.GtTypeHist;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
 import java.util.List;
-import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -949,18 +947,9 @@ public class GtTypeDOA extends BaseDAO {
             } else {
                 session.update(gtType);
             }
-             List<String> businessUnits = new ArrayList<>();
-            businessUnits.add(gtType.getBusinessUnit());
-            GtType gtTypenew = getGtType(gtType.getGtype(), businessUnits);
-            if (isNull(gtTypenew)) {
-                gtTypenew = new GtType();
-            }
-               
-            String[] excluded = {"gtTypePk"};
             GtTypeHist gtTypeHist = new GtTypeHist();
-            copyProperties(gtType, gtTypeHist, excluded);
+            copyProperties(gtType, gtTypeHist);
             session.save(gtTypeHist);
-           
             tx.commit();
             session.close();
         } catch (Exception e) {

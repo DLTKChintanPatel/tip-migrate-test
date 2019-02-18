@@ -1,4 +1,4 @@
-// LINT_TAG 9680552BC1302EC7B9731C43D7E1FD50AD3A482CBC190E0C38E67810F679F0EB
+// LINT_TAG B1450627D1242171EB1635A4ABB42CC44507522388055AAB8C77E51519DD4BE4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,7 +23,6 @@ public class GInterfaceProfile extends DomainBase {
     private String mrpType;
     private String mrpVersion;
     private String interfaceDbType;
-    private String dbDriver;
     private String dbConnUrl;
     private String schemaName;
     private String schemaPassword;
@@ -62,14 +61,6 @@ public class GInterfaceProfile extends DomainBase {
 
     public void setInterfaceDbType(String interfaceDbType) {
         this.interfaceDbType = interfaceDbType;
-    }
-
-    public String getDbDriver() {
-        return dbDriver;
-    }
-
-    public void setDbDriver(String dbDriver) {
-        this.dbDriver = dbDriver;
     }
 
     public String getDbConnUrl() {

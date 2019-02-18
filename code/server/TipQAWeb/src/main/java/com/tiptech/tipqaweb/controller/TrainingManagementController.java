@@ -1,4 +1,4 @@
-// LINT_TAG B98A2F960874E843257B83837E97A8BEE79AE7056A252DECEA18C17AEB2C2080
+// LINT_TAG DD86DB3F422432F9CD546AFCEF99E91F3F6AF0211271217D670B355947E6BB11
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -115,6 +115,24 @@ public class TrainingManagementController {
         return response;
     }
     
+    @RequestMapping(value = "/tm/queryClassSchedule", method = RequestMethod.PUT)
+    public TmClassListResponseDTO queryClassSchedule(@RequestBody QueryRequestDTO request) {
+        TmClassListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = trainingManagementService.queryClassSchedule(request);
+            } else if (request == null) {
+                response = new TmClassListResponseDTO();
+                response.setMessage("No request body received.");
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new TmClassListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/tm/getTmClassSchedulingList", method = RequestMethod.PUT)
     public TmClassListResponseDTO getTmClassSchedulingList(@RequestBody TmClassListRequestDTO request) {
         TmClassListResponseDTO response = null;
@@ -171,6 +189,26 @@ public class TrainingManagementController {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "tm/queryPersonnelToSkillRel", method = RequestMethod.PUT)
+    public @ResponseBody
+    PersonnelToSkillRelationQueryResponseDTO queryPersonnelToSkillRel(@RequestBody QueryRequestDTO req) {
+        PersonnelToSkillRelationQueryResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = trainingManagementService.queryPersonnelToSkillRel(req);
+            } else {
+                response = new PersonnelToSkillRelationQueryResponseDTO();
+                response.setMessage("No request data received");
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new PersonnelToSkillRelationQueryResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 1233D65A5216627CD56C4A20CD49F40488E0602EE4CFB2BE731E2FE99DA6F013
+// LINT_TAG 45510021DE316998C58922BBEB4A24D4C18509F444FDB3F49EE40FB94E0CB1BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -546,8 +546,10 @@ import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
+import java.io.File;
 import java.security.InvalidParameterException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import static java.util.Objects.isNull;
@@ -805,7 +807,7 @@ public class CommonCodeMaintService {
 
     @Autowired
     private NonconformanceTaskDAO nonconformanceTaskDAO;
-
+    
     @Autowired
     private PartCriticalityDAO partCriticalityDAO;
 
@@ -850,13 +852,13 @@ public class CommonCodeMaintService {
 
     @Autowired
     private GRepairOrdersDAO gRepairOrdersDAO;
-
+            
     @Autowired
-    private GTransactLogDAO gtransactLogDAO;
+     private GTransactLogDAO gtransactLogDAO;
 
     @Autowired
     private WorkOrderCompleteService workOrderCompleteService;
-
+    
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
         GtPwadminResponseDTO response = new GtPwadminResponseDTO();
@@ -877,7 +879,7 @@ public class CommonCodeMaintService {
         BinLocationUpdateResponseDTO response = new BinLocationUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GBinLocationCodes binCode = gBinLocationCodesDAO.getBinLocationCode(request.getBinRecord().getBinLocationCode(), businessUnits);
-        if (binCode != null && request.getIsNew() == true) {
+        if(binCode != null && request.getIsNew() == true) {
             response.setMessage("DUPLICATE_BIN_LOCATION");
         } else {
             gBinLocationCodesDAO.updateSaveBinLocation(request.getBinRecord(), request.getIsNew());
@@ -898,7 +900,7 @@ public class CommonCodeMaintService {
         CauseCodeUpdateResponseDTO response = new CauseCodeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GCauseCodes causeCode = gCauseCodesDAO.getCauseCode(request.getCauseRecord().getCauseCode(), businessUnits);
-        if (causeCode != null && request.getIsNew() == true) {
+        if(causeCode != null && request.getIsNew() == true) {
             response.setMessage("DUPLICATE_CAUSE_CODE");
         } else {
             gCauseCodesDAO.updateSaveCauseCode(request.getCauseRecord(), request.getIsNew());
@@ -919,7 +921,7 @@ public class CommonCodeMaintService {
         CorrectiveActionCodeUpdateResponseDTO response = new CorrectiveActionCodeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GCaCode correctiveActionCode = correctiveActionDAO.getCorrectiveActionCode(request.getCorrectiveRecord().getCorrectCode(), businessUnits);
-        if (correctiveActionCode != null && request.isIsNew() == true) {
+        if(correctiveActionCode != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_CORRECTIVE_ACTION_CODE");
         } else {
             correctiveActionDAO.updateSaveCorrectiveActionCode(request.getCorrectiveRecord(), request.isIsNew());
@@ -940,7 +942,7 @@ public class CommonCodeMaintService {
         DesignAuthorityUpdateResponseDTO response = new DesignAuthorityUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GDesignAuthority designAuthority = designAuthorityDAO.getDesignAuthorityCode(request.getDesignRecord().getDesignAuthority(), businessUnits);
-        if (designAuthority != null && request.isIsNew() == true) {
+        if(designAuthority != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_DESIGN_AUTHORITY");
         } else {
             designAuthorityDAO.updateSaveDesignAuthority(request.getDesignRecord(), request.isIsNew());
@@ -954,7 +956,7 @@ public class CommonCodeMaintService {
         DefectCodeUpdateResponseDTO response = new DefectCodeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GDefectCodes defectCode = defectCodesDAO.getDefectCode(request.getDefectRecord().getDefectCode(), businessUnits);
-        if (defectCode != null && request.isIsNew() == true) {
+        if(defectCode != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_DEFECT_CODE");
         } else {
             defectCodesDAO.updateSaveDefectCode(request.getDefectRecord(), request.isIsNew());
@@ -967,7 +969,7 @@ public class CommonCodeMaintService {
         DispositionCodeUpdateResponseDTO response = new DispositionCodeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GDispCodes dispositionCode = dispositionCodesDAO.getDisposition(request.getDispositionRecord().getDisCode(), businessUnits);
-        if (dispositionCode != null && request.isIsNew() == true) {
+        if(dispositionCode != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_DISPOSITION_CODE");
         } else {
             dispositionCodesDAO.updateSaveDispositionCode(request.getDispositionRecord(), request.isIsNew());
@@ -980,7 +982,7 @@ public class CommonCodeMaintService {
         DefectLocationUpdateResponseDTO response = new DefectLocationUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GDefectLocation defectLocation = defectLocationDAO.getDefectLocation(businessUnits, request.getDefectRecord().getDefectLocation());
-        if (defectLocation != null && request.isIsNew() == true) {
+        if(defectLocation != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_DEFECT_LOCATION");
         } else {
             defectLocationDAO.updateSaveDefectLocation(request.getDefectRecord(), request.isIsNew());
@@ -1007,10 +1009,10 @@ public class CommonCodeMaintService {
         StandardClosureUpdateResponseDTO response = new StandardClosureUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GStandardClosure standardClosure = standardClosureDAO.getStandardClosure(businessUnits, request.getClosureRecord().getShortDesc());
-        if (standardClosure != null && request.isIsNew() == true) {
+        if(standardClosure != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_STANDARD_CLOSURE_DESCRIPTION");
         } else {
-            if (request.isTextUpdated() == true) {
+            if(request.isTextUpdated() == true) {
                 request.getClosureRecord().setStandCloseMtsn(memoService.saveMemoHtml("NC", request.getClosureRecord().getBusinessUnit(), request.getMemoText(), request.getClosureRecord().getStandCloseMtsn()));
             }
             request.getClosureRecord().setLoginid(userInfo.getLoginId());
@@ -1032,10 +1034,10 @@ public class CommonCodeMaintService {
         StandardDispositionUpdateResponseDTO response = new StandardDispositionUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GStandardDisp standardDisp = standardDispDAO.getStandardDisposition(businessUnits, request.getDispositionRecord().getShortDesc());
-        if (standardDisp != null && request.isIsNew() == true) {
+        if(standardDisp != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_STANDARD_DISPOSITION_DESCRIPTION");
         } else {
-            if (request.isTextUpdated() == true) {
+            if(request.isTextUpdated() == true) {
                 request.getDispositionRecord().setStandDispMtsn(memoService.saveMemoHtml("NC", request.getDispositionRecord().getBusinessUnit(), request.getMemoText(), request.getDispositionRecord().getStandDispMtsn()));
             }
             request.getDispositionRecord().setLoginid(userInfo.getLoginId());
@@ -1057,19 +1059,19 @@ public class CommonCodeMaintService {
         TaskCodeUpdateResponseDTO response = new TaskCodeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         NcTaskCode taskCode = nonconformanceTaskDAO.getTaskCode(businessUnits, request.getTaskRecord().getTaskCode());
-        if (taskCode != null && request.isIsNew() == true) {
+        if(taskCode != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_TASK_CODE");
         } else {
             boolean canSave = true;
-            if (!StringHelper.isNullorEmpty(request.getTaskRecord().getSkillLevel())) {
+            if(!StringHelper.isNullorEmpty(request.getTaskRecord().getSkillLevel())) {
                 GInspSkillLevel skill = gInspSkillLevelDAO.checkSkillLevel(request.getTaskRecord().getSkillLevel(), businessUnits);
-                if (skill == null) {
+                if(skill == null) {
                     canSave = false;
                     response.setMessage("ENTER_VALID_SKILL_LEVEL");
                 }
             }
-            if (canSave == true) {
-                if (request.isTextUpdated() == true) {
+            if(canSave == true) {
+                if(request.isTextUpdated() == true) {
                     request.getTaskRecord().setTaskPlanMtsn(memoService.saveMemoHtml("NC", request.getTaskRecord().getBusinessUnit(), request.getMemoText(), request.getTaskRecord().getTaskPlanMtsn()));
                 }
                 nonconformanceTaskDAO.updateSaveTaskCode(request.getTaskRecord(), request.isIsNew());
@@ -1090,7 +1092,7 @@ public class CommonCodeMaintService {
         ComplaintCodeUpdateResponseDTO response = new ComplaintCodeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GComplaintCode complaintCode = gComplaintCodeDAO.getComplaintCode(request.getComplaintRecord().getComplaintCode(), businessUnits);
-        if (complaintCode != null && request.isIsNew() == true) {
+        if(complaintCode != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_COMPLAINT_CODE");
         } else {
             gComplaintCodeDAO.updateSaveComplaintCode(request.getComplaintRecord(), request.isIsNew());
@@ -1104,7 +1106,7 @@ public class CommonCodeMaintService {
         WorkCenterUpdateResponseDTO response = new WorkCenterUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GWorkCenter workCenter = workCenterDAO.getWorkCenterRecord(request.getWorkRecord().getWorkCenter(), businessUnits);
-        if (workCenter != null && request.isIsNew() == true) {
+        if(workCenter != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_WORK_CENTER");
         } else {
             workCenterDAO.updateSaveWorkCenter(request.getWorkRecord(), request.isIsNew());
@@ -1124,7 +1126,7 @@ public class CommonCodeMaintService {
         WorkOrderTypeUpdateResponseDTO response = new WorkOrderTypeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GWorkOrderType workOrderType = workOrderDAO.getWorkOrderType(request.getWorkRecord().getWorkOrderType(), businessUnits);
-        if (workOrderType != null && request.isIsNew() == true) {
+        if(workOrderType != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_WORK_ORDER_TYPE");
         } else {
             workOrderDAO.updateSaveWorkOrderType(request.getWorkRecord(), request.isIsNew());
@@ -1137,7 +1139,7 @@ public class CommonCodeMaintService {
         FactoryCodeUpdateResponseDTO response = new FactoryCodeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GFactoryCode factoryCode = factoryDAO.getFactory(request.getFactoryRecord().getFactoryCode(), businessUnits);
-        if (factoryCode != null && request.isIsNew() == true) {
+        if(factoryCode != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_FACTORY_CODE");
         } else {
             factoryDAO.updateSaveFactoryCode(request.getFactoryRecord(), request.isIsNew());
@@ -1150,7 +1152,7 @@ public class CommonCodeMaintService {
         CommCodeUpdateResponseDTO response = new CommCodeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GCommCode commCode = gCommCodeDAO.getCommodityCode(request.getCommRecord().getCommRefNum(), businessUnits);
-        if (commCode != null && request.isIsNew() == true) {
+        if(commCode != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_COMM_CODE");
         } else {
             gCommCodeDAO.updateSaveCommodityCode(request.getCommRecord(), request.isIsNew());
@@ -1163,11 +1165,11 @@ public class CommonCodeMaintService {
         PartGroupUpdateResponseDTO response = new PartGroupUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GPartGroup partGroup = gPartGroupDAO.getPartGroup(request.getPartGroupRecord().getPartGroup(), businessUnits);
-        if (partGroup != null && request.isIsNew() == true) {
+        if(partGroup != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_PART_GROUP");
         } else {
             GPartGroup updatedGPartGroup;
-            if (partGroup != null) {
+            if(partGroup != null) {
                 updatedGPartGroup = partGroup;
             } else {
                 updatedGPartGroup = new GPartGroup();
@@ -1188,20 +1190,20 @@ public class CommonCodeMaintService {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getBusinessUnit());
         GCommCodeToLoginRel relation = null;
-        if (request.isIsUpdate()) {
+        if(request.isIsUpdate()) {
             relation = gCommCodeDAO.getGCommCodeToLoginRel(request.getGCommCodeToLoginRelPk());
         } else {
             relation = gCommCodeDAO.getGCommCodeToLoginRel(request.getCommRefNum(), request.getLoginId(), businessUnits);
         }
-        if (relation != null && request.isIsNew() == true) {
+        if(relation != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_LOGIN_ID_RELATION");
-        } else if (request.isIsDelete()) {
-            if (relation != null) {
+        } else if(request.isIsDelete()) {
+            if(relation != null) {
                 gCommCodeDAO.deleteGCommCodeToLoginRel(relation);
             }
             response.setRelation(null);
         } else {
-            if (relation == null) {
+            if(relation == null) {
                 relation = new GCommCodeToLoginRel();
             }
             relation.setCommRefNum(request.getCommRefNum());
@@ -1232,19 +1234,19 @@ public class CommonCodeMaintService {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getBusinessUnit());
         GCommCodeToClauseRel relation = null;
-        if (request.isIsUpdate()) {
+        if(request.isIsUpdate()) {
             relation = gCommCodeDAO.getGCommCodeToClauseRel(request.getGCommCodeToClauseRelPk());
         } else {
             relation = gCommCodeDAO.getGCommCodeToClauseRel(request.getCommRefNum(), request.getClauseCode(), businessUnits);
         }
-        if (relation != null && request.isIsNew() == true) {
+        if(relation != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_CLAUSE_CODE_RELATION");
-        } else if (request.isIsDelete()) {
-            if (relation != null) {
+        } else if(request.isIsDelete()) {
+            if(relation != null) {
                 gCommCodeDAO.deleteGCommCodeToClauseRel(relation);
             }
         } else {
-            if (relation == null) {
+            if(relation == null) {
                 relation = new GCommCodeToClauseRel();
             }
             relation.setCommRefNum(request.getCommRefNum());
@@ -1262,14 +1264,14 @@ public class CommonCodeMaintService {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getBusinessUnit());
         GPartGroupToClauseRel relation = gPartGroupDAO.getGPartGroupToClauseRel(request.getPartGroup(), request.getClauseCode(), businessUnits);
-        if (relation != null && request.isIsNew() == true) {
+        if(relation != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_CLAUSE_CODE_RELATION");
-        } else if (request.isIsDelete()) {
-            if (relation != null) {
+        } else if(request.isIsDelete()) {
+            if(relation != null) {
                 gPartGroupDAO.deleteGPartGroupToClauseRel(relation);
             }
         } else {
-            if (relation == null) {
+            if(relation == null) {
                 relation = new GPartGroupToClauseRel();
             }
             relation.setPartGroup(request.getPartGroup());
@@ -1299,20 +1301,20 @@ public class CommonCodeMaintService {
 
     public ClauseCodeUpdateResponseDTO updateSaveClauseCode(ClauseCodeUpdateRequestDTO request) throws Exception {
         ClauseCodeUpdateResponseDTO response = new ClauseCodeUpdateResponseDTO();
-        if (!StringHelper.isNullorEmpty(request.getClauseCode().getClauseCode()) && !request.getClauseCode().getClauseCode().trim().isEmpty()) {
+        if(!StringHelper.isNullorEmpty(request.getClauseCode().getClauseCode()) && !request.getClauseCode().getClauseCode().trim().isEmpty()) {
             List<String> businessUnits = new ArrayList<>();
             businessUnits.add(request.getBusinessUnit());
             ClauseCodeListRequestDTO listRequest = new ClauseCodeListRequestDTO();
             listRequest.setBusinessUnit(request.getClauseCode().getBusinessUnit());
             listRequest.setClauseCode(request.getClauseCode().getClauseCode());
             List<GClauseCode> clauseCodes = gClauseCodeDAO.listClauseCodes(businessUnits, listRequest);
-            if (!clauseCodes.isEmpty() && request.isIsNew()) {
+            if(!clauseCodes.isEmpty() && request.isIsNew()) {
                 response.setMessage("DUPLICATE_CLAUSE_CODE");
             } else {
-                if (!clauseCodes.isEmpty() && !request.isIsNew()) {
+                if(!clauseCodes.isEmpty() && !request.isIsNew()) {
                     request.getClauseCode().setGClauseCodePk(clauseCodes.get(0).getGClauseCodePk());
                 }
-                if (request.isTextUpdated()) {
+                if(request.isTextUpdated()) {
                     request.getClauseCode().setClauseMtsn(memoService.saveMemoHtml("RI", request.getClauseCode().getBusinessUnit(), request.getMemoText(), request.getClauseCode().getClauseMtsn()));
                 }
                 gClauseCodeDAO.updateSaveClauseCode(request.getClauseCode(), request.isIsNew());
@@ -1320,7 +1322,7 @@ public class CommonCodeMaintService {
                 listRequest.setBusinessUnit(request.getClauseCode().getBusinessUnit());
                 listRequest.setClauseCode(request.getClauseCode().getClauseCode());
                 clauseCodes = gClauseCodeDAO.listClauseCodes(businessUnits, listRequest);
-                if (!clauseCodes.isEmpty()) {
+                if(!clauseCodes.isEmpty()) {
                     response.setClauseCode(clauseCodes.get(0));
                 }
             }
@@ -1344,17 +1346,17 @@ public class CommonCodeMaintService {
 
     public ActionCodeUpdateResponseDTO updateSaveActionCode(ActionCodeUpdateRequestDTO request) throws Exception {
         ActionCodeUpdateResponseDTO response = new ActionCodeUpdateResponseDTO();
-        if (!StringHelper.isNullorEmpty(request.getActionCode().getActionCode()) && !request.getActionCode().getActionCode().trim().isEmpty()) {
+        if(!StringHelper.isNullorEmpty(request.getActionCode().getActionCode()) && !request.getActionCode().getActionCode().trim().isEmpty()) {
             List<String> businessUnits = new ArrayList<>();
             businessUnits.add(request.getBusinessUnit());
             ActionCodeListRequestDTO listRequest = new ActionCodeListRequestDTO();
             listRequest.setBusinessUnit(request.getActionCode().getBusinessUnit());
             listRequest.setActionCode(request.getActionCode().getActionCode());
             List<GActionCodes> clauseCodes = gActionCodeDAO.listActionCodes(businessUnits, listRequest);
-            if (!clauseCodes.isEmpty() && request.isIsNew()) {
+            if(!clauseCodes.isEmpty() && request.isIsNew()) {
                 response.setMessage("DUPLICATE_ACTION_CODE");
             } else {
-                if (!clauseCodes.isEmpty() && !request.isIsNew()) {
+                if(!clauseCodes.isEmpty() && !request.isIsNew()) {
                     request.getActionCode().setGActionCodesPk(clauseCodes.get(0).getGActionCodesPk());
                 }
                 gActionCodeDAO.updateSaveActionCode(request.getActionCode(), request.isIsNew());
@@ -1362,7 +1364,7 @@ public class CommonCodeMaintService {
                 listRequest.setBusinessUnit(request.getActionCode().getBusinessUnit());
                 listRequest.setActionCode(request.getActionCode().getActionCode());
                 clauseCodes = gActionCodeDAO.listActionCodes(businessUnits, listRequest);
-                if (!clauseCodes.isEmpty()) {
+                if(!clauseCodes.isEmpty()) {
                     response.setActionCode(clauseCodes.get(0));
                 }
             }
@@ -1386,17 +1388,17 @@ public class CommonCodeMaintService {
 
     public FindingCodeUpdateResponseDTO updateSaveFindingCode(FindingCodeUpdateRequestDTO request) throws Exception {
         FindingCodeUpdateResponseDTO response = new FindingCodeUpdateResponseDTO();
-        if (!StringHelper.isNullorEmpty(request.getFindingCode().getFindingCode()) && !request.getFindingCode().getFindingCode().trim().isEmpty()) {
+        if(!StringHelper.isNullorEmpty(request.getFindingCode().getFindingCode()) && !request.getFindingCode().getFindingCode().trim().isEmpty()) {
             List<String> businessUnits = new ArrayList<>();
             businessUnits.add(request.getBusinessUnit());
             FindingCodeListRequestDTO listRequest = new FindingCodeListRequestDTO();
             listRequest.setBusinessUnit(request.getFindingCode().getBusinessUnit());
             listRequest.setFindingCode(request.getFindingCode().getFindingCode());
             List<GFindingCodes> findingCodes = gFindingCodeDAO.listFindingCodes(businessUnits, listRequest);
-            if (!findingCodes.isEmpty() && request.isIsNew()) {
+            if(!findingCodes.isEmpty() && request.isIsNew()) {
                 response.setMessage("DUPLICATE_FINDING_CODE");
             } else {
-                if (!findingCodes.isEmpty() && !request.isIsNew()) {
+                if(!findingCodes.isEmpty() && !request.isIsNew()) {
                     request.getFindingCode().setGFindingCodesPk(findingCodes.get(0).getGFindingCodesPk());
                 }
                 gFindingCodeDAO.updateSaveFindingCode(request.getFindingCode(), request.isIsNew());
@@ -1404,7 +1406,7 @@ public class CommonCodeMaintService {
                 listRequest.setBusinessUnit(request.getFindingCode().getBusinessUnit());
                 listRequest.setFindingCode(request.getFindingCode().getFindingCode());
                 findingCodes = gFindingCodeDAO.listFindingCodes(businessUnits, listRequest);
-                if (!findingCodes.isEmpty()) {
+                if(!findingCodes.isEmpty()) {
                     response.setFindingCode(findingCodes.get(0));
                 }
             }
@@ -1428,17 +1430,17 @@ public class CommonCodeMaintService {
 
     public PartCriticalityUpdateResponseDTO updateSavePartCriticality(PartCriticalityUpdateRequestDTO request) throws Exception {
         PartCriticalityUpdateResponseDTO response = new PartCriticalityUpdateResponseDTO();
-        if (!StringHelper.isNullorEmpty(request.getPartCriticality().getPartCriticalityCode()) && !request.getPartCriticality().getPartCriticalityCode().trim().isEmpty()) {
+        if(!StringHelper.isNullorEmpty(request.getPartCriticality().getPartCriticalityCode()) && !request.getPartCriticality().getPartCriticalityCode().trim().isEmpty()) {
             List<String> businessUnits = new ArrayList<>();
             businessUnits.add(request.getBusinessUnit());
             PartCriticalityListRequestDTO listRequest = new PartCriticalityListRequestDTO();
             listRequest.setBusinessUnit(request.getPartCriticality().getBusinessUnit());
             listRequest.setPartCriticalityCode(request.getPartCriticality().getPartCriticalityCode());
             List<GPartCriticality> partCriticalities = partCriticalityDAO.listPartCriticalities(businessUnits, listRequest);
-            if (!partCriticalities.isEmpty() && request.isIsNew()) {
+            if(!partCriticalities.isEmpty() && request.isIsNew()) {
                 response.setMessage("DUPLICATE_PART_CRITICALITY_CODE");
             } else {
-                if (!partCriticalities.isEmpty() && !request.isIsNew()) {
+                if(!partCriticalities.isEmpty() && !request.isIsNew()) {
                     request.getPartCriticality().setGPartCriticalityPk(partCriticalities.get(0).getGPartCriticalityPk());
                 }
                 partCriticalityDAO.updateSavePartCriticality(request.getPartCriticality(), request.isIsNew());
@@ -1446,7 +1448,7 @@ public class CommonCodeMaintService {
                 listRequest.setBusinessUnit(request.getPartCriticality().getBusinessUnit());
                 listRequest.setPartCriticalityCode(request.getPartCriticality().getPartCriticalityCode());
                 partCriticalities = partCriticalityDAO.listPartCriticalities(businessUnits, listRequest);
-                if (!partCriticalities.isEmpty()) {
+                if(!partCriticalities.isEmpty()) {
                     response.setPartCriticality(partCriticalities.get(0));
                 }
             }
@@ -1479,7 +1481,7 @@ public class CommonCodeMaintService {
         ProgramCodeUpdateResponseDTO response = new ProgramCodeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GProgramCode programCode = programDAO.getProgram(request.getProgramRecord().getProgramCode(), businessUnits);
-        if (programCode != null && request.isIsNew() == true) {
+        if(programCode != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_PROGRAM_CODE");
         } else {
             programDAO.updateSaveProgramCode(request.getProgramRecord(), request.isIsNew());
@@ -1516,7 +1518,7 @@ public class CommonCodeMaintService {
         ProcessCodeUpdateResponseDTO response = new ProcessCodeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GProcessCodes processCode = processDAO.getProcess(request.getProcessRecord().getProcessCode(), businessUnits);
-        if (processCode != null && request.isIsNew() == true) {
+        if(processCode != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_PROCESS_CODE");
         } else {
             processDAO.updateSaveProcessCode(request.getProcessRecord(), request.isIsNew());
@@ -1528,7 +1530,7 @@ public class CommonCodeMaintService {
     public CodeMaintenanceDepartmentListResponseDTO getDepartmentList(CodeMaintenanceDepartmentListRequestDTO request) {
         CodeMaintenanceDepartmentListResponseDTO response = new CodeMaintenanceDepartmentListResponseDTO();
         List<String> businessUnitList = null;
-        if (request.isIncludeChild()) {
+        if(request.isIncludeChild()) {
             businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         } else {
             businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -1544,15 +1546,15 @@ public class CommonCodeMaintService {
         SaveCodeMaintenanceDepartmentListResponseDTO response = new SaveCodeMaintenanceDepartmentListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getDepartmentRecord().getBusinessUnit());
         GDepartments departmentForDeptCode = departmentDAO.getDepartmentByDeptNumber(businessUnits, request.getDepartmentRecord().getDeptNumber());
-        if (departmentForDeptCode != null && request.isIsNew() == true) {
-            if (departmentForDeptCode.getRStatus().equals("I")) {
+        if(departmentForDeptCode != null && request.isIsNew() == true) {
+            if(departmentForDeptCode.getRStatus().equals("I")) {
                 response.setMessage("DUPLICATE_INACTIVE_RECORD_EXIST");
             } else {
                 response.setMessage("DUPLICATE_RECORD");
             }
         } else {
             GDepartments departmentRecord = departmentDAO.saveOrUpdateDepartmentRecord(request.getDepartmentRecord(), request.isIsNew());
-            if (request.isIsNew()) {
+            if(request.isIsNew()) {
                 departmentRecord.setGdepartmentsPk(departmentRecord.getGdepartmentsPk() + 1);
             }
             response.setDepartmentRecord(departmentRecord);
@@ -1563,7 +1565,7 @@ public class CommonCodeMaintService {
     public CodeMaintenanceSubscriptionIdentifierResponseDTO getSubscriptionIdents(CodeMaintenanceSubscriptionIdentifierRequestDTO request) {
         CodeMaintenanceSubscriptionIdentifierResponseDTO response = new CodeMaintenanceSubscriptionIdentifierResponseDTO();
         List<String> businessUnitList = null;
-        if (request.isIncludeChild()) {
+        if(request.isIncludeChild()) {
             businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         } else {
             businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -1579,15 +1581,15 @@ public class CommonCodeMaintService {
         SaveCodeMaintenanceSubscriptionIdentResponseDTO response = new SaveCodeMaintenanceSubscriptionIdentResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getSubscriptionIdentifierRecord().getBusinessUnit());
         GSubscriptionIdent subscriptionIdentForIdent = subscriptionDAO.getSubscriptionIdentifierBySubscriptionIdent(businessUnits, request.getSubscriptionIdentifierRecord().getSubscriptionIdent());
-        if (subscriptionIdentForIdent != null && request.isIsNew() == true) {
-            if (subscriptionIdentForIdent.getRStatus().equals("I")) {
+        if(subscriptionIdentForIdent != null && request.isIsNew() == true) {
+            if(subscriptionIdentForIdent.getRStatus().equals("I")) {
                 response.setMessage("DUPLICATE_INACTIVE_RECORD_EXIST");
             } else {
                 response.setMessage("DUPLICATE_RECORD");
             }
         } else {
             GSubscriptionIdent subscriptionIdentifierRecord = subscriptionDAO.saveOrUpdateSubscriptionIdentRecord(request.getSubscriptionIdentifierRecord(), request.isIsNew());
-            if (request.isIsNew()) {
+            if(request.isIsNew()) {
                 subscriptionIdentifierRecord.setGSubscriptionIdentPk(subscriptionIdentifierRecord.getGSubscriptionIdentPk() + 1);
             }
             response.setSubscriptionIdentifierRecord(subscriptionIdentifierRecord);
@@ -1598,7 +1600,7 @@ public class CommonCodeMaintService {
     public CodeMaintenanceWorkShiftResponseDTO getWorkShifts(CodeMaintenanceWorkShiftRequestDTO request) {
         CodeMaintenanceWorkShiftResponseDTO response = new CodeMaintenanceWorkShiftResponseDTO();
         List<String> businessUnitList = null;
-        if (request.isIncludeChild()) {
+        if(request.isIncludeChild()) {
             businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         } else {
             businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -1614,15 +1616,15 @@ public class CommonCodeMaintService {
         SaveCodeMaintenanceWorkShiftResponseDTO response = new SaveCodeMaintenanceWorkShiftResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getWorkShiftRecord().getBusinessUnit());
         TmWorkShift workShiftForWorkShiftCode = accessControlDAO.getTmWorkShift(request.getWorkShiftRecord().getWorkShift(), businessUnits);
-        if (workShiftForWorkShiftCode != null && request.isIsNew() == true) {
-            if (workShiftForWorkShiftCode.getRStatus().equals("I")) {
+        if(workShiftForWorkShiftCode != null && request.isIsNew() == true) {
+            if(workShiftForWorkShiftCode.getRStatus().equals("I")) {
                 response.setMessage("DUPLICATE_INACTIVE_RECORD_EXIST");
             } else {
                 response.setMessage("DUPLICATE_RECORD");
             }
         } else {
             TmWorkShift workShiftRecord = accessControlDAO.saveOrUpdateWorkShiftRecord(request.getWorkShiftRecord(), request.isIsNew());
-            if (request.isIsNew()) {
+            if(request.isIsNew()) {
                 workShiftRecord.setTmWorkShiftPk(workShiftRecord.getTmWorkShiftPk() + 1);
             }
             response.setWorkShiftRecord(workShiftRecord);
@@ -1656,12 +1658,12 @@ public class CommonCodeMaintService {
         String personnelTitleDesc = request.getPersonnelTitleDesc();
         String rStatus = request.getrStatus();
         String businessUnit = userInfo.getBusinessUnit();
-        if ((!("I").equals(rStatus)) && !request.getReactivate() && acPersonnelTitlePk == 0) {
+        if((!("I").equals(rStatus)) && !request.getReactivate() && acPersonnelTitlePk == 0) {
             AcPersonnelTitle personalTitleRecordFromDb = accessControlDAO.getPersonnelTitleRecord(businessUnit, personnelTitle);
-            if (!isNull(personalTitleRecordFromDb)) {
-                if (personalTitleRecordFromDb.getRStatus().equals("A")) {
+            if(!isNull(personalTitleRecordFromDb)) {
+                if(personalTitleRecordFromDb.getRStatus().equals("A")) {
                     response.setMessage("ACTIVE_RECORD_EXIST");
-                } else if (personalTitleRecordFromDb.getRStatus().equals("I")) {
+                } else if(personalTitleRecordFromDb.getRStatus().equals("I")) {
                     response.setMessage("INACTIVE_RECORD_EXIST");
                 }
                 return response;
@@ -1683,15 +1685,15 @@ public class CommonCodeMaintService {
     public SaveCountryCodeResponseDTO saveOrUpdateCountryCode(SaveCountryCodeRequestDTO request) throws SQLException {
         SaveCountryCodeResponseDTO response = new SaveCountryCodeResponseDTO();
         GCountryCode countryCode = countryCodeDAO.getCountryCode(request.getgCountryCode().getCountryCode());
-        if (countryCode != null && request.getgCountryCode().getGCountryCodePk() == 0) {
-            if (countryCode.getRStatus().equals("I")) {
+        if(countryCode != null && request.getgCountryCode().getGCountryCodePk() == 0) {
+            if(countryCode.getRStatus().equals("I")) {
                 response.setMessage("DUPLICATE_INACTIVE_RECORD_EXIST");
             } else {
                 response.setMessage("DUPLICATE_RECORD");
             }
         } else {
             GCountryCode gCountryCodeToSave = request.getgCountryCode();
-            if (gCountryCodeToSave != null) {
+            if(gCountryCodeToSave != null) {
                 gCountryCodeToSave.setDateModified(dateUtils.getCurrentDBDate());
                 gCountryCodeToSave.setWhoModified(userInfo.getLoginId());
                 response.setSuccess(countryCodeDAO.saveOrUpdateCountryCode(gCountryCodeToSave, gCountryCodeToSave.getGCountryCodePk() == 0));
@@ -1718,7 +1720,7 @@ public class CommonCodeMaintService {
 
         List<GCustomerSites> customerSitesList = customerDAO.getCustomerSites(request.getCustomerNumber(), request.getRStatus(), businessUnitList);
         List<GCustomerParts> customerPartNumRel = customerDAO.getCustomerPartNumRel(request.getCustomerNumber(), request.getBusinessUnit());
-        for (GCustomerParts rel : customerPartNumRel) {
+        for(GCustomerParts rel : customerPartNumRel) {
             CustomerPartNumberRelDTO obj = new CustomerPartNumberRelDTO();
             PropertyHelper.copyProperties(rel, obj);
             GItemMaster gItemMaster = itemDAO.getGItemMaster(rel.getPartNumber(), rel.getBusinessUnit());
@@ -1734,7 +1736,7 @@ public class CommonCodeMaintService {
     public GetWarehouseListResponseDTO getWarehouseQueryResult(GetWarehouseListRequestDTO request) {
         GetWarehouseListResponseDTO response = new GetWarehouseListResponseDTO();
         List<String> businessUnitList = null;
-        if (request.isIncludeChild()) {
+        if(request.isIncludeChild()) {
             businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         } else {
             businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -1750,11 +1752,11 @@ public class CommonCodeMaintService {
         SaveWarehouseRecordResponseDTO response = new SaveWarehouseRecordResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getWarehouseRecord().getBusinessUnit());
         List<GWarehouse> warehouesForWarehouse = warehouseDAO.getWarehouse(request.getWarehouseRecord().getWarehouse(), businessUnits);
-        if (warehouesForWarehouse.size() != 0 && request.isIsNew() == true) {
+        if(warehouesForWarehouse.size() != 0 && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_RECORD");
         } else {
             GWarehouse warehouseRecord = warehouseDAO.saveOrUpdateWarehouseRecord(request.getWarehouseRecord(), request.isIsNew());
-            if (request.isIsNew()) {
+            if(request.isIsNew()) {
                 // Retrieve the record again to get the correct primary key
                 warehouseRecord = warehouseDAO.getWarehouse(request.getWarehouseRecord().getWarehouse(), businessUnits).get(0);
             }
@@ -1772,7 +1774,7 @@ public class CommonCodeMaintService {
 
     public SuccessDTO updateWarehouseItemRelations(UpdateWarehouseItemRelationListRequestDTO request) throws SQLException {
         SuccessDTO response = new SuccessDTO();
-        if (request.getWarehouseItemRelationList() != null && request.getWarehouseItemRelationList().size() > 0) {
+        if(request.getWarehouseItemRelationList() != null && request.getWarehouseItemRelationList().size() > 0) {
             response.setSuccess(warehouseDAO.updateWarehouseItemRelations(request.getWarehouseItemRelationList(), userInfo.getLoginId(), dateUtils.getCurrentDBDate()));
         } else {
             response.setSuccess(false);
@@ -1785,7 +1787,7 @@ public class CommonCodeMaintService {
 
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getgCustomer().getBusinessUnit());
         GCustomer aRecord = customerDAO.getCustomerRecord(request.getgCustomer().getCustomerNumber(), businessUnitList);
-        if (isNull(aRecord)) {
+        if(isNull(aRecord)) {
             customerDAO.saveGeneralCustomerData(request.getgCustomer());
             GCustomer customerData = customerDAO.getGeneralCustomerData(request.getgCustomer());
             response.setgCustomer(customerData);
@@ -1802,7 +1804,7 @@ public class CommonCodeMaintService {
 
         List<GCustomerSites> customerSites = customerDAO.getCustomerSites(request.getgCustomerSites().getCustomerNumber(), request.getgCustomerSites().getRStatus(), businessUnitList);
         long numberOfCustomers;
-        if (customerSites.size() > 0) {
+        if(customerSites.size() > 0) {
             numberOfCustomers = customerSites.size();
         } else {
             numberOfCustomers = 0;
@@ -1842,7 +1844,7 @@ public class CommonCodeMaintService {
         CustomerSiteContactResponseDTO response = new CustomerSiteContactResponseDTO();
         List<GCustomerSiteContacts> contacts = customerDAO.getCustomerSiteContactData(request.getgCustomerSiteContacts().getSiteId(), request.getgCustomerSiteContacts().getRStatus(), request.getgCustomerSiteContacts().getCustomerNumber(), request.getgCustomerSiteContacts().getBusinessUnit());
         long numberOfContacts;
-        if (contacts.size() > 0) {
+        if(contacts.size() > 0) {
             numberOfContacts = contacts.size();
         } else {
             numberOfContacts = 0;
@@ -1858,10 +1860,10 @@ public class CommonCodeMaintService {
         CustomerSitesResponseDTO response = new CustomerSitesResponseDTO();
         List<CustomerPartNumberRelDTO> res = new ArrayList();
 
-        for (CustomerPartNumberRelDTO customerPartNumberRel : request.getgCustomerPartsRel()) {
+        for(CustomerPartNumberRelDTO customerPartNumberRel : request.getgCustomerPartsRel()) {
             GItemMaster gItemMaster = itemDAO.getGItemMaster(customerPartNumberRel.getPartNumber(), customerPartNumberRel.getBusinessUnit());
-            if (!isNull(gItemMaster)) {
-                if (request.getOldRecordKey() != 0) {
+            if(!isNull(gItemMaster)) {
+                if(request.getOldRecordKey() != 0) {
                     customerDAO.deleteCustomerPartRel(request.getOldRecordKey());
                 }
                 GCustomerParts gCustomerParts = new GCustomerParts();
@@ -1869,7 +1871,7 @@ public class CommonCodeMaintService {
                 customerDAO.saveUpdateCustomerPartRel(gCustomerParts);
 
                 List<GCustomerParts> customerPartNumRel = customerDAO.getCustomerPartNumRel(request.getgCustomerPartsRel().get(0).getCustomerNumber(), request.getgCustomerPartsRel().get(0).getBusinessUnit());
-                for (GCustomerParts rel : customerPartNumRel) {
+                for(GCustomerParts rel : customerPartNumRel) {
                     CustomerPartNumberRelDTO obj = new CustomerPartNumberRelDTO();
                     PropertyHelper.copyProperties(rel, obj);
                     obj.setPartDesc(gItemMaster.getPartDesc());
@@ -1889,7 +1891,7 @@ public class CommonCodeMaintService {
         List<CustomerPartNumberRelDTO> res = new ArrayList();
         customerDAO.deleteCustomerPartRel(request.getGCustomerPartsPk());
         List<GCustomerParts> customerPartNumRel = customerDAO.getCustomerPartNumRel(request.getCustomerNumber(), request.getBusinessUnit());
-        for (GCustomerParts rel : customerPartNumRel) {
+        for(GCustomerParts rel : customerPartNumRel) {
             GItemMaster gItemMaster = itemDAO.getGItemMaster(rel.getPartNumber(), rel.getBusinessUnit());
             CustomerPartNumberRelDTO obj = new CustomerPartNumberRelDTO();
             PropertyHelper.copyProperties(rel, obj);
@@ -1933,7 +1935,7 @@ public class CommonCodeMaintService {
         SaveLocationCodeResponseDTO response = new SaveLocationCodeResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GLocationCodes locationCode = gLocationCodeDAO.getLocationCode(req.getLocCode().getLocateCode(), businessUnits);
-        if (locationCode != null && req.isIsNew()) {
+        if(locationCode != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_LOCATION_CODE");
         } else {
             gLocationCodeDAO.updateSaveLocationCode(req.getLocCode(), req.isIsNew());
@@ -1945,10 +1947,10 @@ public class CommonCodeMaintService {
     public LocCodeBinRelResponseDTO locCodeBinRelUpdate(LocCodeBinRelSaveRequestDTO request) throws Exception {
         LocCodeBinRelResponseDTO response = new LocCodeBinRelResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        for (int i = 0; i < request.getLocToBinLocRel().size(); i++) {
-            if (!request.isIsDeleting()) {
+        for(int i = 0; i < request.getLocToBinLocRel().size(); i++) {
+            if(!request.isIsDeleting()) {
                 GBinLocationCodes binCode = gBinLocationCodesDAO.getBinLocationCode(request.getLocToBinLocRel().get(i).getBinLocationCode(), businessUnits);
-                if (!isNull(binCode)) {
+                if(!isNull(binCode)) {
                     request.getLocToBinLocRel().get(i).setOrigBusinessUnit(binCode.getBusinessUnit());
                     gLocationCodeDAO.saveOrUpdate(request.getLocToBinLocRel().get(i));
                 } else {
@@ -1957,7 +1959,7 @@ public class CommonCodeMaintService {
             } else {
                 gLocationCodeDAO.deleteObject(request.getLocToBinLocRel().get(i));
             }
-            if (StringHelper.isNullorEmpty(response.getMessage())) {
+            if(StringHelper.isNullorEmpty(response.getMessage())) {
                 LocCodeBinRelListRequestDTO listRequest = new LocCodeBinRelListRequestDTO();
                 listRequest.setLocationCode(request.getLocationCode().getLocateCode());
                 listRequest.setOrgBu(request.getLocationCode().getBusinessUnit());
@@ -1972,7 +1974,7 @@ public class CommonCodeMaintService {
         LocCodeBinRelResponseDTO response = new LocCodeBinRelResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GLocToBinLocRel> relation = gLocationCodeDAO.getLocationCodeToBinRel(request.getLocationCode(), request.getBusinessUnit());
-        for (GLocToBinLocRel temp : relation) {
+        for(GLocToBinLocRel temp : relation) {
             LocCodeBinRelDTO record = new LocCodeBinRelDTO();
             PropertyHelper.copyProperties(temp, record);
             GBinLocationCodes binCode = gBinLocationCodesDAO.getBinLocationCode(temp.getBinLocationCode(), businessUnits);
@@ -1988,7 +1990,7 @@ public class CommonCodeMaintService {
         List<GtStatus> assetStatusQueryScreen = gtStatusDAO.getAssetStatusQueryScreen(businessUnits, req);
 
         List<AssetStatusResponseDTO> assetStatusQueryScreenList = new ArrayList<AssetStatusResponseDTO>();
-        for (GtStatus as : assetStatusQueryScreen) {
+        for(GtStatus as : assetStatusQueryScreen) {
             AssetStatusResponseDTO assetStatusResponseDTO = new AssetStatusResponseDTO();
             assetStatusResponseDTO.setGtStatusCode(as.getGtStatusCode());
             assetStatusResponseDTO.setStatusDesc(as.getStatusDesc());
@@ -2012,12 +2014,12 @@ public class CommonCodeMaintService {
         GtStatus gtStatus = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtStatus = gtStatusDAO.duplicateAssetStatus(req.getGtStatusCode(), businessUnits);
-        if (gtStatus != null && req.isIsNew()) {
+        if(gtStatus != null && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("DUPLICATE_STATUS_CODE");
         } else {
 
-            if (req.isIsNew()) {
+            if(req.isIsNew()) {
                 gtStatus = new GtStatus();
                 PropertyHelper.copyProperties(req, gtStatus);
                 gtStatus.setRStatus("A");
@@ -2055,13 +2057,13 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtStatus gtStatus = null;
 
-        if ("I".equals(req.getStatus())) {
+        if("I".equals(req.getStatus())) {
             gtStatus = gtStatusDAO.getAssetStatus(req.getGtStatusCode(), "A", businessUnits);
-        } else if ("A".equals(req.getStatus())) {
+        } else if("A".equals(req.getStatus())) {
             gtStatus = gtStatusDAO.getAssetStatus(req.getGtStatusCode(), "I", businessUnits);
         }
 
-        if (gtStatus != null) {
+        if(gtStatus != null) {
             gtStatus.setRStatus(req.getStatus());
             gtStatusDAO.saveOrUpdateAssetStatus(gtStatus, req.isIsNew());
         } else {
@@ -2077,7 +2079,7 @@ public class CommonCodeMaintService {
         List<GtToolLimitations> assetLimitation = gtToolLimitationsDAO.getAssetLimitation(businessUnits, req);
 
         List<AssetLimitationResponseDTO> assetLimitationList = new ArrayList<AssetLimitationResponseDTO>();
-        for (GtToolLimitations tl : assetLimitation) {
+        for(GtToolLimitations tl : assetLimitation) {
             AssetLimitationResponseDTO assetLimitationResponseDTO = new AssetLimitationResponseDTO();
             assetLimitationResponseDTO.setToolLimitationCode(tl.getToolLimitationCode());
             assetLimitationResponseDTO.setToolLimitationDesc(tl.getToolLimitationDesc());
@@ -2096,12 +2098,12 @@ public class CommonCodeMaintService {
         GtToolLimitations gtToolLimitations = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtToolLimitations = gtToolLimitationsDAO.duplicateAssetLimitation(req.getToolLimitationCode(), businessUnits);
-        if (gtToolLimitations != null && req.isIsNew()) {
+        if(gtToolLimitations != null && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("DUPLICATE_TOOL_LIMITATION_CODE");
         } else {
 
-            if (req.isIsNew()) {
+            if(req.isIsNew()) {
                 gtToolLimitations = new GtToolLimitations(0, req.getToolLimitationCode(), req.getToolLimitationDesc(), req.getBusinessUnit(), req.getStatus());
                 gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -2124,13 +2126,13 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtToolLimitations gtToolLimitations = null;
 
-        if ("I".equals(req.getStatus())) {
+        if("I".equals(req.getStatus())) {
             gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(), "A", businessUnits);
-        } else if ("A".equals(req.getStatus())) {
+        } else if("A".equals(req.getStatus())) {
             gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(), "I", businessUnits);
         }
 
-        if (gtToolLimitations != null) {
+        if(gtToolLimitations != null) {
             gtToolLimitations.setRStatus(req.getStatus());
             gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
         } else {
@@ -2144,7 +2146,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtToolCriticality> toolCriticality = gtToolCriticalityDAO.getAssetCriticalityCode(businessUnits, req);
         List<GtToolCriticalityResponseDTO> toolCriticalityList = new ArrayList<GtToolCriticalityResponseDTO>();
-        for (GtToolCriticality tc : toolCriticality) {
+        for(GtToolCriticality tc : toolCriticality) {
             GtToolCriticalityResponseDTO gtToolCriticalityResponseDTO = new GtToolCriticalityResponseDTO();
             gtToolCriticalityResponseDTO.setPriority(tc.getPriority());
             gtToolCriticalityResponseDTO.setToolCriticalityCode(tc.getToolCriticalityCode());
@@ -2164,11 +2166,11 @@ public class CommonCodeMaintService {
         GtToolCriticality gtToolCriticality = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtToolCriticality = gtToolCriticalityDAO.duplicateAssetCriticalityCode(req.getToolCriticalityCode(), businessUnits);
-        if (gtToolCriticality != null && req.isIsNew()) {
+        if(gtToolCriticality != null && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("DUPLICATE_TOOL_CRITICALITY_CODE");
         } else {
-            if (req.isIsNew()) {
+            if(req.isIsNew()) {
                 gtToolCriticality = new GtToolCriticality();
 
                 gtToolCriticality.setToolCriticalityCode(req.getToolCriticalityCode());
@@ -2199,13 +2201,13 @@ public class CommonCodeMaintService {
         GtToolCriticalityResponseDTO response = new GtToolCriticalityResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtToolCriticality gtToolCriticality = null;
-        if ("I".equals(req.getStatus())) {
+        if("I".equals(req.getStatus())) {
             gtToolCriticality = gtToolCriticalityDAO.getAssetCriticalityCode(req.getToolCriticalityCode(), "A", businessUnits);
-        } else if ("A".equals(req.getStatus())) {
+        } else if("A".equals(req.getStatus())) {
             gtToolCriticality = gtToolCriticalityDAO.getAssetCriticalityCode(req.getToolCriticalityCode(), "I", businessUnits);
         }
 
-        if (gtToolCriticality != null) {
+        if(gtToolCriticality != null) {
             gtToolCriticality.setRStatus(req.getStatus());
             gtToolCriticalityDAO.saveOrUpdateAssetCriticalityCode(gtToolCriticality, req.isIsNew());
 
@@ -2219,7 +2221,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtCategory> category = gtCategoryDAO.getAssetCategory(businessUnits, req);
         List<GtCategoryResponseDTO> categoryList = new ArrayList<GtCategoryResponseDTO>();
-        for (GtCategory tc : category) {
+        for(GtCategory tc : category) {
             GtCategoryResponseDTO gtCategoryResponseDTO = new GtCategoryResponseDTO();
             gtCategoryResponseDTO.setCategory(tc.getCategory());
             gtCategoryResponseDTO.setCategoryDesc(tc.getCategoryDesc());
@@ -2238,11 +2240,11 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtCategory = gtCategoryDAO.duplicateAssetCategory(req.getCategory(), businessUnits);
 
-        if (gtCategory != null && req.isIsNew()) {
+        if(gtCategory != null && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("DUPLICATE_CATEGORY_CODE");
         } else {
-            if (req.isIsNew()) {
+            if(req.isIsNew()) {
                 gtCategory = new GtCategory(0, req.getCategory().trim(), req.getCategoryDesc().trim(),
                         req.getStatus().trim(), req.getBusinessUnit().trim());
                 gtCategoryDAO.saveOrUpdateAssetCategory(gtCategory, req.isIsNew());
@@ -2260,13 +2262,13 @@ public class CommonCodeMaintService {
         GtCategoryResponseDTO response = new GtCategoryResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtCategory gtCategory = null;
-        if ("I".equals(req.getStatus())) {
+        if("I".equals(req.getStatus())) {
             gtCategory = gtCategoryDAO.getAssetCategory(req.getCategory(), "A", businessUnits);
-        } else if ("A".equals(req.getStatus())) {
+        } else if("A".equals(req.getStatus())) {
             gtCategory = gtCategoryDAO.getAssetCategory(req.getCategory(), "I", businessUnits);
         }
 
-        if (gtCategory != null) {
+        if(gtCategory != null) {
             gtCategory.setRStatus(req.getStatus());
             gtCategoryDAO.saveOrUpdateAssetCategory(gtCategory, false);
         } else {
@@ -2279,7 +2281,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtStockRoom> stockroom = gtStockRoomDAO.getStockRoom(businessUnits, req);
         List<GtStockRoomResponseDTO> stockroomList = new ArrayList<GtStockRoomResponseDTO>();
-        for (GtStockRoom sr : stockroom) {
+        for(GtStockRoom sr : stockroom) {
             GtStockRoomResponseDTO gtStockRoomResponseDTO = new GtStockRoomResponseDTO();
             gtStockRoomResponseDTO.setStockRoom(sr.getStockRoom());
             gtStockRoomResponseDTO.setStockRoomDesc(sr.getStockRoomDesc());
@@ -2296,11 +2298,11 @@ public class CommonCodeMaintService {
         GtStockRoom gtStockRoom = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtStockRoom = gtStockRoomDAO.duplicateStockRoom(req.getStockRoom(), businessUnits);
-        if (gtStockRoom != null && req.isIsNew()) {
+        if(gtStockRoom != null && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("DUPLICATE_STOCK_ROOM_CODE");
         } else {
-            if (req.isIsNew()) {
+            if(req.isIsNew()) {
                 gtStockRoom = new GtStockRoom(0, req.getStockRoom(), req.getStockRoomDesc(), req.getEmpNumScanOnly(),
                         req.getBusinessUnit(), req.getStatus());
                 gtStockRoomDAO.saveOrUpdateStockRoom(gtStockRoom, req.isIsNew());
@@ -2319,15 +2321,15 @@ public class CommonCodeMaintService {
         GtStockRoomResponseDTO response = new GtStockRoomResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtStockRoom gtStockRoom = null;
-        if ("I".equals(req.getStatus())) {
+        if("I".equals(req.getStatus())) {
             gtStockRoom = gtStockRoomDAO.getStockRoom(req.getStockRoom(), "A", businessUnits);
-        } else if ("A".equals(req.getStatus())) {
+        } else if("A".equals(req.getStatus())) {
             gtStockRoom = gtStockRoomDAO.getStockRoom(req.getStockRoom(), "I", businessUnits);
         }
 
         /* if (gtStockRoom != null) {
          * gtStockRoomDAO.deleteStockRoom(gtStockRoom); } return response; */
-        if (gtStockRoom != null) {
+        if(gtStockRoom != null) {
             gtStockRoom.setRStatus(req.getStatus());
             gtStockRoomDAO.saveOrUpdateStockRoom(gtStockRoom, req.isIsNew());
 
@@ -2340,7 +2342,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtLocation> location = gtLocationDAO.getStockRoomLocation(businessUnits, req);
         List<GtLocationResponseDTO> stockroomList = new ArrayList<GtLocationResponseDTO>();
-        for (GtLocation sr : location) {
+        for(GtLocation sr : location) {
             GtLocationResponseDTO gtLocationResponseDTO = new GtLocationResponseDTO();
             gtLocationResponseDTO.setLocation(sr.getLocation());
             gtLocationResponseDTO.setLocationDesc(sr.getLocationDesc());
@@ -2361,11 +2363,11 @@ public class CommonCodeMaintService {
         GtLocation gtLocation = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtLocation = gtLocationDAO.duplicateStockRoomLocation(req.getLocation(), businessUnits);
-        if (gtLocation != null && req.isIsNew()) {
+        if(gtLocation != null && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("DUPLICATE_STOCK_ROOM_LOCATION_CODE");
         } else {
-            if (req.isIsNew()) {
+            if(req.isIsNew()) {
                 gtLocation = new GtLocation(0, req.getLocation(), req.getLocationDesc(),
                         req.getStockRoom(), req.getGtype(),
                         req.getBusinessUnit(), req.getStatus());
@@ -2389,13 +2391,13 @@ public class CommonCodeMaintService {
         GtLocationResponseDTO response = new GtLocationResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtLocation gtLocation = null;
-        if ("I".equals(req.getStatus())) {
+        if("I".equals(req.getStatus())) {
             gtLocation = gtLocationDAO.getStockRoomLocation(req.getLocation(), "A", businessUnits);
-        } else if ("A".equals(req.getStatus())) {
+        } else if("A".equals(req.getStatus())) {
             gtLocation = gtLocationDAO.getStockRoomLocation(req.getLocation(), "I", businessUnits);
         }
 
-        if (gtLocation != null) {
+        if(gtLocation != null) {
             gtLocation.setRStatus(req.getStatus());
             gtLocationDAO.saveOrUpdateStockRoomLocation(gtLocation, req.isIsNew());
         }
@@ -2407,7 +2409,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtToolClass> toolClass = gtToolClassDAO.getAssetClassification(businessUnits, req);
         List<GtToolClassResponseDTO> toolClassList = new ArrayList<GtToolClassResponseDTO>();
-        for (GtToolClass tc : toolClass) {
+        for(GtToolClass tc : toolClass) {
             GtToolClassResponseDTO gtToolClassResponseDTO = new GtToolClassResponseDTO();
             gtToolClassResponseDTO.setToolClass(tc.getToolClass());
             gtToolClassResponseDTO.setToolClassDesc(tc.getToolClassDesc());
@@ -2425,11 +2427,11 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtToolClass = gtToolClassDAO.duplicateAssetClassification(req.getToolClass(), businessUnits);
 
-        if (gtToolClass != null && req.isIsNew()) {
+        if(gtToolClass != null && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("DUPLICATE_TOOL_CLASSIFICATION_CODE");
         } else {
-            if (req.isIsNew()) {
+            if(req.isIsNew()) {
                 gtToolClass = new GtToolClass(0, req.getToolClass(), req.getToolClassDesc(),
                         req.getBusinessUnit(), req.getStatus());
                 gtToolClassDAO.saveOrUpdateAssetClassification(gtToolClass, req.isIsNew());
@@ -2449,13 +2451,13 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtToolClass gtToolClass = null;
 
-        if ("I".equals(req.getStatus())) {
+        if("I".equals(req.getStatus())) {
             gtToolClass = gtToolClassDAO.getAssetClassification(req.getToolClass(), "A", businessUnits);
-        } else if ("A".equals(req.getStatus())) {
+        } else if("A".equals(req.getStatus())) {
             gtToolClass = gtToolClassDAO.getAssetClassification(req.getToolClass(), "I", businessUnits);
         }
 
-        if (gtToolClass != null) {
+        if(gtToolClass != null) {
             gtToolClass.setRStatus(req.getStatus());
             gtToolClassDAO.saveOrUpdateAssetClassification(gtToolClass, req.isIsNew());
 
@@ -2471,7 +2473,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtRepairCd> repair = gtRepairCdDAO.getRepair(businessUnits, req);
         List<GtRepairCdResponseDTO> repairList = new ArrayList<GtRepairCdResponseDTO>();
-        for (GtRepairCd tc : repair) {
+        for(GtRepairCd tc : repair) {
             GtRepairCdResponseDTO gtRepairCdResponseDTO = new GtRepairCdResponseDTO();
             gtRepairCdResponseDTO.setRepairCode(tc.getRepairCode());
             gtRepairCdResponseDTO.setRepairDesc(tc.getRepairDesc());
@@ -2488,11 +2490,11 @@ public class CommonCodeMaintService {
         GtRepairCd gtRepairCd = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtRepairCd = gtRepairCdDAO.duplicateRepair(req.getRepairCode(), businessUnits);
-        if (gtRepairCd != null && req.isIsNew()) {
+        if(gtRepairCd != null && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("DUPLICATE_REPAIR_CODE");
         } else {
-            if (req.isIsNew()) {
+            if(req.isIsNew()) {
                 gtRepairCd = new GtRepairCd(0, req.getRepairCode(), req.getRepairDesc(),
                         req.getBusinessUnit(), req.getStatus());
                 gtRepairCdDAO.saveOrUpdateRepair(gtRepairCd, req.isIsNew());
@@ -2510,13 +2512,13 @@ public class CommonCodeMaintService {
         GtRepairCdResponseDTO response = new GtRepairCdResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtRepairCd gtRepairCd = null;
-        if ("I".equals(req.getStatus())) {
+        if("I".equals(req.getStatus())) {
             gtRepairCd = gtRepairCdDAO.getRepair(req.getRepairCode(), "A", businessUnits);
-        } else if ("A".equals(req.getStatus())) {
+        } else if("A".equals(req.getStatus())) {
             gtRepairCd = gtRepairCdDAO.getRepair(req.getRepairCode(), "I", businessUnits);
         }
 
-        if (gtRepairCd != null) {
+        if(gtRepairCd != null) {
             gtRepairCd.setRStatus(req.getStatus());
             gtRepairCdDAO.saveOrUpdateRepair(gtRepairCd, req.isIsNew());
         }
@@ -2528,7 +2530,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtCommCode> commcode = gtCommCodeDAO.getProcedureCode(businessUnits, req);
         List<GtCommCodeReponseDTO> commcodeList = new ArrayList<GtCommCodeReponseDTO>();
-        for (GtCommCode cc : commcode) {
+        for(GtCommCode cc : commcode) {
             GtCommCodeReponseDTO gtCommCodeReponseDTO = new GtCommCodeReponseDTO();
 
             gtCommCodeReponseDTO.setCommRefNum(cc.getCommRefNum());
@@ -2548,11 +2550,11 @@ public class CommonCodeMaintService {
         GtCommCode gtCommCode = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtCommCode = gtCommCodeDAO.duplicateProcedureCode(req.getCommRefNum(), businessUnits);
-        if (gtCommCode != null && req.isIsNew()) {
+        if(gtCommCode != null && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("DUPLICATE_REPAIR_CODE");
         } else {
-            if (req.isIsNew()) {
+            if(req.isIsNew()) {
                 gtCommCode = new GtCommCode(0, req.getCommRefNum(), req.getCommDesc(),
                         req.getBusinessUnit(), req.getAppliesToCalibration(),
                         req.getAppliesToPm(), req.getStatus());
@@ -2575,12 +2577,12 @@ public class CommonCodeMaintService {
         GtCommCodeReponseDTO response = new GtCommCodeReponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtCommCode gtCommCode = null;
-        if ("I".equals(req.getStatus())) {
+        if("I".equals(req.getStatus())) {
             gtCommCode = gtCommCodeDAO.getProcedureCode(req.getCommRefNum(), "A", businessUnits);
-        } else if ("A".equals(req.getStatus())) {
+        } else if("A".equals(req.getStatus())) {
             gtCommCode = gtCommCodeDAO.getProcedureCode(req.getCommRefNum(), "I", businessUnits);
         }
-        if (gtCommCode != null) {
+        if(gtCommCode != null) {
             gtCommCode.setRStatus(req.getStatus());
             gtCommCodeDAO.saveOrUpdateProcedureCode(gtCommCode, req.isIsNew());
         }
@@ -2592,7 +2594,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtInterval> interval = gtIntervalDAO.getIntervalType(businessUnits, req);
         List<GtIntervalResponseDTO> intervalList = new ArrayList<GtIntervalResponseDTO>();
-        for (GtInterval iv : interval) {
+        for(GtInterval iv : interval) {
             GtIntervalResponseDTO gtIntervalResponseDTO = new GtIntervalResponseDTO();
 
             gtIntervalResponseDTO.setIntervalType(iv.getIntervalType());
@@ -2612,11 +2614,11 @@ public class CommonCodeMaintService {
         GtInterval gtInterval = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtInterval = gtIntervalDAO.duplicateIntervalType(req.getIntervalType(), businessUnits);
-        if (gtInterval != null && req.isIsNew()) {
+        if(gtInterval != null && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("DUPLICATE_INTERVAL_TYPE");
         } else {
-            if (req.isIsNew()) {
+            if(req.isIsNew()) {
                 gtInterval = new GtInterval(0, req.getIntervalType(), req.getIntervalDesc(),
                         req.getAlwInterQtyCheckInUpdate(), req.getAlwInterQtyPmUpdate(),
                         req.getBusinessUnit(), req.getStatus());
@@ -2640,12 +2642,12 @@ public class CommonCodeMaintService {
         GtIntervalResponseDTO response = new GtIntervalResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtInterval gtInterval = null;
-        if ("I".equals(req.getStatus())) {
+        if("I".equals(req.getStatus())) {
             gtInterval = gtIntervalDAO.getIntervalType(req.getIntervalType(), "A", businessUnits);
-        } else if ("A".equals(req.getStatus())) {
+        } else if("A".equals(req.getStatus())) {
             gtInterval = gtIntervalDAO.getIntervalType(req.getIntervalType(), "I", businessUnits);
         }
-        if (gtInterval != null) {
+        if(gtInterval != null) {
             gtInterval.setRStatus(req.getStatus());
             gtIntervalDAO.saveOrUpdateIntervalType(gtInterval, false);
         }
@@ -2657,7 +2659,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtFedSupplyClass> fedsupplyclass = gtFedSupplyClassDAO.getFederalSupplyClassification(businessUnits, req);
         List<GtFedSupplyClassResponseDTO> fedsupplyclassList = new ArrayList<GtFedSupplyClassResponseDTO>();
-        for (GtFedSupplyClass fc : fedsupplyclass) {
+        for(GtFedSupplyClass fc : fedsupplyclass) {
             GtFedSupplyClassResponseDTO gtFedSupplyClassResponseDTO = new GtFedSupplyClassResponseDTO();
 
             gtFedSupplyClassResponseDTO.setFedSupplyClass(fc.getFedSupplyClass());
@@ -2676,11 +2678,11 @@ public class CommonCodeMaintService {
         GtFedSupplyClass gtFedSupplyClass = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtFedSupplyClass = gtFedSupplyClassDAO.duplicateFederalSupplyClassification(req.getFedSupplyClass(), businessUnits);
-        if (gtFedSupplyClass != null && req.isIsNew()) {
+        if(gtFedSupplyClass != null && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("DUPLICATE_FED_SUPPLY_CLASS_CODE");
         } else {
-            if (req.isIsNew()) {
+            if(req.isIsNew()) {
                 gtFedSupplyClass = new GtFedSupplyClass(0, req.getFedSupplyClass(), req.getFedSupplyClassDesc(), req.getBusinessUnit(), req.getStatus());
                 gtFedSupplyClassDAO.saveOrUpdateFederalSupplyClassification(gtFedSupplyClass, req.isIsNew());
             } else {
@@ -2701,13 +2703,13 @@ public class CommonCodeMaintService {
         GtFedSupplyClassResponseDTO response = new GtFedSupplyClassResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtFedSupplyClass gtFedSupplyClass = null;
-        if ("I".equals(req.getStatus())) {
+        if("I".equals(req.getStatus())) {
             gtFedSupplyClass = gtFedSupplyClassDAO.getFederalSupplyClassification(req.getFedSupplyClass(), "A", businessUnits);
-        } else if ("A".equals(req.getStatus())) {
+        } else if("A".equals(req.getStatus())) {
             gtFedSupplyClass = gtFedSupplyClassDAO.getFederalSupplyClassification(req.getFedSupplyClass(), "I", businessUnits);
         }
 
-        if (gtFedSupplyClass != null) {
+        if(gtFedSupplyClass != null) {
             gtFedSupplyClass.setRStatus(req.getStatus());
             gtFedSupplyClassDAO.saveOrUpdateFederalSupplyClassification(gtFedSupplyClass, req.isIsNew());
         }
@@ -2719,7 +2721,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtFedSupplyCode> fedsupplycode = gtFedSupplyCodeDAO.getFederalSupplyCode(businessUnits, req);
         List<GtFedSupplyCodeResponseDTO> fedsupplycodeList = new ArrayList<GtFedSupplyCodeResponseDTO>();
-        for (GtFedSupplyCode fcc : fedsupplycode) {
+        for(GtFedSupplyCode fcc : fedsupplycode) {
             GtFedSupplyCodeResponseDTO gtFedSupplyCodeResponseDTO = new GtFedSupplyCodeResponseDTO();
 
             gtFedSupplyCodeResponseDTO.setFedSupplyCode(fcc.getFedSupplyCode());
@@ -2737,13 +2739,13 @@ public class CommonCodeMaintService {
         GtFedSupplyCode gtFedSupplyCode = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtFedSupplyCode = gtFedSupplyCodeDAO.duplicateFederalSupplyCode(req.getFedSupplyCode(), businessUnits);
-        if (gtFedSupplyCode != null && req.isIsNew()) {
+        if(gtFedSupplyCode != null && req.isIsNew()) {
 
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("DUPLICATE_FED_SUPPLY_CODE");
 
         } else {
-            if (req.isIsNew()) {
+            if(req.isIsNew()) {
                 gtFedSupplyCode = new GtFedSupplyCode(0, req.getFedSupplyCode(), req.getFedSupplyCodeDesc(), req.getBusinessUnit(), req.getStatus());
                 gtFedSupplyCodeDAO.saveOrUpdateFederalSupplyCode(gtFedSupplyCode, req.isIsNew());
             } else {
@@ -2764,13 +2766,13 @@ public class CommonCodeMaintService {
         GtFedSupplyCodeResponseDTO response = new GtFedSupplyCodeResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtFedSupplyCode gtFedSupplyCode = null;
-        if ("I".equals(req.getStatus())) {
+        if("I".equals(req.getStatus())) {
             gtFedSupplyCode = gtFedSupplyCodeDAO.getFederalSupplyCode(req.getFedSupplyCode(), "A", businessUnits);
-        } else if ("A".equals(req.getStatus())) {
+        } else if("A".equals(req.getStatus())) {
             gtFedSupplyCode = gtFedSupplyCodeDAO.getFederalSupplyCode(req.getFedSupplyCode(), "I", businessUnits);
         }
 
-        if (gtFedSupplyCode != null) {
+        if(gtFedSupplyCode != null) {
             gtFedSupplyCode.setRStatus(req.getStatus());
             gtFedSupplyCodeDAO.saveOrUpdateFederalSupplyCode(gtFedSupplyCode, req.isIsNew());
         }
@@ -2782,7 +2784,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtIndustrialSecClass> industrialsecclass = gtIndustrialSecClassDAO.getIndustrialSecurityClassification(businessUnits, req);
         List<GtIndustrialSecClassResponseDTO> industrialsecclassList = new ArrayList<GtIndustrialSecClassResponseDTO>();
-        for (GtIndustrialSecClass isc : industrialsecclass) {
+        for(GtIndustrialSecClass isc : industrialsecclass) {
             GtIndustrialSecClassResponseDTO gtIndustrialSecClassResponseDTO = new GtIndustrialSecClassResponseDTO();
 
             gtIndustrialSecClassResponseDTO.setIndustrialSecClass(isc.getIndustrialSecClass());
@@ -2800,11 +2802,11 @@ public class CommonCodeMaintService {
         GtIndustrialSecClass gtIndustrialSecClass = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtIndustrialSecClass = gtIndustrialSecClassDAO.duplicateIndustrialSecurityClassification(req.getIndustrialSecClass(), businessUnits);
-        if (gtIndustrialSecClass != null && req.isIsNew()) {
+        if(gtIndustrialSecClass != null && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("DUPLICATE_INDUSTRIAL_SECURITY_CLASS_CODE");
         } else {
-            if (req.isIsNew()) {
+            if(req.isIsNew()) {
                 gtIndustrialSecClass = new GtIndustrialSecClass(0, req.getIndustrialSecClass(), req.getIndustrialSecClassDesc(), req.getBusinessUnit(), req.getStatus());
                 gtIndustrialSecClassDAO.saveOrUpdateIndustrialSecurityClassification(gtIndustrialSecClass, req.isIsNew());
             } else {
@@ -2825,13 +2827,13 @@ public class CommonCodeMaintService {
         GtIndustrialSecClassResponseDTO response = new GtIndustrialSecClassResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtIndustrialSecClass gtIndustrialSecClass = null;
-        if ("I".equals(req.getStatus())) {
+        if("I".equals(req.getStatus())) {
             gtIndustrialSecClass = gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(), "A", businessUnits);
-        } else if ("A".equals(req.getStatus())) {
+        } else if("A".equals(req.getStatus())) {
             gtIndustrialSecClass = gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(), "I", businessUnits);
         }
 
-        if (gtIndustrialSecClass != null) {
+        if(gtIndustrialSecClass != null) {
             gtIndustrialSecClass.setRStatus(req.getStatus());
             gtIndustrialSecClassDAO.saveOrUpdateIndustrialSecurityClassification(gtIndustrialSecClass, req.isIsNew());
 
@@ -2844,7 +2846,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtCommCrit> commcrit = gtCommCritDAO.getCommonCalibration(businessUnits, req);
         List<GtCommCrit> commcritList = new ArrayList<GtCommCrit>();
-        for (GtCommCrit cc : commcrit) {
+        for(GtCommCrit cc : commcrit) {
             GtCommCrit gtCommCrit = new GtCommCrit();
 
             PropertyHelper.copyProperties(cc, gtCommCrit);
@@ -2861,12 +2863,12 @@ public class CommonCodeMaintService {
         GtCommCrit gtCommCrit = null;
         gtCommCrit = gtCommCritDAO.getCommonCalibration(req.getCritCode(), businessUnits);
         GtCommCrit newGtCommCrit = new GtCommCrit();
-        if (req.isIsNew()) {
-            if (!isNull(gtCommCrit)) {
+        if(req.isIsNew()) {
+            if(!isNull(gtCommCrit)) {
                 response.setMessage("DUPLICATE_COMM_CRIT_CODE");
                 return response;
             }
-        } else if (!isNull(gtCommCrit)) {
+        } else if(!isNull(gtCommCrit)) {
             copyProperties(gtCommCrit, newGtCommCrit);
         } else {
             response.setMessage("CA_TYPE_NOT_FOUND");
@@ -2874,7 +2876,7 @@ public class CommonCodeMaintService {
         }
         String[] excluded = {"gtCommCritPk", "businessUnit", "critRev", "whoModified"};
         PropertyHelper.copyProperties(req, newGtCommCrit, excluded);
-        if (req.isIsNew()) {
+        if(req.isIsNew()) {
             newGtCommCrit.setBusinessUnit(req.getBusinessUnit());
         }
         newGtCommCrit.setCritRev(newGtCommCrit.getCritRev() + 1);
@@ -2898,7 +2900,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtCalCriteria> gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibration(businessUnits, req);
         List<GtCalCriteria> gtCalCriteriaList = new ArrayList<GtCalCriteria>();
-        for (GtCalCriteria gtcal : gtCalCriteria) {
+        for(GtCalCriteria gtcal : gtCalCriteria) {
             GtCalCriteria response = new GtCalCriteria();
             PropertyHelper.copyProperties(gtcal, response);
             gtCalCriteriaList.add(response);
@@ -2915,12 +2917,12 @@ public class CommonCodeMaintService {
         GtCalCriteria gtCalCriteria = null;
         gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibration(businessUnits, req.getCritCode());
         GtCalCriteria newgtCalCriteria = new GtCalCriteria();
-        if (req.isIsNew()) {
-            if (!isNull(gtCalCriteria)) {
+        if(req.isIsNew()) {
+            if(!isNull(gtCalCriteria)) {
                 response.setMessage("DUPLICATE_COMM_CRIT_CODE");
                 return response;
             }
-        } else if (!isNull(gtCalCriteria)) {
+        } else if(!isNull(gtCalCriteria)) {
             copyProperties(gtCalCriteria, newgtCalCriteria);
         } else {
             response.setMessage("CA_TYPE_NOT_FOUND");
@@ -2928,7 +2930,7 @@ public class CommonCodeMaintService {
         }
         String[] excluded = {"gtCalCriteriaPk", "businessUnit", "critRev", "whoModified"};
         PropertyHelper.copyProperties(req, newgtCalCriteria, excluded);
-        if (req.isIsNew()) {
+        if(req.isIsNew()) {
             newgtCalCriteria.setBusinessUnit(req.getBusinessUnit());
         }
         newgtCalCriteria.setCritRev(newgtCalCriteria.getCritRev() + 1);
@@ -2949,7 +2951,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtToolFamily> gtToolFamily = gtToolFamilyDAO.getGtToolFamily(businessUnits, req);
         List<GtToolFamilyResponseDTO> gtToolFamilytList = new ArrayList<GtToolFamilyResponseDTO>();
-        for (GtToolFamily gtToolFam : gtToolFamily) {
+        for(GtToolFamily gtToolFam : gtToolFamily) {
             GtToolFamilyResponseDTO gtToolFamilyResponseDTO = new GtToolFamilyResponseDTO();
 
             gtToolFamilyResponseDTO.setToolFamily(gtToolFam.getToolFamily());
@@ -2981,11 +2983,11 @@ public class CommonCodeMaintService {
         GtToolFamily gtToolFamily = null;
         List<String> busineesUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtToolFamily = gtToolFamilyDAO.getGtToolFamily(req.getToolFamily(), req.getStatus(), busineesUnits);
-        if (gtToolFamily != null && req.isIsNew()) {
+        if(gtToolFamily != null && req.isIsNew()) {
 
             response.setMessage("DUPLICATE_COMM_CRIT_CODE");
         } else {
-            if (req.isIsNew()) {
+            if(req.isIsNew()) {
                 gtToolFamily = new GtToolFamily();
                 PropertyHelper.copyProperties(req, gtToolFamily);
                 gtToolFamily.setRStatus("A");
@@ -3013,16 +3015,16 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtToolFamily gtToolFamily = null;
 
-        if (req.getStatus().equals("I")) {
+        if(req.getStatus().equals("I")) {
             gtToolFamily = gtToolFamilyDAO.getGtToolFamily(req.getToolFamily(), "A", businessUnits);
             gtToolFamily.setRStatus("I");
 
-        } else if ("A".equals(req.getStatus())) {
+        } else if("A".equals(req.getStatus())) {
             gtToolFamily = gtToolFamilyDAO.getGtToolFamily(req.getToolFamily(), "I", businessUnits);
             gtToolFamily.setRStatus("A");
 
         }
-        if (gtToolFamily != null) {
+        if(gtToolFamily != null) {
             gtToolFamilyDAO.saveOrUpdateGtToolFamily(gtToolFamily, req.isIsNew());
         }
         return response;
@@ -3036,7 +3038,7 @@ public class CommonCodeMaintService {
         List<GtCommToCrit> gtCommToCrit = gtCommToCritDAO.getCommonRelation(businessUnits, req);
         List<GtCommToCritResponseDTO> commToCritList = new ArrayList<GtCommToCritResponseDTO>();
 
-        for (GtCommToCrit toCrit : gtCommToCrit) {
+        for(GtCommToCrit toCrit : gtCommToCrit) {
 
             GtCommToCritResponseDTO gtCommToCritResponseDTO = new GtCommToCritResponseDTO();
 
@@ -3058,16 +3060,16 @@ public class CommonCodeMaintService {
 //        List<GtCommToCritResponseDTO> commToCritList = new ArrayList<GtCommToCritResponseDTO>();
         GtCommToCrit gtCommToCrit = null;
         String commRefNum = req.getCommRefNum();
-        for (GtCommToCritRequestDTO gtCommToCritRequest : req.getGtCommtoCritRequest()) {
+        for(GtCommToCritRequestDTO gtCommToCritRequest : req.getGtCommtoCritRequest()) {
 //            List<GtCommToCritResponseDTO> gProjectList = new ArrayList<GtCommToCritResponseDTO>();
             List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(gtCommToCritRequest.getBusinessUnit());
 
             gtCommToCrit = gtCommToCritDAO.getCommonRelation(gtCommToCritRequest.getCritCode(), gtCommToCritRequest.getCommRefNum(), businessUnits);
-            if (gtCommToCrit != null && gtCommToCritRequest.isIsNew()) {
+            if(gtCommToCrit != null && gtCommToCritRequest.isIsNew()) {
 
                 response.setMessage("DUPLICATE_COMM_CRIT_CODE");
             } else {
-                if (gtCommToCritRequest.isIsNew()) {
+                if(gtCommToCritRequest.isIsNew()) {
                     gtCommToCrit = new GtCommToCrit(0, commRefNum, gtCommToCritRequest.getCritCode(), gtCommToCritRequest.getCritCodeOrder(), gtCommToCritRequest.getBusinessUnit());
                     gtCommToCritDAO.saveOrUpdateCommonRelation(gtCommToCrit, gtCommToCritRequest.isIsNew());
                 } else {
@@ -3099,7 +3101,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtCalCriteriahst> gtCalCriteriahst = gtCalCriteriahstDAO.getGtCalCriteriahst(businessUnits, req);
         List<GtCalCriteriahstResponseDTO> gtCalCriteriaHstList = new ArrayList<GtCalCriteriahstResponseDTO>();
-        for (GtCalCriteriahst gtcal : gtCalCriteriahst) {
+        for(GtCalCriteriahst gtcal : gtCalCriteriahst) {
             GtCalCriteriahstResponseDTO response = new GtCalCriteriahstResponseDTO();
             PropertyHelper.copyProperties(gtcal, response);
             gtCalCriteriaHstList.add(response);
@@ -3115,10 +3117,10 @@ public class CommonCodeMaintService {
         GtCalCriteriahst gtCalCriteriahst = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtCalCriteriahst = gtCalCriteriahstDAO.getGtCalCriteriahst(businessUnits, req.getCritCode());
-        if (gtCalCriteriahst != null && req.isIsNew()) {
+        if(gtCalCriteriahst != null && req.isIsNew()) {
             responseDTO.setMessage("DUPLICATE_GT_CAL_CRITERIA");
         } else {
-            if (req.isIsNew()) {
+            if(req.isIsNew()) {
 
                 gtCalCriteriahst = new GtCalCriteriahst(0, req.getCritSn(), req.getToolNum(), req.getCritCode(), req.getCritRev(), req.getCritDesc(), req.getMeasurementReq(), req.getAlwNumValues(), req.getCritDate(), req.getWhoModified(), req.getSpecMin(), req.getSpecMax(), req.getTarget(), req.getNewArticle(), req.getCalArticle(), req.getInstMtsn(),
                         req.getCritCodeOrder(), req.getSkillLevel(), req.getClassification(), req.getAttachmentGrp(), req.getBusinessUnit(), req.getPassFailRequired(), req.getUnits2(), req.getAppliesToPmNewArticle(), req.getAppliesToPmMonthly(),
@@ -3143,7 +3145,7 @@ public class CommonCodeMaintService {
         List<GtType> gtType = gtTypeDAO.getGtType(businessUnits, req);
         List<GtType> gtTypeList = new ArrayList<GtType>();
 
-        for (GtType gtTy : gtType) {
+        for(GtType gtTy : gtType) {
             GtType newgtType = new GtType();
 
             PropertyHelper.copyProperties(gtTy, newgtType);
@@ -3162,7 +3164,7 @@ public class CommonCodeMaintService {
         List<GtTypeHist> gtTypeHist = gtTypeHistDAO.getGtTypeHist(businessUnits, req);
         List<GtTypeHist> gtTypeHistList = new ArrayList<GtTypeHist>();
 
-        for (GtTypeHist typeHist : gtTypeHist) {
+        for(GtTypeHist typeHist : gtTypeHist) {
             GtTypeHist newgtTypeHist = new GtTypeHist();
 
             PropertyHelper.copyProperties(typeHist, newgtTypeHist);
@@ -3181,12 +3183,12 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtType = gtTypeDAO.getGtType(req.getGtype(), businessUnits);
         GtType newgtType = new GtType();
-        if (req.isIsNew()) {
-            if (!isNull(gtType)) {
+        if(req.isIsNew()) {
+            if(!isNull(gtType)) {
                 response.setMessage("DUPLICATE_COMM_CRIT_CODE");
                 return response;
             }
-        } else if (!isNull(gtType)) {
+        } else if(!isNull(gtType)) {
             copyProperties(gtType, newgtType);
         } else {
             response.setMessage("CA_TYPE_NOT_FOUND");
@@ -3200,7 +3202,7 @@ public class CommonCodeMaintService {
 //        }
         String[] excluded = {"gtTypePk", "businessUnit", "typeRev", "whoModified"};
         PropertyHelper.copyProperties(req, newgtType, excluded);
-        if (req.isIsNew()) {
+        if(req.isIsNew()) {
             newgtType.setBusinessUnit(req.getBusinessUnit());
         }
         newgtType.setTypeRev(newgtType.getTypeRev() + 1);
@@ -3221,7 +3223,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtCommCritHist> commCritHist = gtCommCritHistDAO.getCommonCalibrationHist(businessUnits, req);
         List<GtCommCritHistResponseDTO> commcritHistList = new ArrayList<GtCommCritHistResponseDTO>();
-        for (GtCommCritHist ccH : commCritHist) {
+        for(GtCommCritHist ccH : commCritHist) {
             GtCommCritHistResponseDTO gtCommCritHistResponseDTO = new GtCommCritHistResponseDTO();
 
             PropertyHelper.copyProperties(ccH, gtCommCritHistResponseDTO);
@@ -3237,10 +3239,10 @@ public class CommonCodeMaintService {
         GtCommCritHist gtCommCritHist = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtCommCritHist = gtCommCritHistDAO.getCommonCalibrationHist(req.getCritCode(), businessUnits);
-        if (gtCommCritHist != null && req.isIsNew()) {
+        if(gtCommCritHist != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_COMM_CRIT_CODE");
         } else {
-            if (req.isIsNew()) {
+            if(req.isIsNew()) {
                 gtCommCritHist = new GtCommCritHist(0, req.getCritSn(), req.getCritCode(), req.getCritRev(), req.getCritDesc(), req.getMeasurementReq(),
                         req.getAlwNumValues(), req.getCritDate(), req.getWhoModified(), req.getSpecMin(), req.getSpecMax(), req.getTarget(), req.getNewArticle(),
                         req.getCalArticle(), req.getInstMtsn(), req.getSkillLevel(), req.getClassification(), req.getAttachmentGrp(), req.getBusinessUnit(), req.getPassFailRequired(),
@@ -3272,7 +3274,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtProgramToLogin> programToLogin = gtProgramToLoginDAO.getProgramToLogin(businessUnits, req);
         List<GtProgramToLoginResponseDTO> programToLoginList = new ArrayList<GtProgramToLoginResponseDTO>();
-        for (GtProgramToLogin pl : programToLogin) {
+        for(GtProgramToLogin pl : programToLogin) {
             GtProgramToLoginResponseDTO gtProgramToLoginResponseDTO = new GtProgramToLoginResponseDTO();
 
             gtProgramToLoginResponseDTO.setProgramCode(pl.getProgramCode());
@@ -3291,15 +3293,15 @@ public class CommonCodeMaintService {
         List<GtProgramToLoginResponseDTO> gtPLList = new ArrayList<GtProgramToLoginResponseDTO>();
         GtProgramToLogin gtProgramToLogin = null;
         String programCode = req.getProgramCode();
-        for (GtProgramToLoginRequestDTO gtProgramToLoginRequest : req.getGtProgramToLoginRequest()) {
+        for(GtProgramToLoginRequestDTO gtProgramToLoginRequest : req.getGtProgramToLoginRequest()) {
             List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(gtProgramToLoginRequest.getBusinessUnit());
             gtProgramToLogin = gtProgramToLoginDAO.getProgramToLogin(gtProgramToLoginRequest.getProgramCode(), gtProgramToLoginRequest.getLoginid(), businessUnits);
 
-            if (gtProgramToLogin != null && gtProgramToLoginRequest.isIsNew()) {
+            if(gtProgramToLogin != null && gtProgramToLoginRequest.isIsNew()) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 response.setMessage("DUPLICATE_INDUSTRIAL_SECURITY_CLASS_CODE");
             } else {
-                if (gtProgramToLoginRequest.isIsNew()) {
+                if(gtProgramToLoginRequest.isIsNew()) {
                     gtProgramToLogin = new GtProgramToLogin(0, programCode, gtProgramToLoginRequest.getLoginid(), gtProgramToLoginRequest.getBusinessUnit(), gtProgramToLoginRequest.getOrigBusinessUnit());
                     gtProgramToLoginDAO.saveOrUpdateProgramToLogin(gtProgramToLogin, gtProgramToLoginRequest.isIsNew());
                 } else {
@@ -3324,7 +3326,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtMaster> gtMaster = gtMasterDAO.getGtMaster(businessUnits, req);
         List<GtMasterResponseDTO> gtMasterlist = new ArrayList<GtMasterResponseDTO>();
-        for (GtMaster gtmast : gtMaster) {
+        for(GtMaster gtmast : gtMaster) {
             GtMasterResponseDTO response = new GtMasterResponseDTO();
             PropertyHelper.copyProperties(gtmast, response);
             gtMasterlist.add(response);
@@ -3342,20 +3344,20 @@ public class CommonCodeMaintService {
 
         List<String> buList = new ArrayList();
         buList.add(userInfo.getBusinessUnit());
-        if (userInfo.getMasterBusinessUnit() != null) {
+        if(userInfo.getMasterBusinessUnit() != null) {
             buList.add(userInfo.getMasterBusinessUnit());
         }
 
         String active = "A";
-        if (StringUtils.isNotEmpty(req.getrStatus())) {
+        if(StringUtils.isNotEmpty(req.getrStatus())) {
             active = req.getrStatus();
         }
-        List<GtMasterDTO> tlist = gtMasterDAO.queryGtMaster(buList, qOptions, active);
+        List<GtMasterDTO> tlist = gtMasterDAO.queryGtMaster(buList, qOptions, active, req.getStockRoom(), req.getToolType());
 
         List<GtMasterResponseDTO> reslist = new ArrayList<>();
 
-        for (GtMasterDTO rec : tlist) {
-            if (StringUtils.isEmpty(rec.getPartNumber()) || !exportLicenseSvc.exportRestricted(rec.getPartNumber(), "", Boolean.TRUE)) {
+        for(GtMasterDTO rec : tlist) {
+            if(StringUtils.isEmpty(rec.getPartNumber()) || !exportLicenseSvc.exportRestricted(rec.getPartNumber(), "", Boolean.TRUE)) {
                 GtMasterResponseDTO dto = new GtMasterResponseDTO();
                 PropertyHelper.copyProperties(rec, dto);
                 reslist.add(dto);
@@ -3371,7 +3373,7 @@ public class CommonCodeMaintService {
     private void critType(StringBuilder sql, QuerySpecificDTO curr) {
         List vals = curr.getValues();
         String temp = vals.get(0).toString();
-        switch (temp) {
+        switch(temp) {
             case "C":
                 sql.append("GT_CAL_RESULT.CRIT_TYPE IN ('C','I','X')");
                 break;
@@ -3380,7 +3382,7 @@ public class CommonCodeMaintService {
                 break;
             default:
                 logger.error("Unexpected value in critType handling request: " + temp);
-                if ("AND".equals(curr.getRelation())) {
+                if("AND".equals(curr.getRelation())) {
                     sql.append("(1 = 1)"); // don't cause AND to fail
                 } else {
                     sql.append("(1 <> 1)"); // don't cause OR to succeed
@@ -3391,9 +3393,9 @@ public class CommonCodeMaintService {
 
     private void specialHandlingJoins(QueryOptionsDTO qOptions) {
         List<QuerySpecificDTO> specs = qOptions.getSpecialRequests();
-        for (QuerySpecificDTO entry : specs) {
+        for(QuerySpecificDTO entry : specs) {
 
-            switch (entry.getName()) {
+            switch(entry.getName()) {
                 case "SHAND_CRITERIA_TYPE":
                     qOptions.addJoin("JOIN GT_CAL_RESULT ",
                             "LEFT JOIN GT_CAL_RESULT ON GT_CAL_RESULT.GTSN = GT_CAL_RECORD.GTSN AND GT_CAL_RESULT.BUSINESS_UNIT = GT_CAL_RECORD.BUSINESS_UNIT");
@@ -3408,19 +3410,19 @@ public class CommonCodeMaintService {
         int critIdx = -1;
         int specIdx = -1;
         List<String> criteria = qOptions.getCriteria();
-        for (String crit : criteria) {
+        for(String crit : criteria) {
             critIdx++;
-            if (!crit.contains("SHAND_")) {
+            if(!crit.contains("SHAND_")) {
                 continue;
             }
             specIdx++;
             QuerySpecificDTO curr = qOptions.getSpecialRequests().get(specIdx);
             StringBuilder sql = new StringBuilder(256);
-            if (!curr.isFirst()) {
+            if(!curr.isFirst()) {
                 sql.append(curr.getRelation());
                 sql.append(" ");
             }
-            switch (crit) {
+            switch(crit) {
                 case "SHAND_CRITERIA_TYPE":
                     sql.append("(");
                     critType(sql, curr);
@@ -3429,7 +3431,7 @@ public class CommonCodeMaintService {
                     break;
                 default:
                     logger.error("Unknown special handling request: " + crit);
-                    if ("AND".equals(curr.getRelation())) {
+                    if("AND".equals(curr.getRelation())) {
                         sql.append("(1 = 1)"); // don't cause AND to fail
                     } else {
                         sql.append("(1 <> 1)"); // don't cause OR to succeed
@@ -3438,7 +3440,7 @@ public class CommonCodeMaintService {
                     break;
             }
         }
-        if (specIdx > -1) {
+        if(specIdx > -1) {
             specialHandlingJoins(qOptions);
         }
     }
@@ -3448,7 +3450,7 @@ public class CommonCodeMaintService {
 
         List<String> buList = new ArrayList();
         buList.add(userInfo.getBusinessUnit());
-        if (userInfo.getMasterBusinessUnit() != null) {
+        if(userInfo.getMasterBusinessUnit() != null) {
             buList.add(userInfo.getMasterBusinessUnit());
         }
 
@@ -3456,13 +3458,13 @@ public class CommonCodeMaintService {
 
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
 
-        if (!qOptions.getSpecialRequests().isEmpty()) {
+        if(!qOptions.getSpecialRequests().isEmpty()) {
             specialHandling(qOptions);
         }
 
         StringBuilder sb = new StringBuilder(256);
-        if ("C".equals(req.getRadioChoice())) {
-            switch (req.getStatus()) {
+        if("C".equals(req.getRadioChoice())) {
+            switch(req.getStatus()) {
                 case "W":
                     sb.append("AND (GT_MASTER.CAL_STATUS <> 'S') \n");
                     sb.append("AND (GT_MASTER.CAL_DUE_DATE IS NOT NULL) \n");
@@ -3482,8 +3484,8 @@ public class CommonCodeMaintService {
                     break;
             }
         }
-        if ("P".equals(req.getRadioChoice())) {
-            switch (req.getStatus()) {
+        if("P".equals(req.getRadioChoice())) {
+            switch(req.getStatus()) {
                 case "W":
                     sb.append("AND (GT_PREVENT_MAINTENANCE.PM_STATUS <> 'S') \n");
                     sb.append("AND (GT_PREVENT_MAINTENANCE.PM_DUE_DATE IS NOT NULL) \n");
@@ -3504,7 +3506,7 @@ public class CommonCodeMaintService {
                 default:
                     break;
             }
-            if (req.getStrList() != null && !req.getStrList().isEmpty()) {
+            if(req.getStrList() != null && !req.getStrList().isEmpty()) {
                 sb.append("AND (GT_PREVENT_MAINTENANCE_HIST.PM_TYPE IN ( ");
                 sb.append(StringHelper.stringListToSQLString(req.getStrList()));
                 sb.append(" ) ) \n");
@@ -3513,19 +3515,19 @@ public class CommonCodeMaintService {
 
             }
         }
-        if (StringUtils.isNotEmpty(req.getType())) {
+        if(StringUtils.isNotEmpty(req.getType())) {
             sb.append("AND (GT_MASTER.GTYPE = ").append(StringHelper.stringToSQLString(req.getType())).append(") \n");
         }
-        if (StringUtils.isNotEmpty(req.getSkippable())) {
+        if(StringUtils.isNotEmpty(req.getSkippable())) {
             sb.append("AND (GT_MASTER.STOCK_ROOM = ").append(StringHelper.stringToSQLString(req.getSkippable())).append(") \n");
         }
         String temp = gageAndToolService.buildGtTypeRoomLimits(pairs);
-        if (StringUtils.isNotEmpty(temp)) {
+        if(StringUtils.isNotEmpty(temp)) {
             sb.append(temp);
         }
 
         List<GtProcessItemDTO> tlist = gtProcessDAO.queryGtProcessList(buList, qOptions, sb.toString());
-        for (GtProcessItemDTO item : tlist) {
+        for(GtProcessItemDTO item : tlist) {
             item.setInspStatus(req.getStatus());
         }
 
@@ -3533,100 +3535,12 @@ public class CommonCodeMaintService {
 
         return response;
     }
-
-    public GtMasterResponseDTO saveOrUpdateGtMaster(GtMasterRequestDTO req) {
-        GtMasterResponseDTO response = new GtMasterResponseDTO();
-        GtMaster gtMaster = null;
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        gtMaster = gtMasterDAO.getGtMaster(businessUnits, req.getToolNum());
-
-        GtMaster newGtMaster = new GtMaster();
-        if (gtMaster != null && req.isIsNew()) {
-            response.setMessage("DUPLICATE_GTMASTER");
-        } else {
-            String[] excluded = {"gtMasterPk", "whoModified"};
-            req.setRStatus("A");
-            if (!StringHelper.isNullorEmpty(req.getStockRoom())) {
-                GtStockRoom gtStockRoom = gtStockRoomDAO.getStockRoom(req.getStockRoom(), "A", businessUnits);
-                if (gtStockRoom == null) {
-                    response.setMessage("WRONG STOCKROOM");
-                }
-            }
-            if (!StringHelper.isNullorEmpty(req.getLocation())) {
-                GtLocation location = gtLocationDAO.getStockRoomLocation(req.getLocation(), "A", businessUnits);
-                if (location == null) {
-                    response.setMessage("WRONG STOCKROOM lOCATION");
-                }
-            }
-            if (!StringHelper.isNullorEmpty(req.getGtStatusCode())) {
-                GtStatus gtStatus = gtStatusDAO.getAssetStatus(req.getGtStatusCode(), "A", businessUnits);
-                if (gtStatus == null) {
-                    response.setMessage("WRONG TOOL STATUS");
-                }
-            }
-            if (!StringHelper.isNullorEmpty(req.getToolCriticalityCode())) {
-                GtToolCriticality gtToolCriticality = gtToolCriticalityDAO.getAssetCriticalityCode(req.getToolCriticalityCode(), "A", businessUnits);
-                if (gtToolCriticality == null) {
-                    response.setMessage("WRONG TOOL CRITICALITY CODE");
-                }
-
-            }
-            if (!StringHelper.isNullorEmpty(req.getToolClass())) {
-                GtToolClass gtToolClass = gtToolClassDAO.getAssetClassification(req.getToolClass(), "A", businessUnits);
-
-                if (gtToolClass == null) {
-                    response.setMessage("WRONG TOOL CLASSIFICATION CODE");
-                }
-
-            }
-
-            if (!StringHelper.isNullorEmpty(req.getToolLimitationCode())) {
-                GtToolLimitations gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(), "A", businessUnits);
-                if (gtToolLimitations == null) {
-                    response.setMessage("WRONG TOOL LIMITATION CODE");
-                }
-
-            }
-
-            if (!StringHelper.isNullorEmpty(req.getToolFamily())) {
-                GtToolFamily gtToolFamily = gtToolFamilyDAO.getGtToolFamily(req.getToolFamily(), "A", businessUnits);
-                if (gtToolFamily == null) {
-                    response.setMessage("WRONG TOOL FAMILY");
-                }
-            }
-            if (!StringHelper.isNullorEmpty(req.getGtype())) {
-                GtType gtType = gtTypeDAO.getGtType(req.getGtype(), businessUnits);
-                if (gtType == null) {
-                    response.setMessage("WRONG TOOL TYPE");
-                }
-            }
-
-            PropertyHelper.copyProperties(req, newGtMaster, excluded);
-            newGtMaster.setWhoModified(userInfo.getLoginId());
-
-            if (req.isIsNew()) {
-                newGtMaster.setToolNumRev(new Long(1));
-                gtMasterDAO.saveOrUpdateGtMaster(newGtMaster, req.isIsNew());
-            } else {
-                req.setWhoModified(userInfo.getLoginId());
-                req.setToolNumRev(gtMaster.getToolNumRev() + 1);
-                PropertyHelper.copyProperties(req, gtMaster);
-                gtMasterDAO.saveOrUpdateGtMaster(gtMaster, req.isIsNew());
-            }
-        }
-        //gtTypeDAO.saveOrUpdateGtType(newgtType, req.isIsNew());
-        gtMaster = gtMasterDAO.getGtMaster(businessUnits, req.getToolNum());
-        response.setGtMaster(gtMaster);
-        return response;
-        //PropertyHelper.copyProperties(newGtMaster, response);
-        //return response;
-    }
-
+    
     public OperationStatusListResponseDTO getOperationStatusList(OperationStatusListRequestDTO req) {
         OperationStatusListResponseDTO response = new OperationStatusListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<String> opStatusList = gOperationStatusDAO.getOperationStatusCodeListForIp(businessUnits, req.getModule());
-        if (!isNull(opStatusList)) {
+        if(!isNull(opStatusList)) {
             opStatusList.add("");
         }
         response.setStatusCodeList(opStatusList);
@@ -3636,11 +3550,11 @@ public class CommonCodeMaintService {
     public ValudateIpTypeResponseDTO validateIpTypeExist(IpTypeBaseRequestDTO request) throws Exception {
         ValudateIpTypeResponseDTO response = new ValudateIpTypeResponseDTO();
         IpType ipTypeRecord = ipTypeDAO.getIpTypeRecord(request.getTypeCode(), request.getBusinessUnit());
-        if (!isNull(ipTypeRecord)) {
+        if(!isNull(ipTypeRecord)) {
             response.setMessage("ACTIVE_IP_TYPE_EXISTS");
         } else {
             List<IpType> ipTypeListInactive = ipTypeDAO.getIpTypeRecordHistory(request.getTypeCode(), request.getBusinessUnit());
-            if (!isNull(ipTypeListInactive) && !ipTypeListInactive.isEmpty()) {
+            if(!isNull(ipTypeListInactive) && !ipTypeListInactive.isEmpty()) {
                 response.setIpTypeRecord(ipTypeListInactive.get(0));
                 response.setMessage("INACTIVE_IP_TYPE_EXISTS");
             }
@@ -3655,7 +3569,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtMasterHist> gtMasterHist = gtMasterHistDAO.getGtMasterHist(businessUnits, req);
         List<GtMasterHistResponseDTO> gtMasterHistlist = new ArrayList<GtMasterHistResponseDTO>();
-        for (GtMasterHist gtmast : gtMasterHist) {
+        for(GtMasterHist gtmast : gtMasterHist) {
             GtMasterHistResponseDTO response = new GtMasterHistResponseDTO();
             PropertyHelper.copyProperties(gtmast, response);
             gtMasterHistlist.add(response);
@@ -3671,7 +3585,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtRepair> repair = gtRepairDAO.getToolRepair(businessUnits, req);
         List<GtRepair> repairList = new ArrayList<GtRepair>();
-        for (GtRepair cc : repair) {
+        for(GtRepair cc : repair) {
             GtRepair gtRepair = new GtRepair();
 
             PropertyHelper.copyProperties(cc, gtRepair);
@@ -3688,12 +3602,12 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtRepair = gtRepairDAO.getToolRepair(req.getToolNum(), businessUnits);
         GtRepair newgtRepair = new GtRepair();
-        if (req.isIsNew()) {
-            if (!isNull(gtRepair)) {
+        if(req.isIsNew()) {
+            if(!isNull(gtRepair)) {
                 response.setMessage("DUPLICATE_COMM_CRIT_CODE");
                 return response;
             }
-        } else if (!isNull(gtRepair)) {
+        } else if(!isNull(gtRepair)) {
             copyProperties(gtRepair, newgtRepair);
         } else {
             response.setMessage("TOOL_NUM_NOT_FOUND");
@@ -3701,7 +3615,7 @@ public class CommonCodeMaintService {
         }
         String[] excluded = {"gtRepairPk", "businessUnit", "RStatus"};
         PropertyHelper.copyProperties(req, newgtRepair, excluded);
-        if (req.isIsNew()) {
+        if(req.isIsNew()) {
             newgtRepair.setBusinessUnit(req.getBusinessUnit());
         }
         //newgtRepair.setTypeRev(newgtRepair.getTypeRev()+ 1);
@@ -3723,7 +3637,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtCustTrans> custtrans = gtCustTransDAO.getOutTransactions(businessUnits, req);
         List<GtCustTransResponseDTO> custtransList = new ArrayList<GtCustTransResponseDTO>();
-        for (GtCustTrans ct : custtrans) {
+        for(GtCustTrans ct : custtrans) {
             GtCustTransResponseDTO gtCustTransResponseDTO = new GtCustTransResponseDTO();
 
             PropertyHelper.copyProperties(ct, gtCustTransResponseDTO);
@@ -3739,10 +3653,10 @@ public class CommonCodeMaintService {
         GtCustTrans gtCustTrans = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtCustTrans = gtCustTransDAO.getOutTransactions(req.getDeptNum(), businessUnits);
-        if (gtCustTrans != null && req.isIsNew()) {
+        if(gtCustTrans != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_GT_CUST_TRANS");
         } else {
-            if (req.isIsNew()) {
+            if(req.isIsNew()) {
                 gtCustTrans = new GtCustTrans(0, req.getToolNum(), req.getGtype(), req.getToolNumStatus(), req.getCustomerNumber(), req.getOwningContract(), req.getContractAuthDoc(), req.getContractAuthDate(), req.getShipperNumber(),
                         req.getShipperDate(), req.getShipperAuthDoc(), req.getShipperAuthDate(), req.getShipperDd250(), req.getShipperDd1149(), req.getReceivingDocument(), req.getUidHdrsn(),
                         req.getPostUid(), req.getOutEmployee(), req.getInEmployee(), req.getOutDate(), req.getInDate(), req.getDueDate(), req.getCustUseInMtsn(),
@@ -3774,7 +3688,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtMasterUsage> gtMasterUsagelist = gtMasterUsageDAO.getGtMasterUsage(businessUnits, req);
         List<GtMasterUsageResponseDTO> responseList = new ArrayList<GtMasterUsageResponseDTO>();
-        for (GtMasterUsage gtmasteruse : gtMasterUsagelist) {
+        for(GtMasterUsage gtmasteruse : gtMasterUsagelist) {
             GtMasterUsageResponseDTO response = new GtMasterUsageResponseDTO();
             PropertyHelper.copyProperties(gtmasteruse, response);
             responseList.add(response);
@@ -3791,11 +3705,11 @@ public class CommonCodeMaintService {
         gtMasterUsage = gtMasterUsageDAO.getGtMasterUsage(businessUnits, req.getToolNum());
         GtMaster gtMaster = null;
         gtMaster = gtMasterDAO.getGtMaster(businessUnits, req.getToolNum());
-        if (gtMasterUsage != null && req.isIsNew()) {
+        if(gtMasterUsage != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_GTPREVENTIVE_CODE");
         } else {
 
-            if (req.isIsNew()) {
+            if(req.isIsNew()) {
                 PropertyHelper.copyProperties(req, newGtMasterUsage);
                 gtMasterUsageDAO.saveOrUpdate(newGtMasterUsage, req.isIsNew());
                 PropertyHelper.copyProperties(newGtMasterUsage, response);
@@ -3824,7 +3738,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtPreventMaintenance> gtPreventMaintenance = gtPreventMaintenanceDAO.getGtPreventMaintenance(businessUnits, req);
         List<GtPreventMaintenanceResponseDTO> gtPreventMaintenancelist = new ArrayList<GtPreventMaintenanceResponseDTO>();
-        for (GtPreventMaintenance gtmast : gtPreventMaintenance) {
+        for(GtPreventMaintenance gtmast : gtPreventMaintenance) {
             GtPreventMaintenanceResponseDTO response = new GtPreventMaintenanceResponseDTO();
             PropertyHelper.copyProperties(gtmast, response);
             gtPreventMaintenancelist.add(response);
@@ -3843,11 +3757,11 @@ public class CommonCodeMaintService {
         gtPreventMaintenance = gtPreventMaintenanceDAO.getGtPreventMaintenance(businessUnits, req.getToolNum());
         GtMaster gtMaster = null;
         gtMaster = gtMasterDAO.getGtMaster(businessUnits, req.getToolNum());
-        if (gtPreventMaintenance != null && req.isIsNew()) {
+        if(gtPreventMaintenance != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_GTPREVENTIVE_CODE");
         } else {
             PropertyHelper.copyProperties(req, newgtPreventMaintenance);
-            if (req.isIsNew()) {
+            if(req.isIsNew()) {
 
                 gtPreventMaintenanceDAO.saveOrUpdate(newgtPreventMaintenance, req.isIsNew());
             } else {
@@ -3878,7 +3792,7 @@ public class CommonCodeMaintService {
         List<String> businessUnit = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtInventory> inventory = gtInventoryDAO.getInventory(businessUnit, req);
         List<GtInventory> inventoryList = new ArrayList<GtInventory>();
-        for (GtInventory cc : inventory) {
+        for(GtInventory cc : inventory) {
             GtInventory gtInventory = new GtInventory();
             PropertyHelper.copyProperties(cc, gtInventory);
             inventoryList.add(gtInventory);
@@ -3893,12 +3807,12 @@ public class CommonCodeMaintService {
         GtInventory gtInventory = null;
         gtInventory = gtInventoryDAO.getInventory(req.getItemNumber(), businessUnits);
         GtInventory newgtInventory = new GtInventory();
-        if (req.isIsNew()) {
-            if (!isNull(gtInventory)) {
+        if(req.isIsNew()) {
+            if(!isNull(gtInventory)) {
                 response.setMessage("DUPLICATE_COMM_CRIT_CODE");
                 return response;
             }
-        } else if (!isNull(gtInventory)) {
+        } else if(!isNull(gtInventory)) {
             copyProperties(gtInventory, newgtInventory);
         } else {
             response.setMessage("CA_TYPE_NOT_FOUND");
@@ -3906,7 +3820,7 @@ public class CommonCodeMaintService {
         }
         String[] excluded = {"gtInventoryPk", "businessUnit", "RStatus", "whoModified"};
         PropertyHelper.copyProperties(req, newgtInventory, excluded);
-        if (req.isIsNew()) {
+        if(req.isIsNew()) {
             newgtInventory.setBusinessUnit(req.getBusinessUnit());
         }
         newgtInventory.setRStatus("A");
@@ -3929,7 +3843,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtToolUse> tooluse = gtToolUseDAO.getInTransactions(businessUnits, req);
         List<GtToolUseResponseDTO> tooluseList = new ArrayList<GtToolUseResponseDTO>();
-        for (GtToolUse tu : tooluse) {
+        for(GtToolUse tu : tooluse) {
             GtToolUseResponseDTO gtToolUseResponseDTO = new GtToolUseResponseDTO();
 
             PropertyHelper.copyProperties(tu, gtToolUseResponseDTO);
@@ -3945,11 +3859,11 @@ public class CommonCodeMaintService {
         GtToolUse gtToolUse = new GtToolUse();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtToolUse = gtToolUseDAO.getInTransactions(req.getToolNum(), businessUnits);
-        if (gtToolUse != null && req.isIsNew()) {
+        if(gtToolUse != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_GT_TOOL_USE");
         } else {
             PropertyHelper.copyProperties(req, gtToolUse);
-            if (req.isIsNew()) {
+            if(req.isIsNew()) {
 
                 gtToolUseDAO.saveOrUpdateInTransactions(gtToolUse, req.isIsNew());
             } else {
@@ -3968,7 +3882,7 @@ public class CommonCodeMaintService {
         //List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GtMaster gtMaster = null;
         gtMaster = gtMasterDAO.getGtMaster(req.getToolNum());
-        if (gtMaster == null) {
+        if(gtMaster == null) {
             response.setMessage("No RECORD FOUND WITH THIS TOOL NUM");
 
         } else {
@@ -4000,7 +3914,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GtMaster gtMaster = null;
         gtMaster = gtMasterDAO.getGtMaster(businessUnits, req.getToolNum());
-        if (gtMaster == null) {
+        if(gtMaster == null) {
             response.setMessage("No RECORD FOUND WITH THIS TOOL NUM");
 
         } else {
@@ -4037,7 +3951,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GtMaster gtMaster = null;
         gtMaster = gtMasterDAO.getGtMaster(businessUnits, req.getToolNum());
-        if (gtMaster == null) {
+        if(gtMaster == null) {
             response.setMessage("No RECORD FOUND WITH THIS TOOL NUM");
 
         } else {
@@ -4075,7 +3989,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GtMaster gtMaster = null;
         gtMaster = gtMasterDAO.getGtMaster(businessUnits, req.getToolNum());
-        if (gtMaster == null) {
+        if(gtMaster == null) {
             response.setMessage("No RECORD FOUND WITH THIS TOOL NUM");
 
         } else {
@@ -4117,7 +4031,7 @@ public class CommonCodeMaintService {
         List<GtTstStationResponseDTO> gTstStationlist = new ArrayList<GtTstStationResponseDTO>();
         GtMaster gtMaster = null;
         gtMaster = gtMasterDAO.getGtMaster(req.getToolNum());
-        for (GtTstStation gtTstStn : gtTstStation) {
+        for(GtTstStation gtTstStn : gtTstStation) {
             GtTstStationResponseDTO response = new GtTstStationResponseDTO();
             response.setToolNum(gtTstStn.getToolNum());
             response.setSubToolNum(gtTstStn.getSubToolNum());
@@ -4149,7 +4063,7 @@ public class CommonCodeMaintService {
         GtTstStationResponseDTO response = new GtTstStationResponseDTO();
 
         List<GtTstStationResponseDTO> gtTstStationList = new ArrayList<GtTstStationResponseDTO>();
-        for (GtTstStationRequestDTO req : request.getGtTstStationRequestList()) {
+        for(GtTstStationRequestDTO req : request.getGtTstStationRequestList()) {
             GtMaster gtMaster = null;
             String toolNum = request.getToolNum();
             String whoModified = userInfo.getLoginId();
@@ -4177,7 +4091,7 @@ public class CommonCodeMaintService {
             gtMaster.setModelNum(req.getModelNum());
             gtMaster.setRangeNum(req.getRangeNum());
             gtMaster.setWhoModified(whoModified);
-            if (req.isIsNew()) {
+            if(req.isIsNew()) {
                 gtTstStation = new GtTstStation(0, toolNum, req.getSubToolNum(), req.getBusinessUnit(), whoModified, null, null);
                 gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
 
@@ -4208,7 +4122,7 @@ public class CommonCodeMaintService {
         List<GtStdUsedResponeDTO> gtStdUsedList = new ArrayList<GtStdUsedResponeDTO>();
         GtMaster gtMaster = null;
         gtMaster = gtMasterDAO.getGtMaster(req.getToolNum());
-        for (GtStdUsed gtstdused : gtStdUsed) {
+        for(GtStdUsed gtstdused : gtStdUsed) {
             GtStdUsedResponeDTO response = new GtStdUsedResponeDTO();
             response.setToolNum(gtstdused.getToolNum());
             response.setStdToolNum(gtstdused.getStdToolNum());
@@ -4260,11 +4174,11 @@ public class CommonCodeMaintService {
         gtMaster = gtMasterDAO.getGtMaster(toolNum);
         String whoModified = userInfo.getLoginId();
         List<GtStdUsedResponeDTO> responseList = new ArrayList<GtStdUsedResponeDTO>();
-        for (GtStdUsedRequestDTO req : request.getGtStdUsedRequestList()) {
+        for(GtStdUsedRequestDTO req : request.getGtStdUsedRequestList()) {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
             GtStdUsed gtStdUsed = null;
             gtStdUsed = gtStdUsedDAO.getGtStdUsed(businessUnits, toolNum);
-            if (gtStdUsed != null && req.isIsNew()) {
+            if(gtStdUsed != null && req.isIsNew()) {
                 response.setMessage("DUPLICATE RECORD");
             } else {
                 gtMaster.setToolNumDesc(req.getToolNumDesc());
@@ -4296,7 +4210,7 @@ public class CommonCodeMaintService {
                 gtMaster.setStatusCodeDate(req.getStatusCodeDate());
                 gtMaster.setLastCalBy(req.getLastCalBy());
                 gtMaster.setPartRevision(req.getPartRevision());
-                if (req.isIsNew()) {
+                if(req.isIsNew()) {
                     gtStdUsed = new GtStdUsed(0, toolNum, req.getStdToolNum(), req.getAppliesToCalibration(), req.getAppliesToPm(), null, whoModified, null, req.getBusinessUnit());
                     gtStdUsedDAO.saveOrUpdate(gtStdUsed, req.isIsNew());
                     //    gtMasterDAO.saveOrUpdate(gtMaster, req.isIsNew());
@@ -4325,7 +4239,7 @@ public class CommonCodeMaintService {
         List<String> businessUnit = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GtCommCrit gtCommCrit = null;
         gtCommCrit = gtCommCritDAO.getCommonCalibration(req.getCritCode(), businessUnit);
-        if (gtCommCrit == null) {
+        if(gtCommCrit == null) {
             response.setMessage("NO RECORD FOUND WITH THIS CRITCODE");
         }
         gtCommCritDAO.deleteCommonCalibration(gtCommCrit);
@@ -4338,7 +4252,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtVendUse> venduse = gtVendUseDAO.getVendUse(businessUnits, req);
         List<GtVendUseResponseDTO> venduseList = new ArrayList<GtVendUseResponseDTO>();
-        for (GtVendUse vu : venduse) {
+        for(GtVendUse vu : venduse) {
             GtVendUseResponseDTO gtVendUseResponseDTO = new GtVendUseResponseDTO();
             PropertyHelper.copyProperties(vu, gtVendUseResponseDTO);
 
@@ -4354,11 +4268,11 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtVendUse = gtVendUseDAO.getVendUse(req.getToolNum(), businessUnits);
         GtVendUse newGtVendUse = new GtVendUse();
-        if (gtVendUse != null && req.isIsNew()) {
+        if(gtVendUse != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_GT_VEND_USE");
         } else {
 
-            if (req.isIsNew()) {
+            if(req.isIsNew()) {
                 PropertyHelper.copyProperties(req, newGtVendUse);
                 gtVendUseDAO.saveOrUpdateVendUse(newGtVendUse, req.isIsNew());
             } else {
@@ -4377,7 +4291,7 @@ public class CommonCodeMaintService {
         List<String> businessUnit = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GtCommToCrit gtCommToCrit = null;
         gtCommToCrit = gtCommToCritDAO.getCommonRelation(req.getCritCode(), req.getCommRefNum(), businessUnit);
-        if (gtCommToCrit == null) {
+        if(gtCommToCrit == null) {
             response.setMessage("NO RECORD FOUND WITH THIS CRITCODE");
         }
         gtCommToCritDAO.deleteCommonCalibration(gtCommToCrit);
@@ -4397,12 +4311,12 @@ public class CommonCodeMaintService {
         CriteriaStatusUpdateResponseDTO response = new CriteriaStatusUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GOperationStatus operationStatus = gOperationStatusDAO.getCriteriaStatus(request.getCriteriaStatus().getStatusCode(), businessUnits);
-        if (operationStatus != null && request.isIsNew()) {
+        if(operationStatus != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_CRITERIA_STATUS");
         } else {
             request.getCriteriaStatus().setDateModified(dateUtils.getCurrentDBDate());
             request.getCriteriaStatus().setWhoModified(userInfo.getLoginId());
-            if (request.isIsNew()) {
+            if(request.isIsNew()) {
                 request.getCriteriaStatus().setRevision(1L);
             } else {
                 request.getCriteriaStatus().setRevision(request.getCriteriaStatus().getRevision() + 1L);
@@ -4435,7 +4349,7 @@ public class CommonCodeMaintService {
         ClassCodeUpdateResponseDTO response = new ClassCodeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GClassCode classCode = gClassCodeDAO.getClassCode(request.getClassCode().getClassification(), businessUnits);
-        if (classCode != null && request.isIsNew()) {
+        if(classCode != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_CLASSIFICATION_CODE");
         } else {
             gClassCodeDAO.saveOrUpdate(request.getClassCode());
@@ -4464,7 +4378,7 @@ public class CommonCodeMaintService {
         ManufacturerUpdateResponseDTO response = new ManufacturerUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GManufacturer manufacturer = gManufacturerDAO.getManufacturer(request.getManufacturer().getManufacturer(), businessUnits);
-        if (manufacturer != null && request.isIsNew()) {
+        if(manufacturer != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_MANUFACTURER");
         } else {
             gManufacturerDAO.saveOrUpdate(request.getManufacturer());
@@ -4486,7 +4400,7 @@ public class CommonCodeMaintService {
         ProjectUpdateResponseDTO response = new ProjectUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GContract contract = contractDAO.getProject(request.getContract().getProject(), businessUnits);
-        if (contract != null && request.isIsNew()) {
+        if(contract != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_PROJECT");
         } else {
             contractDAO.saveOrUpdate(request.getContract());
@@ -4507,10 +4421,10 @@ public class CommonCodeMaintService {
         StandardTextUpdateResponseDTO response = new StandardTextUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GStandardText standardText = gStandardTextDAO.getStandardTextRecord(businessUnits, req.getStandardText().getShortDesc());
-        if (standardText != null && req.isIsNew() == true) {
+        if(standardText != null && req.isIsNew() == true) {
             response.setMessage("DUPLICATE_STANDARD_TEXT_DESCRIPTION");
         } else {
-            if (req.isTextUpdated() == true) {
+            if(req.isTextUpdated() == true) {
                 req.getStandardText().setStandardTextMtsn(memoService.saveMemoHtml("G", req.getStandardText().getBusinessUnit(), req.getMemoText(), req.getStandardText().getStandardTextMtsn()));
             }
             req.getStandardText().setWhoModified(userInfo.getLoginId());
@@ -4525,11 +4439,11 @@ public class CommonCodeMaintService {
         InspectionLevelListResponseDTO response = new InspectionLevelListResponseDTO();
         List<GSampleLevels> sampleLevels = gSampleLevelsDAO.getInspectionLevelList(request.getBusinessUnit(), request.getInspectionLevel(), request.getInspLevelName());
         List<GSampleLevelsDTO> sampleLevelDTO = new ArrayList<>();
-        for (GSampleLevels tempLevel : sampleLevels) {
+        for(GSampleLevels tempLevel : sampleLevels) {
             GSampleLevelsDTO tempDTO = new GSampleLevelsDTO();
             PropertyHelper.copyProperties(tempLevel, tempDTO);
             GSampleLevelsExt ext = gSampleLevelsDAO.getInspectionLevelExt(tempDTO.getGSampleLevelsPk(), tempDTO.getBusinessUnit());
-            if (ext != null) {
+            if(ext != null) {
                 tempDTO.setDateRevised(ext.getDateRevised());
                 tempDTO.setRevisedBy(ext.getRevisedBy());
             }
@@ -4542,14 +4456,14 @@ public class CommonCodeMaintService {
     public InspectionLevelUpdateResponseDTO updateSaveInspectionLevel(InspectionLevelUpdateRequestDTO request) throws Exception {
         InspectionLevelUpdateResponseDTO response = new InspectionLevelUpdateResponseDTO();
         GSampleLevels sample = gSampleLevelsDAO.getInspectionLevel(request.getInspectionLevel().getBusinessUnit(), request.getInspectionLevel().getInspectionLevel());
-        if (sample != null && request.isIsNew()) {
+        if(sample != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_INSPECTION_LEVEL");
-        } else if (request.isIsDeleting()) {
+        } else if(request.isIsDeleting()) {
             GSampleLevels sampleLevel = new GSampleLevels();
             PropertyHelper.copyProperties(request.getInspectionLevel(), sampleLevel);
             GSampleLevelsExt ext = gSampleLevelsDAO.getInspectionLevelExt(sampleLevel.getGSampleLevelsPk(), sampleLevel.getBusinessUnit());
             gSampleLevelsDAO.deleteObject(sampleLevel);
-            if (ext != null) {
+            if(ext != null) {
                 gSampleLevelsDAO.deleteObject(ext);
             }
         } else {
@@ -4584,7 +4498,7 @@ public class CommonCodeMaintService {
         CostWorkTypeUpdateResponseDTO response = new CostWorkTypeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         ChCostWorkType costWorkType = chCostWorkTypeDAO.getCostWorkType(request.getCostWorkType().getCostWorkType(), businessUnits);
-        if (costWorkType != null && request.isIsNew()) {
+        if(costWorkType != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_COST_WORK_TYPE");
         } else {
             chCostWorkTypeDAO.saveOrUpdate(request.getCostWorkType());
@@ -4597,11 +4511,11 @@ public class CommonCodeMaintService {
         SampleMethodListResponseDTO response = new SampleMethodListResponseDTO();
         List<GSamplePlans> samplePlans = gSamplePlanDAO.getSamplePlanList(request.getBusinessUnit(), request.getPlanCode(), request.getPlanName(), request.getPlanOrder());
         List<GSamplePlansDTO> samplePlanDTO = new ArrayList<>();
-        for (GSamplePlans tempLevel : samplePlans) {
+        for(GSamplePlans tempLevel : samplePlans) {
             GSamplePlansDTO tempDTO = new GSamplePlansDTO();
             PropertyHelper.copyProperties(tempLevel, tempDTO);
             GSamplePlansExt ext = gSamplePlanDAO.getSamplePlanExt(tempDTO.getGSamplePlansPk(), tempDTO.getBusinessUnit());
-            if (ext != null) {
+            if(ext != null) {
                 tempDTO.setDateRevised(ext.getDateRevised());
                 tempDTO.setRevisedBy(ext.getRevisedBy());
             }
@@ -4614,14 +4528,14 @@ public class CommonCodeMaintService {
     public SampleMethodUpdateResponseDTO updateSaveSampleMethod(SampleMethodUpdateRequestDTO request) throws Exception {
         SampleMethodUpdateResponseDTO response = new SampleMethodUpdateResponseDTO();
         GSamplePlans sample = gSamplePlanDAO.getSamplePlan(request.getSampleMethod().getBusinessUnit(), request.getSampleMethod().getPlanCode());
-        if (sample != null && request.isIsNew()) {
+        if(sample != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_SAMPLE_METHOD");
-        } else if (request.isIsDeleting()) {
+        } else if(request.isIsDeleting()) {
             GSamplePlans samplePlan = new GSamplePlans();
             PropertyHelper.copyProperties(request.getSampleMethod(), samplePlan);
             GSamplePlansExt ext = gSamplePlanDAO.getSamplePlanExt(samplePlan.getGSamplePlansPk(), samplePlan.getBusinessUnit());
             gSamplePlanDAO.deleteObject(samplePlan);
-            if (ext != null) {
+            if(ext != null) {
                 gSamplePlanDAO.deleteObject(ext);
             }
 
@@ -4651,11 +4565,11 @@ public class CommonCodeMaintService {
         //List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<GSampleLettersDTO> sampleLettersList = new ArrayList<>();
         List<GSampleLetters> letterList = gSampleLettersDAO.getGSampleLettersList(request.getBusinessUnit(), request.getInspectionLevel());
-        for (GSampleLetters temp : letterList) {
+        for(GSampleLetters temp : letterList) {
             GSampleLettersDTO mergedRecord = new GSampleLettersDTO();
             copyProperties(temp, mergedRecord);
             GSampleLettersExt ext = gSampleLettersDAO.getGSampleLettersExt(mergedRecord.getBusinessUnit(), mergedRecord.getgSampleLettersPk());
-            if (ext != null) {
+            if(ext != null) {
                 mergedRecord.setDateRevised(ext.getDateRevised());
                 mergedRecord.setRevisedBy(ext.getRevisedBy());
             }
@@ -4670,11 +4584,11 @@ public class CommonCodeMaintService {
         GetInspToLotQtyListResponseDTO response = new GetInspToLotQtyListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GSampleLetters letter = gSampleLettersDAO.getGSampleLetters(businessUnitList, request.getInspectionLevel(), request.getSampleLetter().getCodeLetter());
-        if (request.isIsNew() && letter != null && !request.isUseHistory()) {
+        if(request.isIsNew() && letter != null && !request.isUseHistory()) {
             //duplicate record already exists in history
             response.setMessage("DUPLICATE_LOT_EXISTS_REACTIVATE");
             return response;
-        } else if (request.isIsNew() && letter != null && request.isUseHistory()) {
+        } else if(request.isIsNew() && letter != null && request.isUseHistory()) {
             //use history record ... which is the only option for using the same lot code
             letter.setrStatus("A");
             gSampleLettersDAO.saveOrUpdate(letter);
@@ -4698,7 +4612,7 @@ public class CommonCodeMaintService {
             gSampleLettersDAO.saveOrUpdate(extLetter);
         }
 
-        if (StringUtils.isEmpty(response.getMessage())) {
+        if(StringUtils.isEmpty(response.getMessage())) {
             GetInspToLotQtyListRequestDTO requestResponse = new GetInspToLotQtyListRequestDTO();
             requestResponse.setBusinessUnit(request.getBusinessUnit());
             requestResponse.setInspectionLevel(request.getInspectionLevel());
@@ -4712,11 +4626,11 @@ public class CommonCodeMaintService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<GAqlSampleDTO> aqlSampleList = new ArrayList<>();
         List<GAqlSample> aqlList = gAqlSampleDAO.getAQLListByPlanCode(businessUnitList, request.getPlanCode());
-        for (GAqlSample temp : aqlList) {
+        for(GAqlSample temp : aqlList) {
             GAqlSampleDTO mergedRecord = new GAqlSampleDTO();
             copyProperties(temp, mergedRecord);
             GAqlSampleExt ext = gAqlSampleDAO.getAqlExt(mergedRecord.getBusinessUnit(), mergedRecord.getgAqlSamplePk());
-            if (ext != null) {
+            if(ext != null) {
                 mergedRecord.setDateRevised(ext.getDateRevised());
                 mergedRecord.setRevisedBy(ext.getRevisedBy());
             }
@@ -4731,11 +4645,11 @@ public class CommonCodeMaintService {
         GetSampleMethodToSampleSizeListResponseDTO response = new GetSampleMethodToSampleSizeListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GAqlSample sample = gAqlSampleDAO.getAqlSample(businessUnitList, request.getAqlSample().getAql(), request.getAqlSample().getSampleCode());
-        if (request.isIsNew() && sample != null && !request.isUseHistory()) {
+        if(request.isIsNew() && sample != null && !request.isUseHistory()) {
             //duplicate record already exists in history
             response.setMessage("DUPLICATE_AQL_LOT_REACTIVATE");
             return response;
-        } else if (request.isIsNew() && sample != null && request.isUseHistory()) {
+        } else if(request.isIsNew() && sample != null && request.isUseHistory()) {
             //use history record ... which is the only option for using the same lot code
             sample.setrStatus("A");
             gAqlSampleDAO.saveOrUpdate(sample);
@@ -4758,7 +4672,7 @@ public class CommonCodeMaintService {
             gAqlSampleDAO.saveOrUpdate(extLetter);
         }
 
-        if (StringUtils.isEmpty(response.getMessage())) {
+        if(StringUtils.isEmpty(response.getMessage())) {
             GetSampleMethodToSampleSizeListRequestDTO requestResponse = new GetSampleMethodToSampleSizeListRequestDTO();
             requestResponse.setBusinessUnit(request.getBusinessUnit());
             requestResponse.setPlanCode(request.getPlanCode());
@@ -4785,7 +4699,7 @@ public class CommonCodeMaintService {
         CustomerTypeUpdateResponseDTO response = new CustomerTypeUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         ChCustomerType customerType = customerTypeDAO.getCustomerType(request.getCustomerType().getCustomerType(), businessUnitList);
-        if (customerType != null && request.isIsNew()) {
+        if(customerType != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_CUSTOMER_TYPE");
         } else {
             customerTypeDAO.saveOrUpdate(request.getCustomerType());
@@ -4805,7 +4719,7 @@ public class CommonCodeMaintService {
         EnvironmentUpdateResponseDTO response = new EnvironmentUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         ChEnvironment environment = chEnvironmentDAO.getEnvironment(request.getEnvironment().getEnvironment(), businessUnitList);
-        if (environment != null && request.isIsNew()) {
+        if(environment != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_ENVIRONMENT");
         } else {
             chEnvironmentDAO.saveOrUpdate(request.getEnvironment());
@@ -4825,7 +4739,7 @@ public class CommonCodeMaintService {
         EventLocationUpdateResponseDTO response = new EventLocationUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         ChEventLocation eventLocation = chEventLocationDAO.getEventLocation(request.getEventLocation().getEventLocation(), businessUnitList);
-        if (eventLocation != null && request.isIsNew()) {
+        if(eventLocation != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_EVENT_LOCATION");
         } else {
             chEventLocationDAO.saveOrUpdate(request.getEventLocation());
@@ -4845,7 +4759,7 @@ public class CommonCodeMaintService {
         SourceCodeUpdateResponseDTO response = new SourceCodeUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         ChSource chSource = chSourceDAO.getSourceCode(request.getSource().getSourceCode(), businessUnitList);
-        if (chSource != null && request.isIsNew()) {
+        if(chSource != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_SOURCE_CODE");
         } else {
             chSourceDAO.saveOrUpdate(request.getSource());
@@ -4865,7 +4779,7 @@ public class CommonCodeMaintService {
         ManufacturerSiteUpdateResponseDTO response = new ManufacturerSiteUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         ChManufacturerSite manufacturerSite = chManufacturerSiteDAO.getManufacturerSite(request.getManufacturerSite().getManufactureSite(), businessUnitList);
-        if (manufacturerSite != null && request.isIsNew()) {
+        if(manufacturerSite != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_MANUFACTURER_SITE");
         } else {
             chManufacturerSiteDAO.saveOrUpdate(request.getManufacturerSite());
@@ -4877,21 +4791,21 @@ public class CommonCodeMaintService {
     public List<String> getAllTablesName(String fieldName) {
 
         List<String> list = tablesNameDAO.getAllTablesName(fieldName);
-
+        
         return list;
     }
 //    public String saveCSVToDatabase(String fileName){
 //        tablesNameDAO.saveDataToDatabase(fileName);
 //        return "Success";
 //    }
-
+    
     public void cloneDataExport(CloneDataRequestDTO request) {
         List<String> tableList = tablesNameDAO.getAllTablesName(request.getFieldName());
         for (String tableName : tableList) {
             tablesNameDAO.generateCsvFile(tableName, request.getFieldName(), request.getFieldValue());
         }
     }
-    
+
     public void cloneDataImport(CloneDataRequestDTO request) {
         //create a map of the parent tables and fields
         Map<String, String> parentTables = new HashMap<String, String>();
@@ -4941,11 +4855,42 @@ public class CommonCodeMaintService {
         childTables.put("RI_SAMP_LEVEL_HIST", "RI_MASTER_PK", "RI_MASTER_PK");
         childTables.put("SR_VENDOR_LETTER_QM", "SR_VENDOR_LETTER_PK", "SR_VENDOR_LETTER_PK");
         
+        Map<String, String> sequenceOnlyTables = new HashMap<String, String>();
+        sequenceOnlyTables.put("G_DASHBOARD_USER_WEB", "G_DASHBOARD_USER_WEB_SEQ");
+        sequenceOnlyTables.put("G_NOTIFICATION", "G_NOTIFICATION_SEQ");
+        sequenceOnlyTables.put("G_TRANSACT_LOG", "G_TRANSACT_LOG_SEQ");
+        sequenceOnlyTables.put("NC_CUSTOM_DATA", "NC_CUSTOM_DATA_SEQ");
+        sequenceOnlyTables.put("SN_CUSTOM_DATA", "SN_CUSTOM_DATA_SEQ");
+        sequenceOnlyTables.put("SPC_CRITERIA_EXT", "SPC_CRITERIA_EXT_SEQ"); 
+        sequenceOnlyTables.put("SPC_CRITERIA_EXT_HIST", "SPC_CRITERIA_EXT_HIST_SEQ"); 
+        sequenceOnlyTables.put("SPC_WECO_RESULT", "SPC_WECO_RESULT_SEQ");
+        sequenceOnlyTables.put("SPC_WECO_SETUP", "SPC_WECO_SETUP_SEQ");        
+        
         MultiKeyMap oldNewDataMap = new MultiKeyMap();
         
-        tablesNameDAO.readCSVSaveToDatabse("RI_CRIT_ATTACH", "MWI", parentTables, childTables, oldNewDataMap);
-        tablesNameDAO.readCSVSaveToDatabse("DM_CATEGORY", "MWI", parentTables, childTables, oldNewDataMap);
-        tablesNameDAO.readCSVSaveToDatabse("DM_CATEGORY_EXT", "MWI", parentTables, childTables, oldNewDataMap);
+        String folderName = request.getFileLocation();
+        String businessUnit = request.getFieldValue();
+        
+        File folder = new File(folderName);
+        File[] listOfFiles = folder.listFiles();
+        Arrays.sort(listOfFiles);
+        
+        Boolean gSkillLevelOverrideExists = false;
+        File gSkillLevelOverrideFile = null;
+        String fileName = "";
+        
+        for (int i = 0; i < listOfFiles.length; i++) {
+            tablesNameDAO.readCSVSaveToDatabse(listOfFiles[i], businessUnit, parentTables, childTables, sequenceOnlyTables, oldNewDataMap, false);
+            fileName = listOfFiles[i].getName();
+            if ("G_SKILL_LEVEL_OVERRIDE.csv".equals(fileName)) {
+                gSkillLevelOverrideExists = true;
+                gSkillLevelOverrideFile = listOfFiles[i];
+    }
+        }
+        if ((gSkillLevelOverrideExists) && (gSkillLevelOverrideFile != null)) {
+            tablesNameDAO.readCSVSaveToDatabse(gSkillLevelOverrideFile, businessUnit, parentTables, childTables, sequenceOnlyTables, oldNewDataMap, true);            
+        }
+        
     }
 
     @Transactional
@@ -4972,10 +4917,10 @@ public class CommonCodeMaintService {
         RepairOrderUpdateResponseDTO response = new RepairOrderUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GRepairOrders repairOrder = gRepairOrdersDAO.getRepairOrders(request.getRepairOrderRecord().getRepairNumber(), businessUnits);
-        if (repairOrder != null && request.isIsNew()) {
+        if(repairOrder != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_REPAIR_ORDER");
         } else {
-            if (request.isIsNew()) {
+            if(request.isIsNew()) {
                 request.getRepairOrderRecord().setRStatus("A");
             }
             gRepairOrdersDAO.saveOrUpdate(request.getRepairOrderRecord());
@@ -4984,7 +4929,7 @@ public class CommonCodeMaintService {
 
         return response;
     }
-
+    
     public GTransactLogResponseListDTO getGTransactLog(GTransactLogRequestDTO req) {
         GTransactLogResponseListDTO response = new GTransactLogResponseListDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -5035,27 +4980,27 @@ public class CommonCodeMaintService {
 // return response;
     }
 
-    public RepairOrderCloseCheckResponseDTO checkRepairOrderClose(RepairOrderCloseCheckRequestDTO req) {
+    public RepairOrderCloseCheckResponseDTO checkRepairOrderClose(RepairOrderCloseCheckRequestDTO req){
         RepairOrderCloseCheckResponseDTO response = new RepairOrderCloseCheckResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         //Find List of workOrders with repairNumber
         List<GWorkOrders> woList = workOrderDAO.getGWorkOrderRepairNumList(req.getRepairNumber(), businessUnits);
-        for (GWorkOrders wo : woList) {
+        for(GWorkOrders wo : woList){
             WorkOrderCompleteRequest woCompReq = new WorkOrderCompleteRequest(wo.getBusinessUnit(), wo.getWorkOrder());
             WorkOrderCompleteResponse woCompResp = workOrderCompleteService.calculateWorkOrderComplete(woCompReq);
-            if (woCompResp.getCanClose().equals("N")) {
+            if(woCompResp.getCanClose().equals("N")){
                 response.setCanClose("N");
                 woCompResp.getResults().remove(0);
                 woCompResp.getResults().add(0, wo.getWorkOrder());
                 response.getResults().addAll(woCompResp.getResults());
-            }
+            } 
 
         }
-        if (response.getCanClose().equals("N")) {
+        if(response.getCanClose().equals("N")){
             response.getResults().add(0, "Cannot close this Repair Order due to verification issues on the following Work Orders: ");
         } else {
             response.getResults().add(0, "This Repair Order and associated Work Orders can be closed. ");
-        }
+        } 
         response.getResults().add(0, "Repair Order Close Verification results: ");
         return response;
     }

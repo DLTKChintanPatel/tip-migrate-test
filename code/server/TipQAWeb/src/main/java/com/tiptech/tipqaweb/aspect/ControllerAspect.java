@@ -1,3 +1,4 @@
+// LINT_TAG 91D9B832B4025245A9F9CF2DF54F13195DC5798E72CC72BD66D06C459BF88F47
 package com.tiptech.tipqaweb.aspect;
 
 /*
@@ -9,7 +10,6 @@ package com.tiptech.tipqaweb.aspect;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.Arrays;
-import java.util.Enumeration;
 import org.apache.commons.lang.builder.ReflectionToStringBuilder;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -21,7 +21,6 @@ import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.aspectj.lang.annotation.Pointcut;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 
@@ -30,7 +29,7 @@ import org.springframework.stereotype.Component;
  * @author SriHarsha
  */
 @Aspect
-@Component
+@Component(value = "ControllerAspect")
 public class ControllerAspect {
     
     Logger log = LogManager.getLogger(this.getClass());
@@ -53,7 +52,7 @@ public class ControllerAspect {
 	}
 
 	@Pointcut("within(org.learn.log..*)")
-	private void logAnyFunctionWithinResource() {
+	private void logAnyFunctionWithinResource() {//NOPMD
 	}
         
         //before -> Any resource annotated with @Controller annotation 

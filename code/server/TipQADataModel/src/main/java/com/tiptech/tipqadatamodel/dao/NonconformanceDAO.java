@@ -1,4 +1,4 @@
-// LINT_TAG A8C342F62F2A173249D18DBEF056CF0E26D9B9BB48CB8E167E65CE310D5AE587
+// LINT_TAG 4905DA1CB84D6DC3282D8FD72B9E388F719FBB5DD5DFAA79A1C88520DEDD508B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,6 +71,7 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Date;
 import static java.util.Objects.isNull;
+import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Query;
 import org.hibernate.SQLQuery;
@@ -373,6 +374,40 @@ public class NonconformanceDAO extends BaseDAO {
             }
             anNcline.setInvestigationMtsn(mtsn);
 
+            if(isNewRecord) {
+                session.save(anNcline);
+            } else {
+                session.update(anNcline);
+            }
+
+            BeanUtils.copyProperties(anNcline, nclineHist);
+            session.save(nclineHist);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+
+    public void saveNcLine(Ncline anNcline) throws IllegalAccessException, InvocationTargetException {
+        writeNcLine(anNcline, true);
+    }
+
+    public void updateNcLine(Ncline anNcline) throws IllegalAccessException, InvocationTargetException {
+        writeNcLine(anNcline, false);
+    }
+
+    private void writeNcLine(Ncline anNcline, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        NclineHist nclineHist = new NclineHist();
+
+        try {
             if(isNewRecord) {
                 session.save(anNcline);
             } else {
@@ -3214,5 +3249,51 @@ public class NonconformanceDAO extends BaseDAO {
        NcHoldRel ncHoldRel = (NcHoldRel) cr.uniqueResult();
        return ncHoldRel;
     }
+    
+ public List<Nonconform> getNcList(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
+      List<Nonconform> response = new ArrayList<>();
+      
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("SELECT *  \n");
+        sb.append("FROM nonconform n, nc_serial_master nsm  \n");
+        sb.append("WHERE n.business_unit = :businessUnit  \n");
+        sb.append("AND n.business_unit = nsm.business_unit  \n");
+        sb.append("AND  n.ncsn = nsm.ncsn  \n");
+        
+        if ( StringUtils.isNotEmpty( sn ) ) {
+          sb.append("AND nsm.sn = :sn  \n");  
+        }
+        if ( StringUtils.isNotEmpty( lotCode ) ) {
+          sb.append("AND nsm.lot_code = :lotCode  \n");  
+        } 
+        if ( StringUtils.isNotEmpty( heatCode ) ) {
+          sb.append("AND nsm.heat_code = :heatCode  \n");  
+        }
+        if ( StringUtils.isNotEmpty( dateCode ) ) {
+          sb.append("AND nsm.date_code = :dateCode  \n");  
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.addEntity(Nonconform.class);
+        query.setParameter("businessUnit", businessUnit);
+        
+        if ( StringUtils.isNotEmpty( sn ) ) {
+          query.setParameter("sn", sn);  
+        }
+        if ( StringUtils.isNotEmpty( lotCode ) ) {
+          query.setParameter("lotCode", lotCode);   
+        } 
+        if ( StringUtils.isNotEmpty( heatCode ) ) {
+          query.setParameter("heatCode", heatCode);   
+        }
+        if ( StringUtils.isNotEmpty( dateCode ) ) {
+          query.setParameter("dateCode", dateCode);   
+        }
+
+        response = query.list();
+        return response;
+    }
+
 
 }

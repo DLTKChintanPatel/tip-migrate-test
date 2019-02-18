@@ -1,4 +1,4 @@
-// LINT_TAG EFE56DC8A90200E9D60FCF0053F8BBD31C9B220A443D6DD1D4E55E6180F3981A
+// LINT_TAG 6F1186213FBD8C4F887D1BC017FBC01D61BED45446F2392AF727F41AB4D1209A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,10 +12,13 @@ import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationObject;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -39,6 +42,77 @@ public class TmPersonnelDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
+    
+    public List<PersonnelToSkillRelationObject> queryPersonnelToSkillRel(List<String> buList, QueryOptionsDTO qOptions, List<String> addCrit) {
+        StringBuilder sql = new StringBuilder( 1024 );
+        
+        List<SelectDTO> selects = qOptions.getSelects();
+        
+        sql.append("SELECT DISTINCT TM_PERSONNEL.PISN, \n");
+        sql.append("TM_PERSONNEL.PERSONNEL_ID, \n");
+        sql.append("TM_PERSONNEL.LOGINID, \n");
+        sql.append("TM_PERSONNEL.FIRSTNAME, \n");
+        sql.append("TM_PERSONNEL.FIRST_INITIAL, \n");
+        sql.append("TM_PERSONNEL.LASTNAME ,\n");
+        sql.append("TM_PERSONNEL_BUM.BUSINESS_UNIT, \n");
+        sql.append("TM_PERSONNEL_BUM.SUPERVISOR, \n");
+        sql.append("TM_PERSONNEL_BUM.DEPT_NUM, \n");
+        sql.append("TM_PERSONNEL.INSP_STAMP_ID");
+        // handle selection additions here
+        for ( SelectDTO s : selects ) {
+            sql.append(", \n");
+            sql.append(s.getDbField());
+            sql.append(" AS ");
+            sql.append(s.getSelectAs());
+        }
+        sql.append(" \n");
+        
+        sql.append("FROM TM_PERSONNEL \n");
+        sql.append("LEFT JOIN TM_PERSONNEL_BUM ON TM_PERSONNEL_BUM.PISN = TM_PERSONNEL.PISN \n");
+        for (String join : qOptions.getJoins()) {
+            sql.append(join);
+            sql.append("\n");
+        }
+        
+        sql.append("WHERE (1 = 1) \n");
+        for (String item : addCrit) {
+            sql.append(item);
+            sql.append("\n");
+        }
+        for (String crit : qOptions.getCriteria()) {
+            sql.append(crit);
+            sql.append("\n");
+        }
+        
+        String qStr = sql.toString();
+        logger.debug(qStr);
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(qStr);
+        
+        if(qStr.contains("buList")) {
+            query.setParameterList("buList", buList);
+        }
+        
+        Map<String, List> vars = qOptions.getLists();
+        for (String key : vars.keySet()) {
+            query.setParameterList(key, vars.get(key));
+        }
+        Map<String, Date> dates = qOptions.getDates();
+        for (String key : dates.keySet()) {
+            query.setParameter(key, dates.get(key));
+        }
+        
+        List<Object[]> queryResponse = query.list();
+        List<PersonnelToSkillRelationObject> result = new ArrayList<>();
+        
+        for (Object item[] : queryResponse) {
+            PersonnelToSkillRelationObject record = new PersonnelToSkillRelationObject(item);
+            result.add(record);
+        }
+        
+        return result;
+    }
     
     public PersonnelToSkillRelationQueryResponseDTO getPersonnelToSkillRelQueryResult (String businessUnit, String loginId, String personnelId, String firstName, String lastName, String departmentNumber, String supervisor, String skillLevel, Date dateSkillObtained, Date dateSkillExpires, String skillRequried, String designationAchieved, String documentAchieved, String appliesToAm, String appliesToNc, String appliesToCa, String appliesToRi, String appliesToGt, String appliesToSn, String appliesToIp, String appliesToTm, String rStatus ) {
         StringBuilder sb = new StringBuilder( 1024 );

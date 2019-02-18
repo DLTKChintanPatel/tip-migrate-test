@@ -22,7 +22,6 @@ public class TraceableIndenturedTreeView {
     //keys for indentured tree view
     private Long keyId;
     private Long parentId;
-    
     private Boolean hasNc;
     
     //snUpperLevel

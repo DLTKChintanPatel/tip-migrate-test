@@ -1,4 +1,4 @@
-// LINT_TAG 492F396F6B67FFADF7336CA5D46F7EDD96360E0D0ACB59920B3C03E71737A6B7
+// LINT_TAG F919EBA99B2DAE4C07D5667BF9F2C4FC95E98DACB2AD582C9511EB6FDD25C574
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +45,8 @@ import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumJob;
+import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationObject;
+import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassScheduleDTO;
@@ -59,6 +61,7 @@ import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterSaveUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.TmpersonnelJobDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.stringToSQLString;
 import com.tiptech.tipqaservices.dto.EmployeeToSkillRelationHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelRequestDTO;
@@ -585,7 +588,130 @@ public class TrainingManagementService {
         return trainingManagementDAO.updatetTmEscalation(request.getEscalation());
     }
     
+    private void applyModule(StringBuilder sql, QuerySpecificDTO curr) {
+        List<String> values = curr.getValues();
+        boolean first = true;
+        for( String val : values) {
+            if( !first ) {
+                sql.append("OR ");
+                first = false;
+            }
+            switch(val) {
+                case "AM":
+                    sql.append("G_INSP_SKILL_LEVEL.APPLIES_TO_AM = 'T' \n");
+                    break;
+                case "CA":
+                    sql.append("G_INSP_SKILL_LEVEL.APPLIES_TO_CA = 'T' \n");
+                    break;
+                case "GT":
+                    sql.append("G_INSP_SKILL_LEVEL.APPLIES_TO_GT = 'T' \n");
+                    break;
+                case "IP":
+                    sql.append("G_INSP_SKILL_LEVEL.APPLIES_TO_IP = 'T' \n");
+                    break;
+                case "NC":
+                    sql.append("G_INSP_SKILL_LEVEL.APPLIES_TO_NC = 'T' \n");
+                    break;
+                case "RI":
+                    sql.append("G_INSP_SKILL_LEVEL.APPLIES_TO_RI = 'T' \n");
+                    break;
+                case "SN":
+                    sql.append("G_INSP_SKILL_LEVEL.APPLIES_TO_SN = 'T' \n");
+                    break;
+                case "TM":
+                    sql.append("G_INSP_SKILL_LEVEL.APPLIES_TO_TM = 'T' \n");
+                    break;
+                default:
+                    break;                    
+            }
+        }
+    }
+    
+    private void specialPtoSHandlingJoins(QueryOptionsDTO qOptions) {
+        List<String> joins = qOptions.getJoins();
+        List<QuerySpecificDTO> specs = qOptions.getSpecialRequests();
+        for(QuerySpecificDTO entry : specs) {
+
+            switch(entry.getName()) {
+                case "SHAND_PER_SKILL_APPLYMODULE":
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN G_SKILLS_TO_EMP ")) {
+                        String join = "LEFT JOIN G_SKILLS_TO_EMP ON G_SKILLS_TO_EMP.PISN = TM_PERSONNEL_BUM.PISN AND G_SKILLS_TO_EMP.BUSINESS_UNIT = TM_PERSONNEL_BUM.BUSINESS_UNIT AND G_SKILLS_TO_EMP.R_STATUS = 'A'";
+                        joins.add(join);
+                    }
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN G_INSP_SKILL_LEVEL ")) {
+                        String join = "LEFT JOIN G_INSP_SKILL_LEVEL ON G_INSP_SKILL_LEVEL.SKILL_LEVEL = G_SKILLS_TO_EMP.SKILL_LEVEL AND G_INSP_SKILL_LEVEL.BUSINESS_UNIT = G_SKILLS_TO_EMP.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+    
+    private void specialPtoSHandling(QueryOptionsDTO qOptions) {
+        int critIdx = -1;
+        int specIdx = -1;
+        List<String> criteria = qOptions.getCriteria();
+        for(String crit : criteria) {
+            critIdx++;
+            if(!crit.contains("SHAND_")) {
+                continue;
+            }
+            specIdx++;
+            QuerySpecificDTO curr = qOptions.getSpecialRequests().get(specIdx);
+            StringBuilder sql = new StringBuilder(256);
+            if(!curr.isFirst()) {
+                sql.append(curr.getRelation());
+                sql.append(" ");
+            }
+            switch(crit) {
+                case "SHAND_PER_SKILL_APPLYMODULE":
+                    sql.append("(");
+                    applyModule(sql, curr);
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                default:
+                    logger.error("Unknown special handling request: " + crit);
+                    if ( "AND".equals(curr.getRelation()) ) {
+                        sql.append("(1 = 1)"); // don't cause AND to fail
+                    } else {
+                        sql.append("(1 <> 1)"); // don't cause OR to succeed
+                    }
+                    criteria.set(critIdx, sql.toString());
+                    break;
+            }
+        }
+        if(specIdx > -1) {
+            specialPtoSHandlingJoins(qOptions);
+        }
+    }
+    
     // Personnel TO Skill Relation
+    public PersonnelToSkillRelationQueryResponseDTO queryPersonnelToSkillRel(QueryRequestDTO req) throws Throwable {
+        PersonnelToSkillRelationQueryResponseDTO response = new PersonnelToSkillRelationQueryResponseDTO();
+        
+        List<String> buList = businessUnitService.getListOfCBUAndMBU();
+        
+        QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
+        
+        List<String> additionalCriteria = new ArrayList<>();
+        
+        // special handling at this time
+        if(!qOptions.getSpecialRequests().isEmpty()) {
+            specialPtoSHandling(qOptions);
+        }
+        
+        //String active = StringUtils.isNotEmpty(req.getrStatus()) ? req.getrStatus() : "A";
+        
+        List<PersonnelToSkillRelationObject> list = tmPersonnelDAO.queryPersonnelToSkillRel(buList, qOptions, additionalCriteria);
+        
+        response.setPersonnelToSkillRelList(list);
+        
+        return response;
+    }
+    
     public PersonnelToSkillRelationQueryResponseDTO getPersonnelToSkillRaltionQueryResult(PersonnelToSkillRelationQueryRequestDTO req){
         PersonnelToSkillRelationQueryResponseDTO result =  tmPersonnelDAO.getPersonnelToSkillRelQueryResult(req.getBusinessUnit(), req.getLoginId(), req.getPersonnelId(), req.getFirstName(), req.getLastName(), req.getDepartmentNumber(), req.getSupervisor(), req.getSkillLevel(), req.getDateSkillObtained(), req.getDateSkillExpires(), req.getSkillRequired(), req.getDesignatorAchieved(), req.getDocumentAchieved(), req.getAppliesToAm(), req.getAppliesToNc(), req.getAppliesToCa(), req.getAppliesToRi(), req.getAppliesToGt(), req.getAppliesToSn(), req.getAppliesToIp(), req.getAppliesToTm(), req.getrStatus());
         return result;
@@ -1034,6 +1160,31 @@ public class TrainingManagementService {
         }
         
         inspSkillLevelDAO.updateMutiplePersonnelToSkillRecords(gInspToSkillEmpList, histList);
+        return response;
+    }
+    
+    public TmClassListResponseDTO queryClassSchedule(QueryRequestDTO req) throws Throwable {
+        TmClassListResponseDTO response = new TmClassListResponseDTO();
+        
+        List<String> buList = businessUnitService.getListOfCBUAndMBU();
+        
+        QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
+        
+        List<String> additionalCriteria = new ArrayList<>();
+        
+        // no special handling at this time
+        
+        String active = StringUtils.isNotEmpty(req.getrStatus()) ? req.getrStatus() : "A";
+        
+        List<TmClassScheduleDTO> list = trainingManagementDAO. queryClassSchedule(active, buList, qOptions, additionalCriteria);
+        
+        for(TmClassScheduleDTO dto : list){
+            List<TmSchedulingDTO> scheduleResult= trainingManagementDAO.getTrainingScheduleQueryResult(dto.getTrainingClassSn(), dto.getSkillLevel(), dto.getBusinessUnit());
+            dto.setTmSchedulingDTO(scheduleResult);
+        }
+        
+        response.setTmClassScheduleDTO(list);
+        
         return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 2784F3129FBF5051C03141DEF94B7CBDF862F2E8F9C5434478A615B28B82E269
+// LINT_TAG 6D8A40EF3D66A914DB2F096855B698DDC54C57949B0255A49A8AB0866F0F5A47
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -708,7 +708,7 @@ public class GtMasterDAO extends BaseDAO {
         return newRec;
     }
     
-    public List<GtMasterDTO> queryGtMaster(List<String> buList, QueryOptionsDTO qOptions, String active) {
+    public List<GtMasterDTO> queryGtMaster(List<String> buList, QueryOptionsDTO qOptions, String active, String stockRoom, String toolType) {
         Session session = sessionFactory.getCurrentSession();
         
         List<SelectDTO> selects = qOptions.getSelects();
@@ -737,7 +737,12 @@ public class GtMasterDAO extends BaseDAO {
 
         sql.append( "WHERE GT_MASTER.BUSINESS_UNIT = :busUnit \n" );
         sql.append( "AND GT_MASTER.R_STATUS = :active \n" );
-        
+        if(!StringHelper.isNullorEmpty(stockRoom)) {
+            sql.append( "AND GT_MASTER.STOCK_ROOM = :stockRoom \n" );
+        }
+        if(!StringHelper.isNullorEmpty(toolType)) {
+            sql.append( "AND GT_MASTER.GTYPE = :toolType \n" );
+        }
         for(String crit : qOptions.getCriteria()) {
             sql.append(crit);
             sql.append("\n");
@@ -752,7 +757,12 @@ public class GtMasterDAO extends BaseDAO {
         if (sql.indexOf("buList") > 0) {
             query.setParameterList("buList", buList);
         }
-
+        if(!StringHelper.isNullorEmpty(stockRoom)) {
+            query.setParameter("stockRoom", stockRoom);
+        }
+        if(!StringHelper.isNullorEmpty(toolType)) {
+            query.setParameter("toolType", toolType);
+        }
         Map<String, List> vars = qOptions.getLists();
         for(String key : vars.keySet()) {
             query.setParameterList(key, vars.get(key));
