@@ -1,4 +1,4 @@
-// LINT_TAG A6D4201E06FF6CFEBA36EAB6A62193481CFC37AF8F3ECE83864F8CB2AB574338
+// LINT_TAG A5AAAD5919F7793B00708AE9AAA65E61CC705376C96D571DCAADCB989B1A85B5
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -10,7 +10,7 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
         super('tmPersonnelToSkillRelationList', dataService, tmpersonneltoskillrelationdomain,tmPersonnelToSkillRelationListService, $state, $stateParams, $q, $scope, $timeout);
 
         this.scope = $scope;
-        this.location =  $location;
+        this.location = $location;
         this.fromState = $stateParams.fromState;
         this.$state = $state;
         this.domain = tmpersonneltoskillrelationdomain;
@@ -28,7 +28,21 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
         this.firstLoad = true;
         this.multipleSelection = false;
 
+        this.queryArg = {
+            "queryType": 'TM_PTS',
+            "accessName": '',
+            "useDefault": true,
+            "loadFunction": this.performQuery,
+            "autoLoad": this.autoLoad,
+            "ctx": this
+        };
+
         var self = this;
+
+        $scope.$on('SEND_QB_PREP', function () {
+            $log.info("Broadcast for prep_querybuilder");
+            $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
+        });
 
         $scope.$on( 'tip:logout', () => {
             $log.info("tmPersonnelToSkillRelationList tip:logout");
@@ -184,6 +198,23 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
             activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.tmPersonnelToSkillRelationList );
         };
         return gridConfig;
+    }
+
+    performQuery(params) {
+        this.tmPersonnelToSkillRelationListService.queryPersonnelToSkillRel(params).then(data =>{
+            if(data.message){
+                this.warningMessage = data.message;
+                angular.element("#tmPersonnelToSkillRelationListWarningModal").modal("show")
+            }
+            else{
+                this.domain.clear();
+                // this.domain.headerFlagsReset();
+                this.domain.tmPersonnelToSkillRelGridData = data.personnelToSkillRelList;
+                this.domain.newQueryExecuted = true;
+                this.domain.modifiedCritRecord = null;
+                this.loadListData();
+            }
+        });
     }
 
     changeSelectedRow () {

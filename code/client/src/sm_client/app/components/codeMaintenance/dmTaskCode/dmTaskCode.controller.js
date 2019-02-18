@@ -4,40 +4,27 @@ import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class DMTaskCodeController extends CodeMaintenanceController {
-    constructor(dmtaskcodeservice, dataService, $state, dmtaskcodedomain, $stateParams, $q, $scope, messageDialogBoxService) {
-        super('dmTaskCode', dataService, dmtaskcodedomain, $state, $stateParams, $q, $scope, messageDialogBoxService);
-        this.domain = dmtaskcodedomain;
-        this.Scope = $scope.vm;
-        this.segmentScope = $scope;
+    constructor(name, dataService, dmTaskCodeDomain, dmTaskCodeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super(name, dataService, dmTaskCodeDomain, $state, $stateParams, $q, $scope, $timeout);
+        this.domain = dmTaskCodeDomain;
+        this.Scope = $scope;
+        this.$state = $state;
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.timeout = $timeout;
         this.userData = this.dataService.getUser().getUserData();
-        this.dmTaskCodeService = dmtaskcodeservice;
+        this.dmTaskCodeService = dmTaskCodeService;
         this.vari = this.dataService.returnLanguage();
-        if (this.userData.menuAccessMap.DMfrmGTaskCodes649) {
-            if (this.userData.menuAccessMap.DMfrmGTaskCodes649.accessType == "E") {
-                this.domain.viewOnly = false;
-                this.domain.createNewDisable = false;
-            } else if (this.userData.menuAccessMap.DMfrmGTaskCodes649.accessType == "V") {
-                this.domain.viewOnly = true;
-                this.domain.createNewDisable = true;
-            }
-        }
+
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
 
-        $log.info("StateParams:", $stateParams);
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
-            this.domain.viewOnly = false;
-        }else{
-            this.domain.viewOnly = true;
-        }
-        
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
             self.vari = self.dataService.returnLanguage();
         });
+
         $scope.$on('tip:logout', ( ) => {
             $log.info("OperationCodeController tip:logout");
             this.removeOrAddListeners(false);
@@ -52,181 +39,150 @@ class DMTaskCodeController extends CodeMaintenanceController {
             }
         });
 
-    }
-
-    triggerSave(){
-        this.segmentScope.$broadcast('SAVE_DATA');
-    }
-
-    saveData(record, memoText, textUpdated){
-       let param  = {
-        businessUnit: this.userData.businessUnit,
-        appliesToDM: record.appliesToDM,
-        taskPlanMtsn:561,
-        attachGrpTaskPlan:585,
-        taskCode: record.taskCode,
-        taskDesc: record.taskDesc,
-        isDeleted:false,
-        rstatus:"A",
-        taskPlanCompletion: record.taskPlanCompletion,
+        if(!this.$state.previousState.name.includes("app.dmtaskcode")){
+            this.domain.clear();
         }
 
-        this.dataService.updateDMTaskCode( param )
-            .then( data => {
-                $log.info( 'updateDMTaskCode: ', data );
-                if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_TASK_CODE" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_TASK_CODE);
-                        angular.element('#warningMess').modal('show');
-                    }else if( data.data.message == "ENTER_VALID_SKILL_LEVEL" ){
-                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].ENTER_VALID_SKILL_LEVEL);
-                        angular.element('#warningMess').modal('show');
-                    }else{
-                        this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
-                        angular.element('#warningMess').modal('show');
-                    }
-                } else {
-                    this.domain.currentSelectedRecord = data.data.taskRecord;
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.data.taskRecord );
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
-                    } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.data.taskRecord;
-                    }
-                    this.domain.saveCancel();
-                    this.segmentScope.$broadcast('RECORD_CHANGED');
-                }
-            } );
-        
+        this.setAccess();
+
     }
 
-    cancelData(){
-        if(this.domain.newRecord){
-            if(this.domain.currentSelectedRecord){
-                this.domain.saveCancel();
-                this.segmentScope.$broadcast('CANCEL_DATA');
-            }else{
-                this.domain.saveCancel();
-                this.navToQueryTab();
-            }
-        }else{
-            this.domain.saveCancel();
-            this.segmentScope.$broadcast('CANCEL_DATA');
+    setAccess() {
+        if(this.userData.menuAccessMap.DMfrmGTaskCodes649 && this.userData.menuAccessMap.DMfrmGTaskCodes649.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+            this.domain.isScreenReadOnly = false;
+        } else {
+            this.domain.isScreenReadOnly = true;
         }
-        
-    }
-
-    createNewSegment(){
-        this.domain.createRecord();
-        this.navToFormViewTab({'createData': true});
-        this.segmentScope.$broadcast('CREATE_DATA');
-    }
-
-    triggerDelete(){
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.updateRecord(this.domain.currentSelectedRecord, "A");
-    }
-            });
-        }
-
-    updateRecord(record, status) {     
-        let params = angular.copy(record);
-        params.isDeleted = true;
-        param.rstatus = status;
-        this.dataService.updateDMTaskCode( params )
-            .then( data => {
-                $log.info( 'updateDMTaskCode: ', data );
-                if ( !data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
-                }
-            } );
-    }
-
-    reactivateSegment(){
-
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.updateRecord(this.domain.currentSelectedRecord, "I");
-        }
-            } );
     }
 
     prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridDataResults.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.originalGridDataResults.length - 1;
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
+    }
+
+    disableNext() {
+        return this.domain.recordEdited || !this.domain.originalGridData.length || this.domain.currentRecordIndex == this.domain.originalGridData.length - 1;
+    }
+
+    disablePrev() {
+        return this.domain.recordEdited || !this.domain.originalGridData.length || !this.domain.currentRecordIndex;
+    }
+
+    disableAdd() {
+        return this.domain.recordEdited || this.userData.menuAccessMap.DMfrmGTaskCodes649 == null || this.userData.menuAccessMap.DMfrmGTaskCodes649.accessType != 'E';
+    }
+
+    disableDelete() {
+        return this.domain.recordEdited || this.domain.isScreenReadOnly;
+    }
+
+    disableSaveOrCancel() {
+        return !this.domain.recordEdited || this.domain.isScreenReadOnly;
+    }
+
+    disableReactivate() {
+        return this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
     }
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        this.segmentScope.$broadcast('RECORD_CHANGED');
+        this.setAccess();
+        this.Scope.$broadcast('RECORD_CHANGED');
     }
 
-    allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+    openDeleteConfirmModal() {
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSelectedRecord('I');
+                }
+            });
     }
 
-    allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+    deleteOrReactivateSelectedRecord(rStatus) {
+        let params = {
+            gtaskCode: {
+                ...this.domain.currentSelectedRecord,
+                rstatus: rStatus
+            },
+            businessUnit: this.userData.businessUnit,
+            isNew: false
+        };
+
+        this.dmTaskCodeService.updateSaveDmTaskCode(params).then(data => {
+            if (data.message) {
+                let warningMessage = data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.removeFromGrid();
+            }
+        });
     }
 
-    navToListTab(){
-        this.$state.go('app.dmtaskcode.dmtaskcodelist');
+    removeFromGrid() {
+        this.domain.originalGridDataResults.splice(this.domain.currentRecordIndex, 1);
+        this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item, this.domain.currentSelectedRecord));
+        if (this.domain.originalGridDataResults.length == 0) {
+            this.domain.currentRecordIndex = 0;
+            this.domain.currentSelectedRecord = {};
+        } else if (this.domain.currentRecordIndex == this.domain.originalGridDataResults.length) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
+        } else {
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
+        }
+        this.domain.createMapSource();
+        this.Scope.$broadcast('RECORD_CHANGED');
     }
 
-    navToQueryTab(){
-        this.$state.go('app.dmtaskcode.dmtaskcodequery');
+    createNewTaskCode() {
+        this.domain.recordEdited = true;
+        this.domain.newRecord = true;
+        this.Scope.$broadcast('RECORD_CHANGED');
+        this.$state.go('app.dmtaskcode.dmtaskcodeformview');
     }
 
-    navToFormViewTab(params){
-        this.$state.go('app.dmtaskcode.dmtaskcodeformview', params);
+    cancelChanges() {
+        this.clearFlags();
+        this.Scope.$broadcast('RECORD_CHANGED');
     }
 
+    clearFlags() {
+        this.domain.recordEdited = false;
+        this.domain.newRecord = false;
+    }
 
+    saveChanges() {
+        this.Scope.$broadcast('SAVE_CHANGES');
+    }
+
+    dataModified() {
+        this.domain.recordEdited = true;
+    }
 }
 
 export default DMTaskCodeController;

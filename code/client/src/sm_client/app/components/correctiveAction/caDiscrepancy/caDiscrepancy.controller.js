@@ -1,4 +1,4 @@
-// LINT_TAG 4AABAB943C99A56A6B911CCBB811FF3FE454BC39A6809DE960A6DB08E1908B9E
+// LINT_TAG A453722EF08CCF83B4B84A004BE952E714AFA5A9AD3EFFF22B4BC25349FDF04
 
 'use strict';
 import $log from 'hlog';
@@ -1470,6 +1470,31 @@ class caDiscrepancyController extends CorrectiveActionController {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
                     this.standardTextGridData = data.standardTexts;
+                    let params1 = {
+                        standardText: {
+                            businessUnit: this.userData.businessUnit,
+                            RStatus: 'A'
+                        },
+                        businessUnit: this.userData.businessUnit,
+                        rStatus: 'A'
+                    };
+                    this.caDiscrepancyService.getStandardTextList(params1).then(data1 => {
+                        if ( data1.message ) {
+                            this.$state.go( 'error', { "data": data1.message } );
+                        } else {
+                            for(let standardText of data1.standardTextList) {
+                                if (standardText.appliesToCaDiscrepancy == 'T') {
+                                    this.standardTextGridData.push({
+                                        messagenum: standardText.shortDesc,
+                                        standMessMtsn: standardText.standardTextMtsn,
+                                        attachmentGrp: standardText.attachmentGrp,
+                                        attachmentGrpTemmplate: standardText.attachmentGrpTemplate,
+                                        businessUnit: standardText.businessUnit
+                                    });
+                                }
+                            }
+                        }
+                    });
                     // this.domain.setCAList(this.caListGridData);
                 }
             } );

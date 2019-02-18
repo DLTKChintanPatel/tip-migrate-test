@@ -3,115 +3,122 @@
 import $log from 'hlog';
 import DMTaskCodeController from '../dmTaskCode.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from './../../../grid/grid.controller';
+import { 
+    getGridInstance, 
+    getToolBarConfig,
+    initGridStateStoring,
+    gridDoubleClick 
+} from './../../../grid/grid.controller';
 
 class DMTaskCodeListController extends DMTaskCodeController {
-    constructor(dmTaskCodeListService, dataService, $state, dmtaskcodedomain, $stateParams, $q, $scope, $location, $timeout, dmtaskcodeservice) {
-        super(dmTaskCodeListService, dataService, $state, dmtaskcodedomain, $stateParams, $q, $scope)
+    constructor(dmTaskCodeListService, dataService, $state, dmTaskCodeDomain, $stateParams, $q, $scope, $timeout, $location, dmTaskCodeService, messageDialogBoxService) {
+        super('dmTaskCodeList', dataService, dmTaskCodeDomain, dmTaskCodeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.dmTaskCodeListService = dmTaskCodeListService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.dmTaskCodeService = dmtaskcodeservice;
-        this.domain = dmtaskcodedomain;
 
-        this.gridListContainer = 'gridListContainer';
-        this.gridListConfig = this.getListGridConfigs(this);
+        this.taskCodeGridContainer = this.enums.TASK_CODE_GRID_CONTAINER;
+        this.taskCodeGridGenericName = this.enums.TASK_CODE_GRID_GENERIC_NAME;
 
         let self = this;
 
-        this.routingListGridData = []
-        if(this.domain.originalGridData){
-            this.routingListGridData = this.domain.originalGridData;
-        }
-
-        $scope.$on( 'RECORD_CHANGED', function ( ) {
-            self.updateGridRow();
-        } );
-        $scope.$on( 'DELETE_DATA', function ( ) {
-            self.updateGridRow();
-        } );
-
+        $scope.$on('RECORD_CHANGED', function (event, arg) {
+            self.changeSelectedRow();
+        });
+        this.domain.createMapSource();
+        this.loadData();
     } 
 
-    updateGridRow(){
-        let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false );
+    loadData(){
+        this.taskCodeGridConfig = this.getListGridConfigs(this);
     }
 
-    getListGridConfigs (self) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns( this.vari[0] );
+    changeSelectedRow(){
+        let dataGrid = getGridInstance(this.taskCodeGridContainer);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+    }
+
+    getListGridConfigs(self){
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.dmTaskCodeListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'row'
+        gridConfig.export = {
+            enabled: true
         };
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
-            var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
-                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        };
+        gridConfig.height = 500;
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(self.taskCodeGridContainer);
+
+            if (this.domain.originalGridData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = dataGrid.getDataSource().sort();
+
+                let lastSelectedRow = self.domain.currentSelectedRecord;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                    e.component.selectRowsByIndexes(0);
+                    self.taskCodeRowData = e.component.getSelectedRowsData(0)[0];
+                    if (self.taskCodeRowData) {
+                        this.domain.currentSelectedRecord = self.taskCodeRowData
+                    }
+                } else if (lastSelectedRow) {
+                    this.changeSelectedRow();
+                }
+
+                self.domain.mapSource.filter(filter ? filter : null);
+                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.originalGridDataResults = self.domain.mapSource.store()._array;
+
+                if (filter || sortOptions) {
+                    self.domain.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.originalGridDataResults = items;
+                            if (!self.domain.firstLoad) {
+                                self.domain.currentRecordIndex = 0;
+                                self.setRecord(self.domain.originalGridDataResults[self.domain.currentRecordIndex]);
+                                self.changeSelectedRow();
+                            } else {
+                                self.domain.firstLoad = false;
+                            }
+                        });
                 }
             }
+            this.setAccess();
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.taskCodeGridContainer, self.taskCodeGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.taskCodeGridContainer, self.taskCodeGridGenericName, self.gridConfigList, self.vari[0]);
         };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+        gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {
                 this.$state.go('app.dmtaskcode.dmtaskcodeformview');
             } else {
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
-                self.domain.currentSelectedRecord = e.data;
+                this.domain.currentSelectedRecord = e.data
+                this.setAccess();
+                this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
+                this.changeSelectedRow();
             }
         };
+
         return gridConfig;
     }
-
-    getListGridColumns(lang){
-        let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'taskCode',
-                caption: lang.TASK_CODE
-            },
-            {            
-                alignment: 'center',
-                dataField: 'taskDesc',
-                caption: lang.DESCRIPTION
-            },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToDM',
-                caption: lang.APPLIES_TO_DM
-            },
-            {            
-                alignment: 'center',
-                dataField: 'taskPlanCompletion',
-                caption: lang.TASK_COMPLETION
-            },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            }
-        ]
-        return columns;
-    }
-  
 }
 
 export default DMTaskCodeListController;

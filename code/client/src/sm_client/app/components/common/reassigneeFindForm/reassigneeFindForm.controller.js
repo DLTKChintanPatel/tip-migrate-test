@@ -1,4 +1,4 @@
-// LINT_TAG 5203D589CCB1E27C91D5DB74257C084182B385A8DAE2C24C442A822BB1C7B997
+// LINT_TAG 76A6DE53C9197EF6F2A32BBE238998240ED123402A88317496303184E690DF8F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -52,7 +52,7 @@ class ReassigneeFindFormController {
 
     findAssigneeModalClickCancel() {
         angular.element('#findAssigneeModel').modal('hide');
-        if ((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen == "NC_APPROVALS") || (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM") || (fromModuleScreen == "DM_VOID_DOCUMENT")) {
+        if ((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen == "NC_APPROVALS") || (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM") || (fromModuleScreen == "DM_VOID_DOCUMENT") || ((fromModuleScreen == "CH_APPROVALS"))) {
             angular.element('#reassignModel').modal('hide');
         }
         else {

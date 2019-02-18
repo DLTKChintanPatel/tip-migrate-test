@@ -5,8 +5,8 @@ import DMTaskCodeController from './../dmTaskCode.controller'
 import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
 class DMTaskCodeQueryController extends DMTaskCodeController {
-    constructor(dmTaskCodeQueryService, dataService, $state, dmtaskcodedomain, $stateParams, $q, $scope, $location, $timeout, dmtaskcodeservice) {
-        super(dmTaskCodeQueryService, dataService, $state, dmtaskcodedomain, $stateParams, $q, $scope)
+    constructor(dmTaskCodeQueryService, dataService, $state, dmTaskCodeDomain, $stateParams, $q, $scope, $timeout, $location, dmTaskCodeService, messageDialogBoxService) {
+        super('dmTaskCodeQuery', dataService, dmTaskCodeDomain, dmTaskCodeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -14,8 +14,8 @@ class DMTaskCodeQueryController extends DMTaskCodeController {
         this.fromState = $stateParams.fromState;
         this.dmTaskCodeQueryService = dmTaskCodeQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.dmTaskCodeService = dmtaskcodeservice;
-        this.domain = dmtaskcodedomain;     
+        this.dmTaskCodeService = dmTaskCodeService;
+        this.domain = dmTaskCodeDomain;     
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
@@ -24,29 +24,32 @@ class DMTaskCodeQueryController extends DMTaskCodeController {
 
     clearQuery(){
         $log.info( 'clearQuery' );
-        this.domain.queryData = [];
+        this.domain.queryData = {
+            active: true
+        }
     }
 
     queryData(){
         $log.info( 'queryData' );
         let params = {
-            dmTaskCode: this.domain.queryData.dmTaskCode,
+            taskCode: this.domain.queryData.taskCode,
             taskDesc: this.domain.queryData.taskDesc,
             appliesToDM: this.domain.queryData.appliesToDM,
-            rStatus: this.domain.active == true ? "A" : "I",
+            rstatus: this.domain.queryData.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
-            taskPlanCompletion: this.domain.queryData.appliesToDM
+            taskPlanCompletion: this.domain.queryData.exportType
         };
         this.dataService.getDMTaskCode( params )
             .then( data => {
                 $log.info( 'getTaskCodeList: ', data );
                 if ( data.data.message ) {
-                    this.scope.$emit("SET_WARNING_MESS",data.data.message);
-                    angular.element('#warningMess').modal('show');
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.data.dmTaskCodeList;
-                    this.domain.currentRecordIndex = null;
-                    this.domain.currentSelectedRecord = null;
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.domain.createMapSource();
                     this.$state.go('app.dmtaskcode.dmtaskcodelist');
                 }
             } );

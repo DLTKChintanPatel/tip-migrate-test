@@ -4,8 +4,8 @@ import $log from 'hlog';
 import DMTaskCodeController from './dmTaskCode.controller';
 
 class DMTaskCodeStateController extends DMTaskCodeController{
-      constructor(dataService, dmtaskcodedomain, dmtaskcodeservice, $state, $stateParams, $q, $scope, $timeout){
-        super('dmtaskcode', dataService, dmtaskcodedomain, dmtaskcodeservice, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dataService, dmTaskCodeDomain, dmTaskCodeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+        super('dmTaskCode', dataService, dmTaskCodeDomain, dmTaskCodeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
     }   
