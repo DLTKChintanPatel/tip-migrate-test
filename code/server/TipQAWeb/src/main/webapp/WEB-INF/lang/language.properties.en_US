@@ -9334,3 +9334,5 @@ AUTO_LINK = Auto-Link
 ASSOCIATED_KEYS = Associated Keys
 DUPLICATE_DM_DOCUMENT = Duplicate Dm Document
 PLEASE_ENTER_A_TASK_CODE_BEFORE_CONTINUING = Please enter a valid Task Code before continuing
+ENTER_VALID_PRODUCT_SUB_GROUP = Enter Valid Product Sub Group
+DUPLICATE_CH_TYPE_TO_PRODUCT_SUB_GROUP_REL = A duplicate CH Type to Product Sub Group Relationship already exists in the database. Please re-enter.
