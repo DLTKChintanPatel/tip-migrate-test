@@ -1,4 +1,4 @@
-// LINT_TAG DFD2F8EDFD1C5DC0CCDFA9B4081A35223C936B2BC6568D18EBA05A4EAF9FE6DC
+// LINT_TAG 6627C35E069F8F2E28A0B3FA51C0FAB468CFE281C71CAD7E5D5CF7E901ACEA9C
 'use strict';
 import $log from 'hlog';
 
@@ -35,6 +35,7 @@ class ChTypeDomain {
         this.sourceCodes = null;
         this.customerTypes = null;
         this.eventLocations = null;
+        this.ncTypes = null;
     }
 
     updateChTypeGridData() {

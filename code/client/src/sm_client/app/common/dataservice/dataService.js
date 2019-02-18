@@ -1,4 +1,4 @@
-// LINT_TAG E9E244E8A0AB9F20DE24DD3A19A71EF76B379307C3B29A384F654D8AAD32A61D
+// LINT_TAG F4E83877015B4536A329F2774A8DFACBEDBDC2F4D276DDCA1EEE50D7C4343AE3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2304,6 +2304,10 @@ class DataService {
 
     saveUpdateChTypeToApprovalGroup(params) {
         return this.doPut('ch/saveUpdateChTypeToApprovalGroup', params);
+    }
+
+    getNcTypeListForChildrenAndParentBU(params) {
+        return this.doPut('nc/getNcTypeListForChildrenAndParentBU', params);
     }
 
     deleteChTypeToApprovalGroup(params) {

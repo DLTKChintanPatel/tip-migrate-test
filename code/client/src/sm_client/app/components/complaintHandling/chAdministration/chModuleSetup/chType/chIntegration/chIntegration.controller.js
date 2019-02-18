@@ -1,4 +1,4 @@
-// LINT_TAG 51DD6A570E557F9ACD1BA2157C5751BEBB988985A93BBC59D84B9F45AEFF6D63
+// LINT_TAG F6CC26FD7E27563D057EC5F0DE1148AC704165A8404BF6BC0B4B3329D66DCAC8
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../chType.controller'
@@ -12,8 +12,23 @@ class ChIntegrationController extends ChTypeController {
         this.chIntegrationService = chIntegrationService;
         this.parentScope = $scope.$parent.$parent;
         let self = this;
-        //TODO: Need to change this by server side data
-        this.ncTypeOptions = ['', 'CR', 'DS', 'LS', 'L1', 'L3', 'TS', 'UI'];
+        this.loadNcTypes();
+    }
+
+    loadNcTypes() {
+        if(!this.domain.ncTypes) {
+            let params = {
+                businessUnit: this.userData.businessUnit
+            }
+            this.chIntegrationService.getNcTypeListForChildrenAndParentBU(params).then(data => {
+                if(data.message) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.ncTypes = data.ncTypeList.map(item => item.typeCode);
+                }
+            })
+        }
     }
 }
 
