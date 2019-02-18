@@ -16,6 +16,10 @@ public class SkillRelationListByPersonnelCommonRequestDTO extends BaseDTO{
     private long pisn;
     private String businessUnit;
     private String skillLevel;
+    private String personnelId;
+    private String loginId;
+    private String newLoginId;
+    private boolean includeHistory;
 
     public long getPisn() {
         return pisn;
@@ -40,6 +44,40 @@ public class SkillRelationListByPersonnelCommonRequestDTO extends BaseDTO{
     public void setSkillLevel(String skillLevel) {
         this.skillLevel = skillLevel;
     }
+
+    public String getPersonnelId() {
+        return personnelId;
+    }
+
+    public void setPersonnelId(String personnelId) {
+        this.personnelId = personnelId;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public String getNewLoginId() {
+        return newLoginId;
+    }
+
+    public void setNewLoginId(String newLoginId) {
+        this.newLoginId = newLoginId;
+    }
+
+    public boolean isIncludeHistory() {
+        return includeHistory;
+    }
+
+    public void setIncludeHistory(boolean includeHistory) {
+        this.includeHistory = includeHistory;
+    }
+    
+    
     
     @Override
     public boolean validate() throws Exception {
