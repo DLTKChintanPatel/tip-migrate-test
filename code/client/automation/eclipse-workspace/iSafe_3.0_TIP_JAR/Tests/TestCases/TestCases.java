@@ -2565,6 +2565,23 @@ public class TestCases {
 		TestEnd();
 	}
 	
+	@Test(alwaysRun = true)
+	public void SM_REQN_1570(Method method) {
+
+		TestStart(method.getName());
+		SM_REQN_1570 sM_REQN_1570 = new SM_REQN_1570(obj);
+		sM_REQN_1570.login();
+		for (int i = 0; i < sM_REQN_1570.iterationCount.size(); i++) {
+			
+			sM_REQN_1570.dataRowNo = Integer.parseInt(sM_REQN_1570.iterationCount.get(i).toString());
+			sM_REQN_1570.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			sM_REQN_1570.sM_REQN_1570();
+		}
+		obj.testFailure = sM_REQN_1570.testFailure;
+		sM_REQN_1570.logout();
+		TestEnd();
+	}
 	
 	@Test(alwaysRun = true)
 	public void SM_REQN_1461(Method method) {

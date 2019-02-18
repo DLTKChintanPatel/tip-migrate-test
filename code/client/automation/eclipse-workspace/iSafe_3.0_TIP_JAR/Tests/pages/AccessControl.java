@@ -2235,6 +2235,26 @@ public void verifyDateFieldisDisplayed(String fieldName) {
 
 }
 
+public void verifyButtonisDisabledInSM(String fieldLabel, String id) {
+	try
+	{
+	String buttonPath ="Label input#xpath=//span[@class='glyphicon glyphicon-plus']";
+
+	String buttonDisabled = findWebElement(buttonPath).getAttribute("disabled");
+	
+	if (buttonDisabled.equalsIgnoreCase("disabled")||buttonDisabled.equals("true")) {
+		testStepPassed(buttonPath + " button is disabled.");
+	} else {
+		testStepFailed(buttonPath + " button is not disabled.");
+		testStepInfo(buttonDisabled + " button is disabled.");
+	}
+}
+	catch (Exception e) {
+		testStepFailed("Validate Add button functionality failed.ERROR :" + e.getClass());
+		e.printStackTrace();
+	}
+}
+
 public void verifyDataIsAlreadyExist(String headerName, String expectedResult, String id, String button) {
 	String actualResult = null;
 	try {
@@ -2262,6 +2282,8 @@ public void verifyDataIsAlreadyExist(String headerName, String expectedResult, S
 		e.printStackTrace();
 	}
 }
+
+
 
 
 }

@@ -48,9 +48,9 @@ public class SM_REQN_1464 extends ApplicationKeywords {
 		//clickOnButton("Find");
 		//waitTime(20);
 		clickOnTab("Supplier Recovery");
-		supplierMaster.manipulationAdd("glyphicon glyphicon-plus");
-		supplierMaster.manipulationDelete("glyphicon glyphicon-minus");
-		supplierMaster.manipulationEdit("glyphicon glyphicon-remove");
+		supplierMaster.verifyAddButtonisNotDisplayed("glyphicon glyphicon-plus");
+		supplierMaster.verifyRemoveButtonisNotDisplayed("glyphicon glyphicon-minus");
+		supplierMaster.verifyEditButtonisNotDisplayed("glyphicon glyphicon-remove");
 		
 
 	

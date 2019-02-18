@@ -73,11 +73,13 @@ public class SM_REQN_2019 extends ApplicationKeywords {
 		
 		SupplierManagement.navigatetoSpecificTabinSupplyManagement("Associated Sub-tiers");
 		
+		SupplierManagement.existingdatacheck("Supplier Name", "Tier", "SMListParentId");
+
+		
 		verifytheSpecifiedTabisSelectedandinActiveState("Associated Sub-tiers");
 		
 		SupplierManagement.verifyOtherThan1TierUserCouldNotabletoDeleteOtherTiers("1");
 		
-		SupplierManagement.existingdatacheck("Supplier Name", "Tier", "SMListParentId");
 		
 		logout();
 		

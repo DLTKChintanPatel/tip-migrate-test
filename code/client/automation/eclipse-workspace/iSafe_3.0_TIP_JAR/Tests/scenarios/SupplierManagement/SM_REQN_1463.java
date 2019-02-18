@@ -7,6 +7,7 @@ import pages.AccessControl;
 import pages.Administration;
 import pages.Setup;
 import pages.SupplierManagementModule.SupplierManagement;
+import pages.SupplierManagementModule.SupplierMaster;
 import pages.SupplierManagementModule.GeneralTabPage;
 import pages.Login_Logout;
 
@@ -52,7 +53,7 @@ public class SM_REQN_1463 extends ApplicationKeywords {
 		supplierManagement.clickOnSuppilerMasterExistingRow("Supplier Name", suppilerName, "smListGridContainer");
 		clickOnTab("Supplier Recovery");
 		supplierManagement.navigatedTabCheck("Supplier Recovery");  
-		administration.clickOnelipseIcon("CA Number", "right");
+		supplierManagement.clickOnelipseIcon("CA Number", "right","gridContainer");
 
 
 

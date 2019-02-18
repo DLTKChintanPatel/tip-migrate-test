@@ -814,7 +814,8 @@ public void verifytierdata(String value, String suppliername, String tireHeaderN
 	public void verifyOtherThan1TierUserCouldNotabletoDeleteOtherTiers(String expectedNo) 
 	{
 		int noexpectedNo = Integer.parseInt(expectedNo);
-
+		
+		
 		clickOnSpecialElement(btn_supplierAssociatedTierCategory_New);
 
 		clickOnSpecialElement(btn_supplierAssociatedTierPage_Results_QueryTab_Query);
@@ -825,7 +826,7 @@ public void verifytierdata(String value, String suppliername, String tireHeaderN
 
 		waitForElementFast2("//div[contains(@class,'footer-button')]//button[contains(text(),'Save')]", 20);
 
-		List<WebElement>results = driver.findElements(By.xpath("//tr[contains(@class,'header-row')]//td[contains(@title,'Tier')]//following::tr//td[2]"));
+		List<WebElement>results = driver.findElements(By.xpath("//div[contains(@id,'SMListParentId')]//tr[contains(@class,'dx-data-row')]//td[2]"));
 
 		int resultsCount = results.size();
 
@@ -853,7 +854,7 @@ public void verifytierdata(String value, String suppliername, String tireHeaderN
 			}
 		}
 
-		clickOn(btn_supplierAssociatedTierCategory_Delete);
+		//clickOn(btn_supplierAssociatedTierCategory_Delete);
 	}
 
 	
@@ -2267,7 +2268,34 @@ public void supplierRecoverytextbox() {
 	
 }
 
+public void clickOnelipseIcon(String headerName, String style, String id) {
+	String elipseIcon = null;
+	String table = "Table#xpath=//div[@id='"+id+"']";
+	int coloumnheaderIndex = getTableColumnIndex(table, tableHeader, headerName);
+	elipseIcon = "Right Scope#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-header-row')]//td[" + coloumnheaderIndex + "]//div[contains(@style,'" + style + "')]";
+	if (isElementDisplayed(elipseIcon)) {
+		clickOn(elipseIcon);
+	} else {
+		testStepFailed("No element is present");
+	}
+}
 
+public void clickonAccessDropdownOption(String dropdownValue) {
+	String actualResult = null;
+	try {
+		
+			actualResult = "Dropdown Value#xpath=//select[@ng-model='vm.defaultAccessType']/option[@label='"+dropdownValue+"']";
+			if (isElementDisplayed(actualResult)) {
+				clickOn(actualResult);
+				testStepPassed(dropdownValue + " is Dropdown Option is clicked");
+			} else {
+				testStepFailed("The field is already contains some data");
+			}
+		
+	} catch (Exception e) {
+		testStepFailed("Validate dropdown functionality failed.ERROR :" + e.getClass());
+		e.printStackTrace();
+	}
 
-	
+}
 }
