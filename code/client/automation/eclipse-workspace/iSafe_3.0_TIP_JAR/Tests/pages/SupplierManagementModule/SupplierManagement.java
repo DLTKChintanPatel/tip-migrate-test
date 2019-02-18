@@ -1238,8 +1238,9 @@ public void associatesubtierscheck(String Value) {
 		}
 		catch(Exception e)
 		{
-			System.out.println(e);
-			testStepFailed("Failed to select Yes/No");		}
+			e.printStackTrace();
+//			testStepFailed("Failed to select Yes/No");		
+			}
 	}
 
 	public void singleClickOnSuppilerMasterExistingRow(String headerName, String expectedResult, String id) {
