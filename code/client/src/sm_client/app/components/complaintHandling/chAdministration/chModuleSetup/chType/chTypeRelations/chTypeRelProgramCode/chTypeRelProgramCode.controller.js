@@ -1,4 +1,4 @@
-// LINT_TAG 139C31E43B360DA59FB71B6D9AB5AB4B7F717FB226419F3401C6DDB8606BF034
+// LINT_TAG 50F9EB96B2976FA197D4B8E3D79B1ED60106D09F503FEEB4E1448CE7E623A36C
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -143,7 +143,7 @@ class ChTypeRelProgramCodeController extends ChTypeController {
                             container.append(`${""} `);
                         }
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openProgramFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openProgramFindForm(${options.rowIndex})" capitalize="true"></i>`)(self.scope));
                         }
                     };
                     col.validationRules = [
@@ -194,7 +194,7 @@ class ChTypeRelProgramCodeController extends ChTypeController {
         openProgramFindForm(this, null, this.selectMultipleRelation);
     }
 
-    programCodeFindFormGridMutipleClickOK(selectedRows) {
+    programFindFormGridClickOK(selectedRows) {
         if(this.selectMultipleRelation) {
             if(selectedRows && selectedRows.length > 0) {
                 let exist = selectedRows.some(item => this.gridData.some(item2 => item2.programCode == item.programCode));
@@ -216,7 +216,7 @@ class ChTypeRelProgramCodeController extends ChTypeController {
                         }
                     });
                     let params = {
-                        chTypeToSourceList: relationList,
+                        chTypeToProgramList: relationList,
                         businessUnit: this.userData.businessUnit
                     };
                     this.saveRelations(params)
@@ -231,15 +231,6 @@ class ChTypeRelProgramCodeController extends ChTypeController {
             }
         }
         angular.element('#programQuery').modal('hide');
-    }
-
-    programCodeFindFormGridClickOK(selectedRow) {
-        if(selectedRow && selectedRow.programCode) {
-            this.selectedRelation.programCode = selectedRow.programCode;
-            this.selectedRelation.origBusinessUnit = selectedRow.businessUnit;
-            this.selectedRelation.description = selectedRow.causeLongDesc;
-            this.domain.relationDataEdited = true;
-        }
     }
 
     addRelation() {
@@ -330,7 +321,7 @@ class ChTypeRelProgramCodeController extends ChTypeController {
 
     deleteRelation() {
         let params = {
-            chTypeToCause: this.selectedRelation,
+            chTypeToProgram: this.selectedRelation,
             businessUnit: this.selectedRelation.businessUnit
         }
 
