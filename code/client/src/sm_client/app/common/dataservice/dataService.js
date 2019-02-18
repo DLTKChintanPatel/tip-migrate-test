@@ -1,4 +1,4 @@
-// LINT_TAG B38D40E82C5409F02DB87AACCBD6EEB964A512ADC8505D175BD498ACD81B8A9C
+// LINT_TAG 3FD739E309C04476D8174F7E73D127ACBE5805FF532B3866E307E3E8225BFD19
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2272,6 +2272,18 @@ class DataService {
 
     deleteChTypeToProductGroup(params) {
         return this.doPut('ch/deleteChTypeToProductGroup', params);
+    }
+
+    getChTypeToProductSubGroupList(params){
+        return this.doPut('ch/getChTypeToProductSubgroupList', params);
+    }
+
+    saveUpdateChTypeToProductSubGroup(params){
+        return this.doPut('ch/saveUpdateChTypeToProductSubgroup', params);
+    }
+
+    deleteChTypeToProductSubGroup(params){
+        return this.doPut('ch/deleteChTypeToProductSubgroup', params);
     }
 
     getChTypeToProgramList(params) {

@@ -1,8 +1,10 @@
+// LINT_TAG CDF7DF7DB82793715B2CF94A6EBB38694B62E19D6A1F72BA9D389FDF9CAA9A95
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
+var multiSelect = false;
 
 //TODO Not used as of 4/6/2018, remove this all if still not used in a year.
 
@@ -20,8 +22,8 @@ class ProductSubGroupFindFormController{
     initialize(){
         this.productSubGroupListGridConfig = this.getProductSubGroupListGridConfig();
         this.productSubGroupListGridData = [];
-        this.findForm ={}
-        this.isOKDisabled = false
+        this.findForm ={};
+        this.isOKDisabled = false;
     }
 
     isNullOrEmpty(field){
@@ -35,8 +37,8 @@ class ProductSubGroupFindFormController{
         angular.element('#fprodsubgrpResult').trigger('click');
         this.productSubGroupListGridData = [];
         let params ={
-            description: this.findForm.description,
             productGroup: this.findForm.productSubGroup,
+            description: this.findForm.productSubgroupDesc,
             businessUnit: this.userData.businessUnit
         }
         this.dataService.getProductSubGroupList(params).then(data =>{
@@ -47,6 +49,7 @@ class ProductSubGroupFindFormController{
             }
             else{
                 this.productSubGroupListGridData = data.data.productSubGroup;
+                this.isOKDisabled = false;
                 if(!this.productSubGroupListGridData || !(this.productSubGroupListGridData.length > 0) ){
                     this.isOKDisabled = true
                 }
@@ -70,6 +73,11 @@ class ProductSubGroupFindFormController{
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
             superOnContentReady(e);  
+            if(multiSelect){
+                getGridInstance(this.productSubGroupListGridContainer).option('selection.mode', 'multiple');
+            } else{
+                getGridInstance(this.productSubGroupListGridContainer).option('selection.mode', 'single');
+            }
             var dataGrid = getGridInstance(this.productSubGroupListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -109,7 +117,7 @@ class ProductSubGroupFindFormController{
     clickProductSubGroupOkFunction(){
         let dataGrid = getGridInstance(this.productSubGroupListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.productSubGroupFindFormGridClickOK(selectedRows)
+        parentScope.productSubGroupFindFormGridClickOK(selectedRows);
         
     }
 
@@ -124,9 +132,19 @@ class ProductSubGroupFindFormController{
 
 }
 
-export function openProductSubGroupFindForm(pageScope){
+export function openProductSubGroupFindForm(pageScope, selectionModeMultiple){
     angular.element('#fprodsubgrpQuery').trigger('click');
     parentScope = pageScope;
+
+    if(selectionModeMultiple){
+        if(selectionModeMultiple == true){
+            multiSelect = true;
+        } else{
+            multiSelect = false;
+        }
+    } else{
+        multiSelect = false;
+    }
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
 }
 

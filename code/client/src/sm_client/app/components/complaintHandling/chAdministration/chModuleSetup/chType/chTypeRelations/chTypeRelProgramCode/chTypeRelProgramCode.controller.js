@@ -1,4 +1,4 @@
-// LINT_TAG 50F9EB96B2976FA197D4B8E3D79B1ED60106D09F503FEEB4E1448CE7E623A36C
+// LINT_TAG 4A62D14396A2ADC64B295A1D69F83F4563EA9FAFC6CC0C7AFD9819251C86E0CC
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -143,7 +143,7 @@ class ChTypeRelProgramCodeController extends ChTypeController {
                             container.append(`${""} `);
                         }
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openProgramFindForm(${options.rowIndex})" capitalize="true"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openProgramFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.validationRules = [
@@ -162,7 +162,7 @@ class ChTypeRelProgramCodeController extends ChTypeController {
             if (e.dataField == "programCode") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
-                    e.row.data.programCode = args.value;
+                    e.row.data.programCode = args.value.toUpperCase();
                     self.domain.relationDataEdited = true;
                 };
             }
