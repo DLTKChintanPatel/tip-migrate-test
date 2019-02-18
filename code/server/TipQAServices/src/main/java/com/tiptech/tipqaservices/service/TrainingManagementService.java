@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevelAudit;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.GSkillsToEmpHist;
 import com.tiptech.tipqadatamodel.domain.TmClassSchedule;
 import com.tiptech.tipqadatamodel.domain.TmSkillToCourseTemplate;
 import com.tiptech.tipqadatamodel.domain.TmSkillToPrereqSkill;
@@ -593,7 +594,7 @@ public class TrainingManagementService {
     public SkillRelationRecordsListResponseDTO getSkillLevelListByPersonnel(SkillRelationListByPersonnelCommonRequestDTO request){
         SkillRelationRecordsListResponseDTO response = null;
         String masterBusinessUnit = userInfo.getMasterBusinessUnit();
-        response = inspSkillLevelDAO.getSkillRelationList(request.getPisn(), masterBusinessUnit, request.getBusinessUnit());
+        response = inspSkillLevelDAO.getSkillRelationList(request.getPisn(), masterBusinessUnit, request.getBusinessUnit(), null);
         return response;
     }
     
@@ -601,7 +602,7 @@ public class TrainingManagementService {
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GSkillsToEmp> tmPersonnelToSkillRelList = request.getPersonnelToSkillRelList();
-        List<GSkillsToEmp> tmPersonnelToSkillRelListFromDb = inspSkillLevelDAO.getTmPersonnelToSkillRelList(request.getPisn(), request.getBusinessUnit());
+        List<GSkillsToEmp> tmPersonnelToSkillRelListFromDb = inspSkillLevelDAO.getTmPersonnelToSkillRelList(request.getPisn(), request.getBusinessUnit(), null);
         if(!isNull(tmPersonnelToSkillRelListFromDb)){
             tmPersonnelToSkillRelListFromDb.forEach((tmPersonnelToSkillRelFromDb) -> {
                 boolean found = false;
@@ -693,7 +694,7 @@ public class TrainingManagementService {
     
     private boolean validateSkillLevelForPrereqSkills(List<GSkillsToEmp> dataListFromReq, BaseDTO response, String businessUnit, List<String> businessUnitList, long pisn) throws SQLException{
         boolean isValidSkill = true;
-        List<GSkillsToEmp> listFromDb = inspSkillLevelDAO.getTmPersonnelToSkillRelList(pisn, businessUnit);
+        List<GSkillsToEmp> listFromDb = inspSkillLevelDAO.getTmPersonnelToSkillRelList(pisn, businessUnit, null);
         HashMap<String, GSkillsToEmp> skillListMap = new HashMap<>();
         for(GSkillsToEmp recFromDb: listFromDb){
             skillListMap.put(recFromDb.getSkillLevel(), recFromDb);
@@ -901,6 +902,39 @@ public class TrainingManagementService {
             tmPersonnelDTO.setRevision(1);
         }
         
+        if(!isNull(tmPersonnelDTO)){
+            TmPersonnel tmPersonnel = null;
+            if(tmPersonnelDTO.getTmPersonnelPk() > 0){
+               tmPersonnel =  tmPersonnelDAO.getTmPersonnelRecordByPk(tmPersonnelDTO.getTmPersonnelPk());
+            }
+            if((!isNullorEmpty(tmPersonnelDTO.getLoginid()) && tmPersonnelDTO.getRevision() == 1) || (tmPersonnelDTO.getRevision() > 1 && (isNullorEmpty(tmPersonnelDTO.getLoginid()) || !tmPersonnelDTO.getLoginid().equals(tmPersonnel.getLoginid())))){
+                if(!isNullorEmpty(tmPersonnelDTO.getFirstInitial()) || !isNullorEmpty(tmPersonnelDTO.getFirstname()) || !isNullorEmpty(tmPersonnelDTO.getLastname()) || !isNullorEmpty(tmPersonnelDTO.getPhone()) || !isNullorEmpty(tmPersonnelDTO.getPhoneExtension()) || !isNullorEmpty(tmPersonnelDTO.getInspStampId())){
+                    AcIds acIds = accessControlDAO.getLoginId(tmPersonnelDTO.getLoginid());
+                    if(!isNull(acIds)){
+                        acIds.setFirstname(!isNullorEmpty(tmPersonnelDTO.getFirstname())? tmPersonnelDTO.getFirstname() : acIds.getFirstname());
+                        acIds.setLastname(!isNullorEmpty(tmPersonnelDTO.getLastname())? tmPersonnelDTO.getLastname() : acIds.getLastname());
+                        acIds.setFirstInitial(!isNullorEmpty(tmPersonnelDTO.getFirstInitial())? tmPersonnelDTO.getFirstInitial() : acIds.getFirstInitial());
+                        acIds.setPhone(!isNullorEmpty(tmPersonnelDTO.getPhone())? tmPersonnelDTO.getPhone() : acIds.getPhone());
+                        acIds.setPhoneExtension(!isNullorEmpty(tmPersonnelDTO.getPhoneExtension())? tmPersonnelDTO.getPhoneExtension() : acIds.getPhoneExtension());
+                        acIds.setRevision(acIds.getRevision() + 1);
+                        acIds.setWhoModified(userInfo.getLoginId());
+                        acIds.setDateModified(dateUtils.getCurrentDBDate());
+                        tmPersonnelDAO.saveOrUpdateObject(acIds);
+                    }
+                }
+                if(!isNullorEmpty(tmPersonnelDTO.getDeptNum())){
+                    AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(tmPersonnelDTO.getLoginid(), tmPersonnelDTO.getBusinessUnit());
+                    if(!isNull(acIdsBum)){
+                        acIdsBum.setDeptNum(tmPersonnelDTO.getDeptNum());
+                        acIdsBum.setRevision(acIdsBum.getRevision() + 1);
+                        acIdsBum.setDateRevised(dateUtils.getCurrentDBDate());
+                        acIdsBum.setRevisedBy(userInfo.getLoginId());
+                        tmPersonnelDAO.saveOrUpdateObject(acIdsBum);
+                    }
+                }
+            }
+        }
+        
         TmPersonnel tmPersonnel = new TmPersonnel();
         BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnel);
         trainingManagementDAO.saveUpdateObject(tmPersonnel);
@@ -910,9 +944,9 @@ public class TrainingManagementService {
         trainingManagementDAO.saveUpdateObject(tmPersonnelBum);
         TmPersonnelMasterQueryListRequestDTO tmPersonnelMasterQueryListRequestDTO = new TmPersonnelMasterQueryListRequestDTO();
         BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnelMasterQueryListRequestDTO);
-        TmPwadmin tmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), TmPwadmin.class);
+//        TmPwadmin tmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), TmPwadmin.class);
         
-        List<TmPersonnelDTO> tmPersonnelDTOList =  trainingManagementDAO.getPersonnelMasterQueryResult(tmPersonnelMasterQueryListRequestDTO,  tmPwadmin.getPersonnelAccess(), request.getBusinessUnit(), userInfo.getLoginId(), null, userInfo.getDeptResp());
+        List<TmPersonnelDTO> tmPersonnelDTOList =  trainingManagementDAO.getPersonnelMasterQueryResult(tmPersonnelMasterQueryListRequestDTO,  2, request.getBusinessUnit(), userInfo.getLoginId(), null, userInfo.getDeptResp());
         response.setTmPersonnelDTO(tmPersonnelDTOList);
         return response;
     }
@@ -972,6 +1006,34 @@ public class TrainingManagementService {
         
         response.setTmPersonnelDTO(list);
         
+        return response;
+    }
+    
+    public SkillRelationRecordsListResponseDTO getSkillLevelListByPersonnelAndLoginId(SkillRelationListByPersonnelCommonRequestDTO request){
+        SkillRelationRecordsListResponseDTO response = null;
+        String masterBusinessUnit = userInfo.getMasterBusinessUnit();
+        response = inspSkillLevelDAO.getSkillRelationList(request.getPisn(), masterBusinessUnit, request.getBusinessUnit(), request.getLoginId());
+        return response;
+    }
+    
+    public BaseDTO updatePersonnelToSkillFromWhenChangingLoginId(SkillRelationListByPersonnelCommonRequestDTO request) throws SQLException{
+        BaseDTO response = new BaseDTO();
+        List<GSkillsToEmpHist> histList = new ArrayList<>();
+        List<GSkillsToEmp> gInspToSkillEmpList  = inspSkillLevelDAO.getTmPersonnelToSkillRelList(request.getPisn(), request.getBusinessUnit(), request.getLoginId());
+        for(GSkillsToEmp gSkillsToEmp: gInspToSkillEmpList){
+            gSkillsToEmp.setLoginid(request.getNewLoginId());
+            if(request.isIncludeHistory()){
+                histList.addAll(inspSkillLevelDAO.getSkillstoEmpRelHist(gSkillsToEmp.getPisn(), gSkillsToEmp.getBusinessUnit(), gSkillsToEmp.getSkillLevel()));
+            }
+        }
+        
+        for(GSkillsToEmpHist histRecord : histList){
+            if(!isNull(histRecord)){
+                histRecord.setLoginid(request.getNewLoginId());
+            }
+        }
+        
+        inspSkillLevelDAO.updateMutiplePersonnelToSkillRecords(gInspToSkillEmpList, histList);
         return response;
     }
 }

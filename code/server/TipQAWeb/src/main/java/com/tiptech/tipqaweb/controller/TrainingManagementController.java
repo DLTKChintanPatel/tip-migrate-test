@@ -436,6 +436,38 @@ public class TrainingManagementController {
         return response;
     }
     
+    @RequestMapping(value = "/tm/updatePersonnelToSkillFromWhenChangingLoginId", method = RequestMethod.PUT)
+    public BaseDTO updatePersonnelToSkillFromWhenChangingLoginId(@RequestBody SkillRelationListByPersonnelCommonRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = trainingManagementService.updatePersonnelToSkillFromWhenChangingLoginId(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tm/getSkillLevelListByPersonnelAndLoginId", method = RequestMethod.PUT)
+    public SkillRelationRecordsListResponseDTO getSkillLevelListByPersonnelAndLoginId(@RequestBody SkillRelationListByPersonnelCommonRequestDTO req) {
+        SkillRelationRecordsListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = trainingManagementService.getSkillLevelListByPersonnelAndLoginId(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new SkillRelationRecordsListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
 }
 
 

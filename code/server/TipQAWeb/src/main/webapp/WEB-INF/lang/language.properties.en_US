@@ -9295,3 +9295,15 @@ ENTER_VALID_PROGRAM_CODE = Enter valid Program Code
 TEST_CONNECTION = Test Connection
 PROFILE_WARNING = Please Enter Profile NamePLEASE_ENTER_A_VALID_PERSONNEL_ID = Please Enter a valid Personnel Id.
 A_PERSONNEL_MASTER_RECORD_WITH_SAME_LOGIN_ID = A Personnel Master record exists with the same login ID and the login ID will be removed from the Personnel Master Record. Do you wish to continue?
+PERSONNEL_TO_SKILL_REL_UPDATE = Personnel to Skill Relation Update
+PERSONNEL_TO_LOGIN_ID_RELATION = Personnel to LoginId Realtion
+CURRENT_LOGIN_ID = Current LoginId
+UPDATED_LOGIN_ID = Updated LoginId
+CURRENT_PERSONNEL_ID = Current Personnel Id
+UPDATED_PERSONNEL_ID = Updated Personnel Id
+LOGIN_ID_PERSONNEL_ID_REL_CHANGED_MESSAGE = The Login ID/Personnel ID relation has changed. One or more Skill Level associations exist and need to be evaluated. Please choose from the following options:
+UPDATE_SKILLS_TO_NEW_RELATION = Update Skills to New Relation
+CLONE_ALL_SKILLS_FOR_NEW_RELATION = Clone all Skills for New Realtion
+DO_NOT_UPDATE_SKILL_RELATION = Do Not Update Skill Realtions
+INCLUDE_HISTORY = Include History
+CURRENT_SKILL_RELATION_RECORDS = Current Skill Relation Records

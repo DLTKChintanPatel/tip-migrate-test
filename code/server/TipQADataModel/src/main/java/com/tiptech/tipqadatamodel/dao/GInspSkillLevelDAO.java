@@ -480,7 +480,7 @@ public class GInspSkillLevelDAO {
         return response;
     }
     
-    public SkillRelationRecordsListResponseDTO getSkillRelationList(long pisn, String masterBusinessUnit, String businessUnit){
+    public SkillRelationRecordsListResponseDTO getSkillRelationList(long pisn, String masterBusinessUnit, String businessUnit, String loginId){
          StringBuilder sb = new StringBuilder( 1024 );
          sb.append("SELECT G_SKILLS_TO_EMP.*,\n" +
                     "         G_INSP_SKILL_LEVEL.SKILL_DESC,\n" +
@@ -503,8 +503,11 @@ public class GInspSkillLevelDAO {
                     "                         G_INSP_SKILL_LEVEL.SKILL_LEVEL)\n" +
                     "                AND (G_INSP_SKILL_LEVEL.BUSINESS_UNIT IN\n" +
                     "                         (G_SKILLS_TO_EMP.BUSINESS_UNIT, :masterBusinessUnit))\n" +
-                    "   WHERE     (G_SKILLS_TO_EMP.PISN = :pisn )\n" +
-                    "         AND G_SKILLS_TO_EMP.BUSINESS_UNIT = :businessUnit \n" +
+                    "   WHERE     (G_SKILLS_TO_EMP.PISN = :pisn )\n");
+                if(!isNullorEmpty(loginId)){
+                    sb.append(" AND G_SKILLS_TO_EMP.LOGINID = :loginId \n");
+                }
+                sb.append("         AND G_SKILLS_TO_EMP.BUSINESS_UNIT = :businessUnit \n" +
                     "         AND (G_SKILLS_TO_EMP.R_STATUS = 'A')\n" +
                     "ORDER BY G_SKILLS_TO_EMP.SKILL_REQ DESC, G_SKILLS_TO_EMP.DATE_MODIFIED DESC");
         Session session = sessionFactory.getCurrentSession();
@@ -512,6 +515,9 @@ public class GInspSkillLevelDAO {
         query.setParameter("masterBusinessUnit", masterBusinessUnit);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("pisn", pisn);
+        if(!isNullorEmpty(loginId)){
+            query.setParameter("loginId", loginId);
+        }
         List<Object[]> resList = query.list();  
         List<SkillRelationRecord> recordList = new ArrayList<>();
         for(Object[] element: resList){
@@ -523,11 +529,14 @@ public class GInspSkillLevelDAO {
         return response;
     }
     
-    public List<GSkillsToEmp> getTmPersonnelToSkillRelList(long pisn, String businessUnit){
+    public List<GSkillsToEmp> getTmPersonnelToSkillRelList(long pisn, String businessUnit, String loginId){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GSkillsToEmp.class);
         cr.add(Restrictions.eq("pisn", pisn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
+        if(!isNullorEmpty(loginId)){
+            cr.add(Restrictions.eq("loginid", loginId));
+        }
         List<GSkillsToEmp> response = cr.list();  
         return response;
     }
@@ -574,6 +583,40 @@ public class GInspSkillLevelDAO {
                 session.update(gSkillsToEmp);
             }
             session.save(gSkillsToEmpHist);
+            
+            session.flush();
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch(Exception e) {
+            if(transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        
+        return isSuccess;
+    }
+    
+    public boolean updateMutiplePersonnelToSkillRecords(List<GSkillsToEmp> skillToEmpList, List<GSkillsToEmpHist> histList){
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try{
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            
+            for(GSkillsToEmp skillToEmp :skillToEmpList){
+                GSkillsToEmpHist gSkillsToEmpHist = new GSkillsToEmpHist();
+                org.springframework.beans.BeanUtils.copyProperties(skillToEmp, gSkillsToEmpHist);
+                session.update(skillToEmp);
+            }
+            
+            for(GSkillsToEmpHist skillToEmpHistRec :histList){
+                session.update(skillToEmpHistRec);
+            }
             
             session.flush();
             transaction.commit();
