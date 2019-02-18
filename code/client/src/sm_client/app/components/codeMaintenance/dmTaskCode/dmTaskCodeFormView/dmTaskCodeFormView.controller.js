@@ -5,22 +5,43 @@ import DMTaskCodeController from '../dmTaskCode.controller'
 import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
 class DMTaskCodeFormViewController extends DMTaskCodeController {
-    constructor(dmTaskCodeFormViewService, dataService, $state, dmtaskcodedomain, $stateParams, $q, $scope, $location, $timeout, dmtaskcodeservice) {
-        super(dmTaskCodeFormViewService, dataService, $state, dmtaskcodedomain, $stateParams, $q, $scope)
+    constructor(dmTaskCodeFormViewService, dataService, $state, dmTaskCodeDomain, $stateParams, $q, $scope, $timeout, $location, dmTaskCodeService, messageDialogBoxService) {
+        super('dmTaskCodeFormView', dataService, dmTaskCodeDomain, dmTaskCodeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.dmTaskCodeFormViewService = dmTaskCodeFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.dmTaskCodeService = dmtaskcodeservice;
-        this.domain = dmtaskcodedomain;
         this.memoText = "";
         this.record = {};
         this.memoTextEdited = false;
+        $( "#dmTaskCodeMemo" ).prop('contenteditable', false );
+
+        let self = this;
+        if(this.domain.newRecord){
+            this.changeRecordTo(this.getNewTaskCodeRecord());
+        } else{
+            this.changeRecordTo(this.domain.currentSelectedRecord);
+        }
+
+        $scope.$on('RECORD_CHANGED', function (event, arg) {
+            if (self.domain.newRecord) {
+                self.changeRecordTo(self.getNewTaskCodeRecord());
+            } else {
+                self.changeRecordTo(self.domain.currentSelectedRecord);
+            }
+        });
+
+        $scope.$on('SAVE_CHANGES', (event) => {
+            this.saveData();
+        });
+    }
+
+    setAttachmentConfig(){
         this.dmTaskCodeAttachSettings = {
-            "isViewOnly": false,
-            "moduleType": "G",
+            "isViewOnly": this.domain.isScreenReadOnly,
+            "moduleType": "DM",
             "canInsertAttachment": true,
             "maxAttachmentSize": 0,
             "allowProprietary": false,
@@ -29,105 +50,116 @@ class DMTaskCodeFormViewController extends DMTaskCodeController {
             "attachmentGrp": 0,
             "viewingDoc": false
         };
-
-        this.setupAttachBars(this.dmTaskCodeAttachSettings);
-
-        $( "#dmTaskCodeMemo" ).prop('contenteditable', false );
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
-            this.recordChange();
-        }
-
-        if(this.domain.recordEdited){
-            this.record.businessUnit = this.userData.businessUnit;
-            this.record = {
-                businessUnit: this.userData.businessUnit,
-                taskPlanMtsn: 0,
-                attachGrpTaskPlan: 0,
-                taskPlanType:  "B",
-                preventPriorTaskEditSeq: "N",
-            }
-            this.memoTextEdited = false;
-            this.memoText = "";
-            $( "#dmTaskCodeMemo" ).prop('contenteditable', true );
-        }
-
-        let self = this;
-
-        $scope.$on( 'RECORD_CHANGED', function ( ) {
-            self.recordChange();
-        } );
-        $scope.$on( 'SAVE_DATA', function ( ) {
-            // if(self.domain.queryData.dmTaskCode && self.domain.queryData.dmTaskCode != ""){
-            //    self.saveData(self.domain.queryData, self.memoText, self.memoTextEdited);
-            // }else{
-            //     self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_TASK_CODE_VALID);
-            //     angular.element('#warningMess').modal('show');
-            // }
-            // this.createRecord();
-            self.saveData(self.domain.queryData);
-        } );
-        // $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-        //     self.saveFormData();
-        //     console.log('save: ' + 'dmTaskCodeFormView');
-        // } );
-        $scope.$on( 'CANCEL_DATA', function ( ) {
-            self.recordChange();
-        } );
-        $scope.$on( 'CREATE_DATA', () => {
-            this.createRecord();
-        } );
-        if($stateParams.createData) {
-            this.createRecord();
-        }
-        $scope.$on( 'DELETE_DATA', function ( ) {
-            self.recordChange();
-        } );
-        
-        $scope.$on( '$stateChangeStart', function ( event ) {
-            if ( self.domain.recordEdited ) {
-                event.preventDefault();
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
-                angular.element('#warningMess').modal('show');
-            }
-            // transitionTo() promise will be rejected with
-            // a 'transition prevented' error
-        } );
-    }
-    saveFormData() {
-        if (!this.record.taskCode) {
-        } else {
-            this.saveRecord(this.segmentRecord).then( () => {
-                this.loadData();
-                this.setUserAccess();
-            });
-    
-        }
-    }
-    createRecord() {
-        this.record = [];
-        this.record = {
-            businessUnit: this.userData.businessUnit,
-            appliesToDM: this.record.appliesToDM,
-            taskPlanMtsn:561,
-            attachGrpTaskPlan:585,
-            preventPriorTaskEditSeq: "N",
-            taskCode: this.record.taskCode,
-            taskDesc: this.record.taskDesc,
-            isDeleted:false,
-            rstatus:"A",
-            taskPlanCompletion:this.record.taskPlanCompletion,
-        }
-        // $("#dmTaskCodeMemo").prop('contenteditable', true);
-        // this.memoTextEdited = false;
-        // this.memoText = "";
-        // this.dmTaskCodeAttachSettings.attachmentGrp = 0;
-        // this.domain.currentSelectedRecord = this.record;
-    }
-
-    recordChange(){
-        this.record = angular.copy(this.domain.currentSelectedRecord);
         this.dmTaskCodeAttachSettings.attachmentGrp = this.record.attachGrpTaskPlan;
-        if(this.domain.viewOnly || this.domain.currentSelectedRecord.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit){
+        this.setupAttachBars(this.dmTaskCodeAttachSettings);
+    }
+
+    getNewTaskCodeRecord(){
+        return {
+            businessUnit: this.userData.businessUnit,
+            appliesToDM: 'T',
+            taskPlanCompletion: "P"
+            // whoModified: this.userData.loginId,
+            // dateModifiedValue: have to add
+        }
+    }
+
+    changeRecordTo(record){
+        this.timeout(() => {
+            this.record = angular.copy(record);
+            this.record.appliesToDM = this.record.appliesToDM == 'T' ? true : false;
+            if(this.userData.menuAccessMap.DMfrmGTaskCodes649 && this.userData.menuAccessMap.DMfrmGTaskCodes649.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
+                this.domain.isScreenReadOnly = false;
+            } else {
+                this.domain.isScreenReadOnly = true;
+            }
+            this.setAttachmentConfig();
+            this.getMemoText();
+        }, 0);
+    }
+
+    validationCheck(){
+        let validate = true;
+        if(!this.record.taskCode){
+            let warningMessage = this.vari[0].PLEASE_ENTER_A_TASK_CODE_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_TASK_CODE_BEFORE_CONTINUING : 'PLEASE_ENTER_A_TASK_CODE_BEFORE_CONTINUING';
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            validate = false;
+        }
+        return validate;
+    }
+
+    saveData(){
+        if(!this.validationCheck()){
+            return;
+        }
+        let params = {
+            gtaskCode: {
+                ...this.record,
+                rstatus: this.domain.newRecord ? 'A' : this.record.rstatus,
+                appliesToDM: this.record.appliesToDM == true ? 'T' : 'F'
+            },
+            businessUnit: this.userData.businessUnit,
+            taskPlanUpdated: this.prevMemoText == this.memoText ? false : true,
+            taskPlanText: this.memoText,
+            isNew: this.domain.newRecord
+        };
+
+        this.dmTaskCodeService.updateSaveDmTaskCode(params).then(data => {
+            if(data.message){
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if(data.gtaskCode){
+                this.domain.currentSelectedRecord = data.gtaskCode;
+                let index = this.domain.originalGridData.findIndex(item => item.taskCode == this.domain.currentSelectedRecord.taskCode);
+                if(index != -1) {
+                    this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
+                } else {
+                    this.domain.originalGridData.push(this.domain.currentSelectedRecord);
+                }
+
+                index = this.domain.originalGridDataResults.findIndex(item => item.taskCode == this.domain.currentSelectedRecord.taskCode)
+                if(index != -1) {
+                    this.domain.originalGridDataResults[index] = this.domain.currentSelectedRecord;
+                } else {
+                    this.domain.originalGridDataResults.push(this.domain.currentSelectedRecord);
+                }
+                this.domain.createMapSource();
+                this.changeRecordTo(this.domain.currentSelectedRecord);
+                this.clearFlags();
+            }
+        })
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                 if (this.domain.recordEdited) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
+
+    getMemoText(){
+
+        if(this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit){
             $( "#dmTaskCodeMemo" ).prop('contenteditable', false );
         }else{
             $( "#dmTaskCodeMemo" ).prop('contenteditable', true );
@@ -148,39 +180,25 @@ class DMTaskCodeFormViewController extends DMTaskCodeController {
                         angular.element('#warningMess').modal('show');
                     } else {
                          this.memoText = data.data.memoHtml;
+                         this.prevMemoText = data.data.memoHtml;
                     }
                 } );
             }
             else{
                 this.memoText = "";
             }
-        
     }
     
-    saveTaskCodeAttachments ( attachmentGrp ) {
+    saveTaskCodeAttachments(attachmentGrp) {
         this.record.attachGrpTaskPlan = attachmentGrp;
-        this.domain.recordIsEdited();
+        this.dataModified();
     }
 
     memoEdit(){
         this.memoTextEdited = true;
-        this.domain.recordIsEdited();
+        this.dataModified();
     }
 
-    findSkillLevel(){
-        if(this.domain.viewOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus == 'I' || this.record.businessUnit != this.userData.businessUnit){
-
-        }else{
-            openSkillLevelFindForm(this)
-            angular.element("#skillLevelQuery").modal("show"); 
-        }
-        
-    }
-
-    skillLevelFindFormGridClickOK(result){
-        this.record.skillLevel = result.skillLevel;
-        angular.element("#skillLevelQuery").modal("hide");
-    }
 }
 
 export default DMTaskCodeFormViewController;
