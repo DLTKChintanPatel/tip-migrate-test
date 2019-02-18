@@ -939,7 +939,90 @@ public void selectMultipleCheckBox() {
 			}
 
 	
+			public void verifyAddButtonisNotDisplayed(String className)
+			{
+				String tab = ""+className+"#xpath=//span[@class='"+ className +"']";
+				try
+				{
+					if(!isElementPresent(tab))
+					{
+						testStepPassed("User shall not allow to add new record in list.");
+					}
+					else
+					{
+						testStepFailed("User Can allow to add new record");
+					}
+				}
+				catch(Exception e)
+				{
+					System.out.println(e);
+					testStepFailed(className +" tab is Missing");
+				}
+			}
 			
+			public void verifyRemoveButtonisNotDisplayed(String className)
+			{
+				String tab = ""+className+"#xpath=//span[@class='"+ className +"']";
+				try
+				{
+					if(!isElementPresent(tab))
+					{
+						testStepPassed("User shall not allow to remove record in list.");
+					}
+					else
+					{
+						testStepFailed("User Can allow to remove record from list");
+					}
+				}
+				catch(Exception e)
+				{
+					System.out.println(e);
+					testStepFailed(className +" tab is Missing");
+				}
+			}
+			
+			public void verifyEditButtonisNotDisplayed(String className)
+			{
+				String tab = ""+className+"#xpath=//span[@class='"+ className +"']";
+				try
+				{
+					if(!isElementPresent(tab))
+					{
+						testStepPassed("User shall not allow to edit record in list.");
+					}
+					else
+					{
+						testStepFailed("User Can allow to edit record from list");
+					}
+				}
+				catch(Exception e)
+				{
+					System.out.println(e);
+					testStepFailed(className +" tab is Missing");
+				}
+			}
+			
+			public void verifyGridisEdit(String className)
+			{
+				String tab = ""+className+"#xpath=//span[@class='"+ className +"']";
+				try
+				{
+					if(isElementDisplayed(tab))
+					{
+						testStepPassed("Navigated to " + className +" tab successfully");
+					}
+					else
+					{
+						testStepFailed("Not Navigated to " + className +" tab");
+					}
+				}
+				catch(Exception e)
+				{
+					System.out.println(e);
+					testStepFailed(className +" tab is Missing");
+				}
+			}
+
 		 public void enterText(String fieldName, String value) {
 				try {
 					String textEnter = "" + fieldName + " Tab name#xpath=//label[text()='"+fieldName+"']/parent::div/input";
@@ -1265,7 +1348,7 @@ public void selectMultipleCheckBox() {
 							testStepPassed("Select "+optionDescriptionValue+" Description for SR Category");
 					}
 					else {
-						testStepFailed("Description for SR Category fail to display");
+						testStepFailed("Description for MRP Status "+optionDescriptionValue+" fail to display");
 					}
 				}catch(Exception e) {
 					e.printStackTrace();
@@ -1758,14 +1841,7 @@ public void selectMultipleCheckBox() {
 				}
 			}
 
-
-
-
-
-
-
-
-
+		
 }
 
 

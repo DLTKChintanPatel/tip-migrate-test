@@ -30,11 +30,12 @@ public class SM_REQN_1778 extends ApplicationKeywords{
 		accessControl = new AccessControl(obj);
 		supplierMaster = new SupplierMaster(obj);
 		supplierManagement = new SupplierManagement(obj);
-
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
+		String dropdownOption=retrieve("dropdownOption");
+		String dropdownOption1=retrieve("dropdownOption1");
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
+		clickOnAccessControlTab("LogIn Id");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
@@ -42,12 +43,8 @@ public class SM_REQN_1778 extends ApplicationKeywords{
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("SR");
 		clickOnTab("Menu Item Access");
-			
-		//administration.clickonMenuItemAccessDropdownIcon("Access Type","Security Group","tab_identification","Form");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
+		supplierManagement.clickonAccessDropdownOption(dropdownOption);
 		clickOnButton("Default All");
-		//administration.scrollUpMenuItemAccess();
-		//.clickOnTabs("Menu Item Access");
 		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
@@ -60,11 +57,22 @@ public class SM_REQN_1778 extends ApplicationKeywords{
 		supplierManagement.selectDropdownValueinSuppilerManagement("-2","Equals");
 		supplierMaster.enterTextData("vm.element.dataSource[vm.element.bindValue]", "1");
 		clickOnButton("Find");
-		waitTime(10);
-		waitLoadingSpinExist();
+		//waitTime(10);
+		//waitLoadingSpinExist();
 		clickOnTab("Part Status");
-	   accessControl.verifyButtonisDisabled("New", "pageContent");
-
+	   accessControl.verifyButtonisDisabledInSM("New", "pageContent");
+	   logout();
+	   login();
+	   clickOnSideTab("Access Control");
+	   clickOnAccessControlTab("Menu Item Access");
+	   accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+	   accessControl.selectDropdownMenuItemAccessValue("SR");
+	   clickOnTab("Menu Item Access");
+	   supplierManagement.clickonAccessDropdownOption(dropdownOption1);
+	   clickOnButton("Default All");
+	   clickOnAccessControlButton("Save","tab_identification");
+	  
+	   
 
 						if(accessControl.testFailure || supplierMaster.testFailure || supplierManagement.testFailure) {
 			this.testFailure = true;
