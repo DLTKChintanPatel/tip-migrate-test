@@ -1,4 +1,4 @@
-// LINT_TAG 1D6E50822158F57241687EF25449B04DDC0D46640C6D1CAA9DBE21F35FFAB65E
+// LINT_TAG E528A0F68CB7435017A1ECE9516F72D2C06994E137CCD18C694C787C3E80C9D4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -440,14 +440,14 @@ class ChTypeController extends ComponentController {
         let goingToState = super.getGoingToState();
         let relationTabList = ['chTypeRelApprovalGroup', 'chTypeRelCaType', 'chTypeRelCauseCode', 'chTypeRelComplaintCode', 'chTypeRelProcessReportType',
             'chTypeRelProductGroup', 'chTypeRelProductSubGroup', 'chTypeRelProgramCode', 'chTypeRelSourceCode'];
-        let chTypeTabListWithoutListAndUiConfigTab = ['chActivation', 'chForceCodeUsage', 'chGeneralCodeUsage', 'chCodeUsage', 'chDefaults',
+        let chTypeTabListWithoutListAndUiConfigTab = ['chActivation', 'chForceCodeUsage', 'chGeneralCodeUsage', 'chDefaults',
             'chEscalation', 'chIntegration', 'chTypeComments', 'chVoidRevisionReassignment'];
         if(relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if(chTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
             let allowedState = ['app.chtype.chactivation', 'app.chtype.chcodeusage.chforcecodeusage',
-                'app.chtype.chcodeusage.chgeneralcodeusage', 'app.chtype.chcodeusage', 'app.chtype.chdefaults',
-                'app.chtype.chescalation', 'app.chtype.chintegration', 'app.chtype.chtypecomments', 'app.chtype.chvoidrevisionreassignment'];
+                'app.chtype.chcodeusage.chgeneralcodeusage', 'app.chtype.chdefaults', 'app.chtype.chescalation',
+                'app.chtype.chintegration', 'app.chtype.chtypecomments', 'app.chtype.chvoidrevisionreassignment'];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
         }
         return shouldPreventStateChange;
