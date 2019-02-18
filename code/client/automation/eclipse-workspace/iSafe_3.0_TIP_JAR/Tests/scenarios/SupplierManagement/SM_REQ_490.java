@@ -34,7 +34,6 @@ public class SM_REQ_490 extends ApplicationKeywords {
 		clickOnAccessControlTab("Business Unit");
 		clickOnTab("Integration");
 		supplierMaster.toCheckEnabled("Activate Supplier Management By Site Code");
-		
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");	
 		supplierMaster.clickOnDropdownBox("-3");
@@ -43,7 +42,7 @@ public class SM_REQ_490 extends ApplicationKeywords {
 		supplierMaster.selectDropdownValueinSuppilerManagement("-2",dropdown2WireFrame);
 		clickOnButton("Find");
 		clickOnTab("Commodity Status");
-		supplierMaster.getCommodityGridElements("dx-datagrid-text-content dx-text-content-alignmex-header-filter-indicator");
+		supplierMaster.getCommodityGridElements("dx-datagrid-text-content dx-text-content-alignment-left dx-text-content-alignment-right dx-header-filter-indicator");
 		
 
 		if (login_logout.testFailure || accessControl.testFailure || supplierMaster.testFailure) {

@@ -34,18 +34,11 @@ public class SM_REQN_1574 extends ApplicationKeywords {
 		supplierMaster =new SupplierMaster(obj);
 		SupplierManagement = new SupplierManagement(obj);
 
-
-
-		String username = getConfigProperty("UserName"); 
-		String password = getConfigProperty("Password");
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String dropdown1WireFrame = retrieve("dropdown1WireFrame");
 		String dropdown2WireFrame = retrieve("dropdown2WireFrame");
 		//String suppilerName = retrieve("SuppilerName");
-
-
-		login(username,password);
 		
 		clickOnSideTab("Access Control");
 		
@@ -72,14 +65,36 @@ public class SM_REQN_1574 extends ApplicationKeywords {
 		//SupplierManagement.verifyitNavigatedTocorrespondingSupplierSubTiers();
 		
 		SupplierManagement.navigatetoSpecificTabinSupplyManagement("Associated Sub-tiers");
+		SupplierManagement.existingdatacheck("Supplier Name", "Tier", "SMListParentId");
 		
 		SupplierManagement.verifySupplierAssociateSubCategoryFieldsareNonEditable();
-		
-		logout();
+		SupplierManagement.existingdatacheck("Supplier Name", "Tier", "SMListParentId");
+
 		
 		if ( accessControl.testFailure || SupplierManagement.testFailure) {
 			this.testFailure = true;
 		}
 		
 	}	
+	public void login() {
+		try {
+			login_logout = new Login_Logout(obj);
+			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
+		} catch (Exception e) {
+			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
+			e.printStackTrace();
+		}
+
+	}
+
+	public void logout() {
+		try {
+			login_logout = new Login_Logout(obj);
+			login_logout.logout();
+		} catch (Exception e) {
+			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
+			e.printStackTrace();
+		}
+
+}
 }

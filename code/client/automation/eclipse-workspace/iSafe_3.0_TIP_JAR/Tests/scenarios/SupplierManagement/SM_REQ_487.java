@@ -38,7 +38,7 @@ public class SM_REQ_487 extends ApplicationKeywords {
 		supplierMaster.selectDropdownValueinSuppilerManagement("-2",dropdown2WireFrame);
 		clickOnButton("Find");
 		clickOnTab("Commodity Status");
-		supplierMaster.toCheckEditable("Business Unit", "7","2");
+		supplierMaster.toCheckEditable("Business Unit", "6","2");
 		supplierMaster.toCheckEditable("Revised By", "5","2");
 			
 		if (login_logout.testFailure || accessControl.testFailure || supplierMaster.testFailure) {

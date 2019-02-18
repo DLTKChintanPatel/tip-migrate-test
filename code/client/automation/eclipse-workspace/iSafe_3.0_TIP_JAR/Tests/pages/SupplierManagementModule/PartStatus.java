@@ -25,6 +25,7 @@ public class PartStatus extends ApplicationKeywords {
 		}
 		catch (Exception e) {
 			// TODO: handle exception
+			testStepFailed("Data in Part Status grid fail to display");
 			e.printStackTrace();
 		}
 	}
