@@ -1380,6 +1380,7 @@ public void associatesubtierscheck(String Value) {
 
 	public void multiselectPartyStatus(int size)
 	{
+		waitLoadingSpinExist();
 		List<WebElement> element = driver.findElements(By.xpath("//td[@class='dx-command-select dx-editor-cell dx-editor-inline-block dx-cell-focus-disabled']"));	
 		int elementsize = element.size();
 

@@ -39,7 +39,7 @@ public class SM_REQ_549 extends ApplicationKeywords {
 		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
-		waitTime(20);
+		waitLoadingSpinExist();
 		clickOnButton("Find");
 		waitLoadingSpinExist();
 		clickOnTab("Part Status");
@@ -47,6 +47,7 @@ public class SM_REQ_549 extends ApplicationKeywords {
 		partstatus.manipulation();
 		clickOnButton("Query");
 		supplierManagement.multiselectPartyStatus(3);
+		waitTime(3);
 		accessControl.clickOnOkButtonForFindProject("findPartNumberQueryResult", "Ok");
 		supplierManagement.multiselectPartyStatus();
 		supplierManagement.selectbytext("Mass Update");

@@ -6,7 +6,7 @@ import pages.AccessControl;
 import pages.Login_Logout;
 import pages.Setup;
 import pages.SupplierManagementModule.SupplierManagement;
-import pages.SupplierManagementModule.SupplierMaster;
+//import pages.SupplierManagementModule.SupplierMaster;
 
 public class SM_REQ_560 extends ApplicationKeywords {
 
@@ -15,7 +15,7 @@ public class SM_REQ_560 extends ApplicationKeywords {
 	AccessControl accessControl;
 	Login_Logout login_logout;
 	Setup setup;
-	SupplierMaster supplierMaster;
+//	SupplierMaster supplierMaster;
 	SupplierManagement SupplierManagement;
 
 
@@ -31,7 +31,7 @@ public class SM_REQ_560 extends ApplicationKeywords {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		setup = new Setup(obj); 
-		supplierMaster =new SupplierMaster(obj);
+//		supplierMaster =new SupplierMaster(obj);
 		SupplierManagement = new SupplierManagement(obj);
 
 
@@ -40,8 +40,8 @@ public class SM_REQ_560 extends ApplicationKeywords {
 		String password = getConfigProperty("Password");
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
-		String dropdown1WireFrame = retrieve("dropdown1WireFrame");
-		String dropdown2WireFrame = retrieve("dropdown2WireFrame");
+//		String dropdown1WireFrame = retrieve("dropdown1WireFrame");
+//		String dropdown2WireFrame = retrieve("dropdown2WireFrame");
 		//String suppilerName = retrieve("SuppilerName");
 
 
@@ -57,13 +57,19 @@ public class SM_REQ_560 extends ApplicationKeywords {
 		
 		clickOnSideTab("Supplier Management");
 		
+		waitTime(2);
+		
 		clickOnAccessControlTab("Supplier Master");
 		
-		waitForElementFast2("(//div[contains(@id,'queryFind')]//div[contains(@*,'QBdropdown')]//select)[1]", 50);
+		waitLoadingSpinExist();
+		
+//		waitForElementFast2("(//div[contains(@id,'queryFind')]//div[contains(@*,'QBdropdown')]//select)[1]", 50);
 		
 		//waitTime(20);
 		
 		verifytheSpecifiedTabisAvailable("Status Update");
+		
+		waitLoadingSpinExist();
 		
 		SupplierManagement.supplierManagementPageNavigation("right");
 		
@@ -79,7 +85,7 @@ public class SM_REQ_560 extends ApplicationKeywords {
 		
 		logout();
 		
-		if ( accessControl.testFailure || SupplierManagement.testFailure||supplierMaster.testFailure ) {
+		if ( accessControl.testFailure || SupplierManagement.testFailure ) {
 			this.testFailure = true;
 		}
 	}	

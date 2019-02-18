@@ -380,13 +380,36 @@ public class ApplicationKeywords extends APIKeywords {
 	}
 
 	public void clickOnTab(String tabName) {
-		String btn_tabName = "" + tabName + " Tab name#xpath=//a[contains(text(),'" + tabName + "')]";
-		clickOn(btn_tabName);
+		try {
+			String btn_tabName = "" + tabName + " Tab name#xpath=//a[contains(text(),'" + tabName + "')]";
+			if(isElementPresent(btn_tabName)) {
+				clickOn(btn_tabName);
+			}
+			else {
+				testStepFailed("\""+tabName+"\" menu failed to display");
+			}
+		}
+		catch (Exception e) {
+			// TODO: handle exception
+			e.printStackTrace();
+		}
+		
 	}
 
 	public void clickOnAccessControlTab(String tabName) {
-		String btn_tabName = "" + tabName + " Tab name#xpath=//div[@id='megaMenu']//a[contains(text(),'" + tabName + "')]";
-		clickOn(btn_tabName);
+		try {
+			String btn_tabName = "" + tabName + " Tab name#xpath=//div[@id='megaMenu']//a[contains(text(),'" + tabName + "')]";
+			if(isElementPresent(btn_tabName)) {
+				clickOn(btn_tabName);
+			}
+			else {
+				testStepFailed("\""+tabName+"\" tab failed to display");
+			}
+		}
+		catch (Exception e) {
+			// TODO: handle exception
+			e.printStackTrace();
+		}
 	}
 
 	public void clickOnSideTab(String tabName) {
@@ -567,7 +590,7 @@ public class ApplicationKeywords extends APIKeywords {
 		try {
 			Path currentRelativePath = Paths.get(""); 
 			String absolutePath = currentRelativePath.toAbsolutePath().toString()+"\\AutoIt\\SaveAs.exe";
-			String filePathWithExtension=currentRelativePath.toAbsolutePath().toString()+"\\AutoIt\\"+fileNameWithExtension;
+			String filePathWithExtension=currentRelativePath.toAbsolutePath().toString()+"\\AutoIt\\Download\\"+fileNameWithExtension;
 			String[] inputArguments= {absolutePath, clickSave.toString(),filePathWithExtension};
 			fileLocation=inputArguments[2];
 			Process saveDialog= Runtime.getRuntime().exec(inputArguments);
@@ -620,7 +643,7 @@ public class ApplicationKeywords extends APIKeywords {
 	}
 	catch (Exception e) {
 		// TODO: handle exception
-		e.printStackTrace();
+  		e.printStackTrace();
 	}
 	return rowCount;
 	}

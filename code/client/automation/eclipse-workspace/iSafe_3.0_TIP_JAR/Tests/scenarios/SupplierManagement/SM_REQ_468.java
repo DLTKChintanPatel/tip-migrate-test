@@ -59,7 +59,7 @@ public class SM_REQ_468 extends ApplicationKeywords{
 		
 		processCapability.clickFirstDataInGridTable();
 		
-		generalTab.uploadAttachment("Insert File", "Ok", "Yes");
+		generalTab.uploadAttachment("Insert File", "Ok", "Yes","Automation Test.txt");
 		administration.verifyFileMayInsert("Automation Test.txt");	
 		administration.clickOnFileInsertToDownload("Automation Test.txt");
 		

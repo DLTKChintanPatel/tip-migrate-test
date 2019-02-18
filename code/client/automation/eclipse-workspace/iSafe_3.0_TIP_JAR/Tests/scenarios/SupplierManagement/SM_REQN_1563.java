@@ -63,7 +63,7 @@ public class SM_REQN_1563 extends ApplicationKeywords{
 		
 		partStatus.clickFirstDataInGridTable();
 		
-		generalTab.uploadAttachment("Insert File", "Ok", "Yes");
+		generalTab.uploadAttachment("Insert File", "Ok", "Yes","Automation Test.txt");
 		administration.verifyFileMayInsert("Automation Test.txt");	
 		administration.clickOnFileInsertToDownload("Automation Test.txt");
 		

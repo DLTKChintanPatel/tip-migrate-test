@@ -60,7 +60,7 @@ public class SM_REQ_485 extends ApplicationKeywords{
 		
 		commStatusPage.clickFirstDataInGridTable();
 		
-		generalTab.uploadAttachment("Insert File", "Ok", "Yes");
+		generalTab.uploadAttachment("Insert File", "Ok", "Yes","Automation Test.txt");
 		administration.verifyFileMayInsert("Automation Test.txt");	
 		administration.clickOnFileInsertToDownload("Automation Test.txt");
 		

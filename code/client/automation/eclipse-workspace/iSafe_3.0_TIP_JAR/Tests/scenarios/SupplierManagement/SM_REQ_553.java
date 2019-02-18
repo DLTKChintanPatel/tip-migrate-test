@@ -64,7 +64,7 @@ public class SM_REQ_553 extends ApplicationKeywords{
 		queryPage.clickExportButton();
 		queryPage.clickExportAllDataButton();
 		
-		generalTab.uploadAttachment("Insert File", "Ok", "Yes");
+		generalTab.uploadAttachment("Insert File", "Ok", "Yes","Automation Test.txt");
 		administration.verifyFileMayInsert("Automation Test.txt");	
 		administration.clickOnFileInsertToDownload("Automation Test.txt");
 		
