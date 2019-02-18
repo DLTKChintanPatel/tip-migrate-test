@@ -373,52 +373,28 @@
                          
                           <div id="collapseThree" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThree">
                             <div class="panel-body">
-                              
-                                
-                    <li class="nav-item side_Menu">
-                        <ul class="sub-menu side_Menu">
-                            <li class="nav-item side_Menu">
-                                <a ng-click="vm.manageFavorites()" class="nav-link nav-toggle"> &lt; {{vm.vari[0].MANAGE_FAVORITES}} &gt; </a>
-                            </li>
-                            <li class="nav-item side_Menu" ng-repeat="fm in vm.selectedFavoriteMenu" ng-if="fm.isAMIAccess">
-                                <a ng-click="vm.isAccessForMenuItem(fm)" href="#"> 
-                                    {{fm.name}} 
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                            </div>
-                          </div>
-                          
-                          
-                        </div>
-                          
-                          
-                          
-                          <div class="panel panel-default">
-                          <!-- <div id="collapseFour" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThree">
-                            <div class="panel-body">
-                              
-                                <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD' && vm.hasModuleAccess('TM') && vm.userData.licenseInfo.tm">
-                                    <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseFour" aria-expanded="false" aria-controls="collapseFour" ng-click="vm.megaMenu('TM', 'images/icons/training_management.png')">
-                                        <span class="left-menu-icon">
-                                            <img src="images/icons/training_management.png" title="Training Management">
-                                        </span>
-                                        <span class="title">{{vm.vari[0].OPEN_ITEMS}}</span>
+                                <li class="nav-item side_Menu">
+                                    <a ng-click="vm.manageFavorites()" class="nav-link nav-toggle"> &lt; {{vm.vari[0].MANAGE_FAVORITES}} &gt; </a>
+                                </li>
+                                <li class="nav-item side_Menu" ng-repeat="fm in vm.selectedFavoriteMenu" ng-if="fm.isAMIAccess">
+                                    <a ng-click="vm.isAccessForMenuItem(fm)" href="#"> 
+                                        {{fm.name}} 
                                     </a>
                                 </li>
-                                
                             </div>
-                          </div> -->
+                          </div>
+                        </div>
+                          <div class="panel panel-default" ng-if="vm.openItemsArray.length > 0">
+                            <div class="panel-heading" role="tab" id="headingFour">
 
-                          <div id="collapseFour" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThree">
+                                    <li class="nav-item side_Menu">
+                                            <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                                <span class="title">{{vm.vari[0].MOST_RECENTLY_USED}}</span>
+                                            </a>
+                                        </li>
+                                </div>
+                          <div id="collapseFour" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingFour">
                             <div class="panel-body">
-                              
-                                <li class="heading side_Menu" ng-if="vm.openItemsArray.length > 0">
-                                    
-                                    <span class="title">{{vm.vari[0].MOST_RECENTLY_USED}}</span>
-                                </li>
                                 <li ng-repeat="openItem in vm.openItemsArray" class="side_Menu">
                                     <a ng-click="vm.navigateTo(openItem.url, openItem.accessType)" data-dismiss="modal" class="nav-link nav-toggle">
                                         <span class="left-menu-icon">
@@ -427,7 +403,6 @@
                                         <span class="title">{{openItem.name}}</span>
                                     </a>
                                 </li>
-                                
                             </div>
                           </div>
                           
