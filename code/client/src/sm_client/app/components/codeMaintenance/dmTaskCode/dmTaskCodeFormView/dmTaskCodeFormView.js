@@ -7,7 +7,7 @@ import dmTaskCodeFormViewComponent from './dmTaskCodeFormView.component';
 import dmTaskCodeFormViewService from './dmTaskCodeFormView.svc';
 import skillLevelFindForm from '../../../common/skillLevelFindForm/skillLevelFindForm';
 
-let dmTaskCodeFormView = angular.module('dmtaskcodeFormView', [
+let dmTaskCodeFormView = angular.module('dmTaskCodeFormView', [
 	'ui.router','dx','ngSanitize','app.common', 'grid', skillLevelFindForm.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
@@ -16,10 +16,7 @@ let dmTaskCodeFormView = angular.module('dmtaskcodeFormView', [
         $stateProvider
             .state('app.dmtaskcode.dmtaskcodeformview', {
                 url: '/dmtaskcodeformview',
-                template: '<dmtaskcodeformview></dmtaskcodeformview>',
-                params: {
-                    'createData': false
-                }
+                template: '<dmtaskcodeformview></dmtaskcodeformview>'
             });
     })
 .directive('dmtaskcodeformview', dmTaskCodeFormViewComponent)

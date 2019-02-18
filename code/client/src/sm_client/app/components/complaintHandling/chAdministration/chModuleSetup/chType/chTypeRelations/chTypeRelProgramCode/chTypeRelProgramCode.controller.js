@@ -1,4 +1,4 @@
-// LINT_TAG 139C31E43B360DA59FB71B6D9AB5AB4B7F717FB226419F3401C6DDB8606BF034
+// LINT_TAG 4A62D14396A2ADC64B295A1D69F83F4563EA9FAFC6CC0C7AFD9819251C86E0CC
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -162,7 +162,7 @@ class ChTypeRelProgramCodeController extends ChTypeController {
             if (e.dataField == "programCode") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
-                    e.row.data.programCode = args.value;
+                    e.row.data.programCode = args.value.toUpperCase();
                     self.domain.relationDataEdited = true;
                 };
             }
@@ -194,7 +194,7 @@ class ChTypeRelProgramCodeController extends ChTypeController {
         openProgramFindForm(this, null, this.selectMultipleRelation);
     }
 
-    programCodeFindFormGridMutipleClickOK(selectedRows) {
+    programFindFormGridClickOK(selectedRows) {
         if(this.selectMultipleRelation) {
             if(selectedRows && selectedRows.length > 0) {
                 let exist = selectedRows.some(item => this.gridData.some(item2 => item2.programCode == item.programCode));
@@ -216,7 +216,7 @@ class ChTypeRelProgramCodeController extends ChTypeController {
                         }
                     });
                     let params = {
-                        chTypeToSourceList: relationList,
+                        chTypeToProgramList: relationList,
                         businessUnit: this.userData.businessUnit
                     };
                     this.saveRelations(params)
@@ -231,15 +231,6 @@ class ChTypeRelProgramCodeController extends ChTypeController {
             }
         }
         angular.element('#programQuery').modal('hide');
-    }
-
-    programCodeFindFormGridClickOK(selectedRow) {
-        if(selectedRow && selectedRow.programCode) {
-            this.selectedRelation.programCode = selectedRow.programCode;
-            this.selectedRelation.origBusinessUnit = selectedRow.businessUnit;
-            this.selectedRelation.description = selectedRow.causeLongDesc;
-            this.domain.relationDataEdited = true;
-        }
     }
 
     addRelation() {
@@ -330,7 +321,7 @@ class ChTypeRelProgramCodeController extends ChTypeController {
 
     deleteRelation() {
         let params = {
-            chTypeToCause: this.selectedRelation,
+            chTypeToProgram: this.selectedRelation,
             businessUnit: this.selectedRelation.businessUnit
         }
 

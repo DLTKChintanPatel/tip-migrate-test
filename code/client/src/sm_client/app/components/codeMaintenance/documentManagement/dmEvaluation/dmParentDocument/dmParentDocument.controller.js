@@ -1,4 +1,4 @@
-// LINT_TAG A01764EE7D0EE87CCF56C93DB26D6EBCF20A2B490E90511E5A7688B7E2527164
+// LINT_TAG E06C0C5883E813F84CE64F24C0F3FE6AD058255646552E7E7D0C47D70A04D0E1
 'use strict';
 import $log from 'hlog';
 import DocumentManagementController from '../../documentManagement.controller'
@@ -374,7 +374,7 @@ class DmParentDocumentController extends DocumentManagementController {
                     angular.element("#warningMess").modal("show");
                 } else if(data.data.dmDocument) {
                     this.domain.documentBean = data.data.dmDocument;
-                    this.dmDocumentToKeywordList = data.data.dmDocumentToKeywordList;
+                    // this.dmDocumentToKeywordList = data.data. ;
                     this.domain.createNewDisable = false;
                     this.domain.deleteDisable = false;
                     this.domain.saveDataDisable = true;

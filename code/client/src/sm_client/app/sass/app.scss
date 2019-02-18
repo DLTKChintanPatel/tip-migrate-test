@@ -1478,10 +1478,7 @@ $screen-md-min: 992px !default;
   /* Default sidebar menu */
   /* light sidebar menu */ }
 
-  .page-sidebar.navbar-collapse,
-  .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover.navbar-collapse {
-    padding: 0;
-    box-shadow: none; }
+  
   .page-sidebar .page-sidebar-menu,
   .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover .page-sidebar-menu {
     list-style: none;
@@ -1859,7 +1856,7 @@ $screen-md-min: 992px !default;
     width: 45px !important; }
     .page-sidebar-closed .page-sidebar .page-sidebar-menu.page-sidebar-menu-closed {
       /* sidebar */
-      width: 45px !important;
+      /* width: 45px !important; */
       /* sidebar toggler */
       /* sidebar search */
       /* sidebar bordered search */
@@ -1871,10 +1868,7 @@ $screen-md-min: 992px !default;
         .page-sidebar-closed .page-sidebar .page-sidebar-menu.page-sidebar-menu-closed > li > .sub-menu {
           display: none !important; }
         .page-sidebar-closed .page-sidebar .page-sidebar-menu.page-sidebar-menu-closed > li:hover {
-          width: 256px !important;
-          position: relative !important;
-          z-index: 1000;
-          display: block !important; }
+          }
           .page-sidebar-closed .page-sidebar .page-sidebar-menu.page-sidebar-menu-closed > li:hover > a {
             -webkit-border-radius: 0 4px 0 0;
             -moz-border-radius: 0 4px 0 0;
@@ -1884,7 +1878,7 @@ $screen-md-min: 992px !default;
             .page-sidebar-closed .page-sidebar .page-sidebar-menu.page-sidebar-menu-closed > li:hover > a > i {
               margin-right: 10px; }
             .page-sidebar-closed .page-sidebar .page-sidebar-menu.page-sidebar-menu-closed > li:hover > a > .title {
-              display: inline !important;
+              display: none !important;
               padding-left: 15px; }
             .page-sidebar-closed .page-sidebar .page-sidebar-menu.page-sidebar-menu-closed > li:hover > a > .badge {
               display: block !important; }
@@ -2011,7 +2005,7 @@ $screen-md-min: 992px !default;
       padding-right: 7px;
       padding-left: 11px; }
   .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover {
-    width: 235px !important;
+    // width: 235px !important;
     display: block;
     z-index: 1000; }
     .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover .page-sidebar-menu {
@@ -2259,7 +2253,7 @@ $screen-md-min: 992px !default;
 /* Page sidebar */
 .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover,
 .page-sidebar {
-  background-color: #364150;
+  // background-color: #364150;
   /* Default sidebar */
   /* light sidebar */
   /* Sidebar search */ }
@@ -4305,7 +4299,7 @@ input[type=checkbox], input[type=radio] {
 //   background-color: #364150;
 // }
 
-#accordion li a, .panel-body {
+#accordion > li > a, .panel-body {
   border: solid;
   display: block;
   position: relative;
@@ -4318,6 +4312,179 @@ input[type=checkbox], input[type=radio] {
   background-color: #364150;
   color: #BFC1C5;}
  
-  #accordion li :hover{
+  
+
+
+/* custom code started */
+
+button.btn.btn-md.btn-primary.okCancel{
+  color: #ffffff;
+  background-color: #337abc;
+  border-color: #2e6da4;
+  //background-color: #3C76B5;
+  //border-color: #3C76B5;
+ width: 114px !important;
+  height: 34px !important;
+  box-shadow: 3px 3px 4px #ccc;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+
+/* when disable style for main gliphicon */
+.top_iClass.btn[disabled] {
+  background: #f2f2f2;
+  border: solid 2px#DDDDDD;
+  box-shadow: 0px 0px 0px #ccc;
+}
+
+.btn[disabled].top_iClass i.glyphicon {
+  color: #999999;
+}
+
+/* when enable style for main gliphicon */
+button.btn.top_iClass {
+   background: #DDDDDD;
+  -moz-box-shadow: 2px 1px 4px 4px rgba(214,214,214,1);
+  box-shadow: 3px 3px 4px #ccc;}
+
+.top_iClass.btn[disabled] {
+  background: #f2f2f2;
+  border: solid 2px#DDDDDD;
+}
+
+.btn[disabled].top_iClass i.glyphicon {
+  color: #999999;
+  box-shadow: 0px 0px 0px #ccc;
+}
+
+//On Hover
+.top_iClass.btn:hover {
+  background: #F2F2F2;
+  border: solid 2px#797979;
+  box-shadow: 3px 3px 4px #ccc;
+  
+ 
+}
+
+
+.top_iClass i.glyphicon.glyphicon-plus.noMargin {
+  color:#980400 !important;
+}
+
+ 
+.top_iClass i.glyphicon.glyphicon-minus.noMargin {
+  color:#980400 !important;
+}
+
+.top_iClass.btn.ok {
+  border: solid 2px #009966 !important;
+  
+}
+
+.top_iClass i.glyphicon.glyphicon-ok.noMargin {
+  
+  color: #009966 !important;
+}
+.top_iClass.btn.cancel {
+  border: solid 2px #4070B2 !important;
+  
+}
+
+.top_iClass i.glyphicon.glyphicon-remove.noMargin {
+ 
+  color: #4070B2 !important;
+}
+
+.top_iClass {
+  margin-left: 5px !important;
+}
+
+a#tab_7 {
+  margin-right: 20px;
+}
+
+.label-center{
+  text-align: center;
+  margin-right: 10px;
+  margin-left: 10px;
+}
+
+.equal-height{
+height: 25px !important;
+}
+
+.equal-margin-forms{
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+//left side Main menu code
+
+span.left-menu-icon {
+  float: left;
+  margin-right: 6px;
+}
+
+// .side_Menu li :hover, #accordion li :active {
+//     background-color: #ffffff;
+//     color: #000;
+  
+//     overflow: hidden !important;
+
+// }
+
+ 
+// .page-sidebar-closed .page-sidebar .page-sidebar-menu.page-sidebar-menu-closed > li:hover {
+//     width: 0px !important; 
+ 
+   
+// }
+ 
+
+//  /* query builder*/
+
+
+
+//     #QueryFinderTab.active {
+//     border: #EEEEEE solid 2px;
+//     background-color: #fff;}
+
+
+//     #QueryFinderTab.active > a:hover {
+//     border-bottom: 1px solid #3C76B5;
+//     border-left: none;
+//     border-right: none;
+//     color: #2F5D8E;
+// }
+
+// .side_Menu:hover, .side_Menu:active, .side_Menu.active{
+//  background-color: #ffffff;
+//     color: #000;
+//     overflow: hidden !important;
+  
+// }
+
+.side_Menu a {
+  border: solid;
+  color: #BFC1C5;
+  border: solid;
+  display: block;
+  position: relative;
+  margin: 0;
+  border: 0px;
+  padding: 10px 15px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 300;
+  background-color: #364150;
+  color: #BFC1C5;
+}
+
+.side_Menu a:hover{
+    background-color:#2C3542
+}
+
+.side_Menu:hover{
   background-color:#2C3542
 }

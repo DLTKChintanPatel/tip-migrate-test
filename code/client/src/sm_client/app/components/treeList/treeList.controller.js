@@ -1,9 +1,8 @@
-// LINT_TAG B9276BD4C42F40210819704B43C16A08C70C35D59953EBB8D22900690BA04F67
+// LINT_TAG 75AFF5EFA747195BCAEF002CCAD2647C4D53567085B29B14421361640BBBA74F
 'use strict';
-import $log from 'hlog';
 
 class TreeListController{
-	constructor($stateParams, $state, $q,$scope){
+	constructor($stateParams, $state, $q, $scope){
 		this.name = 'treeList';
         this.gridDefaultConfig = null;
     }
@@ -16,6 +15,7 @@ class TreeListController{
             columnAutoWidth: true,
             keyExpr: "keyId",
             parentIdExpr: "parentId",
+            autoExpandAll: true,
             showRowLines: true,
             columnChooser: {
                 visible: true,
@@ -60,7 +60,7 @@ class TreeListController{
             wordWrapEnabled: true,
             onContentReady: (e) => {
                 console.info('onContentReady super');
-                let gridInstance = e.component;
+                //let gridInstance = e.component;
                 let columnChooserView = e.component.getView("columnChooserView");
                 if (!columnChooserView._popupContainer) {
                     columnChooserView._initializePopupContainer();

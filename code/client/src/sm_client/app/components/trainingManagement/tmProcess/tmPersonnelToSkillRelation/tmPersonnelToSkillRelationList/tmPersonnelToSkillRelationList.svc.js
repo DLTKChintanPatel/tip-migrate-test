@@ -1,9 +1,13 @@
-// LINT_TAG A9F86CC6B80996F39CD48C19AB40E08B54546D2E0571DD8081A0E9D198EC5EDF
+// LINT_TAG 4FDC2AEF0B6AE948C38B366616097F658496A3914ED652C09C9B8CE2E6DB3B10
 'use strict';
 
 class tmPersonnelToSkillRelationListService {
     constructor ( dataService ) {
         this.dataService = dataService;
+    }
+
+    queryPersonnelToSkillRel(request){
+        return this.dataService.queryPersonnelToSkillRel(request).then(result => result.data);
     }
 
     getListGridColumns(lang){

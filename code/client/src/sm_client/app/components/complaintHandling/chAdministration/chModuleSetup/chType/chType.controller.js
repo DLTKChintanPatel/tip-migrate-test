@@ -1,4 +1,4 @@
-// LINT_TAG C2206E17F6E3BA58AE5BD5B703E50CF8479EA0177D13909FA5FC8734162692EA
+// LINT_TAG E528A0F68CB7435017A1ECE9516F72D2C06994E137CCD18C694C787C3E80C9D4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -438,15 +438,16 @@ class ChTypeController extends ComponentController {
     checkShouldPreventStateChange() {
         let shouldPreventStateChange = false;
         let goingToState = super.getGoingToState();
-        //TODO
-        let relationTabList = ['chTypeRelApprovalGroup'];
-        //TODO
-        let chTypeTabListWithoutListAndUiConfigTab = ['activation', 'chTypeComments', 'codeUsage', 'escalation', 'integration', 'validation', 'voidRevisionReassignment'];
+        let relationTabList = ['chTypeRelApprovalGroup', 'chTypeRelCaType', 'chTypeRelCauseCode', 'chTypeRelComplaintCode', 'chTypeRelProcessReportType',
+            'chTypeRelProductGroup', 'chTypeRelProductSubGroup', 'chTypeRelProgramCode', 'chTypeRelSourceCode'];
+        let chTypeTabListWithoutListAndUiConfigTab = ['chActivation', 'chForceCodeUsage', 'chGeneralCodeUsage', 'chDefaults',
+            'chEscalation', 'chIntegration', 'chTypeComments', 'chVoidRevisionReassignment'];
         if(relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if(chTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            //TODO
-            let allowedState = ['app.chtype.activation', 'app.chtype.integration', 'app.chtype.codeusage', 'app.chtype.escalation', 'app.chtype.validation', 'app.chtype.voidrevisionreassignment', 'app.chtype.chtypecomments'];
+            let allowedState = ['app.chtype.chactivation', 'app.chtype.chcodeusage.chforcecodeusage',
+                'app.chtype.chcodeusage.chgeneralcodeusage', 'app.chtype.chdefaults', 'app.chtype.chescalation',
+                'app.chtype.chintegration', 'app.chtype.chtypecomments', 'app.chtype.chvoidrevisionreassignment'];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
         }
         return shouldPreventStateChange;

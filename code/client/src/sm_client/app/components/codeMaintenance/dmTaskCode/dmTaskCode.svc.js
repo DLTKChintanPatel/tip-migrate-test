@@ -6,6 +6,9 @@ class DMTaskCodeService {
         this.dataService = dataService;
     }
     
+    updateSaveDmTaskCode(params){
+        return this.dataService.updateDMTaskCode(params).then(result => result.data);
+    }
     static factory ( dataService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DMTaskCodeService( dataService );

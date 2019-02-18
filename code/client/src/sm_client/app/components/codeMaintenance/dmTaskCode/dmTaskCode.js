@@ -13,7 +13,7 @@ import dmTaskCodeDomain from './dmTaskCode.domain';
 
 import 'angular-ui-sortable';
 
-let dmTaskCode = angular.module('app.dmtaskcode', [
+let dmTaskCode = angular.module('app.dmTaskCode', [
     'ui.router',
     'ui.bootstrap',
     dmTaskCodeQuery.name,
@@ -25,7 +25,7 @@ let dmTaskCode = angular.module('app.dmtaskcode', [
 
         $stateProvider
             .state('app.dmtaskcode', {
-                abstract: false,
+                abstract: true,
                 url: '/dmtaskcode',
                 params: {
                     accessType: null,
@@ -34,6 +34,6 @@ let dmTaskCode = angular.module('app.dmtaskcode', [
             });
     })
 .directive('dmtaskcode', dmTaskCodeComponent)
-.factory('dmtaskcodedomain', dmTaskCodeDomain.factory)
-.factory('dmtaskcodeservice', dmTaskCodeService.factory)
+.factory('dmTaskCodeDomain', dmTaskCodeDomain.factory)
+.factory('dmTaskCodeService', dmTaskCodeService.factory)
 export default dmTaskCode;

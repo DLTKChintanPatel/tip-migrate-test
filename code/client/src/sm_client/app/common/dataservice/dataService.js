@@ -1,4 +1,4 @@
-// LINT_TAG 79EB08C79E4EE3C28B1CE870136DB78305947D3DCAD200AF60760FCC6450D3A5
+// LINT_TAG F4E83877015B4536A329F2774A8DFACBEDBDC2F4D276DDCA1EEE50D7C4343AE3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2274,6 +2274,18 @@ class DataService {
         return this.doPut('ch/deleteChTypeToProductGroup', params);
     }
 
+    getChTypeToProductSubGroupList(params){
+        return this.doPut('ch/getChTypeToProductSubgroupList', params);
+    }
+
+    saveUpdateChTypeToProductSubGroup(params){
+        return this.doPut('ch/saveUpdateChTypeToProductSubgroup', params);
+    }
+
+    deleteChTypeToProductSubGroup(params){
+        return this.doPut('ch/deleteChTypeToProductSubgroup', params);
+    }
+
     getChTypeToProgramList(params) {
         return this.doPut('ch/getChTypeToProgramList', params);
     }
@@ -2284,6 +2296,22 @@ class DataService {
 
     deleteChTypeToProgram(params) {
         return this.doPut('ch/deleteChTypeToProgram', params);
+    }
+
+    getChTypeToApprovalGroupList(params) {
+        return this.doPut('ch/getChTypeToApprovalGroupList', params);
+    }
+
+    saveUpdateChTypeToApprovalGroup(params) {
+        return this.doPut('ch/saveUpdateChTypeToApprovalGroup', params);
+    }
+
+    getNcTypeListForChildrenAndParentBU(params) {
+        return this.doPut('nc/getNcTypeListForChildrenAndParentBU', params);
+    }
+
+    deleteChTypeToApprovalGroup(params) {
+        return this.doPut('ch/deleteChTypeToApprovalGroup', params);
     }
 
     getAllocatedBasedOnLetterForProduct(params) {
@@ -6318,6 +6346,10 @@ class DataService {
         return this.doPut('/tm/getPersonnelToSkillRelQueryResult', params);
     }
 
+    queryPersonnelToSkillRel(params){
+        return this.doPut('tm/queryPersonnelToSkillRel', params);
+    }
+    
     getSkillLevelListByPersonnel(params){
         return this.doPut('/tm/getSkillLevelListByPersonnel', params);
     }

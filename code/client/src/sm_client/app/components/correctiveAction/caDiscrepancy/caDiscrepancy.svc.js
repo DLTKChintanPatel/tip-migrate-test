@@ -1,3 +1,4 @@
+// LINT_TAG F93DF22BF7BB8DA943F4DB154E906C606793429622DD73AA7857AF54BB9F754
 'use strict';
 import $log from 'hlog';
 
@@ -16,6 +17,10 @@ class caDiscrepancyService {
 
     getStandardText(request){
         return this.dataService.getStandardText(request).then(result => result.data);
+    }
+
+    getStandardTextList(request){
+        return this.dataService.getStandardTextList(request).then(result => result.data);
     }
 
     getNextDateInRange(request){

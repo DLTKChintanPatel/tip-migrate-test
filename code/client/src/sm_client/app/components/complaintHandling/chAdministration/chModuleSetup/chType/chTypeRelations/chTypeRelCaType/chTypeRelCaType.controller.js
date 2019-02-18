@@ -1,4 +1,4 @@
-// LINT_TAG F25C7F44522B7782304B1EB87F52BE6572BC5311A5CDECC9A61F9831C9FB1527
+// LINT_TAG 255A3CCF04C482A2695148239CA1089BA7821FA885E96B5F0C4865ABC4B7C4B8
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -23,8 +23,7 @@ class ChTypeRelCaTypeController extends ChTypeController {
         this.gridGenericName = this.enums.CH_TYPE_REL_CA_TYPE_GRID_GENERIC_NAME;
         this.caTypeLookUpData = [];
         this.caTypeDataMap = [];
-        //TODO: Change Menu Item Access
-        if(this.userData.menuAccessMap.CAfrmCaTypeToCC160 && this.userData.menuAccessMap.CAfrmCaTypeToCC160.accessType == 'E') {
+        if(this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;

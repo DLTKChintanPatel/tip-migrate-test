@@ -66,7 +66,7 @@
                         <label>{{vm.vari[0].NC_TYPE_IF_NC_IS_REQUIRED}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <select ng-model="vm.domain.currentSelectedRecord.ncType" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-options="item for item in vm.ncTypeOptions"></select>
+                        <select ng-model="vm.domain.currentSelectedRecord.ncType" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-options="item for item in vm.domain.ncTypes"></select>
                     </div>
                 </div>
             </fieldset>

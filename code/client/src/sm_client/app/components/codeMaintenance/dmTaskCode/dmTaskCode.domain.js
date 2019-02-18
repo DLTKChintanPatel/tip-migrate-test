@@ -5,35 +5,29 @@ import $log from 'hlog';
 const AP = new WeakMap();
 class DMTaskCodeDomain {
     constructor () {
+        this.clear();
+    }
+
+    clear(){
         AP.set( this, {} );
-        this.mapSource = [];
-        this.active = true;
-        this.queryData = [];
         this.recordEdited = false;
         this.newRecord = false;
-        this.saveDataDisable = true;
+        this.currentSelectedRecord = {};
+        this.currentRecordIndex = 0;
         this.originalGridData = [];
+        this.originalGridDataResults = [];
+        this.isScreenReadOnly =false;
+        this.queryData = {
+            active: true
+        };
+        this.mapSource = {};
     }
-
-    createRecord(){
-        this.recordEdited = true;
-        this.newRecord = true;
-        this.saveDataDisable = false;
-    }
-
-    recordIsEdited(){
-        this.recordEdited = true;
-        this.saveDataDisable = false;
-    }
-
-    saveCancel(){
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.saveDataDisable = true;
-    }
-
-    clear () {
-        AP.set( this, {} );
+        
+    createMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.originalGridData.slice(),
+            paginate: false
+        });
     }
 
     dumpToLog () {
