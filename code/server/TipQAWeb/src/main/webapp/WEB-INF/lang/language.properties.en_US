@@ -9356,3 +9356,5 @@ AGENT_STATUS = Agent Status
 LAST_COMPLETE_TIME = Last Complete Time
 NEXT_START_TIME = Next Start Time
 LAST_RECORD_DATE = Last Record Date
+DUPLICATE_CH_TYPE_TO_APPROVAL_GROUP_REL = A duplicate CH Type to Approval Group Relationship already exists in the database. Please re-enter.
+ENTER_VALID_APPROVAL_GROUP = Enter valid Approval Group
