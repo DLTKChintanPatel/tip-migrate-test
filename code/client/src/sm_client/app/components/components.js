@@ -78,7 +78,6 @@ import './riAdministration/riSpecificCritreria/riSpecificCriteria';
 import './riAdministration/riMasterRelation/riMasterRelation';
 import './riMaintenance/riMaintenance';
 import './codeMaintenance/keyword/keyword';
-import './codeMaintenance/dmTaskCode/dmTaskCode';
 import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
 import './codeMaintenance/dmEscalation/dmEscalation';
 import './codeMaintenance/dmVoidDocument/dmVoidDocument';
@@ -235,7 +234,6 @@ export default angular.module( 'app.components', [
      riPriorityByPartNumber.name,
      riPriorityByPoLineNumber.name,
      riPriorityByProject.name,
-    'app.dmtaskcode',
     'app.dmtaskplantemplate',
     'app.dmescalation',
     'app.dmvoiddocument',
