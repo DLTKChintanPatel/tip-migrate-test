@@ -208,7 +208,7 @@
                         <div class="panel panel-default">
                           <div class="panel-heading" role="tab" id="headingTwo">
                             <h4 class="panel-title">
-                                    <li class="nav-item side_Menu" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                                    <li class="nav-item side_Menu">
                                             <h4 class="panel-title">
                                               <a class="nav-link nav-toggle collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
                                                     <span class="left-menu-icon">
@@ -281,7 +281,7 @@
                             <span class="title">{{vm.vari[0].GAGE_AND_TOOL_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-if="vm.vari[0].ENVIRONMENT != 'PROD' && vm.hasModuleAccess('IP') && vm.userData.licenseInfo.ip">
+                    <li class="nav-item side_Menu" ng-if="vm.hasModuleAccess('IP') && vm.userData.licenseInfo.ip">
                         <a ng-click="vm.megaMenu('IP', 'images/icons/ip_inspection.png')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/ip_inspection.png" title="In-Process Inspection">
@@ -317,7 +317,7 @@
                             <span class="title">{{vm.vari[0].RECEIVING_INSPECTION}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'  && vm.hasModuleAccess('SN') && vm.userData.licenseInfo.ti">
+                    <li class="nav-item side_Menu" ng-if="vm.hasModuleAccess('SN') && vm.userData.licenseInfo.ti">
                         <a ng-click="vm.megaMenu('SN', 'images/icons/serialized_inspection.png')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/serialized_inspection.png" title="Serialized Inspection">
@@ -342,7 +342,7 @@
                             <span class="title">{{vm.vari[0].SUPPLIER_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-if="vm.vari[0].ENVIRONMENT != 'PROD' && vm.hasModuleAccess('TM') && vm.userData.licenseInfo.tm">
+                    <li class="nav-item side_Menu" ng-if="vm.hasModuleAccess('TM') && vm.userData.licenseInfo.tm">
                         <a ng-click="vm.megaMenu('TM', 'images/icons/training_management.png')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/training_management.png" title="Training Management">
@@ -357,7 +357,7 @@
                         </div>
                         <div class="panel panel-default">
                           <div class="panel-heading" role="tab" id="headingThree">
-                                <li class="nav-item side_Menu" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                                <li class="nav-item side_Menu">
                             <h4 class="panel-title">
                               <a class="nav-link nav-toggle collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
                                     <span class="left-menu-icon">
@@ -375,13 +375,7 @@
                             <div class="panel-body">
                               
                                 
-                    <li class="nav-item side_Menu" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
-                        <a class="nav-link nav-toggle">
-                            <span class="left-menu-icon">
-                                <img src="images/icons/favorites.png" title="Favorites">
-                            </span>
-                            <span class="title arrow">{{vm.vari[0].FAVORITES}}</span>
-                        </a>
+                    <li class="nav-item side_Menu">
                         <ul class="sub-menu side_Menu">
                             <li class="nav-item side_Menu">
                                 <a ng-click="vm.manageFavorites()" class="nav-link nav-toggle"> &lt; {{vm.vari[0].MANAGE_FAVORITES}} &gt; </a>
@@ -403,19 +397,6 @@
                           
                           
                           <div class="panel panel-default">
-                          <div class="panel-heading" role="tab" id="headingThree">
-
-                                <li class="nav-item side_Menu" ng-if="vm.vari[0].ENVIRONMENT != 'PROD' && vm.hasModuleAccess('TM') && vm.userData.licenseInfo.tm">
-                                        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseFour" aria-expanded="false" aria-controls="collapseFour" ng-click="vm.megaMenu('TM', 'images/icons/training_management.png')">
-                                            <span class="left-menu-icon">
-                                                <img src="images/icons/training_management.png" title="Training Management">
-                                            </span>
-                                            <span class="title">{{vm.vari[0].MOST_RECENTLY_USED}}</span>
-                                        </a>
-                                    </li>
-
-                           
-                          </div>
                           <!-- <div id="collapseFour" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThree">
                             <div class="panel-body">
                               
