@@ -7708,7 +7708,6 @@ TRANSFER_OUT = Transfer Out
 CANCEL_TRANSACTION = Cancel Transaction
 
 PRINT_RECEIPT = Print Receipt
-TEST_STATION_NUMBER = Test Station Number
 OUT_QUANTITY  = Out Quantity
 QUANTITY_ON_HAND = Quantity On Hand
 ITEM_SPECIFIC = Item Specific
@@ -8300,7 +8299,6 @@ NOTE_ONLY_ITEMS_WHICH_HIGHLIGHTED_TRANSFER_OUT = Note : Only Items Which are Hig
 TRANSFER_OUT = Transfer Out
 CANCEL_TRANSACTION = Cancel Transaction
 PRINT_RECEIPT = Print Receipt
-TEST_STATION_NUMBER = Test Station Number
 OUT_QUANTITY  = Out Quantity
 QUANTITY_ON_HAND = Quantity On Hand
 ITEM_SPECIFIC = Item Specific
@@ -9268,7 +9266,10 @@ ENTER_VALID_LOGINID_OR_APPROVAL_GROUP = Please enter a valid Login ID or Approva
 WORK_ORDER_TRAVELER = Work Order Traveler
 GT_MASTER_RECORD_NOT_FOUND = GT Master record not found
 ENTER_ASSET_NUMBER_VALUE = Please enter an Asset Number Value
-
+CMS_NUMBER = CMS Number
+TOOL_IDENTITY = Tool Identity
+ASSET_NUMBER_COST = Asset Number Cost
+CATALOG = Catalog
 INTERFACE = Interface
 GENERAL = General
 AUTOMATION = Automation
