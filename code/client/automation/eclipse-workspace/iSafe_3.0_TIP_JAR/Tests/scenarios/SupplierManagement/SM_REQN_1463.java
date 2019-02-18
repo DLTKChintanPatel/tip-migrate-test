@@ -7,7 +7,7 @@ import pages.AccessControl;
 import pages.Administration;
 import pages.Setup;
 import pages.SupplierManagementModule.SupplierManagement;
-import pages.SupplierManagementModule.generalTabPage;
+import pages.SupplierManagementModule.GeneralTabPage;
 import pages.Login_Logout;
 
 
@@ -18,7 +18,7 @@ public class SM_REQN_1463 extends ApplicationKeywords {
 	Login_Logout login_logout;
 	Setup setup;
 	SupplierManagement supplierManagement;
-	generalTabPage gt;
+	GeneralTabPage gt;
 	Administration administration;
 	
 
@@ -34,7 +34,7 @@ public class SM_REQN_1463 extends ApplicationKeywords {
 		accessControl = new AccessControl(obj);
 		setup = new Setup(obj);
 		supplierManagement =new SupplierManagement(obj);
-		gt = new generalTabPage(obj);
+		gt = new GeneralTabPage(obj);
 		administration = new Administration(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String suppilerName = retrieve("SuppilerName");

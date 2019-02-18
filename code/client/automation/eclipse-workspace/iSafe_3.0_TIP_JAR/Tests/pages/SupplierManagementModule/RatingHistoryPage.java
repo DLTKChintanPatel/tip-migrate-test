@@ -19,6 +19,7 @@ public class RatingHistoryPage extends ApplicationKeywords{
 	
 	public RatingHistoryPage(BaseClass obj) {
 		// TODO Auto-generated constructor stub
+		super(obj);
 	}
 	
 	public void clickFirstDataInGridTable()

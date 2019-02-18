@@ -572,6 +572,7 @@ public class ApplicationKeywords extends APIKeywords {
 			fileLocation=inputArguments[2];
 			Process saveDialog= Runtime.getRuntime().exec(inputArguments);
 			saveDialog.waitFor();
+			saveDialog.destroyForcibly();
 			if(clickSave) {
 				File file=new File(filePathWithExtension);
 				long filesize1,filesize2;

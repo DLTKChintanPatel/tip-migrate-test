@@ -13,6 +13,7 @@ import iSAFE.ApplicationKeywords;
 
 public class SupplierMaster extends ApplicationKeywords {
 
+	private static final String commodity_tableHeader = "Table Header Xpath#xpath=//tr[contains(@class,'dx-header-row')]//div[contains(@class,'dx-datagrid')]";
 	private static final String tableHeader = "Table Header Xpath#xpath=//tr[contains(@class,'dx-header-row')]//div[contains(@class,'dx-datagrid-text-content')]";
 	private static final String tableRow = "List Table Rows#xpath=//tr[contains(@class,'dx-data-row')]";
 	private static final String validate_ProcessCapabilityTable = "Verify Data exist in table #xpath=//td/div[text()='Process Code']/../../../../../../following-sibling::div//tbody[@role='presentation']/tr[@aria-selected='true']";
@@ -1635,6 +1636,127 @@ public void selectMultipleCheckBox() {
 			}
 
 
+			public void clickonDeletePopupButton(String popupText, String value) {
+
+				String button = "" + value + " button#xpath=//div[contains(text(),'"+popupText+"')]/parent::div/..//div[@aria-label='"+value+"']";
+
+				if (isElementDisplayed(button)) {
+					clickOn(button);
+					testStepPassed("Record has been sucessfully deleted");
+				} else {
+					testStepFailed("Record has not yet been deleted");
+
+				}
+			}
+			
+			
+			public int getCommodityColumnIndex(String id, String table, String tableHeader, String headerName) {
+				int index = 1;
+				try { 
+
+					WebElement tableXpath=findWebElement(table);
+					List<WebElement> tableHeadersXpath = findWebElementsFrom(tableXpath, tableHeader);
+
+					for (WebElement element : tableHeadersXpath) {
+						String textColumnHeader = element.getText().trim();
+
+						if(textColumnHeader.equals("")) {
+							String element1 = ""+headerName+" field#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]//td["+index+"]";
+							moveToElement(element1);
+							textColumnHeader = element.getText().trim();
+							if (textColumnHeader.contains(headerName)) {
+
+								break;
+							} else {
+								index++;
+							}
+						}
+						else {
+							if (textColumnHeader.contains(headerName)) {
+								break;
+							} else {
+								index++;
+							}
+						}
+
+
+					}
+
+				} catch (Exception e) {
+					testStepFailed("Retrieving table header index functionality failed. ERROR :" + e.getMessage());
+					e.printStackTrace();
+				}
+				return index;
+			}
+			
+			public void clickOnCommodityExistingRow(String headerName, String expectedResult, String id) {
+				boolean flag = false;
+				String actualResult = null;
+				String desiredCell = null;
+			
+				try {
+					String tablexpath = "table path#xpath=//div[@id='" + id + "']";
+					int coloumnheaderIndex = getTableColumnIndexs(id, tablexpath, commodity_tableHeader, headerName);
+					WebElement table = findWebElement(tablexpath);
+					List < WebElement > tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
+					if (!tableRows.isEmpty()) {
+						//int rowindex = tableRows.size();
+						int rowindex = getTableRowIndexs(id, commodity_tableHeader, headerName, expectedResult);
+						for (WebElement tableRow: tableRows) {
+							actualResult = tableRow.findElement(By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')][" + rowindex + "]/td[" + coloumnheaderIndex + "]")).getText();
+							if (actualResult.contains(expectedResult)) {
+								desiredCell = "Cell#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')][" + rowindex + "]/td[2]";
+								clickOn(desiredCell);
+								testStepPassed("" + actualResult + " is displayed in the list table. So user is allowed to edit existing column ");
+								flag = true;
+								break;
+							}
+						}
+					} else {
+						testStepFailed("No data present in the column");
+					}
+					if (!flag) {
+						testStepFailed("Unable to click on " + headerName + " : " + expectedResult + " because it is not displayed in the table.");
+					}
+				} catch (Exception e) {
+					testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+					e.printStackTrace();
+				}
+			}
+
+			
+			
+			
+			
+			public void verifyDataIsAlreadyExist(String headerName, String expectedResult, String id, String button,String popupText,String popupButton) {
+				String actualResult = null;
+				try {
+					String table = "Table#xpath=//div[@id='"+id+"']";
+					int coloumnheaderIndex = getTableColumnIndexs(id, table, commodity_tableHeader, headerName);
+					WebElement tables = findWebElement(table);
+					List < WebElement > tableRows = tables.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
+					if (!tableRows.isEmpty()) {
+						int rowindex = getTableRowIndexs(id, commodity_tableHeader, headerName,expectedResult);
+						for (WebElement tableRow: tableRows) {
+							actualResult = tableRow.findElement(By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')][" + rowindex + "]/td[" + coloumnheaderIndex + "]")).getText();
+							if (actualResult.contains(expectedResult)) {
+								clickOnCommodityExistingRow(headerName, expectedResult, id);
+								insertOrDeleteButton(button);
+								clickonDeletePopupButton(popupText,popupButton);
+								waitTime(20);
+								testStepPassed("" + actualResult + " is deleted in the list table. So user is allowed to add new Row ");
+								break;
+							}
+						}
+					} else {
+						testStepPassed("No "+expectedResult+" row may have. We can insert new row.");
+					}
+
+				} catch (Exception e) {
+					testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+					e.printStackTrace();
+				}
+			}
 
 
 

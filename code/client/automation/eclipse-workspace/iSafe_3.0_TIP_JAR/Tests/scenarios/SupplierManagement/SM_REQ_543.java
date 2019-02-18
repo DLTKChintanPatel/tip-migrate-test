@@ -15,7 +15,7 @@ public class SM_REQ_543 extends ApplicationKeywords {
 	Login_Logout login_logout;
 	Setup setup;
 	SupplierManagement supplierManagement;
-	generalTabPage gt;
+	GeneralTabPage gt;
 
 	public SM_REQ_543(BaseClass obj) {
 		super(obj);
@@ -28,26 +28,26 @@ public class SM_REQ_543 extends ApplicationKeywords {
 		accessControl = new AccessControl(obj);
 		setup = new Setup(obj);
 		supplierManagement =new SupplierManagement(obj);
-		gt = new generalTabPage(obj);
+		gt = new GeneralTabPage(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String suppilerName = retrieve("SuppilerName");
+//		String suppilerName = retrieve("SuppilerName");
 		String loginId = retrieve("LoginId");
 		String labels = retrieve("labels");
 
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");
+		obj.clickOnSideTab("Access Control");
+		obj.clickOnAccessControlTab("LogIn Id");
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
-		clickOnSideTab("Supplier Management");
-		clickOnAccessControlTab("Supplier Master");
+		obj.clickOnButton("Ok");
+		obj.clickOnSideTab("Supplier Management");
+		obj.clickOnAccessControlTab("Supplier Master");
 		waitTime(20);
-		clickOnButton("Find");
-		waitLoadingSpinExist();
-		clickOnTab("Part Status");
+		obj.clickOnButton("Find");
+		obj.waitLoadingSpinExist();
+		obj.clickOnTab("Part Status");
 		supplierManagement.navigatedTabCheck("Part Status");
 		gt.labelsCheck(labels,"Part Status");
 				
-		if (accessControl.testFailure || setup.testFailure || supplierManagement.testFailure) {
+		if (obj.testFailure||accessControl.testFailure || supplierManagement.testFailure) {
 			this.testFailure = true;
 		}
 

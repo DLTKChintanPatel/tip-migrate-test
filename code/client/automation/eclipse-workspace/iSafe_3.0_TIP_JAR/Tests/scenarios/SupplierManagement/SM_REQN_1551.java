@@ -38,7 +38,7 @@ public class SM_REQN_1551 extends ApplicationKeywords {
 		supplierMaster.selectDropdownValueinSuppilerManagement("-2",dropdown2WireFrame);
 		clickOnButton("Find");
 		clickOnTab("Commodity Status");
-	
+		supplierMaster.verifyDataIsAlreadyExist("Description", "Purchasing Category Set", "SMListParentId", "minus", "Are you sure you want to delete this record?", "Yes");
 		supplierMaster.insertOrDeleteButton("plus");
 		supplierMaster.clickOnCommodityDropdownBoxIcon("dx-dropdowneditor-icon");
 	    supplierMaster.clickOnCommodityDropdownBox("9");

@@ -3,7 +3,6 @@ package scenarios.SupplierManagement;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
-import pages.Setup;
 import pages.Login_Logout;
 import pages.SupplierManagementModule.SupplierManagement;
 import pages.SupplierManagementModule.PartStatus;
@@ -13,7 +12,6 @@ public class SM_REQ_550 extends ApplicationKeywords {
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
-	Setup setup;
 	SupplierManagement supplierManagement;
 	
 	PartStatus partstatus;
@@ -28,31 +26,29 @@ public class SM_REQ_550 extends ApplicationKeywords {
 
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
-		setup = new Setup(obj);
 		supplierManagement =new SupplierManagement(obj);
-		partstatus = new PartStatus(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String suppilerName = retrieve("SuppilerName");
+//		String suppilerName = retrieve("SuppilerName");
 		String loginId = retrieve("LoginId");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");
+		obj.clickOnSideTab("Access Control");
+		obj.clickOnAccessControlTab("LogIn Id");
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
-		clickOnSideTab("Supplier Management");
-		clickOnAccessControlTab("Supplier Master");
-		waitTime(10);
-		clickOnButton("Find");
-		waitTime(10);
-		clickOnTab("Part Status");
+		obj.clickOnButton("Ok");
+		obj.clickOnSideTab("Supplier Management");
+		obj.clickOnAccessControlTab("Supplier Master");
+		obj.waitTime(10);
+		obj.clickOnButton("Find");
+		obj.waitTime(10);
+		obj.clickOnTab("Part Status");
 		supplierManagement.navigatedTabCheck("Part Status");
 		supplierManagement.manipulation();
 		supplierManagement.selectpartPopUpValue("Query");
-		waitTime(60);
+		obj.waitTime(60);
 		supplierManagement.selectPartStatusMultipleQuery();
 		supplierManagement.verifyPartStatusOutbound();
 		supplierManagement.removeManipulation();
 		
-		if (accessControl.testFailure || setup.testFailure || supplierManagement.testFailure || login_logout.testFailure ||partstatus.testFailure) {
+		if (accessControl.testFailure || obj.testFailure || supplierManagement.testFailure) {
 			this.testFailure = true;
 		}
 

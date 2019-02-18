@@ -2,6 +2,7 @@ package TestCases;
 
 import java.lang.reflect.Method;
 import org.testng.annotations.AfterClass;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
@@ -4244,12 +4245,26 @@ public class TestCases {
 		}
 	}
 
+//	@BeforeMethod
+//	public void before() {
+//		obj.testFailure = false;
+//	}
+//	
 	@BeforeMethod
 	public void before() {
 		obj.testFailure = false;
+		obj.deleteAllCookies();
+		
 	}
 	
-	
+	@AfterMethod
+	public void aftermethod()
+	{
+
+		obj.deleteAllCookies();
+		obj.driver.get("http://10.0.1.189:8080/TipQAWeb/views/login.html");
+
+	}
 }
 
 

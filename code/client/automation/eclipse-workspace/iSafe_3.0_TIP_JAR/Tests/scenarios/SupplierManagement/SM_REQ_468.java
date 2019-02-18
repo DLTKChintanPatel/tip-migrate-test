@@ -6,7 +6,7 @@ import pages.AccessControl;
 import pages.Administration;
 import pages.Login_Logout;
 import pages.SupplierManagementModule.QueryPage;
-import pages.SupplierManagementModule.generalTabPage;
+import pages.SupplierManagementModule.GeneralTabPage;
 import pages.SupplierManagementModule.ProcessCapabilityPage;
 
 public class SM_REQ_468 extends ApplicationKeywords{
@@ -15,7 +15,7 @@ public class SM_REQ_468 extends ApplicationKeywords{
 	Login_Logout login_logout;
 	Administration administration;
 	QueryPage queryPage;
-	generalTabPage generalTab;
+	GeneralTabPage generalTab;
 	ProcessCapabilityPage processCapability;
 	
 	public SM_REQ_468(BaseClass obj) {
@@ -32,7 +32,7 @@ public class SM_REQ_468 extends ApplicationKeywords{
 		accessControl = new AccessControl(obj);
 		queryPage = new QueryPage(obj);
 		administration=new Administration(obj);
-		generalTab=new generalTabPage(obj);
+		generalTab=new GeneralTabPage(obj);
 		
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");

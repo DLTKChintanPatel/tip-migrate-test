@@ -6,7 +6,7 @@ import pages.AccessControl;
 import pages.Administration;
 import pages.Login_Logout;
 import pages.SupplierManagementModule.QueryPage;
-import pages.SupplierManagementModule.generalTabPage;
+import pages.SupplierManagementModule.GeneralTabPage;
 import pages.SupplierManagementModule.AssociatedDocumentsPage;
 
 public class SM_REQ_553 extends ApplicationKeywords{
@@ -15,7 +15,7 @@ public class SM_REQ_553 extends ApplicationKeywords{
 	Login_Logout login_logout;
 	Administration administration;
 	QueryPage queryPage;
-	generalTabPage generalTab;
+	GeneralTabPage generalTab;
 	AssociatedDocumentsPage associaDoc;
 	
 	public SM_REQ_553(BaseClass obj) {
@@ -32,7 +32,7 @@ public class SM_REQ_553 extends ApplicationKeywords{
 		accessControl = new AccessControl(obj);
 		queryPage = new QueryPage(obj);
 		administration=new Administration(obj);
-		generalTab=new generalTabPage(obj);
+		generalTab=new GeneralTabPage(obj);
 		associaDoc=new AssociatedDocumentsPage(obj);
 		
 		String loginIdFieldName = retrieve("LoginIdFieldName");
@@ -60,6 +60,9 @@ public class SM_REQ_553 extends ApplicationKeywords{
 //		associaDoc.retrieveColumnPositionInAssociatedDocuments("DM Number");
 		
 		associaDoc.clickFirstDataInGridTable();
+		
+		queryPage.clickExportButton();
+		queryPage.clickExportAllDataButton();
 		
 		generalTab.uploadAttachment("Insert File", "Ok", "Yes");
 		administration.verifyFileMayInsert("Automation Test.txt");	
