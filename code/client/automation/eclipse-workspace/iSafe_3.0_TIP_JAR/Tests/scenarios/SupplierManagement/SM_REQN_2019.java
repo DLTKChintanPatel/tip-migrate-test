@@ -77,6 +77,8 @@ public class SM_REQN_2019 extends ApplicationKeywords {
 		
 		SupplierManagement.verifyOtherThan1TierUserCouldNotabletoDeleteOtherTiers("1");
 		
+		SupplierManagement.existingdatacheck("Supplier Name", "Tier", "SMListParentId");
+		
 		logout();
 		
 		if ( accessControl.testFailure || SupplierManagement.testFailure) {
