@@ -1,4 +1,4 @@
-// LINT_TAG 6B46A5EA8A233A001EE7B16A3A4F81DA8E96C2F50727D3DC4E2B8A541984DED7
+// LINT_TAG C8C7D19721F8AABF8E6B9D359F8EBCFFFA28FE8F5B66C2E5DCDBEE0B6CFE4B53
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2759,7 +2759,7 @@ public class ComplaintHandlingService {
     public ChTypeToApprovalGroupListResponseDTO saveUpdateChTypeToApprovalGroup(ChTypeToApprovalGroupSaveUpdateRequestDTO request) {
         ChTypeToApprovalGroupListResponseDTO response = new ChTypeToApprovalGroupListResponseDTO();
 
-        List<ChApprovals> chTypeToApprovalList = request.getTypeToApprovalList();
+        List<ChApprovals> chTypeToApprovalList = request.getChTypeToApprovalGroupList();
         String businessUnit = request.getBusinessUnit();
 
         for (ChApprovals chTypeToApproval: chTypeToApprovalList) {
