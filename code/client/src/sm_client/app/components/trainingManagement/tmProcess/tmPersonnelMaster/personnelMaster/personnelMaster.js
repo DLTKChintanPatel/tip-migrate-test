@@ -5,11 +5,11 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import personnelMasterComponent from './personnelMaster.component';
 import personnelMasterService from './personnelMaster.svc';
-// import loginIdFindForm from '../../../../common/loginIdFindForm/loginIdFindForm';
+import loginIdFindForm from '../../../../common/loginIdFindForm/loginIdFindForm';
 
 let personnelMaster = angular.module('personnelMaster', [
     'ui.router','dx','ngSanitize','app.common', 'grid', 
-    // loginIdFindForm.name
+    loginIdFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

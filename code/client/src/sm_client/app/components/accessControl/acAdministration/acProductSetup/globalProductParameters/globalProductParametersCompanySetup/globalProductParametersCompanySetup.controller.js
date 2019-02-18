@@ -2,6 +2,8 @@
 'use strict';
 //import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
+import GridController from '../../../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
 
 class globalProductParametersCompanySetupController extends globalProductParametersController {
     constructor(globalProductParametersCompanySetupService, dataService, $state, globalproductparametersdomain, $stateParams, $q, $scope, $timeout) {
@@ -12,6 +14,13 @@ class globalProductParametersCompanySetupController extends globalProductParamet
         this.globalProductParametersCompanySetupService = globalProductParametersCompanySetupService;
         this.userData = this.dataService.getUser().getUserData();
         let self = this;
+
+        this.enabledModulesGridCanEdit = this.domain.isVewOnly ? false : true;
+        // this.enabledModulesListGridData = [];
+        this.enabledModulesListGridContainer = "enabledModulesListGridContainer";
+        this.enabledModulesListGridConfig = this.getListGridConfig(this);
+
+
         
         if( !this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.gsetupSn){
             this.getGSetup();
@@ -54,6 +63,47 @@ class globalProductParametersCompanySetupController extends globalProductParamet
                 }
             });
     }
+
+
+    getListGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.globalProductParametersCompanySetupService.getListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            enabled: true
+        };
+        gridConfig.paging = {
+            "enabled": false
+        };
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.editing = {
+            mode: 'cell'
+        }
+        gridConfig.height = 500;
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results',
+            'editing.allowUpdating': 'vm.gridcanedit',
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            // $log.info('onContentReady');
+            superOnContentReady(e);
+        };
+        gridConfig.onCellClick = (e) =>{
+            // $log.info('onCellClick ', e);
+            e.component.selectRows(e.key, false);
+        }
+        gridConfig.onRowUpdated = (e) => {
+            // $log.info('onRowUpdated', e);
+            this.domain.recordIsEdited();
+        }
+
+        return gridConfig;
+    }
+
 }
 
 export default globalProductParametersCompanySetupController;
