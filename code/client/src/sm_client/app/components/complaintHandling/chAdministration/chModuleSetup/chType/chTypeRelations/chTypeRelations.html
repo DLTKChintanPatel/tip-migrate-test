@@ -51,6 +51,12 @@
                         {{vm.vari[0].PROGRAM_CODE}}
                     </a>
                 </li>
+                <li id="query" role="presentation" ui-sref-active="active">
+                    <a id="nav_sub_tab_approval_group_rel" ng-attr-title="{{vm.vari[0].APPROVAL_GROUP}}" class="inner_tab wrap-lablel" ui-sref="app.chtype.chtyperelations.chtyperelapprovalgroup" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vm.vari[0].APPROVAL_GROUP}}
+                    </a>
+                </li>
             </ul>
             <ui-view></ui-view>
         </div>

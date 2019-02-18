@@ -1,4 +1,4 @@
-// LINT_TAG 3FD739E309C04476D8174F7E73D127ACBE5805FF532B3866E307E3E8225BFD19
+// LINT_TAG E9E244E8A0AB9F20DE24DD3A19A71EF76B379307C3B29A384F654D8AAD32A61D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2296,6 +2296,18 @@ class DataService {
 
     deleteChTypeToProgram(params) {
         return this.doPut('ch/deleteChTypeToProgram', params);
+    }
+
+    getChTypeToApprovalGroupList(params) {
+        return this.doPut('ch/getChTypeToApprovalGroupList', params);
+    }
+
+    saveUpdateChTypeToApprovalGroup(params) {
+        return this.doPut('ch/saveUpdateChTypeToApprovalGroup', params);
+    }
+
+    deleteChTypeToApprovalGroup(params) {
+        return this.doPut('ch/deleteChTypeToApprovalGroup', params);
     }
 
     getAllocatedBasedOnLetterForProduct(params) {
