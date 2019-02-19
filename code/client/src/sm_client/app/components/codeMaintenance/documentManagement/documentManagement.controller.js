@@ -1,4 +1,4 @@
-// LINT_TAG 3C8D0D7DFDC3F63D2E2515B7595DD5C6B15C0C71287D3650B3F61144BDEAE22D
+// LINT_TAG 6ADAD51160642D871D5C11C4FD7965F3E34019E8B4C915D66D16DD65A4F1D876
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -27,7 +27,7 @@ class documentManagementController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.yesAction = () => { angular.element('#warnignMessYesNoNc').modal('hide'); };
         this.noAction = () => { angular.element('#warnignMessYesNoNc').modal('hide'); };
-        this.okAction = () => { angular.element('#warningMessNc').modal('hide'); };
+        this.okAction = () => { angular.element('#warningMessDm').modal('hide'); };
         this.focusId = null;
         this.departmentListGridContainer = 'departmentListGridContainer'
         // for getting dmType
@@ -36,6 +36,10 @@ class documentManagementController extends ComponentController {
         this.findDmTypeCodes();
         if ( !this.vari ) {
             this.initLanguage( $timeout );
+        }
+
+        if( !this.domain.getPwadmin() ) {
+            this.getPwadmin();
         }
 
         //this.domain.userHasEditAccess = this.getUserHasEditAccess( this );
@@ -61,6 +65,12 @@ class documentManagementController extends ComponentController {
         
     }
 
+    warningClickOk () {
+        let okAction = this.okAction;
+        this.okAction = () => { angular.element('#warningMessDm').modal('hide'); };
+        okAction();
+    }
+
     findDmTypeCodes () {
         this.departmentListGridData = [];
         let params ={
@@ -71,7 +81,7 @@ class documentManagementController extends ComponentController {
             if(data.data.message){
                 this.warningMessage = data.data.message;
                 // angular.element('#departmentQuery').modal('hide');
-                angular.element('#warningMessNc').modal('show');
+                angular.element('#warningMessDm').modal('show');
             }
             else{
                 this.departmentListGridData = data.data.dmTypeList;
@@ -130,14 +140,14 @@ class documentManagementController extends ComponentController {
 
     showDmObosolete() {
         let abc = 'test';
-        let params = angular.copy(this.domain.documentBean);
+        let params = angular.copy(this.domain.dmData.dmRecord);
         params.dmStatus = 'OBS';
             this.dataService.saveOrUpdateDmDocument(params).then(data => {
                 if (data.data.message) {
                     this.warningMessage = data.message
                     angular.element("#warningMess").modal("show");
                 } else if(data.data.dmDocument) {
-                    this.domain.documentBean = data.data.dmDocument;
+                    this.domain.dmData.dmRecord = data.data.dmDocument;
                     this.dmDocumentToKeywordList = data.data.dmDocument.dmDocumentToKeywordList;
                     this.domain.createNewDisable = false;
                     this.domain.saveDataDisable = true;
@@ -150,24 +160,74 @@ class documentManagementController extends ComponentController {
     }
 
     dmTypeSelectOkClick() {
-        this.domain.documentBean = {};
+        this.domain.dmData.dmRecord = {};
         angular.element( '#DmTypeSelect' ).modal( 'hide' );
         let dataGrid = getGridInstance(this.departmentListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         this.domain.dmTypeInDM = selectedRows[0];
+        this.createDocumentRevision = "";
+        this.createDmRevision = "";
         angular.element( '#DmRevisionSelect' ).modal( 'show' );
     }
 
     revisionOk() {
-        angular.element( '#DmRevisionSelect' ).modal( 'hide' );
-        this.userData = this.dataService.getUser().getUserData();
-        this.domain.documentBean = {};
-        this.domain.setDefaults(this.userData, this.domain.dmTypeInDM);
-        angular.element( '#DmattachmentSelect' ).modal( 'show' );
+        if(this.validateRevision()){
+            angular.element( '#DmRevisionSelect' ).modal( 'hide' );
+            this.userData = this.dataService.getUser().getUserData();
+            this.domain.dmData.dmRecord = {};
+            //this.domain.setDefaults(this.userData, this.domain.dmTypeInDM);
+            angular.element( '#DmattachmentSelect' ).modal( 'show' );
+        } else {
+            this.warningMessage = this.vari[0].DM_REVISION_NOT_FORMATTED_CORRECTLY;
+            angular.element('#warningMessDm').modal('show');
+        }     
+    }
+
+    validateRevision(){
+        var validRevision = false;
+        var fst = this.createDmRevision.slice(0,1);
+        if(!isNaN(fst)){
+            if (this.createDmRevision.match(/[a-z]/i)) {
+                validRevision = true;
+            } 
+        } else {
+            validRevision = false
+        }
+
+
+        return validRevision;
     }
 
     cancelClick() {
         angular.element( '#DmattachmentSelect' ).modal( 'hide' );
+    }
+
+    getPwadmin () {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.dataService.getDmPwAdmin( params )
+            .then( data => {
+                $log.info( 'get pwadmin: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.domain.setPwadmin( data.data.dmPwadmin );
+                }
+            } );
+    }
+
+    allowCreate(){
+        let pwAdmin = this.domain.getPwadmin();
+        let disable = true
+        if( pwAdmin ) {
+            if(pwAdmin.allowDocumentCreation === "T" && this.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E"){
+                disable = false;
+            }
+        }
+        return disable;
     }
 }
 
