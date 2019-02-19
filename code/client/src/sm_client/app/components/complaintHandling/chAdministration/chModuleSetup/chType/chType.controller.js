@@ -1,4 +1,4 @@
-// LINT_TAG E528A0F68CB7435017A1ECE9516F72D2C06994E137CCD18C694C787C3E80C9D4
+// LINT_TAG E7C652F1C200CFD97CAE27B8C3F82286D3E9D6EB4F64A705214FA03B4BF43B30
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -387,14 +387,14 @@ class ChTypeController extends ComponentController {
         }
     }
 
-    toggleHistory () {
+    toggleHistory () { 
         if(!this.domain.showHistory) {
             if(this.domain.currentSelectedRecord) {
                 let params = {
-                    type: this.domain.currentSelectedRecord.type,
+                    chType: this.domain.currentSelectedRecord.chType,
                     businessUnit: this.domain.currentSelectedRecord.businessUnit
                 };
-                this.chTypeService.getChTypeHistList(params).then(data => {
+                this.chTypeService.getChTypeHistory(params).then(data => {
                     if(data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -407,7 +407,7 @@ class ChTypeController extends ComponentController {
                         this.domain.savedChTypeGridResults = this.domain.chTypeGridResults;
                         this.domain.savedChTypeFilterValue = this.domain.chTypeFilterValue;
                         this.domain.savedIsScreenReadOnly = this.domain.isScreenReadOnly;
-                        let dateModifiedData = data.chTypeHistList.map(row => {
+                        let dateModifiedData = data.chTypeList.map(row => {
                             this.domain.convertDataForUi(row);
                             return row;
                         });
