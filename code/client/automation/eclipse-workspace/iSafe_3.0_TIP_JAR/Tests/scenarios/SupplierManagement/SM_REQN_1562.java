@@ -25,7 +25,7 @@ public class SM_REQN_1562  extends ApplicationKeywords {
 	}
 	
 
-	public void sm_REQN_1562() {
+	public void sM_REQN_1562() {
 		try {
 			
 
