@@ -60,7 +60,7 @@ public class GlobalProductSetupService {
     @Autowired
     private UtilDAO utilDAO;
     
-    private List<GSetupModule> modulesToList(Long clientModules) {
+    public List<GSetupModule> modulesToList(Long clientModules) {
         long modules = 0;
         if(clientModules != null) {
             modules = clientModules;
