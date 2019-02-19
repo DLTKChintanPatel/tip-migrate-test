@@ -94,5 +94,13 @@ public class GVendorSitesDAO {
         return isSuccess;
     }
 
-
+    public List<GVendorSites> getVendorSiteDetails(String businessUnit, String supplier, String useForReports) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GVendorSites.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("VNumber", supplier));
+        cr.add(Restrictions.eq("useForReports", useForReports));
+        List<GVendorSites> vendorRecord = (List<GVendorSites>) cr.list();
+        return vendorRecord;
+    }
 }
