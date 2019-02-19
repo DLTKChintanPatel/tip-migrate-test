@@ -1,4 +1,4 @@
-// LINT_TAG E06C0C5883E813F84CE64F24C0F3FE6AD058255646552E7E7D0C47D70A04D0E1
+// LINT_TAG 8D727A5D0E444049AB751F23F54E6700EDF300D45259408DD8B2AE1DE5FF8A4D
 'use strict';
 import $log from 'hlog';
 import DocumentManagementController from '../../documentManagement.controller'
@@ -21,11 +21,12 @@ import { openkeywordFindForm } from '../../../../common/keywordFindForm/keywordF
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
 
 class DmParentDocumentController extends DocumentManagementController {
-    constructor(dmParentDocumentService, dataService, documentManagementdomain, $state, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(dmParentDocumentService, dataService, documentManagementdomain, $state, $stateParams, $q, $scope, $location, $timeout, $compile) {
         super('dmParentDocument', dataService, documentManagementdomain, dmParentDocumentService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location = $location;
         this.dmParentDocumentService = dmParentDocumentService;
+        this.$compile = $compile;
         this.fromState = $stateParams.fromState;
         this.dataService = dataService;
         this.domain = documentManagementdomain;
@@ -69,7 +70,8 @@ class DmParentDocumentController extends DocumentManagementController {
         super.activate();
         this.initAttachmentBars();
         this.loadFracasIdentifier();
-        this.loadCommentData(this.domain.documentBean);
+        this.loadCommentData(this.domain.dmData.dmRecord);
+        this.dmDocumentToKeywordList = this.domain.dmData.keyword;
     }
 
     loadFracasIdentifier() {
@@ -91,9 +93,9 @@ class DmParentDocumentController extends DocumentManagementController {
 
     process() {
         let params = {
-            'dmsn': this.domain.documentBean.dmsn,
-            'businessUnit': this.domain.documentBean.businessUnit,
-            'dmStatus': this.domain.documentBean.dmStatus
+            'dmsn': this.domain.dmData.dmRecord.dmsn,
+            'businessUnit': this.domain.dmData.dmRecord.businessUnit,
+            'dmStatus': this.domain.dmData.dmRecord.dmStatus
         }
         this.dataService.documentProcessToNextStatus(params)
         .then( data => {
@@ -102,12 +104,12 @@ class DmParentDocumentController extends DocumentManagementController {
                 this.$state.go( 'error', { "data": data.message } );
             } else {
                 this.domain.setProcessEnabled(true);
-                this.domain.documentBean = data.data.dmDocument;
-                if (this.domain.documentBean.dmStatus === 'WA') {
+                this.domain.dmData.dmRecord = data.data.dmDocument;
+                if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
                     this.$state.go("app.documentmanagement.dmapprovals");
-                } else if (this.domain.documentBean.dmStatus === 'WR') {
+                } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
                     this.$state.go("app.documentmanagement.dmrelease");
-                } else if (this.domain.documentBean.dmStatus === 'REL'){
+                } else if (this.domain.dmData.dmRecord.dmStatus === 'REL'){
                     this.$state.go("app.documentmanagement.dmrelease");
                 }
             }
@@ -117,11 +119,11 @@ class DmParentDocumentController extends DocumentManagementController {
     setDocumentAsPerDmSetUp() {
         if (this.domain.dmTypeInDM) {
             if (this.domain.dmTypeInDM.autoAssignDocAuthor === "T") {
-                this.domain.documentBean.docAuthor = this.userData.loginId;
+                this.domain.dmData.dmRecord.docAuthor = this.userData.loginId;
             }
 
             if (this.domain.dmTypeInDM.autoAssignDocOwner === "T") {
-                this.domain.documentBean.owner = this.userData.loginId;
+                this.domain.dmData.dmRecord.owner = this.userData.loginId;
             }
         }
     }
@@ -151,9 +153,9 @@ class DmParentDocumentController extends DocumentManagementController {
 
     projectFindFormGridClickOK(selectedRow) {
         angular.element('#projectQuery').modal('hide');
-        this.domain.documentBean.project = selectedRow[0].project;
-        this.domain.documentBean.contract = selectedRow[0].contract;
-        this.domain.documentBean.priorityRating = selectedRow[0].priorityRating;
+        this.domain.dmData.dmRecord.project = selectedRow[0].project;
+        this.domain.dmData.dmRecord.contract = selectedRow[0].contract;
+        this.domain.dmData.dmRecord.priorityRating = selectedRow[0].priorityRating;
     }
 
     openContractFindForm() {
@@ -163,18 +165,18 @@ class DmParentDocumentController extends DocumentManagementController {
 
     contractFindFormGridClickOK(selectedRow) {
         angular.element('#contractQuery').modal('hide');
-        this.domain.documentBean.project = selectedRow[0].project;
-        this.domain.documentBean.contract = selectedRow[0].contract;
-        this.domain.documentBean.priorityRating = selectedRow[0].priorityRating;
+        this.domain.dmData.dmRecord.project = selectedRow[0].project;
+        this.domain.dmData.dmRecord.contract = selectedRow[0].contract;
+        this.domain.dmData.dmRecord.priorityRating = selectedRow[0].priorityRating;
     }
 
     openProgramFindForm() {
         let findFormParams = {};
         findFormParams.moduleType = "";
         findFormParams.useContractToProgram = 'F'; // Need to discuss for this param //this.ncType.useContractToProgram;
-        findFormParams.contract = this.domain.documentBean.contract;
+        findFormParams.contract = this.domain.dmData.dmRecord.contract;
         findFormParams.useProjectToProgram = 'F'; // Need to discuss for this param //this.ncType.useProjectToProgram;
-        findFormParams.project = this.domain.documentBean.project;
+        findFormParams.project = this.domain.dmData.dmRecord.project;
 
         angular.element('#programQuery').modal('show');
         openProgramFindForm(this, findFormParams);
@@ -182,7 +184,7 @@ class DmParentDocumentController extends DocumentManagementController {
 
     programFindFormGridClickOK(selectedRow) {
         angular.element( '#programQuery' ).modal( 'hide' );
-        this.domain.documentBean.programCode = selectedRow[0].programCode;
+        this.domain.dmData.dmRecord.programCode = selectedRow[0].programCode;
     }
 
     openLocationForm() {
@@ -191,7 +193,7 @@ class DmParentDocumentController extends DocumentManagementController {
     }
 
     locationFindFormGridClickOK(selectedRow) {
-        this.domain.documentBean.location = selectedRow[0].locateCode;
+        this.domain.dmData.dmRecord.location = selectedRow[0].locateCode;
         angular.element( '#locationQuery' ).modal( 'hide' );
     }
 
@@ -202,7 +204,7 @@ class DmParentDocumentController extends DocumentManagementController {
 
     factoryFindFormGridClickOK(selectedRow) {
         angular.element( '#factoryQuery' ).modal( 'hide' );
-        this.domain.documentBean.factoryCode = selectedRow[0].factoryCode;
+        this.domain.dmData.dmRecord.factoryCode = selectedRow[0].factoryCode;
     }
 
     openDepartmentFindForm() {
@@ -212,7 +214,7 @@ class DmParentDocumentController extends DocumentManagementController {
 
     departmentFindFormGridClickOK(selectedRow) {
         angular.element( '#departmentQuery' ).modal( 'hide' );
-        this.domain.documentBean.deptNumber = selectedRow[0].deptNumber;
+        this.domain.dmData.dmRecord.deptNumber = selectedRow[0].deptNumber;
     }
 
     openAuthorFindForm() {
@@ -235,7 +237,7 @@ class DmParentDocumentController extends DocumentManagementController {
     productSubGroupFindFormGridClickOK(selectedRow) {
         angular.element('#productSubGroupQuery').modal('hide');
         if (selectedRow && selectedRow[0].productSubgroup) {
-            this.domain.documentBean.productSubgroup = selectedRow[0].productSubgroup;
+            this.domain.dmData.dmRecord.productSubgroup = selectedRow[0].productSubgroup;
         }
     }
 
@@ -247,7 +249,7 @@ class DmParentDocumentController extends DocumentManagementController {
     productGroupFindFormGridClickOK(selectedRow) {
         angular.element('#productGroupQuery').modal('hide');
         if (selectedRow && selectedRow[0].productGroup) {
-            this.domain.documentBean.productGroup = selectedRow[0].productGroup;
+            this.domain.dmData.dmRecord.productGroup = selectedRow[0].productGroup;
         }
     }
 
@@ -257,7 +259,7 @@ class DmParentDocumentController extends DocumentManagementController {
     }
 
     dmCategoryFindFormGridClickOK(selectedRows) {
-        this.domain.documentBean.dmCategory = selectedRows[0].dmCategory;
+        this.domain.dmData.dmRecord.dmCategory = selectedRows[0].dmCategory;
         angular.element('#dmCategoryQuery').modal('hide');
     }
 
@@ -267,39 +269,65 @@ class DmParentDocumentController extends DocumentManagementController {
     }
 
     keywordFindFormGridClickOK(selectedRows) {
-        this.domain.documentBean.dmCategory = selectedRows[0].dmCategory;
+        this.domain.dmData.dmRecord.dmCategory = selectedRows[0].dmCategory;
         angular.element('#keywordQueryDm').modal('hide');
     }
 
     addKeywordRelation() {
         let row ={     
-            dmDocumentToKeywordPk: 0,
-            "dmsn":               0,
+            "dmDocumentToKeywordPk": 0,
+            "dmsn":               this.domain.dmData.dmRecord.dmsn,
             "keyword":             "",
             "businessUnit":        this.userData.businessUnit
         }
+        this.keywordGridEdited = true;
+        this.keywordGridNew = true;
         this.dmDocumentToKeywordList.push(row);
-        this.domain.documentBean.dmDocumentToKeywordList.push(row);
         this.selectedRelationIndex = this.dmDocumentToKeywordList.length - 1;
-        this.newRecIndex = this.selectedRelationIndex;
         let dataGrid = getGridInstance(this.keywordDmGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
-        this.dataChangedInGrid();
+        this.recordEdited();
     }
 
     deleteKeywordRelation() {
-        
+        this.dmDocumentToKeywordList.splice(this.selectedRelationIndex,1);
+        if(this.dmDocumentToKeywordList.length > 0){
+            if(this.selectedRelationIndex != 0){
+                this.selectedRelationIndex--;
+            }
+            let dataGrid = getGridInstance(this.keywordDmGridContainer);
+            dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
+        }
+        this.recordEdited();
     }
 
     saveKeywordRelation() {
-        
+        if(this.dmDocumentToKeywordList[this.selectedRelationIndex].keyword !== null && this.dmDocumentToKeywordList[this.selectedRelationIndex].keyword !== ''){
+            this.keywordGridEdited = false;
+            this.keywordGridNew = false;
+        } else {
+            this.warningMessage = this.vari[0].ENTER_KEYWORD;
+            angular.element("#warningMess").modal("show");
+        }
     }
     
     cancelKeywordChanges() {
-        
+        if(this.keywordGridNew){
+            this.dmDocumentToKeywordList.splice(-1,1);
+            if(this.dmDocumentToKeywordList.length > 0){
+                this.selectedRelationIndex = this.dmDocumentToKeywordList.length - 1;
+                let dataGrid = getGridInstance(this.keywordDmGridContainer);
+                dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
+            }
+        } else{
+            this.dmDocumentToKeywordList[this.selectedRelationIndex] = angular.copy(this.keyWordRow);
+        }
+        this.keywordGridEdited = false;
+        this.keywordGridNew = false;
     }
 
     getKeywordDmGridConfig () {
+        var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.dmParentDocumentService.getSerialAssignGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
@@ -307,8 +335,16 @@ class DmParentDocumentController extends DocumentManagementController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
-            e.component.selectRowsByIndexes( 0 );
+            superOnContentReady(e);  
+            var dataGrid = getGridInstance(self.keywordDmGridContainer);  
+            if( this.dmDocumentToKeywordList.length > 0 ) {
+                if (this.selectedRelationIndex  ) {
+                    e.component.selectRowsByIndexes( this.selectedRelationIndex );
+            }   else {
+                    e.component.selectRowsByIndexes( 0 );
+                }
+                this.keyWordRow = angular.copy(this.dmDocumentToKeywordList[this.selectedRelationIndex]);
+            }     
         };
         gridConfig.editing = {
             "mode": 'cell',
@@ -320,9 +356,24 @@ class DmParentDocumentController extends DocumentManagementController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
-            //     this.getStandardTextMemo(e.selectedRowsData[0]);
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            var dataGrid = getGridInstance(self.keywordDmGridContainer);   
+            this.selectedRelationIndex = this.dmDocumentToKeywordList.indexOf(e.data);
+            this.keyWordRow = angular.copy(e.data);
+            e.component.selectRowsByIndexes( this.selectedRelationIndex );
+        };
+        gridConfig.onEditingStart = ( e ) => {
+            $log.info( 'onEditingStart', e );
+            // if ( e.column.dataField == "measure" ) {
+            //     if ( e.data.measurementType === 'A' ) {
+            //         e.cancel = true;
+            //     }
             // }
+            this.selectedRelationIndex = this.dmDocumentToKeywordList.indexOf(e.data);
+            this.keyWordRow = angular.copy(e.data);
+            e.component.selectRowsByIndexes( this.selectedRelationIndex );
         };
         gridConfig.export = {
             "enabled": false
@@ -342,7 +393,7 @@ class DmParentDocumentController extends DocumentManagementController {
                             container.append(`${""} `);
                         }
                         if (this.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openKeyword(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openKeyword(${options.rowIndex})"></i>`)(self.Scope));
                         }
                     };
                 }
@@ -355,25 +406,25 @@ class DmParentDocumentController extends DocumentManagementController {
         angular.element('#loginIdQuery').modal('hide');
         switch ( this.idSwitch ) {
             case 'author':
-                this.domain.documentBean.author = rowData[0].loginId;
+                this.domain.dmData.dmRecord.author = rowData[0].loginId;
                 break;
             case 'owner':
-                this.domain.documentBean.owner = rowData[0].loginId;
+                this.domain.dmData.dmRecord.owner = rowData[0].loginId;
                 break;
             default:
         }
     }
 
     saveData() {
-        let params = angular.copy(this.domain.documentBean);
-        params.dmDocumentToKeywordList = angular.copy(this.domain.keywordList);
+        let params = angular.copy(this.domain.dmData.dmRecord);
+        params.dmDocumentToKeywordList = angular.copy(this.domain.dmData.keyword);
         if (this.isValidationPass()) {
             this.dataService.saveOrUpdateDmDocument(params).then(data => {
                 if (data.data.message) {
                     this.warningMessage = this.vari[0].data.message;
                     angular.element("#warningMess").modal("show");
                 } else if(data.data.dmDocument) {
-                    this.domain.documentBean = data.data.dmDocument;
+                    this.domain.dmData.dmRecord = data.data.dmDocument;
                     // this.dmDocumentToKeywordList = data.data. ;
                     this.domain.createNewDisable = false;
                     this.domain.deleteDisable = false;
@@ -400,6 +451,7 @@ class DmParentDocumentController extends DocumentManagementController {
     }
 
     loadCommentData(dmType) {
+        this.commentsForType = undefined;
         $('#commentsText').attr('contenteditable', !this.screenIsViewOnly);
         this.commentAttachmentSetting.attachmentGrp = dmType.attachGrpEval;
         if (dmType && dmType.evalMtsn > 0) {
@@ -412,46 +464,45 @@ class DmParentDocumentController extends DocumentManagementController {
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
                 this.dataService.getMemo(memoRequestDto)
                     .then(data => {
-                        this.commentsForType = data.data.text;
                         //$("#commentsText").html(data.data.memoHtml);
+                        this.commentsForType = angular.copy(data.data.text);
                     });
             } else {
-                this.commentsForType = "";
-                //$("#commentsText").html("");
+                $("#commentsText").html("");
+                this.commentsForType = "";  
             }
         }
         else {
-            this.commentsForType = "";
-            //$("#commentsText").html("");
+            $("#commentsText").html("");
+            this.commentsForType = "";  
         }
     }
 
     commentAttachmentSaveEvent(attachmentGrp) {
-        // this.domain.dmType.attachmentGrp = attachmentGrp;
-        // this.domain.dmType.isAttachmentModified = "T";
-        // this.dataModified();
+        this.domain.dmData.dmRecord.attachGrpEval = attachmentGrp;
+        this.recordEdited();
     }
 
     commentChanged() {
-        // this.domain.dmType.commentsMtsn = this.commentsForType;
-        // this.domain.dmType.isCommentRevised = "T"
-        // this.dataModified();
+        this.domain.dmData.dmRecord.evalStringMtsn = this.commentsForType;
+        this.domain.dmData.dmRecord.evalMtsnEdited = true;
+        this.recordEdited();
     }
 
     isValidationPass() {
-        if (!this.domain.documentBean.docTitle) {
+        if (!this.domain.dmData.dmRecord.docTitle) {
             this.warningMessage = this.vari[0].VALID_TITLE_DM;
                 angular.element("#warningMess").modal("show");
                 return false;
         }
 
-        if (!this.domain.documentBean.documentIdentifier) {
+        if (!this.domain.dmData.dmRecord.documentIdentifier) {
             this.warningMessage = this.vari[0].VALID_IDENTIFIER_DM;
                 angular.element("#warningMess").modal("show");
                 return false;
         }
 
-        if (!this.domain.documentBean.docAuthor) {
+        if (!this.domain.dmData.dmRecord.docAuthor) {
             this.warningMessage = this.vari[0].VALID_AUTHOR_DM;
                 angular.element("#warningMess").modal("show");
                 this.preventWarningMessageClickOk = function () {
@@ -462,19 +513,19 @@ class DmParentDocumentController extends DocumentManagementController {
                 return false;
         }
 
-        if (!this.domain.documentBean.owner) {
+        if (!this.domain.dmData.dmRecord.owner) {
             this.warningMessage = this.vari[0].VALID_OWNER_DM;
                 angular.element("#warningMess").modal("show");
                 return false;
         }
 
-        if (!this.domain.documentBean.factoryCode) {
+        if (!this.domain.dmData.dmRecord.factoryCode) {
             this.warningMessage = this.vari[0].VALID_FACTORY_DM;
                 angular.element("#warningMess").modal("show");
                 return false;
         }
 
-        if (!this.domain.documentBean.dmCategory) {
+        if (!this.domain.dmData.dmRecord.dmCategory) {
             this.warningMessage = this.vari[0].VALID_CATEGORY_DM;
                 angular.element("#warningMess").modal("show");
                 return false;
@@ -489,6 +540,16 @@ class DmParentDocumentController extends DocumentManagementController {
     cancelChanges(){
         this.domain.saveDataDisable = true;
         this.domain.resetDmData();
+        this.dmDocumentToKeywordList = this.domain.dmData.keyword;
+
+        if(this.dmDocumentToKeywordList.length > 0){
+            this.selectedRelationIndex = 0;
+        } else {
+            this.selectedRelationIndex = null;
+        }
+        this.keywordGridEdited = false;
+        this.keywordGridNew = false;
+        this.loadCommentData(this.domain.dmData.dmRecord);
     }
 
     allowCheckIn(){

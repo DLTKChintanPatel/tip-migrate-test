@@ -6597,6 +6597,14 @@ class DataService {
         return this.doPut('interface/testDbConnection', params);
     }
 
+    getAgentsInfo(params) {
+        return this.doPut('interface/getAgentsInfo', params);
+    }
+
+    getAgentServers() {
+        return this.doPut('interface/getAgentServers');
+    }
+
 
 
     static factory($q, $http, restService) {
