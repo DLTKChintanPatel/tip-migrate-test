@@ -1,4 +1,4 @@
-// LINT_TAG 13955B476F5E7D55E51D8AB0C52033D5CD434AABCD4DDD14B68527E6FB4FA1E4
+// LINT_TAG 74432DA56F1CEBA66B70B5869549FC2020F281C17182EB31506A97075B1CB1D7
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -28,6 +28,7 @@ import sfeTraceableConfiguration from './sfeTraceableConfiguration/sfeTraceableC
 import TwoPaneForm from '../common/twoPaneForm/twoPaneForm';
 import zoommemoform from '../common/zoomMemoForm/zoomMemoForm';
 import sfeClock from '../common/sfeClock/sfeClock';
+import  assetNumberFindFormModule  from '../common/assetNumberFindForm/assetNumberFindForm';
 import 'angular-ui-sortable';
 
 let shopFloorExecution = angular.module( 'app.shopfloorexecution', [
@@ -47,6 +48,7 @@ let shopFloorExecution = angular.module( 'app.shopfloorexecution', [
     sfeIpInspect.name,
     sfeOrderStatus.name,
     sfeTraceableConfiguration.name,
+    assetNumberFindFormModule.name,
     'infodrilldownform',
     'twopaneform',
     'zoommemoform',

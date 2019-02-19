@@ -1,4 +1,4 @@
-// LINT_TAG 34EFEFA99CBA75280E7ED4F8CA82E367546487D5DD531366E6D14358931D92C5
+// LINT_TAG 507E9C86D09820C6410DCA0BEE497B3554D28D62397F334349AAEAACC0D12074
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -25,6 +25,10 @@ class NonconformanceController extends ComponentController {
         this.name = name;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        if( this.$state.previousState.url == "/sfetcmanageindenturenc" || this.$state.previousState.url ==  "/sfetcmanageindentureconfig" ){
+            this.savePreviousState();
+        }
+        
         this.getPwadmin();
         this.messageDialogBoxService = messageDialogBoxService;
         this.ncTypeListGridContainer = this.enums.NC_TYPE_LIST_GRID_CONTAINER;
@@ -90,6 +94,10 @@ class NonconformanceController extends ComponentController {
         } else {
             return ( !thisScope.objectIsEmpty( thisScope.userData.menuAccessMap.NCfrmNcProcess65 ) && thisScope.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'E' );
         }
+    }
+
+    savePreviousState(){
+        this.domain.previousState = this.$state.previousState;
     }
 
     //Set the header information
@@ -1303,7 +1311,7 @@ class NonconformanceController extends ComponentController {
     }
 
     canClickDone () {
-        if( this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && this.domain.getNcData().ncRecord.modLinkFrom == 'NC' ) {
+        if( (this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && this.domain.getNcData().ncRecord.modLinkFrom == 'NC') || (this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc") ) {
             return true;
         } else {
             return false;
@@ -1311,9 +1319,15 @@ class NonconformanceController extends ComponentController {
     }
 
     onDoneClick () {
-        let params = { 'ncsn': this.domain.getNcData().ncRecord.modLinkSn  };
-        let stateToGo = 'app.nonconformance.ncidentification'; 
-        this.$state.go(stateToGo, params);
+        if(this.domain.previousState){
+            let params = {};
+            let stateToGo = this.domain.previousState.name; 
+            this.$state.go(stateToGo, params);
+        }else{
+            let params = { 'ncsn': this.domain.getNcData().ncRecord.modLinkSn  };
+            let stateToGo = 'app.nonconformance.ncidentification'; 
+            this.$state.go(stateToGo, params);
+        }
     }
 
     firstNcSubscription () {

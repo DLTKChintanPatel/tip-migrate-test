@@ -1,5 +1,5 @@
 
-// LINT_TAG 45D6FAA34D8AC37704C0765DB2D480BBA2120F457148DE4E7161B2C0068457DE
+// LINT_TAG A097992AF2B899187F688B97A671789566E8E6D4FCC6EF737BEEA8D5A04A5603
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -114,148 +114,148 @@ class AssetNumberFindFormController {
             },
             {
                 alignment: 'center',
-                dataField: 'firstName',
+                dataField: 'toolNum',
                 caption: 'Tool Number'
             },
             {
                 alignment: 'center',
-                dataField: 'lastName',
+                dataField: 'toolNumDesc',
                 caption: 'Description'
             },
             {
                 alignment: 'center',
-                dataField: 'inspStamp',
+                dataField: 'stockRoom',
                 caption: 'Stock Room'
             },
             {
                 alignment: 'center',
-                dataField: 'phone',
+                dataField: 'gtype',
                 caption: 'Tool Type'
             },
             {
                 alignment: 'center',
-                dataField: 'phoneExtension',
+                dataField: 'category',
                 caption: 'Category Code'
             },
             {
                 alignment: 'center',
-                dataField: 'email',
+                dataField: 'stockRoom',
                 caption: 'Stock Room Location'
             },
             {
                 alignment: 'center',
-                dataField: 'email',
+                dataField: 'lastCalDate',
                 caption: 'Date Last Calibration'
             },
             {
                 alignment: 'center',
-                dataField: 'email',
+                dataField: 'calDueDate',
                 caption: 'Date Next calibration Due'
             }, {
                 alignment: 'center',
-                dataField: 'email',
+                dataField: 'totalNumUses',
                 caption: 'Total Number Uses'
             }, {
                 alignment: 'center',
-                dataField: 'email',
+                dataField: 'calUses',
                 caption: 'Calibration Uses'
             }, {
                 alignment: 'center',
-                dataField: 'email',
+                dataField: 'calIntOrExt',
                 caption: 'Internal or External'
             }, {
                 alignment: 'center',
-                dataField: 'email',
+                dataField: 'calStandard',
                 caption: 'Standard Tool Number'
             }, {
                 alignment: 'center',
-                dataField: 'email',
+                dataField: 'manufacturerSn',
                 caption: 'Manufacturer Serial Number'
             }, {
                 alignment: 'center',
-                dataField: 'email',
+                dataField: 'gtStatusCode',
                 caption: 'Status Code'
             }, {
                 alignment: 'center',
-                dataField: 'email',
+                dataField: 'statusCodeLogin',
                 caption: 'Status Revised by'
             }, {
                 alignment: 'center',
-                dataField: 'email',
+                dataField: 'lastCalBy',
                 caption: 'Last Calibration By'
             }, {
                 alignment: 'center',
-                dataField: 'email',
+                dataField: 'partNumber',
                 caption: 'Part Number'
             }, {
                 alignment: 'center',
-                dataField: 'email',
+                dataField: 'partRevision',
                 caption: 'Part Revision'
             }, {
                 alignment: 'center',
-                dataField: 'Fixed Asset Number',
-                caption: ''
+                dataField: 'fixedAssetNumber',
+                caption: 'Fixed Asset Number'
             }, {
                 alignment: 'center',
-                dataField: 'email',
+                dataField: 'poNumber',
                 caption: 'PO Number'
             }, {
                 alignment: 'center',
-                dataField: 'email',
+                dataField: 'lineNumber',
                 caption: 'PO Line Number'
             }, {
                 alignment: 'center',
-                dataField: 'email',
+                dataField: 'calStatus',
                 caption: 'Calibration Status'
             },
+            // {
+            //     alignment: 'center',
+            //     dataField: '',
+            //     caption: 'Customer'
+            // },
             {
                 alignment: 'center',
-                dataField: 'email',
-                caption: 'Customer'
-            },
-            {
-                alignment: 'center',
-                dataField: 'email',
+                dataField: 'toolFamily',
                 caption: 'Tool Family'
             },
             {
                 alignment: 'center',
-                dataField: 'email',
+                dataField: 'skillLevel',
                 caption: 'Skill Level'
             },
             {
                 alignment: 'center',
-                dataField: 'email',
+                dataField: 'owningDepartment',
                 caption: 'Owning Department'
             },
             {
                 alignment: 'center',
-                dataField: 'email',
+                dataField: 'owningContract',
                 caption: 'Owning Contact'
             },
             {
                 alignment: 'center',
-                dataField: 'email',
+                dataField: 'custodian',
                 caption: 'Custodian'
             },
             {
                 alignment: 'center',
-                dataField: 'email',
+                dataField: 'locationCode',
                 caption: 'Location Code'
             },
             {
                 alignment: 'center',
-                dataField: 'email',
+                dataField: 'locationCmnts',
                 caption: 'Location Comments'
             },
             {
                 alignment: 'center',
-                dataField: 'email',
+                dataField: 'modelNum',
                 caption: 'Model Number'
             },
             {
                 alignment: 'center',
-                dataField: 'email',
+                dataField: 'rangeNum',
                 caption: 'Range'
             }
         ];

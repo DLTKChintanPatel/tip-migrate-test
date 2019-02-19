@@ -1,4 +1,4 @@
-// LINT_TAG AE62C7CA26B68BF0461A5519B643C89F31B437D2DEE60B30AA086EE4DC65017
+// LINT_TAG 61B69EFA43A71303BF1F2827F212EF137F550AC937083AD44C0973DC872E9DBA
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -9,6 +9,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
     constructor (tcManageIndentureService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout ) {
         super( 'tcManageIndenture', dataService, traceableconfigurationdomain, tcManageIndentureService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.scope = $scope;
+        this.state = $state;
         this.location = $location;
         this.fromState = $stateParams.fromState;
         this.tcManageIndentureService = tcManageIndentureService;
@@ -27,7 +28,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
         this.tcIndenturedNodeList = traceableconfigurationdomain.manageIndenturedList.traceableIndenturedChartView;
 
         this.treeListOptions = this.getTreeListGridConfig();
-
+         this.nodeView = new NodeViewController();
         if(this.tcIndenturedNodeList){
             this.removeNcNode(this.tcIndenturedNodeList);
         }
@@ -51,7 +52,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
     ncNodeView(value){
         if(value == "show"){
             
-            this.nodeView.nodeViewConfig(this.tcIndenturedNodeList, true);
+            this.nodeView.nodeViewConfig(this.tcIndenturedNodeList, this.state, true);
             $(".hasNc").css("background-color", "#ff3333");
             $(".isNc").addClass("ncOrgchart");
         }else{
@@ -70,7 +71,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
             return value.ncnumber == null;
         });
         tcIndenturedNodeListWithoutNc.children = angular.copy(filtered);
-        this.nodeView.nodeViewConfig(tcIndenturedNodeListWithoutNc, true);
+        this.nodeView.nodeViewConfig(tcIndenturedNodeListWithoutNc, this.state, true);
     }
 
     getTreeListGridConfig(){

@@ -1,4 +1,4 @@
-// LINT_TAG 49E81D546CE33B30CA0D7C5AF209D82EEE97C6692CAA2B5E9779B39CF3BB4BFB
+// LINT_TAG 2C1E70A107A3B9E6BE81AE8DC4C3356DEA5B9B1A0FB0AD4BCAAF6111EE2B687C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -12,6 +12,7 @@ import { openOperationFindForm } from '../common/operationFindForm/operationFind
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
 import { runClockOn, runClockOff } from '../common/sfeClock/sfeClock.controller';
 import { hideFirstPane, showFirstPane } from '../splitter/splitter'
+import { openAssetNumberFindForm } from '../common/assetNumberFindForm/assetNumberFindForm.controller';
 
 class ShopFloorExecutionController extends ComponentController {
     constructor(name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService) {
@@ -3697,6 +3698,17 @@ class ShopFloorExecutionController extends ComponentController {
         } else if (dataGrid && !comboFilter) {
             dataGrid.clearFilter();
         }
+    }
+
+    openAssetNumberFindForm() {
+        angular.element('#assetNumberQuery').modal('show');
+        openAssetNumberFindForm(this);
+    }
+
+    assetNumberFindFormGridClickOK(data) {
+        angular.element('#assetNumberQuery').modal('hide');
+        //this.domain.queryData = rowData[0];
+        this.toolNumEntry.toolNum = rowData[0].toolNum;
     }
 }
 

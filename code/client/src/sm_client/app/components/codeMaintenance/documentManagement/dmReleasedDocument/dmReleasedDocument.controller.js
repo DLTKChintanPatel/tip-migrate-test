@@ -1,4 +1,4 @@
-// LINT_TAG 6CA64B9E8EB1A267C074C0F5DBB1890771196865B9A0313C59FD2AA5EB631260
+// LINT_TAG 1B3BD55B62767B102F0824F335C8539E10F222A3C188F18DC4A47B390DF2944
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
@@ -11,6 +11,7 @@ class DmReleasedDocumentController extends documentManagementController {
     constructor(dmReleasedDocumentService, dataService, $state, documentviewerdomain, $stateParams, $q, $scope, $location, $timeout, restService) {
         super('dmReleasedDocument', dataService, documentviewerdomain,dmReleasedDocumentService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
+        this.state = $state;
         this.location =  $location;
         this.restService = restService;
         this.fromState = $stateParams.fromState;
@@ -233,7 +234,7 @@ class DmReleasedDocumentController extends documentManagementController {
                     this.dmNodeView = data.documentFamilyNodeView;
                     this.treeListOptions = this.getTreeListGridConfig();
                     let nodeView = new NodeViewController();
-                    nodeView.nodeViewConfig(this.dmNodeView);
+                    nodeView.nodeViewConfig(this.dmNodeView, this.state);
 
                     angular.element('#viewDocumentFamily').modal('show');
                 }
