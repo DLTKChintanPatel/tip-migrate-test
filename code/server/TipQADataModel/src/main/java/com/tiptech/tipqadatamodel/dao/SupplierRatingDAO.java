@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
 import com.tiptech.tipqadatamodel.domain.SupplierMonthlyResult;
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
+import com.tiptech.tipqadatamodel.dto.SRVendorRateQmDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMonthlyResultRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -445,4 +446,32 @@ public class SupplierRatingDAO {
         return queryResult;
     }
 
+     public List<SRVendorRateQmDTO> getSupplierRatingForReport(String businessUnit, String supplierNumber) {
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append("select R.* ,nc_overall_lots,nc_overall_pieces,nc_overall_final,ca_task_plan_late_action,po_qty_ordered,po_qty_received\n"
+                + " po_qty_outstanding,po_qty_early,po_qty_late,po_percent_outstanding,po_percent_early,po_percent_late,po_delivery "
+                + " from  SR_VENDOR_RATE R LEFT JOIN SR_VENDOR_RATE_QM qm ON (R.V_NUMBER = qm.V_NUMBER)\n"
+                + "  AND (R.BUSINESS_UNIT = qm.BUSINESS_UNIT) and (R.SITE_CODE=qm.SITE_CODE) and (R.R_MNT =qm.R_MNT) and (R.R_YR=qm.R_YR),"
+                + " G_VENDOR V where R.V_NUMBER = V.V_NUMBER and R.BUSINESS_UNIT = V.BUSINESS_UNIT and R.R_YR = V.RATEYEAR\n"
+                + " and R.R_MNT = V.RATEMONTH and R.ACTIVITY = V.ACTIVITY   and R.V_NUMBER = :SUPPLIER and R.BUSINESS_UNIT =:BUSINESS_UNIT and R.SITE_CODE = (select SITE_CODE from G_VENDOR_SITES\n"
+                + "  where V_NUMBER = :SUPPLIER and BUSINESS_UNIT = :BUSINESS_UNIT  and USE_FOR_REPORTS = 'T' )");
+
+        List<SRVendorRateQmDTO> result = new ArrayList<>();
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("SUPPLIER", supplierNumber);
+
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+
+        List<Object[]> resultList = query.list();
+        for (Object[] element : resultList) {
+            SRVendorRateQmDTO record = new SRVendorRateQmDTO(element);
+            result.add(record);
+        }
+        return result;
+
+    }
 }

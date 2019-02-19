@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierMasterAssocitedDocumentsForReportDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -31,6 +32,7 @@ import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
+import org.hibernate.Query;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -778,4 +780,21 @@ public class SupplierMasterDAO {
         return response;
     }
     
+    public List<SupplierMasterAssocitedDocumentsForReportDTO> getGDmVendorRelListForReport(String supplier, String businesUnit) {
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("select GDM.* , DM.REVISION,DM.DM_STATUS,DM.OWNER,DM.DOC_TITLE FROM  G_DM_VENDOR_REL GDM, DM_DOCUMENT DM \n"
+                + "WHERE GDM.SUPPLIER=:SUPPLIER AND GDM.DMSN=DM.DMSN AND GDM.DMSN=DM.DMSN AND GDM.BUSINESS_UNIT= DM.BUSINESS_UNIT AND GDM.BUSINESS_UNIT= :BUSINESS_UNIT ");
+        Session session = sessionFactory.getCurrentSession();
+        Query nativequerySQLQuery = session.createSQLQuery(sql.toString());
+        List<SupplierMasterAssocitedDocumentsForReportDTO> result = new ArrayList<>();
+        nativequerySQLQuery.setParameter("SUPPLIER", supplier);
+        nativequerySQLQuery.setParameter("BUSINESS_UNIT", businesUnit);
+        List<Object[]> resultList = nativequerySQLQuery.list();
+        for (Object[] element : resultList) {
+            SupplierMasterAssocitedDocumentsForReportDTO record = new SupplierMasterAssocitedDocumentsForReportDTO(element);
+            result.add(record);
+        }
+        return result;
+    }
 }

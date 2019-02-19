@@ -1246,6 +1246,7 @@ public class TraceableConfigurationListService {
                       ncChildChart.setNcCount(ncList.size());
                       ncChildChart.setClassName("isNc");
                       ncChildChart.setNcnumber(nc.getNcnumber());
+                      ncChildChart.setNcsn(nc.getNcsn());
                       ncChildChart.setNcStatus(nc.getNcStatus());
                       ncChildChart.setNcWhoResp(nc.getNcWhoResp());
                     }

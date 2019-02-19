@@ -1,4 +1,4 @@
-// LINT_TAG 28DDE992BD7CF5B06C8C8A5CB9BE2F8481B90745EE6D600FBB4C7E748C5D40E
+// LINT_TAG 6009D36EA5AC9549854FFBF46FC56D479B618E8323D5F5B35078537F1CA298E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -168,8 +168,10 @@ public class GtMasterRequestDTO extends BaseDTO {
     private boolean isReactivating;
     private boolean userAcceptedAllWarnings;
     private boolean isCommentUpdated;
-    private boolean isCommentText;
+    private boolean isCatalogUpdated;
     private boolean isAttachmentUpdated;
+    private String commentText;
+    private String catalogText;
 
     /**
      * @return the toolNum
@@ -1841,12 +1843,20 @@ public class GtMasterRequestDTO extends BaseDTO {
         this.isCommentUpdated = isCommentUpdated;
     }
 
-    public boolean isIsCommentText() {
-        return isCommentText;
+    public String getCommentText() {
+        return commentText;
     }
 
-    public void setIsCommentText(boolean isCommentText) {
-        this.isCommentText = isCommentText;
+    public void setCommentText(String commentText) {
+        this.commentText = commentText;
+    }
+
+    public String getCatalogText() {
+        return catalogText;
+    }
+
+    public void setCatalogText(String catalogText) {
+        this.catalogText = catalogText;
     }
 
     public boolean isIsAttachmentUpdated() {
@@ -1855,6 +1865,14 @@ public class GtMasterRequestDTO extends BaseDTO {
 
     public void setIsAttachmentUpdated(boolean isAttachmentUpdated) {
         this.isAttachmentUpdated = isAttachmentUpdated;
+    }
+
+    public boolean isIsCatalogUpdated() {
+        return isCatalogUpdated;
+    }
+
+    public void setIsCatalogUpdated(boolean isCatalogUpdated) {
+        this.isCatalogUpdated = isCatalogUpdated;
     }
 
 }

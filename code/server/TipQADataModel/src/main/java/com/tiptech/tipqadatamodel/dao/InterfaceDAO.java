@@ -1,4 +1,4 @@
-// LINT_TAG 38565E092BDE686BA676549E6EFE60A5CCC887A7E2EB98BEE93E10D9E5CFFD4A
+// LINT_TAG 58843D8133EFDC68DDE1525CE141AAF8EFF5F36274FC8D62013F081D39696055
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -214,7 +215,7 @@ public class InterfaceDAO {
         return qryResults;
     }
 
-    public List<AgentInfoDTO> getAgentsInfo(String agentServer, String businessUnit, String mrpType) {
+    public List<AgentInfoDTO> getAgentsInfo(String agentServer, String businessUnit, String mrpType) throws SQLException, IOException {
         List<AgentInfoDTO> response = new ArrayList();
         
         StringBuilder sql = new StringBuilder(1024);

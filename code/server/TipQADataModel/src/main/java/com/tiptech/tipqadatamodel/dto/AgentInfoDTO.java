@@ -1,4 +1,4 @@
-// LINT_TAG 9852104F39B84D3EA233518F87FA4F57CA42FF99322127C136921851A20E638E
+// LINT_TAG 45389E914A67BBE72F859664E43CE7C95602EA334D6A7404E605A2AFFBD4D3F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,9 +10,13 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import java.io.BufferedReader;
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Clob;
+import java.sql.SQLException;
 import java.util.Date;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -36,15 +40,32 @@ public class AgentInfoDTO {
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date lastRunTime;
     private long interfaceOptionsPk;
-    private Clob interfaceOptions;
+    private String interfaceOptions;
     private long agentOprionsPk;
-    private Clob agentOptions;
+    private String agentOptions;
     private String revisedBy;
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateRevised;
 
-    public AgentInfoDTO(Object[] queryResult) {
+    private String clobToString(Object obj) throws SQLException, IOException {
+        String result = null;
+
+        if (!isNull(obj)) {
+            StringBuilder sb = new StringBuilder();
+            try (BufferedReader br = new BufferedReader(((Clob)obj).getCharacterStream())) {
+                String line;
+                while (null != (line = br.readLine())) {
+                    sb.append(line);
+                }
+                br.close();
+            }
+            result = sb.toString();
+        }
+        return result;
+    }
+
+    public AgentInfoDTO(Object[] queryResult) throws SQLException, IOException {
         this.agentStatusPk = ((BigDecimal)queryResult[0]).longValue();
         this.agentServersPk = ((BigDecimal)queryResult[1]).longValue();
         this.agentServer = (String)queryResult[2];
@@ -57,9 +78,9 @@ public class AgentInfoDTO {
         this.nextStartTime = (Date)queryResult[9];
         this.lastRunTime = (Date)queryResult[10];
         this.interfaceOptionsPk = ((BigDecimal)queryResult[11]).longValue();
-        //this.interfaceOptions = (Clob)queryResult[12];
+        this.interfaceOptions = clobToString(queryResult[12]);
         this.agentOprionsPk = ((BigDecimal)queryResult[13]).longValue();
-        //this.agentOptions = (Clob)queryResult[14];
+        this.agentOptions = clobToString(queryResult[14]);
         this.revisedBy = (String)queryResult[15];
         this.dateRevised = (Date)queryResult[16];
     }
@@ -160,11 +181,11 @@ public class AgentInfoDTO {
         this.interfaceOptionsPk = interfaceOptionsPk;
     }
 
-    public Clob getInterfaceOptions() {
+    public String getInterfaceOptions() {
         return interfaceOptions;
     }
 
-    public void setInterfaceOptions(Clob interfaceOptions) {
+    public void setInterfaceOptions(String interfaceOptions) {
         this.interfaceOptions = interfaceOptions;
     }
 
@@ -176,11 +197,11 @@ public class AgentInfoDTO {
         this.agentOprionsPk = agentOptionsPk;
     }
 
-    public Clob getAgentOptions() {
+    public String getAgentOptions() {
         return agentOptions;
     }
 
-    public void setAgentOptions(Clob agentOptions) {
+    public void setAgentOptions(String agentOptions) {
         this.agentOptions = agentOptions;
     }
 
