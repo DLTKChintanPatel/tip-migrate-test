@@ -18,6 +18,7 @@ public class TraceableIndenturedChartView {
     private int ncCount;
     private int riCount;
     private int tiCount;
+    private long ncsn;
     private String ncnumber;
     private String ncStatus;
     private String ncWhoResp;
@@ -101,6 +102,14 @@ public class TraceableIndenturedChartView {
 
     public void setNcWhoResp(String ncWhoResp) {
         this.ncWhoResp = ncWhoResp;
+    }
+
+    public long getNcsn() {
+        return ncsn;
+    }
+
+    public void setNcsn(long ncsn) {
+        this.ncsn = ncsn;
     }
     
 }
