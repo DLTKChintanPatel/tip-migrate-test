@@ -53,6 +53,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private String moduleId;
     private List<String> empSkillLevel;
     private LicenseResponseDTO licenseInfo;
+    private List<GSetupModule> clientModuleList;
     
     public UserLoginResponseDTO() {
         isAuthenticated = false;
@@ -367,6 +368,15 @@ public class UserLoginResponseDTO extends BaseDTO {
     public void setLicenseInfo(LicenseResponseDTO licenseInfo) {
         this.licenseInfo = licenseInfo;
     }
+
+    public List<GSetupModule> getClientModuleList() {
+        return clientModuleList;
+    }
+
+    public void setClientModuleList(List<GSetupModule> clientModuleList) {
+        this.clientModuleList = clientModuleList;
+    }
+    
   
     @Override
     public String toString() {

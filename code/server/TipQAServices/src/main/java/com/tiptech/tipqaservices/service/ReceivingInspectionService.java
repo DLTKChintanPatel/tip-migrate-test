@@ -1,4 +1,4 @@
-// LINT_TAG 347058BE17C2BD51C29470F2EDE770C04744DA65DB5D75FCEAF025344FBF847A
+// LINT_TAG 1BF59560A071BA5DA7835E6E49FF9EF9A02E16265A1B3D268A11A399E2765D8A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2513,6 +2513,10 @@ public class ReceivingInspectionService {
 
         String[] pair = {validationType.getText(), resultPair.getMessage()};
 
+        if(isNull(name)) {
+            name = "unknown";
+        }
+        
         if(fail) {
             fails.put(name, pair);
         }

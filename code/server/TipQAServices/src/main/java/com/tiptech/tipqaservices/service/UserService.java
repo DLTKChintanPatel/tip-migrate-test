@@ -138,6 +138,9 @@ public class UserService {
     @Autowired
     private ApprovalGroupService approvalGroupService;
     
+    @Autowired
+    private GlobalProductSetupService globalProductSetupService;
+    
     private final AtomicLong loginSession = new AtomicLong(0);
     
     final static Logger logger = LogManager.getLogger(UserService.class);
@@ -354,6 +357,7 @@ public class UserService {
         
         // rjw: don't pass the serial num back to client, security issue
         gSetup.setSerialNum("");
+        userLoginResponseDTO.setClientModuleList(globalProductSetupService.modulesToList(gSetup.getClientEnabledModules()));
         userLoginResponseDTO.setSetupObj(gSetup);
         
         List<AcSecurityGroup> securityGroups = securityDAO.getSecurityGroups(loginId, businessUnitName);
