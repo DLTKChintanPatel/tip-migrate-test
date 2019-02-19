@@ -1,4 +1,4 @@
-// LINT_TAG D1A9F0332D6A72B78ACA0DE1747BF540CFB0E3AD01E34336024B80073F24945E
+// LINT_TAG 114D6E38DB12F4CE3EB8E0A300452DC4B443EA2EE59266FD91974CB13CDD0875
 'use strict';
 import $log from 'hlog';
 
@@ -7,7 +7,7 @@ class NodeViewController{
 		this.name = 'nodeView';
     }
 
-    nodeViewConfig(data, reload){ 
+    nodeViewConfig(data, state, reload){ 
         if($('#chart-container').is(':empty') || reload){
             if(reload){
                 $('#chart-container').empty();
@@ -18,17 +18,17 @@ class NodeViewController{
                 //'visibleLevel': 2,
                 'pan': true,
                 'zoom': true,
-                'nodeId': 'ncnumber'
+                'nodeId': 'ncsn'
               });
         }
-        // $('#chart-container').find('.node').on('click', function () {
-        //     if(this.id){
-        //             let params = {
-        //                 "ncsn": this.id
-        //             }
-        //             $state.go('app.nonconformance.ncidentification', params);
-        //         }
-        //   });
+        $('#chart-container').find('.node').on('click', function () {
+            if(this.id){
+                    let params = {
+                        "ncsn": this.id
+                    }
+                    state.go('app.nonconformance.ncidentification', params);
+                }
+          });
 
 
     }

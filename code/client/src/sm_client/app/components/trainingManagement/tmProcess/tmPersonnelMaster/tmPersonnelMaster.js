@@ -11,6 +11,8 @@ import tmPersonnelMasterList from './tmPersonnelMasterList/tmPersonnelMasterList
 import tmBusinessUnit from './tmBusinessUnit/tmBusinessUnit';
 import personnelMaster from './personnelMaster/personnelMaster'; 
 import tmPersonnelMasterDomain from './tmPersonnelMaster.domain';
+import personnelToSkillRelPrompt from '../../../common/personnelToSkillRelPrompt/personnelToSkillRelPrompt';
+
 
 import 'angular-ui-sortable';
 
@@ -20,7 +22,8 @@ let tmPersonnelMaster = angular.module('app.tmpersonnelmaster', [
     tmPersonnelMasterQuery.name,
     tmPersonnelMasterList.name,
     tmBusinessUnit.name,
-    personnelMaster.name
+    personnelMaster.name,
+    personnelToSkillRelPrompt.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

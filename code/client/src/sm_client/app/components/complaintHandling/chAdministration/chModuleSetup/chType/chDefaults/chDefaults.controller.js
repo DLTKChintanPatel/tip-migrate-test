@@ -1,4 +1,4 @@
-// LINT_TAG B8F636E4ECE2C1C2B269C69D067C633F5BFF36C3550E8387CBF44B09E0768E0
+// LINT_TAG C0FFF845611348C17DACD01D7CDB546FCD1C976190B65896D48009032174DCFD
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../chType.controller'
@@ -15,8 +15,6 @@ class ChDefaultsController extends ChTypeController {
         this.loadSouceCodes();
         this.loadCustomerTypes();
         this.loadEventLocations();
-
-        
     }
 
     loadSouceCodes() {

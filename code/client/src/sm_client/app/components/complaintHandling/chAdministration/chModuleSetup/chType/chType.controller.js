@@ -1,4 +1,4 @@
-// LINT_TAG C2206E17F6E3BA58AE5BD5B703E50CF8479EA0177D13909FA5FC8734162692EA
+// LINT_TAG E7C652F1C200CFD97CAE27B8C3F82286D3E9D6EB4F64A705214FA03B4BF43B30
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -387,14 +387,14 @@ class ChTypeController extends ComponentController {
         }
     }
 
-    toggleHistory () {
+    toggleHistory () { 
         if(!this.domain.showHistory) {
             if(this.domain.currentSelectedRecord) {
                 let params = {
-                    type: this.domain.currentSelectedRecord.type,
+                    chType: this.domain.currentSelectedRecord.chType,
                     businessUnit: this.domain.currentSelectedRecord.businessUnit
                 };
-                this.chTypeService.getChTypeHistList(params).then(data => {
+                this.chTypeService.getChTypeHistory(params).then(data => {
                     if(data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -407,7 +407,7 @@ class ChTypeController extends ComponentController {
                         this.domain.savedChTypeGridResults = this.domain.chTypeGridResults;
                         this.domain.savedChTypeFilterValue = this.domain.chTypeFilterValue;
                         this.domain.savedIsScreenReadOnly = this.domain.isScreenReadOnly;
-                        let dateModifiedData = data.chTypeHistList.map(row => {
+                        let dateModifiedData = data.chTypeList.map(row => {
                             this.domain.convertDataForUi(row);
                             return row;
                         });
@@ -438,15 +438,16 @@ class ChTypeController extends ComponentController {
     checkShouldPreventStateChange() {
         let shouldPreventStateChange = false;
         let goingToState = super.getGoingToState();
-        //TODO
-        let relationTabList = ['chTypeRelApprovalGroup'];
-        //TODO
-        let chTypeTabListWithoutListAndUiConfigTab = ['activation', 'chTypeComments', 'codeUsage', 'escalation', 'integration', 'validation', 'voidRevisionReassignment'];
+        let relationTabList = ['chTypeRelApprovalGroup', 'chTypeRelCaType', 'chTypeRelCauseCode', 'chTypeRelComplaintCode', 'chTypeRelProcessReportType',
+            'chTypeRelProductGroup', 'chTypeRelProductSubGroup', 'chTypeRelProgramCode', 'chTypeRelSourceCode'];
+        let chTypeTabListWithoutListAndUiConfigTab = ['chActivation', 'chForceCodeUsage', 'chGeneralCodeUsage', 'chDefaults',
+            'chEscalation', 'chIntegration', 'chTypeComments', 'chVoidRevisionReassignment'];
         if(relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if(chTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            //TODO
-            let allowedState = ['app.chtype.activation', 'app.chtype.integration', 'app.chtype.codeusage', 'app.chtype.escalation', 'app.chtype.validation', 'app.chtype.voidrevisionreassignment', 'app.chtype.chtypecomments'];
+            let allowedState = ['app.chtype.chactivation', 'app.chtype.chcodeusage.chforcecodeusage',
+                'app.chtype.chcodeusage.chgeneralcodeusage', 'app.chtype.chdefaults', 'app.chtype.chescalation',
+                'app.chtype.chintegration', 'app.chtype.chtypecomments', 'app.chtype.chvoidrevisionreassignment'];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
         }
         return shouldPreventStateChange;

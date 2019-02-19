@@ -1,9 +1,13 @@
-// LINT_TAG E1E09786440668E7574F0DB0E2381BAEC05DCA406742A1D792E1DDE40AF42D31
+// LINT_TAG 9D214B8026D0607386D73F1B3C881DE79D45A4C6DA0C8168231A2D799DE587A8
 'use strict';
 
 class ChTypeService {
     constructor(dataService) {
         this.dataService = dataService;
+    }
+
+    getChTypeHistory(params) {
+        return this.dataService.getChTypeHistory(params).then(result => result.data);
     }
 
     deleteChTypeRecord(params) {

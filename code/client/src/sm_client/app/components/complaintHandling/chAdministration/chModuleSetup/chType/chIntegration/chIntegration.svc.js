@@ -1,9 +1,13 @@
-// LINT_TAG 2E01C2D23F03B9A9A338554F5650A4ECB46CD81DD9A98748B389C5452CEEF086
+// LINT_TAG 863545ADD1E957BFC4B41240C781565E39DCD1B35F8D8D3315C76E3CE120F58A
 'use strict';
 
 class ChIntegrationService {
     constructor(dataService) {
         this.dataService = dataService;
+    }
+
+    getNcTypeListForChildrenAndParentBU(params) {
+        return this.dataService.getNcTypeListForChildrenAndParentBU(params).then(result => result.data);
     }
 
     static factory(dataService) {

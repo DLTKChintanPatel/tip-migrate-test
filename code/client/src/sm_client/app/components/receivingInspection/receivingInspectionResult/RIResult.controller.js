@@ -1,4 +1,4 @@
-// LINT_TAG 564F42BC3C47A71FCDA36E49BE612F8200A12DA063A9ADDB0A0B435FB9487797
+// LINT_TAG C6BBECE728D247D7862318BD1EC1DA020B122F06549060B4E943C1B64250FD8E
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -225,8 +225,7 @@ class RIResultController extends ReceivingInspectionController {
 
     inspectionComplete() {
         if(this.domain.modifiedRiIdentRec.riRecord.qtyOpen > 0) {
-            let message = this.getVariMessage('INSPECTION_CANNNOT_BE_COMPLETED_AT_THIS_TIME');
-            message.replace('%1%', this.getVariMessage('INSPECTION_OPEN_QTY_GREATER_THEN_ZERO'));
+            let message = this.getVariMessage('INSPECTION_CANNNOT_BE_COMPLETED_AT_THIS_TIME').replace('%1%', this.getVariMessage('INSPECTION_OPEN_QTY_GREATER_THEN_ZERO'));
             this.showWarningMessages(message);
             return;
         }

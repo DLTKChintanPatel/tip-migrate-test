@@ -1,4 +1,4 @@
-// LINT_TAG E9E244E8A0AB9F20DE24DD3A19A71EF76B379307C3B29A384F654D8AAD32A61D
+// LINT_TAG DD170BB367802BCAA42332A6A695A0DD52FD9877A6AD2A038EC3B516DB621CB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2198,6 +2198,10 @@ class DataService {
         return this.doPut('ch/getChTypes', params);
     }
 
+    getChTypeHistory(params) {
+        return this.doPut('ch/getChTypeHistory', params);
+    }
+
     saveUpdateChType(params) {
         return this.doPut('ch/saveUpdateChType', params);
     }
@@ -2304,6 +2308,10 @@ class DataService {
 
     saveUpdateChTypeToApprovalGroup(params) {
         return this.doPut('ch/saveUpdateChTypeToApprovalGroup', params);
+    }
+
+    getNcTypeListForChildrenAndParentBU(params) {
+        return this.doPut('nc/getNcTypeListForChildrenAndParentBU', params);
     }
 
     deleteChTypeToApprovalGroup(params) {
@@ -6575,6 +6583,14 @@ class DataService {
 
     geMrpVersions(params) {
         return this.doPut('interface/getMrpVersions', params);
+    }
+
+    getSkillLevelListByPersonnelAndLoginId(params){
+        return this.doPut('tm/getSkillLevelListByPersonnelAndLoginId', params);
+    }
+
+    updatePersonnelToSkillRealtionByPrompt(params){
+        return this.doPut('tm/updatePersonnelToSkillFromWhenChangingLoginId', params);
     }
 
     testDbConnection(params) {

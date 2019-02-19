@@ -1,25 +1,25 @@
 <!-- Header -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
-        <div class="col-md-6 col-sm-6">
+        <div class="col-md-7 col-sm-6">
             <div class="row">
                 <div class="col-md-2">
                     <label>{{vm.vari[0].LOGIN_ID}}</label>
                 </div>
-                <div class="col-md-5">
+                <div class="col-md-4">
                     <input type="text" class="form-control" readonly
                     ng-value="vm.domain.isCreatingNew ? vm.domain.currentSelectedLoginIdDetail.loginid : vm.domain.currentSelectedLoginIdRecord.loginid">
                 </div>
                 <div class="col-md-2">
                     <label>{{vm.vari[0].PERSONNEL_ID}}</label>
                 </div>
-                <div class="col-md-5 has-feedback">
+                <div class="col-md-4 has-feedback">
                     <input type="text" class="form-control" id="personnelIdFld"
-                    ng-model="vm.domain.currentSelectedLoginIdDetail.personnelId" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.domain.loginIdDataModified = true;vm.dataModified()" ng-blur="!vm.domain.isScreenReadOnly && vm.personnelIdValidate()"><span ng-click="!vm.domain.isScreenReadOnly && vm.openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    ng-model="vm.domain.currentSelectedLoginIdDetail.personnelId" ng-disabled="vm.domain.isScreenReadOnly || !(!vm.domain.currentSelectedLoginIdDetail.personnelId)" ng-change="vm.domain.loginIdDataModified = true;vm.dataModified()" ng-blur="!vm.domain.isScreenReadOnly && vm.personnelIdValidate()"><span ng-click="!vm.domain.isScreenReadOnly && vm.openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>
-        <div class="col-md-6 col-sm-6">
+        <div class="col-md-5 col-sm-6">
             <div class="pull-right">
                 <button class="btn" title="Beginning" ng-click="vm.firstRecord()" ng-disabled="vm.domain.isEditMode || vm.domain.isCreatingNew"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                 <button class="btn" title="Back" ng-click="vm.prevRecord()" ng-disabled="vm.domain.isEditMode || vm.domain.isCreatingNew"><i class="glyphicon glyphicon-backward noMargin"></i></button>

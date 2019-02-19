@@ -7,6 +7,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 var parentScope = {};
 var lookupParams = {};
 var multiSelect = false;
+var currentScope = null;
 
 class ProgramFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){

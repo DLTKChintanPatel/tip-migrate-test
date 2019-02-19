@@ -1,0 +1,90 @@
+
+<div class="modal" id="personnelToSkillRelationRelUpdatePrompt" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 90px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-center">{{vm.vari[0].PERSONNEL_TO_SKILL_REL_UPDATE}}</h5>
+                </div>
+                <div class="modal-body">
+                    <label>{{vm.vari[0].PERSONNEL_TO_LOGIN_ID_RELATION}}</label>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <fieldset class="scheduler-border">
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-6">
+                                        <label>{{vm.vari[0].CURRENT_LOGIN_ID}}</label>
+                                        <input type="text" class="form-control" ng-model="vm.currentLoginId" readonly>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label>{{vm.vari[0].UPDATED_LOGIN_ID}}</label>
+                                        <input type="text" class="form-control" ng-model="vm.updatedLoginId" readonly>
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-6">
+                                        <label>{{vm.vari[0].CURRENT_PERSONNEL_ID}}</label>
+                                        <input type="text" class="form-control" ng-model="vm.currentPersonnelId" readonly>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label>{{vm.vari[0].UPDATED_PERSONNEL_ID}}</label>
+                                        <input type="text" class="form-control" ng-model="vm.updatedPersonnelId" readonly>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <label>{{ vm.vari[0].LOGIN_ID_PERSONNEL_ID_REL_CHANGED_MESSAGE }}</label>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-10">
+                            <fieldset class="scheduler-border">
+                                <div class="row">
+                                    <div class="col-md-6 col-sm-6">
+                                        <input type="radio" value="U" ng-model="vm.updateType"> <label>{{vm.vari[0].UPDATE_SKILLS_TO_NEW_RELATION}}</label>
+                                    </div>
+                                    <!-- <div class="col-md-4 col-sm-4">
+                                        <input type="radio" value="C" ng-model="vm.updateType"> <label>{{vm.vari[0].CLONE_ALL_SKILLS_FOR_NEW_RELATION}}</label>
+                                    </div> -->
+                                    <div class="col-md-6 col-sm-6">
+                                        <input type="radio" value="D" ng-model="vm.updateType"> <label>{{vm.vari[0].DO_NOT_UPDATE_SKILL_RELATION}}</label>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="col-md-2">
+                            <input type="checkbox" ng-model="vm.includeHistory"> <label>{{vm.vari[0].INCLUDE_HISTORY}}</label>
+                        </div>
+                    </div>  
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <label>{{vm.vari[0].CURRENT_SKILL_RELATION_RECORDS}}</label>
+                            <tipgrid gridcontainer="vm.skillRelationListGridContainer" gridconfig="vm.skillRelationListGridConfig" results="vm.skillRelationListGridData"></tipgrid>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="row">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" data-dismiss="modal">{{vm.vari[0].CANCEL }}</button>
+                            <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.updateRelation()">{{vm.vari[0].OK }}</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal2" id="warningMessageForPromptModal" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-body">
+                    {{vm.warningMessageForPrompt}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+    
