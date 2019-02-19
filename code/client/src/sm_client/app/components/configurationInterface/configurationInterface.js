@@ -10,12 +10,14 @@ import configurationInterfaceService from './configurationInterface.svc';
 import 'angular-ui-sortable';
 import log from './log/log';
 import schedule from './schedule/schedule';
+import maintainence from './maintainence/maintainence';
 
 let configurationInterface = angular.module( 'app.configurationInterface', [
     'ui.router',
     'ui.bootstrap',  
     log.name , 
     schedule.name, 
+    maintainence.name, 
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
