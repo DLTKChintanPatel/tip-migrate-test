@@ -3,6 +3,8 @@
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
 import ComponentController from '../../../components.controller';
+import { showPersonnelToSkillRelPromptModal } from '../../../common/personnelToSkillRelPrompt/personnelToSkillRelPrompt.controller';
+
 
 
 class TmPersonnelMasterController extends ComponentController {
@@ -53,12 +55,12 @@ class TmPersonnelMasterController extends ComponentController {
     
 
     saveData(record){
+
             let params = {
                 isNew: this.domain.newRecord,
-                tmPersonnelDTO: record,
+                tmPersonnelDTO: [record],
                 businessUnit: this.userData.businessUnit
             };
-
             this.saveOrUpdatePersonnelMaster( params )
                 .then( data => {
                     $log.info( 'saveOrUpdatePersonnelMaster: ', data );
@@ -66,6 +68,11 @@ class TmPersonnelMasterController extends ComponentController {
                         this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         angular.element("#warningMessTmClassScheduling").modal("show");
                     } else {
+                        //DDD 2/15/19: this creating and updating code does not work, when it is fixed the code for prompting user to skill relation update will be working
+                        if(this.domain.loginIdModified && !this.domain.newRecord){
+                            let oldRecord = this.domain.currentSelectedRecord;
+                            this.showPersonnelToSkillRelPrompt(oldRecord, params.tmPersonnelDTO[0])
+                        }
                         this.domain.currentSelectedRecord = data.tmPersonnelDTO[0];
                         if ( this.domain.newRecord == true ) {
                             this.domain.originalGridData.push( data.tmPersonnelDTO[0] );
@@ -75,6 +82,7 @@ class TmPersonnelMasterController extends ComponentController {
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('RECORD_CHANGED');
+                        this.domain.loginIdModified = false;
                     }
                 } );
     }
@@ -92,6 +100,7 @@ class TmPersonnelMasterController extends ComponentController {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
+        this.domain.loginIdModified = false;
         
     }
 
@@ -244,6 +253,10 @@ class TmPersonnelMasterController extends ComponentController {
 
     saveOrUpdatePersonnelMaster(params) {
         return this.dataService.saveOrUpdatePersonnelMaster(params).then(result => result.data);
+    }
+
+    showPersonnelToSkillRelPrompt(oldRecord, newRecord){
+        showPersonnelToSkillRelPromptModal(this, oldRecord, newRecord);
     }
 }
 

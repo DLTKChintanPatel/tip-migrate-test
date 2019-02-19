@@ -70,7 +70,7 @@
             <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].AUDIT_TRAIL}} </button>
             <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].PRINT_LABELS}} </button>
             <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].GENERATE_NC}} </button>
-            <button type="button" class="btn btn-primary" ng-disabled="vm.domain.modifiedRiIdentRec.riRecord.inspStatus != 'S' " ng-click="vm.inspectionComplete()"> {{vm.vari[0].INSPECTION_COMPLETE}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="vm.domain.modifiedRiIdentRec.riRecord.inspStatus != 'S' " ng-click="vm.applyAndComplete()"> {{vm.vari[0].INSPECTION_COMPLETE}} </button>
             <button type="button" class="btn btn-primary" ng-disabled="vm.domain.modifiedRiIdentRec.riRecord.inspStatus != 'S' " ng-click="vm.acceptAllOpenComplete()"> {{vm.vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
             <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}" ng-click="vm.viewSpcPastResults()"><div class="fixed-length" style="width: 120px;" style="font-size:12px">{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}</div></button></button>
         </div>

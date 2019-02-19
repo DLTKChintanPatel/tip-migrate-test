@@ -1,4 +1,4 @@
-// LINT_TAG 5600593D4C96E5DFBB47F5FAA042FB59CEDF2E285FD2EC28CFA749000581705B
+// LINT_TAG D68853A34B5BFCE66234FF124E4D9746DAC609C3B30F92E84AE83E170416AF8
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller'
@@ -478,11 +478,30 @@ class NonTraceableResultController extends RIResultController {
     }
 
     acceptAllOpenComplete() {
-        this.domain.modifiedRiIdentRec.riRecord.qtyAcceptedNew += this.domain.modifiedRiIdentRec.riRecord.qtyOpenNew;
-        this.domain.modifiedRiIdentRec.riRecord.qtyOpenNew = 0;
-        this.inspectionComplete();
+        this.quantities.qtyAcceptedNew += this.domain.quantities.qtyOpenNew;
+        this.quantities.qtyOpenNew = 0;
+        this.applyAndComplete();
     }
 
+    applyAndComplete() {
+        this.domain.modifiedRiIdentRec.riRecord.qtyOpen = this.quantities.qtyOpenNew;
+        if(this.quantities.qtyAcceptedChanged) {
+            this.domain.modifiedRiIdentRec.riRecord.qtyAccepted = this.quantities.qtyAcceptedNew;
+        }
+        if(this.quantities.qtyRejectedChanged) {
+            this.domain.modifiedRiIdentRec.riRecord.qtyRejected = this.quantities.qtyRejectedNew;
+        }
+        if(this.quantities.qtyMrbChanged) {
+            this.domain.modifiedRiIdentRec.riRecord.qtyMrb = this.quantities.qtyMrbNew;
+        }
+        if(this.quantities.qtyScrapChanged) {
+            this.domain.modifiedRiIdentRec.riRecord.qtyScrap = this.quantities.qtyScrapNew;
+        }
+        if(this.quantities.qtyDestroyedChanged) {
+            this.domain.modifiedRiIdentRec.riRecord.qtyDestroyed = this.quantities.qtyDestroyedNew;
+        }
+        this.inspectionComplete();
+    }
 }
 
 export default NonTraceableResultController;

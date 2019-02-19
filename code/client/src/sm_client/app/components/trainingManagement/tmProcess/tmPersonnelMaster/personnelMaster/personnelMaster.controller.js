@@ -3,7 +3,7 @@
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from './../../../../grid/grid.controller';
-// import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class PersonnelMasterController extends TmPersonnelMasterController {
     constructor ( personnelMasterService, dataService, $state, tmpersonnelmasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
@@ -70,6 +70,21 @@ class PersonnelMasterController extends TmPersonnelMasterController {
 
     valChanged () {
         this.domain.setCurrentModified();
+    }
+
+    loginIdValModified(){
+        this.domain.loginIdModified = true
+    }
+
+    openLoginIdFindFormModal() {
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this);
+    }
+    loginIdFindFormGridClickOK(rowData){
+        angular.element('#loginIdQuery').modal('hide');
+        this.record.loginid = rowData[0].loginId;
+        // this.loginIdModified();
+        this.domain.loginIdModified = true
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG A24C93A440141372B1D5A6E927CD0DB7BACC966D59145A99E6D0904E4FCF1F10
+// LINT_TAG 28B5A1793C13DC8B27B05102A99E0C36E13D231311E873E7AEDE16484EC209DF
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -50,37 +50,29 @@ class GTMasterController extends CodeMaintenanceController {
 
     saveData(record) {
 
-        let params = {
-            isNew: this.domain.newRecord,
-            businessUnit: this.userData.businessUnit,
-            category: record.category,
-            categoryDesc: record.categoryDesc,
-            status: "A"
-        }
-            this.saveUpdateGTMaster(params)
-            .then(data => {
-                $log.info('saveUpdateGTMaster: ', data);
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessGTMasterFormView').modal('show');
+        let params = record;
+        params.isNew = this.domain.newRecord;
+        
+        this.saveUpdateGTMaster(params)
+        .then(data => {
+            $log.info('saveUpdateGTMaster: ', data);
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#warningMessGTMasterFormView').modal('show');
+            } else {
+                if (this.domain.newRecord == true) {
+                    //this.domain.originalGridData.push(data.assetRecord);
+                    // this.domain.originalGridData.push(data.category);
+                    // this.domain.originalGridData.push(data.categoryDesc);
+                    // this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
                 } else {
-                    if (this.domain.newRecord == true) {
-                        //this.domain.originalGridData.push(data.assetRecord);
-                        this.domain.originalGridData.push(data.category);
-                        this.domain.originalGridData.push(data.categoryDesc);
-                        this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
-                    } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex].category   = data.category;
-                        this.domain.originalGridData[this.domain.currentRecordIndex].categoryDesc   = data.categoryDesc;
-                    }
-                    this.domain.currentSelectedRecord.category = data.category;
-                    this.domain.currentSelectedRecord.categoryDesc = data.categoryDesc;
-                     //this.domain.viewOnly = true;
-                    this.domain.saveCancel();
-                    this.segmentScope.$broadcast('RECORD_CHANGED');
+                    // this.domain.originalGridData[this.domain.currentRecordIndex].category   = data.category;
+                    // this.domain.originalGridData[this.domain.currentRecordIndex].categoryDesc   = data.categoryDesc;
                 }
-
-            });
+                this.domain.saveCancel();
+                this.segmentScope.$broadcast('RECORD_CHANGED');
+            }
+        });
 
     }
 
@@ -272,6 +264,99 @@ class GTMasterController extends CodeMaintenanceController {
     deleteReactiveGtMaster(params) {
         return this.dataService.deleteReactiveGtMaster(params).then(result => result.data);
     }
+
+    handleValidationErrors(message) {
+        if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
+            this.warningMessage = message;
+            angular.element('#warningMessChIdent').modal('show');
+        } else {
+            this.warningMessage = '';
+            this.focusId = "";
+            this.validData = true;
+            this.savedDataWarningMsgs = [];
+            this.userAcceptedAllWarnings = false;
+
+            let errors = JSON.parse(message);
+            let str = "";
+            let errorMsg = "";
+
+            Object.keys(errors).forEach(key => {
+                if (errors[key] == 'V' || errors[key] == 'N') {
+                    this.validData = false;
+                    // Have to handle FORCE_MATCHING_PART differently
+                    if (key == 'chRcvrWoPn') {
+                        errorMsg = this.vari[0].RCVR_WO_PN_ERROR;
+                        this.focusId = 'workOrder';
+                    } else {
+                        this.lookUpUIElementById[key].drawRedBorder = true;
+                        str = this.vari[0].ENTER_VALID_VARIABLE;
+                        errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById[key].displayLabelID]) + '\n';
+                        if (this.focusId == "") {
+                            this.focusId = key;
+                        }
+                    }
+                } else {
+                    this.savedDataWarningMsgs.push(key);
+                }
+            });
+
+            if (!this.validData) {
+                // If there are Errors, user cannot continue.
+                this.savedDataWarningMsgs = [];
+                this.warningMessage = errorMsg;
+                angular.element('#warningMessChIdent').modal('show');
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if (this.savedDataWarningMsgs != []) {
+                    this.showNextWarningMessage();
+                }
+            }
+        }
+    }
+
+    clickWarningYes() {
+        // if (this.addingAssociatedWO) {
+        //     this.deleteAssocWOClickYes();
+        // } else {
+        let index = this.savedDataWarningMsgs.indexOf(this.focusId);
+        if (index > -1) {
+            this.savedDataWarningMsgs.splice(index, 1);
+        }
+
+        angular.element('#warningMessYesNoChIdent').modal('hide');
+        this.showNextWarningMessage();
+        // }
+    }
+
+    clickWarningNo() {
+        angular.element('#warningMessYesNoChIdent').modal('hide');
+        this.doFocus();
+    }
+
+    showNextWarningMessage() {
+        if (this.savedDataWarningMsgs.length) {
+            let key = this.savedDataWarningMsgs[0];
+            this.focusId = key;
+            this.warningMessage = this.vari[0].YES_NO_VARIABLE;
+            this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][this.lookUpUIElementById[key].displayLabelID]);
+            angular.element('#warningMessYesNoChIdent').modal('show');
+            return false;
+        } else {
+            this.userAcceptedAllWarnings = true;
+            this.saveGtMasterDataToDb();
+            return true;
+        }
+    }
+
+    IsJsonString(str) {
+        try {
+            JSON.parse(str);
+        } catch (e) {
+            return false;
+        }
+        return true;
+    }
+
 }
 
 export default GTMasterController;

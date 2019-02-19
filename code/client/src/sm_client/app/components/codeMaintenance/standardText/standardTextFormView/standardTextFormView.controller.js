@@ -1,4 +1,4 @@
-// LINT_TAG 9C0A1F69DC09D355952F55664E0B209B4E0D39F0020D233DA72649B4C94A84B3
+// LINT_TAG C585EB3975BB359455D222E2E5CBFE6F2E36767A555FBF9BDB32070EC7D77FE7
 'use strict';
 import $log from 'hlog';
 import StandardTextController from '../standardText.controller'
@@ -109,7 +109,9 @@ class StandardTextFormViewController extends StandardTextController {
             appliesToIpResultValue: false,
             appliesToIpFaiScopeValue: false,
             appliesToRiCriteriaValue: false,
-            appliesToRiResultValue: false
+            appliesToRiResultValue: false,
+            appliesToCaDiscrepancyValue: false,
+            appliesToCaCauseValue: false
         }
     }
 

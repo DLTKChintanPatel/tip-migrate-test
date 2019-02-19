@@ -1,3 +1,4 @@
+// LINT_TAG 5931D13188248F06682D04BEACBFC6CAC873CC18C094B09DCDDD4C447C7E7125
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -66,7 +67,7 @@ class MemoTextFindFormController{
             this.dataService.findMemoTextListAM(params).then(data =>{
                 if(data.data.message){
                     this.warningMessage = data.data.message;
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#warningMessMemo').modal('show');
                 }
                 else{
                     this.memoTextListGridData = data.data.objectiveComments;
@@ -78,7 +79,7 @@ class MemoTextFindFormController{
             this.dataService.findStandardText(params).then(data =>{
                 if(data.data.message){
                     this.warningMessage = data.data.message;
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#warningMessMemo').modal('show');
                 }
                 else{
                     this.memoTextListGridData = data.data.objectiveComments;
@@ -136,7 +137,7 @@ class MemoTextFindFormController{
         this.dataService.getMemoText(params).then(data =>{
             if(data.data.message){
                 this.warningMessage = data.data.message;
-                angular.element('#warningMess').modal('show');
+                angular.element('#warningMessMemo').modal('show');
             }
             else{
                 this.memoTextTextArea = data.data.text;

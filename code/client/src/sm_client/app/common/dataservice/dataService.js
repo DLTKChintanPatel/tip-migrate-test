@@ -6581,6 +6581,14 @@ class DataService {
         return this.doPut('interface/getMrpVersions', params);
     }
 
+    getSkillLevelListByPersonnelAndLoginId(params){
+        return this.doPut('tm/getSkillLevelListByPersonnelAndLoginId', params);
+    }
+
+    updatePersonnelToSkillRealtionByPrompt(params){
+        return this.doPut('tm/updatePersonnelToSkillFromWhenChangingLoginId', params);
+    }
+
     testDbConnection(params) {
         return this.doPut('interface/testDbConnection', params);
     }
