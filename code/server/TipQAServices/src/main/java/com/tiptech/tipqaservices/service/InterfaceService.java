@@ -1,4 +1,4 @@
-// LINT_TAG 34A8447CA4994A818B06A28D2D4D77B14FDD264572E02BA1F1C114D759811FA6
+// LINT_TAG A23BACF5CFA82E47E796D25BD416F016D537BCCB0F6EC0D1FCF77D65B00DA947
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,15 @@
  */
 package com.tiptech.tipqaservices.service;
 
+//import com.fasterxml.jackson.annotation.JsonProperty;
+//import com.fasterxml.jackson.databind.ObjectMapper;
+//import com.fasterxml.jackson.databind.PropertyNamingStrategy;
+//import com.fasterxml.jackson.databind.cfg.MapperConfig;
+//import com.fasterxml.jackson.databind.introspect.AnnotatedMethod;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
+//import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
+//import com.tiptech.tipqadatamodel.domain.AgentConfig;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
@@ -18,6 +25,8 @@ import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.MrpTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
+//import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -25,7 +34,6 @@ import java.util.List;
 import java.util.Objects;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.annotations.common.util.StringHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -95,11 +103,11 @@ public class InterfaceService {
         String dbConnUrl = request.getDbConnUrl(); 
         Boolean foundDriver = false;
         try {
-            if (StringHelper.toLowerCase(request.getDbConnUrl()).contains("oracle")) {
+            if (request.getDbConnUrl().toLowerCase().contains("oracle")) {
                 Class.forName("oracle.jdbc.driver.OracleDriver");
                 foundDriver = true;
             }
-            else if (StringHelper.toLowerCase(request.getDbConnUrl()).contains("sqlserver")) {
+            else if (request.getDbConnUrl().toLowerCase().contains("sqlserver")) {
                 Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
                 foundDriver = true;
             }
@@ -130,18 +138,47 @@ public class InterfaceService {
         }
         catch (Exception e) {
             response.setMessage(e.getMessage());
-            if (!Objects.isNull(connection)) {
-                connection.close();
-            }
+        }
+        if (!Objects.isNull(connection)) {
+            connection.close();
         }
         return response;
     }    
     
-    public AgentInfoListResponseDTO getAgentsInfo(String agentServer, String businessUnit, String mrpType) {
+    public AgentInfoListResponseDTO getAgentsInfo(String agentServer, String businessUnit, String mrpType) throws SQLException, IOException {
         AgentInfoListResponseDTO response = new AgentInfoListResponseDTO();
         
         List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentsInfo(agentServer, businessUnit, mrpType);
         response.setAgentInfoList(agentsInfo);
+        
+//        String dat = "{\"TInterfaceAgentOptions.Data\":{\"OverwriteSettings\":[{\"Key\":{\"KeyField\":\"PART_NUMBER\",\"KeyValue\":\"<ALL>\",\"OverwriteField\":\"ALLOW_DUP_LL_FOR_A_QTY\"},\"Value\":\"atAllowOverwriteExceptNulls\"},{\"Key\":{\"KeyField\":\"PART_NUMBER\",\"KeyValue\":\"<ALL>\",\"OverwriteField\":\"ALLOW_QTY_GREATER_THAN_ONE\"},\"Value\":\"atDoNotOverwrite\"}],\"ScheduleInterval\":\"6:01:00:00PM\",\"ScheduleType\":\"Weekly\",\"LogFileSize\":1,\"AdminLoginId\":\"mob\",\"ErrorLoggingName\":\"All Msgs\"}}";
+//        String dat = "{\"TInterfaceAgentOptions.Data\":{\"OverwriteSettings\":\"test\",\"ScheduleInterval\":\"6:01:00:00PM\",\"ScheduleType\":\"Weekly\",\"LogFileSize\":1,\"AdminLoginId\":\"mob\",\"ErrorLoggingName\":\"All Msgs\"}}";
+        
+//        for (AgentInfoDTO agentInfo : agentsInfo) {
+//            InterfaceAgentOptions interfaceAgentOptions;
+//            if (!StringHelper.isNullorEmpty(agentInfo.getAgentOptions())) {  //
+//                ObjectMapper mapper = new ObjectMapper();
+//                mapper.setPropertyNamingStrategy(new PropertyNamingStrategy.PascalCaseStrategy() {
+//                    @Override
+//                    public String nameForGetterMethod(final MapperConfig<?> config, final AnnotatedMethod method, final String defaultName) {
+//                        final JsonProperty annotation = method.getAnnotation(JsonProperty.class);
+//                        if (annotation != null) {
+//                            return annotation.value();
+//                        }
+//                        return super.nameForGetterMethod(config, method, defaultName);
+//                    }
+//                });
+//                interfaceAgentOptions = mapper.readValue(agentInfo.getAgentOptions(), InterfaceAgentOptions.class);            
+//                logger.debug("OverwriteSettings=" + interfaceAgentOptions.agentConfig.overwriteSettings);
+//                logger.debug("scheduleType=" + interfaceAgentOptions.agentConfig.scheduleType);
+//                logger.debug("scheduleInterval=" + interfaceAgentOptions.agentConfig.scheduleInterval);
+//                logger.debug("logFileSize=" + interfaceAgentOptions.agentConfig.logFileSize);
+//                logger.debug("adminLoginId=" + interfaceAgentOptions.agentConfig.adminLoginId);
+//                logger.debug("errorLoggingName=" + interfaceAgentOptions.agentConfig.errorLoggingName);
+//                logger.debug("agentConfig.toString()=" + interfaceAgentOptions.agentConfig.toString());
+//            }
+//        }
+ 
         
         return response;
     }
