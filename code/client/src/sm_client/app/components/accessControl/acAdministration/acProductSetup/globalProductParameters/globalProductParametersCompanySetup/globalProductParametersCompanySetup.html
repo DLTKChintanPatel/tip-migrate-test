@@ -93,63 +93,63 @@
                                 <legend class="scheduler-border">{{ vm.vari[0].REGISTERED_MODULE_AND_INTERFACE}}</legend>
                                 <div class="col-sm-2">
                                     <div class="row margin-btn-rows">
-                                        <label for="ac">AC</label>
+                                        <label for="ac">{{vm.vari[0].AC_MODULE}}</label>
                                         <input id="ac" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.ac">
                                     </div>
                                     <div class="row margin-btn-rows">
-                                        <label for="am">AM</label>
+                                        <label for="am">{{vm.vari[0].AM_MODULE}}</label>
                                         <input id="am" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.am">
                                     </div>
                                     <div class="row margin-btn-rows">
-                                        <label for="ca">CA</label>
+                                        <label for="ca">{{vm.vari[0].CA_MODULE}}</label>
                                         <input id="ca" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.ca">
                                     </div>
                                     <div class="row margin-btn-rows">
-                                        <label for="ch">CH</label>
+                                        <label for="ch">{{vm.vari[0].CH_MODULE}}</label>
                                         <input id="ch" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.ch">
                                     </div>
                                     <div class="row margin-btn-rows">
-                                        <label for="dm">DM</label>
+                                        <label for="dm">{{vm.vari[0].DM_MODULE}}</label>
                                         <input id="dm" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.dm">
                                     </div>
                                 </div>
                                 <div class="col-sm-2">
                                     <div class="row margin-btn-rows">
-                                        <label for="gt">GT</label>
+                                        <label for="gt">{{vm.vari[0].GT_MODULE}}</label>
                                         <input id="gt" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.gt">
                                     </div>
                                     <div class="row margin-btn-rows">
-                                        <label for="ip">IP</label>
+                                        <label for="ip">{{vm.vari[0].IP_MODULE}}</label>
                                         <input id="ip" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.ip">
                                     </div>
                                     <div class="row margin-btn-rows">
-                                        <label for="nc">NC</label>
+                                        <label for="nc">{{vm.vari[0].NC_MODULE}}</label>
                                         <input id="nc" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.nc">
                                     </div>
                                     <div class="row margin-btn-rows">
-                                        <label for="ri">RI</label>
+                                        <label for="ri">{{vm.vari[0].RI_MODULE}}</label>
                                         <input id="ri" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.ri">
                                     </div>
                                     <div class="row margin-btn-rows">
-                                        <label for="sn">SN</label>
+                                        <label for="sn">{{vm.vari[0].SN_MODULE}}</label>
                                         <input id="sn" type="checkbox" ng-disabld="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.sn">
                                     </div>
                                 </div>
                                 <div class="col-sm-2">
                                     <div class="row margin-btn-rows">
-                                        <label for="spc">SPC</label>
+                                        <label for="spc">{{vm.vari[0].SPC_MODULE}}</label>
                                         <input id="spc" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.spc">
                                     </div>
                                     <div class="row margin-btn-rows">
-                                        <label for="sr">SR</label>
+                                        <label for="sr">{{vm.vari[0].SR_MODULE}}</label>
                                         <input id="sr" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.sr">
                                     </div>
                                     <div class="row margin-btn-rows">
-                                        <label for="tm">TM</label>
+                                        <label for="tm">{{vm.vari[0].TM_MODULE}}</label>
                                         <input id="tm" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.tm">
                                     </div>
                                     <div class="row margin-btn-rows">
-                                        <label for="sfe">SFE</label>
+                                        <label for="sfe">{{vm.vari[0].SFE_MODULE}}</label>
                                         <input id="sfe" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.sfe">
                                     </div>
                                 </div>
@@ -159,11 +159,11 @@
                                         <input id="iBaan" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.iBaan">
                                     </div>
                                     <div class="row margin-btn-rows">
-                                        <label for="iDeltek">DELTEK</label>
+                                        <label for="iDeltek">DELTEK}}</label>
                                         <input id="iDeltek" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.iDeltek">
                                     </div>
                                     <div class="row margin-btn-rows">
-                                        <label for="iManu">MANUGISTICS</label>
+                                        <label for="iManu"> MANUGISTICS</label>
                                         <input id="iManu" type="checkbox" ng-disabled="true" ng-model="vm.domain.currentSelectedRecord.licenseInfo.iManu">
                                     </div>
                                     <div class="row margin-btn-rows">
@@ -191,8 +191,9 @@
                 </div>
                 <div class="col-sm-12 col-md-5" style="padding-left: 0;">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border">{{ vm.vari[0].CLIENT_ENABLED_MODULES}}</legend>
-                        <p>Grid here</p>
+                        <legend class="scheduler-border">{{ vm.vari[0].ENABLED_MODULES}}</legend>
+                        <tipgrid gridcontainer="vm.enabledModulesListGridContainer" gridconfig="vm.enabledModulesListGridConfig"
+                        results="vm.domain.currentSelectedRecord.clientModuleList" gridcanedit= "vm.enabledModulesGridCanEdit"></tipgrid>
                     </fieldset>
                 </div>
             </div>
