@@ -1,4 +1,4 @@
-// LINT_TAG 89C0014CC94EB6BA776CC1AE1A742B93E946B784C46136968A436B2DCE01A2C3
+// LINT_TAG C1C66372F9FF7A6AC2ED8B3EC6BEEBC752DC8F6914BB4B0E3534F8487BA431EF
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -565,14 +565,14 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         this.defer.done(data => {
                             if (data == true) {
                                 let saveDefer = this.saveMultiRow(rows);
-                                saveDefer.then(() => {
-                                    let currentRow = this.domain.RICriteriaListData.indexOf(e.selectedRowsData[0]);
-                                    this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
-                                    this.domain.currentRICriteriaIndex = currentRow;
-                                    e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
-                                    this.validatedCriteria = false;
-                                    this.loadInspectionData();
-                                });
+        //                         saveDefer.then(() => {
+        //                             let currentRow = this.domain.RICriteriaListData.indexOf(e.selectedRowsData[0]);
+        //                             this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
+        //                             this.domain.currentRICriteriaIndex = currentRow;
+        //                             e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
+        //                             this.validatedCriteria = false;
+        //                             this.loadInspectionData();
+        //                         });
                             }
                         });
 
