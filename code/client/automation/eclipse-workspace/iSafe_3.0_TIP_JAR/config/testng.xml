@@ -197,7 +197,7 @@
         <exclude name="SM_REQN_1567"/>
         <exclude name="SM_REQ_1568"/>
         <exclude name="SM_REQN_1569"/>
-        <exclude name="SM_REQ_1570"/>
+        <include name="SM_REQN_1570"/>
         <exclude name="SM_REQN_1571"/>
         <exclude name="SM_REQN_1573"/>
         <exclude name="SM_REQN_1574"/>
@@ -205,7 +205,7 @@
         <exclude name="SM_REQN_1576"/>
         <exclude name="SM_REQN_1577"/>
         <exclude name="SM_REQN_1578"/>
-        <include name="SM_REQN_1579"/>
+        <exclude name="SM_REQN_1579"/>
         <exclude name="SM_REQN_1580"/>
         <exclude name="SM_REQN_1581"/>
         <exclude name="SM_REQN_1582"/>

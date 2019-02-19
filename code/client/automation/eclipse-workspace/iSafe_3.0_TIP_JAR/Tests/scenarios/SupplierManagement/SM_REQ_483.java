@@ -67,7 +67,11 @@ public class SM_REQ_483 extends ApplicationKeywords
 		 catch (Exception e) {
 				testStepFailed("Add functionality not working. ERROR :" + e.getMessage());
 				e.printStackTrace();
-			}		
+			}
+			
+			if (login_logout.testFailure || accessControl.testFailure || supplierManagement.testFailure) {
+				this.testFailure = true;
+			}
 }
 
 		
