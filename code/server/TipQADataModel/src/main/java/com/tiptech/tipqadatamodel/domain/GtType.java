@@ -1,4 +1,4 @@
-// LINT_TAG 66176D1F0F14CA72A5D1FFBA4340B4DADB515191F9BD47220915A493E21525F6
+// LINT_TAG 34FE2347E209BD356D0A1A3F57F26957A115B5AFEA978F64B58E7DF99A15A628
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -119,12 +119,15 @@ public class GtType  extends DomainBase {
      private String useProjectToProgram;
      private String completedByValidate;
      private String excludeManufacturerSn;
+     private String ccPrimaryLocationContact;
+     private String ccSecondaryLocationContact;
+     private String ccAlternateLocationContact;
 
     public GtType() {
     }
 
 	
-    public GtType(long gtTypePk, String gtype, String usingNcTrace, String calDueOnCkIn, String calDueBfCkOut, String editCalEmployee, long typeRev, String allowModDtTaken, String lockCalStartdate, String lockCalDueMaint, String lockCalDueRslt, String lockNextCalDate, String calStdValidate, String reqResultText, String statusRequired, String pnValidate, String statusValidate, String procedureValidate, String reqPassFail, String editCompleteDate, String businessUnit, String transOutCaldue, String chkOutVCaldue, String calDueReq, String certificateReq, String toolClassValidate, String fedSupplyCodeValidate, String fedSupplyClassValidate, String allowNullDateOfReturn, String warnIfToolKitEmployee, String warnIfToolKitSupplier, String warnIfToolKitTransfer, String warnDeletingCheckedOut, long attachmentGrp, String manufacturerValidate, String employeeValidateTrans, String promptPasswd, String reqNcCalComplete, String reqNcClsCalComplete, String clearCalEscDue, String clearTransEscDue, String pmDueBfCkOut, String chkOutVPmdue, String transOutPmdue, String pmDueOnCkIn, String toolMfgOnly, String toolFamilyValidate, String toolNumbersEntered, String alwPartialTstStationTrans, String sendWarnDirectToEscid, String lockInDateCompleted, String lockCalDueInSup, String calDueOnRecalcStatus, String gageValidate, String alwRecToolIfCalFail, String chkOutIfCalFail, String chkOutVIfCalFail, String transOutIfCalFail, String hidePropertyRecordTab, String autoSequenceToolnumbers, String forceAutoSequenceUse, String sendProgramNotification, long toolNumIndex, String chkOutCustomerCalDue, String chkOutCustIfCalFail, String chkOutCustomerPmDue, String warnIfToolKitCustomer, String calcCalibFreqEndOfMonth, String contractValidate, String projectValidate, String editProject, String editContract, String useProjectToProgram, String completedByValidate, String excludeManufacturerSn) {
+    public GtType(long gtTypePk, String gtype, String usingNcTrace, String calDueOnCkIn, String calDueBfCkOut, String editCalEmployee, long typeRev, String allowModDtTaken, String lockCalStartdate, String lockCalDueMaint, String lockCalDueRslt, String lockNextCalDate, String calStdValidate, String reqResultText, String statusRequired, String pnValidate, String statusValidate, String procedureValidate, String reqPassFail, String editCompleteDate, String businessUnit, String transOutCaldue, String chkOutVCaldue, String calDueReq, String certificateReq, String toolClassValidate, String fedSupplyCodeValidate, String fedSupplyClassValidate, String allowNullDateOfReturn, String warnIfToolKitEmployee, String warnIfToolKitSupplier, String warnIfToolKitTransfer, String warnDeletingCheckedOut, long attachmentGrp, String manufacturerValidate, String employeeValidateTrans, String promptPasswd, String reqNcCalComplete, String reqNcClsCalComplete, String clearCalEscDue, String clearTransEscDue, String pmDueBfCkOut, String chkOutVPmdue, String transOutPmdue, String pmDueOnCkIn, String toolMfgOnly, String toolFamilyValidate, String toolNumbersEntered, String alwPartialTstStationTrans, String sendWarnDirectToEscid, String lockInDateCompleted, String lockCalDueInSup, String calDueOnRecalcStatus, String gageValidate, String alwRecToolIfCalFail, String chkOutIfCalFail, String chkOutVIfCalFail, String transOutIfCalFail, String hidePropertyRecordTab, String autoSequenceToolnumbers, String forceAutoSequenceUse, String sendProgramNotification, long toolNumIndex, String chkOutCustomerCalDue, String chkOutCustIfCalFail, String chkOutCustomerPmDue, String warnIfToolKitCustomer, String calcCalibFreqEndOfMonth, String contractValidate, String projectValidate, String editProject, String editContract, String useProjectToProgram, String completedByValidate, String excludeManufacturerSn, String ccPrimaryLocationContact, String ccSecondaryLocationContact, String ccAlternateLocationContact) {
         this.gtTypePk = gtTypePk;
         this.gtype = gtype;
         this.usingNcTrace = usingNcTrace;
@@ -200,6 +203,9 @@ public class GtType  extends DomainBase {
         this.useProjectToProgram = useProjectToProgram;
         this.completedByValidate = completedByValidate;
         this.excludeManufacturerSn = excludeManufacturerSn;
+        this.ccPrimaryLocationContact = ccPrimaryLocationContact;
+        this.ccSecondaryLocationContact = ccSecondaryLocationContact;
+        this.ccAlternateLocationContact = ccAlternateLocationContact;
     }
     public GtType(long gtTypePk, String gtype, String gtypeDesc, Long maintScreen, Long typeOrder, String locValidate, String categoryValidate, String repairValidate, String employeeValidate, String calDueConfig, Long dfltNumInvTrans, String calLabelPrint, String usingNcTrace, String calDueOnCkIn, String calDueBfCkOut, Long dfltNumDysCkO, String woValidate, String editCalEmployee, String supValidate, String poValidate, String alwChkoutLtZero, String defaultStockRoom, long typeRev, Date revDate, String whoModified, String allowModDtTaken, String calScreenDesc, String lockCalStartdate, String lockCalDueMaint, String lockCalDueRslt, String lockNextCalDate, String calStdValidate, String issuedToValidate, String reqResultText, String statusRequired, Long gtGoodDays, Long gtBadDays, Integer escNotifyCalib, Integer escOverdueCalib, Integer escNotifyTran, Integer escOverdueTran, String pnValidate, String statusValidate, String procedureValidate, String reqPassFail, String editCompleteDate, String businessUnit, String transOutCaldue, String chkOutVCaldue, String calDueReq, String certificateReq, String toolClassValidate, String fedSupplyCodeValidate, String fedSupplyClassValidate, String allowNullDateOfReturn, String warnIfToolKitEmployee, String warnIfToolKitSupplier, String warnIfToolKitTransfer, String warnDeletingCheckedOut, Long commentsMtsn, long attachmentGrp, String manufacturerValidate, String employeeValidateTrans, String promptPasswd, String reqNcCalComplete, String reqNcClsCalComplete, Integer escNotifyPm, Integer escOverduePm, String clearCalEscDue, String clearTransEscDue, String pmDueBfCkOut, String chkOutVPmdue, String transOutPmdue, String pmDueOnCkIn, String toolMfgOnly, String toolFamily, String toolFamilyValidate, String toolNumbersEntered, String alwPartialTstStationTrans, String sendWarnDirectToEscid, String calculateToolUsage, String lockInDateCompleted, String lockCalDueInSup, String calDueOnRecalcStatus, Long certReportMtsn, String gageValidate, String alwRecToolIfCalFail, String chkOutIfCalFail, String chkOutVIfCalFail, String transOutIfCalFail, String hidePropertyRecordTab, String autoSequenceToolnumbers, String forceAutoSequenceUse, String sendProgramNotification, String toolNumPrefix, long toolNumIndex, String chkOutCustomerCalDue, String chkOutCustIfCalFail, String chkOutCustomerPmDue, String warnIfToolKitCustomer, String calcCalibFreqEndOfMonth, String contractValidate, String projectValidate, String editProject, String editContract, String useProjectToProgram, String completedByValidate, String excludeManufacturerSn) {
        this.gtTypePk = gtTypePk;
@@ -1067,6 +1073,30 @@ public class GtType  extends DomainBase {
     
     public void setExcludeManufacturerSn(String excludeManufacturerSn) {
         this.excludeManufacturerSn = excludeManufacturerSn;
+    }
+
+    public String getCcPrimaryLocationContact() {
+        return ccPrimaryLocationContact;
+    }
+
+    public void setCcPrimaryLocationContact(String ccPrimaryLocationContact) {
+        this.ccPrimaryLocationContact = ccPrimaryLocationContact;
+    }
+
+    public String getCcSecondaryLocationContact() {
+        return ccSecondaryLocationContact;
+    }
+
+    public void setCcSecondaryLocationContact(String ccSecondaryLocationContact) {
+        this.ccSecondaryLocationContact = ccSecondaryLocationContact;
+    }
+
+    public String getCcAlternateLocationContact() {
+        return ccAlternateLocationContact;
+    }
+
+    public void setCcAlternateLocationContact(String ccAlternateLocationContact) {
+        this.ccAlternateLocationContact = ccAlternateLocationContact;
     }
 
 

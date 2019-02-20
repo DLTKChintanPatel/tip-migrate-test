@@ -1,4 +1,4 @@
-// LINT_TAG CCFC6B5F5A12488876C4B35FA6E77800FB9EB1B8BAB794B82CD151CDC2A6E0BD
+// LINT_TAG F566B8D6D22BD367748F3D24A4A0EEA5AEDD5C5C8C5EE1D421D471C78E4ED96C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -580,7 +580,7 @@ public class GageAndToolService {
                 newGtMaster.setWhoModified(userInfo.getLoginId());
                 newGtMaster.setDateConfirmed(now);
                 newGtMaster.setToolNumRev(new Long(1));
-                boolean updateGtType = this.generateToolNumber(gtMaster, gtType);
+                boolean updateGtType = this.generateToolNumber(newGtMaster, gtType);
                 if(StringHelper.isNullorEmpty(newGtMaster.getToolNum())) {
                     response.setMessage("ENTER_ASSET_NUMBER_VALUE");
                     return response;
@@ -590,7 +590,8 @@ public class GageAndToolService {
                 }
                 gtMasterDAO.saveOrUpdateGtMaster(newGtMaster, req.isIsNew());
                 if(updateGtType) {
-                    gtType.setAutoSequenceToolnumbers(gtType.getAutoSequenceToolnumbers() + 1);
+                    gtType.setToolNumIndex(gtType.getToolNumIndex() + 1);
+                    gtType.setTypeRev(gtType.getTypeRev() + 1);
                     gtTypeDao.saveOrUpdateGtType(gtType, false);
                 }
             } else {

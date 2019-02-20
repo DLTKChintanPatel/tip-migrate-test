@@ -9014,8 +9014,15 @@ ASSESSED_BY = Assessed By
 DATE_ASSESSED = Date Assessed
 FIND_TRAINING_TYPE = Find Training Type
 FIND_SKILL_CLASSIFICATION = Find Skill Classification
-
-
+NATO_STOCK_NUMBER = NATO Stock Numbers
+NATIONAL_STOCK_NUMBER = National Stock Numbers
+OTHER_STOCK_NUMBER = Other Stock Number
+LOCATION_COMMENTS = Location Comments
+DATE_OF_PO = Date of PO
+CONTRACT_POST_DATE = Date Contract Posted
+CONTRACT_AUTH_DATE = Date of Authorizing Document
+DATE_LAST_ACTIVE = Date Last Active
+TOOL_NUM_REQUIRED = Asset Number is required
 ENTER_VALID_JOB_CODE = Please Enter Valid Job Code
 GENERAL_SR_SETUP = General SR Setup
 SUPPLIERRATING_SETUP = Supplier Rating Setup
