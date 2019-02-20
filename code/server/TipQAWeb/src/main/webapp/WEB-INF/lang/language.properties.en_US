@@ -9370,4 +9370,9 @@ UPDATE_SKILLS_TO_NEW_RELATION = Update Skills to New Relation
 CLONE_ALL_SKILLS_FOR_NEW_RELATION = Clone all Skills for New Realtion
 DO_NOT_UPDATE_SKILL_RELATION = Do Not Update Skill Realtions
 INCLUDE_HISTORY = Include History
-CURRENT_SKILL_RELATION_RECORDS = Current Skill Relation Records
+CURRENT_SKILL_RELATION_RECORDS = Current Skill Relation RecordsENTER_VALID_APPROVAL_GROUP = Enter valid Approval Group
+ENTER_KEYWORD = Please enter a valid Keyword before continuing
+DM_REVISION_NOT_FORMATTED_CORRECTLY = DM Revision not formatted correctly. A DM Revision needs to contain up to a three (3) position numeric and a two (2) position Alpha.
+PURGE_IMMEDIATELY = (Null - No Purging; 0 - Purge Immediately)
+LOG = Log
+SCHEDULE = Schedule

@@ -482,5 +482,16 @@ public class GVendorDAO {
         return supplierList;
     
     }
+    
+    @Transactional
+    public List<GVendor> getGVendorList(String supplier, List<String> businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GVendor.class);
+        cr.add(Restrictions.eq("VNumber", supplier));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<GVendor> vendorList = (List<GVendor>) cr.list();
+        return vendorList;
+    }
 
 }

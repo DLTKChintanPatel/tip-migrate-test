@@ -1,4 +1,4 @@
-// LINT_TAG 19792E1F93A2E53BB21F87FEB7FF8C005D7BE91EEF8466229B80B6526C3646DB
+// LINT_TAG E8899D91182AF90F6ECF438408E4C229BE8E5B7A0714362610D3CE7D8AED50CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dto;
 import com.tiptech.tipqadatamodel.domain.DmAging;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
 import com.tiptech.tipqadatamodel.domain.DmReleased;
 import java.util.List;
 
@@ -26,6 +27,15 @@ public class DmRecordGetResponseDTO extends BaseDTO{
     private DmReleased released; 
     private List<DmReleased> releasedList;
     private List<DmAging> history;
+    private List<DmDocumentToKeyword> keyword;
+
+    public List<DmDocumentToKeyword> getKeyword() {
+        return keyword;
+    }
+
+    public void setKeyword(List<DmDocumentToKeyword> keyword) {
+        this.keyword = keyword;
+    }
 
     public List<DmChildDocsResponseDTO> getChildDocs() {
         return childDocs;

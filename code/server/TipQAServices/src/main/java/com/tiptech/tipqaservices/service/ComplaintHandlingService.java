@@ -1,4 +1,4 @@
-// LINT_TAG C8C7D19721F8AABF8E6B9D359F8EBCFFFA28FE8F5B66C2E5DCDBEE0B6CFE4B53
+// LINT_TAG 34B7EE1006BDA38C62B22F878652D1903FA88C454D80AD525CA056244F58089B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3049,7 +3049,7 @@ public class ComplaintHandlingService {
         String businessUnit = request.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
 
-        List<ChType> chTypeList = chTypeDAO.getChTypeList(chType, "I", businessUnitList);
+        List<ChType> chTypeList = chTypeDAO.getChTypeHistory(chType, businessUnitList);
         response.setChTypeList(chTypeList);
 
         return response;

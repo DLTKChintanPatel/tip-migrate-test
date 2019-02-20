@@ -1,4 +1,4 @@
-// LINT_TAG C6C8A4207427FC0703879A5B755977E554BF7C31986DDE30D0B80BF286EEA48
+// LINT_TAG 5D3209D08D3ED0DE0F84315C7D83626647CE731483D61F3E341D6E52D9764ED4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1098,6 +1098,7 @@ public class DMDocumentService {
         DmReleased released = dmDocumentDAO.getDmReleased(dmRecord.getBusinessUnit(), dmRecord.getDmsn(), dmRecord.getDocRev());
         List<DmReleased> releasedList = dmDocumentDAO.getDmReleasedList(dmRecord.getBusinessUnit(), dmRecord.getDmsn());
         List<DmAging> history = dmDocumentDAO.getDmDocumentActionList(dmRecord.getBusinessUnit(), dmRecord.getDmsn());
+        List<DmDocumentToKeyword> keyword = dmDocumentDAO.getDmDocumentToKeywordList(dmRecord.getBusinessUnit(), dmRecord.getDmsn());
 
         response.setApprovals(approvals);
         response.setChildDocs(childDocs);
@@ -1107,6 +1108,7 @@ public class DMDocumentService {
         response.setReleased(released);
         response.setReleasedList(releasedList);
         response.setHistory(history);
+        response.setKeyword(keyword);
         
         return response;
     }
