@@ -1,4 +1,4 @@
-// LINT_TAG DFB49417E464CAA5FD12BCE0DCA21089EDD4F73C477D3987DA0BC023CBD78382
+// LINT_TAG 569C18856B43DA414C20B1183CC7A509B1FF118528C30BCFE5CEE196E2765BB4
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -108,7 +108,6 @@ import './statisticalProcessControl/statisticalProcessControl';
 //import './codeMaintenance/assetStatus/assetStatus';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './codeMaintenance/defaultCalibration/defaultCalibration';
-import './codeMaintenance/sessionVariables/sessionVariables';
 import './codeMaintenance/procedureToCommonRelation/procedureToCommonRelation';
 import './codeMaintenance/programToNotificationRelation/programToNotificationRelation';
 import './codeMaintenance/assetInventory/assetInventory';
@@ -125,7 +124,7 @@ import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
-import './codeMaintenance/documentManagement/documentManagement';
+import './documentManagement/documentManagement';
 import dmCategory from './codeMaintenance/dmCategory/dmCategory';
 import keyword from './codeMaintenance/keyword/keyword';
 import  './codeMaintenance/gtMaster/gtMaster';
@@ -254,7 +253,6 @@ export default angular.module( 'app.components', [
     'app.programtonotificationrelation',
     //'app.assetfamily',
     //'app.dmtypeescalation'
-    'app.sessionvariables',
     'app.assetinventory',
     'app.assetrepair',
     'app.gtpmschedule',
