@@ -15,6 +15,14 @@
                         </datalist>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
+                        <label>{{vm.vari[0].CLASSIFICATION_CODE}}</label>
+                        <input type="text" class="form-control input uppercase" ng-model="vm.ipcommoncriteriadomain.query.classification" capitalize="true"/>
+                    </div>
+                    <div class="col-sm-6 form-group has-feedback">
+                        <label>{{vm.vari[0].DESCRIPTION}}</label>
+                        <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.critDesc" capitalize="true"/>
+                    </div>
+                    <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].DEFECT_LOCATION}}</label>
                         <input type="text" class="form-control input" list="defectLocationMRUList" ng-model="vm.ipcommoncriteriadomain.query.defectLocation" capitalize="true" />
                         <datalist id="defectLocationMRUList">
@@ -36,8 +44,10 @@
                         <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.whoModified" />
                     </div>
                     <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
-                        <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.ipcommoncriteriadomain.query.revisionRequired" ></div><label> {{vm.vari[0].REVISION_REQUIRED}}</label>
-                        <!-- <input type="checkbox" class="input" ng-model="vm.query.revisionRequired" /><label>{{vm.vari[0].REVISION_REQUIRED}}</label> -->
+                        <div id="revisionRequired" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.revisionRequired" ></div><label> {{vm.vari[0].REVISION_REQUIRED}}</label>
+                    </div>
+                    <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
+                        <div id="prvntIfPriorCritIncmp" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.prvntIfPriorCritIncmp" ></div><label> {{vm.vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}</label>
                     </div>
                     <div class="col-sm-12 tipitem margin-betn-divs" style="margin-left: 5px; margin-right: 5px;">
                         <div class="row">

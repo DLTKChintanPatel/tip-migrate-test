@@ -1,4 +1,4 @@
-// LINT_TAG C1C66372F9FF7A6AC2ED8B3EC6BEEBC752DC8F6914BB4B0E3534F8487BA431EF
+// LINT_TAG DA39A0DF0F4363F381FC1D48047AF036A733C55DD4396F1A44DBB70CC4099F52
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -565,14 +565,14 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         this.defer.done(data => {
                             if (data == true) {
                                 let saveDefer = this.saveMultiRow(rows);
-        //                         saveDefer.then(() => {
-        //                             let currentRow = this.domain.RICriteriaListData.indexOf(e.selectedRowsData[0]);
-        //                             this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
-        //                             this.domain.currentRICriteriaIndex = currentRow;
-        //                             e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
-        //                             this.validatedCriteria = false;
-        //                             this.loadInspectionData();
-        //                         });
+                                saveDefer.then(() => {
+                                    let currentRow = this.domain.RICriteriaListData.indexOf(e.selectedRowsData[0]);
+                                    this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
+                                    this.domain.currentRICriteriaIndex = currentRow;
+                                    e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
+                                    this.validatedCriteria = false;
+                                    this.loadInspectionData();
+                                });
                             }
                         });
 
@@ -1396,7 +1396,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     saveResultRemarksAttachments(attachmentGrp) {
         this.domain.setFlagChange(true);
         this.domain.currentSelectedRICriteria.resultAttachmentGrp = attachmentGrp;
-        this.processResultsAttachment(this.domain.RICriteriaListData[this.domain.currentSelectedRICriteria]);
+        this.processResultsAttachment(this.domain.currentSelectedRICriteria);
+//        this.processResultsAttachment(this.domain.RICriteriaListData[this.domain.currentSelectedRICriteria]);
     }
 
     processResultsAttachment(rowData) {

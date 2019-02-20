@@ -1,0 +1,121 @@
+<div class="white-bk">
+    <div class="row">
+        <div class="col-xs-12">
+            <h1>{{vm.vari[0].AGENT}}: {{vm.queryData.agentType}} </h1>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-8 col-md-8">
+            <div class="row" style="padding:2px">
+                <div class="col-md-3" style="text-align:center">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVER}}">{{vm.vari[0].AGENT_SERVER}}</label>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-control" ng-disabled="vm.isScreenReadOnly" ng-model="vm.queryData.agentServer">
+                        <option ng-repeat="select in vm.interfaceServer" value="{{select}}">{{select}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row" style="padding:2px">
+                <div class="col-md-3" style="text-align:center">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}">{{vm.vari[0].ADMINISTRATOR}}</label>
+                </div>
+                <div class="col-md-3">
+                    <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.loginId"><span
+                        ng-click="vm.lookupAssignedTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px); margin-top: -5px"
+                        class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                </div>
+            </div>
+            <div class="row" style="padding:2px">
+                <div class="col-md-3" style="text-align:center">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SCHEDULE_TYPE}}">{{vm.vari[0].SCHEDULE_TYPE}}</label>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-control" ng-change="vm.scheduledTypesShowhide(select)" ng-disabled="vm.isScreenReadOnly"
+                        ng-model="vm.queryData.scheduledType">
+                        <option ng-repeat="select in vm.scheduledTypes" value="{{select}}">{{select}}</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <div ng-if="vm.queryData.scheduledType == 'Weekly'">
+                        {{vm.queryData.scheduledType== 'Weekly'}}
+                        <select class="form-control">
+                            <option ng-repeat="select in vm.daysList" value="{{select}}">{{select}}</option>
+                        </select>
+                    </div>
+                    <div ng-if="vm.queryData.scheduledType == 'Monthly'">
+                        <select class="form-control">
+                            <option ng-repeat="select in vm.monthList" value="{{select}}">{{select}}</option>
+                        </select>
+                    </div>
+                    <div ng-if="vm.queryData.scheduledType == 'Minutes' || vm.queryData.scheduledType == 'Hours'">
+                        <input type="text" value="" style="color: rgb(153, 153, 153);">
+                    </div>
+                    <div ng-if="vm.queryData.scheduledType == 'Daily' || vm.queryData.scheduledType == 'Weekly' || vm.queryData.scheduledType == 'Monthly'">
+                        <input type="time" value="" style="color: rgb(153, 153, 153);">
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="padding:2px">
+                <div class="col-md-6" style="text-align:center">
+                    <p><label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PURGE_SUCCESSFUL_RECORD_OLDER_THEN}}">{{vm.vari[0].PURGE_SUCCESSFUL_RECORD_OLDER_THEN
+                            }}</label> <input type="text" class="form-control" ng-model="vm.queryData.schemaPassword"></p>
+                    <p><label ng-attr-title="{{vm.vari[0].PURGE_IMMEDIATELY}}">{{vm.vari[0].PURGE_IMMEDIATELY
+                            }}</label></p>
+                </div>
+            </div>
+            <div class="row" style="padding:2px">
+                <div class="col-md-3" style="text-align:center">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGGING_LEVEL}}">{{vm.vari[0].LOGGING_LEVEL}}</label>
+                    <select class="form-control" ng-disabled="vm.isScreenReadOnly" ng-model="vm.queryData.interfaceDbType">
+                            <option ng-repeat="select in vm.interfaceDBType" value="{{select}}">{{select}}</option>
+                        </select>
+                </div>
+                <div class="col-md-3">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PURGE_LOG_ENTRIES_OLDER_THEN}}">{{vm.vari[0].PURGE_LOG_ENTRIES_OLDER_THEN}}</label>
+
+                        <input type="text" value="" >
+                    
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-4 col-md-4">
+            <div class="row" style="padding:2px">
+                <div class="col-md-3" style="text-align:center">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_STATUS}}">{{vm.vari[0].AGENT_STATUS}}</label>
+                </div>
+                <div class="col-md-3">
+                        <4>{{vm.queryData.agentStatus}}</h4>
+                </div>
+            </div>
+            <div class="row" style="padding:2px">
+                    <div class="col-md-3" style="text-align:center">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_COMPLETE_TIME}}">{{vm.vari[0].LAST_COMPLETE_TIME}}</label>
+                    </div>
+                    <div class="col-md-3">
+                            <4>{{vm.queryData.lastRunTime}}</h4>
+                    </div>
+                </div>
+                <div class="row" style="padding:2px">
+                        <div class="col-md-3" style="text-align:center">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NEXT_START_TIME}}">{{vm.vari[0].NEXT_START_TIME}}</label>
+                        </div>
+                        <div class="col-md-3">
+                                <4>{{vm.queryData.agentStatus}}</h4>
+                        </div>
+                    </div>
+                    <div class="row" style="padding:2px">
+                            <div class="col-md-3" style="text-align:center">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_RECORD_DATE}}">{{vm.vari[0].LAST_RECORD_DATE}}</label>
+                            </div>
+                            <div class="col-md-3">
+                                    <4>{{vm.queryData.dateRevised}}</h4>
+                                        
+                            </div>
+                        </div>
+        </div>
+    </div>
+</div>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>

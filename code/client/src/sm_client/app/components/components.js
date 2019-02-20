@@ -145,7 +145,7 @@ import chVoidComplaint from './complaintHandling/chAdministration/chGeneral/chVo
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';
 import './workOrderTraveller/workOrderTraveller';
-
+import './configurationInterface/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
 export default angular.module( 'app.components', [
@@ -284,6 +284,7 @@ export default angular.module( 'app.components', [
     chVoidComplaint.name,
     'app.dmheaderpage',
     'app.gtprocess',
-    'workordertraveller'
+    'workordertraveller',
+    'app.configurationInterface'
 ] )
     .controller( 'ComponentController', ComponentController );
