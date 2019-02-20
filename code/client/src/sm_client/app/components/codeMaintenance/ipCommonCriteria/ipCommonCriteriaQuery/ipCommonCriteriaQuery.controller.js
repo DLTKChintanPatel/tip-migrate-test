@@ -1,4 +1,4 @@
-// LINT_TAG D6ECCFA3506C25B9A34A2C581701CDAA55E68B08FD612F2AB767CAC2B88BA028
+// LINT_TAG 11CA53A3262BC31082E43555D8D9B1D53D127371250B75C85BB6F21F2861786C
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -77,9 +77,12 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
             "critDate":          this.ipcommoncriteriadomain.query.critDate ? this.dateToFrmtDate( this.ipcommoncriteriadomain.query.critDate ) : null,
             "whoModified":       this.ipcommoncriteriadomain.query.whoModified,
             "critStatus":        this.ipcommoncriteriadomain.query.critStatus,
-            "requireRevision":  this.ipcommoncriteriadomain.query.revisionRequired,
+            "requireRevision":   this.ipcommoncriteriadomain.query.revisionRequired,
             "approvedBy":        this.ipcommoncriteriadomain.query.approvedBy,
             "completedBy":       this.ipcommoncriteriadomain.query.completedBy,
+            "critDesc":          this.ipcommoncriteriadomain.query.critDesc,
+            "classification":    this.ipcommoncriteriadomain.query.classification,
+            "prvntIfPriorCritIncmp": this.ipcommoncriteriadomain.query.prvntIfPriorCritIncmp,
             "dateApproved":      this.ipcommoncriteriadomain.query.dateApproved ? this.dateToFrmtDate( this.ipcommoncriteriadomain.query.dateApproved ) : this.ipcommoncriteriadomain.query.dateApproved,
             "dateCompleted":     this.ipcommoncriteriadomain.query.dateCompleted ? this.dateToFrmtDate( this.ipcommoncriteriadomain.query.dateCompleted ) : this.ipcommoncriteriadomain.query.dateCompleted
         };
@@ -110,6 +113,9 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
             "critDate":          null,
             "whoModified":       "",
             "critStatus":        "",
+            "critDesc":          "",
+            "classification":    "",
+            "prvntIfPriorCritIncmp": undefined,
             "revisionRequired":  undefined,
             "dateApproved":      null,
             "approvedBy":        "",

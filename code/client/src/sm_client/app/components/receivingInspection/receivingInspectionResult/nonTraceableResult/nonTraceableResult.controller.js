@@ -1,4 +1,4 @@
-// LINT_TAG D68853A34B5BFCE66234FF124E4D9746DAC609C3B30F92E84AE83E170416AF8
+// LINT_TAG 65D5FA20980F5DD2B73EC3FCF6F18F68618F6EE59E13FA1E3CBA6A1A24236E9B
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller'
@@ -46,6 +46,7 @@ class NonTraceableResultController extends RIResultController {
     }
 
     loadGridData() {
+//        this.clearQuantities();
         this.domain.RINonTraceableResultData = [];
         this.RINonTraceableResultGridConfig = this.getListGridConfig(this);
     }
@@ -132,6 +133,12 @@ class NonTraceableResultController extends RIResultController {
     }
 
     clearQuantities() {
+        this.domain.modifiedRiIdentRec.riRecord.qtyAccepted = this.domain.modifiedRiIdentRec.riRecord.qtyAccepted ? this.domain.modifiedRiIdentRec.riRecord.qtyAccepted : 0;
+        this.domain.modifiedRiIdentRec.riRecord.qtyRejected = this.domain.modifiedRiIdentRec.riRecord.qtyRejected ? this.domain.modifiedRiIdentRec.riRecord.qtyRejected : 0;
+        this.domain.modifiedRiIdentRec.riRecord.qtyMrb = this.domain.modifiedRiIdentRec.riRecord.qtyMrb ? this.domain.modifiedRiIdentRec.riRecord.qtyMrb : 0;
+        this.domain.modifiedRiIdentRec.riRecord.qtyScrap = this.domain.modifiedRiIdentRec.riRecord.qtyScrap ? this.domain.modifiedRiIdentRec.riRecord.qtyScrap : 0;
+        this.domain.modifiedRiIdentRec.riRecord.qtyDestroyed = this.domain.modifiedRiIdentRec.riRecord.qtyDestroyed ? this.domain.modifiedRiIdentRec.riRecord.qtyDestroyed : 0;
+        this.domain.modifiedRiIdentRec.riRecord.qtyOpen = this.domain.modifiedRiIdentRec.riRecord.qtyOpen ? this.domain.modifiedRiIdentRec.riRecord.qtyOpen : 0;
         this.quantities.qtyAcceptedChanged = 0;
         this.quantities.qtyRejectedChanged = 0;
         this.quantities.qtyMrbChanged = 0;
