@@ -3990,6 +3990,9 @@ public class InspectionService {
                             null,
                             null,
                             null,
+                            null,
+                            null,
+                            false,
                             false);
             if(!isNull(ipCommonCriteriaList) &&  ipCommonCriteriaList.size() > 0){
                 ipCommonCriteria = ipCommonCriteriaList.get(0);
@@ -4017,6 +4020,9 @@ public class InspectionService {
                             null,
                             null,
                             null,
+                            null,
+                            null,
+                            false,
                             false);
             if(isNull(ipCommonCriteriaList) || ipCommonCriteriaList.size() == 0) {
                 ipCommonCriteria = new IpCommCrit();
