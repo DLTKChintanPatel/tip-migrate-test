@@ -1,4 +1,4 @@
-// LINT_TAG 815C4771B045B2CB55FBBAE6D8F8453638E6AF1B4F4259D6CA63DECCBEC119BE
+// LINT_TAG E449182C07396CA012C3F2F41DD37BEF3B3EDF9E77A9B108D310231D404D0266
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
@@ -17,6 +17,12 @@ class SessionVariablesController extends documentManagementController {
             this.initLanguage($timeout);
         }
 
+        if(this.domain.getSessionVariables()){
+            this.sessionVar = angular.copy(this.domain.getSessionVariables());
+        }else{
+           this.defaultVars(); 
+        }
+
         $scope.$on('tip:logout', (event) => {
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
@@ -29,6 +35,73 @@ class SessionVariablesController extends documentManagementController {
                 this.springlogout();
             }
         });
+    }
+
+    updateSessionVars(){
+        if(this.sessionVar.enableRev ==='T'){
+            if(this.validateRevision()){
+                if(this.sessionVar.dmType){
+                    this.validateType();
+                }else{
+                    this.domain.setSessionVariables(this.sessionVar);
+                }
+            }else{
+                this.warningMessage = this.vari[0].DM_REVISION_NOT_FORMATTED_CORRECTLY;
+                angular.element('#sessionVariable').modal('show');
+            }
+        }
+        if(this.sessionVar.dmType){
+            this.validateType();
+        }else{
+            this.domain.setSessionVariables(this.sessionVar);
+        }
+
+    }
+
+    validateType(){
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            dmType: this.sessionVar.dmType,
+        }
+        this.dataService.getDmType(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = this.vari[0].data.message;
+                angular.element("#sessionVariable").modal("show");
+            } else {
+                if(data.data.dmType){
+                    this.domain.setSessionVariables(this.sessionVar);
+                } else {
+                    this.warningMessage = this.vari[0].ENTER_VALID_DM_TYPE;
+                    angular.element("#sessionVariable").modal("show");
+                }
+                
+            }
+        }); 
+    }
+
+    validateRevision(){
+        var validRevision = false;
+        if(this.sessionVar.initalRev){
+            var fst = this.sessionVar.initalRev.slice(0,1);
+            if(!isNaN(fst)){
+                if (this.sessionVar.initalRev.match(/[a-z]/i)) {
+                    validRevision = true;
+                } 
+            } else {
+                validRevision = false
+            }
+        }
+
+        return validRevision;
+    }
+
+    defaultVars(){
+        this.sessionVar = {
+            enable: 'F',
+            dmType: null,
+            enableRev: 'F',
+            initalRev: null
+        }
     }
  
 }
