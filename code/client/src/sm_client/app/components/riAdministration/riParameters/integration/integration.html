@@ -5,7 +5,7 @@
             <div class="col-md-12">
                 <div>
                     <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.usingNcTrace" />
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.usingNcTrace" />
                     {{vm.vari[0].IS_NC_BEING_USED_WITHIN_RI}}</label>
                 </div>
             </div>
@@ -14,7 +14,7 @@
             <div class="col-md-12">
                 <div>
                     <label><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.usingNcTrace == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.preventCompleteWoNc" />
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.preventCompleteWoNc" />
                     {{vm.vari[0].PREVENT_AN_INSPECTION_FROM_BEING_COMPLETED_WITH_FAILED_CRITERIA_AND_NO_NC_LINKED_TO_THE_INSPECTION}}</label>
                 </div>
             </div>
@@ -23,7 +23,7 @@
             <div class="col-md-12">
                 <div>
                     <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.holdOpenInMrb" />
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.holdOpenInMrb" />
                     {{vm.vari[0].PREVENT_AN_INSPECTION_FROM_BEING_COMPLETED_IF_DISPOSITION_QUANTITY_NCR_IS_GREATER_THAN_ZERO}}</label>
                 </div>
             </div>
@@ -32,7 +32,7 @@
             <div class="col-md-12">
                 <div>
                     <label><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.usingNcTrace == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.allowNcWoMrb" />
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.allowNcWoMrb" />
                     {{vm.vari[0].ALLOW_GENERATION_OF_NONCONFORMANCES_FOR_QUANTITIES_GREATER_THAN_THE_CURRENT_NC_FIELD}}</label>
                 </div>
             </div>
@@ -41,7 +41,7 @@
             <div class="col-md-12">
                 <div>
                     <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.activatePurchOutbound" />
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activatePurchOutbound" />
                     {{vm.vari[0].CREATE_OUTBOUND_PURCHASING_DETAIL_CHANGE_RECORDS}}</label>
                 </div>
             </div>
@@ -50,7 +50,7 @@
             <div class="col-md-12">
                 <div>
                     <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.enableConfigUpdate" />
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.enableConfigUpdate" />
                     {{vm.vari[0].ENABLE_CONFIGURATION_UPDATES_FROM_INSPECTION_TRANSACTIONS}}</label>
                 </div>
             </div>
@@ -63,7 +63,7 @@
             <div class="col-md-12">
                 <div>
                     <label><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.allowDefectCode == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.critInstToNc" />
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.critInstToNc" />
                     {{vm.vari[0].TRANSFER_CRITERIA_INSTRUCTION_TEXT_WHEN_GENERATING_A_NONCONFORMANCES}}</label>
                 </div>
             </div>
@@ -72,7 +72,7 @@
             <div class="col-md-12">
                 <div>
                     <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()|| vm.domain.currentSelectedRevision.allowDefectCode == 'F' || vm.domain.currentSelectedRevision.critInstToNc == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.critInstHeaderToNc" />
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.critInstHeaderToNc" />
                     {{vm.vari[0].INCLUDE_A_HEADER_WHEN_INSTRUCTIONS_FLOW_OVER}}</label>
                 </div>
             </div>
@@ -81,7 +81,7 @@
             <div class="col-md-12">
                 <div>
                     <label><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.allowDefectCode == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.critRmrkToNc" />
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.critRmrkToNc" />
                     {{vm.vari[0].TRANSFER_CRITERIA_REMARKS_TEXT_WHEN_GENERATING_A_NONCONFORMANCE}}</label>
                 </div>
             </div>
@@ -90,7 +90,7 @@
             <div class="col-md-12">
                 <div>
                     <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()|| vm.domain.currentSelectedRevision.allowDefectCode == 'F' || vm.domain.currentSelectedRevision.critRmrkToNc == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.critRmrkHeaderToNc" />
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.critRmrkHeaderToNc" />
                     {{vm.vari[0].INCLUDE_A_HEADER_WHEN_REMARKS_FLOW_OVER}}</label>
                 </div>
             </div>
@@ -101,17 +101,17 @@
         <legend class="scheduler-border">{{vm.vari[0].PROVIDE_OUTGOING_REJECTION_DOCUMENT_NUMBER_WHEN_DISPOSITIONING_A_RECEIVER}}</legend>
         <div class="row equal-margin">
             <div class="col-sm-4">
-                <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.outboundArdType" value="D" ng-disabled="vm.isFieldDisabled()"
+                <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.outboundArdType" value="D" ng-disabled="vm.isFieldDisabled()"
                         ng-readonly="vm.isFieldReadOnly()" />{{
                     vm.vari[0].DISABLED }}</label>
             </div>
             <div class="col-sm-4">
-                <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.outboundArdType" value="A" ng-disabled="vm.isFieldDisabled()"
+                <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.outboundArdType" value="A" ng-disabled="vm.isFieldDisabled()"
                         ng-readonly="vm.isFieldReadOnly()" />{{
                     vm.vari[0].ALTERNATE_REJECTION_DOCUMENT_WILL_BE_RECORDED }}</label>
             </div>
             <div class="col-sm-4">
-                <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.outboundArdType" value="N" ng-disabled="vm.isFieldDisabled()"
+                <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.outboundArdType" value="N" ng-disabled="vm.isFieldDisabled()"
                         ng-readonly="vm.isFieldReadOnly()" />{{
                     vm.vari[0].TIPQA_NC_NUMBER_WILL_BE_RECORDED }}</label>
             </div>
@@ -121,7 +121,7 @@
             <div class="col-md-12">
                 <div>
                     <label><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.outboundArdType == 'D'" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.reqArdOrNc" />
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.reqArdOrNc" />
                     {{vm.vari[0].REQUIRE_AN_ALTERNATE_REJECTION_DOCUMENT_OR_NC_TO_BE_ENTERED_FOR_ANY_RTV_DISPOSITION}}</label>
                 </div>
             </div>
@@ -130,7 +130,7 @@
             <div class="col-md-12">
                 <div>
                     <label><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.outboundArdType == 'D'" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.ardNumAtTrace" />
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.ardNumAtTrace" />
                     {{vm.vari[0].ENTER_ALTERNATE_REJECTION_DOCUMENT_NUMBER_AT_TRACEABLE_ELEMENT_LEVEL}}</label>
                 </div>
             </div>

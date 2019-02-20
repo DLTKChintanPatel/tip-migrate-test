@@ -4,11 +4,11 @@
         <div class="row">
             <div class="col-md-2">
                 <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.addPageHeader" />
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.addPageHeader" />
                     {{vm.vari[0].SHOW_HEADER}}</label>
             </div>
             <div class="col-md-10">
-                <div id="riSetupPageHeader" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:300px" ng-model="vm.unusedHeaderModel2"></div>
+                <div id="riSetupPageHeader" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:300px" ng-change="vm.valueChanged()" ng-model="vm.unusedHeaderModel2"></div>
             </div>
         </div>
     </fieldset>
@@ -17,11 +17,11 @@
         <div class="row">
             <div class="col-md-2">
                 <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.addPageFooter" />
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.addPageFooter" />
                     {{vm.vari[0].SHOW_FOOTER}}</label>
             </div>
             <div class="col-md-10">
-                <div id="riSetupPageFooter" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:300px" ng-model="vm.unusedHeaderModel3"></div>
+                <div id="riSetupPageFooter" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:300px" ng-change="vm.valueChanged()" ng-model="vm.unusedHeaderModel3"></div>
             </div>
         </div>
     </fieldset>

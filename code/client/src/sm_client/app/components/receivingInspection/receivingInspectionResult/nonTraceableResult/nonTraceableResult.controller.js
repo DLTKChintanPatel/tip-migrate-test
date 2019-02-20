@@ -1,4 +1,4 @@
-// LINT_TAG 65D5FA20980F5DD2B73EC3FCF6F18F68618F6EE59E13FA1E3CBA6A1A24236E9B
+// LINT_TAG 2B153AAB19BEAFB92FA65DAC4E3AF2CF23123AFDF079C983D07B7745292EAB9E
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller'
@@ -46,7 +46,6 @@ class NonTraceableResultController extends RIResultController {
     }
 
     loadGridData() {
-//        this.clearQuantities();
         this.domain.RINonTraceableResultData = [];
         this.RINonTraceableResultGridConfig = this.getListGridConfig(this);
     }
