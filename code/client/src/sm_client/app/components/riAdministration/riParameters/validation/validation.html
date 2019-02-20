@@ -25,6 +25,15 @@
                         </div>
                         <div class="row" style="">
                             <div class="col-md-12">
+                                <div>
+                                    <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.allowModPartRev" />
+                                        {{vm.vari[0].ALLOW_TYPE_OVER_OF_PART_REVISION}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" style="">
+                            <div class="col-md-12">
                                 <label>{{vm.vari[0].CHECK_PART_NUMBER_REVISION_AGAINST_ITEM_MASTER_ONLY_WHEN_ITS_PART_REVISION_IS_NOT_NULL}}</label>
                                 <select ng-model="vm.domain.currentSelectedRevision.checkPartRev" class="form-control"
                                     ng-disabled="vm.isFieldReadOnly()" ng-options="type for type in vm.nmpOptions"></select>
