@@ -5,7 +5,7 @@
             <div class="col-md-12">
                 <div>
                     <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.activateSrcInsp" />
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activateSrcInsp" />
                     {{vm.vari[0].ACTIVATE_SOURCE_INSPECTION}}</label>
                 </div>
             </div>
@@ -14,7 +14,7 @@
             <div class="col-md-12">
                 <div>
                     <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.prntNonReqInsp" />
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.prntNonReqInsp" />
                     {{vm.vari[0].ALLOW_RI_TRANSACTIONS_THAT_DO_NOT_REQUIRE_INSPECTION_TO_BE_INCLUDED_IN_REPORTS}}</label>
                 </div>
             </div>
@@ -23,14 +23,14 @@
         <div class="row" style="">
             <div class="col-md-7">
                 <label>{{vm.vari[0].DISPLAY_RI_HISTORY_NC_HISTORY_OR_BOTH_FOR_BEGIN__CONTINUE_AND_EDIT_COMPLETED_INSPECTION_MENU_ITEMS}}</label>
-                <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.dispRiNcBthHst" class="form-control" ng-options="type for type in vm.dispRiNcBthHstOptions"></select>
+                <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.dispRiNcBthHst" class="form-control" ng-options="type for type in vm.dispRiNcBthHstOptions"></select>
             </div>
         </div>
         <div class="row" style="">
             <div class="col-md-12">
                 <div>
                     <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.activateTimeTrac" />
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activateTimeTrac" />
                     {{vm.vari[0].ACTIVATE_TRANSACTION_TIME_TRACKING_FOR_BEGIN__CONTINUE_AND_EDIT_COMPLETED_INSPECTION_MENU_ITEM}}</label>
                 </div>
             </div>
@@ -39,17 +39,17 @@
             <legend class="scheduler-border">{{vm.vari[0].ACTIVATE_THE_PURCHASING_DETAIL_BUTTON_ON_THE_RECEIVING_INSPECTION_SCREEN}}</legend>
             <div class="row equal-margin">
                 <div class="col-sm-4">
-                    <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.activatePurchDetail" value="D"
+                    <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activatePurchDetail" value="D"
                             ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
                         vm.vari[0].DISABLED }}</label>
                 </div>
                 <div class="col-sm-4">
-                    <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.activatePurchDetail" value="O"
+                    <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activatePurchDetail" value="O"
                             ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
                         vm.vari[0].OPTIONAL }}</label>
                 </div>
                 <div class="col-sm-4">
-                    <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.activatePurchDetail" value="R"
+                    <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activatePurchDetail" value="R"
                             ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
                         vm.vari[0].REQUIRED }}</label>
                 </div>
@@ -66,7 +66,7 @@
                 <div class="col-md-12">
                     <div>
                         <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.firstReceipt" />
+                            ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.firstReceipt" />
                         {{vm.vari[0].ACTIVATE_FIRST_RECEIPT_CHECKING}}</label>
                     </div>
                 </div>
@@ -75,7 +75,7 @@
                 <div class="col-md-12">
                     <div>
                         <label><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.firstReceipt == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.forceFiIfFirst" />
+                            ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.forceFiIfFirst" />
                         {{vm.vari[0].FORCE_THE_TYPE_FIELD_TO_BE_F_IF_FIRST_RECEIPT}}</label>
                     </div>
                 </div>
@@ -88,7 +88,7 @@
                 <div class="col-md-12">
                     <div>
                         <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.activateFirstArticle" />
+                            ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activateFirstArticle" />
                         {{vm.vari[0].ACTIVATE_AS9102_FIRST_ARTICLE_INSPECTION}}</label>
                     </div>
                 </div>
@@ -97,7 +97,7 @@
                 <div class="col-md-12">
                     <div>
                         <label><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateFirstArticle == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.forceFiIfFirstArticle" />
+                            ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.forceFiIfFirstArticle" />
                         {{vm.vari[0].FORCE_THE_TYPE_FIELD_TO_BE_F_FOR_AS9102_FIRST_ARTICLE_INSPECTION}}</label>
                     </div>
                 </div>
@@ -106,7 +106,7 @@
                 <div class="col-md-12">
                     <div>
                         <label><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateFirstArticle == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.activateFaiRslt" />
+                            ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activateFaiRslt" />
                         {{vm.vari[0].ACTIVATE_RESULT__TRACEABILITY_NO_ENTRY_FIELD_FOR_AS9102_FIRST_ARTICLE_INSPECTION}}</label>
                     </div>
                 </div>
@@ -115,7 +115,7 @@
                 <div class="col-md-12">
                     <div>
                         <label><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateFirstArticle == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.notifyFai" />
+                            ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.notifyFai" />
                         {{vm.vari[0].WARN_USER_IF_AS9102_FIRST_ARTICLE_INSPECTION_IS_NOT_COMPLETE_WHEN_AN_INSPECTION_IS_BEING_INITIATED}}</label>
                     </div>
                 </div>
@@ -124,7 +124,7 @@
                 <div class="col-md-7">
                     <label>{{vm.vari[0].NUMBER_OF_INACTIVE_MONTHS_REQUIRING_A_NEW_AS9102_FIRST_ARTICLE_INSPECTION}}</label>
                     <input type="text" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateFirstArticle == 'F'" ng-readonly="vm.isFieldReadOnly()" class="form-control"
-                        max-length="3" ng-model="vm.domain.currentSelectedRevision.newFaiMonthsNoReceipts" ng-change="vm.valueChanged()" />
+                        max-length="3" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.newFaiMonthsNoReceipts" ng-change="vm.valueChanged()" />
                 </div>
             </div>
         </fieldset>
@@ -132,7 +132,7 @@
             <div class="col-md-12">
                 <div>
                     <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.deactivateFaiForCots" />
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.deactivateFaiForCots" />
                     {{vm.vari[0].DEACTIVATE_FAIFIRST_RECEIPT_FOR_COMMERCIAL_OFF_THE_SHELF_COTS_ITEMS}}</label>
                 </div>
             </div>
@@ -146,21 +146,21 @@
                 <label>{{vm.vari[0].NOTIFY_USER_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO}}</label>
             </div>
             <div class="col-md-2">
-                <select ng-model="vm.domain.currentSelectedRevision.srStatusNotify" ng-disabled="vm.isFieldDisabled()"
+                <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.srStatusNotify" ng-disabled="vm.isFieldDisabled()"
                     ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-options="type for type in vm.srStatusNotifyOptions"></select>
             </div>
             <div class="col-md-1 text-center">
                 <label>{{vm.vari[0].OR}}</label>
             </div>
             <div class="col-md-2">
-                <select ng-model="vm.domain.currentSelectedRevision.srStatusNotify2" ng-disabled="vm.isFieldDisabled()"
+                <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.srStatusNotify2" ng-disabled="vm.isFieldDisabled()"
                     ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-options="type for type in vm.srStatusNotifyOptions"></select>
             </div>
             <div class="col-md-1 text-center">
                 <label>{{vm.vari[0].OR}}</label>
             </div>
             <div class="col-md-2">
-                <select ng-model="vm.domain.currentSelectedRevision.srStatusNotify3" ng-disabled="vm.isFieldDisabled()"
+                <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.srStatusNotify3" ng-disabled="vm.isFieldDisabled()"
                     ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-options="type for type in vm.srStatusNotifyOptions"></select>
             </div>
         </div>
@@ -170,21 +170,21 @@
                 <label>{{vm.vari[0].PREVENT_INSPECTION_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO}}</label>
             </div>
             <div class="col-md-2">
-                <select ng-model="vm.domain.currentSelectedRevision.srStatusPrevent" ng-disabled="vm.isFieldDisabled()"
+                <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.srStatusPrevent" ng-disabled="vm.isFieldDisabled()"
                     ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-options="type for type in vm.srStatusNotifyOptions"></select>
             </div>
             <div class="col-md-1 text-center">
                 <label>{{vm.vari[0].OR}}</label>
             </div>
             <div class="col-md-2">
-                <select ng-model="vm.domain.currentSelectedRevision.srStatusPrevent2" ng-disabled="vm.isFieldDisabled()"
+                <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.srStatusPrevent2" ng-disabled="vm.isFieldDisabled()"
                     ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-options="type for type in vm.srStatusNotifyOptions"></select>
             </div>
             <div class="col-md-1 text-center">
                 <label>{{vm.vari[0].OR}}</label>
             </div>
             <div class="col-md-2">
-                <select ng-model="vm.domain.currentSelectedRevision.srStatusPrevent3" ng-disabled="vm.isFieldDisabled()"
+                <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.srStatusPrevent3" ng-disabled="vm.isFieldDisabled()"
                     ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-options="type for type in vm.srStatusNotifyOptions"></select>
             </div>
         </div>
@@ -208,12 +208,12 @@
                     <legend class="scheduler-border">{{vm.vari[0].LABELS}}</legend>
                     <div class="row equal-margin">
                         <div class="col-sm-6">
-                            <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.labelSn" ng-value="0"
+                            <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.labelSn" ng-value="0"
                                     ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
                                 vm.vari[0].NO_LABEL_PRINTING }}</label>
                         </div>
                         <div class="col-sm-6">
-                            <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.labelSn" ng-value="1"
+                            <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.labelSn" ng-value="1"
                                     ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
                                 vm.vari[0].ACTIVATE_LABEL_PRINTING }}</label>
                         </div>
@@ -225,7 +225,7 @@
                     <div class="col-md-12">
                         <div>
                             <label><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.labelSn == 0" ng-readonly="vm.isFieldReadOnly()"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.labelPrompt" />
+                                ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.labelPrompt" />
                             {{vm.vari[0].PROMPT_BEFORE_EACH_LABEL_PRINT}}</label>
                         </div>
                     </div>
@@ -234,7 +234,7 @@
                     <div class="col-md-12">
                         <div>
                             <label><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.labelSn == 0" ng-readonly="vm.isFieldReadOnly()"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.allowLblPrintingStarted" />
+                                ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.allowLblPrintingStarted" />
                             {{vm.vari[0].ALLOW_LABEL_PRINTING_OF_ACCEPTED_PARTS_PRIOR_TO_RECEIVER_COMPLETION}}</label>
                         </div>
                     </div>

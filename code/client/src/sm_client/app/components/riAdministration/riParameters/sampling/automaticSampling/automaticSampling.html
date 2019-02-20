@@ -66,7 +66,7 @@
                     <div class="col-md-12">
                         <div>
                             <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                    ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.z14StopSampling" />
+                                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.z14StopSampling" />
                                 {{vm.vari[0].DISCONTINUE_SAMPLING_IF_ITEM_REMAINS_ON_Z14T_FOR_SPECIFIED_NUMBER_OF_CONSECUTIVE_INSPECTIONS}}</label>
                         </div>
                     </div>
@@ -75,14 +75,14 @@
                     <div class="col-md-12">
                         <label>{{vm.vari[0].NUMBER_OF_CONSECUTIVE_INSPECTIONS_UNDER_Z14T_BEFORE_DISCONTINUATION_OF_SAMPLING}}</label>
                         <input type="number" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                            class="form-control" max-length="3" ng-model="vm.domain.currentSelectedRevision.z14NumStopSamp"
+                            class="form-control" max-length="3" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.z14NumStopSamp"
                             ng-change="vm.valueChanged()" />
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].INITIAL_SAMPLE_LEVEL_FOR_Z14_SAMPLING}}</label>
-                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.z14InitSampLvl" class="form-control"
+                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.z14InitSampLvl" class="form-control"
                             ng-options="type for type in vm.z14InitSampLvlOptions"></select>
                     </div>
                 </div>
@@ -90,7 +90,7 @@
                     <div class="col-md-12">
                         <div>
                             <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                    ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.lockoutZCritAql" />
+                                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.lockoutZCritAql" />
                                 {{vm.vari[0].LOCKOUT_AND_IGNORE_CRITERIA_AQL_FOR_Z14}}</label>
                         </div>
                     </div>
@@ -99,7 +99,7 @@
                     <div class="col-md-12">
                         <div>
                             <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                    ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.lockoutZCritInspLevel" />
+                                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.lockoutZCritInspLevel" />
                                 {{vm.vari[0].LOCKOUT_AND_IGNORE_CRITERIA_INSPECTION_LEVEL_FOR_Z14}}</label>
                         </div>
                     </div>
@@ -112,14 +112,14 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].INITIAL_DEFAULT_INSPECTION_LEVEL_FOR_MILSTD1916_SAMPLE_METHOD_FOR_MINOR_CRITICALITY}}</label>
-                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.initMinorSampLvl1916" class="form-control"
+                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.initMinorSampLvl1916" class="form-control"
                             ng-options="type for type in vm.initMinorSampLvl1916Options"></select>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].INITIAL_DEFAULT_INSPECTION_LEVEL_FOR_MILSTD1916_SAMPLE_METHOD_FOR_MAJOR_CRITICALITY}}</label>
-                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.initMajorSampLvl1916" class="form-control"
+                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.initMajorSampLvl1916" class="form-control"
                             ng-options="type for type in vm.initMajorSampLvl1916Options"></select>
                     </div>
                 </div>

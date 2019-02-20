@@ -1,4 +1,4 @@
-// LINT_TAG C99FB4CFE612BF8CEF511CD40DFA366CF7CCAA334783E0B787371E89B1957D81
+// LINT_TAG 821FBAC97909E2804204F5A116DA6230EB7F643EDA643B4855E31B4E0670DBD3
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -39,12 +39,14 @@ class DefaultController extends RiParametersController {
         this.inspLevelDfltOptions = angular.copy(this.domain.inspectionLevelList
             .filter(level => level.planCode == this.domain.currentSelectedRevision.sampMthdDflt)
             .map(level => level.inspectionLevel));
+        this.valueChanged();
     }
 
     changeAsSampleMethod(){
         this.riDfltInspLevelOptions = angular.copy(this.domain.inspectionLevelList
             .filter(level => level.planCode == this.domain.currentSelectedRevision.asSampMthdDflt)
             .map(level => level.inspectionLevel));
+        this.valueChanged();
     }
 
 }
