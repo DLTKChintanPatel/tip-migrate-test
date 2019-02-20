@@ -1,4 +1,4 @@
-// LINT_TAG 8D727A5D0E444049AB751F23F54E6700EDF300D45259408DD8B2AE1DE5FF8A4D
+// LINT_TAG 5B167228D1185130D432AD7BFDEDD10D35D13B223C18768FBCCAB3DEF6AAD300
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../../dmProcess.controller';
@@ -21,7 +21,7 @@ import { openkeywordFindForm } from '../../../../common/keywordFindForm/keywordF
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
 
 class DmParentDocumentController extends dmProcessController {
-    constructor(dmParentDocumentService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
+    constructor(dmParentDocumentService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
         super(dmParentDocumentService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $location, $timeout);
         this.scope = $scope;
         this.location = $location;
