@@ -1,4 +1,4 @@
-// LINT_TAG E4C1F80CC051775F88B4D6AFF029B0909095FA8AF2D97DD51673B4A658918D0F
+// LINT_TAG F2CD15018BE104B6E6B6EAF5EB6AA52FA6F472B4155ED137F68B26B5AFF859AA
 'use strict';
 import $log from 'hlog';
 
@@ -13,15 +13,16 @@ class DocumentManagementDomain {
         this.currentDmRecordIndex = 0;
         this.currentGridResults = [];
         this.selectedListRow = null;
-        this.pwAdmin = [];
+        this.pwAdmin = null;
         this.processEnabled = false;
         this.reassignEnabled = false;
-        this.documentBean = {};
         this.fracasIdentifierList = [];
         this.isProcessEnable = false;
         this.createNewDisable = false;
         this.saveDataDisable = true;
         this.filenameUpload = null;
+
+        this.sessionVariables = null;
 
         this.dmData = {
             dmRecord: null,
@@ -32,7 +33,8 @@ class DocumentManagementDomain {
             items: {}, 
             released: null, 
             releasedList: {},
-            history: {}
+            history: {},
+            keyword: {}
         }
 
         this.copyDmData = null;
@@ -49,7 +51,7 @@ class DocumentManagementDomain {
 
     /**Call on new DM Type creation */
     setDefaults(userData, dmType) {
-        this.documentBean = {
+        this.dmData.dmRecord = {
             "dmDocumentPk": 0,
             "dmsn": 0,
             "revision": 1,
@@ -156,7 +158,6 @@ class DocumentManagementDomain {
 
     setDmData(data){
         this.dmData = data;
-        this.documentBean = data.dmRecord;
         this.copyDmData = angular.copy(data);
     }
 
@@ -240,6 +241,14 @@ class DocumentManagementDomain {
 
     setReassignEnabled(reassignEnabled) {
         this.reassignEnabled = reassignEnabled;
+    }
+
+    setSessionVariables(data){
+        this.sessionVariables = data;
+    }
+
+    getSessionVariables(){
+        return this.sessionVariables;
     }
 
     static factory() {

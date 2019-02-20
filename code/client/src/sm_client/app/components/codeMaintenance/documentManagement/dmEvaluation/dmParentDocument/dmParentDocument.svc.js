@@ -1,4 +1,4 @@
-// LINT_TAG B1A12024AB9BBA5275C475CD8BEA0FC9C41052EA4010D24E2502BD0A1AEAFE9F
+// LINT_TAG 78508A6F04D633ACCABE587F2B3A1B358B0C16670AAD8198B8AD388CC7BF4357
 'use strict';
 
 class dmParentDocumentService {
@@ -68,7 +68,9 @@ class dmParentDocumentService {
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                caption: lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly',
             }
             
         ];

@@ -1,4 +1,4 @@
-// LINT_TAG F4E83877015B4536A329F2774A8DFACBEDBDC2F4D276DDCA1EEE50D7C4343AE3
+// LINT_TAG DD170BB367802BCAA42332A6A695A0DD52FD9877A6AD2A038EC3B516DB621CB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2196,6 +2196,10 @@ class DataService {
 
     getChTypeList(params) {
         return this.doPut('ch/getChTypes', params);
+    }
+
+    getChTypeHistory(params) {
+        return this.doPut('ch/getChTypeHistory', params);
     }
 
     saveUpdateChType(params) {
@@ -6591,6 +6595,14 @@ class DataService {
 
     testDbConnection(params) {
         return this.doPut('interface/testDbConnection', params);
+    }
+
+    getAgentsInfo(params) {
+        return this.doPut('interface/getAgentsInfo', params);
+    }
+
+    getAgentServers() {
+        return this.doPut('interface/getAgentServers');
     }
 
 
