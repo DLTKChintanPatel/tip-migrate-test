@@ -9376,3 +9376,4 @@ DM_REVISION_NOT_FORMATTED_CORRECTLY = DM Revision not formatted correctly. A DM 
 PURGE_IMMEDIATELY = (Null - No Purging; 0 - Purge Immediately)
 LOG = Log
 SCHEDULE = Schedule
+ALLOW_TYPE_OVER_OF_PART_REVISION = Allow Type Over of Part Revision
