@@ -62,9 +62,16 @@
             <input type="number" ng-model="vm.critRecord.forceCompReplacementCount" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>
         </div>
         <div class="col-md-3">
+            <label class="fixed-length" style="width:160px;" ng-attr-title="{{vm.vari[0].ACCOUNTABILITY_TYPE}}">{{vm.vari[0].ACCOUNTABILITY_TYPE }}</label>
+            <select class="form-control" ng-model="vm.critRecord.accountability" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
+                ng-options="key for (key, value) in vm.accountabilityValues"></select>             
+        </div>
+        <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT }}</label>
             <input type="text" ng-model="vm.critRecord.businessUnit" class="form-control" readonly />
         </div>
+    </div>
+    <div class="row margin-btn-rows"> 
         <div class="col-md-3">
             <div style="margin-top:14px">
                 <!-- <label><div dx-check-box="vm.checkBoxState" ng-model="vm.requireRevision"  ng-change="vm.dataChanged()"></div> {{vm.vari[0].REVISION_REQUIRED}}</label> -->
