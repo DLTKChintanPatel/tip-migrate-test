@@ -87,7 +87,7 @@
                     <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.personnelClassValidate" ng-change="" ng-disabled="!vm.domain.isEditing" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes"/>
                 </div>
             </div>
-            <div class="row equal-margin">
+            <div class="row equal-margin" ng-hide="vm.domain.module == 'AC'">
                 <div class="col-xs-9">
                     <label ng-attr-title="{{vm.vari[0].TRAINING_TYPE}}">{{vm.vari[0].TRAINING_TYPE}}</label>
                 </div>
@@ -95,7 +95,7 @@
                     <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.trainingTypeValidate" ng-change="" ng-disabled="!vm.domain.isEditing" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes"/>
                 </div>
             </div>
-            <div class="row equal-margin">
+            <div class="row equal-margin" ng-hide="vm.domain.module == 'AC'">
                 <div class="col-xs-9">
                     <label ng-attr-title="{{vm.vari[0].WORK_SHIFT}}">{{vm.vari[0].WORK_SHIFT}}</label>
                 </div>
@@ -103,7 +103,7 @@
                     <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.workShiftValidate" ng-change="" ng-disabled="!vm.domain.isEditing" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes"/>
                 </div>
             </div>
-            <div class="row equal-margin">
+            <div class="row equal-margin" ng-hide="vm.domain.module == 'AC'">
                 <div class="col-xs-9">
                     <label ng-attr-title="{{vm.vari[0].TRAINING_METHOD}}">{{vm.vari[0].TRAINING_METHOD}}</label>
                 </div>
@@ -111,7 +111,7 @@
                     <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.trainingMethodValidate" ng-change="" ng-disabled="!vm.domain.isEditing" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes"/>
                 </div>
             </div>
-            <div class="row equal-margin">
+            <div class="row equal-margin" ng-hide="vm.domain.module == 'AC'">
                 <div class="col-xs-9">
                     <label ng-attr-title="{{vm.vari[0].ROOM_SETUP}}">{{vm.vari[0].ROOM_SETUP}}</label>
                 </div>
@@ -119,7 +119,7 @@
                     <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.roomSetupValidate" ng-change="" ng-disabled="!vm.domain.isEditing" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes"/>
                 </div>
             </div>
-            <div class="row equal-margin">
+            <div class="row equal-margin" ng-hide="vm.domain.module == 'AC'">
                 <div class="col-xs-9">
                     <label ng-attr-title="{{vm.vari[0].SURVEY_FOLLOW_UP_FREQUENCY}}">{{vm.vari[0].SURVEY_FOLLOW_UP_FREQUENCY}}</label>
                 </div>
@@ -127,7 +127,7 @@
                     <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.surveyFreqValidate" ng-change="" ng-disabled="!vm.domain.isEditing" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes"/>
                 </div>
             </div>
-            <div class="row equal-margin">
+            <div class="row equal-margin" ng-hide="vm.domain.module == 'AC'">
                 <div class="col-xs-9">
                     <label ng-attr-title="{{vm.vari[0].SKILL_CLASSIFICATION}}">{{vm.vari[0].SKILL_CLASSIFICATION}}</label>
                 </div>

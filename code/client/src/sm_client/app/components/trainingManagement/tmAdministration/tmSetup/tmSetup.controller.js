@@ -23,6 +23,10 @@ class TmSetupController extends TrainingManagementController {
         }else{
             this.domain.viewOnly = true;
         }
+
+        if($stateParams && $stateParams.module){
+            this.domain.module = $stateParams.module;
+        }
         
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {

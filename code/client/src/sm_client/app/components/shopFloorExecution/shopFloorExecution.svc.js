@@ -1,4 +1,4 @@
-// LINT_TAG 8D02D2023B2D6A8BFDCD42062DA89135256AAE9620C8691B8B1785D6B4EFEDED
+// LINT_TAG 2584AB880491D48E8B1F98C1647BD71157CAEFF2F66DC17A730624AF4761B77E
 'use strict';
 import $log from 'hlog';
 
@@ -304,7 +304,6 @@ class ShopFloorExecutionService {
                         container.css('background-color', '#3693F8');
                     }
                 },
-                "customizeText": (e) => e.value ? e.value.toUpperCase() : null
             },
             {
                 "alignment": 'center',
@@ -317,14 +316,12 @@ class ShopFloorExecutionService {
                         container.css('background-color', '#3693F8');
                     }
                 },
-                "customizeText": (e) => e.value ? e.value.toUpperCase() : null
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCode',
                 "allowEditing": userCanEdit,
                 "caption": lang.DATE_CODE,
-                "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.dateCode;
                     if (options.data.traceByDateCode === 'T') {
@@ -337,7 +334,6 @@ class ShopFloorExecutionService {
                 "dataField": 'heatCode',
                 "allowEditing": userCanEdit,
                 "caption": lang.HEAT_CODE,
-                "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.heatCode;
                     if (options.data.traceByHeatCode === 'T') {
@@ -350,7 +346,6 @@ class ShopFloorExecutionService {
                 "dataField": 'receiverNumber',
                 "allowEditing": userCanEdit,
                 "caption": lang.RECEIVER_NUMBER,
-                "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.receiverNumber;
                     if (options.data.traceByReceiverNumber === 'T') {
@@ -363,7 +358,6 @@ class ShopFloorExecutionService {
                 "dataField": 'workOrder',
                 "allowEditing": userCanEdit,
                 "caption": lang.WORK_ORDER,
-                "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.workOrder;
                     if (options.data.traceByWorkOrder === 'T') {
@@ -376,7 +370,6 @@ class ShopFloorExecutionService {
                 "dataField": 'softwareCscName',
                 "allowEditing": userCanEdit,
                 "caption": lang.SOFTWARE_NAME,
-                "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.softwareCscName;
                     if (options.data.softwareRequired === 'T') {
@@ -389,7 +382,6 @@ class ShopFloorExecutionService {
                 "dataField": 'softwareVersion',
                 "allowEditing": userCanEdit,
                 "caption": lang.SOFTWARE_VERSION,
-                "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.softwareVersion;
                     if (options.data.softwareRequired === 'T') {

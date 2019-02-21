@@ -1,4 +1,4 @@
-// LINT_TAG 3BD2CA716A90C8258F1D442A01FD3723073D91EB2809CF00988896F49FAEDB41
+// LINT_TAG 765CC0727F8650E7AAE1720F0F4ED1A6FC26F5F1AA44FC550CFC0F2ACF30FB50
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -62,6 +62,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
 
         this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
         this.qtyTypeList = [ "", "P", "L" ];
+        this.accountabilityValues = {"": "", "Characteristic": "C", "Process": "P"};
 
         this.initAttachmentBars();
         this.loadDescriptionListsData().then( ()=>{

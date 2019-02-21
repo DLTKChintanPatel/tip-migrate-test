@@ -15,7 +15,11 @@ let tmPersonnelMasterList = angular.module('tmPersonnelMasterList', [
         $stateProvider
             .state('app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist', {
                 url: '/tmpersonnelmasterlist',
-                template: '<tmpersonnelmasterlist></tmpersonnelmasterlist>'
+                template: '<tmpersonnelmasterlist></tmpersonnelmasterlist>',
+                params: {
+                    accessType : null, 
+                    module: null
+                },
             });
     })
 .directive('tmpersonnelmasterlist', tmPersonnelMasterListComponent)
