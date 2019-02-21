@@ -910,6 +910,10 @@ class Enums {
         this.DM_TASK_TEMPLATE_UPPER_LIST_GENERIC_NAME = "dmTaskTemplateUpperListGenericName";
         this.DM_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER = "dmTaskTemplateLowerListGridContainer";
         this.DM_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME = "dmTaskTemplateLowerListGenericName";
+
+        // AC Mass Doc Reassignment
+        this.MASS_DOC_REASSIGNMENT_LIST_GRID_CONTAINER = "massDocReassignmentListGridContainer";
+        this.MASS_DOC_REASSIGNMENT_LIST_GENERIC_NAME = "massDocReassignmentListGenericName";
     }
 }
 

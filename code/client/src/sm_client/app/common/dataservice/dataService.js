@@ -6593,7 +6593,13 @@ class DataService {
         return this.doPut('interface/testDbConnection', params);
     }
 
+    getMassDocReassignmentQueryList(params){
+        return this.doPut('getMassDocsReassignmentQueryResult', params);
+    }
 
+    updateMassRecReassignment(params){
+        return this.doPut('updateMassDocReassignment', params);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

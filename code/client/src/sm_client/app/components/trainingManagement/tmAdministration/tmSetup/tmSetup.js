@@ -33,6 +33,7 @@ let tmSetup = angular.module('tmsetup', [
                 url: '/tmsetup',
                 params: {
                     accessType: null,
+                    module: null
                 },
                 template: '<tmsetup></tmsetup>'
             });

@@ -423,7 +423,8 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             case "TM":
                 openTrainingManagementModule(this);
                 break;
-            case "IP": openInProcessInspectionModule(this);
+            case "IP": 
+                openInProcessInspectionModule(this);
                 break;
             case "SN":
                 openSerialNumberModule(this);

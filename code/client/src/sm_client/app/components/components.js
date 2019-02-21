@@ -63,6 +63,7 @@ import './codeMaintenance/approvalGroup/approvalGroup';
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 import './accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDay';
+import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
 import './receivingInspection/receivingInspection';
 import './codeMaintenance/dmCategory/dmCategory';
 import './codeMaintenance/department/department';
@@ -286,6 +287,7 @@ export default angular.module( 'app.components', [
     chVoidComplaint.name,
     'app.dmheaderpage',
     'app.gtprocess',
-    'workordertraveller'
+    'workordertraveller',
+    'app.massdocreassignment'
 ] )
     .controller( 'ComponentController', ComponentController );
