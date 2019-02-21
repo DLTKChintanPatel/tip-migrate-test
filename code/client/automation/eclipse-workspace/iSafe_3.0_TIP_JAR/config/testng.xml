@@ -156,7 +156,7 @@
         <exclude name="SM_REQ_544"/>
         <exclude name="SM_REQ_545"/>
         <exclude name="SM_REQ_546"/>
-        <exclude name="SM_REQ_547"/>
+        <include name="SM_REQ_547"/>
         <exclude name="SM_REQ_548"/>
         <exclude name="SM_REQ_549"/>
         <exclude name="SM_REQ_550"/>
@@ -197,7 +197,7 @@
         <exclude name="SM_REQN_1567"/>
         <exclude name="SM_REQ_1568"/>
         <exclude name="SM_REQN_1569"/>
-        <include name="SM_REQN_1570"/>
+        <exclude name="SM_REQN_1570"/>
         <exclude name="SM_REQN_1571"/>
         <exclude name="SM_REQN_1573"/>
         <exclude name="SM_REQN_1574"/>
@@ -216,9 +216,6 @@
         <exclude name="SM_REQN_1588"/>
         <exclude name="SM_REQN_1774"/>
         <exclude name="SM_REQN_1776"/>
-        <exclude name="SM_REQN_1777"/>
-        <exclude name="SM_REQN_1778"/>
-        <exclude name="SM_REQN_1779"/>
         <exclude name="SM_REQN_1780"/>
         <exclude name="SM_REQN_1781"/>
         <exclude name="SM_REQN_1782"/>
@@ -233,6 +230,9 @@
         <exclude name="SM_REQ_489"/>
         <exclude name="SM_REQN_1467"/>
         <exclude name="SM_REQ_488"/>
+        <exclude name="SM_REQN_1777"/>
+        <exclude name="SM_REQN_1778"/>
+        <exclude name="SM_REQN_1779"/>
       </methods>
     </classes>
   </test>

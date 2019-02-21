@@ -9,7 +9,7 @@ import pages.Login_Logout;
 import pages.SupplierManagementModule.QueryPage;
 import pages.SupplierManagementModule.RatingHistoryPage;
 import pages.SupplierManagementModule.SurveyResultsPage;
-
+import pages.SupplierManagementModule.SupplierMaster;
 public class SM_REQ_435 extends ApplicationKeywords{
 	
 	BaseClass obj;
@@ -20,7 +20,7 @@ public class SM_REQ_435 extends ApplicationKeywords{
 	SurveyResultsPage surveyPage;
 	AccessControl_BusinessUnit businessUnit;
 	RatingHistoryPage ratingHistoryPage;
-	
+	SupplierMaster supplierMaster;
 	public SM_REQ_435(BaseClass obj) {
 		// TODO Auto-generated constructor stub
 		super(obj);
@@ -36,7 +36,7 @@ public class SM_REQ_435 extends ApplicationKeywords{
 		surveyPage= new SurveyResultsPage(obj);
 		businessUnit = new AccessControl_BusinessUnit(obj);
 		ratingHistoryPage= new RatingHistoryPage(obj);
-		
+		supplierMaster = new SupplierMaster(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		
@@ -52,7 +52,8 @@ public class SM_REQ_435 extends ApplicationKeywords{
 		waitLoadingSpinExist();
 		queryPage.clickOnDropdownBox("-2");
 		queryPage.selectDropdownValueinSuppilerManagement("-2","Which is not blank");
-		
+		waitTime(5);
+		//supplierMaster.clickOnSuppilerMasterExistingRow("Supplier Name", "Norris Precision Manufacturing", "smListGridContainer");
 		clickOnButton("Find");
 		waitLoadingSpinExist();
 		queryPage.verifyValuesInTableExist();
@@ -62,7 +63,7 @@ public class SM_REQ_435 extends ApplicationKeywords{
 		int columnIndexYear=ratingHistoryPage.retrieveColumnPositionInRatingHistory("Year");
 		ratingHistoryPage.retrieveGroupOfValuesInRatingHistory("Year", columnIndexYear, 5);
 		
-		if(accessControl.testFailure || queryPage.testFailure || businessUnit.testFailure || ratingHistoryPage.testFailure) {
+		if(accessControl.testFailure || queryPage.testFailure || businessUnit.testFailure || supplierMaster.testFailure || ratingHistoryPage.testFailure) {
 			this.testFailure = true;
 		}
 	}

@@ -14,29 +14,25 @@ public class SM_REQ_544 extends ApplicationKeywords {
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
-	Setup setup;
 	SupplierManagement supplierManagement;
-	GeneralTabPage gt;
 	PartStatus partstatus;
 
 	public SM_REQ_544(BaseClass obj) {
 		super(obj);
 		this.obj = obj;
-
 	}
 
 
 	public void tC_SM_REQ_544() {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
-		setup = new Setup(obj);
 		supplierManagement =new SupplierManagement(obj);
-		gt = new GeneralTabPage(obj);
 		partstatus = new PartStatus(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String suppilerName = retrieve("SuppilerName");
-		
 		String loginId = retrieve("LoginId");
+		
+		
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("LogIn Id");
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
@@ -55,12 +51,13 @@ public class SM_REQ_544 extends ApplicationKeywords {
 		supplierManagement.addDropdownandsupplierstatus("APPROVED", "Supplier Status","Part Number", "SMPartStatusParentId", "MBUTESTPART");
 		supplierManagement.addDropdownandsupplierstatus("AM1", "Host Organization","Part Number", "SMPartStatusParentId", "MBUTESTPART");
 		supplierManagement.saveButton();
+		waitTime(5);
 		supplierManagement.singleClickOnSuppilerMasterExistingRow("Part Number", "MBUTESTPART", "SMPartStatusParentId");
 		supplierManagement.insertOrDeleteButton("minus");
 		supplierManagement.deleteYesNo("Yes");
 		waitTime(10);
 		
-		if (accessControl.testFailure || setup.testFailure || supplierManagement.testFailure) {
+		if (accessControl.testFailure || supplierManagement.testFailure || obj.testFailure || partstatus.testFailure) {
 			this.testFailure = true;
 		}
 	}

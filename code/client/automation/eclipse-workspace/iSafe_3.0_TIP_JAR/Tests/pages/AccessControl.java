@@ -916,10 +916,14 @@ public class AccessControl extends ApplicationKeywords {
 
 
 	public void clickOnOkButtonForFindProject(String containerID, String fieldName) {
+		try {
 		String okbutton = "" + fieldName + " button#xpath=//div[@id='" + containerID + "']//div[contains(text(),'" + fieldName + "')]";
-
 		clickOn(okbutton);
-
+		}
+		catch (Exception e) {
+			// TODO: handle exception
+			testStepFailed("Click On Ok Button For FindProject");
+		}
 
 	}
 	public void checkElementMayPresentInGrid(String fieldName, String cancelButton, String id) {

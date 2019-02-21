@@ -35,6 +35,12 @@ public class SM_REQ_528 extends ApplicationKeywords{
 	String Value = retrieve("Organization Host");
 	String Value2= retrieve("Row data");
 	String Value3= retrieve("Row data2");
+	String headerName = retrieve("headerName");
+	String expectedResult = retrieve("expectedResult");
+	String popupText= retrieve("popupText");
+	String button= retrieve("button");
+	String popupButton=retrieve("popupButton");
+	
 	clickOnSideTab("Access Control");
 	clickOnAccessControlTab("LogIn Id");	
 	accessControl.enterQueryDetails(loginIdFieldName, loginId);
@@ -49,6 +55,7 @@ public class SM_REQ_528 extends ApplicationKeywords{
 	supplierManagement.thirddropdown(dropdown3);
 	clickOnButton("Find");
 	clickOnTab("Part Certification");
+	supplierManagement.verifyDataIsAlreadyExist(headerName, expectedResult, "smPartCertificationGridContainer", button, popupText, popupButton);
 	supplierManagement.partcertificatevalidation(Value, Value2, Value3);
 	
 	

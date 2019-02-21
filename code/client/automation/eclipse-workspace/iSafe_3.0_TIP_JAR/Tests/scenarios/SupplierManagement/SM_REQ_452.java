@@ -39,11 +39,11 @@ public class SM_REQ_452 extends ApplicationKeywords {
 		supplierMaster.verifyDropdownValueisVisible("col-xs-12");
 		System.out.println("Approved".substring(0,"Approved".length()-("Approved".length() - 1) ));
 		supplierMaster.selectDescriptionDropDown("Approved".substring(0,"Approved".length()-("Approved".length() - 1)),"col-xs-12" );
-		supplierMaster.verifyDropdownValues("Approved","Approved".substring(0,"Approved".length()-("Approved".length() - 1) ),"col-xs-12");
+		supplierMaster.verifyDropdownValuesV2("Approved","Approved".substring(0,"Approved".length()-("Approved".length() - 1) ),"col-xs-12");
 		supplierMaster.selectDescriptionDropDown("Disapproved".substring(0,"Disapproved".length()-("Disapproved".length() - 1)),"col-xs-12");
-		supplierMaster.verifyDropdownValues("Disapproved","Disapproved".substring(0,"Disapproved".length()-("Disapproved".length() - 1) ),"col-xs-12");
+		supplierMaster.verifyDropdownValuesV2("Disapproved","Disapproved".substring(0,"Disapproved".length()-("Disapproved".length() - 1) ),"col-xs-12");
 		supplierMaster.selectDescriptionDropDown("Unapproved".substring(0,"Unapproved".length()-("Unapproved".length() - 1)), "col-xs-12" );
-		supplierMaster.verifyDropdownValues("Unapproved","Unapproved".substring(0,"Unapproved".length()-("Unapproved".length() - 1) ),"col-xs-12");
+		supplierMaster.verifyDropdownValuesV2("Unapproved","Unapproved".substring(0,"Unapproved".length()-("Unapproved".length() - 1) ),"col-xs-12");
 
 		if (login_logout.testFailure || accessControl.testFailure || supplierMaster.testFailure) {
 			this.testFailure = true;
