@@ -1,4 +1,4 @@
-// LINT_TAG 6009D36EA5AC9549854FFBF46FC56D479B618E8323D5F5B35078537F1CA298E1
+// LINT_TAG 6F2D7AA30C13D0B36A23D0E73FB261D4CD8D39C6715F4947AE84BA2F300DB931
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,8 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -36,7 +38,11 @@ public class GtMasterRequestDTO extends BaseDTO {
     private String frequencyType;
     private String associatedTo;
     private String commRefNum;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date lastCalDate;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date calDueDate;
     private Long totalNumUses;
     private Long calUses;
@@ -51,8 +57,14 @@ public class GtMasterRequestDTO extends BaseDTO {
     private BigDecimal toolNumCost;
     private String lastCalBy;
     private String delinqNoticeSent;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date statusCodeDate;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date delinqNoticeDate;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date purchaseDate;
     private String modelNum;
     private String rangeNum;
@@ -99,15 +111,15 @@ public class GtMasterRequestDTO extends BaseDTO {
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date contractPostDate;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
     private Date invDate;
     private String invRefDoc;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date invRefDocDate;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
     private Date invPostDate;
     private String toolClass;
     private String unitOfMeasure;

@@ -9346,6 +9346,7 @@ PLEASE_ENTER_A_TASK_CODE_BEFORE_CONTINUING = Please enter a valid Task Code befo
 ENTER_VALID_PRODUCT_SUB_GROUP = Enter Valid Product Sub Group
 DUPLICATE_CH_TYPE_TO_PRODUCT_SUB_GROUP_REL = A duplicate CH Type to Product Sub Group Relationship already exists in the database. Please re-enter.
 CONFIGURE_INTERFACE_AGENTS = Configuration Interface Agents
+DUPLICATE_GTMASTER = A duplicate GT Type already exists in the database.
 INBOUND = InBound
 INTERFACE_PROFILE = Interface Profile
 OUTBOUND = OutBound

@@ -1,4 +1,4 @@
-// LINT_TAG F566B8D6D22BD367748F3D24A4A0EEA5AEDD5C5C8C5EE1D421D471C78E4ED96C
+// LINT_TAG C8B7886CE1244560915856321C60523EC15DC23637F68D3E6D6EB24C3279672E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +45,10 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -87,6 +91,9 @@ public class GageAndToolService {
     
     @Autowired
     private com.tiptech.tipqadatamodel.util.DateUtils dateUtils;
+    
+    @Autowired
+    private SessionFactory sessionFactory;
 
     public GtStockRoomListResponse getToolTypeToStockRoomLocation(BaseRequestDTO req) {
         GtStockRoomListResponse response = new GtStockRoomListResponse();
@@ -541,7 +548,7 @@ public class GageAndToolService {
             PropertyHelper.copyProperties(req, gtMaster);
             gtMasterDao.saveOrUpdateGtMaster(gtMaster, false);
         }
-        response.setGtMaster(gtMaster);
+        BeanUtils.copyProperties(gtMaster, response);
         return response;
     }
     
@@ -588,11 +595,23 @@ public class GageAndToolService {
                     response.setMessage("PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING");
                     return response;
                 }
-                gtMasterDAO.saveOrUpdateGtMaster(newGtMaster, req.isIsNew());
-                if(updateGtType) {
-                    gtType.setToolNumIndex(gtType.getToolNumIndex() + 1);
-                    gtType.setTypeRev(gtType.getTypeRev() + 1);
-                    gtTypeDao.saveOrUpdateGtType(gtType, false);
+                Transaction tx = null;
+                try(Session session = sessionFactory.openSession()) {
+                    tx = session.beginTransaction();
+                    tx.setTimeout(1000);
+                    gtMasterDAO.saveOrUpdateGtMaster(session, newGtMaster, req.isIsNew());
+                    if(updateGtType) {
+                        gtType.setToolNumIndex(gtType.getToolNumIndex() + 1);
+                        gtType.setTypeRev(gtType.getTypeRev() + 1);
+                        gtTypeDao.saveOrUpdateGtType(session, gtType, false);
+                    }
+                    gtMaster = gtMasterDAO.getGtMaster(businessUnits, newGtMaster.getToolNum());
+                } catch (Throwable e) {
+                    if(tx != null) {
+                        tx.rollback();
+                    }
+                    logger.error(e.getMessage());
+                    throw (e);
                 }
             } else {
                 if(gtMaster == null) {
@@ -604,11 +623,11 @@ public class GageAndToolService {
                     req.setToolNumRev(gtMaster.getToolNumRev() + 1);
                     PropertyHelper.copyProperties(req, gtMaster);
                     gtMasterDAO.saveOrUpdateGtMaster(gtMaster, req.isIsNew());
+                    gtMaster = gtMasterDAO.getGtMaster(businessUnits, gtMaster.getToolNum());
                 }
             }
         }
-        gtMaster = gtMasterDAO.getGtMaster(businessUnits, req.getToolNum());
-        response.setGtMaster(gtMaster);
+        BeanUtils.copyProperties(gtMaster, response);
         return response;
     }
     
@@ -694,7 +713,25 @@ public class GageAndToolService {
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("location", validation.getText());
         }
- 
+        
+        //CategoryCode
+        //Part number
+        //Manufacturer
+        //PO, release num, po line
+        //Owning contract
+        //Asset Classification
+        //Federal Supply Code
+        //Federal Supply Classification
+        //Procedure Code
+        //Calibration Supplier
+        //Asset Family
+        
+        
+        //Without validation parameter
+        //Skill Level
+        //Customer
+        
+        
 //        if(!StringHelper.isNullorEmpty(req.getGtStatusCode())) {
 //                GtStatus gtStatus = gtStatusDAO.getAssetStatus(req.getGtStatusCode(), "A", businessUnits);
 //                if(gtStatus == null) {
