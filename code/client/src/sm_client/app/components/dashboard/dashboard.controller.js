@@ -1,9 +1,9 @@
-// LINT_TAG 3AE75C75C6BAA10F24887D219749FF9C04D95D34DAD14495796949838836C889
+// LINT_TAG C3C7BDBB7CAEE2840062A555917C18E01870C042D43744B2A1CD5825AB059C31
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow } from '../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow } from '../grid/grid.controller';
 import controller from '../../app.controller';
 import lodash from 'lodash';
 import moment from 'moment';
@@ -150,9 +150,10 @@ class DashboardController extends ComponentController {
                 }
             } 
         }
-        // gridConfig.onToolbarPreparing = ( e ) => {
-        //     getToolBarConfig( e, self, self.domain.opGridController, self.domain.sfeOperationsListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-        // };
+        gridConfig.stateStoring = initGridStateStoring(self, self.actionCountGridContainter, self.actionCountGridGenericName);
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.actionCountGridContainter, self.actionCountGridGenericName, self.gridConfigList, self.vari[0] );
+        };
         return gridConfig;
     
     }

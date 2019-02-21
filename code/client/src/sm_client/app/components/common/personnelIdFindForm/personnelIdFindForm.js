@@ -10,9 +10,9 @@ import personnelIdFindFormComponent from './personnelIdFindForm.component';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
-let personnelIdFindFormModule = angular.module('skilllevelfindform', [
+let personnelIdFindFormModule = angular.module('personnelidfindform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'
 ])
-.directive('tipskilllevelfindform', personnelIdFindFormComponent);
+.directive('tippersonnelidfindform', personnelIdFindFormComponent);
 
 export default personnelIdFindFormModule;

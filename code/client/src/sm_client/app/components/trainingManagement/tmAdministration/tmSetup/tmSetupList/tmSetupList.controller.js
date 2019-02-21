@@ -25,7 +25,7 @@ class TmSetupListController extends TmSetupController {
         let self = this;
 
         this.routingListGridData = []
-        if(this.domain.originalGridData){
+        if(this.domain.originalGridData && this.domain.originalGridData.length > 0){
             this.listGridData = this.domain.originalGridData;
         } else {
             this.getSetupList();

@@ -1,4 +1,4 @@
-// LINT_TAG C6D0B9310CDF2EFB7FC04EF86EE715A43326DA232B65A3571565AC904CDCCE8F
+// LINT_TAG 195FF57AB7A98527F2352EF346839E4C133EA9C680E3F66B9D084CA3F6B97B47
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1311,7 +1311,7 @@ class NonconformanceController extends ComponentController {
     }
 
     canClickDone () {
-        if( (this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && this.domain.getNcData().ncRecord.modLinkFrom == 'NC') || (this.domain.previousState && (this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc")) ) {
+        if( (this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && this.domain.getNcData().ncRecord.modLinkFrom == 'NC') || (this.domain.previousState && ( (this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc"))) ) {
             return true;
         } else {
             return false;

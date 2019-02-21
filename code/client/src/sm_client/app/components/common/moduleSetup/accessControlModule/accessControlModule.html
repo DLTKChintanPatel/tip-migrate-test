@@ -23,7 +23,28 @@
                         <label>{{ vm.vari[0].ALLOW_TO_SCHEDULE_AND_APPROVE_RECORDS_FOR_PURGE }}</label>
                     </div>
                 </div>
-                <div class="row">
+                <!-- <div class="row equal-margin">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border"><b> {{vm.vari[0].PERSONNEL_MASTER_AND_CLASS_SCHEDULING_VIEW_EDIT_ALLOWANCES}} </b></legend>
+                            <div class="row equal-margin">
+                                <div class="col-sm-4">
+                                    <label><input type="radio" ng-model="vm.accessControl.personnelAccess" ng-value="0" />{{
+                                        vm.vari[0].ALLOW_ONLY_LOGIN_PERSONNEL_ID }}</label>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label><input type="radio" ng-model="vm.accessControl.personnelAccess" ng-value="1" />{{
+                                        vm.vari[0].ALLOW_ONLY_DEPARTMENT }}</label>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label><input type="radio" ng-model="vm.accessControl.personnelAccess" ng-value="2" />{{
+                                        vm.vari[0].NO_RESTRICTION }}</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div> -->
+                <div class="row equal-margin">
                     <div class="col-sm-6 text-right">
                         <button id="okButton" type="button" class="btn btn-primary" ng-click="vm.performUpdate()" ng-attr-title="{{vm.vari[0].OK}}">{{ vm.vari[0].OK }}</button>
                     </div>
