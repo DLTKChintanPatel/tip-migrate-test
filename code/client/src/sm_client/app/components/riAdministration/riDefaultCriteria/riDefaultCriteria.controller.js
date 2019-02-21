@@ -1,4 +1,4 @@
-// LINT_TAG BD01C2FE22C14F97553056A9EE3E45C9533483CFF0C70781EF9D13437A709CA6
+// LINT_TAG 4C4E3515769F59B72448AD1D2284E8EEFDA6B03801B13932F36D8A122BD977FC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -158,6 +158,7 @@ class RiDefaultCriteriaController extends ComponentController {
         let self = this;
         this.dataLoading = true;
         if ( this.critRecord ) {
+            this.accountabilityValues = {"": "", "Characteristic": "C", "Process": "P"};
             this.critRecord.isInstTextRevised = "F";
             this.critDate = this.frmtDateToDate( this.critRecord.critDate );
             this.dateExpires = this.critRecord.dateExpires ? this.frmtDateToDate( this.critRecord.dateExpires ) : null;
