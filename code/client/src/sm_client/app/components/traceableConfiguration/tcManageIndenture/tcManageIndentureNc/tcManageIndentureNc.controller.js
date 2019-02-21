@@ -1,8 +1,9 @@
+// LINT_TAG D63D47E6F2ACF2D959979EC98030C5C8472FF00E0B700AABF99CCAA1CCD49DCB
 'use strict';
 import $log from 'hlog';
 import TcManageIndentureController from '../tcManageIndenture.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring , gridDoubleClick} from '../../../grid/grid.controller';
 
 class TcManageIndentureNcController extends TcManageIndentureController {
     constructor (tcManageIndentureNcService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout ) {
@@ -35,8 +36,18 @@ class TcManageIndentureNcController extends TcManageIndentureController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
+            if (gridDoubleClick(e)) {
+                self.rowClicked(e.data);
+            }
         };
         return gridConfig;
+    }
+
+    rowClicked(data){
+        let params = {
+            "ncsn": data.ncsn
+        }
+        state.go('app.nonconformance.ncidentification', params);
     }
 
     getTcNcListGridColumns(lang){

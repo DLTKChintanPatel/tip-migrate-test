@@ -113,6 +113,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     editProfile(query) {
         this.queryData = query;
+        angular.element("#menuItemBuWarningYesNoModal").modal("show");
     }
 
     testConnection() {
@@ -120,19 +121,23 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             "dbConnUrl": "jdbc:oracle:thin:@ora12c:1521:ORA12C",
             "schemaName": "dev_710",
             "schemaPassword": "dev_710"
-        }
+        };
+
         this.dataService.testDbConnection(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element("#menuItemBuWarningModal").modal("show")
-            }
-            else {
+            } else {
                 angular.element("#menuItemBuWarningYesNoModal").modal("hide");
                 this.getInterfaceProfile();
             }
         })
     }
 
+    redirectTo(to, query) {
+        let params = query;
+        this.$state.go('app.configurationinterface.log', {'listData': params, 'agentData': null});
+    }
 
 }
 

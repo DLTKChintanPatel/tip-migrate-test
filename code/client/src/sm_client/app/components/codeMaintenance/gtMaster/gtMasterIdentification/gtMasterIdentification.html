@@ -1,311 +1,108 @@
-  <div class="white-bk" style="padding:20px">
- 
-   <!--                 <div class="row">
-                        <div class="col-md-6">
-                            <div class="col-md-12">
-                                <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE}}">{{vm.vari[0].TOOL_TYPE}}</label>
-                                    <input type="text" maxlength="" class="form-control" ng-model="vm.record.toolNum"
-                                        capitalize="true" ng-disabled="vm.isToolNumDisabled" id="toolNum">
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
-                                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.stockRoom"
-                                    disabled="true" id="stockRoom">
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}">{{vm.vari[0].TOOL_NUMBER}}</label>
-                                    <input type="text" class="form-control  has-feedback" ng-model="vm.record.toolNumDesc"
-                                    ng-disabled="vm.domain.screenIsViewOnly">
-                                    <span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
-                                    class="form-control-feedback">
-                                    <i class="fa fa-ellipsis-v"></i>
-                                </span>
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                                    <select class="form-control" ng-model="vm.record.toolNumDesc" ng-change="vm.domain.recordIsEdited()"
-                                    ng-options="item for item in vm.validationTypes">
-                                    <option value="{{item}}">{{item}}</option>
-                                </select>
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
-                                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.location"
-                                        id="location">
-                                    <br>
-                                        <select class="form-control" ng-model="vm.record.categoryValidate" ng-change="vm.domain.recordIsEdited()"
-                                        ng-options="item for item in vm.validationTypes">
-                                        <option value="{{item}}">{{item}}</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="col-md-12">
-                                <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_COMMENTS}}">{{vm.vari[0].LOCATION_COMMENTS}}</label>
-                                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.locationCmnts"
-                                        id="locationCmnts">
-                                </div>
-                            </div>
-
-                            <div class="col-md-12">
-                                <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_IDENTITY}}">{{vm.vari[0].TOOL_IDENTITY}}</label>
-                                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.gaugeIdentity"
-                                        id="gaugeIdentity">
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                                    <select class="form-control" ng-model="vm.record.partNumber" ng-change="vm.domain.recordIsEdited()"
-                                    ng-options="item for item in vm.validationTypes">
-                                    <option value="{{item}}">{{item}}</option>
-                                </select>
-                                <span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
-                                class="form-control-feedback">
-                                <i class="fa fa-ellipsis-v"></i>
-                            </span>
-
-
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_DESCRITION }}">{{vm.vari[0].PART_DESCRITION }}</label>
-                                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.partDesc"
-                                        id="partDesc">
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
-                                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.partRevision"
-                                        id="partRevision">
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}">{{vm.vari[0].CATEGORY_CODE}}</label>
-                                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.category"
-                                        id="category">
-                                        <br>
-                                        <select class="form-control" ng-model="vm.record.categoryValidate" ng-change="vm.domain.recordIsEdited()"
-                                        ng-options="item for item in vm.validationTypes">
-                                        <option value="{{item}}">{{item}}</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MODEL_NUMBER}}">{{vm.vari[0].MODEL_NUMBER}}</label>
-                                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.modelNum"
-                                        id="modelNum">
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RANGE}}">{{vm.vari[0].RANGE}}</label>
-                                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.rangeNum"
-                                        id="rangeNum">
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUBDIVIDED }}">{{vm.vari[0].SUBDIVIDED }}</label>
-                                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.subdivided"
-                                        id="subdivided">
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ACCURACY }}">{{vm.vari[0].ACCURACY }}</label>
-                                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.accuracy"
-                                        id="accuracy">
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FIXED_ASSET_NUMBER}}">{{vm.vari[0].FIXED_ASSET_NUMBER}}</label>
-                                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.fixedAssetNumber"
-                                        id="fixedAssetNumber">
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FIRMWARE_REVISION}}">{{vm.vari[0].FIRMWARE_REVISION}}</label>
-                                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.firmwareRevision"
-                                        id="firmwareRevision">
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLACED_IN_SERVICE}}">{{vm.vari[0].PLACED_IN_SERVICE}}</label>
-                                    <input type="date" maxlength="20" class="form-control" ng-model="vm.record.dateService"
-                                        id="dateService">
-                                </div>
-                            </div>
-                
-                 
-                            <div class="col-md-12">
-                                <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SKILL_LEVEL }}">{{vm.vari[0].SKILL_LEVEL }}</label>
-                                    <input type="text" class="form-control  has-feedback" ng-model="vm.record.skillLevel"
-                                    ng-disabled="vm.domain.screenIsViewOnly">
-                                    <span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
-                                    class="form-control-feedback">
-                                    <i class="fa fa-ellipsis-v"></i>
-                                </span>
-                                </div>
-                            </div>
-                
-                
-                
-                        
-                        </div>
-                        <!-- Right col-->
-                        <div class="col-md-6">
-                            <!-- TOOL_TYPE -->
-                            <!-- <fieldset class="scheduler-border form-group"> -->
-                                <!-- <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].LOCATION_CONTACTS}}">{{vm.vari[0].LOCATION_CONTACTS}}</legend> -->
-                                <div class="col-md-12">
-                                    <div class="equal-margin has-feedback form-group">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CMS_NUMBER}}">{{vm.vari[0].CMS_NUMBER}}</label>
-                                        <input type="text" maxlength="20" class="form-control" ng-model="vm.record.cmsNumber"
-                                            id="cmsNumber">
-                                    </div>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="equal-margin has-feedback form-group">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_NUMBER_COST }}">{{vm.vari[0].TOOL_NUMBER_COST }}</label>
-                                        <input type="text" maxlength="20" class="form-control" ng-model="vm.record.toolNumCost"
-                                            id="toolNumCost">
-                                    </div>
-                                </div>
-                
-                            <!-- </fieldset> -->
-                            <!-- INVENTORY -->
-                            <!-- <fieldset class="scheduler-border form-group">
-                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].WEAR_TOLERANCE}}">{{vm.vari[0].WEAR_TOLERANCE}}</legend> -->
-                                <div class="col-md-12">
-                                    <div class="equal-margin has-feedback form-group">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WEAR_TOLERANCE}}">{{vm.vari[0].WEAR_TOLERANCE}}</label>
-                                        <input type="text" maxlength="20" class="form-control" ng-model="vm.record.wearTolerrance"
-                                            id="wearTolerrance">
-                                    </div>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="equal-margin has-feedback form-group">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MANUFACTURER }}">{{vm.vari[0].MANUFACTURER }}</label>
-                                        <input type="text" maxlength="20" class="form-control" ng-model="vm.record.manufacturer"
-                                            id="manufacturer">
-                                    </div>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="equal-margin has-feedback form-group">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MANUFACTURER_SERIAL_NUMBER }}">{{vm.vari[0].MANUFACTURER_SERIAL_NUMBER }}</label>
-                                        <input type="text" maxlength="20" class="form-control" ng-model="vm.record.manufacturerSn"
-                                            id="manufacturerSn">
-                                    </div>
-                                </div>
-                           
-                                    <div class="col-md-12">
-                                        <div class="equal-margin has-feedback form-group">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].USED_ON }}">{{vm.vari[0].USED_ON }}</label>
-                                            <input type="text" maxlength="20" class="form-control" ng-model="vm.record.associatedTo"
-                                                id="associatedTo">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="equal-margin has-feedback form-group">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ENVIRONMENT_NUMBER }}">{{vm.vari[0].ENVIRONMENT_NUMBER}}</label>
-                                            <input type="text" maxlength="20" class="form-control" ng-model="vm.record.environmentNum"
-                                                id="environmentNum">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="equal-margin has-feedback form-group">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_DELINQUENCY_NOTICE_SENT }}">{{vm.vari[0].DATE_DELINQUENCY_NOTICE_SENT }}</label>
-                                            <input type="date" maxlength="20" class="form-control" ng-model="vm.record.delinqNoticeDate"
-                                                id="delinqNoticeDate">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="equal-margin has-feedback form-group">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DELINQUENCY_NOTICE_SENT  }}">{{vm.vari[0].DELINQUENCY_NOTICE_SENT  }}</label>
-                                            <input type="text" maxlength="20" class="form-control" ng-model="vm.record.delinqNoticeSent"
-                                                id="delinqNoticeSent">
-                                        </div>
-                                    </div>
-                
-                                 
-                            
-                            <fieldset class="scheduler-border form-group">
-                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION_HISTORY}}">{{vm.vari[0].REVISION_HISTORY}}</legend>
-                                    <div class="col-md-12">
-                                        <div class="equal-margin has-feedback form-group">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY  }}">{{vm.vari[0].REVISED_BY  }}</label>
-                                            <input type="text" maxlength="20" class="form-control" ng-model="vm.record.whoModified"
-                                                id="whoModified">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="equal-margin has-feedback form-group">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED  }}">{{vm.vari[0].DATE_REVISED  }}</label>
-                                            <input type="date" maxlength="20" class="form-control" ng-model="vm.record.dateModified"
-                                                id="dateModified">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="equal-margin has-feedback form-group">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION  }}">{{vm.vari[0].REVISION  }}</label>
-                                            <input type="text" maxlength="20" class="form-control" ng-model="vm.record.toolNumRev"
-                                                id="toolNumRev">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="equal-margin has-feedback form-group">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL  }}">{{vm.vari[0].AUDIT_TRAIL  }}</label>
-                                            <input type="text" maxlength="20" class="form-control" ng-model="vm.record.auditTrail"
-                                                id="auditTrail">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="equal-margin has-feedback form-group">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DELINQUENCY_NOTICE_SENT  }}">{{vm.vari[0].DELINQUENCY_NOTICE_SENT  }}</label>
-                                            <input type="text" maxlength="20" class="form-control" ng-model="vm.record.delinqNoticeSent"
-                                                id="delinqNoticeSent">
-                                        </div>
-                                    </div>
-                                </fieldset>  
-                                <div class="col-md-12">
-                                    <div class="equal-margin has-feedback form-group">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TEST_STATION_NUMBER  }}">{{vm.vari[0].TEST_STATION_NUMBER  }}</label>
-                                        <input type="text" maxlength="20" class="form-control" ng-model="vm.record.testStationNum"
-                                            id="testStationNum">
-                                    </div>
-                                </div>
-                        </div>
-                    </div>  -->
+<div class="white-bk" style="padding:20px">
+    <div id="GTMasterIdentificationParentId" class="white-bk">
+        <tipadminuidrawer ng-show="vm.isFromGtUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsNCDrawer"
+            elements-array="vm.NCDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+        <div>
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
+                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.criticalView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
-                <div class="modal" id="warningMessGTMasterIdentification" tabindex="-1" role="dialog" data-backdrop="static">
-                    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-                        <div class="modal-content">
-                            <div class="modal-body">
-                                {{vm.warningMessage}}
-                            </div>
-                            <div class="modal-footer">
-                                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-                            </div>
-                        </div>
-                    </div>
+                <div style="clear: both;"></div>
+            </div>
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsPoDetailView" ng-model="vm.poDetailView">
+                <b>{{vm.vari[0].PURCHASE_ORDER_DETAILS}}</b><br /><br />
+                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.poDetailView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
+                <div style="clear: both;"></div>
+            </div>
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsContractView" ng-model="vm.contractView">
+                <b>{{vm.vari[0].CONTRACT}}</b><br /><br />
+                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.contractView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsInventoryView" ng-model="vm.inventoryView">
+                <b>{{vm.vari[0].INVENTORY}}</b><br /><br />
+                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.inventoryView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCommentsView" ng-model="vm.commentsView">
+                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.commentsView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsRevisionHistoryView" ng-model="vm.revisionHistoryView">
+                <b>{{vm.vari[0].REVISION_HISTORY}}</b><br /><br />
+                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.revisionHistoryView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromGtUIConfig && vm.userData.isWebAdmin"></div>
+        <div class="fixed-footer-button" ng-show="vm.isFromGtUIConfig && vm.userData.isWebAdmin">
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal" id="warningMessGTMasterIdentification" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"
+                    ng-click="vm.warningClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Yes/No Warning Model -->
+<div class="modal2 fade" id="warningMessYesNoGtIdent" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()">
+                    <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div>
+                </button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()">
+                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--Saving Confirmation-->
+<div class="modal" id="warnOnUnSavedData" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" style="margin-top: 200px;width:700px;height:500px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].SERIAL_SELECT_WARNING }} {{vm.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE}}">
+                {{vm.warningMessage}}
+                <br />
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.changeState()"
+                    ng-attr-title="{{vm.vari[0].YES}}">
+                    <div class="fixed-length" style="width: 35px;">{{vm.vari[0].YES}}</div>
+                </button>
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="" ng-attr-title="{{vm.vari[0].NO}}">
+                    <div class="fixed-length" style="width: 35px;">{{vm.vari[0].NO}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

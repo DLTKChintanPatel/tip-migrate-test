@@ -1,4 +1,4 @@
-// LINT_TAG DC6D2DAB15AD4C5B7FF5EAF9A70F2D2A697A23AE2E2E06381B633F51D51994F3
+// LINT_TAG 7E8CF3E38AB56EA1F3F8C0C9C1DA22B3E6D7741A30A5ED982C612430DAEFCB3A
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -32,7 +32,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             self.changeSelectedRow();
         });
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.receivingInspectionListData.slice(),
+            store: this.domain.receivingInspectionListData ? this.domain.receivingInspectionListData.slice() : [],
             paginate: false
         });
         this.receivingInspectionGridConfig = this.getListGridConfig(this);
@@ -123,9 +123,9 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
-                    self.receivingInspectionRowData = e.component.getSelectedRowsData(0)[0];
+                    let receivingInspectionRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.receivingInspectionRowData) {
-                        this.domain.currentSelectedRI = self.receivingInspectionRowData
+                        this.domain.currentSelectedRI = receivingInspectionRowData
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();

@@ -1,4 +1,4 @@
-// LINT_TAG 1031E3440AAA7E38962A715F40DDBD3353347DB5AFAEC1814E13136C68D7E0A2
+// LINT_TAG 5F94E0CC2FE39C9CCDD9ABA5A14BF04D4D51E25D8472F5190D2639F3B827CBF3
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -60,11 +60,11 @@ class GTMasterPropertyRecordController extends GTMasterController {
         } );
         
         $scope.$on( '$stateChangeStart', function ( event ) {
-            if ( self.domain.recordEdited ) {
-                event.preventDefault();
-                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                angular.element('#warningMessGTMasterIdentification').modal('show');
-            }
+            // if ( self.domain.recordEdited ) {
+            //     event.preventDefault();
+            //     self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+            //     angular.element('#warningMessGTMasterIdentification').modal('show');
+            // }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );

@@ -7,27 +7,27 @@
                     <legend class="scheduler-border">{{vm.vari[0].SAMPLING_RELATION}}</legend>
                     <div class="row equal-margin">
                         <div class="col-sm-6">
-                            <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.autoSampKeyRel" value="S"
+                            <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.autoSampKeyRel" value="S"
                                     ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
                                 vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE }}</label>
                         </div>
                         <div class="col-sm-6">
-                            <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.autoSampKeyRel" value="M"
+                            <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.autoSampKeyRel" value="M"
                                     ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
                                 vm.vari[0].PART_NUMBER_TO_MANUFACTURER }}</label>
                         </div>
                         <div class="col-sm-6">
-                            <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.autoSampKeyRel" value="B"
+                            <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.autoSampKeyRel" value="B"
                                     ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
                                 vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE_TO_MANUFACTURER }}</label>
                         </div>
                         <div class="col-sm-6">
-                            <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.autoSampKeyRel" value="O"
+                            <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.autoSampKeyRel" value="O"
                                     ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
                                 vm.vari[0].MANUFACTURER_ONLY }}</label>
                         </div>
                         <div class="col-sm-6">
-                            <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.autoSampKeyRel" value="F"
+                            <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.autoSampKeyRel" value="F"
                                     ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
                                 vm.vari[0].PART_FAMILY_TO_SUPPLIERSITE_CODE }}</label>
                         </div>
@@ -39,7 +39,7 @@
                     <div class="col-md-12">
                         <div>
                             <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.insertAutoSamp" />
+                                ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.insertAutoSamp" />
                             {{vm.vari[0].ALLOW_INSERT_OF_A_NEW_RECORD_FROM_WITHIN_AN_INSPECTION}}</label>
                         </div>
                     </div>
@@ -48,7 +48,7 @@
                     <div class="col-md-12">
                         <div>
                             <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.allowAllNcSamp" />
+                                ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.allowAllNcSamp" />
                             {{vm.vari[0].ALLOW_NCS_NO_LINKED_TO_RI_TO_BE_INCLUDED_IN_SAMPLING}}</label>
                         </div>
                     </div>
@@ -57,14 +57,14 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].SAMPLING_WILL_EVALUATE_NC_WITH_A_STATUS_GREATER_EQUAL}}</label>
-                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.ncStatusRate" class="form-control"
+                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.ncStatusRate" class="form-control"
                             ng-options="type for type in vm.ncStatusRateOptions"></select>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].DATE_LAST_CRON_RUN}}</label>
-                        <input type="date" ng-disabled="vm.isFieldDisabled()" ng-readonly="true" class="form-control"
+                        <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="true" class="form-control"
                             max-length="3" ng-model="vm.domain.currentSelectedRevision.autoSampRunDate" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
@@ -76,7 +76,7 @@
                         <div class="col-md-12">
                             <div>
                                 <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                    ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.activateSamplingOverride" />
+                                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activateSamplingOverride" />
                                 {{vm.vari[0].ACTIVATE_SAMPLE_SIZE__0_OVERRIDE_PROCESSING}}</label>
                             </div>
                         </div>

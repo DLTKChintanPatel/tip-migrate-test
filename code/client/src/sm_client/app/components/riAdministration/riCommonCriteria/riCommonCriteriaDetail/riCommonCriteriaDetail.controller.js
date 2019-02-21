@@ -1,4 +1,4 @@
-// LINT_TAG A1B337FC3B760E944DE6B95133A9BA4E0CC4FCF0DC10BC3A9CA83D390DC05F01
+// LINT_TAG 743BD0C2D15A168EAFCF93A254D863C7A126119D3EF633150FDFDABEAF28BDB
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -154,7 +154,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     loadDataOnScreen () {
         let self = this;
         this.dataLoading = true;
-        this.accountabilityArray = ["","C","P"];
+        this.accountabilityValues = {"": "", "Characteristic": "C", "Process": "P"};
         this.gdtPrimaryList = ["~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";" ,"[", "]", "\\"];
         // this.critRecord = this.domain.modifiedCritRecord ? angular.copy( this.domain.modifiedCritRecord ) : angular.copy( this.domain.selectedListRow );
         if ( this.domain.selectedListRow ) {

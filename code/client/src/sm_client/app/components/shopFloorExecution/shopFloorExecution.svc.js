@@ -1,4 +1,4 @@
-// LINT_TAG D2EF7E225C9BF66690B477657B945437A8E489894EA5547952A83684133EDA8B
+// LINT_TAG 2584AB880491D48E8B1F98C1647BD71157CAEFF2F66DC17A730624AF4761B77E
 'use strict';
 import $log from 'hlog';
 
@@ -303,7 +303,7 @@ class ShopFloorExecutionService {
                     if (options.data.traceBySerialNumber === 'T') {
                         container.css('background-color', '#3693F8');
                     }
-                }
+                },
             },
             {
                 "alignment": 'center',
@@ -315,7 +315,7 @@ class ShopFloorExecutionService {
                     if (options.data.traceByLotCode === 'T') {
                         container.css('background-color', '#3693F8');
                     }
-                }
+                },
             },
             {
                 "alignment": 'center',
