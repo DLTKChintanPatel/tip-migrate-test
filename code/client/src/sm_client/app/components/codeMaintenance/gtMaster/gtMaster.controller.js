@@ -1,4 +1,4 @@
-// LINT_TAG 3CE79A69C3475F1058DA32E1EB829E217A032124BD84DC2415B2EB4ACEF00B0C
+// LINT_TAG 8298CB3F98DBFB9B80D31CB4FA45CD1AF0B701CA6B735195FCE4A1FB6E46919C
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -366,7 +366,7 @@ class GTMasterController extends CodeMaintenanceController {
             gtMasterParams.contractAuthDate = this.dateToFrmtDate(gtMasterParams.contractAuthDate);
             gtMasterParams.contractPostDate = this.dateToFrmtDate(gtMasterParams.contractPostDate);
             gtMasterParams.invDate = this.frmtDateDetailedToDate(gtMasterParams.invDate, true);
-            gtMasterParams.invRefDocDate = this.frmtDateDetailedToDate(gtMasterParams.invRefDocDate, true);
+            gtMasterParams.invRefDocDate = this.dateToFrmtDate(gtMasterParams.invRefDocDate, true);
             gtMasterParams.invPostDate = this.frmtDateDetailedToDate(gtMasterParams.invPostDate, true);
             gtMasterParams.dateService = this.dateToFrmtDate(gtMasterParams.dateService);
             gtMasterParams.dateService = this.dateToFrmtDate(gtMasterParams.dateService);
@@ -384,9 +384,22 @@ class GTMasterController extends CodeMaintenanceController {
                         $log.info('Received: ', data);
                         let message = data.data.message;
                         if (message) {
-                            this.handleValidationErrors(message);
+                            if(message == "DUPLICATE_GTMASTER") {
+                                this.focusId = 'toolNum';
+                                angular.element('#warningMessGTMasterIdentification').modal('show');
+                            } else {
+                                this.handleValidationErrors(message);
+                            }
                         } else {
                             this.domain.gtMaster = data.data;
+                            this.domain.currentSelectedRecord = angular.copy(this.domain.gtMaster);
+                            this.domain.gtMasterOrig = angular.copy(this.domain.gtMaster);
+                            if ( this.domain.newRecord == true ) {
+                                this.domain.originalGridData.push( this.domain.gtMaster );
+                                this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                            } else {
+                                this.domain.originalGridData[this.domain.currentRecordIndex] = this.domain.gtMaster;
+                            }
                             //Reset the flags
                             this.domain.saveCancel();
                             this.segmentScope.$broadcast('RECORD_CHANGED');

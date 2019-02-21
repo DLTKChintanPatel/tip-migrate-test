@@ -1,4 +1,4 @@
-// LINT_TAG BDD5AE0108DEE1CA3BFFDAF4BD44E5FA55AAD0CFD9CCED4139630B01B7909E6C
+// LINT_TAG 4E6B42BD96105809851C07923A1FE1A8B7EEBA516FBF01DEF641647F576BBBD0
 'use strict';
 import $log from 'hlog';
 
@@ -34,6 +34,9 @@ class GTMasterDomain {
         this.commentUpdated = false;
         this.attachmentUpdated = false;
         this.saveDataDisable = true;
+        if( this.gtMaster ) {
+            this.gtMaster.isInitilized = false;
+        }
     }
 
     setGtType ( type ) {

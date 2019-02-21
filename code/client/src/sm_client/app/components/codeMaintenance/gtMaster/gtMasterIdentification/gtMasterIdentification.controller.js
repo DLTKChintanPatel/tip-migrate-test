@@ -1,4 +1,4 @@
-// LINT_TAG 7F1F18A051B037A07936C787FFB877F28050DF66BCDA3E19ED56324261E91DB7
+// LINT_TAG 5230A81A02438426778A901EF3F94C9E2F252935A215091395C620A6B59838E6
 'use strict';
 import GTMasterController from '../gtMaster.controller'
 import $log from 'hlog';
@@ -80,10 +80,9 @@ class GTMasterIdentificationController extends GTMasterController {
         //     this.isTraceBySerial = false;
         //     super.emptyHeaderInfo(this.parentScope);
         // }
-        this.record = {};
         if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
             this.domain.gtMaster = angular.copy(this.domain.currentSelectedRecord);
-        } else if(this.domain.currentSelectedRecord && this.domain.newRecord == true && (!this.domain.gtMaster || !this.domain.gtMaster.isInitilized)) {
+        } else if(this.domain.newRecord == true && (!this.domain.gtMaster || !this.domain.gtMaster.isInitilized)) {
             this.domain.gtMaster = {};
         } else if(this.domain.currentSelectedRecord && (this.domain.recordEdited == true || this.domain.newRecord == true)) {
             //Do nothing 
@@ -579,6 +578,12 @@ class GTMasterIdentificationController extends GTMasterController {
     }
 
     enableDisableFields() {
+        if(this.domain.newRecord) {
+            let isToolReadyOnly = (this.gtType && this.gtType.autoSequenceToolnumbers == "T" && this.gtType.forceAutoSequenceUse == "T")? "T" : "F";
+            this.setElementState("toolNum", isToolReadyOnly, "O", "T");
+        } else {
+            this.setElementState("toolNum", "T", "O", "T");
+        }
         // this.setElementState("chSummary", "F", "O", this.gtType.forceChSummary);
         // this.setElementState("customerNumber", "F", this.gtType.customerValidate, "F");
     }
@@ -626,7 +631,7 @@ class GTMasterIdentificationController extends GTMasterController {
 
     dataModified() {
         if (this.domain.gtMaster.toolNum && !this.dataLoading) {
-            this.domain.isGtMasterUpdating = true;
+            this.domain.recordIsEdited();
         }
     }
 
@@ -1169,7 +1174,7 @@ class GTMasterIdentificationController extends GTMasterController {
         this.inventoryView = [
             {
                 "id": "invDate",
-                "elementType": "date",
+                "elementType": "datetime",
                 "displayLabelID": "DATE_OF_INVENTORY",
                 "isVisible": true,
                 "drawRedBorder": false,
@@ -1180,7 +1185,7 @@ class GTMasterIdentificationController extends GTMasterController {
             },
             {
                 "id": "invPostDate",
-                "elementType": "date",
+                "elementType": "datetime",
                 "displayLabelID": "DATE_INVENTORY_POSTED",
                 "isVisible": true,
                 "drawRedBorder": false,
@@ -1462,23 +1467,23 @@ class GTMasterIdentificationController extends GTMasterController {
         if (this.domain.gtMaster) {
             switch (eventType) {
                 case "stateChange":
-                    if (event) {
+                    // if (event) {
                         //Need to show warning when user wants to navigate to different screen without creating a CH
-                        if (!this.isFromGtMasterUIConfig && !this.domain.gtMaster.toolNum && !this.continueWithoutSaving) {
-                            this.goingToStateWithoutSaving = super.getGoingToState();
-                            event.preventDefault();
-                            doLogout = false;
-                            this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                            angular.element('#warnOnUnSavedData').modal('show');
-                            break;
-                        }
-                    }
-                    super.cleanup();
-                    $log.info("goingtostate=", super.getGoingToState());
+                    //     if (!this.isFromGtMasterUIConfig && !this.domain.gtMaster.toolNum && !this.continueWithoutSaving) {
+                    //         this.goingToStateWithoutSaving = super.getGoingToState();
+                    //         event.preventDefault();
+                    //         doLogout = false;
+                    //         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                    //         angular.element('#warnOnUnSavedData').modal('show');
+                    //         break;
+                    //     }
+                    // }
+                    // super.cleanup();
+                    // $log.info("goingtostate=", super.getGoingToState());
                     // this.saveData();
-                    if ((!super.getGoingToState().includes("app.complainthandling") || super.getGoingToState().includes("app.complainthandling.chlist")) && this.domain.gtMaster && this.domain.gtMaster.toolNum) {
+                    // if ((!super.getGoingToState().includes("app.complainthandling") || super.getGoingToState().includes("app.complainthandling.chlist")) && this.domain.gtMaster && this.domain.gtMaster.toolNum) {
                         // super.unlockCh(this.domain.gtMaster.toolNum); //TODO
-                    }
+                    // }
                     doLogout = false;
                     break;
                 case "tip:download":
