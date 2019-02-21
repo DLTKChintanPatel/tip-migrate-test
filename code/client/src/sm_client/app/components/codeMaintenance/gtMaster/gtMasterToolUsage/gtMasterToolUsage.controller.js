@@ -1,9 +1,9 @@
-// LINT_TAG 6938F2745A97E6EE2FB258DCE2FFFB4C1E16480BE0CB320F0AD9BDD0D55306B4
+// LINT_TAG 389FB22A96291A19723CEFDA5D1448BB2B901A06E998CD4E713F6D4E8B39A174
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import { initGridStateStoring, getToolBarConfig } from './../../../grid/grid.controller';
 
 class GTMasterToolUsageController extends GTMasterController {
     constructor(gtMasterToolUsageService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, gtmasterservice) {
@@ -17,56 +17,49 @@ class GTMasterToolUsageController extends GTMasterController {
         this.gtMasterService = gtmasterservice;
         this.domain = gtmasterdomain;
 
-        this.gridListContainer = this.enums.GT_MASTER_LIST_GRID_CONTAINER;
-        this.gridListGenericName = this.enums.GT_MASTER_LIST_GENERIC_NAME;
-        this.gridListConfig = this.getListGridConfigs(this);
+        this.gridToolUsageListContainer = this.enums.GT_TOOL_USAGE_LIST_GRID_CONTAINER;
+        this.gridToolUsageListGenericName = this.enums.GT_TOOL_USAGE_LIST_GENERIC_NAME;
 
         let self = this;
 
-        this.routingListGridData = []
-        // if (this.domain.originalGridData) {
-        //     this.routingListGridData = this.domain.originalGridData;
-        // }
+        self.routingListGridData = [];
 
-        if (this.domain.currentSelectedRecord) {
-            let params={
-                toolNum:this.domain.currentSelectedRecord.toolNum,
-                businessUnit: this.userData.businessUnit
-            };
-            this.getgtMasterToolUsage(params)
-            .then(data=>{
-                if(data.message){
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessGTMasterQuery').modal('show');
-                }
-                else{
-                    this.domain.GTMasterToolUserData = data.gtMasterUsageList;
-                    this.domain.currentRecordIndex = null;
-                    this.domain.ToolUsagecurrentSelectedRecord = null;
-                    //this.navToListTab();
-                }
-            })
-            this.routingListGridData = this.domain.GTMasterToolUserData;
+        if (self.domain.currentSelectedRecord) {
+            self.getMasterToolUsageData();
         }
+        self.gridToolUsageListConfig = self.getToolUsageListGridConfigs();
         $scope.$on('RECORD_CHANGED', function () {
-            self.updateGridRow();
-        });
-        $scope.$on('DELETE_DATA', function () {
-            self.updateGridRow();
+            self.getMasterToolUsageData();
         });
 
     }
+    
     getgtMasterToolUsage(req){
         return this.dataService.getgtMasterToolUsage(req).then(result=>result.data)
     }
-    updateGridRow() {
-        let dataGrid = getGridInstance(this.gridListContainer);
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+
+    getMasterToolUsageData(){
+        let params={
+            toolNum:this.domain.currentSelectedRecord.toolNum,
+            businessUnit: this.userData.businessUnit
+        };
+        this.getgtMasterToolUsage(params)
+        .then(data=>{
+            if(data.message){
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#warningMessGTMasterQuery').modal('show');
+            }
+            else{
+                this.domain.GTMasterToolUserData = data.gtMasterUsageList;
+                this.routingListGridData = this.domain.GTMasterToolUserData;
+            }
+        })
     }
 
-    getListGridConfigs(self) {
+    getToolUsageListGridConfigs() {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.getToolUsageListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -75,40 +68,26 @@ class GTMasterToolUsageController extends GTMasterController {
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
-            if (self.domain.originalGridData.length > 0) {
-                if (keys.length == 0 && self.domain.currentSelectedRecord == null) {
+            if (self.routingListGridData.length > 0) {
+                if (keys.length == 0) {
                     e.component.selectRowsByIndexes(0);
-                    self.domain.currentRecordIndex = 0;
-                    self.domain.ToolUsagecurrentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
-                } else {
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.ToolUsagecurrentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
                 }
             }
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.ToolUsagecurrentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab();
-            } else {
-                this.domain.ToolUsagecurrentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            }
         };
-        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridToolUsageListContainer, self.gridToolUsageListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
+            getToolBarConfig(e, self, self.gridToolUsageListContainer, self.gridToolUsageListGenericName, self.gridToolUsageListConfig, self.vari[0]);
         };
         return gridConfig;
     }
 
-    getListGridColumns(lang) {
+    getToolUsageListGridColumns(lang) {
         let columns = [
             {
                 alignment: 'center',
