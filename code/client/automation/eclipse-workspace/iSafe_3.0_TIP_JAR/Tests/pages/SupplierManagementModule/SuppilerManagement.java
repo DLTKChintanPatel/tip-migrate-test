@@ -598,6 +598,23 @@ public class SuppilerManagement extends ApplicationKeywords {
 		}
 
 	}
-	
+	public void clickonAccessDropdownOption(String dropdownValue) {
+		String actualResult = null;
+		try {
+			
+				actualResult = "Dropdown Value#xpath=//select[@ng-model='vm.defaultAccessType']/option[@label='"+dropdownValue+"']";
+				if (isElementDisplayed(actualResult)) {
+					clickOn(actualResult);
+					testStepPassed(dropdownValue + " is Dropdown Option is clicked");
+				} else {
+					testStepFailed("The field is already contains some data");
+				}
+			
+		} catch (Exception e) {
+			testStepFailed("Validate dropdown functionality failed.ERROR :" + e.getClass());
+			e.printStackTrace();
+		}
+
+	}
 	
 }

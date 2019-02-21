@@ -37,6 +37,7 @@ public class SQM_35371_0442 extends ApplicationKeywords{
 		clickOnAccessControlTab("LogIn Id");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
+		
 		clickOnSideTab("Nonconformance");
 		clickOnModalTab("Nonconformance");	
 		supplierManagement.clickOnDropdownBox("-3");
@@ -54,7 +55,6 @@ public class SQM_35371_0442 extends ApplicationKeywords{
 		supplierMaster.retrieveColumnPositionINTable("Approved By",id);
 		supplierMaster.retrieveColumnPositionINTable("N/A",id);
 		supplierMaster.retrieveColumnPositionINTable("N/A Not Allowed",id);
-					
 		if(accessControl.testFailure || supplierMaster.testFailure) {
 			this.testFailure = true;
 		}

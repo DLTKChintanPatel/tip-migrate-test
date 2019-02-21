@@ -31,8 +31,11 @@ public class SM_REQN_1777 extends ApplicationKeywords{
 		supplierManagement = new SuppilerManagement(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
+		String dropdownOption=retrieve("dropdownOption");
+		String operation=retrieve("operation");
+		String value=retrieve("value");
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
+		clickOnAccessControlTab("LogIn Id");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
@@ -41,11 +44,8 @@ public class SM_REQN_1777 extends ApplicationKeywords{
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("SR");
 		clickOnTab("Menu Item Access");
-		//administration.clickonMenuItemAccessDropdownIcon("Access Type","Security Group","tab_identification","Form");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
+		supplierManagement.clickonAccessDropdownOption(dropdownOption);
 		clickOnButton("Default All");
-		//administration.scrollUpMenuItemAccess();
-		//.clickOnTabs("Menu Item Access");
 		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
@@ -55,17 +55,15 @@ public class SM_REQN_1777 extends ApplicationKeywords{
 		supplierManagement.selectDropdownValueinSuppilerManagement("-3","Supplier Number");
 		waitLoadingSpinExist();
 		supplierManagement.clickOnDropdownBox("-2");
-		supplierManagement.selectDropdownValueinSuppilerManagement("-2","Equals");
-		supplierMaster.enterTextData("vm.element.dataSource[vm.element.bindValue]", "1");
+		supplierManagement.selectDropdownValueinSuppilerManagement("-2","Which is not blank");
 		clickOnButton("Find");
 		waitLoadingSpinExist();
-		clickOnTab("Part Number");
-		supplierMaster.insertButton();
-		supplierMaster.verifyTableExist();
-
-
-
-						if(accessControl.testFailure || supplierMaster.testFailure || supplierManagement.testFailure) {
+		clickOnTab("Part Status");
+		supplierManagement.insertOrDeleteButton(operation);
+		supplierManagement.deleteYesNo(value);
+		waitTime(10);
+		supplierMaster.clickSaveButton();
+		if(accessControl.testFailure || supplierMaster.testFailure || supplierManagement.testFailure) {
 			this.testFailure = true;
 		}
 	}
