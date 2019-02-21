@@ -17,6 +17,8 @@ public class Nonconformance extends ApplicationKeywords {
 	private static final String yesButton = "Button Yes#xpath=//div[@id='infoMess']//div[@class='fixed-length ng-binding'][contains(text(),'Yes')]";
 	private static final String noButton = "Button No#xpath=//div[@id='infoMess']//div[@class='fixed-length ng-binding'][contains(text(),'No')]";
 	public static final String drp_nonConformanceCategory_SearchOptions="NonConformance Category Search Options Dropdown #xpath=(//div[@id='ncListNav']//div[contains(@*,'QBdropdownOper')]//select)[1]";
+	private static final String checkBox = "Check Box#xpath=//label[normalize-space()='Allow Creation of NC documents']//span[@class='dx-checkbox-icon']";
+	private static final String plusButton = "Button Plus#xpath=//button[@title='New' and @class='btn ng-scope']";
 	
 	public Nonconformance(BaseClass obj) {
 
@@ -157,6 +159,171 @@ public class Nonconformance extends ApplicationKeywords {
 		}
 
 	}
+
+	
+	public void verifyCreateNCDisabled() {
+		try {
+			WebElement checkBox1 = driver.findElement(By.xpath("//label[normalize-space()='Allow Creation of NC documents']//input"));
+			
+			String getCheckBox = checkBox1.getAttribute("value");
+			testStepInfo(getCheckBox);
+			if(getCheckBox.contains("true")) {
+				testStepInfo("Check Box is already selected");
+				clickOn(checkBox);
+				testStepInfo("Check box is selected");
+				JavascriptExecutor js = (JavascriptExecutor) driver;
+				WebElement scrollBar = driver
+						.findElement(By.xpath("//div[@id='nonConformanceModule']//button[@id='okButton']"));
+				js.executeScript("arguments[0].scrollIntoView(true);", scrollBar);
+				scrollBar.click();
+				clickOnSideTab("Nonconformance");
+				clickOnAccessControlTab("Nonconformance");
+				WebElement plus = findWebElement(plusButton);
+				String plsBtn = plus.getAttribute("disabled");
+				if(plsBtn.contains("true")) {
+					testStepPassed("Button is disabled");
+					
+				}
+					else {
+						testStepFailed("Button is enabled");
+					}
+				
+				
+			}else {
+				clickOn(checkBox);
+				JavascriptExecutor js = (JavascriptExecutor) driver;
+				WebElement scrollBar = driver
+						.findElement(By.xpath("//div[@id='nonConformanceModule']//button[@id='okButton']"));
+				js.executeScript("arguments[0].scrollIntoView(true);", scrollBar);
+				scrollBar.click();
+				
+				
+			}
+		} catch (Exception e) {
+			// TODO: handle exception
+		}
+	}
+	
+	public void verifyFieldsDisabled(String id) {
+		try {
+			String fieldXpath = "Field#xpath=//input[@id='"+id+"']";
+			String getAttributeField = getAttributeValue(fieldXpath, "readonly");
+			
+			
+			if(getAttributeField.equals("true")||getAttributeField.equals("readonly")) {
+				testStepPassed("The field is disabled");
+			}else
+				testStepFailed("The field is not disabled");
+			
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+	}
+	
+	public void verifySelectFieldsDisabled(String id) {
+		try {
+			String fieldXpath = "Field#xpath=//select[@id='"+id+"']";
+			String getAttributeDropdown = getAttributeValue(fieldXpath, "disabled");
+			
+			
+			if(getAttributeDropdown.equals("true")||getAttributeDropdown.equals("readonly")) {
+				testStepPassed("The field is disabled");
+			}else
+				testStepFailed("The field is not disabled");
+			
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+	}
+	
+	public void verifyTextareaFieldsDisabled(String id) {
+		try {
+			String fieldXpath = "Field#xpath=//textarea[@id='"+id+"']";
+			String getAttributeField = getAttributeValue(fieldXpath, "readonly");
+			testStepInfo(getAttributeField);
+			
+			if(getAttributeField.equals("true")||getAttributeField.equals("readonly"))
+			 {
+				testStepPassed("The field is disabled");
+			}else
+				testStepFailed("The field is not disabled");
+			
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+	}
+	
+	public void verifyMarkAsApprovePrompt() {
+		
+		try {
+			String popUpText = "Pop Up Text#xpath=//div[@id='markAsApproval']//div[@class='modal-body ng-binding']";
+		
+			if(isElementDisplayed(popUpText)) {
+				testStepPassed("Text are present");
+			}else {
+				testStepFailed("Text are not present");
+			}
+			
+			
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+
+public void addQueryDetails() {
+	try {
+		String radioButtonXpath = "Radio Button#xpath=//ncapprovals[@class='ng-scope ng-isolate-scope']//input[@value='apprGroup']";
+		
+		clickOn(radioButtonXpath);
+		
+		clickOnButton("Query");
+		clickOnNonconformanceExistingRow("Appr Grp", "MENG", "findAssigneeQueryResult");
+		String okButtonXpath = "Radio Button#xpath=//ncapprovals[@class='ng-scope ng-isolate-scope']//div[@id='findAssigneeModel']//div[@class='fixed-length ng-binding'][contains(text(),'Ok')]";
+		clickOn(okButtonXpath);
+		testStepPassed("Add requirement to the Approval tab successfully");
+	} catch (Exception e) {
+		testStepFailed("Add requirement to the Approval tab is failed:" + e.getMessage());
+		e.printStackTrace();
+	}
+}
+
+public void verifyDataAddedInGrid(String headerName, String expectedResult, String id) {
+	String actualResult = null;
+	int index = 1;
+	String table = "Table#xpath=//div[@id='"+id+"']";
+	try {
+		int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
+		List<WebElement> tableRows = getTableRows(table, tableRow);
+		if(!tableRows.isEmpty()) {
+			for (WebElement tableRow : tableRows) {
+				actualResult = tableRow.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+index+"]//td["+coloumnheaderIndex+"]")).getText();
+				if(actualResult.equals("")) {
+					JavascriptExecutor js = (JavascriptExecutor) driver;
+					WebElement scrollBar = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+index+"]//td["+coloumnheaderIndex+"]"));
+					js.executeScript("arguments[0].scrollIntoView();", scrollBar);
+				}
+				else if(actualResult.equals(expectedResult)){
+					testStepPassed("Data added to the grid successfully");
+					break;
+				}
+				else
+				{
+					index++;
+				}
+			}
+		}
+		else {
+			testStepFailed("No row may be present in grid containing table");
+		}
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+	}
+}
+
+
+
 
 	
 }
