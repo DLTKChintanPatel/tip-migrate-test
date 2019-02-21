@@ -128,7 +128,30 @@
         <exclude name="SM_REQN_1781"/>
         <exclude name="SM_REQ_469"/>
         <exclude name="SM_REQN_1564"/>
-        <include name="SQM_35371_0442"/>
+        <exclude name="SQM_35371_0442"/>
+        <exclude name="SM_REQN_519"/>
+        <exclude name="SM_REQN_520"/>
+        <exclude name="SM_REQN_522"/>
+        <exclude name="SM_REQN_558"/>
+        <exclude name="SM_REQN_559"/>
+        <exclude name="SM_REQN_561"/>
+        <exclude name="SM_REQ_457"/>
+        <exclude name="SM_REQN_514"/>
+        <exclude name="SM_REQN_2020"/>
+        <exclude name="SQM_35371_0431"/>
+        <exclude name="SQM_35371_0485"/>
+        <exclude name="SQM_35371_0471"/>
+        <exclude name="SQM_35371_0475"/>
+        <exclude name="SQM_35371_0476"/>
+        <exclude name="SQM_35371_0472"/>
+        <exclude name="SQM_35371_0473"/>
+        <exclude name="SQM_35371_0482"/>
+        <exclude name="SQM_35371_0483"/>
+        <exclude name="SQM_35371_0474"/>
+        <exclude name="SQM_35371_0477"/>
+        <exclude name="SQM_35371_0481"/>
+        <exclude name="SQM_35371_0507"/>
+        <include name="SQM_35371_0508"/>
       </methods>
     </classes>
   </test>
