@@ -393,9 +393,10 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
         if(!this.isTmSkillRelationByPersonnelViewOnly()){
             let datagrid = getGridInstance(this.tmSkillRelationListGridContainer);
             this.gridDataKey = datagrid.getKeyByRowIndex(index);
-            if(this.gridDataKey && !this.gridDataKey.gskillsToEmpPk)
-            angular.element("#skillLevelQuery").modal("show");
-            openSkillLevelFindForm(this);
+            if(this.gridDataKey && !this.gridDataKey.gskillsToEmpPk){
+                angular.element("#skillLevelQuery").modal("show");
+                openSkillLevelFindForm(this);
+            }
         }
     }
 

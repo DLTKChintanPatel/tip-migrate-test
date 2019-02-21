@@ -6597,10 +6597,16 @@ class DataService {
         return this.doPut('interface/testDbConnection', params);
     }
 
+    getMassDocReassignmentQueryList(params){
+        return this.doPut('getMassDocsReassignmentQueryResult', params);
+    }
     getAgentsInfo(params) {
         return this.doPut('interface/getAgentsInfo', params);
     }
 
+    updateMassRecReassignment(params){
+        return this.doPut('updateMassDocReassignment', params);
+    }
     getAgentServers() {
         return this.doPut('interface/getAgentServers');
     }

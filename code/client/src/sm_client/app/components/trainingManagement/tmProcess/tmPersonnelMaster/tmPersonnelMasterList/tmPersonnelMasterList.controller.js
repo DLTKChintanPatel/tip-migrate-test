@@ -16,6 +16,16 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.domain = tmpersonnelmasterdomain;
 
+        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
+            this.domain.viewOnly = false;
+        }else{
+            this.domain.viewOnly = true;
+        }
+
+        if($stateParams && $stateParams.module){
+            this.domain.module = $stateParams.module;
+        }
+
         this.gridListContainer = 'gridListContainer';
         this.gridListGenericName = 'tmBusinessUnitSchedulingGridList';
         this.gridListConfig = this.getListGridConfigs(this);
