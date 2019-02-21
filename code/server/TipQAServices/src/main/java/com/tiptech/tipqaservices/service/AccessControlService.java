@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdMassUpdateRequestDTO;
@@ -39,6 +40,8 @@ import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupRequest;
 import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessHistoryDTO;
+import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryRespObj;
+import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectAccessBusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectAccessLoginIdDTO;
@@ -64,6 +67,8 @@ import com.tiptech.tipqaservices.dto.AcIdsBumAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.AllBusinessUnitResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessResponseDTO;
+import com.tiptech.tipqaservices.dto.MassDocumentReassignRequestDTO;
+import com.tiptech.tipqaservices.dto.MassDocumentReassignmentUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SetDefaultLoginIdSupplierAccessRequestDTO;
@@ -77,6 +82,7 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.stereotype.Service;
 
 import javax.inject.Singleton;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.BeanUtils;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -107,6 +113,9 @@ public class AccessControlService {
 
     @Autowired
     private TmPersonnelDAO tmPersonnelDAO;
+    
+    @Autowired
+    private NonconformanceService nonconformanceService;
 
     public LoginIdQueryResponseDTO getLoginIdQueryResult(LoginIdQueryRequestDTO request) {
         LoginIdQueryResponseDTO response = new LoginIdQueryResponseDTO();
@@ -658,4 +667,31 @@ public class AccessControlService {
         tmPersonnelDAO.saveOrUpdateObject(tmPersonnelBumAudit);
     }
     
+    public MassDocReassignQueryResponseDTO getMassDocsReassignmentQueryResult(MassDocumentReassignRequestDTO request) throws Exception {
+        MassDocReassignQueryResponseDTO response = null;
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response = accessControlDAO.getMassDocReassignQueryResult(request.getSeqNumber(), request.getAssignedTo(), request.getAuthor(), request.getModuleList(), businessUnitList);
+        return response;
+    }
+    
+    public MassDocumentReassignmentUpdateRequestDTO updateMassDocsReassignment(MassDocumentReassignmentUpdateRequestDTO request) throws SQLException, Exception{
+        MassDocumentReassignmentUpdateRequestDTO response = new MassDocumentReassignmentUpdateRequestDTO();
+        List<MassDocReassignQueryRespObj> docList = request.getDocList();
+        if(!isNull(docList) && !docList.isEmpty() && (!isNullorEmpty(request.getNewAssignedTo()) || !isNullorEmpty(request.getNewAuthor()))){
+            BaseDTO baseResponse = null;
+            if(!isNullorEmpty(request.getNewAssignedTo())){
+                baseResponse = nonconformanceService.validateAssignToData(request.getNewAssignedTo());
+            }
+            else{
+                baseResponse = nonconformanceService.validateAssignToData(request.getNewAuthor());
+            }
+            if(!isNullorEmpty(baseResponse.getMessage())){
+                response.setMessage(baseResponse.getMessage());
+                return response;
+            }
+            accessControlDAO.updateMassRecReassignment(docList, request.getNewAssignedTo(), request.getNewAuthor(), userInfo.getLoginId());
+        }
+        response.setDocList(docList);
+        return response;
+    }
 }

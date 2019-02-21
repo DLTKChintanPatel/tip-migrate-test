@@ -15,6 +15,7 @@ public class AcPwadmin  extends DomainBase {
      private String businessUnit;
      private long alwFullOrLimitedLoginEdit;
      private String alwApprScheduleRecPurge;
+//     private Long personnelAccess;
 
     public AcPwadmin() {
         super();
@@ -27,6 +28,7 @@ public class AcPwadmin  extends DomainBase {
        this.businessUnit = businessUnit;
        this.alwFullOrLimitedLoginEdit = alwFullOrLimitedLoginEdit;
        this.alwApprScheduleRecPurge = alwApprScheduleRecPurge;
+//       this.personnelAccess = personnelAccess;
     }
     
    
@@ -66,6 +68,16 @@ public class AcPwadmin  extends DomainBase {
     public String getAlwApprScheduleRecPurge() {
         return alwApprScheduleRecPurge;
     }
+
+//    public Long getPersonnelAccess() {
+//        return personnelAccess;
+//    }
+//
+//    public void setPersonnelAccess(Long personnelAccess) {
+//        this.personnelAccess = personnelAccess;
+//    }
+    
+    
 
     @Override
     public String toString() {

@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.BaseVendorRate;
 import com.tiptech.tipqadatamodel.domain.SpQualitative;
 import com.tiptech.tipqadatamodel.domain.SpRatingResult;
 import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
+import com.tiptech.tipqadatamodel.domain.SprIdentification;
 import com.tiptech.tipqadatamodel.domain.SrVendorRate;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateActivity;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateCc;
@@ -23,6 +24,9 @@ import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TY
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -743,5 +747,16 @@ public class SupplierPerformanceDAO {
 //        query.executeUpdate();
 //    }
     
-
+    public SprIdentification getSprIdentificationRecord(long sprsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SprIdentification> criteria = builder.createQuery(SprIdentification.class);
+        Root<SprIdentification> root = criteria.from(SprIdentification.class);
+        criteria.select(root).where(
+                builder.equal(root.get("sprsn"), sprsn),
+                builder.equal(root.get("businessUnit"), businessUnit)
+        );
+        SprIdentification chRecord = session.createQuery(criteria).uniqueResult();
+        return chRecord;
+    }
 }
