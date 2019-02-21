@@ -442,7 +442,7 @@
                 <ul class="nav nav-tabs" role="tablist">
                     <!-- <li id="customElementsTab" ng-if="vm.domain.currentOperationInfo.operation.launchExternalType != 'S' && vm.enableCustomDataCapture"  role="presentation" class="tablinks" onclick="openTab(event, 'customElements')"> -->
                     <li id="customElementsTab" ng-if="vm.enableCustomDataCapture"  role="presentation" class="tablinks" onclick="openTab(event, 'customElements')">
-                        <a id="mtffresult" ng-attr-title="{{vm.vari[0].SHOP_DATA}}" class="inner_tab wrap-lablel " aria-controls="">
+                        <a id="mtffresult" ng-attr-title="{{vm.vari[0].DATA_COLLECTION}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].DATA_COLLECTION}}
                         </a>
                     </li>
@@ -524,15 +524,16 @@
                                 <button type="button" class="btn btn-primary" ng-click="vm.addTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">Add</button>
                             </div>
                         </div>
-                    <div class="row">
-                        <div class="col-sm-12" style="height: 300px">
-                            <tipgrid gridcontainer="vm.shopToolsGridContainer" gridconfig="vm.shopToolsGridConfig" results="vm.shopToolsGridData"></tipgrid>
+                        <div class="row">
+                            <div class="col-sm-12" style="height: 300px">
+                                <tipgrid gridcontainer="vm.shopToolsGridContainer" gridconfig="vm.shopToolsGridConfig" results="vm.shopToolsGridData"></tipgrid>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-offset-8 col-md-4">
-                            <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">{{vm.vari[0].DELETE_SELECTED_TOOLS}}</button>
-                            <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-offset-8 col-md-4">
+                                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">{{vm.vari[0].DELETE_SELECTED_TOOLS}}</button>
+                                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -542,8 +543,8 @@
                     </div>
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="pull-right" style="display:inline-block; margin-left:10px">
-                            <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveCustomElementsData()" ng-disabled="vm.sfeViewOnly"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.getSavedElementsData()" ng-disabled="vm.sfeViewOnly"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                            <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveCustomElementsData()" ng-disabled="vm.sfeViewOnly || !vm.isCustomElementEdited"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.cancelCustomElementsData()" ng-disabled="vm.sfeViewOnly || !vm.isCustomElementEdited"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
                         </div>
                     </div>
                     <div class="col-xs-12 col-sm-12 col-md-12">
@@ -557,22 +558,22 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-offset-8 col-md-4">
-                            <button type="button" class="btn btn-sm btn-primary pull-right" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                            <button type="button" class="btn btn-sm btn-primary pull-right" ng-click="vm.okShopDataCollection()">{{vm.vari[0].OK}}</button>
                         </div>
                     </div>
                 </div>
                 <div id="operationNotes" class="tabcontent" style="display: block;">
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="pull-right" style='display:inline-block; margin-left:10px'>
-                            <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveOperationData()" ng-disabled="vm.sfeViewOnly"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.getOperationNotesData()" ng-disabled="vm.sfeViewOnly"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                            <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveOperationData()" ng-disabled="vm.sfeViewOnly || !vm.isOperationNotesEdited"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.getOperationNotesData()" ng-disabled="vm.sfeViewOnly || !vm.isOperationNotesEdited"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
                         </div>
                     </div>
                     <br/>
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="row">
                             <div class="col-sm-12" id="resultInstructionsContainer">
-                                <textarea ng-readonly="vm.recordIsViewOnly" id="instructionsMemo" style="height: 400px" ng-model="vm.operationNotes.text" ng-click="" class="form-control textarea-smaller" ng-blur="vm.tabSaved = false" rows="3"></textarea>
+                                <textarea ng-readonly="vm.recordIsViewOnly" id="instructionsMemo" style="height: 400px" ng-model="vm.operationNotes.text" ng-change = "vm.operationNotesUpdated()" class="form-control textarea-smaller" ng-blur="vm.tabSaved = false" rows="3"></textarea>
                             </div>
                         </div>
                         <div class="row">
@@ -583,7 +584,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-offset-8 col-md-4">
-                            <button type="button" class="btn btn-sm btn-primary pull-right" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                            <button type="button" class="btn btn-sm btn-primary pull-right" ng-click="vm.okShopDataCollection()">{{vm.vari[0].OK}}</button>
                         </div>
                     </div>
                 </div>

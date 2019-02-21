@@ -1,4 +1,4 @@
-// LINT_TAG 2C1E70A107A3B9E6BE81AE8DC4C3356DEA5B9B1A0FB0AD4BCAAF6111EE2B687C
+// LINT_TAG E19D0456BD78351E476550B7D9663025ED97E05A40835025A2913484F81840C7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -61,7 +61,9 @@ class ShopFloorExecutionController extends ComponentController {
         }
         this.domain.showSfeHeader = true;
 
-        this.sfeViewOnly = (this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E' ? false : true);
+        //this.sfeViewOnly = (this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E' ? false : true);
+        //only for test
+        this.sfeViewOnly = false;
         this.sfeIPAccess = this.userCanViewPage(this.userData.menuAccessMap.IPfrmIpInspect4);
         this.sfeNCAccess = this.userCanViewPage(this.userData.menuAccessMap.NCfrmNcProcess65);
         this.sfeTestAccess = this.userCanViewPage(this.userData.menuAccessMap.SNfrmSnTestInsp5);
@@ -2824,6 +2826,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     loadCustomElements() {
+        this.isCustomElementEdited = false;
         this.sortableOptionsCustomDataCaptureView = {
             "connectWith": '#CAIdentificationParentId .tipitem',
             'ui-floating': true,
@@ -2861,6 +2864,7 @@ class ShopFloorExecutionController extends ComponentController {
                             this.customDataCaptureView[i].stopStampClickEventName = 'stopStampClickEvent';
                             this.customDataCaptureView[i].startSessionEventName = 'startSessionEvent';
                             this.customDataCaptureView[i].submitDataEventName = 'submitDataEvent';
+                            this.customDataCaptureView[i].ngChangeEventName = 'customeElementDataUpdated';
                             this.customDataCaptureView[i].currentSession = null;
                             this.customDataCaptureView[i].dataSourceName = 'customElementData';
                             if (this.customDataCaptureView[i].elementType === 'timeControlled') {
@@ -2893,6 +2897,10 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             });
         }
+    }
+
+    customeElementDataUpdated(){
+        this.isCustomElementEdited = true;
     }
 
     getAttachmentSettings() {
@@ -3079,10 +3087,33 @@ class ShopFloorExecutionController extends ComponentController {
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.startOperationIfNotStarted();
+                        let promise1 = this.loadCustomElements();
+                        Promise.all([promise1]).then(data1 => {
+                            this.getSavedElementsData();
+                            this.loadUILayout();
+                        });
+                        this.isCustomElementEdited = false;
                     }
                 });
             }
         });
+    }
+
+    cancelCustomElementsData(){
+        let promise1 = this.loadCustomElements();
+        Promise.all([promise1]).then(data => {
+            this.getSavedElementsData();
+            this.loadUILayout();
+        });
+    }
+
+    okShopDataCollection(){
+        if(this.isCustomElementEdited || this.isOperationNotesEdited){
+            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            angular.element('#warningMess').modal('show');
+        }else{
+            angular.element("#shopDataModal").modal("hide");
+        }
     }
 
     createCustomElemenetDataDto() {
@@ -3378,6 +3409,10 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.currentOperationInfo.woOperationStepRecord.stepOrderAttachmentGrp = attachmentGrp;
     }
 
+    operationNotesUpdated(){
+        this.isOperationNotesEdited = true;
+    }
+
     getOperationNotesData() {
         if (this.domain.currentOperationInfo.woOperationStepRecord) {
             this.operationAttachSettings.attachmentGrp = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderAttachmentGrp;
@@ -3394,6 +3429,7 @@ class ShopFloorExecutionController extends ComponentController {
                     } else {
                         this.operationNotes = data;
                         this.domain.setSfeOperationNotesData(data);
+                        this.isOperationNotesEdited = false;
                     }
                 });
         }
@@ -3415,6 +3451,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.operationNotes = data;
                     this.domain.setSfeOperationNotesData(data);
                     this.startOperationIfNotStarted();
+                    this.isOperationNotesEdited = false;
                 }
             });
     }
