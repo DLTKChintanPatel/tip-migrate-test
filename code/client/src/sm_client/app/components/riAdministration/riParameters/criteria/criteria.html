@@ -7,7 +7,7 @@
                     <div class="col-md-12">
                         <div><label>
                             <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.useDefIfnoCrit" />
+                                ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.useDefIfnoCrit" />
                             {{vm.vari[0].USE_DEFAULT_CRITERIA_IF_NONE_IS_ON_FILE_FOR_A_PART_NUMBER}}</label>
                         </div>
                     </div>
@@ -29,7 +29,7 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].AUTO_FILL_RECEIVING_CRITERIA_WITH_MATCHING_SOURCE_INSPECTION_CRITERIA}}</label>
-                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.autofillRcvrCrit" class="form-control"
+                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.autofillRcvrCrit" class="form-control"
                             ng-options="type for type in vm.autofillRcvrCritOptions"></select>
                     </div>
                 </div>
@@ -37,7 +37,7 @@
                     <div class="col-md-12">
                         <div><label>
                             <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.statusRequired" />
+                                ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.statusRequired" />
                             {{vm.vari[0].REQUIRE_CRITERIA_STATUS_TO_BE_FILLED_IN_BEFORE_COMPLETING_INSPECTION}}</label>
                         </div>
                     </div>
@@ -45,21 +45,21 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].REQUIRE_TEXT_TO_BE_ENTERED_IN_RESULT_FIELD}}</label>
-                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.reqResultText" class="form-control"
+                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.reqResultText" class="form-control"
                             ng-options="type for type in vm.reqResultTextOptions"></select>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].REQUIRE_PASS_OR_FAIL_TOTAL_TO_BE_GREATER_THAN_OR_EQUAL_TO_THE_RECOMMENDED_SAMPLE_SIZE}}</label>
-                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.reqPassFail" class="form-control"
+                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.reqPassFail" class="form-control"
                             ng-options="type for type in vm.reqPassFailOptions"></select>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].ALLOW_PASS_OR_FAIL_QUANTITY_EDIT_AFTER_MEASUREMENT_RESULTS_ARE_ENTERED}}</label>
-                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.alwPfEdAftMeas" class="form-control"
+                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.alwPfEdAftMeas" class="form-control"
                             ng-options="type for type in vm.alwPfEdAftMeasOptions"></select>
                     </div>
                 </div>
@@ -68,7 +68,7 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].USE_CERTIFICATION_FROM}}</label>
-                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.useSupOrPnCert" class="form-control"
+                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.useSupOrPnCert" class="form-control"
                             ng-options="type for type in vm.useSupOrPnCertOptions"></select>
                     </div>
                 </div>
@@ -76,7 +76,7 @@
                     <div class="col-md-12">
                         <div><label>
                             <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.requireSerialMeasurements" />
+                                ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.requireSerialMeasurements" />
                             {{vm.vari[0].REQUIRE_ENTERING_SERIAL_NUMBERS_WHEN_RECORDING_MEASUREMENTS_ON_SERIALIZED_INSPECTIONS}}</label>
                         </div>
                     </div>
@@ -85,7 +85,7 @@
                     <div class="col-md-12">
                         <div><label>
                             <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.ignoreCritCert" />
+                                ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.ignoreCritCert" />
                             {{vm.vari[0].IGNORE_CRITERIA_APPLIES_TO_CERTIFIED_FLAG_WHEN_PERFORMING_SOURCE_INSPECTION}}</label>
                         </div>
                     </div>
@@ -94,7 +94,7 @@
                     <div class="col-md-12">
                         <div><label>
                             <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.activatePlanningCheck" />
+                                ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activatePlanningCheck" />
                             {{vm.vari[0].UPDATE_RI_PLANNING_REQUIRED_FOR_ITEM_MASTER_WHEN_CRITERIA_RELATIONS_CHANGE}}</label>
                         </div>
                     </div>
@@ -102,32 +102,32 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].SET_DEFAULT_CRITERIA_STATUS}}</label>
-                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.dfltCritStatus" class="form-control"
+                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.dfltCritStatus" class="form-control"
                             ng-options="type for type in vm.dfltCritStatusOptions"></select>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].DISPLAY_ORDER_OF_SPECIFIC_CRITERIA}}</label>
-                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.specGrpOrd" class="form-control" ng-options="type for type in vm.specGrpOrdOptions"></select>
+                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.specGrpOrd" class="form-control" ng-options="type for type in vm.specGrpOrdOptions"></select>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].DISPLAY_ORDER_OF_COMMODITY_CRITERIA}}</label>
-                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.commGrpOrd" class="form-control" ng-options="type for type in vm.commGrpOrdOptions"></select>
+                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.commGrpOrd" class="form-control" ng-options="type for type in vm.commGrpOrdOptions"></select>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].DISPLAY_ORDER_OF_PART_GROUP_CRITERIA}}</label>
-                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.pgrpGrpOrd" class="form-control" ng-options="type for type in vm.pgrpGrpOrdOptions"></select>
+                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.pgrpGrpOrd" class="form-control" ng-options="type for type in vm.pgrpGrpOrdOptions"></select>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].DISPLAY_ORDER_OF_CLAUSE_ID_CRITERIA}}</label>
-                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.clauseGrpOrd" class="form-control"
+                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.clauseGrpOrd" class="form-control"
                             ng-options="type for type in vm.clauseGrpOrdOptions"></select>
                     </div>
                 </div>
@@ -141,7 +141,7 @@
                         <div class="col-md-12">
                             <div><label>
                                 <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                    ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.reqCritApproval" />
+                                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.reqCritApproval" />
                                 {{vm.vari[0].REQUIRE_APPROVAL_OF_CRITERIA_CHANGES_PRIOR_TO_USE_IN_PROCESSING_INSPECTIONS}}</label>
                             </div>
                         </div>
@@ -150,7 +150,7 @@
                         <div class="col-md-12">
                             <div><label>
                                 <input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.reqCritApproval == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                                    ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.reqApprovalDiff" />
+                                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.reqApprovalDiff" />
                                 {{vm.vari[0].REQUIRE_REVISED_BY_AND_APPROVED_BY_USERS_TO_BE_DIFFERENT}}</label>
                             </div>
                         </div>

@@ -1,4 +1,4 @@
-// LINT_TAG E1EF4A23FDC6239A9F99061B591C899C505C94B1BFC8C43BDEFF09E2D908BF8C
+// LINT_TAG 66E77814158F2261C8F9DA09CAC0BE55F8F4CF862C89FA53AEA18E9C27A2805
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2190,13 +2190,13 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('DMfrmDmProcess646'),
                                         "name": lang.DOCUMENT_MANAGEMENT,
-                                        "url": "app.documentmanagement.dmlist",
+                                        "url": "app.documentmanagement.dmprocess.dmlist",
                                         "accessType": this.userData.menuAccessMap.DMfrmDmProcess646 ? this.userData.menuAccessMap.DMfrmDmProcess646.accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('DMfrmDMSessionVars646'),
                                         "name": lang.SESSION_VARIABLES,
-                                        "url": "app.sessionvariables",
+                                        "url": "app.documentmanagement.sessionvariables",
                                         "accessType": this.userData.menuAccessMap.DMfrmDMSessionVars646 ? this.userData.menuAccessMap.DMfrmDMSessionVars646.accessType : "N"
                                     }
                                 ]

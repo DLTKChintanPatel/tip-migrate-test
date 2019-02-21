@@ -1,9 +1,13 @@
-// LINT_TAG 8F079DADC1CFB02C593A1431A8E480B6C3F86FD19BAFEFDDF26382E977AD8B8E
+// LINT_TAG 9C08885B12E67293E5346E9121B82F5C927D5D60A08AA9877758EC778928BC86
 'use strict';
 
 class DefaultService {
     constructor(dataService) {
         this.dataService = dataService;
+    }
+
+    getAqlSampleList(request){
+        return this.dataService.getAqlSampleList(request).then(result => result.data);
     }
 
     static factory(dataService) {
