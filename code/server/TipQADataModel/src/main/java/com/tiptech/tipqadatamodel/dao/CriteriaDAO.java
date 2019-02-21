@@ -1041,7 +1041,7 @@ public class CriteriaDAO extends BaseDAO{
         return response;
     } 
     
-    public List<IpCommCrit> queryIpCommonCriteriaList(List<String> businessUnits, String critCode, String skillLevel, String defectLocation, String referenceLocation, Date critDate, String whoModified, String critStatus, String approvedBy, String completedBy, Date dateApproved, Date dateCompleted, boolean requireRevision){
+    public List<IpCommCrit> queryIpCommonCriteriaList(List<String> businessUnits, String critCode, String skillLevel, String defectLocation, String referenceLocation, Date critDate, String whoModified, String critStatus, String approvedBy, String completedBy, Date dateApproved, Date dateCompleted,String classification, String critDesc, boolean prvntIfPriorCritIncmp,  boolean requireRevision){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpCommCrit.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
@@ -1057,6 +1057,20 @@ public class CriteriaDAO extends BaseDAO{
                cr.add(Restrictions.like("skillLevel", skillLevel));
            }else{
                cr.add(Restrictions.eq("skillLevel", skillLevel));
+           }
+        }
+        if(!isNullorEmpty(classification)){
+           if(classification.contains("%") || classification.contains("_")){
+               cr.add(Restrictions.like("classification", classification));
+           }else{
+               cr.add(Restrictions.eq("classification", classification));
+           }
+        }
+        if(!isNullorEmpty(critDesc)){
+           if(critDesc.contains("%") || critDesc.contains("_")){
+               cr.add(Restrictions.like("critDesc", critDesc));
+           }else{
+               cr.add(Restrictions.eq("critDesc", critDesc));
            }
         }
         if(!isNullorEmpty(defectLocation)){
@@ -1110,6 +1124,9 @@ public class CriteriaDAO extends BaseDAO{
         }
         if(requireRevision) {
             cr.add(Restrictions.eq("requireRevision", "T"));
+        }
+        if(prvntIfPriorCritIncmp) {
+            cr.add(Restrictions.eq("prvntIfPriorCritIncmp", "T"));
         }
         List<IpCommCrit> response = cr.list();
         for(IpCommCrit entry : response) {

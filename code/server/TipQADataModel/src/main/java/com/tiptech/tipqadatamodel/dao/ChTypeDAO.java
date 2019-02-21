@@ -1,4 +1,4 @@
-// LINT_TAG F3B7E89F835CACE0186138C4B3292D89D2A4D05BB8C09C878F2E834D242B842D
+// LINT_TAG A06D996A54C77537F22B0B6582B8FEC50F47FDD2B0FAE3341EAB569F0D811BA6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,6 +81,26 @@ public class ChTypeDAO {
         }else{
             predicates.add(builder.equal(root.get("RStatus"), "A"));
         }
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<ChType> chTypeList = session.createQuery(criteria).getResultList();
+        return chTypeList;
+    }
+    
+    public List<ChType> getChTypeHistory(String chType, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChType> criteria = builder.createQuery(ChType.class);
+        Root<ChType> root = criteria.from(ChType.class);
+        List<Predicate> predicates = new ArrayList<>(2);
+        
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        
+        if(!isNullorEmpty(chType)) {
+            predicates.add(builder.like(root.get("chType"), chType));
+        }
+        
+        criteria.orderBy(builder.desc(root.get("typeRev")));
         
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<ChType> chTypeList = session.createQuery(criteria).getResultList();

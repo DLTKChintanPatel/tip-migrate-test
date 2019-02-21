@@ -841,7 +841,7 @@ public class LookupService {
     public FindFormIpCommonCriteriaResponseDTO queryIpCommonCriteriaList(QueryIpCommonCriteriaRequestDTO req) {
         FindFormIpCommonCriteriaResponseDTO response = new FindFormIpCommonCriteriaResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        List<IpCommCrit> commCritList = critieraDAO.queryIpCommonCriteriaList(businessUnits, req.getCritCode(), req.getSkillLevel(), req.getDefectLocation(), req.getReferenceLocation(), req.getCritDate(), req.getWhoModified(), req.getCritStatus(), req.getApprovedBy(), req.getCompletedBy(), req.getDateApproved(), req.getDateCompleted(), req.isRequireRevision());
+        List<IpCommCrit> commCritList = critieraDAO.queryIpCommonCriteriaList(businessUnits, req.getCritCode(), req.getSkillLevel(), req.getDefectLocation(), req.getReferenceLocation(), req.getCritDate(), req.getWhoModified(), req.getCritStatus(), req.getApprovedBy(), req.getCompletedBy(), req.getDateApproved(), req.getDateCompleted(), req.getClassification(), req.getCritDesc(), req.isPrvntIfPriorCritIncmp(), req.isRequireRevision());
         response.setCommonCriteriaList(commCritList);
         return response;
     }

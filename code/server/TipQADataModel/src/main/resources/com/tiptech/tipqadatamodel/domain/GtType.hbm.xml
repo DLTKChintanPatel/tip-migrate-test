@@ -692,5 +692,14 @@
     <property name="excludeManufacturerSn" type="string">
       <column length="1" name="EXCLUDE_MANUFACTURER_SN" not-null="true"/>
     </property>
+    <property name="ccPrimaryLocationContact" type="string">
+      <column length="1" name="CC_PRIMARY_LOCATION_CONTACT" not-null="true"/>
+    </property>
+    <property name="ccSecondaryLocationContact" type="string">
+      <column length="1" name="CC_SECONDARY_LOCATION_CONTACT" not-null="true"/>
+    </property>
+    <property name="ccAlternateLocationContact" type="string">
+      <column length="1" name="CC_ALTERNATE_LOCATION_CONTACT" not-null="true"/>
+    </property>
   </class>
 </hibernate-mapping>

@@ -1,4 +1,4 @@
-// LINT_TAG CD4865925642265AFD19569A998988B2980DE9B4707763B7ABBEE7BA4481D965
+// LINT_TAG 620194DBE41E39F6F6269FB753952D2588E11D6F05DED5A924A6A8DB4351B67A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1833,6 +1833,15 @@ public List<String> getPartsByDoc(long dmsn, String busUnit) {
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         DmDocument dmDocument =(DmDocument) session.createQuery(criteria).uniqueResult();
         return dmDocument;
+    }
+    
+    public List<DmDocumentToKeyword> getDmDocumentToKeywordList ( String businessUnit, long dmsn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria( DmDocumentToKeyword.class );
+        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        ca.add( Restrictions.eq( "dmsn", dmsn ) );
+        List<DmDocumentToKeyword> result = ca.list();
+        return result;
     }
 
 }

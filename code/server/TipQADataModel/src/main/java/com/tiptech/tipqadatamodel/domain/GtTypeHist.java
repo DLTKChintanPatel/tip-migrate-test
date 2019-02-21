@@ -1,4 +1,4 @@
-// LINT_TAG D62FA666E51CC7A137D95512647AD9862444F3CAC4EB69161B560F462A641AC5
+// LINT_TAG 8DA06EFBBCFB2947D3AD9903D4DFA544241B6C0D44C88CE578907258D97972CD
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -120,6 +120,9 @@ public class GtTypeHist  extends DomainBase {
      private String completedByValidate;
      private String excludeManufacturerSn;
      private Long gtTypePk;
+     private String ccPrimaryLocationContact;
+     private String ccSecondaryLocationContact;
+     private String ccAlternateLocationContact;
 
     public GtTypeHist() {
     }
@@ -1078,8 +1081,29 @@ public class GtTypeHist  extends DomainBase {
         this.gtTypePk = gtTypePk;
     }
 
+    public String getCcPrimaryLocationContact() {
+        return ccPrimaryLocationContact;
+    }
 
+    public void setCcPrimaryLocationContact(String ccPrimaryLocationContact) {
+        this.ccPrimaryLocationContact = ccPrimaryLocationContact;
+    }
 
+    public String getCcSecondaryLocationContact() {
+        return ccSecondaryLocationContact;
+    }
+
+    public void setCcSecondaryLocationContact(String ccSecondaryLocationContact) {
+        this.ccSecondaryLocationContact = ccSecondaryLocationContact;
+    }
+
+    public String getCcAlternateLocationContact() {
+        return ccAlternateLocationContact;
+    }
+
+    public void setCcAlternateLocationContact(String ccAlternateLocationContact) {
+        this.ccAlternateLocationContact = ccAlternateLocationContact;
+    }
 
 }
 

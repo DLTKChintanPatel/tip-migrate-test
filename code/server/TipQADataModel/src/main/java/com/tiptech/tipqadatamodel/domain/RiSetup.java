@@ -1,4 +1,4 @@
-// LINT_TAG 21508D04E68C8E0DEF1F42CE7353F88228B7CFE134F9927A1656C8CC0E8E5D64
+// LINT_TAG 4DED5F931C5220438E478D5E90A2F467C72DB1A4536E8BF51704B19DC616803A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -201,6 +201,11 @@ public class RiSetup  extends DomainBase {
      private String contractValidate;
      private String lockContractFld;
      private String appliesToSiContract;
+     private String hostOrgFaiExclusionList;
+     private String initMinorSampLvl1916;
+     private String initMajorSampLvl1916;
+     private Long riBadDays1916;
+     private Long riGoodDays1916;
 
     public RiSetup() {
         super();
@@ -1459,6 +1464,46 @@ public class RiSetup  extends DomainBase {
     
     public void setAppliesToSiContract(String appliesToSiContract) {
         this.appliesToSiContract = appliesToSiContract;
+    }
+
+    public String getHostOrgFaiExclusionList() {
+        return hostOrgFaiExclusionList;
+    }
+
+    public void setHostOrgFaiExclusionList(String hostOrgFaiExclusionList) {
+        this.hostOrgFaiExclusionList = hostOrgFaiExclusionList;
+    }
+
+    public String getInitMinorSampLvl1916() {
+        return initMinorSampLvl1916;
+    }
+
+    public void setInitMinorSampLvl1916(String initMinorSampLvl1916) {
+        this.initMinorSampLvl1916 = initMinorSampLvl1916;
+    }
+
+    public String getInitMajorSampLvl1916() {
+        return initMajorSampLvl1916;
+    }
+
+    public void setInitMajorSampLvl1916(String initMajorSampLvl1916) {
+        this.initMajorSampLvl1916 = initMajorSampLvl1916;
+    }
+
+    public Long getRiBadDays1916() {
+        return riBadDays1916;
+    }
+
+    public void setRiBadDays1916(Long riBadDays1916) {
+        this.riBadDays1916 = riBadDays1916;
+    }
+
+    public Long getRiGoodDays1916() {
+        return riGoodDays1916;
+    }
+
+    public void setRiGoodDays1916(Long riGoodDays1916) {
+        this.riGoodDays1916 = riGoodDays1916;
     }
 
 

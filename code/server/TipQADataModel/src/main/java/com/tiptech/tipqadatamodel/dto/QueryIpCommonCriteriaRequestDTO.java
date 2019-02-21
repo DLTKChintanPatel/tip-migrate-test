@@ -35,6 +35,9 @@ public class QueryIpCommonCriteriaRequestDTO extends BaseRequestDTO{
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateCompleted;
     private boolean requireRevision;
+    private String critDesc;
+    private String classification;
+    private boolean prvntIfPriorCritIncmp;
 
     public String getCritCode() {
         return critCode;
@@ -130,6 +133,30 @@ public class QueryIpCommonCriteriaRequestDTO extends BaseRequestDTO{
 
     public void setRequireRevision(boolean requireRevision) {
         this.requireRevision = requireRevision;
+    }
+
+    public String getCritDesc() {
+        return critDesc;
+    }
+
+    public void setCritDesc(String critDesc) {
+        this.critDesc = critDesc;
+    }
+
+    public String getClassification() {
+        return classification;
+    }
+
+    public void setClassification(String classification) {
+        this.classification = classification;
+    }
+
+    public boolean isPrvntIfPriorCritIncmp() {
+        return prvntIfPriorCritIncmp;
+    }
+
+    public void setPrvntIfPriorCritIncmp(boolean prvntIfPriorCritIncmp) {
+        this.prvntIfPriorCritIncmp = prvntIfPriorCritIncmp;
     }
     
     public boolean validate() throws Exception {

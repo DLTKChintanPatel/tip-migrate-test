@@ -1084,5 +1084,20 @@
     <property name="appliesToSiContract" type="string">
       <column length="1" name="APPLIES_TO_SI_CONTRACT" not-null="true"/>
     </property>
+    <property name="hostOrgFaiExclusionList" type="string">
+      <column length="200" name="HOST_ORG_FAI_EXCLUSION_LIST"/>
+    </property>
+    <property name="initMinorSampLvl1916" type="string">
+      <column length="8" name="INIT_MINOR_SAMP_LVL_1916"/>
+    </property>
+    <property name="initMajorSampLvl1916" type="string">
+      <column length="8" name="INIT_MAJOR_SAMP_LVL_1916"/>
+    </property>
+    <property name="riBadDays1916" type="java.lang.Long">
+      <column name="RI_BAD_DAYS_1916" precision="10" scale="0"/>
+    </property>
+    <property name="riGoodDays1916" type="java.lang.Long">
+      <column name="RI_GOOD_DAYS_1916" precision="10" scale="0"/>
+    </property>
   </class>
 </hibernate-mapping>
