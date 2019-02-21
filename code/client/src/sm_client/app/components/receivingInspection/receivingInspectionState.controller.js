@@ -1,4 +1,4 @@
-// LINT_TAG A8775DEC6D4A740D5884FD8AC228537090D2E52CA9E16857F5F145C168D40670
+// LINT_TAG A6EB8E787F39ED34BD58592DDC61A6DDDC9B09E04EBFD412BDDA84F992FAD4A1
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller'
@@ -289,7 +289,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     ekey = errors[key][1];
                     str = self.vari[0][ekey];
                     dkey = self.domain.displayLabelID[key];
-                    errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
+                    if(str) {
+                        errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
+                    } else {
+                        errorMsg += `${ekey}\n`.replace("%1%", self.vari[0][dkey]);
+                    }
                     if (self.domain.focusId == "") {
                         self.domain.focusId = key;
                     }

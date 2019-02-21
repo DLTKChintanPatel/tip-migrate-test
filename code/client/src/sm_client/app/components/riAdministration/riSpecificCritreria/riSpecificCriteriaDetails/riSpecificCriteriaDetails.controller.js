@@ -1,4 +1,4 @@
-// LINT_TAG 765CC0727F8650E7AAE1720F0F4ED1A6FC26F5F1AA44FC550CFC0F2ACF30FB50
+// LINT_TAG 68011ED345A92E2F504FA873BBA973BCFCE5FC18714122B75C598C85C6AF6620
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -208,7 +208,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.isToolNumberDisable = false;
         this.isScreenReadOnly = false;
         this.rispecificcriteriadomain.saveDataDisable = this.rispecificcriteriadomain.modifiedCritRecord ? false : true;
-        if ( this.rispecificcriteriadomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
+        if ( !this.critRecord || this.rispecificcriteriadomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
             $('#instructionsMemo').attr('contenteditable',!this.isScreenReadOnly);
             this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly
@@ -350,11 +350,24 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel" );
                 this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation" );
                 this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode" );
+                // if(this.critRecord && this.critRecord.planCode) {
+                //     this.getInspectionLevelListByPlanCode();
+                // }
                 deferred.resolve();
             }
         } );
         return deferred.promise;
     }
+
+    // getInspectionLevelListByPlanCode() {
+    //     let filteredLevelList = [];
+    //     for (let level of this.levelList) {
+    //         if (this.critRecord && level.planCode == this.critRecord.planCode) {
+    //             filteredLevelList.push(level);
+    //         }
+    //     }
+    //     this.generateElementArrayFromObjects(filteredLevelList, this.inspectionLevelList, "inspectionLevel");
+    // }
 
     classCodeChanged () {
         this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
@@ -380,6 +393,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         }
         this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
         this.getAqlSampleListByPlanCode();
+        // this.getInspectionLevelListByPlanCode();
         this.enableDisableBasedOnPlanCode();
         this.dependentListPopulateDefault();
         this.dataChanged();
@@ -719,6 +733,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         if ( this.critRecord.planCode ) {
             this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
             this.getAqlSampleListByPlanCode();
+            // this.getInspectionLevelListByPlanCode();
             this.enableDisableBasedOnPlanCode();
             this.dependentListPopulateDefault();
         }
