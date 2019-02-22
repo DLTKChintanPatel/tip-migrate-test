@@ -1,4 +1,4 @@
-// LINT_TAG 1BF59560A071BA5DA7835E6E49FF9EF9A02E16265A1B3D268A11A399E2765D8A
+// LINT_TAG 8F98F135E9167BA04F3A95EA74CC7A81EF01FBD84870B976A8B3E195D5593179
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -86,6 +86,7 @@ import com.tiptech.tipqadatamodel.dto.RiPriorityWithNamesDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiSpecificCriteriaHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.SaveMultipleRiSpecCritRequestDTO;
@@ -2508,7 +2509,7 @@ public class ReceivingInspectionService {
         boolean fail = !resultPair.isSuccessful;
 
         if(validationType == ValidationType.Lookup) {
-            fail = fail && warningsAccepted != null && !warningsAccepted.contains(name);
+            fail = fail && (isNull(warningsAccepted) || (warningsAccepted != null && !warningsAccepted.contains(name)));
         }
 
         String[] pair = {validationType.getText(), resultPair.getMessage()};
@@ -4740,5 +4741,9 @@ public class ReceivingInspectionService {
         return response;
     }
     
-    
+    public RiSpecCriteriaListResponseDTO getRiSpecificCriteriaHistory(RiSpecificCriteriaHistoryRequestDTO req) {
+        RiSpecCriteriaListResponseDTO response = new RiSpecCriteriaListResponseDTO();
+        response.setRiCriteriaRecords(riCriteriaDAO.getRiSpecificCriteriaHistory(req.getCritSn(), req.getBusinessUnit()));
+        return response;
+    }
 }

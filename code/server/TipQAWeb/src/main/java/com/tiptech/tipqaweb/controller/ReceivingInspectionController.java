@@ -1,4 +1,4 @@
-// LINT_TAG 8C2E8CE5288193B4726718CE047BEF88F7D36F4022EEADD6C00EF43F58D7F1F3
+// LINT_TAG F339BF78558D42E9D4D7CD9130284561C21691A54C846211CE4FA76C14F7D24B
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiSpecificCriteriaHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.SaveMultipleRiSpecCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateRiSpecCritRequestDTO;
@@ -155,6 +156,21 @@ public class ReceivingInspectionController {
         try {
             if(req != null && req.validate()) {
                 response = receivingInspectionService.getRiSpecCriteriaList(req);
+            }
+        } catch (Throwable e) {
+            response = new RiSpecCriteriaListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/getRiSpecificCriteriaHistory", method = RequestMethod.PUT)
+    public RiSpecCriteriaListResponseDTO getRiSpecificCriteriaHistory(@RequestBody RiSpecificCriteriaHistoryRequestDTO req) { 
+        RiSpecCriteriaListResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.getRiSpecificCriteriaHistory(req);
             }
         } catch (Throwable e) {
             response = new RiSpecCriteriaListResponseDTO();

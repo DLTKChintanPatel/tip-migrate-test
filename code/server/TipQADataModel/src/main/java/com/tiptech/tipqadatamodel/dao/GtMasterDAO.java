@@ -297,32 +297,25 @@ public class GtMasterDAO extends BaseDAO {
         GtMaster gtMaster = (GtMaster) cr.uniqueResult();
         return gtMaster;
     }
-
+     
     public void saveOrUpdateGtMaster(GtMaster gtMaster, boolean isNewRecord) {
-        Transaction transaction = null;
-        Session session = sessionFactory.openSession();
-        try {
-            transaction = session.beginTransaction();
-            transaction.setTimeout(1000);
+        Session session = sessionFactory.getCurrentSession();
+        saveOrUpdateGtMaster(session, gtMaster, isNewRecord);
+    }
 
-            if (isNewRecord) {
-                session.save(gtMaster);
-            } else {
-                session.update(gtMaster);
-            }
-            String[] excluded = {"gtMasterPk"};
-            GtMasterHist gtMasterHist = new GtMasterHist();
-            PropertyHelper.copyProperties(gtMaster, gtMasterHist, excluded);
-            session.save(gtMasterHist);
-
-            transaction.commit();
-        } catch (Exception e) {
-            if (transaction != null) {
-                transaction.rollback();
-            }
-            session.close();
-            throw e;
+    public void saveOrUpdateGtMaster(Session session, GtMaster gtMaster, boolean isNewRecord) {
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
         }
+        if (isNewRecord) {
+            session.save(gtMaster);
+        } else {
+            session.update(gtMaster);
+        }
+        String[] excluded = {"gtMasterPk"};
+        GtMasterHist gtMasterHist = new GtMasterHist();
+        PropertyHelper.copyProperties(gtMaster, gtMasterHist, excluded);
+        session.save(gtMasterHist);
     }
     
     public void gtMasterSelect(StringBuilder sql) {

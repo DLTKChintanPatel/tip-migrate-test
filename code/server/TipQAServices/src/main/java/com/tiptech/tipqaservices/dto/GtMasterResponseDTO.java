@@ -25,7 +25,6 @@ import java.util.List;
  */
 public class GtMasterResponseDTO extends BaseDTO {
 
-    private GtMaster gtMaster;
     private String toolNum;
     private String stockRoom;
     private String gtype;
@@ -118,8 +117,8 @@ public class GtMasterResponseDTO extends BaseDTO {
     @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
     private Date invDate;
     private String invRefDoc;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date invRefDocDate;
     @JsonSerialize(using = JsonDateDetailedSerializer.class)
     @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
@@ -1803,14 +1802,6 @@ public class GtMasterResponseDTO extends BaseDTO {
      */
     public void setPriority(Long priority) {
         this.priority = priority;
-    }
-
-    public GtMaster getGtMaster() {
-        return gtMaster;
-    }
-
-    public void setGtMaster(GtMaster gtMaster) {
-        this.gtMaster = gtMaster;
     }
 
     public List<CustomDataDTO> getAdditionalFields() {

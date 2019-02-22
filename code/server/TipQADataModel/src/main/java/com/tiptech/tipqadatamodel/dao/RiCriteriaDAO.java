@@ -1,4 +1,4 @@
-// LINT_TAG 103C88924EDCD83D1108759AEF33C4E50AB66CBC902F8265FE93CD985F9B06F2
+// LINT_TAG AE14623A052A40C9D13D71551DC7A1E617D3BA4944D99E41070B7A5D5ADC2C7A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
@@ -17,6 +17,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Order;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -204,6 +205,28 @@ public class RiCriteriaDAO extends BaseDAO{
 
     }
     
+    public List<RiCriteria> getRiSpecificCriteriaHistory(long critSn, String businessUnit){
+        List<RiCriteria> responseList = null;
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<RiCriteria> criteria = builder.createQuery(RiCriteria.class);
+            Root<RiCriteria> root = criteria.from(RiCriteria.class);
+            final List<Predicate> predicates = new ArrayList<>();
+            predicates.add(builder.equal(root.get("critSn"), critSn));
+            predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+            criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+            List<Order> orderList = new ArrayList<>();
+            orderList.add(builder.desc(root.get("critRev")));
+            criteria.orderBy(orderList);
+            responseList = session.createQuery(criteria).getResultList();
+        } catch (Exception ex) {
+            logger.error("Unable to load all fields from the database.", ex);
+        }
+
+        return responseList;
+
+    }
     
     public RiCriteria getRiSpecCriteriaMaxRevRecord(String critCode, String businessUnit){
         RiCriteria response = null;
