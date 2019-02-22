@@ -1,4 +1,4 @@
-// LINT_TAG DD170BB367802BCAA42332A6A695A0DD52FD9877A6AD2A038EC3B516DB621CB
+// LINT_TAG E6EBE4CEDDB9801F196A04223ACD4E1B68493343F6EF0EC98D29551E6F0F9C2F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6603,6 +6603,10 @@ class DataService {
 
     getAgentServers() {
         return this.doPut('interface/getAgentServers');
+    }
+
+    validateDocumentAttachment(params) {
+       return this.doPut('dm/validateFiles', params); 
     }
 
 

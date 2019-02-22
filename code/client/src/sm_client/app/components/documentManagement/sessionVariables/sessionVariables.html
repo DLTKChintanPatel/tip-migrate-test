@@ -5,7 +5,7 @@
                 <fieldset class="scheduler-border">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12 col-md-12" style="padding-left: 0;">
-                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isScreenReadOnly" ng-model="vm.sessionVar.enable">
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.canEdit" ng-model="vm.sessionVar.enable">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO }}">{{vm.vari[0].ENABLE_SESSION_VARIABLES}}</label>
                         </div>
                     </div>
@@ -17,8 +17,8 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DM_TYPE_SELECT }}">{{vm.vari[0].DM_TYPE_SELECT}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="vm.sessionVar.dmType">
-                            <span ng-click="vm.openDmTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                            <input type="text" ng-disabled="!vm.canEdit" class="form-control" ng-model="vm.sessionVar.dmType">
+                            <span ng-click="vm.openDmTypeFindForm()" ng-disabled="!vm.canEdit" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
@@ -36,14 +36,14 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-9 col-md-9 text-right">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO }}">{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO}}</label>
-                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.sessionVar.enableRev">
+                            <input type="checkbox" ng-disabled="!vm.canEdit" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.sessionVar.enableRev">
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-disabled="vm.sessionVar.enableRev == 'F'" ng-model="vm.sessionVar.initalRev">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
-                        <div class="col-sm-9 col-md-9 text-right">
+                        <div class="col-sm-12 col-md-12 text-right">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE }}">{{vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE}}</label>
                         </div>
                         <!-- <div class="col-sm-3 col-md-3" style="padding-left: 0;">
@@ -66,9 +66,17 @@
                             <select class="form-control" ng-options="" ng-model="" style="width:80px; display:inline"></select>
                         </div>
                     </div> -->
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-9 col-md-9 text-right">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TIME_UPDATED }}">{{vm.vari[0].TIME_UPDATED}}</label>
+                        </div>
+                        <div class="col-sm-3 col-md-3" style="padding-left: 0;">
+                            <input type="text" class="form-control" ng-model="vm.sessionVar.time" readonly>
+                        </div>
+                    </div>
                 </fieldset>
             </div>
-            <button class="btn btn-sm btn-primary pull-right" type="button" name="button"  ng-click="vm.updateSessionVars()">{{vm.vari[0].UPDATE_SESSION_VARS}}</button>
+            <button class="btn btn-sm btn-primary pull-right" ng-disabled="!vm.canEdit" type="button" name="button"  ng-click="vm.updateSessionVars()">{{vm.vari[0].UPDATE_SESSION_VARS}}</button>
         </div>
     </div>
 </div>
