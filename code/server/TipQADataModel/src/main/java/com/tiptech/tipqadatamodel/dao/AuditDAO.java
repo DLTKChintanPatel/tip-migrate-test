@@ -1186,6 +1186,14 @@ public class AuditDAO extends BaseDAO{
     
     public AmRecord getAmRecord(long amSn, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
+        AmRecord result = this.getAmRecord(session, amSn, businessUnit);
+        return result;
+    }
+    
+    public AmRecord getAmRecord(Session session, long amSn, String businessUnit){
+        if(session ==  null){
+            session = sessionFactory.getCurrentSession();
+        }
         Criteria cr = session.createCriteria(AmRecord.class);
         cr.add(Restrictions.eq("amsn", amSn));
 	cr.add(Restrictions.eq("RStatus", "A"));

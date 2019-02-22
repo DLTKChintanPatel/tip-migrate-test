@@ -907,6 +907,12 @@ public class DMDocumentDAO extends BaseDAO {
     }
 
     public DmDocument getupperLevelDocument ( String businessUnit, Long dmsn ) {
+        Session session = sessionFactory.getCurrentSession();
+        DmDocument dmDocument = this.getupperLevelDocument(session, businessUnit, dmsn);
+        return dmDocument;
+    }
+    
+    public DmDocument getupperLevelDocument ( Session session, String businessUnit, Long dmsn ) {
 
         StringBuilder sb = new StringBuilder( 200 );
         sb.append( "SELECT DM_DOCUMENT.*, \n" );
@@ -924,7 +930,9 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( " WHERE DMSN = :DMSN AND \n" );
         sb.append( "BUSINESS_UNIT = :BUSINESS_UNIT)" );
 
-        Session session = sessionFactory.getCurrentSession();
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
         SQLQuery query = session.createSQLQuery( sb.toString() );
         query.addEntity( DmDocument.class );
         query.setParameter( "BUSINESS_UNIT", businessUnit );

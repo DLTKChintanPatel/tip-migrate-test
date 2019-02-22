@@ -137,7 +137,7 @@ public class InfoDrilldownService {
                 
                 for (APPROVAL_GROUP_LOGIN_REL module : APPROVAL_GROUP_LOGIN_REL.values()) {
                     response.put(module.getValue() + "_EMAIL", "");
-                    approvalGroupToLogins = findpersonOrApprGrpDAO.getApprovalGroupToLogins(gApprGroups.getApprovalGroup(), module.getValue(), req.getBusinessUnit(), false, true);
+                    approvalGroupToLogins = findpersonOrApprGrpDAO.getApprovalGroupToLogins(null, gApprGroups.getApprovalGroup(), module.getValue(), req.getBusinessUnit(), false, true);
                     if (Objects.nonNull(approvalGroupToLogins)) {
                         for (ApprovalGroupToLoginDTO dto : approvalGroupToLogins) {
                             response.put(String.valueOf(response.size()), dto.getLoginId().concat(" - ").concat(dto.getFirstName().concat(" ").concat(dto.getLastName())));

@@ -1673,7 +1673,7 @@ public class SupplierMasterService {
                             if ( !"T".equals( item.getNotification() ) ) {
                                 continue;
                             }
-                            Set<String> tlog = approvalGroupService.getLoginIdsForNotification( MODULE_NAME.DM, EMAIL_TYPE.ASSIGN, buList, item.getApprovalGroup() );
+                            Set<String> tlog = approvalGroupService.getLoginIdsForNotification(null,  MODULE_NAME.DM, EMAIL_TYPE.ASSIGN, buList, item.getApprovalGroup() );
                             notifySet.addAll( tlog );
                         }
                         break;

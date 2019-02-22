@@ -968,7 +968,7 @@ public class DMDocumentService {
             dmDocument.setRevision(dmDocument.getRevision() + 1);
             DmDocument returnDmObject = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument);
         String dmsn = Long.toString(dmDocument.getDmsn()); // TODO
-        emailService.createEmailRecord(dmsn, "DM", returnDmObject.getWhoResp(), returnDmObject.getDmStatus(),
+        emailService.createEmailRecord(null,dmsn, "DM", returnDmObject.getWhoResp(), returnDmObject.getDmStatus(),
                                   userInfo.getLoginId(), dmDocument.getBusinessUnit(), null, null,
                                   null, returnDmObject.getNcsn(), 0, null,  null,
                                   null, null,  false,

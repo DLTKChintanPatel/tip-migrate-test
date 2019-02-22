@@ -102,6 +102,15 @@ public class BusinessUnitService {
         businessUnitList.add(gBusinessUnit.getParentBu());
         return businessUnitList;
     }
+    
+    public List<String> getBusinessUnitListWithSession(Session session, String childBusinessUnit){
+        
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnitWithSession(childBusinessUnit, session);
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(childBusinessUnit);
+        businessUnitList.add(gBusinessUnit.getParentBu());
+        return businessUnitList;
+    }
  
     public List<GBusinessUnit> getBusinessUnitFullList(String childBusinessUnit) {
         List<GBusinessUnit> buList;

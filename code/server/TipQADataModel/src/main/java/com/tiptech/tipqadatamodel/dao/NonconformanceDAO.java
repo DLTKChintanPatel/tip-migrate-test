@@ -266,13 +266,21 @@ public class NonconformanceDAO extends BaseDAO {
     
     public Nonconform getNonconformance(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        Nonconform ncRecord = this.getNonconformance(session, ncsn, businessUnit);
+        return ncRecord;
+    }
+    
+    public Nonconform getNonconformance(Session session, long ncsn, String businessUnit) {
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
         Criteria cr = session.createCriteria(Nonconform.class);
         cr.add(Restrictions.eq("ncsn", ncsn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         Nonconform ncRecord = (Nonconform)cr.uniqueResult();
         return ncRecord;
     }
-
+    
     public void saveNonconformance(Nonconform aNonconformance) throws IllegalAccessException, InvocationTargetException {
         writeNonconformance(aNonconformance, true);
     }

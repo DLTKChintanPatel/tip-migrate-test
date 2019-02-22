@@ -214,7 +214,7 @@ public class DMCategoryService {
 
         if (moduleName != null && emailType != null && buList != null && approvalGrpOrLoginId != null) {
 
-            List<GApprGroupsToLoginRel> approvalGroupsToLoginIdRelation = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(approvalGrpOrLoginId, buList, moduleName.toString(), null);
+            List<GApprGroupsToLoginRel> approvalGroupsToLoginIdRelation = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(null, approvalGrpOrLoginId, buList, moduleName.toString(), null);
             if (approvalGroupsToLoginIdRelation != null && approvalGroupsToLoginIdRelation.size() > 0) {
                 /**
                  * Logic to handle approval groups
