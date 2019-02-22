@@ -1,4 +1,4 @@
-// LINT_TAG 68011ED345A92E2F504FA873BBA973BCFCE5FC18714122B75C598C85C6AF6620
+// LINT_TAG 232173A12A80B9C43B54D769625980FCF825C79117FD5B5124E2245AE167431D
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -17,6 +17,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.rispecificcriteriadomain = rispecificcriteriadomain;
         this.workinstructiondomain = workinstructiondomain;
         this.riSpecificCriteriaDetailService = riSpecificCriteriaDetailService;
+        this.riSpecificCriteriaHistoryListGridContainer = this.enums.RI_SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
+        this.riSpecificCriteriaHistoryListGenericName = this.enums.RI_SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME;
+        this.riSpecificCriteriaHistoryListGridConfig = this.listGetGridConfig(this);
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
@@ -864,23 +867,22 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         return fieldValue
     }
 
-    openIpCriteriaHistory(){
+    openRiCriteriaHistory(){
         if(this.critRecord && this.critRecord.critSn > 0){
             let params ={
                 critSn: this.critRecord.critSn,
                 businessUnit: this.critRecord.businessUnit
             }
-            this.riSpecificCriteriaDetailService.getIpCriteriaHistory(params).then(data =>{
+            this.riSpecificCriteriaDetailService.getRiSpecificCriteriaHistory(params).then(data =>{
                 if(data.message){
                     this.warningMessage = data.message
                     angular.element("#specCriteriaDetailWarningModal").modal("show");
                 }
                 else{
                     angular.element("#criteriaAuditTrailModal").modal("show");
-                    this.riSpecificCriteriaHistoryListGridConfig = this.listGetGridConfig(this);
                     this.riSpecificCriteriaHistoryList = [];
-                    if(data.ipCriteriaHistList){
-                        this.riSpecificCriteriaHistoryList = data.ipCriteriaHistList
+                    if(data.riCriteriaRecords){
+                        this.riSpecificCriteriaHistoryList = data.riCriteriaRecords;
                     }
                 }
             })
@@ -896,9 +898,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
+            'editing.allowUpdating': 'vm.gridcanedit',
+            'editing.allowDeleting': 'vm.gridcanedit',
+            'editing.allowAdding':   'vm.gridcanedit',
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
