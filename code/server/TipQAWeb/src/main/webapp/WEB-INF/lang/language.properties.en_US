@@ -9402,3 +9402,4 @@ LOG = Log
 SCHEDULE = Schedule
 ALLOW_TYPE_OVER_OF_PART_REVISION = Allow Type Over of Part Revision
 RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO = The Recorded value is outside of the Minimum / Maximum Range %1%. Do you wish to continue?
+VARIABLE_IS_NOT_VALID = The %1% entered is not valid.
