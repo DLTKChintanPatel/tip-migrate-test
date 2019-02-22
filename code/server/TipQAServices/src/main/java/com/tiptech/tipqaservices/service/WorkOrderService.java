@@ -489,6 +489,7 @@ public class WorkOrderService {
         opStepReqDTO.setRouteRev(workOrder.getTemplateRouteRevUsed());
         opStepReqDTO.setRoutingSequenceId(workOrder.getTemplateRoutingSeqIdUsed());
         opStepReqDTO.setBusinessUnit(workOrder.getBusinessUnit());
+        opStepReqDTO.setRouteNumber(workOrder.getTemplateRouteNumberUsed());
         RoutingStepRelationResponseDTO opStepResponseDTO = routingCodeService.getRoutingStepRelation(opStepReqDTO);
         for(GRouteOperationSteps opSp : opStepResponseDTO.getOperationSteps()){
             GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();

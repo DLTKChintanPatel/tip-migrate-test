@@ -4089,6 +4089,7 @@ public class CommonCodeMaintService {
             gtMaster.setOwningDepartment(req.getOwningDepartment());
             gtMaster.setLocationCmnts(req.getLocationCmnts());
             gtMaster.setModelNum(req.getModelNum());
+            gtMaster.setOwningContract(req.getOwningContract());
             gtMaster.setRangeNum(req.getRangeNum());
             gtMaster.setWhoModified(whoModified);
             if(req.isIsNew()) {

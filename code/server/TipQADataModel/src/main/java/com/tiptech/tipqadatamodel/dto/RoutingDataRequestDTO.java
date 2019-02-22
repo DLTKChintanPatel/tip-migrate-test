@@ -13,6 +13,7 @@ public class RoutingDataRequestDTO extends BaseRequestDTO{
     private String routeCode;
     private String alternate;
     private Long routeRev;
+    private long routeNumber;
     private long routingSequenceId;
 
     public long getRoutingSequenceId() {
@@ -46,5 +47,14 @@ public class RoutingDataRequestDTO extends BaseRequestDTO{
     public void setRouteRev(Long routeRev) {
         this.routeRev = routeRev;
     }
+
+    public long getRouteNumber() {
+        return routeNumber;
+    }
+
+    public void setRouteNumber(long routeNumber) {
+        this.routeNumber = routeNumber;
+    }
+    
  
 }
