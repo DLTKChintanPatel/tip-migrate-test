@@ -1,4 +1,4 @@
-// LINT_TAG FA6DB3689BAAC74F1100D90B0947ACE227389F8512F25F8A4E1160D263E861F
+// LINT_TAG 53826ECAF0932CC74C72C40D2D387822ECB610B581F7664A2D2E6E4B2F6F6328
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5737,7 +5737,7 @@ class DataService {
         return this.doPut("gt/getGtStnRelation", params);
     }
     getgtMasterTestStation(params) {
-        return this.doPut("gt/getGtTestStation", params);
+        return this.doPut("gt/getGtTstStation", params);
     }
     listTransactionOut(params) {
         return this.doPut("cm/getOutTransactions", params);
