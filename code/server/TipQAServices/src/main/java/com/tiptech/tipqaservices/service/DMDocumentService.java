@@ -1,4 +1,4 @@
-// LINT_TAG 5D3209D08D3ED0DE0F84315C7D83626647CE731483D61F3E341D6E52D9764ED4
+// LINT_TAG F0EE21B7242745B06EA6386F82854994B74A0FF4FB8F11D386614F7BD1AFCBB2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,6 +66,7 @@ import com.tiptech.tipqadatamodel.dto.DmSupplierDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToAprovalsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToCatRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmValidateFilesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyNodeView;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyTreeView;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
@@ -1085,7 +1086,7 @@ public class DMDocumentService {
     
     public DmRecordGetResponseDTO getDmRecord(DmRecordGetRequestDTO req) {
         DmRecordGetResponseDTO response = new DmRecordGetResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         DmDocument dmRecord = new DmDocument();
         dmRecord = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), req.getRowBu());
         response.setDmRecord(dmRecord);
@@ -1150,6 +1151,16 @@ public class DMDocumentService {
                         req.getCommentText(), userInfo.getLoginId(), dmRecord.getBusinessUnit());
             }
 
+        }
+        return response;
+    }
+    
+    public BaseDTO validateFiles(DmValidateFilesRequestDTO req){
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<DmDocument> docList = dmDocumentDAO.getDmDocumentList(req.getAttachedDocuments(), req.getTypeCode(), businessUnits);
+        if(docList.size() > 0){
+            response.setMessage("ALREADY_EXISTING_DOCUMENT_TYPE");
         }
         return response;
     }
