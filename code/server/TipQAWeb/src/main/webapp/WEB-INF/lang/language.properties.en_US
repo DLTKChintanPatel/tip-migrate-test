@@ -7728,9 +7728,8 @@ OUT_STOCK_ROOM = Out Stock Room
 IN_STOCK_ROOM_LOCATION = In Stock Room Location
 IN_QUANTITY = In Quantity
 MAINTENANCE_DETAILS_NEEDED = Maintenance Details Needed
-
+DATE_NEXT_CAL_REQUIRED_ON_RECALCULATE_ASSET_STATUS = A Date Next Calibration Due is required when a Recalculate Asset Status is used
 MAINTENANCE_DETAILS_UPDATED = Maintenance Details Updated
-TOOL_STATUS = TOOL_STATUS
 LAST_ISSUED_TO_LOCATION_CODE = Last Issued To Location Code
 TRANSACTION_OUT = Transaction Out
 RI_MASTER_RELATION = RI Master Relation
