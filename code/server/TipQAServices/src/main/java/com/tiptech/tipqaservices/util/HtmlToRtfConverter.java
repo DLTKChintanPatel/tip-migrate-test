@@ -13,6 +13,7 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.security.InvalidParameterException;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.stereotype.Service;
@@ -40,6 +41,9 @@ public class HtmlToRtfConverter {
             InputStreamReader isr = new InputStreamReader(bais);
             pd4ml.render(isr, os);
             memoText = os.toString();
+            if(!isNull(memoText)){
+                memoText = memoText.replace("{\\title }", "");
+            }
             logger.debug("Converted RTF TEXT: " + memoText);
         }catch(Exception e){
             logger.error("Unexcepted exception while attempting to convert HTML to RTF for input text :"+memoText +"\n"+e.getMessage(), e);

@@ -934,31 +934,24 @@ public class GtTypeDOA extends BaseDAO {
         GtType response = (GtType) cr.uniqueResult();
         return response;
     }
+    
+    public void saveOrUpdateGtType(GtType gtType, boolean isNewRecord) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        saveOrUpdateGtType(session, gtType, isNewRecord);
+    }
    
-      public void saveOrUpdateGtType(GtType gtType, boolean isNewRecord) throws Exception {
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            if (isNewRecord) {
-                // set RStatus?
-                session.save(gtType);
-            } else {
-                session.update(gtType);
-            }
-            GtTypeHist gtTypeHist = new GtTypeHist();
-            copyProperties(gtType, gtTypeHist);
-            session.save(gtTypeHist);
-            tx.commit();
-            session.close();
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
+    public void saveOrUpdateGtType(Session session, GtType gtType, boolean isNewRecord) throws Exception {
+        if(session == null) {
+            session = sessionFactory.openSession();
         }
+        if (isNewRecord) {
+            session.save(gtType);
+        } else {
+            session.update(gtType);
+        }
+        GtTypeHist gtTypeHist = new GtTypeHist();
+        copyProperties(gtType, gtTypeHist);
+        session.save(gtTypeHist);
     }
     
 }

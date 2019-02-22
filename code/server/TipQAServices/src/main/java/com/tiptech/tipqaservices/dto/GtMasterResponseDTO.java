@@ -1,4 +1,4 @@
-// LINT_TAG DAA1D0E3AFEAEF5F8C9C4E3AA3491020067F83A02268F946455CD2D8AA94B2B0
+// LINT_TAG D402D005C1D2951C9C4425EFC710F7DBD7413441A21A59EDF836E5144C296E53
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,18 +12,19 @@ import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
-/**
+/**invDate
  *
  * @author SriHarsha
  */
 public class GtMasterResponseDTO extends BaseDTO {
 
-    private GtMaster gtMaster;
     private String toolNum;
     private String stockRoom;
     private String gtype;
@@ -112,15 +113,15 @@ public class GtMasterResponseDTO extends BaseDTO {
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date contractPostDate;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
     private Date invDate;
     private String invRefDoc;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date invRefDocDate;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
     private Date invPostDate;
     private String toolClass;
     private String unitOfMeasure;
@@ -1801,14 +1802,6 @@ public class GtMasterResponseDTO extends BaseDTO {
      */
     public void setPriority(Long priority) {
         this.priority = priority;
-    }
-
-    public GtMaster getGtMaster() {
-        return gtMaster;
-    }
-
-    public void setGtMaster(GtMaster gtMaster) {
-        this.gtMaster = gtMaster;
     }
 
     public List<CustomDataDTO> getAdditionalFields() {

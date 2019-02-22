@@ -1,4 +1,4 @@
-// LINT_TAG BB3631AF550020FC1B61A169316C538F156C96B434739722921C0A80BE8F7C04
+// LINT_TAG 8B165695F88D63B1A2E463CE5ABD7688ACA8FBBA9D26C8B56AAFC136814CF127
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4067,7 +4067,7 @@ public class InspectionService {
             }
             
             //create spc Criteria
-            if(ipCommonCriteria.getSpcCritSn() == -1) {
+            if (ipCommonCriteria.getSpcCritSn() != null && ipCommonCriteria.getSpcCritSn() == -1) {
                 SpcCommCrit spcCriteria = new SpcCommCrit();
                 String[] excluded = {"spcCommCritPk", "critSn", "instMtsn", "attachmentGrp", "critRev"};
                 copyProperties(ipCommonCriteria, spcCriteria, excluded);
@@ -4081,20 +4081,14 @@ public class InspectionService {
             
             ipCommonCriteria.setCritDate(dateUtils.getCurrentDBDate());
             ipCommonCriteria.setWhoModified(userInfo.getLoginId());
-            if(request.isIsCreating()){
-                ipCommonCriteria.setCritRev(new Long(1));
-                inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria);
-            }
-            else if(request.isIsUpdating()){
-                inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria);
-            }
-//            String[] excludedProperties = {"ndate", "isInstTextRevised","isVisibleAttachmentRevised","isDmTempAttachmentRevised","instAttachmentRevised","ipCriteriaPk","isPopupRevised"};
-//                    canSave = (PropertyHelper.isModified(fetchedNcline, updatesNcline, false, excludedProperties) ||
-//                            ("T".equalsIgnoreCase(ncline.getIsTextRevised()))  ||
-//                            ("T".equalsIgnoreCase(ncline.getIsAttachmentRevised())) ||
-//                            ("T".equalsIgnoreCase(ncline.getIsInvestTextRevised())) ||
-//                            ("T".equalsIgnoreCase(ncline.getIsInvestAttachmentRevised())));
             
+            if (request.isIsCreating()) {
+                ipCommonCriteria.setCritRev(1L);
+                inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria);
+            } else if(request.isIsUpdating()){
+                inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria);
+            }
+
             org.springframework.beans.BeanUtils.copyProperties(ipCommonCriteria, requestData);
             
             request.setCritRecord(requestData);

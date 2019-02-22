@@ -744,5 +744,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/TmPersonnelBum.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/TmPersonnelAudit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/TmPersonnelBumAudit.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SprIdentification.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SprIdentificationHist.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

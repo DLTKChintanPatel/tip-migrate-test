@@ -32,5 +32,12 @@
         <comment>Allow to Schedule and Approve Records for Purge.</comment>
       </column>
     </property>
+<!--    <property name="personnelAccess" type="Long">
+      <column name="PERSONNEL_ACCESS"  precision="10" scale="0">
+        <comment>Personnel Access: When set to 0, the parameter limits query access to the Training system only by the individual's Personnel ID in his/ her department.
+                When set to 1, the individual can query with any Personnel ID in the department. When set to 2, the individual can query with any Peronnel ID in any
+                department.</comment>
+      </column>
+    </property>-->
   </class>
 </hibernate-mapping>
