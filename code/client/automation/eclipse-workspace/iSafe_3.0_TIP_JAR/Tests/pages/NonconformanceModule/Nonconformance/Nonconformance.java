@@ -5,6 +5,7 @@ import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
@@ -500,7 +501,230 @@ public void isButtonPresent() {
 	}
 
 }
-
-
+public void clickOnDropdownBox(String id) {
+	try {
+		String dropdownXpath = "Dropdown Box#xpath=//select[@id='"+id+"']";
+		clickOn(dropdownXpath);
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+	}
 
 }
+public void selectDropdownValueinNonconformance(String id, String fieldName) {
+
+	try {
+		String dropdownXpath = "Dropdown Box value " + fieldName + "#xpath=//select[@id='"+id+"']/option[text()='"+fieldName+"']";
+		clickOn(dropdownXpath);
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+	}
+
+}
+public void clickOnDropdownBoxInNC(String option) {
+	try {
+		String dropdownXpath = "Dropdown Box#xpath=//option[@label='"+option+"']";
+		clickOn(dropdownXpath);
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+	}
+}
+public void isButtonEnabled(String btn) {
+	String status=null;
+	try {
+		WebElement plus = findWebElement(btn);
+		String plsBtn = plus.getAttribute("disabled");
+		if(plsBtn==null) {
+			testStepPassed("Button is Enabled");
+			
+		}
+			else {
+				testStepFailed("Button is not Enabled");
+			}
+	}catch (Exception e) {
+		e.printStackTrace();
+	}
+
+}
+public void isButtonDisabled(String btn) {
+	try {
+	
+	
+		String status="true";
+		WebElement plus = findWebElement(btn);
+		String plsBtn = plus.getAttribute("disabled");
+		if(plsBtn!=null || plsBtn.equals(status) ) {
+			testStepPassed("Button is disabled");
+			
+		}
+			else {
+				testStepFailed("Button is not disabled");
+			}
+	}catch (Exception e) {
+		e.printStackTrace();
+	}
+
+}
+public void verifyAddRequirementModelDisplayed() {
+	try {
+		String popUpText = "PopUp#xpath=//ncapprovals[@class='ng-scope ng-isolate-scope']//h5[text()='View Person/Approval Group']";
+	
+		if(isElementDisplayed(popUpText)) {
+			testStepPassed("Add Requirement Model pop up present");
+		}else {
+			testStepFailed("Add Requirement Model pop not present");
+		}
+	}
+		catch (Exception e) {
+			e.printStackTrace();
+			testStepFailed("Add requirement model pop up is not displayed");
+		}
+}
+public void addQueryPersonDetails(String fieldName,String loginId) {
+	try {
+		String radioButtonXpath = "Radio Button#xpath=//ncapprovals[@class='ng-scope ng-isolate-scope']//label[@title='Person']/input";
+		String btn_ok = "OkButton#xpath=//div[@id='findAssigneeQueryResult']/div/div/button[@title='Ok']";
+		String fieldXpath = "" + fieldName + " Field Name#xpath=//label[normalize-space(text()) ='LogIn Id']/../following::div/input[@ng-model='vm.assigneeFindForm.loginId']";
+		clickOn(radioButtonXpath);
+		clickOn(fieldXpath);
+		typeIn(fieldXpath, loginId);
+		clickOnButton("Query");
+		clickOn(btn_ok);
+		testStepPassed("Add requirement to the Approval tab successfully");
+	} catch (Exception e) {
+		testStepFailed("Add requirement to the Approval tab is failed:" + e.getMessage());
+		e.printStackTrace();
+	}
+}
+public void cancelQueryDetails(String fieldName,String loginId) {
+	try {
+		String radioButtonXpath = "Radio Button#xpath=//ncapprovals[@class='ng-scope ng-isolate-scope']//label[@title='Person']";
+		String fieldXpath = "" + fieldName + " Field Name#xpath=//label[normalize-space(text()) ='LogIn Id']/../following::div/input[@ng-model='vm.assigneeFindForm.loginId']";
+		String btn_cancel = "Cancel Button#xpath=//div[@id='findAssigneeQueryResult']/div/div/button[@title='Cancel']";
+		clickOn(radioButtonXpath);
+		clickOn(fieldXpath);
+		typeIn(fieldXpath, loginId);
+		clickOnButton("Query");
+		clickOn(btn_cancel);
+		testStepPassed("Able to cancel the requirement via login id successfully");
+	} catch (Exception e) {
+		testStepFailed("Cancel requirement functionality failed:" + e.getMessage());
+		e.printStackTrace();
+	}
+
+}
+public void verifyDataAddedNotInGrid(String headerName, String expectedResult, String id) {
+	//String columnField = null;
+	String actualResult = null;
+	String table = "Table#xpath=//div[@id='"+id+"']";
+	try {
+		int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
+		int rowindex = getTableRowIndexs(id, tableHeader, headerName,expectedResult);
+		List<WebElement> tableRows = getTableRows(table, tableRow);
+		if(!tableRows.isEmpty()) {
+			for (WebElement tableRow : tableRows) {
+				//columnField = " Column#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]";
+				actualResult = tableRow.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]")).getText();
+				if(actualResult.equals("")) {
+					
+					testStepPassed("Canceled data not present in grid containing table successfully");
+				}
+				else {
+					testStepFailed("Canceled data present in grid containing table");
+				}
+					
+			}
+		}
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+	}
+}
+public void clickOnNCApprovalsExistingRow(String headerName, String expectedResult, String id) {
+	String ColumnField = null;
+	String actualResult = null;
+	String table = "Table#xpath=//div[@id='"+id+"']";
+	try {
+		int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
+		int rowindex = getTableRowIndexs(id, tableHeader, headerName,expectedResult);
+		List<WebElement> tableRows = getTableRows(table, tableRow);
+		if(!tableRows.isEmpty()) {
+			for (WebElement tableRow : tableRows) {
+				ColumnField = " Column#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]";
+				actualResult = tableRow.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]")).getText();
+				if(!actualResult.equals("")) 		 {
+					clickOn(ColumnField);
+					clickOn(ColumnField);
+					Actions action = new Actions(driver);
+					 WebElement ele = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]"));
+					 action.doubleClick(ele).build().perform();
+					break;
+				}
+				else
+				{
+					JavascriptExecutor js = (JavascriptExecutor) driver;
+					WebElement scrollBar = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]"));
+			        js.executeScript("arguments[0].scrollIntoView();", scrollBar);
+						}
+			}
+		}
+		else {
+			testStepFailed("No row may be present in grid containing table");
+		}
+	}
+		catch(Exception e)
+		 {
+			 System.out.println(e);
+			 
+		 }
+	 }
+
+public void verifyPopUp(String popupButtons, String data)
+{
+	 
+	 
+		 String popupButton = "Popup Ok button#xpath=//div[@id='infoMess']/div/div/div[@class='modal-body ng-binding']/following::button[@title='" + popupButtons + "']";
+			
+			String actualResult = null;
+			try {
+
+				WebElement popup = driver.findElement(By.xpath("//div[@id='infoMess']/div/div/div[@class='modal-body ng-binding']"));
+				actualResult = popup.getText().trim();
+				if (actualResult.equalsIgnoreCase(data)) {
+					clickOn(popupButton);
+					testStepPassed("Popup displayed when user select Mark not Applicable button in Approvals Tab ");
+				} else {
+					testStepPassed("Popup not displayed when user select Mark not Applicable button in Approvals Tab");
+				} 
+	 }
+	 catch(Exception e)
+	 {
+		 System.out.println(e);
+		 
+	 }
+}
+public void verifyCommentModelDisplayed() {
+	try {
+		String popUpText = "CommentPopUp#xpath=//div[@id='approvalCommentsModel']//div[text()='Approval Comments']";
+	
+		if(isElementDisplayed(popUpText)) {
+			testStepPassed("Comment Model pop up present");
+		}else {
+			testStepFailed("Comment Model pop not present");
+		}
+	}
+		catch (Exception e) {
+			e.printStackTrace();
+			testStepFailed("Comment model pop up is not displayed");
+		}
+}
+}
+
+
+
+
+
+
+

@@ -4544,7 +4544,152 @@ public class TestCases {
 		TestEnd();
 	}
 	
+	@Test(alwaysRun = true)
+	public void SQM_35371_0471(Method method) {
+
+		TestStart(method.getName());
+		SQM_35371_0471 tC_SQM_35371_0471 = new SQM_35371_0471(obj);
+		tC_SQM_35371_0471.login();
+		System.out.println(tC_SQM_35371_0471.iterationCount.size());
+		for (int i = 0; i < tC_SQM_35371_0471.iterationCount.size(); i++) {
+			
+			tC_SQM_35371_0471.dataRowNo = Integer.parseInt(tC_SQM_35371_0471.iterationCount.get(i).toString());
+			tC_SQM_35371_0471.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			tC_SQM_35371_0471.sQM_35371_0471();
+		}
+		obj.testFailure = tC_SQM_35371_0471.testFailure;
+		tC_SQM_35371_0471.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void SQM_35371_0472(Method method) {
+
+		TestStart(method.getName());
+		SQM_35371_0472 tC_SQM_35371_0472 = new SQM_35371_0472(obj);
+		tC_SQM_35371_0472.login();
+		System.out.println(tC_SQM_35371_0472.iterationCount.size());
+		for (int i = 0; i < tC_SQM_35371_0472.iterationCount.size(); i++) {
+			
+			tC_SQM_35371_0472.dataRowNo = Integer.parseInt(tC_SQM_35371_0472.iterationCount.get(i).toString());
+			tC_SQM_35371_0472.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			tC_SQM_35371_0472.sQM_35371_0472();
+		}
+		obj.testFailure = tC_SQM_35371_0472.testFailure;
+		tC_SQM_35371_0472.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void SQM_35371_0473(Method method) {
+
+		TestStart(method.getName());
+		SQM_35371_0473 tC_SQM_35371_0473 = new SQM_35371_0473(obj);
+		tC_SQM_35371_0473.login();
+		System.out.println(tC_SQM_35371_0473.iterationCount.size());
+		for (int i = 0; i < tC_SQM_35371_0473.iterationCount.size(); i++) {
+			
+			tC_SQM_35371_0473.dataRowNo = Integer.parseInt(tC_SQM_35371_0473.iterationCount.get(i).toString());
+			tC_SQM_35371_0473.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			tC_SQM_35371_0473.sQM_35371_0473();
+		}
+		obj.testFailure = tC_SQM_35371_0473.testFailure;
+		tC_SQM_35371_0473.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void SQM_35371_0474(Method method) {
+
+		TestStart(method.getName());
+		SQM_35371_0474 tC_SQM_35371_0474 = new SQM_35371_0474(obj);
+		tC_SQM_35371_0474.login();
+		System.out.println(tC_SQM_35371_0474.iterationCount.size());
+		for (int i = 0; i < tC_SQM_35371_0474.iterationCount.size(); i++) {
+			
+			tC_SQM_35371_0474.dataRowNo = Integer.parseInt(tC_SQM_35371_0474.iterationCount.get(i).toString());
+			tC_SQM_35371_0474.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			tC_SQM_35371_0474.sQM_35371_0474();
+		}
+		obj.testFailure = tC_SQM_35371_0474.testFailure;
+		tC_SQM_35371_0474.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void SQM_35371_0475(Method method) {
+
+		TestStart(method.getName());
+		SQM_35371_0475 tC_SQM_35371_0475 = new SQM_35371_0475(obj);
+		tC_SQM_35371_0475.login();
+		System.out.println(tC_SQM_35371_0475.iterationCount.size());
+		for (int i = 0; i < tC_SQM_35371_0475.iterationCount.size(); i++) {
+			
+			tC_SQM_35371_0475.dataRowNo = Integer.parseInt(tC_SQM_35371_0475.iterationCount.get(i).toString());
+			tC_SQM_35371_0475.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			tC_SQM_35371_0475.sQM_35371_0475();
+		}
+		obj.testFailure = tC_SQM_35371_0475.testFailure;
+		tC_SQM_35371_0475.logout();
+		TestEnd();
+	}
+
+	@Test(alwaysRun = true)
+	public void SQM_35371_0476(Method method) {
+
+		TestStart(method.getName());
+		SQM_35371_0476 tC_SQM_35371_0476 = new SQM_35371_0476(obj);
+		tC_SQM_35371_0476.login();
+		System.out.println(tC_SQM_35371_0476.iterationCount.size());
+		for (int i = 0; i < tC_SQM_35371_0476.iterationCount.size(); i++) {
+			
+			tC_SQM_35371_0476.dataRowNo = Integer.parseInt(tC_SQM_35371_0476.iterationCount.get(i).toString());
+			tC_SQM_35371_0476.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			tC_SQM_35371_0476.sQM_35371_0476();
+		}
+		obj.testFailure = tC_SQM_35371_0476.testFailure;
+		tC_SQM_35371_0476.logout();
+		TestEnd();
+	}
+	@Test(alwaysRun = true)
+	public void SQM_35371_0477(Method method) {
+
+		TestStart(method.getName());
+		SQM_35371_0477 tC_SQM_35371_0477 = new SQM_35371_0477(obj);
+		tC_SQM_35371_0477.login();
+		System.out.println(tC_SQM_35371_0477.iterationCount.size());
+		for (int i = 0; i < tC_SQM_35371_0477.iterationCount.size(); i++) {
+			
+			tC_SQM_35371_0477.dataRowNo = Integer.parseInt(tC_SQM_35371_0477.iterationCount.get(i).toString());
+			tC_SQM_35371_0477.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			tC_SQM_35371_0477.sQM_35371_0477();
+		}
+		obj.testFailure = tC_SQM_35371_0477.testFailure;
+		tC_SQM_35371_0477.logout();
+		TestEnd();
+	}
 	
+	@Test(alwaysRun = true)
+	public void SQM_35371_0507(Method method) {
+
+		TestStart(method.getName());
+		SQM_35371_0507 tC_SQM_35371_0507 = new SQM_35371_0507(obj);
+		tC_SQM_35371_0507.login();
+		System.out.println(tC_SQM_35371_0507.iterationCount.size());
+		for (int i = 0; i < tC_SQM_35371_0507.iterationCount.size(); i++) {
+			
+			tC_SQM_35371_0507.dataRowNo = Integer.parseInt(tC_SQM_35371_0507.iterationCount.get(i).toString());
+			tC_SQM_35371_0507.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			tC_SQM_35371_0507.sQM_35371_0507();
+		}
+		obj.testFailure = tC_SQM_35371_0507.testFailure;
+		tC_SQM_35371_0507.logout();
+		TestEnd();
+	}
 	
 	
 	private void TestEnd() {
