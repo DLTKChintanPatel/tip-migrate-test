@@ -403,7 +403,7 @@ public class NonconformanceTaskService {
     
     private void createNcTaskPlanEmail(Nonconform aNonconformance, NcTaskPlanDTO ncTaskPlanDTO) throws Exception{
         
-        emailService.createEmailRecord(aNonconformance.getNcnumber(), "NC", aNonconformance.getNcWhoResp(), aNonconformance.getNcStatus(), 
+        emailService.createEmailRecord(null, aNonconformance.getNcnumber(), "NC", aNonconformance.getNcWhoResp(), aNonconformance.getNcStatus(), 
                                         userInfo.getLoginId(), aNonconformance.getBusinessUnit(), null, null, "", aNonconformance.getNcsn(),
                                         0, aNonconformance.getNcQtyNc(), null, null, ncTaskPlanDTO.getDateActionDue(), false, false, "TASK_PLAN", ncTaskPlanDTO.getTaskCode(), ncTaskPlanDTO.getTaskDesc());
                 

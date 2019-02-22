@@ -19,8 +19,11 @@ public class WorkDayCalendarDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<GWorkDays> getWorkDayCalendarDates(Date startDate, int offset, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
+    public List<GWorkDays> getWorkDayCalendarDates(Session session, Date startDate, int offset, String businessUnit) {
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
+       
         Date truncatedStartDate = DateUtils.truncate(startDate);
         Criteria cr = session.createCriteria(GWorkDays.class);
         

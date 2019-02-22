@@ -1,3 +1,4 @@
+// LINT_TAG 21690084544FB78922CFC2D754A5818F4ECA4FF09D0C87CC7F340B0C3F9CEEF5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,7 +53,7 @@ public class SupplierNCRecord {
         this.ncStatus = (String)queryResult[2];
         this.typeSrClass = (String)queryResult[3];
         this.ncPn = (String)queryResult[4];
-        this.lotsRated = (BigDecimal)queryResult[5];
+        this.lotsRated = BigDecimal.valueOf((int)queryResult[5]);
         this.ncQtyNc = (BigDecimal)queryResult[6];
         this.piecesRated = (BigDecimal)queryResult[7];
         this.ncLotQty = (BigDecimal)queryResult[8];

@@ -2316,7 +2316,7 @@ public class ComplaintHandlingService {
             customEmailValue = " Customer: " + chRecord.getCustomerNumber();
         }
 
-        emailService.createEmailRecord(chRecord.getChnumber(), "CH", chRecord.getChWhoResp(), chRecord.getChStatus(),
+        emailService.createEmailRecord(null, chRecord.getChnumber(), "CH", chRecord.getChWhoResp(), chRecord.getChStatus(),
                                         userInfo.getLoginId(), chRecord.getBusinessUnit(), null, null, customEmailValue, chRecord.getChsn(),
                                         0, chRecord.getChQtyCh(), null, null, null, false, false, "", "", "");
     }
@@ -2583,7 +2583,7 @@ public class ComplaintHandlingService {
         String businessUnit = request.getBusinessUnit();
 
         if (request.getHistReactivate()) {
-            ChType chTypeFromHistory = complaintHandlingDAO.getChType(chType.getChType(), businessUnit);
+            ChType chTypeFromHistory = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit);
             chTypeFromHistory.setRStatus("A");
             complaintHandlingDAO.saveUpdateChType(chTypeFromHistory);
         } else {
@@ -2602,13 +2602,13 @@ public class ComplaintHandlingService {
             complaintHandlingDAO.saveUpdateChType(chType);
         }
 
-        ChType updatedChType = complaintHandlingDAO.getChType(chType.getChType(), businessUnit);
+        ChType updatedChType = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit);
         response.setChType(updatedChType);
         return response;
     }
 
     private void validateChTypeAndAssignee(ChType chType, String businessUnit) throws Exception {
-        if (complaintHandlingDAO.getChType(chType.getChType(), businessUnit) != null) {
+        if (complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit) != null) {
             throw new Exception("DUPLICATE_RECORD_EXIST");
         }
 

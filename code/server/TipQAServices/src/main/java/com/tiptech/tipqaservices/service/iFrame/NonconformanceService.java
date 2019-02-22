@@ -1070,7 +1070,7 @@ public class NonconformanceService {
             customEmailValue = " Customer: " + aNonconformance.getCustomerNumber();
         }
 
-        emailService.createEmailRecord(aNonconformance.getNcnumber(), "NC", aNonconformance.getNcWhoResp(), aNonconformance.getNcStatus(), 
+        emailService.createEmailRecord(null, aNonconformance.getNcnumber(), "NC", aNonconformance.getNcWhoResp(), aNonconformance.getNcStatus(), 
                                         userInfo.getLoginId(), aNonconformance.getBusinessUnit(), null, null, customEmailValue, aNonconformance.getNcsn(),
                                         0, aNonconformance.getNcQtyNc(), null, null, null, false, false, "", "", "");
     }

@@ -71,6 +71,18 @@ public class CaTypeDAO {
         return caTypes;
     }
     
+    public CaTypeHist getCaType(Session session, List<String> businessUnitList,long typeRev, String type ){
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
+        Criteria ca = session.createCriteria(CaTypeHist.class);
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        ca.add(Restrictions.eq("typeRev", typeRev));
+        ca.add(Restrictions.eq("type", type));
+        CaTypeHist caTypes = (CaTypeHist) ca.uniqueResult();   
+        return caTypes;
+    }
+    
     public List<CaType> getCaTypesToCreate(List<String> caTypesToCreate, List<String> businessUnitList, String module){
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(CaType.class);

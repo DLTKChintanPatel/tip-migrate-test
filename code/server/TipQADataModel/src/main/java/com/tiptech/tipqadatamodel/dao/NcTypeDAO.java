@@ -125,6 +125,14 @@ public class NcTypeDAO extends BaseDAO {
     
     public NcTypeHist getNcTypeHist(String aTypeCode, long aTypeRev, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        NcTypeHist ncTypeHist = this.getNcTypeHist(session, aTypeCode, aTypeRev, aBusinessUnit); 
+        return ncTypeHist;
+    }
+    
+    public NcTypeHist getNcTypeHist(Session session, String aTypeCode, long aTypeRev, String aBusinessUnit) {
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
         Criteria cr = session.createCriteria(NcTypeHist.class);
         
         cr.add(Restrictions.eq("typeCode", aTypeCode));

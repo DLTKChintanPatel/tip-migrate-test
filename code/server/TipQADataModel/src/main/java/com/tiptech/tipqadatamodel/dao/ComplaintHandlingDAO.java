@@ -113,6 +113,14 @@ public class ComplaintHandlingDAO extends BaseDAO {
     
     public ChIdentification getChRecord(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        ChIdentification chRecord = this.getChRecord(session, chsn, businessUnit);
+        return chRecord;
+    }
+    
+    public ChIdentification getChRecord(Session session, long chsn, String businessUnit) {
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChIdentification> criteria = builder.createQuery(ChIdentification.class);
         Root<ChIdentification> root = criteria.from(ChIdentification.class);
@@ -1838,8 +1846,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
         saveOrUpdate(chType);
     }
 
-    public ChType getChType(String chType, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
+    public ChType getChType(Session session, String chType, String businessUnit) {
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChType> criteria = builder.createQuery(ChType.class);
         Root<ChType> root = criteria.from(ChType.class);

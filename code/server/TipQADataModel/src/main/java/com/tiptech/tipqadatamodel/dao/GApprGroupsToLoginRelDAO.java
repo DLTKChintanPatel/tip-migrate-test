@@ -41,8 +41,11 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<GApprGroupsToLoginRel> getGApprGroupsToLoginRelRecords ( String approvalGroup, List<String> businessUnitList, String appliesToModule, String appliesToApprovals ) {
-        Session session = sessionFactory.getCurrentSession();
+    public List<GApprGroupsToLoginRel> getGApprGroupsToLoginRelRecords (Session session, String approvalGroup, List<String> businessUnitList, String appliesToModule, String appliesToApprovals ) {
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
+        
         Criteria cr = session.createCriteria( GApprGroupsToLoginRel.class );
         cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
         cr.add( Restrictions.eq( "approvalGroup", approvalGroup ) );
@@ -83,7 +86,7 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
     }
 
     public List<GApprGroupsToLoginRel> getGApprGroupsToLoginRelRecords ( String approvalGroup, List<String> businessUnitList, String appliesToModule ) {
-        return getGApprGroupsToLoginRelRecords( approvalGroup, businessUnitList, appliesToModule, "T" );
+        return getGApprGroupsToLoginRelRecords(null, approvalGroup, businessUnitList, appliesToModule, "T" );
     }
 
     public List<GApprGroupsToLoginRel> getGApprGroupsToLoginRelByLoginId ( String loginId, List<String> businessUnitList ) {
