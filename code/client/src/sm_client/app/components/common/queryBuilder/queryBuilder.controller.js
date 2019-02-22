@@ -1,4 +1,4 @@
-// LINT_TAG B957F14D20F0C99A51223BE0ED2DDCF26170D78568D8A7E729068C2630DFC76D
+// LINT_TAG FE562AA4839C6B6B5E8B750F71D3760B307E57A3262AE4540F92D425BEFF1AB7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -456,7 +456,7 @@ class QueryBuilderController extends ComponentController {
             ngEnterEventName: "quickFind"
         };
         criteria.ngEnterEvent = (bindValue, id) => {
-            if(window.getComputedStyle(this.lookUpUIElementById[criteria.id]) !== 'none') {
+            if(this.lookUpUIElementById[criteria.id] && window.getComputedStyle(this.lookUpUIElementById[criteria.id]) !== 'none') {
                 this.quickFind();
             }
         };
