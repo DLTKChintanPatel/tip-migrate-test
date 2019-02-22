@@ -1,4 +1,4 @@
-// LINT_TAG 620194DBE41E39F6F6269FB753952D2588E11D6F05DED5A924A6A8DB4351B67A
+// LINT_TAG 4508202864AF0A3942BDB45FA88D9D61AD9369245E638E86F4DE4D8D7A91900F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1800,7 +1800,7 @@ public List<String> getPartsByDoc(long dmsn, String busUnit) {
         }
         return result;
     }
-    
+        
     public DmReleased getDmReleased ( String businessUnit, long dmsn, String docRev) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria( DmReleased.class );
@@ -1841,6 +1841,16 @@ public List<String> getPartsByDoc(long dmsn, String busUnit) {
         ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
         ca.add( Restrictions.eq( "dmsn", dmsn ) );
         List<DmDocumentToKeyword> result = ca.list();
+        return result;
+    }
+    
+    public List<DmDocument> getDmDocumentList(List<String> filename, String dmTypeCode, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria( DmDocument.class );
+        ca.add( Restrictions.in( "businessUnit", businessUnitList ) );
+        ca.add( Restrictions.in( "filename", filename ) );
+        ca.add( Restrictions.eq( "dmTypeCode", dmTypeCode ) );
+        List<DmDocument> result = ca.list();
         return result;
     }
 

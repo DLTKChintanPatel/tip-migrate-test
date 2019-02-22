@@ -1,4 +1,4 @@
-// LINT_TAG 48F6FB32846F71931B854C4CC342D568D09FBDD392CDDD5CC90CD56289D6195E
+// LINT_TAG 1D9109A89B5921F4EA4518B399FABA499B9E70163C941E25702B27540E9DF5E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,6 +49,7 @@ import com.tiptech.tipqadatamodel.dto.DmTypeToAprovalsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToCatRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToCatRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToCategoryRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmValidateFilesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
@@ -885,6 +886,21 @@ public class DMDocumentController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new DmRecordGetResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/validateFiles", method = RequestMethod.PUT)
+    public BaseDTO validateFiles(@RequestBody DmValidateFilesRequestDTO req) throws Exception, Throwable {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = dmDocumentService.validateFiles(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
