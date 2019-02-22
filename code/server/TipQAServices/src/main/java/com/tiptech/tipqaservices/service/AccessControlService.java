@@ -395,25 +395,27 @@ public class AccessControlService {
         if(!isNull(request)) {
 
             //Validation
-            existingAcIds = accessControlDAO.getLoginId(acIdsDTO.getLoginid(),acIdsDTO.getLoginidAlias());
-            if(!isNull(acIdsDTO) && acIdsDTO.getAcIdsPk() == 0) {
-                if(!isNull(existingAcIds)) {
-                    isValid = false;
-                    if(existingAcIds.getRStatus().equals("A")) {
-                        errorMessage = "DUPLICATE_LOGIN_ID_OR_LOGIN_ALIAS";
-                    } else {
-                        errorMessage = "LOGIN_ID_REACTIVATE_CONFIRM";
+            if(!isNull(acIdsDTO)){
+                existingAcIds = accessControlDAO.getLoginId(acIdsDTO.getLoginid(),acIdsDTO.getLoginidAlias());
+                if(acIdsDTO.getAcIdsPk() == 0) {
+                    if(!isNull(existingAcIds)) {
+                        isValid = false;
+                        if(existingAcIds.getRStatus().equals("A")) {
+                            errorMessage = "DUPLICATE_LOGIN_ID_OR_LOGIN_ALIAS";
+                        } else {
+                            errorMessage = "LOGIN_ID_REACTIVATE_CONFIRM";
+                        }
+                        errorMessage += ":loginiddetails";
+                    } else if(request.getSecurityGroups() == null || request.getSecurityGroups().size() == 0) {
+                        isValid = false;
+                        errorMessage = "LOGINID_MUST_HAVE_AT_LEAST_ONE_SECURITY_GROUP";
+                        errorMessage += ":loginidsecuritygrouplist";
                     }
-                    errorMessage += ":loginiddetails";
-                } else if(request.getSecurityGroups() == null || request.getSecurityGroups().size() == 0) {
-                    isValid = false;
-                    errorMessage = "LOGINID_MUST_HAVE_AT_LEAST_ONE_SECURITY_GROUP";
-                    errorMessage += ":loginidsecuritygrouplist";
+
                 }
-                
             }
             
-            if(isValid){
+            if(isValid && !isNull(acIdsDTO)){
                 if(!isNullorEmpty(acIdsDTO.getPersonnelId()) && ((!isNull(acIdsDTO) && acIdsDTO.getAcIdsPk() == 0) || !acIdsDTO.getPersonnelId().equals(existingAcIds.getPersonnelId()))){
                     PersonnelIdFindFormResponseListDTO personnelListValid = tmPersonnelDAO.getTmPersonnelRecordList(businessUnitList, null, null, acIdsDTO.getPersonnelId(), null, null, null, null, null, null, null, null);
                     if(!isNull(personnelListValid.getPersonnelIdList()) && personnelListValid.getPersonnelIdList().size() > 0){
