@@ -4418,7 +4418,7 @@ public class TestCases {
 	public void SM_REQN_1762(Method method) {
 
 		TestStart(method.getName());
-		SM_REQN_1762 tC_SM_REQN_1762 = new SM_REQN_1762(obj);
+		SM_REQN_1762_CompletedNC tC_SM_REQN_1762 = new SM_REQN_1762_CompletedNC(obj);
 		tC_SM_REQN_1762.login();
 		System.out.println(tC_SM_REQN_1762.iterationCount.size());
 		for (int i = 0; i < tC_SM_REQN_1762.iterationCount.size(); i++) {
