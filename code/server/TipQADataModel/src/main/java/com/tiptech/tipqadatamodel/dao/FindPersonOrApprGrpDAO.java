@@ -162,7 +162,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         return response;
     }
 
-    public List<ApprovalGroupToLoginDTO> getApprovalGroupToLogins(String approvalGroup, String module, String businessUnit, Boolean receiveEmail, Boolean useAsPrimary) {
+    public List<ApprovalGroupToLoginDTO> getApprovalGroupToLogins(Session session, String approvalGroup, String module, String businessUnit, Boolean receiveEmail, Boolean useAsPrimary) {
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("SELECT G_APPR_GROUPS_TO_LOGIN_REL.APPROVAL_GROUP, ");
@@ -181,8 +181,10 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         if (useAsPrimary) {
             sql.append(" AND (G_APPR_GROUPS_TO_LOGIN_REL.USE_AS_PRIMARY = 'T')");
         }
-
-        Session session = sessionFactory.getCurrentSession();
+        if(session == null){
+             session = sessionFactory.getCurrentSession();
+        }
+       
         SQLQuery query = session.createSQLQuery(sql.toString());
 
         query.setParameter("APPROVAL_GROUP", approvalGroup);

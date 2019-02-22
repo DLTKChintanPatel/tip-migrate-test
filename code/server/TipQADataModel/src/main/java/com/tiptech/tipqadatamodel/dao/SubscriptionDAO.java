@@ -48,7 +48,7 @@ public class SubscriptionDAO extends BaseDAO {
     @Autowired
     private UtilDAO utilDAO;
     
-    public List<NcSubscriptionInfoDTO> getNcSubscriptionList(NcSubscriptionListRequestDTO req, List<String> businessUnitList){
+    public List<NcSubscriptionInfoDTO> getNcSubscriptionList(Session session, NcSubscriptionListRequestDTO req, List<String> businessUnitList){
         List<NcSubscriptionInfoDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT DISTINCT " +
@@ -83,7 +83,10 @@ public class SubscriptionDAO extends BaseDAO {
             sql.append(" AND NS.NCSN = :ncsn");
         }
         
-        Session session = sessionFactory.getCurrentSession();
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
+        
         SQLQuery query = session.createSQLQuery(sql.toString());
         
         query.setParameterList("businessUnits", businessUnitList);
@@ -119,7 +122,7 @@ public class SubscriptionDAO extends BaseDAO {
         return response;
     }
 
-    public List<CaSubscriptionInfoDTO> getCaSubscriptionList(CaSubscriptionListRequestDTO req, List<String> businessUnitList){
+    public List<CaSubscriptionInfoDTO> getCaSubscriptionList(Session session, CaSubscriptionListRequestDTO req, List<String> businessUnitList){
         List<CaSubscriptionInfoDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT DISTINCT " +
@@ -154,7 +157,10 @@ public class SubscriptionDAO extends BaseDAO {
             sql.append(" AND CA.CASN = :casn");
         }
         
-        Session session = sessionFactory.getCurrentSession();
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
+        
         SQLQuery query = session.createSQLQuery(sql.toString());
         
         query.setParameterList("businessUnits", businessUnitList);
@@ -191,7 +197,7 @@ public class SubscriptionDAO extends BaseDAO {
     }
 
     
-    public List<ChSubscriptionInfoDTO> getChSubscriptionList(ChSubscriptionListRequestDTO req, List<String> businessUnitList){
+    public List<ChSubscriptionInfoDTO> getChSubscriptionList(Session session, ChSubscriptionListRequestDTO req, List<String> businessUnitList){
         List<ChSubscriptionInfoDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT DISTINCT " +
@@ -226,7 +232,10 @@ public class SubscriptionDAO extends BaseDAO {
             sql.append(" AND NS.CHSN = :chsn");
         }
         
-        Session session = sessionFactory.getCurrentSession();
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
+        
         SQLQuery query = session.createSQLQuery(sql.toString());
         
         query.setParameterList("businessUnits", businessUnitList);

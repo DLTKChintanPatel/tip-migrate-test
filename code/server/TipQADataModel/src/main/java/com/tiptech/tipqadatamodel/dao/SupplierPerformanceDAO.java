@@ -749,6 +749,14 @@ public class SupplierPerformanceDAO {
     
     public SprIdentification getSprIdentificationRecord(long sprsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        SprIdentification chRecord = this.getSprIdentificationRecord(session, sprsn, businessUnit);
+        return chRecord;
+    }
+    
+    public SprIdentification getSprIdentificationRecord(Session session, long sprsn, String businessUnit) {
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<SprIdentification> criteria = builder.createQuery(SprIdentification.class);
         Root<SprIdentification> root = criteria.from(SprIdentification.class);

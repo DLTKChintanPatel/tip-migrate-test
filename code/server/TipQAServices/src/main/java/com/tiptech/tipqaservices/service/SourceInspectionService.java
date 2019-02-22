@@ -387,7 +387,7 @@ public class SourceInspectionService {
             }
             response.setIsSuccess(isSuccess);
 
-            emailService.createEmailRecord(siRecord.getReceiverNum(), "RI", request.getWhoResp(), "NEW",
+            emailService.createEmailRecord(null, siRecord.getReceiverNum(), "RI", request.getWhoResp(), "NEW",
                     siRecord.getWhoModified(), siRecord.getBusinessUnit(), siRecord.getPartNumber(), null,
                     null, siRecord.getRisn(), 0, null, siRecord.getDueDate(),
                     null, null, false, false, "", "", "");
@@ -1913,7 +1913,7 @@ public class SourceInspectionService {
         siRecord.setWhoResp(req.getNewSiWhoResp());
         siRecord.setRevision(siRecord.getRevision() + 1);
         
-        emailService.createEmailRecord(siRecord.getReceiverNum(), "RI", siRecord.getWhoResp(), siRecord.getInspStatus(),
+        emailService.createEmailRecord(null, siRecord.getReceiverNum(), "RI", siRecord.getWhoResp(), siRecord.getInspStatus(),
             siRecord.getWhoModified(), siRecord.getBusinessUnit(), siRecord.getPartNumber(), null,
             null, siRecord.getRisn(), 0, null, siRecord.getDueDate(),
             null, null, false, false, "", "", "");

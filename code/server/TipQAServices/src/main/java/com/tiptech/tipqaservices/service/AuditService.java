@@ -1209,7 +1209,7 @@ public class AuditService {
             fullName = utilService.loginOrGroup(amRecord.getAssignedTo(), amRecord.getBusinessUnit());
             // send Email?
             
-            emailService.createEmailRecord(Long.toString(amRecord.getAmsn()), "AM", amRecord.getAssignedTo(), amRecord.getAuditStatus(), 
+            emailService.createEmailRecord(null,Long.toString(amRecord.getAmsn()), "AM", amRecord.getAssignedTo(), amRecord.getAuditStatus(), 
                                   userInfo.getLoginId(), userInfo.getBusinessUnit(), null, null, 
                                   null, amRecord.getAmsn(), 0, null,  null,
                                   null, null,  false,

@@ -3704,7 +3704,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         gtMasterUsage = gtMasterUsageDAO.getGtMasterUsage(businessUnits, req.getToolNum());
         GtMaster gtMaster = null;
-        gtMaster = gtMasterDAO.getGtMaster(businessUnits, req.getToolNum());
+        gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
         if(gtMasterUsage != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_GTPREVENTIVE_CODE");
         } else {
@@ -3756,7 +3756,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtPreventMaintenance = gtPreventMaintenanceDAO.getGtPreventMaintenance(businessUnits, req.getToolNum());
         GtMaster gtMaster = null;
-        gtMaster = gtMasterDAO.getGtMaster(businessUnits, req.getToolNum());
+        gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
         if(gtPreventMaintenance != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_GTPREVENTIVE_CODE");
         } else {
@@ -3879,9 +3879,9 @@ public class CommonCodeMaintService {
     public GtMasterCalibrationResponseDTO getGtMasterCalibration(GtMasterCalibrationRequestDTO req) {
         GtMasterCalibrationResponseDTO response = new GtMasterCalibrationResponseDTO();
 
-        //List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+       // List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GtMaster gtMaster = null;
-        gtMaster = gtMasterDAO.getGtMaster(req.getToolNum());
+        gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
         if(gtMaster == null) {
             response.setMessage("No RECORD FOUND WITH THIS TOOL NUM");
 
@@ -3911,9 +3911,9 @@ public class CommonCodeMaintService {
 
     public GtMasterCalibrationResponseDTO saveorupdateGtMasterCalibration(GtMasterCalibrationRequestDTO req) {
         GtMasterCalibrationResponseDTO response = new GtMasterCalibrationResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        //List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GtMaster gtMaster = null;
-        gtMaster = gtMasterDAO.getGtMaster(businessUnits, req.getToolNum());
+        gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
         if(gtMaster == null) {
             response.setMessage("No RECORD FOUND WITH THIS TOOL NUM");
 
@@ -3948,9 +3948,9 @@ public class CommonCodeMaintService {
     public GtMasterPropertyRecordResponseDTO getGtMasterPropertyRecord(GtMasterPropertyRecordRequestDTO req) {
         GtMasterPropertyRecordResponseDTO response = new GtMasterPropertyRecordResponseDTO();
 
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        //List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GtMaster gtMaster = null;
-        gtMaster = gtMasterDAO.getGtMaster(businessUnits, req.getToolNum());
+        gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
         if(gtMaster == null) {
             response.setMessage("No RECORD FOUND WITH THIS TOOL NUM");
 
@@ -3986,9 +3986,9 @@ public class CommonCodeMaintService {
     public GtMasterPropertyRecordResponseDTO saveandupdateGtMasterPropertyRecord(GtMasterPropertyRecordRequestDTO req) {
         GtMasterPropertyRecordResponseDTO response = new GtMasterPropertyRecordResponseDTO();
 
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        //List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GtMaster gtMaster = null;
-        gtMaster = gtMasterDAO.getGtMaster(businessUnits, req.getToolNum());
+        gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
         if(gtMaster == null) {
             response.setMessage("No RECORD FOUND WITH THIS TOOL NUM");
 
@@ -4030,7 +4030,7 @@ public class CommonCodeMaintService {
         List<GtTstStation> gtTstStation = gtTstStationDAO.getGtTstStation(businessUnits, req);
         List<GtTstStationResponseDTO> gTstStationlist = new ArrayList<GtTstStationResponseDTO>();
         GtMaster gtMaster = null;
-        gtMaster = gtMasterDAO.getGtMaster(req.getToolNum());
+        gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
         for(GtTstStation gtTstStn : gtTstStation) {
             GtTstStationResponseDTO response = new GtTstStationResponseDTO();
             response.setToolNum(gtTstStn.getToolNum());
@@ -4067,7 +4067,7 @@ public class CommonCodeMaintService {
             GtMaster gtMaster = null;
             String toolNum = request.getToolNum();
             String whoModified = userInfo.getLoginId();
-            gtMaster = gtMasterDAO.getGtMaster(request.getToolNum());
+            gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), request.getToolNum());
 
             //List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
             GtTstStation gtTstStation = null;
@@ -4089,6 +4089,7 @@ public class CommonCodeMaintService {
             gtMaster.setOwningDepartment(req.getOwningDepartment());
             gtMaster.setLocationCmnts(req.getLocationCmnts());
             gtMaster.setModelNum(req.getModelNum());
+            gtMaster.setOwningContract(req.getOwningContract());
             gtMaster.setRangeNum(req.getRangeNum());
             gtMaster.setWhoModified(whoModified);
             if(req.isIsNew()) {
@@ -4121,7 +4122,7 @@ public class CommonCodeMaintService {
         List<GtStdUsed> gtStdUsed = gtStdUsedDAO.getGtStdUsed(businessUnits, req);
         List<GtStdUsedResponeDTO> gtStdUsedList = new ArrayList<GtStdUsedResponeDTO>();
         GtMaster gtMaster = null;
-        gtMaster = gtMasterDAO.getGtMaster(req.getToolNum());
+        gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
         for(GtStdUsed gtstdused : gtStdUsed) {
             GtStdUsedResponeDTO response = new GtStdUsedResponeDTO();
             response.setToolNum(gtstdused.getToolNum());
@@ -4166,12 +4167,12 @@ public class CommonCodeMaintService {
 
     }
 
-    public GtStdUsedResponeListDTO saveandupdareGtStdUsed(GtStdUsedRequestListDTO request) {
+    public GtStdUsedResponeListDTO saveAndUpdareGtStdUsed(GtStdUsedRequestListDTO request) {
         GtStdUsedResponeListDTO gtStdUsedList = new GtStdUsedResponeListDTO();
         GtStdUsedResponeDTO response = new GtStdUsedResponeDTO();
         String toolNum = request.getToolNum();
         GtMaster gtMaster = null;
-        gtMaster = gtMasterDAO.getGtMaster(toolNum);
+        gtMaster = gtMasterDAO.getGtMaster(request.getBusinessUnit(), toolNum);
         String whoModified = userInfo.getLoginId();
         List<GtStdUsedResponeDTO> responseList = new ArrayList<GtStdUsedResponeDTO>();
         for(GtStdUsedRequestDTO req : request.getGtStdUsedRequestList()) {

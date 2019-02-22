@@ -1,4 +1,4 @@
-// LINT_TAG EE0A8BB4BA080506A613FF38BB752F4A072DBC745780EA4F94E86BED9FCB80DC
+// LINT_TAG 8352ADF8F3A33329976B5E39A2CDC3F6FC226FC420581FCB85365187DE01AFFB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -359,14 +359,22 @@ public class ValidationService {
             }
             if ( isNull(aRecord) ) {
                 resultPair.setIsSuccessful( false );
-                resultPair.setMessage( "YES_NO_VARIABLE" );
+                if(aValidationType == ValidationType.Lookup) {
+                    resultPair.setMessage( "YES_NO_VARIABLE" );
+                } else {
+                    resultPair.setMessage( "VARIABLE_IS_NOT_VALID" );
+                }
             } else if ( StringUtils.equals( aPartRev, aRecord.getPartRevision() ) ) {
                 resultPair.setIsSuccessful( true );
             } else if ( aRecord.getPartRevision().equals(aPartRev) ) {
                 resultPair.setIsSuccessful( true );
             } else {
                 resultPair.setIsSuccessful( false );
-                resultPair.setMessage( "YES_NO_VARIABLE" );
+                if(aValidationType == ValidationType.Lookup) {
+                    resultPair.setMessage( "YES_NO_VARIABLE" );
+                } else {
+                    resultPair.setMessage( "VARIABLE_IS_NOT_VALID" );
+                }
             }
         
         }

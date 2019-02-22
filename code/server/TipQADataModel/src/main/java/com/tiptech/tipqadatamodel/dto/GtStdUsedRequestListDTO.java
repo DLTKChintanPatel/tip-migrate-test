@@ -12,9 +12,10 @@ import java.util.List;
  * @author SriHarsha
  */
 public class GtStdUsedRequestListDTO extends BaseDTO{
-     private String toolNum;
     
-   private List <GtStdUsedRequestDTO> gtStdUsedRequestList;
+    private String toolNum;
+    private String businessUnit;
+    private List <GtStdUsedRequestDTO> gtStdUsedRequestList;
 
     /**
      * @return the toolNum
@@ -42,6 +43,14 @@ public class GtStdUsedRequestListDTO extends BaseDTO{
      */
     public void setGtStdUsedRequestList(List <GtStdUsedRequestDTO> gtStdUsedRequestList) {
         this.gtStdUsedRequestList = gtStdUsedRequestList;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
     
 }

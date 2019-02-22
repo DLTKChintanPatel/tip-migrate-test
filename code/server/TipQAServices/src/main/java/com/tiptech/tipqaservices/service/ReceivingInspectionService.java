@@ -1,4 +1,4 @@
-// LINT_TAG D1D3BB206AD66E0C428B1E89C7B8D0F1BCFD9E5E0AAF6C3194197AAA324D84B
+// LINT_TAG 8F98F135E9167BA04F3A95EA74CC7A81EF01FBD84870B976A8B3E195D5593179
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2509,7 +2509,7 @@ public class ReceivingInspectionService {
         boolean fail = !resultPair.isSuccessful;
 
         if(validationType == ValidationType.Lookup) {
-            fail = fail && warningsAccepted != null && !warningsAccepted.contains(name);
+            fail = fail && (isNull(warningsAccepted) || (warningsAccepted != null && !warningsAccepted.contains(name)));
         }
 
         String[] pair = {validationType.getText(), resultPair.getMessage()};

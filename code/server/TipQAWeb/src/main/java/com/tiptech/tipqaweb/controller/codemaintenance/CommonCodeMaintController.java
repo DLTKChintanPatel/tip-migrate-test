@@ -2850,11 +2850,11 @@ public class CommonCodeMaintController {
         return response;
     }
 
-    @RequestMapping(value = "/gt/saveandupdareGtStdUsed", method = RequestMethod.PUT)
+    @RequestMapping(value = "/gt/saveAndUpdareGtStdUsed", method = RequestMethod.PUT)
     public GtStdUsedResponeListDTO saveandupdareGtStdUsed(@RequestBody GtStdUsedRequestListDTO request) {
         GtStdUsedResponeListDTO response = null;
         try {
-            response = commonCodeMaintService.saveandupdareGtStdUsed(request);
+            response = commonCodeMaintService.saveAndUpdareGtStdUsed(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GtStdUsedResponeListDTO();
