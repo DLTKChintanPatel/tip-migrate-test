@@ -1,9 +1,10 @@
-// LINT_TAG A8775DEC6D4A740D5884FD8AC228537090D2E52CA9E16857F5F145C168D40670
+// LINT_TAG B1A2E7749CD476C5871D05B0113647326160F2541CB97974AE2A984CBFA8B09F
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller'
 import {openRIInitiationModal} from './receivingInspectionModals/RIInitiation/RIInitiation.controller';
 import {openRISkipLotModal} from './receivingInspectionModals/RISkipLot/RISkipLot.controller';
+import { openRiNcHistoryModal } from "./receivingInspectionModals/RiNcHistory/RiNcHistory.controller";
 import {
     openPartNumberFindForm
 } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -172,6 +173,12 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         openRIInitiationModal(this);
     }
 
+    openRiNcHistoryModal() {
+        if(this.domain.riSetup.dispRiNcBthHst != 'N') {
+            openRiNcHistoryModal();
+        }
+    }
+
     RIInitiationClickOK() {
         angular.element('#riinitiationmodal').modal('hide');
         if(this.domain.riSetup.skipactive == "T" && this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R" 
@@ -192,12 +199,15 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     "riMaster": this.confirmModalClickNo.skipMaster
                 }
                 this.receivingInspectionService.saveRiMaster(params);
+                this.openRiNcHistoryModal();
                 this.doInitiation();
             } else {
+                this.openRiNcHistoryModal();
                 this.doInitiation();
             }
         } else {
             // need to inspect, initiate
+            this.openRiNcHistoryModal();
             this.doInitiation();
         }
     }
@@ -289,7 +299,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     ekey = errors[key][1];
                     str = self.vari[0][ekey];
                     dkey = self.domain.displayLabelID[key];
-                    errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
+                    if(str) {
+                        errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
+                    } else {
+                        errorMsg += `${ekey}\n`.replace("%1%", self.vari[0][dkey]);
+                    }
                     if (self.domain.focusId == "") {
                         self.domain.focusId = key;
                     }

@@ -1,3 +1,4 @@
+// LINT_TAG EB18A7B094F1343DB2E7CD03F25815512FF17E70BFB35DF2D8F6E41DA94B724
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
@@ -16,8 +17,8 @@ class dmProcessController extends documentManagementController {
         this.Scope = $scope;
         this.timeout = $timeout;
         this.name = name;
-        this.yesAction = () => { angular.element('#warnignMessYesNoNc').modal('hide'); };
-        this.noAction = () => { angular.element('#warnignMessYesNoNc').modal('hide'); };
+        this.yesAction = () => { angular.element('#warningMessYesNoDm').modal('hide'); };
+        this.noAction = () => { angular.element('#warningMessYesNoDm').modal('hide'); };
         this.okAction = () => { angular.element('#warningMessDm').modal('hide'); };
         this.focusId = null;
         this.departmentListGridContainer = 'departmentListGridContainer'
@@ -25,15 +26,15 @@ class dmProcessController extends documentManagementController {
         this.departmentListGridConfig = this.getDepartmentListGridConfig();
         this.departmentListGridData = [];
         this.findDmTypeCodes();
-
+        this.inputElem = null;
         let self = this;
 
+        this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? false : true );
     }
 
     warningClickOk () {
-        let okAction = this.okAction;
-        this.okAction = () => { angular.element('#warningMessDm').modal('hide'); };
-        okAction();
+        this.okAction();
+        angular.element('#warningMessDm').modal('hide');
     }
 
     findDmTypeCodes () {
@@ -45,7 +46,7 @@ class dmProcessController extends documentManagementController {
         this.dataService.getDmTypeDocumentList(params).then(data =>{
             if(data.data.message){
                 this.warningMessage = data.data.message;
-                // angular.element('#departmentQuery').modal('hide');
+                this.okAction = () => { angular.element('#warningMessDm').modal('hide'); };
                 angular.element('#warningMessDm').modal('show');
             }
             else{
@@ -129,36 +130,42 @@ class dmProcessController extends documentManagementController {
         angular.element( '#DmTypeSelect' ).modal( 'hide' );
         let dataGrid = getGridInstance(this.departmentListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        this.domain.dmTypeInDM = selectedRows[0];
-        this.createDocumentRevision = "";
-        this.createDmRevision = "";
-        angular.element( '#DmRevisionSelect' ).modal( 'show' );
+        this.createDm.dmTypeCode = selectedRows[0].dmTypeCode;
+        this.createDm.type = selectedRows[0];
+
+        let sessionVar = this.domain.getSessionVariables();
+        if(this.useSession && sessionVar.enableRev === "T"){
+            this.createDm.docRev = sessionVar.enableRev;
+            this.selectFiles();
+        } else {
+           angular.element( '#DmRevisionSelect' ).modal( 'show' ); 
+        }
+        
     }
 
     revisionOk() {
-        if(this.validateRevision()){
+        if(this.validateRevision(this.createDm.docRev)){
             angular.element( '#DmRevisionSelect' ).modal( 'hide' );
-            this.userData = this.dataService.getUser().getUserData();
-            this.domain.dmData.dmRecord = {};
-            //this.domain.setDefaults(this.userData, this.domain.dmTypeInDM);
-            angular.element( '#DmattachmentSelect' ).modal( 'show' );
+            this.selectFiles();
         } else {
             this.warningMessage = this.vari[0].DM_REVISION_NOT_FORMATTED_CORRECTLY;
+            this.okAction = () => { angular.element('#warningMessDm').modal('hide'); };
             angular.element('#warningMessDm').modal('show');
         }     
     }
 
-    validateRevision(){
+    validateRevision(rev){
         var validRevision = false;
-        var fst = this.createDmRevision.slice(0,1);
-        if(!isNaN(fst)){
-            if (this.createDmRevision.match(/[a-z]/i)) {
-                validRevision = true;
-            } 
-        } else {
-            validRevision = false
+        if(rev != null && rev != ""){
+            var fst = rev.slice(0,1);
+            if(!isNaN(fst)){
+                if (rev.match(/[a-z]/i)) {
+                    validRevision = true;
+                } 
+            } else {
+                validRevision = false
+            }
         }
-
 
         return validRevision;
     }
@@ -171,12 +178,284 @@ class dmProcessController extends documentManagementController {
         let pwAdmin = this.domain.getPwadmin();
         let disable = true
         if( pwAdmin ) {
-            if(pwAdmin.allowDocumentCreation === "T" && this.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E"){
+            if(pwAdmin.allowDocumentCreation === "T" && !this.domain.getScreenViewOnly()){
                 disable = false;
             }
         }
         return disable;
     }
+
+    toggleCreate(){
+        this.createDm = {
+            dmTypeCode: "",
+            docRev: "",
+            documentRevision: ""
+        };
+        this.useSession = false;
+        let sessionVar = this.domain.getSessionVariables();
+        if(sessionVar != null && sessionVar.enable === "T"){
+            if(sessionVar.dmType != null && sessionVar.dmType != ""){
+                this.createDm.dmTypeCode = sessionVar.dmType;
+                this.createDm.type = sessionVar.type;
+                if(sessionVar.enableRev === "T"){
+                    this.createDm.docRev = sessionVar.enableRev;
+                    this.yesAction = () => { angular.element('#warningMessYesNoDm').modal('hide'); 
+                                            this.selectFiles(); };
+                } else {
+                    this.yesAction = () => { this.useSession = true; 
+                                            angular.element( '#DmRevisionSelect' ).modal( 'show' ); };
+                }
+            } else {
+                this.yesAction = () => {this.useSession = true;
+                                        this.openDmTypeListGrid();};
+            }
+            this.noAction = () => {this.openDmTypeListGrid();};
+            this.warningMessage = this.vari[0].USE_SESSION_VARIABLES;
+            angular.element('#warningMessYesNoDm').modal('show');
+        } else {
+            this.openDmTypeListGrid();
+        }
+    }
+
+    clickWarningYes(){
+        angular.element('#warningMessYesNoDm').modal('hide');
+        this.yesAction();
+    }
+
+    clickWarningNo(){
+        angular.element('#warningMessYesNoDm').modal('hide');
+        this.noAction();
+    }
+
+    selectFiles () {
+        this.attachedDocuments = [];
+        this.documentNames = [];
+        let self = this;
+        if ( this.inputElem == null ) {
+            this.inputElem = document.createElement( "INPUT" );
+            this.inputElem.setAttribute( "type", "file" );
+            this.inputElem.setAttribute( "ng-model", "file" );
+            this.inputElem.setAttribute( "ng-change", "uploadFileChecks()" );
+            this.inputElem.setAttribute( "multiple", "true" );
+            this.inputElem.addEventListener( 'change', function ( evt ) {
+                var selectedFiles = evt.target.files;
+                self.fileRef = selectedFiles;
+                self.uploadFileChecks();
+                evt.target.value = null; //JPC 3/16/16 Joe found that inserting the same attachment again does nothing.
+            }, false );
+        }
+        this.inputElem.click();
+    }
+
+    uploadFileChecks () {
+        let self = this;
+        //User presses cancel on the file dialog the fileRef can be null.
+        if ( !this.fileRef ) {
+            return;
+        }
+        if ( this.fileRef.length > 0 ) {
+            this.disableSubmitBtn = false;
+            Array.prototype.forEach.call( this.fileRef, fileObj => {
+                self.preparedFile( fileObj );
+            } );
+            this.validateDocument();
+        }
+    }
+
+    preparedFile ( fileInfo ) {
+        let attachmentUploadDTO = {};
+
+        attachmentUploadDTO.filename = fileInfo.name;
+        attachmentUploadDTO.businessUnit = this.userData.businessUnit;
+        attachmentUploadDTO.documentStoredAs = "P";
+
+        //converting Base64
+        var reader = new FileReader();
+        let self_ = this;
+        reader.onload = ( function ( evt ) {
+            var binary = '';
+            var bytes = new Uint8Array( evt.target.result );
+            var len = bytes.byteLength;
+            for ( var i = 0; i < len; i++ ) {
+                binary += String.fromCharCode( bytes[i] );
+            }
+
+            attachmentUploadDTO.document = window.btoa( binary );
+        } );
+
+        reader.readAsArrayBuffer( fileInfo );
+        this.attachedDocuments.push( attachmentUploadDTO );
+        this.documentNames.push(attachmentUploadDTO.filename);
+    }
+
+    validateDocument(){
+        let params = {
+            attachedDocuments: this.documentNames,
+            typeCode: this.createDm.dmTypeCode,
+            businessUnit: this.userData.businessUnit
+        };
+        this.dataService.validateDocumentAttachment(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = this.vari[0].ALREADY_EXISTING_DOCUMENT_TYPE;
+                this.okAction = () => { this.selectFiles(); };
+                angular.element("#warningMessDm").modal("show");
+            } else {
+                if(this.documentNames.length <= 1){
+                    this.createDmDocument();
+                } else {
+                    this.dmAttachGridContainer = 'dmAttachGridContainer';
+                    this.dmAttachGridConfig = this.getDmAttachGridConfig();
+                    this.dmAttachGridData = this.attachedDocuments;
+                    if(this.createDm.type.autoAssignDocAuthor === "T"){
+                        this.createDm.docAuthor = angular.copy(this.userData.loginId);
+                    } else {
+                        this.createDm.docAuthor = "";
+                    }
+                    if(this.createDm.type.autoAssignDocOwner != null){
+                        this.createDm.owner = angular.copy(this.createDm.type.autoAssignDocOwner);
+                    } else {
+                        this.createDm.owner = "";
+                    }                    
+                    this.createDm.autoFillTitle = angular.copy(this.createDm.type.autoFillTitle);
+                    this.createDm.autoSaveDoc = angular.copy(this.createDm.type.autoSaveDoc);
+                    this.createDm.autoProcessFromWe = angular.copy(this.createDm.type.autoProcessFromWe);
+                    this.createDm.autoReleaseDoc = angular.copy(this.createDm.type.autoReleaseDoc);
+                    this.updateMultipleDm();
+                    this.createUpdated = false;
+                    angular.element('#dmCreateMultiple').modal('show');
+                }
+            }
+        });
+    }
+
+    createMultipleModified(){
+        this.createUpdated = true;
+    }
+
+    updateMultipleDm(){
+        for(var i=0;i<this.attachedDocuments.length;i++){
+            this.attachedDocuments[i].docAuthor = angular.copy(this.createDm.docAuthor);
+            this.attachedDocuments[i].owner = angular.copy(this.createDm.owner);
+            this.attachedDocuments[i].autoFillTitle = angular.copy(this.createDm.autoFillTitle);
+            this.attachedDocuments[i].autoSaveDoc = angular.copy(this.createDm.autoSaveDoc);
+            this.attachedDocuments[i].autoProcessFromWe = angular.copy(this.createDm.autoProcessFromWe);
+            this.attachedDocuments[i].autoReleaseDoc = angular.copy(this.createDm.autoReleaseDoc);
+        }
+        this.createUpdated = false;
+    }
+
+    createDmDocument(){
+
+    }
+
+    getDmAttachGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.gettDmAttachGridGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results'
+        }
+        gridConfig['height'] = 320
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            $log.info('onContentReady'); 
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+        }
+        return gridConfig;
+    }
+
+    gettDmAttachGridGridColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'filename',
+                caption: lang.FILE_NAME
+            },
+            {
+                alignment: 'center',
+                dataField: 'docAuthor',
+                caption: lang.AUTHOR
+            },
+            {
+                alignment: 'center',
+                dataField: 'owner',
+                caption: lang.OWNER
+            },
+            {
+                alignment: 'center',
+                dataField: 'autoFillTitle',
+                caption: lang.AUTO_FILL_TITLE,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.autoFillTitle == 'T' || data.autoFillTitle == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'autoSaveDoc',
+                caption: lang.AUTO_SAVE_EVALUATION_TAB,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.autoSaveDoc == 'T' || data.autoSaveDoc == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'autoProcessFromWe',
+                caption: lang.AUTO_PROCESS_FROM_WE,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.autoProcessFromWe == 'T' || data.autoProcessFromWe == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'autoReleaseDoc',
+                caption: lang.AUTO_RELEASE,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.autoReleaseDoc == 'T' || data.autoReleaseDoc == true)? true: false;
+                    return cellvalue;
+                },
+            },
+        ];
+        return columns;
+    }
+
+    openAuthorFindForm(){
+        if(this.createDm.type.autoAssignDocAuthor != "T"){
+            openLoginIdFindForm(this, false);
+            angular.element( '#loginIdQuery' ).modal( 'show' );
+            this.loginIdFindForm = "author";
+        }
+    }
+
+    loginIdFindFormGridClickOK(rows){
+        angular.element( '#loginIdQuery' ).modal( 'hide' );
+        if(this.loginIdFindForm == "author"){
+            this.createDm.docAuthor = rows[0].loginId;
+            this.createMultipleModified();
+        } else if ( this.loginIdFindForm == "owner" ) {
+            this.createDm.owner = rows[0].loginId;
+            this.createMultipleModified();
+        }
+        
+    }
+
+    openAutoFillOwnerFindForm(){
+        if(this.createDm.type.autoAssignDocOwner == null){
+            openLoginIdFindForm(this, false);
+            angular.element( '#loginIdQuery' ).modal( 'show' );
+            this.loginIdFindForm = "owner";
+        }
+    }
+
+    submitMultipleRecords(){
+
+    }
+
    
 }
 
