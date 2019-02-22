@@ -1,4 +1,4 @@
-// LINT_TAG E449182C07396CA012C3F2F41DD37BEF3B3EDF9E77A9B108D310231D404D0266
+// LINT_TAG 2B3E8B1A85F50D67D67D95722758530D4B175E3F9466B3491E8B365B1B256376
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
@@ -23,6 +23,8 @@ class SessionVariablesController extends documentManagementController {
            this.defaultVars(); 
         }
 
+        this.canEdit = this.userData.menuAccessMap.DMfrmDMSessionVars646.accessType == "E" ? true : false;
+
         $scope.$on('tip:logout', (event) => {
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
@@ -43,6 +45,7 @@ class SessionVariablesController extends documentManagementController {
                 if(this.sessionVar.dmType){
                     this.validateType();
                 }else{
+                    this.sessionVar.time = new Date().toLocaleString();
                     this.domain.setSessionVariables(this.sessionVar);
                 }
             }else{
@@ -53,6 +56,7 @@ class SessionVariablesController extends documentManagementController {
         if(this.sessionVar.dmType){
             this.validateType();
         }else{
+            this.sessionVar.time = new Date().toLocaleString();
             this.domain.setSessionVariables(this.sessionVar);
         }
 
@@ -69,6 +73,8 @@ class SessionVariablesController extends documentManagementController {
                 angular.element("#sessionVariable").modal("show");
             } else {
                 if(data.data.dmType){
+                    this.sessionVar.time = new Date().toLocaleString();
+                    this.sessionVar.type = data.data.dmType;
                     this.domain.setSessionVariables(this.sessionVar);
                 } else {
                     this.warningMessage = this.vari[0].ENTER_VALID_DM_TYPE;
@@ -100,7 +106,8 @@ class SessionVariablesController extends documentManagementController {
             enable: 'F',
             dmType: null,
             enableRev: 'F',
-            initalRev: null
+            initalRev: null,
+            time: null
         }
     }
  

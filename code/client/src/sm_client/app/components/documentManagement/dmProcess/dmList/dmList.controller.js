@@ -1,4 +1,4 @@
-// LINT_TAG 4E1DB9870EC26EB1DFA92B78EF7E3156F0CD9A29BFD2D5D8AB41D2EF2F01327F
+// LINT_TAG 763C79C1CF6A264847CCB735BA73AE7D493E3077C9104E15F93EE18A8648CDBB
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -23,6 +23,8 @@ class dmListController extends dmProcessController {
             "autoLoad": this.autoload,
             "ctx": this
         };
+
+        this.dmListGridData = this.domain.dmResults;
 
         let self = this;
         if (this.vari) {
@@ -89,13 +91,15 @@ class dmListController extends dmProcessController {
                     e.component.selectRowsByIndexes(0);
                     self.dmRowData = e.component.getSelectedRowsData(0)[0];
                     self.domain.setSelectedListRow(self.dmRowData);
+                    self.listGridSelect(self.dmRowData);
                     // if (self.chPwAdmin.allowViewWdPriorToWcl == 'F' && self.isLowerThanWCL(self.chRowData)) {
                     //     $('#chDisposition').hide();
                     // } else {
                     //     $('#chDisposition').show();
                     // }
                 } else if (lastSelectedRow) {
-                    this.changeSelectedRow();
+                    self.changeSelectedRow();
+                    self.listGridSelect(lastSelectedRow);
                 }
 
                 self.mapSource.filter(filter ? filter : null);
@@ -111,7 +115,7 @@ class dmListController extends dmProcessController {
                             self_.domain.setCurrentGridResults(items);
                             if (!self_.firstLoad) {
                                 self_.domain.currentRecordIndex = 0;
-                                self_.setRecord((self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex]), self.parentScope);
+                                //self_.setRecord((self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex]), self.parentScope);
                                 self_.changeSelectedRow();
                                 // } else {
                                 //     self_.firstLoad = false;

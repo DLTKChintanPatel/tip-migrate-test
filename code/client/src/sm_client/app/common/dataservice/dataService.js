@@ -6615,6 +6615,10 @@ class DataService {
         return this.doPut('interface/getAgentServers');
     }
 
+    validateDocumentAttachment(params) {
+       return this.doPut('dm/validateFiles', params); 
+    }
+
 
 
     static factory($q, $http, restService) {

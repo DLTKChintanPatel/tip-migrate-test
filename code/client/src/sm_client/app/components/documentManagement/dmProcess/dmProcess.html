@@ -7,7 +7,7 @@
 
     <div class="row">
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openDmTypeListGrid()" ng-disabled="vm.allowCreate()">{{vm.vari[0].CREATE_DM}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.toggleCreate()" ng-disabled="vm.allowCreate()">{{vm.vari[0].CREATE_DM}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="">{{vm.vari[0].REASSIGN}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="" ng-click="">{{vm.vari[0].REVERSE}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].OBOSOLETE}}" ng-disabled="" ng-click="vm.showDmObosolete()">{{vm.vari[0].OBOSOLETE}}</button>
@@ -210,7 +210,7 @@
 </div>
 
 <!-- Yes/No Warning Model -->
-<div class="modal2" id="warningMessYesNoNc" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+<div class="modal2" id="warningMessYesNoDm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -226,71 +226,152 @@
 
 <!-- DM Type Select -->
 <div class="modal" id="DmRevisionSelect" tabindex="-1" role="dialog" data-backdrop="static">
-        <div class="modal-dialog" role="document" style="margin-top: 80px; margin-bottom: 5px">
-            <div class="modal-content">
-                <div class="modal-header">
-                    
-                </div>
-                <div class="modal-body">
-                        <div class="row margin-btn-rows">
-                                <div class="col-sm-8 col-md-8">
-                                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO }}">{{vm.vari[0].DOCUMENT_REVISION
-                                        }}</label>
-                                </div>
-                                <div class="col-sm-3 col-md-3">
-                                    <input type="text" ng-model="vm.createDocumentRevision" maxlength="30">
-                                </div>
-                            </div>
-                            <div class="row">
-                                    <div class="col-sm-12">
-                                        <p ng-attr-title="{{vm.vari[0].USER_MANAGED_DOCUMENT_REVISION }}" >{{vm.vari[0].USER_MANAGED_DOCUMENT_REVISION }}</p>
-                                        
-                                    </div>
-                                </div>
-                            <div class="row margin-btn-rows">
-                                    <div class="col-sm-8 col-md-8">
-                                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO }}">{{vm.vari[0].DM_REVISION
-                                            }}</label>
-                                    </div>
-                                    <div class="col-sm-3 col-md-3">
-                                        <input type="text" ng-model="vm.createDmRevision" maxlength="5">
-                                    </div>
-                                </div>
-                    <div class="row">
-                        <div class="col-sm-12">
-                            <p ng-attr-title="{{vm.vari[0].PLEASE_SET_THE_INITIAL_DOCUMENT_REVISION }}">{{vm.vari[0].PLEASE_SET_THE_INITIAL_DOCUMENT_REVISION }}</p>
-                            <p ng-attr-title="{{vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE }}">{{vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE }}</p>
-                            <p ng-attr-title="{{vm.vari[0].SYSTEM_MANAGED_AFTER_CREATE }}">{{vm.vari[0].SYSTEM_MANAGED_AFTER_CREATE }}</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" data-dismiss="modal" class="btn-sm btn-primary">{{vm.vari[0].CANCEL}}</button>
-                    <button type="button" class="btn-sm btn-primary" ng-click="vm.revisionOk()">{{vm.vari[0].OK}}</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- DM Type Select -->
-<div class="modal" id="DmattachmentSelect" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 80px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
                 
             </div>
             <div class="modal-body">
+                    <div class="row margin-btn-rows">
+                            <div class="col-sm-8 col-md-8">
+                                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO }}">{{vm.vari[0].DOCUMENT_REVISION
+                                    }}</label>
+                            </div>
+                            <div class="col-sm-3 col-md-3">
+                                <input type="text" ng-model="vm.createDm.documentRevision" maxlength="30">
+                            </div>
+                        </div>
+                        <div class="row">
+                                <div class="col-sm-12">
+                                    <p ng-attr-title="{{vm.vari[0].USER_MANAGED_DOCUMENT_REVISION }}" >{{vm.vari[0].USER_MANAGED_DOCUMENT_REVISION }}</p>
+                                    
+                                </div>
+                            </div>
+                        <div class="row margin-btn-rows">
+                                <div class="col-sm-8 col-md-8">
+                                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO }}">{{vm.vari[0].DM_REVISION
+                                        }}</label>
+                                </div>
+                                <div class="col-sm-3 col-md-3">
+                                    <input type="text" ng-model="vm.createDm.docRev" maxlength="5">
+                                </div>
+                            </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <p ng-attr-title="{{vm.vari[0].SELCTATTACH_WARNING }}">{{vm.vari[0].SELCTATTACH_WARNING}}</p>
+                        <p ng-attr-title="{{vm.vari[0].PLEASE_SET_THE_INITIAL_DOCUMENT_REVISION }}">{{vm.vari[0].PLEASE_SET_THE_INITIAL_DOCUMENT_REVISION }}</p>
+                        <p ng-attr-title="{{vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE }}">{{vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE }}</p>
+                        <!-- <p ng-attr-title="{{vm.vari[0].SYSTEM_MANAGED_AFTER_CREATE }}">{{vm.vari[0].SYSTEM_MANAGED_AFTER_CREATE }}</p> -->
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                    <!-- <button type="button" class="btn-sm btn-primary"> -->
-                            <!-- <input type="file" class="input" ng-model="myfiles" ng-change="vm.attachOk()" id="myfile">{{vm.vari[0].YES}}</button> -->
-                <input type="file" fileread="vm.fileUpload"> {{vm.fileUpload}}
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.cancelClick()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" data-dismiss="modal" class="btn-sm btn-primary">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.revisionOk()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DM Create Multiple -->
+<div class="modal" id="dmCreateMultiple" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 80px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].DM_CREATE_MULTIPLE_PARAMETERS}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-4">
+                        <div class="row">
+                            <div class="col-sm-3" style="padding-right: 0px">
+                                <label>{{ vm.vari[0].DM_TYPE}}</label>
+                            </div>
+                            <div class="col-sm-9" style="padding-left: 20px">
+                                <input type="text" ng-model="vm.createDm.dmTypeCode" class="form-control" ng-disabled="true" capitalize="true">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3" style="padding-right: 0px">
+                                <label>{{ vm.vari[0].DESCRIPTION}}</label>
+                            </div>
+                            <div class="col-sm-9" style="padding-left: 20px">
+                                <input type="text" ng-model="vm.createDm.type.typeDesc" class="form-control" ng-disabled="true">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3" style="padding-right: 0px">
+                                <label>{{ vm.vari[0].AUTHOR}}</label>
+                            </div>
+                            <div class="col-sm-9" style="padding-left: 20px">
+                                <input type="text" ng-model="vm.createDm.docAuthor" class="form-control" ng-change="vm.createMultipleModified()" ng-disabled="vm.createDm.type.autoAssignDocAuthor == 'T'" ng-class="{'required-field': true}" capitalize="true">
+                                <span ng-click="vm.openAuthorFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3" style="padding-right: 0px">
+                                <label>{{ vm.vari[0].AUTO_FILL_OWNER}}</label>
+                            </div>
+                            <div class="col-sm-9" style="padding-left: 20px">
+                                <input type="text" ng-model="vm.createDm.owner" class="form-control" ng-change="vm.createMultipleModified()" ng-disabled="vm.createDm.type.autoAssignDocOwner" ng-class="{'required-field': true}" capitalize="true">
+                                <span ng-click="vm.openAutoFillOwnerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-8">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <label>{{ vm.vari[0].AUTO_FILL_TITLE_WITH_DOC_NAME}}</label>
+                                    <input type="checkbox" ng-disabled="vm.createDm.type.autoFillTitle == 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.createMultipleModified()" ng-model="vm.createDm.autoFillTitle" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <label>{{ vm.vari[0].AUTO_SAVE_THE_EVALUATION_TAB_AFTER_INSERT}}</label>
+                                    <input type="checkbox" ng-disabled="true" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.createMultipleModified()" ng-model="vm.createDm.autoSaveDoc" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <label>{{ vm.vari[0].AUTO_PROCESS_FROM_WE_WHEN_CREATING_NEW_DOC}}</label>
+                                    <input type="checkbox" ng-disabled="vm.createDm.type.autoProcessFromWe == 'T'" ng-change="vm.createMultipleModified()" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.createDm.autoProcessFromWe" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <label>{{ vm.vari[0].AUTO_RELEASE_DOCUMENTS}}</label>
+                                    <input type="checkbox" ng-disabled="vm.createDm.type.autoReleaseDoc == 'T'" ng-change="vm.createMultipleModified()" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.createDm.autoReleaseDoc" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.updateMultipleDm()" ng-disabled="vm.createUpdated == false">{{vm.vari[0].UPDATE}}</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.dmAttachGridContainer" gridconfig="vm.dmAttachGridConfig" results="vm.dmAttachGridData"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-disabled="vm.createUpdated == true" ng-click="vm.submitMultipleRecords()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
