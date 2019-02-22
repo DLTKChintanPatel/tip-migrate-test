@@ -1,4 +1,4 @@
-// LINT_TAG C99FB4CFE612BF8CEF511CD40DFA366CF7CCAA334783E0B787371E89B1957D81
+// LINT_TAG 34F1FC57068CC980F7081D20B80AFE3A43D80F2E45372453969FADEF5B5ADC9E
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -33,20 +33,63 @@ class DefaultController extends RiParametersController {
         this.riDfltInspLevelOptions = angular.copy(this.domain.inspectionLevelList
             .filter(level => level.planCode == this.domain.currentSelectedRevision.asSampMthdDflt)
             .map(level => level.inspectionLevel));
+        this.getAqlSampleListByPlanCode();
+        this.getAsAqlSampleListByPlanCode();
     }
 
     changeSampleMethod(){
+        this.getAqlSampleListByPlanCode();
         this.inspLevelDfltOptions = angular.copy(this.domain.inspectionLevelList
             .filter(level => level.planCode == this.domain.currentSelectedRevision.sampMthdDflt)
             .map(level => level.inspectionLevel));
+        this.valueChanged();
     }
 
     changeAsSampleMethod(){
+        this.getAsAqlSampleListByPlanCode();
         this.riDfltInspLevelOptions = angular.copy(this.domain.inspectionLevelList
             .filter(level => level.planCode == this.domain.currentSelectedRevision.asSampMthdDflt)
             .map(level => level.inspectionLevel));
+        this.valueChanged();
     }
 
+    getAqlSampleListByPlanCode () {
+        if ( this.domain.currentSelectedRevision.sampMthdDflt ) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "planCode":     this.domain.currentSelectedRevision.sampMthdDflt
+            };
+            this.defaultService.getAqlSampleList( params ).then( data =>{
+                if ( data.message ) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX_OK);
+                    this.aqlArrayList = [];
+                } else {
+                    this.aqlArrayList = data.aqlSampleList;
+                }
+            } );
+        } else {
+            this.aqlArrayList = [];
+        }
+    }
+
+    getAsAqlSampleListByPlanCode () {
+        if ( this.domain.currentSelectedRevision.asSampMthdDflt ) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "planCode":     this.domain.currentSelectedRevision.asSampMthdDflt
+            };
+            this.defaultService.getAqlSampleList( params ).then( data =>{
+                if ( data.message ) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX_OK);
+                    this.asAqlArrayList = [];
+                } else {
+                    this.asAqlArrayList = data.aqlSampleList;
+                }
+            } );
+        } else {
+            this.asAqlArrayList = [];
+        }
+    }
 }
 
 export default DefaultController;

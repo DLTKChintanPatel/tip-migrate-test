@@ -21,6 +21,9 @@ let tmPersonnelToSkillRelationList = angular.module('tmPersonnelToSkillRelationL
             .state('app.trainingmanagement.tmpersonneltoskillrelation.tmpersonneltoskillrelationlist', {
                 url: '/tmpersonneltoskillrelationlist',
                 template: '<tmpersonneltoskillrelationlist></tmpersonneltoskillrelationlist>',
+                params: {
+                    accessType : null, 
+                },
             });
     })
 .directive('tmpersonneltoskillrelationlist', tmPersonnelToSkillRelationListComponent)

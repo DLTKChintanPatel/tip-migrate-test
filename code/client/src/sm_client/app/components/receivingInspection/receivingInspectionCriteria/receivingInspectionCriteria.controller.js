@@ -1,4 +1,4 @@
-// LINT_TAG DA39A0DF0F4363F381FC1D48047AF036A733C55DD4396F1A44DBB70CC4099F52
+// LINT_TAG ED0BC654844D7FAAF792522968CF83D7B4CCF19E5299620AF2F0575341CBA9D6
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -40,6 +40,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.transparentImage = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
         this.inspectionImage = this.transparentImage;
         this.inspectionData = {};
+        this.loading = false;
+        this.loadingFirstArticle = false;
         this.toolNumEntry = {
             "toolNum": "",
             "toolNumDesc": "",
@@ -129,28 +131,33 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     loadCriteriaFromDomain() {
+        this.loading = true;
         if(this.domain.previewCriteria){
             this.fieldReadOnly = true;
         } else {
-            this.fieldReadOnly = this.domain.currentSelectedRI.inspStatus == 'C';
+            this.setEditingStatus();
         }
         this.domain.RICriteriaListData = this.domain.RICriteriaListData ? this.domain.RICriteriaListData : [];
         this.mapSource = new DevExpress.data.DataSource({
             store: this.domain.RICriteriaListData.slice(),
             paginate: false
         });
-        this.loadAuxillaryData();
-        this.domain.previewCriteria = false;
-        this.domain.initiationCriteria = false;
+        this.loadAuxillaryData().then(() => {
+            this.domain.previewCriteria = false;
+            this.domain.initiationCriteria = false;
+            setTimeout(() => { this.loading = false; }, 300);
+        });
     }
 
     loadFirstArticle() {
+        this.loadingFirstArticle = true;
         let params = {
             businessUnit: this.userData.businessUnit,
             risn: this.domain.currentSelectedRI.risn
         };
         this.receivingInspectionCriteriaService.riGetRiFirstArticle(params).then(data => {
             $log.info("riGetRiFirstArticle result: ", data);
+            setTimeout(() => { this.loadingFirstArticle = false; }, 300);
             if(data.message) {
                 this.showWarningMessages(data.message);
             } else {
@@ -162,6 +169,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     
     loadData() {
+        this.loading = true;
+        this.loadingFirstArticle = true;
         let params = {
             businessUnit: this.userData.businessUnit,
             risn: this.domain.currentSelectedRI.risn
@@ -180,7 +189,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     store: this.domain.RICriteriaListData.slice(),
                     paginate: false
                 });
-                this.loadAuxillaryData();
+                this.loadAuxillaryData().then(() => {
+                    setTimeout(() => { this.loading = false}, 300);
+                });
                 this.loadFirstArticle();
             }
         });
@@ -191,42 +202,47 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             businessUnit: this.userData.businessUnit,
             risn: this.domain.currentSelectedRI.risn
         };
-        let identPromise = new Promise((resolve, reject) => {
-            if (!this.objectIsEmpty(this.domain.riIdentRec) && this.domain.riIdentRec.riRecord.risn == this.domain.currentSelectedRI.risn) {
-                this.setEditingStatus();
-                resolve(this.domain.riIdentRec);
-            }
-            this.dataService.getRIIdent(params).then(result => {
-                let data = result.data;
-                $log.info("getRIIdent results: ", data);
-                if (data.message) {
-                    this.showWarningMessages(data.message);
-                    reject();
-                } else {
-                    this.domain.riIdentRec = data;
+        let promise = new Promise((resolve1, reject1) => {
+            let identPromise = new Promise((resolve, reject) => {
+                if (!this.objectIsEmpty(this.domain.riIdentRec) && this.domain.riIdentRec.riRecord.risn == this.domain.currentSelectedRI.risn) {
                     this.setEditingStatus();
-                    resolve(data);
+                    resolve(this.domain.riIdentRec);
                 }
+                this.dataService.getRIIdent(params).then(result => {
+                    let data = result.data;
+                    $log.info("getRIIdent results: ", data);
+                    if (data.message) {
+                        this.showWarningMessages(data.message);
+                        reject();
+                    } else {
+                        this.domain.riIdentRec = data;
+                        this.setEditingStatus();
+                        resolve(data);
+                    }
+                });
+            });
+            identPromise.then(riIdent => {
+                this.receivingInspectionCriteriaService.getRiInspectAuxData(params).then(data => {
+                    if (data.message) {
+                        this.showWarningMessages(data.message);
+                        resolve1([]);
+                    } else {
+                        this.inspectionData = {
+                            ...riIdent,
+                            ...data
+                        };
+                        this.inspectionData.operationStati = !this.inspectionData.operationStati ? [] : this.inspectionData.operationStati;
+                        this.inspectionData.operationStati.push({
+                            statusCode: ''
+                        });
+                        this.riToolUsageData = this.inspectionData.toolList;
+                        this.RICriteriaGridConfig = this.getListGridConfig(this);
+                        resolve1([]);
+                    }
+                });
             });
         });
-        identPromise.then(riIdent => {
-            this.receivingInspectionCriteriaService.getRiInspectAuxData(params).then(data => {
-                if (data.message) {
-                    this.showWarningMessages(data.message);
-                } else {
-                    this.inspectionData = {
-                        ...riIdent,
-                        ...data
-                    };
-                    this.inspectionData.operationStati = !this.inspectionData.operationStati ? [] : this.inspectionData.operationStati;
-                    this.inspectionData.operationStati.push({
-                        statusCode: ''
-                    });
-                    this.riToolUsageData = this.inspectionData.toolList;
-                    this.RICriteriaGridConfig = this.getListGridConfig(this);
-                }
-            });
-        });
+        return promise;
     }
 
     changeSelectedRow() {
@@ -331,14 +347,14 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "visible": false
         };
         gridConfig.editing = {
-            "mode": 'cell',
-            "allowUpdating": !self.fieldReadOnly,
+            "mode": 'cell'
         };
         gridConfig.paging = {
             "pageSize": 10
         };
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            dataSource: 'vm.results',
+            "editing.allowUpdating": 'vm.gridcanedit'
         };
         gridConfig.height = 300;
 
@@ -488,6 +504,16 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         self.domain.setFlagChange(true);
                         self.processRIResultFields('defectCode', args.value, e);
                     }
+                    if (e.dataField == "actionCode") {
+                        $log.info('onValueChanged', args);
+                        e.row.data.actionCode = args.value;
+                        self.domain.setFlagChange(true);
+                    }
+                    if (e.dataField == "findingCode") {
+                        $log.info('onValueChanged', args);
+                        e.row.data.findingCode = args.value;
+                        self.domain.setFlagChange(true);
+                    }
                 } else {
                     let params = {
                         value: e.row.data.critCode,
@@ -525,8 +551,14 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 }
             }
             
-            // let currentRow = this.domain.RICriteriaListData.indexOf(e.data);
-            // e.component.selectRowsByIndexes(currentRow);
+            // Newly uncommented code
+            if(!this.loading && !this.loadingFirstArticle) {
+                let currentRow = this.domain.RICriteriaListData.indexOf(e.data);
+                let selectedRowsData = e.component.getSelectedRowsData();
+                if(!selectedRowsData.includes(currentRow)) {
+                    e.component.selectRowsByIndexes(currentRow);
+                }
+            }
         };
 
         gridConfig.onSelectionChanged = (e) => {
@@ -571,6 +603,14 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                     this.domain.currentRICriteriaIndex = currentRow;
                                     e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
                                     this.validatedCriteria = false;
+                                    // Begin newly added code
+                                    let params = {
+                                        value: e.selectedRowsData[0].critCode,
+                                        valueSn: e.selectedRowsData[0].riResultPk,
+                                        valueType: "riCriteria"
+                                    }
+                                    checkSkillValidation(self, params);
+                                    // End newly added code
                                     this.loadInspectionData();
                                 });
                             }

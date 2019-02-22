@@ -1,4 +1,4 @@
-// LINT_TAG 7070E03768B09D2E3B92C5E90DC851DBB6C0EB81D53E8C458D9B38057AA033BB
+// LINT_TAG 69A428F0CC636B2D9276893FFDD672B290A001782A5ACB48DE063BB3DA438405
 'use strict';
 
 class Enums {
@@ -143,6 +143,9 @@ class Enums {
         //SN
         this.SN_RANGE_GRID_CONTAINER = 'snRangeGridContainer';
         this.SN_RANGE_GENERIC_NAME = 'snRangeGenericName';
+
+        this.GT_TOOL_USAGE_LIST_GRID_CONTAINER = 'gtToolUsageListGridContainer';
+        this.GT_TOOL_USAGE_LIST_GENERIC_NAME = 'gtToolUsageList';
 
         // MRU
         this.MRUWORKORDER = "workorder";
@@ -910,6 +913,10 @@ class Enums {
         this.DM_TASK_TEMPLATE_UPPER_LIST_GENERIC_NAME = "dmTaskTemplateUpperListGenericName";
         this.DM_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER = "dmTaskTemplateLowerListGridContainer";
         this.DM_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME = "dmTaskTemplateLowerListGenericName";
+
+        // AC Mass Doc Reassignment
+        this.MASS_DOC_REASSIGNMENT_LIST_GRID_CONTAINER = "massDocReassignmentListGridContainer";
+        this.MASS_DOC_REASSIGNMENT_LIST_GENERIC_NAME = "massDocReassignmentListGenericName";
     }
 }
 

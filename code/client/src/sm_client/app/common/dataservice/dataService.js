@@ -1,4 +1,4 @@
-// LINT_TAG E6EBE4CEDDB9801F196A04223ACD4E1B68493343F6EF0EC98D29551E6F0F9C2F
+// LINT_TAG FA6DB3689BAAC74F1100D90B0947ACE227389F8512F25F8A4E1160D263E861F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1317,6 +1317,10 @@ class DataService {
 
     getRiCriteriaUsageList(params) {
         return this.doPut('ri/getRiSpecUsage', params);
+    }
+
+    getRiSpecificCriteriaHistory(params) {
+        return this.doPut('ri/getRiSpecificCriteriaHistory', params);
     }
 
     getNCListForPartNumber(partNumber) {
@@ -6597,10 +6601,16 @@ class DataService {
         return this.doPut('interface/testDbConnection', params);
     }
 
+    getMassDocReassignmentQueryList(params){
+        return this.doPut('getMassDocsReassignmentQueryResult', params);
+    }
     getAgentsInfo(params) {
         return this.doPut('interface/getAgentsInfo', params);
     }
 
+    updateMassRecReassignment(params){
+        return this.doPut('updateMassDocReassignment', params);
+    }
     getAgentServers() {
         return this.doPut('interface/getAgentServers');
     }

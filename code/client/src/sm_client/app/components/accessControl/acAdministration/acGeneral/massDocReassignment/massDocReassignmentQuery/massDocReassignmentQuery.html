@@ -1,0 +1,68 @@
+
+<div id="massDocReassign" class=" white-bk" style="padding:20px">
+    <div class="row">   
+        <div class="col-md-offset-9 col-md-3 col-sm-12">
+            <button class="btn btn-md btn-default" ng-click="vm.clearScreen()">{{ vm.vari[0].CLEAR }}</button>
+            <button class="btn btn-md btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].QUERY }}</button>
+        </div>
+    </div>
+    <div class="row">   
+        <div class="col-md-5 col-sm-12">
+            <div class="row margin-btn-rows">
+                <div class="col-md-6 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}">{{vm.vari[0].SEQUENCE_NUMBER}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input type="number" class="form-control" max-length="10" ng-model="vm.domain.queryObject.seqNumber">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-6 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6 has-feedback">
+                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.assignedTo" ng-disabled="vm.domain.queryObject.queryBy == 'AUTHOR'"><span ng-click="vm.openAssignedToFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-6 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].AUTHOR}}">{{vm.vari[0].AUTHOR}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input type="text" class="form-control" max-length="10" ng-model="vm.domain.queryObject.author" ng-disabled="vm.domain.queryObject.queryBy == 'ASSIGNED'" tolowercase="true"><span ng-click="vm.openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-12 col-sm-6">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].QUERY_BY}}">{{vm.vari[0].QUERY_BY}}</legend>
+                        <input type="radio" value="ASSIGNED" ng-change="vm.queryByChanged()" ng-model="vm.domain.queryObject.queryBy">{{ vm.vari[0].ASSIGNED_TO}}
+                        <input type="radio" value="AUTHOR" ng-change="vm.queryByChanged()" ng-model="vm.domain.queryObject.queryBy">{{ vm.vari[0].AUTHOR}}
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-5 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].MODULE_SELECTION}}">{{vm.vari[0].MODULE_SELECTION}}</legend>
+                <button class="btn btn-default pull-right" ng-click="vm.selectionButtonClick()">{{ vm.domain.queryObject.selectionLabel }}</button>
+                <select ng-model="vm.domain.queryObject.moduleList" style="height:160px" multiple class="form-control" ng-options="obj.text for obj in vm.domain.queryObject.moduleListLocal track by obj.value"></select>
+            </fieldset>
+        </div>
+    </div>
+</div>
+    
+<!-- Warning Modal -->
+<div class="modal fade" id="massDocReassignmentQueryWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+

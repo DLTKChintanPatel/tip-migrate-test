@@ -1,7 +1,8 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vm.vari[0].TM_PARAMETERS}}</h4>
+            <h4 ng-if="vm.domain.module == 'AC'">{{ vm.vari[0].AC_PARAMETERS}} </h4>
+            <h4 ng-if="vm.domain.module != 'AC'">{{ vm.vari[0].TM_PARAMETERS}} </h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
@@ -31,7 +32,7 @@
                     {{vm.vari[0].VALIDATION}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
+            <li role="presentation" ui-sref-active="active" ng-if="vm.domain.module != 'AC'">
                 <a id="tab_7" ng-attr-title="{{vm.vari[0].ESCALATION}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmsetup.tmsetupescalation" aria-controls="tab_disposition"
                     role="tab">
                     {{vm.vari[0].ESCALATION}}

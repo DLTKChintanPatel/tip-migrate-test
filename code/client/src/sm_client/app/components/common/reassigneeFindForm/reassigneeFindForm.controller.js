@@ -52,7 +52,7 @@ class ReassigneeFindFormController {
 
     findAssigneeModalClickCancel() {
         angular.element('#findAssigneeModel').modal('hide');
-        if ((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen == "NC_APPROVALS") || (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM") || (fromModuleScreen == "DM_VOID_DOCUMENT") || ((fromModuleScreen == "CH_APPROVALS"))) {
+        if ((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen == "NC_APPROVALS") || (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM") || (fromModuleScreen == "DM_VOID_DOCUMENT") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "MASS_DOC_REASSIGNMENT")) {
             angular.element('#reassignModel').modal('hide');
         }
         else {
@@ -93,7 +93,7 @@ class ReassigneeFindFormController {
             }
             else {
                 this.assigneeListGridData = data.data.assigneeRecordList;
-                if (fromModuleScreen == "LOGIN_ID") {
+                if (fromModuleScreen == "LOGIN_ID" || this.searchBy === 'loginId' ) {
                     this.assigneeListGridData = this.assigneeListGridData.filter(function (row) {
                         return row.loginId ? true : false;
                     });
@@ -384,6 +384,18 @@ class ReassigneeFindFormController {
                 angular.element('#findAssigneeModel').modal('hide');
             } else if (fromModuleScreen == 'DM_VOID_DOCUMENT') {
                 parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
+            } else if (fromModuleScreen == "MASS_DOC_REASSIGNMENT"){
+                let assignedToValue = "";
+                if(assigneeRowData){
+                    if(this.searchBy == "person"){
+                        assignedToValue = assigneeRowData.loginId;
+                    }
+                    else if(this.searchBy == "apprGroup"){
+                        assignedToValue = assigneeRowData.apprGrp;
+                    }
+                }
+                parentScope.approvalGroupFindFormGridClickOK(assignedToValue);
+                angular.element('#findAssigneeModel').modal('hide');
             }
             else {
                 if (this.newWhoResp) {

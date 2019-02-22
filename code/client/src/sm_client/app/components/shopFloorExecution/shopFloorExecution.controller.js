@@ -1,4 +1,4 @@
-// LINT_TAG 2C1E70A107A3B9E6BE81AE8DC4C3356DEA5B9B1A0FB0AD4BCAAF6111EE2B687C
+// LINT_TAG 5BF27961A40B3422E7F33C31FD03CC4D9CABAEDA2B67BAC05F786545640178F1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -326,7 +326,7 @@ class ShopFloorExecutionController extends ComponentController {
                 $log.info('getClockState: ', data);
                 if (data.data.message) {
                     self.warningMessage = data.data.message;
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#sfeWarningMess').modal('show');
                 } else {
                     self.witnessClockState = data.data.clock;
                 }
@@ -336,7 +336,7 @@ class ShopFloorExecutionController extends ComponentController {
                 $log.info('getClockState: ', data);
                 if (data.data.message) {
                     self.warningMessage = data.data.message;
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#sfeWarningMess').modal('show');
                 } else {
                     self.domain.sfeClockState = data.data.clock;
                     if (self.domain.sfeClockState && self.domain.sfeClockState.transactType == 'O') {
@@ -697,7 +697,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.dataService.saveSFSessionVars(params).then(result => {
             if (result.message) {
                 this.warningMessage = result.message;
-                angular.element('#warningMess').modal('show');
+                angular.element('#sfeWarningMess').modal('show');
             }
         });
     }
@@ -1706,7 +1706,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.modalYesEvent = this.saveToolNumEntered;
                     angular.element('#warningMessYesNo').modal('show');
                 } else {
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#sfeWarningMess').modal('show');
                     this.toolNumEntry.toolNum = "";
                     this.toolNumEntry.toolNumDesc = "";
                 }
@@ -1815,7 +1815,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     clickHideWarning() {
         $log.info('clickHideWarning');
-        angular.element('#warningMess').modal('hide');
+        angular.element('#sfeWarningMess').modal('hide');
         this.doFocus();
     }
     clickHideWarningYesNo() {
@@ -2577,13 +2577,13 @@ class ShopFloorExecutionController extends ComponentController {
             this.dataService.supervisorAuthenticate(params).then(data => {
                 if (data.data.message == "INVALID_LOGIN_PASS") {
                     self.warningMessage = self.vari[0].INVALID_LOGIN_PASS;
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#sfeWarningMess').modal('show');
                 } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
                     self.warningMessage = self.vari[0].CONTACT_SYSTEM_ADMIN;
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#sfeWarningMess').modal('show');
                 } else if (data.data.message) {
                     self.warningMessage = self.getVariMessage(data.data.message);
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#sfeWarningMess').modal('show');
                 } else {
                     self.witnessAuthenticated = true;
                     self.getWitnessTransQuantity();
@@ -2824,6 +2824,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     loadCustomElements() {
+        this.isCustomElementEdited = false;
         this.sortableOptionsCustomDataCaptureView = {
             "connectWith": '#CAIdentificationParentId .tipitem',
             'ui-floating': true,
@@ -2842,7 +2843,7 @@ class ShopFloorExecutionController extends ComponentController {
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#sfeWarningMess').modal('show');
                 } else {
                     if (data.customRecordDetail) {
                         this.enableCustomDataCapture = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
@@ -2854,17 +2855,25 @@ class ShopFloorExecutionController extends ComponentController {
                             this.customDataCaptureView[i].id = this.customDataCaptureView[i].elementId;
                             this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired === "T" ? true : false;
                             this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T" ? true : false;
-                            this.customDataCaptureView[i].isReadOnly = false;
+                            if(this.sfeViewOnly){
+                                this.customDataCaptureView[i].isReadOnly = true;
+                            }else{
+                                this.customDataCaptureView[i].isReadOnly = false;
+                            }
                             this.customDataCaptureView[i].isVisible = true;
                             this.customDataCaptureView[i].canDelete = false;
                             this.customDataCaptureView[i].startStampClickEventName = 'startStampClickEvent';
                             this.customDataCaptureView[i].stopStampClickEventName = 'stopStampClickEvent';
                             this.customDataCaptureView[i].startSessionEventName = 'startSessionEvent';
                             this.customDataCaptureView[i].submitDataEventName = 'submitDataEvent';
+                            this.customDataCaptureView[i].ngChangeEventName = 'customeElementDataUpdated';
                             this.customDataCaptureView[i].currentSession = null;
                             this.customDataCaptureView[i].dataSourceName = 'customElementData';
                             if (this.customDataCaptureView[i].elementType === 'timeControlled') {
                                 this.customDataCaptureView[i].width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+                            }
+                            if (this.customDataCaptureView[i].elementType === 'timeControlled') {
+                                this.customDataCaptureView[i].width = "col-xs-12 col-sm-8 col-md-8"; 
                             }
                             this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].elementId;
                             this.customDataCaptureView[i].bindValue2 = this.customDataCaptureView[i].elementId + 'ev2';
@@ -2872,6 +2881,10 @@ class ShopFloorExecutionController extends ComponentController {
                             //Convert String to JSON object
                             if (this.customDataCaptureView[i].attributes) {
                                 let lData = JSON.parse(this.customDataCaptureView[i].attributes);
+                                lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
+                                lData.tempNumMinValue = angular.copy(lData.numMinValue);
+                                lData.numMaxValue = null;
+                                lData.numMinValue = null;
                                 for (var key in lData) {
                                     this.customDataCaptureView[i][key] = lData[key];
                                 }
@@ -2893,6 +2906,10 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             });
         }
+    }
+
+    customeElementDataUpdated(){
+        this.isCustomElementEdited = true;
     }
 
     getAttachmentSettings() {
@@ -2930,7 +2947,7 @@ class ShopFloorExecutionController extends ComponentController {
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#sfeWarningMess').modal('show');
                 } else {
                     return this.getSavedElementsDataByMinStepSn(data.stepSn, elementIdList);
                 }
@@ -2949,7 +2966,7 @@ class ShopFloorExecutionController extends ComponentController {
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#sfeWarningMess').modal('show');
                 } else {
                     if (data.customElementsData) {
                         this.updateView(data.customElementsData);
@@ -3033,7 +3050,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
             if (!isValid) {
-                angular.element('#warningMess').modal('show');
+                angular.element('#sfeWarningMess').modal('show');
             }
         }
         return isValid;
@@ -3049,7 +3066,7 @@ class ShopFloorExecutionController extends ComponentController {
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#sfeWarningMess').modal('show');
                 } else {
                     return data.stepSn;
                 }
@@ -3057,8 +3074,34 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    saveCustomElementsData() {
-        let dataToSave = this.createCustomElemenetDataDto();
+    saveInitCustomElementsData() {
+        this.dataToSave = this.createCustomElemenetDataDto();
+        this.validateCustomElementsData(this.dataToSave);
+    }
+
+    validateCustomElementsData(dataToSave){
+        let failed = false;
+        for(var i=0; i< dataToSave.length-1; i++){
+            if( dataToSave[i].numberValue && (dataToSave[i].numberValue > dataToSave[i].numMaxValue) || (dataToSave[i].numberValue < dataToSave[i].numMinValue)){
+                let range = dataToSave[i].numMinValue + "to" + dataToSave[i].numMaxValue;
+                this.customeDatawarningMessage = this.vari[0].RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO.replace('%1%', range);
+                angular.element('#customeDataWarningMessYesNo').modal('show');
+                failed = true;
+                return;
+            }
+        }
+        if(!failed){
+            this.saveCustomElementsData(this.dataToSave);
+        }
+        
+    }
+
+    customedataModalContinue(){
+        angular.element('#customeDataWarningMessYesNo').modal('hide');
+        this.saveCustomElementsData(this.dataToSave);
+    }
+
+    saveCustomElementsData(dataToSave){
         this.getMinStepSn().then(minStepSn => {
             if (minStepSn) {
                 let params = {
@@ -3076,13 +3119,36 @@ class ShopFloorExecutionController extends ComponentController {
                     let message = data.message;
                     if (message) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                        angular.element('#warningMess').modal('show');
+                        angular.element('#sfeWarningMess').modal('show');
                     } else {
                         this.startOperationIfNotStarted();
+                        let promise1 = this.loadCustomElements();
+                        Promise.all([promise1]).then(data1 => {
+                            this.getSavedElementsData();
+                            this.loadUILayout();
+                        });
+                        this.isCustomElementEdited = false;
                     }
                 });
             }
         });
+    }
+
+    cancelCustomElementsData(){
+        let promise1 = this.loadCustomElements();
+        Promise.all([promise1]).then(data => {
+            this.getSavedElementsData();
+            this.loadUILayout();
+        });
+    }
+
+    okShopDataCollection(){
+        if(this.isCustomElementEdited || this.isOperationNotesEdited){
+            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            angular.element('#sfeWarningMess').modal('show');
+        }else{
+            angular.element("#shopDataModal").modal("hide");
+        }
     }
 
     createCustomElemenetDataDto() {
@@ -3123,6 +3189,8 @@ class ShopFloorExecutionController extends ComponentController {
                             break;
                         case 'number':
                             data.numberValue = Number(this.customElementData[key]);
+                            data.numMaxValue = element.tempNumMaxValue;
+                            data.numMinValue = element.tempNumMinValue;
                             break;
                         case 'date':
                         case 'datetime':
@@ -3378,6 +3446,10 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.currentOperationInfo.woOperationStepRecord.stepOrderAttachmentGrp = attachmentGrp;
     }
 
+    operationNotesUpdated(){
+        this.isOperationNotesEdited = true;
+    }
+
     getOperationNotesData() {
         if (this.domain.currentOperationInfo.woOperationStepRecord) {
             this.operationAttachSettings.attachmentGrp = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderAttachmentGrp;
@@ -3394,6 +3466,7 @@ class ShopFloorExecutionController extends ComponentController {
                     } else {
                         this.operationNotes = data;
                         this.domain.setSfeOperationNotesData(data);
+                        this.isOperationNotesEdited = false;
                     }
                 });
         }
@@ -3415,6 +3488,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.operationNotes = data;
                     this.domain.setSfeOperationNotesData(data);
                     this.startOperationIfNotStarted();
+                    this.isOperationNotesEdited = false;
                 }
             });
     }
@@ -3431,7 +3505,7 @@ class ShopFloorExecutionController extends ComponentController {
             let message = data.message;
             if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningMess').modal('show');
+                angular.element('#sfeWarningMess').modal('show');
             } else {
                 this.tcModifiedLowerLevelList = [];
                 this.tcLowerLevelList = [];
@@ -3480,6 +3554,47 @@ class ShopFloorExecutionController extends ComponentController {
         };
         gridConfig.onEditorPreparing = (e) => {
             this.tcDetailService.onEditorPreparing(e);
+
+            if ( e.parentType == 'dataRow' ) {
+                if ( e.dataField == 'llSerialNumber' ) {
+                    e.editorElement.addClass( "uppercase" );
+                } else if ( e.dataField == 'lotCode' ) {
+                    e.editorElement.addClass( "uppercase" );
+                } else if ( e.dataField == 'dateCode' ) {
+                    e.editorElement.addClass( "uppercase" );
+                } else if ( e.dataField == 'heatCode' ) {
+                    e.editorElement.addClass( "uppercase" );
+                } else if ( e.dataField == 'receiverNumber' ) {
+                    e.editorElement.addClass( "uppercase" );
+                } else if ( e.dataField == 'softwareCscName' ) {
+                    e.editorElement.addClass( "uppercase" );
+                } else if ( e.dataField == 'softwareVersion' ) {
+                    e.editorElement.addClass( "uppercase" );
+                }
+            }
+        };
+        gridConfig.onRowInserting = ( e ) => {
+            if ( e.data.llSerialNumber ) {
+                e.data.llSerialNumber = e.data.llSerialNumber ? e.data.llSerialNumber.toUpperCase() : null;
+            }
+            if ( e.data.lotCode ) {
+                e.data.lotCode = e.data.lotCode ? e.data.lotCode.toUpperCase() : null;
+            }
+            if ( e.data.dateCode ) {
+                e.data.dateCode = e.data.dateCode ? e.data.dateCode.toUpperCase() : null;
+            }
+            if ( e.data.heatCode ) {
+                e.data.heatCode = e.data.heatCode ? e.data.heatCode.toUpperCase() : null;
+            }
+            if ( e.data.receiverNumber ) {
+                e.data.receiverNumber = e.data.receiverNumber ? e.data.receiverNumber.toUpperCase() : null;
+            }
+            if ( e.data.softwareCscName ) {
+                e.data.softwareCscName = e.data.softwareCscName ? e.data.softwareCscName.toUpperCase() : null;
+            }
+            if ( e.data.softwareVersion ) {
+                e.data.softwareVersion = e.data.softwareVersion ? e.data.softwareVersion.toUpperCase() : null;
+            }
         };
         gridConfig.onEditorPrepared = (e) => {
             this.tcDetailService.onEditorPrepared(e);
@@ -3494,6 +3609,28 @@ class ShopFloorExecutionController extends ComponentController {
                     this.newData.rowId = angular.copy(e.oldData.id);
                     this.tcDetailService.rowUpdating(e, this);
                 }
+            }
+
+            if ( e.newData.llSerialNumber ) {
+                e.newData.llSerialNumber = e.newData.llSerialNumber ? e.newData.llSerialNumber.toUpperCase() : null;
+            }
+            if ( e.newData.lotCode ) {
+                e.newData.lotCode = e.newData.lotCode ? e.newData.lotCode.toUpperCase() : null;
+            }
+            if ( e.newData.dateCode ) {
+                e.newData.dateCode = e.newData.dateCode ? e.newData.dateCode.toUpperCase() : null;
+            }
+            if ( e.newData.heatCode ) {
+                e.newData.heatCode = e.newData.heatCode ? e.newData.heatCode.toUpperCase() : null;
+            }
+            if ( e.newData.receiverNumber ) {
+                e.newData.receiverNumber = e.newData.receiverNumber ? e.newData.receiverNumber.toUpperCase() : null;
+            }
+            if ( e.newData.softwareCscName ) {
+                e.newData.softwareCscName = e.newData.softwareCscName ? e.newData.softwareCscName.toUpperCase() : null;
+            }
+            if ( e.newData.softwareVersion ) {
+                e.newData.softwareVersion = e.newData.softwareVersion ? e.newData.softwareVersion.toUpperCase() : null;
             }
         };
         gridConfig.onRowUpdated = (e) => {
@@ -3550,7 +3687,7 @@ class ShopFloorExecutionController extends ComponentController {
         });
         // else{
         //      this.warningMessage = "An error occured while saving changes.";
-        //      angular.element('#warningMess').modal('show');
+        //      angular.element('#sfeWarningMess').modal('show');
         // }
     }
 

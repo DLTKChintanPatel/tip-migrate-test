@@ -1,4 +1,4 @@
-// LINT_TAG A1B337FC3B760E944DE6B95133A9BA4E0CC4FCF0DC10BC3A9CA83D390DC05F01
+// LINT_TAG 40679302FDB50CBE3736AF6278AE6F6D94CACD938B75C42C30E5ECEF330E9A1D
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -154,7 +154,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     loadDataOnScreen () {
         let self = this;
         this.dataLoading = true;
-        this.accountabilityArray = ["","C","P"];
+        this.accountabilityValues = {"": "", "Characteristic": "C", "Process": "P"};
         this.gdtPrimaryList = ["~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";" ,"[", "]", "\\"];
         // this.critRecord = this.domain.modifiedCritRecord ? angular.copy( this.domain.modifiedCritRecord ) : angular.copy( this.domain.selectedListRow );
         if ( this.domain.selectedListRow ) {
@@ -260,11 +260,24 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel" );
                 this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation" );
                 this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode" );
+                // if(this.domain.selectedListRow && this.domain.selectedListRow.planCode) {
+                //     this.getInspectionLevelListByPlanCode();
+                // }
                 deferred.resolve();
             }
         } );
         return deferred.promise;
     }
+
+    // getInspectionLevelListByPlanCode() {
+    //     let filteredLevelList = [];
+    //     for (let level of this.levelList) {
+    //         if (this.critRecord && level.planCode == this.critRecord.planCode) {
+    //             filteredLevelList.push(level);
+    //         }
+    //     }
+    //     this.generateElementArrayFromObjects(filteredLevelList, this.inspectionLevelList, "inspectionLevel");
+    // }
 
     classCodeChanged () {
         this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
@@ -290,6 +303,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
         this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
         this.getAqlSampleListByPlanCode();
+        // this.getInspectionLevelListByPlanCode();
         this.enableDisableBasedOnPlanCode();
         this.dependentListPopulateDefault();
         this.dataChanged();
@@ -617,6 +631,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         if ( this.domain.selectedListRow.planCode ) {
             this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
             this.getAqlSampleListByPlanCode();
+            // this.getInspectionLevelListByPlanCode();
             this.enableDisableBasedOnPlanCode();
             this.dependentListPopulateDefault();
         }

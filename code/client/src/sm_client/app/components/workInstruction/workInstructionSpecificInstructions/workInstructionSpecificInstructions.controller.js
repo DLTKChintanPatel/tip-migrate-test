@@ -126,7 +126,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                 return this.dataService.getMemo(memoTextReqDto)
                     .then(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
-                            this.domain.workInstructions.specificInstructionsText = data.data.text;
+                            this.domain.workInstructions.specificInstructionsText = data.data.memoHtml;
                             this.domain.workInstructions.specificInstructionsHeaderText = angular.copy(this.domain.workInstructions.specificInstructionsText);
                         }
                     });

@@ -1,4 +1,4 @@
-// LINT_TAG FE513550B120329179A0791C7C571E98912B67400F71D49D26ED71E0C340AADF
+// LINT_TAG 97E12292AE10C66A120EB3CC0BCBA90F6814FC240A104CE721D3B6A4037C86EC
 'use strict';
 import RiParametersController from './riParameters.controller';
 class RiParametersStateController extends RiParametersController {
@@ -104,55 +104,6 @@ class RiParametersStateController extends RiParametersController {
         this.domain.currentSelectedRevision = angular.copy(this.domain.riSetup);
         this.domain.currentRiSetupSn = this.domain.currentSelectedRevision.risetupSn;
         this.segmentScope.$broadcast('CANCEL_RI_PARAMETERS_CHANGES');
-    }
-
-    clickPlus() {
-        let max = 0;
-        if (this.domain.revisionHistoryData && this.domain.revisionHistoryData.length) {
-            this.domain.revisionHistoryData.forEach(revision => {
-                max = max > revision.risetupSn ? max : revision.risetupSn;
-            });
-            if (this.domain.currentSelectedRevision.risetupSn < max) {
-                this.showCreateConfirmModal(max + 1);
-            } else {
-                this.createRevision(max + 1);
-            }
-        } else {
-            this.createRevision();
-        }
-    }
-
-    showCreateConfirmModal(newRevisionNumber) {
-        this.confirmMessage = 'SELECTING_A_PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMETERS_TO_MATCH_THE_SETTING_OF_THE_HIGHLIGHTED_EARLIER_REVISION_DO_YOU_WISH_TO_CONTINUE';
-        this.confirmMessage = this.vari[0][this.confirmMessage] ? this.vari[0][this.confirmMessage] : this.confirmMessage;
-        this.messageDialogBoxService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.createRevision(newRevisionNumber);
-            }
-        });
-    }
-
-    createRevision(newRevisionNumber = 1) {
-        let newList = [];
-        let  newRevision;
-        if (this.domain.revisionHistoryData.length){
-            newRevision = angular.copy(this.domain.currentSelectedRevision);
-            newRevision.risetupSn = newRevisionNumber;
-            newRevision.revisedBy = this.userData.loginId;
-        } else {
-            newRevision = this.getDefaultValue();
-            newRevision.risetupSn = 1;
-            newRevision.revisedBy = this.userData.loginId;
-        }
-        newList.push(newRevision);
-        this.domain.revisionHistoryData = newList.concat(this.domain.revisionHistoryData);
-        this.domain.currentRevisionHistoryIndex = 0;
-        this.domain.currentSelectedRevision = newRevision;
-        this.domain.recordIsEdited = true;
-        // if (this.$state.current.name.includes('revisionhistory')) {
-        this.$state.go('app.riparameters.activation'); // WR-VI-35484-0050.01
-        // }
-        this.segmentScope.$broadcast('CREATE_RI_PARAMETER_REVISION');
     }
 
     saveChanges() {

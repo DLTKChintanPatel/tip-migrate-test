@@ -1,4 +1,4 @@
-// LINT_TAG 3BD2CA716A90C8258F1D442A01FD3723073D91EB2809CF00988896F49FAEDB41
+// LINT_TAG 232173A12A80B9C43B54D769625980FCF825C79117FD5B5124E2245AE167431D
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -17,6 +17,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.rispecificcriteriadomain = rispecificcriteriadomain;
         this.workinstructiondomain = workinstructiondomain;
         this.riSpecificCriteriaDetailService = riSpecificCriteriaDetailService;
+        this.riSpecificCriteriaHistoryListGridContainer = this.enums.RI_SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
+        this.riSpecificCriteriaHistoryListGenericName = this.enums.RI_SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME;
+        this.riSpecificCriteriaHistoryListGridConfig = this.listGetGridConfig(this);
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
@@ -62,6 +65,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
 
         this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
         this.qtyTypeList = [ "", "P", "L" ];
+        this.accountabilityValues = {"": "", "Characteristic": "C", "Process": "P"};
 
         this.initAttachmentBars();
         this.loadDescriptionListsData().then( ()=>{
@@ -207,7 +211,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.isToolNumberDisable = false;
         this.isScreenReadOnly = false;
         this.rispecificcriteriadomain.saveDataDisable = this.rispecificcriteriadomain.modifiedCritRecord ? false : true;
-        if ( this.rispecificcriteriadomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
+        if ( !this.critRecord || this.rispecificcriteriadomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
             $('#instructionsMemo').attr('contenteditable',!this.isScreenReadOnly);
             this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly
@@ -349,11 +353,24 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel" );
                 this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation" );
                 this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode" );
+                // if(this.critRecord && this.critRecord.planCode) {
+                //     this.getInspectionLevelListByPlanCode();
+                // }
                 deferred.resolve();
             }
         } );
         return deferred.promise;
     }
+
+    // getInspectionLevelListByPlanCode() {
+    //     let filteredLevelList = [];
+    //     for (let level of this.levelList) {
+    //         if (this.critRecord && level.planCode == this.critRecord.planCode) {
+    //             filteredLevelList.push(level);
+    //         }
+    //     }
+    //     this.generateElementArrayFromObjects(filteredLevelList, this.inspectionLevelList, "inspectionLevel");
+    // }
 
     classCodeChanged () {
         this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
@@ -379,6 +396,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         }
         this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
         this.getAqlSampleListByPlanCode();
+        // this.getInspectionLevelListByPlanCode();
         this.enableDisableBasedOnPlanCode();
         this.dependentListPopulateDefault();
         this.dataChanged();
@@ -718,6 +736,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         if ( this.critRecord.planCode ) {
             this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
             this.getAqlSampleListByPlanCode();
+            // this.getInspectionLevelListByPlanCode();
             this.enableDisableBasedOnPlanCode();
             this.dependentListPopulateDefault();
         }
@@ -848,23 +867,22 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         return fieldValue
     }
 
-    openIpCriteriaHistory(){
+    openRiCriteriaHistory(){
         if(this.critRecord && this.critRecord.critSn > 0){
             let params ={
                 critSn: this.critRecord.critSn,
                 businessUnit: this.critRecord.businessUnit
             }
-            this.riSpecificCriteriaDetailService.getIpCriteriaHistory(params).then(data =>{
+            this.riSpecificCriteriaDetailService.getRiSpecificCriteriaHistory(params).then(data =>{
                 if(data.message){
                     this.warningMessage = data.message
                     angular.element("#specCriteriaDetailWarningModal").modal("show");
                 }
                 else{
                     angular.element("#criteriaAuditTrailModal").modal("show");
-                    this.riSpecificCriteriaHistoryListGridConfig = this.listGetGridConfig(this);
                     this.riSpecificCriteriaHistoryList = [];
-                    if(data.ipCriteriaHistList){
-                        this.riSpecificCriteriaHistoryList = data.ipCriteriaHistList
+                    if(data.riCriteriaRecords){
+                        this.riSpecificCriteriaHistoryList = data.riCriteriaRecords;
                     }
                 }
             })
@@ -880,9 +898,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
+            'editing.allowUpdating': 'vm.gridcanedit',
+            'editing.allowDeleting': 'vm.gridcanedit',
+            'editing.allowAdding':   'vm.gridcanedit',
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
