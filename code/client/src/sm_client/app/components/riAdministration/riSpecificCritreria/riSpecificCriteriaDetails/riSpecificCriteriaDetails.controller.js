@@ -1,9 +1,10 @@
-// LINT_TAG 232173A12A80B9C43B54D769625980FCF825C79117FD5B5124E2245AE167431D
+// LINT_TAG 8022B6E42A6E1CA4F437F574D24801ACB6F504D641139316BECC0B8B6E462C3E
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
 import GridController from '../../../grid/grid.controller';
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
+import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
@@ -997,6 +998,17 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.dataChanged();
     }
 
+    openPartFind () {
+        openPartNumberFindForm( this, true );
+    }
+
+    partNumberFindFormGridClickOK ( rowData ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if(this.critRecord && rowData && rowData[0]) {
+            this.critRecord.componentPartNumber = rowData[0].partNumber;
+            this.dataChanged();
+        }
+    }
 }
 
 export default SpecificCriteriaDetailController;
