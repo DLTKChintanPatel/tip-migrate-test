@@ -1,4 +1,4 @@
-// LINT_TAG 202ADC1354F69592A1B90EDD2D7BCE221299EB3FEDD8A94628AD90A2419491D1
+// LINT_TAG DA22A6464BF8B73EA0DDCC596730211864D81A0A956022031D1868CCA2825351
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -7,7 +7,7 @@ import gtMasterIdentificationComponent from './gtMasterIdentification.component'
 import gtMasterIdentificationService from './gtMasterIdentification.svc';
 
 let gtMasterIdentification = angular.module('gtMasterIdentification', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'manufacturerfindform', 'partnumberfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
