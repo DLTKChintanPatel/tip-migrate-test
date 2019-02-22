@@ -1,4 +1,4 @@
-// LINT_TAG F2CD15018BE104B6E6B6EAF5EB6AA52FA6F472B4155ED137F68B26B5AFF859AA
+// LINT_TAG E5B1798C1438A4756BA954858AACB0102CB14FCBA88EF6CE15B1217B142F5BD1
 'use strict';
 import $log from 'hlog';
 
@@ -9,7 +9,6 @@ class DocumentManagementDomain {
         this.dmResults = [];
         this.dmType = {};
         this.dmSerailMasterList = {};
-        this.dmTypeInDM = {};
         this.currentDmRecordIndex = 0;
         this.currentGridResults = [];
         this.selectedListRow = null;
@@ -21,6 +20,7 @@ class DocumentManagementDomain {
         this.createNewDisable = false;
         this.saveDataDisable = true;
         this.filenameUpload = null;
+        this.screenViewOnly = true;
 
         this.sessionVariables = null;
 
@@ -249,6 +249,14 @@ class DocumentManagementDomain {
 
     getSessionVariables(){
         return this.sessionVariables;
+    }
+
+    setScreenViewOnly(data){
+        this.screenViewOnly = data;
+    }
+
+    getScreenViewOnly(){
+        return this.screenViewOnly;
     }
 
     static factory() {
