@@ -19,8 +19,20 @@ import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRelAudit;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumAuditExt;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumExt;
+import com.tiptech.tipqadatamodel.domain.AmRecord;
+import com.tiptech.tipqadatamodel.domain.AmRecordHist;
+import com.tiptech.tipqadatamodel.domain.ChIdentification;
+import com.tiptech.tipqadatamodel.domain.ChIdentificationAudit;
+import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.CorrectHist;
+import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRelAudit;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.NonconformHist;
+import com.tiptech.tipqadatamodel.domain.SprIdentification;
+import com.tiptech.tipqadatamodel.domain.SprIdentificationHist;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdMassUpdateRequestDTO;
@@ -29,6 +41,8 @@ import com.tiptech.tipqadatamodel.dto.LoginIdSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessBusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessHistoryDTO;
+import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryRespObj;
+import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupRequest;
@@ -39,11 +53,15 @@ import com.tiptech.tipqadatamodel.dto.SecurityGroupAuditTrailDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
+import java.sql.SQLException;
 
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
+import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
@@ -58,6 +76,7 @@ import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -71,6 +90,24 @@ public class AccessControlDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private AuditDAO auditDAO;
+    
+    @Autowired
+    private CorrectiveActionDAO correctiveActionDAO;
+    
+    @Autowired
+    private ComplaintHandlingDAO complaintHandlingDAO;
+    
+    @Autowired
+    private DMDocumentDAO dmDocumentDAO;
+    
+    @Autowired
+    private NonconformanceDAO nonconformanceDAO;
+    
+    @Autowired
+    private SupplierPerformanceDAO supplierPerformanceDAO;
 
     private final class IS_DEFAULT {
         public static final String TRUE = "T";
@@ -1484,5 +1521,342 @@ public class AccessControlDAO extends BaseDAO {
         }
         return result;
     }
+    
+    public MassDocReassignQueryResponseDTO getMassDocReassignQueryResult(Long seqNumber, String assignedTo, String author, List<String> moduleList, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+        boolean isUnionApply = false;
+        if(moduleList.contains("AM")){
+            isUnionApply = true;
+            sql.append(" SELECT AMSN AS SEQUENCE,\n" +
+                            "       ASSIGNED_TO AS ASSIGNED,\n" +
+                            "       '        '  AS NEW_ASSIGNED,\n" +
+                            "       '        '  AS AUTHOR,\n" +
+                            "       '        '  AS NEW_AUTHOR,\n" +
+                            "       '        '  AS REVISED_BY,\n" +
+                            "       'AM'        AS MODULE,\n" +
+                            "       'F'         AS UPDATE_RECORD,\n" +
+                            "       REVISION,\n" +
+                            "       BUSINESS_UNIT\n" +
+                            "  FROM AM_RECORD\n" +
+                            " WHERE     1 = 1\n" +
+                            "       AND (BUSINESS_UNIT IN (:businessUnitList))\n" );
+            if(!isNullorEmpty(assignedTo)){
+                sql.append( "       AND ASSIGNED_TO = :assignedTo \n");
+            }
+            if(!isNull(seqNumber)){
+                sql.append( "       AND AMSN = :seqNumber \n");
+            }               
+        }
+        
+        if(moduleList.contains("CA")){
+            if(isUnionApply){
+                sql.append(" UNION \n");
+            }
+            isUnionApply = true;
+            sql.append(" SELECT CASN  AS SEQUENCE,\n" +
+                            "       CA_WHO_RESP  AS ASSIGNED,\n" +
+                            "       '        '   AS NEW_ASSIGNED,\n" +
+                            "       CA_INSPECTOR AS AUTHOR,\n" +
+                            "       '        '   AS NEW_AUTHOR,\n" +
+                            "       '        '   AS REVISED_BY,\n" +
+                            "       'CA'         AS MODULE,\n" +
+                            "       'F'          AS UPDATE_RECORD,\n" +
+                            "       REVISION,\n" +
+                            "       BUSINESS_UNIT\n" +
+                            "  FROM CORRECT\n" +
+                            " WHERE     1 = 1\n" +
+                            "       AND (BUSINESS_UNIT IN (:businessUnitList)) \n" );
+            if(!isNullorEmpty(assignedTo)){
+                sql.append( "       AND CA_WHO_RESP = :assignedTo \n");
+            }
+            if(!isNullorEmpty(author)){
+                sql.append( "       AND CA_INSPECTOR = :author \n");
+            }
+            if(!isNull(seqNumber)){
+                sql.append( "       AND CASN = :seqNumber \n");
+            }               
+        }
+        
+        if(moduleList.contains("CH")){
+            if(isUnionApply){
+                sql.append(" UNION \n");
+            }
+            isUnionApply = true;
+            sql.append(" SELECT CHSN        AS SEQUENCE,\n" +
+                            "       CH_WHO_RESP AS ASSIGNED,\n" +
+                            "       '        '  AS NEW_ASSIGNED,\n" +
+                            "       CH_AUTHOR   AS AUTHOR,\n" +
+                            "       '        '  AS NEW_AUTHOR,\n" +
+                            "       '        '  AS REVISED_BY,\n" +
+                            "       'CH'        AS MODULE,\n" +
+                            "       'F'         AS UPDATE_RECORD,\n" +
+                            "       REVISION,\n" +
+                            "       BUSINESS_UNIT\n" +
+                            "  FROM CH_IDENTIFICATION\n" +
+                            " WHERE     1 = 1\n" +
+                            "       AND (BUSINESS_UNIT IN (:businessUnitList)) \n" );
+            if(!isNullorEmpty(assignedTo)){
+                sql.append( "       AND CH_WHO_RESP = :assignedTo \n");
+            }
+            if(!isNullorEmpty(author)){
+                sql.append( "       AND CH_AUTHOR = :author \n");
+            }
+            if(!isNull(seqNumber)){
+                sql.append( "       AND CHSN = :seqNumber \n");
+            }               
+        }
+        
+        if(moduleList.contains("DM")){
+            if(isUnionApply){
+                sql.append(" UNION \n");
+            }
+            isUnionApply = true;
+            sql.append(" SELECT DMSN       AS SEQUENCE,\n" +
+                            "       WHO_RESP   AS ASSIGNED,\n" +
+                            "       '        ' AS NEW_ASSIGNED,\n" +
+                            "       DOC_AUTHOR AS AUTHOR,\n" +
+                            "       '        ' AS NEW_AUTHOR,\n" +
+                            "       '        ' AS REVISED_BY,\n" +
+                            "       'DM'       AS MODULE,\n" +
+                            "       'F'        AS UPDATE_RECORD,\n" +
+                            "       REVISION,\n" +
+                            "       BUSINESS_UNIT\n" +
+                            "  FROM DM_DOCUMENT\n" +
+                            " WHERE     1 = 1\n" +
+                            "       AND (BUSINESS_UNIT IN (:businessUnitList)) \n" );
+            if(!isNullorEmpty(assignedTo)){
+                sql.append( "       AND WHO_RESP = :assignedTo \n");
+            }
+            if(!isNullorEmpty(author)){
+                sql.append( "       AND DOC_AUTHOR = :author \n");
+            }
+            if(!isNull(seqNumber)){
+                sql.append( "       AND DMSN = :seqNumber \n");
+            }               
+        }
+        
+        if(moduleList.contains("NC")){
+            if(isUnionApply){
+                sql.append(" UNION \n");
+            }
+            isUnionApply = true;
+            sql.append(" SELECT NCSN  AS SEQUENCE,\n" +
+                            "       NC_WHO_RESP  AS ASSIGNED,\n" +
+                            "       '        '   AS NEW_ASSIGNED,\n" +
+                            "       NC_INSPECTOR AS AUTHOR,\n" +
+                            "       '        '   AS NEW_AUTHOR,\n" +
+                            "       '        '   AS REVISED_BY,\n" +
+                            "       'NC'         AS MODULE,\n" +
+                            "       'F'          AS UPDATE_RECORD,\n" +
+                            "       REVISION,\n" +
+                            "       BUSINESS_UNIT\n" +
+                            "  FROM NONCONFORM\n" +
+                            " WHERE     1 = 1\n" +
+                            "       AND (BUSINESS_UNIT IN (:businessUnitList)) \n" );
+            if(!isNullorEmpty(assignedTo)){
+                sql.append( "       AND NC_WHO_RESP = :assignedTo \n");
+            }
+            if(!isNullorEmpty(author)){
+                sql.append( "       AND NC_INSPECTOR = :author \n");
+            }
+            if(!isNull(seqNumber)){
+                sql.append( "       AND NCSN = :seqNumber \n");
+            }               
+        }
+        
+        if(moduleList.contains("SPR")){
+            if(isUnionApply){
+                sql.append(" UNION \n");
+            }
+
+            sql.append(" SELECT SPRSN         AS SEQUENCE,\n" +
+                            "       WHO_RESP      AS ASSIGNED,\n" +
+                            "       '        '    AS NEW_ASSIGNED,\n" +
+                            "       SPR_INSPECTOR AS AUTHOR,\n" +
+                            "       '        '    AS NEW_AUTHOR,\n" +
+                            "       '        '    AS REVISED_BY,\n" +
+                            "       'SPR'         AS MODULE,\n" +
+                            "       'F'           AS UPDATE_RECORD,\n" +
+                            "       REVISION,\n" +
+                            "       BUSINESS_UNIT\n" +
+                            "  FROM SPR_IDENTIFICATION\n" +
+                            " WHERE     1 = 1\n" +
+                            "       AND (BUSINESS_UNIT IN (:businessUnitList)) \n" );
+            if(!isNullorEmpty(assignedTo)){
+                sql.append( "       AND WHO_RESP = :assignedTo \n");
+            }
+            if(!isNullorEmpty(author)){
+                sql.append( "       AND SPR_INSPECTOR = :author \n");
+            }
+            if(!isNull(seqNumber)){
+                sql.append( "       AND SPRSN = :seqNumber \n");
+            }               
+        }
+
+        sql.append(" ORDER BY MODULE, SEQUENCE \n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnitList", businessUnitList);
+         if(!isNullorEmpty(assignedTo)){
+            query.setParameter("assignedTo", assignedTo);
+        }
+        if(!isNull(seqNumber)){
+            query.setParameter("seqNumber", seqNumber);
+        }   
+        if(!isNullorEmpty(author)){
+            query.setParameter("author", author);
+        } 
+
+        List<Object[]> result = query.list();
+        MassDocReassignQueryResponseDTO response = new MassDocReassignQueryResponseDTO();
+        List<MassDocReassignQueryRespObj> docList = new ArrayList<>();
+        for(Object[] element: result){
+            MassDocReassignQueryRespObj record = new MassDocReassignQueryRespObj(element);
+            docList.add(record);
+        }
+        
+        response.setDocList(docList);
+        
+        return response;
+    }
+    
+    public boolean updateMassRecReassignment(List<MassDocReassignQueryRespObj> docList, String newAssignedTo, String newAuthor, String whoModified) throws SQLException {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        Date currDbDate = dateUtils.getCurrentDBDate();
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            
+            for(MassDocReassignQueryRespObj docRecord: docList){
+                String module = docRecord.getModule();
+                switch(module){
+                        case "AM":
+                            AmRecord amRecord = auditDAO.getAmRecord(docRecord.getSequence(), docRecord.getBusinessUnit());
+                            AmRecordHist amRecordHist = new AmRecordHist();
+                            amRecord.setAssignedTo(newAssignedTo);
+                            amRecord.setRevision(amRecord.getRevision() + 1);
+                            amRecord.setWhoModified(whoModified);
+                            amRecord.setDateModified(currDbDate);
+                            BeanUtils.copyProperties(amRecord, amRecordHist);
+                            session.update(amRecord);
+                            session.save(amRecordHist);
+                            docRecord.setAssigned(newAssignedTo);
+                            break;
+                        case "CA":
+                            Correct caRecord = correctiveActionDAO.getCaRecords(docRecord.getBusinessUnit(), docRecord.getSequence());
+                            CorrectHist caRecordHist = new CorrectHist();
+                            if(!isNullorEmpty(newAssignedTo)){
+                                caRecord.setCaWhoResp(newAssignedTo);
+                                docRecord.setAssigned(newAssignedTo);
+                            }
+                            else if(!isNullorEmpty(newAuthor)){
+                                caRecord.setCaInspector(newAuthor);
+                                docRecord.setAuthor(newAuthor);
+                            }
+                            caRecord.setRevision(caRecord.getRevision() + 1);
+                            caRecord.setWhoModified(whoModified);
+                            caRecord.setDateModified(currDbDate);
+                            BeanUtils.copyProperties(caRecord, caRecordHist);
+                            session.update(caRecord);
+                            session.save(caRecordHist);
+                            break;
+                        case "CH":
+                            ChIdentification chRecord = complaintHandlingDAO.getChRecord(docRecord.getSequence(), docRecord.getBusinessUnit());
+                            ChIdentificationAudit chRecordHist = new ChIdentificationAudit();
+                            if(!isNullorEmpty(newAssignedTo)){
+                                chRecord.setChWhoResp(newAssignedTo);
+                                docRecord.setAssigned(newAssignedTo);
+                            }
+                            else if(!isNullorEmpty(newAuthor)){
+                                chRecord.setChAuthor(newAuthor);
+                                docRecord.setAuthor(newAuthor);
+                            }
+                            chRecord.setRevision(chRecord.getRevision() + 1);
+                            chRecord.setWhoModified(whoModified);
+                            chRecord.setDateModified(currDbDate);
+                            BeanUtils.copyProperties(chRecord, chRecordHist);
+                            session.update(chRecord);
+                            session.save(chRecordHist);
+                            break;
+                        case "DM":
+                            DmDocument dmRecord = dmDocumentDAO.getupperLevelDocument(docRecord.getBusinessUnit(), docRecord.getSequence()) ;
+                            DmDocumentHist dmRecordHist = new DmDocumentHist();
+                            if(!isNullorEmpty(newAssignedTo)){
+                                dmRecord.setWhoResp(newAssignedTo);
+                                docRecord.setAssigned(newAssignedTo);
+                            }
+                            else if(!isNullorEmpty(newAuthor)){
+                                dmRecord.setDocAuthor(newAuthor);
+                                docRecord.setAuthor(newAuthor);
+                            }
+                            dmRecord.setRevision(dmRecord.getRevision() + 1);
+                            dmRecord.setWhoModified(whoModified);
+                            dmRecord.setDateModified(currDbDate);
+                            BeanUtils.copyProperties(dmRecord, dmRecordHist);
+                            session.update(dmRecord);
+                            session.save(dmRecordHist);
+                            break;
+                        case "NC":
+                            Nonconform ncRecord = nonconformanceDAO.getNonconformance(docRecord.getSequence(), docRecord.getBusinessUnit()) ;
+                            NonconformHist ncRecordHist = new NonconformHist();
+                            if(!isNullorEmpty(newAssignedTo)){
+                                ncRecord.setNcWhoResp(newAssignedTo);
+                                docRecord.setAssigned(newAssignedTo);
+                            }
+                            else if(!isNullorEmpty(newAuthor)){
+                                ncRecord.setNcInspector(newAuthor);
+                                docRecord.setAuthor(newAuthor);
+                            }
+                            ncRecord.setRevision(ncRecord.getRevision() + 1);
+                            ncRecord.setWhoModified(whoModified);
+                            ncRecord.setDateModified(currDbDate);
+                            BeanUtils.copyProperties(ncRecord, ncRecordHist);
+                            session.update(ncRecord);
+                            session.save(ncRecordHist);
+                            break;
+                        case "SPR":
+                            SprIdentification sprRecord = supplierPerformanceDAO.getSprIdentificationRecord(docRecord.getSequence(), docRecord.getBusinessUnit()) ;
+                            SprIdentificationHist sprRecordHist = new SprIdentificationHist();
+                            if(!isNullorEmpty(newAssignedTo)){
+                                sprRecord.setWhoResp(newAssignedTo);
+                                docRecord.setAssigned(newAssignedTo);
+                            }
+                            else if(!isNullorEmpty(newAuthor)){
+                                sprRecord.setSprInspector(newAuthor);
+                                docRecord.setAuthor(newAuthor);
+                            }
+                            sprRecord.setRevision(sprRecord.getRevision() + 1);
+                            sprRecord.setWhoModified(whoModified);
+                            sprRecord.setDateModified(currDbDate);
+                            BeanUtils.copyProperties(sprRecord, sprRecordHist);
+                            session.update(sprRecord);
+                            session.save(sprRecordHist);
+                            break;
+                        default:
+                            break;
+                }
+            }
+
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch ( Exception e ) {
+            if ( transaction != null ) {
+                transaction.rollback();
+            }
+
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+
+        return isSuccess;
+    }
+    
+    
 
 }

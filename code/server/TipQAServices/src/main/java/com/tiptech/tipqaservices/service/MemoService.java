@@ -90,6 +90,9 @@ public class MemoService {
                 scrooge.setConvertTables(true);
                 scrooge.setDocumentType(DocumentType.HTML5); 
                 String htmlText = scrooge.convert(rtfText);
+                if(!isNull(htmlText)){ // DDD 2/21/2018: Need to remove title tag from appearing in the memo text to user
+                    htmlText = htmlText.replace("<title>Untitled document</title>", "");
+                }
                 if (text.length() == 0) {
                     StringWriter w = new StringWriter();
                     IOUtils.copy(memoTextIntfc.getMemoText().getCharacterStream(), w);

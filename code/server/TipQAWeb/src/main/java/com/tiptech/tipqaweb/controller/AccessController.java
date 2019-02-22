@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuGtAccessListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveAccessControlModuleDTO;
@@ -40,11 +41,14 @@ import com.tiptech.tipqaservices.dto.AllowedModulesResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMenuItemAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.GtPwadminResponseDTO;
 import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
+import com.tiptech.tipqaservices.dto.MassDocumentReassignRequestDTO;
+import com.tiptech.tipqaservices.dto.MassDocumentReassignmentUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
 import com.tiptech.tipqaservices.dto.SaveSnPwAdminRequestDTO;
 import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SfePwAdminResponseDTO;
+import com.tiptech.tipqaservices.service.AccessControlService;
 import com.tiptech.tipqaservices.service.AccessService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaweb.aspect.Loggable;
@@ -69,6 +73,9 @@ public class AccessController {
 
     @Autowired
     private AccessService accessService;
+    
+    @Autowired
+    private AccessControlService accessControlService;
 
     @Autowired
     private UserService userService;
@@ -450,6 +457,38 @@ public class AccessController {
             }
         } catch (Exception e) {
             response = new MenuItemAccessMapRespDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/getMassDocsReassignmentQueryResult", method = RequestMethod.PUT)
+    public @ResponseBody
+    MassDocReassignQueryResponseDTO getMassDocsReassignmentQueryResultList(@RequestBody MassDocumentReassignRequestDTO request) {
+        MassDocReassignQueryResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = accessControlService.getMassDocsReassignmentQueryResult(request);
+            }
+        } catch (Exception e) {
+            response = new MassDocReassignQueryResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/updateMassDocReassignment", method = RequestMethod.PUT)
+    public @ResponseBody
+    MassDocumentReassignmentUpdateRequestDTO updateMassDocReassignment(@RequestBody MassDocumentReassignmentUpdateRequestDTO request) {
+        MassDocumentReassignmentUpdateRequestDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = accessControlService.updateMassDocsReassignment(request);
+            }
+        } catch (Exception e) {
+            response = new MassDocumentReassignmentUpdateRequestDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
