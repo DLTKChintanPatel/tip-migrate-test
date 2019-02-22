@@ -19,6 +19,7 @@ import java.util.Date;
  */
 public class GtTstStationResponseDTO extends BaseDTO {
 
+    private long gtMasterPk;
     private String toolNum;
     private String subToolNum;
     private String businessUnit;
@@ -37,6 +38,7 @@ public class GtTstStationResponseDTO extends BaseDTO {
     private String custodian;
     private String owningOrganization;
     private String owningDepartment;
+    private String owningContract;
     private String locationCmnts;
     private String modelNum;
     private String rangeNum;
@@ -307,4 +309,20 @@ public class GtTstStationResponseDTO extends BaseDTO {
         this.rangeNum = rangeNum;
     }
 
+    public String getOwningContract() {
+        return owningContract;
+    }
+
+    public void setOwningContract(String owningContract) {
+        this.owningContract = owningContract;
+    }
+
+    public long getGtMasterPk() {
+        return gtMasterPk;
+    }
+
+    public void setGtMasterPk(long gtMasterPk) {
+        this.gtMasterPk = gtMasterPk;
+    }
+    
 }
