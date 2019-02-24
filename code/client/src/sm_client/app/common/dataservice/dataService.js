@@ -1,4 +1,4 @@
-// LINT_TAG 53826ECAF0932CC74C72C40D2D387822ECB610B581F7664A2D2E6E4B2F6F6328
+// LINT_TAG E7B7A6240E935BB462C1042517E6DC7E28B13236CE5180F0224D8724E4A0AEBD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2208,6 +2208,10 @@ class DataService {
 
     saveUpdateChType(params) {
         return this.doPut('ch/saveUpdateChType', params);
+    }
+
+    deleteChType(params) {
+        return this.doPut('ch/deleteChType', params);
     }
 
     getChTypeToCaTypeList(params) {
