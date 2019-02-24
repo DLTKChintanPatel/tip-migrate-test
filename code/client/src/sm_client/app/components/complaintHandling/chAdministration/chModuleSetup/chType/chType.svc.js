@@ -1,4 +1,4 @@
-// LINT_TAG 9D214B8026D0607386D73F1B3C881DE79D45A4C6DA0C8168231A2D799DE587A8
+// LINT_TAG C4F794830C13C01EE2A176F7C9C2D6EC6A02B66CF420B30FF8EF009A582C83A0
 'use strict';
 
 class ChTypeService {
@@ -10,12 +10,12 @@ class ChTypeService {
         return this.dataService.getChTypeHistory(params).then(result => result.data);
     }
 
-    deleteChTypeRecord(params) {
-        return this.dataService.deleteChTypeRecord(params).then(result => result.data);
-    }
-
     saveUpdateChType(params) {
         return this.dataService.saveUpdateChType(params).then(result => result.data);
+    }
+
+    deleteChType(params) {
+        return this.dataService.deleteChType(params).then(result => result.data);
     }
 
     static factory(dataService) {

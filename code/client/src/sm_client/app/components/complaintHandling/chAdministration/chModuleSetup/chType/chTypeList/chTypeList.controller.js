@@ -1,4 +1,4 @@
-// LINT_TAG 837C3F3D7C8D5E08E93722581156EB56C369FC96DA70AB1F802F63981B9F56FA
+// LINT_TAG BD88D891BC42DC816453232311B06BD8774EDF8FE83F47638461CF562C27822D
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../chType.controller'
@@ -99,6 +99,7 @@ class ChTypeListController extends ChTypeController {
                     if (self.chTypeRowData) {
                         this.domain.currentSelectedRecord = self.chTypeRowData
                         this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                        this.setAccess();
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -140,6 +141,7 @@ class ChTypeListController extends ChTypeController {
                 this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
                 this.domain.currentRecordIndex = this.domain.chTypeGridResults.indexOf(e.data);
                 this.changeSelectedRow();
+                this.setAccess();
             }
         };
 
