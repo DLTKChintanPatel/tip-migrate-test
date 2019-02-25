@@ -1,4 +1,4 @@
-// LINT_TAG EAFDC3FDDB4763F999BA5524055951571A34FA2694DBA146405957E2D4486C7F
+// LINT_TAG 2041B8DB676636B3A48658EBDA37A233AD21FAFD8291972CDA702DE014DA2548
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -16,30 +16,9 @@ class workOrderTravellerController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.record = {};
         this.vari = this.dataService.returnLanguage();
-        let fromDate = new Date();
-        fromDate.setDate(fromDate.getDate() - 365)
         this.record.dateCreatedFrom = null;
         this.record.dateCreatedTo = null;
         this.activate();
-        angular.element("#date-created").daterangepicker({
-            opens: 'left'
-        }, (start, end, label) => {
-            this.record.dateCreatedFrom = start.toDate();
-            this.record.dateCreatedTo = end.toDate();
-        });
-
-        angular.element("#date-completion").daterangepicker({
-            opens: 'left'
-        }, (start, end, label) => {
-            this.record.dateCreatedFrom = start.toDate();
-            this.record.dateCreatedTo = end.toDate();
-        });
-    }
-
-
-    activate() {
-        $('#date-created').daterangepicker({ startDate: this.record.dateCreatedFrom, endDate: this.record.dateCreatedTo });
-        $('#date-completion').daterangepicker({ startDate: this.record.dateCreatedFrom, endDate: this.record.dateCreatedTo });
     }
 
     openPartNumberFindForm() {

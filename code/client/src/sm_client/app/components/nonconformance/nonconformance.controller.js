@@ -1,4 +1,4 @@
-// LINT_TAG 195FF57AB7A98527F2352EF346839E4C133EA9C680E3F66B9D084CA3F6B97B47
+// LINT_TAG CA46D418FF2FA60792E06F82AFC57651FDFFB0DA5B0368E640096694A330D9AC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -455,6 +455,13 @@ class NonconformanceController extends ComponentController {
             this.domain.getNcData() && 
             this.domain.getNcData().ncTypeObject && 
             (this.domain.getNcData().ncTypeObject.printLabels === 'T')
+        );
+    }
+
+    allowPrintReport () {
+        return (
+            this.domain.getPwadmin() && 
+            (this.domain.getPwadmin().alwProcessRptPrint == 'T')
         );
     }
 

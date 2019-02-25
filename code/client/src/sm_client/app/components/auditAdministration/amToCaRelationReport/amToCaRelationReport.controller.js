@@ -1,4 +1,4 @@
-// LINT_TAG 8345583C73AF2B981911078ACE66BF89388C611834712F2D3161227E3CFA8BAA
+// LINT_TAG 23D23E6815FB417ECA647F68C01D0D86AF6FA9510B8143DDB82F41F4F5734FFB
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -28,18 +28,9 @@ class amToCaRelationReportController extends auditAdministrationController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.activate();
-
-        angular.element("#date-created").daterangepicker({
-            opens: 'left'
-        }, (start, end, label) => {
-            this.record.dateCreatedFrom = start.toDate();
-            this.record.dateCreatedTo = end.toDate();
-        });
     }
 
     activate(){
-        $('#date-created').daterangepicker({ startDate: this.record.dateCreatedFrom, endDate: this.record.dateCreatedTo });
-
         this.auditTypes = [];
         let params = {
             businessUnit: this.userData.businessUnit

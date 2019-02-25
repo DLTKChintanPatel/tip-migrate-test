@@ -1,4 +1,4 @@
-// LINT_TAG A2C0F80881CBD21D16FC01B4D4BBE32B2C3859CDE640F1E32E2A9F3F67B8A712
+// LINT_TAG 31B497D67E225E021E9505DAE30D1D2F5DA0CD4AF5B70A5B79A2DC0EABEA2367
 'use strict';
 import $log from 'hlog';
 import RiMaintainLocByInspectionController from './../riMaintainLocByInspection.controller';
@@ -38,13 +38,8 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
         $scope.$on('LANGUAGE_READY', (event, arg) => {
             this.vari = this.dataService.returnLanguage();
         });
-
-        angular.element("#date-received").daterangepicker({
-            opens: 'left'
-        }, (start, end, label) => {
-            this.domain.query.dateRecFrom = this.dateToFrmtDate(start.toDate());
-            this.domain.query.dateRecTo = this.dateToFrmtDate(end.toDate());
-        });
+        this.domain.query.dateRecFrom = null;
+        this.domain.query.dateRecTo = null;
     }
 
     performQuery(){
@@ -59,8 +54,8 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
             location: this.domain.query.location,
             warehouse: this.domain.query.warehouse,
             factoryCode: this.domain.query.factoryCode,
-            dateRecFrom: this.domain.query.dateRecFrom,
-            dateRecTo: this.domain.query.dateRecTo
+            dateRecFrom: this.dateToFrmtDate(this.domain.query.dateRecFrom),
+            dateRecTo: this.dateToFrmtDate(this.domain.query.dateRecTo)
         };
         this.riMaintainLocByInspectionQueryService.getRiMaintainLocByInspList(params).then(data =>{
             if(data.message){
