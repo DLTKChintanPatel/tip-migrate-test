@@ -1,4 +1,4 @@
-// LINT_TAG 2AB2059F43C064B7A5ED8A71E9B51033FCFF3728C1D1BA39C7F2BEED49537D6F
+// LINT_TAG 40CED7C54684E0D774E5FA4D6D60DB2CBB2722A3850F3B31B2C5EBB73903DAE8
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -282,7 +282,7 @@ class NcIdentificationController extends NonconformanceController {
             }
                 if(this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum) {
                     this.isTraceBySerial = true;
-                    this.createAndUpdateNcSerialMasterList(this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum, null, null,  null, null);
+                    this.createAndUpdateNcSerialMasterList(this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum, null, null, null, null);
                     this.serialsAlreadyAssigned = true;
         }
     }
@@ -1271,7 +1271,7 @@ class NcIdentificationController extends NonconformanceController {
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout() {
-        let self = this;
+        //let self = this;
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
         Promise.all([loadCustomElementPromise]).then(() => {
@@ -1601,8 +1601,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
         } else if (this.ncRecord.ncRecNum && this.ncRecord.ncRecNum == 1) {
                 this.ncRecord.ncQtyNc = this.ncRecord.ncRecNum;
-    }
-
+        }
     }
 
     receiverModified(){
@@ -2161,7 +2160,7 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName": "ncRecord",
             "bindValue": "ncPn",
             "ngClickEventName": "insertPartNumber",
-            "ngBlurEventName": "findPartNumberDetails",
+            //"ngBlurEventName": "findPartNumberDetails",
             "ngChangeEventName": "dataModified",
             "isLockIconVisible": true,
             "isRequiredIconVisible": false,
@@ -3557,6 +3556,17 @@ class NcIdentificationController extends NonconformanceController {
     partNumberFindFormGridClickOK(selectedRow) {
         angular.element('#partNumberQuery').modal('hide');
         this.ncRecord.ncPn = selectedRow[0].partNumber;
+        this.ncRecord.ncPnDesc = selectedRow[0].partDesc;
+        this.ncRecord.ncPnRev = selectedRow[0].partRevision;
+        this.ncRecord.ncCommodity = selectedRow[0].commRefNum;
+        this.ncRecord.ncModelNumber = selectedRow[0].modelNumber;
+        this.ncRecord.ncPartCriticality = selectedRow[0].partCriticalityCode;
+        this.ncRecord.partFamily = selectedRow[0].partFamily;
+        this.ncRecord.mslLevel = selectedRow[0].mslLevel;
+        this.ncRecord.unitOfMeasure = selectedRow[0].unitOfMeasure;
+        this.ncRecord.productGroup = selectedRow[0].partGroup;
+        this.ncRecord.productSubgroup = selectedRow[0].productSubgroup;
+        this.ncRecord.ncEndItemSn = selectedRow[0].endingSerialNumber;
         this.dataModified();
     }
 
@@ -4339,7 +4349,7 @@ class NcIdentificationController extends NonconformanceController {
 
     // Multiple WorkOrders
     openAssociatedWorkOrdersForm() {
-        let self = this;
+        //let self = this;
         if (!this.isNullOrEmpty(this.ncRecord.workOrder) && !this.domain.isNcCreating) {
             this.cleanupAssocWO();
             angular.element('#associatedWorkOrders').modal('show');
@@ -4759,12 +4769,12 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncRecord.ncPnDesc = this.partNumberQueryData.partDesc;
                 this.ncRecord.ncPnRev = this.partNumberQueryData.partRevision;
                 this.ncRecord.ncModelNumber = this.partNumberQueryData.modelNumber;
-                this.ncRecord.ncPartCriticality =  this.partNumberQueryData.partCriticalityCode;
-                this.ncRecord.partFamily =  this.partNumberQueryData.partFamily;
-                this.ncRecord.unitOfMeasure =  this.partNumberQueryData.unitOfMeasure;
-                this.ncRecord.productGroup =  this.partNumberQueryData.partGroup;
-                this.ncRecord.productSubgroup =  this.partNumberQueryData.productSubgroup;
-                this.ncRecord.ncEndItemSn =  this.partNumberQueryData.endingSerialNumber;
+                this.ncRecord.ncPartCriticality = this.partNumberQueryData.partCriticalityCode;
+                this.ncRecord.partFamily = this.partNumberQueryData.partFamily;
+                this.ncRecord.unitOfMeasure = this.partNumberQueryData.unitOfMeasure;
+                this.ncRecord.productGroup = this.partNumberQueryData.partGroup;
+                this.ncRecord.productSubgroup = this.partNumberQueryData.productSubgroup;
+                this.ncRecord.ncEndItemSn = this.partNumberQueryData.endingSerialNumber;
 
             }
         } );
