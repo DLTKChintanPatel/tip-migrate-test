@@ -1,4 +1,4 @@
-// LINT_TAG D95CD35BA633D03964939F26B4C7265C1F68D7983C9BD711F7CF0602E4568FB7
+// LINT_TAG A35D4E5679FE90A58C9AAA9C50047338BA182349BF1765F8B131F214170AE15
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1842,11 +1842,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return response;
     }
 
-    public void saveUpdateChType(ChType chType) throws Exception {
-        saveOrUpdate(chType);
-    }
-
-    public ChType getChType(Session session, String chType, String businessUnit) {
+    public ChType getChType(Session session, String chType, String businessUnit, String rStatus) {
         if(session == null){
             session = sessionFactory.getCurrentSession();
         }
@@ -1857,10 +1853,22 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         predicates.add(builder.equal(root.get("chType"), chType));
-        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        
+        if(!isNullorEmpty(rStatus)) {
+            predicates.add(builder.equal(root.get("RStatus"), rStatus));
+
+        } else {
+            predicates.add(builder.equal(root.get("RStatus"), "A"));
+        }
+        
+        criteria.orderBy(builder.desc(root.get("typeRev")));
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        ChType chTypeObject = session.createQuery(criteria).uniqueResult();
+        List<ChType> chTypeObjects = session.createQuery(criteria).list();
+        ChType chTypeObject = null;
+        if(chTypeObjects != null && chTypeObjects.size() > 0) {
+            chTypeObject = chTypeObjects.get(0);
+        }
         return chTypeObject;
     }
 

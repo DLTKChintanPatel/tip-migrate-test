@@ -1,4 +1,4 @@
-// LINT_TAG 34B7EE1006BDA38C62B22F878652D1903FA88C454D80AD525CA056244F58089B
+// LINT_TAG 138A3A5092F4D09D7AF2E77B860FDDCBD3E8C35C809328D351640B0C2D849A73
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2578,38 +2578,64 @@ public class ComplaintHandlingService {
 
     public ChTypeSaveUpdateResponseDTO saveUpdateChType(ChTypeSaveUpdateRequestDTO request) throws Exception {
         ChTypeSaveUpdateResponseDTO response = new ChTypeSaveUpdateResponseDTO();
-
+        List<ChType> chTypeListToSave = new ArrayList<>();
         ChType chType = request.getChType();
         String businessUnit = request.getBusinessUnit();
 
-        if (request.getHistReactivate()) {
-            ChType chTypeFromHistory = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit);
-            chTypeFromHistory.setRStatus("A");
-            complaintHandlingDAO.saveUpdateChType(chTypeFromHistory);
+        if (request.isHistReactivate()) {
+            ChType chTypeFromHistory = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit, "I");
+            if(request.isUseDefaultForReactivate()) {
+                chType.setTypeRev(chTypeFromHistory.getTypeRev());
+            } else {
+                chType = chTypeFromHistory;
+            }
+            chType.setRStatus("A");
         } else {
+            if(chType.getChTypePk() != 0) {
+                ChType oldChType = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit, "A");
+                oldChType.setRStatus("I");
+                chType.setWhoModified(userInfo.getLoginId());
+                chType.setDateRevised(dateUtils.getCurrentDBDate());
+                chTypeListToSave.add(oldChType);
+            }
             validateChTypeAndAssignee(chType, businessUnit);
-
-            chType.setBusinessUnit(businessUnit);
-            chType.setWhoModified(userInfo.getLoginId());
-            chType.setDateRevised(dateUtils.getCurrentDBDate());
-            chType.setTypeRev(chType.getTypeRev() + 1);
-
             if (request.isMemoTextEdited()) {
                 chType.setCommentsMtsn(memoService
                         .saveMemoHtml("CH", businessUnit, request.getMemoText(), chType.getCommentsMtsn()));
             }
-
-            complaintHandlingDAO.saveUpdateChType(chType);
         }
+        
+        chType.setWhoModified(userInfo.getLoginId());
+        chType.setDateRevised(dateUtils.getCurrentDBDate());
+        chType.setTypeRev(chType.getTypeRev() + 1);
+        chType.setChTypePk(0);
+        chTypeListToSave.add(chType);
+        complaintHandlingDAO.saveOrUpdateObjects(chTypeListToSave);
 
-        ChType updatedChType = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit);
+        ChType updatedChType = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit, "A");
         response.setChType(updatedChType);
+        return response;
+    }
+    
+    public BaseDTO deleteChType(ChTypeSaveUpdateRequestDTO request) throws SQLException {
+        BaseDTO response = new BaseDTO();
+        String businessUnit = request.getBusinessUnit();
+        ChType chType = complaintHandlingDAO.getChType(null, request.getChType().getChType(), businessUnit, "A");
+        if(chType != null) {
+            chType.setWhoModified(userInfo.getLoginId());
+            chType.setDateRevised(dateUtils.getCurrentDBDate());
+            chType.setRStatus("I");
+            complaintHandlingDAO.saveOrUpdate(chType);
+        } else {
+            response.setMessage("RECORD_NOT_FOUND");
+        }
+        
         return response;
     }
 
     private void validateChTypeAndAssignee(ChType chType, String businessUnit) throws Exception {
-        if (complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit) != null) {
-            throw new Exception("DUPLICATE_RECORD_EXIST");
+        if (chType.getChTypePk() == 0 && complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit, "I") != null) {
+            throw new Exception("CH_HISTORY_RECORD_ACTIVATION_CONFIRMATION");
         }
 
         List<String> assigneePersonOrApprGroups = Arrays
@@ -2622,11 +2648,13 @@ public class ComplaintHandlingService {
                 .stream()
                 .filter(s -> !isNullorEmpty(s))
                 .collect(Collectors.toList());
+        
+        if(assigneePersonOrApprGroups.size() > 0) {
+            Set<String> apprGroupOrPersonSet = complaintHandlingDAO.getPersonOrApprGroupSet(assigneePersonOrApprGroups, businessUnit);
 
-        Set<String> apprGroupOrPersonSet = complaintHandlingDAO.getPersonOrApprGroupSet(assigneePersonOrApprGroups, businessUnit);
-
-        if(!apprGroupOrPersonSet.containsAll(assigneePersonOrApprGroups)) {
-            throw new Exception("ENTER_VALID_LOGINID_OR_APPROVAL_GROUP");
+            if(!apprGroupOrPersonSet.containsAll(assigneePersonOrApprGroups)) {
+                throw new Exception("ENTER_VALID_LOGINID_OR_APPROVAL_GROUP");
+            }    
         }
 
         List<String> assigneeCc = Arrays
@@ -2640,10 +2668,12 @@ public class ComplaintHandlingService {
                 .filter(s -> !isNullorEmpty(s))
                 .collect(Collectors.toList());
 
-        Set<String> ccPersonSet = complaintHandlingDAO.getLoginidSet(assigneeCc, businessUnit);
+        if(assigneeCc.size() > 0) {
+            Set<String> ccPersonSet = complaintHandlingDAO.getLoginidSet(assigneeCc, businessUnit);
 
-        if(!ccPersonSet.containsAll(ccPersonSet)) {
-            throw new Exception("ENTER_VALID_LOGIN_ID");
+            if(!ccPersonSet.containsAll(assigneeCc)) {
+                throw new Exception("ENTER_VALID_LOGIN_ID");
+            }
         }
     }
 

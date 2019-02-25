@@ -990,7 +990,7 @@ public class AccessControlService {
         if(!isNullorEmpty(newAssignedTo)){
             chRecord.setChWhoResp(newAssignedTo);
             docRecord.setAssigned(newAssignedTo);
-            ChType chType = complaintHandlingDAO.getChType(session, chRecord.getChType(), chRecord.getBusinessUnit());
+            ChType chType = complaintHandlingDAO.getChType(session, chRecord.getChType(), chRecord.getBusinessUnit(), "A");
             this.setEscalationDate(session, chType, chRecord, chRecord.getBusinessUnit());
         }
         else if(!isNullorEmpty(newAuthor)){
