@@ -1,4 +1,4 @@
-// LINT_TAG C0FFF845611348C17DACD01D7CDB546FCD1C976190B65896D48009032174DCFD
+// LINT_TAG 3601D717EF2F5F995A21C612A6E9A0769F73C07B3243FAF11B922AEB6645ADFE
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../chType.controller'
@@ -12,6 +12,9 @@ class ChDefaultsController extends ChTypeController {
         this.chDefaultsService = chDefaultsService;
         this.parentScope = $scope.$parent.$parent;
         let self = this;
+        this.scope.$on('CH_TYPE_RECORD_CHANGED',function(event,arg){
+            self.domain.setCustomerTypeDetails();
+        });
         this.loadSouceCodes();
         this.loadCustomerTypes();
         this.loadEventLocations();
@@ -34,7 +37,7 @@ class ChDefaultsController extends ChTypeController {
     }
 
     loadCustomerTypes() {
-        if(!this.domain.customerTypes) {
+        if(!this.domain.customerTypesDetails) {
             let params = {
                 businessUnit: this.userData.businessUnit
             }
@@ -44,7 +47,9 @@ class ChDefaultsController extends ChTypeController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.customerTypesMap = data.customerTypeList.reduce((acc, item) => Object.assign(acc, {[item.customerTypeDesc]: item}), {});
+                    this.domain.customerTypesMapByType = data.customerTypeList.reduce((acc, item) => Object.assign(acc, {[item.customerType]: item}), {});
                     this.domain.customerTypesDetails = data.customerTypeList.map(item => item.customerTypeDesc);
+                    this.domain.setCustomerTypeDetails();
                 }
             })
         }

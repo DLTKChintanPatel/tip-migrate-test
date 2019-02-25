@@ -3281,24 +3281,24 @@ class AppController extends ComponentController {
                                     "isVisible": this.userCanViewPage('ACfrmExportLicense330'),
                                     "accessType": this.userData.menuAccessMap.ACfrmExportLicense330 ? this.userData.menuAccessMap.ACfrmExportLicense330.accessType : "N"
                                 },
-                                // {
-                                //     "isVisible": this.userCanViewPage('TMfrmTMJobCode575'),
-                                //     "name": lang.JOB_TYPE,
-                                //     "url": "app.trainingmanagement.tmjobtype.tmjobtypequery",
-                                //     "accessType": this.userData.menuAccessMap.TMfrmTMJobCode575 ? this.userData.menuAccessMap.TMfrmTMJobCode575.accessType : "N"
-                                // },
-                                // {
-                                //     "isVisible": this.userCanViewPage('TMfrmTMPersonnelClass575'),
-                                //     "name": lang.PERSONNEL_CLASS,
-                                //     "url": "app.trainingmanagement.tmpersonnelclass.tmpersonnelclassquery",
-                                //     "accessType": this.userData.menuAccessMap.TMfrmTMPersonnelClass575 ? this.userData.menuAccessMap.TMfrmTMPersonnelClass575.accessType : "N"
-                                // },
-                                // {
-                                //     "isVisible": this.userCanViewPage('TMfrmTMPersonnelType575'),
-                                //     "name": lang.PERSONNEL_TYPE,
-                                //     "url": "app.trainingmanagement.tmpersonneltype.tmpersonneltypequery",
-                                //     "accessType": this.userData.menuAccessMap.TMfrmTMPersonnelType575 ? this.userData.menuAccessMap.TMfrmTMPersonnelType575.accessType : "N"
-                                // },
+                                {
+                                    "isVisible": this.userCanViewPage('TMfrmTMJobCode575'),
+                                    "name": lang.JOB_TYPE,
+                                    "url": "app.trainingmanagement.tmjobtype.tmjobtypequery",
+                                    "accessType": this.userData.menuAccessMap.TMfrmTMJobCode575 ? this.userData.menuAccessMap.TMfrmTMJobCode575.accessType : "N"
+                                },
+                                {
+                                    "isVisible": this.userCanViewPage('TMfrmTMPersonnelClass575'),
+                                    "name": lang.PERSONNEL_CLASS,
+                                    "url": "app.trainingmanagement.tmpersonnelclass.tmpersonnelclassquery",
+                                    "accessType": this.userData.menuAccessMap.TMfrmTMPersonnelClass575 ? this.userData.menuAccessMap.TMfrmTMPersonnelClass575.accessType : "N"
+                                },
+                                {
+                                    "isVisible": this.userCanViewPage('TMfrmTMPersonnelType575'),
+                                    "name": lang.PERSONNEL_TYPE,
+                                    "url": "app.trainingmanagement.tmpersonneltype.tmpersonneltypequery",
+                                    "accessType": this.userData.menuAccessMap.TMfrmTMPersonnelType575 ? this.userData.menuAccessMap.TMfrmTMPersonnelType575.accessType : "N"
+                                },
                             ]
                         }]
                     },
@@ -3324,13 +3324,13 @@ class AppController extends ComponentController {
                                 "isVisible": this.userCanViewPage('ACfrmGWorkDays332'),
                                 "accessType": this.userData.menuAccessMap.ACfrmGWorkDays332 ? this.userData.menuAccessMap.ACfrmGWorkDays332.accessType : "N"
                             },
-                            // {
-                            //     "isVisible": this.userCanViewPage('TMfrmTMSetup577'),
-                            //     "name": lang.TM_PARAMETERS,
-                            //     "url": "app.trainingmanagement.tmsetup.tmsetuplist",
-                            //     "accessType": this.userData.menuAccessMap.TMfrmTMSetup577 ? this.userData.menuAccessMap.TMfrmTMSetup577.accessType : "N",
-                            //     "module" : "AC"
-                            // }
+                            {
+                                "isVisible": this.userCanViewPage('TMfrmTMSetup577'),
+                                "name": lang.TM_PARAMETERS,
+                                "url": "app.trainingmanagement.tmsetup.tmsetuplist",
+                                "accessType": this.userData.menuAccessMap.TMfrmTMSetup577 ? this.userData.menuAccessMap.TMfrmTMSetup577.accessType : "N",
+                                "module" : "AC"
+                            }
                         ]
                         }]
                     }

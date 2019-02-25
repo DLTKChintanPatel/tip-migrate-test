@@ -1,4 +1,4 @@
-// LINT_TAG FA6DB3689BAAC74F1100D90B0947ACE227389F8512F25F8A4E1160D263E861F
+// LINT_TAG E7B7A6240E935BB462C1042517E6DC7E28B13236CE5180F0224D8724E4A0AEBD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2208,6 +2208,10 @@ class DataService {
 
     saveUpdateChType(params) {
         return this.doPut('ch/saveUpdateChType', params);
+    }
+
+    deleteChType(params) {
+        return this.doPut('ch/deleteChType', params);
     }
 
     getChTypeToCaTypeList(params) {
@@ -5737,7 +5741,7 @@ class DataService {
         return this.doPut("gt/getGtStnRelation", params);
     }
     getgtMasterTestStation(params) {
-        return this.doPut("gt/getGtTestStation", params);
+        return this.doPut("gt/getGtTstStation", params);
     }
     listTransactionOut(params) {
         return this.doPut("cm/getOutTransactions", params);

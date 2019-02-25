@@ -1,4 +1,4 @@
-// LINT_TAG FE8B3AAB86630610601686713122A9FB5CA894065511B01746711BD2F1BFDEF4
+// LINT_TAG BD6E07FED44097FE4A4CFDB82160F68F306105A511D048E4E3B71CA23C343020
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1570,6 +1570,10 @@ class CorrectiveActionController extends ComponentController {
                 }
             });
         }
+    }
+
+    isCorrectiveActionVisible() {
+        return (!this.isFromCaUIConfig && this.caData && this.caData.caTypes && (this.caData.caTypes.caTypeClass == 'CA' || this.caData.caTypes.caTypeClass == 'CP'));
     }
 }
 

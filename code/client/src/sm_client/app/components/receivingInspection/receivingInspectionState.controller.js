@@ -1,9 +1,10 @@
-// LINT_TAG A6EB8E787F39ED34BD58592DDC61A6DDDC9B09E04EBFD412BDDA84F992FAD4A1
+// LINT_TAG B1A2E7749CD476C5871D05B0113647326160F2541CB97974AE2A984CBFA8B09F
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller'
 import {openRIInitiationModal} from './receivingInspectionModals/RIInitiation/RIInitiation.controller';
 import {openRISkipLotModal} from './receivingInspectionModals/RISkipLot/RISkipLot.controller';
+import { openRiNcHistoryModal } from "./receivingInspectionModals/RiNcHistory/RiNcHistory.controller";
 import {
     openPartNumberFindForm
 } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -172,6 +173,12 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         openRIInitiationModal(this);
     }
 
+    openRiNcHistoryModal() {
+        if(this.domain.riSetup.dispRiNcBthHst != 'N') {
+            openRiNcHistoryModal();
+        }
+    }
+
     RIInitiationClickOK() {
         angular.element('#riinitiationmodal').modal('hide');
         if(this.domain.riSetup.skipactive == "T" && this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R" 
@@ -192,12 +199,15 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     "riMaster": this.confirmModalClickNo.skipMaster
                 }
                 this.receivingInspectionService.saveRiMaster(params);
+                this.openRiNcHistoryModal();
                 this.doInitiation();
             } else {
+                this.openRiNcHistoryModal();
                 this.doInitiation();
             }
         } else {
             // need to inspect, initiate
+            this.openRiNcHistoryModal();
             this.doInitiation();
         }
     }

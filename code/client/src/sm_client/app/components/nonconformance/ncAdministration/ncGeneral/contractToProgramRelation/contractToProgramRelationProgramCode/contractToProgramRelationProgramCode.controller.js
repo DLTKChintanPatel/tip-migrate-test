@@ -1,4 +1,4 @@
-// LINT_TAG B42034B15C70B862CA7B268B0B628D87B2177279A4EB21B6D7F8F220832B28A4
+// LINT_TAG 18BA4CAB36F47C83AF9E3ED2353168A99BBD315C4F964FE048ED272655F45863
 'use strict';
 import $log from 'hlog';
 import contractToProgramRelationController from '../contractToProgramRelation.controller';
@@ -100,7 +100,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
     }
 
     addProgramCodeRelation() {
-        var self = this;
+        
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
