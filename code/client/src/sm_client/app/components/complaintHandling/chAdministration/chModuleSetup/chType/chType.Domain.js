@@ -1,4 +1,4 @@
-// LINT_TAG 6627C35E069F8F2E28A0B3FA51C0FAB468CFE281C71CAD7E5D5CF7E901ACEA9C
+// LINT_TAG B02E29C0A2B083718E071D9B49B305FAE713F744A88BC434AB16540B3F107598
 'use strict';
 import $log from 'hlog';
 
@@ -31,11 +31,12 @@ class ChTypeDomain {
         this.showHistory = false;
         this.memoTextEdited = false;
         this.mapSource = {};
-
         this.sourceCodes = null;
-        this.customerTypes = null;
+        this.customerTypesDetails = null;
         this.eventLocations = null;
         this.ncTypes = null;
+        this.customerTypesMap = [];
+        this.customerTypesMapByType = [];
     }
 
     updateChTypeGridData() {
@@ -78,6 +79,12 @@ class ChTypeDomain {
         this.recordEdited = false;
         this.newRecord = false;
         this.memoTextEdited = false;
+    }
+
+    setCustomerTypeDetails() {
+        if(this.customerTypesMapByType[this.currentSelectedRecord.dfltCustomerType]) {
+            this.currentSelectedRecord.dfltCustomerTypeDesc = this.customerTypesMapByType[this.currentSelectedRecord.dfltCustomerType].customerTypeDesc;
+        }
     }
 
     //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss)

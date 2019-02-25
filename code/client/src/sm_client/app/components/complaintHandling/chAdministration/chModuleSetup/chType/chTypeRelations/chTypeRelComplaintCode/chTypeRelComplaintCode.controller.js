@@ -1,4 +1,4 @@
-// LINT_TAG DA7727154CAA25444D34CFD124DB136144CFCDE05AC7C97AA0AFBE1BB8CFD007
+// LINT_TAG C4D278CEBB6FA1E6991A4CF438AF59FFBC0DB75B17C13E32D607DD690103D2AB
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -30,17 +30,25 @@ class ChTypeRelComplaintCodeController extends ChTypeController{
         this.selectMultipleRelation = false;
 
         this.gridContainer = this.enums.CH_TYPE_REL_COMPLAINT_CODE_GRID_CONTAINER;
-        this.gridGenericName = this.enums.CH_TYPE_REL_COMPLAINT_CODE_GRID_GENERIC_NAME;
+        this.gridGenericName = this.enums.CH_TYPE_REL_COMPLAINT_CODE_GRID_GENERIC_NAME;       
+        this.scope.$on('CH_SHOW_HISTORY_CHANGED',function(event,arg){
+            self.setRelationTabAccess();
+        });
+        this.scope.$on('CH_TYPE_RECORD_CHANGED',function(event,arg){
+            if(!self.domain.showHistory) {
+                self.loadGridData.call(self);
+            }
+        });
+        this.setRelationTabAccess();
+        this.loadGridData();
+    }
 
-        if(this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E'){
+    setRelationTabAccess() {
+        if(this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory) {
             this.relationIsScreenReadOnly = false;
-        } else{
+        } else {
             this.relationIsScreenReadOnly = true;
         }
-        this.scope.$on('CH_TYPE_RECORD_CHANGER', function(event, arg){
-            self.loadGridData.call(self);
-        });
-        this.loadGridData();
     }
 
     loadGridData(){

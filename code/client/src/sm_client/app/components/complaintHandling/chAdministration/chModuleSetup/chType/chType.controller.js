@@ -1,4 +1,4 @@
-// LINT_TAG 50F2F9B4BB26AB00B427A2729C166975D9EE169ACD5C65EA6AB0BEA2903FEE6B
+// LINT_TAG B63A140D51D14D8627E8A2E0CE4F04260688F14AA9E44B93D3408E39251F443F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -226,6 +226,7 @@ class ChTypeController extends ComponentController {
                 this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
                 this.domain.updateChTypeGridData();
                 this.domain.clearFlags();
+                this.domain.setCustomerTypeDetails();
                 this.scope.$broadcast("CH_TYPE_RECORD_CHANGED");
             }
         })
