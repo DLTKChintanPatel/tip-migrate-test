@@ -1,4 +1,4 @@
-// LINT_TAG 7FE475D6C1DBD8F3EFDC13144969E832E97CEC329113BE2074574F38D920F23B
+// LINT_TAG 383A1458F0685870C23A418B5C0EDBB4C2C098A1C9EE72F918CBE9DDE5295947
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -12,7 +12,7 @@ import { openCustomerFindForm } from '../../common/customerFindForm/customerFind
 import { openRouteCodeFindForm } from '../../common/routeCodeFindForm/routeCodeFindForm.controller';
 import { openNonconformanceFindForm } from '../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
-import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
+import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFind.controller';
 import { openDepartmentFindForm } from '../../common/departmentFindForm/departmentFindForm.controller';
 import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
 

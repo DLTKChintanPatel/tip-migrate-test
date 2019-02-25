@@ -14,7 +14,7 @@ import { openDepartmentFindForm } from '../../../../common/departmentFindForm/de
 import { openPoNumberFindForm } from '../../../../common/poNumberFindForm/poNumberFindForm.controller';
 import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
 import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
-import { openWorkCenterFindForm } from '../../../../common/workCenterFindForm/workCenterFindForm.controller';
+import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
 import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class caReportsParetoController extends caReportsController {

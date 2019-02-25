@@ -1,9 +1,9 @@
-// LINT_TAG 13248D276EA308B929B45C3D5B6B1FDB49BA873510017BF0397BC6E672ECD367
+// LINT_TAG 8EC7BFD79A1FD3E3F6B23B3234DB2B6DE77A30A3F74400899E73C346DE20F55B
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import { openNonconformanceFindForm } from '../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
-import { openWorkCenterFindForm } from '../../../common/workCenterFindForm/workCenterFindForm.controller';
+import { openWorkCenterFindForm } from '../../../common/workCenterFind/workCenterFind.controller';
 import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
 import { openProcessCodeFindForm } from '../../../common/processCodeFindForm/processCodeFindForm.controller';
 

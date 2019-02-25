@@ -1,4 +1,4 @@
-// LINT_TAG F876137F8E74C599F62CD3541ED1C833225D382B58930F56AD9D61B1A42C83B0
+// LINT_TAG FDE301EAAF1B1666381AB278D9A1D8D593F2001B5676D199D256CA1BFF8F417E
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller';
@@ -12,7 +12,12 @@ class ActivationController extends CaTypeController {
         this.$state = $state;
         this.activationService = activationService;
         this.parentScope = $scope.$parent.$parent;
+        this.isTypeStyleStandard = this.domain.currentSelectedRecord.typeStyle == 'S';
         let self = this;
+
+        this.scope.$on('CA_TYPE_RECORD_CHANGED', (event, arg) => {
+            this.isTypeStyleStandard = this.domain.currentSelectedRecord.typeStyle == 'S';
+        });
     }
 
     openLoginIdFindForm(loginIdFindFormFor) {

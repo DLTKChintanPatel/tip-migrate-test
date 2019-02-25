@@ -1,8 +1,8 @@
-// LINT_TAG 41286FDCB2C9B6D01A8B10E9564A6145D8DCBC28253473ECDA3754DF9459DBE9
+// LINT_TAG C62CDF857715D13E72898D169E4D599F38CC3D766B7F78888CD558FF95452136
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { getGridInstance } from '../../grid/grid.controller';
 var parentScope = {};
 var singleSelect = false;
 var pnff;
@@ -265,7 +265,9 @@ export function openPartNumberFindForm ( pageScope, selectionModeSingle ) {
         } else {
             singleSelect = false;
         }
+        $log.info("singleSelect: ", singleSelect);
         if(parentScope.pnQueryRouteCode){
+            $log.info("openPartNumberFindForm-parentScope.pnQueryRouteCode: ", parentScope.pnQueryRouteCode);
             angular.element( '#fpnumResult' ).trigger( 'click' );
             pnff.partNumberQueryListGridData = [];
             pnff.partNumberQueryListGridData= parentScope.pnData;

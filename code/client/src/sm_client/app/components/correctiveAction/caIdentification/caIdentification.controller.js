@@ -21,7 +21,7 @@ import { openProjectFindForm } from '../../common/projectFindForm/projectFindFor
 import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
-import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
+import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFind.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class CaIdentificationController extends CorrectiveActionController {
@@ -2552,8 +2552,8 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.isFromCaUIConfig) {
             return false;
         } else {
-            return !this.caLinkedDocumentModified && this.caRecord.caStatus == 'NEW' && !this.isStatusViewOnly;
-        }
+        return !this.caLinkedDocumentModified && this.caRecord.caStatus == 'NEW' && !this.isStatusViewOnly;
+    }
     }
 
     canDeleteCaLinkedDocument() {
@@ -2573,17 +2573,17 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.isFromCaUIConfig) {
             return false;
         } else {
-            return this.caRecord.caStatus == 'NEW' && this.caLinkedDocumentModified && !this.isStatusViewOnly && this.caLinkedDocumentModifiedRow.modLinkNum && this.caLinkedDocumentModifiedRow.modLinkFrom;
+        return this.caRecord.caStatus == 'NEW' && this.caLinkedDocumentModified && !this.isStatusViewOnly && this.caLinkedDocumentModifiedRow.modLinkNum && this.caLinkedDocumentModifiedRow.modLinkFrom;
         
-        }
+    }
     }
 
     canCancelCaLinkedDocument () {
         if (this.isFromCaUIConfig) {
             return false;
         } else {
-            return this.caLinkedDocumentModified;
-        }
+        return this.caLinkedDocumentModified;
+    }
     }
 
     createCaLinkedDocument () {

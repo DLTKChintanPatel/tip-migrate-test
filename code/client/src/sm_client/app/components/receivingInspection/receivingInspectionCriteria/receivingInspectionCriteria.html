@@ -10,16 +10,21 @@
 </div>
 <div class="white-bk">
     <div class="row">
-        <div class="col-xs-12  col-sm-12 col-md-6" ng-if="false">
-            <div style="height:200px;"> 
+        <!-- <div class="col-xs-12  col-sm-12 col-md-6" ng-if="false-->
+        <!-- <div class="col-xs-12  col-sm-12 col-md-6" ng-show="this.domain.currentSelectedRICriteria.attachmentGrpViewable != 0">
+            <div style="height:200px;">  -->
+        <div class="col-xs-12  col-sm-12" ng-show="this.domain.currentSelectedRICriteria.attachmentGrpViewable != 0">
                 <!--image-->
-                <div id="ipImageDiv" style='height:198px; overflow: hidden; width:100%'>
-                    <div id='ipInspectionImageDiv' style='display:inline-block;width:100%; height:inherit' > 
-                        <img ng-src="data:image/*;base64,{{vm.inspectionImage}}" id="ipInspectionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto; height: 300px;" />
+                <!--<div id="ipImageDiv" style='height:198px; overflow: hidden; width:100%'>-->
+                <div id="ipImageDiv" style='overflow: hidden'>
+                    <div id='ipInspectionImageDiv' style='display:inline-block; height:inherit' > 
+                        <img ng-src="data:image/*;base64,{{vm.domain.currentSelectedRICriteria.inspectionImage}}" id="ipInspectionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto; height: 300px;" />
                     </div>
                 </div>
-            </div>
+            <!-- </div> -->
         </div>
+    </div>
+    <div class="row">
         <div class="col-xs-12  col-sm-12 col-md-12">
             <div class="row">
                 <div class="col-sm-12">

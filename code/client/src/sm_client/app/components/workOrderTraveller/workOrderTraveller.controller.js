@@ -5,7 +5,7 @@ import ComponentController from '../components.controller';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
 import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller';
 import { openProjectFindForm } from '../common/projectFindForm/projectFindForm.controller';
-import { openWorkCenterFindForm } from '../common/workCenterFindForm/workCenterFindForm.controller';
+import { openWorkCenterFindForm } from '../common/workCenterFind/workCenterFind.controller';
 import { openRouteCodeFindForm } from '../common/routeCodeFindForm/routeCodeFindForm.controller';
 
 class workOrderTravellerController extends ComponentController {
