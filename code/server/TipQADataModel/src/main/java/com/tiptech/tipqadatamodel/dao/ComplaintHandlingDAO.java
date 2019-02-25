@@ -1,4 +1,4 @@
-// LINT_TAG A35D4E5679FE90A58C9AAA9C50047338BA182349BF1765F8B131F214170AE15
+// LINT_TAG F6013F168E30BAD3822EEACFFD3F3F2D0AD2F56F02EDE3FA88F98F497D12DEDA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.ChAging;
 import com.tiptech.tipqadatamodel.domain.ChAppr;
 import com.tiptech.tipqadatamodel.domain.ChApprovals;
@@ -2281,7 +2281,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.IN, "loginid", loginids));
 
-        List<AcIds> persons = queryList(AcIds.class, conditions);
+        List<AcIdsBum> persons = queryList(AcIdsBum.class, conditions);
         return persons
                 .stream()
                 .map(p -> p.getLoginid())
