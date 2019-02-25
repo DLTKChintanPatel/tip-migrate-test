@@ -1,4 +1,4 @@
-// LINT_TAG 81CC1642029FC1E066C8C21833E99BEDE0E274206A9C16CBF3E2AB7FE2B3A2E8
+// LINT_TAG C309F8451367EA8431C8DCC90D45D99D7B57F7F9E4A04EDBFF2564D992E1D051
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2344,9 +2344,12 @@ public class AuditDAO extends BaseDAO{
                 
         //add in query parameters     
         sql.append(setAmCompletionQuery(req));
-                
-        sql.append(" AND ( SUBSTRING(am_record.Project,1,25)  not in (select  SUBSTRING(PROJECT,1,25) \n" +
-                " from G_PROJECT_ID_REL WHERE  ( LOGINID = :loginId ) \n" +
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sql.append(" AND ( SUBSTR(am_record.Project,1,25)  not in (select  SUBSTR(PROJECT,1,25) \n");
+        } else {
+            sql.append(" AND ( SUBSTRING(am_record.Project,1,25)  not in (select  SUBSTRING(PROJECT,1,25) \n");
+        }
+        sql.append(" from G_PROJECT_ID_REL WHERE  ( LOGINID = :loginId ) \n" +
                 " AND (BUSINESS_UNIT in :businessUnitList))) \n" +
                 " AND (AM_RECORD.DATE_COMPLETED is not null) \n" +
                 " AND (AM_PF_CODES.PF_CODE_STATUS = 'P'  or \n" +
@@ -2519,10 +2522,14 @@ public class AuditDAO extends BaseDAO{
                 " and AM_RECORD.AUDIT_STATUS IN :auditStatus \n" +
                 " and ( (AM_RECORD.R_STATUS = 'A')) \n" +
                 " AND (AM_RECORD.BUSINESS_UNIT IN :businessUnitList) \n" +
-                " AND  AM_RECORD.AUDIT_TYPE IN :auditType \n" +
-                " AND ( SUBSTRING(am_record.Project,1,25)  not in (select  SUBSTRING(PROJECT,1,25)  from \n" +
-                " G_PROJECT_ID_REL WHERE  (LOGINID = :loginId) \n" +
-                " AND (BUSINESS_UNIT IN :businessUnitList)) ) \n");
+                " AND  AM_RECORD.AUDIT_TYPE IN :auditType \n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sql.append(" AND ( SUBSTR(am_record.Project,1,25)  not in (select  SUBSTR(PROJECT,1,25) from \n");
+        } else {
+            sql.append(" AND ( SUBSTRING(am_record.Project,1,25)  not in (select  SUBSTRING(PROJECT,1,25) from \n");
+        }
+        sql.append(" G_PROJECT_ID_REL WHERE  (LOGINID = :loginId) \n" +
+            " AND (BUSINESS_UNIT IN :businessUnitList)) ) \n");
         
         if(req.getAmSn() != null){
             sql.append("and AM_RECORD.AMSN = " + req.getAmSn() + " \n");
