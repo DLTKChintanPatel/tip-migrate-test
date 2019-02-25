@@ -9416,3 +9416,5 @@ AUTO_FILL_TITLE_WITH_DOC_NAME = Auto-Fill the "Title" with the Document name
 AUTO_RELEASE_DOCUMENTS = Auto-Release Document
 AUTO_SAVE_THE_EVALUATION_TAB_AFTER_INSERT = Auto-Save the "Evaluation Tab" after selecting a Document to insert
 AUTO_PROCESS_FROM_WE_WHEN_CREATING_NEW_DOC = Auto-Process from "Waiting Evaluation" (WE) when creating a new document
+PLEASE_SELECT_TASK_CODES_FOR_NC = Please Select one or multiple Nonconformance Task Plan Code
+PLEASE_SELECT_TASK_PLAN_TEMPLATE = Please Select task plan template
