@@ -1,4 +1,4 @@
-// LINT_TAG CEF2AAC7F2BF6B869344A22F72EFED93B7B8DF662D936B01D62ED4BD0C4A4B16
+// LINT_TAG 845CA7E9C0B2B75453395E31A29F93BAA9D4600BD61D98A76D452B41E954A8FD
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -239,12 +239,12 @@ class AuditListController extends AuditProcessController {
                 self.setHeaderInfo(lastSelectedRow, this.parentScope);
             } 
 
-
-            this.mapSource.filter(filter ? filter: null);
-            this.mapSource.sort(sortOptions ? sortOptions:null);
-
-            this.domain.setCurrentGridResults(this.mapSource.store()._array);
-
+            if (this.mapSource) {
+                this.mapSource.filter(filter ? filter: null);
+                this.mapSource.sort(sortOptions ? sortOptions:null);
+                this.domain.setCurrentGridResults(this.mapSource.store()._array);
+            }
+            
             let self_ = this
                 if (filter || sortOptions){
                     this.mapSource.load()
