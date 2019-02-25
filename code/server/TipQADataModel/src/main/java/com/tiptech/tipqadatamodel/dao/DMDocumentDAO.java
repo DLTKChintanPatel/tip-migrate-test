@@ -1488,6 +1488,21 @@ public List<String> getPartsByDoc(long dmsn, String busUnit) {
         return dmTypeHistList;
     }
     
+    public DmType getDmType(String dmTypeCode, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<DmType> criteria = builder.createQuery(DmType.class);
+        Root<DmType> root = criteria.from(DmType.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("dmTypeCode"), dmTypeCode));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        DmType dmType =(DmType) session.createQuery(criteria).uniqueResult();
+        return dmType;
+    }
+    
     public List<DmType> getDmTypeList(List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
