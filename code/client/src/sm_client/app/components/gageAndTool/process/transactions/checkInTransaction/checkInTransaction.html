@@ -1,0 +1,36 @@
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        
+    </div>
+</div>
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_checkintransaction_1" ng-attr-title="{{vm.vari[0].IN_FROM_CUSTOMER}}" class="inner_tab wrap-lablel" ui-sref="app.gtcheckintransaction.transferinfromcustomer" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].IN_FROM_CUSTOMER}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_checkintransaction_2" ng-attr-title="{{vm.vari[0].IN_BY_EMPLOYEE}}" class="inner_tab wrap-lablel" ui-sref="app.gtcheckintransaction.transferinfromcustomer2" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].IN_BY_EMPLOYEE}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_checkintransaction_3" ng-attr-title="{{vm.vari[0].IN_FROM_SUPPLIER}}" class="inner_tab wrap-lablel" ui-sref="app.gtcheckintransaction.transferinfromcustomer3" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].IN_FROM_SUPPLIER}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_checkintransaction_4" ng-attr-title="{{vm.vari[0].TRANSFER_IN}}" class="inner_tab wrap-lablel" ui-sref="app.gtcheckintransaction.transferinfromcustomer4" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].TRANSFER_IN}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>

@@ -1,4 +1,4 @@
-// LINT_TAG 66E77814158F2261C8F9DA09CAC0BE55F8F4CF862C89FA53AEA18E9C27A2805
+// LINT_TAG F9CCA6B5AF48268311B4DAB98B314EFD4375F1B349AB37120AA7AC53026BD10
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2941,10 +2941,16 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 ? this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPageForGt('GTfrmTransferInEmp233'),
+                                        "isVisible": true,
                                         "name": lang.TRANSACTION_IN,
                                         "url": "app.gtintransaction.gtintransactiontransferin",// app.gageandtool.gtprocess app.gageandtool.gtprocess
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmTransferInEmp233 ? this.userData.gtData.gtAccessMap.GTfrmTransferInEmp233.accessType : "N"
+                                        // "accessType": this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 ? this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.TRANSACTION_IN,
+                                        "url": "app.gtcheckintransaction",
+                                        // "accessType": this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 ? this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPageForGt('GTfrmViewToolGTTransactions233'),
