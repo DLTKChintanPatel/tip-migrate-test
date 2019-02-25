@@ -1,4 +1,4 @@
-// LINT_TAG FDC598BD5A77C2DCF41A3EAFA145C7025AEF257C6B72C36F44CC8BA1024D0176
+// LINT_TAG 57DF4EE64FD1270D8D2221D2B592C0B762B240D38D6E4BB0EBCD584CD9AF002F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -8,7 +8,7 @@ import { openLocationFindForm } from '../common/locationFindForm/locationFindFor
 import { openProjectFindForm } from '../common/projectFindForm/projectFindForm.controller';
 import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller';
 import { openOperationFindForm } from '../common/operationFindForm/operationFindForm.controller';
-import { openWorkCenterFindForm } from '../common/workCenterFindForm/workCenterFindForm.controller';
+import { openWorkCenterFindForm } from '../common/workCenterFind/workCenterFind.controller';
 import { openProgramFindForm } from '../common/programFindForm/programFindForm.controller';
 import { openContractFindForm } from '../common/contractFindForm/contractFindForm.controller';
 import { openTwoPaneForm } from '../common/twoPaneForm/twoPaneForm.controller';

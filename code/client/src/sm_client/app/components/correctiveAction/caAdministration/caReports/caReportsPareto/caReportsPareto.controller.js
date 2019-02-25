@@ -1,4 +1,4 @@
-// LINT_TAG 7DFA5895DD9F3C66017209A894FB0DFD3E1C0BAF24FEE5A013603278B6473111
+// LINT_TAG DED14A360637FE63276FDF8F1D4C7EBC25C88E56EA2440811282B4E54728FF64
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -14,7 +14,7 @@ import { openDepartmentFindForm } from '../../../../common/departmentFindForm/de
 import { openPoNumberFindForm } from '../../../../common/poNumberFindForm/poNumberFindForm.controller';
 import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
 import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
-import { openWorkCenterFindForm } from '../../../../common/workCenterFindForm/workCenterFindForm.controller';
+import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
 import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class caReportsParetoController extends caReportsController {
