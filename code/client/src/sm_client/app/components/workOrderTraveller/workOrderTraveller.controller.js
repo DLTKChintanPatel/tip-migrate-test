@@ -1,11 +1,11 @@
-// LINT_TAG EAFDC3FDDB4763F999BA5524055951571A34FA2694DBA146405957E2D4486C7F
+// LINT_TAG 26E6C8E7A9DEB22BC646D371A94DFA265B44C7D816D323C869271B112A7AF1D0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
 import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller';
 import { openProjectFindForm } from '../common/projectFindForm/projectFindForm.controller';
-import { openWorkCenterFindForm } from '../common/workCenterFindForm/workCenterFindForm.controller';
+import { openWorkCenterFindForm } from '../common/workCenterFind/workCenterFind.controller';
 import { openRouteCodeFindForm } from '../common/routeCodeFindForm/routeCodeFindForm.controller';
 
 class workOrderTravellerController extends ComponentController {

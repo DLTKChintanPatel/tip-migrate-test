@@ -1,4 +1,4 @@
-// LINT_TAG 38F69700D3B69372CBD35515BE972196167AE294AA680B984758279AE1AE700A
+// LINT_TAG 72027F460B6701A94588E2D4E58F7AD3C15A118809F64344C77498473F5AA620
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,7 +18,7 @@ import DepartmentFindForm from '../../../../common/departmentFindForm/department
 import poNumberFindForm from '../../../../common/poNumberFindForm/poNumberFindForm';
 import SupplierFindForm from '../../../../common/supplierFindForm/supplierFindForm';
 import CustomerFindForm from '../../../../common/customerFindForm/customerFindForm';
-import WorkCenterFindForm from '../../../../common/workCenterFindForm/workCenterFindForm';
+import WorkCenterFindForm from '../../../../common/workCenterFind/workCenterFind';
 import ReassigneeFindForm from '../../../../common/reassigneeFindForm/reassigneeFindForm';
 
 let careportspareto = angular.module( 'careportspareto', [

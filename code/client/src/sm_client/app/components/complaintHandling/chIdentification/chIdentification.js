@@ -1,4 +1,4 @@
-// LINT_TAG CD39E6C3B11307FE20559DBED421EA5EF92EDD3F799FEFFAA390A9D5E9FA8C8E
+// LINT_TAG 8A3EF571F100A501BD838E1A7362FABC1B3D6C1AEFD28495A49DD67356832AD9
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -28,7 +28,7 @@ import ProjectFindForm from '../../common/projectFindForm/projectFindForm';
 import RecieverFindForm from '../../common/receiverFindForm/receiverFindForm';
 import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
 import TwoPaneForm from '../../common/twoPaneForm/twoPaneForm';
-import WorkCenterFindForm from '../../common/workCenterFindForm/workCenterFindForm';
+import WorkCenterFindForm from '../../common/workCenterFind/workCenterFind';
 import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 import DataSegmentFindForm from './../../common/dataSegmentFindForm/dataSegmentFindForm';

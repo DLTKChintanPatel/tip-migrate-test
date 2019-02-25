@@ -1,4 +1,4 @@
-// LINT_TAG CED5029FFCA9753A7304E0CB5D972CE325A8E3EAD4633C434B9E2ADE8F49E4E7
+// LINT_TAG 1340C9BC92BAB830E8D8A4AD2FE730D8476C9DFD0D1E1A0B067BE9A3B195AF46
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -16,7 +16,7 @@ import { openSupplierFindForm } from '../../../../common/supplierFindForm/suppli
 import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
 import { openOperationFindForm } from '../../../../common/operationFindForm/operationFindForm.controller';
 import { openWorkOrderFindForm } from '../../../../common/workOrderFindForm/workOrderFindForm.controller';
-import { openWorkCenterFindForm } from '../../../../common/workCenterFindForm/workCenterFindForm.controller';
+import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
 import { openProcessCodeFindForm } from '../../../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openDefectCodeFindForm } from '../../../../common/defectCodeFindForm/defectCodeFindForm.controller';
 import { openDefectLocationFindForm } from '../../../../common/defectLocationFindForm/defectLocationFindForm.controller';

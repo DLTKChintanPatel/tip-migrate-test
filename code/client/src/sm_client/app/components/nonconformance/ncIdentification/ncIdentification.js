@@ -1,4 +1,4 @@
-// LINT_TAG 4B98D72498EAD31769AD15E858E86E14DD89439A39AE4FFE2A0A587467BAFA06
+// LINT_TAG B11FC5DFADF76975F887226716A658F87F8CC87DA3D23106B53AD2D09D5BB0C7
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -28,7 +28,7 @@ import ProjectFindForm from '../../common/projectFindForm/projectFindForm';
 import RecieverFindForm from '../../common/receiverFindForm/receiverFindForm';
 import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
 import TwoPaneForm from '../../common/twoPaneForm/twoPaneForm';
-import WorkCenterFindForm from '../../common/workCenterFindForm/workCenterFindForm';
+import WorkCenterFind from '../../common/workCenterFind/workCenterFind';
 import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 import DataSegmentFindForm from './../../common/dataSegmentFindForm/dataSegmentFindForm';
@@ -36,9 +36,9 @@ import DataSegmentFindForm from './../../common/dataSegmentFindForm/dataSegmentF
 
 let ncIdentification = angular.module('ncIdentification', [
     'ui.router','dx','ngSanitize','app.common', 'grid','supplierfindform','partnumberfindform',
-    'ponumberfindform', 'zoommemoform', 'customerfindform', 'receiverfindform', 'workorderfindform',
+    'ponumberfindform', 'zoommemoform', 'customerfindform', 'receiverfindform', WorkOrderFindForm.name,
     'infodrilldownform', 'locationfindform', 'programfindform', 'operationfindform', 'alternatepartfindform',
-    'factoryfindform', 'productgroupfindform', 'productsubgroupfindform', 'workcenterfindform',
+    'factoryfindform', 'productgroupfindform', 'productsubgroupfindform', WorkCenterFind.name,
     'projectfindform', 'contractfindform', 'datasegmentfindform', 'twopaneform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
