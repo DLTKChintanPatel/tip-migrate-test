@@ -1,4 +1,4 @@
-// LINT_TAG EAA9744B5BF0813DEBEB702E1F021B082AF3C8EFBB09433903BF352DE2AF250F
+// LINT_TAG 83BF31117C296B252CB069C4B11B2324E0CE358B666E5FB6E7A5B64D662B1508
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -188,9 +188,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             }
         };
 
-        this.sortableOptionsSubTierSupplierView = {
+        /*this.sortableOptionsSubTierSupplierView = {
             "disabled": true
-        };
+        };*/
         this.sortableOptionsCauseDescriptionView = {
             "disabled": true
         };
@@ -216,6 +216,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "disabled": true
             };
             this.sortableOptionsGeneralView = {
+                "disabled": true
+            };
+            this.sortableOptionsSubTierSupplierView = {
                 "disabled": true
             };
         }
@@ -441,7 +444,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "id":                "preventiveAction",
                 "elementType":       "checkbox",
                 "displayLabelID":    "PREVENTIVE_ACTION",
-                "isVisible":         true,
+                "isVisible":         "isPreventiveActionVisible",
                 "isReadOnly":        false,
                 "dataSourceName":    "caLineItem",
                 "bindValue":         "preventiveAction",
@@ -456,7 +459,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "id":                "correctiveAction",
                 "elementType":       "checkbox",
                 "displayLabelID":    "CORRECTIVE_ACTION",
-                "isVisible":         true,
+                "isVisible":         "isCorrectiveActionVisible",
                 "isReadOnly":        false,
                 "dataSourceName":    "caLineItem",
                 "bindValue":         "correctiveAction",
@@ -531,7 +534,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "id":                      "correctiveActionDescription",
                 "elementType":             "attachmentbarWithTextarea",
                 "displayLabelID":          "CORRECTIVE_ACTION_DESCRIPTION",
-                "isVisible":               true,
+                "isVisible":               "isCorrectiveActionVisible",
                 "isReadOnly":              false,
                 "width":                   'col-xs-12 col-sm-12 col-md-12',
                 "dataSourceName":          "caLineItem",
@@ -554,7 +557,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "id":                      "preventiveActionDescription",
                 "elementType":             "attachmentbarWithTextarea",
                 "displayLabelID":          "PREVENTIVE_ACTION_DESCRIPTION",
-                "isVisible":               true,
+                "isVisible":               "isPreventiveActionVisible",
                 "isReadOnly":              false,
                 "width":                   'col-xs-12 col-sm-12 col-md-12',
                 "dataSourceName":          "caLineItem",
@@ -1082,10 +1085,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.enableDisableFields();
     }
 
-   
-
-  
-
     resetMemoTextFlags () {
         console.log( "resetMemoTextFlags" );
         if ( this.caData.calineCaCo ) {
@@ -1442,7 +1441,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 let correctiveActionDescView = this.getViewWithoutDataSources(this.correctiveActionDescView);
                 let preventiveActionDescView = this.getViewWithoutDataSources(this.preventiveActionDescView);
                 let rootCauseView = this.getViewWithoutDataSources(this.rootCauseView);
-                let humanFactorView = this.getViewWithouDataSources(this.humanFactorView);
+                let humanFactorView = this.getViewWithoutDataSources(this.humanFactorView);
                 let permanentView = this.getViewWithoutDataSources(this.permanentView);
 
                 let uiLayout = { "adminDrawerView": adminDrawerView, "generalView": generalView, "subTierSupplierView": subTierSupplierView, "causeDescriptionView": causeDescriptionView, "correctiveActionDescView": correctiveActionDescView, "preventiveActionDescView": preventiveActionDescView, "rootCauseView": rootCauseView, "humanFactorView": humanFactorView, "permanentView": permanentView };
@@ -1669,6 +1668,12 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     displayErrorMessage ( message ) {
         this.warningMessage = message;
         angular.element( '#warningMessCaCause' ).modal( 'show' );
+    }
+
+    
+
+    isPreventiveActionVisible() {
+        return (!this.isFromCaUIConfig && this.caData && this.caData.caTypes && (this.caData.caTypes.caTypeClass == 'PA' || this.caData.caTypes.caTypeClass == 'CP'));
     }
 }
 

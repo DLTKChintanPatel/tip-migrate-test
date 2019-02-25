@@ -1,4 +1,4 @@
-// LINT_TAG 56287195249DA4D845BB4B912563958E5E3BD69FF255DB425F3353D3ED392937
+// LINT_TAG 86B19CC8C428BD3A578D8E2AF2867EFE7CE2444F84DC8A62479F18F694BEAF09
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -2354,7 +2354,7 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     showCaLinkedDocuments () {
-        if (this.caRecord.casn) {
+        if (!this.isFromCaUIConfig && this.caRecord.casn) {
             if (!this.caLinkedDocumentGridConfig) {
                 this.caLinkedDocumentGridConfig = this.getCaLinkedDocumentGridConfig();
             }
@@ -2549,11 +2549,15 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     canCreateCaLinkedDocument() {
-        return !this.caLinkedDocumentModified && this.caRecord.caStatus == 'NEW' && !this.isStatusViewOnly;
+        if (this.isFromCaUIConfig) {
+            return false;
+        } else {
+            return !this.caLinkedDocumentModified && this.caRecord.caStatus == 'NEW' && !this.isStatusViewOnly;
+        }
     }
 
     canDeleteCaLinkedDocument() {
-        if(!this.caLinkedDocumentModified && this.caRecord.caStatus == 'NEW' && !this.isStatusViewOnly) {
+        if(!this.isFromCaUIConfig && !this.caLinkedDocumentModified && this.caRecord.caStatus == 'NEW' && !this.isStatusViewOnly) {
             let row = this.getCurrentCaLinkedDocument();
             if(row) {
                 return row.modLinkFrom != this.caRecord.modLinkFrom || row.modLinkSn != this.caRecord.modLinkSn;
@@ -2566,11 +2570,20 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     canSaveCaLinkedDocument () {
-        return this.caRecord.caStatus == 'NEW' && this.caLinkedDocumentModified && !this.isStatusViewOnly && this.caLinkedDocumentModifiedRow.modLinkNum && this.caLinkedDocumentModifiedRow.modLinkFrom;
+        if (this.isFromCaUIConfig) {
+            return false;
+        } else {
+            return this.caRecord.caStatus == 'NEW' && this.caLinkedDocumentModified && !this.isStatusViewOnly && this.caLinkedDocumentModifiedRow.modLinkNum && this.caLinkedDocumentModifiedRow.modLinkFrom;
+        
+        }
     }
 
     canCancelCaLinkedDocument () {
-        return this.caLinkedDocumentModified;
+        if (this.isFromCaUIConfig) {
+            return false;
+        } else {
+            return this.caLinkedDocumentModified;
+        }
     }
 
     createCaLinkedDocument () {

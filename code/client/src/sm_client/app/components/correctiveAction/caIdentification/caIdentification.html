@@ -9,7 +9,7 @@
 
         <tipadminuidrawer ng-show="vm.isFromCaUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         <div>
-            <div class="margin-betn-divs">
+            <div ng-if="!vm.isFromCaUIConfig" class="margin-betn-divs">
                 <div class="col-md-4">
                     <div class="row">
                         <div class="col-md-9">
