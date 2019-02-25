@@ -1593,7 +1593,7 @@ public class CorrectiveActionService extends BaseDAO {
                             } else if ("T".equals(caTypeObj.getActivateParallelEmails())) {
                                 //Send parallel emails to all approval rows id enabled
                                 List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-                                Set loginIdsToNotify = approvalGroupService.getLoginIdsForNotification(EnumTypes.MODULE_NAME.CA, EnumTypes.EMAIL_TYPE.APPROVALS, buList, approvalGroups.get(i).getGroupId());
+                                Set loginIdsToNotify = approvalGroupService.getLoginIdsForNotification(null, EnumTypes.MODULE_NAME.CA, EnumTypes.EMAIL_TYPE.APPROVALS, buList, approvalGroups.get(i).getGroupId());
                                 if (loginIdsToNotify != null) {
                                     Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
                                     while (loginIdsToNotifyIter.hasNext()) {
@@ -1650,7 +1650,7 @@ public class CorrectiveActionService extends BaseDAO {
                             } else if ("T".equals(caTypeObj.getActivateParallelEmails())) {
                                 //Send parallel emails to all approval rows id enabled
                                 List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-                                Set loginIdsToNotify = approvalGroupService.getLoginIdsForNotification(EnumTypes.MODULE_NAME.CA, EnumTypes.EMAIL_TYPE.APPROVALS, buList, approvalGroups.get(i).getGroupId());
+                                Set loginIdsToNotify = approvalGroupService.getLoginIdsForNotification(null, EnumTypes.MODULE_NAME.CA, EnumTypes.EMAIL_TYPE.APPROVALS, buList, approvalGroups.get(i).getGroupId());
                                 if (loginIdsToNotify != null) {
                                     Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
                                     while (loginIdsToNotifyIter.hasNext()) {
@@ -1859,7 +1859,7 @@ public class CorrectiveActionService extends BaseDAO {
         return fetched;
     }
 
-    private void reassignCa(Correct correctObj, String businessUnit, CaTypeHist caTypeObj, String assignedTo, boolean isProcessing) throws SQLException, Exception {
+    public void reassignCa(Correct correctObj, String businessUnit, CaTypeHist caTypeObj, String assignedTo, boolean isProcessing) throws SQLException, Exception {
         correctObj.setCaWhoResp(assignedTo);
         List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
         EnumTypes.EMAIL_TYPE emailType = EnumTypes.EMAIL_TYPE.ASSIGN;
@@ -1896,7 +1896,7 @@ public class CorrectiveActionService extends BaseDAO {
                 }
             }
         }
-        Set loginIdsToNotify = approvalGroupService.getLoginIdsForNotification(EnumTypes.MODULE_NAME.CA, emailType, buList, assignedTo);
+        Set loginIdsToNotify = approvalGroupService.getLoginIdsForNotification(null, EnumTypes.MODULE_NAME.CA, emailType, buList, assignedTo);
         if (loginIdsToNotify != null) {
             Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
             while (loginIdsToNotifyIter.hasNext()) {
@@ -1907,7 +1907,7 @@ public class CorrectiveActionService extends BaseDAO {
 
     private void createEmail(String loginIdToNotify, String currentLoginId, Correct correctObj, String businessUnit) throws Exception {
 
-        emailService.createEmailRecord(correctObj.getCanumber(), "CA", loginIdToNotify, correctObj.getCaStatus(),
+        emailService.createEmailRecord(null, correctObj.getCanumber(), "CA", loginIdToNotify, correctObj.getCaStatus(),
                 currentLoginId, businessUnit, null, null,
                 null, correctObj.getCasn(), 0, null, correctObj.getCaDateReq(),
                 correctObj.getCaExtension(), correctObj.getCaActionBy(), false,

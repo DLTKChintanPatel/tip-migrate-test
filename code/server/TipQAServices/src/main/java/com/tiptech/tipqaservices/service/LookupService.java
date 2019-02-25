@@ -1,4 +1,4 @@
-// LINT_TAG 3971BC2C852E8E3EB6F82CC96D76474F2C44CF59F4D09CBCBF6E3ACF1079EFA3
+// LINT_TAG DA6EC9110E4F78BE8B4381FB5B4D6F6133928D106704091CA9F069D51433C51A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -412,11 +412,12 @@ public class LookupService {
                 item.setRiPlanningRequiredBoolean(simpleStringToBoolean(item.getRiPlanningRequired()));
                 //Item Type besides "E" needs to display
                 if (item.getItemType().equals("E")) {
-                    item.setItemTypeFullName("Enginnering");
+                    item.setItemTypeFullName("Engineering");
                 }
                 filteredItemMaster.add(item);
             }
         }
+        logger.debug("findPartNumberList count=" + filteredItemMaster.size());
 
         response.setgItemMasterList(filteredItemMaster);
         return response;

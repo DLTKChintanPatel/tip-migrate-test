@@ -43,6 +43,7 @@ import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
+import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -165,7 +166,7 @@ public class ApprovalGroupService {
             response.setIsValid( true );
             isValid = true;
         } else {
-            Set<String> allowedLoginIdsForApproval = getLoginIdsForNotification( moduleName, EnumTypes.EMAIL_TYPE.APPROVALS, businessUnitService.getBusinessUnitList( businessUnit ), responsibleForAppr );
+            Set<String> allowedLoginIdsForApproval = getLoginIdsForNotification(null, moduleName, EnumTypes.EMAIL_TYPE.APPROVALS, businessUnitService.getBusinessUnitList( businessUnit ), responsibleForAppr );
             if ( allowedLoginIdsForApproval != null && allowedLoginIdsForApproval.contains( loginId ) ) {
                 /** Handles the case where the logged in user has authority to
                  * approve based on approval group to login relation */
@@ -188,12 +189,12 @@ public class ApprovalGroupService {
      * @param approvalGrpOrLoginId
      * @return
      */
-    public Set<String> getLoginIdsForNotification ( EnumTypes.MODULE_NAME moduleName, EnumTypes.EMAIL_TYPE emailType, List<String> buList, String approvalGrpOrLoginId ) {
+    public Set<String> getLoginIdsForNotification (Session session, EnumTypes.MODULE_NAME moduleName, EnumTypes.EMAIL_TYPE emailType, List<String> buList, String approvalGrpOrLoginId ) {
         Set<String> emailAddressesToNotify = new HashSet<>();
 
         if ( moduleName != null && emailType != null && buList != null && approvalGrpOrLoginId != null ) {
 
-            List<GApprGroupsToLoginRel> approvalGroupsToLoginIdRelation = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords( approvalGrpOrLoginId, buList, moduleName.toString(), null );
+            List<GApprGroupsToLoginRel> approvalGroupsToLoginIdRelation = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(session, approvalGrpOrLoginId, buList, moduleName.toString(), null );
             if ( approvalGroupsToLoginIdRelation != null && approvalGroupsToLoginIdRelation.size() > 0 ) {
                 /**
                  * Logic to handle approval groups
@@ -203,7 +204,7 @@ public class ApprovalGroupService {
                         case WARN_USER:
                         case ASSIGN:
                             if ( "T".equals( apprGroupsToLoginRelation.getUseAsPrimary() ) ) {
-                                String loginIdToNotify = getLoginIdToNotify( moduleName, apprGroupsToLoginRelation.getLoginid() );
+                                String loginIdToNotify = getLoginIdToNotify(session, moduleName, apprGroupsToLoginRelation.getLoginid() );
                                 if ( loginIdToNotify != null ) {
                                     emailAddressesToNotify.add( loginIdToNotify );
                                 }
@@ -211,7 +212,7 @@ public class ApprovalGroupService {
                             break;
                         case APPROVALS:
                             if ( "T".equals( apprGroupsToLoginRelation.getAppliesToApprovals() ) ) {
-                                String loginIdToNotify = getLoginIdToNotify( moduleName, apprGroupsToLoginRelation.getLoginid() );
+                                String loginIdToNotify = getLoginIdToNotify(session, moduleName, apprGroupsToLoginRelation.getLoginid() );
                                 if ( loginIdToNotify != null ) {
                                     emailAddressesToNotify.add( loginIdToNotify );
                                 }
@@ -219,7 +220,7 @@ public class ApprovalGroupService {
                             break;
                         case ESCALATION:
                             if ( "T".equals( apprGroupsToLoginRelation.getUseAsEscalation() ) ) {
-                                String loginIdToNotify = getLoginIdToNotify( moduleName, apprGroupsToLoginRelation.getLoginid() );
+                                String loginIdToNotify = getLoginIdToNotify(session, moduleName, apprGroupsToLoginRelation.getLoginid() );
                                 if ( loginIdToNotify != null ) {
                                     emailAddressesToNotify.add( loginIdToNotify );
                                 }
@@ -235,7 +236,7 @@ public class ApprovalGroupService {
                 /**
                  * Logic to handle login id
                  */
-                String loginIdToNotify = getLoginIdToNotify( moduleName, approvalGrpOrLoginId );
+                String loginIdToNotify = getLoginIdToNotify(session, moduleName, approvalGrpOrLoginId );
                 if ( loginIdToNotify != null ) {
                     emailAddressesToNotify.add( loginIdToNotify );
                 }
@@ -245,8 +246,15 @@ public class ApprovalGroupService {
         return emailAddressesToNotify;
     }
 
-    private String getLoginIdToNotify ( EnumTypes.MODULE_NAME moduleName, String loginIdToCheckForNotification ) {
-        AcIds acidsRec = businessUnitDAO.getAcIds( loginIdToCheckForNotification );
+    private String getLoginIdToNotify (Session session, EnumTypes.MODULE_NAME moduleName, String loginIdToCheckForNotification ) {
+        AcIds acidsRec = null;
+        if(session == null){
+            acidsRec = businessUnitDAO.getAcIds(loginIdToCheckForNotification );
+        }
+        else{
+            acidsRec = businessUnitDAO.getAcIds(session,  loginIdToCheckForNotification );
+        }
+        
         String loginIdToNotify = null;
         if ( acidsRec != null ) {
             switch ( moduleName ) {

@@ -533,7 +533,7 @@ public class GageAndToolService {
     public GtMasterResponseDTO deleteReactiveGtMaster(GtMasterRequestDTO req) {
         GtMasterResponseDTO response = new GtMasterResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        GtMaster gtMaster = gtMasterDao.getGtMaster(businessUnits, req.getToolNum());
+        GtMaster gtMaster = gtMasterDao.getGtMaster(req.getBusinessUnit(), req.getToolNum());
 
         if(gtMaster == null) {
             response.setMessage("RECORD_NOT_FOUND");
@@ -564,8 +564,8 @@ public class GageAndToolService {
     public GtMasterResponseDTO saveOrUpdateGtMaster(GtMasterRequestDTO req) throws Exception {
         GtMasterResponseDTO response = new GtMasterResponseDTO();
         GtMaster gtMaster = null;
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        gtMaster = gtMasterDAO.getGtMaster(businessUnits, req.getToolNum());
+        //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
 
         if(gtMaster != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_GTMASTER");
@@ -605,7 +605,7 @@ public class GageAndToolService {
                         gtType.setTypeRev(gtType.getTypeRev() + 1);
                         gtTypeDao.saveOrUpdateGtType(session, gtType, false);
                     }
-                    gtMaster = gtMasterDAO.getGtMaster(businessUnits, newGtMaster.getToolNum());
+                    gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), newGtMaster.getToolNum());
                 } catch (Throwable e) {
                     if(tx != null) {
                         tx.rollback();
@@ -623,7 +623,7 @@ public class GageAndToolService {
                     req.setToolNumRev(gtMaster.getToolNumRev() + 1);
                     PropertyHelper.copyProperties(req, gtMaster);
                     gtMasterDAO.saveOrUpdateGtMaster(gtMaster, req.isIsNew());
-                    gtMaster = gtMasterDAO.getGtMaster(businessUnits, gtMaster.getToolNum());
+                    gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), gtMaster.getToolNum());
                 }
             }
         }

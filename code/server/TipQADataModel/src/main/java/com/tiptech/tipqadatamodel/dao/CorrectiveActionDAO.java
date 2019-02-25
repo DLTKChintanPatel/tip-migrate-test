@@ -883,6 +883,14 @@ public class CorrectiveActionDAO extends BaseDAO {
 
     public Correct getCaRecords(String businessUnit,Long casn){
        Session session = sessionFactory.getCurrentSession();
+       Correct caRecords = this.getCaRecords(session, businessUnit, casn);
+       return caRecords;
+    }
+    
+     public Correct getCaRecords(Session session, String businessUnit,Long casn){
+       if(session == null){
+            session = sessionFactory.getCurrentSession();
+       }
        Criteria ca = session.createCriteria(Correct.class);
        ca.add(Restrictions.eq("businessUnit", businessUnit));
        ca.add(Restrictions.eq("casn", casn));

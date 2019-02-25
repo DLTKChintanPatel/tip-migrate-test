@@ -800,7 +800,7 @@ public class SpcService {
         }
         String criterionInfo = !isNull(criterion.getCritCode()) ? criterion.getCritCode() : ((Long)criterion.getCritSn()).toString();
         try {
-            emailService.createEmailRecord(criterionInfo + " " + session.getSessionSn(), "SPC", recipient, eventJoiner.toString(), 
+            emailService.createEmailRecord(null, criterionInfo + " " + session.getSessionSn(), "SPC", recipient, eventJoiner.toString(), 
                                              userInfo.getLoginId(), criterion.getBusinessUnit(), "", new ArrayList<>(), 
                                               "", 0, 0, null, null, null, null, false, false, "", "", "");
         } catch(Exception e) {

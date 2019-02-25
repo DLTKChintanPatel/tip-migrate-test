@@ -31,6 +31,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import static java.util.Objects.isNull;
+import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -64,7 +65,7 @@ public class EmailService {
     @Autowired
     private BusinessUnitService businessUnitService;
     
-    public void createEmailRecord(String documentNumber, String module, String whoResp, String status, 
+    public void createEmailRecord(Session session, String documentNumber, String module, String whoResp, String status, 
                                   String loginId, String businessUnit, String memoText, List<String> ccUsers, 
                                   String value, long docSn, long mtsn, BigDecimal qtyNc, Date dateResponseDue,
                                   Date dateExtended, Date dateActionDue, boolean canActivateParallelEmails,
@@ -105,7 +106,7 @@ public class EmailService {
                 }
             }
         } else {
-            approvalGroupToLogins = findPersonOrApprGrpDAO.getApprovalGroupToLogins(whoResp, module, businessUnit, true, false);
+            approvalGroupToLogins = findPersonOrApprGrpDAO.getApprovalGroupToLogins(session, whoResp, module, businessUnit, true, false);
             String comma = "";
             if (Objects.nonNull(approvalGroupToLogins)) { 
                 canSendPrimaryEmail = true;
@@ -156,7 +157,7 @@ public class EmailService {
                             canSendCCEmail = true;
                         }  
                     } else {
-                        approvalGroupToLogins = findPersonOrApprGrpDAO.getApprovalGroupToLogins(ccUser, module, businessUnit, true, false);
+                        approvalGroupToLogins = findPersonOrApprGrpDAO.getApprovalGroupToLogins(session, ccUser, module, businessUnit, true, false);
 
                         if (Objects.nonNull(approvalGroupToLogins)) {
                             canSendCCEmail = true;
@@ -186,8 +187,8 @@ public class EmailService {
             NcSubscriptionListRequestDTO req = new NcSubscriptionListRequestDTO();
             req.setNcsn(docSn);
             req.setBusinessUnit(businessUnit);
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
-            List<NcSubscriptionInfoDTO> subscriptions = subscriptionDAO.getNcSubscriptionList(req, businessUnits);
+            List<String> businessUnits = businessUnitService.getBusinessUnitListWithSession(session, businessUnit);
+            List<NcSubscriptionInfoDTO> subscriptions = subscriptionDAO.getNcSubscriptionList(session, req, businessUnits);
             for(NcSubscriptionInfoDTO subscription : subscriptions) {
                 extraRecipients.add(subscription.getLoginId());
             }
@@ -203,8 +204,8 @@ public class EmailService {
             ChSubscriptionListRequestDTO req = new ChSubscriptionListRequestDTO();
             req.setChsn(docSn);
             req.setBusinessUnit(businessUnit);
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
-            List<ChSubscriptionInfoDTO> subscriptions = subscriptionDAO.getChSubscriptionList(req, businessUnits);
+            List<String> businessUnits = businessUnitService.getBusinessUnitListWithSession(session, businessUnit);
+            List<ChSubscriptionInfoDTO> subscriptions = subscriptionDAO.getChSubscriptionList(session, req, businessUnits);
             for(ChSubscriptionInfoDTO subscription : subscriptions) {
                 extraRecipients.add(subscription.getLoginId());
             }
@@ -215,8 +216,8 @@ public class EmailService {
             CaSubscriptionListRequestDTO req = new CaSubscriptionListRequestDTO();
             req.setCasn(docSn);
             req.setBusinessUnit(businessUnit);
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
-            List<CaSubscriptionInfoDTO> subscriptions = subscriptionDAO.getCaSubscriptionList(req, businessUnits);
+            List<String> businessUnits = businessUnitService.getBusinessUnitListWithSession(session, businessUnit);
+            List<CaSubscriptionInfoDTO> subscriptions = subscriptionDAO.getCaSubscriptionList(session, req, businessUnits);
             for(CaSubscriptionInfoDTO subscription : subscriptions) {
                 extraRecipients.add(subscription.getLoginId());
             }
@@ -233,19 +234,19 @@ public class EmailService {
         
         
         if (canSendPrimaryEmail || canSendCCEmail) {
-            writeEmailRecord(whoResp, "U", module, messageText, primaryLogins, ccLogins, businessUnit, "", docSn, mtsn, canActivateParallelEmails, "", null, false, null, null);
+            writeEmailRecord(session, whoResp, "U", module, messageText, primaryLogins, ccLogins, businessUnit, "", docSn, mtsn, canActivateParallelEmails, "", null, false, null, null);
         }
         
         for(String recipient : extraRecipients) {
-            writeEmailRecord(recipient, "U", module, messageText, recipient, "", businessUnit, "", docSn, mtsn, canActivateParallelEmails, "", null, false, null, null);
+            writeEmailRecord(session, recipient, "U", module, messageText, recipient, "", businessUnit, "", docSn, mtsn, canActivateParallelEmails, "", null, false, null, null);
         }
     }
     
-    public void writeEmailRecord(String recipient, String recType, String msgType, String msgText, String primaryLogins, String ccLogins,
+    public void writeEmailRecord(Session session, String recipient, String recType, String msgType, String msgText, String primaryLogins, String ccLogins,
                                 String businessUnit, String aReportType, long docSn, long mtsn, boolean canActivateParallelEmails, String siteCode, String recipntEmail, boolean hasAttachment, byte[] attachment, String attachmentName) throws Exception {
     
         if (!canActivateParallelEmails && docSn > 0) {
-            emailDAO.updateEmailMsg(docSn, msgType, businessUnit);
+            emailDAO.updateEmailMsg(session, docSn, msgType, businessUnit);
         }
         
         GEmailMsg emailRecord = new GEmailMsg();
@@ -277,10 +278,10 @@ public class EmailService {
         
         emailRecord.setSiteCode(siteCode);
         
-        emailDAO.insertEmailMsg(emailRecord);
+        emailDAO.insertEmailMsg(session, emailRecord);
         
         if(hasAttachment){
-            attachmentsDAO.insertEmailAttachment(emailRecord.getMsgId(), attachment, attachmentName, businessUnit);
+            attachmentsDAO.insertEmailAttachment(session, emailRecord.getMsgId(), attachment, attachmentName, businessUnit);
         }
     }
     

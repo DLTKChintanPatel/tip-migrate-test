@@ -200,7 +200,7 @@ public class SupplierPerformanceReportService {
                         reportService.exportToPdf(jasperPrint, response, vendorOrSite.getSupplier() + " Supplier Performance Report.pdf");
                         String messageText = "Attached is your monthly supplier performance report.";
                         String siteCode = bySiteCode? vendorOrSite.getSiteCode() : null;
-                        emailService.writeEmailRecord(vendorOrSite.getSupplier(), "S", "SR", messageText, vendorOrSite.getSupplier(), "", request.getBusinessUnit(), "", 0, 0, false, siteCode,vendorOrSite.getDestinationEmail() ,true, response.getAttachment(), response.getFilename());
+                        emailService.writeEmailRecord(null, vendorOrSite.getSupplier(), "S", "SR", messageText, vendorOrSite.getSupplier(), "", request.getBusinessUnit(), "", 0, 0, false, siteCode,vendorOrSite.getDestinationEmail() ,true, response.getAttachment(), response.getFilename());
                     }
                 }
             }

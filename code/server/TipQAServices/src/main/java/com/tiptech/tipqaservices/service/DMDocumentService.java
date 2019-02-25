@@ -1,4 +1,4 @@
-// LINT_TAG 4D2C0B810852C8CA55080A5078EA1E1F66642AC77EE6CBDA10DF49A4439D5352
+// LINT_TAG F0EE21B7242745B06EA6386F82854994B74A0FF4FB8F11D386614F7BD1AFCBB2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -980,7 +980,7 @@ public class DMDocumentService {
             dmDocument.setRevision(dmDocument.getRevision() + 1);
             DmDocument returnDmObject = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument);
         String dmsn = Long.toString(dmDocument.getDmsn()); // TODO
-        emailService.createEmailRecord(dmsn, "DM", returnDmObject.getWhoResp(), returnDmObject.getDmStatus(),
+        emailService.createEmailRecord(null,dmsn, "DM", returnDmObject.getWhoResp(), returnDmObject.getDmStatus(),
                                   userInfo.getLoginId(), dmDocument.getBusinessUnit(), null, null,
                                   null, returnDmObject.getNcsn(), 0, null,  null,
                                   null, null,  false,

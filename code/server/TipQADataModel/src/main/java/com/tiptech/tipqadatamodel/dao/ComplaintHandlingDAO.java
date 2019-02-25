@@ -1,4 +1,4 @@
-// LINT_TAG D95CD35BA633D03964939F26B4C7265C1F68D7983C9BD711F7CF0602E4568FB7
+// LINT_TAG F6013F168E30BAD3822EEACFFD3F3F2D0AD2F56F02EDE3FA88F98F497D12DEDA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.ChAging;
 import com.tiptech.tipqadatamodel.domain.ChAppr;
 import com.tiptech.tipqadatamodel.domain.ChApprovals;
@@ -113,6 +113,14 @@ public class ComplaintHandlingDAO extends BaseDAO {
     
     public ChIdentification getChRecord(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        ChIdentification chRecord = this.getChRecord(session, chsn, businessUnit);
+        return chRecord;
+    }
+    
+    public ChIdentification getChRecord(Session session, long chsn, String businessUnit) {
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChIdentification> criteria = builder.createQuery(ChIdentification.class);
         Root<ChIdentification> root = criteria.from(ChIdentification.class);
@@ -1834,12 +1842,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return response;
     }
 
-    public void saveUpdateChType(ChType chType) throws Exception {
-        saveOrUpdate(chType);
-    }
-
-    public ChType getChType(String chType, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
+    public ChType getChType(Session session, String chType, String businessUnit, String rStatus) {
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChType> criteria = builder.createQuery(ChType.class);
         Root<ChType> root = criteria.from(ChType.class);
@@ -1847,10 +1853,22 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         predicates.add(builder.equal(root.get("chType"), chType));
-        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        
+        if(!isNullorEmpty(rStatus)) {
+            predicates.add(builder.equal(root.get("RStatus"), rStatus));
+
+        } else {
+            predicates.add(builder.equal(root.get("RStatus"), "A"));
+        }
+        
+        criteria.orderBy(builder.desc(root.get("typeRev")));
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        ChType chTypeObject = session.createQuery(criteria).uniqueResult();
+        List<ChType> chTypeObjects = session.createQuery(criteria).list();
+        ChType chTypeObject = null;
+        if(chTypeObjects != null && chTypeObjects.size() > 0) {
+            chTypeObject = chTypeObjects.get(0);
+        }
         return chTypeObject;
     }
 
@@ -2263,7 +2281,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.IN, "loginid", loginids));
 
-        List<AcIds> persons = queryList(AcIds.class, conditions);
+        List<AcIdsBum> persons = queryList(AcIdsBum.class, conditions);
         return persons
                 .stream()
                 .map(p -> p.getLoginid())

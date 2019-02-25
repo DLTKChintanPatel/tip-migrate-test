@@ -42,7 +42,7 @@ public class SubscriptionService {
     public NcSubscriptionListResponseDTO getNcSubscriptionList(NcSubscriptionListRequestDTO req){
         NcSubscriptionListResponseDTO response = new NcSubscriptionListResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        response.setSubscriptions(subscriptionDAO.getNcSubscriptionList(req, businessUnits));
+        response.setSubscriptions(subscriptionDAO.getNcSubscriptionList(null, req, businessUnits));
         return response;
     }
     
@@ -63,7 +63,7 @@ public class SubscriptionService {
     public CaSubscriptionListResponseDTO getCaSubscriptionList(CaSubscriptionListRequestDTO req){
         CaSubscriptionListResponseDTO response = new CaSubscriptionListResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        response.setSubscriptions(subscriptionDAO.getCaSubscriptionList(req, businessUnits));
+        response.setSubscriptions(subscriptionDAO.getCaSubscriptionList(null, req, businessUnits));
         return response;
     }
     

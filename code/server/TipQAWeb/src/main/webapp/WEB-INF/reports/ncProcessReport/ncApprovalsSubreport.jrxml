@@ -11,7 +11,7 @@
 	<field name="presp" class="java.lang.String"/>
 	<field name="datetimeAppr" class="java.util.Date"/>
 	<field name="approvedby" class="java.lang.String"/>
-	<field name="NA" class="java.lang.String"/>
+	<field name="approvalStatus" class="java.lang.String"/>
 	<columnHeader>
 		<band height="31" splitType="Stretch">
 			<textField>
@@ -48,7 +48,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
-				<textFieldExpression><![CDATA["Date/Time Approved"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Transaction Completed"]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement positionType="Float" x="330" y="0" width="140" height="30" uuid="1b2bfb86-b9a8-49a5-87a4-365ebd8f83cb"/>
@@ -60,7 +60,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
-				<textFieldExpression><![CDATA["Approved By"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Transacted By"]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement positionType="Float" x="470" y="0" width="85" height="30" uuid="3c1da71e-2ff9-445e-b974-4ec954bdb255"/>
@@ -72,7 +72,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
-				<textFieldExpression><![CDATA["N/A"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Approval Status"]]></textFieldExpression>
 			</textField>
 			<line>
 				<reportElement positionType="Float" x="1" y="30" width="555" height="1" uuid="098d765c-d605-4286-a9d4-1acf12f2583e">
@@ -116,7 +116,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center"/>
-				<textFieldExpression><![CDATA[$F{NA}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{approvalStatus}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

@@ -1,4 +1,4 @@
-// LINT_TAG F694351A64C6DF9E51509A6C16C1A7ED8743BA740AB619749DC195FEE3848E64
+// LINT_TAG 44F99B22E35F4E855BCEF5FBBEF74A114CEB210DA16C44DF957373BA46A7F109
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -539,6 +539,21 @@ public class ComplaintHandlingController {
             }
         } catch(Exception e) {
             response = new ChTypeSaveUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/deleteChType", method = RequestMethod.PUT)
+    public BaseDTO deleteChType(@RequestBody ChTypeSaveUpdateRequestDTO request) {
+        BaseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = complaintHandlingService.deleteChType(request);
+            }
+        } catch(Exception e) {
+            response = new BaseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

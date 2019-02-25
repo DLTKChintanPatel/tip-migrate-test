@@ -1,4 +1,4 @@
-// LINT_TAG 4508202864AF0A3942BDB45FA88D9D61AD9369245E638E86F4DE4D8D7A91900F
+// LINT_TAG C79879C2222E79E9B016770DF0943A15B1E8BC3459E120E7DEC0E8CD90E474EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -907,6 +907,12 @@ public class DMDocumentDAO extends BaseDAO {
     }
 
     public DmDocument getupperLevelDocument ( String businessUnit, Long dmsn ) {
+        Session session = sessionFactory.getCurrentSession();
+        DmDocument dmDocument = this.getupperLevelDocument(session, businessUnit, dmsn);
+        return dmDocument;
+    }
+    
+    public DmDocument getupperLevelDocument ( Session session, String businessUnit, Long dmsn ) {
 
         StringBuilder sb = new StringBuilder( 200 );
         sb.append( "SELECT DM_DOCUMENT.*, \n" );
@@ -924,7 +930,9 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( " WHERE DMSN = :DMSN AND \n" );
         sb.append( "BUSINESS_UNIT = :BUSINESS_UNIT)" );
 
-        Session session = sessionFactory.getCurrentSession();
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
         SQLQuery query = session.createSQLQuery( sb.toString() );
         query.addEntity( DmDocument.class );
         query.setParameter( "BUSINESS_UNIT", businessUnit );

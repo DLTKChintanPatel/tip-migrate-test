@@ -26,7 +26,7 @@ public class EmailDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public void updateEmailMsg(long docSn, String msgType, String businessUnit) {
+    public void updateEmailMsg(Session session, long docSn, String msgType, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         
         sql.append("UPDATE G_EMAIL_MSG SET R_STATUS = 'D' ");
@@ -35,7 +35,10 @@ public class EmailDAO extends BaseDAO {
         sql.append(" AND BUSINESS_UNIT = :BUSINESS_UNIT ");
         sql.append(" AND R_STATUS = 'A' ");
 
-        Session session = sessionFactory.getCurrentSession();
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
+        
         SQLQuery query = session.createSQLQuery(sql.toString());
         
         query.setParameter("DOCUMENT_SN", docSn);
@@ -79,6 +82,17 @@ public class EmailDAO extends BaseDAO {
         } finally {
             session.close();
         }
+    }
+    
+    public void insertEmailMsg(Session session, GEmailMsg anEmail) throws Exception {
+        ZNextId zNextIdGEmailMsg = null;
+        
+        if (anEmail.getMsgId() == 0) {
+            zNextIdGEmailMsg = getNext("G_EMAIL_MSG", anEmail.getBusinessUnit(), "MSG_ID");
+            anEmail.setMsgId(zNextIdGEmailMsg.getNextId());
+        }
+        
+        session.saveOrUpdate(anEmail);
     }
     
     public GEmailMsg getEmailMsg(long GEmailMsgPk) {
