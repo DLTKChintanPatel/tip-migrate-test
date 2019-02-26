@@ -494,36 +494,6 @@ public class Nonconformance extends ApplicationKeywords {
 
 	}
 
-	public void clickOnDropdownBox(String id) {
-		try {
-			String dropdownXpath = "Dropdown Box#xpath=//select[@id='" + id + "']";
-			clickOn(dropdownXpath);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-
-	}
-
-	public void selectDropdownValueinNonconformance(String id, String fieldName) {
-
-		try {
-			String dropdownXpath = "Dropdown Box value " + fieldName + "#xpath=//select[@id='" + id
-					+ "']/option[text()='" + fieldName + "']";
-			clickOn(dropdownXpath);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-
-	}
-
-	public void clickOnDropdownBoxInNC(String option) {
-		try {
-			String dropdownXpath = "Dropdown Box#xpath=//option[@label='" + option + "']";
-			clickOn(dropdownXpath);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
 
 	public void isButtonEnabled(String btn) {
 		String status = null;
@@ -542,23 +512,7 @@ public class Nonconformance extends ApplicationKeywords {
 
 	}
 
-	public void isButtonDisabled(String btn) {
-		try {
-
-			String status = "true";
-			WebElement plus = findWebElement(btn);
-			String plsBtn = plus.getAttribute("disabled");
-			if (plsBtn != null || plsBtn.equals(status)) {
-				testStepPassed("Button is disabled");
-
-			} else {
-				testStepFailed("Button is not disabled");
-			}
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-
-	}
+	
 
 	public void verifyAddRequirementModelDisplayed() {
 		try {
@@ -575,23 +529,7 @@ public class Nonconformance extends ApplicationKeywords {
 		}
 	}
 
-	public void addQueryPersonDetails(String fieldName, String loginId) {
-		try {
-			String radioButtonXpath = "Radio Button#xpath=//ncapprovals[@class='ng-scope ng-isolate-scope']//label[@title='Person']/input";
-			String btn_ok = "OkButton#xpath=//div[@id='findAssigneeQueryResult']/div/div/button[@title='Ok']";
-			String fieldXpath = "" + fieldName
-					+ " Field Name#xpath=//label[normalize-space(text()) ='LogIn Id']/../following::div/input[@ng-model='vm.assigneeFindForm.loginId']";
-			clickOn(radioButtonXpath);
-			clickOn(fieldXpath);
-			typeIn(fieldXpath, loginId);
-			clickOnButton("Query");
-			clickOn(btn_ok);
-			testStepPassed("Add requirement to the Approval tab successfully");
-		} catch (Exception e) {
-			testStepFailed("Add requirement to the Approval tab is failed:" + e.getMessage());
-			e.printStackTrace();
-		}
-	}
+	
 
 	public void cancelQueryDetails(String fieldName, String loginId) {
 		try {
@@ -612,36 +550,7 @@ public class Nonconformance extends ApplicationKeywords {
 
 	}
 
-	public void verifyDataAddedNotInGrid(String headerName, String expectedResult, String id) {
-		// String columnField = null;
-		String actualResult = null;
-		String table = "Table#xpath=//div[@id='" + id + "']";
-		try {
-			int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
-			int rowindex = getTableRowIndexs(id, tableHeader, headerName, expectedResult);
-			List<WebElement> tableRows = getTableRows(table, tableRow);
-			if (!tableRows.isEmpty()) {
-				for (WebElement tableRow : tableRows) {
-					// columnField = "
-					// Column#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]";
-					actualResult = tableRow
-							.findElement(By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
-									+ rowindex + "]//td[" + coloumnheaderIndex + "]"))
-							.getText();
-					if (actualResult.equals("")) {
-
-						testStepPassed("Canceled data not present in grid containing table successfully");
-					} else {
-						testStepFailed("Canceled data present in grid containing table");
-					}
-
-				}
-			}
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
-
+	
 	public void clickOnNCApprovalsExistingRow(String headerName, String expectedResult, String id) {
 		String ColumnField = null;
 		String actualResult = null;
@@ -684,28 +593,7 @@ public class Nonconformance extends ApplicationKeywords {
 		}
 	}
 
-	public void verifyPopUp(String popupButtons, String data) {
-
-		String popupButton = "Popup Ok button#xpath=//div[@id='infoMess']/div/div/div[@class='modal-body ng-binding']/following::button[@title='"
-				+ popupButtons + "']";
-
-		String actualResult = null;
-		try {
-
-			WebElement popup = driver
-					.findElement(By.xpath("//div[@id='infoMess']/div/div/div[@class='modal-body ng-binding']"));
-			actualResult = popup.getText().trim();
-			if (actualResult.equalsIgnoreCase(data)) {
-				clickOn(popupButton);
-				testStepPassed("Popup displayed when user select Mark not Applicable button in Approvals Tab ");
-			} else {
-				testStepPassed("Popup not displayed when user select Mark not Applicable button in Approvals Tab");
-			}
-		} catch (Exception e) {
-			System.out.println(e);
-
-		}
-	}
+	
 
 	public void verifyCommentModelDisplayed() {
 		try {
@@ -876,7 +764,6 @@ public class Nonconformance extends ApplicationKeywords {
 					clickOn(labelMandatoryCheck);
 					testStepPassed("Succesfully clicked the Mandatory Icon");
 				}
-
 			}
 			}
 			catch (Exception e) {
@@ -966,16 +853,132 @@ public class Nonconformance extends ApplicationKeywords {
 			}catch (Exception e) {
 				e.getMessage();
 			}
-			
-			
-			
-
 		}
 
+public void clickOnDropdownBox(String id) {
+	try {
+		String dropdownXpath = "Dropdown Box#xpath=//select[@id='"+id+"']";
+		clickOn(dropdownXpath);
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+	}
 
-			
-			
+}
+public void selectDropdownValueinNonconformance(String id, String fieldName) {
 
-		}
+	try {
+		String dropdownXpath = "Dropdown Box value " + fieldName + "#xpath=//select[@id='"+id+"']/option[text()='"+fieldName+"']";
+		clickOn(dropdownXpath);
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+	}
+
+}
+public void clickOnDropdownBoxInNC(String option) {
+	try {
+		String dropdownXpath = "Dropdown Box#xpath=//option[@label='"+option+"']";
+		clickOn(dropdownXpath);
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+	}
+}
+
+public void isButtonDisabled(String btn) {
+	try {
 	
+	
+		String status="true";
+		WebElement plus = findWebElement(btn);
+		String plsBtn = plus.getAttribute("disabled");
+		if(plsBtn!=null || plsBtn.equals(status) ) {
+			testStepPassed("Button is disabled");
+			
+		}
+			else {
+				testStepFailed("Button is not disabled");
+			}
+	}catch (Exception e) {
+		e.printStackTrace();
+	}	
+
+		}
+
+
+public void addQueryPersonDetails(String fieldName,String loginId) {
+	try {
+		String radioButtonXpath = "Radio Button#xpath=//ncapprovals[@class='ng-scope ng-isolate-scope']//label[@title='Person']/input";
+		String btn_ok = "OkButton#xpath=//div[@id='findAssigneeQueryResult']/div/div/button[@title='Ok']";
+		String fieldXpath = "" + fieldName + " Field Name#xpath=//label[normalize-space(text()) ='LogIn Id']/../following::div/input[@ng-model='vm.assigneeFindForm.loginId']";
+		clickOn(radioButtonXpath);
+		clickOn(fieldXpath);
+		typeIn(fieldXpath, loginId);
+		clickOnButton("Query");
+		clickOn(btn_ok);
+		testStepPassed("Add requirement to the Approval tab successfully");
+	} catch (Exception e) {
+		testStepFailed("Add requirement to the Approval tab is failed:" + e.getMessage());
+		e.printStackTrace();
+	}
+}
+
+
+public void verifyDataAddedNotInGrid(String headerName, String expectedResult, String id) {
+	//String columnField = null;
+	String actualResult = null;
+	String table = "Table#xpath=//div[@id='"+id+"']";
+	try {
+		int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
+		int rowindex = getTableRowIndexs(id, tableHeader, headerName,expectedResult);
+		List<WebElement> tableRows = getTableRows(table, tableRow);
+		if(!tableRows.isEmpty()) {
+			for (WebElement tableRow : tableRows) {
+				//columnField = " Column#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]";
+				actualResult = tableRow.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]")).getText();
+				if(actualResult.equals("")) {
+					
+					testStepPassed("Canceled data not present in grid containing table successfully");
+				}
+				else {
+					testStepFailed("Canceled data present in grid containing table");
+				}
+					
+			}
+		}
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+	}
+}
+
+
+public void verifyPopUp(String popupButtons, String data)
+{
+	 
+	 
+		 String popupButton = "Popup Ok button#xpath=//div[@id='infoMess']/div/div/div[@class='modal-body ng-binding']/following::button[@title='" + popupButtons + "']";
+			
+			String actualResult = null;
+			try {
+
+				WebElement popup = driver.findElement(By.xpath("//div[@id='infoMess']/div/div/div[@class='modal-body ng-binding']"));
+				actualResult = popup.getText().trim();
+				if (actualResult.equalsIgnoreCase(data)) {
+					clickOn(popupButton);
+					testStepPassed("Popup displayed when user select Mark not Applicable button in Approvals Tab ");
+				} else {
+					testStepPassed("Popup not displayed when user select Mark not Applicable button in Approvals Tab");
+				} 
+	 }
+	 catch(Exception e)
+	 {
+		 System.out.println(e);
+		 
+	 }
+}
+
+}
+
 
