@@ -1,4 +1,4 @@
-// LINT_TAG 78163A102E7FA07D08E5F295647546BC54C823595D78F1739F42188C9FE7C918
+// LINT_TAG 5F9A406405C0A7EA72D598A4820C1120F561B29751BB9DDE954A726A73F68748
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -975,7 +975,7 @@ public class ItemDAO extends BaseDAO {
             cr.add(Restrictions.eq("itemMake", request.getItemMake()));
         }
         if(!isNullorEmpty(request.getItemBuy()) ){
-            cr.add(Restrictions.eq("itemMake", request.getItemBuy()));
+            cr.add(Restrictions.eq("itemBuy", request.getItemBuy()));
         }
         if(!isNullorEmpty(request.getInspRequired()) ){
             cr.add(Restrictions.eq("inspRequired", request.getInspRequired()));

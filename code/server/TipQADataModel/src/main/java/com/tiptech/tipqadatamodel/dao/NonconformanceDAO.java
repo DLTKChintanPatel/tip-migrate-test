@@ -1,4 +1,4 @@
-// LINT_TAG 4905DA1CB84D6DC3282D8FD72B9E388F719FBB5DD5DFAA79A1C88520DEDD508B
+// LINT_TAG 78709C937BCB86858E94F1AF505726E891109FB3B5BD252BB8356AC836E0C06C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2632,10 +2632,10 @@ public class NonconformanceDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder( 2048 );
         
         sb.append(" SELECT DISTINCT " + joinNc + " as groupRow, COUNT( DISTINCT nc.NCSN ) as groupCount, de." + groupDesc + " as description \n"
-                + " FROM NONCONFORM as nc \n"
-                + " LEFT JOIN NCLINE_D as lnd ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n" 
-                + " LEFT JOIN NCLINE as ln ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n" 
-                + " LEFT JOIN " + groupTable + " as de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n" 
+                + " FROM NONCONFORM nc \n"
+                + " LEFT JOIN NCLINE_D lnd ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n" 
+                + " LEFT JOIN NCLINE ln ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n" 
+                + " LEFT JOIN " + groupTable + " de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n" 
                 + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
                 + " and nc.NC_TYPE in :ncType \n"
                 + " and nc.NC_STATUS in :ncStatus \n");
@@ -2663,6 +2663,12 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameterList("ncStatus", req.getNcStatus());
         query.setParameterList("ncType", req.getNcType());
         query.setParameter("minPareto", req.getMinPareto());
+        if(req.getDateCreatedTo() != null){
+            query.setParameter("dateTo", req.getDateCreatedTo());
+        }
+        if(req.getDateCreatedFrom() != null){
+            query.setParameter("dateFrom", req.getDateCreatedFrom());
+        }
         List<Object[]> qlist = query.list();
         
         for ( Object item[] : qlist ) {
@@ -2683,10 +2689,10 @@ public class NonconformanceDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder( 2048 );
 
         sb.append(" SELECT DISTINCT nc.NCNUMBER, nc.NC_STATUS, nc.NC_DATE_CREAT, nc.NC_SUMMARY, nc.NCSN \n"
-                + " FROM NONCONFORM as nc \n"
-                + " LEFT JOIN NCLINE_D as lnd ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n" 
-                + " LEFT JOIN NCLINE as ln ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n" 
-                + " LEFT JOIN " + groupTable + " as de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n"
+                + " FROM NONCONFORM nc \n"
+                + " LEFT JOIN NCLINE_D lnd ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n" 
+                + " LEFT JOIN NCLINE ln ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n" 
+                + " LEFT JOIN " + groupTable + " de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n"
                 + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
                 + " and nc.NC_TYPE in :ncType \n"
                 + " and nc.NC_STATUS in :ncStatus \n");
@@ -2711,6 +2717,12 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameterList("ncStatus", req.getNcStatus());
         query.setParameterList("ncType", req.getNcType());
+        if(req.getDateCreatedTo() != null){
+            query.setParameter("dateTo", req.getDateCreatedTo());
+        }
+        if(req.getDateCreatedFrom() != null){
+            query.setParameter("dateFrom", req.getDateCreatedFrom());
+        }
         if(group != null){
             query.setParameter("group", group);
         }
@@ -2736,8 +2748,8 @@ public class NonconformanceDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder( 2048 );
 
         sb.append(" SELECT lineD.NC_LETTER, lineD.LINE_NUMBER, lineD.LINE_QTY, lineD.CAUSE_CODE, lineD.DISPOSITION, lineD.LOGINID \n"
-                + " FROM NCLINE_D as lineD \n"
-                + " LEFT JOIN NCLINE as line ON line.NCSN = lineD.NCSN and line.NC_LETTER = lineD.NC_LETTER and line.BUSINESS_UNIT = lineD.BUSINESS_UNIT \n" 
+                + " FROM NCLINE_D lineD \n"
+                + " LEFT JOIN NCLINE line ON line.NCSN = lineD.NCSN and line.NC_LETTER = lineD.NC_LETTER and line.BUSINESS_UNIT = lineD.BUSINESS_UNIT \n" 
                 + " WHERE lineD.BUSINESS_UNIT in :businessUnitList \n"
                 + " and lineD.NCSN = :ncsn \n" );
                 
@@ -2769,9 +2781,9 @@ public class NonconformanceDAO extends BaseDAO {
         if(req.getParetoOption().equals("Q")){
             if(req.getGroupBy().equals("causeCode") || req.getGroupBy().equals("dispositionCode")){
                 sb.append(" SELECT DISTINCT " + joinNc + " as groupRow, sum( lnd.LINE_QTY ) as qtySum, de." + groupDesc + " as description \n"
-                    + " FROM NONCONFORM as nc \n");
-                sb.append(" LEFT JOIN NCLINE_D as lnd ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n");
-                sb.append(" LEFT JOIN " + groupTable + " as de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n" 
+                    + " FROM NONCONFORM nc \n");
+                sb.append(" LEFT JOIN NCLINE_D lnd ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n");
+                sb.append(" LEFT JOIN " + groupTable + " de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n" 
                     + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
                     + " and nc.NC_TYPE in :ncType \n"
                     + " and nc.NC_STATUS in :ncStatus \n");
@@ -2785,7 +2797,7 @@ public class NonconformanceDAO extends BaseDAO {
                 if(!StringHelper.isNullorEmpty(lineString.toString())){
 
                     //check for avalibale ncsn if line items exist
-                    sb.append(" AND  (nc.NCSN IN ( SELECT ln.NCSN  from NCLINE as ln where 1=1 \n"
+                    sb.append(" AND  (nc.NCSN IN ( SELECT ln.NCSN  from NCLINE ln where 1=1 \n"
                         + " and ln.BUSINESS_UNIT = :businessUnitList \n");
 
                     //add in query fields for line items  
@@ -2798,9 +2810,9 @@ public class NonconformanceDAO extends BaseDAO {
             }
             else if(req.getGroupBy().equals("defectCode") || req.getGroupBy().equals("defectLocation") ){   
                 sb.append(" SELECT DISTINCT " + joinNc + " as groupRow, sum( ln.LINE_QTY ) as qtySum, de." + groupDesc + " as description \n"
-                    + " FROM NONCONFORM as nc \n");
-                sb.append(" LEFT JOIN NCLINE as ln ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n");
-                sb.append(" LEFT JOIN " + groupTable + " as de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n" 
+                    + " FROM NONCONFORM nc \n");
+                sb.append(" LEFT JOIN NCLINE ln ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n");
+                sb.append(" LEFT JOIN " + groupTable + " de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n" 
                     + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
                     + " and nc.NC_TYPE in :ncType \n"
                     + " and nc.NC_STATUS in :ncStatus \n");
@@ -2814,7 +2826,7 @@ public class NonconformanceDAO extends BaseDAO {
                 if(!StringHelper.isNullorEmpty(lineDString.toString())){
 
                     //check for avalibale ncsn if lineD items exist
-                    sb.append(" AND  (nc.NCSN IN ( SELECT lnd.NCSN  from NCLINE_D as lnd where 1=1 \n"
+                    sb.append(" AND  (nc.NCSN IN ( SELECT lnd.NCSN  from NCLINE_D lnd where 1=1 \n"
                         + " and lnd.BUSINESS_UNIT = :businessUnitList \n");
 
                     //add in query fields for line items  
@@ -2827,8 +2839,8 @@ public class NonconformanceDAO extends BaseDAO {
             }
             else{
                 sb.append(" SELECT DISTINCT " + joinNc + " as groupRow, sum( nc.NC_QTY_NC ) as qtySum, de." + groupDesc + " as description \n"
-                    + " FROM NONCONFORM as nc \n");
-                sb.append(" LEFT JOIN " + groupTable + " as de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n" 
+                    + " FROM NONCONFORM nc \n");
+                sb.append(" LEFT JOIN " + groupTable + " de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n" 
                     + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
                     + " and nc.NC_TYPE in :ncType \n"
                     + " and nc.NC_STATUS in :ncStatus \n");
@@ -2839,7 +2851,7 @@ public class NonconformanceDAO extends BaseDAO {
                 if(!StringHelper.isNullorEmpty(lineString.toString())){
 
                     //check for avalibale ncsn if line items exist
-                    sb.append(" AND  (nc.NCSN IN ( SELECT ln.NCSN  from NCLINE as ln where 1=1 \n"
+                    sb.append(" AND  (nc.NCSN IN ( SELECT ln.NCSN  from NCLINE ln where 1=1 \n"
                         + " and ln.BUSINESS_UNIT = :businessUnitList \n");
 
                     //add in query fields for line items  
@@ -2855,7 +2867,7 @@ public class NonconformanceDAO extends BaseDAO {
                 if(!StringHelper.isNullorEmpty(lineDString.toString())){
 
                     //check for avalibale ncsn if lineD items exist
-                    sb.append(" AND  (nc.NCSN IN ( SELECT lnd.NCSN  from NCLINE_D as lnd where 1=1 \n"
+                    sb.append(" AND  (nc.NCSN IN ( SELECT lnd.NCSN  from NCLINE_D lnd where 1=1 \n"
                         + " and lnd.BUSINESS_UNIT = :businessUnitList \n");
 
                     //add in query fields for line items  
@@ -2869,10 +2881,10 @@ public class NonconformanceDAO extends BaseDAO {
         } else if (req.getParetoOption().equals("D")){
             if(req.getGroupBy().equals("causeCode") || req.getGroupBy().equals("dispositionCode")){
                 sb.append(" SELECT DISTINCT " + joinNc + " as groupRow, sum( ln.DEFECT_QTY / ln.LINE_QTY * lnd.LINE_QTY ) as qtySum, de." + groupDesc + " as description \n"
-                    + " FROM NONCONFORM as nc \n");
-                sb.append(" LEFT JOIN NCLINE_D as lnd ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n");
-                sb.append(" LEFT JOIN NCLINE as ln ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n");
-                sb.append(" LEFT JOIN " + groupTable + " as de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n" 
+                    + " FROM NONCONFORM nc \n");
+                sb.append(" LEFT JOIN NCLINE_D lnd ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n");
+                sb.append(" LEFT JOIN NCLINE ln ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n");
+                sb.append(" LEFT JOIN " + groupTable + " de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n" 
                     + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
                     + " and nc.NC_TYPE in :ncType \n"
                     + " and nc.NC_STATUS in :ncStatus \n"
@@ -2887,9 +2899,9 @@ public class NonconformanceDAO extends BaseDAO {
             }
             else{   
                 sb.append(" SELECT DISTINCT " + joinNc + " as groupRow, sum( ln.DEFECT_QTY ) as qtySum, de." + groupDesc + " as description \n"
-                    + " FROM NONCONFORM as nc \n");
-                sb.append(" LEFT JOIN NCLINE as ln ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n");
-                sb.append(" LEFT JOIN " + groupTable + " as de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n" 
+                    + " FROM NONCONFORM nc \n");
+                sb.append(" LEFT JOIN NCLINE ln ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n");
+                sb.append(" LEFT JOIN " + groupTable + " de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n" 
                     + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
                     + " and nc.NC_TYPE in :ncType \n"
                     + " and nc.NC_STATUS in :ncStatus \n");
@@ -2903,7 +2915,7 @@ public class NonconformanceDAO extends BaseDAO {
                 if(!StringHelper.isNullorEmpty(lineDString.toString())){
 
                     //check for avalibale ncsn if lineD items exist
-                    sb.append(" AND  (nc.NCSN IN ( SELECT lnd.NCSN  from NCLINE_D as lnd where 1=1 \n"
+                    sb.append(" AND  (nc.NCSN IN ( SELECT lnd.NCSN  from NCLINE_D lnd where 1=1 \n"
                         + " and lnd.BUSINESS_UNIT = :businessUnitList \n");
 
                     //add in query fields for line items  
@@ -2915,9 +2927,9 @@ public class NonconformanceDAO extends BaseDAO {
             }
         } else if(req.getParetoOption().equals("C")){
             sb.append(" SELECT DISTINCT " + joinNc + " as groupRow, sum( lnd.COST_OF_QUALITY ) as qtySum, de." + groupDesc + " as description \n"
-                + " FROM NONCONFORM as nc \n");
-            sb.append(" LEFT JOIN NCLINE_D as lnd ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n");
-            sb.append(" LEFT JOIN " + groupTable + " as de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n" 
+                + " FROM NONCONFORM nc \n");
+            sb.append(" LEFT JOIN NCLINE_D lnd ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n");
+            sb.append(" LEFT JOIN " + groupTable + " de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n" 
                 + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
                 + " and nc.NC_TYPE in :ncType \n"
                 + " and nc.NC_STATUS in :ncStatus \n");
@@ -2931,7 +2943,7 @@ public class NonconformanceDAO extends BaseDAO {
             if(!StringHelper.isNullorEmpty(lineString.toString())){
 
                 //check for avalibale ncsn if line items exist
-                sb.append(" AND  (nc.NCSN IN ( SELECT ln.NCSN  from NCLINE as ln where 1=1 \n"
+                sb.append(" AND  (nc.NCSN IN ( SELECT ln.NCSN  from NCLINE ln where 1=1 \n"
                     + " and ln.BUSINESS_UNIT = :businessUnitList \n");
 
                 //add in query fields for line items  
@@ -2942,7 +2954,7 @@ public class NonconformanceDAO extends BaseDAO {
             }
         }
 
-        sb.append("and " + joinNc + " != '' \n");
+//        sb.append("and " + joinNc + " != '' \n");
         
         //allow blank groups 
         if(req.isShowBlank()== false){
@@ -2961,6 +2973,12 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameterList("ncStatus", req.getNcStatus());
         query.setParameterList("ncType", req.getNcType());
         query.setParameter("minPareto", req.getMinPareto());
+        if(req.getDateCreatedTo() != null){
+            query.setParameter("dateTo", req.getDateCreatedTo());
+        }
+        if(req.getDateCreatedFrom() != null){
+            query.setParameter("dateFrom", req.getDateCreatedFrom());
+        }
         List<Object[]> qlist = query.list();
         
         for ( Object item[] : qlist ) {
@@ -3000,11 +3018,11 @@ public class NonconformanceDAO extends BaseDAO {
     
     private StringBuilder ncParetoNonconformSelectSql(NcParetoRequestDTO req){
         StringBuilder sb = new StringBuilder( 2048 );
-        if(!StringHelper.isNullorEmpty(req.getDateTo())){
-            sb.append(" and nc.NC_DATE_CREAT < '" + req.getDateTo() + "' \n");
+        if(req.getDateCreatedTo() != null){
+            sb.append(" and nc.NC_DATE_CREAT < :dateTo \n");
         }
-        if(!StringHelper.isNullorEmpty(req.getDateFrom())){
-            sb.append(" and nc.NC_DATE_CREAT > '" + req.getDateFrom() + "' \n");
+        if(req.getDateCreatedFrom() != null){
+            sb.append(" and nc.NC_DATE_CREAT > :dateFrom \n");
         }
         
         if(!StringHelper.isNullorEmpty(req.getNcPn())) {
