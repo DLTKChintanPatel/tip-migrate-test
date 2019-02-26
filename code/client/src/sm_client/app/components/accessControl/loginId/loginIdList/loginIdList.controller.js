@@ -1,4 +1,4 @@
-// LINT_TAG 4FB47BC656C03459CAB81534ED8094A86C821FE9A513C6787B89E2E56665B965
+// LINT_TAG 23FAF7D3B6DE0779C7995794C4340F03F3B47DCA9809E23B8E3CD7BD4CFDDBE2
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -23,7 +23,7 @@ import {
 } from "../../../common/loginIdFindForm/loginIdFindForm.controller";
 import {
     openWorkCenterFindForm
-} from "../../../common/workCenterFindForm/workCenterFindForm.controller";
+} from "../../../common/workCenterFind/workCenterFind.controller";
 class loginIdListController extends LoginIdController {
     constructor(loginIdListService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super('loginidlist', dataService, loginIdDomain, loginIdListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);

@@ -19,9 +19,13 @@
                                 <fieldset class="scheduler-border">
                                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_CREATED}}">{{vm.vari[0].DATE_CREATED}}</legend>
                                     <div class="row">
-                                        <div class="col-md-12">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE}}">{{vm.vari[0].DATE}}</label>
-                                            <input id="date-created" type="text" class="form-control">
+                                        <div class="col-md-6">
+                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                                            <input type="date" class="form-control" ng-model="vm.record.dateCreatedFrom">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                                            <input type="date" class="form-control" ng-model="vm.record.dateCreatedTo">
                                         </div>
                                     </div>
                                 </fieldset>

@@ -1,3 +1,4 @@
+// LINT_TAG 2AA7DF6FC26CFA0DC2FEFC9CA4A533DB0B280193A951A943361B5D7A793CB1BC
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,7 +19,7 @@ let workCenterFindFormComponent = function(){
 		scope: {
             lang: '=',
             fieldname: '=',
-						pagescope: '='
+			pagescope: '='
 		},
 		bindToController: true
 	};

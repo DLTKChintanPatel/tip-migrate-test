@@ -1,4 +1,4 @@
-// LINT_TAG C76C949BF5760410F44E3B7DEEF9E44F831893F6552CAC73B7798C643D2F4F6D
+// LINT_TAG 3E84AC5E83AE86DC9A4439251D5ED1B36D90117660B0F2BEBD5859FE4D8390ED
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -20,7 +20,7 @@ import  openCustomerFindForm  from '../../common/customerFindForm/customerFindFo
 import  openRouteCodeFindForm  from '../../common/routeCodeFindForm/routeCodeFindForm';
 import  openNcNumberFindForm  from '../../common/nonconformanceFindForm/nonconformanceFindForm';
 import  openOperationFindForm  from '../../common/operationFindForm/operationFindForm';
-import  openWorkCenterFindForm  from '../../common/workCenterFindForm/workCenterFindForm';
+import  openWorkCenterFindForm  from '../../common/workCenterFind/workCenterFind';
 import  openDepartmentFindForm  from '../../common/departmentFindForm/departmentFindForm';
 import  openProcessFindForm  from '../../common/processCodeFindForm/processCodeFindForm';
 

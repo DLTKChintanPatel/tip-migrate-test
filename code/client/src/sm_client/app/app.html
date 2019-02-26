@@ -47,7 +47,7 @@
             }">
         </div>
     </div>
-    <div class="page-header navbar navbar-fixed-top page-content-white">
+    <div class="page-header navbar navbar-fixed-top page-content-white" style="z-index:100;">
         <!-- BEGIN HEADER INNER -->
         <div class="page-header-inner ng-scope">
             <!-- BEGIN LOGO -->
@@ -299,7 +299,7 @@
                             <span class="title">{{vm.vari[0].NC}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && vm.hasModuleAccess('RI') && vm.userData.licenseInfo.ri">
+                    <li class="nav-item side_Menu" ng-class="{'ng-hide': !vm.userData.restrictSupplier}" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && vm.hasModuleAccess('RI') && vm.userData.licenseInfo.ri">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
                         <a ng-click="vm.megaMenu('RI', 'images/icons/receiving_inspection.png')">
                         <!-- <a ui-sref="app.sourceinspection.sourcelist"> -->
