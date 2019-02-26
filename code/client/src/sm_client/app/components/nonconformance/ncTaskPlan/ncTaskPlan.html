@@ -11,7 +11,7 @@
                         <label class="wrap-lablel" style="width:95px">{{vm.vari[0].DISP_TASK_INSTR}}</label>
                         <label ng-click="vm.openZoomMemoForm(vm.taskElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </span>
-                        <textarea id="taskPlanTextArea" class="form-control" rows="6" ng-model="vm.taskPlanText" ng-blur="vm.updateTaskPlanText()" ></textarea>
+                        <textarea id="taskPlanTextArea" ng-disabled="vm.disableTextArea()" class="form-control" rows="6" ng-model="vm.taskPlanText" ng-blur="vm.updateTaskPlanText()" ></textarea>
                         <attachmentbar class="dropdown" settings="vm.dispoTaskInsAttachSettings" save-parent="vm.saveTaskPlanAttachments(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>
@@ -21,7 +21,7 @@
                         <label class="wrap-lablel" style="width:95px">{{vm.vari[0].RESULTS}}</label>
                         <label ng-click="vm.openZoomMemoForm(vm.resultElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </span>
-                        <textarea  class="form-control" rows="6" ng-model="vm.resultsText" ng-blur="vm.updateResultText()" ></textarea>
+                        <textarea  class="form-control" ng-disabled="vm.disableTextArea()" rows="6" ng-model="vm.resultsText" ng-blur="vm.updateResultText()" ></textarea>
                         <attachmentbar class="dropdown" settings="vm.resultsAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>
