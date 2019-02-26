@@ -1,4 +1,4 @@
-// LINT_TAG A453722EF08CCF83B4B84A004BE952E714AFA5A9AD3EFFF22B4BC25349FDF04
+// LINT_TAG 22A0B31ADAB40B0B0C26DF56D40FF6AE5BCDA46ABE2E4AD1AD8DFF696BCAAADE
 
 'use strict';
 import $log from 'hlog';
@@ -445,7 +445,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "bindValue":         "eraImplemented",
                 "ngChangeEventName": "setResetEra",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
+                "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
@@ -540,7 +540,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "bindValue":         "containImplemented",
                 "ngChangeEventName": "setResetContainment",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
+                "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
