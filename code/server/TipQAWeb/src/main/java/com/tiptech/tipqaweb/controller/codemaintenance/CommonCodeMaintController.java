@@ -2822,7 +2822,7 @@ public class CommonCodeMaintController {
         return response;
     }
 
-    @RequestMapping(value = "/gt/saveandupdateGtTstStation", method = RequestMethod.PUT)
+    @RequestMapping(value = "/gt/saveAndUpdateGtTstStation", method = RequestMethod.PUT)
     public GtTstStationResponseListDTO saveandupdateGtTstStation(@RequestBody GtTstStationRequestListDTO request) {
         GtTstStationResponseListDTO response = null;
         try {

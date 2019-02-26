@@ -1,4 +1,4 @@
-// LINT_TAG 35EC2626EF5E19CF141AB7D94B9B9987CF4A765D27A7828CE9FC565415B10FAF
+// LINT_TAG 835F92AEFBAD249612303DF7BB8F794874E61B4A983D9486B687A71FD08D1855
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1424,6 +1424,20 @@ public class ShopFloorService {
         }
         return ( isb.toString() );
     }
+    
+    private String likeOrEqual(String field, String value) {
+        StringBuilder sb = new StringBuilder(128);
+        if(StringUtils.isNotEmpty(value)) {
+            sb.append(field);
+            if(value.contains("%") || value.contains("_")) {
+                sb.append(" LIKE ");
+            } else {
+                sb.append(" = ");
+            }
+            sb.append(StringHelper.stringToSQLString(value));
+        }
+        return sb.toString();
+    }
 
     public SFEWorkOrderListResponseDTO findWorkOrderList ( SFEFindWorkOrderRequestDTO req ) {
 
@@ -1436,119 +1450,145 @@ public class ShopFloorService {
         List<String> joins = new ArrayList<>();
         Map<String, Date> dates = new HashMap<>();
         
-        if ( !StringHelper.isNullorEmpty(req.getWorkOrder())) {
-            String str = "G_WORK_ORDERS.WORK_ORDER LIKE '" + req.getWorkOrder() + "'";
+        String str = likeOrEqual("G_WORK_ORDERS.WORK_ORDER", req.getWorkOrder());
+        if (!str.isEmpty()) {
             criteria.add( str );
         }
-        if ( !StringHelper.isNullorEmpty(req.getPartNumber()) ) {
-            String str = "G_WORK_ORDERS.PART_NUMBER LIKE '" + req.getPartNumber() + "'";
+        
+        str = likeOrEqual("G_WORK_ORDERS.PART_NUMBER", req.getPartNumber());
+        if (!str.isEmpty()) {
             criteria.add( str );
         }
-        if ( !StringHelper.isNullorEmpty(req.getSerialnum()) ) {
-            String str = "G_SERIAL_ASSIGN.SERIALNUM LIKE '" + req.getSerialnum() + "'";
-            criteria.add( str );
-            joins.add( "INNER JOIN G_SERIAL_ASSIGN ON G_SERIAL_ASSIGN.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND G_SERIAL_ASSIGN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT" );
+        
+        if(StringUtils.isNotEmpty(req.getSerialnum())) {
+            StringBuilder sb = new StringBuilder(256);
+            sb.append("EXISTS (SELECT 'X' FROM G_SERIAL_ASSIGN WHERE ");
+            sb.append(likeOrEqual("SERIALNUM", req.getSerialnum()));
+            sb.append(" AND WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT ) ");
+            criteria.add(sb.toString());
         }
-        if ( !StringHelper.isNullorEmpty(req.getPartRevision()) ) {
-            String str = "G_WORK_ORDERS.PART_REVISION LIKE '" + req.getPartRevision() + "'";
+        
+        str = likeOrEqual("G_WORK_ORDERS.PART_REVISION", req.getPartRevision());
+        if (!str.isEmpty()) {
             criteria.add( str );
         }
+        
         if ( req.getAdddate() != null ) {
             List<String> temp = req.getAdddate();
-            String str = buildDateCriteria( temp, "G_WORK_ORDERS.ADDDATE", dcnt, dates );
-            if ( str.length() > 0 ) {
+            str = buildDateCriteria( temp, "G_WORK_ORDERS.ADDDATE", dcnt, dates );
+            if (!str.isEmpty()) {
                 criteria.add( str );
                 dcnt += 2;
             }
         }
         if ( req.getJobdate() != null ) {
             List<String> temp = req.getJobdate();
-            String str = buildDateCriteria( temp, "G_WORK_ORDERS.JOBDATE", dcnt, dates );
-            if ( str.length() > 0 ) {
+            str = buildDateCriteria( temp, "G_WORK_ORDERS.JOBDATE", dcnt, dates );
+            if (!str.isEmpty()) {
                 criteria.add( str );
                 dcnt += 2;
             }
         }
-        if ( !StringHelper.isNullorEmpty(req.getProject())) {
-            String str = "G_WORK_ORDERS.PROJECT LIKE '" + req.getProject() + "'";
+        
+        str = likeOrEqual("G_WORK_ORDERS.PROJECT", req.getProject());
+        if (!str.isEmpty()) {
             criteria.add( str );
         }
-        if ( !StringHelper.isNullorEmpty(req.getContract()) ) {
-            String str = "G_WORK_ORDERS.CONTRACT LIKE '" + req.getContract() + "'";
+        
+        str = likeOrEqual("G_WORK_ORDERS.CONTRACT", req.getContract());
+        if (!str.isEmpty()) {
             criteria.add( str );
         }
-        if ( !StringHelper.isNullorEmpty(req.getPriority())) {
-            String str = "SFE_PRIORITY.PRIORITY LIKE '" + req.getPriority() + "'";
-            criteria.add( str );
-            joins.add( "INNER JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT" );
+        
+        if(StringUtils.isNotEmpty(req.getPriority())) {
+            StringBuilder sb = new StringBuilder(256);
+            sb.append("EXISTS (SELECT 'X' FROM SFE_PRIORITY WHERE ");
+            sb.append(likeOrEqual("PRIORITY", req.getPriority()));
+            sb.append(" AND WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT ) ");
+            criteria.add(sb.toString());
         }
+        
         if ( req.getSchCompleteDate() != null ) {
             List<String> temp = req.getSchCompleteDate();
-            String str = buildDateCriteria( temp, "G_WORK_ORDERS.SCH_COMPLETE_DATE", dcnt, dates );
-            if ( str.length() > 0 ) {
+            str = buildDateCriteria( temp, "G_WORK_ORDERS.SCH_COMPLETE_DATE", dcnt, dates );
+            if (!str.isEmpty()) {
                 criteria.add( str );
                 dcnt += 2;
             }
         }
-        if ( !StringHelper.isNullorEmpty(req.getWorkOrderType())) {
-            String str = "G_WORK_ORDERS.WORK_ORDER_TYPE LIKE '" + req.getWorkOrderType() + "'";
+        
+        str = likeOrEqual("G_WORK_ORDERS.WORK_ORDER_TYPE", req.getWorkOrderType());
+        if (!str.isEmpty()) {
             criteria.add( str );
         }
-        if ( !StringHelper.isNullorEmpty(req.getAcctClassCode())) {
-            String str = "G_WORK_ORDERS.ACCT_CLASS_CODE LIKE '" + req.getAcctClassCode() + "'";
+        
+        str = likeOrEqual("G_WORK_ORDERS.ACCT_CLASS_CODE", req.getAcctClassCode());
+        if (!str.isEmpty()) {
             criteria.add( str );
         }
+        
         if ( req.getOrderQty() != null ) {
-            String str = "G_WORK_ORDERS.ORDER_QTY = " + req.getOrderQty().toString();
+            str = "G_WORK_ORDERS.ORDER_QTY = " + req.getOrderQty().toString();
             criteria.add( str );
         }
-        if ( !StringHelper.isNullorEmpty(req.getRouteReleased())) {
-            String str = "G_WORK_ORDERS.ROUTE_RELEASED LIKE '" + req.getRouteReleased() + "'";
+        
+        str = likeOrEqual("G_WORK_ORDERS.ROUTE_RELEASED", req.getRouteReleased());
+        if (!str.isEmpty()) {
             criteria.add( str );
         }
-        if ( !StringHelper.isNullorEmpty(req.getWorkOrderStatus())) {
-            String str = "G_WORK_ORDERS.WORK_ORDER_STATUS LIKE '" + req.getWorkOrderStatus() + "'";
+        
+        str = likeOrEqual("G_WORK_ORDERS.WORK_ORDER_STATUS", req.getWorkOrderStatus());
+        if (!str.isEmpty()) {
             criteria.add( str );
         }
-        if ( !StringHelper.isNullorEmpty(req.getPlanner())) {
-            String str = "G_WORK_ORDERS.PLANNER LIKE '" + req.getPlanner() + "'";
+        
+        str = likeOrEqual("G_WORK_ORDERS.PLANNER", req.getPlanner());
+        if (!str.isEmpty()) {
             criteria.add( str );
         }
-        if ( !StringHelper.isNullorEmpty(req.getSubjobNum())) {
-            String str = "G_WORK_ORDERS.SUBJOB_NUM LIKE '" + req.getSubjobNum() + "'";
+        
+        str = likeOrEqual("G_WORK_ORDERS.SUBJOB_NUM", req.getSubjobNum());
+        if (!str.isEmpty()) {
             criteria.add( str );
         }
-        if ( !StringHelper.isNullorEmpty(req.getCustomerId())) {
-            String str = "G_WORK_ORDERS.CUSTOMER_ID LIKE '" + req.getCustomerId() + "'";
+        
+        str = likeOrEqual("G_WORK_ORDERS.CUSTOMER_ID", req.getCustomerId());
+        if (!str.isEmpty()) {
             criteria.add( str );
         }
+        
         if ( req.getWoPriority() != null ) {
-            String str = "G_WORK_ORDERS.WO_PRIORITY = " + req.getWoPriority().toString();
+            str = "G_WORK_ORDERS.WO_PRIORITY = " + req.getWoPriority().toString();
             criteria.add( str );
         }
+        
         if ( req.getWoOffset() != null ) {
-            String str = "G_WORK_ORDERS.WO_OFFSET = " + req.getWoOffset().toString();
+            str = "G_WORK_ORDERS.WO_OFFSET = " + req.getWoOffset().toString();
             criteria.add( str );
         }
-        if ( !StringHelper.isNullorEmpty(req.getWorkSupervisor())) {
-            String str = "G_WORK_ORDERS.WORK_SUPERVISOR LIKE '" + req.getWorkSupervisor() + "'";
+        
+        str = likeOrEqual("G_WORK_ORDERS.WORK_SUPERVISOR", req.getWorkSupervisor());
+        if (!str.isEmpty()) {
             criteria.add( str );
         }
-        if ( !StringHelper.isNullorEmpty(req.getTemplateRouteCodeUsed())) {
-            String str = "G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED LIKE '" + req.getTemplateRouteCodeUsed() + "'";
+        
+        str = likeOrEqual("G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED", req.getTemplateRouteCodeUsed());
+        if (!str.isEmpty()) {
             criteria.add( str );
         }
+        
         if ( req.getTemplateRouteRevUsed() != null ) {
-            String str = "G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED = " + req.getTemplateRouteRevUsed().toString();
+            str = "G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED = " + req.getTemplateRouteRevUsed().toString();
             criteria.add( str );
         }
-        if ( !StringHelper.isNullorEmpty(req.getRouteType()) ) {
-            String str = "G_WORK_ORDERS.ROUTE_TYPE LIKE '" + req.getRouteType() + "'";
+        
+        str = likeOrEqual("G_WORK_ORDERS.ROUTE_TYPE", req.getRouteType());
+        if (!str.isEmpty()) {
             criteria.add( str );
         }
-
+        
         if ("S".equals(req.getTraceMethod())) {
-            String str = "exists (select distinct work_order from g_serial_assign where work_order = g_work_orders.work_order and business_unit = '" + bu + "' )";
+            str = "EXISTS (SELECT DISTINCT WORK_ORDER FROM G_SERIAL_ASSIGN WHERE WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND BUSINESS_UNIT = " + StringHelper.stringToSQLString(bu) + " )";
             criteria.add( str );
         }
 

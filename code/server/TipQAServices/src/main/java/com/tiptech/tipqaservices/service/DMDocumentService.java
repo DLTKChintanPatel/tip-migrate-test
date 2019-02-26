@@ -54,6 +54,8 @@ import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmApprRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmCreateAttachmentDTO;
+import com.tiptech.tipqadatamodel.dto.DmCreateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmCustomersDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentManagementRequestDTO;
@@ -729,6 +731,15 @@ public class DMDocumentService {
         
         return response;
     }
+     
+     public void createDmDocuments(DmCreateRequestDTO req){
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        DmType dmType = dmDocumentDAO.getDmType(req.getDmType(), businessUnits);
+        for(DmCreateAttachmentDTO temp : req.getAttachmentList()){
+            DmDocument saveDocument = new DmDocument();
+            
+        }
+     }
      
       public ResultDTO saveOrUpdateDmChildDocument(DmChildDocsRequestDTO req) throws Exception, Throwable {
         ResultDTO response = new ResultDTO();
