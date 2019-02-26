@@ -4599,7 +4599,7 @@ public class TestCases {
 		TestEnd();
 	}
 	
-=======
+
 	public void SQM_35371_0471(Method method) {
 
 		TestStart(method.getName());
@@ -4726,7 +4726,7 @@ public class TestCases {
 		tC_SQM_35371_0477.logout();
 		TestEnd();
 	}
->>>>>>> 68a753c52cfd68ed7d9779d6f105b40b0970dd09
+
 	
 	@Test(alwaysRun = true)
 	public void SQM_35371_0507(Method method) {
