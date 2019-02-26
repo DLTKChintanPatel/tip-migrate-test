@@ -1,6 +1,17 @@
 <div class=" white-bk" style="padding:20px">
+    
+    <div class="row" style="margin-bottom: 5px">
+        <div class="col-md-3">
+            <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button class="btn" title="Delete" ng-disabled="!vm.canDeleteTransaction()" ng-click="vm.removeTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+        </div>
+    </div>
+    
     <div class="row">
-        <div class="col-md-12">
+        <div class="col-md-12 gt-transaction-in hide-options-checkbox-in-multiple-mode-tree-list ">
             <tiptreelist 
               treelistcontainer="vm.treeListContainer"
               treelistconfig="vm.treeListConfig"
@@ -8,5 +19,4 @@
             </tiptreelist>
         </div>
     </div>
-
 </div>

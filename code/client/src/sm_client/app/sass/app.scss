@@ -4488,3 +4488,36 @@ span.left-menu-icon {
 .side_Menu:hover{
   background-color:#2C3542
 }
+
+.gt-transaction-in {
+  
+  .dx-treelist-rowsview {
+    
+    .dx-treelist-collapsed {
+      span:before {
+        color: black;
+      }
+    }
+
+    .dx-treelist-expanded {
+      span:before {
+        color: black;
+      }
+    }
+
+    .dx-selection.dx-row>td {
+        color: #ffffff;
+        background-color: #305496;
+    }
+
+  }
+
+}
+
+.hide-options-checkbox-in-multiple-mode-tree-list {
+
+    .dx-treelist-icon-container.dx-editor-inline-block .dx-checkbox,
+    .dx-treelist-select-all .dx-checkbox {
+        display: none !important;
+    }
+}

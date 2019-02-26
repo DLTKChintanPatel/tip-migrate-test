@@ -1,4 +1,4 @@
-// LINT_TAG 2919F86EB4CF0EAF03EB7C41C09654A010074C7DC2D6F108F7928B830CC3FB0B
+// LINT_TAG 7A695A1CC61AC7C305880217E315161A547FA01791451AC19696EB1835F5C2CA
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,11 +9,13 @@ import checkInTransactionService from './checkInTransaction.svc';
 import checkInTransactionDomain from './checkInTransaction.domain';
 import messageDialogBox from "../../../../messageDialogBox/messageDialogBox";
 import fromCustomer from "./fromCustomer/fromCustomer";
+import treeList from "../../../../treeList/treeList";
 import 'angular-ui-sortable';
 let checkInTransaction = angular.module('gtcheckintransaction', [
         'ui.router',
         'ui.bootstrap',
         messageDialogBox.name,
+        treeList.name,
         fromCustomer.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
