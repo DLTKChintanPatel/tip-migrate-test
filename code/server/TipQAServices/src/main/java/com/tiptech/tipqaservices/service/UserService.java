@@ -1,4 +1,4 @@
-// LINT_TAG D15179C74A931546513618D5DDE1DDDB88427BFE7DDB4BE1AD9F81D0434C0D11
+// LINT_TAG 136E29360200866268F58EF28DE1B781DDA2954831230368833C1A0FFE2FD251
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -127,6 +128,9 @@ public class UserService {
     private OperationDAO operationDAO;
     
     @Autowired
+    private SupplierDAO supplierDAO;
+    
+    @Autowired
     private SfeClockDAO sfeClockDao;
     
     @Autowired
@@ -238,6 +242,10 @@ public class UserService {
                     siteCodeSet.add(supplierRel.getSiteCode());    
                 }
             }
+        } else {
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(businessUnitName);
+            siteCodesBySupplierNum = supplierDAO.getSiteCodes(businessUnitList);
         }
        
         if (applicationId.equals(EnumTypes.APPLICATION_ID.SQM)) { 

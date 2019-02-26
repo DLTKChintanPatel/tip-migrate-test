@@ -1,10 +1,18 @@
-// LINT_TAG 8029673F379807B78AE0DB042D9C5512772EEE35619CF267BCFEBFFE8C40A9FB
+// LINT_TAG EEB23061ACFCCF854092773E3B64E852B28F296007A660D9D19A684C409BB99E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -44,6 +52,28 @@ public class SupplierDAO extends BaseDAO {
         return responseList;
     }
     
+    public List<String> getSupplierSiteCodes(Session session, String supplier, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("Select SITE_CODE ");
+        sql.append("from G_VENDOR_SITES ");
+        sql.append("where V_NUMBER = :supplier ");
+        sql.append("and BUSINESS_UNIT in (:businessUnitList) ");
+        
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("supplier", supplier);
+        query.setParameterList("businessUnitList", businessUnitList);
+
+        List<String> queryResponse = query.list();
+        List<String> responseList = new ArrayList(queryResponse.size());
+
+        for(String record : queryResponse) {
+            if(record != null){
+                responseList.add(record);
+            }
+        }
+        return responseList;
+    }
+    
     public GVendor getSupplier(String supplier, String businessUnit, String masterBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         return getSupplier(session, supplier, businessUnit, masterBusinessUnit);
@@ -61,7 +91,33 @@ public class SupplierDAO extends BaseDAO {
 
         GVendor gVendor = (GVendor) cr.uniqueResult();
         return gVendor;
-}
-
-
+    }
+    
+    public List<GVendor> getSuppliers(Session session, List<String> businessUnitList) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GVendor> criteria = builder.createQuery(GVendor.class);
+        Root<GVendor> root = criteria.from(GVendor.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+        if (businessUnitList != null && !businessUnitList.isEmpty()) {
+            predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        }
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return session.createQuery(criteria).getResultList();
+    }
+    
+    @Transactional
+    public Map<String, Set<String>> getSiteCodes(List<String> businessUnitList) {
+        return getSiteCodes(sessionFactory.getCurrentSession(), businessUnitList);
+    }
+    
+    public Map<String, Set<String>> getSiteCodes(Session session, List<String> businessUnitList) {
+        List<GVendor> suppliers = getSuppliers(session, businessUnitList);
+        Map<String, Set<String>> siteCodeMap = new HashMap<>();
+        for(GVendor supplier : suppliers) {
+            List<String> siteCodes = getSupplierSiteCodes(session, supplier.getVNumber(), businessUnitList);
+            siteCodeMap.put(supplier.getVNumber(), new HashSet<String>(siteCodes));
+        }
+        return siteCodeMap;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 4C626D157BCD1E7823B5690B05D53E49FE7EFB87DCDD7CD7346BBA6ED36B60E9
+// LINT_TAG 6E71DF5EDFA461F83033445A68CF3FF3CFC0A8AA7C17496AD4745A0298CF7582
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -40,7 +40,6 @@ import com.tiptech.tipqadatamodel.dto.SecurityGroupAllBusinessUnitsDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupAuditTrailDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 
@@ -100,21 +99,21 @@ public class AccessControlDAO extends BaseDAO {
                 .append(" WHERE ")
                 .append(" (AC_IDS_BUM.ALLOW_BU_ACCESS = 'T')");
 
-        if(!StringHelper.isNullorEmpty(request.getSecurityGroupId())) {
+        if(!isNullorEmpty(request.getSecurityGroupId())) {
             sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_SECGRP_REL WHERE (SECURITY_GROUP like :securityGroupId)");
 
-            if (StringHelper.isNullorEmpty(request.getAccesToBusinessUnit())) {
+            if (isNullorEmpty(request.getAccesToBusinessUnit())) {
                 sql.append("))");
             } else {
                 sql.append("  AND (BUSINESS_UNIT like :accesToBusinessUnit)))");
             }
         }
 
-        if (!StringHelper.isNullorEmpty(request.getCountryCodeId())) {
+        if (!isNullorEmpty(request.getCountryCodeId())) {
             sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_COUNTRY_CODE_REL WHERE (COUNTRY_CODE = :countryCodeId)))");
         }
 
-        if (!StringHelper.isNullorEmpty(request.getProject())) {
+        if (!isNullorEmpty(request.getProject())) {
             sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM G_PROJECT_ID_REL WHERE ");
             if(request.getProject().contains("%") || request.getProject().contains("_")){
                 sql.append("(PROJECT like :project)");
@@ -123,38 +122,38 @@ public class AccessControlDAO extends BaseDAO {
                 sql.append("(PROJECT = :project)");
             }
 
-            if (StringHelper.isNullorEmpty(request.getAccesToBusinessUnit())) {
+            if (isNullorEmpty(request.getAccesToBusinessUnit())) {
                 sql.append("))");
             } else {
                 sql.append("  AND (BUSINESS_UNIT like :accesToBusinessUnit)))");
             }
         }
 
-        if (!StringHelper.isNullorEmpty(request.getSupplier())) {
+        if (!isNullorEmpty(request.getSupplier())) {
             sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_SUPPLIER_REL WHERE (SUPPLIER_NUMBER like :supplier)))");
         }
 
-        if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
+        if (!isNullorEmpty(request.getSiteCode())) {
             sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_SUPPLIER_REL WHERE (SITE_CODE like :siteCode)))");
         }
 
-        if (!StringHelper.isNullorEmpty(request.getAccesToBusinessUnit())) {
+        if (!isNullorEmpty(request.getAccesToBusinessUnit())) {
             sql.append(" AND (AC_IDS_BUM.BUSINESS_UNIT like :accesToBusinessUnit)");
         }
 
-        if (!StringHelper.isNullorEmpty(request.getDfltBusinessUnit())) {
+        if (!isNullorEmpty(request.getDfltBusinessUnit())) {
             sql.append(" AND (AC_IDS.DFLT_BUSINESS_UNIT like :dfltBusinessUnit)");
         }
 
-        if (!StringHelper.isNullorEmpty(request.getLoginid())) {
+        if (!isNullorEmpty(request.getLoginid())) {
             sql.append(" AND (AC_IDS.LOGINID like :loginid)");
         }
 
-        if (!StringHelper.isNullorEmpty(request.getFirstname())) {
+        if (!isNullorEmpty(request.getFirstname())) {
             sql.append(" AND ((AC_IDS.FIRSTNAME) like :firstname)");
         }
 
-        if (!StringHelper.isNullorEmpty(request.getLastname())) {
+        if (!isNullorEmpty(request.getLastname())) {
             sql.append(" AND ((AC_IDS.LASTNAME) like :lastname)");
         }
 
@@ -162,23 +161,23 @@ public class AccessControlDAO extends BaseDAO {
             sql.append(" AND (AC_IDS_BUM.DEPT_NUM like :departmentNumber)");
         }
 
-        if (!StringHelper.isNullorEmpty(request.getSupervisorId())) {
+        if (!isNullorEmpty(request.getSupervisorId())) {
             sql.append(" AND (AC_IDS_BUM.SUPERVISOR like :supervisorId)");
         }
 
-        if (!StringHelper.isNullorEmpty(request.getRestrictAccessToCustomer())) {
+        if (!isNullorEmpty(request.getRestrictAccessToCustomer())) {
             sql.append(" AND (AC_IDS_BUM.RESTRICT_CUSTOMER like :restrictAccessToCustomer)");
         }
 
-        if (!StringHelper.isNullorEmpty(request.getInspStampId())) {
+        if (!isNullorEmpty(request.getInspStampId())) {
             sql.append(" AND (AC_IDS.INSP_STAMP_ID like :inspStampId)");
         }
 
-        if (!StringHelper.isNullorEmpty(request.getEmail())) {
+        if (!isNullorEmpty(request.getEmail())) {
             sql.append(" AND (AC_IDS.EMAIL like :email)");
         }
 
-        if (!StringHelper.isNullorEmpty(request.getLoginidAlias())) {
+        if (!isNullorEmpty(request.getLoginidAlias())) {
             sql.append(" AND (AC_IDS.LOGINID_ALIAS like :loginidAlias)");
         }
 
@@ -194,11 +193,11 @@ public class AccessControlDAO extends BaseDAO {
             sql.append(" AND (AC_IDS.FAILED_LOGINS = :failedLogins)");
         }
 
-        if (!StringHelper.isNullorEmpty(request.getPersonnelId())) {
+        if (!isNullorEmpty(request.getPersonnelId())) {
             sql.append(" AND (AC_IDS.PERSONNEL_ID like :personnelId)");
         }
 
-        if (!StringHelper.isNullorEmpty(request.getrStatus())) {
+        if (!isNullorEmpty(request.getrStatus())) {
             sql.append(" AND (AC_IDS.R_STATUS = :rStatus)");
         }
 
@@ -208,72 +207,72 @@ public class AccessControlDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
 
-        if (!StringHelper.isNullorEmpty(request.getrStatus())) {
+        if (!isNullorEmpty(request.getrStatus())) {
             query.setParameter("rStatus", request.getrStatus());
 
         }
 
-        if (!StringHelper.isNullorEmpty(request.getSecurityGroupId())) {
+        if (!isNullorEmpty(request.getSecurityGroupId())) {
             query.setParameter("securityGroupId", request.getSecurityGroupId());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getAccesToBusinessUnit())) {
+        if (!isNullorEmpty(request.getAccesToBusinessUnit())) {
             query.setParameter("accesToBusinessUnit", request.getAccesToBusinessUnit());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getCountryCodeId())) {
+        if (!isNullorEmpty(request.getCountryCodeId())) {
             query.setParameter("countryCodeId", request.getCountryCodeId());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getProject())) {
+        if (!isNullorEmpty(request.getProject())) {
             query.setParameter("project", request.getProject());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getSupplier())) {
+        if (!isNullorEmpty(request.getSupplier())) {
             query.setParameter("supplier", request.getSupplier());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
+        if (!isNullorEmpty(request.getSiteCode())) {
             query.setParameter("siteCode", request.getSiteCode());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getDfltBusinessUnit())) {
+        if (!isNullorEmpty(request.getDfltBusinessUnit())) {
             query.setParameter("dfltBusinessUnit", request.getDfltBusinessUnit());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getLoginid())) {
+        if (!isNullorEmpty(request.getLoginid())) {
             query.setParameter("loginid", request.getLoginid());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getFirstname())) {
+        if (!isNullorEmpty(request.getFirstname())) {
             query.setParameter("firstname", request.getFirstname());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getLastname())) {
+        if (!isNullorEmpty(request.getLastname())) {
             query.setParameter("lastname", request.getLastname());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getDepartmentNumber())) {
+        if (!isNullorEmpty(request.getDepartmentNumber())) {
             query.setParameter("departmentNumber", request.getDepartmentNumber());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getSupervisorId())) {
+        if (!isNullorEmpty(request.getSupervisorId())) {
             query.setParameter("supervisorId", request.getSupervisorId());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getRestrictAccessToCustomer())) {
+        if (!isNullorEmpty(request.getRestrictAccessToCustomer())) {
             query.setParameter("restrictAccessToCustomer", request.getRestrictAccessToCustomer());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getInspStampId())) {
+        if (!isNullorEmpty(request.getInspStampId())) {
             query.setParameter("inspStampId", request.getInspStampId());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getEmail())) {
+        if (!isNullorEmpty(request.getEmail())) {
             query.setParameter("email", request.getEmail());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getLoginidAlias())) {
+        if (!isNullorEmpty(request.getLoginidAlias())) {
             query.setParameter("loginidAlias", request.getLoginidAlias());
         }
 
@@ -289,7 +288,7 @@ public class AccessControlDAO extends BaseDAO {
             query.setParameter("failedLogins", request.getFailedLogins());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getPersonnelId())) {
+        if (!isNullorEmpty(request.getPersonnelId())) {
             query.setParameter("personnelId", request.getPersonnelId());
         }
 
@@ -366,7 +365,7 @@ public class AccessControlDAO extends BaseDAO {
             if (!isFirst && isDefault.equals(IS_DEFAULT.TRUE)) {
                 clearDefaultSupplierAccess(loginid, businessUnit, whoModified, session);
             }
-            session.saveOrUpdate(acIdSupplierRelAudit);
+            session.save(acIdSupplierRelAudit);
             tx.commit();
             session.close();
         } catch (IllegalArgumentException e) {
@@ -1087,7 +1086,7 @@ public class AccessControlDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcPersonnelTitle.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        if(!StringHelper.isNullorEmpty(personnelTitle)) {
+        if(!isNullorEmpty(personnelTitle)) {
             if(personnelTitle.contains("%") || personnelTitle.contains("_")) {
                 cr.add(Restrictions.like("personnelTitle", personnelTitle));
             } else {
@@ -1095,7 +1094,7 @@ public class AccessControlDAO extends BaseDAO {
             }
         }
 
-        if(!StringHelper.isNullorEmpty(personnelTitleDesc)) {
+        if(!isNullorEmpty(personnelTitleDesc)) {
             if(personnelTitleDesc.contains("%") || personnelTitleDesc.contains("_")) {
                 cr.add(Restrictions.like("personnelTitleDesc", personnelTitleDesc));
             } else {
@@ -1103,7 +1102,7 @@ public class AccessControlDAO extends BaseDAO {
             }
         }
 
-        if(!StringHelper.isNullorEmpty(rStatus)) {
+        if(!isNullorEmpty(rStatus)) {
             cr.add(Restrictions.eq("RStatus", rStatus));
         }
 
@@ -1134,7 +1133,7 @@ public class AccessControlDAO extends BaseDAO {
         Criteria cr = session.createCriteria(TmWorkShift.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
 
-        if(!StringHelper.isNullorEmpty(workShift)) {
+        if(!isNullorEmpty(workShift)) {
             if(workShift.contains("%") || workShift.contains("_")) {
                 cr.add(Restrictions.like("workShift", workShift));
             } else {
@@ -1142,7 +1141,7 @@ public class AccessControlDAO extends BaseDAO {
             }
         }
 
-        if(!StringHelper.isNullorEmpty(workShiftDesc)) {
+        if(!isNullorEmpty(workShiftDesc)) {
             if(workShiftDesc.contains("%") || workShiftDesc.contains("_")) {
                 cr.add(Restrictions.like("workShiftDesc", workShiftDesc));
             } else {
@@ -1150,7 +1149,7 @@ public class AccessControlDAO extends BaseDAO {
             }
         }
 
-        if(!StringHelper.isNullorEmpty(rStatus)) {
+        if(!isNullorEmpty(rStatus)) {
             cr.add(Restrictions.eq("RStatus", rStatus));
         }
 
