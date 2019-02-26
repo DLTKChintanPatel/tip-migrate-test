@@ -1,4 +1,4 @@
-// LINT_TAG A6952BF3D283BDAE829E1DD457350888526D0DE4269656436EF8C46633302668
+// LINT_TAG E368AA83FDDA65A91E9454704E9DA1395ED9835CDD0C6DC069923C7E5817AD18
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -7,7 +7,7 @@ var parentScope = {};
 var lookupParams = {};
 var singleSelect = false;
 
-class DataSegmentFindFormController{
+class DataSegmentFindFormController {
 	constructor($stateParams, $state, $q, $scope, dataService, datasegmentservice, $timeout){
         this.name = 'dataSegmentFindForm';
         this.$timeout = $timeout;
@@ -34,26 +34,27 @@ class DataSegmentFindFormController{
     }
 
     findDataSegment(){
+        let self = this;
         angular.element('#fdatasegmentResult').trigger('click');
         
-        this.dataSegmentListGridData = [];
+        self.dataSegmentListGridData = [];
         let params = {
-            label: this.segmentName,
-            elementType: this.segmentType? this.segmentType.id : "",
-            businessUnit: this.userData.businessUnit,
+            label: self.segmentName,
+            elementType: self.segmentType? self.segmentType.id : "",
+            businessUnit: self.userData.businessUnit,
             appliesToNc: lookupParams.appliesTo == 'NC' ? "T" : null,
             appliesToRi: lookupParams.appliesTo == 'RI' ? "T" : null,
             appliesToOperation: lookupParams.appliesTo == 'OPERATION' ? 'T' : null,
             appliesToIp: lookupParams.appliesTo == 'IP' ? 'T' : null
         };
-        this.dataService.findCustomElement(params).then(data =>{
+        self.dataService.findCustomElement(params).then(data =>{
             if(data.data.message){
-                this.warningMessage = data.data.message;
+                self.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
             }
             else{
-                this.dataSegmentListGridConfig = this.getDataSegmentListGridConfig();
-                this.dataSegmentListGridData = data.data.customElements;
+                self.dataSegmentListGridConfig = self.getDataSegmentListGridConfig();
+                self.dataSegmentListGridData = data.data.customElements;
             }
         });
     }
