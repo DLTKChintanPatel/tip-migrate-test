@@ -226,7 +226,7 @@ class CaIdentificationController extends CorrectiveActionController {
             }
         };
         this.sortableOptionsPartView = {
-            "connectWith": '#NCIdentificationParentId .tipitem',
+            "connectWith": '#CAIdentificationParentId .tipitem',
             'ui-floating': true,
             "stop": () => {
                 this.partView.map(function (i) {
