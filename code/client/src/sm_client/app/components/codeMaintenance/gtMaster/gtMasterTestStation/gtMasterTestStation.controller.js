@@ -1,16 +1,18 @@
-// LINT_TAG CC2722D143E011D20A406CC5C28D3D54234115B199AA8FF9E1FD071FF1D64521
+// LINT_TAG D3B5ECED9F80EC42471273231163B89213E4257953ACE60D412C3CFB9E4C6C7A
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
 class GTMasterTestStationController extends GTMasterController {
-    constructor(gtMasterTestStationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, gtmasterservice) {
-        super(gtMasterTestStationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope)
+    constructor(gtMasterTestStationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, gtmasterservice, $compile) {
+        super(gtMasterTestStationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, gtmasterservice)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.$compile = $compile;
         this.fromState = $stateParams.fromState;
         this.gtMasterTestStationService = gtMasterTestStationService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -71,7 +73,8 @@ class GTMasterTestStationController extends GTMasterController {
         this.testStationDataEdited = true;
         this.testStationNewRecord = true;
         let params = {
-            isNew: true
+            isNew: true,
+            businessUnit: this.userData.businessUnit
         }
         this.gtMasterTestStationListGridData.push(params);
         this.currentTestStationSelectedRecord = params;
@@ -79,43 +82,31 @@ class GTMasterTestStationController extends GTMasterController {
         dataGrid.selectRows(this.currentTestStationSelectedRecord, false);
     }
 
-    deleteProgramCodeRelation() {
+    deleteTestStationData() {
         this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
-        angular.element('#yesNoProgramRelWarningModal').modal('show');
+        angular.element('#yesNoTestStationWarningModal').modal('show');
     }
 
     modelClickYes() {
-        this.deleteRelation();
+        this.saveUpdateTestStation();
     }
-
-    deleteRelation() {
+    
+    saveUpdateTestStation() {
         let params = {
-            "gcontractProgramRelPk": this.currentTestStationSelectedRecord.gcontractProgramRelPk,
-            "contract": this.domain.selectedContract.contract
+            "toolNum": this.domain.currentSelectedRecord.toolNum,
+            "gtTstStationRequestList": this.gtMasterTestStationListGridData
         };
-        this.dataService.deleteContractToProgramCode(params).then(data => {
+        this.dataService.saveAndUpdateGtTstStation(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
-                angular.element('#contractToProgramRelWarningModal').modal('show');
+                angular.element('#gtMastertestStationWarningModal').modal('show');
             } else {
-                this.gtMasterTestStationListGridData = data.data.contractProgramData;
+                this.domain.testStationData = data.gtTstStationList;
+                this.gtMasterTestStationListGridData = this.domain.testStationData;
                 this.currentTestStationSelectedRecord = this.gtMasterTestStationListGridData[0] ? this.gtMasterTestStationListGridData[0] : {};
                 getGridInstance(this.gridTestStationListContainer).refresh();
             }
         });
-    }
-
-    saveProgramDataRelation() {
-        let data = [];
-        let param = {
-            "gcontractProgramRelPk": 0,
-            "programCode": this.currentTestStationSelectedRecord.programCode ? this.currentTestStationSelectedRecord.programCode.toUpperCase() : null,
-            "businessUnit": this.currentTestStationSelectedRecord.businessUnit
-        };
-        data.push(param);
-        if (!this.multiSelectProgramFindForm) {
-            this.saveContractToProgramRel(data);
-        }
     }
 
     rowCancelChanges() {
@@ -192,12 +183,12 @@ class GTMasterTestStationController extends GTMasterController {
         gridConfig.onCellClick = (e) => {
             if (e.data && e.data.businessUnit != self.userData.businessUnit) {
                 self.disableDeleteButton = true;
-                e.component.columnOption("subToolNumber", "allowEditing", false);
+                e.component.columnOption("subToolNum", "allowEditing", false);
                 e.component.columnOption("locationCode", "allowEditing", false);
             } else {
                 self.disableDeleteButton = false;
-                e.component.columnOption("subToolNumber", "allowEditing", true);
-                e.component.columnOption("locationCode", "allowEditing", false);
+                e.component.columnOption("subToolNum", "allowEditing", true);
+                e.component.columnOption("locationCode", "allowEditing", true);
             }
             if (self.relationDataEdited == false) {
                 self.currentTestStationSelectedRecordCopy = angular.copy(e.data);
@@ -228,15 +219,15 @@ class GTMasterTestStationController extends GTMasterController {
                 return;
             }
             $.each(columns, function (index, col) {
-                if (col.dataField === 'subToolNumber') {
+                if (col.dataField === 'subToolNum') {
                     col.cellTemplate = (container, options) => {
-                        if (options.data.subToolNumber) {
-                            container.append(`${options.data.subToolNumber} `);
+                        if (options.data.subToolNum) {
+                            container.append(`${options.data.subToolNum} `);
                         } else {
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridProgramFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            //container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openAssetNumberFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.validationRules = [
@@ -252,10 +243,10 @@ class GTMasterTestStationController extends GTMasterController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "subToolNumber") {
+            if (e.dataField == "subToolNum") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
-                    e.row.data.subToolNumber = args.value;
+                    e.row.data.subToolNum = args.value;
                     self.relationDataEdited = true;
                 };
             }
@@ -278,41 +269,57 @@ class GTMasterTestStationController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'toolNumDesc',
+                cssClass: 'readonly',
+                allowEditing: false,
                 caption: lang.DESCRIPTION
             },
             {
                 alignment: 'center',
                 dataField: 'gtStatusCode',
+                cssClass: 'readonly',
+                allowEditing: false,
                 caption: lang.TOOL_STATUS
             },
             {
                 alignment: 'center',
                 dataField: 'manufacturerSn',
+                cssClass: 'readonly',
+                allowEditing: false,
                 caption: lang.MANUFACTURER_SERIAL_NUMBER
             },
             {
                 alignment: 'center',
                 dataField: 'partNumber',
+                cssClass: 'readonly',
+                allowEditing: false,
                 caption: lang.PART_NUMBER
             },
             {
                 alignment: 'center',
                 dataField: 'calDueDate',
+                cssClass: 'readonly',
+                allowEditing: false,
                 caption: lang.DATE_NEXT_CALIBRATION_DUE
             },
             {
                 alignment: 'center',
-                dataField: 'stockRoom',
+                dataField: 'whoModified',
+                cssClass: 'readonly',
+                allowEditing: false,
                 caption: lang.REVISED_BY
             },
             {
                 alignment: 'center',
                 dataField: 'gtype',
+                cssClass: 'readonly',
+                allowEditing: false,
                 caption: lang.TOOL_TYPE
             },
             {
                 alignment: 'center',
                 dataField: 'stockRoom',
+                cssClass: 'readonly',
+                allowEditing: false,
                 caption: lang.STOCK_ROOM
             },
             {
@@ -323,36 +330,50 @@ class GTMasterTestStationController extends GTMasterController {
             {
                 alignment: 'center',
                 dataField: 'custodian',
+                cssClass: 'readonly',
+                allowEditing: false,
                 caption: lang.CUSTODIAN
             },
             {
                 alignment: 'center',
                 dataField: 'owningOrganization',
+                cssClass: 'readonly',
+                allowEditing: false,
                 caption: lang.CUSTOMER
             },
             {
                 alignment: 'center',
                 dataField: 'owningDepartment',
+                cssClass: 'readonly',
+                allowEditing: false,
                 caption: lang.OWNING_DEPARTMENT
             },
             {
                 alignment: 'center',
                 dataField: 'owningContract',
+                cssClass: 'readonly',
+                allowEditing: false,
                 caption: lang.OWINING_CONTRACT
             },
             {
                 alignment: 'center',
                 dataField: 'locationCmnts',
+                cssClass: 'readonly',
+                allowEditing: false,
                 caption: lang.LOCATION_COMMENTS
             },
             {
                 alignment: 'center',
                 dataField: 'modelNum',
+                cssClass: 'readonly',
+                allowEditing: false,
                 caption: lang.MODEL_NO
             },
             {
                 alignment: 'center',
                 dataField: 'rangeNum',
+                cssClass: 'readonly',
+                allowEditing: false,
                 caption: lang.RANGE
             }
             
@@ -401,6 +422,24 @@ class GTMasterTestStationController extends GTMasterController {
 
     allowNext() {
         return (this.gtMasterTestStationListGridData && this.domain.saveDataDisable && this.masterTestStationRecordIndex < (this.gtMasterTestStationListGridData.length - 1)) ? true : false;
+    }
+
+    openAssetNumberFindForm(index) {
+        angular.element('#assetNumberQuery').modal('show');
+        let datagrid = getGridInstance(this.gridTestStationListContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                openAssetNumberFindForm(data);
+            });
+        }
+        
+    }
+
+    assetNumberFindFormGridClickOK(data) {
+        angular.element('#assetNumberQuery').modal('hide');
+        //this.domain.queryData = rowData[0];
+        this.currentTestStationSelectedRecord.subToolNum = rowData[0].toolNum;
     }
 
 
