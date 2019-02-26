@@ -1,10 +1,11 @@
-// LINT_TAG B1AFAEF388D94077115C2A63327DE0732C5F4F3D9026DF84452CC751EB6FC488
+// LINT_TAG 32A9B49A6D5760739FE4311B85308F9B8DD3590CA66B24B2B9A6617D34D0FCB3
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../riCommodityToCommonRelation.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
-
+import { openCommodityFindForm } from '../../../common/commodityFindForm/commodityFindForm.controller'
+ 
 class RiCommodityQueryController extends CommodityToCommonRelation {
     constructor(riCommodityQueryService, dataService, $state, ricommoditytocommonrelationdomain, $stateParams, $q, $scope) {
         super('riCommodityQuery', dataService, ricommoditytocommonrelationdomain, riCommodityQueryService, $state, $stateParams, $q, $scope);
@@ -42,7 +43,18 @@ class RiCommodityQueryController extends CommodityToCommonRelation {
         this.description = "";
         this.commodityCode ="";
     }
+    
+    openCommodityFindForm(){
+        angular.element('#commodityQuery').modal('show');
+        openCommodityFindForm(this, false)
+    }
 
+    commodityFindFormGridClickOK(selectedRows) {
+        angular.element('#commodityQuery').modal('hide');
+        if(selectedRows && selectedRows.length > 0) {
+            this.commodityCode = selectedRows[0].commRefNum;
+        }
+    }
 }
 
 export default RiCommodityQueryController;
