@@ -2288,6 +2288,73 @@ public void verifyDataIsAlreadyExist(String headerName, String expectedResult, S
 }
 
 
+public void verifyCheckboxStatusTrueInMenuItemAccess( String fieldName) {
+try
+{
+		String checkBox = "Checkbox#xpath=//label[normalize-space()='Nonconformance Tab Sheet Located in Process Menu Item']/../div/div/label[normalize-space()='"+fieldName+"']/div";
+		String checkBox1 = "Check Box#xpath=//label[normalize-space()='"+fieldName+"']//span[@class='dx-checkbox-icon']";
+		
+		String checkboxs = findWebElement(checkBox).getAttribute("aria-checked");
+		
+		if (checkboxs.equals("true")) {
+			testStepPassed(fieldName + " checkbox is been defaulting to True");
+			
+			
+		} else {
+			clickOn(checkBox1);
+			JavascriptExecutor js = (JavascriptExecutor) driver;
+			WebElement scrollBar = driver
+					.findElement(By.xpath("//div[@id='nonConformanceModule']//button[@id='okButton']"));
+			js.executeScript("arguments[0].scrollIntoView(true);", scrollBar);
+			scrollBar.click();
+			
+		}
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+		WebElement scrollBar = driver
+				.findElement(By.xpath("//div[@id='nonConformanceModule']//button[@id='okButton']"));
+		
+		js.executeScript("arguments[0].scrollIntoView(true);", scrollBar);
+		scrollBar.click();
+
+	}
+catch (Exception e) {
+	testStepFailed("Validate checkbox functionality failed.ERROR :" + e.getClass());
+	e.printStackTrace();
+}
+}
+public void verifyCheckboxStatusFalseInMenuItemAccess(String fieldName) {
+try
+{
+		String checkBox = "Checkbox#xpath=//label[normalize-space()='Nonconformance Tab Sheet Located in Process Menu Item']/../div/div/label[normalize-space()='"+fieldName+"']/div";
+		String checkBox1 = "Check Box#xpath=//label[normalize-space()='"+fieldName+"']//span[@class='dx-checkbox-icon']";
+		String checkboxs = findWebElement(checkBox).getAttribute("aria-checked");
+		if (checkboxs.equals("false")) {
+			testStepPassed(fieldName + " checkbox is been defaulting to false");
+			
+			
+		} else {
+		
+			clickOn(checkBox1);
+			JavascriptExecutor js = (JavascriptExecutor) driver;
+			WebElement scrollBar = driver
+					.findElement(By.xpath("//div[@id='nonConformanceModule']//button[@id='okButton']"));
+			js.executeScript("arguments[0].scrollIntoView(true);", scrollBar);
+			scrollBar.click();
+			
+		}
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+		WebElement scrollBar = driver
+				.findElement(By.xpath("//div[@id='nonConformanceModule']//button[@id='okButton']"));
+		
+		js.executeScript("arguments[0].scrollIntoView(true);", scrollBar);
+		scrollBar.click();
+
+	}
+catch (Exception e) {
+	testStepFailed("Validate checkbox functionality failed.ERROR :" + e.getClass());
+	e.printStackTrace();
+}
+}
 
 
 }
