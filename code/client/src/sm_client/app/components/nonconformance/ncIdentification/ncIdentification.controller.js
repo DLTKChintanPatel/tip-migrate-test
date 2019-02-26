@@ -1,4 +1,4 @@
-// LINT_TAG 2AB2059F43C064B7A5ED8A71E9B51033FCFF3728C1D1BA39C7F2BEED49537D6F
+// LINT_TAG DC442B372947D89E8551A75FA2F439BC8D9E7D25CC684EC6FE6FFF5263ACCEE5
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -18,7 +18,7 @@ import { openProjectFindForm } from '../../common/projectFindForm/projectFindFor
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openTwoPaneForm } from '../../common/twoPaneForm/twoPaneForm.controller';
-import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
+import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFind.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData, gridSaveEditData, gridSelectRows, gridSelectRowsByIndexes, gridDoubleClick } from '../../grid/grid.controller';
@@ -282,7 +282,7 @@ class NcIdentificationController extends NonconformanceController {
             }
                 if(this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum) {
                     this.isTraceBySerial = true;
-                    this.createAndUpdateNcSerialMasterList(this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum, null, null,  null, null);
+                    this.createAndUpdateNcSerialMasterList(this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum, null, null, null, null);
                     this.serialsAlreadyAssigned = true;
         }
     }
@@ -1271,7 +1271,7 @@ class NcIdentificationController extends NonconformanceController {
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout() {
-        let self = this;
+        //let self = this;
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
         Promise.all([loadCustomElementPromise]).then(() => {
@@ -1602,7 +1602,6 @@ class NcIdentificationController extends NonconformanceController {
         } else if (this.ncRecord.ncRecNum && this.ncRecord.ncRecNum == 1) {
                 this.ncRecord.ncQtyNc = this.ncRecord.ncRecNum;
     }
-
     }
 
     receiverModified(){
@@ -1641,33 +1640,24 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     loadPartNumberDetails(partNumber) {
-                        let params1 = {
-                            partNumber: partNumber,
-                            businessUnit: this.userData.businessUnit,
-                            RStatus: 'A'
-                        };
-                        this.ncIdentificationService.getItemMasterList(params1).then(data1 => {
-                            if (data1.message) {
-                                this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
-                                angular.element('#warningMessNcIdent').modal('show');
-                            } else {
-                                if (data1.itemMasterList.length > 0) {
-                                    let itemMaster = data1.itemMasterList[0];
-                                    this.ncRecord.ncPnDesc = itemMaster.partDesc;
-                                    this.ncRecord.ncPnRev = itemMaster.partRevision;
-                                    this.ncRecord.ncCommodity = itemMaster.commRefNum;
-                                    this.ncRecord.ncModelNumber = itemMaster.modelNumber;
-                                    this.ncRecord.ncPartCriticality = itemMaster.partCriticalityCode;
-                                    this.ncRecord.partFamily = itemMaster.partFamily;
-                                    this.ncRecord.mslLevel = itemMaster.mslLevel;
-                                    this.ncRecord.unitOfMeasure = itemMaster.unitOfMeasure;
-                                    this.ncRecord.productGroup = itemMaster.prodGroup;
-                                    this.ncRecord.productSubgroup = itemMaster.productSubgroup;
-                                    this.ncRecord.ncEndItemSn = itemMaster.endingSerialNumber;
-                                    }
-                                }
-                        });
-                    }
+        let params1 = {
+            partNumber: partNumber,
+            businessUnit: this.userData.businessUnit,
+            RStatus: 'A'
+        };
+        this.ncIdentificationService.getItemMasterList(params1).then(data1 => {
+            if (data1.message) {
+                this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
+                angular.element('#warningMessNcIdent').modal('show');
+            } else {
+                if (data1.itemMasterList.length > 0) {
+                    let itemMaster = data1.itemMasterList[0];
+                    this.partInfoFromItemMaster(itemMaster);
+                }
+            }
+        });
+    }
+
     checkNcQuantity() {
         if (this.workOrder && this.workOrder.orderQty > 0) {
             if (!this.ncRecord.ncLotQty) {
@@ -3554,9 +3544,25 @@ class NcIdentificationController extends NonconformanceController {
         openPartNumberFindForm(this, true);
     }
 
+    partInfoFromItemMaster(rec) {
+        this.ncRecord.ncPn = rec.partNumber;
+        this.ncRecord.ncPnDesc = rec.partDesc;
+        this.ncRecord.ncPnRev = rec.partRevision;
+        this.ncRecord.ncCommodity = rec.commRefNum;
+        this.ncRecord.ncModelNumber = rec.modelNumber;
+        this.ncRecord.ncPartCriticality = rec.partCriticalityCode;
+        this.ncRecord.partFamily = rec.partFamily;
+        this.ncRecord.mslLevel = rec.mslLevel;
+        this.ncRecord.unitOfMeasure = rec.unitOfMeasure;
+        this.ncRecord.productGroup = rec.partGroup;
+        this.ncRecord.productSubgroup = rec.productSubgroup;
+        this.ncRecord.ncEndItemSn = rec.endingSerialNumber; 
+        this.loadedPn = this.ncRecord.ncPn;
+    }
+
     partNumberFindFormGridClickOK(selectedRow) {
         angular.element('#partNumberQuery').modal('hide');
-        this.ncRecord.ncPn = selectedRow[0].partNumber;
+        this.partInfoFromItemMaster(selectedRow[0]);
         this.dataModified();
     }
 
@@ -4339,7 +4345,7 @@ class NcIdentificationController extends NonconformanceController {
 
     // Multiple WorkOrders
     openAssociatedWorkOrdersForm() {
-        let self = this;
+        //let self = this;
         if (!this.isNullOrEmpty(this.ncRecord.workOrder) && !this.domain.isNcCreating) {
             this.cleanupAssocWO();
             angular.element('#associatedWorkOrders').modal('show');
@@ -4744,36 +4750,33 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     findPartNumberDetails () {
-        angular.element( '#fpnumResult' ).trigger( 'click' );
-        this.partNumberQueryData = [];
-        let params = {
-            "partNumber":         this.ncRecord.ncPn ? ( this.ncRecord.ncPn ).toUpperCase() : this.ncRecord.ncPn,
-            "businessUnit":       this.userData.businessUnit
-        };
-        this.dataService.getPartNumberList( params ).then( data =>{
-            if ( data.data.message ) {
-                this.warningMessage = data.data.message;
-                angular.element( '#warningMessNcIdent' ).modal( 'show' );
+        //angular.element( '#fpnumResult' ).trigger( 'click' );
+        if(this.loadedPn !== this.ncRecord.ncPn) {
+            if(this.ncRecord.ncPn) {
+                this.partNumberQueryData = [];
+                let params = {
+                    "partNumber":         this.ncRecord.ncPn ? ( this.ncRecord.ncPn ).toUpperCase() : this.ncRecord.ncPn,
+                    "businessUnit":       this.userData.businessUnit
+                };
+                this.dataService.getPartNumberList( params ).then( data =>{
+                    if ( data.data.message ) {
+                        this.warningMessage = this.getVariMessage(data.data.message);
+                        angular.element( '#warningMessNcIdent' ).modal( 'show' );
+                    } else {
+                        this.partNumberQueryData = data.data.gItemMasterList[0];
+                        this.partInfoFromItemMaster(this.partNumberQueryData);
+                    }
+                } );
             } else {
-                this.partNumberQueryData = data.data.gItemMasterList[0];
-                this.ncRecord.ncPnDesc = this.partNumberQueryData.partDesc;
-                this.ncRecord.ncPnRev = this.partNumberQueryData.partRevision;
-                this.ncRecord.ncModelNumber = this.partNumberQueryData.modelNumber;
-                this.ncRecord.ncPartCriticality =  this.partNumberQueryData.partCriticalityCode;
-                this.ncRecord.partFamily =  this.partNumberQueryData.partFamily;
-                this.ncRecord.unitOfMeasure =  this.partNumberQueryData.unitOfMeasure;
-                this.ncRecord.productGroup =  this.partNumberQueryData.partGroup;
-                this.ncRecord.productSubgroup =  this.partNumberQueryData.productSubgroup;
-                this.ncRecord.ncEndItemSn =  this.partNumberQueryData.endingSerialNumber;
-
+                this.partInfoFromItemMaster({});
             }
-        } );
+        }
     }
 
     holdNc(){
         this.warningMessage = this.vari[0].YES_NO_SELECTED_NC_HOLD;
         angular.element( '#warningMessYesNoNcHoldWarning' ).modal( 'show' );
-}
+    }
 
     yesHoldNc(){
         let ncHoldRelParams = {};

@@ -44,8 +44,8 @@
                 <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-click="vm.cancelChanges()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('NC', vm.ncsn)"><i class="fa fa-history"></i></button>
                 <!-- future report button -->
-                <button class="btn" title="Report" ng-disabled="vm.ncPwAdmin.alwProcessRptPrint != 'T'" ng-click="vm.processReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
-                <!-- <button class="btn" title="Download" ng-click="vm.downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
+                <!-- <button class="btn" title="Report" ng-disabled="vm.allowPrintReport()" ng-click="vm.processReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
+                <button class="btn" title="Download" ng-disabled="!vm.allowPrintReport()" ng-click="vm.downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 <!-- <button class="btn" title="Download" ng-click="vm.downloadDailyActivity()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
             </div>
         </h4>

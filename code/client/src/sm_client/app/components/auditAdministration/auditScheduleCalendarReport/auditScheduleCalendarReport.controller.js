@@ -1,4 +1,4 @@
-// LINT_TAG 33DEC66C33440B007E998BBA195EC517FF3BE9D87D9CB9A38F0322CEF408E2AF
+// LINT_TAG 3453F56DA2DE1BBC6BC85C886BCC6CFB54FA290B8C21A4CCEAE5730D7FF51B22
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -31,18 +31,9 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.activate();
-
-        angular.element("#date-created").daterangepicker({
-            opens: 'left'
-        }, (start, end, label) => {
-            this.record.dateCreatedFrom = start.toDate();
-            this.record.dateCreatedTo = end.toDate();
-        });
     }
 
     activate(){
-        $('#date-created').daterangepicker({ startDate: this.record.dateCreatedFrom, endDate: this.record.dateCreatedTo });
-
         this.auditTypes = [];
         let params = {
             businessUnit: this.userData.businessUnit

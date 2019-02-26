@@ -1,4 +1,4 @@
-// LINT_TAG E7B7A6240E935BB462C1042517E6DC7E28B13236CE5180F0224D8724E4A0AEBD
+// LINT_TAG 41F1D710D91DCC3A8EBD4B2CFAA30FB7AAAE1C9C61D3ABEA717D9CBC94B597AD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5785,6 +5785,10 @@ class DataService {
     getGtType(params) {
         return this.doPut('gt/getGtType', params);
     }
+    saveAndUpdateGtTstStation(params) {
+        return this.doPut('gt/saveAndUpdateGtTstStation', params);
+    }
+
     getDmDocumentHistoryList(params) {
         return this.doPut("dm/getDmDocumentHistoryList", params);
     }

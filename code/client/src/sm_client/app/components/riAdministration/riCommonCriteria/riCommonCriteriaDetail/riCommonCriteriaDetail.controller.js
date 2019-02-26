@@ -1,4 +1,4 @@
-// LINT_TAG 40679302FDB50CBE3736AF6278AE6F6D94CACD938B75C42C30E5ECEF330E9A1D
+// LINT_TAG 277786A926F82926E9D4A81B598B83BF86956B2D0FFB5C9CCBE158162ABDCF3D
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -801,6 +801,10 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 }
             })
         }
+    }
+
+    closeRiCommonCriteriaHistory() {
+        getGridInstance(this.riCommonCriteriaHistoryListGridContainer).hideColumnChooser();
     }
     
 

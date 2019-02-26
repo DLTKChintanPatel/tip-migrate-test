@@ -1,4 +1,4 @@
-// LINT_TAG ED0BC654844D7FAAF792522968CF83D7B4CCF19E5299620AF2F0575341CBA9D6
+// LINT_TAG 6EB2C7B8794B253E69BC1FA3986D64E1C7CEFE483282B46CC6578FEF91391471
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -237,6 +237,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         });
                         this.riToolUsageData = this.inspectionData.toolList;
                         this.RICriteriaGridConfig = this.getListGridConfig(this);
+                        this.loadInspectionData();
                         resolve1([]);
                     }
                 });
@@ -269,8 +270,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
+            "businessUnit":        this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.businessUnit : "",
+            "attachmentGrp":       this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.attachmentGrp : 0,
             "viewingDoc":          false
         };
         this.resultAttachSettings = {
@@ -280,8 +281,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
+            "businessUnit":        this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.businessUnit : "",
+            "attachmentGrp":       this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.resultAttachmentGrp : 0,
             "viewingDoc":          false
         };
         this.instructionEditAttachSettings = {
@@ -315,9 +316,13 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.zoom = 1;
         $('#resultRemarks').attr('contenteditable', (this.domain.currentSelectedRI.inspStatus != 'C') && !this.fieldReadOnly);
         $('#instructions').attr('contenteditable', (this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly);
-        this.resultAttachSettings.attachmentGrp = this.domain.currentSelectedRICriteria.resultAttachmentGrp;
-        this.getAttachmentImage(this.domain.currentSelectedRICriteria.attachmentGrp);
+        //this.resultAttachSettings.attachmentGrp = this.domain.currentSelectedRICriteria.resultAttachmentGrp;
+        this.getAttachmentImage(this.domain.currentSelectedRICriteria.attachmentGrpViewable);
+        //this.getAttachmentImage(6);
         this.loadMemoTexts();
+        $('#instructions').html(this.domain.currentSelectedRICriteria.instructionsText);
+        $('#resultRemarks').html(this.domain.currentSelectedRICriteria.resultText);
+        this.getAttachmentSettings();
     }
 
     // on selection Changed
@@ -550,15 +555,19 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     e.cancel =  true;
                 }
             }
-            
-            // Newly uncommented code
-            if(!this.loading && !this.loadingFirstArticle) {
-                let currentRow = this.domain.RICriteriaListData.indexOf(e.data);
-                let selectedRowsData = e.component.getSelectedRowsData();
-                if(!selectedRowsData.includes(currentRow)) {
-                    e.component.selectRowsByIndexes(currentRow);
-                }
-            }
+        };
+
+        gridConfig.onCellClick = (e) => {
+            e.component.selectRowsByIndexes(e.rowIndex);
+            // if(!this.loading && !this.loadingFirstArticle) {
+            //     let currentRow = this.domain.RICriteriaListData.indexOf(e.data);
+            //     let selectedRowsData = e.component.getSelectedRowsData();
+            //     if(!selectedRowsData.includes(currentRow)) {
+            //         this.loading = true;
+            //         e.component.selectRowsByIndexes(currentRow);
+            //         setTimeout(() => { this.loading = false; }, 100);
+            //     }
+            // }
         };
 
         gridConfig.onSelectionChanged = (e) => {
@@ -626,9 +635,12 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                 this.domain.currentRICriteriaIndex = currentRow;
                                 e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
                                 this.validatedCriteria = false;
+                                this.loadInspectionData();
                             }
                         });
                     }
+                } else {
+                    this.loadInspectionData();
                 }
             }
             if (e.selectedRowsData[0]) {

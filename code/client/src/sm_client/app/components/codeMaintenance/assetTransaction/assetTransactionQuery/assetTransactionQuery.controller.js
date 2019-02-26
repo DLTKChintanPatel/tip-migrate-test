@@ -1,4 +1,4 @@
-// LINT_TAG EA2B6C292C97F8F9BF7BF3D844D47A31C8FCFF5829ACDB48EBE6CBBCC723C214
+// LINT_TAG FBD9570C8FC2824A953F9EA8EAFB38B0AA148D92BFB28EAD1AFF1C0E0EA61D4B
 'use strict';
 import $log from 'hlog';
 import AssetTransactionController from '../assetTransaction.controller'
@@ -9,7 +9,7 @@ import {openStockRoomLocFindForm} from '../../../common/stockRoomLocFindForm/sto
 import {openProjectFindForm} from '../../../common/projectFindForm/projectFindForm.controller';
 import {openContractFindForm} from '../../../common/contractFindForm/contractFindForm.controller';
 import {openFactoryFindForm} from '../../../common/factoryFindForm/factoryFindForm.controller';
-import {openWorkCenterFindForm} from '../../../common/workCenterFindForm/workCenterFindForm.controller';
+import {openWorkCenterFindForm} from '../../../common/workCenterFind/workCenterFind.controller';
 import {openLocationFindForm} from '../../../common/locationFindForm/locationFindForm.controller';
 import {openSupplierFindForm} from '../../../common/supplierFindForm/supplierFindForm.controller';
 import {openProgramFindForm} from '../../../common/programFindForm/programFindForm.controller';

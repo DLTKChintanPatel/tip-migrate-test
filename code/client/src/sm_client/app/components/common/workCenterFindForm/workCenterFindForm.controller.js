@@ -1,8 +1,10 @@
-// LINT_TAG 880EF5029FE5312BCA36B7E5E3758509D8B280FBB77917B0BD8CBC84BD17C22F
+// LINT_TAG 9E74953639A74E5D4B4134A3F8239D113675CB907216976BECFFF2DC263DB7AE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+
+//this is not working currently, an exact copy was made for work center so use the other one currenly
 
 var parentScope = {};
 
@@ -119,6 +121,7 @@ class WorkCenterFindFormController {
 }
 
 export function openWorkCenterFindForm(pageScope){
+    angular.element('#workCenterQuery').modal('show');
     angular.element('#workCenterQueryTab').trigger('click');
     parentScope = pageScope;
 }

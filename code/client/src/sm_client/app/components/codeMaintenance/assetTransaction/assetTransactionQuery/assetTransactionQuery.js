@@ -1,4 +1,4 @@
-// LINT_TAG 3E31D9AEC361A0B1A9700B9777E69C297357A4BB64D0F548B30CBB1FE4AE1377
+// LINT_TAG ABB8BE1AE41CA02E12B15E81C31C7DB6CD0F3B96246B99CF75E99C03BB879FB9
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -12,7 +12,7 @@ import stockRoomLocFindFormModule from '../../../common/stockRoomLocFindForm/sto
 import loginIdFindFormModule from '../../../common/locationFindForm/locationFindForm';
 import contractFindFormModule from '../../../common/contractFindForm/contractFindForm';
 import factoryFindFormModule from '../../../common/factoryFindForm/factoryFindForm';
-import workCenterFindFormModule from '../../../common/workCenterFindForm/workCenterFindForm';
+import workCenterFindFormModule from '../../../common/workCenterFind/workCenterFind';
 import locationFindFormModule from '../../../common/locationFindForm/locationFindForm';
 import supplierFindFormModule from '../../../common/supplierFindForm/supplierFindForm';
 import programFindFormModule from '../../../common/programFindForm/programFindForm';
