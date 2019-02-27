@@ -4397,8 +4397,6 @@ public class TestCases {
 	
 	@Test(alwaysRun = true)
 	public void SM_REQ_525(Method method) {
-
-<<<<<<< HEAD
 		TestStart(method.getName());
 		SM_REQ_525 sM_REQ_525 = new SM_REQ_525(obj);
 		sM_REQ_525.login();
@@ -4432,8 +4430,6 @@ public class TestCases {
 		TestEnd();
 	}
 	
-=======
->>>>>>> 81983b7a16e1441e95aea16c3f10cb17bc51db64
 	@Test(alwaysRun = true)
 	public void SQM_35371_0427(Method method) {
 
