@@ -1,4 +1,4 @@
-// LINT_TAG CA46D418FF2FA60792E06F82AFC57651FDFFB0DA5B0368E640096694A330D9AC
+// LINT_TAG 9846025B48E2E01861E1289A29B8630CEE4243289259416CD9743F808A9429EA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2245,8 +2245,8 @@ class NonconformanceController extends ComponentController {
         this.nonconformanceservice.getCaTypesListForSpc(params).then(data => {
             $log.info('Received: ', data);
             if (data.message) {
-                let warningMessage = vm.vari[0][data.message] ? vm.vari[0][data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.warningMessage = vm.vari[0][data.message] ? vm.vari[0][data.message] : data.message;
+                angular.element('#warningMessNc').modal('show');
             } else {
                 this.caTypeListGridData = data.caTypes;
                 if (this.caTypeListGridData.length > 1) {
@@ -2254,7 +2254,8 @@ class NonconformanceController extends ComponentController {
                 } else if (this.caTypeListGridData.length == 1) {
                     this.createCaWithCaType(this.caTypeListGridData[0].type)
                 } else {
-                    this.messageDialogBoxService.show(this.vari[0].NO_TYPES_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage = this.vari[0].NO_TYPES_AVAILABLE;
+                    angular.element('#warningMessNc').modal('show');
                 }
             }
         });
@@ -2285,7 +2286,7 @@ class NonconformanceController extends ComponentController {
                 caPnRev: '',
                 workOrder: '',
                 businessUnit: this.userData.businessUnit,
-                typeRev: 1
+                typeRev: caType.typeRev
             },
             followupText: '',
             effectivenessText: '',
@@ -2295,7 +2296,10 @@ class NonconformanceController extends ComponentController {
             if(data.isSuccess) {
                 this.handleCreatedCaRecord(data.caRecord, caType);
             } else {
-                this.messageDialogBoxService.show('Unable to create CA! This should never happen!', this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.warningMessage = vm.vari[0][data.message] ? vm.vari[0][data.message] : data.message;
+                if(this.warningMessage) {
+                    angular.element('#warningMessNc').modal('show');
+                }
             }
         });
     }
