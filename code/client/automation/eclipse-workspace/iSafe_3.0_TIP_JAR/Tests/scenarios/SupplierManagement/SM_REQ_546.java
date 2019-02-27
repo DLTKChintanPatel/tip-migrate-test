@@ -14,7 +14,6 @@ public class SM_REQ_546 extends ApplicationKeywords {
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
-	
 	SupplierManagement supplierManagement;
 	PartStatus partstatus;
 
@@ -52,6 +51,7 @@ public class SM_REQ_546 extends ApplicationKeywords {
 		waitTime(3);
 		supplierManagement.addDropdownandsupplierstatus("AM1", "Host Organization","Part Number","SMPartStatusParentId", "MBUTESTPART");
 		supplierManagement.saveButton();
+		waitTime(5);
 		supplierManagement.singleClickOnSuppilerMasterExistingRow("Part Number","MBUTESTPART","SMPartStatusParentId");
 		supplierManagement.insertOrDeleteButton("minus");
 		supplierManagement.deleteYesNo("Yes");

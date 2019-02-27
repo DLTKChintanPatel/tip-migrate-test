@@ -42,7 +42,7 @@ public class SM_REQN_1551 extends ApplicationKeywords {
 		supplierMaster.insertOrDeleteButton("plus");
 		supplierMaster.clickOnCommodityDropdownBoxIcon("dx-dropdowneditor-icon");
 	    supplierMaster.clickOnCommodityDropdownBox("9");
-	    supplierMaster.clickOnCommodityTab("3" );
+	    supplierMaster.clickOnCommodityTab("3");
 	    String code= supplierMaster.getCommodityCode("2","2");
 	    supplierMaster.getAutoCommodityDescription(code,"3","2");
 		

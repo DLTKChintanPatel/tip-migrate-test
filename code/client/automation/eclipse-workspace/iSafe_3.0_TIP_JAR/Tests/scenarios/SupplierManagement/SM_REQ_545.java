@@ -13,7 +13,6 @@ public class SM_REQ_545 extends ApplicationKeywords {
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
-//	Setup setup;
 	SupplierManagement supplierManagement;
 	PartStatus partstatus;
 
@@ -27,11 +26,9 @@ public class SM_REQ_545 extends ApplicationKeywords {
 	public void tC_SM_REQ_545() {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
-//		setup = new Setup(obj);
 		supplierManagement =new SupplierManagement(obj);
 		partstatus = new PartStatus(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
-//		String suppilerName = retrieve("SuppilerName");
 		String loginId = retrieve("LoginId");
 		obj.clickOnSideTab("Access Control");
 		obj.clickOnAccessControlTab("LogIn Id");
@@ -39,7 +36,7 @@ public class SM_REQ_545 extends ApplicationKeywords {
 		obj.clickOnButton("Ok");
 		obj.clickOnSideTab("Supplier Management");
 		obj.clickOnAccessControlTab("Supplier Master");
-		waitTime(20);
+		waitTime(10);
 		obj.clickOnButton("Find");
 		obj.waitLoadingSpinExist();
 		obj.clickOnTab("Part Status");
@@ -50,10 +47,11 @@ public class SM_REQ_545 extends ApplicationKeywords {
 		accessControl.clickOnOkButtonForFindProject("partNumberQuery","Ok");
 		supplierManagement.addDropdownandsupplierstatus("APPROVED", "Supplier Status","Part Number", "SMPartStatusParentId", "MBUTESTPART");
 		supplierManagement.addDropdownandsupplierstatus("AM1", "Host Organization","Part Number", "SMPartStatusParentId", "MBUTESTPART");
+		supplierManagement.saveButton();
+		waitTime(5);		
 		supplierManagement.singleClickOnSuppilerMasterExistingRow("Part Number", "MBUTESTPART", "SMPartStatusParentId");
 		supplierManagement.insertOrDeleteButton("minus");
 		supplierManagement.deleteYesNo("Yes");
-		waitTime(10);
 		
 		
 		if (obj.testFailure || accessControl.testFailure || supplierManagement.testFailure || partstatus.testFailure) {
