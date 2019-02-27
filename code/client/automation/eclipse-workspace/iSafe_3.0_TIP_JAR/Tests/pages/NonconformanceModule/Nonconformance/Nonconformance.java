@@ -10,6 +10,7 @@ import org.openqa.selenium.interactions.Actions;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 
+
 public class Nonconformance extends ApplicationKeywords {
 	
 	private static final String tableRow = "List Table Rows#xpath=//tr[contains(@class,'dx-data-row')]";
@@ -21,8 +22,31 @@ public class Nonconformance extends ApplicationKeywords {
 	private static final String checkBox = "Check Box#xpath=//label[normalize-space()='Allow Creation of NC documents']//span[@class='dx-checkbox-icon']";
 	private static final String plusButton = "Button Plus#xpath=//button[@title='New' and @class='btn ng-scope']";
 	private static final String nonConformance_tableHeader = "Table Header Xpath#xpath=//tr[contains(@class,'dx-header-row')]//div[contains(@class,'dx-datagrid')]";
+	private static final String addbutton="NC add button #xpath=//button[@class='btn ng-scope' and @title='New']/i";
+	private static final String PopOkbutton="Selecting ok button #xpath=//div[@id='NcTypeSelect']//h5[text()='Please Select an NC Type']/parent::div/../div[@class='modal-footer']//button[text()='Ok']";
+	private static final String quantitylot="Entering the quantity #xpath=//input[@id='ncLotQty']"; 
+	private static final String NC_save="Save button #xpath=//div[@id='ncPageContainer']//div[@class='pull-right']//button[@title='Save']";
+	private static final String Nc_confirmation_save="Saving #xpath=//div[@id='tracebility']//button[@title='Save']";
+	private static final String dis_process="Id of #xpath=//select[@id='processCode']";
+	private static final String defectcode="Id of #xpath=//select[@id='defectCode']";
+	private static final String ncnumbertitle="Getting the Nc number #xpath=//div[@title='Status']/preceding-sibling::div[@class='blue-text ng-binding']";
+	private static final String listmenu="Clicking on list tab #xpath=//li[@id='ncList']";
+	private static final String thirddropdown="Selecitng the third drop down #xpath=//div[@id='queryFind']//input[@type='text']";
+	private static final String Nc_summary="Updating summary #xpath=//textarea[@id='ncSummary']";
+	private static final String qtylot="Entering the qty #xpath=//input[@id='lineQty']";
+	private static final String modalId="checking whether modal box is displayed or not #xpath=//div[@id='tracebility']";
+	private static final String PO_number_field_Overflow_in_NonConfirmance= "Overflow button #xpath=//label[text()='PO Number']//parent::div[@class='col-sm-12 has-feedback']//span[@style='pointer-events: auto;cursor:pointer;left: calc(100% - 46px)']//i[@class='fa fa-ellipsis-v']";
+	private static final String query="clicking on query #xpath=//div[@id='poNumberQuery']//button[@title='Query']";
+	private static final String Firstgridrow="Selecting the first row from the grid #xpath=//tr[contains(@class,'dx-data-row')][1]";
+	private static final String queryOkbuton="clicking ok button #xpath=//div[@id='findPoNumberQueryResult']//div[text()='Ok']";
+	private static final String sietcode="Getting the value #xpath=//select[@id='siteCode' and @disabled='disabled']";
 	
-	public Nonconformance(BaseClass obj) {
+	
+	String Nc_number;
+	String value;
+	String Sitecode;
+
+	public Nonconformance( BaseClass obj) {
 
 		super(obj);
 	}
@@ -37,6 +61,8 @@ public class Nonconformance extends ApplicationKeywords {
 
 	
 	public void clickOnNonconformanceExistingRow(String headerName, String expectedResult, String id) {
+		
+		waitTime(8);
 		String ColumnField = null;
 		String actualResult = null;
 		String table = "Table#xpath=//div[@id='" + id + "']";
@@ -720,7 +746,308 @@ public void verifyCommentModelDisplayed() {
 			testStepFailed("Comment model pop up is not displayed");
 		}
 }
+
+public void nCAddtionCheckWithLogin(String headerName, String expectedResult , String id ) {
+	
+	try {
+		
+		waitTime(6);
+		clickOn(addbutton);
+		waitTime(3);
+		clickOnNonconformanceExistingRow(headerName, expectedResult, id);
+	//	clickOn(PopOkbutton);
+	
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
 }
+
+
+
+
+public void identification() {
+	
+	try {
+		waitTime(3);
+
+		
+		typeIn(quantitylot, "1");
+		clickOn(NC_save);
+
+		waitTime(10);
+		if (isElementDisplayed(modalId)) {
+			
+			System.out.println("Modal box is present and saved");
+			testStepPassed("Modal box is present");
+			clickOn(Nc_confirmation_save);
+			
+		} else {
+
+			System.out.println("No modalbox present");
+			testStepFailed("No modal box present");
+		}
+		
+		
+/*		if(isElementDisplayed("#xpath=//label[@title='Not Traceable']")) 
+		{
+			if(driver.findElement(By.xpath("//div[@class='modal-content']//div[@class='col-sm-12 '][3]/input")).isSelected()) {*/
+				
+/*			}
+			
+			else
+			{
+				driver.findElement(By.xpath("//div[@class='modal-content']//div[@class='col-sm-12 '][3]/input")).click();
+				clickOn(Nc_confirmation_save);
+			}
+			
+		
+		}*/
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+
+public void disperency() {
+	
+	try {
+		
+		waitTime(3);
+
+		
+		String processcode="id of #xpath=//select[@id='processCode']/option[text()='NO AM - ']";
+		clickOn(processcode);
+
+		
+		
+		String defectcode="id of #xpath=//select[@id='defectCode']/option[text()='SN - ']";
+		clickOn(defectcode);
+
+		typeIn(qtylot, "1");
+		clickOn(NC_save);
+		Nc_number=getText(ncnumbertitle);
+		System.out.println(Nc_number);
+		clickOn(listmenu);
+		
+		
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+
+public void updationAndVerification(String loginId ) {
+	try {
+		
+		waitTime(3);
+
+		typeIn(Nc_summary, "test12");
+		
+		String  author= "#xpath=//input[@id='ncInspector' and @readonly='readonly']";
+		String a=getAttributeValue(author, "value");
+		System.out.println(a);
+		
+		if (a.equals(loginId)) {
+			
+			System.out.println("Both are same id");
+			testStepPassed("Login id are same");
+			
+		} else {
+
+			System.out.println("Login id isnt matched");
+			testStepFailed("Login id isnt matched");
+		}
+		
+		clickOn(NC_save);
+
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+public void thirddropdown() {
+	try {
+		waitTime(3);
+
+		
+		typeIn(thirddropdown, Nc_number);
+		
+	} catch (Exception e) {
+		
+	}
+}
+
+public void prompt_Check() {
+	try {
+		
+		if(driver.findElement(By.xpath("//input[@id='promptForTraceability']")).isEnabled()) {
+			System.out.println("Checkbox is selected");
+			testStepPassed("Already selected");
+			
+		}
+		
+		else
+		{
+			System.out.println("checkBox is not selected");
+			testStepFailed("Checkbox is not selected");
+		}
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+public void promptdisable_Check() {
+	try {
+		
+		if(driver.findElement(By.xpath("//input[@id='promptForTraceability']")).isEnabled()) {
+			driver.findElement(By.xpath("//input[@id='promptForTraceability']")).click();
+			testStepPassed("not  selected");
+			String f= "Save #xpath=//div[@id='pageContent']//div[@class='pull-right']//button[@title='Save']";
+			clickOn(f);
+		}
+		
+		else
+		{
+			System.out.println("checkBox is  selected");
+			testStepFailed("Checkbox is  selected");
+		}
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+
+
+public void nc_Creation() {
+	
+	try {
+		waitTime(3);
+
+		
+		typeIn(quantitylot, "1");
+		clickOn(NC_save);
+		
+		if (!isElementDisplayed(modalId)) { 
+			 
+			System.out.println("Modal box is not present");
+			testStepPassed("Modal box is not present");
+			
+			
+		} else {
+
+			System.out.println(" modalbox present");
+			testStepFailed(" modal box present");
+		}
+		
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+
+public void poNumber(String loginid) {
+	try {
+		
+		clickOn(PO_number_field_Overflow_in_NonConfirmance);
+		clickOn(query);
+		
+		 List<WebElement> rowcount =driver.findElements(By.xpath("//table[@class='dx-datagrid-table dx-datagrid-table-fixed']//tr[contains(@class,'dx-data-row')]"));
+		 int countrows = rowcount.size();
+		 
+		 if(countrows>0) {
+			 clickOn(Firstgridrow);
+			 clickOn(queryOkbuton);
+		 }
+		 
+		 else
+		 {
+			 testStepFailed("No data to select");
+		 }
+		 
+		
+				Sitecode= getAttributeValue(sietcode, "value");
+				System.out.println(Sitecode.substring(Sitecode.length()-(Sitecode.length()-7), Sitecode.length()));
+				
+				if (Sitecode.substring(Sitecode.length()-(Sitecode.length()-7), Sitecode.length()).equals(value)) {
+					System.out.println("Site code is non editable");
+					testStepPassed("The loggged in user is same and site code is non editable");
+					
+				} else {
+
+					System.out.println("Site code is editable");
+					testStepFailed("Site code is editable");
+				}
+				
+		
+		
+		String number="Getting value #xpath=//input[@id='ncLn']"; 
+		String Po_Line_number= getAttributeValue(number, "value");
+		System.out.println(Po_Line_number);
+		testStepInfo("Po Line number is fetched");
+		
+		
+		String R_number="Getting value #xpath=//input[@id='releaseNum']"; 
+		String release_Number= getAttributeValue(R_number, "value");
+		System.out.println(release_Number);
+		testStepInfo("Release Number is fetched");
+		
+		typeIn(R_number, "34");
+		typeIn(quantitylot, "1");
+		System.out.println(release_Number);
+	
+	
+		
+		clickOn(NC_save);
+		waitTime(10);
+		if (isElementDisplayed(modalId)) {
+			
+			System.out.println("Modal box is present and saved");
+			testStepPassed("Modal box is present");
+			clickOn(Nc_confirmation_save);
+			
+		} else {
+
+			System.out.println("No modalbox present");
+			testStepFailed("No modal box present");
+		}
+		
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+public void supplierValue() {
+	
+	try {
+		
+		 List<WebElement> rowcount =driver.findElements(By.xpath("//table[@class='dx-datagrid-table dx-datagrid-table-fixed']//tr[contains(@class,'dx-data-row')]"));
+		 int countrows = rowcount.size();
+		 
+		 if (countrows>0) {
+			 String first_Selection ="Selecting the row #xpath=//div[@id='loginIdSupplierAccessGridContainer']//tr[contains(@class,'dx-data-row')]/td[text()='SANTA CLARA-ERS']";
+			value= getText(first_Selection);
+			System.out.println(value);
+			
+		} else {
+			testStepFailed("There is no data in the grid");
+			
+		}
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+}
+
+
 
 
 
