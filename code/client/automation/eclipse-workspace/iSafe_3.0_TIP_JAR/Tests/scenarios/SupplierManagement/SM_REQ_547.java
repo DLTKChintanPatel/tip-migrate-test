@@ -38,7 +38,7 @@ public class SM_REQ_547 extends ApplicationKeywords {
 		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
-		waitTime(20);
+		waitTime(5);
 		clickOnButton("Find");
 		waitLoadingSpinExist();
 		clickOnTab("Part Status");
@@ -55,8 +55,6 @@ public class SM_REQ_547 extends ApplicationKeywords {
 		supplierManagement.insertOrDeleteButton("minus");
 		supplierManagement.deleteYesNo("Yes");
 		waitTime(10);
-		
-		
 		if (accessControl.testFailure || obj.testFailure || supplierManagement.testFailure || partstatus.testFailure) {
 			this.testFailure = true;
 		}

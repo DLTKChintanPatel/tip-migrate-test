@@ -1319,7 +1319,7 @@ public void verifytierdata(String value, String suppliername, String tireHeaderN
 	public void addDropdownandsupplierstatus(String dropdown,String headerName,String partNumberHeaderName, String id, String expectedResult) {
 		try {
 			String table = "Table#xpath=//div[@id='"+id+"']";
-			int columncount = getTableColumnIndex(table,tableHeader,headerName);		
+			int columncount = getTableColumnIndexs(id, table, tableHeader, headerName);
 			int rowindex = getTableRowIndexs(id, tableHeader, partNumberHeaderName,expectedResult);
 			String rowheader="Selecting header #xpath=	//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]/td["+columncount+"]";
 			String commodropdown="Selecting from dropdown values in commodity#xpath=//div[@class='dx-scrollview-content']//div[text()='"+dropdown+"']";
@@ -1359,7 +1359,7 @@ public void associatesubtierscheck(String Value) {
 			
 			
 		} catch (Exception e) {
-			
+			testStepFailed("associatesubtierscheck");
 		}
 	}
 
@@ -1837,6 +1837,7 @@ public void associatesubtierscheck(String Value) {
 
 	}catch(Exception e) {
 			e.printStackTrace();
+			testStepFailed("Addcomoditydropdownandsupplierstatus");
 		}	}
 
 
@@ -1863,8 +1864,6 @@ public void Editcomoditydropdownandsupplierstatus(String commoditydrpdown,String
 				System.out.println(addcommodropdowntext);
 				waitTime(3);
 */
-				
-				
 				
 				
 				int columncount1 =getTableColumnIndex(commoditytable,tableHeader,CommodityHeaderName);
@@ -1962,6 +1961,7 @@ public void Editcomoditydropdownandsupplierstatus(String commoditydrpdown,String
 		}
 		catch(Exception e) {
 			e.printStackTrace();
+			testStepFailed("Editcomoditydropdownandsupplierstatus");
 		}							
 	}
 
@@ -2000,7 +2000,7 @@ public void addVerify(String CommodityHeaderName, String Approvalstatus, String 
 
 } catch(Exception e) {
 	e.printStackTrace();
-	testStepFailed("Test step failed");
+	testStepFailed("addVerify");
 }
 
 }
@@ -2120,6 +2120,7 @@ public void anotherquerypopup() {
 		
 		
 	} catch (Exception e) {
+		testStepFailed(e.getMessage());
 	}
 	
 }
@@ -2382,7 +2383,7 @@ public void validation_check_incommodity() {
 
 	}catch(Exception e) {
 		e.printStackTrace();
-		testStepFailed("Test step failed");
+		
 	}
 
 }
