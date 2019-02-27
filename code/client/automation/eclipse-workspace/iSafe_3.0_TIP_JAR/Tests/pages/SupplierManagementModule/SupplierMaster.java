@@ -1,4 +1,5 @@
 package pages.SupplierManagementModule;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
@@ -28,7 +29,11 @@ public class SupplierMaster extends ApplicationKeywords {
 	private static final String chkbox_clearExistingCert = "Clear Existing Cert#xpath=//label[text()='Clear Existing Cert Rev Code']/../following-sibling::div/input[@class='input-sm ng-pristine ng-valid ng-empty ng-touched']";
 	private static final String commentsBox = "Comments Box#xpath=//label[text()='Comments']/following-sibling::textarea";
 	private static final String NULL = null;
-
+	private static final String textFieldXpath1 = "Text field Xpath #xpath=//div[@id='queryBuilder']//div[@style='text-align:left;display:inline-block']//input[@type='text']";
+	private static final String textFieldXpath2 = "Text field Xpath #xpath=//div[@class='form-group ng-scope col-xs-12']//input[@type='text']";
+	
+	
+	
 	public SupplierMaster(BaseClass obj) {
 		super(obj);
 
@@ -1860,6 +1865,92 @@ public class SupplierMaster extends ApplicationKeywords {
 		}catch(Exception e) {
 			e.printStackTrace();
 		}
+	}
+	
+	public void verifyFieldIsEditable() {
+		try {
+			String btn = "#xpath=//span[@class='glyphicon glyphicon-plus']";
+			clickOn(btn);
+
+			List<WebElement> element = driver.findElements(By.xpath(
+					"//div[@id='processCodesSelectGridContainer']//tr[contains(@class,'dx-row dx-data-row dx-column-lines')]"));
+			System.out.println(element.size());
+			if (element.size() > 0) {
+				testStepPassed("Table contains data");
+				// click on existing row
+				// click on Insert button
+				String table = " table #xpath=//div[@id='tab_identification']";
+				int tableColumnIndex = getTableColumnIndexs("tab_identification", table, tableHeader,
+						"Capability Description");
+				WebElement value = driver.findElement(By.xpath(
+						"//div[@id='tab_identification']//tr[@class='dx-row dx-data-row dx-column-lines dx-selection']//td["
+								+ tableColumnIndex + "]"));
+				String getText = value.getAttribute("class");
+				if (getText.contains("readonly")) {
+					testStepPassed("The field is not editable");
+				} else
+					testStepFailed("The field is editable");
+
+			} else {
+				testStepFailed("Table does'nt contains any data");
+			}
+		}
+
+		catch (Exception e) {
+			e.getMessage();
+		}
+
+	}
+	
+	public void queryBuilder() {
+		int index = 1;
+		String queryName = "Auto";
+		List<String> fieldList1 = new ArrayList<String>();
+		String delete = "Delete button#xpath=//div[text()='" + queryName + "']/parent::div//button[@title='Delete']";
+		String confirmButton = "Confirm button#xpath=//button[contains(text(),'Delete Query')]";
+
+		try {
+
+			typeIn(textFieldXpath1, queryName);
+			clickOnDropdownBox("1");
+			selectDropdownValueinSuppilerManagement("1", "Site Code");
+			clickOnDropdownBox("2");
+			selectDropdownValueinSuppilerManagement("2", "Equals");
+			typeIn(textFieldXpath2, "Test");
+			clickOnButton("Preview Query");
+			clickOnButton("Save");
+
+			List<WebElement> values = driver.findElements(By
+					.xpath("//div[@class='panel-group ng-scope']//div[@style='display:inline-block']//select//option"));
+
+			int valueSize = values.size();
+			System.out.println(valueSize);
+
+			for (WebElement webElement : values) {
+				String valuesGetText = "#xpath=//div[@class='panel-group ng-scope']//div[@style='display:inline-block']//select//option["
+						+ index + "]";
+
+				String values1 = findWebElement(valuesGetText).getText().trim();
+				fieldList1.add(values1);
+				index++;
+			}
+
+			System.out.println(fieldList1);
+
+			if (fieldList1.contains(queryName)) {
+				testStepPassed("Dropdown contains the query which is created");
+			} else {
+				testStepFailed("Dropdown does'nt contains the query which is created");
+			}
+
+			clickOn(delete);
+			clickOn(confirmButton);
+
+		} catch (Exception e) {
+			e.getMessage();
+
+		}
+
 	}
 
 

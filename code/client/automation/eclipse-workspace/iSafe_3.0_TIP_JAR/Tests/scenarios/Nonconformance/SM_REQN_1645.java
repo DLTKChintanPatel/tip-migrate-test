@@ -33,6 +33,7 @@ public class SM_REQN_1645 extends ApplicationKeywords{
 		clickOnConfigurationButton("New", "ncPageContainer");
 		nonconformance.clickOnNonconformanceExistingRow("NC Type", "VR", "NcTypeSelect");
 		
+		
 
 		
 		if (login_logout.testFailure || accessControl.testFailure || nonconformance.testFailure) {

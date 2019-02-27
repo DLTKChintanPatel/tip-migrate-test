@@ -4,8 +4,8 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Login_Logout;
-import pages.SecurityGroup;
 import pages.NonconformanceModule.Nonconformance.Nonconformance;
+import pages.NonconformanceModule.Nonconformance.SecurityGroup;
 import pages.Administration;
 public class SM_REQN_1594  extends ApplicationKeywords{
     
