@@ -1,4 +1,4 @@
-// LINT_TAG EB2C13800D55ADB479751163E2B0F9CB18D7DE196E66F4CD7F938CCEAB38C4A8
+// LINT_TAG 2ADE9A3AB0B5F57262296DFEEF781582ADB1C46F162E41C95F199811F993857A
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -16,6 +16,12 @@ import locationFindForm from '../../common/locationFindForm/locationFindForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import tipqauicomponent from '../../common/tipqaui/tipqaUi';
 import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
+import workOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm';
+import commodityFindForm from '../../common/commodityFindForm/commodityFindForm';
+import partFamilyFindForm from '../../common/partFamilyFindForm/partFamilyFindForm';
+import customerFindForm from '../../common/customerFindForm/customerFindForm';
+import alternatePartFindForm from '../../common/alternatePartFindForm/alternatePartfindForm';
+import partGroupFindForm from '../../common/partGroupFindForm/partGroupFindForm';
 
 let riMaintenanceIdentification = angular.module('riMaintenanceIdentification', [
     'ui.router','dx','ngSanitize','app.common', 'grid', 'supplierfindform',
@@ -28,7 +34,13 @@ let riMaintenanceIdentification = angular.module('riMaintenanceIdentification', 
     warehouseFindForm.name,
     locationFindForm.name,
     infoDrilldownForm.name,
-    tipqauicomponent.name
+    tipqauicomponent.name,
+    workOrderFindForm.name,
+    commodityFindForm.name,
+    partFamilyFindForm.name,
+    customerFindForm.name,
+    alternatePartFindForm.name,
+    partGroupFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

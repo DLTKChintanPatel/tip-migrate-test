@@ -1234,6 +1234,32 @@ class NcTaskPlanController extends NonconformanceController {
             this.gridKey.assignTo = rows[0].loginId;
         }
     }
+
+    disableTextArea(){
+        let isDisabled = false;
+        this.dispoTaskInsAttachSettings.isViewOnly = false;
+        this.resultsAttachSettings.isViewOnly = false;
+        let datagrid = getGridInstance( this.ncTaskPlanGridContainer );
+        if(datagrid){
+            let keys = datagrid.getSelectedRowKeys();
+            if(keys.length == 0){
+                isDisabled = true;
+                this.dispoTaskInsAttachSettings.isViewOnly = true;
+                this.resultsAttachSettings.isViewOnly = true;
+            }
+            else if(keys.length > 1){
+                isDisabled = true;
+                this.dispoTaskInsAttachSettings.isViewOnly = true;
+                this.resultsAttachSettings.isViewOnly = true;
+            }
+        } else {
+            isDisabled = true;
+            this.dispoTaskInsAttachSettings.isViewOnly = true;
+            this.resultsAttachSettings.isViewOnly = true;
+        }
+
+        return isDisabled;
+    }
 }
 
 export default NcTaskPlanController;

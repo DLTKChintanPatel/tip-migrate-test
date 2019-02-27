@@ -1,4 +1,4 @@
-// LINT_TAG 2FDDC80811F01A81E8FEB7FD5008F12664C53C04C0D4B31CCEE9E07D6A4F2C06
+// LINT_TAG 61B61912B4A524B77F47FF0F4BB8906E14F08AAA98078592C160113772605DD9
 'use strict';
 
 class RiPriorityByPoLineNumberListService {
@@ -20,7 +20,7 @@ class RiPriorityByPoLineNumberListService {
             },
             {
                 alignment: 'center',
-                dataField: 'poLineNumber',
+                dataField: 'lineNumber',
                 caption: lang.PO_LINE_NUMBER
             },
             {
