@@ -13,9 +13,6 @@ import pages.NonconformanceModule.Nonconformance.*;
 
 
 public class SM_REQN_1599 extends ApplicationKeywords {
-
-
-
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
@@ -23,14 +20,11 @@ public class SM_REQN_1599 extends ApplicationKeywords {
 	Nonconformance nonConformance;
 	NC_Type_Setup ncSetup;
 	
-
-
 	public SM_REQN_1599(BaseClass obj) {
 		super(obj);
 		this.obj = obj;
 
 	}
-
 
 	public void sM_REQN_1599() {
 		obj.driver = driver;
@@ -50,15 +44,33 @@ public class SM_REQN_1599 extends ApplicationKeywords {
 		clickOnAccessControlTab(" NC Type Setup ");
 		nonConformance.clickOnNonconformanceExistingRow("NC Type", "VR", "ncTypeListGridContainer");
 		clickOnTab("UI Configuration");
-		ncSetup.checkandSelectUIConfigurationIcons("criticalView", "PO Number", "lock");
-		
-		
-		/*nonConformance.retrieveColumnPositionInNonConformanceNCTypeSetup("Description");
-		nonConformance.retrieveColumnPositionInNonConformanceNCTypeSetup("Type Classification");*/
-		
+		ncSetup.deSelectLabelUIConfigurationMIcons("CriticalView", "PO Number", "lock");
+		ncSetup.SelectLabelUIConfigurationMIcons("CriticalView", "PO Number", "shield");
+		nonConformance.clickOnButton("Save Configuration");
+		clickOnSideTab("Nonconformance");
+		waitTime(3);
+		clickOnAccessControlTab(" Nonconformance ");
+		clickOnTab("Identification");
+		clickOnConfigurationButton("Save","ncPageContainer");
+		warningVerification("Please enter a valid PO Number before continuing");
+		ncSetup.warningkOk();
+		ncSetup.typeInputLabel("PO Number", "CriticalView", "ABC");
+		clickOnConfigurationButton("Save","ncPageContainer");
+		warningVerification("Please enter a valid PO Number before continuing");
+		ncSetup.warningkOk();
+		//Reset the Configuration
+		clickOnSideTab("Nonconformance");	
+		waitTime(3);
+		clickOnAccessControlTab(" NC Type Setup ");
+		ncSetup.ClickYesorNo("Yes");
+		nonConformance.clickOnNonconformanceExistingRow("NC Type", "VR", "ncTypeListGridContainer");
+		clickOnTab("UI Configuration");
+		ncSetup.deSelectLabelUIConfigurationMIcons("CriticalView", "PO Number", "shield");
+		nonConformance.clickOnButton("Save Configuration");
+
 		
 
-		if (accessControl.testFailure || setup.testFailure|| nonConformance.testFailure ) {
+		if (accessControl.testFailure || setup.testFailure|| nonConformance.testFailure || obj.testFailure || ncSetup.testFailure ) {
 			this.testFailure = true;
 		}
 

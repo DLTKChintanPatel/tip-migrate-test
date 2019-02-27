@@ -671,11 +671,7 @@ public class Nonconformance extends ApplicationKeywords {
 			js.executeScript("arguments[0].scrollIntoView;", scrollBar);
 			clickOn(CreateNC_popupOkBtn);
 			checkFieldMandatory("NC Summary");
-			
-			
-			
-			
-			
+
 			
 		} catch (Exception e) {
 			// TODO: handle exception
