@@ -1108,14 +1108,15 @@ public class ShopFloorService {
             BaseDTO validateResp = new BaseDTO();
             if ( !request.getUserAcceptedAllWarnings() ) {
                 validateResp = snProcDAO.validateSerialNumbersForWO(snSetup, request.getSerialAssignments());
+                if (validateResp.getMessageType() == EnumTypes.MESSAGE_TYPE.WARNING) {
+                    response = new AssignedSerialNumberForWorkOrderResponseDTO();
+                    response.setMessageType(validateResp.getMessageType());
+                    response.setMessage(validateResp.getMessage());
+                    return response;
+                }
             }
 
-            if (validateResp.getMessageType() == EnumTypes.MESSAGE_TYPE.WARNING) {
-                response = new AssignedSerialNumberForWorkOrderResponseDTO();
-                response.setMessageType(validateResp.getMessageType());
-                response.setMessage(validateResp.getMessage());
-                return response;
-            }
+           
             
             response = assignSerialNumbersToWO( snSetup, request, session );
             
