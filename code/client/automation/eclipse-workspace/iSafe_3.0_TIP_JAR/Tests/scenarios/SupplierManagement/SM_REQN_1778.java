@@ -57,10 +57,8 @@ public class SM_REQN_1778 extends ApplicationKeywords{
 		supplierManagement.selectDropdownValueinSuppilerManagement("-2","Equals");
 		supplierMaster.enterTextData("vm.element.dataSource[vm.element.bindValue]", "1");
 		clickOnButton("Find");
-		//waitTime(10);
-		//waitLoadingSpinExist();
 		clickOnTab("Part Status");
-	   accessControl.verifyButtonisDisabledInSM("New", "pageContent");
+	   accessControl.verifyButtonisDisabledInSM();
 	   logout();
 	   login();
 	   clickOnSideTab("Access Control");

@@ -796,6 +796,15 @@ public class ApplicationKeywords extends APIKeywords {
 		}
 	}
 	
+	public void printFieldHeading(String headerText) {
+		try {
+			testStepInfo("Field header : "+headerText);
+		}
+		catch (Exception e) {
+			// TODO: handle exception
+			e.printStackTrace();
+		}
+	}
 	
 	public void warningVerification(String warningcontent)
 	{
@@ -818,6 +827,4 @@ public class ApplicationKeywords extends APIKeywords {
 			testStepFailed("Warning Verification Failed");
 		}		
 	}
-	
-	
 }
