@@ -1841,6 +1841,25 @@ public void selectMultipleCheckBox() {
 				}
 			}
 
+			public void verifyDropdownValuesV2(String optionDescriptionValue, String optionFieldValue, String className)
+			{
+			try {
+			if(isElementPresent("Dropdown#xpath=//div[@class='"+className+"']//select"))
+			{
+			String dropdownOption = "Dropdown #xpath=//div[@class='"+className+"']/select/option[@label='"+optionDescriptionValue+"']";
+			Select labeldropdown=new Select(driver.findElement(By.xpath("//div[@class='"+className+"']/select")));
+			labeldropdown.selectByValue("string:"+optionFieldValue);
+			String dropdownValue = findWebElement(dropdownOption).getText().trim();
+			if(dropdownValue.equalsIgnoreCase(optionDescriptionValue))
+			testStepPassed("Select "+optionDescriptionValue+" Description for SR Category");
+			}
+			else {
+			testStepFailed("Description for MRP Status "+optionDescriptionValue+" fail to display");
+			}
+			}catch(Exception e) {
+			e.printStackTrace();
+			}
+			}
 		
 }
 
