@@ -1,4 +1,4 @@
-// LINT_TAG 5D6FA35AAE61ECC582376BD9B21CF652095D552518F9A8FA4098AA75D92B89E0
+// LINT_TAG 1EEC0C3D5B1755BE4FB57808568E24F39D150D93EDDF438C6BFBCB936947561D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -342,10 +342,10 @@ public class CaTypeDAO {
     public Boolean deleteCaTypeApprGroupRelRecord(String caType, String groupId, String businessUnit) {
         StringBuilder sb = new StringBuilder(2048);
         sb.append("DELETE \n");
-        sb.append(" FROM CA_APPROVALS CA_APPROVALS \n");
-        sb.append(" WHERE CA_APPROVALS.CA_TYPE = (:caType) \n");
-        sb.append(" AND CA_APPROVALS.GROUP_ID = (:groupId) \n");
-        sb.append(" AND CA_APPROVALS.BUSINESS_UNIT = (:businessUnit) \n");
+        sb.append(" FROM CA_APPROVALS \n");
+        sb.append(" WHERE CA_TYPE = (:caType) \n");
+        sb.append(" AND GROUP_ID = (:groupId) \n");
+        sb.append(" AND BUSINESS_UNIT = (:businessUnit) \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
