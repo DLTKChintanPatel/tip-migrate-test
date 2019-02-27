@@ -11,13 +11,13 @@ import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
 
 
-public class SM_REQN_1762 extends ApplicationKeywords {
+public class SM_REQN_1762_CompletedNC extends ApplicationKeywords {
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
 	Nonconformance nonconformance;
 	
-	public SM_REQN_1762(BaseClass obj) 
+	public SM_REQN_1762_CompletedNC(BaseClass obj) 
 	{
 		super(obj);
 		this.obj=obj;
