@@ -42,6 +42,22 @@ public class Nonconformance extends ApplicationKeywords {
 	private static final String sietcode="Getting the value #xpath=//select[@id='siteCode' and @disabled='disabled']";
 	private static final String CreateNC_popupOkBtn = "Create NC Ok button#xpath=//div[@id='NcTypeSelect']//h5[text()='Please Select an NC Type']/parent::div/../div[@class='modal-footer']//button[text()='Ok']";
 	private static final String saveButton = "Button Save#xpath=//button[@title='Save' and @class='btn']";
+	public  static final String nc_Popup_Ok_Button = "Ok button#xpath=//div[@id='NcTypeSelect']//h5[text()='Please Select an NC Type']/parent::div/../div[@class='modal-footer']/button[text()='Ok']";
+	private static final String droplocation = "Drop location#xpath=//div[@class='tipitem ng-pristine ng-untouched ng-valid ng-isolate-scope ui-sortable ng-not-empty']";
+	private static final String Processcode = "Process code#xpath=//div[@class='col-sm-12 has-feedback']/label[text()='Process Code']";
+	private static final String Saveconfiguration_btn = "Saveconfiguration_btn#xpath=//button[text()='Save Configuration']";
+	private static final String Save_btn = "Save button in pop up#xpath=//div[text()='Yes']//parent::button[@data-dismiss='modal']";
+	private static final String location = "location#xpath=//div[@class='tipitem margin-betn-divs ng-pristine ng-untouched ng-valid ng-isolate-scope ui-sortable ng-not-empty'][1]";
+	private static final String lockIcon = "lock icon#xpath=//label[text()='PO Number']//parent::div[@class='col-sm-12 has-feedback']//child::div[@class='ng-scope']//child::i[@title='Locked - Locked Parameter']";
+	private static final String New_NC_btn = "New button in NonConfirmance#xpath=//i[@class='glyphicon glyphicon-plus noMargin']//parent::button[@class='btn ng-scope']";
+	private static final String NC_tytpe = "NC type in NonConfirmance#xpath=//table//tbody//tr//td[text()='VR']";
+	private static final String OK_btn = "OK button in NonConfirmance#xpath=//button[@ng-click='vm.ncTypeSelectCancelClick()']//following-sibling::button[text()='Ok']";
+	private static final String Releasenumber_txt = "Release number field value in NonConfirmance#xpath=//input[@id='releaseNum']";
+	private static final String POnumberField_DotsIcon = "PO number field dots icon in NonConfirmance#xpath=//label[text()='PO Number']//parent::div[@class='col-sm-12 has-feedback']//span[@style='pointer-events: auto;cursor:pointer;left: calc(100% - 46px)']//i[@class='fa fa-ellipsis-v']";
+	private static final String Query_btn = "Query button  in NonConfirmance#xpath=//div[@id='poNumberQuery']//button[@title='Query']";
+	private static final String Po_number = "PONumber in Find Po Numberpopup#xpath=//table//tbody//tr//td[text()='18551']";
+	private static final String OK_btn_FindPO = "OK button  in  Find Po Numberpopup#xpath=//div[@id='poNumberQuery']//button[@title='Ok']";
+	private static final String Save_NC_btn = "Save button in NonConfirmance#xpath=//i[@class='glyphicon glyphicon-ok noMargin']//parent::button[@class='btn ng-scope']";
 	
 	
 	String Nc_number;
@@ -1299,6 +1315,254 @@ public void supplierValue() {
 		e.printStackTrace();
 	}
 }
+
+public void	CreateNewNC_VerifyNCType(String ExpectedNCType){
+	try {
+		
+		if(isElementPresent(New_NC_btn)){
+			clickOn(New_NC_btn);
+			testStepPassed("Click on New NC button is  performed");
+			waitForElement(NC_tytpe);
+			clickOn(NC_tytpe);
+			String NCType = getText(NC_tytpe);
+			
+			if(NCType.equals(ExpectedNCType)) {
+				 testStepPassed("Sucessfully verified the NCType "+NCType);
+			 }
+			 else {
+				 testStepFailed("Expected NCType is not displayed "+NCType);
+			 }
+			
+			clickOnSpecialElement(OK_btn);
+		}
+		
+			else {
+				testStepFailed("Click on New NC button is Failed");
+			}
+		}catch (Exception e) {
+			e.printStackTrace();
+		}
+
+}
+
+public void typeInSummaryBox(String id, String fieldValue){
+	String summaryBox = "Summary textBox#xpath=//textarea[@id='"+id+"']";
+	try {
+		typeIn(summaryBox, fieldValue);
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+	}
+	
+}
+
+public void clickOnNcPopupOkButton(){
+	
+	try {
+		clickOn(nc_Popup_Ok_Button);
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+	}
+	
+}
+
+public void insertOrDeleteButton(String action) {
+	try {
+		String btn_deleteYes = "Delete Yes#xpath=//span[text()='Yes']";
+		String addDeleteButton = "Add Button#xpath=//span[@class='glyphicon glyphicon-"+action+"']";
+		clickOn(addDeleteButton);
+		if(action.equalsIgnoreCase("minus")) {
+			clickOn(btn_deleteYes);
+		}else {
+			writeToLogFile("INFO", "Inserted Row");
+		}
+	}
+	catch (Exception e) {
+		e.printStackTrace();
+	}		
+}
+
+public void NC_clickonTabs(String tab) {
+	try {
+	
+		String tabname="Tab Text#xpath=//a[@title='"+tab+"']";
+			if(isElementPresent(tabname)) {
+		clickOnSpecialElement(tabname);
+		testStepPassed(tabname+"tab is present");
+	}
+		else {
+			testStepFailed(tabname+"tab is not present");
+		}
+	}catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+public void DragandDrop() {
+	try {
+	
+	
+	if(isElementPresent(Processcode)) {
+		dragAndDrop(Processcode, droplocation);
+		testStepPassed("Drag and drop performed");
+	}
+		else {
+			testStepFailed("Drag and drop not performed");
+		}
+	}catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+public void SaveConfigurationButton() {
+	try {
+	
+	
+	if(isElementPresent(Saveconfiguration_btn)) {
+		clickOnSpecialElement(Saveconfiguration_btn);
+		//clickOn(Saveconfiguration_btn);
+		testStepPassed("Button is present");
+	}
+		else {
+			testStepFailed("Button is not present");
+		}
+	}catch (Exception e) {
+		e.printStackTrace();
+	}
+
+}
+
+public void VerifyElement() {
+	 try {
+		 if(isElementPresent(Processcode)) {
+			 testStepFailed("Verification Sucessfull");
+		 }
+		 else {
+			 testStepFailed("Verification Un-Sucessfull");
+		 }
+	 }
+	 catch(Exception e) {
+		e.printStackTrace();
+	 }
+		
+	}
+
+public void clickOnNCPopupSaveBtn(){
+	
+	try {
+		if(isElementPresent(Save_btn)) {
+		clickOn(Save_btn);
+		testStepPassed("Sucessfully clicked on save btn in pop up");
+	}
+		else {
+			testStepFailed("Faile dto click on save button in pop up");
+		}
+	}
+	
+	catch(Exception e) {
+		e.printStackTrace();
+	}
+	
+}
+
+
+public void DragandDropRevert() {
+	try {
+	
+	
+	if(isElementPresent(Processcode)) {
+		dragAndDrop(Processcode, location);
+		testStepPassed("Drag and drop performed");
+	}
+		else {
+			testStepFailed("Drag and drop not performed");
+		}
+	}catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+public void LockIconstatus() {
+	//	getAttributeValue(lockIcon,class);
+		String LockIcon_status=getAttributeValue(lockIcon,"class");
+		if(LockIcon_status.contains("inactive")) {
+			testStepInfo("PO Number field Lock icon status is Inactive");
+		}
+		else {
+			clickOn(lockIcon);
+			SaveConfigurationButton();
+		}
+	}
+
+public void CreateNewNC() {
+
+	try {
+		if(isElementPresent(New_NC_btn)){
+			clickOn(New_NC_btn);
+			testStepPassed("Click on New NC button is  performed");
+			waitForElement(NC_tytpe);
+			clickOn(NC_tytpe);
+			clickOnSpecialElement(OK_btn);
+		}
+			else {
+				testStepFailed("Click on New NC button is Failed");
+			}
+		}catch (Exception e) {
+			e.printStackTrace();
+		}
+	
+}
+
+public void SelectPONumber() {
+	clickOn(POnumberField_DotsIcon);
+	clickOn(Query_btn);
+	clickOn(Po_number);
+	clickOn(OK_btn_FindPO);
+//	clickOn(Save_NC_btn);
+	
+	
+}
+
+public void ReleaseNumberValidation() {
+	try {
+		
+
+	String releasenumber =getAttributeValue(Releasenumber_txt, "value");
+	int Releasenum=Integer.parseInt(releasenumber);
+	 if(Releasenum==0) {
+	    testStepPassed("The Default value in release number field is "+Releasenum);
+	 }
+	 else {
+		testStepFailed("The Default value in release number field is "+Releasenum);
+	 }
+}
+	catch(Exception e) {
+     e.printStackTrace();
+}
+}
+
+
+public void LockPoNumberField() {
+	//	getAttributeValue(lockIcon,class);
+		String LockIcon_status=getAttributeValue(lockIcon,"class");
+		if(LockIcon_status.contains("inactive")) {
+			clickOn(lockIcon);
+			
+			testStepInfo("PO Number field is locked");
+		}
+		else if(LockIcon_status.contains("active")) {
+			
+			
+			testStepInfo("PO Number field is locked");
+		}
+		else {
+			testStepFailed("Test Step Failed:: Po Number field is not there");
+			
+		}
+	}
+
+
 
 }
 

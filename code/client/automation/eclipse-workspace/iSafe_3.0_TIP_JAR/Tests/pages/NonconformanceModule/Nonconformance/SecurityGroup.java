@@ -1,0 +1,41 @@
+package pages.NonconformanceModule.Nonconformance;
+
+
+import baseClass.BaseClass;
+import iSAFE.ApplicationKeywords;
+
+public class SecurityGroup extends ApplicationKeywords{
+
+	
+	public SecurityGroup(BaseClass obj) {
+		super(obj);
+
+	}
+
+private static final String Securitygroup_txt ="Security group textbox#xpath=//div[@class='equal-margin has-feedback']//label[@title='Security Group']//following-sibling::input[@type='text']";
+private static final String ok_btn ="Ok button in security group#xpath=//button[text()='Ok']";
+private static final String NCTypeRel_tab ="NC Type Relation tab in security group#xpath=//a[@title='NC Type Relation']";
+private static final String NcTypeRelation_Checkbox ="check box in NC Type Relation tab in security group#xpath=//table//tbody[@role='presentation']//tr[@aria-rowindex='1']//td[@aria-colindex='3']/div";
+
+public void TypeInSecurityGroup(String Securitygroup) {
+	typeIn(Securitygroup_txt,Securitygroup);
+	clickOn(ok_btn);
+}
+
+public void CreateNC_TypeRelation() {
+	if(isElementPresent(NCTypeRel_tab)) {
+	clickOn(NCTypeRel_tab);
+	testStepPassed("Successfully clicked on NC Type relation tab");
+	}
+	else {
+		testStepFailed("Failed to click on NC Type Relation tab");
+	}
+}
+
+public void CheckboxInNCTypeRelation(String rowindex,String ColIndex) {
+	
+	String NcTypeRelation_Checkbox= "check box in NC Type Relation tab in security group//table//tbody[@role='presentation']//tr[@aria-rowindex='"+rowindex+"']//td[@aria-colindex='"+ColIndex+"']/div";
+    clickOn(NcTypeRelation_Checkbox);
+}
+
+}
