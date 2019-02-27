@@ -1,0 +1,52 @@
+<div class="modal" id="maintenanceDetails" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].MAINTENANCE_DETAILS}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6">
+                        <tipgrid
+                            gridcontainer="vm.maintenanceDetailsUpperGridContainer"
+                            gridconfig="vm.maintenanceDetailsUpperGridConfig"
+                            results="vm.maintenanceDetailsUpperGridData">
+                        </tipgrid>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <tipgrid
+                            gridcontainer="vm.maintenanceDetailsMiddleGridContainer"
+                            gridconfig="vm.maintenanceDetailsMiddleGridConfig"
+                            results="vm.maintenanceDetailsMiddleGridData">
+                        </tipgrid>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <tipgrid
+                            gridcontainer="vm.maintenanceDetailsLowerGridContainer"
+                            gridconfig="vm.maintenanceDetailsLowerGridConfig"
+                            results="vm.maintenanceDetailsLowerGridData"
+                            lang="vm.vari[0]"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridContainer]"
+                            securitygroups="vm.securityGroups"
+                            savestate="vm.saveGridConfigOkClick"
+                            deletestate="vm.onGridConfigDeleteClick"
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+                <div class="row"> 
+                    <div class="col-sm-12">
+                        <div class="text-center">
+                            <button type="button" class="btn btn-md btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button> 
+                            <button type="button" class="btn btn-md btn-primary" ng-click="vm.saveData()">{{vm.vari[0].SAVE}}</button> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

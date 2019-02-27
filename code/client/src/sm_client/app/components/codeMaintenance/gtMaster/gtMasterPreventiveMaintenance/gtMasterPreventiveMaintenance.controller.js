@@ -1,10 +1,10 @@
-// LINT_TAG 6938F2745A97E6EE2FB258DCE2FFFB4C1E16480BE0CB320F0AD9BDD0D55306B4
+// LINT_TAG AF4E61933E6C3DDE2C7AE51EBDDFE105BC5A8ABAD90EAB1E64338601B674F5D7
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
-
+import {openMaintenanceDetails} from '../../../gageAndTool/common/maintenanceDetails/maintenanceDetails.controller';
 class GTMasterPreventiveMaintenanceController extends GTMasterController {
     constructor(gtMasterPreventiveMaintenanceService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, gtmasterservice) {
         super(gtMasterPreventiveMaintenanceService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope)
@@ -203,6 +203,10 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
              
         ]
         return columns;
+    }
+
+    showMaintenanceDetails(controller){
+        openMaintenanceDetails(controller, controller.domain.PrevcurrentSelectedRecord);
     }
 
 }

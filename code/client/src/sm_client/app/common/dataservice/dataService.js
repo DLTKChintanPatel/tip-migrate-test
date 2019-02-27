@@ -1,4 +1,4 @@
-// LINT_TAG 41F1D710D91DCC3A8EBD4B2CFAA30FB7AAAE1C9C61D3ABEA717D9CBC94B597AD
+// LINT_TAG 277446026C8FB7FEB6D8E66CA6465AB1307C4BB5C80DC60F1A822330BFF5EEF3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6627,7 +6627,13 @@ class DataService {
        return this.doPut('dm/validateFiles', params); 
     }
 
+    getMaintenanceDetailsHistoryList(params){
+        return this.doPut('gt/getMaintenanceDetails', params);
+    }
 
+    saveOrUpdateGtIntervalResult(params){
+        return this.doPut('gt/saveOrUpdateMaintenanceDetails', params);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
