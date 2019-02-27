@@ -1,4 +1,4 @@
-// LINT_TAG 116AB7941B892E4E67DF86A4440ABF2329F0E8338F3CF3BDAFD46CCAD07D11B8
+// LINT_TAG D6631740F626B701943D6F554E27D33FD2FCC5A708E83C17FDA36C78BE6CFEB4
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../../riParameters.controller';
@@ -29,7 +29,7 @@ class AutomaticSamplingController extends RiParametersController {
     }
 
     loadOptions() {
-        this.riInitAutoLevelOptions = angular.copy(this.domain.methodList.map(method => method.planCode));
+        this.riInitAutoLevelOptions = angular.copy(this.domain.inspectionLevelList.filter(level => level.planCode == 'AUTO').map(level => level.inspectionLevel));
         this.z14InitSampLvlOptions = ['Z14R', 'Z14N', 'Z14T'];
         // Filter inspection level with '1916...' #WR-VI-35484-0073.03
         this.initMinorSampLvl1916Options = angular.copy(this.domain.inspectionLevelList.filter(level => level.planCode == '1916').map(level => level.inspectionLevel));
