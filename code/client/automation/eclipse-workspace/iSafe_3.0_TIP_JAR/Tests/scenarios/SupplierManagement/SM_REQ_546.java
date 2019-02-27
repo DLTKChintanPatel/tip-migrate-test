@@ -14,9 +14,8 @@ public class SM_REQ_546 extends ApplicationKeywords {
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
-	Setup setup;
+	
 	SupplierManagement supplierManagement;
-	GeneralTabPage gt;
 	PartStatus partstatus;
 
 	public SM_REQ_546(BaseClass obj) {
@@ -29,9 +28,7 @@ public class SM_REQ_546 extends ApplicationKeywords {
 	public void tC_SM_REQ_546() {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
-		setup = new Setup(obj);
 		supplierManagement =new SupplierManagement(obj);
-		gt = new GeneralTabPage(obj);
 		partstatus = new PartStatus(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 //		String suppilerName = retrieve("SuppilerName");
@@ -62,7 +59,7 @@ public class SM_REQ_546 extends ApplicationKeywords {
 		
 		
 		
-		if (accessControl.testFailure || setup.testFailure || supplierManagement.testFailure) {
+		if (accessControl.testFailure || obj.testFailure || supplierManagement.testFailure || partstatus.testFailure) {
 			this.testFailure = true;
 		}
 

@@ -14,9 +14,7 @@ public class SM_REQ_547 extends ApplicationKeywords {
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
-	Setup setup;
 	SupplierManagement supplierManagement;
-	GeneralTabPage gt;
 	PartStatus partstatus;
 
 	public SM_REQ_547(BaseClass obj) {
@@ -29,9 +27,7 @@ public class SM_REQ_547 extends ApplicationKeywords {
 	public void tC_SM_REQ_547() {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
-		setup = new Setup(obj);
 		supplierManagement =new SupplierManagement(obj);
-		gt = new GeneralTabPage(obj);
 		partstatus = new PartStatus(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String suppilerName = retrieve("SuppilerName");
@@ -42,7 +38,7 @@ public class SM_REQ_547 extends ApplicationKeywords {
 		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
-		waitTime(20);
+		waitTime(5);
 		clickOnButton("Find");
 		waitLoadingSpinExist();
 		clickOnTab("Part Status");
@@ -59,9 +55,9 @@ public class SM_REQ_547 extends ApplicationKeywords {
 		supplierManagement.insertOrDeleteButton("minus");
 		supplierManagement.deleteYesNo("Yes");
 		waitTime(10);
-		
-		
-		if (accessControl.testFailure || setup.testFailure || supplierManagement.testFailure) {
+
+
+		if (accessControl.testFailure || obj.testFailure || supplierManagement.testFailure || partstatus.testFailure) {
 			this.testFailure = true;
 		}
 
