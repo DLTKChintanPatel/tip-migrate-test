@@ -435,6 +435,18 @@ public class ItemDAO extends BaseDAO {
         GItemMaster gItemMaster = (GItemMaster) cr.uniqueResult();
         return gItemMaster;
     }
+    
+    @Transactional
+    public GItemMaster getItemMaster(String partNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GItemMaster.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        cr.add(Restrictions.eq("RStatus", "A"));
+
+        GItemMaster gItemMaster = (GItemMaster) cr.uniqueResult();
+        return gItemMaster;
+    }
 
     @Transactional
     public void updateItemMaster(GItemMaster itemMaster) throws Exception  {

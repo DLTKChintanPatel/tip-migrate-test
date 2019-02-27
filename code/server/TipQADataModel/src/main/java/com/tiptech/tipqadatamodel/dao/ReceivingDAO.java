@@ -1897,6 +1897,69 @@ public class ReceivingDAO extends BaseDAO {
 
         return response;
     }
+    
+    @Transactional
+    public List<RiTransact> getRiTransactListByLotCode(String lotCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiTransact> criteria = builder.createQuery(RiTransact.class);
+        Root<RiTransact> root = criteria.from(RiTransact.class);
+        criteria.select(root).where(
+                builder.equal(root.get("businessUnit"), businessUnit),
+                builder.equal(root.get("lotCode"), lotCode),
+                builder.equal(root.get("RStatus"), "A"));
+        criteria.select(root).orderBy(
+                builder.asc(root.get("beginningSn"))
+        );
+        List<RiTransact> response = session.createQuery(criteria).getResultList();
+
+        return response;
+    }
+    
+    @Transactional
+    public List<RiTransact> getRiTransactListByTraceCode(String traceCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiTransact> criteria = builder.createQuery(RiTransact.class);
+        Root<RiTransact> root = criteria.from(RiTransact.class);
+        criteria.select(root).where(
+                builder.equal(root.get("businessUnit"), businessUnit),
+                builder.equal(root.get("traceCode"), traceCode),
+                builder.equal(root.get("RStatus"), "A"));
+        List<RiTransact> response = session.createQuery(criteria).getResultList();
+
+        return response;
+    }
+    
+    @Transactional
+    public List<RiTransact> getRiTransactListByDateCode(String dateCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiTransact> criteria = builder.createQuery(RiTransact.class);
+        Root<RiTransact> root = criteria.from(RiTransact.class);
+        criteria.select(root).where(
+                builder.equal(root.get("businessUnit"), businessUnit),
+                builder.equal(root.get("dateCode"), dateCode),
+                builder.equal(root.get("RStatus"), "A"));
+        List<RiTransact> response = session.createQuery(criteria).getResultList();
+
+        return response;
+    }
+    
+    @Transactional
+    public List<RiTransact> getRiTransactListByHeatCode(String heatCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiTransact> criteria = builder.createQuery(RiTransact.class);
+        Root<RiTransact> root = criteria.from(RiTransact.class);
+        criteria.select(root).where(
+                builder.equal(root.get("businessUnit"), businessUnit),
+                builder.equal(root.get("heatCode"), heatCode),
+                builder.equal(root.get("RStatus"), "A"));
+        List<RiTransact> response = session.createQuery(criteria).getResultList();
+
+        return response;
+    }
 
     @Transactional
     public List<RiTransact> getRiTransactForList(String partNum, List<String> buList, String receiverNum, List<String> serialNums) {

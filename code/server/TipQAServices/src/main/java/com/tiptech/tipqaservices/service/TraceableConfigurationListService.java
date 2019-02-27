@@ -2,6 +2,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
@@ -9,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
@@ -24,6 +26,8 @@ import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
@@ -46,10 +50,12 @@ import com.tiptech.tipqadatamodel.dto.TraceableIndenturedViewRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.SnBOMResponse;
 import com.tiptech.tipqaservices.dto.SnBOMResponseListDTO;
 import com.tiptech.tipqaservices.dto.SnBomLowerRequestDTO;
+import com.tiptech.tipqaservices.dto.StandaloneTcCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMLowerRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMLowerResponseDTO;
 import com.tiptech.tipqaservices.dto.TcBOMUpperRequestDTO;
@@ -191,6 +197,9 @@ public class TraceableConfigurationListService {
 
     @Autowired
     private SnSetupDAO snSetUpDAO;
+    
+    @Autowired
+    private ReceivingDAO receivingDAO;
 
    
        public UpdateSnUpperLevelResponseDTO updateSnUpperLevel(UpdateSnUpperLevelRequestDTO requestDTO) throws Exception {
@@ -2096,4 +2105,277 @@ public class TraceableConfigurationListService {
         response.setSnBOMUpperList(itemDAO.getsnBomUpperLevelHist(req.getUlsn(), buList));
         return response;
     }
+    
+    
+    public TcCreateResponseDTO createTraceableStandAloneConfiguration(StandaloneTcCreateRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
+        TcCreateResponseDTO responseDTO = new TcCreateResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
+        List<SnBomLower> bomLowerList = new ArrayList<>();
+        SnBomUpper bomUpperLevel = null;
+        responseDTO.setAskToContinue(false);
+        Date now = dateUtils.getCurrentDBDate();
+
+        SnSetup snSetup = snSetupDAO.getSnSetup(requestDTO.getBusinessUnit());
+
+        //Validate Traceable Configuration
+        String errorMessage = validateStandAloneTcCreate( requestDTO, responseDTO, snSetup, buList );
+        if (!isNullorEmpty(errorMessage)) {
+            responseDTO.setMessage(errorMessage);
+            return responseDTO;
+        }
+
+//        List<String> serialNumberList = requestDTO.getSerialNumberList();
+        List<SnUpperLevel> snUpperLevelList = new ArrayList<>();
+        AssignedSerialNumberForWorkOrderResponseDTO assignedSerials = new AssignedSerialNumberForWorkOrderResponseDTO();
+
+        if ("T".equals(requestDTO.getUseTraceBom())) {
+
+            bomUpperLevel = itemDAO.getsnBomUpperLevel(requestDTO.getUlPartNumber(), requestDTO.getWorkOrder(), requestDTO.getBusinessUnit());
+            if (bomUpperLevel == null) {
+                bomUpperLevel = itemDAO.getsnBomUpperLevel(requestDTO.getUlPartNumber(), "N/A", requestDTO.getBusinessUnit());
+            }
+//            if ((bomUpperLevel == null) && ("T".equals(snSetup.getUseAllRevsWhenUsingBom()) && (!requestDTO.isSkipBomUpperLevelValidation()))) {
+//                // return the responseDTO and ask for continue.
+//                responseDTO.setAskToContinue(true);
+//                responseDTO.setMessage("NO_TRACEABLE_BOM_FOR_PN");
+//                return responseDTO;
+//            }
+            if (bomUpperLevel != null) {
+                bomLowerList = itemDAO.getsnBomLowerList(requestDTO.getBusinessUnit(), bomUpperLevel.getUlsn(), bomUpperLevel.getUlRev());
+            }
+        }
+//        if (!serialNumberList.isEmpty()) {
+//            for (int i = 0; i < serialNumberList.size(); i++) {
+//                boolean success = false;
+//                SnUpperLevel snUpperLevel = new SnUpperLevel();
+//                this.initSnUpperLevel(requestDTO, snUpperLevel, serialNumberList.get(i));
+//                snUpperLevel.setDateModified(now);
+//                snUpperLevel.setWhoModified(requestDTO.getLoginId());
+//                if (bomUpperLevel != null) {
+//                    snUpperLevel.setUlBomRev(bomUpperLevel.getUlRev());
+//                    snUpperLevel.setUlPartRev(bomUpperLevel.getUlPartRev());
+//                } else {
+//                    snUpperLevel.setUlBomRev(BigDecimal.ZERO);
+//                    snUpperLevel.setUlPartRev("N/A");
+//                }
+//
+//                success = snUpperLevelDAO.saveOrUpdateSnUpperLevel(snUpperLevel);
+//                if (success && !requestDTO.isOnlyCreateSNUpper()) {
+//                    //Create SnLowerLevel if BOMLover exist
+//                    if (bomLowerList.size() > 0) {
+//                        SnLowerLevel snLowerLevel = null;
+//                        for (SnBomLower bomLower : bomLowerList) {
+//                            snLowerLevel = new SnLowerLevel();
+//                            BeanUtils.copyProperties(snLowerLevel, bomLower);
+//                            snLowerLevel.setLlsn(0);
+//                            snLowerLevel.setLlUlsn(snUpperLevel.getUlsn());
+//                            snLowerLevel.setUlRev(snUpperLevel.getUlRev());
+//                            snLowerLevel.setLlPartRevision(bomLower.getLlPnRev());
+//                            snLowerLevel.setUidConfirmed("F");
+//                            snLowerLevel.setAllowRevDifference("F");
+//                            snLowerLevel.setWhoModified(requestDTO.getLoginId());
+//                            snLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
+//                            snLowerLevel.setQaConfirmed("F");
+//                            snLowerLevel.setTotalQuantity(snLowerLevel.getLlQuantity().multiply(snUpperLevel.getUlQuantity()));
+//                            itemDAO.saveSnLowerLevel(snLowerLevel);
+//                        }
+//                    }
+//                    snUpperLevelList.add(snUpperLevel);
+//                }
+//            }
+//            assignedSerials = gSerialAssignDAO.getAssignedSerialNumberForWO(buList, requestDTO.getBusinessUnit(), requestDTO.getWorkOrder());
+//        }
+
+        responseDTO.setSnUpperLevelList(snUpperLevelList);
+        responseDTO.setAssignedSerialNumberList(assignedSerials.getAssignedSerialNumberList());
+        return responseDTO;
+
+    }
+
+    private String validateStandAloneTcCreate(StandaloneTcCreateRequestDTO requestDTO, TcCreateResponseDTO response, SnSetup snSetup, List<String> buList) throws SQLException, JsonProcessingException {
+        String errorMessage = "";
+        String businessUnit = requestDTO.getBusinessUnit();
+        List<String> businessUnitList = buList;
+
+        if(snSetup.getPnValidate().equals("V") && snSetup.getPnValidate().equals("L")){
+            GItemMaster itemMaster = itemDAO.getItemMaster(requestDTO.getUlPartNumber(), businessUnit);
+            if(isNull(itemMaster)){
+                if(snSetup.getPnValidate().equals("V")){
+                    errorMessage = "INVALID_TC_PN";
+                }
+                else{
+                    errorMessage = "YES_NO_TC_PN";
+                }
+                return errorMessage;
+            }
+        }
+        
+        if(!isNullorEmpty(requestDTO.getWorkOrder())){
+            GWorkOrders wo = workOrderDAO.getGWorkOrder(errorMessage, businessUnitList);
+            if(!isNull(wo)){
+                if(!wo.getPartNumber().equals(requestDTO.getUlPartNumber())){
+                    errorMessage = "INVALID_WO_PN_COMBINATION";
+                    return errorMessage;
+                }
+            }
+        }
+        
+        if(!isNullorEmpty(requestDTO.getUlReceiverNumber())){
+            RiRecord riRec = receivingDAO.getRiRecord(businessUnit, 0L, requestDTO.getUlReceiverNumber());
+            if(!isNull(riRec)){
+                if(!riRec.getPartNumber().equals(requestDTO.getUlPartNumber())){
+                    errorMessage = "INVALID_RECIVER_PN_COMBINATION";
+                    return errorMessage;
+                }
+            }
+        }
+        else{
+            if(!isNullorEmpty(requestDTO.getUlLotCode()) && (snSetup.getLotCodeValidate().equals("V") || snSetup.getLotCodeValidate().equals("L"))){
+                List<RiTransact> riTransactList = receivingDAO.getRiTransactListByLotCode(requestDTO.getUlLotCode(), businessUnit);
+                if(!riTransactList.isEmpty()){
+                    boolean isPnMatchFound = false;
+                    for(int i=0; i< riTransactList.size()&& !isPnMatchFound; i++){
+                        if(requestDTO.getUlPartNumber().equals(riTransactList.get(i).getPartNumber())){
+                            isPnMatchFound = true;
+                        }
+                    }
+                    if(!isPnMatchFound){
+                        if(snSetup.getLotCodeValidate().equals("V")){
+                             errorMessage = "INVALID_RECIVER_PN_LOT_CODE_COMBINATION"; //CONFIRM-UM-0006
+                        }else {
+                             errorMessage = "YES_NO_RECIVER_PN_LOT_CODE_COMBINATION"; //CONFIRM-UM-0010
+                        }
+                       
+                        return errorMessage;
+                    }
+                }
+                else{
+                    if(snSetup.getLotCodeValidate().equals("V")){
+                        errorMessage = "INVALID_RECEIVER_LOT_CODE"; //CONFIRM-UM-0005
+                    }
+                    else{
+                        errorMessage = "YES_NO_RECEIVER_LOT_CODE"; //CONFIRM-UM-0009
+                    }
+                    return errorMessage;
+                }
+            }
+            
+            if(!isNullorEmpty(requestDTO.getUlTraceCode()) && (snSetup.getTraceCodeValidate().equals("V") || snSetup.getTraceCodeValidate().equals("L"))){
+                List<RiTransact> riTransactList = receivingDAO.getRiTransactListByTraceCode(requestDTO.getUlTraceCode(), businessUnit);
+                if(!riTransactList.isEmpty()){
+                    boolean isPnMatchFound = false;
+                    for(int i=0; i< riTransactList.size()&& !isPnMatchFound; i++){
+                        if(requestDTO.getUlPartNumber().equals(riTransactList.get(i).getPartNumber())){
+                            isPnMatchFound = true;
+                        }
+                    }
+                    if(!isPnMatchFound){
+                        if(snSetup.getTraceCodeValidate().equals("V")){
+                             errorMessage = "INVALID_RECIVER_PN_TRACE_CODE_COMBINATION"; //CONFIRM-UM-0006
+                        }else {
+                             errorMessage = "YES_NO_RECIVER_PN_TRACE_CODE_COMBINATION"; //CONFIRM-UM-0010
+                        }
+                       
+                        return errorMessage;
+                    }
+                }
+                else{
+                    if(snSetup.getTraceCodeValidate().equals("V")){
+                        errorMessage = "INVALID_RECEIVER_TRACE_CODE"; //CONFIRM-UM-0005
+                    }
+                    else{
+                        errorMessage = "YES_NO_RECEIVER_TRACE_CODE"; //CONFIRM-UM-0009
+                    }
+                    return errorMessage;
+                }
+            }
+            
+            if(!isNullorEmpty(requestDTO.getUlHeatCode()) && (snSetup.getHeatCodeValidate().equals("V") || snSetup.getHeatCodeValidate().equals("L"))){
+                List<RiTransact> riTransactList = receivingDAO.getRiTransactListByHeatCode(requestDTO.getUlHeatCode(), businessUnit);
+                if(!riTransactList.isEmpty()){
+                    boolean isPnMatchFound = false;
+                    for(int i=0; i< riTransactList.size()&& !isPnMatchFound; i++){
+                        if(requestDTO.getUlPartNumber().equals(riTransactList.get(i).getPartNumber())){
+                            isPnMatchFound = true;
+                        }
+                    }
+                    if(!isPnMatchFound){
+                        if(snSetup.getHeatCodeValidate().equals("V")){
+                             errorMessage = "INVALID_RECIVER_PN_HEAT_CODE_COMBINATION"; //CONFIRM-UM-0006
+                        }else {
+                             errorMessage = "YES_NO_RECIVER_PN_HEAT_CODE_COMBINATION"; //CONFIRM-UM-0010
+                        }
+                       
+                        return errorMessage;
+                    }
+                }
+                else{
+                    if(snSetup.getHeatCodeValidate().equals("V")){
+                        errorMessage = "INVALID_RECEIVER_HEAT_CODE"; //CONFIRM-UM-0005
+                    }
+                    else{
+                        errorMessage = "YES_NO_RECEIVER_HEAT_CODE"; //CONFIRM-UM-0009
+                    }
+                    return errorMessage;
+                }
+            }
+            
+            if(!isNullorEmpty(requestDTO.getUlDateCode()) && (snSetup.getDateCodeValidate().equals("V") || snSetup.getDateCodeValidate().equals("L"))){
+                List<RiTransact> riTransactList = receivingDAO.getRiTransactListByDateCode(requestDTO.getUlDateCode(), businessUnit);
+                if(!riTransactList.isEmpty()){
+                    boolean isPnMatchFound = false;
+                    for(int i=0; i< riTransactList.size()&& !isPnMatchFound; i++){
+                        if(requestDTO.getUlPartNumber().equals(riTransactList.get(i).getPartNumber())){
+                            isPnMatchFound = true;
+                        }
+                    }
+                    if(!isPnMatchFound){
+                        if(snSetup.getDateCodeValidate().equals("V")){
+                             errorMessage = "INVALID_RECIVER_PN_DATE_CODE_COMBINATION"; //CONFIRM-UM-0006
+                        }else {
+                             errorMessage = "YES_NO_RECIVER_PN_DATE_CODE_COMBINATION"; //CONFIRM-UM-0010
+                        }
+                       
+                        return errorMessage;
+                    }
+                }
+                else{
+                    if(snSetup.getDateCodeValidate().equals("V")){
+                        errorMessage = "INVALID_RECEIVER_DATE_CODE"; //CONFIRM-UM-0005
+                    }
+                    else{
+                        errorMessage = "YES_NO_RECEIVER_DATE_CODE"; //CONFIRM-UM-0009
+                    }
+                    return errorMessage;
+                }
+            }
+            
+        }
+        
+        if(isNullorEmpty(requestDTO.getWorkOrder()) && isNullorEmpty(requestDTO.getUlReceiverNumber())){
+            if(!isNull(snSetup.getSubstWorkOrder())){
+                requestDTO.setWorkOrder(snSetup.getSubstWorkOrder());
+            }
+            else{
+                requestDTO.setWorkOrder("N/A");
+            }
+        }
+        List<SnUpperLevel> snUpperList = null;
+        if(isNullorEmpty(requestDTO.getUlSerialNumber())){
+            snUpperList = snUpperLevelDAO.getSnUpperLevelByTraceability(requestDTO.getWorkOrder(), requestDTO.getUlReceiverNumber(), requestDTO.getUlLotCode(), requestDTO.getUlHeatCode(), requestDTO.getUlDateCode(), requestDTO.getUlTraceCode(), businessUnit, null, null);
+            if(snUpperList != null && snUpperList.size() > 0){
+                errorMessage = "DUPLICATE_NON_SERIALIZED_TC_RECORD_EXIST"; //PREVENT-UM-0012
+            }
+        }
+        else{
+            snUpperList = snUpperLevelDAO.getSnUpperLevelByTraceability(null, null, null, null, null, null, businessUnit, requestDTO.getUlPartNumber(), requestDTO.getUlSerialNumber());
+            if(snUpperList != null && snUpperList.size() > 0){
+                errorMessage = "DUPLICATE_SERIALIZED_TC_RECORD_EXIST"; //PREVENT-UM-0013
+            }
+        }
+        
+        
+        return errorMessage;
+    }
+
 }

@@ -9,13 +9,16 @@ import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.LowerLevelAuditTrailDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelAuditTrailDTO;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -122,5 +125,35 @@ public class SnUpperLevelDAO extends BaseDAO {
             session.close();
         }
         return success;
+    }
+    
+     public List<SnUpperLevel> getSnUpperLevelByTraceability(String workOrder, String receiverNumber, String lotCode, String heatCode, String dateCode, String traceCode, String businessUnit, String partNumber, String serialNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnUpperLevel.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        if(!isNullorEmpty(receiverNumber)){
+            cr.add(Restrictions.eq("ulReceiverNumber", receiverNumber));
+        }
+        if(!isNullorEmpty(lotCode)){
+            cr.add(Restrictions.eq("ulLotCode", lotCode));
+        }
+        if(!isNullorEmpty(heatCode)){
+            cr.add(Restrictions.eq("ulHeatCode", heatCode));
+        }
+        if(!isNullorEmpty(dateCode)){
+            cr.add(Restrictions.eq("ulDateCode", dateCode));
+        }
+        if(!isNullorEmpty(traceCode)){
+            cr.add(Restrictions.eq("ulTraceCode", traceCode));
+        }
+        if(!isNullorEmpty(serialNumber)){
+            cr.add(Restrictions.eq("ulSerialNumber", serialNumber));
+        }
+        if(!isNullorEmpty(partNumber)){
+            cr.add(Restrictions.eq("ulPartNumber", partNumber));
+        }
+        List<SnUpperLevel> snUpperLevelList = cr.list();
+        return snUpperLevelList;
     }
 }
