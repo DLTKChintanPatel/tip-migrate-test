@@ -1,13 +1,18 @@
-// LINT_TAG 1CF2F0AE729436FC1EEE5A1A92E90E6914E9C2C5508769E67970B47E7B523FFC
+// LINT_TAG 2DA5ECD31BE4A8B5DF8C394E490D7108D78ED5F7452B0065CDAC533B7730AEE9
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import fromCustomerComponent from './fromCustomer.component';
 import fromCustomerService from './fromCustomer.svc';
-
+import customerFindForm from '../../../../../common/customerFindForm/customerFindForm';
+import contractFindForm from '../../../../../common/contractFindForm/contractFindForm';
+import stockRoomLocFindForm from '../../../../../common/stockRoomLocFindForm/stockRoomLocFindForm';
 let fromCustomer = angular.module('transferinfromcustomer', [
-        'ui.router', 'dx', 'ngSanitize', 'app.common'
+        'ui.router', 'dx', 'ngSanitize', 'app.common',
+        customerFindForm.name,
+        contractFindForm.name,
+        stockRoomLocFindForm.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

@@ -1,4 +1,4 @@
-// LINT_TAG 3CB5727203C94949BD52574D025E129510B1CD8717F9C50AE04C7B58B4E63B14
+// LINT_TAG A7032125520110A5443EF36F19BE29358B3A4D93541DFCA35689028546525F66
 'use strict';
 import $log from 'hlog';
 
@@ -16,6 +16,8 @@ class CheckInTransactionDomain {
         this.originalGridData = [];
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = 0;
+        this.gtSetup = {};
+        this.gtPwAdmin = {};
     }
 
     dumpToLog () {
