@@ -1,4 +1,4 @@
-// LINT_TAG 86B19CC8C428BD3A578D8E2AF2867EFE7CE2444F84DC8A62479F18F694BEAF09
+// LINT_TAG 33C8A075C7724050178CBB20A858F88DBFB0B7B997FBCA6E72FD220DFFDFEC7E
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1860,16 +1860,21 @@ class CaIdentificationController extends CorrectiveActionController {
 
     /** Disable and enable field based on CA type */
     setElementState(element, readOnlyValue, validateValue, forceRequired, editWoRevValue) {
-        if(readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
-            this.lookUpUIElementById[element].isReadOnly = true;
-        } else {
-            this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
+        let uiElement = this.lookUpUIElementById[element];
+        if (!uiElement) {
+            return;
         }
-        this.lookUpUIElementById[element].validationType = validateValue;
-        this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
-        this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
-        this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
-        this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+
+        if(readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
+           uiElement.isReadOnly = true;
+        } else {
+            uiElement.isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
+        }
+        uiElement.validationType = validateValue;
+        uiElement.isLocked = readOnlyValue == 'T' ? true : false;
+        uiElement.forceRequired = forceRequired == 'T' ? true : false;
+        uiElement.isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
+        uiElement.isVisible = validateValue == 'D' ? false : true;
 
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
@@ -1879,12 +1884,12 @@ class CaIdentificationController extends CorrectiveActionController {
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
                     alreadyHidden = true;
-                    this.lookUpUIElementById[element].isVisible = true;
+                    uiElement.isVisible = true;
                 }
             }
             if (!alreadyHidden) {
                 //Field is on screen, then move field to side drawer
-                let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
+                let elmentToMove = angular.copy(uiElement);
                 delete this.lookUpUIElementById[element];
                 elmentToMove.isVisible = true;
                 this.criticalView = this.criticalView.filter(function (el) { return el.id != element; });
