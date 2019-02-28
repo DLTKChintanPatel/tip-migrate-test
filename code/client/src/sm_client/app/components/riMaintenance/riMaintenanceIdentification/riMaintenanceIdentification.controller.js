@@ -1,4 +1,4 @@
-// LINT_TAG CDDD2D0989132AF821AD7147A5052EC77E37D7A8136F67F790C49BDB5C46E0D8
+// LINT_TAG 42CA5C57A111BFC6B843ED958B7AB34B4CBC3D47E7438A6B172682C1C26D4A2E
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -12,33 +12,21 @@ import {
 } from '../../grid/grid.controller';
 
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
-import {
-    openPartCriticalityFindForm
-} from '../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
-import {
-    openProjectFindForm
-} from '../../common/projectFindForm/projectFindForm.controller';
-import {
-    openContractFindForm
-} from '../../common/contractFindForm/contractFindForm.controller';
-import {
-    openFactoryFindForm
-} from '../../common/factoryFindForm/factoryFindForm.controller';
-import {
-    openProgramFindForm
-} from '../../common/programFindForm/programFindForm.controller';
-import {
-    openWarehouseFindForm
-} from '../../common/warehouseFindForm/warehouseFindForm.controller';
-import {
-    openLocationFindForm
-} from '../../common/locationFindForm/locationFindForm.controller';
-import {
-    showInfoDrilldown
-} from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
-import { 
-    openSupplierFindForm 
-} from '../../common/supplierFindForm/supplierFindForm.controller';
+import { openPartCriticalityFindForm } from '../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
+import { openProjectFindForm } from '../../common/projectFindForm/projectFindForm.controller';
+import { openContractFindForm } from '../../common/contractFindForm/contractFindForm.controller';
+import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
+import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
+import { openWarehouseFindForm } from '../../common/warehouseFindForm/warehouseFindForm.controller';
+import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
+import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
+import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openCommodityFindForm } from '../../common/commodityFindForm/commodityFindForm.controller';
+import { openPartFamilyFindForm } from '../../common/partFamilyFindForm/partFamilyFindForm.controller';
+import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
+import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartfindForm.controller';
+import { openPartGroupFindForm } from '../../common/partGroupFindForm/partGroupFindForm.controller';
 
 import {openRISerialNumberModal} from '../../receivingInspection/receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
 import {openRITraceabilityModal} from '../../receivingInspection/receivingInspectionModals/RITraceability/RITraceability.controller';
@@ -778,7 +766,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
             },
             {
                 "id": "workOrder",
-                "elementType": "input",
+                "elementType": "searchableinput",
                 "displayLabelID": "WORK_ORDER",
                 "isVisible": true,
                 "isReadOnly": this.domain.isFieldsReadOnly,
@@ -792,7 +780,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "ngClickEventName": "openWorkOrderFindForm"
             },
             {
                 "id": "lotQty",
@@ -1019,7 +1008,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
             },
             {
                 "id": "commRefNum",
-                "elementType": "input",
+                "elementType": "searchableinput",
                 "displayLabelID": "COMMODITY_CODE",
                 "isVisible": true,
                 "isReadOnly": this.domain.isFieldsReadOnly,
@@ -1035,7 +1024,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isNullIconVisible": true,
                 "isValidationIconVisible": true,
                 "isDrilldown": true,
-                "drilldownClickEventName": "commRefNumDrillDownOpen"
+                "drilldownClickEventName": "commRefNumDrillDownOpen",
+                "ngClickEventName": "openCommodityFindForm"
             },
             {
                 "id": "wdsProject",
@@ -1367,7 +1357,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
             },
             {
                 "id": "partGroup",
-                "elementType": "input",
+                "elementType": "searchableinput",
                 "displayLabelID": "PART_GROUP",
                 "isVisible": true,
                 "isReadOnly": this.domain.isFieldsReadOnly,
@@ -1381,7 +1371,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": true,
                 "isNullIconVisible": true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "ngClickEventName": 'openPartGroupFindForm'
             },
             {
                 "id": "hostOrderNumber",
@@ -1679,7 +1670,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
             },
             {
                 "id": "supplierPartNumber",
-                "elementType": "input",
+                "elementType": "searchableinput",
                 "displayLabelID": "SUPPLIER_PART_NUMBER",
                 "isVisible": true,
                 "isReadOnly": this.domain.isFieldsReadOnly,
@@ -1693,7 +1684,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": true,
                 "isNullIconVisible": true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "ngClickEventName": 'openSupPartFindForm'
             },
             {
                 "id": "priorityRating",
@@ -1789,7 +1781,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
             },
             {
                 "id": "mfgPartNumber",
-                "elementType": "input",
+                "elementType": "searchableinput",
                 "displayLabelID": "MANUFACTURER_PART_NUMBER",
                 "isVisible": true,
                 "isReadOnly": this.domain.isFieldsReadOnly,
@@ -1803,7 +1795,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": true,
                 "isNullIconVisible": true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "ngClickEventName": 'openMfgPartFindForm'
             },
             {
                 "id": "customerNumber",
@@ -1823,11 +1816,12 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "isDrilldown": true,
-                "drilldownClickEventName": "customerNumberDrillDownOpen"
+                "drilldownClickEventName": "customerNumberDrillDownOpen",
+                "ngClickEventName": "openCustomerFindForm"
             },
             {
                 "id": "partFamily",
-                "elementType": "input",
+                "elementType": "searchableinput",
                 "displayLabelID": "PART_FAMILY",
                 "isVisible": true,
                 "isReadOnly": this.domain.isFieldsReadOnly,
@@ -1841,7 +1835,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": true,
                 "isNullIconVisible": true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "ngClickEventName": "openPartFamilyFindForm"
             },
             {
                 "id": "riComment",
@@ -2040,6 +2035,96 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         this.domain.modifiedRiIdentRec.riRecord.location = rowData[0].locateCode;
         this.valueChanged();
         angular.element('#locationQuery').modal('hide');
+    }
+
+    openWorkOrderFindForm(){
+        angular.element('#WorkOrderFind').modal('show');
+        openWorkOrderFindForm(this);
+    }
+
+    selectWorkOrderFind(rowData){
+        angular.element('#WorkOrderFind').modal('hide');
+        if(rowData && rowData.workOrder) {
+            this.domain.modifiedRiIdentRec.riRecord.workOrder = rowData.workOrder;
+            this.valueChanged();
+        }
+    }
+
+    openCommodityFindForm(){
+        angular.element('#commodityQuery').modal('show');
+        openCommodityFindForm(this, false)
+    }
+
+    commodityFindFormGridClickOK(selectedRows) {
+        angular.element('#commodityQuery').modal('hide');
+        if(selectedRows && selectedRows.length > 0 && selectedRows[0].commRefNum) {
+            this.domain.modifiedRiIdentRec.riRecord.commRefNum = selectedRows[0].commRefNum;
+            this.valueChanged();
+        }
+    }
+
+    openPartFamilyFindForm() {
+        angular.element('#partFamilyQuery').modal('show');
+        openPartFamilyFindForm(this);
+    }
+    partFamilyFindFormGridClickOK(data) {
+        angular.element('#partFamilyQuery').modal('hide');
+        if(data && data.length > 0 && data[0].partFamily) {
+            this.domain.modifiedRiIdentRec.riRecord.partFamily = data[0].partFamily;
+            this.valueChanged();
+        }
+    }
+
+    openCustomerFindForm() {
+        angular.element("#customerQuery").modal("show")
+        openCustomerFindForm(this);
+    }
+
+    customerFindFormGridClickOK(selectedRow) {
+        angular.element("#customerQuery").modal("hide");
+        if(selectedRow && selectedRow[0].customer) {
+            this.domain.modifiedRiIdentRec.riRecord.customerNumber = selectedRow[0].customer;
+            this.valueChanged();
+        }
+    }
+
+    openSupPartFindForm() {
+        this.focusId = 'supplierPartNumber';
+        angular.element('#alternatePartQuery').modal('show');
+        openAlternatePartFindForm(this, this.domain.modifiedRiIdentRec.riRecord.partNumber);
+    }
+
+    openMfgPartFindForm() {
+        this.focusId = 'mfgPartNumber';
+        angular.element('#alternatePartQuery').modal('show');
+        openAlternatePartFindForm(this, this.domain.modifiedRiIdentRec.riRecord.partNumber);
+    }
+
+    alternatePartGridClickOK(selectedRow) {
+        angular.element('#alternatePartQuery').modal('hide');
+        angular.element( '#productTabId' ).trigger( 'click' );
+        if(selectedRow) {
+            if (this.focusId == 'supplierPartNumber' && selectedRow.supplierPartNumber) {
+                this.domain.modifiedRiIdentRec.riRecord.supplierPartNumber = selectedRow.supplierPartNumber;
+                this.valueChanged();
+            } else if (this.focusId == 'mfgPartNumber' && selectedRow.mfgPartNumber) {
+                this.domain.modifiedRiIdentRec.riRecord.mfgPartNumber = selectedRow.mfgPartNumber;
+                this.valueChanged();
+            }
+        }
+    }
+
+    openPartGroupFindForm() {
+        angular.element('#partGroupQuery').modal('show');
+        openPartGroupFindForm(this);
+    }
+
+    partGroupFindFormGridClickOK(selectedRow) {
+        angular.element('#partGroupQuery').modal('hide');
+        if (selectedRow && selectedRow[0].partGroup) {
+            this.domain.modifiedRiIdentRec.riRecord.partGroup = selectedRow[0].partGroup;
+            this.valueChanged();
+        }
     }
 
     // Info Drill Down / Spy Glass

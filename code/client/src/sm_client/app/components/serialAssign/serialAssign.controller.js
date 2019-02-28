@@ -1,4 +1,4 @@
-// LINT_TAG 592D2D13318BBF15D5A3A7D179FD0D9B734EB731CA81C1919E24FBFADE4F2B88
+// LINT_TAG ACC032F4175AAAC40513F1182C007170B41529AF23DEE90E94D72CD03FDB18FB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -960,7 +960,7 @@ class SerialAssignController extends ComponentController {
                     self.warningMessage = this.getVariMessage( data.message );
                     angular.element( '#snAssignWarnModel' ).modal( 'show' );
                 } else {
-                    self.assignGridData = data.assignedSerialNumberList;
+                    self.assignGridData = data.assignedSerialNumberList ? data.assignedSerialNumberList : [];
                     self.updateHeaderQtys();
                     angular.element( '#snAssign' ).trigger( 'click' );
                     self.enableDisableFields();
@@ -1224,7 +1224,7 @@ class SerialAssignController extends ComponentController {
             } else {
                 self.snRangeGridData = [];
                 self.workOrderData.partNumber = self.origWoPartNumber;
-                self.assignGridData = data.assignedSerialNumberList;
+                self.assignGridData = data.assignedSerialNumberList ? data.assignedSerialNumberList : [];
                 self.canUnAssign = false;
                 self.updateHeaderQtys();
                 self.enableDisableFields();
@@ -1577,7 +1577,7 @@ class SerialAssignController extends ComponentController {
             } else {
                 self.snRangeGridData = [];
                 self.workOrderData.partNumber = self.origWoPartNumber;
-                self.assignGridData = data.assignedSerialNumberList;
+                self.assignGridData = data.assignedSerialNumberList ? data.assignedSerialNumberList : [];
                 self.updateHeaderQtys();
                 self.enableDisableFields();
                 //if(this.autoAssignmentInProgress) {
@@ -1656,7 +1656,7 @@ class SerialAssignController extends ComponentController {
                 }
             } else {
                 self.reassignGridData = [];
-                self.assignGridData = data.assignedSerialNumberList;
+                self.assignGridData = data.assignedSerialNumberList ? data.assignedSerialNumberList : [];
                 self.updateHeaderQtys();
                 self.enableDisableFields();
             }
@@ -1969,7 +1969,7 @@ class SerialAssignController extends ComponentController {
             } else {
                 angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
                 angular.element('#serialAssign').trigger('click');
-                self.assignGridData = data.assignedSerialNumberList;
+                self.assignGridData = data.assignedSerialNumberList ? data.assignedSerialNumberList : [];
             }
         } );
     }

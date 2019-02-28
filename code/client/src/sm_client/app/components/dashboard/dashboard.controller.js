@@ -1,4 +1,4 @@
-// LINT_TAG C3C7BDBB7CAEE2840062A555917C18E01870C042D43744B2A1CD5825AB059C31
+// LINT_TAG C176195D6F3DFCB2B38F73D5CC63ECEDB9DF866099FC4AA426B8F745465DB45E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -135,6 +135,15 @@ class DashboardController extends ComponentController {
         gridConfig.bindingOptions = {
             dataSource: 'vm.results',
             'editing.allowDeleting': 'vm.actionCountGridCanEdit'
+        }
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+            var columnChooserView = e.component.getView("columnChooserView");
+            if (columnChooserView._popupContainer) {
+                columnChooserView._popupContainer.option("position", { my: 'right bottom', at: 'right bottom', of: window });
+            }
         }
         gridConfig.editing = {
             'texts' : {

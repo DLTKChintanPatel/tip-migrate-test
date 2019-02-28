@@ -1,4 +1,4 @@
-// LINT_TAG DC442B372947D89E8551A75FA2F439BC8D9E7D25CC684EC6FE6FFF5263ACCEE5
+// LINT_TAG 974B24C153EB8F8722E8714762DB0B524AC47F2C758417C041735E8E84ED99E5
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -279,13 +279,13 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncRecord.ncsn = 0; 
                 if(this.ncRecord.ncPn) {
                     this.loadPartNumberDetails(this.ncRecord.ncPn);
-            }
+                }
                 if(this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum) {
                     this.isTraceBySerial = true;
                     this.createAndUpdateNcSerialMasterList(this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum, null, null, null, null);
                     this.serialsAlreadyAssigned = true;
-        }
-    }
+                }
+            }
         }
     }
 
