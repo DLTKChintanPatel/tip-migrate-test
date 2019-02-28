@@ -2276,7 +2276,7 @@ public class NonconformanceService {
                 if (req.isIsNcCreating() || req.isIsNcTypeModified()) {
                     ncType = ncTypeDAO.getNcType(request.getNcType(), 0, request.getBusinessUnit());
                 } else {
-                    ncType = ncTypeDAO.getNcType(request.getNcType(), request.getNcTypeRev(), request.getBusinessUnit());
+                    ncType = ncTypeDAO.getNcType(request.getNcType(), ncRecord.getNcTypeRev(), request.getBusinessUnit());
                 }
                
                 String resp = validateNonconformanceData(request, ncType, req.getUserAcceptedAllWarnings());
@@ -2308,7 +2308,7 @@ public class NonconformanceService {
                     ncRecord.setNcRev(newNcRev);
                 }
                 
-                this.initializeOrUpdateNc(req, ncRecord);
+                this.initializeOrUpdateNc(req, ncRecord, ncType);
                 if(ncPkTemp != 0){
                     ncRecord.setNonconformPk(ncPkTemp);
                 }
@@ -2577,9 +2577,8 @@ public class NonconformanceService {
         }
     }
 
-    private void initializeOrUpdateNc(NcCreateAndUpdateRequestDTO request, Nonconform ncRecord) throws SQLException{
+    private void initializeOrUpdateNc(NcCreateAndUpdateRequestDTO request, Nonconform ncRecord, NcType ncType) throws SQLException{
         Nonconform req = request.getNonconformance();
-        NcType ncType = ncTypeDAO.getNcType(req.getNcType(), req.getNcTypeRev(), request.getBusinessUnit());
         if(request.isIsNcCreating()){
             ncRecord.setNcStatus("NEW");
             ncRecord.setNcSerials(booleanToSimpleString(request.isIsSerialized()));
@@ -2588,7 +2587,7 @@ public class NonconformanceService {
             BigDecimal cost =BigDecimal.valueOf(0);
             ncRecord.setPartExtendedCost(cost);
             ncRecord.setNcLotControlled(booleanToSimpleString(request.isIsLotControlled()));
-
+            ncRecord.setNcTypeRev(ncType.getTypeRev());
 
             //Set next escalation date
             if(ncType.getEscNotifyNew() != null && ncType.getEscNotifyNew() > 0){
@@ -2904,35 +2903,37 @@ public class NonconformanceService {
         return response;
     }
     private void saveNcSerialMaster(List<TraceableElementDTO> elements, long ncsn) throws IllegalAccessException, InvocationTargetException{
-        for (TraceableElementDTO element: elements) {
-            if(!isNull(element.getSerialNumber()) || !isNull(element.getDateCode()) || !isNull(element.getHeatCode()) || !isNull(element.getLotCode())){
-                boolean isNew = false;
-                NcSerialMaster serialRecord = nonconformanceDAO.getNcSerialMaster(element.getTransactSn(), element.getBusinessUnit());
+        if(elements != null) {
+            for (TraceableElementDTO element: elements) {
+                if(!isNull(element.getSerialNumber()) || !isNull(element.getDateCode()) || !isNull(element.getHeatCode()) || !isNull(element.getLotCode())){
+                    boolean isNew = false;
+                    NcSerialMaster serialRecord = nonconformanceDAO.getNcSerialMaster(element.getTransactSn(), element.getBusinessUnit());
 
-                if (isNull(serialRecord)) {
-                    serialRecord = new NcSerialMaster();
-                    isNew = true;
+                    if (isNull(serialRecord)) {
+                        serialRecord = new NcSerialMaster();
+                        isNew = true;
+                    }
+                    serialRecord.setBusinessUnit(element.getBusinessUnit());
+                    serialRecord.setNcsn(ncsn);
+                    serialRecord.setModLinkFrom(element.getModLinkFrom());
+                    serialRecord.setModLinkTransactSn(element.getModLinkTransactSn());
+                    serialRecord.setSn(element.getSerialNumber());
+                    serialRecord.setDateCode(element.getDateCode());
+                    serialRecord.setLotCode(element.getLotCode());
+                    serialRecord.setHeatCode(element.getHeatCode());
+                    serialRecord.setQuantity(element.getQuantity());
+
+                    if (isNew) {
+                        nonconformanceDAO.saveNcSerialMaster(serialRecord);
+                    } else {
+                        nonconformanceDAO.updateNcSerialMaster(serialRecord);
+                    }
+
+                    BeanUtils.copyProperties(serialRecord, element, getNullPropertyNames(serialRecord));
+                    element.setTransactSn(serialRecord.getNcTransactSn());
                 }
-                serialRecord.setBusinessUnit(element.getBusinessUnit());
-                serialRecord.setNcsn(ncsn);
-                serialRecord.setModLinkFrom(element.getModLinkFrom());
-                serialRecord.setModLinkTransactSn(element.getModLinkTransactSn());
-                serialRecord.setSn(element.getSerialNumber());
-                serialRecord.setDateCode(element.getDateCode());
-                serialRecord.setLotCode(element.getLotCode());
-                serialRecord.setHeatCode(element.getHeatCode());
-                serialRecord.setQuantity(element.getQuantity());
-
-                if (isNew) {
-                    nonconformanceDAO.saveNcSerialMaster(serialRecord);
-                } else {
-                    nonconformanceDAO.updateNcSerialMaster(serialRecord);
-                }
-
-                BeanUtils.copyProperties(serialRecord, element, getNullPropertyNames(serialRecord));
-                element.setTransactSn(serialRecord.getNcTransactSn());
             }
-        }
+        }   
     }
 
 //    private void saveNcSerialCreate(List<Ncline> nclines, List<NcSerialMaster> elements, List<NcSerialCreateDTO> createRecords, long ncsn, String businessUnit) throws IllegalAccessException, InvocationTargetException{

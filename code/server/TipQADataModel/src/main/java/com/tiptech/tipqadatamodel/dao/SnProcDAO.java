@@ -828,7 +828,7 @@ public class SnProcDAO extends BaseDAO {
                 continue;
             }
 
-            if ( custSerialExists( serialAssignment.getCustSerialNumber(), serialAssignment.getPartNumber(), serialAssignment.getBusinessUnit(), snSetup.getCsnUniqOrSnPn() ) ) {
+            if (!" ".equals(serialAssignment.getCustSerialNumber()) && custSerialExists( serialAssignment.getCustSerialNumber(), serialAssignment.getPartNumber(), serialAssignment.getBusinessUnit(), snSetup.getCsnUniqOrSnPn() ) ) {
                 response.setMessageType( EnumTypes.MESSAGE_TYPE.WARNING );
                 response.setMessage( serialAssignment.getCustSerialNumber() );
                 break;

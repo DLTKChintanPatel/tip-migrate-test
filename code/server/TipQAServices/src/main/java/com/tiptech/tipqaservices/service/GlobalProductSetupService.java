@@ -1,4 +1,4 @@
-// LINT_TAG 390F21E59E0B3E7321E7CAAD2CF0D3D9836E49908D69999990D62ADC96045F8B
+// LINT_TAG 84786EBDA10C5457D992431F4AA0DCE517538E24CC2C0F20C18DB5EC1293C0AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -80,8 +80,10 @@ public class GlobalProductSetupService {
     private long moduleListToLong(List<GSetupModule> list) {
         long result = 0;
         for(GSetupModule dto : list) {
-            ModuleMask mask = ModuleMask.valueOf(dto.getName());
-            result += mask.getMask();
+            if(dto.isEnabled()) {
+                ModuleMask mask = ModuleMask.valueOf(dto.getName());
+                result += mask.getMask();
+            }
         }
         return result;
     }
