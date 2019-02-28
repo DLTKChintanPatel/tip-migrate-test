@@ -24,6 +24,19 @@ public class Nonconformance extends ApplicationKeywords {
 	private static final String CreateNC_popupOkBtn = "Create NC Ok button#xpath=//div[@id='NcTypeSelect']//h5[text()='Please Select an NC Type']/parent::div/../div[@class='modal-footer']//button[text()='Ok']";
 	private static final String saveButton = "Button Save#xpath=//button[@title='Save' and @class='btn']";
 	private static final String Nc_confirmation_save="Saving #xpath=//div[@id='tracebility']//button[@title='Save']";
+	private static final String Nc_Type="NcType in nonconformance#xpath=//table//tbody//tr//td[text()='VR']";
+	private static final String PONumber_txt="PO Number Textbox in nonconformance#xpath=//input[@id='ncPo']";
+	private static final String POLineNumber_txt="POLine Number Textbox in nonconformance#xpath=//input[@id='ncLn']";
+	private static final String LotQty_txt="Lot qty Textbox in nonconformance#xpath=//input[@id='ncLotQty']";
+	private static final String Save_Icon="Save Icon in nonconformance#xpath=//button[@title='Save' and @class='btn ng-scope']//i[@class='glyphicon glyphicon-ok noMargin']";
+	private static final String Save_btn_popup="Save button in pop up while saving NC in nonconformance#xpath=//button[@title='Save']//div[text()='Save']";
+	private static final String Ok_btn_popup="Ok button in invalid po number pop up in nonconformance#xpath=//div[@id='warningMessNcIdent']//button/div[text()='Ok']";
+	private static final String POnumberDots_Icon="PO number field dots icon in NonConfirmance#xpath=//label[text()='PO Number']//parent::div[@class='col-sm-12 has-feedback']//span[@style='pointer-events: auto;cursor:pointer;left: calc(100% - 46px)']//i[@class='fa fa-ellipsis-v']";	
+	private static final String Ok_btn_Ponum="Ok button while selecting  po number  in nonconformance#xpath=//div[@id='findPoNumberQueryResult']//button/div[text()='Ok']";
+	
+	//
+	private static final String btn_Query="Query button in nonconformance#xpath=//div[@id='poNumberQuery']//button[@title='Query']";
+	
 	public Nonconformance(BaseClass obj) {
 
 		super(obj);
@@ -79,7 +92,41 @@ public class Nonconformance extends ApplicationKeywords {
 		}
 
 	}
+	
+ 
+	public void SelectPONumber(String POnumber) {
+		clickOn(POnumberDots_Icon);
+		clickOn(btn_Query);
+		String PoNumber_Select="select Po number in nonconformance#xpath=//table//tbody//tr//td[text()='"+POnumber+"']";
+		clickOn(PoNumber_Select);
+		clickOnSpecialElement(Ok_btn_Ponum);
+	}
 
+	public void CreateNC(String InvalidPOnumber,String LotQtynumber,String POnumber) {
+		clickOn(plusButton);
+		clickOnSpecialElement(Nc_Type);
+		clickOnSpecialElement(CreateNC_popupOkBtn);
+		typeIn(PONumber_txt,InvalidPOnumber);  
+		
+//		typeIn(POLineNumber_txt,POLinenumber);
+		typeIn(LotQty_txt,LotQtynumber);
+		clickOnSpecialElement(Save_Icon);
+		clickOn(Save_btn_popup);
+	 
+	   clickOn(Ok_btn_popup);
+	
+	
+		
+		//typeIn(PONumber_txt,POnumber);
+	   
+	    SelectPONumber(POnumber);   
+		clickOnSpecialElement(Save_Icon);
+		clickOn(Save_btn_popup);
+		
+		
+		
+		
+	}
 	public void isButtonPresent(String btn) {
 		try {
 
@@ -201,7 +248,41 @@ public class Nonconformance extends ApplicationKeywords {
 			// TODO: handle exception
 		}
 	}
-
+	
+		
+	 public void FieldIconValidation(String IconText,String title) {
+	try {
+		 String Icon ="Field Icon#xpath=//label[text()='"+IconText+"']//parent::div[@class='col-sm-12 has-feedback']//div//i[@title='"+title+"']";
+		 String Attributevalue= getAttributeValue(Icon, "class");
+		 if(Attributevalue.contains("inactive")) {
+			 testStepPassed("Icon status is Inactive");
+		 }
+		 else {
+			 testStepPassed("Icon status is Active");
+		 }
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+	}
+}
+	 public void FieldIconValidation2(String IconText,String title) {
+			try {
+				 String Icon ="Field Icon#xpath=//label[text()='"+IconText+"']//parent::div[@class='col-sm-12 has-feedback']//div//i[@title='"+title+"']";
+				 String Attributevalue= getAttributeValue(Icon, "class");
+				 if(Attributevalue.contains("inactive")) {
+					 testStepPassed("Icon status is Inactive");
+					 clickOn(Icon);
+					 testStepPassed("clicked on'"+title+"'IconText ");
+				 }
+				 else {
+					 testStepPassed("Icon status is Active");
+				 }
+			}
+			catch(Exception e) {
+				e.printStackTrace();
+			}
+			 } 
+	 
 	public void verifyFieldsDisabled(String id) {
 		try {
 			String fieldXpath = "Field#xpath=//input[@id='" + id + "']";
@@ -359,6 +440,39 @@ public class Nonconformance extends ApplicationKeywords {
 			e.printStackTrace();
 		}
 
+	}
+	
+	public void clickOnNCTYPE(String Nctype) {
+		try {
+			 String Nc_type="NcType in nonconformance#xpath=//table//tbody//tr//td[text()='"+Nctype+"']";
+			 if(isElementPresent(Nc_type)) {
+			clickOnSpecialElement(Nc_type);
+			testStepPassed("Succesfully clicked on NcType");
+			 }
+			 else {
+				 testStepFailed("Failed to click on NCType");
+			 }
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+	}
+
+	
+	public void clickOnTabname(String tabname) {
+		try {
+			 String Nc_type="Tab in nonconformance#xpath=//a[@title='"+tabname+"']";
+			 if(isElementPresent(Nc_type)) {
+			clickOnSpecialElement(Nc_type);
+			testStepPassed("Succesfully clicked on NcType");
+			 }
+			 else {
+				 testStepFailed("Failed to click on NCType");
+			 }
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
 	}
 
 	public void clickOnSaveButton(String buttonName) {

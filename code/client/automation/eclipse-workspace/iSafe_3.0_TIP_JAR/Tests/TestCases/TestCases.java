@@ -4580,6 +4580,25 @@ public class TestCases {
 		tc_sM_REQ_1597.logout();
 		TestEnd();
 	}
+
+	@Test(alwaysRun = true)
+	public void SM_REQN_1598(Method method) {
+
+		TestStart(method.getName());
+		SM_REQN_1598 tc_sM_REQ_1598 = new SM_REQN_1598(obj);
+		tc_sM_REQ_1598.login();
+		for (int i = 0; i < tc_sM_REQ_1598.iterationCount.size(); i++) {
+			
+			tc_sM_REQ_1598.dataRowNo = Integer.parseInt(tc_sM_REQ_1598.iterationCount.get(i).toString());
+			tc_sM_REQ_1598.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			tc_sM_REQ_1598.sM_REQ_1598();
+		}
+		obj.testFailure = tc_sM_REQ_1598.testFailure;
+		tc_sM_REQ_1598.logout();
+		TestEnd();
+	}
+
 	
 	@Test(alwaysRun = true)
 	public void SM_REQ_979(Method method) {
