@@ -1,4 +1,4 @@
-// LINT_TAG BD4513F868092121244BA6E39848C71A9CD2E0F732F0A9CD36BA5C684FCE8C4D
+// LINT_TAG CB2BD814D8FC1B50CC8BB8786EBFB230944C6A512C75C6FA9586C1BEF6FEE878
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -41,6 +41,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import javax.persistence.NoResultException;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
@@ -57,11 +58,15 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 @Repository(value = "SecurityDAO")
 @Transactional
 public class SecurityDAO extends BaseDAO {
 
+    final static Logger logger = LogManager.getLogger( SecurityDAO.class );
+    
     @Autowired
     AccessControlDAO accessControlDAO;
 
@@ -349,7 +354,7 @@ public class SecurityDAO extends BaseDAO {
     public List<MenuItemAccessSaveDTO> saveOrUpdateModuleAccess(List<AcModuleAccess> acModuleAccessList) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
-        List<MenuItemAccessSaveDTO> menuItemChanges = new ArrayList<MenuItemAccessSaveDTO>();
+        List<MenuItemAccessSaveDTO> menuItemChanges = new ArrayList<>();
         try {
             transaction = session.beginTransaction();
             transaction.setTimeout(1000);
@@ -359,6 +364,15 @@ public class SecurityDAO extends BaseDAO {
                     session.save(acModuleAccess);
                     newMenuItem.setAcModuleAccessPk(acModuleAccess.getAcModuleAccessPk() + 1);
                 } else {
+                    if(doesMenuItemAccessAlreadyExistInDB(
+                            acModuleAccess.getSecurityGroup(), 
+                            acModuleAccess.getModuleType(), 
+                            acModuleAccess.getAcGtsn(), 
+                            acModuleAccess.getMenuId(), 
+                            acModuleAccess.getAccessType(), 
+                            acModuleAccess.getBusinessUnit())) {
+                        continue; //ignore this record since it already exists in DB.
+                    }
                     session.update(acModuleAccess);
                     newMenuItem.setAcModuleAccessPk(acModuleAccess.getAcModuleAccessPk());
                 }
@@ -381,6 +395,53 @@ public class SecurityDAO extends BaseDAO {
         return menuItemChanges;
     }
 
+    /**
+     * Method that just checks if the menu item access record already exists in the database
+     * so we dont violate the unique constraints.
+     * 
+     * @param securityGroup
+     * @param moduleType
+     * @param acGTSN
+     * @param menuId
+     * @param accessType
+     * @param businessUnit
+     * @return 
+     */
+    private boolean doesMenuItemAccessAlreadyExistInDB(
+            String securityGroup, 
+            String moduleType, 
+            long acGTSN, 
+            long menuId,
+            String accessType,
+            String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        boolean result = false;
+        try {
+                CriteriaBuilder builder = session.getCriteriaBuilder();
+                CriteriaQuery<AcModuleAccess> criteria = builder.createQuery(AcModuleAccess.class);
+                Root<AcModuleAccess> root = criteria.from(AcModuleAccess.class);
+                criteria.select(root).where(
+                    builder.equal(root.get("securityGroup"), securityGroup),
+                    builder.equal(root.get("moduleType"), moduleType),
+                    builder.equal(root.get("acGtsn"), acGTSN),
+                    builder.equal(root.get("menuId"), menuId),
+                    builder.equal(root.get("businessUnit"), businessUnit),
+                    builder.equal(root.get("accessType"), accessType));
+                
+                AcModuleAccess dbRecord = session.createQuery(criteria).getSingleResult();
+                if(dbRecord != null) {
+                    result = true;
+                }
+               
+            } catch (NoResultException e) {
+                
+            } catch (Exception ex) {
+                logger.error("unable to fetch ACModuleAccess Record: " + securityGroup);
+                logger.error("Unable to fetch ACModuleAccess Record from the database. ", ex);
+            }
+        return result;
+    }
+    
     public List<AcIdSupplierRel> getAcidSupplierRel(String loginId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIdSupplierRel.class);
