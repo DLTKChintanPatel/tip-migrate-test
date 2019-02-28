@@ -9419,3 +9419,6 @@ AUTO_PROCESS_FROM_WE_WHEN_CREATING_NEW_DOC = Auto-Process from "Waiting Evaluati
 CH_HISTORY_RECORD_ACTIVATION_CONFIRMATION = This CH Type already exists in the history record. Do you wish to use the history data?
 PLEASE_SELECT_TASK_CODES_FOR_NC = Please Select one or multiple Nonconformance Task Plan Code
 PLEASE_SELECT_TASK_PLAN_TEMPLATE = Please Select task plan template
+LINK_TO_WEB = Link to Web
+ENTER_A_WEB_ADDRESS = Enter a Web Address
+URL = URL
