@@ -14,6 +14,11 @@
           <label class="smallText padLeft" for="remove">{{ vari[0].REMOVE_ATTACHMENT}}
           </label>
         </div>
+        <div role="menuitem" class="padLeft" ng-show="businessUnitObj.attachmentWeb == 'T'">
+          <input type="radio" value="linkUrl" ng-model="maintenanceType" id="linkUrl">
+          <label class="smallText padLeft" for="insert">{{ vari[0].LINK_TO_WEB}}
+          </label>
+        </div>
         <div role="menuitem" class="padLeft" ng-show="settings.useDmTemplate && businessUnitObj.attachmentDoc == 'T'">
           <input type="radio" value="linkDmTemplate" ng-model="maintenanceType" id="insert">
           <label class="smallText padLeft" for="insert">{{ vari[0].LINK_DM_TEMPLATE}}
@@ -73,18 +78,38 @@
     </div>        
     &nbsp;<div class="btn-group" ng-repeat="attachment in attachments">
       <a href>
-        <button class="glyphicon glyphicon-file enabled noOutline largeText" title="{{attachment.filename}}" ng-click="downloadFile(attachment)">
-          </button></a>
+        <div ng-if="attachment.storeFile == 'T'">
+          <button class="glyphicon glyphicon-file enabled noOutline largeText" title="{{attachment.filename}}" ng-click="downloadFile(attachment)"></button>
+        </div>
+        <div ng-if="attachment.storeFile != 'T'">
+          <button class="glyphicon glyphicon-globe enabled noOutline largeText" title="{{attachment.filename}}" ng-click="downloadFile(attachment)"></button>
+        </div>
+      </a>
     </div>
   </div>
   
 <div ng-controller="AttachmentBarCtrl">
     <script type="text/ng-template" id="modalMessage.html">
         <div class="modal-header">
-            <h3 class="modal-title">{{modalHeader}}</h3>
+            <h4 class="modal-title">{{modalHeader}}</h4>
         </div>
         <div class="modal-body">
             {{modalMessage}}
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" id="ok" type="button" ng-click="ok()">{{modalOkText}}</button>
+            <button class="btn btn-primary" id="cancel" type="button" ng-show="canShowCancel" ng-click="cancel()">{{modalCancelText}}</button>
+        </div>
+    </script>
+</div>
+
+<div ng-controller="AttachmentBarCtrl">
+    <script type="text/ng-template" id="modalInputMessage.html">
+        <div class="modal-header">
+            <h4 class="modal-title">{{modalHeader}}</h4>
+        </div>
+        <div class="modal-body">
+            {{modalMessage}}<input type="text" class="form-control " ng-model="modalInput" />
         </div>
         <div class="modal-footer">
             <button class="btn btn-primary" id="ok" type="button" ng-click="ok()">{{modalOkText}}</button>
