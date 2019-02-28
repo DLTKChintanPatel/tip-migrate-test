@@ -1,4 +1,4 @@
-// LINT_TAG 18E38228720ED79E0721E103C41E00426507698136EDE10E198CD0288A02D2F4
+// LINT_TAG E6FCFCE99661B1C5D05431BDE00AC6E7A0A3AA8F565DFD46975C146288C15F9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
@@ -70,7 +70,7 @@ public class TablesNameDAO {
 
     }
 
-    public void generateCsvFile(String tableName, String fieldName, String fieldValue) {
+    public synchronized void generateCsvFile(String tableName, String fieldName, String fieldValue) {
         SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
 
         List<String[]> list = new ArrayList<>();
@@ -168,7 +168,7 @@ public class TablesNameDAO {
 
     }
     
-    public MultiKeyMap readCSVSaveToDatabse(File file, String businessUnit, Map<String, String> parentTables, MultiKeyMap childTables, Map<String, String> sequenceOnlyTables, MultiKeyMap oldNewDataMap, Boolean okToProcess) {
+    public synchronized MultiKeyMap readCSVSaveToDatabse(File file, String businessUnit, Map<String, String> parentTables, MultiKeyMap childTables, Map<String, String> sequenceOnlyTables, MultiKeyMap oldNewDataMap, Boolean okToProcess) {
         SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
         
         try (Connection connection = sessionImpl.connection()){
