@@ -9421,4 +9421,6 @@ PLEASE_SELECT_TASK_CODES_FOR_NC = Please Select one or multiple Nonconformance T
 PLEASE_SELECT_TASK_PLAN_TEMPLATE = Please Select task plan template
 LINK_TO_WEB = Link to Web
 ENTER_A_WEB_ADDRESS = Enter a Web Address
-URL = URLINVALID_APPROVAL_SETUP = Invalid Approval Setup
+URL = URL
+INVALID_APPROVAL_SETUP = Invalid Approval Setup
+FIND_COMMODITY = Find Commodity Code
