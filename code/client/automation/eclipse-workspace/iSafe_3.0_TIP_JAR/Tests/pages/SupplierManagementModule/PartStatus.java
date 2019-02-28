@@ -31,7 +31,13 @@ public class PartStatus extends ApplicationKeywords {
 	}
 
 	public void manipulation() {
+		try {
 		clickOn(Addbutton);
+		}
+		catch (Exception e) {
+			// TODO: handle exception
+			testStepFailed("Failed in Manipulation");
+		}
 		
 		}
 	

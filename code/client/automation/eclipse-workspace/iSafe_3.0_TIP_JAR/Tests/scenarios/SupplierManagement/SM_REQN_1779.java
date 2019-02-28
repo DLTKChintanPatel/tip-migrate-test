@@ -5,31 +5,33 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
 import pages.Login_Logout;
-import pages.SupplierManagementModule.SupplierMaster;
+import pages.SupplierManagementModule.*;
 
 public class SM_REQN_1779 extends ApplicationKeywords{
-	
+
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
 	Administration administration;
-	SupplierMaster supplierMaster;
-
+	SupplierManagement supplierManagement;
 	public SM_REQN_1779(BaseClass obj) 
 	{
 		super(obj);
 		this.obj=obj;
 	}
-	
+
 	public void sm_REQN_1779()
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
-		supplierMaster = new SupplierMaster(obj);
+		supplierManagement = new SupplierManagement(obj);
+		administration=new Administration(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
+		String dropdownOption=retrieve("dropdownOption");
+		String dropdownOption1=retrieve("dropdownOption1");
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
+		clickOnAccessControlTab("LogIn Id");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
@@ -37,15 +39,39 @@ public class SM_REQN_1779 extends ApplicationKeywords{
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("SR");
 		clickOnTab("Menu Item Access");
-		//administration.clickonMenuItemAccessDropdownIcon("Access Type","Security Group","tab_identification","Form");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
+		supplierManagement.clickonAccessDropdownOption(dropdownOption);
 		clickOnButton("Default All");
-		//administration.scrollUpMenuItemAccess();
-		//.clickOnTab("Menu Item Access");
 		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		administration.verifySideTabNotPresent("Supplier Management");
+		logout();
+		login();
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Menu Item Access");
+		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+		accessControl.selectDropdownMenuItemAccessValue("SR");
+		clickOnTab("Menu Item Access");
+		supplierManagement.clickonAccessDropdownOption(dropdownOption1);
+		clickOnButton("Default All");
+		clickOnAccessControlButton("Save","tab_identification");
+
+
+
+		//				clickOnSideTab("Access Control");
+		//		   clickOnAccessControlTab("Menu Item Access");
+		//		   accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+		//		   accessControl.selectDropdownMenuItemAccessValue("SR");
+		//		   clickOnTab("Menu Item Access");
+		//		   supplierManagement.clickonAccessDropdownOption(dropdownOption1);
+		//		   clickOnButton("Default All");
+		//		   clickOnAccessControlButton("Save","tab_identification");
+
+
+		if(accessControl.testFailure || supplierManagement.testFailure ||administration.testFailure) {
+			this.testFailure = true;
+		}
+
 	}
 	public void login() {
 
@@ -75,5 +101,5 @@ public class SM_REQN_1779 extends ApplicationKeywords{
 			e.printStackTrace();
 		}
 
-}
+	}
 }

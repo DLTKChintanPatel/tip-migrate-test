@@ -57,7 +57,8 @@ public class SM_REQ_544 extends ApplicationKeywords {
 		supplierManagement.deleteYesNo("Yes");
 		waitTime(10);
 		
-		if (accessControl.testFailure || supplierManagement.testFailure || obj.testFailure || partstatus.testFailure) {
+
+		if (accessControl.testFailure || obj.testFailure || supplierManagement.testFailure || partstatus.testFailure) {
 			this.testFailure = true;
 		}
 	}
