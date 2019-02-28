@@ -1,4 +1,4 @@
-// LINT_TAG 33C8A075C7724050178CBB20A858F88DBFB0B7B997FBCA6E72FD220DFFDFEC7E
+// LINT_TAG 524E740F3C7FCD5C14E133E9EA6270EE725DF94FA014AC8E334E5791588548F1
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1808,7 +1808,7 @@ class CaIdentificationController extends CorrectiveActionController {
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
                         let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.partView, uiLayoutObj.adminDrawerView]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([this.criticalView, this.quantityView, this.standardView, this.adminDrawerView]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView]);
                         if (uiLayoutObj.criticalView) {
                             this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
                         }
