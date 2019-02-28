@@ -30,7 +30,7 @@ class ReassigneeFindFormController {
         this.assigneeListGridConfig = this.getAssigneeListGridConfig();
         this.assigneeListGridData = [];
         this.assigneeFindForm = {}
-        this.searchBy = 'personOrApprGroup';
+        this.searchBy = 'person';
         this.isNewAssigneeValid = false
         this.errorShow = false
     }
@@ -459,11 +459,17 @@ class ReassigneeFindFormController {
         var dataGrid = getGridInstance(this.assigneeListGridContainer);
         let assigneeRowData = dataGrid.getSelectedRowsData()[0];
         if (assigneeRowData) {
-            if (assigneeRowData.apprGrp || assigneeRowData.description) {
+            if (this.searchBy == "apprGroup" && assigneeRowData.apprGrp ) {
                 this.newWhoResp = assigneeRowData.apprGrp;
+                angular.element('#reassignModel').modal('show');
+                this.validateAssignee();
+                return;
             }
             else {
                 this.newWhoResp = assigneeRowData.loginId;
+                angular.element('#reassignModel').modal('show');
+                this.validateAssignee();
+                return;
             }
             $("#newAssigneeId").css("border-color", "");
             this.errorShow = false
