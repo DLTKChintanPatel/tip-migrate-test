@@ -1,4 +1,4 @@
-// LINT_TAG 948BB61DBD1D7818C7600F19E7534051B22A4DAE1D407B7CFF527B8772DACEB6
+// LINT_TAG 587B03D55EB7C49908230863E3DB6D53F48FFCB1E7192159287D36651691B02F
 /**
  * Base controller class
  */
@@ -479,18 +479,18 @@ class ComponentController {
 
     /** Set the screen in view only mode */
     createAndLoadLookUpMap(allSections) {
-        this.lookUpMap = {};
-        this.tempLayoutArray = allSections;
-        for (let j = 0; j < this.tempLayoutArray.length; j++) {
-            if (this.tempLayoutArray[j]) {
-                for (let i = 0, temp = this.tempLayoutArray[j], len = temp.length; i < len; i++) {
+        let lookUpMap = {};
+        let tempLayoutArray = angular.copy(allSections);
+        for (let j = 0; j < tempLayoutArray.length; j++) {
+            if (tempLayoutArray[j]) {
+                for (let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++) {
                     if (temp[i]) {
-                        this.lookUpMap[temp[i].id] = temp[i];
+                        lookUpMap[temp[i].id] = temp[i];
                     }
                 }
             }
         }
-        return this.lookUpMap;
+        return lookUpMap;
     }
 
     /** Create ui layout string to store into database */
