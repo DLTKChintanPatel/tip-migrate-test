@@ -1,5 +1,5 @@
 
-// LINT_TAG A097992AF2B899187F688B97A671789566E8E6D4FCC6EF737BEEA8D5A04A5603
+// LINT_TAG 77241554EAC0BC4072710564C3054A75708E24A4EB1CEF5BEAEC6B66F35AEB15
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -139,7 +139,7 @@ class AssetNumberFindFormController {
             },
             {
                 alignment: 'center',
-                dataField: 'stockRoom',
+                dataField: 'locationCode',
                 caption: 'Stock Room Location'
             },
             {
@@ -385,28 +385,28 @@ class AssetNumberFindFormController {
     }
     
 }
-export function openAssetNumberFindForm(pageScope){
-    angular.element('#assetNumberQuery').trigger('click');
-    parentScope = pageScope;
-    openTab(event, 'findAssetNumberQuery');
-}
-
-export default AssetNumberFindFormController;
-
-// export function openAssetNumberFindForm(pageScope, selectionModeMultiple) {
+// export function openAssetNumberFindForm(pageScope){
 //     angular.element('#assetNumberQuery').trigger('click');
 //     parentScope = pageScope;
-
-//     if (selectionModeMultiple) {
-//         if (selectionModeMultiple == true) {
-//             multiSelect = true;
-//         } else {
-//             multiSelect = false;
-//         }
-//     } else {
-//         multiSelect = false;
-//     }
-
+//     openTab(event, 'findAssetNumberQuery');
 // }
 
 // export default AssetNumberFindFormController;
+
+export function openAssetNumberFindForm(pageScope, selectionModeMultiple) {
+    angular.element('#assetNumberQuery').trigger('click');
+    parentScope = pageScope;
+
+    if (selectionModeMultiple) {
+        if (selectionModeMultiple == true) {
+            multiSelect = true;
+        } else {
+            multiSelect = false;
+        }
+    } else {
+        multiSelect = false;
+    }
+
+}
+
+export default AssetNumberFindFormController;
