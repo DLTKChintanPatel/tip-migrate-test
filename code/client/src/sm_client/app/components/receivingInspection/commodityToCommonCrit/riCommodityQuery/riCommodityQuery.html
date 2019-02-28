@@ -5,7 +5,10 @@
                 <label>{{vm.vari[0].COMMODITY_CODE}}</label>    
             </div> 
             <div class="col-md-4 co-md-6">
-                <input type="text" class="form-control" ng-model="vm.commodityCode" capitalize="true"> <!-- This is an example of capitalize="true" being used to specify a user-editable non-description, non-login Id field as being capitalized -->
+                <div class="input-group add-on has-feedback">
+                    <input type="text" class="form-control" ng-model="vm.commodityCode" capitalize="true"> <!-- This is an example of capitalize="true" being used to specify a user-editable non-description, non-login Id field as being capitalized -->
+                    <span ng-click="vm.openCommodityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
             </div> 
             <div class="col-md-offset-3 col-md-3 co-md-4">
                 <button class="btn btn-default" ng-click="vm.clearFields()">{{ vm.vari[0].CLEAR }}</button>   
@@ -17,7 +20,9 @@
                 <label>{{vm.vari[0].DESCRIPTION}}</label>    
             </div> 
             <div class="col-md-4 co-md-8">
-                <input type="text" class="form-control" ng-model="vm.description">    
+                <div class="input-group add-on has-feedback">
+                    <input type="text" class="form-control" ng-model="vm.description">
+                </div>
             </div>   
         </div> 
     </div>
@@ -35,3 +40,5 @@
         </div>
     </div>
 </div>
+
+<tipcommodityfindform lang='vm.vari[0]' pagescope='vm'></tipcommodityfindform>

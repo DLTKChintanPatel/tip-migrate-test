@@ -1,4 +1,4 @@
-// LINT_TAG 83BF31117C296B252CB069C4B11B2324E0CE358B666E5FB6E7A5B64D662B1508
+// LINT_TAG D257688945CAC0A49C54D216910C5334D38C37A9B7C4DB69BB338D22EE140E39
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -190,7 +190,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
         /*this.sortableOptionsSubTierSupplierView = {
             "disabled": true
-        };*/
+        };
         this.sortableOptionsCauseDescriptionView = {
             "disabled": true
         };
@@ -199,7 +199,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         };
         this.sortableOptionsPreventiveActionDescView = {
             "disabled": true
-        };
+        };*/
         this.sortableOptionsRootCauseView = {
             "disabled": true
         };
@@ -219,6 +219,15 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "disabled": true
             };
             this.sortableOptionsSubTierSupplierView = {
+                "disabled": true
+            };
+            this.sortableOptionsCauseDescriptionView = {
+                "disabled": true
+            };
+            this.sortableOptionsCorrectiveActionDescView = {
+                "disabled": true
+            };
+            this.sortableOptionsPreventiveActionDescView = {
                 "disabled": true
             };
         }
@@ -444,7 +453,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "id":                "preventiveAction",
                 "elementType":       "checkbox",
                 "displayLabelID":    "PREVENTIVE_ACTION",
-                "isVisible":         "isPreventiveActionVisible",
+                "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "caLineItem",
                 "bindValue":         "preventiveAction",
@@ -459,7 +468,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "id":                "correctiveAction",
                 "elementType":       "checkbox",
                 "displayLabelID":    "CORRECTIVE_ACTION",
-                "isVisible":         "isCorrectiveActionVisible",
+                "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "caLineItem",
                 "bindValue":         "correctiveAction",
@@ -534,7 +543,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "id":                      "correctiveActionDescription",
                 "elementType":             "attachmentbarWithTextarea",
                 "displayLabelID":          "CORRECTIVE_ACTION_DESCRIPTION",
-                "isVisible":               "isCorrectiveActionVisible",
+                "isVisible":               true,
                 "isReadOnly":              false,
                 "width":                   'col-xs-12 col-sm-12 col-md-12',
                 "dataSourceName":          "caLineItem",
@@ -557,7 +566,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "id":                      "preventiveActionDescription",
                 "elementType":             "attachmentbarWithTextarea",
                 "displayLabelID":          "PREVENTIVE_ACTION_DESCRIPTION",
-                "isVisible":               "isPreventiveActionVisible",
+                "isVisible":               true,
                 "isReadOnly":              false,
                 "width":                   'col-xs-12 col-sm-12 col-md-12',
                 "dataSourceName":          "caLineItem",
@@ -1668,12 +1677,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     displayErrorMessage ( message ) {
         this.warningMessage = message;
         angular.element( '#warningMessCaCause' ).modal( 'show' );
-    }
-
-    
-
-    isPreventiveActionVisible() {
-        return (!this.isFromCaUIConfig && this.caData && this.caData.caTypes && (this.caData.caTypes.caTypeClass == 'PA' || this.caData.caTypes.caTypeClass == 'CP'));
     }
 }
 

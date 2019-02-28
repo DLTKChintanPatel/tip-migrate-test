@@ -1,4 +1,4 @@
-// LINT_TAG B8B1177C6E4BBADD24437561E9ABFA4640269BFAF2C4BC8DFBF4FA874686B32C
+// LINT_TAG B367FB58B57223323CE7E66B11E28C84AA971A5BD7DF8C6F68AD373E29DADFC9
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -56,7 +56,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
         "docRev":           "",
         "docViewed":        "",
         "attachment":       "",
-        "reuseAttachGrp":   false
+        "reuseAttachGrp":   false,
+        "url":              ""
     };
 
     var inputElem = null;
@@ -100,6 +101,34 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
         });
     };
 
+    var showInputModal = function ( modalSettings ) {
+        var modalController = function ( thisScope_, $uibModalInstance ) {
+            thisScope_.modalHeader = modalSettings.modalHeader;
+            thisScope_.modalMessage = modalSettings.modalMessage;
+            thisScope_.canShowCancel = modalSettings.canShowCancel;
+            thisScope_.modalOkText = modalSettings.modalOkText;
+            thisScope_.modalCancelText = modalSettings.modalCancelText;
+
+            thisScope_.ok = function () {
+                $uibModalInstance.close(thisScope_.modalInput);
+            };
+
+            thisScope_.cancel = function () {
+                $uibModalInstance.dismiss( 'cancel' );
+            };
+        };
+
+        modalController.$inject = [ '$scope', '$uibModalInstance' ];
+
+        return $uibModal.open( {
+            "animation":   true,
+            "templateUrl": 'modalInputMessage.html',
+            "controller":  modalController,
+            "size":        'sm',
+            "backdrop":    'static'
+        });
+    };
+
     thisScope.canDoUpload = false;
 
     thisScope.maintenanceType = "";
@@ -135,6 +164,37 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
 
         //var jsonData = JSON.stringify(attachmentUploadDTO);
         var jsonData = angular.toJson( attachmentUploadDTO );
+
+        var url = API_BASE_URL + "updateAttachment";
+
+        $http.put( url, jsonData )
+            .then( function ( response ) {
+                if ( response.data.attachmentGrp != null && response.data.attachmentGrp > 0 ) {
+                    thisScope.attachments = $filter( 'filter' )( thisScope.attachments,
+                        { "filename": '!' + attachmentUploadDTO.filename } );
+
+                    attachmentUploadDTO.atSn = response.data.atSn;
+                    attachmentUploadDTO.atRev = response.data.atRev;
+                    thisScope.attachments.push( Object.assign({}, attachmentUploadDTO) );
+                    thisScope.settings.attachmentGrp = response.data.attachmentGrp;
+                    thisScope.attachments.forEach( function ( element, index, array ) {
+                        element.attachmentGrp = response.data.attachmentGrp;
+                    }, this );
+                    // $scope.response = response.data;
+                    thisScope.saveParent( { "attachmentGrp": response.data.attachmentGrp } );
+                } else {
+                    var modalSettings = getDefaultModalSettings();
+                    modalSettings.modalHeader = "Error:";
+                    modalSettings.modalMessage = response.data.message;
+
+                    showModal( modalSettings );
+                }
+            }, function ( response ) { } );
+    };
+
+    var linkUrl = function (params) {
+        //var jsonData = JSON.stringify(attachmentUploadDTO);
+        var jsonData = angular.toJson(params);
 
         var url = API_BASE_URL + "updateAttachment";
 
@@ -215,6 +275,21 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
         inputElem.click();
     };
 
+    var doLinkUrl = function () {
+        thisScope.closeMaintenanceMenu();
+        let modalSettings = getDefaultModalSettings();
+        modalSettings.modalHeader = thisScope.vari[0].ENTER_A_WEB_ADDRESS;
+        modalSettings.modalMessage = thisScope.vari[0].URL;
+        modalSettings.canShowCancel = true;
+        modalSettings.modalOkText = thisScope.vari[0].OK;
+        modalSettings.modalCancelText = thisScope.vari[0].CANCEL;
+        let modalInstance = showInputModal(modalSettings);
+        modalInstance.result.then(function (url) {
+            thisScope.linkUrlChecks(url);
+        }, function () {
+        });
+    };
+
     var doLinkDmTemplate = function () {
         thisScope.canDoUpload = false;
         thisScope.closeMaintenanceMenu();
@@ -226,6 +301,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
             thisScope.showDelete = true;
         } else if ( thisScope.maintenanceType == "insert" ) {
             doInsert();
+        } else if ( thisScope.maintenanceType == "linkUrl") {
+            doLinkUrl();
         } else if ( thisScope.maintenanceType == "linkDmTemplate" ) {
             doLinkDmTemplate();
         }
@@ -345,7 +422,44 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
             } );
         }
     };
-    
+
+    thisScope.linkUrlChecks = function (url) {
+        let params = {
+            updateKind: "Insert",
+            moduleType: thisScope.settings.moduleType,
+            filename: url,
+            attachmentGrp: thisScope.settings.attachmentGrp,
+            storeFile: "F",
+            storeDoc: "F",
+            businessUnit: thisScope.settings.businessUnit,
+            dmsnBusinessUnit: thisScope.settings.businessUnit,
+            docViewed: "F",
+            reuseAttachGrp: thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false,
+            attachment: ""
+        };
+        if (thisScope.settings.allowProprietary && thisScope.settings.canShowProprietary) {
+            let modalSettings = getDefaultModalSettings();
+            modalSettings.modalHeader = `${thisScope.vari[0].WARNING}:`;
+            modalSettings.modalMessage = thisScope.vari[0].IS_THIS_ATTACHMENT_PROPRIETARY_OR_EXPORT_RESTRICTED;
+            modalSettings.canShowCancel = true;
+            modalSettings.modalOkText = thisScope.vari[0].YES;
+            modalSettings.modalCancelText = thisScope.vari[0].NO;
+
+            let modalInstance = showModal(modalSettings);
+
+            modalInstance.result.then(function () {
+                params.proprietary = "T";
+                linkUrl(params);
+            }, function () {
+                params.proprietary = "F";
+                linkUrl(params);
+            });
+        } else {
+            params.proprietary = "F";
+            linkUrl(params);
+        }
+    };
+
     var convertToBase64 = function() {
         var reader = new FileReader();
         
@@ -437,60 +551,66 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
 
     
     thisScope.downloadFile = function(aFile) {
-        var url = API_BASE_URL + "downloadAttachment"; 
-                   
-        thisScope.settings.viewingDoc = true;
+        if(aFile.storeFile != 'T') {
+            if(aFile.filename.indexOf('http://') === 0 || aFile.filename.indexOf('https://') === 0 || aFile.filename.indexOf('ftp://') === 0) {
+                window.open(aFile.filename);
+            }
+        } else {
+            var url = API_BASE_URL + "downloadAttachment";
 
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+            thisScope.settings.viewingDoc = true;
 
-        var hiddenField = document.createElement( "input" );
-        hiddenField.setAttribute( "type", "hidden" );
-        hiddenField.setAttribute( "name", "moduleType" );
-        hiddenField.setAttribute( "value", thisScope.settings.moduleType );
-        form.appendChild( hiddenField );
+            var form = document.createElement("form");
+            form.method = "POST";
+            form.action = url;
+            form.encoding = "application/x-www-form-urlencoded";
 
-        hiddenField = document.createElement( "input" );
-        hiddenField.setAttribute( "type", "hidden" );
-        hiddenField.setAttribute( "name", "atSn" );
-        hiddenField.setAttribute( "value", aFile.atSn );
-        form.appendChild( hiddenField );
+            var hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", "moduleType");
+            hiddenField.setAttribute("value", thisScope.settings.moduleType);
+            form.appendChild(hiddenField);
 
-        hiddenField = document.createElement( "input" );
-        hiddenField.setAttribute( "type", "hidden" );
-        hiddenField.setAttribute( "name", "atRev" );
-        hiddenField.setAttribute( "value", aFile.atRev );
-        form.appendChild( hiddenField );
+            hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", "atSn");
+            hiddenField.setAttribute("value", aFile.atSn);
+            form.appendChild(hiddenField);
 
-        hiddenField = document.createElement( "input" );
-        hiddenField.setAttribute( "type", "hidden" );
-        hiddenField.setAttribute( "name", "businessUnit" );
-        hiddenField.setAttribute( "value", aFile.businessUnit );
-        form.appendChild( hiddenField );
+            hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", "atRev");
+            hiddenField.setAttribute("value", aFile.atRev);
+            form.appendChild(hiddenField);
 
-        hiddenField = document.createElement( "input" );
-        hiddenField.setAttribute( "type", "hidden" );
-        hiddenField.setAttribute( "name", "dmsn" );
-        hiddenField.setAttribute( "value", aFile.dmsn );
-        form.appendChild( hiddenField );
+            hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", "businessUnit");
+            hiddenField.setAttribute("value", aFile.businessUnit);
+            form.appendChild(hiddenField);
 
-        hiddenField = document.createElement( "input" );
-        hiddenField.setAttribute( "type", "hidden" );
-        hiddenField.setAttribute( "name", "docRev" );
-        hiddenField.setAttribute( "value", aFile.docRev );
-        form.appendChild( hiddenField );
+            hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", "dmsn");
+            hiddenField.setAttribute("value", aFile.dmsn);
+            form.appendChild(hiddenField);
 
-        hiddenField = document.createElement( "input" );
-        hiddenField.setAttribute( "type", "hidden" );
-        hiddenField.setAttribute( "name", "dmsnBusinessUnit" );
-        hiddenField.setAttribute( "value", aFile.dmsnBusinessUnit );
-        form.appendChild( hiddenField );
+            hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", "docRev");
+            hiddenField.setAttribute("value", aFile.docRev);
+            form.appendChild(hiddenField);
 
-        document.body.appendChild( form );
-        form.submit();
-        document.body.removeChild( form );
+            hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", "dmsnBusinessUnit");
+            hiddenField.setAttribute("value", aFile.dmsnBusinessUnit);
+            form.appendChild(hiddenField);
+
+            document.body.appendChild(form);
+            form.submit();
+            document.body.removeChild(form);
+        }
     };
 
     this.getFiles = function ( settings ) {
@@ -562,8 +682,9 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
                 attachmentUploadDTO.moduleType = params.moduleType;
                 attachmentUploadDTO.filename = params.filename;
                 attachmentUploadDTO.attachmentGrp = thisScope.settings.attachmentGrp;
-                attachmentUploadDTO.storeFile = "T";
+                attachmentUploadDTO.storeFile = "F";
                 attachmentUploadDTO.storeDoc = "T";
+                attachmentUploadDTO.dmsn = params.dmsn;
                 attachmentUploadDTO.businessUnit = params.businessUnit;
                 attachmentUploadDTO.dmsnBusinessUnit = params.dmsnBusinessUnit;
                 attachmentUploadDTO.docViewed = "F";

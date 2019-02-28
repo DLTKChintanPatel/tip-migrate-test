@@ -1,4 +1,4 @@
-// LINT_TAG 40CED7C54684E0D774E5FA4D6D60DB2CBB2722A3850F3B31B2C5EBB73903DAE8
+// LINT_TAG 974B24C153EB8F8722E8714762DB0B524AC47F2C758417C041735E8E84ED99E5
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -279,13 +279,13 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncRecord.ncsn = 0; 
                 if(this.ncRecord.ncPn) {
                     this.loadPartNumberDetails(this.ncRecord.ncPn);
-            }
+                }
                 if(this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum) {
                     this.isTraceBySerial = true;
-                    this.createAndUpdateNcSerialMasterList(this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum, null, null,  null, null);
+                    this.createAndUpdateNcSerialMasterList(this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum, null, null, null, null);
                     this.serialsAlreadyAssigned = true;
-        }
-    }
+                }
+            }
         }
     }
 
@@ -1640,33 +1640,24 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     loadPartNumberDetails(partNumber) {
-                        let params1 = {
-                            partNumber: partNumber,
-                            businessUnit: this.userData.businessUnit,
-                            RStatus: 'A'
-                        };
-                        this.ncIdentificationService.getItemMasterList(params1).then(data1 => {
-                            if (data1.message) {
-                                this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
-                                angular.element('#warningMessNcIdent').modal('show');
-                            } else {
-                                if (data1.itemMasterList.length > 0) {
-                                    let itemMaster = data1.itemMasterList[0];
-                                    this.ncRecord.ncPnDesc = itemMaster.partDesc;
-                                    this.ncRecord.ncPnRev = itemMaster.partRevision;
-                                    this.ncRecord.ncCommodity = itemMaster.commRefNum;
-                                    this.ncRecord.ncModelNumber = itemMaster.modelNumber;
-                                    this.ncRecord.ncPartCriticality = itemMaster.partCriticalityCode;
-                                    this.ncRecord.partFamily = itemMaster.partFamily;
-                                    this.ncRecord.mslLevel = itemMaster.mslLevel;
-                                    this.ncRecord.unitOfMeasure = itemMaster.unitOfMeasure;
-                                    this.ncRecord.productGroup = itemMaster.prodGroup;
-                                    this.ncRecord.productSubgroup = itemMaster.productSubgroup;
-                                    this.ncRecord.ncEndItemSn = itemMaster.endingSerialNumber;
-                                    }
-                                }
-                        });
-                    }
+        let params1 = {
+            partNumber: partNumber,
+            businessUnit: this.userData.businessUnit,
+            RStatus: 'A'
+        };
+        this.ncIdentificationService.getItemMasterList(params1).then(data1 => {
+            if (data1.message) {
+                this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
+                angular.element('#warningMessNcIdent').modal('show');
+            } else {
+                if (data1.itemMasterList.length > 0) {
+                    let itemMaster = data1.itemMasterList[0];
+                    this.partInfoFromItemMaster(itemMaster);
+                }
+            }
+        });
+    }
+
     checkNcQuantity() {
         if (this.workOrder && this.workOrder.orderQty > 0) {
             if (!this.ncRecord.ncLotQty) {
@@ -2160,7 +2151,7 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName": "ncRecord",
             "bindValue": "ncPn",
             "ngClickEventName": "insertPartNumber",
-            //"ngBlurEventName": "findPartNumberDetails",
+            "ngBlurEventName": "findPartNumberDetails",
             "ngChangeEventName": "dataModified",
             "isLockIconVisible": true,
             "isRequiredIconVisible": false,
@@ -3553,20 +3544,25 @@ class NcIdentificationController extends NonconformanceController {
         openPartNumberFindForm(this, true);
     }
 
+    partInfoFromItemMaster(rec) {
+        this.ncRecord.ncPn = rec.partNumber;
+        this.ncRecord.ncPnDesc = rec.partDesc;
+        this.ncRecord.ncPnRev = rec.partRevision;
+        this.ncRecord.ncCommodity = rec.commRefNum;
+        this.ncRecord.ncModelNumber = rec.modelNumber;
+        this.ncRecord.ncPartCriticality = rec.partCriticalityCode;
+        this.ncRecord.partFamily = rec.partFamily;
+        this.ncRecord.mslLevel = rec.mslLevel;
+        this.ncRecord.unitOfMeasure = rec.unitOfMeasure;
+        this.ncRecord.productGroup = rec.partGroup;
+        this.ncRecord.productSubgroup = rec.productSubgroup;
+        this.ncRecord.ncEndItemSn = rec.endingSerialNumber; 
+        this.loadedPn = this.ncRecord.ncPn;
+    }
+
     partNumberFindFormGridClickOK(selectedRow) {
         angular.element('#partNumberQuery').modal('hide');
-        this.ncRecord.ncPn = selectedRow[0].partNumber;
-        this.ncRecord.ncPnDesc = selectedRow[0].partDesc;
-        this.ncRecord.ncPnRev = selectedRow[0].partRevision;
-        this.ncRecord.ncCommodity = selectedRow[0].commRefNum;
-        this.ncRecord.ncModelNumber = selectedRow[0].modelNumber;
-        this.ncRecord.ncPartCriticality = selectedRow[0].partCriticalityCode;
-        this.ncRecord.partFamily = selectedRow[0].partFamily;
-        this.ncRecord.mslLevel = selectedRow[0].mslLevel;
-        this.ncRecord.unitOfMeasure = selectedRow[0].unitOfMeasure;
-        this.ncRecord.productGroup = selectedRow[0].partGroup;
-        this.ncRecord.productSubgroup = selectedRow[0].productSubgroup;
-        this.ncRecord.ncEndItemSn = selectedRow[0].endingSerialNumber;
+        this.partInfoFromItemMaster(selectedRow[0]);
         this.dataModified();
     }
 
@@ -4754,36 +4750,33 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     findPartNumberDetails () {
-        angular.element( '#fpnumResult' ).trigger( 'click' );
-        this.partNumberQueryData = [];
-        let params = {
-            "partNumber":         this.ncRecord.ncPn ? ( this.ncRecord.ncPn ).toUpperCase() : this.ncRecord.ncPn,
-            "businessUnit":       this.userData.businessUnit
-        };
-        this.dataService.getPartNumberList( params ).then( data =>{
-            if ( data.data.message ) {
-                this.warningMessage = data.data.message;
-                angular.element( '#warningMessNcIdent' ).modal( 'show' );
+        //angular.element( '#fpnumResult' ).trigger( 'click' );
+        if(this.loadedPn !== this.ncRecord.ncPn) {
+            if(this.ncRecord.ncPn) {
+                this.partNumberQueryData = [];
+                let params = {
+                    "partNumber":         this.ncRecord.ncPn ? ( this.ncRecord.ncPn ).toUpperCase() : this.ncRecord.ncPn,
+                    "businessUnit":       this.userData.businessUnit
+                };
+                this.dataService.getPartNumberList( params ).then( data =>{
+                    if ( data.data.message ) {
+                        this.warningMessage = this.getVariMessage(data.data.message);
+                        angular.element( '#warningMessNcIdent' ).modal( 'show' );
+                    } else {
+                        this.partNumberQueryData = data.data.gItemMasterList[0];
+                        this.partInfoFromItemMaster(this.partNumberQueryData);
+                    }
+                } );
             } else {
-                this.partNumberQueryData = data.data.gItemMasterList[0];
-                this.ncRecord.ncPnDesc = this.partNumberQueryData.partDesc;
-                this.ncRecord.ncPnRev = this.partNumberQueryData.partRevision;
-                this.ncRecord.ncModelNumber = this.partNumberQueryData.modelNumber;
-                this.ncRecord.ncPartCriticality =  this.partNumberQueryData.partCriticalityCode;
-                this.ncRecord.partFamily =  this.partNumberQueryData.partFamily;
-                this.ncRecord.unitOfMeasure =  this.partNumberQueryData.unitOfMeasure;
-                this.ncRecord.productGroup =  this.partNumberQueryData.partGroup;
-                this.ncRecord.productSubgroup =  this.partNumberQueryData.productSubgroup;
-                this.ncRecord.ncEndItemSn =  this.partNumberQueryData.endingSerialNumber;
-
+                this.partInfoFromItemMaster({});
             }
-        } );
+        }
     }
 
     holdNc(){
         this.warningMessage = this.vari[0].YES_NO_SELECTED_NC_HOLD;
         angular.element( '#warningMessYesNoNcHoldWarning' ).modal( 'show' );
-}
+    }
 
     yesHoldNc(){
         let ncHoldRelParams = {};

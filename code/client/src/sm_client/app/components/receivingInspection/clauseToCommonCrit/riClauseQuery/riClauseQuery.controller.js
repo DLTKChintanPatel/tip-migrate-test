@@ -1,4 +1,4 @@
-// LINT_TAG 388E765D5E823CD78EDB9562F29F1193AE86A67C364B4770CB90CAD44C31A380
+// LINT_TAG B0951D416C6693C81DCBFEC6088D67CD7B6336036B035C16FD6C47434B3B7A8D
 'use strict';
 import $log from 'hlog';
 import ClauseToCommonRelation from '../riClauseToCommonRelation.controller';
@@ -21,7 +21,7 @@ class RiClauseQueryController extends ClauseToCommonRelation {
 
     query(){
         let params = {
-            description: this.description,
+            clauseDesc: this.clauseDesc,
             clauseCode: this.clauseCode ? this.clauseCode.toUpperCase(): this.clauseCode,
             businessUnit: this.userData.businessUnit,
             parentBusinessUnit: this.userData.masterBusinessUnit,
