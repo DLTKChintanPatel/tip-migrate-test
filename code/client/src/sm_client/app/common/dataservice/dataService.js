@@ -2631,6 +2631,10 @@ class DataService {
         }
     }
 
+    getApprGroupsIds(params) {
+        return this.doPut('ac/getApprGroupsIds', params);
+    }
+
     validateNcWorkFlow(params) {
         return this.doPut('nc/validateNcWorkFlow', params);
     }
