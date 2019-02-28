@@ -1,4 +1,4 @@
-// LINT_TAG F0EE21B7242745B06EA6386F82854994B74A0FF4FB8F11D386614F7BD1AFCBB2
+// LINT_TAG 7AE64333C6A66F8BBD7D96ACE1611E349C50E77ECE67C6F4F05C1989DAAE138A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -734,9 +734,9 @@ public class DMDocumentService {
      
      public void createDmDocuments(DmCreateRequestDTO req){
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        DmType dmType = dmDocumentDAO.getDmType(req.getDmType(), businessUnits);
-        for(DmCreateAttachmentDTO temp : req.getAttachmentList()){
-            DmDocument saveDocument = new DmDocument();
+        DmType dmType = dmDocumentDAO.getDmType(req.getDmType(), businessUnits);    //NOPMD
+        for(DmCreateAttachmentDTO temp : req.getAttachmentList()){//NOPMD
+            DmDocument saveDocument = new DmDocument();//NOPMD
             
         }
      }
@@ -1111,7 +1111,12 @@ public class DMDocumentService {
         List<DmReleased> releasedList = dmDocumentDAO.getDmReleasedList(dmRecord.getBusinessUnit(), dmRecord.getDmsn());
         List<DmAging> history = dmDocumentDAO.getDmDocumentActionList(dmRecord.getBusinessUnit(), dmRecord.getDmsn());
         List<DmDocumentToKeyword> keyword = dmDocumentDAO.getDmDocumentToKeywordList(dmRecord.getBusinessUnit(), dmRecord.getDmsn());
-
+        
+        if(dmRecord != null) {
+            DmType dmType = dmTypeDAO.getDmType(businessUnits, dmRecord.getDmTypeCode());
+            response.setDmType(dmType);
+        }
+        
         response.setApprovals(approvals);
         response.setChildDocs(childDocs);
         response.setCustomers(customers);

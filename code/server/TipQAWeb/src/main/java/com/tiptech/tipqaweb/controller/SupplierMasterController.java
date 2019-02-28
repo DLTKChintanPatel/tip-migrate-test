@@ -1,4 +1,4 @@
-// LINT_TAG 6C7592777F4F27F97076BDD1D7A43C64DE9C7DE54FE6E683921561C041F7BE2
+// LINT_TAG A1428310F734DA0FC44950F71BBD28DD6D7B2B3B3AE16DF73F1851D41FBBB28B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -842,7 +842,7 @@ public class SupplierMasterController {
         try {
             //if (req != null && req.validate()) {
             AttachmentResponseDTO attachment
-                    = attachmentsService.getDMDocumentFile( req.getDmsn(), req.getDocRev(), req.getFileName(), req.getBusinessUnit() );
+                    = attachmentsService.getDMDocumentFile( req.getDmsn(), req.getDocRev(), req.getFileName(), req.getBusinessUnit(), false );
 
             byte[] contents = attachment.getAttachment();
 

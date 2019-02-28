@@ -1,16 +1,15 @@
+// LINT_TAG 8B55325AEC6020032BC5C71593C932495A38ECB90F8011D52D7CBC7A26C8913A
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
-import java.util.HashSet;
 import java.util.List;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+import static org.junit.Assert.*;   //NOPMD
 import org.springframework.http.ResponseEntity;
 
 /**
@@ -131,7 +130,7 @@ public class AttachmentControllerTest {
             AttachmentController instance = new AttachmentController();
             ResponseEntity expResult = null;
             //Act
-            ResponseEntity result = instance.downloadDMDocument(dmsn, docRev, fileName, businessUnit);
+            ResponseEntity result = instance.downloadDMDocument(dmsn, docRev, fileName, businessUnit, false);
             //Assert
             assertEquals(expResult, result);
             System.out.println(testDownloadDMDocument + nullRequest + testPassed);
@@ -288,7 +287,6 @@ public class AttachmentControllerTest {
             //Arrange
             AttachmentRequestDTO req = new AttachmentRequestDTO();
             AttachmentController instance = new AttachmentController();
-            ResponseEntity expResult = null;
             //Act
             ResponseEntity result = instance.downloadAttachment(req);
             
@@ -316,7 +314,7 @@ public class AttachmentControllerTest {
             String businessUnit = "";
             AttachmentController instance = new AttachmentController();
             //Act
-            ResponseEntity result = instance.downloadDMDocument(dmsn, docRev, fileName, businessUnit);
+            ResponseEntity result = instance.downloadDMDocument(dmsn, docRev, fileName, businessUnit, false);
             
             resultValue = result.getStatusCode().toString();
 
