@@ -1,5 +1,6 @@
 package pages.SupplierManagementModule;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.openqa.selenium.By;
@@ -65,11 +66,14 @@ public class SupplierManagement extends ApplicationKeywords {
 	public static final String itemspecificremakrstext="Getting the text #xpath=//div[@class='col-sm-12 ng-binding']";
 	public static final String itemspecificremarkcomments="Getting the value from the text box #xpath=//div[@class='col-sm-12']//textarea[contains(@class,'ng-not-empty')]";
 	private static final String commodity_tableHeader = "Table Header Xpath#xpath=//tr[contains(@class,'dx-header-row')]//div[contains(@class,'dx-datagrid')]";
+	public static final String approval_group = "Table header xpath #xpath=//tr[contains(@class,'dx-header-row')]//div[contains(@class,'dx-datagrid')]";
+	public static final String addresssavebutton="Saving the address button #xpath=//div[@id='SMAddressParentId']//button[text()='Save']";
 	
 	public SupplierManagement(BaseClass obj) {
 		super(obj);
 
 	}
+	List<String> fieldList1 = new ArrayList<String>();
 
 	public void addpart(String Value,String Value2, String Comments) {
 		 
@@ -2563,5 +2567,219 @@ public void clickonDeletePopupButton(String popupText, String value) {
 
 	}
 }
+
+public void Addcomoditydropdownandsupplierstatus(String commoditydrpdown, String CommodityHeaderName,
+		String Approvalstatus, String Approvalheader, String headerName) {
+	try {
+
+		int index = 1;
+
+		List<WebElement> rowscount = driver.findElements(
+				By.xpath("//div[@id='smCommodityGridContainer']//tr[contains(@class,'dx-data-row')]"));
+		int rowlist = rowscount.size();
+
+		String table = "Table#xpath=//div[@id='SMListParentId']";
+		int coloumnheaderIndex = getTableColumnIndexs("SMListParentId", table, commodity_tableHeader, headerName);
+		scrolltoElement("SMListParentId", index, coloumnheaderIndex);
+
+		manipulation();
+
+		int columncount = getTableColumnIndex(commoditytable, tableHeader, CommodityHeaderName);
+
+		String rowheader = "Selecting header #xpath=	//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')][1]/td["
+				+ columncount + "]";
+		clickOn(rowheader);
+		String commodropdown = "Selecting from dropdown values in commodity#xpath=//div[@class='dx-scrollview-content']//div[text()='"
+				+ commoditydrpdown + "']";
+
+		clickOn(commodropdown);
+		String commodityData = findWebElement(commodropdown).getText().trim();
+		System.out.println(commodityData);
+		waitTime(3);
+
+		// Supplier status selection
+
+		int columncountsupplier = getTableColumnIndex(commoditytable, tableHeader, Approvalheader);
+
+		String rowheadesupplier = "Selecting header #xpath=	//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')][1]/td["
+				+ columncountsupplier + "]";
+		String Supplierdropdown = "Selecting from dropdown values in Supplier status#xpath=//div[@class='dx-scrollview-content']//div[text()='"
+				+ Approvalstatus + "']";
+		clickOn(rowheadesupplier);
+		clickOn(rowheadesupplier);
+		clickOn(Supplierdropdown);
+		String Supplierdropdowntext = findWebElement(Supplierdropdown).getText().trim();
+
+		System.out.println(Supplierdropdowntext);
+		waitTime(3);
+		clickOn(savebutton);
+
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+
+public void validatingAdditionCheck(String headerName, String commoditydrpdown) {
+
+	String row1 = null;
+	try {
+		int index = 1;
+
+		List<String> fieldList = new ArrayList<String>();
+
+		List<WebElement> data = driver.findElements(
+				By.xpath("//div[@id='smCommodityGridContainer']//tr[contains(@class,'dx-data-row')]"));
+		int count = data.size();
+		System.out.println(count);
+		String table = "Table#xpath=//div[@id='SMListParentId']";
+		int coloumnheaderIndex = getTableColumnIndexs("SMListParentId", table, commodity_tableHeader, headerName);
+		for (WebElement tableRows : data) {
+			String row = "TableRow #xpath=//div[@id='SMListParentId']//tr[contains(@class,'dx-row dx-data-row')]["
+					+ index + "]/td[" + coloumnheaderIndex + "]";
+
+			row1 = findWebElement(row).getText().trim();
+			if (row1.equals("")) {
+				scrolltoElement("Commodity Code", index, coloumnheaderIndex);
+
+				row1 = findWebElement(row).getText().trim();
+				fieldList.add(row1);
+
+			} else {
+				fieldList.add(row1);
+				index++;
+
+			}
+
+		}
+
+		System.out.println(fieldList);
+
+		if (fieldList.contains(commoditydrpdown)) {
+			testStepPassed("New data is added");
+		}
+
+		else {
+			System.out.println("No data is added");
+			testStepFailed("No new data is been added to the list");
+		}
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+
+public void approvalGroups() {
+	String row1 = null;
+	try {
+		waitTime(8);
+		int index =1;
+		
+		if(driver.findElement(By.xpath("//div[@id='reporting']//button[text()='Ok']")).isDisplayed()){
+			driver.findElement(By.xpath("//div[@id='reporting']//button[text()='Ok']")).click();
+			
+		}
+		List<WebElement> approvalList=driver.findElements(By.xpath("//div[@id='approvalGroupListGridContainer']//tr[contains(@class,'dx-row dx-data-row')]"));
+		int counts= approvalList.size();
+		System.out.println(counts);
+		String table = "Table#xpath=//div[@id='approvalGroupListGridContainer']";
+		int coloumnheaderIndex = getTableColumnIndexs("approvalGroupListGridContainer", table, approval_group, "Approval Group");
+		
+		for (WebElement tableRows : approvalList) {
+			String row = "TableRow #xpath=//div[@id='approvalGroupListGridContainer']//tr[contains(@class,'dx-row dx-data-row')]["
+					+ index + "]/td[" + coloumnheaderIndex + "]";
+		
+			row1 = findWebElement(row).getText().trim();
+			if (row1.equals("")) {
+				scrolltoElement("Commodity Code", index, coloumnheaderIndex);
+
+				row1 = findWebElement(row).getText().trim();
+				fieldList1.add(row1);
+
+			} else {
+				fieldList1.add(row1);
+				index++;
+
+			}
+
+		}
+		
+		System.out.println(fieldList1);
+		
+		
+		
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+public void primary_Internal_Contact(String approvalist) {
+
+	try {
+		waitTime(5);
+		//String input= "test#xpath = //input[@id='internalContact']";
+		WebElement input =driver.findElement(By.xpath("//input[@id='internalContact']"));
+		System.out.println(input);
+	
+		if(input.isDisplayed()) {
+			
+			if(fieldList1.contains(approvalist)) {
+				
+			System.out.println("Element is present");
+			input.sendKeys("PRODUCT");
+			clickOn(addresssavebutton);
+		//	typeIn(input, "PRODUCT");
+			testStepPassed("Approval group is valid");
+			
+		}
+			else {
+				System.out.println("Approval group is invalid");
+				testStepFailed("Approval group is invalid");
+			}
+	
+		
+		}
+		
+		else {
+				System.out.println("No such element is present");
+					
+				}
+		
+
+		
+		
+		approvalGroups();
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+public void addCheck() {
+
+	try {
+
+		WebElement test = driver
+				.findElement(By.xpath("//button[@class='btn btn-default' and @disabled='disabled']"));
+
+		String test1 = test.getAttribute("disabled");
+
+		if (test1.contains("true")) {
+			System.out.println("The add button is disabled");
+			testStepPassed("Add button is diabled");
+
+		}
+
+		else {
+
+			System.out.println("Add button is enabled");
+			testStepFailed("Add button is enabled");
+		}
+
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
 
 }

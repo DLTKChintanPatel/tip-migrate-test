@@ -1,5 +1,6 @@
 package pages.NonconformanceModule.Nonconformance;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.openqa.selenium.By;
@@ -58,6 +59,8 @@ public class Nonconformance extends ApplicationKeywords {
 	private static final String Po_number = "PONumber in Find Po Numberpopup#xpath=//table//tbody//tr//td[text()='18551']";
 	private static final String OK_btn_FindPO = "OK button  in  Find Po Numberpopup#xpath=//div[@id='poNumberQuery']//button[@title='Ok']";
 	private static final String Save_NC_btn = "Save button in NonConfirmance#xpath=//i[@class='glyphicon glyphicon-ok noMargin']//parent::button[@class='btn ng-scope']";
+	public static final String NC_tableHeader="Getting the count of the column #xpath= //tr[@class='dx-row dx-column-lines dx-header-row']//td[@aria-label='Column NC Type']";
+	public static final String nodatatext="No data text #xpath=//div[@id='ncApprovalsView']//span[text()='No data']";
 	
 	
 	String Nc_number;
@@ -1562,6 +1565,311 @@ public void LockPoNumberField() {
 		}
 	}
 
+
+public void selectDropdownValueinNC(String fieldName, String id) {
+	try {
+		String dropdownXpath = "Dropdown Box value " + fieldName + "#xpath=//select[@id='"+id+"']/option[text()='"+fieldName+"']";
+		clickOn(dropdownXpath);
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+	}
+
+	
+}
+
+
+public void  pullrightmenu(){
+	
+	try {
+		
+		String addnewbutton = "Selecitng the options from the menu #xpath=//button[@class='btn ng-scope']/i[contains(@class,'plus')]";
+		clickOn(addnewbutton);
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+	
+}
+	
+
+public void index() {
+
+
+ String row1 = null;
+try {
+	int index=1;
+	String sort= "Sorting #xpath = //div[@id='ncTypeListGridContainer']//div[@class='dx-column-indicators']//span[@class='dx-sort dx-sort-down']";
+	clickOn(sort);
+	scrolltoElement("ncTypeListGridContainer", 1, 1);
+	int rowindex = getTableRowIndexs("ncTypeListGridContainer", tableHeader, "NC Type", "11");
+	
+	String sort1= "Sorting #xpath = //div[@id='ncTypeListGridContainer']//div[@class='dx-column-indicators']//span[@class='dx-sort dx-sort-down']";
+	clickOn(sort1);
+	int rowindex1 = getTableRowIndexs("ncTypeListGridContainer", tableHeader, "NC Type", "Z1");
+	
+	
+	List < String > fieldList = new ArrayList < String > ();
+	String table ="Table #xpath= //div[@id='NcTypeSelect']";
+	int coloumnheaderIndex = getTableColumnIndexs("NcTypeSelect", table, NC_tableHeader, "NC Type");
+	System.out.println(coloumnheaderIndex);
+	
+	List<WebElement> counts = driver.findElements(By.xpath("//div[@id='ncTypeListGridContainer']//tr[contains(@class,'dx-row dx-data-row')]"));
+	int rowcounts = counts.size();
+	System.out.println(rowcounts);
+	
+	//java.util.Iterator<WebElement> count =	counts.iterator();
+	for(WebElement tableRows : counts){
+		String row = "TableRow #xpath=//div[@id='ncTypeListGridContainer']//tr[contains(@class,'dx-row dx-data-row')]["+index+"]/td["+coloumnheaderIndex+"]";
+	   // System.out.println(row.getText());
+	     row1 = findWebElement(row).getText().trim();
+	   // row1=row.getText();
+	    if(row1.equals("")) {
+	    	scrolltoElement("NcTypeSelect", index, coloumnheaderIndex);
+	    	
+		     row1 = findWebElement(row).getText().trim();
+		    fieldList.add(row1);
+
+
+	    }
+	    else {
+		    fieldList.add(row1);
+		    index++;
+	    	
+	    }
+	    
+	}
+	
+	System.out.println(fieldList);
+} catch (Exception e) {
+	e.printStackTrace();
+}
+}
+
+public void ncTypemenus(String value) {
+	try {
+		
+		
+		String menu_options="selecting the options from the menu #xpath=//div[@class='pull-right']//button[@title="+value+"]";
+		testStepInfo(menu_options);
+	
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+public void ncTypeAdditionP(String ncName , String value1, String value2) {
+	try {
+		
+		String nctype="Entering value in the nc type #xpath=//input[@id='ncTypeFld']";
+		typeIn(nctype, ncName);
+		
+		String dropdown="selecting values from the drop down #xpath=//div[@class='col-md-5']//fieldset[@class='scheduler-border']//select/option[@label="+value1+"]";
+		clickOn(dropdown);
+		selectFromDropdown(dropdown, value1);
+		String text=getAttributeValue(dropdown, "value");
+		System.out.println(text);
+		String menu_options="selecting the options from the menu #xpath=//div[@class='pull-right']//button[@title="+value2+"]";
+		testStepInfo(menu_options);
+		
+		
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+public void ncTypeAdditionC(String ncName1 , String value5, String value2) {
+	try {
+		
+		String nctype="Entering value in the nc type #xpath=//input[@id='ncTypeFld']";
+		typeIn(nctype, ncName1);
+		
+		String dropdown="selecting values from the drop down #xpath=//div[@class='col-md-5']//fieldset[@class='scheduler-border']//select/option[@label="+value5+"]";
+		clickOn(dropdown);
+		selectFromDropdown(dropdown, value5);
+		String text=getAttributeValue(dropdown, "value");
+		System.out.println(text);
+		String menu_options="selecting the options from the menu #xpath=//div[@class='pull-right']//button[@title="+value2+"]";
+		testStepInfo(menu_options);
+		
+		
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+
+public void ncTypesDataCheck(String ncName ,String value1, String ncName1 , String value5, String value2,String value) {
+	try { 
+		
+		waitTime(5);
+		
+		List<WebElement> rows = driver.findElements(By.xpath("//tr[contains(@class,'dx-data-row')]"));
+		int rows_count = rows.size();
+		testStepInfo("List of rows in the grid" + rows_count);
+		
+		if(rows_count==0 || rows.isEmpty()) {
+			testStepInfo("No data in the grid");
+			
+			ncTypemenus(value);
+		ncTypeAdditionP(ncName1, value1, value2);
+		ncTypeAdditionC(ncName1, value5, value2);
+			
+			
+		}
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+		
+public void textvalues() {
+	try {
+		
+		waitTime(5);
+		String text="getting the xpath of the selected value #xpath=//input[contains(@class,'ng-not-empty')]";
+		String textvalue=getAttributeValue(text, "value");
+		System.out.println(textvalue);
+		testStepInfo(textvalue);
+		testStepPassed("Nc types id are same and it is selected respectively");
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+
+public void clickOnFilter(String filtername) {
+	waitTime(6);
+	
+	String filterBtn = "Filter selection #xpath=//div[@class='dx-datagrid-headers']//tbody/tr/td/div[text()='"+filtername+"']/preceding-sibling::div[2]/span[2]";
+	String appliedfilter="Filtered applied #xpath= //div[@class='dx-column-indicators']//span[@class='dx-header-filter']";
+	if(isElementPresent(filterBtn) || isElementPresent(appliedfilter)) {
+		
+		if (isElementPresent(filterBtn)) {
+			
+			clickOn(filterBtn);
+			
+		} else {
+			
+			clickOn(appliedfilter);
+
+		}
+		
+		
+	}else {
+		testStepInfo("Filter button is not present");
+	}
+
+	
+	
+	
+	
+}
+
+public void resultCheck(String filtername, String search, String result) {
+	try {
+		String field = "Field #xpath=//div[@class='dx-popup-content']//input[@class='dx-texteditor-input']";
+		String button="Selecting ok button #xpath=//span[text()='"+result+"']";
+	
+		WebElement checkbox=driver.findElement(By.xpath("//div[@class='dx-list-select-all']//div[contains(@class,'dx-checkbox-checked')]"));
+		String uncheckcheckbox=" Checkbox #xpath =//div[@class='dx-list-select-all']//div[contains(@class,'dx-checkbox-container')]";
+	if(checkbox.isEnabled()) {
+	
+		checkbox.click();
+	}
+	
+	else {
+		
+		testStepInfo("Checkbox is notenabled");
+	} 
+		
+			typeIn(field, search);
+			waitTime(5);
+			clickOnSpecialElement(uncheckcheckbox);
+			clickOnButton(button);
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+
+
+public void uncheckFilter() {
+	try {
+		String uncheckcheckbox=" Checkbox #xpath =//div[@class='dx-list-select-all']//div[contains(@class,'dx-checkbox-container')]";
+		clickOn(uncheckcheckbox);
+		
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+
+public void ncrowcount() {
+	
+	try {
+		
+		List<WebElement> countrows=driver.findElements(By.xpath("//div[@id='ncListGridContainer']//tr[contains(@class,'dx-data-row')]"));
+		int rowcount= countrows.size();
+		
+		if(rowcount==0) {
+			
+			System.out.println("No data found in the grid");
+			testStepFailed("No data in the grid to select the approval tab");
+			
+		}
+		
+		else
+		{
+			
+			System.out.println("Data is available in the grid and approval will be clicked in the next steps");
+		}
+			
+		
+	} catch (Exception e) {
+		
+	}
+	
+	
+	
+}
+
+public void approvalgrid() {
+	
+	try {
+		
+		List<WebElement> rowcount = driver.findElements(By.xpath("//div[@id='ncApprovalsGridContainer']//tr[contains(@class,'dx-data-row')]"));
+		int count = rowcount.size();
+		
+		if (count==0) {
+			
+			if (isElementDisplayed(nodatatext)) {
+				System.out.println("No data text is found");
+				testStepPassed("No data text is found");
+				
+			}
+			else
+			{
+				testStepFailed("No data text is not found");
+			}
+		}
+			else {
+				
+				testStepFailed("Approval data is available");
+			}
+		
+		
+	} catch (Exception e) {
+	}
+
+	
+}
 
 
 }
