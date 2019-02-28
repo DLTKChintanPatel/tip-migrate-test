@@ -1,4 +1,4 @@
-// LINT_TAG B367FB58B57223323CE7E66B11E28C84AA971A5BD7DF8C6F68AD373E29DADFC9
+// LINT_TAG 5CE858B38721698E7AAF413B456921CF772310D5155A2234E162126EBE818854
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -640,6 +640,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
     };
 
     thisScope.selectDmTemplateFind = function ( row ) {
+        $log.info('selectDmTemplateFind', row);
         if ( row ) {
             let params = {
                 "businessUnit":     thisScope.settings.businessUnit,
@@ -677,7 +678,9 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
     };
 
     thisScope.applyDmTemplate = function( params ) {
+        $log.info('applyDmTemplate', params);
         dataService.applyDmTemplate( params ).then( response => {
+            $log.info('applyDmTemplate response', params);
             if ( !response.data.message ) {
                 attachmentUploadDTO.moduleType = params.moduleType;
                 attachmentUploadDTO.filename = params.filename;

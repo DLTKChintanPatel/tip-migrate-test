@@ -19,7 +19,8 @@
           <label class="smallText padLeft" for="insert">{{ vari[0].LINK_TO_WEB}}
           </label>
         </div>
-        <div role="menuitem" class="padLeft" ng-show="settings.useDmTemplate && businessUnitObj.attachmentDoc == 'T'">
+        <!-- <div role="menuitem" class="padLeft" ng-show="settings.useDmTemplate && businessUnitObj.attachmentDoc == 'T'"> -->
+        <div role="menuitem" class="padLeft" ng-show="businessUnitObj.attachmentDoc == 'T'">
           <input type="radio" value="linkDmTemplate" ng-model="maintenanceType" id="insert">
           <label class="smallText padLeft" for="insert">{{ vari[0].LINK_DM_TEMPLATE}}
           </label>
@@ -78,10 +79,13 @@
     </div>        
     &nbsp;<div class="btn-group" ng-repeat="attachment in attachments">
       <a href>
-        <div ng-if="attachment.storeFile == 'T'">
+        <div ng-if="attachment.storeFile == 'T' && attachment.storeDoc != 'T'">
           <button class="glyphicon glyphicon-file enabled noOutline largeText" title="{{attachment.filename}}" ng-click="downloadFile(attachment)"></button>
         </div>
-        <div ng-if="attachment.storeFile != 'T'">
+        <div ng-if="attachment.storeDoc == 'T'">
+          <button class="glyphicon glyphicon-link enabled noOutline largeText" title="{{attachment.filename}}" ng-click="downloadFile(attachment)"></button>
+        </div>
+        <div ng-if="attachment.storeFile != 'T' && attachment.storeDoc != 'T'">
           <button class="glyphicon glyphicon-globe enabled noOutline largeText" title="{{attachment.filename}}" ng-click="downloadFile(attachment)"></button>
         </div>
       </a>
@@ -118,7 +122,7 @@
     </script>
 </div>
 
-<div ng-if="settings.useDmTemplate">
+<!-- <div ng-if="settings.useDmTemplate"> -->
   <tipdmtemplatefindform lang="vari[0]"></tipdmtemplatefindform>
-</div>
+<!-- </div> -->
 
