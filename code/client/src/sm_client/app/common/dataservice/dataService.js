@@ -1,4 +1,4 @@
-// LINT_TAG 41F1D710D91DCC3A8EBD4B2CFAA30FB7AAAE1C9C61D3ABEA717D9CBC94B597AD
+// LINT_TAG 672DFF5BE24EAB0BFF11F71711162972BCAA6287B4B31F208C894701743DC51
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6512,11 +6512,11 @@ class DataService {
     }
 
     cloneDataExport(params) {
-        return this.doPut('cm/cloneDataExport', params);
+        return this.doPut('cm/cloneDataExport', params, true);
     }
 
     cloneDataImport(params) {
-        return this.doPut('cm/cloneDataImport', params);
+        return this.doPut('cm/cloneDataImport', params, true);
     }
 
     checkRepairOrderClose(params) {
