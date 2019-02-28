@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.dto.SaveMultipleReceiverForNcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceiverTracebilityForNcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
@@ -1153,8 +1154,8 @@ public class NonconformanceController {
     //@Loggable
     @RequestMapping(value = "/nc/validateAssignTo", method = RequestMethod.PUT)
     public @ResponseBody
-    BaseDTO validateAssignToDataForNc(@RequestBody NcBaseDTO request) {
-        BaseDTO response = null;
+    validationAssignToDataResponseDTO validateAssignToDataForNc(@RequestBody NcBaseDTO request) {
+        validationAssignToDataResponseDTO response = null;
         try {
               //njp: removed validation since it was not valid for this service
             if (request != null) {
@@ -1162,7 +1163,7 @@ public class NonconformanceController {
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new BaseDTO();
+            response = new validationAssignToDataResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

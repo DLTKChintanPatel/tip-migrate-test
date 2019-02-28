@@ -107,6 +107,7 @@ import com.tiptech.tipqadatamodel.dto.SaveReceiverTracebilityForNcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -4291,13 +4292,14 @@ public class NonconformanceService {
 
     }
 
-    public BaseDTO validateAssignToData(String loginId) throws Exception{
-        BaseDTO response = new BaseDTO();
+    public validationAssignToDataResponseDTO validateAssignToData(String loginId) throws Exception{
+        validationAssignToDataResponseDTO response = new validationAssignToDataResponseDTO();
         if(!isNull(loginId)){
             String bu = userInfo.getBusinessUnit();
             if((loginId.equals(loginId.toLowerCase()))){
                 AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, bu);
                 AcIds acIds = businessUnitDAO.getAcIds(loginId);
+                response.setId(acIds);
                 if( isNull(acIdsBum) || !acIds.getRStatus().equals("A") ) {
                     response.setMessage("INVALID_LOGINID");
                 }
@@ -4305,6 +4307,7 @@ public class NonconformanceService {
             else if((loginId.equals(loginId.toUpperCase()))){
                 List<String> buList = businessUnitService.getBusinessUnitList(bu);
                 GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, loginId);
+                response.setAppGroup(gApprGroupsRecord);
                 if( isNull(gApprGroupsRecord) || !gApprGroupsRecord.getRStatus().equals("A") ){
                     response.setMessage("INVALID_APPR_GROUP");
                 }
@@ -4315,7 +4318,7 @@ public class NonconformanceService {
         return response;
     }
 
-    public void reassignNc(Session session, Nonconform nonconformance, String businessUnit, NcTypeHist ncTypeObj, String assignedTo) throws SQLException, Exception{
+    public void reassignNc(Session session, Nonconform nonconformance, String businessUnit, NcTypeHist ncTypeObj, String assignedTo) throws SQLException, Exception{        
         if(isNullorEmpty(assignedTo)){
 //            nonconformance.setNcWhoResp("njp");
 //            nonconformance.setNcDeptResp("1");

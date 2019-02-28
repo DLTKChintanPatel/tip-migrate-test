@@ -187,7 +187,8 @@ public class EmailService {
             NcSubscriptionListRequestDTO req = new NcSubscriptionListRequestDTO();
             req.setNcsn(docSn);
             req.setBusinessUnit(businessUnit);
-            List<String> businessUnits = businessUnitService.getBusinessUnitListWithSession(session, businessUnit);
+            //List<String> businessUnits = businessUnitService.getBusinessUnitListWithSession(session, businessUnit);
+            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
             List<NcSubscriptionInfoDTO> subscriptions = subscriptionDAO.getNcSubscriptionList(session, req, businessUnits);
             for(NcSubscriptionInfoDTO subscription : subscriptions) {
                 extraRecipients.add(subscription.getLoginId());

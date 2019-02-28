@@ -92,6 +92,10 @@ public class EmailDAO extends BaseDAO {
             anEmail.setMsgId(zNextIdGEmailMsg.getNextId());
         }
         
+        if(session == null){
+             session = sessionFactory.getCurrentSession();
+        }
+        
         session.saveOrUpdate(anEmail);
     }
     

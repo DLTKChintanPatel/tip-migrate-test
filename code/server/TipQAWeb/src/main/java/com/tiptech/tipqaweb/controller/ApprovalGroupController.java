@@ -125,4 +125,20 @@ public class ApprovalGroupController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "ac/getApprGroupsIds", method = RequestMethod.PUT)
+    public ApprGroupsOverviewResponseDTO getApprGroupsIds(@RequestBody ApprGroupsRequestDTO req) {
+        ApprGroupsOverviewResponseDTO response = null;
+        try {
+            if(req != null) {
+                response = approvalGroupService.getApprGroupsIds(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new ApprGroupsOverviewResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }

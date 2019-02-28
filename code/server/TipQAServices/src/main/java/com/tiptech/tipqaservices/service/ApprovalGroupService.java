@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
@@ -478,7 +479,8 @@ public class ApprovalGroupService {
                     }
                     if("T".equals(rec.getUseAsPrimary())) {
                         // clear existing
-                        gApprGroupsToLoginRelDAO.clearUseAsPrimary(req.getApprovalGroup(), req.getBusinessUnit(), req.getAppliesToModule(), rec.getLoginid());
+                        //removed because you can manually allow multiple primary. 
+                        //gApprGroupsToLoginRelDAO.clearUseAsPrimary(req.getApprovalGroup(), req.getBusinessUnit(), req.getAppliesToModule(), rec.getLoginid());
                         rec.setUseAsPrimary("T");
                     } else if(StringHelper.isNullorEmpty(rec.getUseAsPrimary())) {
                         rec.setUseAsPrimary("F");
@@ -505,6 +507,13 @@ public class ApprovalGroupService {
         List<ApprGroupsOverviewDTO> res = gApprGroupsToLoginRelDAO.getApprGroupsOverview(req.getApprovalGroup(), req.getBusinessUnit());
         response.setApprovalGroupRelOverview(res);
         
+        return response;
+    }
+    
+    public ApprGroupsOverviewResponseDTO getApprGroupsIds(ApprGroupsRequestDTO req) throws Throwable {
+        ApprGroupsOverviewResponseDTO response = new ApprGroupsOverviewResponseDTO();
+        List<ApprGroupsOverviewDTO> res = gApprGroupsToLoginRelDAO.getApprGroupsIds(req.getApprovalGroup(), req.getModule(), req.getBusinessUnit());
+        response.setApprovalGroupRelOverview(res);
         return response;
     }
 }

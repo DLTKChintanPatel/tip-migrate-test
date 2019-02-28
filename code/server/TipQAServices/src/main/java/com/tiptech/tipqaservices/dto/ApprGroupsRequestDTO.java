@@ -20,8 +20,17 @@ public class ApprGroupsRequestDTO extends RequestDTO {
     private String forceLoginidUse;
     private String sendReminderEmail;
     private String RStatus;
+    private String module;
     
     public ApprGroupsRequestDTO() {}
+
+    public String getModule() {
+        return module;
+    }
+
+    public void setModule(String module) {
+        this.module = module;
+    }
 
     public String getApprovalGroup() {
         return approvalGroup;
