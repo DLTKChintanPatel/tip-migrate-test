@@ -1,4 +1,4 @@
-// LINT_TAG 86E45CE44F2ECE83D35FDFDBBEFF2EA64E1F6BF03D86FF556B816CC5633CFD1C
+// LINT_TAG BF8D2A443682816E3382A37D927D18193D17CE38973D35E79FA99672D9B64967
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,13 +25,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
 /**
  *
  * @author Ryali
  */
-@RestController(value = "DMCategoryController")
+@Controller(value = "DMCategoryController")
 public class DMCategoryController {
 
     final static Logger logger = LogManager.getLogger(DMCategoryController.class);

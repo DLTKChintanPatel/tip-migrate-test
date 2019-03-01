@@ -1,4 +1,4 @@
-// LINT_TAG 7AD43F0517549C6375121B8762C63B2841A780683ADAAB67C4CBAF6FC311F53C
+// LINT_TAG D894205860F6A874F77C177046A3D9DCEC46018E521D48DFAFCB51B9D523B5C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,13 +21,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
 /**
  *
  * @author CSD5597
  */
-@RestController(value = "GDmVendorRelController")
+@Controller(value = "GDmVendorRelController")
 public class GDmVendorRelController {
 
     final static Logger logger = LogManager.getLogger(GDmVendorRelController.class);

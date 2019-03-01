@@ -1,3 +1,4 @@
+// LINT_TAG 3DA8D61F8CC570AEA5DD9AF2EFDD993212146206B6F1E600FC5D3A42CFBA8EC2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,13 +21,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
 /**
  *
  * @author CSD5597
  */
-@RestController(value = "GDmItemMasterController")
+@Controller(value = "GDmItemMasterController")
 public class GDmItemMasterController {
 
     final static Logger logger = LogManager.getLogger(GDmItemMasterController.class);

@@ -1,4 +1,4 @@
-// LINT_TAG E85C9FEB4E4CE8CC8976787111E8943EFAF6A7C1B48AD72A99C9DFD4EF9B3CB8
+// LINT_TAG 9D633E123CE0C632521DA4DF4088DE675928974B5C2B88964D6F60F084D3A742
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,13 +32,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
 /**
  *
  * @author prashant
  */
-@RestController(value="DashboardController")
+@Controller(value="DashboardController")
 public class DashboardController {
     final static Logger LOGGER = LogManager.getLogger(DashboardController.class);
 

@@ -1,4 +1,4 @@
-// LINT_TAG 84D7F14D81BEB6CBC78F2E073A275A1D3AFE32920EFACEB1ED530B462DFA8A6A
+// LINT_TAG D4586F019CCE68A252A3A585280E9F15105A80ABD0287450F16434140C25E9FC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,9 +22,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
-@RestController( value = "ExportLicenseController" )
+@Controller( value = "ExportLicenseController" )
 public class ExportLicenseController {
     
     final static Logger logger = LogManager.getLogger( ExportLicenseController.class );

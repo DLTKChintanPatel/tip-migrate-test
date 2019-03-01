@@ -1,4 +1,4 @@
-// LINT_TAG E5CCACF0326EF0DEBA4411F97A3235B2560D26F2D60572E92E652871D2DD4A12
+// LINT_TAG A877FF1763B3BDD56FF10C5ACD1BDDA50008D41D1ED936F8ADA16DCA970898EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,9 +38,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
-@RestController(value = "CustomDataCaptureController")
+@Controller(value = "CustomDataCaptureController")
 public class CustomDataCaptureController {
     
     final static Logger logger = LogManager.getLogger(CustomDataCaptureController.class);

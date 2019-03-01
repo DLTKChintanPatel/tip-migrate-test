@@ -1,4 +1,4 @@
-// LINT_TAG F2701E1B5D840CF99B04E44BF02A2DCFBDF074C7C6A1E492A22BBE11F4F53ECD
+// LINT_TAG 400A34CA4ADEFFCD826867412E2221F5F0C6753EA0CF9DF2384190811EBA1AB6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,14 +29,14 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
 /**
  *
  * @author Ryali
  */
 
-@RestController(value = "GEscalationDocumentController")
+@Controller(value = "GEscalationDocumentController")
 public class GEscalationDocumentController {
     
     final static Logger logger = LogManager.getLogger(GEscalationDocumentController.class);
