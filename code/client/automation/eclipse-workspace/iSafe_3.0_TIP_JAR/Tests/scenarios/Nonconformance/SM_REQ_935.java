@@ -5,6 +5,8 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.Nonconformance;
+import pages.NonconformanceModule.Nonconformance.NC_Type_Setup;
+import pages.SupplierManagementModule.SupplierManagement;
 
 public class SM_REQ_935 extends ApplicationKeywords {
 	
@@ -12,38 +14,51 @@ public class SM_REQ_935 extends ApplicationKeywords {
 	AccessControl accessControl;
 	Login_Logout login_logout;
 	Nonconformance nonconformance;
-
+	NC_Type_Setup nc_Type_Setup;
+	SupplierManagement supplierManagement;
 	public SM_REQ_935(BaseClass obj) {
 		super(obj);
 		this.obj = obj;
 	}
 	
-	public void sM_REQ_881() {
+	public void sM_REQ_935() {
 		
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		nonconformance = new Nonconformance(obj);
+		nc_Type_Setup = new NC_Type_Setup(obj);
+		supplierManagement = new SupplierManagement(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
-		
-		String table= retrieve("table");//PartView
-		String labelName= retrieve("labelName");//Drawing Number
-		String iconName = retrieve("iconName");//registered
-		String username=retrieve("username");
-		String password= retrieve("password");
-		String NC_Type= retrieve("NC_Type");
-		String fieldvalue= retrieve("fieldvalue");
-		String id = retrieve("id");
-		String id1= retrieve("id1");
+		String loginId = retrieve("LoginId");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("LogIn Id");
-		accessControl.enterQueryDetails(loginIdFieldName, username);
+		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Nonconformance");
 		clickOnAccessControlTab("Nonconformance");
 		clickOnConfigurationButton("New", "ncPageContainer");
+		nonconformance.clickOnNonConformanceExistingRow("NC Type", "VR", "NcTypeSelect");
+		nc_Type_Setup.typeInputLabel("NC Summary", "CriticalView", "Automation Test");
+		nc_Type_Setup.typeInputLabel("PO Number", "CriticalView", "18520");
+		nc_Type_Setup.typeInputLabel("Drawing Number", "StandardView", "123");
+		nc_Type_Setup.typeInputLabel("Lot", "QuantityView", "1");
+		nc_Type_Setup.typeInputLabel("Nonconforming", "QuantityView", "2");//Work Order
+		nc_Type_Setup.typeInputLabel("Work Order", "QuantityView", "05.01.1.2");//ncPageContainer
+		clickOnConfigurationButton("Save", "ncPageContainer");
+		nonconformance.selectAlertPopUp("tracebility", "Save");		
+		supplierManagement.navigatedTabCheckv2("Discrepancy");
+		nc_Type_Setup.typeInputLabel("Quantity", "GeneralView", "1");
+		nonconformance.insertOrDeleteButton("plus");
+		nc_Type_Setup.verifyinputFieldData("Letter", "GeneralView", "A");
+		nonconformance.insertOrDeleteButton("plus");
+		nc_Type_Setup.verifyinputFieldData("Letter", "GeneralView", "B");
+		nonconformance.insertOrDeleteButton("backward");
+		nc_Type_Setup.verifyinputFieldData("Letter", "GeneralView", "A");
+		
+
 		
 	
-		if (obj.testFailure ||accessControl.testFailure || nonconformance.testFailure) {
+		if (obj.testFailure ||accessControl.testFailure || nonconformance.testFailure || supplierManagement.testFailure) {
 			this.testFailure = true;
 		}
 

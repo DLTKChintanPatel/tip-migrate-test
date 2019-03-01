@@ -206,6 +206,23 @@ public class NC_Type_Setup extends ApplicationKeywords{
 		}
 	}
 
+	public void verifyinputFieldData(String labelName , String uisortableValue , String inputValue)
+	{
+		try {
+			String inputField = ""+labelName+" #xpath=//div[@ui-sortable='vm.sortableOptions"+uisortableValue+"']//following-sibling::label[text()='"+labelName+"']/parent::div/input |//div[@ui-sortable='vm.sortableOptions"+uisortableValue+"']//following-sibling::label[text()='"+labelName+"']/parent::div/textarea";
+			String fieldValue = findWebElement(inputField).getAttribute("value");
+			if(fieldValue.equalsIgnoreCase(inputValue)){
+				testStepPassed(""+fieldValue+" is Displayed in "+labelName+"");
+			}
+			else {
+				testStepFailed(""+fieldValue+" is not Displayed in "+labelName+"");
+			}
+		}
+		catch (Exception e) {
+			testStepFailed("Failed to Enter the Value in the Input Field");
+			// TODO: handle exception
+		}
+	}
 
 }
 
