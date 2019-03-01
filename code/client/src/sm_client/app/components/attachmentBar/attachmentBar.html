@@ -4,24 +4,24 @@
                 ng-disabled="settings.isViewOnly" ng-class="{'disabled': settings.isViewOnly, 'enabled': !settings.isViewOnly}">
       </button>
       <fieldset ng-show="!showDelete" class="uib-dropdown-menu" aria-labelledby="attachment-management">
-        <div role="menuitem" class="padLeft" ng-show="!settings.useDmTemplate">
+        <div role="menuitem" class="padLeft">
           <input type="radio" value="insert" ng-model="maintenanceType" id="insert" ng-disabled="insertDisable">
           <label class="smallText padLeft" for="insert">{{vari[0].INSERT_FILE }}
           </label>
         </div>
         <div role="menuitem" class="padLeft">
-          <input type="radio" value="remove" ng-model="maintenanceType" id="remove">
+          <input type="radio" value="remove" ng-model="maintenanceType">
           <label class="smallText padLeft" for="remove">{{ vari[0].REMOVE_ATTACHMENT}}
           </label>
         </div>
         <div role="menuitem" class="padLeft" ng-show="businessUnitObj.attachmentWeb == 'T'">
-          <input type="radio" value="linkUrl" ng-model="maintenanceType" id="linkUrl">
+          <input type="radio" value="linkUrl" ng-model="maintenanceType">
           <label class="smallText padLeft" for="insert">{{ vari[0].LINK_TO_WEB}}
           </label>
         </div>
         <!-- <div role="menuitem" class="padLeft" ng-show="settings.useDmTemplate && businessUnitObj.attachmentDoc == 'T'"> -->
         <div role="menuitem" class="padLeft" ng-show="businessUnitObj.attachmentDoc == 'T'">
-          <input type="radio" value="linkDmTemplate" ng-model="maintenanceType" id="insert">
+          <input type="radio" value="linkDmTemplate" ng-model="maintenanceType">
           <label class="smallText padLeft" for="insert">{{ vari[0].LINK_DM_TEMPLATE}}
           </label>
         </div>
@@ -59,8 +59,11 @@
         </button>
       </div>
     </div>
+    <button type="button" class='glyphicon glyphicon-camera noMargin' title="Capture Image" ng-click="captureImage()"
+                ng-disabled="settings.isViewOnly || window.location.protocol != 'https:'" ng-class="{'disabled': settings.isViewOnlyy || window.location.protocol != 'https:', 'enabled': !settings.isViewOnly && window.location.protocol == 'https:'}">
+    </button>
     <div uib-keyboard-nav uib-dropdown class="btn-group">
-      <button id="attachment-list" type="button" class="glyphicon glyphicon-search noMargin" uib-dropdown-toggle title="List Attachments"
+      <button type="button" class="glyphicon glyphicon-search noMargin" uib-dropdown-toggle title="List Attachments"
                 ng-disabled="!hasAttachments" ng-class="{'disabled': !hasAttachments, 'enabled': hasAttachments}">
       </button>
       <table class="uib-dropdown-menu" aria-labelledby="attachment-list">
@@ -91,6 +94,21 @@
       </a>
     </div>
   </div>
+
+<div ng-controller="AttachmentBarCtrl">
+    <script type="text/ng-template" id="modalInputMessage.html">
+        <div class="modal-header">
+            <h4 class="modal-title">{{modalHeader}}</h4>
+        </div>
+        <div class="modal-body">
+            {{modalMessage}}<input type="text" class="form-control " ng-model="modalInput" />
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" type="button" ng-click="ok()">{{modalOkText}}</button>
+            <button class="btn btn-primary" type="button" ng-show="canShowCancel" ng-click="cancel()">{{modalCancelText}}</button>
+        </div>
+    </script>
+</div>
   
 <div ng-controller="AttachmentBarCtrl">
     <script type="text/ng-template" id="modalMessage.html">
@@ -101,19 +119,22 @@
             {{modalMessage}}
         </div>
         <div class="modal-footer">
-            <button class="btn btn-primary" id="ok" type="button" ng-click="ok()">{{modalOkText}}</button>
-            <button class="btn btn-primary" id="cancel" type="button" ng-show="canShowCancel" ng-click="cancel()">{{modalCancelText}}</button>
+            <button class="btn btn-primary" type="button" ng-click="ok()">{{modalOkText}}</button>
+            <button class="btn btn-primary" type="button" ng-show="canShowCancel" ng-click="cancel()">{{modalCancelText}}</button>
         </div>
     </script>
 </div>
 
 <div ng-controller="AttachmentBarCtrl">
-    <script type="text/ng-template" id="modalInputMessage.html">
+    <script type="text/ng-template" id="modalImageMessage.html">
         <div class="modal-header">
             <h4 class="modal-title">{{modalHeader}}</h4>
         </div>
         <div class="modal-body">
-            {{modalMessage}}<input type="text" class="form-control " ng-model="modalInput" />
+          <video id="imageVideo" width="320" height="240" autoplay="autoplay">></video>
+          <canvas id="imageCanvas" width="320" height="240"></canvas>
+          <button class="btn btn-primary" type="button" id="imageCapture">{{modalCaptureText}}</button>
+          {{modalMessage}}<input type="text" class="form-control " ng-model="modalInput" />
         </div>
         <div class="modal-footer">
             <button class="btn btn-primary" id="ok" type="button" ng-click="ok()">{{modalOkText}}</button>

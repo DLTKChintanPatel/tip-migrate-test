@@ -1,4 +1,4 @@
-// LINT_TAG 361512EBFFB2A117328B7EA83796711EDD5378EB02FB884BFAA8481F60B4BA51
+// LINT_TAG 9B258EC6A910EB977163BCEDF351029F45F92F7E2591EDB0CBF01C0CB62BC008
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -15,19 +15,10 @@ class DmTemplateFindFormController extends ComponentController {
         this.dataService = dataService;
         this.scope = $scope;
         var generateUid = function (separator) {
-            /// <summary>
-            ///    Creates a unique id for identification purposes.
-            /// </summary>
-            /// <param name="separator" type="String" optional="true">
-            /// The optional separator for grouping the generated segmants: default "-".    
-            /// </param>
-
             var delim = separator || "-";
-
             function S4() {
                 return (((1 + Math.random()) * 0x10000) | 0).toString(16).substring(1);
             }
-
             return (S4() + S4() + delim + S4() + delim + S4() + delim + S4() + delim + S4() + S4() + S4());
         };
         this.dmTemplateListGridContainer = 'dmTemplateListGridContainer' + generateUid('');
