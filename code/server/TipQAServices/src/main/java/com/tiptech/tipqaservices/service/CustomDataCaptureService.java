@@ -1,4 +1,4 @@
-// LINT_TAG EF3E31A7F0BB71A3A4DCF3CE197BD9EF03415335A7BC6CF986CA680E613A323A
+// LINT_TAG 73013F2255AA3D5E4CF9C0A45324FD376474E2D955738F1B726B9ECBC4B857C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,9 @@ import com.google.gson.Gson;
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.dao.QueryDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
@@ -20,7 +23,13 @@ import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.NcCustomData;
+import com.tiptech.tipqadatamodel.domain.QChoice;
+import com.tiptech.tipqadatamodel.domain.QField;
+import com.tiptech.tipqadatamodel.domain.QOpGroup;
+import com.tiptech.tipqadatamodel.domain.QOperation;
+import com.tiptech.tipqadatamodel.domain.QTypeFields;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
+import com.tiptech.tipqadatamodel.dto.ChoicePairDTO;
 import com.tiptech.tipqadatamodel.dto.GNotificationCreateUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -67,6 +76,9 @@ import org.antlr.stringtemplate.StringTemplate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.commons.lang.StringUtils;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -77,12 +89,44 @@ import org.springframework.stereotype.Service;
 @Scope("singleton")
 public class CustomDataCaptureService {
     
+    final static Logger LOGGER = LogManager.getLogger(CustomDataCaptureService.class);
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
     @Autowired
     private ConditionalFormatDAO conditionalFormatDAO;
     
     @Autowired
+    private CustomElementDAO customElementDao;
+    
+    @Autowired
+    private DateUtils dateUtils;
+    
+    @Autowired
     private MemoService memoService;
 
+    @Autowired
+    private NotificationService notificationService;
+    
+    @Autowired
+    private OperationDAO operationDAO;
+    
+    @Autowired
+    private QueryDAO queryDAO;
+    
+    @Autowired
+    private QueryService queryService;
+    
+    @Autowired
+    private SessionFactory sessionFactory;
+    
+    @Autowired
+    private UtilDAO utilDAO;
+    
+    @Autowired
+    private ZGlobalIdDAO zGlobalIdDAO;
+    
     public class AttributeClass {
         
         private int duration;
@@ -146,22 +190,7 @@ public class CustomDataCaptureService {
             this.sendNotification = sendNotification;
         }        
     }    
-    final static Logger LOGGER = LogManager.getLogger(CustomDataCaptureService.class);
     
-    @Autowired
-    private CustomElementDAO customElementDao;
-    
-    @Autowired
-    private OperationDAO operationDAO;
-    
-    @Autowired
-    private BusinessUnitService businessUnitService;
-    
-    @Autowired
-    private DateUtils dateUtils;
-    
-    @Autowired
-    private NotificationService notificationService;
     
     public CustomElementActivationResponseDTO getActivationStatus(CustomElementActivationRequestDTO request){
         CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
@@ -170,95 +199,329 @@ public class CustomDataCaptureService {
         return response;
     }
     
-    public CustomElementActivationResponseDTO updateRecordsToElementsRelation(EnableCustomDataCaptureRequestDTO request) throws SQLException{
-        CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
-        Date currentDate = dateUtils.getCurrentDBDate();
-        GUiCustomRecords customRecord = customElementDao.getLatestCustomRecord(request.getModuleFk(), request.getModuleRev(), request.getModuleName());
-        GUiCustomRecords originalCustomRecord = new GUiCustomRecords();
-        boolean canHaveElementInOtherScreen = false;
-        if(customRecord == null){
-            //If GUiCustomRecords for most recent version of operation code not found, check for maximum of old revision
-            GUiCustomRecords lastMaxVersioned = customElementDao.getMaxVersionedCustomRecord(request.getModuleFk(), request.getModuleRev(), request.getModuleName());
-            customRecord = new GUiCustomRecords();
-            this.initNewCustomRecord(customRecord, request.getModuleName(), request.getModuleFk(), request.getModuleRev());
-            if(lastMaxVersioned != null){
-                canHaveElementInOtherScreen = true;
-                BeanUtils.copyProperties(lastMaxVersioned, originalCustomRecord);
-                customRecord.setRevision(lastMaxVersioned.getRevision() + 1);
-            }
-        }else{
-            canHaveElementInOtherScreen = true;
-            BeanUtils.copyProperties(customRecord, originalCustomRecord);
-            customRecord.setRevision(customRecord.getRevision() + 1);
+    private String buildFieldName(GUiElements elem, String module, String screen) {
+        StringBuilder result = new StringBuilder(257);
+        String table;
+        switch(module) {
+            case "NC":
+                table = "NC_CUSTOM_DATA";
+                break;
+            case "SN":
+                table = "SN_CUSTOM_DATA";
+                break;
+            default:
+                table = "SN_CUSTOM_DATA";
+                break;
         }
-        customRecord.setEnableCustomDataCapture(request.isEnableDataCapture()? "T" : "F");
-        customRecord.setWhoModified(request.getLoginId());
-        customRecord.setDateModified(currentDate);
-        //Do not update existing record. Always create new record with updated revision
-        GUiCustomRecords customRecordToSave = new GUiCustomRecords();
-        String[] propertiesToIgnore = {"GUiCustomRecordsPk"};
-        PropertyHelper.copyProperties(customRecord, customRecordToSave, propertiesToIgnore);
+        result.append(table).append(".");
+        String field;
+        switch(elem.getElementType()) {
+            case "input":
+            case "checkbox":
+            case "dropdown":
+            case "radiogroup":
+                field = "TEXT_VALUE";
+                break;
+            case "number":
+                field = "NUMBER_VALUE";
+                break;
+            case "datetime":
+            case "date":
+                field = "DATE_VALUE";
+                break;
+            default:
+                return null;
+        }
+        result.append(field).append(".");
+        result.append(Long.toString(elem.getElementId())).append(".");
+        result.append(screen);
+        return result.toString();
+    }
+    
+    private List<ChoicePairDTO> getOptionList(GUiElements elem) throws Exception {
+        List<ChoicePairDTO> res = new ArrayList<>();
+        Clob catt = elem.getAttributes();
+        String atts = "";
+        if(catt != null) {
+            atts = elem.getAttributes().getSubString(1, (int) elem.getAttributes().length());
+        }
+        ObjectMapper objectMapper = new ObjectMapper();
+        JsonNode node = objectMapper.readTree(atts);
+        JsonNode listNode = node.get("dropdownselection");
+        if(listNode == null) {
+            listNode = node.get("radioGroupOptions");
+        }
+        if(listNode.isArray()) {
+            for( JsonNode onode : listNode ) {
+                ChoicePairDTO dto = new ChoicePairDTO();
+                dto.setValue(onode.textValue());
+                dto.setDisplayKey(onode.textValue());
+                res.add(dto);
+            }
+        }
+        return res;
+    }
+    
+    private QOpGroup getQOpGroup(Session session, GUiElements elem) throws Throwable {
+        String name;
+        boolean isCustom = false;
+        switch(elem.getElementType()) {
+            case "input":
+                name = "text";
+                break;
+            case "checkbox":
+                name = "tfOnly";
+                break;
+            case "dropdown":
+            case "radiogroup":
+                name = "CDE" + Long.toString(elem.getElementId());
+                isCustom = true;
+                break;
+            case "number":
+                name = "number";
+                break;
+            case "datetime":
+            case "date":
+                name = "date";
+                break;
+            default:
+                return null;
+        }
+        QOpGroup opGroup = queryDAO.getOpGroup ( session, name );
+        if(opGroup == null && isCustom) {
+            List<ChoicePairDTO> options = getOptionList(elem);
+            opGroup = queryService.addOpGroup(session, name, options, false, false);
+        }
         
-        //This block only applies to only if we have elements grouped by screen name such as NC (eventually CA, AM)
-        //This code doesn't  apply to operation code since elements are not grouped by screen name there.
-        List<CustomElementDTO> elementInOtherScreen = new ArrayList<>();
-        if(canHaveElementInOtherScreen && !StringHelper.isNullorEmpty(request.getScreenName())) {
-            CustomElementGetRequestDTO customElementRequest = new CustomElementGetRequestDTO();
-            customElementRequest.setModuleFk(originalCustomRecord.getModuleFk());
-            customElementRequest.setModuleRev(originalCustomRecord.getModuleRev());
-            customElementRequest.setModuleName(request.getModuleName());
-            //Get all elements regardless of screen name
-            CustomElementGetResponseDTO customElementsForForOtherScreen = this.getElementsByCustomRecord(customElementRequest); 
-            //Remove those which are cureenly in opened screen where user is adding/removing elements 
-            for(Iterator<CustomElementDTO> iterator = customElementsForForOtherScreen.getElements().iterator(); iterator.hasNext(); ){            
-                CustomElementDTO oldElement = iterator.next();
-                if(!StringHelper.isNullorEmpty(oldElement.getScreenName()) && oldElement.getScreenName().equals(request.getScreenName())) {
-                    iterator.remove();
+        return opGroup;
+    }
+    
+    private QTypeFields getTypeField(Session session, String qType, QField field, QOpGroup opGroup) throws Exception {
+        QTypeFields typeField = queryDAO.getTypeField(session, qType, field.getId());
+        if (typeField == null) {
+            int order = queryDAO.getMaxTypeFieldOrder(session, qType);
+            order += 1;
+            typeField = new QTypeFields();
+            typeField.setqFieldId(field.getId());
+            typeField.setqType(qType);
+            typeField.setGroupingKey("CUSTOM_GROUP");
+            typeField.setqOpGroupName(opGroup.getName());
+            typeField.setqOrder(order);
+            queryDAO.saveTypeField(session, typeField, true);
+            session.flush();
+        }
+        return typeField;
+    }
+    
+    private void updateQueryBuilder(Session session, long elementPk, String module, String screenName) throws Throwable {
+        GUiElements elem = customElementDao.getUiElementByPk(session, elementPk);
+        String fieldName = buildFieldName(elem, module, screenName);
+        if(fieldName == null) {
+            // not a queryable field, nothing to do
+            return;
+        }
+        QField field = queryDAO.getCustomField ( session, fieldName );
+        if(field == null) {
+            String displayKey = elem.getLabel() + ("shopData".equals(screenName) ? "" : "-" + screenName);
+            if(displayKey.length() > 50) {
+                displayKey = displayKey.substring(0, 50);
+            }
+            long newId = zGlobalIdDAO.getNextId("CUSTOM_QUERY_FIELD");
+            field = new QField();
+            field.setId(newId);
+            field.setDbField(fieldName);
+            field.setDisplayKey(displayKey);
+            queryDAO.saveField(session, field, true);
+        }
+        
+        QOpGroup opGroup = getQOpGroup(session, elem);
+        session.flush();
+        // check choice items
+        List<QOperation> opList = queryDAO.getQueryOperations(session, opGroup.getName());
+        String opId = null;
+        for(QOperation op : opList) {
+            if(op.getValueType().startsWith("choice") ) {
+                opId = op.getId();
+                break;
+            }
+        }
+        // add any missing choices 
+        if(StringUtils.isNotEmpty(opId)) {
+            List<QChoice> cList = queryDAO.getOperationChoices(session, opId);
+            Set<String> choiceVals = cList.stream().map(QChoice::getqValue).collect(Collectors.toSet());
+            List<ChoicePairDTO> options = getOptionList(elem);
+            short order = cList.get(cList.size() - 1).getqOrder();
+            for(ChoicePairDTO dto : options) {
+                if(choiceVals.contains(dto.getValue())) {
+                    continue;
                 }
+                QChoice newChoice = new QChoice();
+                newChoice.setOpId(opId);
+                newChoice.setqValue(dto.getValue());
+                newChoice.setDisplayKey(dto.getDisplayKey());
+                order++;
+                newChoice.setqOrder(order);
+                queryDAO.saveChoice(newChoice, true, session);
             }
-            elementInOtherScreen = customElementsForForOtherScreen.getElements();
         }
         
-        boolean success = customElementDao.createOrUpdateCustomRecord(customRecordToSave);
-        response.setCustomRecordDetail(customRecordToSave);
-        //update the relation table
-        if(success){
-            GUiRecordsToElements operationToCustomRecordRelation = null;
-            for(long elmentId: request.getElementIds().keySet()) {
-                operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), elmentId, request.getElementIds().get(elmentId), request.getScreenName());
-                customElementDao.updateRecordsToElementsRelation(operationToCustomRecordRelation);
-            }
-            //Copy the elements of other screen in relation table with updated GUiRecordsToElements revision
-            for(CustomElementDTO element: elementInOtherScreen) {
-                operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), element.getElementId(), element.getIsRequired(), element.getScreenName());
-                customElementDao.updateRecordsToElementsRelation(operationToCustomRecordRelation);
+        String qType;
+        if("T".equals(elem.getAppliesToOperation())) {
+            qType = "SFE_WO";
+            getTypeField(session, qType, field, opGroup);
+            qType = "SFE_TI";
+            getTypeField(session, qType, field, opGroup);
+        }
+        
+        if("T".equals(elem.getAppliesToNc())) {
+            qType = "NC";
+            getTypeField(session, qType, field, opGroup);
+        }
+        
+        if("T".equals(elem.getAppliesToIp())) {
+            //TODO IP not implemented yet
+        }
+        
+        if("T".equals(elem.getAppliesToRi())) {
+            //TODO RI not implemented yet
+        }
+    }
+    
+    public CustomElementActivationResponseDTO updateRecordsToElementsRelation(EnableCustomDataCaptureRequestDTO request) throws Throwable {
+        CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
+        
+        Transaction tx = null;
+        try(Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            
+            Date currentDate = utilDAO.getDBCurrentDate(session);
+            
+            GUiCustomRecords customRecord = customElementDao.getLatestCustomRecord(session, request.getModuleFk(), request.getModuleRev(), request.getModuleName());
+            
+            GUiCustomRecords originalCustomRecord = new GUiCustomRecords();
+            
+            boolean canHaveElementInOtherScreen = false;
+            long newRev = 0;
+            GUiCustomRecords customRecordToSave = new GUiCustomRecords();
+            if(customRecord == null) {
+                //If GUiCustomRecords for most recent version of operation code not found, check for maximum of old revision
+                GUiCustomRecords lastMaxVersioned = customElementDao.getMaxVersionedCustomRecord(session, request.getModuleFk(), request.getModuleRev(), request.getModuleName());
+                //customRecord = new GUiCustomRecords();
+                if(lastMaxVersioned != null) {
+                    canHaveElementInOtherScreen = true;
+                    BeanUtils.copyProperties(lastMaxVersioned, originalCustomRecord);
+                    newRev = (lastMaxVersioned.getRevision() + 1);
+                } else {
+                    this.initNewCustomRecord(originalCustomRecord, request.getModuleName(), request.getModuleFk(), request.getModuleRev());
+                    newRev = 1;
+                }
+            } else {
+                canHaveElementInOtherScreen = true;
+                BeanUtils.copyProperties(customRecord, originalCustomRecord);
+                newRev = (customRecord.getRevision() + 1);
             }
             
-            //Update Operation code revision
-            if(customRecordToSave.getModuleName().equals("SN")) {
-                OperationCodeQueryRequestDTO operationCodeRequest =  new OperationCodeQueryRequestDTO();
-                operationCodeRequest.setGOperationPk(customRecordToSave.getModuleFk());
-                List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-                GOperation operation = operationDAO.getOperationCodeQueryResult(operationCodeRequest, businessUnits).getOperationCodeList().get(0);
-                operation.setRevision(operation.getRevision() + 1);
-                operation.setDateModified(currentDate);
-                operation.setWhoModified(request.getLoginId());
-                operationDAO.saveOrUpdateOperationCode(operation, false);
-                response.setOperationRecord(operation);
-                response.setOperationUpdated(Boolean.TRUE);
+            //Do not update existing record. Always create new record with updated revision
+            String[] propertiesToIgnore = {"GUiCustomRecordsPk", "revision"};
+            PropertyHelper.copyProperties(originalCustomRecord, customRecordToSave, propertiesToIgnore);
+            customRecordToSave.setRevision(newRev);
+            customRecordToSave.setModuleRev(request.getModuleRev());
+            customRecordToSave.setRStatus("A");
+            customRecordToSave.setEnableCustomDataCapture(request.isEnableDataCapture() ? "T" : "F");
+            customRecordToSave.setWhoModified(request.getLoginId());
+            customRecordToSave.setDateModified(currentDate);
+
+            //This block only applies to only if we have elements grouped by screen name such as NC (eventually CA, AM)
+            //This code doesn't  apply to operation code since elements are not grouped by screen name there.
+            List<CustomElementDTO> elementInOtherScreen = new ArrayList<>();
+            if(canHaveElementInOtherScreen && !StringHelper.isNullorEmpty(request.getScreenName()) && !"shopData".equals(request.getScreenName())) {
+                CustomElementGetRequestDTO customElementRequest = new CustomElementGetRequestDTO();
+                customElementRequest.setModuleFk(originalCustomRecord.getModuleFk());
+                customElementRequest.setModuleRev(originalCustomRecord.getModuleRev());
+                customElementRequest.setModuleName(request.getModuleName());
+                //Get all elements regardless of screen name
+                CustomElementGetResponseDTO customElementsForForOtherScreen = this.getElementsByCustomRecord(session, customElementRequest);
+                //Remove those which are cureenly in opened screen where user is adding/removing elements 
+                for(Iterator<CustomElementDTO> iterator = customElementsForForOtherScreen.getElements().iterator(); iterator.hasNext();) {
+                    CustomElementDTO oldElement = iterator.next();
+                    if(!StringHelper.isNullorEmpty(oldElement.getScreenName()) && oldElement.getScreenName().equals(request.getScreenName())) {
+                        iterator.remove();
+                    }
+                }
+                elementInOtherScreen = customElementsForForOtherScreen.getElements();
             }
+
+            LOGGER.debug(customRecordToSave.getModuleFk() + ":" + customRecordToSave.getModuleName() + ":" +
+                    customRecordToSave.getModuleRev() + ":" + customRecordToSave.getRevision());
+            boolean success = customElementDao.createOrUpdateCustomRecord(session, customRecordToSave);
+            session.flush();
+            //update the relation table
+            if(success) {
+                response.setCustomRecordDetail(customRecordToSave);
+            
+                GUiRecordsToElements operationToCustomRecordRelation = null;
+                for(long elmentId : request.getElementIds().keySet()) {
+                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), elmentId, request.getElementIds().get(elmentId), request.getScreenName());
+                    customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                    if ("T".equals(customRecordToSave.getEnableCustomDataCapture())) {
+                        // This call adds the pieces to the query builder tables to make the item searchable
+                        this.updateQueryBuilder(session, elmentId, request.getModuleName(), request.getScreenName());
+                    }
+                }
+                //Copy the elements of other screen in relation table with updated GUiRecordsToElements revision
+                for(CustomElementDTO element : elementInOtherScreen) {
+                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), element.getElementId(), element.getIsRequired(), element.getScreenName());
+                    customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                }
+
+                //Update Operation code revision
+                if(customRecordToSave.getModuleName().equals("SN")) {
+                    OperationCodeQueryRequestDTO operationCodeRequest = new OperationCodeQueryRequestDTO();
+                    operationCodeRequest.setGOperationPk(customRecordToSave.getModuleFk());
+                    List<String> businessUnits = businessUnitService.getBusinessUnitList(session, request.getBusinessUnit());
+                    GOperation operation = operationDAO.getOperationCodeQueryResult(session, operationCodeRequest, businessUnits).getOperationCodeList().get(0);
+                    operation.setRevision(operation.getRevision() + 1);
+                    operation.setDateModified(currentDate);
+                    operation.setWhoModified(request.getLoginId());
+                    operationDAO.saveOrUpdateOperationCode(session, operation, false);
+                    response.setOperationRecord(operation);
+                    response.setOperationUpdated(Boolean.TRUE);
+                }
+            }
+            //Need to insert new relation records for every G_UI_COSTOM_RECORDS insertion, else associated elements to current operation will be lost
+            tx.commit();
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            if(tx != null){
+                tx.rollback();
+            }
+            throw e;
         }
-        //Need to insert new relation records for every G_UI_COSTOM_RECORDS insertion, else associated elements to current operation will be lost
+        
         return response;
     }
     
     public CustomElementGetResponseDTO getElementsByCustomRecord(CustomElementGetRequestDTO request) throws SQLException {
+        return getElementsByCustomRecord(null, request);
+    }
+    
+    public CustomElementGetResponseDTO getElementsByCustomRecord(Session session, CustomElementGetRequestDTO request) throws SQLException {
         CustomElementGetResponseDTO response = new CustomElementGetResponseDTO();
-        GUiCustomRecords latestCustomRecord = customElementDao.getMaxVersionedCustomRecord(request.getModuleFk(), request.getModuleRev(), request.getModuleName());
+        GUiCustomRecords latestCustomRecord = null;
+        if (session != null) {
+            latestCustomRecord = customElementDao.getMaxVersionedCustomRecord(session, request.getModuleFk(), request.getModuleRev(), request.getModuleName());
+        } else {
+            latestCustomRecord = customElementDao.getMaxVersionedCustomRecord(request.getModuleFk(), request.getModuleRev(), request.getModuleName());
+        }
         //Get all elements within module type
         List<GUiRecordsToElements> recordsToElementsRel = new ArrayList<>();
         if(latestCustomRecord != null) {
-            recordsToElementsRel = customElementDao.getElementsByCustomRecord(latestCustomRecord.getGUiCustomRecordsPk(), request.getScreenName());
+            if(session != null) {
+                recordsToElementsRel = customElementDao.getElementsByCustomRecord(session, latestCustomRecord.getGUiCustomRecordsPk(), request.getScreenName());
+            } else {
+                recordsToElementsRel = customElementDao.getElementsByCustomRecord(latestCustomRecord.getGUiCustomRecordsPk(), request.getScreenName());
+            }
         }
         Set<Long> allElementIds = recordsToElementsRel.stream().map(GUiRecordsToElements::getGUiElementsPk).collect(Collectors.toSet()); 
         List<GUiElements> uiElements = new ArrayList<>();
@@ -266,15 +529,27 @@ public class CustomDataCaptureService {
             //Get element revision associated to document. e.g. Locked elements revison when NC was created
             List<GUiElementsRevisions> elementsSavedRevisionList = new ArrayList();
             if(request.getModuleSn() != 0 && !StringHelper.isNullorEmpty(request.getBusinessUnit())) {
-                elementsSavedRevisionList = customElementDao.getAllElementsPkByModuleSn(request.getModuleSn(), request.getBusinessUnit());
+                if(session != null) {
+                    elementsSavedRevisionList = customElementDao.getAllElementsPkByModuleSn(session, request.getModuleSn(), request.getBusinessUnit());
+                } else {
+                    elementsSavedRevisionList = customElementDao.getAllElementsPkByModuleSn(request.getModuleSn(), request.getBusinessUnit());
+                }
             }
             List<Long> elementPkList = elementsSavedRevisionList.stream().map(GUiElementsRevisions::getElementPk).collect(Collectors.toList());
             if(elementPkList.isEmpty()) {
                 //If locked revision doesn't exist then get element with latest revision
-                uiElements = customElementDao.getLatestElementsByIds(allElementIds);
+                if(session != null) {
+                    uiElements = customElementDao.getLatestElementsByIds(session, allElementIds);
+                } else {
+                    uiElements = customElementDao.getLatestElementsByIds(allElementIds);
+                }
             } else {
                 //If locked revision exist then get element at that revision
-                uiElements = customElementDao.getAllElementsByPk(elementPkList);
+                if(session != null) {
+                    uiElements = customElementDao.getAllElementsByPk(session, elementPkList);
+                } else {
+                    uiElements = customElementDao.getAllElementsByPk(elementPkList);
+                }
             }
         }
         Map<Long, GUiElements> elementsMap = new HashMap<>();

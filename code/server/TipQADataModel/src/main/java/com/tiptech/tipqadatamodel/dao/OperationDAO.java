@@ -1,4 +1,4 @@
-// LINT_TAG C14DAB9A5BBBFE0F0E11A0A7D2F5CD25B5F41BFF3D28676DA88C2F33B5964BE1
+// LINT_TAG 3C39D1A256B6A83CA0F9FB7EC57E1A05119D97DFD70DD4B6E685D89F20E4A499
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -65,10 +65,14 @@ public class OperationDAO extends BaseDAO {
         }
         return gOp;
     }
-
+    
     public List<GOperation> getOperationCodes(OperationCodeQueryRequestDTO request, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
+        return getOperationCodes(session, request, businessUnitList);
+    }
 
+    public List<GOperation> getOperationCodes(Session session, OperationCodeQueryRequestDTO request, List<String> businessUnitList){
+        
         Criteria cr = session.createCriteria(GOperation.class);
         
         cr.add(Restrictions.in("businessUnit", businessUnitList));
@@ -211,7 +215,12 @@ public class OperationDAO extends BaseDAO {
      * @param businessUnitList
      * @return list of extension criteria
      */
-    private List<GOperationExt> getOperationCodeExtensionList(List<String> businessUnitList){
+//    private List<GOperationExt> getOperationCodeExtensionList(List<String> businessUnitList){
+//        Session session = sessionFactory.getCurrentSession();
+//        return getOperationCodeExtensionList(session, businessUnitList);
+//    }
+    
+    private List<GOperationExt> getOperationCodeExtensionList(Session session, List<String> businessUnitList){
         
         
         List<GOperationExt> extensionList = new ArrayList<GOperationExt>();
@@ -227,7 +236,6 @@ public class OperationDAO extends BaseDAO {
                 + "GROUP BY B.OPERATION_CODE, B.BUSINESS_UNIT) C\n"
                 + "ON A.OPERATION_CODE = C.OPERATION_CODE AND A.BUSINESS_UNIT = C.BUSINESS_UNIT and A.REVISION = C.REVISION\n"
                 + "AND A.BUSINESS_UNIT IN (:businessUnitList)");
-        Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString()).addEntity(GOperationExt.class);
         query.setParameterList("businessUnitList", businessUnitList);
         extensionList = query.list();
@@ -236,9 +244,14 @@ public class OperationDAO extends BaseDAO {
     }
     
     public OperationCodeQueryResponseDTO getOperationCodeQueryResult(OperationCodeQueryRequestDTO request, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        return getOperationCodeQueryResult(session, request, businessUnitList);
+    }
+    
+    public OperationCodeQueryResponseDTO getOperationCodeQueryResult(Session session, OperationCodeQueryRequestDTO request, List<String> businessUnitList){
         OperationCodeQueryResponseDTO response = new OperationCodeQueryResponseDTO();
-        List<GOperation> operations = getOperationCodes(request, businessUnitList);
-        List<GOperationExt> extensions = getOperationCodeExtensionList(businessUnitList);
+        List<GOperation> operations = getOperationCodes(session, request, businessUnitList);
+        List<GOperationExt> extensions = getOperationCodeExtensionList(session, businessUnitList);
         for(GOperation gOp : operations){
             for(GOperationExt ext : extensions){
                 if(ext.getOperationCode().equals(gOp.getOperationCode())
@@ -256,7 +269,7 @@ public class OperationDAO extends BaseDAO {
         List<Long> operationPkList = operations.stream().map(GOperation::getGOperationPk).collect(Collectors.toList());
         List<GUiCustomRecords> customRecords = new ArrayList<>();
         if(!operationPkList.isEmpty()){
-            customRecords = customElementDao.getCustomRecordsByList(operationPkList, "SN");
+            customRecords = customElementDao.getCustomRecordsByList(session, operationPkList, "SN");
         }
 //        List<GOperation> respOperations = new ArrayList<>();
         for(GOperation gOperation : operations){
@@ -290,13 +303,13 @@ public class OperationDAO extends BaseDAO {
         
         if(!operations.isEmpty() && (!StringHelper.isNullorEmpty(request.getSegmentName()) || !StringHelper.isNullorEmpty(request.getSegmentType()))){
             //Find pk of all elements which are matched with query criteria
-            List<GUiElements> customElements = customElementDao.findCustomElements(request.getSegmentName(), request.getSegmentType(), request.getBusinessUnit(), "T", "F", "F","F");
+            List<GUiElements> customElements = customElementDao.findCustomElements(session, request.getSegmentName(), request.getSegmentType(), request.getBusinessUnit(), "T", "F", "F","F");
             List<Long> elementsList = customElements.stream().map(GUiElements::getGUiElementsPk).collect(Collectors.toList());
             List<Long> operationElements = new ArrayList<>();
             Set<Long> operationToKeep = new  HashSet<>();
             for(GUiCustomRecords customRecord : customRecords){
                 //Find list of elements for each operation
-                List<GUiRecordsToElements> recordsToElementsRel = customElementDao.getElementsByCustomRecord(customRecord.getGUiCustomRecordsPk(), "");
+                List<GUiRecordsToElements> recordsToElementsRel = customElementDao.getElementsByCustomRecord(session, customRecord.getGUiCustomRecordsPk(), "");
                 operationElements = recordsToElementsRel.stream().map(GUiRecordsToElements::getGUiElementsPk).collect(Collectors.toList());
                 //Remove those which didn't match with query criteria from operationElements
                 operationElements.retainAll(elementsList);
@@ -450,6 +463,23 @@ public class OperationDAO extends BaseDAO {
         cr.add(Restrictions.eq("operationCode", operationCode));
         List<GOperationHist> resultList = cr.list();
         return resultList;
+    }
+    
+    public Boolean saveOrUpdateOperationCode(Session session, GOperation operationRecord, boolean isNew) {
+        GOperationHist gOperationHist = new GOperationHist();
+        BeanUtils.copyProperties(operationRecord, gOperationHist);
+
+        GOperationExt extensionProperties = new GOperationExt(operationRecord.getOperationCode(), operationRecord.getBusinessUnit(), operationRecord.getRevision(), operationRecord.getReqSfeWitness());
+            
+        if(isNew) {
+            session.save(operationRecord);
+        } else {
+            session.update(operationRecord);
+        }
+        session.saveOrUpdate(extensionProperties);//changed to saveOrUpdate to handle sql exception where operation is not updating in revision
+        session.save(gOperationHist);
+        
+        return Boolean.TRUE;
     }
     
     public Boolean saveOrUpdateOperationCode(GOperation operationRecord, boolean isNew) {
