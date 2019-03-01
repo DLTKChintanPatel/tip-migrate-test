@@ -1,4 +1,4 @@
-// LINT_TAG B367FB58B57223323CE7E66B11E28C84AA971A5BD7DF8C6F68AD373E29DADFC9
+// LINT_TAG 4AAC41294BD92E9F7FA87E06866FEFCF31E576E66EBC5161A1C7165CED6AEBEA
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -20,7 +20,15 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
     var API_BASE_URL = restService.getUrl();
     var thisScope = $scope;
     thisScope.attachments = [];
-
+    var generateUid = function (separator) {
+        var delim = separator || "-";
+        function S4() {
+            return (((1 + Math.random()) * 0x10000) | 0).toString(16).substring(1);
+        }
+        return (S4() + S4() + delim + S4() + delim + S4() + delim + S4() + delim + S4() + S4() + S4());
+    };
+    thisScope.imageCaptureId = "imageCapture" + generateUid('');
+    thisScope.imageCanvasId = "imageCanvas" + generateUid('');
     thisScope.hasAttachments = false;
     $scope.vari = dataService.returnLanguage();
     $scope.dataService = dataService;
@@ -62,6 +70,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
 
     var inputElem = null;
     var fileRef = null;
+    var fileName = null;
 
     var getDefaultModalSettings = function () {
         return {
@@ -153,7 +162,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
 
     var uploadFile = function () {
         attachmentUploadDTO.moduleType = thisScope.settings.moduleType;
-        attachmentUploadDTO.filename = fileRef.name;
+        attachmentUploadDTO.filename = fileName;
         attachmentUploadDTO.attachmentGrp = thisScope.settings.attachmentGrp;
         attachmentUploadDTO.storeFile = "T";
         attachmentUploadDTO.storeDoc = "F";
@@ -267,6 +276,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
                 var selectedFiles = evt.target.files;
                 //                $scope.$apply(function() {
                 fileRef = selectedFiles[0];
+                fileName = fileRef.name;
                 thisScope.uploadFileChecks();
                 evt.target.value = null; //JPC 3/16/16 Joe found that inserting the same attachment again does nothing.
                 //                });
@@ -332,7 +342,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
         }
 
         if(fileRef && thisScope.settings.allowedFileTypes && thisScope.settings.allowedFileTypes.length > 0){
-            let filenameSplit = fileRef.name.split(".");
+            let filenameSplit = fileName.split(".");
             let fileExtention = filenameSplit[filenameSplit.length -1];
             if(thisScope.settings.allowedFileTypes.indexOf(fileExtention) == -1){
                 modalSettings = getDefaultModalSettings();
@@ -369,7 +379,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
         var tempArray = [];
 
         if ( fileRef != null ) {
-            tempArray = $filter( 'filter' )( thisScope.attachments, { "filename": fileRef.name } );
+            tempArray = $filter( 'filter' )( thisScope.attachments, { "filename": fileName } );
         }
 
         if ( tempArray.length > 0 ) {
@@ -480,7 +490,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
     
     var uploadFile = function() {            
         attachmentUploadDTO.moduleType = thisScope.settings.moduleType;
-        attachmentUploadDTO.filename = fileRef.name;
+        attachmentUploadDTO.filename = fileName;
         attachmentUploadDTO.attachmentGrp = thisScope.settings.attachmentGrp;
         attachmentUploadDTO.storeFile = "T";
         attachmentUploadDTO.storeDoc = "F";
@@ -640,6 +650,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
     };
 
     thisScope.selectDmTemplateFind = function ( row ) {
+        $log.info('selectDmTemplateFind', row);
         if ( row ) {
             let params = {
                 "businessUnit":     thisScope.settings.businessUnit,
@@ -677,7 +688,9 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
     };
 
     thisScope.applyDmTemplate = function( params ) {
+        $log.info('applyDmTemplate', params);
         dataService.applyDmTemplate( params ).then( response => {
+            $log.info('applyDmTemplate response', params);
             if ( !response.data.message ) {
                 attachmentUploadDTO.moduleType = params.moduleType;
                 attachmentUploadDTO.filename = params.filename;
@@ -718,6 +731,62 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
             }
         } );
     };
+
+    thisScope.captureImage = function () {
+        let modalController = function ( thisScope_, $uibModalInstance ) {
+            thisScope_.modalHeader = thisScope.vari[0].CAPTURE_IMAGE;
+            thisScope_.modalMessage = thisScope.vari[0].FILENAME;
+            thisScope_.canShowCancel = true;
+            thisScope_.modalOkText = thisScope.vari[0].OK;
+            thisScope_.modalCancelText = thisScope.vari[0].CANCEL;
+
+            thisScope_.ok = function () {
+                $uibModalInstance.close(thisScope_.modalInput);
+            };
+
+            thisScope_.cancel = function () {
+                $uibModalInstance.dismiss( 'cancel' );
+            };
+        };
+
+        modalController.$inject = [ '$scope', '$uibModalInstance' ];
+
+        let modalInstance = $uibModal.open( {
+            "animation":   true,
+            "templateUrl": 'modalImageMessage.html',
+            "controller":  modalController,
+            "size":        'sm',
+            "backdrop":    'static'
+        });
+        setTimeout(() => {
+            let capture = document.getElementById('imageCapture');
+            let video = document.getElementById('imageVideo');
+            let canvas = document.getElementById('imageCanvas');
+            let context = canvas.getContext('2d');
+            let constraints = { video: true };
+            capture.addEventListener('click', function () {
+                context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            });
+            navigator.mediaDevices.getUserMedia({video: true }).then(function (stream) {
+                video.srcObject = stream;
+            });
+            let stopVideo = function () {
+                video.srcObject.getVideoTracks().forEach(function (track) { track.stop(); });
+            }
+            modalInstance.result.then(function (name) {
+                stopVideo();
+                canvas.toBlob(function (blob) {
+                    fileRef = null;
+                    fileName = name;
+                    fileData = blob;
+                    thisScope.uploadFileChecks();
+                });
+            }, function () {
+                stopVideo();
+            });
+        }, 0);
+    };
+
 } )
     .directive( 'attachmentbar', function () {
         function link ( scope, element, attrs, attachCtrl ) {

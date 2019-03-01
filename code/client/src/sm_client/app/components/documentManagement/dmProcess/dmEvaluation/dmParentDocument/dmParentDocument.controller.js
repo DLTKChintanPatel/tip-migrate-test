@@ -1,4 +1,4 @@
-// LINT_TAG 5B167228D1185130D432AD7BFDEDD10D35D13B223C18768FBCCAB3DEF6AAD300
+// LINT_TAG 9196C33BDA7EE7E302A96951B1ABA9143EAC7EA938B2AA88D796F33D7290C51D
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../../dmProcess.controller';
@@ -21,7 +21,7 @@ import { openkeywordFindForm } from '../../../../common/keywordFindForm/keywordF
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
 
 class DmParentDocumentController extends dmProcessController {
-    constructor(dmParentDocumentService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
+    constructor(dmParentDocumentService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
         super(dmParentDocumentService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $location, $timeout);
         this.scope = $scope;
         this.location = $location;
@@ -490,44 +490,59 @@ class DmParentDocumentController extends dmProcessController {
     }
 
     isValidationPass() {
-        if (!this.domain.dmData.dmRecord.docTitle) {
+        if (this.domain.dmData.dmType && this.domain.dmData.dmType.titleValidate == "T" && !this.domain.dmData.dmRecord.docTitle) {
             this.warningMessage = this.vari[0].VALID_TITLE_DM;
                 angular.element("#warningMess").modal("show");
+                this.focusId = "docTitle2";
                 return false;
         }
 
-        if (!this.domain.dmData.dmRecord.documentIdentifier) {
+        if (this.domain.dmData.dmType && this.domain.dmData.dmType.identifierValidate == "T" && !this.domain.dmData.dmRecord.documentIdentifier) {
             this.warningMessage = this.vari[0].VALID_IDENTIFIER_DM;
                 angular.element("#warningMess").modal("show");
+                this.focusId = "documentIdentifier";
+                return false;
+        }
+
+        if (this.domain.dmData.dmType && this.domain.dmData.dmType.referencedocValidate == "T" && !this.domain.dmData.dmRecord.dmReferenceDoc) {
+            this.warningMessage = this.vari[0].VALID_REFERENCE_DM;
+                angular.element("#warningMess").modal("show");
+                this.focusId = "dmReferenceDoc";
+                return false;
+        }
+
+        if (this.domain.dmData.dmType && this.domain.dmData.dmType.documentrevValidate == "T" && !this.domain.dmData.dmRecord.documentRevision) {
+            this.warningMessage = this.vari[0].VALID_REVISION_DM;
+                angular.element("#warningMess").modal("show");
+                this.focusId = "documentRevision";
                 return false;
         }
 
         if (!this.domain.dmData.dmRecord.docAuthor) {
             this.warningMessage = this.vari[0].VALID_AUTHOR_DM;
                 angular.element("#warningMess").modal("show");
-                this.preventWarningMessageClickOk = function () {
-                    setTimeout(function () {
-                        $("#docAuthor").focus();
-                    }, 300);
-                }
+                this.focusId = "docAuthor";
                 return false;
         }
 
         if (!this.domain.dmData.dmRecord.owner) {
             this.warningMessage = this.vari[0].VALID_OWNER_DM;
                 angular.element("#warningMess").modal("show");
+                this.focusId = "owner";
                 return false;
         }
 
         if (!this.domain.dmData.dmRecord.factoryCode) {
             this.warningMessage = this.vari[0].VALID_FACTORY_DM;
                 angular.element("#warningMess").modal("show");
+                this.focusId = "factoryCode";
                 return false;
         }
 
         if (!this.domain.dmData.dmRecord.dmCategory) {
             this.warningMessage = this.vari[0].VALID_CATEGORY_DM;
                 angular.element("#warningMess").modal("show");
+                this.focusId = "dmCategory";
                 return false;
         }
         return true;
@@ -550,6 +565,73 @@ class DmParentDocumentController extends dmProcessController {
         this.keywordGridEdited = false;
         this.keywordGridNew = false;
         this.loadCommentData(this.domain.dmData.dmRecord);
+    }
+
+    warningClickOk() {
+        this.doFocus();
+    }
+
+    doFocus() {
+        if (this.focusId) { //set focus for validation.
+            // setTimeout(function () {
+                $('#' + this.focusId).focus();
+                this.focusId = "";
+            // }, 300);
+        }
+    }
+
+    clickDownload() {
+        this.downloadFile(this.domain.dmData.dmRecord);
+    }
+
+    downloadFile(data) {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + 'downloadDMDocument';
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        var hiddenField = document.createElement("input");
+        hiddenField.setAttribute("type", "hidden");
+        hiddenField.setAttribute("name", "dmsn");
+        hiddenField.setAttribute("value", data.dmsn);
+        form.appendChild(hiddenField);
+
+        hiddenField = document.createElement("input");
+        hiddenField.setAttribute("type", "hidden");
+        hiddenField.setAttribute("name", "docRev");
+        hiddenField.setAttribute("value", data.docRev);
+        form.appendChild(hiddenField);
+
+        hiddenField = document.createElement("input");
+        hiddenField.setAttribute("type", "hidden");
+        hiddenField.setAttribute("name", "fileName");
+        hiddenField.setAttribute("value", data.filename);
+        form.appendChild(hiddenField);
+
+        hiddenField = document.createElement("input");
+        hiddenField.setAttribute("type", "hidden");
+        hiddenField.setAttribute("name", "businessUnit");
+        hiddenField.setAttribute("value", data.businessUnit);
+        form.appendChild(hiddenField);
+
+        hiddenField = document.createElement("input");
+        hiddenField.setAttribute("type", "hidden");
+        hiddenField.setAttribute("name", "useDmDocument");
+        hiddenField.setAttribute("value", true);
+        form.appendChild(hiddenField);
+
+        hiddenField = document.createElement("input");
+        hiddenField.setAttribute("type", "hidden");
+        hiddenField.setAttribute("name", "_csrf");
+        hiddenField.setAttribute("value", this.xsrf);
+        form.appendChild(hiddenField);
+
+        document.body.appendChild(form);
+        form.submit();
+        document.body.removeChild(form);
+        return form.data;
     }
 
     allowCheckIn(){
