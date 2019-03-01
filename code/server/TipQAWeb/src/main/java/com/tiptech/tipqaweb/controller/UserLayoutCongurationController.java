@@ -1,3 +1,4 @@
+// LINT_TAG 2DFD95E0C771E07E3319D6CFB2279E509E87E13EA93C274C1A3882DFEB023213
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GUserSettings;

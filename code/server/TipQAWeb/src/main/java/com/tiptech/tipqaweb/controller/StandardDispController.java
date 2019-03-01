@@ -1,3 +1,4 @@
+// LINT_TAG 1697D344079F6DF1B3EEEDB515F39EF556AA2D36C2633B04E5E4097C50AFBE5
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;

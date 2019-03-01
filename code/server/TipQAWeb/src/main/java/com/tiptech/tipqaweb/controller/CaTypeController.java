@@ -1,4 +1,4 @@
-// LINT_TAG 5C1D18446900391768965A18837A191A5442D337E4BD080EF7364F561ABEC182
+// LINT_TAG C22F3607AA4C1C14CB3F998CE49CEA88408D218A1740CF2CD62638B3244C291F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -54,7 +54,7 @@ import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -64,7 +64,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
  *
  * @author Dhaivat
  */
-@Controller(value = "CaTypeController")
+@RestController(value = "CaTypeController")
 public class CaTypeController {
     
     final static Logger logger = LogManager.getLogger(CaTypeController.class);
