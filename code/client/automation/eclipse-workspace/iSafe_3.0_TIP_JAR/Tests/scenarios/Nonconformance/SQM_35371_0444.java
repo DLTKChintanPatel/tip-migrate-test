@@ -41,7 +41,7 @@ public class SQM_35371_0444 extends ApplicationKeywords {
 		nonconformance.clickOnNonconformanceExistingRow("NC Number", "WW00001761", "ncListGridContainer");
 		clickOnTab("Approvals");
 		clickOnButton("Add Requirement");
-	//nonconformance.clickOnNonconformanceExistingRow("Reason for Approval", "MENG", "ncApprovalsGridContainer");
+	
 		nonconformance.GetText("Responsible for APPROVAL" , "ncApprovalsView" , "MENG");
 		
 		
