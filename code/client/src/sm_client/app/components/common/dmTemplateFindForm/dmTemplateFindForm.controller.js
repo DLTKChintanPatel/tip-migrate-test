@@ -1,4 +1,4 @@
-// LINT_TAG C31428B0A8594E14D185464915E0DE5F8CDFB6392215FB02FACC819625083977
+// LINT_TAG 9B258EC6A910EB977163BCEDF351029F45F92F7E2591EDB0CBF01C0CB62BC008
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -14,10 +14,20 @@ class DmTemplateFindFormController extends ComponentController {
         this.name = 'dmTemplateFindForm';
         this.dataService = dataService;
         this.scope = $scope;
-        this.dmTemplateListGridContainer = 'dmTemplateListGridContainer';
+        var generateUid = function (separator) {
+            var delim = separator || "-";
+            function S4() {
+                return (((1 + Math.random()) * 0x10000) | 0).toString(16).substring(1);
+            }
+            return (S4() + S4() + delim + S4() + delim + S4() + delim + S4() + delim + S4() + S4() + S4());
+        };
+        this.dmTemplateListGridContainer = 'dmTemplateListGridContainer' + generateUid('');
         this.methodTypes = [];
         this.setupDone = false;
         this.isOKDisabled = true;
+        this.showDmTemplateFindForm = false;
+        this.findDmTemplateQuery = true;
+        this.findDmTemplateQueryResult = false;
         dmTemp = this;
     }
 
@@ -29,9 +39,17 @@ class DmTemplateFindFormController extends ComponentController {
         this.dmTemplateListGridConfig = this.getDmTemplateListGridConfig();
     }
 
+    cancel () {
+        this.showDmTemplateFindForm = false;
+        this.findDmTemplateQuery = true;
+        this.findDmTemplateQueryResult = false;
+    }
+
     findDmTemplate () {
         $log.info( "findDmTemplate" );
-        angular.element( '#ffoResultTab' ).trigger( 'click' );
+        this.showDmTemplateFindForm = true;
+        this.findDmTemplateQuery = false;
+        this.findDmTemplateQueryResult = true;
         this.dmTemplateListGridData = [];
 
         let params = {
@@ -51,8 +69,9 @@ class DmTemplateFindFormController extends ComponentController {
             if ( data.data.message ) {
                 parentScope.warningMessage = data.data.message;
                 this.isOKDisabled = true;
-                angular.element( '#DmTemplateQuery' ).modal( 'hide' );
-                angular.element( '#warningMess' ).modal( 'show' );
+                this.showDmTemplateFindForm = false;
+                this.findDmTemplateQuery = true;
+                this.findDmTemplateQueryResult = false;
             } else {
                 this.dmTemplateListGridData = data.data.dmTemplateList;
                 console.log(`DM template list: ${JSON.stringify(this.dmTemplateListGridData)}`);
@@ -147,14 +166,19 @@ class DmTemplateFindFormController extends ComponentController {
         $log.info( "clickDmTemplateOkFunction" );
         let dataGrid = getGridInstance( this.dmTemplateListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
-        angular.element( '#DmTemplateFind' ).modal( 'hide' );
+        this.showDmTemplateFindForm = false;
+        this.findDmTemplateQuery = true;
+        this.findDmTemplateQueryResult = false;
         if ( selectedRows && selectedRows.length > 0 ) {
             parentScope.selectDmTemplateFind( selectedRows[0] );
         }
     }
 
     dmTemplateGridClickCancel () {
-        angular.element( '#DmTemplateFind' ).modal( 'hide' );
+        this.showDmTemplateFindForm = false;
+        this.findDmTemplateQuery = true;
+        this.findDmTemplateQueryResult = false;
+        // angular.element( '#DmTemplateFind' ).modal( 'hide' );
         this.clearFields();
     }
 
@@ -163,9 +187,18 @@ class DmTemplateFindFormController extends ComponentController {
         this.findForm = {};
         this.dmTemplateRowData = {};
     }
+
+    goToTab (tab) {
+        this.findDmTemplateQuery = false;
+        this.findDmTemplateQueryResult = false;
+        this[tab] = true;
+    }
 }
 
 export function openDmTemplateFindForm ( pageScope ) {
+    dmTemp.showDmTemplateFindForm = true;
+    dmTemp.findDmTemplateQuery = true;
+    dmTemp.findDmTemplateQueryResult = false;
     $log.info( "openDmTemplateFindForm" );
     parentScope = pageScope;
     dmTemp.setup();
@@ -173,8 +206,8 @@ export function openDmTemplateFindForm ( pageScope ) {
     // ffo.lang = parentScope.vari[0];
     // ffo.setup();
     // ffo.appliesTo = applyModules;
-    angular.element( '#DmTemplateFind' ).modal( 'show' );
-    angular.element( '#ffoQueryTab' ).trigger( 'click' );
+    // angular.element( '#DmTemplateFind' ).modal( 'show' );
+    // angular.element( '#ffoQueryTab' ).trigger( 'click' );
 }
 
 export default DmTemplateFindFormController;

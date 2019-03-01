@@ -1,4 +1,4 @@
-// LINT_TAG FDE301EAAF1B1666381AB278D9A1D8D593F2001B5676D199D256CA1BFF8F417E
+// LINT_TAG 442664C693DB0D7A011D58EFDA6CDC127313D03E6BBDA859085B20EE20F95FE5
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller';
@@ -36,6 +36,21 @@ class ActivationController extends CaTypeController {
 
     changedTypeStyle() {
         this.isTypeStyleStandard = this.domain.currentSelectedRecord.typeStyle == 'S';
+        if(this.isTypeStyleStandard){
+            this.domain.currentSelectedRecord.emergencyResponseValue = false;
+            this.domain.currentSelectedRecord.containmentValue = false;
+            this.domain.currentSelectedRecord.useRiskAssessmentValue = false;
+            this.domain.currentSelectedRecord.effectivenessValue = false;
+            this.domain.currentSelectedRecord.mustEnterContainmentTextValue = false;
+            this.domain.currentSelectedRecord.mustEnterEffectivenessTextValue = false;
+        }else {
+            this.domain.currentSelectedRecord.emergencyResponseValue = true;
+            this.domain.currentSelectedRecord.containmentValue = true;
+            this.domain.currentSelectedRecord.useRiskAssessmentValue = false;
+            this.domain.currentSelectedRecord.effectivenessValue = true;
+            this.domain.currentSelectedRecord.mustEnterContainmentTextValue = false;
+            this.domain.currentSelectedRecord.mustEnterEffectivenessTextValue = false;
+        }
         this.dataModified();
     }
 }
