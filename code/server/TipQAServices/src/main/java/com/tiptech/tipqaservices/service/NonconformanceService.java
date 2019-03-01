@@ -1,4 +1,4 @@
-// LINT_TAG 2752CAF8927EC809D0EF32B305766136F4A4520A38531A113EDEAEFED3512D42
+// LINT_TAG 37D3608A52270D89FC31C0AA2DFF24B1B36B6AABA0DF363834E3B0F0DE26A52B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -107,6 +107,7 @@ import com.tiptech.tipqadatamodel.dto.SaveReceiverTracebilityForNcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -4292,13 +4293,14 @@ public class NonconformanceService {
 
     }
 
-    public BaseDTO validateAssignToData(String loginId) throws Exception{
-        BaseDTO response = new BaseDTO();
+    public validationAssignToDataResponseDTO validateAssignToData(String loginId) throws Exception{
+        validationAssignToDataResponseDTO response = new validationAssignToDataResponseDTO();
         if(!isNull(loginId)){
             String bu = userInfo.getBusinessUnit();
             if((loginId.equals(loginId.toLowerCase()))){
                 AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, bu);
                 AcIds acIds = businessUnitDAO.getAcIds(loginId);
+                response.setId(acIds);
                 if( isNull(acIdsBum) || !acIds.getRStatus().equals("A") ) {
                     response.setMessage("INVALID_LOGINID");
                 }
@@ -4306,6 +4308,7 @@ public class NonconformanceService {
             else if((loginId.equals(loginId.toUpperCase()))){
                 List<String> buList = businessUnitService.getBusinessUnitList(bu);
                 GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, loginId);
+                response.setAppGroup(gApprGroupsRecord);
                 if( isNull(gApprGroupsRecord) || !gApprGroupsRecord.getRStatus().equals("A") ){
                     response.setMessage("INVALID_APPR_GROUP");
                 }
@@ -4316,7 +4319,7 @@ public class NonconformanceService {
         return response;
     }
 
-    public void reassignNc(Session session, Nonconform nonconformance, String businessUnit, NcTypeHist ncTypeObj, String assignedTo) throws SQLException, Exception{
+    public void reassignNc(Session session, Nonconform nonconformance, String businessUnit, NcTypeHist ncTypeObj, String assignedTo) throws SQLException, Exception{        
         if(isNullorEmpty(assignedTo)){
 //            nonconformance.setNcWhoResp("njp");
 //            nonconformance.setNcDeptResp("1");

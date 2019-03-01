@@ -1,4 +1,4 @@
-// LINT_TAG 985BBE874FB98F89A394AF88788335F5B72612B09F6348A66DDB31EDECFEF84
+// LINT_TAG 611949C3B59B3F796B72B2D322B8D3B5EFE5E289479B55A1377474E49A7F28ED
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -446,18 +446,23 @@ public class AttachmentsDAO extends BaseDAO {
         return responseDTO;
     }
     
-    public AttachmentResponseDTO getDMDocumentFile(long dmsn, String businessUnit) throws SQLException {
-        return getDMDocumentFileByRev(dmsn, "", businessUnit);
+    @Transactional
+    public AttachmentResponseDTO getDMDocumentFile(long dmsn, String businessUnit, boolean useDmDocument) throws SQLException {
+        return getDMDocumentFileByRev(dmsn, "", businessUnit, useDmDocument);
     }
     
     @Transactional
-    public AttachmentResponseDTO getDMDocumentFileByRev(long dmsn, String docRev, String businessUnit) throws SQLException {
+    public AttachmentResponseDTO getDMDocumentFileByRev(long dmsn, String docRev, String businessUnit, boolean useDmDocument) throws SQLException {
         StringBuilder sql = new StringBuilder(200);
         
         sql.append("select * ");
         sql.append(" from DM_REPOSITORY ");
-        sql.append(" where (DMRSN = (select MAX(DMRSN) as DMRSN from DM_RELEASED where ");
-        sql.append(" DMSN = :DMSN ");
+        if(useDmDocument) {
+            sql.append(" where (DMRSN = (select DMRSN from DM_DOCUMENT where ");
+        } else {
+            sql.append(" where (DMRSN = (select MAX(DMRSN) as DMRSN from DM_RELEASED where ");
+        }
+        sql.append(" DMSN = :DMSN "); 
         if(!StringHelper.isNullorEmpty(docRev)) {
             sql.append(" AND DOC_REV = :DOC_REV ");
         }

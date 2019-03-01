@@ -1,4 +1,4 @@
-// LINT_TAG 375511124CA28B7D63C46BAC54CF33A97162C2B7B440282B72F8FDE5F592E712
+// LINT_TAG 74B8B0D91697B933F6D03A4434D11D094AAC0B4206715929C2E91B69FC41547
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -65,7 +65,7 @@ public class AttachmentsService {
     public AttachmentResponseDTO getAttachment(AttachmentRequestDTO aRequest) throws SQLException {
         AttachmentResponseDTO response = null;
         if(aRequest.getDmsn() !=0 && aRequest.getDocRev() != null && aRequest.getDmsnBusinessUnit() != null) {
-            response = attachmentsDAO.getDMDocumentFileByRev(aRequest.getDmsn(), aRequest.getDocRev(), aRequest.getDmsnBusinessUnit());
+            response = attachmentsDAO.getDMDocumentFileByRev(aRequest.getDmsn(), aRequest.getDocRev(), aRequest.getDmsnBusinessUnit(), false);
             response.setFilename("Rev_"+aRequest.getDocRev()+ response.getFilename());
         } else {
             response = attachmentsDAO.getAttachment(aRequest);
@@ -96,9 +96,9 @@ public class AttachmentsService {
         return attachmentsDAO.updateAttachment(aRequest);
     }
     
-    public AttachmentResponseDTO getDMDocumentFile(long dmsn, String docRev, String fileName, String businessUnit) throws SQLException {
+    public AttachmentResponseDTO getDMDocumentFile(long dmsn, String docRev, String fileName, String businessUnit, boolean useDmDocument) throws SQLException {
         String newFileName = "Rev" + docRev + fileName;
-        AttachmentResponseDTO response = attachmentsDAO.getDMDocumentFile(dmsn, businessUnit);
+        AttachmentResponseDTO response = attachmentsDAO.getDMDocumentFile(dmsn, businessUnit, useDmDocument);
         
         //TODO lgh: we also need to update DM_NOTIFICATIONS?
         

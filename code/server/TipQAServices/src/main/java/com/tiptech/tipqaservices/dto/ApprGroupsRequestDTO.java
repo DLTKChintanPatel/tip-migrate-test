@@ -1,4 +1,4 @@
-// LINT_TAG C6196A769103F340777DDD675F57D4026C320DDB5F78800AA52DB059A27AF8E7
+// LINT_TAG D0EEC03F06A3C778BC92CE59D783A75AE2A686C29AF9022EDE0678D63021CBBE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,8 +20,17 @@ public class ApprGroupsRequestDTO extends RequestDTO {
     private String forceLoginidUse;
     private String sendReminderEmail;
     private String RStatus;
+    private String module;
     
     public ApprGroupsRequestDTO() {}
+
+    public String getModule() {
+        return module;
+    }
+
+    public void setModule(String module) {
+        this.module = module;
+    }
 
     public String getApprovalGroup() {
         return approvalGroup;
