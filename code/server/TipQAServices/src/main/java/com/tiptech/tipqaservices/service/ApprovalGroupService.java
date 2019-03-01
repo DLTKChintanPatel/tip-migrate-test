@@ -1,4 +1,4 @@
-// LINT_TAG 8058A1E917E1B04D993367F85CA8E6FD794F1EA04739F015E2331F2DCFCB62F5
+// LINT_TAG CC34FCE53BD285485640934FD2F3D9AE8A4E87AD030F5CE5ADFC392572E3D1D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +14,6 @@ import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;

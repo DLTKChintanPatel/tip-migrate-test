@@ -1,4 +1,4 @@
-// LINT_TAG DEB0A7E44E3A4DAAEC747586985A4789750ADFF56F30F5335C2EA41119908F42
+// LINT_TAG 846A8826EEA0E7376D419B92E1403DE14B39081C84D771D11A371CA81515B592
  // LINT_TAG 2D93DF2BD653E2F465DC229309B1C9FE19FA87F9412DFC53C84738D9ED2DA6B4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
@@ -221,6 +221,38 @@ public class DmDocument extends DomainBase {
         this.dateCheckedin = dateCheckedin;
         this.checkedinBy = checkedinBy;
         this.statusChkoutinundo = statusChkoutinundo;
+    }
+    
+    public DmDocument ( String allowViewFromPortal, String alwEditPeriodicReviewC, String alwReleaseSecdOnly, Long attachGrpAppr, Long attachGrpEval, Long attachGrpRel, String businessUnit, String detailTaskPlanReq, Long dmrsn, Long dmrsnSecondary, Long dmsn, Long dmDocumentPk, String docLinkActive, String docRev, String docSuperseded, String isApprovalAttachmentRevised, String isApprovalTextRevised, String isFillInTemplate, String isVerified, String parentDocument, Long revision, String revSupersedesPreRev, String statusSecondary, String taskPlanReadyToExecute, String dmStatus, String dmTypeCode, String documentRevision, String whoModified, String owner ){
+        this.allowViewFromPortal = allowViewFromPortal;
+        this.alwEditPeriodicReviewC = alwEditPeriodicReviewC;
+        this.alwReleaseSecdOnly = alwReleaseSecdOnly;
+        this.attachGrpAppr = attachGrpAppr;
+        this.attachGrpEval = attachGrpEval;
+        this.attachGrpRel = attachGrpRel;
+        this.businessUnit = businessUnit;
+        this.detailTaskPlanReq = detailTaskPlanReq;
+        this.dmrsn = dmrsn;
+        this.dmrsnSecondary = dmrsnSecondary;
+        this.dmsn = dmsn;
+        this.dmDocumentPk = dmDocumentPk;
+        this.docLinkActive = docLinkActive;
+        this.docRev = docRev;
+        this.docSuperseded = docSuperseded;
+        this.isApprovalAttachmentRevised = isApprovalAttachmentRevised;
+        this.isApprovalTextRevised = isApprovalTextRevised;
+        this.isFillInTemplate = isFillInTemplate;
+        this.isVerified = isVerified;
+        this.parentDocument = parentDocument;
+        this.revision = revision;
+        this.revSupersedesPreRev = revSupersedesPreRev;
+        this.statusSecondary = statusSecondary;
+        this.taskPlanReadyToExecute = taskPlanReadyToExecute;
+        this.dmStatus = dmStatus;
+        this.dmTypeCode = dmTypeCode;
+        this.documentRevision = documentRevision;
+        this.whoModified = whoModified;
+        this.owner = owner;
     }
     
     public long getDmDocumentPk () {

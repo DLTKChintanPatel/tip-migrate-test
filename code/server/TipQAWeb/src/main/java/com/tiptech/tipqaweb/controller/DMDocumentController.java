@@ -1,4 +1,4 @@
-// LINT_TAG 3596CEF273CE6B2B9C1F6A4F4445F4BB494B05B8D6B9867FA074F82DCBD478AF
+// LINT_TAG 8AF301F6335B5D7D77B1ADD4D4B79A6B1926B33D052C27A5277E973DA5A03CFC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmApprRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmCreateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentManagementRequestDTO;
@@ -897,6 +898,21 @@ public class DMDocumentController {
         try {
             if (req != null && req.validate()) {
                 response = dmDocumentService.validateFiles(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/createMultipleDmDocuments", method = RequestMethod.PUT)
+    public BaseDTO createMultipleDmDocuments(@RequestBody DmCreateRequestDTO req) throws Exception, Throwable {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = dmDocumentService.createMultipleDmDocuments(req);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

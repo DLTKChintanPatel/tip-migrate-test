@@ -1,4 +1,4 @@
-// LINT_TAG C79879C2222E79E9B016770DF0943A15B1E8BC3459E120E7DEC0E8CD90E474EF
+// LINT_TAG BAA9260578A0A5CFF998BF21DB95337A8B7DFD95FB540CC36436FF435E0BCEE1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1876,5 +1876,5 @@ public List<String> getPartsByDoc(long dmsn, String busUnit) {
         List<DmDocument> result = ca.list();
         return result;
     }
-
+    
 }
