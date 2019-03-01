@@ -1,4 +1,4 @@
-// LINT_TAG 8AC54CAA8C2D508ADADDC5ACD970680C3253F5CACA704D60205E9AF26DDDDDDA
+// LINT_TAG 2E7E287A82BB41C5D741DCCCDCBC8CF23B239FFE3872DBFDF951518CF2B1EB92
 'use strict';
 import $log from 'hlog';
 
@@ -72,7 +72,7 @@ class DocumentManagementDomain {
             "isApprovalTextRevised": "F",
             "isFillInTemplate": "F",
             "isVerified": "F",
-            "parentDocument": "T",
+            "parentDocument": "F",
             "revision": 1,
             "revSupersedesPreRev": "F",
             "statusSecondary": "F",
@@ -119,6 +119,11 @@ class DocumentManagementDomain {
     setDmData(data){
         this.dmData = data;
         this.copyDmData = angular.copy(data);
+    }
+
+    //for when only certain screens are updated and not all data is returned
+    makeDmCopy(){
+        this.copyDmData = angular.copy(this.dmData);
     }
 
     resetDmData(){
