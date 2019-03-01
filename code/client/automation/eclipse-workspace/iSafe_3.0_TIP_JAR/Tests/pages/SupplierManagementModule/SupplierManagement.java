@@ -1260,6 +1260,26 @@ public void verifytierdata(String value, String suppliername, String tireHeaderN
 		}
 	}
 
+	public void navigatedTabCheckv2(String tabName)
+	{
+		String tab = ""+tabName+"#xpath=//*[contains(@class,'active')]/a[normalize-space()='"+tabName+"']";
+		try
+		{
+			if(isElementDisplayed(tab))
+			{
+				testStepPassed("Navigated to " + tabName +" tab successfully");
+			}
+			else
+			{
+				testStepFailed("Not Navigated to " + tabName +" tab");
+			}
+		}
+		catch(Exception e)
+		{
+			System.out.println(e);
+			testStepFailed(tabName +" tab is Missing");
+		}
+	}
 
 	public void verifyFieldisDisabled(String fieldLabel) {
 
