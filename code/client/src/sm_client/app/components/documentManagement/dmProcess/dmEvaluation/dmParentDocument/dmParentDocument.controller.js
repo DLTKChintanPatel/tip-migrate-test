@@ -1,4 +1,4 @@
-// LINT_TAG 9196C33BDA7EE7E302A96951B1ABA9143EAC7EA938B2AA88D796F33D7290C51D
+// LINT_TAG 40288AC16F2C517CECB73DDF27FFB22F725C41944991ADA86DBE365E1C5EEC40
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../../dmProcess.controller';
@@ -21,11 +21,12 @@ import { openkeywordFindForm } from '../../../../common/keywordFindForm/keywordF
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
 
 class DmParentDocumentController extends dmProcessController {
-    constructor(dmParentDocumentService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
-        super(dmParentDocumentService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $location, $timeout);
+    constructor(dmParentDocumentService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService ) {
+        super(dmParentDocumentService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.dmParentDocumentService = dmParentDocumentService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.$compile = $compile;
         this.fromState = $stateParams.fromState;
         this.dataService = dataService;
@@ -156,6 +157,7 @@ class DmParentDocumentController extends dmProcessController {
         this.domain.dmData.dmRecord.project = selectedRow[0].project;
         this.domain.dmData.dmRecord.contract = selectedRow[0].contract;
         this.domain.dmData.dmRecord.priorityRating = selectedRow[0].priorityRating;
+        this.recordEdited();
     }
 
     openContractFindForm() {
@@ -168,6 +170,7 @@ class DmParentDocumentController extends dmProcessController {
         this.domain.dmData.dmRecord.project = selectedRow[0].project;
         this.domain.dmData.dmRecord.contract = selectedRow[0].contract;
         this.domain.dmData.dmRecord.priorityRating = selectedRow[0].priorityRating;
+        this.recordEdited();
     }
 
     openProgramFindForm() {
@@ -185,6 +188,7 @@ class DmParentDocumentController extends dmProcessController {
     programFindFormGridClickOK(selectedRow) {
         angular.element( '#programQuery' ).modal( 'hide' );
         this.domain.dmData.dmRecord.programCode = selectedRow[0].programCode;
+        this.recordEdited();
     }
 
     openLocationForm() {
@@ -195,6 +199,7 @@ class DmParentDocumentController extends dmProcessController {
     locationFindFormGridClickOK(selectedRow) {
         this.domain.dmData.dmRecord.location = selectedRow[0].locateCode;
         angular.element( '#locationQuery' ).modal( 'hide' );
+        this.recordEdited();
     }
 
     openFactoryFindForm() {
@@ -205,6 +210,7 @@ class DmParentDocumentController extends dmProcessController {
     factoryFindFormGridClickOK(selectedRow) {
         angular.element( '#factoryQuery' ).modal( 'hide' );
         this.domain.dmData.dmRecord.factoryCode = selectedRow[0].factoryCode;
+        this.recordEdited();
     }
 
     openDepartmentFindForm() {
@@ -215,6 +221,7 @@ class DmParentDocumentController extends dmProcessController {
     departmentFindFormGridClickOK(selectedRow) {
         angular.element( '#departmentQuery' ).modal( 'hide' );
         this.domain.dmData.dmRecord.deptNumber = selectedRow[0].deptNumber;
+        this.recordEdited();
     }
 
     openAuthorFindForm() {
@@ -238,6 +245,7 @@ class DmParentDocumentController extends dmProcessController {
         angular.element('#productSubGroupQuery').modal('hide');
         if (selectedRow && selectedRow[0].productSubgroup) {
             this.domain.dmData.dmRecord.productSubgroup = selectedRow[0].productSubgroup;
+            this.recordEdited();
         }
     }
 
@@ -250,6 +258,7 @@ class DmParentDocumentController extends dmProcessController {
         angular.element('#productGroupQuery').modal('hide');
         if (selectedRow && selectedRow[0].productGroup) {
             this.domain.dmData.dmRecord.productGroup = selectedRow[0].productGroup;
+            this.recordEdited();
         }
     }
 
@@ -260,6 +269,7 @@ class DmParentDocumentController extends dmProcessController {
 
     dmCategoryFindFormGridClickOK(selectedRows) {
         this.domain.dmData.dmRecord.dmCategory = selectedRows[0].dmCategory;
+        this.recordEdited();
         angular.element('#dmCategoryQuery').modal('hide');
     }
 
@@ -269,7 +279,8 @@ class DmParentDocumentController extends dmProcessController {
     }
 
     keywordFindFormGridClickOK(selectedRows) {
-        this.domain.dmData.dmRecord.dmCategory = selectedRows[0].dmCategory;
+        this.dmDocumentToKeywordList[this.selectedRelationIndex].keyword = selectedRows[0].keyword
+        this.recordEdited();
         angular.element('#keywordQueryDm').modal('hide');
     }
 
@@ -286,19 +297,29 @@ class DmParentDocumentController extends dmProcessController {
         this.selectedRelationIndex = this.dmDocumentToKeywordList.length - 1;
         let dataGrid = getGridInstance(this.keywordDmGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
+        this.domain.dmData.dmRecord.keywordsUpdated = true;
         this.recordEdited();
     }
 
-    deleteKeywordRelation() {
-        this.dmDocumentToKeywordList.splice(this.selectedRelationIndex,1);
-        if(this.dmDocumentToKeywordList.length > 0){
+    deleteKeywordRelation(confirm) {
+        if(confirm){
+            this.dmDocumentToKeywordList.splice(this.selectedRelationIndex,1);
             if(this.selectedRelationIndex != 0){
                 this.selectedRelationIndex--;
             }
             let dataGrid = getGridInstance(this.keywordDmGridContainer);
             dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
+            this.domain.dmData.dmRecord.keywordsUpdated = true;
+            this.recordEdited();
+        } else {
+            let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.deleteKeywordRelation(true);
+                    }
+                });
         }
-        this.recordEdited();
     }
 
     saveKeywordRelation() {
@@ -375,6 +396,10 @@ class DmParentDocumentController extends dmProcessController {
             this.keyWordRow = angular.copy(e.data);
             e.component.selectRowsByIndexes( this.selectedRelationIndex );
         };
+        gridConfig.onRowUpdated = ( e ) => {
+            $log.info( 'onRowUpdated', e );
+            this.domain.dmData.dmRecord.keywordsUpdated = true;
+        };
         gridConfig.export = {
             "enabled": false
         };
@@ -393,7 +418,7 @@ class DmParentDocumentController extends dmProcessController {
                             container.append(`${""} `);
                         }
                         if (this.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openKeyword(${options.rowIndex})"></i>`)(self.Scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openKeyword(${options.rowIndex})"></i>`)(self.Scope));
                         }
                     };
                 }
@@ -407,9 +432,11 @@ class DmParentDocumentController extends dmProcessController {
         switch ( this.idSwitch ) {
             case 'author':
                 this.domain.dmData.dmRecord.author = rowData[0].loginId;
+                this.recordEdited();
                 break;
             case 'owner':
                 this.domain.dmData.dmRecord.owner = rowData[0].loginId;
+                this.recordEdited();
                 break;
             default:
         }
@@ -417,15 +444,18 @@ class DmParentDocumentController extends dmProcessController {
 
     saveData() {
         let params = angular.copy(this.domain.dmData.dmRecord);
-        params.dmDocumentToKeywordList = angular.copy(this.domain.dmData.keyword);
+        params.dmDocumentToKeywordList = this.dmDocumentToKeywordList;
+        params.keywordsUpdated = this.domain.dmData.dmRecord.keywordsUpdated;
         if (this.isValidationPass()) {
             this.dataService.saveOrUpdateDmDocument(params).then(data => {
                 if (data.data.message) {
-                    this.warningMessage = this.vari[0].data.message;
+                    this.warningMessage = this.getVariMessage(data.data.message);
                     angular.element("#warningMess").modal("show");
                 } else if(data.data.dmDocument) {
                     this.domain.dmData.dmRecord = data.data.dmDocument;
-                    // this.dmDocumentToKeywordList = data.data. ;
+                    this.dmDocumentToKeywordList = data.data.dmDocumentToKeywordList;
+                    //Original copy for use
+                    this.domain.dmData.keyword = angular.copy(this.dmDocumentToKeywordList);
                     this.domain.createNewDisable = false;
                     this.domain.deleteDisable = false;
                     this.domain.saveDataDisable = true;
@@ -532,19 +562,19 @@ class DmParentDocumentController extends dmProcessController {
                 return false;
         }
 
-        if (!this.domain.dmData.dmRecord.factoryCode) {
-            this.warningMessage = this.vari[0].VALID_FACTORY_DM;
-                angular.element("#warningMess").modal("show");
-                this.focusId = "factoryCode";
-                return false;
-        }
-
-        if (!this.domain.dmData.dmRecord.dmCategory) {
-            this.warningMessage = this.vari[0].VALID_CATEGORY_DM;
-                angular.element("#warningMess").modal("show");
-                this.focusId = "dmCategory";
-                return false;
-        }
+        //Only based on validation tab params
+        // if (!this.domain.dmData.dmRecord.factoryCode) {
+        //     this.warningMessage = this.vari[0].VALID_FACTORY_DM;
+        //         angular.element("#warningMess").modal("show");
+        //         this.focusId = "factoryCode";
+        //         return false;
+        // }
+        // if (!this.domain.dmData.dmRecord.dmCategory) {
+        //     this.warningMessage = this.vari[0].VALID_CATEGORY_DM;
+        //         angular.element("#warningMess").modal("show");
+        //         this.focusId = "dmCategory";
+        //         return false;
+        // }
         return true;
     }
 
@@ -573,10 +603,11 @@ class DmParentDocumentController extends dmProcessController {
 
     doFocus() {
         if (this.focusId) { //set focus for validation.
-            // setTimeout(function () {
-                $('#' + this.focusId).focus();
-                this.focusId = "";
-            // }, 300);
+            let self = this;
+            setTimeout(function () {
+                $('#' + self.focusId).focus();
+                self.focusId = "";
+            }, 300);
         }
     }
 

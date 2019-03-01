@@ -1,4 +1,4 @@
-// LINT_TAG 6ADAD51160642D871D5C11C4FD7965F3E34019E8B4C915D66D16DD65A4F1D876
+// LINT_TAG C14062287422937EF1A20A64D5CB3A4EAC2D6D408255A90358593E4C0A6A7968
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6,7 +6,7 @@ import ComponentController from '../components.controller';
 import * as dx from 'DevExpress';
 
 class documentManagementController extends ComponentController {
-    constructor ( name, dataService, documentManagementdomain, documentManagementservice, $state, $stateParams, $q, $scope, $compile, $timeout ) {
+    constructor ( name, dataService, documentManagementdomain, documentManagementservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = documentManagementdomain;
         this.documentManagementservice = documentManagementservice;
