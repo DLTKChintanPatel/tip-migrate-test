@@ -1,4 +1,4 @@
-// LINT_TAG AA73F092185603AACB096D22E9B5FC19434CDB778F6EDEED0BBEEBBFD83EE663
+// LINT_TAG 2837C3C58C0E7EA5889EA96F6BC5AEF4036063992081CC71A0DFE43006BD7E1C
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -21,45 +21,44 @@ class dmTypeListController extends dmTypeController {
         if($stateParams && $stateParams.accessType){
             this.domain.accessType = $stateParams.accessType;
         }
-        this.dmtypelistGridContainer = this.enums.DM_TYPE_LIST_GRID_CONTAINER;
-        this.dmtypelistGenericName = this.enums.DM_TYPE_LIST_GRID_GENERIC_NAME;
-        this.dmtypelistGridConfig = null;
+        this.dmTypeListGridContainer = this.enums.DM_TYPE_LIST_GRID_CONTAINER;
+        this.dmTypeListGenericName = this.enums.DM_TYPE_LIST_GRID_GENERIC_NAME;
+        this.dmTypeListGridConfig = null;
         this.$state = $state;
         this.getDMTypeList();
-        //this.getNcTypeList();
 
         let self1 = this;
         $scope.$on('RECORD_CHANGED', function( event ){
             self1.changeSelectedRow();
         })
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.dmtypelistGridData,
+            store: this.domain.dmTypeListGridData,
             paginate: false
         });
     }
 
     getDMTypeList ( refresh ) {
         //Clear domain data
-        this.dmtypeListGridConfig = this.getDmTypeListGridConfigs();
-        if(!this.domain.dmtypeListGridData || this.domain.dmtypeListGridData.length == 0 || !this.$state.previousState.name.includes("app.dmtype") || refresh){
+        this.dmTypeListGridConfig = this.getDmTypeListGridConfigs();
+        if(!this.domain.dmTypeListGridData || this.domain.dmTypeListGridData.length == 0 || !this.$state.previousState.name.includes("app.dmtype") || refresh){
             this.dmTypeListService.getDMTypeList()
                 .then( data => {
                     $log.info( 'Received: ', data );
                     if ( data.message ) {
                         this.$state.go( 'error', { "data": data.message } );
                     } else {
-                        this.dmtypeListGridData = data.dmTypeList;
-                        this.domain.dmtypeListGridData = data.dmTypeList;
+                        this.dmTypeListGridData = data.dmTypeList;
+                        this.domain.dmTypeListGridData = data.dmTypeList;
                         this.domain.firstLoad = true;
-                        //getGridInstance(this.dmtypeListGridContainer).refresh();
+                        //getGridInstance(this.dmTypeListGridContainer).refresh();
                     }
                 } );
         }
         else{
-            this.dmtypeListGridData = this.domain.dmtypeListGridData;
+            this.dmTypeListGridData = this.domain.dmTypeListGridData;
             this.domain.firstLoad = true;
             this.mapSource = new DevExpress.data.DataSource({
-                store: this.domain.dmtypeListGridData,
+                store: this.domain.dmTypeListGridData,
                 paginate: false
             });
         }
@@ -82,19 +81,20 @@ class dmTypeListController extends dmTypeController {
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
                 // $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                //let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
-                let lastSelectedRow = self.domain.dmType;
+                let lastSelectedRow = this.domain.dmType;
                 //let keys = dataGrid.getSelectedRowKeys();
                 if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow,{})) ) {
                     e.component.selectRowsByIndexes(0);
-                    // let rowData = e.component.getSelectedRowsData(0)[0];
-                    // if(rowData){
-                    //     this.domain.currentRecordIndex = 0;
-                    //     this.domain.setDMType(rowData);
-                    //     this.getDispositionCodes();
-                    //     this.isDMTypeModuleViewOnly();
-                    // }
+                    let rowData = e.component.getSelectedRowsData(0)[0];
+                    if(rowData){
+                        this.domain.currentRecordIndex = 0;
+                        this.domain.setDMType(rowData);
+                        this.formatDate();
+                        this.getDispositionCodes();
+                        this.isDMTypeModuleViewOnly();
+                    }
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
@@ -106,8 +106,9 @@ class dmTypeListController extends dmTypeController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.domain.setDMType( e.data );
-            this.domain.currentRecordIndex = this.domain.dmtypeListGridData.indexOf(e.data);
-            this.domain.dmType = this.domain.dmtypeListGridData[this.domain.currentRecordIndex];
+            this.domain.currentRecordIndex = this.domain.dmTypeListGridData.indexOf(e.data);
+            this.domain.dmType = this.domain.dmTypeListGridData[this.domain.currentRecordIndex];
+            this.formatDate();
             if(gridDoubleClick(e)) {
                 this.$state.go("app.dmtype.dmtypeactivation.general");  
             }
@@ -116,8 +117,12 @@ class dmTypeListController extends dmTypeController {
 
     }
 
+    formatDate(){
+        this.domain.dmType.revisionDate = this.domain.dmType.revisionDate ? this.frmtDateToDate( this.domain.dmType.revisionDate ) : null;
+    }
+
     changeSelectedRow() {
-        let dataGrid = getGridInstance(this.dmtypelistGridContainer);
+        let dataGrid = getGridInstance(this.dmTypeListGridContainer);
         dataGrid.selectRows(this.domain.dmType, false);
         this.getDispositionCodes();
         this.isDMTypeModuleViewOnly();
