@@ -9415,8 +9415,8 @@ PLEASE_SELECT_TASK_PLAN_TEMPLATE = Please Select task plan template
 LINK_TO_WEB = Link to Web
 ENTER_A_WEB_ADDRESS = Enter a Web Address
 URL = URL
-INVALID_APPROVAL_SETUP = Invalid Approval Setup
-FIND_COMMODITY = Find Commodity Code
+CAPTURE_IMAGE = Capture Image
+INVALID_APPROVAL_SETUP = Invalid Approval SetupFIND_COMMODITY = Find Commodity Code
 PLEASE_ENTER_TYPE_CODE = Please enter a Type Code before continuing.
 At_Status_REL = At Status of REL
 DOC_USED_TEMPLATES_FILL_IN_FORM = Document to be used as Templates and Fill-in Forms
