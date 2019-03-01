@@ -1,4 +1,4 @@
-// LINT_TAG 7E768F8B41217014CAB1185DDACC46022E20DA78F01173BAA7F85B2D4BBABEED
+// LINT_TAG 3FFA1C22A330EA497AFBF54C3BAD2E22CE40E1FC3B77EB286AB094B2222C032A
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListRequestDTO;
@@ -35,9 +35,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller(value = "TestInspectController")
+@RestController(value = "TestInspectController")
 public class TestInspectController {
 
     final static Logger logger = LogManager.getLogger(StandardDispController.class);

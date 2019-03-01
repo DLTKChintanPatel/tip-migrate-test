@@ -1,4 +1,4 @@
-// LINT_TAG 66B43B1C74C526B1F3B318390F661A9AEE5C55B66F827054C67508C1B8945922
+// LINT_TAG B6CB8A7F759A750DED9F0F922882316F47CFD9729A970CE5371747F03C9C4825
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateRequestDTO;
@@ -10,8 +10,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.stereotype.Controller;
-@Controller(value = "ToolController")
+import org.springframework.web.bind.annotation.RestController;
+@RestController(value = "ToolController")
 public class ToolController {
 
     final static Logger logger = LogManager.getLogger(ToolController.class);

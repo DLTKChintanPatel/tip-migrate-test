@@ -1,4 +1,4 @@
-// LINT_TAG 8B3358DD824FD15E8560E323CE3E1397F073F5BADE37610178948AECA90E3DDB
+// LINT_TAG 1132A57157501B89A8296899BFBD8E73BE62F5BAA4E7DFBD42DB72C9184F6D23
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,13 +21,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  *
  * @author Vinod Odapally
  */
-@Controller(value = "GTaskPlanTemplateController")
+@RestController(value = "GTaskPlanTemplateController")
 public class GTaskPlanTemplateController {
 
     final static Logger logger = LogManager.getLogger(GTaskPlanTemplateController.class);

@@ -1,4 +1,4 @@
-// LINT_TAG 18E39FADE21F95A23F3A88F2591661761FCE6D5E677F0D626F34B2CB80D5A787
+// LINT_TAG 5EF83961E41A6983344BB8C652B61A5BFD12A3EDE086367DBD028A786AF008B1
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -59,14 +59,14 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-@Controller(value = "AccessController")
+@RestController(value = "AccessController")
 public class AccessController {
 
     final static Logger logger = LogManager.getLogger(AccessController.class);

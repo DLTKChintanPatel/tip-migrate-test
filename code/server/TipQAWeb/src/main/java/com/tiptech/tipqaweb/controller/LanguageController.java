@@ -1,4 +1,4 @@
-// LINT_TAG CCEAEDF27B557D706286B5AE6E5F5EFC61108CAF90CBE9ADE009B9E1331ED0EC
+// LINT_TAG 8F5D4A3BD6C3660B0B4A27CCB74E7EA4247C8B21836F0B34E80AF94E070C41EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,13 +19,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  *
  * @author Dhaivat
  */
-@Controller(value = "LanguageController")
+@RestController(value = "LanguageController")
 public class LanguageController {
 
     final static Logger logger = LogManager.getLogger(com.tiptech.tipqaweb.controller.LanguageController.class);

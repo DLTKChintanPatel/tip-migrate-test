@@ -1,4 +1,4 @@
-// LINT_TAG 8BAEB5AA475684FF0ABA97548A4B4345B5999C34AE08AF5F1353D682457DF8E8
+// LINT_TAG A66D5E98B4E9EF7B8C7CB7D224A295B9D047D99BA7FD86B3042E4BD8750967AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,14 +34,14 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  *
  * @author mob
  */
 
-@Controller(value = "AssetManagementController")
+@RestController(value = "AssetManagementController")
 public class AssetManagementController {
     
     final static Logger logger = LogManager.getLogger(AssetManagementController.class);

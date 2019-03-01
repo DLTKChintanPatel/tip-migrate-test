@@ -1,4 +1,4 @@
-// LINT_TAG 28F5E49BDC46807753454326835C9B4C28AE9A380B0705E4C978187E7078630A
+// LINT_TAG 32DF3406290DF4A17ADF1487D340BBA376CF04346C3B5BEEB4103852ADC89166
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,14 +22,14 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  *
  * @author Ryali
  */
 
-@Controller(value = "GDepartmentsController")
+@RestController(value = "GDepartmentsController")
 public class GDepartmentsController {
     
     

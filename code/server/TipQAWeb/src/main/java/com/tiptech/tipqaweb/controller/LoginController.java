@@ -1,4 +1,4 @@
-// LINT_TAG 27F4182D4A7A9B0C908D48D5F32CD59B8A42FCF9B6D3EC7E8A5F4E95448648BE
+// LINT_TAG C0944504ACB9659B0A9D084D17A566DF0EB042599B862FB8578D17188F733F79
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
@@ -60,10 +60,10 @@ import org.springframework.security.saml.SAMLCredential;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
 
-@Controller(value = "LoginController")
+@RestController(value = "LoginController")
 public class LoginController {
 
     final static Logger logger = LogManager.getLogger(LoginController.class);

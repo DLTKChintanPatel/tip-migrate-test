@@ -1,4 +1,4 @@
-// LINT_TAG 7BE3AD4E2D547F6266A9667C7435B0E28FF304D3BAA268E83CCD0EA05335CD2
+// LINT_TAG 78C1C0D9CA4E2FC5060E97F4A2AE71110717CBDB4B05C053487D42A8E6426E6E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,10 +20,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
 
-@Controller(value = "SpecificInstructionController")
+@RestController(value = "SpecificInstructionController")
 public class SpecificInstructionController {
     final static Logger logger = LogManager.getLogger(OperationCodeController.class);
     

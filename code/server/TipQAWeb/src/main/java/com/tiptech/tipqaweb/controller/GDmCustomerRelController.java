@@ -1,4 +1,4 @@
-// LINT_TAG 522F34AC24F4148988A8D50CB50A3F7E6FF6754E694F2DCA67A4C1F5ACB1E452
+// LINT_TAG ED93E2BD805311FD51C1871299C0887B3CAAB28CDDAEDBC4D689400484869DDA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,13 +21,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  *
  * @author CSD5597
  */
-@Controller(value = "GDmCustomerRelController")
+@RestController(value = "GDmCustomerRelController")
 public class GDmCustomerRelController {
     
     

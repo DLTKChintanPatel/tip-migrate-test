@@ -1,4 +1,4 @@
-// LINT_TAG 1D1BFE422A88C24B2E903A8C9A5030400410BFBDED182EB652B12EF3A579D054
+// LINT_TAG 3CB7B93E625C4B60A42DF36BC61BE910F83DD6BB7CE7051271ED3A18C80DF980
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,14 +17,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  *
  * @author Dhaivat
  */
 
-@Controller(value = "MRUController")
+@RestController(value = "MRUController")
 public class MRUController {
     
     final static Logger logger = LogManager.getLogger(MRUController.class);

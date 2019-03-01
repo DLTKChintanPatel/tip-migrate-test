@@ -1,4 +1,4 @@
-// LINT_TAG 77DA1F9553DC70DB550FA5EB0112E53F8387556E1C8AF5A7FB566BF438E89DEC
+// LINT_TAG 661B84776D07B584E7BB1EAD83018484E4A9D40F1C0BBB940A91B3F19AEE2AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,13 +20,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  *
  * @author Paul
  */
-@Controller( value = "SFEQueryController" )
+@RestController( value = "SFEQueryController" )
 public class SFEQueryController {
 
     final static Logger logger = LogManager.getLogger( SFEQueryController.class );

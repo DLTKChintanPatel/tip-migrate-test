@@ -1,4 +1,4 @@
-// LINT_TAG B1A80ADAD01ED6CBD0A61355C84305678E33A66C5309750E916BE17A22F7D776
+// LINT_TAG 84F9DBEADA2FF18908D6DA63E797F84A9646A00E6320E2E67E1ECD35F056371F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -25,9 +25,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller(value = "NonconformanceTaskController")
+@RestController(value = "NonconformanceTaskController")
 public class NonconformanceTaskController {
 
     final static Logger logger = LogManager.getLogger(NonconformanceTaskController.class);

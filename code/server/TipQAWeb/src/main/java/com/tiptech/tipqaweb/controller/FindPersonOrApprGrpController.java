@@ -1,4 +1,4 @@
-// LINT_TAG 9652872384D330C64C33C8FBCFE5CCFBEF44DD92443CE8E2C3F31988F78788DD
+// LINT_TAG AF60691C11B6C1977C395BE00F069CA21FD0B20327C55DF31C066661E247F16D
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -11,9 +11,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller(value = "FindPersonOrApprGrpController")
+@RestController(value = "FindPersonOrApprGrpController")
 public class FindPersonOrApprGrpController {
     
     final static Logger logger = LogManager.getLogger(FindPersonOrApprGrpController.class);

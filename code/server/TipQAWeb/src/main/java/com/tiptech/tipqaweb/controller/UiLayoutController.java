@@ -1,4 +1,4 @@
-// LINT_TAG 9064066A7AAD9C387916F13A8BBD4B124AAA781BEA4256ECA8A1D084BFE6126E
+// LINT_TAG 5ACE83E22ED9D871766E32A1FA6271AF045AB13DAD4B8014F4B54EB1F43AEF1A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,13 +18,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  *
  * @author Dhaivat
  */
-@Controller(value = "UiLayoutController")
+@RestController(value = "UiLayoutController")
 public class UiLayoutController {
 
     final static Logger logger = LogManager.getLogger(com.tiptech.tipqaweb.controller.UiLayoutController.class);

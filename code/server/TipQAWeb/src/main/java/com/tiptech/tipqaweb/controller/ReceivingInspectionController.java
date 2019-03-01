@@ -1,4 +1,4 @@
-// LINT_TAG 22CC15AB94E129EF2DF4A0BB2C55A43859989332348EC7BBC1B236AE7155FB89
+// LINT_TAG 5AFEA2B9110FC5F3D396D91A42CFA2C5EDB2D10D6DDB5AB725BE59855AB8A6AC
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -30,7 +30,7 @@ import com.tiptech.tipqaservices.dto.RIInspectSaveRequestDTO;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 import com.tiptech.tipqaservices.dto.RIListResponseDTO;
 import com.tiptech.tipqaservices.dto.RINonTraceableResultsResponseDTO;
 import com.tiptech.tipqaservices.dto.RIPurchaseDetailResponseDTO;
@@ -72,7 +72,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 
-@Controller(value = "ReceivingInspectionController")
+@RestController(value = "ReceivingInspectionController")
 public class ReceivingInspectionController {
 
     final static Logger logger = LogManager.getLogger(ReceivingInspectionController.class);

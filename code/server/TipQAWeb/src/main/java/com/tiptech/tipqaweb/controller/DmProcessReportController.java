@@ -1,4 +1,4 @@
-// LINT_TAG A3975C959FE80150DF223772CBFBC0628FF33FBFF17EC18FD3BB538E3305C4DD
+// LINT_TAG 8E59DF822B4BE7820AA29D15E17D7C194678D2CB79C8163F540773DA65C4CCCA
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
@@ -12,7 +12,7 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
  *
  * @author csd5596
  */
-@Controller(value = "DmProcessReportController")
+@RestController(value = "DmProcessReportController")
 public class DmProcessReportController {
     
     final static Logger logger = LogManager.getLogger(DmProcessReportController.class);

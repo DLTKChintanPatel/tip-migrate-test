@@ -1,4 +1,4 @@
-// LINT_TAG 66BD26532A2DBA6D512237877EA0E6E0F4CCAE997F860CD13613B0F9D504EEF5
+// LINT_TAG AAAE0836A5D9178B36B6B1A06D58DF61AF4603DD6423DCB1905DF76DD2ADB12A
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.CreateOrUpdateItemMasterHoldRequestDTO;
@@ -7,7 +7,7 @@ import com.tiptech.tipqaservices.dto.ItemMasterHoldRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldResponseDTO;
 import com.tiptech.tipqaservices.service.ItemMasterHoldService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-@Controller(value = "ItemMasterHoldController")
+@RestController(value = "ItemMasterHoldController")
 public class ItemMasterHoldController {
     final static Logger logger = LogManager.getLogger(ItemMasterHoldController.class);
     

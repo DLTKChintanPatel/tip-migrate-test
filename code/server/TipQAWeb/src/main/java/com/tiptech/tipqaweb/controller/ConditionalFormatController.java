@@ -1,4 +1,4 @@
-// LINT_TAG 13E40AAE97711C23DBC02863C38E22F82BEFC9E83DCFE9DB8426CD90BC7121E3
+// LINT_TAG F9C4395BB3FAA34A01D7F01E6A66BCD112AD4A013776F5883C9758A64C300CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,13 +19,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  *
  * @author Paul
  */
-@Controller(value = "ConditionalFormatController")
+@RestController(value = "ConditionalFormatController")
 public class ConditionalFormatController {
     
     final static Logger logger = LogManager.getLogger(ConditionalFormatController.class);

@@ -1,4 +1,4 @@
-// LINT_TAG A6BDCC19F0F71A13652F801D612E57AF35B986DDC6B62BFDBDE29B428FBBE276
+// LINT_TAG CA4D96CF1DE2D1C375D6B562CD0B693447960EBFE72EBAF3A009ABDC53AB763A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -82,9 +82,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller(value = "TraceableConfigurationController")
+@RestController(value = "TraceableConfigurationController")
 public class TraceableConfigurationController {
 
     final static Logger logger = LogManager.getLogger(TraceableConfigurationController.class);

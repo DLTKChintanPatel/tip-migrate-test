@@ -1,4 +1,4 @@
-// LINT_TAG CADE15B6892F5D92BCD0797ADBCEF4B4EEBEBFCE32CF692DD4F1C45643DC6D4D
+// LINT_TAG 3E762679644B4FA00E18A93C787B4AF4EDB74C38B43EA9D49EE133A785395682
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,9 +17,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller(value = "GlobalProductSetupController")
+@RestController(value = "GlobalProductSetupController")
 public class GlobalProductSetupController {
 
     final static Logger logger = LogManager.getLogger(GlobalProductSetupController.class);

@@ -1,4 +1,4 @@
-// LINT_TAG 42F96FA362B91DA63B46B502D84D3C2E46B5D6F4BBA9B3DE464A33AF36D678D4
+// LINT_TAG 7261A12AF8E54434EAAB409B732161F19BE73EDB2F8153ACF64CAA560F97DFE3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,14 +18,14 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  *
  * @author Ryali
  */
 
-@Controller(value = "DmTaskCodeController")
+@RestController(value = "DmTaskCodeController")
 public class DmTaskCodeController {
     
     

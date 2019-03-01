@@ -1,4 +1,4 @@
-// LINT_TAG 335A88DC08BEB7D92B3B79344A67969CE142F09C93DC2F86FFFAAF959E0B92F3
+// LINT_TAG EAC78C2916DFDC548A301C53747042656C2EF90E0841EBBBB7376C413F527C2C
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -47,9 +47,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller(value = "AccountController")
+@RestController(value = "AccountController")
 public class AccountController {
 
     final static Logger logger = LogManager.getLogger(AccountController.class);

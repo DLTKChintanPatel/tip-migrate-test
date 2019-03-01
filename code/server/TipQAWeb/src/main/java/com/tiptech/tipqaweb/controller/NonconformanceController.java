@@ -1,4 +1,4 @@
-// LINT_TAG B5C6354A39AF67582ABEAA002AEE034E00445B291CB4EC2612E1CCF71D17D0A1
+// LINT_TAG 43D75C46768B86C21E2DE007E726CC06056018415B1BAD98C1CE588A21232C3F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -118,9 +118,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller(value = "NonconformanceController")
+@RestController(value = "NonconformanceController")
 public class NonconformanceController {
 
     final static Logger logger = LogManager.getLogger(NonconformanceController.class);

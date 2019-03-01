@@ -1,4 +1,4 @@
-// LINT_TAG CD767009F9382BA50D2BBFCE0E837BEC6FCF75925CA53B3F4CB7B7706E5F6DF2
+// LINT_TAG 1697F705E37BFE75E2EA3CD8B2E0FB6B5F8CD2975D666DC2C406054363311C88
 package com.tiptech.tipqaweb.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -15,13 +15,13 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  *
  * @author Anand
  */
-@Controller(value = "IPInspectResultCSVFileGenerateController")
+@RestController(value = "IPInspectResultCSVFileGenerateController")
 public class IPInspectResultCSVFileGenerateController {
 
     final static Logger logger = LogManager.getLogger(IPInspectResultCSVFileGenerateController.class);

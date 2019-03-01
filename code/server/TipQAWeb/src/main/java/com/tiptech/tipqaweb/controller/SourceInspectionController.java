@@ -1,4 +1,4 @@
-// LINT_TAG 914D0E19B5B99313CC45F06D1263A84AA9BDEF0B3B4367826FFCDA540AB1921C
+// LINT_TAG 604256D2BF70B5DD927247770490BA87C9EC747BBF4D9321668F461CA0B2AF4A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,7 +40,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
@@ -59,7 +59,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
  *
  * @author Anand
  */
-@Controller(value = "SourceInspectionController")
+@RestController(value = "SourceInspectionController")
 public class SourceInspectionController {
 
     @Autowired

@@ -1,4 +1,4 @@
-// LINT_TAG B4332F774A583C7F2A64AEC7A64ADDF2774AFB425ADE08B5F20CDC8799032926
+// LINT_TAG 1697D344079F6DF1B3EEEDB515F39EF556AA2D36C2633B04E5E4097C50AFBE5
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -11,9 +11,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller(value = "StandardDispController")
+@RestController(value = "StandardDispController")
 public class StandardDispController {
     final static Logger logger = LogManager.getLogger(StandardDispController.class);    
 

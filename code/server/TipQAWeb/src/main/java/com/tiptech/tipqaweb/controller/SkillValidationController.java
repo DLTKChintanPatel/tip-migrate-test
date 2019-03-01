@@ -1,4 +1,4 @@
-// LINT_TAG 6F1EEA57D648713B27A03EA74B32A370FD06DBDB6148D159DAC784C00BF8A0F0
+// LINT_TAG A3F5731A79F80F1E0529F744002819E01F9C1BDBD61B00A4C4D0D499D4D3D4CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,14 +15,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  *
  * @author rs
  */
 
-@Controller(value = "SkillValidationController")
+@RestController(value = "SkillValidationController")
 public class SkillValidationController {
     
     final static Logger logger = LogManager.getLogger(WorkDayController.class);

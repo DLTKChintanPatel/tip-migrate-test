@@ -1,4 +1,4 @@
-// LINT_TAG C4AF20C0F265D8B0A728CAEB507258C631DDD3CA84F9BA4FE4DC3652FD5B4A7E
+// LINT_TAG 7CECE328230ABEC9E76E99BEB39CE7E3091F7B71B5495321F938FF451F6F5A6F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,9 +25,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller(value = "WorkDayController")
+@RestController(value = "WorkDayController")
 public class WorkDayController {
 
     final static Logger logger = LogManager.getLogger(WorkDayController.class);

@@ -1,4 +1,4 @@
-// LINT_TAG 54DA8B4537A23DE689BF60E17E31DE691335B3D0EEC7C9984DF3A516AE1FFD04
+// LINT_TAG B3BB363CC47B600D9F275C32CEE4F0EA5992DFCDE095B4CF3958D357E0D26AF0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,7 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  *
@@ -33,7 +33,7 @@ import org.springframework.stereotype.Controller;
  * Update License object in data model to indicate if that module is licensed
  */
 
-@Controller(value = "LicenseController")
+@RestController(value = "LicenseController")
 public class LicenseController {
 
     final static Logger logger = LogManager.getLogger(LicenseController.class);

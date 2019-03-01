@@ -1,4 +1,4 @@
-// LINT_TAG FEF0A4DDF1D7B547C4FDDA14AAA1268DA91A65271700082B5F060787A746B0F7
+// LINT_TAG 2AFCC53BB9361860904A34C2C7F612EA7E21FF062008E23B71E55F86A117E94
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,13 +14,13 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  *
  * @author mwi
  */
-@Controller(value = "DbUtilitiesController")
+@RestController(value = "DbUtilitiesController")
 public class DbUtilitiesController {
     final static Logger logger = LogManager.getLogger(DbUtilitiesController.class);
 

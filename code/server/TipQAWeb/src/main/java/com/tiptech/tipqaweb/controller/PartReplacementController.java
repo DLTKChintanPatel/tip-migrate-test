@@ -1,4 +1,4 @@
-// LINT_TAG F8D51523EC2082671A0EDCA470FF6EEE89FE401A6B0A947FABEBF1A22C3744A7
+// LINT_TAG BB9D5456E96250AED265D7F2D68B4040B642B489655B76B675B4CEF439396EB9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,9 +21,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller(value = "PartReplacementController")
+@RestController(value = "PartReplacementController")
 public class PartReplacementController {
 
     final static Logger logger = LogManager.getLogger(PartReplacementController.class);
