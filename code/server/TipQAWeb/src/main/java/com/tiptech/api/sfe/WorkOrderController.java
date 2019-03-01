@@ -1,3 +1,4 @@
+// LINT_TAG CC9AFF699095C68B78685C0CA419090CAC99FE7E3E25FE2D990370FDE83535C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,9 +18,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
+
  
-@Controller(value = "WorkOrderController")
+@RestController(value = "WorkOrderController")
 public class WorkOrderController {
   
     @Autowired
@@ -27,10 +29,8 @@ public class WorkOrderController {
 
     final static Logger logger = LogManager.getLogger(WorkOrderController.class);
     
-    public WorkOrderController() {
-    }
     
-    @RequestMapping(value = "/integration/WOComplete", method = RequestMethod.PUT)
+    @RequestMapping(value = "/api/integration/WOComplete", method = RequestMethod.PUT)
     public @ResponseBody WorkOrderCompleteResponse workOrder(@RequestBody WorkOrderCompleteRequest req) {
         WorkOrderCompleteResponse resp = new WorkOrderCompleteResponse(); 
         try {

@@ -1,4 +1,4 @@
-// LINT_TAG 9F6FD8968BB355342C20FFD8FCD7DB89CFBF6EEA96ABE7E1C788D17CB55AF7E9
+// LINT_TAG 27F4182D4A7A9B0C908D48D5F32CD59B8A42FCF9B6D3EC7E8A5F4E95448648BE
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
@@ -251,6 +251,7 @@ public class LoginController {
         logger.info("response: "+ response);
         return response;
    }
+    
    @Loggable
    @RequestMapping(value = "/sqm/getUser", method = RequestMethod.PUT)
     public UserLoginResponseDTO sqmGetUser(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {

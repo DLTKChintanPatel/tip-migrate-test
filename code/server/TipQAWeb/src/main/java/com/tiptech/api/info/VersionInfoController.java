@@ -1,3 +1,4 @@
+// LINT_TAG E4FD75E778AC5F28BDCB03A8BF0D15430A94F988B8B4443DD601130144095B1A
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.api.info;
 
@@ -8,12 +9,12 @@ import javax.servlet.ServletContext;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller(value = "VersionInfoController")
+@RestController(value = "VersionInfoController")
 public class VersionInfoController {
 
     final static Logger logger = LogManager.getLogger(VersionInfoController.class);
@@ -24,7 +25,7 @@ public class VersionInfoController {
     @Autowired
     private ServletContext context;
     
-    @RequestMapping(value = "getVersionInfo", method = RequestMethod.PUT)
+    @RequestMapping(value = "/api/getVersionInfo", method = RequestMethod.PUT)
     public @ResponseBody VersionInfoResponse getVersionInfo(){
         VersionInfoResponse response = new VersionInfoResponse();
         String warPath = context.getRealPath("");
