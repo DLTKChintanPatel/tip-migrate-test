@@ -1,4 +1,4 @@
-// LINT_TAG 6EB2C7B8794B253E69BC1FA3986D64E1C7CEFE483282B46CC6578FEF91391471
+// LINT_TAG CAB2014BDBDB1B7F14151970BE0E679A4AC1263942B81BB37A018A0C64DBBCC0
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -570,6 +570,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             // }
         };
 
+        gridConfig.stateStoring = initGridStateStoring( this, this.RICriteriaGridContainer, this.RICriteriaGenericName );
+        gridConfig.onToolbarPreparing = (e) => getToolBarConfig(e, this, this.gridContainer, this.RICriteriaGenericName, this.gridConfigList, this.vari[0]);
+        
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             if (self.fieldReadOnly){
