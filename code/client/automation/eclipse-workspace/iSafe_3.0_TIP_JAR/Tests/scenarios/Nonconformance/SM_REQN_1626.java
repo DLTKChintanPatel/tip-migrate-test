@@ -48,6 +48,25 @@ public class SM_REQN_1626 extends ApplicationKeywords {
 		ncSetup.checkbeforeProcessingFollowingStatus("Status WPD", "Process Code");
 		ncSetup.checkbeforeProcessingFollowingStatus("Status SPR", "Process Code");
 		ncSetup.checkbeforeProcessingFollowingStatus("Status NEW", "Predisposition");
+		clickOnConfigurationButton("Save", "pageContent");
+		clickOnSideTab("Nonconformance");
+		clickOnAccessControlTab(" Nonconformance ");
+		clickOnConfigurationButton("New", "ncPageContainer");
+		nonConformance.clickOnNonconformanceExistingRow("NC Type","VR","ncTypeListGridContainer");
+		ncSetup.typeInputLabel("NC Summary", "CriticalView", "Automation Test");
+		ncSetup.typeInputLabel("PO Number", "CriticalView", "18520");
+		ncSetup.typeInputLabel("Drawing Number", "StandardView", "123");
+		ncSetup.typeInputLabel("Lot", "QuantityView", "1");
+		ncSetup.typeInputLabel("Nonconforming", "QuantityView", "2");//Work Order
+		ncSetup.typeInputLabel("Work Order", "QuantityView", "2");//ncPageContainer
+		clickOnConfigurationButton("Save", "ncPageContainer");
+		nonConformance.selectAlertPopUp("tracebility", "Save");
+		
+		
+		
+		
+		
+		
 		///
 		ncSetup.deSelectLabelUIConfigurationMIcons("CriticalView", "PO Number", "lock");
 		ncSetup.SelectLabelUIConfigurationMIcons("CriticalView", "PO Number", "shield");
