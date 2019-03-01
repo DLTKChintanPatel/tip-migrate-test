@@ -1,4 +1,4 @@
-// LINT_TAG 181930179712FA9DF0EB67227BAA8DDFCF60E4FCC562CBF76BF6714F57CE387E
+// LINT_TAG 2AFCC53BB9361860904A34C2C7F612EA7E21FF062008E23B71E55F86A117E94
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController(value = "DbUtilitiesController")
 public class DbUtilitiesController {
-    final static Logger logger = LogManager.getLogger(IPInspectionController.class);
+    final static Logger logger = LogManager.getLogger(DbUtilitiesController.class);
 
     @Autowired
     private DbUtilitiesService dbUtilitiesService;

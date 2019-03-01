@@ -1,4 +1,4 @@
-// LINT_TAG 7676C430B9BAE9D8A5FC122CC6EB90CD279A6DF95F21D587939D29B1C56C0096
+// LINT_TAG 1E7782E8FEDC85389828188BB2F70D4E0D240EABA3973D84B7D3642EECA83450
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
@@ -10,13 +10,13 @@ import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-@Controller(value = "ItemMasterController")
+@RestController(value = "ItemMasterController")
 public class ItemMasterController {
     
     final static Logger logger = LogManager.getLogger(ItemMasterController.class);

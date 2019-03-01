@@ -1,4 +1,4 @@
-// LINT_TAG 2B3CFBC5F134C1C053CE0E31408E4E42FCDEDE8FCA74BEFDC4710261CBC62D02
+// LINT_TAG 32DF3406290DF4A17ADF1487D340BBA376CF04346C3B5BEEB4103852ADC89166
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +15,6 @@ import com.tiptech.tipqaservices.dto.GetDerpartmentToApprovalRelationResponseDTO
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.UpdateDerpartmentToApprovalRelationRequestDTO;
 import com.tiptech.tipqaservices.service.GDepartmentsService;
-import static com.tiptech.tipqaweb.controller.DMCategoryController.logger;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
