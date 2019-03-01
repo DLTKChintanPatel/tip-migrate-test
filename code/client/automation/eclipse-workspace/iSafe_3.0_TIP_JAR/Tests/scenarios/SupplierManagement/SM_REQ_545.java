@@ -3,7 +3,6 @@ package scenarios.SupplierManagement;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
-import pages.Setup;
 import pages.Login_Logout;
 import pages.SupplierManagementModule.PartStatus;
 import pages.SupplierManagementModule.SupplierManagement;

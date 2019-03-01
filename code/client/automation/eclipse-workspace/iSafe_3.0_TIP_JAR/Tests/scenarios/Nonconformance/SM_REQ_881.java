@@ -42,7 +42,6 @@ public class SM_REQ_881 extends ApplicationKeywords {
 		clickOnAccessControlTab("NC Type Setup");
 		nonconformance.clickOnNonConformanceExistingRow(NC_Type, fieldvalue, id);		
 		clickOnTab("UI Configuration");
-	
 		nonconformance.deSelectLabelUIConfigurationMIcons(table, labelName, iconName);
 		nonconformance.clickOnSpecialButton("Save");
 		logout();
