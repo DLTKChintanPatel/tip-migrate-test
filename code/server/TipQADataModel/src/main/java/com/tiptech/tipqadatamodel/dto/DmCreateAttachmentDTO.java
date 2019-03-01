@@ -1,3 +1,4 @@
+// LINT_TAG B7FE681C143CC278EB3D829A2EAB8FB685F9E188DF0717F4842156864ACB094B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +20,15 @@ public class DmCreateAttachmentDTO {
     private String autoSaveDoc;
     private String autoProcessFromWe;
     private String autoReleaseDoc;
+    private byte[] document;
+
+    public byte[] getDocument() {
+        return document;
+    }
+
+    public void setDocument(byte[] document) {
+        this.document = document;
+    }
 
     public String getFilename() {
         return filename;
