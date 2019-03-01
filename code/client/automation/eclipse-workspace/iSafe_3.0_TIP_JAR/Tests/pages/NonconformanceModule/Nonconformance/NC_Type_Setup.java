@@ -138,7 +138,8 @@ public class NC_Type_Setup extends ApplicationKeywords{
 	public void typeInputLabel(String labelName , String uisortableValue , String inputValue)
 	{
 		try {
-			String inputField = ""+labelName+" #xpath=//div[@ui-sortable='vm.sortableOptions"+uisortableValue+"']//following-sibling::label[text()='"+labelName+"']/parent::div/input";
+			String inputField = ""+labelName+" #xpath=//div[@ui-sortable='vm.sortableOptions"+uisortableValue+"']//following-sibling::label[text()='"+labelName+"']/parent::div/input |//div[@ui-sortable='vm.sortableOptions"+uisortableValue+"']//following-sibling::label[text()='"+labelName+"']/parent::div/textarea";
+			System.out.println("Input Field");
 			typeIn(inputField, ""+inputValue+"");	
 		}
 		catch (Exception e) {
