@@ -1,4 +1,4 @@
-package com.tiptech.api;
+package com.tiptech.api.traceableconfiguration;
 
 import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalResponse;

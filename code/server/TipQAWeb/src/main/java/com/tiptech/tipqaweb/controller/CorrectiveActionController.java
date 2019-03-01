@@ -1,4 +1,4 @@
-// LINT_TAG 6B628BB649D77275B7173082E95716E2A1DFD6DB55FF21E9FE50E121D9D6ACF6
+// LINT_TAG E52772DA771F1D237E7FD83A9E772B4A93982E3F822296C4438EF58908CB220C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -118,7 +118,7 @@ import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaweb.aspect.Loggable;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 import java.util.List;
 import static java.util.Objects.isNull;
 import javax.servlet.ServletContext;
@@ -137,7 +137,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
  *
  * @author Anand
  */
-@RestController(value = "CorrectiveActionController")
+@Controller(value = "CorrectiveActionController")
 public class CorrectiveActionController {
 
     final static Logger logger = LogManager.getLogger(CorrectiveActionController.class);

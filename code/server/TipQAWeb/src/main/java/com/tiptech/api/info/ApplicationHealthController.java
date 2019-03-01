@@ -1,4 +1,4 @@
-package com.tiptech.api;
+package com.tiptech.api.info;
 
 import com.tiptech.tipqaservices.service.ApplicationHealthService;
 import org.apache.logging.log4j.LogManager;

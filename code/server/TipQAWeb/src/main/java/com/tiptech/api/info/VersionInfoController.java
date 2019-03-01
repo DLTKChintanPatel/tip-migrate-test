@@ -1,5 +1,5 @@
 //Matthew P. Menze, Saturn Systems - 2016
-package com.tiptech.api;
+package com.tiptech.api.info;
 
 import com.tiptech.tipqadatamodel.dto.VersionInfoResponse;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
