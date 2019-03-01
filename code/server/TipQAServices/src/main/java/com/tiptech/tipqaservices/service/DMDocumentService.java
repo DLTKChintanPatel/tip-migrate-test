@@ -1,4 +1,4 @@
-// LINT_TAG 69EF2389298E4EF822300285D8961A627B72CAC96E90B56CCF4FA19C0C5FBC4D
+// LINT_TAG CD67C00303A6B622D361B7ECE3552C70B6CBBAB584D8CC6E09FD9AAD019ADB1B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -663,11 +663,19 @@ public class DMDocumentService {
     }
      
     public void saveOrUpdateDmDocumentToKeyword(DmDocumentManagementRequestDTO req) throws Exception, Throwable { 
-        //remove old keyword List
-        for(DmDocumentToKeyword dmDocToKeyword : req.getDmDocumentToKeywordList()){
-            dmDocToKeyword.setDmsn(req.getDmsn());
-            dmDocToKeyword.setBusinessUnit(req.getBusinessUnit());
-            dmDocumentDAO.saveOrUpdateDmDocumentToKeyword(dmDocToKeyword); 
+        if(req.isKeywordsUpdated()) {
+            //remove old keyword List
+            dmDocumentDAO.deleteDmDocumentToKeywordRelations(req.getDmsn(), req.getBusinessUnit());
+            //Add new records
+            if(req.getDmDocumentToKeywordList() != null) {
+                for(DmDocumentToKeyword dmDocToKeyword : req.getDmDocumentToKeywordList()){
+                    DmDocumentToKeyword recordToSave = new DmDocumentToKeyword();
+                    recordToSave.setKeyword(dmDocToKeyword.getKeyword());
+                    recordToSave.setDmsn(req.getDmsn());
+                    recordToSave.setBusinessUnit(req.getBusinessUnit());
+                    dmDocumentDAO.saveOrUpdateDmDocumentToKeyword(recordToSave); 
+                }       
+            }
         }
     }
      
@@ -708,12 +716,9 @@ public class DMDocumentService {
             saveDocument.setDmrsn(saveDmDocumentAttach(req.getCreateAttach()));
             
             saveDocument = dmDocumentDAO.saveOrUpdateDmDocument(saveDocument);
-            if(req.getDmDocumentToKeywordList().size()>0){
-                req.setDmsn(saveDocument.getDmsn());
-                saveOrUpdateDmDocumentToKeyword(req);
-                response.setDmDocumentToKeywordList(req.getDmDocumentToKeywordList());
-            }
-             
+            req.setDmsn(saveDocument.getDmsn());
+            saveOrUpdateDmDocumentToKeyword(req);
+
             agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), req.getDmStatus(),
                                 saveDocument.getWhoResp(), " ", saveDocument.getDocRev(),
                                 null, userInfo.getLoginId(), saveDocument.getBusinessUnit());
@@ -742,16 +747,14 @@ public class DMDocumentService {
 //                dmReleasedDAO.saveDmReleased(dmReleased);
 //            }
             saveDocument = dmDocumentDAO.saveOrUpdateDmDocument(saveDocument);
-            if(req.getDmDocumentToKeywordList().size()>0){
-                saveOrUpdateDmDocumentToKeyword(req);
-                saveDocument.setDmDocumentToKeywordList(req.getDmDocumentToKeywordList());
-            }
+            saveOrUpdateDmDocumentToKeyword(req);
             response.setDmDocument(saveDocument);
             agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), req.getDmStatus(),
                                 saveDocument.getWhoResp(), " ", saveDocument.getDocRev(),
                                 null, userInfo.getLoginId(), saveDocument.getBusinessUnit());
         }      
-        
+        List<DmDocumentToKeyword> keyword = dmDocumentDAO.getDmDocumentToKeywordList(saveDocument.getBusinessUnit(), saveDocument.getDmsn());
+        response.setDmDocumentToKeywordList(keyword);
         return response;
     }
      

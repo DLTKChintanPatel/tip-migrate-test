@@ -1,4 +1,4 @@
-// LINT_TAG BAA9260578A0A5CFF998BF21DB95337A8B7DFD95FB540CC36436FF435E0BCEE1
+// LINT_TAG A069D6A77EF7E7C0F71A362CCD16E1118817B3B7DCB3C3B57D5F5FAC0149FDD6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1067,6 +1067,16 @@ public class DMDocumentDAO extends BaseDAO {
                 aging.getAfterDept(), aging.getDocRev(), aging.getActionBy(), aging.getBusinessUnit(),
                 aging.getActionDate(), aging.getPrevActionDate(), aging.getAgingMtsn(), aging.getDelayMin(), session );
         }
+    }
+    
+    public void deleteDmDocumentToKeywordRelations(long dmsn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder();
+        sql.append(" DELETE FROM DM_DOCUMENT_TO_KEYWORD WHERE DMSN = :dmsn AND BUSINESS_UNIT = :businessUnit ");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("dmsn", dmsn);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
     }
     
     public boolean saveOrUpdateDmDocumentToKeyword(DmDocumentToKeyword dmDocumentToKeyword) throws Throwable {
