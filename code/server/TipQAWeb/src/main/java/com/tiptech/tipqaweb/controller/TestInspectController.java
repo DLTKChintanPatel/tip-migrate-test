@@ -1,8 +1,8 @@
+// LINT_TAG 7E768F8B41217014CAB1185DDACC46022E20DA78F01173BAA7F85B2D4BBABEED
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMRequestDTO;
@@ -28,7 +28,6 @@ import com.tiptech.tipqaservices.service.SupplierService;
 import com.tiptech.tipqaservices.service.TestInspectSaveService;
 import com.tiptech.tipqaservices.service.TestInspectService;
 import com.tiptech.tipqaweb.aspect.Loggable;
-import static com.tiptech.tipqaweb.controller.NonconformanceController.logger;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,9 +35,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
-@RestController(value = "TestInspectController")
+@Controller(value = "TestInspectController")
 public class TestInspectController {
 
     final static Logger logger = LogManager.getLogger(StandardDispController.class);

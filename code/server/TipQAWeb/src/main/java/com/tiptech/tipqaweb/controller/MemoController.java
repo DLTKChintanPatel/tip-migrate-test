@@ -1,4 +1,4 @@
-// LINT_TAG 8EBDE649AF704271CC8EE1D1A03418451E329746B6D045F5A70DE7D39047B2A8
+// LINT_TAG 6381F43288CB9031F4B23988617341A5B3989762674E2AB35AA093A5EB5D6C30
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -12,9 +12,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
-@RestController(value = "MemoController")
+@Controller(value = "MemoController")
 public class MemoController {
 
     final static Logger logger = LogManager.getLogger(MemoController.class);

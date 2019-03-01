@@ -1,3 +1,4 @@
+// LINT_TAG 1D1BFE422A88C24B2E903A8C9A5030400410BFBDED182EB652B12EF3A579D054
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +7,6 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.MRURequestDTO;
 import com.tiptech.tipqadatamodel.dto.MRUResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SetMRURequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -17,14 +17,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
 /**
  *
  * @author Dhaivat
  */
 
-@RestController(value = "MRUController")
+@Controller(value = "MRUController")
 public class MRUController {
     
     final static Logger logger = LogManager.getLogger(MRUController.class);

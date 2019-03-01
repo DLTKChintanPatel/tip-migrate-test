@@ -1,4 +1,4 @@
-// LINT_TAG 25273E97BF4DBF48CA6EAF1FA9A376A99DC481CC0CE4BD7FDF58655F2F0FD7D9
+// LINT_TAG 9A38648D0A758610517AC9A92888EFC5C8D8557BA336DBE4987BE1AC95A47F9A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,13 +47,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
 /**
  *
  * @author rs
  */
-@RestController(value = "TmCodeMaintController")
+@Controller(value = "TmCodeMaintController")
 public class TmCodeMaintController {
      
     final static Logger logger = LogManager.getLogger(CommonCodeMaintController.class);

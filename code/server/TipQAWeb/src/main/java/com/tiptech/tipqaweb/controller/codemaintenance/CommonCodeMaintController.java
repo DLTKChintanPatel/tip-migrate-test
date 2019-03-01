@@ -1,4 +1,4 @@
-// LINT_TAG 3C91E72293870AC0D94BE094EB1EB56A0DF19B30A6E4074736005B3AA23DC8DD
+// LINT_TAG C2A61096CFB2277E683E3F990B0EB9FCA8E209199A33C080FCE16EFD079FC889
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -344,13 +344,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
 /**
  *
  * @author rs
  */
-@RestController(value = "CommonCodeMaintController")
+@Controller(value = "CommonCodeMaintController")
 
 public class CommonCodeMaintController {
 

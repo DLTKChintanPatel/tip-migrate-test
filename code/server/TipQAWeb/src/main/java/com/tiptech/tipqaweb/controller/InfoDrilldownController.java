@@ -1,4 +1,4 @@
-// LINT_TAG DB7B20755AED2C0D81B912A8F9FCB4C1CFBCD81093AF19FA71EC5434B11131C5
+// LINT_TAG 8D07E68DF23048E70EB8B8E615075B5E9C6DD8DB31602D20E8EC98F3867DAC9F
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -11,13 +11,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
 /**
  *
  * @author rjw
  */
-@RestController(value = "InfoDrilldownController")
+@Controller(value = "InfoDrilldownController")
 public class InfoDrilldownController {
     final static Logger logger = LogManager.getLogger(CriteriaController.class);
     

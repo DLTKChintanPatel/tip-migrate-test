@@ -1,3 +1,4 @@
+// LINT_TAG 858CC0A8AC367A3137FE2C11CAA6EFA4004E42D4A40236DDF0FB3221990D21C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,11 +6,8 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DuplicateSrCategoryResponseDTO;
-import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryListRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryRequestDTO;
@@ -17,17 +15,15 @@ import com.tiptech.tipqaservices.dto.SrCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryUpdateResponseDTO;
 import com.tiptech.tipqaservices.service.SupplierCategoryService;
-import static com.tiptech.tipqaweb.controller.AuditController.logger;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
-@RestController(value = "SupplierCategoryController")
+@Controller(value = "SupplierCategoryController")
 public class SupplierCategoryController {
 
     final static Logger logger = LogManager.getLogger(SupplierCategoryController.class);

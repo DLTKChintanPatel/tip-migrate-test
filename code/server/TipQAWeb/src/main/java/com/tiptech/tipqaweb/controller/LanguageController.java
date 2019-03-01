@@ -1,3 +1,4 @@
+// LINT_TAG CCEAEDF27B557D706286B5AE6E5F5EFC61108CAF90CBE9ADE009B9E1331ED0EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,10 +6,6 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.type.TypeFactory;
-import com.tiptech.tipqadatamodel.dto.LanguageListDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.GetLanguagePreferanceRequestDTO;
 import com.tiptech.tipqaservices.dto.GetLanguagePreferanceResponseDTO;
@@ -16,29 +13,19 @@ import com.tiptech.tipqaservices.dto.LanguageResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateLanguagePreferanceRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateLanguagePreferanceResponseDTO;
 import com.tiptech.tipqaservices.service.LanguageService;
-import edu.emory.mathcs.backport.java.util.Collections;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Set;
-import javax.json.JsonArray;
-import javax.json.JsonObject;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.opensaml.saml2.core.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
 /**
  *
  * @author Dhaivat
  */
-@RestController(value = "LanguageController")
+@Controller(value = "LanguageController")
 public class LanguageController {
 
     final static Logger logger = LogManager.getLogger(com.tiptech.tipqaweb.controller.LanguageController.class);

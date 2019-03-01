@@ -1,4 +1,4 @@
-// LINT_TAG F99B56A32E9190E0439033A5A5F6D7D0E35DFF9FCBD8A14B1E7003B7CE11E56E
+// LINT_TAG E489310788D714E768A9E91FBAF0E63C3021F5749389BFFFF11D19AA8E765CBA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,9 +25,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
-@RestController(value = "GageAndToolController")
+@Controller(value = "GageAndToolController")
 public class GageAndToolController {
     
     final static Logger logger = LogManager.getLogger(GageAndToolController.class);

@@ -1,4 +1,4 @@
-// LINT_TAG D8802907F5180B4A332EBB6FC1B2103DBC9414604F00037AC64F0FB31261DD49
+// LINT_TAG 5DF069FBC73620897AC700D2820584F5E4AD18F266AF46DAA34CF6D011B54AB0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,9 +52,9 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
-@RestController(value = "WorkOrderControllerSN")
+@Controller(value = "WorkOrderControllerSN")
 public class WorkOrderController {
 
     final static Logger logger = LogManager.getLogger(WorkOrderController.class);

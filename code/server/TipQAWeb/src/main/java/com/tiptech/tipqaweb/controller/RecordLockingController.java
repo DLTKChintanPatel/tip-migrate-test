@@ -1,4 +1,4 @@
-// LINT_TAG 101DA8C680CF9698BE52C4635516A5F8FAFE6276ADB280910292C3D52253282F
+// LINT_TAG 3B9C45CFBC91623B8FCB1F890685E7D249B64A2B88A94DD633C40F127F809ED0
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -18,9 +18,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
-@RestController(value = "RecordLockingController")
+@Controller(value = "RecordLockingController")
 public class RecordLockingController {
 
     final static Logger logger = LogManager.getLogger(RecordLockingController.class);

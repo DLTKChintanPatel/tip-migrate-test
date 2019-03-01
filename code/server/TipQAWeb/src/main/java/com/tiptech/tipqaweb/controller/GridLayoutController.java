@@ -1,3 +1,4 @@
+// LINT_TAG DA4A0B4D01654F82D3C36E8BD66904D1174D9B5C2C376CFC2A2EE5CCCB907C7E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -16,9 +17,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
-@RestController(value = "GridLayoutController")
+@Controller(value = "GridLayoutController")
 public class GridLayoutController {
 
     final static Logger logger = LogManager.getLogger(GridLayoutController.class);

@@ -1,3 +1,4 @@
+// LINT_TAG 1A9464C6133A61858C543E379D11AAC5DC1372097ACBCA5FF8C04AD69E1006E0
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
@@ -11,9 +12,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
-@RestController(value = "UserLayoutCongurationController")
+@Controller(value = "UserLayoutCongurationController")
 public class UserLayoutCongurationController {
     
     final static Logger logger = LogManager.getLogger(GUserSettings.class);

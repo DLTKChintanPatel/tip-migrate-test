@@ -1,3 +1,4 @@
+// LINT_TAG 8C281548D517CC4ECE955396E385E9E6148ABD52037FDACDCE655AABCBE2D96D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,14 +25,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
 /**
  *
  * @author rs
  */
 
-@RestController(value = "RoutingCodeController")
+@Controller(value = "RoutingCodeController")
 public class RoutingCodeController {
     
     final static Logger logger = LogManager.getLogger(RoutingCodeController.class);

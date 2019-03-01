@@ -1,4 +1,4 @@
-// LINT_TAG 4DE0E65690891A525A28F36F65AE5BDEA9F1EEBC7AB2E190AF08CF610BAA329C
+// LINT_TAG 8FC5D303A414AF47701FE0781DFDF8435FD7BE13D7ADCB866F6D8D0D095EE563
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,13 +40,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
 /**
  *
  * @author rs
  */
-@RestController(value = "SpcController")
+@Controller(value = "SpcController")
 public class SpcController {
 
     final static Logger logger = LogManager.getLogger(SpcController.class);

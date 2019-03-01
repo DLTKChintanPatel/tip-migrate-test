@@ -1,3 +1,4 @@
+// LINT_TAG 77DA1F9553DC70DB550FA5EB0112E53F8387556E1C8AF5A7FB566BF438E89DEC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,7 +12,6 @@ import com.tiptech.tipqaservices.dto.SFQueryGetSavedResponseDTO;
 import com.tiptech.tipqaservices.dto.SFQuerySaveMachineRequestDTO;
 import com.tiptech.tipqaservices.dto.SFQueryMachineResponseDTO;
 import com.tiptech.tipqaservices.dto.SFQuerySetupResponseDTO;
-import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.SFEQueryService;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
@@ -20,22 +20,19 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
 /**
  *
  * @author Paul
  */
-@RestController( value = "SFEQueryController" )
+@Controller( value = "SFEQueryController" )
 public class SFEQueryController {
 
     final static Logger logger = LogManager.getLogger( SFEQueryController.class );
 
     @Autowired
     private SFEQueryService sfeQueryService;
-
-    @Autowired
-    private UserInfo userInfo;
 
     @RequestMapping( value = "sfquery/getSetup", method = RequestMethod.PUT )
     public SFQuerySetupResponseDTO getSetup ( HttpServletRequest request ) {

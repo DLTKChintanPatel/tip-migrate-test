@@ -1,3 +1,4 @@
+// LINT_TAG F76D82D0357A93E034FEA6B87AB1BD30F8975A73EC841B53483D7F3D93981142
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,7 +26,6 @@ import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaservices.service.AssetManagementService;
 import com.tiptech.tipqaservices.service.HandHeldAssetManagementService;
-import java.util.logging.Level;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
@@ -34,13 +34,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
 /**
  *
  * @author Dhaivat
  */
-@RestController(value = "HandHeldAssetManagementController")
+@Controller(value = "HandHeldAssetManagementController")
 public class HandHeldAssetManagementController {
     final static Logger logger = LogManager.getLogger(HandHeldAssetManagementController.class);
 

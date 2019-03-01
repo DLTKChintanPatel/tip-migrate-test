@@ -1,4 +1,4 @@
-// LINT_TAG 28DBAE17B5540C9CEDAB7172759F82BC14381BC306EDC14799D64FBF824183E3
+// LINT_TAG FC54B320A0C5F13E10172527F7C0A97DCF4E43AB5533C1BB2E606243169D4518
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,13 +27,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
 /**
  *
  * @author Dhaivat
  */
-@RestController(value = "ItemMasterCodeMaintController")
+@Controller(value = "ItemMasterCodeMaintController")
 public class ItemMasterCodeMaintController {
     
     final static Logger logger = LogManager.getLogger(ItemMasterCodeMaintController.class);

@@ -1,4 +1,4 @@
-// LINT_TAG B669B6EF4747E671BD00908162E2AEF3E0D1231AC1A05B4613E7A95DE772A3B7
+// LINT_TAG 4179BB9007294773A4A97530873CCCA7936CCC846D9D772F7D89F080BE561509
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -139,14 +139,14 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
 /**
  *
  * @author Dhaivat
  */
 
-@RestController(value = "LookupController")
+@Controller(value = "LookupController")
 public class LookupController {
 
     final static Logger logger = LogManager.getLogger(LookupController.class);

@@ -1,3 +1,4 @@
+// LINT_TAG 44F003F0A96981A05FDD913F996EDA7BC5F21D071DB4458090738AD67A7673F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,9 +21,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
-@RestController(value = "SupplierCommunicationController")
+@Controller(value = "SupplierCommunicationController")
 public class SupplierCommunicationController {
 
     final static Logger logger = LogManager.getLogger(SupplierCommunicationController.class);

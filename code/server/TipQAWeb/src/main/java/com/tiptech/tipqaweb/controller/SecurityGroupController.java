@@ -1,4 +1,4 @@
-// LINT_TAG 841C5DECDA28A76B4918DE7C7C34EACF8F8D63A8C1BB73D530882D7FD23EBEF7
+// LINT_TAG 988EC2FC9A83DD76F584DD54708BB2361BFF7104F6EE23BB0951713ECB7D7217
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,9 +40,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
-@RestController( value = "SecurityGroupController" )
+@Controller( value = "SecurityGroupController" )
 public class SecurityGroupController {
 
     final static Logger logger = LogManager.getLogger( SecurityGroupController.class );

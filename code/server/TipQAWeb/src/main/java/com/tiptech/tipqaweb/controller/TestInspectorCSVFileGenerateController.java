@@ -1,4 +1,4 @@
-// LINT_TAG 24B5DC3EEF80307A39D4FF403DAF69EC36FA773675E133165924DABAB59B9367
+// LINT_TAG A5B7347220CD689717FD2B35FC02B30E1523E408CAF56EA93996C74D43FBCC9A
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.TestInspectionCSVGenerateRequestDTO;
@@ -14,13 +14,13 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
 /**
  *
  * @author Anand
  */
-@RestController(value = "TestInspectorCSVFileGenerateController")
+@Controller(value = "TestInspectorCSVFileGenerateController")
 public class TestInspectorCSVFileGenerateController {
 
     final static Logger logger = LogManager.getLogger(TestInspectorCSVFileGenerateController.class);

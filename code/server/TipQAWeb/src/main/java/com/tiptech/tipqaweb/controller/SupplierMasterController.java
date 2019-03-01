@@ -1,4 +1,4 @@
-// LINT_TAG CCD9ECB18162B8742D88894D09C540F04A3DD62E1CE78072272FEBF28649AE79
+// LINT_TAG 1329C02925076EBB976CCA9A603E25FB84CA434B5E1113D585A1DB1657A82750
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -115,13 +115,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
 /**
  *
  * @author rs
  */
-@RestController( value = "SupplerMasterController" )
+@Controller( value = "SupplerMasterController" )
 public class SupplierMasterController {
 
     static final Logger logger = LogManager.getLogger( SupplierMasterController.class );

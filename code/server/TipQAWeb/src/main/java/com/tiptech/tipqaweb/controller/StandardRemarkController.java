@@ -1,3 +1,4 @@
+// LINT_TAG 676668B3C93C19FC95AD9859E168C707CB463EFF67AF61ABCB298110DB8E7145
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -10,9 +11,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
-@RestController(value = "StandardRemarkController")
+@Controller(value = "StandardRemarkController")
 public class StandardRemarkController {
     
     final static Logger logger = LogManager.getLogger(StandardRemarkController.class);

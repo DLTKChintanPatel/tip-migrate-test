@@ -1,7 +1,6 @@
+// LINT_TAG 9476B7A532BF145B3378BDA72825BCB206E6F243BED7CE276E406D5DFE8A7D43
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.domain.GSerialAssign;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.SerialDispositionRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
@@ -14,9 +13,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
 
-@RestController(value = "SerialController")
+@Controller(value = "SerialController")
 public class SerialController {
     
     final static Logger logger = LogManager.getLogger(SerialController.class);
