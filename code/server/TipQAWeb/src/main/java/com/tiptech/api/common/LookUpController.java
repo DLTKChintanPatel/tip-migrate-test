@@ -1,4 +1,4 @@
-// LINT_TAG CA7CAC956FB60A134A4822B46A12DE30DDA90A4D40C8331E8539F59D555E1BC1
+// LINT_TAG D918D2CB344BF21E7FCC86F388BAFDE636343D153786464CFF593162AFE1420B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,7 +46,7 @@ public class LookUpController {
         return response;
     }
     
-    @RequestMapping(value = "/api/find/getWorkCenter", method = RequestMethod.PUT)
+    @RequestMapping(value = "/api/find/getWorkCenterList", method = RequestMethod.PUT)
     public FindFormWorkCenterResponseDTO getWorkCenterList(@RequestBody FindFormWorkCenterRequestDTO req) {
         FindFormWorkCenterResponseDTO response = null;
         try {

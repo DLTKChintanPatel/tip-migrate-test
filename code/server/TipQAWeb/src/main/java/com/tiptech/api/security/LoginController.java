@@ -1,4 +1,4 @@
-// LINT_TAG 6125AA7E16D83F90A5F706F352D2758FF60F5A576A96A9C192D759E8A1E21320
+// LINT_TAG E15F14C74163E4CF464839CECE95A6F51B3769B821922A5A9EFADE6F0AA9DAE4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,7 +46,7 @@ public class LoginController {
     
        
     @RequestMapping(value = "/api/login", method = RequestMethod.PUT)
-    public UserLoginResponseDTO sqmLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) throws Exception, Throwable {
+    public UserLoginResponseDTO tipqaLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) throws Exception, Throwable {
         UserLoginResponseDTO response = new UserLoginResponseDTO();
         try {
             UserLoginRequestDTO login = new UserLoginRequestDTO();

@@ -1,4 +1,4 @@
-// LINT_TAG 6BEF28D07C73F19310EBE4FD385ED6654BE44A477BED426821587977A0D9640F
+// LINT_TAG A1C17355CF07A75BA13AD2FF34F38C614B9553E2C0E8CF6728F0CF15EAA8F160
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,7 +28,7 @@ public class NonconformanceController {
     @Autowired
     private NonconformanceService nonconformanceService;
     
-    @RequestMapping(value = "/api/nc/createOrUpdate", method = RequestMethod.PUT)
+    @RequestMapping(value = "/api/nc/createOrUpdateNC", method = RequestMethod.PUT)
     public @ResponseBody
     NcCreateAndUpdateRequestDTO createOrUpdateNc(@RequestBody NcCreateAndUpdateRequestDTO req) {
         NcCreateAndUpdateRequestDTO response = null;
@@ -44,9 +44,9 @@ public class NonconformanceController {
         return response;
     }
     
-    @RequestMapping(value = "/api/Nonconformances/DefectCodes", method = RequestMethod.PUT)
+    @RequestMapping(value = "/api/Nonconformances/NCDefectCodes", method = RequestMethod.PUT)
     public @ResponseBody
-    List<DefectCodeResponseDTO> getDefectCodes(@RequestBody SimpleCodeRequestDTO aRequest) {
+    List<DefectCodeResponseDTO> getNCDefectCodes(@RequestBody SimpleCodeRequestDTO aRequest) {
         List<DefectCodeResponseDTO> response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
