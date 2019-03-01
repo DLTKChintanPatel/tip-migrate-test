@@ -1,4 +1,4 @@
-// LINT_TAG BD197C204A69ACDDEC87AFE2F456989F1F21B5FE13245281491FE9EBF9EFA29C
+// LINT_TAG 1015FA0E9B53D364B1E99B550443991E8EDF27E571B62A99D81054D9A144D61
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -355,46 +355,29 @@ public class SecurityDAO extends BaseDAO {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
         List<MenuItemAccessSaveDTO> menuItemChanges = new ArrayList<>();
+        List<AcModuleAccess> newRecordsInsertedToDb = new ArrayList<>();
         try {
             transaction = session.beginTransaction();
             transaction.setTimeout(1000);
             for (AcModuleAccess acModuleAccess : acModuleAccessList) {
-                MenuItemAccessSaveDTO newMenuItem = new MenuItemAccessSaveDTO();
-                /** 
-                 * Within the same UI session [Being on the screen] 
-                 * if we create and update the same record, the PK value is zero and we are attempting
-                 * to reinsert instead of update.
-                 */
-                AcModuleAccess acModuleAccessInDb = getMenuItemAccessAlreadyExistInDB(
-                            acModuleAccess.getSecurityGroup(), 
-                            acModuleAccess.getModuleType(), 
-                            acModuleAccess.getAcGtsn(), 
-                            acModuleAccess.getMenuId(), 
-                            acModuleAccess.getBusinessUnit());
-                if (acModuleAccessInDb != null) {
-                    if (acModuleAccess.getAcModuleAccessPk() == 0) {
-                        acModuleAccess.setAcModuleAccessPk(acModuleAccessInDb.getAcModuleAccessPk());
-                    } else {
-                        acModuleAccessInDb.setAccessType(acModuleAccess.getAccessType());
-                        acModuleAccess = acModuleAccessInDb;
-                    }
-                }
-                
                 if (acModuleAccess.getAcModuleAccessPk() == 0) {
                     session.save(acModuleAccess);
-                    newMenuItem.setAcModuleAccessPk(acModuleAccess.getAcModuleAccessPk() + 1);
+                    newRecordsInsertedToDb.add(acModuleAccess);
                 } else {
                     session.update(acModuleAccess);
+                    MenuItemAccessSaveDTO newMenuItem = new MenuItemAccessSaveDTO();
                     newMenuItem.setAcModuleAccessPk(acModuleAccess.getAcModuleAccessPk());
+                    newMenuItem.setAccessType(acModuleAccess.getAccessType());
+                    newMenuItem.setBusinessUnit(acModuleAccess.getBusinessUnit());
+                    newMenuItem.setMenuId(acModuleAccess.getMenuId());
+                    menuItemChanges.add(newMenuItem);
                 }
-
-                newMenuItem.setAccessType(acModuleAccess.getAccessType());
-                newMenuItem.setBusinessUnit(acModuleAccess.getBusinessUnit());
-                newMenuItem.setMenuId(acModuleAccess.getMenuId());
-                menuItemChanges.add(newMenuItem);
             }
             transaction.commit();
             session.close();
+            if(!newRecordsInsertedToDb.isEmpty()) {
+                menuItemChanges.addAll(readAndUpdatePKForRecordsInDB(newRecordsInsertedToDb));
+            }
         } catch (Exception e) {
             if (transaction != null) {
                 transaction.rollback();
@@ -406,6 +389,26 @@ public class SecurityDAO extends BaseDAO {
         return menuItemChanges;
     }
 
+    private List<MenuItemAccessSaveDTO> readAndUpdatePKForRecordsInDB(List<AcModuleAccess> newRecordsInsertedToDb) {
+        List<MenuItemAccessSaveDTO> menuItemChanges = new ArrayList<>();
+        for(AcModuleAccess newAcRecord : newRecordsInsertedToDb) {
+            AcModuleAccess recordInDb = getMenuItemAccessAlreadyExistInDB(
+                    newAcRecord.getSecurityGroup(), 
+                    newAcRecord.getModuleType(), 
+                    newAcRecord.getAcGtsn(), 
+                    newAcRecord.getMenuId(), 
+                    newAcRecord.getBusinessUnit());
+            
+            MenuItemAccessSaveDTO newMenuItem = new MenuItemAccessSaveDTO();
+            newMenuItem.setAcModuleAccessPk(recordInDb.getAcModuleAccessPk());
+            newMenuItem.setAccessType(recordInDb.getAccessType());
+            newMenuItem.setBusinessUnit(recordInDb.getBusinessUnit());
+            newMenuItem.setMenuId(recordInDb.getMenuId());
+            
+            menuItemChanges.add(newMenuItem);
+        }
+        return menuItemChanges;
+    }
     /**
      * Method that just checks if the menu item access record already exists in the database
      * and if so returns the record else null - so we dont violate the unique constraints.
@@ -437,7 +440,6 @@ public class SecurityDAO extends BaseDAO {
                     builder.equal(root.get("acGtsn"), acGTSN),
                     builder.equal(root.get("menuId"), menuId),
                     builder.equal(root.get("businessUnit"), businessUnit));
-                    //builder.equal(root.get("accessType"), accessType));
                 
                 dbRecord = session.createQuery(criteria).getSingleResult();
                 
