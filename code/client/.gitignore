@@ -26,3 +26,9 @@ temp
 =======
 *.html
 >>>>>>> 1d2f6622982bde88816cf03c0d5c7eceba9b10a0
+*.css
+*.gif
+*.jpg
+*.js
+*.log
+*.xml

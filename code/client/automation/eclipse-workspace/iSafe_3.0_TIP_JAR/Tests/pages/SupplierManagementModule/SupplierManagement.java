@@ -1344,26 +1344,30 @@ public void verifytierdata(String value, String suppliername, String tireHeaderN
 		try {
 			String table = "Table#xpath=//div[@id='"+id+"']";
 			int columncount = getTableColumnIndexs(id, table, tableHeader, headerName);
+			waitTime(5);
 			int rowindex = getTableRowIndexs(id, tableHeader, partNumberHeaderName,expectedResult);
 			String rowheader="Selecting header #xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]/td["+columncount+"]";
 			String commodropdown="Selecting from dropdown values in commodity#xpath=//div[@class='dx-scrollview-content']//div[text()='"+dropdown+"']";
 			if(isElementDisplayed(rowheader)) {
 				clickOn(rowheader);
 				clickOn(rowheader);
+				waitTime(3);
 				clickOn(commodropdown);
+				testStepPassed(dropdown + " DrownDown Value is Selected");
 			}
 			else {
 				WebElement element = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]/td["+columncount+"]"));
 				((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", element);
 			clickOn(rowheader);
 			clickOn(rowheader);
+			waitTime(3);
 			clickOn(commodropdown);
+			testStepPassed(dropdown + " DrownDown Value is Selected");
 			}
 			
 		}
 		catch(Exception e) {
-			testStepFailed("addDropdownandsupplierstatus");
-			e.printStackTrace();
+			testStepFailed(dropdown + " DrownDown Value is Failed to Selected");
 		}	
 	}
 
@@ -1559,13 +1563,13 @@ public void associatesubtierscheck(String Value) {
 			clickOn(multicheck);
 			List<WebElement> element1 = driver.findElements(By.xpath("//div[@id='SMPartStatusParentId']//tbody[@role='presentation']//span[@class='dx-checkbox-icon']"));	
 			elementsize = element1.size();
-		}
-		insertOrDeleteButton("minus");
-		for(int j= 0 ; j<elementsize-1;j++)
-		{
-			deleteYesNo("Yes");
-			waitTime(3);
+			insertOrDeleteButton("minus");
+			for(int j= 0 ; j<elementsize-1;j++)
+			{
+				deleteYesNo("Yes");
+				waitTime(3);
 
+			}
 		}
 
 	}

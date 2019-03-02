@@ -39,9 +39,9 @@ public class SM_REQ_544 extends ApplicationKeywords {
 		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
-		waitTime(20);
+		waitTime(10);
 		clickOnButton("Find");
-		waitLoadingSpinExist();
+		/*waitLoadingSpinExist();*/
 		clickOnTab("Part Status");
 		supplierManagement.navigatedTabCheck("Part Status");
 		supplierManagement.deleteDetailsinGrid();
@@ -51,13 +51,14 @@ public class SM_REQ_544 extends ApplicationKeywords {
 		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("partNumberQuery","Ok");
 		supplierManagement.addDropdownandsupplierstatus("Approved", "Supplier Status","Part Number", "SMPartStatusParentId", "MBUTESTPART");
+	    waitTime(5);
 		supplierManagement.addDropdownandsupplierstatus("AM1", "Host Organization","Part Number", "SMPartStatusParentId", "MBUTESTPART");
 		supplierManagement.saveButton();
 		waitTime(5);
 		supplierManagement.singleClickOnSuppilerMasterExistingRow("Part Number", "MBUTESTPART", "SMPartStatusParentId");
 		supplierManagement.insertOrDeleteButton("minus");
 		supplierManagement.deleteYesNo("Yes");
-		waitTime(10);
+		waitTime(5);
 		
 
 		if (accessControl.testFailure || obj.testFailure || supplierManagement.testFailure || partstatus.testFailure) {
