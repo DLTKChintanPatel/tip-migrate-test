@@ -1,4 +1,4 @@
-// LINT_TAG 2C872886221A0BB3962DB1F88C82766A7F1A6805F0004F5200F10948C46A9E1B
+// LINT_TAG 77451133931C37930503A573683CD7E63992215A679C17E3386C00178F5A5540
 'use strict';
 import CheckInTransactionController from '../checkInTransaction.controller';
 import TreeListController from "../../../../../treeList/treeList.controller";
@@ -32,15 +32,13 @@ class FromSupplierController extends CheckInTransactionController {
     saveChanges() {
         let treeList = getTreeListInstance(this.treeListContainer);
         let gridRow = treeList.getNodeByKey(this.currentSelectedKey).data;
-        gridRow.owningOrganization = this.currentSelectedRecord.owningOrganization;
-        gridRow.owningContract = this.currentSelectedRecord.owningContract;
-        gridRow.programCode = this.currentSelectedRecord.programCode;
-        gridRow.receivingDocument = this.currentSelectedRecord.receivingDocument;
-        gridRow.contractAuthDoc = this.currentSelectedRecord.contractAuthDoc;
-        gridRow.location = this.currentSelectedRecord.location;
+        gridRow.certificateNum = this.currentSelectedRecord.certificateNum;
+        gridRow.calibrationCost = this.currentSelectedRecord.calibrationCost;
+        gridRow.supplierAuthDoc = this.currentSelectedRecord.supplierAuthDoc;
         gridRow.contractAuthDate = this.currentSelectedRecord.contractAuthDate;
-        gridRow.contractPostDate = this.currentSelectedRecord.contractPostDate;
         gridRow.calDueDate = this.currentSelectedRecord.calDueDate;
+        gridRow.inDateCompleted = this.currentSelectedRecord.inDateCompleted;
+        gridRow.location = this.currentSelectedRecord.location;
         super.cancelChanges();
     }
 
