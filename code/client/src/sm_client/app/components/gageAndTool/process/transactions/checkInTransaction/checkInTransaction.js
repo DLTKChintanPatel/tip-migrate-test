@@ -1,4 +1,4 @@
-// LINT_TAG 7A695A1CC61AC7C305880217E315161A547FA01791451AC19696EB1835F5C2CA
+// LINT_TAG 7F6C05DCB58F8C4CDDEC0D97CA2792C66CD478ED9CBCE585E11903538C848BF5
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,6 +9,7 @@ import checkInTransactionService from './checkInTransaction.svc';
 import checkInTransactionDomain from './checkInTransaction.domain';
 import messageDialogBox from "../../../../messageDialogBox/messageDialogBox";
 import fromCustomer from "./fromCustomer/fromCustomer";
+import fromSupplier from "./fromSupplier/fromSupplier";
 import treeList from "../../../../treeList/treeList";
 import 'angular-ui-sortable';
 let checkInTransaction = angular.module('gtcheckintransaction', [
@@ -16,7 +17,8 @@ let checkInTransaction = angular.module('gtcheckintransaction', [
         'ui.bootstrap',
         messageDialogBox.name,
         treeList.name,
-        fromCustomer.name
+        fromCustomer.name,
+        fromSupplier.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

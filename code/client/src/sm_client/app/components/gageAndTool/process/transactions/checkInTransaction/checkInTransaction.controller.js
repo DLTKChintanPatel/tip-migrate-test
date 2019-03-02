@@ -1,4 +1,4 @@
-// LINT_TAG ECF544351685BED531B8B2100B06D047179865D0899FEB98554F85FEF53A629D
+// LINT_TAG CD302B8EB968313533A469F3935631418B11E5F120926493D71EC037241003DE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -105,11 +105,6 @@ class CheckInTransactionController extends ComponentController {
             if (selectedRowKeys.length != this.selectedRows.length) {
                 this.selectTreeListRows(this.selectedRows);
             }
-        };
-        treeListConfig.onRowPrepared = (e) => {
-            e.rowElement.css({
-                height: 5
-            });
         };
         treeListConfig.onRowClick = (row) => {
             if (!this.domain.recordEdited) {
@@ -222,6 +217,10 @@ class CheckInTransactionController extends ComponentController {
         } else {
             return false;
         }
+    }
+
+    allowMaintenanceDetails() {
+        return false;
     }
 
     canDeleteTransaction() {

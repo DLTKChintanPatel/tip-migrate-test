@@ -1,4 +1,4 @@
-// LINT_TAG 7FB2A0BA51F16DE930DE2AC275A6E2140DAE66CA6A4D8FA39B33D41EFE00BB66
+// LINT_TAG B5C38AEEE3CB002368326065C8099130850D927D4D99368CAA5C7AEE4D430066
 'use strict';
 import CheckInTransactionController from '../checkInTransaction.controller';
 import TreeListController from "../../../../../treeList/treeList.controller";
@@ -55,6 +55,7 @@ class FromCustomerController extends CheckInTransactionController {
     customerFindFormGridClickOK(data) {
         this.currentSelectedRecord.owningOrganization = data[0].customer;
         this.currentSelectedRecord.customerName = data[0].customerName;
+        this.valueChanged();
         this.hideModal('customerQuery');
     }
 

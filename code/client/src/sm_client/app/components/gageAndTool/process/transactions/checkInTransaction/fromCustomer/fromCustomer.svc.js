@@ -1,4 +1,4 @@
-// LINT_TAG 9F82228198AED82C895B141FA8B485F3E0166117A6751C0FB8A42CC46916EF96
+// LINT_TAG 9243CBDEE410CD2627A0A6534A03DBC9B11FE2E07DF30F363CE5CE5BB49F7476
 'use strict';
 
 class FromCustomer {
@@ -64,6 +64,7 @@ class FromCustomer {
             },
             {
                 alignment: 'center',
+                dataType: 'date',
                 dataField: 'statusCodeDate',
                 caption: lang.DATE_STATUS_REVISED
             },
