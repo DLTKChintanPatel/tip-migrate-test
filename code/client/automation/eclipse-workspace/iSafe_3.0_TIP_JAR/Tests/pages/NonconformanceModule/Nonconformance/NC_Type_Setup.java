@@ -173,7 +173,7 @@ public class NC_Type_Setup extends ApplicationKeywords{
 	}
 	}
 
-public void labelDropdownSelection(String value,String labelName , String uisortableValue,int dropdownIndex)
+public void labelDropdownSelection(String labelName , String uisortableValue,int dropdownIndex)
 {
 	try {
 		WebElement dropDown = driver.findElement(By.xpath("//div[@ui-sortable='vm.sortableOptions"+uisortableValue+"']//following-sibling::label[text()='"+labelName+"']/parent::div//select"));

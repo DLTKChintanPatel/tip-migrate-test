@@ -48,7 +48,7 @@ public class SM_REQ_544 extends ApplicationKeywords {
 		accessControl.enterQueryDetailsofProjectAccess("Part Number", "MBUTESTPART");
 		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("partNumberQuery","Ok");
-		supplierManagement.addDropdownandsupplierstatus("APPROVED", "Supplier Status","Part Number", "SMPartStatusParentId", "MBUTESTPART");
+		supplierManagement.addDropdownandsupplierstatus("Approved", "Supplier Status","Part Number", "SMPartStatusParentId", "MBUTESTPART");
 		supplierManagement.addDropdownandsupplierstatus("AM1", "Host Organization","Part Number", "SMPartStatusParentId", "MBUTESTPART");
 		supplierManagement.saveButton();
 		waitTime(5);
