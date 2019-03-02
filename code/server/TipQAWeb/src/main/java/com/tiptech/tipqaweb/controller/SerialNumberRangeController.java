@@ -1,4 +1,4 @@
-// LINT_TAG AC57BA756E029958767083704BF17F45D22B31E9AFCD001BE56783CBC8B67A81
+// LINT_TAG F02C6044372FE003A8184AAFC8428502A9D34603FFEAB5E7A5B806E52B313FEB
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -6,7 +6,7 @@ import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeResponseDTO;
 import com.tiptech.tipqaservices.service.SerialNumberRangeService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
  *
  * @author rjw
  */
-@Controller(value = "SerialNumberRangeController")
+@RestController(value = "SerialNumberRangeController")
 public class SerialNumberRangeController {
     final static Logger logger = LogManager.getLogger(SerialNumberRangeController.class);
 

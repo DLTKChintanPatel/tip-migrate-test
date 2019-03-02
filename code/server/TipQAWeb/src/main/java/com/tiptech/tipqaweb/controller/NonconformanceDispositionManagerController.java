@@ -1,4 +1,4 @@
-// LINT_TAG 5015C82DD5B93A9270CB74900D68D80936C6B7AEB7BB952A58AE70F7D8BE7B41
+// LINT_TAG 8069176EE33A56A5E2038DCFB52A28EC195093C0691D0220B5611352ED37BFEF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,7 +22,7 @@ import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -32,7 +32,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
  *
  * @author lgh
  */
-@Controller(value = "NonconformanceDispositionManagerController")
+@RestController(value = "NonconformanceDispositionManagerController")
 public class NonconformanceDispositionManagerController {
 
     final static Logger logger = LogManager.getLogger(NonconformanceDispositionManagerController.class);

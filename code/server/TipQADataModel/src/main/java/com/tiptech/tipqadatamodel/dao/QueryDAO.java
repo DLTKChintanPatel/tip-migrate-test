@@ -1,4 +1,4 @@
-// LINT_TAG B309C596F1E889163E1169F2677AC55AE610FC9C18E323644CA9BDA7F7865E60
+// LINT_TAG 56C650827C6B4CCD347DFA5D916A7F5392B08E151001DDC7725BE6322F2E7F2A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -155,6 +155,28 @@ public class QueryDAO {
         return response;
     }
     
+    public int getMaxTypeFieldOrder(Session session, String qType) {
+        StringBuilder sb = new StringBuilder( 256 );
+        sb.append("SELECT MAX(Q_ORDER) FROM Q_TYPE_FIELDS WHERE Q_TYPE_FIELDS.Q_TYPE = :qtype");
+        logger.debug( sb.toString() );
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameter( "qtype", qType );
+        
+        int result = ((Number) query.uniqueResult()).intValue();
+        return result;
+    }
+    
+    public short getMaxChoiceOrder(Session session, String opId) {
+        StringBuilder sb = new StringBuilder( 256 );
+        sb.append("SELECT MAX(Q_ORDER) FROM Q_CHOICE WHERE Q_CHOICE.OP_ID = :opid");
+        logger.debug( sb.toString() );
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameter( "opid", opId );
+        
+        short result = (short) query.uniqueResult();
+        return result;
+    }
+    
     public List<QFieldDTO> getQueryFields ( String queryType ) throws Exception {
         List<QFieldDTO> response = null;
         if ( QueryDAO.fieldMap != null ) {
@@ -232,9 +254,17 @@ public class QueryDAO {
         return response;
     }
     
-    public List<QOperation> getQueryOperations(String name) throws Throwable {
-        List<QOperation> response = QueryDAO.opMap.get(name);
+    public List<QOperation> getQueryOperations(String name) throws Exception {
         Session session = sessionFactory.getCurrentSession();
+        return getQueryOperations(session, name);
+    }
+    
+    public List<QOperation> getQueryOperations(Session session, String name) throws Exception {
+        List<QOperation> response = null;
+        if(QueryDAO.opMap != null) {
+            response = QueryDAO.opMap.get(name);
+        }
+        
         if (response == null) {
             // get the op_group
             //Criteria cr = session.createCriteria( QOperation.class );
@@ -336,9 +366,13 @@ public class QueryDAO {
     }
     
     public QOpGroup getOpGroup ( String name ) {
+        Session session = sessionFactory.getCurrentSession();
+        return getOpGroup(session, name);
+    }
+    
+    public QOpGroup getOpGroup ( Session session, String name ) {
         QOpGroup response = QueryDAO.groupMap.get( name );
         if ( response == null ) {
-            Session session = sessionFactory.getCurrentSession();
             //Criteria cr = session.createCriteria( QOpGroup.class );
             //cr.add( Restrictions.eq( "name", name ) );
             //response = (QOpGroup) cr.uniqueResult();
@@ -536,10 +570,10 @@ public class QueryDAO {
     
     public QField getCustomField ( String dbField ) throws Throwable {
         Session session = sessionFactory.getCurrentSession();
-        //Criteria cr = session.createCriteria( QField.class );
-        //cr.add( Restrictions.eq( "dbField", dbField ) );
-        //cr.add( Restrictions.ge( "id", 100000 ) );
-        //QField qField = (QField) cr.uniqueResult();
+        return getCustomField(session, dbField);
+    }
+    
+    public QField getCustomField ( Session session, String dbField ) throws Throwable {
         QField qField = null;
         try {
             CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -560,21 +594,30 @@ public class QueryDAO {
     
     public QTypeFields getTypeField ( String qType, Long fieldId ) throws Throwable {
         Session session = sessionFactory.getCurrentSession();
+        return getTypeField(session, qType, fieldId);
+    }
+    
+    public QTypeFields getTypeField ( Session session, String qType, Long fieldId ) throws Exception {
+        
         //Criteria cr = session.createCriteria( QTypeFields.class );
         //cr.add( Restrictions.eq( "qType", qType ) );
         //cr.add( Restrictions.ge( "qFieldId", fieldId ) );
         //QTypeFields qTypeField = (QTypeFields) cr.uniqueResult();
         QTypeFields qTypeField = null;
         try {
-            CriteriaBuilder builder = session.getCriteriaBuilder();
-            CriteriaQuery<QTypeFields> criteria = builder.createQuery(QTypeFields.class);
-            Root<QTypeFields> root = criteria.from(QTypeFields.class);
-            criteria.select(root).where(
-                    builder.equal(root.get("qType"), qType),
-                    builder.ge(root.get("qFieldId"), fieldId));
-            qTypeField = session.createQuery(criteria).getSingleResult();
+//            CriteriaBuilder builder = session.getCriteriaBuilder();
+//            CriteriaQuery<QTypeFields> criteria = builder.createQuery(QTypeFields.class);
+//            Root<QTypeFields> root = criteria.from(QTypeFields.class);
+//            criteria.select(root).where(
+//                    builder.equal(root.get("qType"), qType),
+//                    builder.ge(root.get("qFieldId"), fieldId));
+            String sql = "SELECT Q_FIELD_ID, Q_TYPE, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME FROM Q_TYPE_FIELDS WHERE Q_TYPE = :qtype AND Q_FIELD_ID = :id";
+            TypedQuery query = session.createNativeQuery(sql, QTypeFields.class);
+            query.setParameter("qtype", qType);
+            query.setParameter("id", fieldId);
+            qTypeField = (QTypeFields) query.getSingleResult();
         } catch (NoResultException e) {
-                return null;
+            return null;
         } catch (Exception ex) {
             logger.error("Unable to fetch custom field record by DBField and id in the database. ", ex);
             throw ex;
@@ -584,23 +627,18 @@ public class QueryDAO {
     
     public List<QChoice> getOperationChoices(String opId) {
         Session session = sessionFactory.getCurrentSession();
-        //Criteria cr = session.createCriteria(QChoice.class);
-        //cr.add(Restrictions.eq("opId", opId));
-        //cr.addOrder(Order.asc("qOrder"));
-        //cr.addOrder(Order.asc("qValue"));
-        //List<QChoice> choices = cr.list();
+        return getOperationChoices(session, opId);
+    }
+    
+    public List<QChoice> getOperationChoices(Session session, String opId) {
         
         List<QChoice> choices = null;
         try {
-            CriteriaBuilder builder = session.getCriteriaBuilder();
-            CriteriaQuery<QChoice> criteria = builder.createQuery(QChoice.class);
-            Root<QChoice> root = criteria.from(QChoice.class);
-            criteria.select(root).where(
-                    builder.equal(root.get("opId"), opId));
-            criteria.select(root).orderBy(
-                    builder.asc(root.get("qOrder")),
-                    builder.asc(root.get("qValue")));
-            choices = session.createQuery(criteria).getResultList();
+            String sql = "SELECT OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY FROM Q_CHOICE WHERE OP_ID = :opid ORDER BY Q_ORDER, Q_VALUE";
+            TypedQuery query = session.createNativeQuery(sql, QChoice.class);
+            query.setParameter("opid", opId);
+            
+            choices = query.getResultList();
         } catch (Exception ex) {
             logger.error("Unable to fetch operation choices by op id from the database. ", ex);
         }
@@ -660,6 +698,17 @@ public class QueryDAO {
             joins = new ArrayList<>();
         }
         return joins;
+    }
+    
+    public boolean saveField(Session session, QField qField, boolean isNew) {
+        if (isNew) {
+            session.persist(qField);
+        } else {
+            session.update(qField);
+        }
+        QueryDAO.allField.put( qField.getId(), qField );
+        QueryDAO.fieldList.put( qField.getDbField(), qField );
+        return true;
     }
     
     // API to add items to query
@@ -783,7 +832,16 @@ public class QueryDAO {
         return true;
     }
     
-    public boolean saveTypeField(QTypeFields typeField, boolean isNew) throws Throwable {
+    public boolean saveTypeField(Session session, QTypeFields typeField, boolean isNew) throws Exception {
+        if (isNew) {
+            session.persist(typeField);
+        } else {
+            session.update(typeField);
+        }
+        return true;
+    }
+    
+    public boolean saveTypeField(QTypeFields typeField, boolean isNew) throws Exception {
         Transaction tx = null;
         try ( Session session = sessionFactory.openSession() ) {
             tx = session.beginTransaction();

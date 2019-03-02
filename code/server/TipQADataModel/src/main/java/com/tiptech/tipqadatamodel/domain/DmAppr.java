@@ -1,4 +1,4 @@
-// LINT_TAG 848AD60CBD67F764F1DB28B557570E716234FDBFDA1F416B6274C4AF0B7F29D3
+// LINT_TAG 126FC77B379CA3C235A139BDC73916B070E3E99434D31E0F0C8E75A18BB0DD83
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -26,6 +26,14 @@ public class DmAppr  extends DomainBase {
      private Date datetimeAppr;
      private String approvalStatus;
      private String businessUnit;
+
+    public DmAppr(long dmsn, String presp, String docRev, Long asmntOrder, String businessUnit) {
+        this.dmsn = dmsn;
+        this.presp = presp;
+        this.docRev = docRev;
+        this.asmntOrder = asmntOrder;
+        this.businessUnit = businessUnit;
+    }
 
     public DmAppr() {
         super();
