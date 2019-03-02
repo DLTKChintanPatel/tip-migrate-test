@@ -6862,9 +6862,9 @@ LOCK_THE_RELEASE_THE_SECONDARY_DOCUMENT_INSTEAD_OF_THE_PRIMARY_IF_IT_EXISTS_CHEC
 RELEASE_THE_SECONDARY_INSTEAD_OF_THE_PRIMARY_IF_THE_SECONDARY_EXISTS = Release the secondary instead of the primary if the secondary exists
 INETGRATION = Integration
 AUTO_LINK_ACQUIRED_DOCUMENT = Auto-Link Acquired Document
-A_AUDIT_MODULE = A-Audit Module
+A_AUDIT_MODULE = A - Audit Module
 R_RECEIVING_INSPECTION = R–Receiving Inspection
-P_PO_PO_LINE  = P-PO/PO Line
+P_PO_PO_LINE  = P - PO/PO Line
 MODULE = Module
 IS_NC_BEING_USED_WITHIN_THIS_DM_TYPE = Is NC being used within this DM Type
 VOID_REVISION_REASSIGNMENT = Void / Revision / Reassignment Tab
@@ -9429,3 +9429,4 @@ ALLOW_EDITING_AUTHOR_WITHOUT_REVERSE = Allow Editing Author without Reverse
 ALLOW_EDITING_OWNER_WITHOUT_REVERSE = Allow Editing Owner without Reverse
 ALLOW_EDITING_DOC_REVISION_REVERSE = Allow Editing Document Revision without Reverse
 STATUS_WE = Status We
+REQUIRE_THESE_FIELDS_TO_BE_FILLED_IN_BEFORE_PROCESSING_FROM_EVALUATION_IS_ALLOWED = Require these fields to be filled in before processing from Evaluation is Allowed

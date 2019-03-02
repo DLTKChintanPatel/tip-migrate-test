@@ -464,20 +464,20 @@ public class DMDocumentController {
             if (req != null) {
                 dmTypeHistList = dmTypeDAO.getDmTypeHistoryList(req.getBusinessUnit(), req.getDmType());
             }
-            if(!req.isGetDmTypeFromHist()){
+//            if(!req.isGetDmTypeFromHist()){
                 response.setDmTypeHistList(dmTypeHistList);
-            }else{
-                DmType dmType = new DmType();
-                PropertyHelper.copyProperties(dmTypeHistList.get(0), dmType);
-                dmType.setRevision(dmType.getRevision()+1);
-                dmType.setDmTypePk(0);
-                DmType dmType1 = dmTypeDAO.saveOrUpdateDmType(dmType);
-                PropertyHelper.copyProperties(dmType1, dmTypeHistList.get(0));
-                List<DmTypeHist> dmTypeHistList1 = new ArrayList<>();
-                dmTypeHistList1.add(dmTypeHistList.get(0));
-                response.setDmTypeHistList(dmTypeHistList1);// here we need to add revision puls 1 in front end
-            }
-            
+//            }else{
+//                DmType dmType = new DmType();
+//                PropertyHelper.copyProperties(dmTypeHistList.get(0), dmType);
+//                dmType.setRevision(dmType.getRevision()+1);
+//                dmType.setDmTypePk(0);
+//                DmType dmType1 = dmTypeDAO.saveOrUpdateDmType(dmType);
+//                PropertyHelper.copyProperties(dmType1, dmTypeHistList.get(0));
+//                List<DmTypeHist> dmTypeHistList1 = new ArrayList<>();
+//                dmTypeHistList1.add(dmTypeHistList.get(0));
+//                response.setDmTypeHistList(dmTypeHistList1);// here we need to add revision puls 1 in front end
+//            }
+//            
         } catch (Exception e) { 
             logger.error(e.getMessage(), e);
             response = new DmTypeHistoryResponseDTO();
