@@ -1,4 +1,4 @@
-// LINT_TAG 672DFF5BE24EAB0BFF11F71711162972BCAA6287B4B31F208C894701743DC51
+// LINT_TAG 4D5FEFCB86A36EF301CA0D1EAF07A3C4D89D2B43D6E0660E8821DEFD78202F96
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6631,6 +6631,9 @@ class DataService {
        return this.doPut('dm/validateFiles', params); 
     }
 
+    documentProcessToNextStatus(params) {
+        return this.doPut('dm/documentProcessToNextStatus', params); 
+    }
 
 
     static factory($q, $http, restService) {
