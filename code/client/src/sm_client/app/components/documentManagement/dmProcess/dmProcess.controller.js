@@ -574,6 +574,36 @@ class dmProcessController extends documentManagementController {
             }
         });
     }
+
+    processDisable(){
+        let disable = false;
+        if(this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly){
+            if(this.domain.dmData.dmRecord.dmStatus == "WE"){
+                if(!this.$state.current.name.includes("dmevaluation")){
+                    disable = true;
+                }
+            } else if (this.domain.dmData.dmRecord.dmStatus == "WA"){
+                if(!this.$state.current.name.includes("dmapprovals")){
+                    disable = true;
+                }
+                for(var i=0;i<this.domain.dmData.approvals.length;i++){
+                    if(this.domain.dmData.approvals[i].approvalStatus == null || this.domain.dmData.approvals[i].approvalStatus == ""){
+                        disable = true;
+                    }
+                }
+            } else if (this.domain.dmData.dmRecord.dmStatus == "WR"){
+                if(!this.$state.current.name.includes("dmrelease")){
+                    disable = true;
+                }
+            } else {
+                disable = true;
+            }
+        } else{
+            disable = true;
+        }
+
+        return disable;
+    }
    
 }
 
