@@ -60,7 +60,7 @@
       </div>
     </div>
     <button type="button" class='glyphicon glyphicon-camera noMargin' title="Capture Image" ng-click="captureImage()"
-                ng-disabled="settings.isViewOnly || window.location.protocol != 'https:'" ng-class="{'disabled': settings.isViewOnlyy || window.location.protocol != 'https:', 'enabled': !settings.isViewOnly && window.location.protocol == 'https:'}">
+                ng-disabled="settings.isViewOnly || !isCameraAvailable" ng-class="{'disabled': settings.isViewOnly || !isCameraAvailable, 'enabled': !settings.isViewOnly && isCameraAvailable}">
     </button>
     <div uib-keyboard-nav uib-dropdown class="btn-group">
       <button type="button" class="glyphicon glyphicon-search noMargin" uib-dropdown-toggle title="List Attachments"
@@ -131,14 +131,17 @@
             <h4 class="modal-title">{{modalHeader}}</h4>
         </div>
         <div class="modal-body">
-          <video id="imageVideo" width="320" height="240" autoplay="autoplay">></video>
-          <canvas id="imageCanvas" width="320" height="240"></canvas>
-          <button class="btn btn-primary" type="button" id="imageCapture">{{modalCaptureText}}</button>
-          {{modalMessage}}<input type="text" class="form-control " ng-model="modalInput" />
+          <video id="previewVideo" width="320" height="240" autoplay></video>
+          <canvas id="imageCanvas" width="320" height="240" ng-show="state.showImage"></canvas>
+          <video id="recordVideo" width="320" height="240" autoplay controls ng-show="state.showVideo"></video>
+          <label>{{modalMessage}}</label><input type="text" class="form-control " ng-model="modalInput" />
         </div>
         <div class="modal-footer">
-            <button class="btn btn-primary" id="ok" type="button" ng-click="ok()">{{modalOkText}}</button>
-            <button class="btn btn-primary" id="cancel" type="button" ng-show="canShowCancel" ng-click="cancel()">{{modalCancelText}}</button>
+          <button class="btn btn-primary" type="button" id="startRecord" ng-show="!state.recording" ng-click="startRecord()"><i class="glyphicon glyphicon-play"></i></button>
+          <button class="btn btn-primary" type="button" id="stopRecord" ng-show="state.recording" ng-click="stopRecord()"><i class="glyphicon glyphicon-stop"></i></button>
+          <button class="btn btn-primary" type="button" id="imageCapture" ng-click="imageCapture()"><i class="glyphicon glyphicon-camera"></i></button>
+          <button class="btn btn-primary" id="ok" type="button" ng-click="ok()">{{modalOkText}}</button>
+          <button class="btn btn-primary" id="cancel" type="button" ng-show="canShowCancel" ng-click="cancel()">{{modalCancelText}}</button>
         </div>
     </script>
 </div>
