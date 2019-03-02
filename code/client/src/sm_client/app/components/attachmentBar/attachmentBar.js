@@ -1,4 +1,4 @@
-// LINT_TAG 4AAC41294BD92E9F7FA87E06866FEFCF31E576E66EBC5161A1C7165CED6AEBEA
+// LINT_TAG B9EFCFB6176DA0431B366228FB2319571B847564B174244B231D52D298FEFA2A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -30,6 +30,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
     thisScope.imageCaptureId = "imageCapture" + generateUid('');
     thisScope.imageCanvasId = "imageCanvas" + generateUid('');
     thisScope.hasAttachments = false;
+    thisScope.isCameraAvailable = window.location.protocol == 'https:' || window.location.hostname == 'localhost' || window.location.hostname == '127.0.0.1';
     $scope.vari = dataService.returnLanguage();
     $scope.dataService = dataService;
     if(dataService.getUser()){
@@ -71,6 +72,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
     var inputElem = null;
     var fileRef = null;
     var fileName = null;
+    var fileData = null;
 
     var getDefaultModalSettings = function () {
         return {
@@ -247,7 +249,11 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
             uploadFile();
         } );
 
-        reader.readAsArrayBuffer( fileRef );
+        if(fileRef) {
+            reader.readAsArrayBuffer(fileRef);
+        } else if(fileData) {
+            reader.readAsArrayBuffer(fileData);
+        }
     };
 
     thisScope.$watch( function ( scope ) {
@@ -337,11 +343,11 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
         var modalInstance = null;
         var modalSettings = {};
         //User presses cancel on the file dialog the fileRef can be null.
-        if ( !fileRef ) {
+        if (!fileRef && !fileData) {
             return;
         }
 
-        if(fileRef && thisScope.settings.allowedFileTypes && thisScope.settings.allowedFileTypes.length > 0){
+        if((fileRef || fileData) && thisScope.settings.allowedFileTypes && thisScope.settings.allowedFileTypes.length > 0){
             let filenameSplit = fileName.split(".");
             let fileExtention = filenameSplit[filenameSplit.length -1];
             if(thisScope.settings.allowedFileTypes.indexOf(fileExtention) == -1){
@@ -357,13 +363,16 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
                 }
                 showModal(modalSettings);
                 
-                fileRef = null;                       
+                fileRef = null;
+                fileData = null;
                 return;   
             }
         }
 
         
-        if (thisScope.settings.maxAttachmentSize > 0 && fileRef.size > thisScope.settings.maxAttachmentSize * 1048576) {           
+        if (thisScope.settings.maxAttachmentSize > 0 &&
+            ((fileRef && fileRef.size > thisScope.settings.maxAttachmentSize * 1048576) ||
+             (fileData && fileData.size > thisScope.settings.maxAttachmentsSize * 1048576))) {
             
             modalSettings = getDefaultModalSettings();
 
@@ -373,12 +382,13 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
             showModal( modalSettings );
 
             fileRef = null;
+            fileData = null;
             return;
         }
 
         var tempArray = [];
 
-        if ( fileRef != null ) {
+        if ( fileRef != null || fileData != null ) {
             tempArray = $filter( 'filter' )( thisScope.attachments, { "filename": fileName } );
         }
 
@@ -399,6 +409,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
             }, function () {
                 thisScope.canDoUpload = false;
                 fileRef = null;
+                fileData = null;
             } );
 
             return;
@@ -470,23 +481,27 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
         }
     };
 
-    var convertToBase64 = function() {
-        var reader = new FileReader();
+    // var convertToBase64 = function() {
+    //     var reader = new FileReader();
         
-        reader.onload = (function(evt) {
-           var binary = '';
-           var bytes = new Uint8Array(evt.target.result);
-           var len = bytes.byteLength;     
-           for (var i = 0; i < len; i++) {
-                binary += String.fromCharCode( bytes[ i ] );
-            }
+    //     reader.onload = (function(evt) {
+    //        var binary = '';
+    //        var bytes = new Uint8Array(evt.target.result);
+    //        var len = bytes.byteLength;     
+    //        for (var i = 0; i < len; i++) {
+    //             binary += String.fromCharCode( bytes[ i ] );
+    //         }
                 
-            attachmentUploadDTO.attachment = window.btoa( binary );//base64js.fromByteArray(bytes);
-            uploadFile();    
-        });
+    //         attachmentUploadDTO.attachment = window.btoa( binary );//base64js.fromByteArray(bytes);
+    //         uploadFile();    
+    //     });
         
-        reader.readAsArrayBuffer(fileRef);      
-    };
+    //     if(fileRef) {
+    //         reader.readAsArrayBuffer(fileRef);
+    //     } else if(fileData) {
+    //         reader.readAsArrayBuffer(fileData);
+    //     }   
+    // };
     
     var uploadFile = function() {            
         attachmentUploadDTO.moduleType = thisScope.settings.moduleType;
@@ -733,12 +748,20 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
     };
 
     thisScope.captureImage = function () {
+        let cleanup = null;
         let modalController = function ( thisScope_, $uibModalInstance ) {
+            let state = {
+                showImage: false,
+                showVideo: false,
+                recording: false,
+                recordedUrl: null
+            };
             thisScope_.modalHeader = thisScope.vari[0].CAPTURE_IMAGE;
             thisScope_.modalMessage = thisScope.vari[0].FILENAME;
             thisScope_.canShowCancel = true;
             thisScope_.modalOkText = thisScope.vari[0].OK;
             thisScope_.modalCancelText = thisScope.vari[0].CANCEL;
+            thisScope_.state = state;
 
             thisScope_.ok = function () {
                 $uibModalInstance.close(thisScope_.modalInput);
@@ -747,6 +770,90 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
             thisScope_.cancel = function () {
                 $uibModalInstance.dismiss( 'cancel' );
             };
+
+            setTimeout(function () {
+                let previewVideo = document.getElementById('previewVideo');
+                let canvas = document.getElementById('imageCanvas');
+                let recordVideo = document.getElementById('recordVideo');
+                let context = canvas.getContext('2d');
+                let recorder = null;
+                fileData = null;
+
+                navigator.mediaDevices.getUserMedia({ video: true }).then(function (stream) {
+                    $log.info('got user media!');
+                    previewVideo.srcObject = stream;
+                    previewVideo.onloadmetadata = function (e) {
+                        previewVideo.play();
+                    }
+                    thisScope_.imageCapture = function () {
+                        $log.info('clicked capture');
+                        if (recorder && recorder.state == 'recording') {
+                            $log.info('stopping preexisting record');
+                            let oldRecorder = recorder;
+                            recorder = null;
+                            oldRecorder.stop();
+                        }
+                        fileData = null;
+                        state.showImage = true;
+                        state.showVideo = false;
+                        context.drawImage(previewVideo, 0, 0, canvas.width, canvas.height);
+                    };
+                    thisScope_.startRecord = function () {
+                        $log.info('clicked start record');
+                        if (!recorder) {
+                            $log.info('starting record');
+                            recorder = new MediaRecorder(stream);
+                            let data = [];
+                            let handleRecordStop = function () {
+                                $log.info('handling record stop');
+                                if (recorder) {
+                                    setTimeout(function () {
+                                        $log.info('actually handling record stop');
+                                        fileData = new Blob(data, { type: 'video/webm' });
+                                        if (state.recordedUrl) {
+                                            URL.revokeObjectURL(state.recordedUrl);
+                                        }
+                                        state.recordedUrl = URL.createObjectURL(fileData);
+                                        state.showImage = false;
+                                        state.showVideo = true;
+                                        recorder = null;
+                                        recordVideo.src = state.recordedUrl;
+                                        recordVideo.load();
+                                        recordVideo.play();
+                                        state.recording = false;
+                                    }, 0);
+                                } else {
+                                    setTimeout(function () { state.recording = false; }, 0);
+                                }
+                            };
+                            recorder.onstop = handleRecordStop;
+                            recorder.onerror = handleRecordStop;
+                            recorder.ondataavailable = function (e) {
+                                data.push(e.data);
+                            };
+                            state.recording = true;
+                            recorder.start();
+                        }
+                    };
+                    thisScope_.stopRecord = function () {
+                        $log.info('clicked stop record');
+                        if (recorder && recorder.state == 'recording') {
+                            $log.info('stopping record');
+                            recorder.stop();
+                        }
+                    };
+                }).catch(function (error) {
+                    $log.info('rejected', error);
+                });
+                cleanup = function () {
+                    if(state.recordedUrl) {
+                        URL.revokeObjectURL(state.recordedUrl);
+                    }
+                    if (previewVideo.srcObject) {
+                        previewVideo.srcObject.getVideoTracks().forEach(function (track) { track.stop(); });
+                    }
+                }
+            });
         };
 
         modalController.$inject = [ '$scope', '$uibModalInstance' ];
@@ -755,34 +862,26 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
             "animation":   true,
             "templateUrl": 'modalImageMessage.html',
             "controller":  modalController,
-            "size":        'sm',
-            "backdrop":    'static'
+            "size":        'md',
+            "backdrop":    'static',
+            "windowClass": 'camera-modal'
         });
         setTimeout(() => {
-            let capture = document.getElementById('imageCapture');
-            let video = document.getElementById('imageVideo');
-            let canvas = document.getElementById('imageCanvas');
-            let context = canvas.getContext('2d');
-            let constraints = { video: true };
-            capture.addEventListener('click', function () {
-                context.drawImage(video, 0, 0, canvas.width, canvas.height);
-            });
-            navigator.mediaDevices.getUserMedia({video: true }).then(function (stream) {
-                video.srcObject = stream;
-            });
-            let stopVideo = function () {
-                video.srcObject.getVideoTracks().forEach(function (track) { track.stop(); });
-            }
             modalInstance.result.then(function (name) {
-                stopVideo();
-                canvas.toBlob(function (blob) {
-                    fileRef = null;
-                    fileName = name;
-                    fileData = blob;
-                    thisScope.uploadFileChecks();
-                });
+                cleanup();
+                fileRef = null;
+                fileName = name;
+                if (!fileData) {
+                    canvas.toBlob(function (blob) {
+                        fileData = blob;
+                    });
+                }
+                thisScope.uploadFileChecks();
             }, function () {
-                stopVideo();
+                cleanup();
+                fileRef = null;
+                fileName = null;
+                fileData = null;
             });
         }, 0);
     };
