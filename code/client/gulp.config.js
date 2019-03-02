@@ -1,4 +1,4 @@
-// LINT_TAG D46FAD93517C4F60B6ADF97E69B63AEBC39639592A89632AEE3F982606967D6C
+// LINT_TAG 50703F25E5ECAE1EB4A62A0F460FFA4DBC2D5C0D19BC5A514F2F7DB538E081EE
 /* eslint-disable */
     'use strict';
 
@@ -104,7 +104,11 @@
 
 
         specs: [clientApp + '**/*.spec.js'],
-  
+	
+	devSsl: {
+	    key: 'server.key',
+	    crt: 'server.crt'
+	},
 
         /**
          * Node settings

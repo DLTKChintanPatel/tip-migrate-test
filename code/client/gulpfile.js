@@ -1,4 +1,4 @@
-// LINT_TAG 69E2C8BCA756E10B41ADB10E5B6BA629D0192D45B313321D16308AAB86F5209E
+// LINT_TAG EEE00D4295B19D33C4FA267D544F8FF11522F038DCA27B7A44883E863773B92B
 /* eslint-disable */
 'use strict';
 
@@ -114,7 +114,12 @@ function startBrowserSync() {
 
     var options = {
         proxy: 'localhost:' + port,
-        port: 3000,
+	port: 3000,
+//        port: 3001,
+//	https: {
+//	    key: config.devSsl.key,
+//	    cert: config.devSsl.crt
+//	},
         files: [
             config.client + '**/*.*',
             '!' + config.less,
