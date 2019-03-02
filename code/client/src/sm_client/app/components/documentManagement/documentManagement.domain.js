@@ -1,4 +1,4 @@
-// LINT_TAG E5B1798C1438A4756BA954858AACB0102CB14FCBA88EF6CE15B1217B142F5BD1
+// LINT_TAG 2E7E287A82BB41C5D741DCCCDCBC8CF23B239FFE3872DBFDF951518CF2B1EB92
 'use strict';
 import $log from 'hlog';
 
@@ -50,86 +50,46 @@ class DocumentManagementDomain {
     }
 
     /**Call on new DM Type creation */
-    setDefaults(userData, dmType) {
+    setDefaults(userData, dmType, filename) {
+        this.clearDmData();
         this.dmData.dmRecord = {
-            "dmDocumentPk": 0,
-            "dmsn": 0,
-            "revision": 1,
-            "docRev": "1A",
-            "dmStatus": "WE",
-            "whoResp": "QENG",
-            "docAuthor": null,
-            "owner": null,
-            "docTitle": null,
-            "dmCategory": null,
-            "deptNumber": null,
-            "dmTypeCode": dmType.dmTypeCode,
-            "dateCheckedout": null,
-            "checkedoutBy": null,
-            "evalMtsn": 1,
-            "attachGrpEval": 0,
-            "relMtsn": 0,
-            "attachGrpRel": 0,
-            "whoModified": null,
-            "dateModified": null,
-            "revSupersedesPreRev": "F",
-            "dateVerified": null,
-            "verifiedBy": null,
-            "docReviewDate": null,
-            "isVerified": "F",
-            "businessUnit": userData.businessUnit,
-            "filename": null,
-            "approvalMtsn": 0,
-            "attachGrpAppr": 0,
-            "nextEscDate": null,
-            "lastEscLoginid": null,
-            "docPath": null,
-            "dmrsn": 1,
-            "docSuperseded": "F",
-            "dateReleased": null,
-            "factoryCode": null,
-            "location": null,
-            "dmReferenceDoc": null,
-            "documentRevision": null,
-            "documentIdentifier": null,
-            "isApprovalTextRevised": "F",
-            "isApprovalAttachmentRevised": "F",
-            "parentDocument": "T",
-            "docLinkSn": null,
-            "docLinkFrom": null,
-            "docLinkActive": "F",
-            "ncsn": null,
-            "poNumber": null,
-            "poLine": null,
-            "dateCreate": null,
-            "contract": null,
-            "project": null,
-            "priorityRating": null,
             "allowViewFromPortal": "F",
-            "isFillInTemplate": "F",
-            "productGroup": null,
-            "productSubgroup": null,
-            "fracasIdentifier": null,
-            "programCode": null,
-            "escsn": 0,
-            "whoModifiedSecondary": null,
-            "dateModifiedSecondary": null,
-            "dateCreateSecondary": null,
-            "filenameSecondary": null,
-            "dateFileModifiedPrimary": null,
-            "dateFileModifiedSecondary": null,
-            "statusSecondary": "F",
-            "alwReleaseSecdOnly": "F",
-            "docPathSecondary": null,
-            "dmrsnSecondary": 0,
             "alwEditPeriodicReviewC": "F",
-            "dateCheckedin": null,
-            "checkedinBy": null,
-            "statusChkoutinundo": null,
-            "releaseNum": null,
+            "alwReleaseSecdOnly": "F",
+            "attachGrpAppr": 0,
+            "attachGrpEval": 0,
+            "attachGrpRel": 0,
+            "businessUnit": userData.businessUnit,
             "detailTaskPlanReq": "F",
+            "dmrsn": 0,
+            "dmrsnSecondary": 0,
+            "dmsn": "",
+            "dmDocumentPk": 0,
+            "docLinkActive": "F",
+            "docRev": dmType.docRev,
+            "docSuperseded": "F",
+            "isApprovalAttachmentRevised": "F",
+            "isApprovalTextRevised": "F",
+            "isFillInTemplate": "F",
+            "isVerified": "F",
+            "parentDocument": "F",
+            "revision": 1,
+            "revSupersedesPreRev": "F",
+            "statusSecondary": "F",
             "taskPlanReadyToExecute": "F",
+            "dmStatus": "WE",
+            "dmTypeCode": dmType.type.dmTypeCode,
+            "documentRevision": dmType.documentRevision,
             "dmDocumentToKeywordList": []
+        }
+        if(dmType.type.autoAssignDocAuthor === "T"){
+            this.dmData.dmRecord.whoModified = userData.loginId;
+        } 
+        if(dmType.type.autoAssignDocOwner != null){
+            this.dmData.dmRecord.owner = dmType.type.autoAssignDocOwner;
+        }
+        if(dmType.type.autoFillTitle === "T"){
+            this.dmData.dmRecord.docTitle = filename;
         }
     }
 
@@ -159,6 +119,11 @@ class DocumentManagementDomain {
     setDmData(data){
         this.dmData = data;
         this.copyDmData = angular.copy(data);
+    }
+
+    //for when only certain screens are updated and not all data is returned
+    makeDmCopy(){
+        this.copyDmData = angular.copy(this.dmData);
     }
 
     resetDmData(){

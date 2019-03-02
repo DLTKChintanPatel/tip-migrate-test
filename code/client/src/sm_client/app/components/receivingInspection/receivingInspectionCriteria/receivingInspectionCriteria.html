@@ -1,9 +1,18 @@
 <div class=" white-bk" style="padding:20px">
     <div class="row">
         <div class='col-xs-12'>
-            <tipgrid gridcontainer="vm.RICriteriaGridContainer" gridconfig="vm.RICriteriaGridConfig" results="vm.domain.RICriteriaListData"
-                stategenericname="vm.RICriteriaGenericName" selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.RICriteriaGridContainer]"
-                lang="vm.vari[0]" securitygroups="vm.securityGroups" gridcanedit="!vm.fieldReadOnly" pagescope="vm">
+            <tipgrid 
+                gridcontainer="vm.RICriteriaGridContainer" 
+                gridconfig="vm.RICriteriaGridConfig" 
+                results="vm.domain.RICriteriaListData"
+                stategenericname="vm.RICriteriaGenericName" 
+                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.RICriteriaGridContainer]"
+                lang="vm.vari[0]" 
+                securitygroups="vm.securityGroups" 
+                gridcanedit="!vm.fieldReadOnly"
+                savestate= "vm.saveGridConfigOkClick"
+                deletestate= "vm.onGridConfigDeleteClick"
+                pagescope="vm">
             </tipgrid>
         </div>
     </div>

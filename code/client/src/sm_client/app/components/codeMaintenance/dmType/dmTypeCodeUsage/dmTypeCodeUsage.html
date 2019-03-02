@@ -1,0 +1,89 @@
+<div class="container-fluid white-bk">
+    <div class="row">
+        <div class="col-xs-10">
+            <label>
+                <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
+                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.setEditedDMType('useDmTypeToCatRel', vm.domain.dmType.useDmTypeToCatRel);"
+                    ng-model="vm.domain.dmType.useDmTypeToCatRel" />
+                {{vm.vari[0].USE_DM_TYPE_TO_DM_CATEGORY_RELATION}}
+            </label>
+            <label>
+                <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
+                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.setEditedDMType('appliesToDmViewer', vm.domain.dmType.appliesToDmViewer);"
+                    ng-model="vm.domain.dmType.appliesToDmViewer" />
+                {{vm.vari[0].ALLOW_DM_TYPE_CODE_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN }}
+            </label>
+            <label>
+                <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
+                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.setEditedDMType('useAsFillInTemplate', vm.domain.dmType.useAsFillInTemplate);"
+                    ng-model="vm.domain.dmType.useAsFillInTemplate" />
+                {{vm.vari[0].DOCUMENTS_TO_BE_USED_AS_TEMPLATES_AND_FILL_IN_FORMS}}
+            </label>
+        </div>
+    </div>
+    <div class="form-group form-group-sm">
+        <fieldset class="scheduler-border">
+            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REQUIRE_THESE_FIELDS_TO_BE_ FILLED _IN_BEFORE_PROCESSING_FROM_EVALUATION _IS_ALLOWED}}">{{vm.vari[0].REQUIRE_THESE_FIELDS_TO_BE_
+                FILLED _IN_BEFORE_PROCESSING_FROM_EVALUATION _IS_ALLOWED}}</legend>
+            <div class="row equal-margin">
+                <div class="col-xs-8">
+                    <div class="row">
+                        <div class="col-xs-5">
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].STATUS_WE }}">{{vm.vari[0].STATUS_WE}}</legend>
+                                <label>
+                                    <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                        ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                                        ng-change="vm.domain.setEditedDMType('identifierValidate', vm.domain.dmType.identifierValidate);"
+                                        ng-model="vm.domain.dmType.identifierValidate" />
+                                    {{vm.vari[0].IDENTIFIER}}
+                                </label>
+                                <label>
+                                    <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                        ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                                        ng-change="vm.domain.setEditedDMType('titleValidate', vm.domain.dmType.titleValidate);"
+                                        ng-model="vm.domain.dmType.titleValidate" />
+                                    {{vm.vari[0].TITLE}}
+                                </label>
+                                <label>
+                                    <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                        ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                                        ng-change="vm.domain.setEditedDMType('referencedocValidate', vm.domain.dmType.referencedocValidate);"
+                                        ng-model="vm.domain.dmType.referencedocValidate" />
+                                    {{vm.vari[0].REFERENCE_DOCUMENT}}
+                                </label>
+                                <label>
+
+                                    <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                        ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                                        ng-change="vm.domain.setEditedDMType('documentrevValidate', vm.domain.dmType.documentrevValidate);"
+                                        ng-model="vm.domain.dmType.documentrevValidate" />
+                                    {{vm.vari[0].DOCUMENT_REVISION}}
+                                </label>
+
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+</div>
+
+<!-- Warning Modal -->
+<div class="modal fade" id="moduleCodeUsageWarningMess" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"
+                    ng-click="vm.preventWarningMessageClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

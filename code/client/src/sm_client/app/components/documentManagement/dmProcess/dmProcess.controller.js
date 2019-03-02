@@ -1,4 +1,4 @@
-// LINT_TAG EB18A7B094F1343DB2E7CD03F25815512FF17E70BFB35DF2D8F6E41DA94B724
+// LINT_TAG CC99C3F5B2A8717D293ED7A31319062002D66B89F6035E2E89FA86C436EAC0D
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
@@ -14,6 +14,7 @@ class dmProcessController extends documentManagementController {
         this.domain = documentManagementdomain;
         this.dataService = dataService;
         this.$compile = $compile;
+        this.$state = $state;
         this.Scope = $scope;
         this.timeout = $timeout;
         this.name = name;
@@ -21,10 +22,10 @@ class dmProcessController extends documentManagementController {
         this.noAction = () => { angular.element('#warningMessYesNoDm').modal('hide'); };
         this.okAction = () => { angular.element('#warningMessDm').modal('hide'); };
         this.focusId = null;
-        this.departmentListGridContainer = 'departmentListGridContainer'
+        this.dmTypeListGridContainer = 'dmTypeListGridContainer'
         // for getting dmType
-        this.departmentListGridConfig = this.getDepartmentListGridConfig();
-        this.departmentListGridData = [];
+        this.dmTypeListGridConfig = this.getDmTypeListGridConfig();
+        this.dmTypeListGridData = [];
         this.findDmTypeCodes();
         this.inputElem = null;
         let self = this;
@@ -38,7 +39,7 @@ class dmProcessController extends documentManagementController {
     }
 
     findDmTypeCodes () {
-        this.departmentListGridData = [];
+        this.dmTypeListGridData = [];
         let params ={
             businessUnit: this.userData.businessUnit,
         }
@@ -50,13 +51,13 @@ class dmProcessController extends documentManagementController {
                 angular.element('#warningMessDm').modal('show');
             }
             else{
-                this.departmentListGridData = data.data.dmTypeList;
-                this.isOKDisabled = (!this.departmentListGridData || (this.departmentListGridData.length == 0));
+                this.dmTypeListGridData = data.data.dmTypeList;
+                this.isOKDisabled = (!this.dmTypeListGridData || (this.dmTypeListGridData.length == 0));
             }
         });
     }
 
-    getDepartmentListGridConfig() {
+    getDmTypeListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getDepartmentListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
@@ -69,7 +70,7 @@ class dmProcessController extends documentManagementController {
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
             superOnContentReady(e); 
-            var dataGrid = getGridInstance(this.departmentListGridContainer);
+            var dataGrid = getGridInstance(this.dmTypeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
@@ -128,7 +129,7 @@ class dmProcessController extends documentManagementController {
     dmTypeSelectOkClick() {
         this.domain.dmData.dmRecord = {};
         angular.element( '#DmTypeSelect' ).modal( 'hide' );
-        let dataGrid = getGridInstance(this.departmentListGridContainer);
+        let dataGrid = getGridInstance(this.dmTypeListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         this.createDm.dmTypeCode = selectedRows[0].dmTypeCode;
         this.createDm.type = selectedRows[0];
@@ -344,8 +345,45 @@ class dmProcessController extends documentManagementController {
         this.createUpdated = false;
     }
 
-    createDmDocument(){
+    submitMultipleRecords(){
+        let params =  {
+            attachmentList: this.attachedDocuments,
+            dmType: this.createDm.dmTypeCode,
+            docRev: this.createDm.docRev,
+            documentRevision: this.createDm.documentRevision
+        }
+        this.dataService.saveMultipleDmDocuments(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = this.vari[0].data.message;
+                angular.element("#warningMessDm").modal("show");
+            } else {
 
+            }
+        });
+    }
+
+    createDmDocument(){
+        this.domain.setDefaults(this.userData, this.createDm, this.documentNames[0]);
+        this.domain.saveDataDisable = false;
+        if(this.createDm.type.autoSaveDoc === "T"){
+            let params = angular.copy(this.domain.dmData.dmRecord);
+            this.dataService.saveOrUpdateDmDocument(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = this.vari[0].data.message;
+                    angular.element("#warningMessDm").modal("show");
+                } else if(data.data.dmDocument) {
+                    this.domain.dmData.dmRecord = data.data.dmDocument;
+                    this.domain.dmData.keyword = data.data.dmDocumentToKeywordList ;
+                    this.domain.createNewDisable = false;
+                    this.domain.deleteDisable = false;
+                    this.domain.saveDataDisable = true;
+                    this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+                }
+            });
+        } else {
+            this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+        }
+        
     }
 
     getDmAttachGridConfig() {
@@ -451,11 +489,6 @@ class dmProcessController extends documentManagementController {
             this.loginIdFindForm = "owner";
         }
     }
-
-    submitMultipleRecords(){
-
-    }
-
    
 }
 

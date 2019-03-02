@@ -1,4 +1,4 @@
-// LINT_TAG E99079E7E31C5E53A9C353C250EB8271F2A8CA0953AD22BF3A3964D41BFE2098
+// LINT_TAG B45E481EF88CB8F550F2834C534FE5C0AADFFA6226F80CE7667361E9611B33C8
 'use strict';
 import $log from 'hlog';
 import DmTypeController from '../dmType.controller';
@@ -36,14 +36,14 @@ class DmTypeIntegrationController extends DmTypeController {
         } );
     }
 
-        manageScreenAccess(){
-            this.screenIsViewOnly = this.domain.screenIsViewOnly;
-            this.gridCanEdit = !this.isScreenReadOnlyGrid;
-            if(this.userData.businessUnit != this.domain.dmType.businessUnit){
-                this.screenIsViewOnly = true;
-                this.gridCanEdit = !this.screenIsViewOnly
-            }
+    manageScreenAccess(){
+        this.screenIsViewOnly = this.domain.screenIsViewOnly;
+        this.gridCanEdit = !this.isScreenReadOnlyGrid;
+        if(this.userData.businessUnit != this.domain.dmType.businessUnit){
+            this.screenIsViewOnly = true;
+            this.gridCanEdit = !this.screenIsViewOnly
         }
+    }
 
     useSerialFromSnEdit(val){
         this.domain.setEditedNcType('useSerialFromSn', val);

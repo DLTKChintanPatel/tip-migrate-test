@@ -1,4 +1,4 @@
-// LINT_TAG CAB2014BDBDB1B7F14151970BE0E679A4AC1263942B81BB37A018A0C64DBBCC0
+// LINT_TAG F1FB80F5609A8E49F4F29E9FBFCC08E522D752504C06212D23410FC85EB31AF3
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -571,7 +571,13 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         };
 
         gridConfig.stateStoring = initGridStateStoring( this, this.RICriteriaGridContainer, this.RICriteriaGenericName );
-        gridConfig.onToolbarPreparing = (e) => getToolBarConfig(e, this, this.gridContainer, this.RICriteriaGenericName, this.gridConfigList, this.vari[0]);
+        gridConfig.onToolbarPreparing = (e) => getToolBarConfig(
+            e, 
+            this, 
+            this.RICriteriaGridContainer, 
+            this.RICriteriaGenericName, 
+            this.gridConfigList, 
+            this.vari[0]);
         
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
