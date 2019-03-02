@@ -12,13 +12,16 @@ import fromCustomer from "./fromCustomer/fromCustomer";
 import fromSupplier from "./fromSupplier/fromSupplier";
 import treeList from "../../../../treeList/treeList";
 import 'angular-ui-sortable';
+import loginIdFindForm from '../../../../common/loginIdFindForm/loginIdFindForm';
+
 let checkInTransaction = angular.module('gtcheckintransaction', [
         'ui.router',
         'ui.bootstrap',
         messageDialogBox.name,
         treeList.name,
         fromCustomer.name,
-        fromSupplier.name
+        fromSupplier.name,
+        loginIdFindForm.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

@@ -6,6 +6,7 @@ import TreeListController from "../../../../treeList/treeList.controller";
 import {
     getTreeListInstance
 } from "../../../../treeList/treeList.controller";
+import {openLoginIdFindForm} from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class CheckInTransactionController extends ComponentController {
     constructor(name, checkInTransactionService, dataService, $state, checkInTransactionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -27,6 +28,28 @@ class CheckInTransactionController extends ComponentController {
         }
 
         let self = this;
+
+        if(this.userData.gtData.gtAccessMap.GTfrmCheckInCustomer233 && this.userData.gtData.gtAccessMap.GTfrmCheckInCustomer233.accessType == 'E'){
+            this.customerTabIsDisabled = false;
+        } else{
+            this.customerTabIsDisabled = true;
+        }
+        if(this.userData.gtData.gtAccessMap.GTfrmCheckInEmp233 && this.userData.gtData.gtAccessMap.GTfrmCheckInEmp233.accessType == 'E'){
+            this.employeeTabIsDisabled = false;
+        } else{
+            this.employeeTabIsDisabled = true;
+        }
+        if(this.userData.gtData.gtAccessMap.GTfrmCheckInSupplier233 && this.userData.gtData.gtAccessMap.GTfrmCheckInSupplier233.accessType == 'E'){
+            this.supplierTabIsDisabled = false;
+        } else{
+            this.supplierTabIsDisabled = true;
+        }
+        if(this.userData.gtData.gtAccessMap.GTfrmTransferInEmp233 && this.userData.gtData.gtAccessMap.GTfrmTransferInEmp233.accessType == 'E'){
+            this.transferTabIsDisabled = false;
+        } else{
+            this.transferTabIsDisabled = true;
+        }
+
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
@@ -252,6 +275,18 @@ class CheckInTransactionController extends ComponentController {
         this.selectedRows = [];
         this.currentSelectedKey = null;
         this.generateTree();
+    }
+
+    showLoginIdFindForm(){
+        angular.element("#loginIdQuery").modal('show');
+        openLoginIdFindForm(this, false);
+    }
+
+    loginIdFindFormGridClickOK(selectedRows){
+        this.header = {
+            ...selectedRows[0]
+        }
+        angular.element("#loginIdQuery").modal('hide');
     }
 
     recordIsEdited() {

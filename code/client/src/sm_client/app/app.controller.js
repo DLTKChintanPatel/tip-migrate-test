@@ -2947,6 +2947,7 @@ class AppController extends ComponentController {
                                         // "accessType": this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 ? this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType : "N"
                                     },
                                     {
+                                        // "isVisible": this.userCanViewPageForGt('GTfrmTransferInEmp233'),
                                         "isVisible": true,
                                         "name": lang.TRANSACTION_IN,
                                         "url": "app.gtcheckintransaction",
