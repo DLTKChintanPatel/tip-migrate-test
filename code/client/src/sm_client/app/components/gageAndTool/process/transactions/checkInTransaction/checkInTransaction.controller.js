@@ -1,9 +1,11 @@
-// LINT_TAG 1507F59FE52A93FA8EC4306D79642BDD8997488BEDDC9559B7690EA2A523CA3
+// LINT_TAG 4C8518B06D3DE03F8D6BD4E0D9311CD7F349EFD570635E097B7D60D42A388D82
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
 import TreeListController from "../../../../treeList/treeList.controller";
-import {getTreeListInstance} from "../../../../treeList/treeList.controller";
+import {
+    getTreeListInstance
+} from "../../../../treeList/treeList.controller";
 
 class CheckInTransactionController extends ComponentController {
     constructor(name, checkInTransactionService, dataService, $state, checkInTransactionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -61,6 +63,16 @@ class CheckInTransactionController extends ComponentController {
         });
     }
 
+    valueChanged(){
+        this.domain.recordEdited = true;
+    }
+
+    cancelChanges() {
+        this.domain.recordEdited = false;
+        let treeList = getTreeListInstance(this.treeListContainer);
+        this.currentSelectedRecord = angular.copy(treeList.getNodeByKey(this.currentSelectedKey).data);
+    }
+
     getTreeListConfig() {
         let treeListConfig = new TreeListController().getGridDefaultConfig();
         treeListConfig.keyExpr = 'toolNum';
@@ -75,6 +87,13 @@ class CheckInTransactionController extends ComponentController {
         treeListConfig.onSelectionChanged = (event) => {
             let selectedRowKeys = event.selectedRowKeys;
             let selectedRows = [];
+            if (this.checkSameSelectedRows(selectedRowKeys)) {
+                return;
+            }
+            if (this.domain.recordEdited) {
+                this.selectTreeListRows(this.selectedRows);
+                return;
+            }
             this.clearVisitedList();
             selectedRowKeys.forEach(node => {
                 this.selectRowsRecursively(node, selectedRows);
@@ -91,10 +110,16 @@ class CheckInTransactionController extends ComponentController {
             });
         };
         treeListConfig.onRowClick = (row) => {
-            this.currentSelectedKey = row.data.toolNum;
-            this.currentSelectedRecord = row.data;
+            if (!this.domain.recordEdited) {
+                this.currentSelectedKey = row.data.toolNum;
+                this.currentSelectedRecord = angular.copy(row.data);
+            }
         };
         return treeListConfig;
+    }
+
+    checkSameSelectedRows(gridSelectedRows) {
+        return angular.equals(gridSelectedRows.sort(), this.selectedRows.map(row => row.toolNum).sort());
     }
 
     selectTreeListRows(list) {
@@ -132,7 +157,7 @@ class CheckInTransactionController extends ComponentController {
         let treeList = getTreeListInstance(this.treeListContainer);
         treeList.selectRowsByIndexes(index);
         this.currentSelectedKey = treeList.getKeyByRowIndex(index);
-        this.currentSelectedRecord = treeList.getNodeByKey(this.currentSelectedKey).data;
+        this.currentSelectedRecord = angular.copy(treeList.getNodeByKey(this.currentSelectedKey).data);
     }
 
     firstRecord() {
@@ -157,8 +182,14 @@ class CheckInTransactionController extends ComponentController {
         this.navigateGrid(index);
     }
 
+    allowSaveOrCancel() {
+        return this.domain.recordEdited;
+    }
+
     allowNext() {
-        if (this.currentSelectedKey) {
+        if(this.domain.recordEdited){
+            return false;
+        } else if (this.currentSelectedKey) {
             let treeList = getTreeListInstance(this.treeListContainer);
             let index = treeList.getRowIndexByKey(this.currentSelectedKey);
             if (index == -1) {
@@ -174,7 +205,9 @@ class CheckInTransactionController extends ComponentController {
     }
 
     allowPrev() {
-        if (this.currentSelectedKey) {
+        if(this.domain.recordEdited){
+            return false;
+        } else if (this.currentSelectedKey) {
             let treeList = getTreeListInstance(this.treeListContainer);
             let index = treeList.getRowIndexByKey(this.currentSelectedKey);
             if (index == -1) {
@@ -190,7 +223,9 @@ class CheckInTransactionController extends ComponentController {
     }
 
     canDeleteTransaction() {
-        if (this.selectedRows.length == 0) {
+        if (this.domain.recordEdited) {
+            return false;
+        } else if (this.selectedRows.length == 0) {
             return false;
         } else if (this.canCheckInPartialTransaction()) {
             return true;
@@ -243,16 +278,16 @@ class CheckInTransactionController extends ComponentController {
     }
 
     showModal(id) {
-        if(!id) return;
-        if(!id.includes('#')){
+        if (!id) return;
+        if (!id.includes('#')) {
             id = '#' + id;
         }
         angular.element(id).modal('show');
     }
 
     hideModal(id) {
-        if(!id) return;
-        if(!id.includes('#')){
+        if (!id) return;
+        if (!id.includes('#')) {
             id = '#' + id;
         }
         angular.element(id).modal('hide');

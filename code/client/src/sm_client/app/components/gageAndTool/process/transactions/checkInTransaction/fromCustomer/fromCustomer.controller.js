@@ -1,4 +1,4 @@
-// LINT_TAG C02F247364DFF62EF6E7C47128FFDF3D08924098C8FCBA750F0AA523B92DA035
+// LINT_TAG 2C872886221A0BB3962DB1F88C82766A7F1A6805F0004F5200F10948C46A9E1B
 'use strict';
 import CheckInTransactionController from '../checkInTransaction.controller';
 import TreeListController from "../../../../../treeList/treeList.controller";
@@ -31,6 +31,22 @@ class FromCustomerController extends CheckInTransactionController {
         this.treeListConfig = this.getTreeListConfig();
     }
 
+    saveChanges() {
+        let treeList = getTreeListInstance(this.treeListContainer);
+        let gridRow = treeList.getNodeByKey(this.currentSelectedKey).data;
+        gridRow.owningOrganization = this.currentSelectedRecord.owningOrganization;
+        gridRow.owningContract = this.currentSelectedRecord.owningContract;
+        gridRow.programCode = this.currentSelectedRecord.programCode;
+        gridRow.receivingDocument = this.currentSelectedRecord.receivingDocument;
+        gridRow.contractAuthDoc = this.currentSelectedRecord.contractAuthDoc;
+        gridRow.location = this.currentSelectedRecord.location;
+        gridRow.contractAuthDate = this.currentSelectedRecord.contractAuthDate;
+        gridRow.contractPostDate = this.currentSelectedRecord.contractPostDate;
+        gridRow.calDueDate = this.currentSelectedRecord.calDueDate;
+        super.cancelChanges();
+    }
+
+
     openCustomerFindForm() {
         this.showModal('customerQuery');
         openCustomerFindForm(this);
@@ -49,6 +65,7 @@ class FromCustomerController extends CheckInTransactionController {
     
     contractFindFormGridClickOK(data) {
         this.currentSelectedRecord.owningContract = data[0].contract;
+        this.valueChanged();
         this.hideModal('contractQuery');
     }
 
@@ -59,6 +76,7 @@ class FromCustomerController extends CheckInTransactionController {
     
     stockRoomLocFindFormGridClickOK(data) {
         this.currentSelectedRecord.location = data[0].location;
+        this.valueChanged();
         this.hideModal('stockRoomFamilyQuery');
     }
 
