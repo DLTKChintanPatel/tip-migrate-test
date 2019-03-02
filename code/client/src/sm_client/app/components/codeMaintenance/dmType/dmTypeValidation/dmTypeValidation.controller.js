@@ -1,4 +1,4 @@
-// LINT_TAG E74446612E82195B8E8FB604D31D39F48D955F2D79883BCB6CA68C572E30B34
+// LINT_TAG FFDA3DE8835A26EE19CD506EC9D2241B25FD780836D76D7AD167164278D9A557
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -12,8 +12,9 @@ class dmTypeValidationController extends dmTypeController {
         this.domain = dmtypedomain;
         this.dmTypeValidationService = dmTypeValidationService;
         this.validationTypes = ['O','L','V', 'N', 'D'];
-        this.nmpOptions = ['N','M','P'];
-        this.cdbOptions = ['C','D','B'];
+        this.partNumTypes = ['O','L','V'];
+        this.priorityRatingTypes = ['O','L','V'];
+        this.codeTypes = ['O','L','V','N'];
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.manageScreenAccess();

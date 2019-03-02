@@ -1,4 +1,4 @@
-// LINT_TAG BAB6FF379E83AEB719F0AA2ED6F3CE57C65EE7B7748769025C862CC3A26FE764
+// LINT_TAG 77C9219EFE2D42F6EA3FE7FE493743ABB1631545D62EF0C8D47B41848136CA6C
 'use strict';
 import $log from 'hlog';
 import DmTypeController from '../dmType.controller'
@@ -17,6 +17,7 @@ class DmTypeActivationController extends DmTypeController {
         this.frequencyNumberStatus = true;
         //this.manageScreenAccess();
         this.frequencyTypeList = ["", "D", "W", "M", "Y"];
+        this.allowTypeList = ["", "N", "P", "M"];
         let self = this;
 
         $scope.$on('LANGUAGE_READY', function () {

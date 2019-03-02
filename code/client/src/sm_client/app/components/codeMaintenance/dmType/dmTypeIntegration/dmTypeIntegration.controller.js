@@ -1,4 +1,4 @@
-// LINT_TAG B45E481EF88CB8F550F2834C534FE5C0AADFFA6226F80CE7667361E9611B33C8
+// LINT_TAG 603406445A811AE5DE1AB747B0738AFC38F6D0C09152ADDB77BFC1B1CE218194
 'use strict';
 import $log from 'hlog';
 import DmTypeController from '../dmType.controller';
@@ -13,8 +13,7 @@ class DmTypeIntegrationController extends DmTypeController {
         this.dmTypeIntegrationModuleService = dmTypeIntegrationModuleService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.nmpOptions = ['N','M','P'];
-        this.statusOptions = ['NEW','SPR','WCA','WPD','WD','WA','WCL'];
+        this.nmpOptions = ['O','A','R','P'];
         //this.manageScreenAccess();
 
         let self = this;
