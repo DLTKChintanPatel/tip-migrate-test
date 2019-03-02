@@ -1,4 +1,4 @@
-// LINT_TAG D0A44F31A9880566A31B398926980998E100803FA2B17B1761FE06752D0FAD0B
+// LINT_TAG 9ADFC4A93D72B5D93B45BBBB747D9A8A39E12A7CB3A02852F744F7646F977036
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -134,7 +134,7 @@ class SFEQueryPopupController extends ComponentController {
                 for (let item of self.setupWO.fields) {
                     let newc = {
                         "id": item.id,
-                        "name": self.lang[item.displayKey],
+                        "name": self.getVariMessage(item.displayKey),
                         "group": self.lang[item.groupingKey],
                         "opGroup": item.qOpGroupName
                     };
@@ -163,7 +163,7 @@ class SFEQueryPopupController extends ComponentController {
                                 "id": choice.id
                             }
                             if (choice.name && choice.name.length > 0) {
-                                newSelect.name = self.lang[choice.name];
+                                newSelect.name = self.getVariMessage(choice.name);
                             } else {
                                 newSelect.name = choice.id;
                             }
@@ -182,7 +182,7 @@ class SFEQueryPopupController extends ComponentController {
                 for (let item of self.setupTI.fields) {
                     let newc = {
                         "id": item.id,
-                        "name": self.lang[item.displayKey],
+                        "name": self.getVariMessage(item.displayKey),
                         "group": self.lang[item.groupingKey],
                         "opGroup": item.qOpGroupName
                     };
@@ -211,7 +211,7 @@ class SFEQueryPopupController extends ComponentController {
                                 "id": choice.id
                             }
                             if (choice.name && choice.name.length > 0) {
-                                newSelect.name = self.lang[choice.name];
+                                newSelect.name = self.getVariMessage(choice.name);
                             } else {
                                 newSelect.name = choice.id;
                             }
@@ -358,7 +358,7 @@ class SFEQueryPopupController extends ComponentController {
             console.log('some error while validating query builder');
         }
         if (!isValid) {
-            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
+            this.warningMessage = this.vari[0].ENTER_REQUIRED_FIELDS
             angular.element('#qpWarningMess').modal('show');
             return;
         }
@@ -771,7 +771,9 @@ class SFEQueryPopupController extends ComponentController {
                         break;
                 }
                 criteriaField.ngClickEvent = (id) => { self.deleteCondition(id) };
-                if (item.criteriaValue) $log.info("criteriaField.length: " + item.criteriaValue.length);
+                if (item.criteriaValue) {
+                    $log.info("criteriaField.length: " + item.criteriaValue.length);
+                }
                 self.queryView.push(columnField);
                 self.queryView.push(operationField);
                 self.queryView.push(criteriaField);
@@ -811,7 +813,7 @@ class SFEQueryPopupController extends ComponentController {
         $log.info("clear");
         try {
             while (this.queryView.length)
-                this.deleteCondition(this.queryView[2].id);
+                {this.deleteCondition(this.queryView[2].id);}
         } catch (e) {
             // do nothing. this catch block is added so that the app doesnt break.
         }
@@ -952,17 +954,17 @@ class SFEQueryPopupController extends ComponentController {
 
                 if (!columnValue) {
                     isValid = false;
-                    break validate;
+                    break;
                 }
                 if (!operationValue) {
                     isValid = false;
-                    break validate;
+                    break;
                 }
                 let operation = this.getOpById(operationValue);
                 if (operation.valAllowed == "T") {
                     if (!criteriaValue || criteriaValue.length == 0) {
                         isValid = false;
-                        break validate;
+                        break;
                     }
                     switch (operation.valType) {
                         case "doublenumber":
@@ -1055,7 +1057,7 @@ class SFEQueryPopupController extends ComponentController {
             // this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
             // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
             // this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
+            this.warningMessage = this.vari[0].ENTER_REQUIRED_FIELDS
             angular.element('#qpWarningMess').modal('show');
         }
         return isValid;
