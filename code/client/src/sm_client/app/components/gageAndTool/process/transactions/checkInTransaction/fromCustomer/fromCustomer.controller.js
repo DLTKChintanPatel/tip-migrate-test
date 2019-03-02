@@ -1,4 +1,4 @@
-// LINT_TAG 2C872886221A0BB3962DB1F88C82766A7F1A6805F0004F5200F10948C46A9E1B
+// LINT_TAG 7FB2A0BA51F16DE930DE2AC275A6E2140DAE66CA6A4D8FA39B33D41EFE00BB66
 'use strict';
 import CheckInTransactionController from '../checkInTransaction.controller';
 import TreeListController from "../../../../../treeList/treeList.controller";
@@ -28,12 +28,12 @@ class FromCustomerController extends CheckInTransactionController {
         this.originalTreeListData = this.gtInFromCustomerService.getMockData();
         // TODO: convert date string to date type
         this.generateTree();
-        this.treeListConfig = this.getTreeListConfig();
+        this.treeListConfig = this.getTreeListConfig(this.gtInFromCustomerService.getTreeListColumns(this.vari[0]));
     }
 
     saveChanges() {
         let treeList = getTreeListInstance(this.treeListContainer);
-        let gridRow = treeList.getNodeByKey(this.currentSelectedKey).data;
+        let gridRow = treeList.getNodeByKey(this.currentSelectedKey).data; 
         gridRow.owningOrganization = this.currentSelectedRecord.owningOrganization;
         gridRow.owningContract = this.currentSelectedRecord.owningContract;
         gridRow.programCode = this.currentSelectedRecord.programCode;

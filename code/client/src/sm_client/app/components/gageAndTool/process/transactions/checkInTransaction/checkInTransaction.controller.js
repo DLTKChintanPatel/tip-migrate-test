@@ -1,4 +1,4 @@
-// LINT_TAG 4C8518B06D3DE03F8D6BD4E0D9311CD7F349EFD570635E097B7D60D42A388D82
+// LINT_TAG ECF544351685BED531B8B2100B06D047179865D0899FEB98554F85FEF53A629D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -19,7 +19,9 @@ class CheckInTransactionController extends ComponentController {
         this.checkInTransactionService = checkInTransactionService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
-        this.domain.gtPwAdmin = this.userData.gtData.gtPwadmin;
+        if (this.userData.gtData) {
+            this.domain.gtPwAdmin = this.userData.gtData.gtPwadmin;
+        }
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -73,10 +75,10 @@ class CheckInTransactionController extends ComponentController {
         this.currentSelectedRecord = angular.copy(treeList.getNodeByKey(this.currentSelectedKey).data);
     }
 
-    getTreeListConfig() {
+    getTreeListConfig(columns) {
         let treeListConfig = new TreeListController().getGridDefaultConfig();
         treeListConfig.keyExpr = 'toolNum';
-        treeListConfig.columns = this.gtInFromCustomerService.getTreeListColumns(this.vari[0]);
+        treeListConfig.columns = columns;
         treeListConfig.parentIdExpr = 'parentIdExpr';
         treeListConfig.selection = {
             mode: 'multiple',
