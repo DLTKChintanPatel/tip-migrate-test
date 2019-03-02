@@ -1347,9 +1347,19 @@ public void verifytierdata(String value, String suppliername, String tireHeaderN
 			int rowindex = getTableRowIndexs(id, tableHeader, partNumberHeaderName,expectedResult);
 			String rowheader="Selecting header #xpath=	//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]/td["+columncount+"]";
 			String commodropdown="Selecting from dropdown values in commodity#xpath=//div[@class='dx-scrollview-content']//div[text()='"+dropdown+"']";
+			if(isElementDisplayed(rowheader)) {
+				clickOn(rowheader);
+				clickOn(rowheader);
+				clickOn(commodropdown);
+			}
+			else {
+				WebElement element = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]/td["+columncount+"]"));
+				((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", element);
 			clickOn(rowheader);
 			clickOn(rowheader);
 			clickOn(commodropdown);
+			}
+			
 		}
 		catch(Exception e) {
 			testStepFailed("addDropdownandsupplierstatus");
