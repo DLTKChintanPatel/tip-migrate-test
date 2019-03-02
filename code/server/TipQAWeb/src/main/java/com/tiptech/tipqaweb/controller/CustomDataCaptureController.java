@@ -1,4 +1,4 @@
-// LINT_TAG D20CCD8E644388CFACF094049E711BC02A7E465D67AFD9B9DCBCFEEF9B49A997
+// LINT_TAG F8F80B3D3CBA04B8A93CEB19E2612331BE33C087DA56D6CF14AD0F694CA1F558
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,7 +70,7 @@ public class CustomDataCaptureController {
             if(request != null && request.validate()){
                 response = customDataCaptureService.updateRecordsToElementsRelation(request);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             response = new CustomElementActivationResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
