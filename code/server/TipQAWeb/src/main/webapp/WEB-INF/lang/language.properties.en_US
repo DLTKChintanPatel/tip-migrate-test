@@ -6862,9 +6862,9 @@ LOCK_THE_RELEASE_THE_SECONDARY_DOCUMENT_INSTEAD_OF_THE_PRIMARY_IF_IT_EXISTS_CHEC
 RELEASE_THE_SECONDARY_INSTEAD_OF_THE_PRIMARY_IF_THE_SECONDARY_EXISTS = Release the secondary instead of the primary if the secondary exists
 INETGRATION = Integration
 AUTO_LINK_ACQUIRED_DOCUMENT = Auto-Link Acquired Document
-A_AUDIT_MODULE = A - Audit Module
+A_AUDIT_MODULE = A-Audit Module
 R_RECEIVING_INSPECTION = R Receiving Inspection
-P_PO_PO_LINE  = P - PO/PO Line
+P_PO_PO_LINE  = P-PO/PO Line
 MODULE = Module
 IS_NC_BEING_USED_WITHIN_THIS_DM_TYPE = Is NC being used within this DM Type
 VOID_REVISION_REASSIGNMENT = Void / Revision / Reassignment Tab
@@ -9433,4 +9433,6 @@ NO_SECONDARY_DOCUMENT_ASSOICATED_WARN = No Secondary Document has been assoicate
 NO_SECONDARY_DOCUMENT_ASSOICATED_PRVT = No Secondary document has been associated.
 ONE_OR_MORE_CHILD_DOC_REQ_PROCESS_WARN = One or more child documents are associated to this parent document that may require separate processing. Do you wish to continue?
 CHILD_DOCS_NOT_READY_FOR_RELEASE = The Following associated Child Documents: (%1%) are not ready for release. Please update these documents to a status of WR or REL, prior to releasing the parent.
-ALL_RECORDS_MUST_BE_APPROVED = All records must be marked as approved or NA before processingREQUIRE_THESE_FIELDS_TO_BE_FILLED_IN_BEFORE_PROCESSING_FROM_EVALUATION_IS_ALLOWED = Require these fields to be filled in before processing from Evaluation is Allowed
+REQUIRE_THESE_FIELDS_TO_BE_FILLED_IN_BEFORE_PROCESSING_FROM_EVALUATION_IS_ALLOWED = Require these fields to be filled in before processing from Evaluation is Allowed
+ALL_RECORDS_MUST_BE_APPROVED = All records must be marked as approved or NA before processing
+FAILED_TO_PROCESS_CHILD_DOCS = The Following associated Child Documents: (%1%) failed to process.ALL_RECORDS_MUST_BE_APPROVED = All records must be marked as approved or NA before processing
