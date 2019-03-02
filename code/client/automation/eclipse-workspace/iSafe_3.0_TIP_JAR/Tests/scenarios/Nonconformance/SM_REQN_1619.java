@@ -70,6 +70,7 @@ public class SM_REQN_1619 extends ApplicationKeywords {
 		
 		
 		
+		
 
 		if (accessControl.testFailure || nonconformance.testFailure) {
 			this.testFailure = true;
