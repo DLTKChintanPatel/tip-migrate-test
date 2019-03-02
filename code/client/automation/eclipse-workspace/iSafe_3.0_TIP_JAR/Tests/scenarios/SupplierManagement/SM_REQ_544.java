@@ -44,7 +44,9 @@ public class SM_REQ_544 extends ApplicationKeywords {
 		waitLoadingSpinExist();
 		clickOnTab("Part Status");
 		supplierManagement.navigatedTabCheck("Part Status");
+		supplierManagement.deleteDetailsinGrid();
 		partstatus.manipulation();
+	
 		accessControl.enterQueryDetailsofProjectAccess("Part Number", "MBUTESTPART");
 		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("partNumberQuery","Ok");

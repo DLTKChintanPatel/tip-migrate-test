@@ -153,7 +153,7 @@ public class NC_Type_Setup extends ApplicationKeywords{
 		}
 	}
 	
-	public void setLabelMandatoryVerifications(String table,String labelName,String iconName)
+	public void setLabelMandatoryVerifications(String table,String labelName)
 	{
 	try {
 

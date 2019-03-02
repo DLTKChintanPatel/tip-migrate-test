@@ -10,6 +10,7 @@ import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import pages.SupplierManagementModule.SupplierManagement;
 
 
 public class SM_REQN_1626 extends ApplicationKeywords {
@@ -19,6 +20,7 @@ public class SM_REQN_1626 extends ApplicationKeywords {
 	Setup setup;
 	Nonconformance nonConformance;
 	NC_Type_Setup ncSetup;
+	SupplierManagement sManagement;
 	
 	public SM_REQN_1626(BaseClass obj) {
 		super(obj);
@@ -32,8 +34,10 @@ public class SM_REQN_1626 extends ApplicationKeywords {
 		setup = new Setup(obj); 
 		ncSetup = new NC_Type_Setup(obj);
 		nonConformance =new Nonconformance(obj);
+		sManagement = new SupplierManagement(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
+		
 		
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("LogIn Id");
@@ -58,9 +62,32 @@ public class SM_REQN_1626 extends ApplicationKeywords {
 		ncSetup.typeInputLabel("Drawing Number", "StandardView", "123");
 		ncSetup.typeInputLabel("Lot", "QuantityView", "1");
 		ncSetup.typeInputLabel("Nonconforming", "QuantityView", "2");//Work Order
-		ncSetup.typeInputLabel("Work Order", "QuantityView", "2");//ncPageContainer
+		ncSetup.typeInputLabel("Work Order", "QuantityView", "05.01.1.2");//ncPageContainer
 		clickOnConfigurationButton("Save", "ncPageContainer");
 		nonConformance.selectAlertPopUp("tracebility", "Save");
+		sManagement.navigatedTabCheckv2("Discrepancy");
+		ncSetup.labelDropdownSelection("Process Code", "GeneralView", 1);
+		ncSetup.labelDropdownSelection("Predisposition", "GeneralView", 1);
+		ncSetup.typeInputLabel("Quantity", "GeneralView", "1");
+		ncSetup.typeInputLabel("Nonconformance Description", "StandardView", "Automation Testing");	
+		clickOnButton("Process");
+		nonConformance.getTextNc("SPR");
+		ncSetup.setLabelMandatoryVerifications("GeneralView", "Process Code");
+		nonConformance.getTextNc("WCA");
+		clickOnButton("Process");
+		nonConformance.getTextNc("WPD");
+		ncSetup.setLabelMandatoryVerifications("GeneralView", "Process Code");
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
 		
 		
 		

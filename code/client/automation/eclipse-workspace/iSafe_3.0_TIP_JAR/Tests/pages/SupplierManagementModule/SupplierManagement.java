@@ -1345,7 +1345,7 @@ public void verifytierdata(String value, String suppliername, String tireHeaderN
 			String table = "Table#xpath=//div[@id='"+id+"']";
 			int columncount = getTableColumnIndexs(id, table, tableHeader, headerName);
 			int rowindex = getTableRowIndexs(id, tableHeader, partNumberHeaderName,expectedResult);
-			String rowheader="Selecting header #xpath=	//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]/td["+columncount+"]";
+			String rowheader="Selecting header #xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]/td["+columncount+"]";
 			String commodropdown="Selecting from dropdown values in commodity#xpath=//div[@class='dx-scrollview-content']//div[text()='"+dropdown+"']";
 			if(isElementDisplayed(rowheader)) {
 				clickOn(rowheader);
@@ -1428,13 +1428,12 @@ public void associatesubtierscheck(String Value) {
 					}
 				}
 			}
-
 			waitTime(5);
 
 		}
 		catch(Exception e)
 		{
-			e.printStackTrace();
+			//e.printStackTrace();
 //			testStepFailed("Failed to select Yes/No");		
 			}
 	}
@@ -1544,6 +1543,7 @@ public void associatesubtierscheck(String Value) {
 
 	public void deleteDetailsinGrid()
 	{
+		testStepInfo("Mass Deletion ");
 		List<WebElement> element = driver.findElements(By.xpath("//tr[@class='dx-row dx-data-row dx-column-lines dx-selection']"));
 		int gridValuesize  = element.size();
 		int elementsize = 0;
@@ -1559,14 +1559,12 @@ public void associatesubtierscheck(String Value) {
 			clickOn(multicheck);
 			List<WebElement> element1 = driver.findElements(By.xpath("//div[@id='SMPartStatusParentId']//tbody[@role='presentation']//span[@class='dx-checkbox-icon']"));	
 			elementsize = element1.size();
-			String actualheaderName;
-			String exceptedHeaderName;
 		}
 		insertOrDeleteButton("minus");
-		for(int j= 1 ; j<elementsize;j++)
+		for(int j= 0 ; j<elementsize-1;j++)
 		{
 			deleteYesNo("Yes");
-			waitTime(5);
+			waitTime(3);
 
 		}
 
