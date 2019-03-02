@@ -1,5 +1,10 @@
 package pages.NonconformanceModule.Nonconformance;
 
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+
+import com.sun.org.apache.bcel.internal.generic.Select;
+
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 
@@ -138,7 +143,8 @@ public class NC_Type_Setup extends ApplicationKeywords{
 	public void typeInputLabel(String labelName , String uisortableValue , String inputValue)
 	{
 		try {
-			String inputField = ""+labelName+" #xpath=//div[@ui-sortable='vm.sortableOptions"+uisortableValue+"']//following-sibling::label[text()='"+labelName+"']/parent::div/input";
+			String inputField = ""+labelName+" #xpath=//div[@ui-sortable='vm.sortableOptions"+uisortableValue+"']//following-sibling::label[text()='"+labelName+"']/parent::div/input |//div[@ui-sortable='vm.sortableOptions"+uisortableValue+"']//following-sibling::label[text()='"+labelName+"']/parent::div/textarea";
+			System.out.println("Input Field");
 			typeIn(inputField, ""+inputValue+"");	
 		}
 		catch (Exception e) {
@@ -146,7 +152,38 @@ public class NC_Type_Setup extends ApplicationKeywords{
 			// TODO: handle exception
 		}
 	}
+	
+	public void setLabelMandatoryVerifications(String table,String labelName)
+	{
+	try {
 
+		String labelCheck = ""+labelName+"+ check #xpath=//div[@ui-sortable='vm.sortableOptions"+table+"']//following-sibling::label[text()='"+labelName+"']/parent::div/span[@class='required']";
+		if(isElementPresent(labelCheck))
+		{
+			testStepPassed(""+labelName+" is Mandatory as Excepted");
+		}
+		else
+		{
+			testStepFailed("Label is not Mandatory");
+		}
+	}
+	catch (Exception e) {
+		// TODO: handle exception
+		testStepFailed("Fails to check Mandatory Fields");
+	}
+	}
+
+public void labelDropdownSelection(String labelName , String uisortableValue,int dropdownIndex)
+{
+	try {
+		WebElement dropDown = driver.findElement(By.xpath("//div[@ui-sortable='vm.sortableOptions"+uisortableValue+"']//following-sibling::label[text()='"+labelName+"']/parent::div//select"));
+		org.openqa.selenium.support.ui.Select dropDownValue  = new org.openqa.selenium.support.ui.Select(dropDown);
+		dropDownValue.selectByIndex(dropdownIndex);
+		testStepPassed("Dropdown Value Selected");
+	} catch (Exception e) {
+		testStepFailed("Failed to select DropDownvalue in "+labelName);
+	}
+}
 	public void ClickYesorNo(String value)
 	{
 		String status = "#xpath=//div[@id='warnOnUnSavedData']//button/div[text()='"+value+"']";
@@ -205,6 +242,23 @@ public class NC_Type_Setup extends ApplicationKeywords{
 		}
 	}
 
+	public void verifyinputFieldData(String labelName , String uisortableValue , String inputValue)
+	{
+		try {
+			String inputField = ""+labelName+" #xpath=//div[@ui-sortable='vm.sortableOptions"+uisortableValue+"']//following-sibling::label[text()='"+labelName+"']/parent::div/input |//div[@ui-sortable='vm.sortableOptions"+uisortableValue+"']//following-sibling::label[text()='"+labelName+"']/parent::div/textarea";
+			String fieldValue = findWebElement(inputField).getAttribute("value");
+			if(fieldValue.equalsIgnoreCase(inputValue)){
+				testStepPassed(""+fieldValue+" is Displayed in "+labelName+"");
+			}
+			else {
+				testStepFailed(""+fieldValue+" is not Displayed in "+labelName+"");
+			}
+		}
+		catch (Exception e) {
+			testStepFailed("Failed to Enter the Value in the Input Field");
+			// TODO: handle exception
+		}
+	}
 
 }
 
