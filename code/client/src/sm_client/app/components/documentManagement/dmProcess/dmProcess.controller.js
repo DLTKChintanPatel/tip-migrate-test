@@ -1,4 +1,4 @@
-// LINT_TAG CC99C3F5B2A8717D293ED7A31319062002D66B89F6035E2E89FA86C436EAC0D
+// LINT_TAG 6BA2B9B3BC27A6DF83B9392C55114604E3837C8483CB0C5F81E4EB983A70DCEC
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
@@ -22,6 +22,7 @@ class dmProcessController extends documentManagementController {
         this.noAction = () => { angular.element('#warningMessYesNoDm').modal('hide'); };
         this.okAction = () => { angular.element('#warningMessDm').modal('hide'); };
         this.focusId = null;
+        this.dmProcessValid = {};
         this.dmTypeListGridContainer = 'dmTypeListGridContainer'
         // for getting dmType
         this.dmTypeListGridConfig = this.getDmTypeListGridConfig();
@@ -488,6 +489,120 @@ class dmProcessController extends documentManagementController {
             angular.element( '#loginIdQuery' ).modal( 'show' );
             this.loginIdFindForm = "owner";
         }
+    }
+
+    processDm(){
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            dmsn: this.domain.dmData.dmRecord.dmsn,
+            dmStatus: this.domain.dmData.dmRecord.dmStatus,
+            byPassSecondary: this.dmProcessValid.byPassSecondary,
+            byPassParent: this.dmProcessValid.byPassParent
+        };
+        this.dataService.documentProcessToNextStatus(params).then(data => {
+            if (data.data.message) {
+                if(data.data.message == "NO_SECONDARY_DOCUMENT_ASSOICATED_PRVT"){
+                    this.warningMessage = this.vari[0].NO_SECONDARY_DOCUMENT_ASSOICATED_PRVT;
+                    angular.element("#warningMessDm").modal("show");
+                } else if (data.data.message == "NO_SECONDARY_DOCUMENT_ASSOICATED_WARN") {
+                    this.warningMessage = this.vari[0].NO_SECONDARY_DOCUMENT_ASSOICATED_WARN;
+                    //bypass secondary warning and reprocess
+                    this.yesAction = () => { angular.element('#warningMessYesNoDm').modal('hide'); 
+                                             this.dmProcessValid.byPassSecondary = true;
+                                             this.processDm()};
+                    //cancel process
+                    this.noAction = () => { angular.element('#warningMessYesNoDm').modal('hide'); 
+                                            this.dmProcessValid = {};};
+                    angular.element("#warningMessYesNoDm").modal("show");
+                } else if (data.data.message == "ONE_OR_MORE_CHILD_DOC_REQ_PROCESS_WARN") {
+                    this.warningMessage = this.vari[0].ONE_OR_MORE_CHILD_DOC_REQ_PROCESS_WARN;
+                    //bypass secondary warning and reprocess
+                    this.yesAction = () => { angular.element('#warningMessYesNoDm').modal('hide'); 
+                                             this.dmProcessValid.byPassParent = true;
+                                             this.processDm()};
+                    //cancel process
+                    this.noAction = () => { angular.element('#warningMessYesNoDm').modal('hide'); 
+                                            this.dmProcessValid = {};};
+                    angular.element("#warningMessYesNoDm").modal("show");
+                } else if (data.data.message == "ALL_RECORDS_MUST_BE_APPROVED"){
+                    this.warningMessage = this.vari[0].ALL_RECORDS_MUST_BE_APPROVED;
+                    angular.element("#warningMessDm").modal("show");
+                } else if (data.data.message == "CHILD_DOCS_NOT_READY_FOR_RELEASE") {
+                    this.warningMessage = this.vari[0].CHILD_DOCS_NOT_READY_FOR_RELEASE;
+                    //fill in child docs
+                    let childDocsFailureList = [];
+                    for(var i=0;i<data.data.childDocsFailures.length;i++){
+                        childDocsFailureList.push(data.data.childDocsFailures[i].dmsn);
+                    }
+                    this.warningMessage = this.warningMessage.replace("%1%", childDocsFailureList);
+                    angular.element("#warningMessDm").modal("show");
+                } else {
+                    this.warningMessage = this.vari[0].data.message;
+                    angular.element("#warningMessDm").modal("show");
+                }
+                
+            } else {
+                this.dmProcessValid = {};
+                //set approvals if processing to WA
+                if(params.dmStatus == "WE"){
+                    this.domain.dmData.approvals = data.data.dmApprGroup;
+                }
+                //set new dmRecord
+                this.domain.dmData.dmRecord = angular.copy(data.data.dmDocument);
+
+                //reset domain copy
+                this.domain.makeDmCopy();
+
+                //show the failed children processed
+                if(data.data.childDocsFailures != null && data.data.childDocsFailures.length > 0){
+                    let childDocsFailureList = [];
+                    for(var i = 0;i < data.data.childDocsFailures.length; i++){
+                        childDocsFailureList.push(data.data.childDocsFailures[i].dmsn);
+                    }
+                    this.warningMessage = this.vari[0].FAILED_TO_PROCESS_CHILD_DOCS;
+                    this.warningMessage = this.warningMessage.replace("%1%", childDocsFailureList.toString());
+                    angular.element("#warningMessDm").modal("show");
+                }
+
+                if(params.dmStatus == "WE") {
+                    this.$state.go( 'app.documentmanagement.dmprocess.dmapprovals', {} );
+                } else if (params.dmStatus == "WA"){
+                    this.$state.go( 'app.documentmanagement.dmprocess.dmrelease', {} );
+                } else if (params.dmStatus == "WR"){
+                    this.$state.go( 'app.documentmanagement.dmprocess.dmreleaseddocument', {} );
+                }
+            }
+        });
+    }
+
+    processDisable(){
+        let disable = false;
+        if(this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly){
+            if(this.domain.dmData.dmRecord.dmStatus == "WE"){
+                if(!this.$state.current.name.includes("dmevaluation")){
+                    disable = true;
+                }
+            } else if (this.domain.dmData.dmRecord.dmStatus == "WA"){
+                if(!this.$state.current.name.includes("dmapprovals")){
+                    disable = true;
+                }
+                for(var i=0;i<this.domain.dmData.approvals.length;i++){
+                    if(this.domain.dmData.approvals[i].approvalStatus == null || this.domain.dmData.approvals[i].approvalStatus == ""){
+                        disable = true;
+                    }
+                }
+            } else if (this.domain.dmData.dmRecord.dmStatus == "WR"){
+                if(!this.$state.current.name.includes("dmrelease")){
+                    disable = true;
+                }
+            } else {
+                disable = true;
+            }
+        } else{
+            disable = true;
+        }
+
+        return disable;
     }
    
 }

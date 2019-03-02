@@ -1,4 +1,4 @@
-// LINT_TAG B7EFAC51D1FAF65CE8BAB199095ACC162C9ABDB60C71D77B1649CF55A36FC9C
+// LINT_TAG 34A42ACD6D24657A2007F02941C95BBDB3D39F620987C9D249A190A4E9C68767
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -17,14 +17,14 @@ class DmApprovalsController extends dmProcessController {
         this.$scope = $scope;
         this.$compile = $compile;
         this.dmApprovalsGridContainer = 'dmApprovalsGridContainer';
-        this.domain.setProcessEnabled(false);
+        //this.domain.setProcessEnabled(false);
         this.setIsStatusViewOnly(true);
         this.todayDate = new Date();
         this.parentScope = $scope.$parent.$parent.vm;
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         this.defaultContacts = [];
         if (this.userData.restrictSupplier) {
-            this.getDefaultContacts();
+            //this.getDefaultContacts();
         }
         this.dmApprovalsgridCanEdit = false;
 
@@ -91,30 +91,6 @@ class DmApprovalsController extends dmProcessController {
         this.activate();
     }
 
-    process() {
-        let params = {
-            'dmsn': this.domain.documentBean.dmsn,
-            'businessUnit': this.domain.documentBean.businessUnit,
-            'dmStatus': this.domain.documentBean.dmStatus
-        }
-        this.dataService.documentProcessToNextStatus(params)
-        .then( data => {
-            $log.info( 'Received: ', data );
-            if ( data.message ) {
-                this.$state.go( 'error', { "data": data.message } );
-            } else {
-                this.domain.setProcessEnabled(true);
-                this.domain.documentBean = data.data.dmDocument;
-                if (this.domain.documentBean.dmStatus === 'WA') {
-                    this.$state.go("app.documentmanagement.dmapprovals");
-                } else if (this.domain.documentBean.dmStatus === 'WR') {
-                    this.$state.go("app.documentmanagement.dmrelease");
-                } else if (this.domain.documentBean.dmStatus === 'REL'){
-                    this.$state.go("app.documentmanagement.dmrelease");
-                }
-            }
-        });
-    }
 
     activate() {
         super.activate();
@@ -130,16 +106,16 @@ class DmApprovalsController extends dmProcessController {
         //     this.commentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
         // }
         // this.addApprovalGrp = false;
-        this.applyMenuItemAccess();
+        //this.applyMenuItemAccess();
         // if ( this.caRecord && this.caRecord.casn > 0 ) {
         //     this.applyMenuItemAccess();
         //     this.loadCommentMemoText();
         //     super.lockCa( this.caRecord.casn );
         // }
-        if (this.domain.documentBean.dmsn) {
-            this.loadDmApprovalsGrid();
+       // if (this.domain.documentBean.dmsn) {
+            //this.loadDmApprovalsGrid();
             // this.commentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
-        }
+        //}
     }
 
     setIsStatusViewOnly(disabled) {
@@ -165,7 +141,7 @@ class DmApprovalsController extends dmProcessController {
 
     getApprovalsGridConfig(vari) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.dmApprovalsService.getApprovalsGridColumns(vari[0], this.$scope, this.$compile);
+        gridConfig.columns = this.getApprovalsGridColumns(vari[0], this.$scope, this.$compile);
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'
@@ -209,22 +185,54 @@ class DmApprovalsController extends dmProcessController {
         return gridConfig;
     }
 
-    loadDmApprovalsGrid() {
-        let param = {
-            "dmsn": this.domain.documentBean.dmsn,
-            "businessUnit": this.userData.businessUnit,
-        };
-        this.dmApprovalsGridData = this.dataService.getDmAppr(param)
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { "data": data.message });
-                } else {
-                    this.dmApprovalsGridData = data.data.dmApprList;
-                    this.getCurruntRevision(this.dmApprovalsGridData);
-                }
-            });
+    getApprovalsGridColumns(lang, $scope, $compile) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'docRev',
+                caption: lang.REVISION
+            },
+            {
+                alignment: 'center',
+                dataField: 'presp',
+                caption: lang.RESPONSIBLE_APPRO
+            },
+            {
+                alignment: 'center',
+                dataField: 'datetimeAppr',
+                caption: lang.TRANSACTION_COMPLETED
+            },
+            {
+                alignment: 'center',
+                dataField: 'approvedBy',
+                caption: lang.TRANSACTED_BY,
+            },
+            {
+                alignment: 'center',
+                dataField: 'approvalStatus',
+                caption: lang.APPROVAL_STATUS,
+            },
+
+        ];
+        return columns;
     }
+
+    // loadDmApprovalsGrid() {
+    //     let param = {
+    //         "dmsn": this.domain.documentBean.dmsn,
+    //         "businessUnit": this.userData.businessUnit,
+    //     };
+    //     this.dmApprovalsGridData = this.dataService.getDmAppr(param)
+    //         .then(data => {
+    //             $log.info('Received: ', data);
+    //             if (data.message) {
+    //                 this.$state.go('error', { "data": data.message });
+    //             } else {
+    //                 this.dmApprovalsGridData = data.data.dmApprList;
+    //                 this.getCurruntRevision(this.dmApprovalsGridData);
+    //             }
+    //         });
+    // }
 
     getCurruntRevision(data) {
         let revisions = [];
