@@ -9429,3 +9429,7 @@ DATE_TAKEN = Date Taken
 CONTRACT_AUTHORIZING_DOCUMENT = Contract Authorizing Document
 IS_DATE_CALIBRATION_COMPLETED_CHANGED = Is Date Calibration Completed Changed
 SUPPLIER_AUTHORIZING_DOCUMENT = Supplier Authorizing Document
+COMMENTS_CHECK_IN = Comments / Check In
+COMMENTS_CHECK_OUT = Comments / Check Out
+CANCEL_CHECK_IN = Cancel Check In
+NOTE_ONLY_ITEMS_WHICH_ARE_HIGHLIGHTED_SELECTED_ON_THE_GRID_WILL_BE_PROCESSED_AT_CHECK_OUT_OR_CHECK_IN = NOTE: Only Items Which are Highlighted (selected) on the Grid will be Processed at Check Out or Check In
