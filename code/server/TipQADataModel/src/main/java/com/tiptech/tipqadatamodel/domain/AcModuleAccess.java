@@ -1,6 +1,9 @@
-// LINT_TAG 8A84E085971717B6FF3605C25CB837FABD460E3E30D1ADBDA7AC70ECD278F4B
+// LINT_TAG 14D59F85EFBA24288D230D5F267C74EDF94DA61076972AA4F1050A32513EC8A2
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import java.util.Objects;
+
 
 
 
@@ -90,7 +93,46 @@ public class AcModuleAccess  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
+    @Override
+    public int hashCode() {
+        int hash = 7;
+        hash = 71 * hash + Objects.hashCode(this.securityGroup);
+        hash = 71 * hash + Objects.hashCode(this.moduleType);
+        hash = 71 * hash + (int) (this.acGtsn ^ (this.acGtsn >>> 32));
+        hash = 71 * hash + (int) (this.menuId ^ (this.menuId >>> 32));
+        hash = 71 * hash + Objects.hashCode(this.businessUnit);
+        return hash;
+    }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final AcModuleAccess other = (AcModuleAccess) obj;
+        if (this.acGtsn != other.acGtsn) {
+            return false;
+        }
+        if (this.menuId != other.menuId) {
+            return false;
+        }
+        if (!Objects.equals(this.securityGroup, other.securityGroup)) {
+            return false;
+        }
+        if (!Objects.equals(this.moduleType, other.moduleType)) {
+            return false;
+        }
+        if (!Objects.equals(this.businessUnit, other.businessUnit)) {
+            return false;
+        }
+        return true;
+    }
 
 
 }

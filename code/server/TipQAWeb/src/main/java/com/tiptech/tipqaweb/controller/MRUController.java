@@ -1,3 +1,4 @@
+// LINT_TAG 3CB7B93E625C4B60A42DF36BC61BE910F83DD6BB7CE7051271ED3A18C80DF980
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +7,6 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.MRURequestDTO;
 import com.tiptech.tipqadatamodel.dto.MRUResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SetMRURequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;

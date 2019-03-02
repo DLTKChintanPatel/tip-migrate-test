@@ -1,4 +1,4 @@
-// LINT_TAG C79879C2222E79E9B016770DF0943A15B1E8BC3459E120E7DEC0E8CD90E474EF
+// LINT_TAG 2275AEF3E2C6BBDC9EC177C3DEC05950B27BE4E9DFEAD32087BD29B6BFB5340B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmReleased;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
+import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
@@ -1876,5 +1877,54 @@ public List<String> getPartsByDoc(long dmsn, String busUnit) {
         List<DmDocument> result = ca.list();
         return result;
     }
+    
+    public List<DmTypeToCatRel> getDmDocumentCatList(String dmTypeCode, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria( DmTypeToCatRel.class );
+        ca.add( Restrictions.in( "businessUnit", businessUnitList ) );
+        ca.add( Restrictions.eq( "dmTypeCode", dmTypeCode ) );
+        List<DmTypeToCatRel> result = ca.list();
+        return result;
+    }
+    
+    public List<DmChildDocsResponseDTO> getDmChildDocsForRelList(long dmsn, String BusinessUnit, Boolean linkedPc) {
 
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT chd.DM_CHILD_DOCS_PK,Chd.DMSN, CHD.CHILD_DMSN, CHD.OWNED_BY_PARENT, CHD.BUSINESS_UNIT,chd.Child_use_group,\n"
+                + "chd.DATE_MODIFIED, chd.WHO_MODIFIED, doc.doc_title AS PARENTTITLE, doc.doc_rev, doc.dm_status, \n"
+                + "d2.doc_rev as child_doc_rev, D2.doc_title AS CHILDTITLE ,D2.dm_status AS CHILDdmstatus, d2.Filename, d2.dmrsn,CHD.REASON_MODIFIED\n"
+                + "FROM DM_CHILD_DOCS chd, dm_document doc, dm_document d2\n"
+                + "WHERE chd.Dmsn = doc.Dmsn \n"
+                + "and chd.Business_unit = doc.Business_unit\n"
+                + "and chd.DMSN = :DMSN\n"
+                + "and d2.Dmsn = chd.child_Dmsn \n"
+                + "and d2.Business_unit = chd.Business_unit\n");
+        if(linkedPc){
+            sql.append(" and doc.dm_status IN ('WR','REL') \n");
+        } else {
+            sql.append(" and doc.dm_status = 'WR' \n");
+        }
+        
+        sql.append("and (chd.BUSINESS_UNIT=:BU)\n"
+                + "and chd.child_use_group = \n"
+                + "and CHD.OWNED_BY_PARENT = 'T'"
+                + "  (select max(child_use_group) \n"
+                + "  from DM_CHILD_DOCS x \n"
+                + "  where x.dmsn = doc.dmsn\n"
+                + "  and x.business_unit = doc.business_unit)\n"
+                + "ORDER BY chd.DMSN");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        List<DmChildDocsResponseDTO> result = new ArrayList<>();
+        query.setParameter("DMSN", dmsn);
+        query.setParameter("BU", BusinessUnit);
+        List<Object[]> resultList = query.list();
+        for (Object[] element : resultList) {
+            DmChildDocsResponseDTO record = new DmChildDocsResponseDTO(element);
+            result.add(record);
+        }
+        return result;
+    }
+    
 }

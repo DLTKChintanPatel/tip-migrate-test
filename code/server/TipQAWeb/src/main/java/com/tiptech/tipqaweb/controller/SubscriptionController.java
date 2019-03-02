@@ -1,4 +1,4 @@
-// LINT_TAG 2D2E03C4A16AD7AD559B534EA6C907B0BFED9292021A2ECDA25612F2CB247B45
+// LINT_TAG 4BEF6B38B36792462C43906BD1C92CF837116C142CEBE63F29984CD261E95E2C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,7 +22,7 @@ import com.tiptech.tipqaservices.service.SubscriptionService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -32,7 +32,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
  *
  * @author lgh
  */
-@Controller(value = "SubscriptionController")
+@RestController(value = "SubscriptionController")
 public class SubscriptionController {
 
     final static Logger logger = LogManager.getLogger(SubscriptionController.class);

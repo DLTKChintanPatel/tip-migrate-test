@@ -1,4 +1,4 @@
-// LINT_TAG 62EBBB5A47BF3D42B05BE7FB352ADE6CE80E66B1DD7A0874BC4F56121CCB964F
+// LINT_TAG 5DB969ECC6C8E51E54441971EDF89D21CD97C356132A5FE3864DDC10AFCB3093
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -40,6 +40,15 @@ public class DmRepository  extends DomainBase {
        this.document = document;
        this.businessUnit = businessUnit;
        this.documentStoredAs = documentStoredAs;
+    }
+
+    public DmRepository(long dmrsn, String filename, Date dateModified, Blob document, String businessUnit, String documentStoredAs) {
+        this.dmrsn = dmrsn;
+        this.filename = filename;
+        this.dateModified = dateModified;
+        this.document = document;
+        this.businessUnit = businessUnit;
+        this.documentStoredAs = documentStoredAs;
     }
    
     public long getDmRepositoryPk() {

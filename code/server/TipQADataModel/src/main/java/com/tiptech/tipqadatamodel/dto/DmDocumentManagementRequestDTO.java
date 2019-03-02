@@ -1,4 +1,4 @@
-// LINT_TAG B0612AB5E92099DBF4D11A5B65501077F5E722A69B4B1686D06D68ACBACC86C3
+// LINT_TAG 3F8D842DE348B1DF38684577C5BE15151C667821A809EF0E50D7584F152C681A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -132,6 +132,16 @@ public class DmDocumentManagementRequestDTO {
     
     private boolean evalMtsnEdited = false;
     private boolean relMtsnEdited = false;
+    
+    private DmCreateAttachmentDTO createAttach;
+
+    public DmCreateAttachmentDTO getCreateAttach() {
+        return createAttach;
+    }
+
+    public void setCreateAttach(DmCreateAttachmentDTO createAttach) {
+        this.createAttach = createAttach;
+    }
 
     public boolean isEvalMtsnEdited() {
         return evalMtsnEdited;

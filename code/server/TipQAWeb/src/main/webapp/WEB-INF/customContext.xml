@@ -317,6 +317,7 @@
     <!-- Rest authentication entry point configuration -->
     <security:http use-expressions="true" entry-point-ref="restServicesEntryPoint" authentication-manager-ref="authenticationManagerForRest">
         <security:csrf disabled="true"/>
+        <security:intercept-url pattern="/api/*/**" access="permitAll"/>
         <security:intercept-url pattern="/views/home.html" access="permitAll"/>
         <security:intercept-url pattern="/views/login.html" access="permitAll"/>
         <security:intercept-url pattern="/sfe/home.html" access="permitAll"/>
