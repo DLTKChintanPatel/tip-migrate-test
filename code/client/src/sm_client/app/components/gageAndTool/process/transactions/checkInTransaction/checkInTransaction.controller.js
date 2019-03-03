@@ -1,4 +1,4 @@
-// LINT_TAG CD302B8EB968313533A469F3935631418B11E5F120926493D71EC037241003DE
+// LINT_TAG 14C5C8597BBAB3670C6E5AD35F32825D18DB64EC8FF2B1B0838826413D98FF49
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -25,6 +25,9 @@ class CheckInTransactionController extends ComponentController {
         }
         if (!this.vari) {
             this.initLanguage($timeout);
+        }
+        if(this.objectIsEmpty(this.domain.gtSetup) || this.domain.gtSetup.gtType) {
+            this.getGtType();
         }
 
         let self = this;
@@ -67,6 +70,16 @@ class CheckInTransactionController extends ComponentController {
             }
         });
 
+    }
+
+    getGtType() {
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            gtType: this.userData.gtData.gtype
+        };
+        this.checkInTransactionService.getGtType(params).then(data => {
+            this.domain.gtSetup = data.gtType;
+        });
     }
 
     // common tree list functions

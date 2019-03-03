@@ -1,9 +1,13 @@
-// LINT_TAG F780AE9E621C09362DAA502B2CC0418BAA40192DB8A2F902494A1D43EBC14F8C
+// LINT_TAG F42468FE87CDD7E5637D582B0BAA81CFEB28BE3DDEC28B97A47110F50C115870
 'use strict';
 
 class CheckInTransactionService {
     constructor ( dataService ) {
         this.dataService = dataService;
+    }
+
+    getGtType(params) {
+        return this.dataService.getGtType(params).then(result => result.data);
     }
     
     static factory ( dataService ) {

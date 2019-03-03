@@ -2,6 +2,7 @@
     <div class="row margin-btn-rows">
         <div class="col-md-2 has-feedback"> 
             <label ng-attr-title="{{vm.vari[0].REQUESTING_EMPLOYEE}}">{{vm.vari[0].REQUESTING_EMPLOYEE}}</label>
+            <span ng-show="vm.gtSetup.employeeValidateTrans == 'T' || vm.gtSetup.employeeValidate == 'V'" class="required">*</span>
             <input type="text" class="form-control" maxlength="8" ng-model="vm.header.loginId">
             <span ng-click="vm.showLoginIdFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
@@ -34,7 +35,7 @@
         <div class="col-xs-6 has-feedback">
             <!-- TODO: CHECK NG-CLICK-->
             <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
-            <input type="text" class="form-control" ng-model="vm.header.toolNum">
+            <input type="text" class="form-control" capitalize="true" ng-model="vm.header.toolNum">
             <span ng-click="vm.openAssetNumberFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
@@ -84,7 +85,7 @@
             <label class="wrap-lablel"
                 ng-attr-title="{{vm.vari[0].COMMENTS_CHECK_OUT}}">{{vm.vari[0].COMMENTS_CHECK_OUT}}</label>
             <div id="checkInTransactionMemo1" ng-model="vm.commentsOutMemoText" contenteditable="true"
-                class="form-control input-md" style="overflow:auto;resize:both;height:100px;">
+                class="form-control input-md" style="overflow:auto;resize:both;height:100px;" disabled>
             </div>
         </div>
     </div>

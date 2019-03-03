@@ -24,6 +24,7 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].CUSTOMER}}</label>
+                                <span class="required">*</span>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="owningOrganizationFromCustomer" ng-model="vm.currentSelectedRecord.owningOrganization" ng-disabled="vm.fieldReadOnly()"/>
                                 <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                                     class="form-control-feedback">
@@ -36,7 +37,9 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].OWNING_CONTRACT}}</label>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="owningContractFromCustomer" ng-model="vm.currentSelectedRecord.owningContract" ng-disabled="vm.fieldReadOnly()"/>
+                                <span ng-show="vm.gtSetup.contractValidate == 'V'" class="required">*</span>
+                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="owningContractFromCustomer" ng-model="vm.currentSelectedRecord.owningContract"
+                                    ng-disabled="vm.fieldReadOnly() || vm.gtSetup.editContract != 'T'"/>
                                 <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                                     class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -72,6 +75,7 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                                <span ng-show="vm.gtSetup.locValidate == 'V'" class="required">*</span>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="locationFromCustomer" ng-model="vm.currentSelectedRecord.location" ng-disabled="vm.fieldReadOnly()"/>
                                 <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openStockRoomLocFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                                     class="form-control-feedback">
@@ -100,7 +104,7 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="date" id="calDueDateFromCustomer" ng-model="vm.currentSelectedRecord.calDueDate" ng-disabled="vm.fieldReadOnly()"/>
+                                <input ng-change="vm.valueChanged()" class="form-control" type="date" id="calDueDateFromCustomer" ng-model="vm.currentSelectedRecord.calDueDate" ng-disabled="true"/>
                             </div>
                         </div>
                     </div>

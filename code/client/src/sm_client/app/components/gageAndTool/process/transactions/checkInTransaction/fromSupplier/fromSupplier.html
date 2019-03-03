@@ -71,7 +71,8 @@
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="date" id="calDueDateFromSupplier"
-                                    ng-model="vm.currentSelectedRecord.calDueDate" ng-disabled="vm.fieldReadOnly()" />
+                                    ng-model="vm.currentSelectedRecord.calDueDate"
+                                    ng-disabled="vm.fieldReadOnly() || vm.gtSetup.lockCalDueInSup == 'T'" />
                             </div>
                         </div>
                     </div>
@@ -80,7 +81,8 @@
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].DATE_CALIBRATION_COMPLETED}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="date" id="inDateCompletedFromSupplier"
-                                    ng-model="vm.currentSelectedRecord.inDateCompleted" ng-disabled="vm.fieldReadOnly()" />
+                                    ng-model="vm.currentSelectedRecord.inDateCompleted"
+                                    ng-disabled="vm.fieldReadOnly() || vm.gtSetup.lockInDateCompleted == 'T'" />
                             </div>
                         </div>
                     </div>
@@ -88,6 +90,7 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                                <span ng-show="vm.gtSetup.locValidate == 'V'" class="required">*</span>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true"
                                     id="locationFromSupplier" ng-model="vm.currentSelectedRecord.location" ng-disabled="vm.fieldReadOnly()" />
                                 <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openStockRoomLocFindForm()" 
