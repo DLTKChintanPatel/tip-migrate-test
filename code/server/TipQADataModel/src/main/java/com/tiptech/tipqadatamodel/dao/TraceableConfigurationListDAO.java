@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.Level;
@@ -217,18 +218,25 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         return response;
     }
     
-            public List<SnUpperLevelDTO> getTraceableConfigurationUpperLevelAuditTrail(String businessUnit, List<String> businessUnitList,  String ulSerialNumber) throws Exception{
+    public List<SnUpperLevelDTO> getTraceableConfigurationUpperLevelAuditTrail(String businessUnit, List<String> businessUnitList,  String ulSerialNumber, String ulPartNumber, long ulsn) throws Exception{
         StringBuilder sql = new StringBuilder(2048);
         sql.append(this.getSnUpperLevelQuery());
-        sql.append(" AND SN_UPPER_LEVEL.UL_SERIAL_NUMBER = :ulSerialNumber ");         
+        if(!isNullorEmpty(ulSerialNumber)){
+            sql.append(" AND SN_UPPER_LEVEL.UL_SERIAL_NUMBER = :ulSerialNumber ");  
+        }
+        sql.append(" AND SN_UPPER_LEVEL.UL_PART_NUMBER = :ulPartNumber ");  
+        sql.append(" AND SN_UPPER_LEVEL.ULSN = :ulsn ");
         sql.append(" ORDER BY SN_UPPER_LEVEL.UL_REV DESC ");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("businessUnitList", businessUnitList);
-        query.setParameter("ulSerialNumber", ulSerialNumber);
-      
+        if(!isNullorEmpty(ulSerialNumber)){
+            query.setParameter("ulSerialNumber", ulSerialNumber);
+        }
+        query.setParameter("ulPartNumber", ulPartNumber);
+        query.setParameter("ulsn", ulsn);
         List<Object[]> queryResponse = query.list();
         List<SnUpperLevelDTO> response = new ArrayList();
         for (Object[] record : queryResponse){

@@ -17,6 +17,8 @@ public class TraceableConfigurationUpperLevelAuditTrailRequestDTO extends BaseDT
     private String businessUnit;
     private String ulSerialNumber;
     private BigDecimal ulRev;
+    private String ulPartNumber;
+    private Long ulsn;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -41,5 +43,25 @@ public class TraceableConfigurationUpperLevelAuditTrailRequestDTO extends BaseDT
     public void setUlRev(BigDecimal ulRev) {
         this.ulRev = ulRev;
     }
+
+    public String getUlPartNumber() {
+        return ulPartNumber;
+    }
+
+    public void setUlPartNumber(String ulPartNumber) {
+        this.ulPartNumber = ulPartNumber;
+    }
+
+    public Long getUlsn() {
+        return ulsn;
+    }
+
+    public void setUlsn(Long ulsn) {
+        this.ulsn = ulsn;
+    }
+
+
+    
+    
 
 }

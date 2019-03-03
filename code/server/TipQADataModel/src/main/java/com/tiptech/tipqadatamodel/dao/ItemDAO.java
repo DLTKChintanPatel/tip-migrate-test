@@ -1265,6 +1265,21 @@ public class ItemDAO extends BaseDAO {
     }
     
     @Transactional
+    public List<SnBomUpper> getBomUpperLevelList(String partNumber,String workOrder, String partRev, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(SnBomUpper.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ulPartNumber", partNumber));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("ulPartRev", partRev));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        
+        List<SnBomUpper> snBomUpper =  (List<SnBomUpper>) cr.list();
+        return snBomUpper;
+    }
+    
+    @Transactional
     public SnBomUpper getsnBomUpperLevel(String partNumber,String workOrder, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnBomUpper.class);

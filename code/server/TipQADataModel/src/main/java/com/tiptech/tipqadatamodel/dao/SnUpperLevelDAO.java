@@ -156,4 +156,15 @@ public class SnUpperLevelDAO extends BaseDAO {
         List<SnUpperLevel> snUpperLevelList = cr.list();
         return snUpperLevelList;
     }
+     
+    public SnUpperLevel getSnUpperLevel(long ulsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnUpperLevel.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ulsn", ulsn));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        SnUpperLevel snUpperLevel = (SnUpperLevel) cr.uniqueResult();
+
+        return snUpperLevel;
+    }
 }

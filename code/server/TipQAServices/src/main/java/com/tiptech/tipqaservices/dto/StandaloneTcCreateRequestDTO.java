@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -12,7 +13,7 @@ import java.util.List;
  *
  * @author Dhaivat
  */
-public class StandaloneTcCreateRequestDTO {
+public class StandaloneTcCreateRequestDTO extends BaseRequestDTO {
     private String workOrder;
     private String ulReceiverNumber;
     private String ulPartNumber;
@@ -29,13 +30,24 @@ public class StandaloneTcCreateRequestDTO {
     private String ulOperation;
     private String upperLevelComments;
     private String loginId;
-    private String businessUnit;
     private boolean userAcceptedAllWarnings;
-//    private boolean skipOperationCodeValidation;
-//    private boolean skipBomUpperLevelValidation;
-//    private boolean skipSerialPartValidation;
-//    private List<String> serialListToSkipValidation;
+    private boolean skipBomUpperLevelValidation;
     private boolean onlyCreateSNUpper;
+    private String traceBomPartRev;
+    
+    //flags
+    private boolean isPnAccepted;
+    private boolean isLotCodePnCombAccepted;
+    private boolean isLotCodeAccepted;
+    private boolean isTraceCodePnCombAccepted;
+    private boolean isTraceCodeAccepted;
+    private boolean isHeatCodePnCombAccepted;
+    private boolean isHeatCodeAccepted;
+    private boolean isDateCodePnCombAccepted;
+    private boolean isDateCodeAccepted;
+    private boolean isPnSnCombAccepted;
+    private boolean singleTraceableBomSelected;
+
 
     public String getWorkOrder() {
         return workOrder;
@@ -149,14 +161,6 @@ public class StandaloneTcCreateRequestDTO {
         this.loginId = loginId;
     }
 
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
-    }
-
     public boolean isOnlyCreateSNUpper() {
         return onlyCreateSNUpper;
     }
@@ -180,6 +184,112 @@ public class StandaloneTcCreateRequestDTO {
     public void setUlReceiverNumber(String ulReceiverNumber) {
         this.ulReceiverNumber = ulReceiverNumber;
     }
+
+    public boolean isSkipBomUpperLevelValidation() {
+        return skipBomUpperLevelValidation;
+    }
+
+    public void setSkipBomUpperLevelValidation(boolean skipBomUpperLevelValidation) {
+        this.skipBomUpperLevelValidation = skipBomUpperLevelValidation;
+    }
+
+    public boolean isIsPnAccepted() {
+        return isPnAccepted;
+    }
+
+    public void setIsPnAccepted(boolean isPnAccepted) {
+        this.isPnAccepted = isPnAccepted;
+    }
+
+    public boolean isIsLotCodePnCombAccepted() {
+        return isLotCodePnCombAccepted;
+    }
+
+    public void setIsLotCodePnCombAccepted(boolean isLotCodePnCombAccepted) {
+        this.isLotCodePnCombAccepted = isLotCodePnCombAccepted;
+    }
+
+    public boolean isIsLotCodeAccepted() {
+        return isLotCodeAccepted;
+    }
+
+    public void setIsLotCodeAccepted(boolean isLotCodeAccepted) {
+        this.isLotCodeAccepted = isLotCodeAccepted;
+    }
+
+    public boolean isIsTraceCodePnCombAccepted() {
+        return isTraceCodePnCombAccepted;
+    }
+
+    public void setIsTraceCodePnCombAccepted(boolean isTraceCodePnCombAccepted) {
+        this.isTraceCodePnCombAccepted = isTraceCodePnCombAccepted;
+    }
+
+    public boolean isIsTraceCodeAccepted() {
+        return isTraceCodeAccepted;
+    }
+
+    public void setIsTraceCodeAccepted(boolean isTraceCodeAccepted) {
+        this.isTraceCodeAccepted = isTraceCodeAccepted;
+    }
+
+    public boolean isIsHeatCodePnCombAccepted() {
+        return isHeatCodePnCombAccepted;
+    }
+
+    public void setIsHeatCodePnCombAccepted(boolean isHeatCodePnCombAccepted) {
+        this.isHeatCodePnCombAccepted = isHeatCodePnCombAccepted;
+    }
+
+    public boolean isIsHeatCodeAccepted() {
+        return isHeatCodeAccepted;
+    }
+
+    public void setIsHeatCodeAccepted(boolean isHeatCodeAccepted) {
+        this.isHeatCodeAccepted = isHeatCodeAccepted;
+    }
+
+    public boolean isIsDateCodePnCombAccepted() {
+        return isDateCodePnCombAccepted;
+    }
+
+    public void setIsDateCodePnCombAccepted(boolean isDateCodePnCombAccepted) {
+        this.isDateCodePnCombAccepted = isDateCodePnCombAccepted;
+    }
+
+    public boolean isIsDateCodeAccepted() {
+        return isDateCodeAccepted;
+    }
+
+    public void setIsDateCodeAccepted(boolean isDateCodeAccepted) {
+        this.isDateCodeAccepted = isDateCodeAccepted;
+    }
+
+    public boolean isIsPnSnCombAccepted() {
+        return isPnSnCombAccepted;
+    }
+
+    public void setIsPnSnCombAccepted(boolean isPnSnCombAccepted) {
+        this.isPnSnCombAccepted = isPnSnCombAccepted;
+    }
+
+    public String getTraceBomPartRev() {
+        return traceBomPartRev;
+    }
+
+    public void setTraceBomPartRev(String traceBomPartRev) {
+        this.traceBomPartRev = traceBomPartRev;
+    }
+
+    public boolean isSingleTraceableBomSelected() {
+        return singleTraceableBomSelected;
+    }
+
+    public void setSingleTraceableBomSelected(boolean singleTraceableBomSelected) {
+        this.singleTraceableBomSelected = singleTraceableBomSelected;
+    }
+    
+    
     
     
     

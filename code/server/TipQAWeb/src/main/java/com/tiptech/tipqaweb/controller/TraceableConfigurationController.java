@@ -612,15 +612,15 @@ public class TraceableConfigurationController {
     }
     
     @RequestMapping(value = "/tc/standaloneCreate", method = RequestMethod.PUT)
-    public BaseDTO traceableConfigurationStandaloneCreate(@RequestBody StandaloneTcCreateRequestDTO request) throws Exception {
-        BaseDTO response = null;
+    public TcCreateResponseDTO traceableConfigurationStandaloneCreate(@RequestBody StandaloneTcCreateRequestDTO request) throws Exception {
+        TcCreateResponseDTO response = null;
         try {
-            //if (request != null && request.validate()) {
-//            response = traceableConfigurationListService.createTraceableStandaloneConfiguration(request);
-            //}
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.createTraceableStandAloneConfiguration(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new BaseDTO();
+            response = new TcCreateResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
@@ -775,6 +775,21 @@ public class TraceableConfigurationController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new TcBOMUpperResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tc/deleteRecord", method = RequestMethod.PUT)
+    public BaseDTO deleteTcRecord(@RequestBody TcGetRequestDTO request) throws Exception {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.deleteTraceableConfigRecord(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
