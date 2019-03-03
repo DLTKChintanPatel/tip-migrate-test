@@ -1,4 +1,4 @@
-// LINT_TAG B411F697D3CE5F62AD2ECE83D09FBFBDC78F1D2ACF9ACDE0CE179B4A197E6C6B
+// LINT_TAG E4798B1D14D3123FE54533F9D42E4BC46B9D67944FF9C3FBAA148CADE0FBAF57
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -851,67 +851,62 @@ public class QueryService {
         return new BaseDTO();
     }
 
-    public BaseDTO addOpGroup(String name, List<ChoicePairDTO> choices, boolean multiChoice, boolean allowBlankSearch) throws Throwable {
-        BaseDTO response = new BaseDTO();
+    public QOpGroup addOpGroup(Session session, String name, List<ChoicePairDTO> choices, boolean multiChoice, boolean allowBlankSearch) throws Throwable {
         // check for dup
-        QOpGroup opGroup = queryDAO.getOpGroup(name);
+        QOpGroup opGroup = queryDAO.getOpGroup(session, name);
         if(opGroup != null) {
-            response.setMessage("QOPGROUP_EXISTS");
-            return response;
+            return opGroup;
         }
         opGroup = new QOpGroup();
         opGroup.setName(name);
+        
+        queryDAO.saveOpGroup(opGroup, true, session);
+        //
+        // Create operations
         int increment = allowBlankSearch ? 2 : 1;
         long newId = zGlobalIdDAO.getNextId("CUSTOM_Q_OPERATION_ID", increment);
-        Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            queryDAO.saveOpGroup(opGroup, true, session);
-            //
-            // Create operations
-            String choiceOpId = Long.toString(newId);
-            QOperation op = new QOperation();
-            op.setId(Long.toString(newId));
+        
+        String choiceOpId = Long.toString(newId);
+        QOperation op = new QOperation();
+        op.setId(Long.toString(newId));
+        op.setqOpGroupName(name);
+        if(multiChoice) {
             op.setDisplayKey("TEXT_CONTAINED_IN_LIST");
-            op.setqOpGroupName(name);
             op.setTemplate("col in ( snip )");
-            op.setValueType(multiChoice ? "choicemulti" : "choice");
-            op.setValueAllowed("T");
-            queryDAO.saveOperation(op, true, session);
-
-            if(allowBlankSearch) {
-                newId++;
-                QOperation op2 = new QOperation();
-                op2.setId(Long.toString(newId));
-                op2.setDisplayKey("WHICH_IS_BLANK");
-                op2.setqOpGroupName(name);
-                op2.setTemplate("(col is null or col = '')");
-                op2.setValueType("text");
-                op2.setValueAllowed("F");
-                queryDAO.saveOperation(op2, true, session);
-            }
-            // build choices
-            short idx = 0;
-            for(ChoicePairDTO dto : choices) {
-                idx++;
-                QChoice newq = new QChoice();
-                newq.setOpId(choiceOpId);
-                newq.setqOrder(idx);
-                newq.setqValue(dto.getValue());
-                newq.setDisplayKey(dto.getDisplayKey());
-                queryDAO.saveChoice(newq, true, session);
-            }
-            tx.commit();
-            queryDAO.getQueryOperations(name);
-        } catch (Throwable e) {
-            if(tx != null) {
-                tx.rollback();
-            }
-            logger.error(e.getMessage());
-            throw (e);
+            op.setValueType("choicemulti");
+        } else {
+            op.setDisplayKey("EQUALS");
+            op.setTemplate("col = 'snip'");
+            op.setValueType("choice");
         }
-        return new BaseDTO();
+        op.setValueAllowed("T");
+        queryDAO.saveOperation(op, true, session);
+
+        if(allowBlankSearch) {
+            newId++;
+            QOperation op2 = new QOperation();
+            op2.setId(Long.toString(newId));
+            op2.setDisplayKey("WHICH_IS_BLANK");
+            op2.setqOpGroupName(name);
+            op2.setTemplate("(col is null or col = '')");
+            op2.setValueType("text");
+            op2.setValueAllowed("F");
+            queryDAO.saveOperation(op2, true, session);
+        }
+        // build choices
+        short idx = 0;
+        for(ChoicePairDTO dto : choices) {
+            idx++;
+            QChoice newq = new QChoice();
+            newq.setOpId(choiceOpId);
+            newq.setqOrder(idx);
+            newq.setqValue(dto.getValue());
+            newq.setDisplayKey(dto.getDisplayKey());
+            queryDAO.saveChoice(newq, true, session);
+        }
+        
+
+        return opGroup;
     }
 
     public BaseDTO updateOpGroup(String name, List<ChoicePairDTO> choices, boolean multiChoice, boolean allowBlankSearch) throws Throwable {
@@ -1144,7 +1139,7 @@ public class QueryService {
         return response;
     }
 
-    public BaseDTO addTypeField(String dbField, String qType, String groupingKey, String qOpGroupName, Integer qOrder, String mruName) throws Throwable {
+    public BaseDTO addTypeField(Session session, String dbField, String qType, String groupingKey, String qOpGroupName, Integer qOrder, String mruName) throws Throwable {
         BaseDTO response = new BaseDTO();
 
         QField qField = queryDAO.getCustomField(dbField);

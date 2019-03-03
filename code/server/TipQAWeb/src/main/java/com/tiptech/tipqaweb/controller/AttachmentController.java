@@ -1,4 +1,4 @@
-// LINT_TAG 508E5C6E5961FA230E505C89C8B1ECC72F6B41AAE55E8C932A365678C583A8F3
+// LINT_TAG 8C541C37932DD2E1241E77009843221E5CD4642B2ACB39DC97AB54B069858038
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -17,7 +17,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -29,7 +29,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
  *
  * @author rjw
  */
-@Controller(value = "AttachmentController")
+@RestController(value = "AttachmentController")
 public class AttachmentController {
 
     final static Logger logger = LogManager.getLogger(AttachmentController.class);
@@ -124,11 +124,11 @@ public class AttachmentController {
     }
 
     @RequestMapping(value = "/downloadDMDocument", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadDMDocument(@RequestParam(value = "dmsn") long dmsn, @RequestParam(value = "docRev") String docRev, @RequestParam(value = "fileName") String fileName, @RequestParam(value = "businessUnit") String businessUnit) {
+    public ResponseEntity<byte[]> downloadDMDocument(@RequestParam(value = "dmsn") long dmsn, @RequestParam(value = "docRev") String docRev, @RequestParam(value = "fileName") String fileName, @RequestParam(value = "businessUnit") String businessUnit, @RequestParam(value = "useDmDocument") boolean useDmDocument) {
         ResponseEntity<byte[]> response = null;
         try {
             if (fileName != null && businessUnit != null && docRev != null && Long.valueOf(dmsn) != null) {
-                AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit);
+                AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit, useDmDocument);
 
                 byte[] contents = attachment.getAttachment();
 
@@ -164,7 +164,7 @@ public class AttachmentController {
         ResponseEntity<byte[]> response = null;
         try {
             if (fileName != null && businessUnit != null && docRev != null && Long.valueOf(dmsn) != null) {
-                AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit);
+                AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit, false);
 
                 byte[] contents = attachment.getAttachment();
 
@@ -235,7 +235,7 @@ public class AttachmentController {
         ResponseEntity<byte[]> response = null;
         try {
             if (fileName != null && businessUnit != null && docRev != null && Long.valueOf(dmsn) != null) {
-                AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit);
+                AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit, false);
 
                 byte[] contents = attachment.getAttachment();
 

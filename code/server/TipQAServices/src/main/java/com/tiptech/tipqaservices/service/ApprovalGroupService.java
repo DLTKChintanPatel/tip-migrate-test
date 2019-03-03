@@ -1,4 +1,4 @@
-// LINT_TAG 8058A1E917E1B04D993367F85CA8E6FD794F1EA04739F015E2331F2DCFCB62F5
+// LINT_TAG CC34FCE53BD285485640934FD2F3D9AE8A4E87AD030F5CE5ADFC392572E3D1D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -478,7 +478,8 @@ public class ApprovalGroupService {
                     }
                     if("T".equals(rec.getUseAsPrimary())) {
                         // clear existing
-                        gApprGroupsToLoginRelDAO.clearUseAsPrimary(req.getApprovalGroup(), req.getBusinessUnit(), req.getAppliesToModule(), rec.getLoginid());
+                        //removed because you can manually allow multiple primary. 
+                        //gApprGroupsToLoginRelDAO.clearUseAsPrimary(req.getApprovalGroup(), req.getBusinessUnit(), req.getAppliesToModule(), rec.getLoginid());
                         rec.setUseAsPrimary("T");
                     } else if(StringHelper.isNullorEmpty(rec.getUseAsPrimary())) {
                         rec.setUseAsPrimary("F");
@@ -505,6 +506,13 @@ public class ApprovalGroupService {
         List<ApprGroupsOverviewDTO> res = gApprGroupsToLoginRelDAO.getApprGroupsOverview(req.getApprovalGroup(), req.getBusinessUnit());
         response.setApprovalGroupRelOverview(res);
         
+        return response;
+    }
+    
+    public ApprGroupsOverviewResponseDTO getApprGroupsIds(ApprGroupsRequestDTO req) throws Throwable {
+        ApprGroupsOverviewResponseDTO response = new ApprGroupsOverviewResponseDTO();
+        List<ApprGroupsOverviewDTO> res = gApprGroupsToLoginRelDAO.getApprGroupsIds(req.getApprovalGroup(), req.getModule(), req.getBusinessUnit());
+        response.setApprovalGroupRelOverview(res);
         return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG F0EE21B7242745B06EA6386F82854994B74A0FF4FB8F11D386614F7BD1AFCBB2
+// LINT_TAG 4FC2B41DAED11B4F733A614DFE5E16DAFA3402B681C1DF80B91B00FEE7D596BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
 
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
+import com.tiptech.tipqadatamodel.dao.DMRepositoryDAO;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
 import com.tiptech.tipqadatamodel.dao.DmApprDAO;
 import com.tiptech.tipqadatamodel.dao.DmNotificationDAO;
@@ -22,6 +23,7 @@ import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.DmAging;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
+import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmChildDocs;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
@@ -29,6 +31,7 @@ import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
 import com.tiptech.tipqadatamodel.domain.DmNotifications;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmReleased;
+import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
@@ -102,10 +105,14 @@ import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.UpdateDmEscalationRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateDmEscalationResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
+import com.tiptech.tipqaservices.util.NextDateInRange;
 import java.lang.reflect.InvocationTargetException;
+import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
@@ -195,6 +202,11 @@ public class DMDocumentService {
     @Autowired
     private KeywordDAO keywordDAO;
     
+    @Autowired
+    private DMRepositoryDAO dmRepositoryDAO;
+    
+    @Autowired
+    private NextDateInRange nextDateInRange;
     
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
 
@@ -663,6 +675,9 @@ public class DMDocumentService {
      
      public DmDcoumentManagementResponseDTO saveOrUpdateDmDocument(DmDocumentManagementRequestDTO req) throws Exception, Throwable {
         DmDcoumentManagementResponseDTO response = new DmDcoumentManagementResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        DmType dmType = dmDocumentDAO.getDmType(req.getDmTypeCode(), businessUnits);
+        
         DmDocument dmDocument = new DmDocument();
 
         dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(),req.getDmDocumentPk(),req.getDmTypeCode(),req.getFilename());
@@ -687,6 +702,13 @@ public class DMDocumentService {
             if(req.isRelMtsnEdited()){
                 saveDocument.setRelMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getRelStringMtsn(), new Long(0)));
             }
+            
+            //set remaining defaults for WE
+            saveDocument.setDateModified(dateUtils.getCurrentDBDate());
+            saveDocument.setDateCreate(dateUtils.getCurrentDBDate());
+            saveDocument.setNextEscDate(setDmEscDate("WE",dmType.getDmTypeCode(),saveDocument.getBusinessUnit()));
+            saveDocument.setDmrsn(saveDmDocumentAttach(req.getCreateAttach()));
+            
             saveDocument = dmDocumentDAO.saveOrUpdateDmDocument(saveDocument);
             if(req.getDmDocumentToKeywordList().size()>0){
                 req.setDmsn(saveDocument.getDmsn());
@@ -697,6 +719,16 @@ public class DMDocumentService {
             agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), req.getDmStatus(),
                                 saveDocument.getWhoResp(), " ", saveDocument.getDocRev(),
                                 null, userInfo.getLoginId(), saveDocument.getBusinessUnit());
+            
+            //auto process from create(WE) to WA
+            if(dmType.getAutoProcessFromWe().equals("T")){
+                DmDocumentRequestDTO processReq = new DmDocumentRequestDTO(saveDocument.getBusinessUnit(), saveDocument.getDmsn(), saveDocument.getDmStatus());
+                DmDocumentNextStatusResponseDTO processResponse = documentProcessToNextStatus(processReq);
+                if(!isNullorEmpty(processResponse.getMessage())){
+                    saveDocument = processResponse.getDmDocument();
+                    response.setDmApprGroup(processResponse.getDmApprGroup());
+                }
+            }
             
             response.setDmDocument(saveDocument);
         } else {
@@ -732,13 +764,88 @@ public class DMDocumentService {
         return response;
     }
      
-     public void createDmDocuments(DmCreateRequestDTO req){
+     //still have to figure out what to return when creating multiple
+     public BaseDTO createMultipleDmDocuments(DmCreateRequestDTO req) throws Exception, Throwable {
+        BaseDTO response = new BaseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         DmType dmType = dmDocumentDAO.getDmType(req.getDmType(), businessUnits);
         for(DmCreateAttachmentDTO temp : req.getAttachmentList()){
-            DmDocument saveDocument = new DmDocument();
+            DmDocument saveDocument = new DmDocument( "F", "F", "F", 0L, 0L, 0L, temp.getBusinessUnit(), "F", 0L, 
+                    0L, 0L, 0L, "F", req.getDocRev(), "F", "F", "F", "F", "F", "T", 1L, "F", "F", "F", "WE", req.getDmType(), 
+                    req.getDocumentRevision(), temp.getDocAuthor(), temp.getOwner() );
+            if(dmType.getAutoFillTitle().equals("T")){
+                saveDocument.setDocTitle(temp.getFilename());
+            }
+            saveDocument.setDateModified(dateUtils.getCurrentDBDate());
+            saveDocument.setDateCreate(dateUtils.getCurrentDBDate());
+            saveDocument.setNextEscDate(setDmEscDate("WE",dmType.getDmTypeCode(),temp.getBusinessUnit()));
+            saveDocument.setDmrsn(saveDmDocumentAttach(temp));  
             
+            saveDocument = dmDocumentDAO.saveOrUpdateDmDocument(saveDocument);
+            agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), saveDocument.getDmStatus(),
+                    saveDocument.getWhoResp(), " ", saveDocument.getDocRev(),
+                    null, userInfo.getLoginId(), saveDocument.getBusinessUnit());
+            
+            //auto process from create(WE) to WA
+            if(dmType.getAutoProcessFromWe().equals("T")){
+                DmDocumentRequestDTO processReq = new DmDocumentRequestDTO(saveDocument.getBusinessUnit(), saveDocument.getDmsn(), saveDocument.getDmStatus());
+                DmDocumentNextStatusResponseDTO processResponse = documentProcessToNextStatus(processReq);
+                if(!isNullorEmpty(processResponse.getMessage())){
+                    saveDocument = processResponse.getDmDocument();
+                    //response.setDmApprGroup(processResponse.getDmApprGroup());
+                }
+            }
         }
+        return response;
+     }
+     
+     
+     public Date setDmEscDate(String status, String dmTypeCode, String businessUnit) throws SQLException{
+        Integer escDelay = null;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        DmType dmType = dmDocumentDAO.getDmType(dmTypeCode, businessUnits);
+        switch (status) {
+            case "WE":
+                if (dmType.getEscNotifyWe()!= null && dmType.getEscNotifyWe() > 0) {
+                    escDelay = dmType.getEscNotifyWe();
+                }
+                break;
+            case "WA":
+                if (dmType.getEscNotifyWa()!= null && dmType.getEscNotifyWa()> 0) {
+                    escDelay = dmType.getEscNotifyWa();
+                }
+                break;
+            case "WR":
+                if (dmType.getEscNotifyWr() != null && dmType.getEscNotifyWr()> 0) {
+                    escDelay = dmType.getEscNotifyWr();
+                }
+                break;
+            case "REL":
+                if (dmType.getEscNotifyRel() != null && dmType.getEscNotifyRel()> 0) {
+                    escDelay = dmType.getEscNotifyRel();
+                }
+                break;
+            default:
+                escDelay = 0;
+                break;
+        }
+        
+        
+        Date escDate = dateUtils.getCurrentDBDate();
+        if(escDelay > 0){
+            escDate = nextDateInRange.calculateNextDate(escDate, escDelay, businessUnit);
+        } else {
+            escDate = null;
+        }
+        return escDate; 
+     }
+     
+     public Long saveDmDocumentAttach(DmCreateAttachmentDTO attach) throws SQLException, Exception{
+        byte[] bytes = attach.getDocument();
+        Blob blob = new javax.sql.rowset.serial.SerialBlob( bytes );
+        DmRepository repository = new DmRepository(0, attach.getFilename(), dateUtils.getCurrentDBDate(), blob, attach.getBusinessUnit(), attach.getDocumentStoredAs());
+        Long dmrsn = dmRepositoryDAO.saveDmRepositoryRec( repository );
+        return dmrsn;
      }
      
       public ResultDTO saveOrUpdateDmChildDocument(DmChildDocsRequestDTO req) throws Exception, Throwable {
@@ -910,65 +1017,208 @@ public class DMDocumentService {
       
      public DmDocumentNextStatusResponseDTO documentProcessToNextStatus(DmDocumentRequestDTO req) throws Throwable {
         DmDocumentNextStatusResponseDTO response = new DmDocumentNextStatusResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+         
         DmDocument dmDocument = new DmDocument();
         dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), 0, null, null);
+        DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
+            
+        switch (req.getDmStatus()){
+            case "WE":  
+                //validate WE process
+                String validateWe = dmWeValidation(req, dmDocument);
+                if(!isNullorEmpty(validateWe)){
+                    response.setMessage(validateWe);
+                    return response;
+                }
+                
+                dmDocument.setDmStatus("WA");
+                dmDocument.setRevision(dmDocument.getRevision() + 1);  
+                dmDocument.setNextEscDate(setDmEscDate("WA",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
+                
+                //update approvals
+                List<DmAppr> approvalList = getDmWaApprovalList(dmDocument.getDmTypeCode(), dmDocument.getDmsn(), dmDocument.getDocRev(), req.getBusinessUnit());
+                for(DmAppr tempGrp : approvalList){
+                    dmApprDAO.saveOrUpdate(tempGrp);   
+                }
+                List<DmAppr> approvalResponse = dmApprDAO.getDmAppr(businessUnits, dmDocument.getDmsn());
+                dmDocument.setWhoResp(approvalResponse.get(0).getPresp());
+                
+                //updates current and saves current into hist
+                dmDocumentDAO.saveDmDocument(dmDocument);
+                
+//                email TODO
+//                emailService.createEmailRecord();
+                
+                response.setDmApprGroup(approvalResponse);
+                response.setDmDocument(dmDocument);
+                break;
+            case "WA":
+                //validate WA process
+                String validateWa = dmWaValidation(req, dmDocument);
+                if(!isNullorEmpty(validateWa)){
+                    response.setMessage(validateWa);
+                    return response;
+                }
+                
+                dmDocument.setDmStatus("WR");
+                dmDocument.setRevision(dmDocument.getRevision() + 1);  
+                dmDocument.setNextEscDate(setDmEscDate("WR",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
+                
+                //updates current and saves current into hist
+                dmDocumentDAO.saveDmDocument(dmDocument);
+                 
+                response.setDmDocument(dmDocument);
+                break;
+            case "WR":
+                //validate WR process
+                List<DmChildDocsResponseDTO> validateWr = dmWrValidation(req, dmDocument);
+                if(validateWr != null && validateWr.size() > 0){
+                    response.setMessage("CHILD_DOCS_NOT_READY_FOR_RELEASE");
+                    response.setChildDocsFailures(validateWr);
+                    return response;
+                }
+                
+                dmDocument.setDmStatus("REL");
+                dmDocument.setRevision(dmDocument.getRevision() + 1);  
+                dmDocument.setNextEscDate(setDmEscDate("REL",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
+                
+                //updates current and saves current into hist
+                dmDocumentDAO.saveDmDocument(dmDocument);
+                
+                response.setDmDocument(dmDocument);
+                break;
+            default:
+                break;
+        }
+        
+        //modify aging service
+        agingService.saveAgingInfo("DM", dmDocument.getDmsn(), req.getDmStatus(), dmDocument.getDmStatus(),
+            dmDocument.getWhoResp(), " ", dmDocument.getDocRev(),
+            null, userInfo.getLoginId(), dmDocument.getBusinessUnit());
+        
+        //process all child documents with same status if type parameter is set
+        if(dmDocument.getParentDocument().equals("T") && dmType.getEnableLinkedPc().equals("T")){
+            List<DmChildDocsResponseDTO> failedProcessList = new ArrayList<>();
+            List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(), dmDocument.getBusinessUnit());
+            for(DmChildDocsResponseDTO child : childDocs) {
+                if(child.getOwnedByParent().equals("T")){
+                    DmDocumentRequestDTO tempRequest = new DmDocumentRequestDTO(child.getBusinessUnit(), child.getDmsn().longValue(), child.getChildDmStaus());
+                    if(child.getChildDmStaus().equals(req.getDmStatus())){
+                        DmDocumentNextStatusResponseDTO tempResponse = documentProcessToNextStatus(tempRequest);
+                        if(!isNullorEmpty(tempResponse.getMessage())){
+                            failedProcessList.add(child);
+                        }
+                    } else {
+                        failedProcessList.add(child);
+                    } 
+                }
+            }
+            response.setChildDocsFailures(failedProcessList);
+        }
 
-        if (req.getDmStatus().equals("WE")) { // For Satisfying all scenarios code is writen like this after that we can reduce number of lines of code 
-            dmDocument.setDmStatus("WA");
-            dmDocument.setRevision(dmDocument.getRevision() + 1);
-            DmDocument returnDmObject = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument);
-            List<DmAppr> dmApprGroup = new ArrayList<>();
-            DmAppr dmAppr = new DmAppr();
-            dmAppr.setApprovedBy(userInfo.getLoginId());
-            dmAppr.setBusinessUnit(req.getBusinessUnit());
-            dmAppr.setDocRev(dmDocument.getDocRev());
-            dmAppr.setDmsn(req.getDmsn());
-            dmAppr.setPresp(userInfo.getLoginId());
-            dmApprDAO.saveOrUpdate(dmAppr);
-            dmApprGroup.add(dmAppr);
-            response.setDmDocument(returnDmObject);
-            response.setDmApprGroup(dmApprGroup);
-            
-        }
-        
-        if (req.getDmStatus().equals("WR")) {
-            dmDocument.setDmStatus("REL");
-            dmDocument.setRevision(dmDocument.getRevision() + 1);
-            DmDocument returnDmObject = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument);
-            response.setDmDocument(returnDmObject);
-            
-        }
-        
-         if (req.getDmStatus().equals("WA")) {
-            dmDocument.setDmStatus("REL");
-            dmDocument.setRevision(dmDocument.getRevision() + 1);
-            DmDocument returnDmObject = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument);
-            response.setDmDocument(returnDmObject);
-            
-        }
-         
-//          if (req.getDmStatus().equals("WE")) { // TODO:Temporarly comented
-//            dmDocument.setDmStatus(req.getDmStatus());
-//            dmDocument.setRevision(dmDocument.getRevision() + 1);
-//            DmDocument returnDmObject = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument);
-//            List<DmAppr> dmApprGroup = new ArrayList<>();
-//            DmAppr dmAppr = new DmAppr();
-//            dmAppr.setApprovedBy(userInfo.getLoginId());
-//            dmAppr.setBusinessUnit(req.getBusinessUnit());
-//            dmAppr.setDocRev(dmDocument.getDocRev());
-//            dmAppr.setApprovalStatus("ACC"); // TODO: Here currently seting to ACC we need set as per req.
-//            dmApprDAO.saveOrUpdate(dmAppr);
-//            dmApprGroup.add(dmAppr);
-//            response.setDmDocument(returnDmObject);
-//            response.setDmApprGroup(dmApprGroup);
-//        }
-//       if (!dmDocument.getDmStatus().equals(req.getDmStatus()) || !dmDocument.getWhoResp().equals(dmDocument.getWhoResp())) {
-//            agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), req.getDmStatus(),
-//                                    dmDocument.getWhoResp(), " ", dmDocument.getDocRev(),
-//                                    null, userInfo.getLoginId(), dmDocument.getBusinessUnit());
-//        }
         return response;
 
+    }
+     
+     public String dmWeValidation(DmDocumentRequestDTO req, DmDocument dmDocument){
+        String response = null;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
+        
+        //check if secondary document is required
+        if(dmType.getActivateSecdDocManagement().equals("T") && dmDocument.getDmrsnSecondary() == 0 && !req.isByPassSecondary()){
+            switch (dmType.getAlwProcessPrimaryOnly()) {
+                case "P" :
+                    response = "NO_SECONDARY_DOCUMENT_ASSOICATED_PRVT";
+                    break;
+                case "M" :
+                    response = "NO_SECONDARY_DOCUMENT_ASSOICATED_WARN";
+                    break;
+                default:
+                    break;
+            }
+            //failed to have secondary document send warn or prevent message back
+            if(!isNullorEmpty(response)){
+                return response;
+            }
+        }
+        
+        //check for one or more child documents that require processing
+        if(dmDocument.getParentDocument().equals("T") && !req.isByPassParent()){
+            List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(), dmDocument.getBusinessUnit());
+            //only warn when child docs exist
+            if(childDocs.size() > 0){
+                response = "ONE_OR_MORE_CHILD_DOC_REQ_PROCESS_WARN";
+            }
+        }
+        
+        return response;
+     }
+     
+     public String dmWaValidation(DmDocumentRequestDTO req, DmDocument dmDocument){
+        String response = null;
+        List<DmAppr> apprList = dmDocumentDAO.getDmApprovalsList(dmDocument.getBusinessUnit(), dmDocument.getDmsn());
+        for(DmAppr tempAppr : apprList){
+            if(isNullorEmpty(tempAppr.getApprovalStatus())){
+                response = "ALL_RECORDS_MUST_BE_APPROVED";
+                return response;
+            }
+        }
+        
+        
+        return response; 
+     }
+     
+     public List<DmChildDocsResponseDTO> dmWrValidation(DmDocumentRequestDTO req, DmDocument dmDocument) {
+         List<DmChildDocsResponseDTO> response = new ArrayList<>();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
+        
+        if(dmType.getEnableLinkedPc().equals("T")){
+            response = dmDocumentDAO.getDmChildDocsForRelList(req.getDmsn(), dmDocument.getBusinessUnit(), Boolean.TRUE);
+        } else {
+            response = dmDocumentDAO.getDmChildDocsForRelList(req.getDmsn(), dmDocument.getBusinessUnit(), Boolean.FALSE);
+        }
+         
+        return response;
+     }
+     
+    public List<DmAppr> getDmWaApprovalList(String typeCode, long dmsn, String docRev, String businessUnit){
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        Set<DmAppr> dmApprGroup = new LinkedHashSet<>(); 
+        
+        //get list from type
+        List<DmTypeToAprovals> appToType = dmApprDAO.getDmApprToType(businessUnits, typeCode);
+        for(DmTypeToAprovals typeTemp : appToType){
+            if(typeTemp.getApprovals().equals("T")){
+                DmAppr tempAppr = new DmAppr( dmsn, typeTemp.getApprovalGroup(), docRev, typeTemp.getAsmntOrder(), businessUnit);
+                dmApprGroup.add(tempAppr);
+            }
+        }
+        
+        //get list from category 
+        List<DmTypeToCatRel> typeToCat = dmDocumentDAO.getDmDocumentCatList(typeCode, businessUnits);
+        List<String> catTypes = new ArrayList<>();
+        for(DmTypeToCatRel typeTemp : typeToCat){
+            catTypes.add(typeTemp.getDmCategory());
+        }
+        List<DmCatToAprovals> catToApprovals = dmApprDAO.getDmApprToCat(businessUnits, catTypes);
+        for(DmCatToAprovals typeTemp : catToApprovals){
+            if(typeTemp.getApprovals().equals("T")){
+                DmAppr tempAppr = new DmAppr( dmsn, typeTemp.getApprovalGroup(), docRev, typeTemp.getAsmntOrder(), businessUnit);
+                dmApprGroup.add(tempAppr);
+            }
+        }
+        
+        //default to current user if no dmTypeToApprovals
+        if(dmApprGroup.size() < 1){
+            DmAppr tempAppr = new DmAppr( dmsn, userInfo.getLoginId(), docRev, null, businessUnit);
+            dmApprGroup.add(tempAppr);
+        }
+        List<DmAppr> response = new ArrayList<>();
+        response.addAll(dmApprGroup);
+        return response;
     }
      
     public ReassignDmResponseDTO reassignDmDocument(ReassignDmRequestDTO req) throws Exception, Throwable{
@@ -1112,6 +1362,11 @@ public class DMDocumentService {
         List<DmAging> history = dmDocumentDAO.getDmDocumentActionList(dmRecord.getBusinessUnit(), dmRecord.getDmsn());
         List<DmDocumentToKeyword> keyword = dmDocumentDAO.getDmDocumentToKeywordList(dmRecord.getBusinessUnit(), dmRecord.getDmsn());
 
+        if(dmRecord != null) {
+            DmType dmType = dmTypeDAO.getDmType(businessUnits, dmRecord.getDmTypeCode());
+            response.setDmType(dmType);
+        }
+        
         response.setApprovals(approvals);
         response.setChildDocs(childDocs);
         response.setCustomers(customers);

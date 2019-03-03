@@ -1,4 +1,4 @@
-// LINT_TAG 3596CEF273CE6B2B9C1F6A4F4445F4BB494B05B8D6B9867FA074F82DCBD478AF
+// LINT_TAG 127EA851B51803FCBEB9A75F4629129F1D191973B5E4A71DF9BB6714FF0B9D20
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmApprRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmCreateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentManagementRequestDTO;
@@ -463,20 +464,20 @@ public class DMDocumentController {
             if (req != null) {
                 dmTypeHistList = dmTypeDAO.getDmTypeHistoryList(req.getBusinessUnit(), req.getDmType());
             }
-            if(!req.isGetDmTypeFromHist()){
+//            if(!req.isGetDmTypeFromHist()){
                 response.setDmTypeHistList(dmTypeHistList);
-            }else{
-                DmType dmType = new DmType();
-                PropertyHelper.copyProperties(dmTypeHistList.get(0), dmType);
-                dmType.setRevision(dmType.getRevision()+1);
-                dmType.setDmTypePk(0);
-                DmType dmType1 = dmTypeDAO.saveOrUpdateDmType(dmType);
-                PropertyHelper.copyProperties(dmType1, dmTypeHistList.get(0));
-                List<DmTypeHist> dmTypeHistList1 = new ArrayList<>();
-                dmTypeHistList1.add(dmTypeHistList.get(0));
-                response.setDmTypeHistList(dmTypeHistList1);// here we need to add revision puls 1 in front end
-            }
-            
+//            }else{
+//                DmType dmType = new DmType();
+//                PropertyHelper.copyProperties(dmTypeHistList.get(0), dmType);
+//                dmType.setRevision(dmType.getRevision()+1);
+//                dmType.setDmTypePk(0);
+//                DmType dmType1 = dmTypeDAO.saveOrUpdateDmType(dmType);
+//                PropertyHelper.copyProperties(dmType1, dmTypeHistList.get(0));
+//                List<DmTypeHist> dmTypeHistList1 = new ArrayList<>();
+//                dmTypeHistList1.add(dmTypeHistList.get(0));
+//                response.setDmTypeHistList(dmTypeHistList1);// here we need to add revision puls 1 in front end
+//            }
+//            
         } catch (Exception e) { 
             logger.error(e.getMessage(), e);
             response = new DmTypeHistoryResponseDTO();
@@ -897,6 +898,21 @@ public class DMDocumentController {
         try {
             if (req != null && req.validate()) {
                 response = dmDocumentService.validateFiles(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/createMultipleDmDocuments", method = RequestMethod.PUT)
+    public BaseDTO createMultipleDmDocuments(@RequestBody DmCreateRequestDTO req) throws Exception, Throwable {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = dmDocumentService.createMultipleDmDocuments(req);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

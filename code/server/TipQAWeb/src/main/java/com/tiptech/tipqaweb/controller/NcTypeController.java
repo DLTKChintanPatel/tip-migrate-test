@@ -1,4 +1,4 @@
-// LINT_TAG 7207DD8A37B734EEF6F96DA078DEB2F44ED4B191A38C997EAB0CC9E07843691F
+// LINT_TAG 9D065960D69F3A72C2AB420DBC45EAF2C554B980F6B6E9FB6F1A1AC75101C2B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,7 +33,7 @@ import com.tiptech.tipqaservices.service.NcTypeService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -43,7 +43,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
  *
  * @author Dhaivat
  */
-@Controller(value = "NcTypeController")
+@RestController(value = "NcTypeController")
 public class NcTypeController {
     
     final static Logger logger = LogManager.getLogger(NcTypeController.class);

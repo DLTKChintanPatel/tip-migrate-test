@@ -1,4 +1,4 @@
-// LINT_TAG C4EA28C5C5C7A9D9F7224578E2F9BB2593FC931BC6E33DD0C6C3A268779C0460
+// LINT_TAG 9FF5A13482479E7E85689829B86BAC83498F320A0B0F6082424C96E2FB158708
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -116,6 +116,22 @@ public class ApprovalGroupController {
         try {
             if(req != null && req.validate()) {
                 response = approvalGroupService.getApprGroupsOverview(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new ApprGroupsOverviewResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ac/getApprGroupsIds", method = RequestMethod.PUT)
+    public ApprGroupsOverviewResponseDTO getApprGroupsIds(@RequestBody ApprGroupsRequestDTO req) {
+        ApprGroupsOverviewResponseDTO response = null;
+        try {
+            if(req != null) {
+                response = approvalGroupService.getApprGroupsIds(req);
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);

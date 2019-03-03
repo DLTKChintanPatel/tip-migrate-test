@@ -1,3 +1,4 @@
+// LINT_TAG 111D0954455860E66AFFADB342FB759C9D6924AAC415D5FE66C5A7C07C2FCB40
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +9,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.DMRepositoryResultDTO;
-import java.sql.Blob;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -105,6 +105,30 @@ public class DMRepositoryDAO extends BaseDAO {
             session.close();
         }
         return isSuccess;
+    }
+    
+    public Long saveDmRepositoryRec ( DmRepository smRecord ) throws Exception {
+        Transaction tx = null;
+        ZNextId zNextIdDmDocument = null;
+        if ( smRecord.getDmrsn() == 0 ) {
+            zNextIdDmDocument = getNext( "DM_REPOSITORY", smRecord.getBusinessUnit(), "DMRSN" );
+            smRecord.setDmrsn( zNextIdDmDocument.getNextId() );
+        }
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            session.saveOrUpdate( smRecord );
+            tx.commit();
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+        return zNextIdDmDocument.getNextId();
     }
 
 }

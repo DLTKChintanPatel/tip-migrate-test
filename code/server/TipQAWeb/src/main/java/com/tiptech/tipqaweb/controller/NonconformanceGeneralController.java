@@ -1,4 +1,4 @@
-// LINT_TAG 2B7BD857836493F05FD6BD161C0F6FCB08FC85AD0B454A437B3C3D67A5F47BFA
+// LINT_TAG 48BF93445883E2CDA50BCACEF3894BDC99E10E9ED2FAEB5725E9D5208A4ECDD9
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelDeleteRequestDTO;
@@ -70,7 +70,7 @@ import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -80,7 +80,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
  *
  * @author Anand
  */
-@Controller(value = "NonconformanceGeneralController")
+@RestController(value = "NonconformanceGeneralController")
 public class NonconformanceGeneralController {
 
     final static Logger logger = LogManager.getLogger(NonconformanceController.class);

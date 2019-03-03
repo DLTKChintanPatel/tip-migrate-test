@@ -1,4 +1,4 @@
-// LINT_TAG 6015460E2357FFF90ECF80C3DE13F46E1694707997BE26B96A811C6AFAA1BCBB
+// LINT_TAG 43D75C46768B86C21E2DE007E726CC06056018415B1BAD98C1CE588A21232C3F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.dto.SaveMultipleReceiverForNcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceiverTracebilityForNcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
@@ -1153,8 +1154,8 @@ public class NonconformanceController {
     //@Loggable
     @RequestMapping(value = "/nc/validateAssignTo", method = RequestMethod.PUT)
     public @ResponseBody
-    BaseDTO validateAssignToDataForNc(@RequestBody NcBaseDTO request) {
-        BaseDTO response = null;
+    validationAssignToDataResponseDTO validateAssignToDataForNc(@RequestBody NcBaseDTO request) {
+        validationAssignToDataResponseDTO response = null;
         try {
               //njp: removed validation since it was not valid for this service
             if (request != null) {
@@ -1162,7 +1163,7 @@ public class NonconformanceController {
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new BaseDTO();
+            response = new validationAssignToDataResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

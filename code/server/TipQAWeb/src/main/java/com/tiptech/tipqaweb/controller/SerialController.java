@@ -1,7 +1,6 @@
+// LINT_TAG 87AF91D5D870B486DD277B22339A9D6CBBDB5A7C4CBDA5B570556E53B6F794EF
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.domain.GSerialAssign;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.SerialDispositionRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;

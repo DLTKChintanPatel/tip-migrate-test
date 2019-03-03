@@ -40,7 +40,7 @@ made subject to such option by the copyright holder.
 Contributor(s):
 -->
 <hibernate-mapping>
-    <class dynamic-insert="false" dynamic-update="false" mutable="true" name="com.tiptech.tipqadatamodel.domain.ZGlobalId" optimistic-lock="version" polymorphism="implicit" select-before-update="false">
+    <class dynamic-insert="false" dynamic-update="false" mutable="true" name="com.tiptech.tipqadatamodel.domain.ZGlobalId" optimistic-lock="version" polymorphism="implicit" select-before-update="false" table="Z_GLOBAL_ID">
         <id name="name" type="string">
             <column length="256" name="NAME" not-null="true">
                 <comment>Name of global id</comment>

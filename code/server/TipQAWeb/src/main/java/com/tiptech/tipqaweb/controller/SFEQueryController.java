@@ -1,3 +1,4 @@
+// LINT_TAG 661B84776D07B584E7BB1EAD83018484E4A9D40F1C0BBB940A91B3F19AEE2AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,7 +12,6 @@ import com.tiptech.tipqaservices.dto.SFQueryGetSavedResponseDTO;
 import com.tiptech.tipqaservices.dto.SFQuerySaveMachineRequestDTO;
 import com.tiptech.tipqaservices.dto.SFQueryMachineResponseDTO;
 import com.tiptech.tipqaservices.dto.SFQuerySetupResponseDTO;
-import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.SFEQueryService;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
@@ -33,9 +33,6 @@ public class SFEQueryController {
 
     @Autowired
     private SFEQueryService sfeQueryService;
-
-    @Autowired
-    private UserInfo userInfo;
 
     @RequestMapping( value = "sfquery/getSetup", method = RequestMethod.PUT )
     public SFQuerySetupResponseDTO getSetup ( HttpServletRequest request ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 9550946E0C5B70BF4A811DFE9254F44BD20A502823B47CC6C71FF22D0DD2F2C9
+// LINT_TAG B88F15883B4932D8FA42AD0F58C5EA402F15874B6977A3E7E501A536ADFEDDF5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -189,6 +189,10 @@ public class CustomElementDAO extends BaseDAO {
     
     public GUiCustomRecords getMaxVersionedCustomRecord(long moduleFk, long moduleRev, String moduleName) {
         Session session = sessionFactory.getCurrentSession();
+        return getMaxVersionedCustomRecord(session, moduleFk, moduleRev, moduleName);
+    }
+    
+    public GUiCustomRecords getMaxVersionedCustomRecord(Session session, long moduleFk, long moduleRev, String moduleName) {
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiCustomRecords.class);
         Projection proj = Projections.max("revision");
         maxRevisionQuery.add(Restrictions.eq("moduleFk", moduleFk));
@@ -207,6 +211,10 @@ public class CustomElementDAO extends BaseDAO {
     
     public GUiCustomRecords getLatestCustomRecord(long moduleFk, long moduleRev, String moduleName) {
         Session session = sessionFactory.getCurrentSession();
+        return getLatestCustomRecord(session, moduleFk, moduleRev, moduleName);
+    }
+    
+    public GUiCustomRecords getLatestCustomRecord(Session session, long moduleFk, long moduleRev, String moduleName) {
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiCustomRecords.class);
         Projection proj = Projections.max("revision");
         maxRevisionQuery.add(Restrictions.eq("moduleFk", moduleFk));
@@ -224,6 +232,11 @@ public class CustomElementDAO extends BaseDAO {
     }
     
     public List<GUiCustomRecords> getCustomRecordsByList(List<Long> moduleFk, String moduleName) {
+        Session session = sessionFactory.getCurrentSession();
+        return getCustomRecordsByList(session, moduleFk, moduleName);
+    }
+    
+    public List<GUiCustomRecords> getCustomRecordsByList(Session session, List<Long> moduleFk, String moduleName) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                     "FROM G_UI_CUSTOM_RECORDS A  \n" +
@@ -235,7 +248,6 @@ public class CustomElementDAO extends BaseDAO {
                     "       A.MODULE_FK IN (:moduleFk) \n"+
                     "       AND A.MODULE_NAME = :moduleName ");
             
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GUiCustomRecords.class);
         query.setParameter("moduleName", moduleName);
@@ -246,6 +258,10 @@ public class CustomElementDAO extends BaseDAO {
     
     public GUiElements getUiElementByPk(long elementPk) {
         Session session = sessionFactory.getCurrentSession();
+        return getUiElementByPk(session, elementPk);
+    }
+    
+    public GUiElements getUiElementByPk(Session session, long elementPk) {
         Criteria cr = session.createCriteria(GUiElements.class);
         cr.add(Restrictions.eq("GUiElementsPk", elementPk));
         GUiElements result = (GUiElements) cr.uniqueResult();
@@ -269,6 +285,10 @@ public class CustomElementDAO extends BaseDAO {
     
     public List<GUiElements> getAllElementsByPk(List<Long> gUiElementsPk) {
         Session session = sessionFactory.getCurrentSession();
+        return getAllElementsByPk(session, gUiElementsPk);
+    }
+    
+    public List<GUiElements> getAllElementsByPk(Session session, List<Long> gUiElementsPk) {
         Criteria cr = session.createCriteria(GUiElements.class);
         cr.add(Restrictions.in("GUiElementsPk", gUiElementsPk));
         List<GUiElements> result = cr.list();
@@ -276,15 +296,19 @@ public class CustomElementDAO extends BaseDAO {
     }
     
     public List<GUiElements> getLatestElementsByIds(Set<Long> elementIdList) {
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT A.*\n" +
-                    "FROM G_UI_ELEMENTS A\n" +
-                    "LEFT JOIN G_UI_ELEMENTS B\n" +
-                    "ON A.ELEMENT_ID   = B.ELEMENT_ID\n" +
-                    "AND A.REVISION    < B.REVISION\n" +
-                    "WHERE B.REVISION IS NULL\n" +
-                    "AND A.ELEMENT_ID IN (:elementIdList)\n");
         Session session = sessionFactory.getCurrentSession();
+        return getLatestElementsByIds(session, elementIdList);
+    }
+    
+    public List<GUiElements> getLatestElementsByIds(Session session, Set<Long> elementIdList) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT A.*\n")
+                .append("FROM G_UI_ELEMENTS A\n")
+                .append("LEFT JOIN G_UI_ELEMENTS B\n")
+                .append("ON A.ELEMENT_ID   = B.ELEMENT_ID\n")
+                .append("AND A.REVISION    < B.REVISION\n")
+                .append("WHERE B.REVISION IS NULL\n")
+                .append("AND A.ELEMENT_ID IN (:elementIdList)\n");       
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GUiElements.class);
         query.setParameterList("elementIdList", elementIdList);
@@ -294,11 +318,20 @@ public class CustomElementDAO extends BaseDAO {
     
     public List<GUiElementsRevisions> getAllElementsPkByModuleSn(long moduleSn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getAllElementsPkByModuleSn(session, moduleSn, businessUnit);
+    }
+    
+    public List<GUiElementsRevisions> getAllElementsPkByModuleSn(Session session, long moduleSn, String businessUnit) {
         Criteria cr = session.createCriteria(GUiElementsRevisions.class);
         cr.add(Restrictions.eq("moduleSn", moduleSn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         List<GUiElementsRevisions> result = cr.list();
         return result;
+    }
+    
+    public boolean createOrUpdateCustomRecord(Session session, GUiCustomRecords customRecords) {
+        session.save(customRecords);
+        return true;
     }
     
     public boolean createOrUpdateCustomRecord(GUiCustomRecords customRecords) {
@@ -421,6 +454,10 @@ public class CustomElementDAO extends BaseDAO {
     
     public List<GUiElements> findCustomElements(String label, String elementType, String businessUnit, String appliesToOperation, String appliesToNc, String appliesToRi, String appliesToIp) {
         Session session = sessionFactory.getCurrentSession();
+        return findCustomElements(session, label, elementType, businessUnit, appliesToOperation, appliesToNc, appliesToRi, appliesToIp);
+    }
+    
+    public List<GUiElements> findCustomElements(Session session, String label, String elementType, String businessUnit, String appliesToOperation, String appliesToNc, String appliesToRi, String appliesToIp) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                     "FROM G_UI_ELEMENTS A\n" +
@@ -488,6 +525,10 @@ public class CustomElementDAO extends BaseDAO {
     
     public List<GUiRecordsToElements> getElementsByCustomRecord(long guiCustomRecordsPk, String screenName) {
         Session session = sessionFactory.getCurrentSession();
+        return getElementsByCustomRecord(session, guiCustomRecordsPk, screenName);
+    }
+    
+    public List<GUiRecordsToElements> getElementsByCustomRecord(Session session, long guiCustomRecordsPk, String screenName) {
         Criteria cr = session.createCriteria(GUiRecordsToElements.class);
         cr.add(Restrictions.eq("GUiCustomRecordsPk", guiCustomRecordsPk));
         //Screen name will be null for operation code. In NC screen name would be any tab e.g. ncIdentification
@@ -505,6 +546,11 @@ public class CustomElementDAO extends BaseDAO {
         cr.addOrder(Order.desc("revision"));
         List<GUiElements> result = cr.list();
         return result;
+    }
+    
+    public boolean updateRecordsToElementsRelation(Session session, GUiRecordsToElements operationToCustomRecord) {
+        session.save(operationToCustomRecord);
+        return true;
     }
     
     public boolean updateRecordsToElementsRelation(GUiRecordsToElements operationToCustomRecord) {
