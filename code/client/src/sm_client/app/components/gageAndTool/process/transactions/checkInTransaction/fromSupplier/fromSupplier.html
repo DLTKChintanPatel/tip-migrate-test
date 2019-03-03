@@ -1,21 +1,30 @@
 <div class=" white-bk" style="padding:20px">
-    
+
     <div class="row" style="margin-bottom: 5px">
         <fieldset class="scheduler-border">
             <legend class="scheduler-border"> {{vm.vari[0].ITEM_SPECIFIC}} </legend>
             <div class="col-md-4">
                 <div>
-                    <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                    <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                    <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                    <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                    <button class="btn" title="New" ng-disabled="!vm.allowCreate()" ng-click="vm.createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                    <button class="btn" title="Delete" ng-disabled="!vm.canDeleteTransaction()" ng-click="vm.removeTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>            
-                    <button class="btn" title="Save" ng-disabled="!vm.allowSaveOrCancel()" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" title="Cancel" ng-disabled="!vm.allowSaveOrCancel()" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i
+                            class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i
+                            class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i
+                            class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i
+                            class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    <button class="btn" title="New" ng-disabled="!vm.allowCreate()" ng-click="vm.createRecord()"><i
+                            class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button class="btn" title="Delete" ng-disabled="!vm.canDeleteTransaction()" ng-click="vm.removeTransaction()"><i
+                            class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button class="btn" title="Save" ng-disabled="!vm.allowSaveOrCancel()" ng-click="vm.saveChanges()"><i
+                            class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button class="btn" title="Cancel" ng-disabled="!vm.allowSaveOrCancel()" ng-click="vm.cancelChanges()"><i
+                            class="glyphicon glyphicon-remove noMargin"></i></button>
                 </div>
                 <div style="margin-top: 5px">
-                    <button class="btn btn-primary" title="{{vm.vari[0].MAINTENANCE_DETAILS}}" ng-disabled="!vm.allowMaintenanceDetails()" ng-click="vm.maintenanceDetails()">{{vm.vari[0].MAINTENANCE_DETAILS}}</button>
+                    <button class="btn btn-primary" title="{{vm.vari[0].MAINTENANCE_DETAILS}}" ng-disabled="!vm.allowMaintenanceDetails()"
+                        ng-click="vm.maintenanceDetails()">{{vm.vari[0].MAINTENANCE_DETAILS}}</button>
                 </div>
             </div>
             <div class="col-md-8">
@@ -24,7 +33,8 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].CERTIFICATION_NUMBER}}</label>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="text" id="certificateNumFromSupplier" ng-model="vm.currentSelectedRecord.certificateNum" ng-disabled="vm.fieldReadOnly()"/>
+                                <input ng-change="vm.valueChanged()" class="form-control" type="text" id="certificateNumFromSupplier"
+                                    ng-model="vm.currentSelectedRecord.certificateNum" ng-disabled="vm.fieldReadOnly()" />
                             </div>
                         </div>
                     </div>
@@ -32,7 +42,8 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].CALIBRATION_COST}}</label>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="number" id="calibrationCostFromSupplier" ng-model="vm.currentSelectedRecord.calibrationCost" ng-disabled="vm.fieldReadOnly()"/>
+                                <input ng-change="vm.valueChanged()" class="form-control" type="number" id="calibrationCostFromSupplier"
+                                    ng-model="vm.currentSelectedRecord.calibrationCost" ng-disabled="vm.fieldReadOnly()" />
                             </div>
                         </div>
                     </div>
@@ -40,7 +51,9 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].SUPPLIER_AUTHORIZING_DOCUMENT}}</label>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="supplierAuthDocFromSupplier" ng-model="vm.currentSelectedRecord.supplierAuthDoc" ng-disabled="vm.fieldReadOnly()"/>
+                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true"
+                                    id="supplierAuthDocFromSupplier" ng-model="vm.currentSelectedRecord.supplierAuthDoc"
+                                    ng-disabled="vm.fieldReadOnly()" />
                             </div>
                         </div>
                     </div>
@@ -48,7 +61,8 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="date" id="contractAuthDateFromSupplier" ng-model="vm.currentSelectedRecord.contractAuthDate" ng-disabled="vm.fieldReadOnly()"/>
+                                <input ng-change="vm.valueChanged()" class="form-control" type="date" id="contractAuthDateFromSupplier"
+                                    ng-model="vm.currentSelectedRecord.contractAuthDate" ng-disabled="vm.fieldReadOnly()" />
                             </div>
                         </div>
                     </div>
@@ -56,7 +70,8 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="date" id="calDueDateFromSupplier" ng-model="vm.currentSelectedRecord.calDueDate" ng-disabled="vm.fieldReadOnly()"/>
+                                <input ng-change="vm.valueChanged()" class="form-control" type="date" id="calDueDateFromSupplier"
+                                    ng-model="vm.currentSelectedRecord.calDueDate" ng-disabled="vm.fieldReadOnly()" />
                             </div>
                         </div>
                     </div>
@@ -64,7 +79,8 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].DATE_CALIBRATION_COMPLETED}}</label>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="date" id="inDateCompletedFromSupplier" ng-model="vm.currentSelectedRecord.inDateCompleted" ng-disabled="vm.fieldReadOnly()"/>
+                                <input ng-change="vm.valueChanged()" class="form-control" type="date" id="inDateCompletedFromSupplier"
+                                    ng-model="vm.currentSelectedRecord.inDateCompleted" ng-disabled="vm.fieldReadOnly()" />
                             </div>
                         </div>
                     </div>
@@ -72,8 +88,10 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="locationFromSupplier" ng-model="vm.currentSelectedRecord.location" ng-disabled="vm.fieldReadOnly()"/>
-                                <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openStockRoomLocFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
+                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true"
+                                    id="locationFromSupplier" ng-model="vm.currentSelectedRecord.location" ng-disabled="vm.fieldReadOnly()" />
+                                <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openStockRoomLocFindForm()" 
+                                    style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                                     class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
@@ -85,13 +103,9 @@
             </div>
         </fieldset>
     </div>
-    
     <div class="row">
         <div class="col-md-12 gt-transaction-in hide-options-checkbox-in-multiple-mode-tree-list ">
-            <tiptreelist 
-              treelistcontainer="vm.treeListContainer"
-              treelistconfig="vm.treeListConfig"
-              results="vm.originalTreeListData">
+            <tiptreelist treelistcontainer="vm.treeListContainer" treelistconfig="vm.treeListConfig" results="vm.originalTreeListData">
             </tiptreelist>
         </div>
     </div>

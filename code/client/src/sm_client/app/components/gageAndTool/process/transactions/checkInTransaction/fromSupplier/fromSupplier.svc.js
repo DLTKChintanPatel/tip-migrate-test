@@ -1,4 +1,4 @@
-// LINT_TAG 9F82228198AED82C895B141FA8B485F3E0166117A6751C0FB8A42CC46916EF96
+// LINT_TAG E1B7DD975004A634E5EDCE46DB4ADBEEFB166B7B26E04DE199B6D9DCC372B2AE
 'use strict';
 
 class FromSupplier {
@@ -125,7 +125,7 @@ class FromSupplier {
             },
             {
                 alignment: 'center',
-                dataField: '???',
+                dataField: 'calibrationCost',
                 caption: lang.CALIBRATION_COST
             },
             {

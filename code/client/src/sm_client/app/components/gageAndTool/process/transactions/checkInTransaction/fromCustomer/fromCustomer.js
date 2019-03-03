@@ -1,4 +1,4 @@
-// LINT_TAG 2DA5ECD31BE4A8B5DF8C394E490D7108D78ED5F7452B0065CDAC533B7730AEE9
+// LINT_TAG 2B5B038EA2A36EC35AA8B750505A492304C171C57C622B7670F3DDF298747450
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -8,7 +8,7 @@ import fromCustomerService from './fromCustomer.svc';
 import customerFindForm from '../../../../../common/customerFindForm/customerFindForm';
 import contractFindForm from '../../../../../common/contractFindForm/contractFindForm';
 import stockRoomLocFindForm from '../../../../../common/stockRoomLocFindForm/stockRoomLocFindForm';
-let fromCustomer = angular.module('transferinfromcustomer', [
+let fromCustomer = angular.module('transactioninfromcustomer', [
         'ui.router', 'dx', 'ngSanitize', 'app.common',
         customerFindForm.name,
         contractFindForm.name,
@@ -19,11 +19,11 @@ let fromCustomer = angular.module('transferinfromcustomer', [
 
         $stateProvider
             .state('app.gtcheckintransaction.transferinfromcustomer', {
-                url: '/transferinfromcustomer',
-                template: '<transferinfromcustomer></transferinfromcustomer>'
+                url: '/transactioninfromcustomer',
+                template: '<transactioninfromcustomer></transactioninfromcustomer>'
             });
     })
-    .directive('transferinfromcustomer', fromCustomerComponent)
+    .directive('transactioninfromcustomer', fromCustomerComponent)
     .factory('gtInFromCustomerService', fromCustomerService.factory);
 
 export default fromCustomer;

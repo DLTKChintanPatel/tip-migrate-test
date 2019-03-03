@@ -1,4 +1,4 @@
-// LINT_TAG 7F6C05DCB58F8C4CDDEC0D97CA2792C66CD478ED9CBCE585E11903538C848BF5
+// LINT_TAG CBFEB1D6A4E0AA3C8DA90699138B885C70605C3289DBFA6CA5377C59F0C6F3EC
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,6 +10,7 @@ import checkInTransactionDomain from './checkInTransaction.domain';
 import messageDialogBox from "../../../../messageDialogBox/messageDialogBox";
 import fromCustomer from "./fromCustomer/fromCustomer";
 import fromSupplier from "./fromSupplier/fromSupplier";
+import transferIn from "./transferIn/transferIn";
 import treeList from "../../../../treeList/treeList";
 import 'angular-ui-sortable';
 import loginIdFindForm from '../../../../common/loginIdFindForm/loginIdFindForm';
@@ -21,6 +22,7 @@ let checkInTransaction = angular.module('gtcheckintransaction', [
         treeList.name,
         fromCustomer.name,
         fromSupplier.name,
+        transferIn.name,
         loginIdFindForm.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
