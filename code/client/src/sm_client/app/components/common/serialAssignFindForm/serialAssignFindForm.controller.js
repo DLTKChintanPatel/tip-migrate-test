@@ -6,6 +6,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 import { openPartNumberFindForm } from '../partNumberFindForm/partNumberFindForm.controller';
 import { openWorkOrderFindForm } from '../workOrderFindForm/workOrderFindForm.controller';
 var parentScope = {};
+var currentScope = null;
 
 class SerialAssignFindFormController {
     constructor ( $stateParams, $state, $q, $scope, dataService ) {
@@ -15,6 +16,7 @@ class SerialAssignFindFormController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
+        currentScope = this;
     }
 
     initialize () {
@@ -178,9 +180,21 @@ class SerialAssignFindFormController {
     }
 }
 
-export function openSerialAssignFindForm ( pageScope ) {
+export function openSerialAssignFindForm ( pageScope, partNumValue , woValue ) {
     angular.element( '#serialAssignQueryTab' ).trigger( 'click' );
     parentScope = pageScope;
+    currentScope.isPnDisabled = false;
+    currentScope.findForm.partNumber = "";
+    if(partNumValue){
+        currentScope.findForm.partNumber = partNumValue
+        currentScope.isPnDisabled = true;
+    }
+    currentScope.isWoDisabled = false;
+    currentScope.findForm.workOrder = "";
+    if(woValue){
+        currentScope.findForm.workOrder = woValue
+        currentScope.isWoDisabled = true;
+    }
 }
 
 export default SerialAssignFindFormController;

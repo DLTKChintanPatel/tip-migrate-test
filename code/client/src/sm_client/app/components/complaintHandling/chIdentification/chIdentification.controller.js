@@ -1,4 +1,4 @@
-// LINT_TAG E3D61B653A9D526F9833654DB9E9D18E1A6374A25197842733353CAC9DB49F87
+// LINT_TAG 7B0C77B4FBCCF949D34826E200296FF908E5D6214F9F4A1E2E6600B99255C5A0
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -8,7 +8,7 @@ import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, g
 import ComplaintHandlingController from '../complaintHandling.controller';
 
 class ChIdentificationController extends ComplaintHandlingController {
-    constructor(chIdentificationService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain) {
+    constructor(chIdentificationService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain) {
         super('chIdentification', dataService, complainthandlingdomain, chIdentificationService, $state, $stateParams, $q, $scope, $compile, $timeout, $location);
         this.stateName = $state.current.name;
         this.$state = $state;
@@ -45,11 +45,11 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.addNewReceiversFlag = false;
         // this.isSaveDisable = false;
         this.isFromChUIConfig = false;
-        if (this.$state.current.name.includes('chtypesetupuiconfig')) {
+        if (this.$state.current.name.includes('chtypeuiconfig')) { 
             this.isFromChUIConfig = true;
             this.domain.clear();
-            this.nctypesetupdomain = nctypesetupdomain;
-            this.domain.setChType(this.nctypesetupdomain.chType);
+            this.chTypeDomain = chTypeDomain;
+            this.domain.setChType(this.chTypeDomain.currentSelectedRecord);
         }
         this.isTraceBySerialDisabled = false;
         this.isTraceByLotDateHeatDisabled = false;
@@ -1155,6 +1155,7 @@ class ChIdentificationController extends ComplaintHandlingController {
     uiConfigSetup() {
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
+        this.setScreenViewOnly();
     }
 
     /**When user click on validation icons for ChType setup, it doesn't update the actual value in ChType object. So we have to manualy update the ChType in domain object */
@@ -1367,7 +1368,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             "bindValue": "chQtyCh",
             "ngChangeEventName": "dataModified",
             "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
+            "isRequiredIconVisible": true,
             "isLookupIconVisible": false,
             "isNullIconVisible": false,
             "isValidationIconVisible": false,
@@ -1566,9 +1567,9 @@ class ChIdentificationController extends ComplaintHandlingController {
             "dropdownselection": "sourceCodeList",
             "isLockIconVisible": false,
             "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
+            "isLookupIconVisible": true,
+            "isNullIconVisible": true,
+            "isValidationIconVisible": true
         },
         {
             "id": "fracasIdentifier",
@@ -1619,7 +1620,12 @@ class ChIdentificationController extends ComplaintHandlingController {
             "codePropertyName":  "customerType",
             "descriptionPropertyName":  "customerTypeDesc",
             "ngChangeEventName": "dataModified",
-            "drawRedBorder":     false
+            "drawRedBorder":     false,
+            "isLockIconVisible": true,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": true,
+            "isNullIconVisible": true,
+            "isValidationIconVisible": true
         },  
         {
             "id": "customerName",
@@ -1808,10 +1814,10 @@ class ChIdentificationController extends ComplaintHandlingController {
             "bindValue": "institution",
             "ngChangeEventName": "dataModified",
             "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
+            "isRequiredIconVisible": true,
+            "isLookupIconVisible": true,
+            "isNullIconVisible": true,
+            "isValidationIconVisible": true
         },
         {
             "id": "customerContact",

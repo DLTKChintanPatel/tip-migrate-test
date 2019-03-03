@@ -1,4 +1,4 @@
-// LINT_TAG 6D09113526AA2CCC493C11D2CD18346683B67E5BDA666289F5103D588DF6B6C7
+// LINT_TAG 69A380CB6A2453746F906671BDFDC8A7CD8D0DEE3DB6F27364FE4BE943589943
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -31,6 +31,7 @@ import chTypeRelProductGroup from './chTypeRelations/chTypeRelProductGroup/chTyp
 import chTypeRelProductSubGroup from './chTypeRelations/chTypeRelProductSubGroup/chTypeRelProductSubGroup';
 import chTypeRelProgramCode from './chTypeRelations/chTypeRelProgramCode/chTypeRelProgramCode';
 import chTypeRelApprovalGroup from './chTypeRelations/chTypeRelApprovalGroup/chTypeRelApprovalGroup';
+import chTypeUiConfig from './chTypeUiConfig/chTypeUiConfig';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 let chType = angular.module('app.chType', [
@@ -56,6 +57,7 @@ let chType = angular.module('app.chType', [
         chTypeRelProductSubGroup.name,
         chTypeRelProgramCode.name,
         chTypeRelApprovalGroup.name,
+        chTypeUiConfig.name,
         messageDialogBox.name
     ])
     .config(($stateProvider, $urlRouterProvider)=>{

@@ -1830,6 +1830,12 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
+                                        "isVisible": this.userCanViewPage('SNfrmSnConfiguration20'),
+                                        "name": lang.TRACEABLE_CONFIGURATION,
+                                        "url": "app.traceableconfiguration.tclist",
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnConfiguration20 ? this.userData.menuAccessMap.SNfrmSnConfiguration20.accessType : "N",
+                                    },
+                                    {
                                         "isVisible": this.userCanViewPage('SNfrmGSerialAssignments5'),
                                         "name": lang.SERIALNUM_ASSIGNMENT,
                                         "url": "serialassign",

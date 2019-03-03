@@ -108,7 +108,7 @@ class dmTypeCommentsController extends dmTypeController {
     }
 
     commentChanged(){
-        this.domain.dmType.commentText = this.commentsForType;
+        this.domain.dmType.commentsStringMtsn = this.commentsForType;
         this.domain.dmType.isCommentRevised = "T"
         this.dataModified()
     }

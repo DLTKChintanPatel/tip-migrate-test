@@ -10,7 +10,7 @@ import * as dx from 'DevExpress';
 import traceableConfigurationService from './traceableConfiguration.svc';
 import tcList from './tcList/tcList';
 import tcDetail from './tcDetail/tcDetail';
-// import tcManageIndenture from './tcManageIndenture/tcManageIndenture';
+import tcManageIndenture from './tcManageIndenture/tcManageIndenture';
 import deviceApproval from './deviceApproval/deviceApproval';
 import traceableConfigurationDomain from './traceableConfiguration.domain';
 
@@ -21,8 +21,8 @@ let traceableConfiguration = angular.module( 'app.traceableconfiguration', [
     'ui.bootstrap',
     tcList.name,
     tcDetail.name,
-    deviceApproval.name
-    // tcManageIndenture.name
+    deviceApproval.name,
+    tcManageIndenture.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

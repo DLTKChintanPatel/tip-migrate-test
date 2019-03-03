@@ -72,7 +72,7 @@ class DocumentManagementDomain {
             "isApprovalTextRevised": "F",
             "isFillInTemplate": "F",
             "isVerified": "F",
-            "parentDocument": "T",
+            "parentDocument": "F",
             "revision": 1,
             "revSupersedesPreRev": "F",
             "statusSecondary": "F",
@@ -120,6 +120,11 @@ class DocumentManagementDomain {
     setDmData(data){
         this.dmData = data;
         this.copyDmData = angular.copy(data);
+    }
+
+    //for when only certain screens are updated and not all data is returned
+    makeDmCopy(){
+        this.copyDmData = angular.copy(this.dmData);
     }
 
     resetDmData(){

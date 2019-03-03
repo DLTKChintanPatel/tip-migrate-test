@@ -23,23 +23,21 @@ class dmTypeListController extends dmTypeController {
         }
         this.dmTypeListGridContainer = this.enums.DM_TYPE_LIST_GRID_CONTAINER;
         this.dmTypeListGenericName = this.enums.DM_TYPE_LIST_GRID_GENERIC_NAME;
-        this.dmTypeListGridConfig = null;
-        this.$state = $state;
+        this.dmTypeListGridConfig = this.getDmTypeListGridConfigs();
         this.getDMTypeList();
 
         let self1 = this;
         $scope.$on('RECORD_CHANGED', function( event ){
             self1.changeSelectedRow();
         })
-        this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.dmTypeListGridData,
-            paginate: false
-        });
+        // this.mapSource = new DevExpress.data.DataSource({
+        //     store: this.domain.dmTypeListGridData,
+        //     paginate: false
+        // });
     }
 
     getDMTypeList ( refresh ) {
         //Clear domain data
-        this.dmTypeListGridConfig = this.getDmTypeListGridConfigs();
         if(!this.domain.dmTypeListGridData || this.domain.dmTypeListGridData.length == 0 || !this.$state.previousState.name.includes("app.dmtype") || refresh){
             this.dmTypeListService.getDMTypeList()
                 .then( data => {
@@ -50,17 +48,16 @@ class dmTypeListController extends dmTypeController {
                         this.dmTypeListGridData = data.dmTypeList;
                         this.domain.dmTypeListGridData = data.dmTypeList;
                         this.domain.firstLoad = true;
-                        //getGridInstance(this.dmTypeListGridContainer).refresh();
                     }
                 } );
         }
         else{
             this.dmTypeListGridData = this.domain.dmTypeListGridData;
             this.domain.firstLoad = true;
-            this.mapSource = new DevExpress.data.DataSource({
-                store: this.domain.dmTypeListGridData,
-                paginate: false
-            });
+            // this.mapSource = new DevExpress.data.DataSource({
+            //     store: this.domain.dmTypeListGridData,
+            //     paginate: false
+            // });
         }
     }
 
@@ -95,9 +92,10 @@ class dmTypeListController extends dmTypeController {
                         this.getDispositionCodes();
                         this.isDMTypeModuleViewOnly();
                     }
-                } else if ( lastSelectedRow ) {
-                    this.changeSelectedRow();
                 }
+                //  else if ( lastSelectedRow ) {
+                //     this.changeSelectedRow();
+                // }
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -115,10 +113,6 @@ class dmTypeListController extends dmTypeController {
         };
         return gridConfig;
 
-    }
-
-    formatDate(){
-        this.domain.dmType.revisionDate = this.domain.dmType.revisionDate ? this.frmtDateToDate( this.domain.dmType.revisionDate ) : null;
     }
 
     changeSelectedRow() {

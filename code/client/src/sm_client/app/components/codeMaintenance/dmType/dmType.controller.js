@@ -55,7 +55,7 @@ class DMTypeController extends ComponentController {
         let dmTypeReq = {};
         this.setCommentTextInReqObj(dmTypeReq)
         // this.ncscope.$broadcast('SAVE_DATA');
-
+        this.formateDateToFrmtDate();
         if (!this.domain.dmType.dmTypePk) {
             if (!this.domain.dmType.dmTypeCode || this.domain.dmType.dmTypeCode.length < 2) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_DM_TYPE;
@@ -321,6 +321,14 @@ class DMTypeController extends ComponentController {
             return true;
         }
         return false;
+    }
+
+    formateDateToFrmtDate(){
+        this.domain.dmType.revisionDate = this.domain.dmType.revisionDate ? this.dateToFrmtDate( this.domain.dmType.revisionDate ) : null;
+    }
+
+    formatDate(){
+        this.domain.dmType.revisionDate = this.domain.dmType.revisionDate ? this.frmtDateToDate( this.domain.dmType.revisionDate ) : null;
     }
 
     validateDispositionForce() {

@@ -1,5 +1,5 @@
 <!-- serial assign Find Form -->
-<div class="modal" id="serialAssignQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="serialAssignQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document" style="margin-top: 90px;">
             <div class="modal-content">
                 <div class="modal-header">
@@ -40,7 +40,7 @@
                                 <label for="serialAssign">{{vm.vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm" ng-model="vm.findForm.partNumber" /><span ng-click="vm.partNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                                <input type="text" class="form-control input-sm" ng-model="vm.findForm.partNumber" ng-disabled="vm.isPnDisabled" /><span ng-click="!vm.isPnDisabled && vm.partNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                             </div>
                         </div> 
                         <div class="row">
@@ -48,7 +48,7 @@
                                 <label for="serialAssign">{{vm.vari[0].WORK_ORDER}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm" ng-model="vm.findForm.workOrder" /><span ng-click="vm.workOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                                <input type="text" class="form-control input-sm" ng-model="vm.findForm.workOrder" ng-disabled="vm.isWoDisabled" /><span ng-click="!vm.isWoDisabled && vm.workOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                             </div>
                         </div>
                         <div class="row">

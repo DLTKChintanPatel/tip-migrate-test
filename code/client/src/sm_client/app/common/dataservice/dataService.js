@@ -6634,6 +6634,16 @@ class DataService {
        return this.doPut('dm/validateFiles', params); 
     }
 
+    documentProcessToNextStatus(params) {
+        return this.doPut('dm/documentProcessToNextStatus', params); 
+    }
+    createIndependentTcRecord(params){
+        return this.doPut('tc/standaloneCreate', params); 
+    }
+
+    deleteTcRecord(params){
+        return this.doPut('tc/deleteRecord', params); 
+    }
 
 
     static factory($q, $http, restService) {
