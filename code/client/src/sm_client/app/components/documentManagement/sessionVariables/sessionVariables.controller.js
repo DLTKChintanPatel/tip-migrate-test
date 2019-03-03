@@ -1,4 +1,4 @@
-// LINT_TAG 2B3E8B1A85F50D67D67D95722758530D4B175E3F9466B3491E8B365B1B256376
+// LINT_TAG 9FF693F0BF6CB478FE9C4EFF75C0D959ECF74DBCAEC2374BEDDCB8D872B1F7C9
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
@@ -109,6 +109,16 @@ class SessionVariablesController extends documentManagementController {
             initalRev: null,
             time: null
         }
+    }
+
+    dmTypeFindFormGridClickOK(data){
+        this.sessionVar.dmType = data[0].dmTypeCode;
+        angular.element('#dmTypeFormQuery').modal('hide');
+    }
+
+    openDmTypeFindForm(){
+        openDmTypeFindForm(this);
+        angular.element('#dmTypeFormQuery').modal('show');
     }
  
 }

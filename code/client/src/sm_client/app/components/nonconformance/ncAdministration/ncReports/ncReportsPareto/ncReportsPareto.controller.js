@@ -1,4 +1,4 @@
-// LINT_TAG CED5029FFCA9753A7304E0CB5D972CE325A8E3EAD4633C434B9E2ADE8F49E4E7
+// LINT_TAG 9CB0D9376FF0C910721AA22E465B6E981ED946E3A9D5F3C8329FA8E1DB2616EA
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -16,7 +16,7 @@ import { openSupplierFindForm } from '../../../../common/supplierFindForm/suppli
 import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
 import { openOperationFindForm } from '../../../../common/operationFindForm/operationFindForm.controller';
 import { openWorkOrderFindForm } from '../../../../common/workOrderFindForm/workOrderFindForm.controller';
-import { openWorkCenterFindForm } from '../../../../common/workCenterFindForm/workCenterFindForm.controller';
+import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
 import { openProcessCodeFindForm } from '../../../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openDefectCodeFindForm } from '../../../../common/defectCodeFindForm/defectCodeFindForm.controller';
 import { openDefectLocationFindForm } from '../../../../common/defectLocationFindForm/defectLocationFindForm.controller';
@@ -37,18 +37,9 @@ class ncReportsParetoController extends ncReportsController {
         this.record.dateCreatedFrom = fromDate;
         this.setupReport();
         this.activate();
-
-        angular.element("#date-created").daterangepicker({
-            opens: 'left'
-        }, (start, end, label) => {
-            this.record.dateCreatedFrom = start.toDate();
-            this.record.dateCreatedTo = end.toDate();
-        });
     }
 
     activate(){
-        $('#date-created').daterangepicker({ startDate: this.record.dateCreatedFrom, endDate: this.record.dateCreatedTo });
-
         this.ncTypes = [];
         this.ncReportsParetoService.getNcTypeList( "", "" )
             .then( data => {
@@ -120,6 +111,8 @@ class ncReportsParetoController extends ncReportsController {
             ncType: type,
             dateCreatedFrom: this.record.dateCreatedFrom,
             dateCreatedTo: this.record.dateCreatedTo,
+            // dateCreatedFrom: this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : null,
+            // dateCreatedTo: this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : null,
             ncNumber: this.record.ncNumber != undefined ? this.record.ncNumber : "",
             ncPn: this.record.ncPn != undefined ? this.record.ncPn : "",
             ncCommodity: this.record.ncCommodity != undefined ? this.record.ncCommodity : "",

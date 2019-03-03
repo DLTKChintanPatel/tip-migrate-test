@@ -1,11 +1,11 @@
-// LINT_TAG F8AC5464E327AB58DB8FF007A55B07BF3EB1B800509AE9213815AAD1BA333DEB
+// LINT_TAG ED132CA9B8B335501622FC4DC88BC6832A0D5ECD0E4FC88BE0E2D8341955D31F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 
 class CodeMaintenanceController extends ComponentController {
-    constructor(name, dataService, codemaintenancedomain, $state, $stateParams, $q, $scope, $timeout) {
-        super(name, dataService, $state, $q, $scope, $timeout);
+    constructor(name, dataService, codemaintenancedomain, $state, $stateParams, $q, $scope, $timeout, $compile) {
+        super(name, dataService, $state, $q, $scope, $timeout, $compile);
 
         $log.info('Code maintenance Constructor for[', name, ']');
 

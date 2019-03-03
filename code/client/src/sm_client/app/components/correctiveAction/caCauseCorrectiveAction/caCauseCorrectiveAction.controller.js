@@ -1,4 +1,4 @@
-// LINT_TAG EAA9744B5BF0813DEBEB702E1F021B082AF3C8EFBB09433903BF352DE2AF250F
+// LINT_TAG D257688945CAC0A49C54D216910C5334D38C37A9B7C4DB69BB338D22EE140E39
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -188,7 +188,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             }
         };
 
-        this.sortableOptionsSubTierSupplierView = {
+        /*this.sortableOptionsSubTierSupplierView = {
             "disabled": true
         };
         this.sortableOptionsCauseDescriptionView = {
@@ -199,7 +199,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         };
         this.sortableOptionsPreventiveActionDescView = {
             "disabled": true
-        };
+        };*/
         this.sortableOptionsRootCauseView = {
             "disabled": true
         };
@@ -216,6 +216,18 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "disabled": true
             };
             this.sortableOptionsGeneralView = {
+                "disabled": true
+            };
+            this.sortableOptionsSubTierSupplierView = {
+                "disabled": true
+            };
+            this.sortableOptionsCauseDescriptionView = {
+                "disabled": true
+            };
+            this.sortableOptionsCorrectiveActionDescView = {
+                "disabled": true
+            };
+            this.sortableOptionsPreventiveActionDescView = {
                 "disabled": true
             };
         }
@@ -1082,10 +1094,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.enableDisableFields();
     }
 
-   
-
-  
-
     resetMemoTextFlags () {
         console.log( "resetMemoTextFlags" );
         if ( this.caData.calineCaCo ) {
@@ -1442,7 +1450,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 let correctiveActionDescView = this.getViewWithoutDataSources(this.correctiveActionDescView);
                 let preventiveActionDescView = this.getViewWithoutDataSources(this.preventiveActionDescView);
                 let rootCauseView = this.getViewWithoutDataSources(this.rootCauseView);
-                let humanFactorView = this.getViewWithouDataSources(this.humanFactorView);
+                let humanFactorView = this.getViewWithoutDataSources(this.humanFactorView);
                 let permanentView = this.getViewWithoutDataSources(this.permanentView);
 
                 let uiLayout = { "adminDrawerView": adminDrawerView, "generalView": generalView, "subTierSupplierView": subTierSupplierView, "causeDescriptionView": causeDescriptionView, "correctiveActionDescView": correctiveActionDescView, "preventiveActionDescView": preventiveActionDescView, "rootCauseView": rootCauseView, "humanFactorView": humanFactorView, "permanentView": permanentView };

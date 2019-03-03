@@ -1,3 +1,4 @@
+// LINT_TAG BBF8E084FE70D2C89E713572491C7AE5F815D62BC7DCF573DE995808301A5111
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -19,7 +20,7 @@ import ProductSubGroupFindForm from '../../common/productSubGroupFindForm/produc
 import ProgramFindForm from '../../common/programFindForm/programFindForm';
 import LoginIdFindForm from '../../common/loginIdFindForm/loginIdFindForm';
 import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm';
-import WorkCenterFindForm from '../../common/workCenterFindForm/workCenterFindForm';
+import WorkCenterFindForm from '../../common/workCenterFind/workCenterFind';
 import ContractFindForm from '../../common/contractFindForm/contractFindForm';
 import ProjectFindForm from '../../common/projectFindForm/projectFindForm';
 import CustomerFindForm from '../../common/customerFindForm/customerFindForm';

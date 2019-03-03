@@ -1,4 +1,4 @@
-// LINT_TAG E99079E7E31C5E53A9C353C250EB8271F2A8CA0953AD22BF3A3964D41BFE2098
+// LINT_TAG 603406445A811AE5DE1AB747B0738AFC38F6D0C09152ADDB77BFC1B1CE218194
 'use strict';
 import $log from 'hlog';
 import DmTypeController from '../dmType.controller';
@@ -13,8 +13,7 @@ class DmTypeIntegrationController extends DmTypeController {
         this.dmTypeIntegrationModuleService = dmTypeIntegrationModuleService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.nmpOptions = ['N','M','P'];
-        this.statusOptions = ['NEW','SPR','WCA','WPD','WD','WA','WCL'];
+        this.nmpOptions = ['O','A','R','P'];
         //this.manageScreenAccess();
 
         let self = this;
@@ -36,14 +35,14 @@ class DmTypeIntegrationController extends DmTypeController {
         } );
     }
 
-        manageScreenAccess(){
-            this.screenIsViewOnly = this.domain.screenIsViewOnly;
-            this.gridCanEdit = !this.isScreenReadOnlyGrid;
-            if(this.userData.businessUnit != this.domain.dmType.businessUnit){
-                this.screenIsViewOnly = true;
-                this.gridCanEdit = !this.screenIsViewOnly
-            }
+    manageScreenAccess(){
+        this.screenIsViewOnly = this.domain.screenIsViewOnly;
+        this.gridCanEdit = !this.isScreenReadOnlyGrid;
+        if(this.userData.businessUnit != this.domain.dmType.businessUnit){
+            this.screenIsViewOnly = true;
+            this.gridCanEdit = !this.screenIsViewOnly
         }
+    }
 
     useSerialFromSnEdit(val){
         this.domain.setEditedNcType('useSerialFromSn', val);

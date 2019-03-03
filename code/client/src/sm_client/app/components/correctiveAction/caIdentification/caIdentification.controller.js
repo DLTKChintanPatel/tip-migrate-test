@@ -1,4 +1,4 @@
-// LINT_TAG 56287195249DA4D845BB4B912563958E5E3BD69FF255DB425F3353D3ED392937
+// LINT_TAG 524E740F3C7FCD5C14E133E9EA6270EE725DF94FA014AC8E334E5791588548F1
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -21,7 +21,7 @@ import { openProjectFindForm } from '../../common/projectFindForm/projectFindFor
 import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
-import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
+import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFind.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class CaIdentificationController extends CorrectiveActionController {
@@ -226,7 +226,7 @@ class CaIdentificationController extends CorrectiveActionController {
             }
         };
         this.sortableOptionsPartView = {
-            "connectWith": '#NCIdentificationParentId .tipitem',
+            "connectWith": '#CAIdentificationParentId .tipitem',
             'ui-floating': true,
             "stop": () => {
                 this.partView.map(function (i) {
@@ -1808,7 +1808,7 @@ class CaIdentificationController extends CorrectiveActionController {
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
                         let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.partView, uiLayoutObj.adminDrawerView]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([this.criticalView, this.quantityView, this.standardView, this.adminDrawerView]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView]);
                         if (uiLayoutObj.criticalView) {
                             this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
                         }
@@ -1860,16 +1860,21 @@ class CaIdentificationController extends CorrectiveActionController {
 
     /** Disable and enable field based on CA type */
     setElementState(element, readOnlyValue, validateValue, forceRequired, editWoRevValue) {
-        if(readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
-            this.lookUpUIElementById[element].isReadOnly = true;
-        } else {
-            this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
+        let uiElement = this.lookUpUIElementById[element];
+        if (!uiElement) {
+            return;
         }
-        this.lookUpUIElementById[element].validationType = validateValue;
-        this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
-        this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
-        this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
-        this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+
+        if(readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
+           uiElement.isReadOnly = true;
+        } else {
+            uiElement.isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
+        }
+        uiElement.validationType = validateValue;
+        uiElement.isLocked = readOnlyValue == 'T' ? true : false;
+        uiElement.forceRequired = forceRequired == 'T' ? true : false;
+        uiElement.isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
+        uiElement.isVisible = validateValue == 'D' ? false : true;
 
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
@@ -1879,12 +1884,12 @@ class CaIdentificationController extends CorrectiveActionController {
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
                     alreadyHidden = true;
-                    this.lookUpUIElementById[element].isVisible = true;
+                    uiElement.isVisible = true;
                 }
             }
             if (!alreadyHidden) {
                 //Field is on screen, then move field to side drawer
-                let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
+                let elmentToMove = angular.copy(uiElement);
                 delete this.lookUpUIElementById[element];
                 elmentToMove.isVisible = true;
                 this.criticalView = this.criticalView.filter(function (el) { return el.id != element; });
@@ -2354,7 +2359,7 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     showCaLinkedDocuments () {
-        if (this.caRecord.casn) {
+        if (!this.isFromCaUIConfig && this.caRecord.casn) {
             if (!this.caLinkedDocumentGridConfig) {
                 this.caLinkedDocumentGridConfig = this.getCaLinkedDocumentGridConfig();
             }
@@ -2549,11 +2554,15 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     canCreateCaLinkedDocument() {
+        if (this.isFromCaUIConfig) {
+            return false;
+        } else {
         return !this.caLinkedDocumentModified && this.caRecord.caStatus == 'NEW' && !this.isStatusViewOnly;
+    }
     }
 
     canDeleteCaLinkedDocument() {
-        if(!this.caLinkedDocumentModified && this.caRecord.caStatus == 'NEW' && !this.isStatusViewOnly) {
+        if(!this.isFromCaUIConfig && !this.caLinkedDocumentModified && this.caRecord.caStatus == 'NEW' && !this.isStatusViewOnly) {
             let row = this.getCurrentCaLinkedDocument();
             if(row) {
                 return row.modLinkFrom != this.caRecord.modLinkFrom || row.modLinkSn != this.caRecord.modLinkSn;
@@ -2566,11 +2575,20 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     canSaveCaLinkedDocument () {
+        if (this.isFromCaUIConfig) {
+            return false;
+        } else {
         return this.caRecord.caStatus == 'NEW' && this.caLinkedDocumentModified && !this.isStatusViewOnly && this.caLinkedDocumentModifiedRow.modLinkNum && this.caLinkedDocumentModifiedRow.modLinkFrom;
+        
+    }
     }
 
     canCancelCaLinkedDocument () {
+        if (this.isFromCaUIConfig) {
+            return false;
+        } else {
         return this.caLinkedDocumentModified;
+    }
     }
 
     createCaLinkedDocument () {

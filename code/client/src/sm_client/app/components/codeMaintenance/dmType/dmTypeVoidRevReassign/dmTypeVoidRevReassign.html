@@ -75,17 +75,13 @@
                             <div class="col-xs-12 col-sm-12 col-md-12">
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.reasCmntPrmpt == 'F'"
-                                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmType.forcePriorRevSuperseded"
-                                            ng-change="vm.dataModified();" />
-                                        <label>{{vm.vari[0].DEFAULT_VALUE_FOR_REVISION_SUPERSEDS_PREVISION_REVISIONS_CHECK_BOX}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.reasCmntPrmpt == 'F'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmType.forcePriorRevSuperseded" ng-change="vm.dataModified();" />
+                                        <label>{{vm.vari[0].DEFAULT_VALUE_FOR_REVISION_SUPERSEDES_PREVISION_REVISIONS_CHECK_BOX}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
-                                            ng-false-value="'F'" ng-model="vm.domain.dmType.lockSupersededFld"
-                                            ng-change="vm.dataModified();" />
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmType.lockSupersededFld" ng-change="vm.dataModified();" />
                                         <label>{{vm.vari[0].LOCK_THE_REVISION_SUPERSEDES_PREVIOUS_REVISIONS_CHECK_BOX}}</label>
                                     </div>
                                 </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 9B8A78FE2EB65CE2A41A221F4FEE896D14C3F5FC30B7733838A00F0E2870E917
+// LINT_TAG DE02BEEC6E1D9CB9C31974A1AB9743CDFCEF2FC09C80FAEACCDBFE0B9CD12CE2
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,9 +11,10 @@ import * as dx from 'DevExpress';
 import riCommodityQueryService from './riCommodityQuery.svc';
 import 'angular-ui-sortable';
 import Grid from '../../../grid/grid';
+import commodityFindForm from '../../../common/commodityFindForm/commodityFindForm';
 
 let ricommodityquery = angular.module('ricommodityquery', [
-	'ui.router','dx','ngSanitize','app.common','ui.sortable',
+	'ui.router','dx','ngSanitize','app.common','ui.sortable',commodityFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

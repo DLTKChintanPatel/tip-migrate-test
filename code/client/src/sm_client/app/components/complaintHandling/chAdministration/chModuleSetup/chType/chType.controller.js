@@ -1,4 +1,4 @@
-// LINT_TAG E7C652F1C200CFD97CAE27B8C3F82286D3E9D6EB4F64A705214FA03B4BF43B30
+// LINT_TAG B63A140D51D14D8627E8A2E0CE4F04260688F14AA9E44B93D3408E39251F443F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -39,21 +39,17 @@ class ChTypeController extends ComponentController {
             this.domain.clear();
         }
 
-        if(this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
-            if(!this.domain.showHistory) {
-                this.domain.isScreenReadOnly = false;
-            } else {
-                this.domain.isScreenReadOnly = true;
-            }
-            this.domain.savedIsScreenReadOnly = false;
-        } else {
-            this.domain.isScreenReadOnly = true;
-            this.domain.savedIsScreenReadOnly = true;
-        }
+        this.setAccess();
     }
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
+        this.setAccess();
+        this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+        this.Scope.$broadcast('CH_TYPE_RECORD_CHANGED');
+    }
+
+    setAccess() {
         if(this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             if(!this.domain.showHistory) {
                 this.domain.isScreenReadOnly = false;
@@ -65,8 +61,6 @@ class ChTypeController extends ComponentController {
             this.domain.isScreenReadOnly = true;
             this.domain.savedIsScreenReadOnly = true;
         }
-        this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-        this.Scope.$broadcast('CH_TYPE_RECORD_CHANGED');
     }
 
     dataModified() {
@@ -141,10 +135,10 @@ class ChTypeController extends ComponentController {
 
     deleteSelectedRecord() {
         let params = {
-            type: this.domain.currentSelectedRecord.type,
-            businessUnit: this.userData.businessUnit
+            chType: this.domain.currentSelectedRecord,
+            businessUnit: this.domain.currentSelectedRecord.businessUnit
         }
-        this.chTypeService.deleteChTypeRecord(params).then(data => {
+        this.chTypeService.deleteChType(params).then(data => {
             if(data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -193,24 +187,49 @@ class ChTypeController extends ComponentController {
                  let warningMessage = this.getVariMessage('CANNOT_ENTER_A_C_EMAIL_RECIPIENT_FOR_AUTO_ASSIGNING_WITHOUT_ALSO_HAVING_A_PRIMARY_ASSIGNEE');
                  this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.chTypeService.saveUpdateChType(params).then(data => {
-                    if(data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.domain.currentSelectedRecordOriginalData = data.chType;
-                        this.domain.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
-                        this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
-                        this.domain.updateChTypeGridData();
-                        this.domain.clearFlags();
-                        this.scope.$broadcast("CH_TYPE_RECORD_CHANGED");
-                    }
-                })
-
+                this.saveUpdateChType(params);
             }
         } else {
             this.messageDialogBoxService.show("Enter CH Type", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
+    }
+
+    saveUpdateChType(params) {
+        this.chTypeService.saveUpdateChType(params).then(data => {
+            if(data.message) {
+                let warningMessage = this.getVariMessage(data.message);
+                if(data.message == "CH_HISTORY_RECORD_ACTIVATION_CONFIRMATION") {
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            let paramsToReactivate = {
+                                chType: this.domain.currentSelectedRecord,
+                                businessUnit: this.domain.currentSelectedRecord.businessUnit,
+                                histReactivate: true
+                            }
+                            this.saveUpdateChType(paramsToReactivate);
+                        } else if(response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                            let paramsToReactivate = {
+                                chType: this.domain.currentSelectedRecord,
+                                businessUnit: this.domain.currentSelectedRecord.businessUnit,
+                                histReactivate: true,
+                                useDefaultForReactivate: true
+                            }
+                            this.saveUpdateChType(paramsToReactivate);
+                        }
+                    });
+                } else {
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            } else {
+                this.domain.currentSelectedRecordOriginalData = data.chType;
+                this.domain.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
+                this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+                this.domain.updateChTypeGridData();
+                this.domain.clearFlags();
+                this.domain.setCustomerTypeDetails();
+                this.scope.$broadcast("CH_TYPE_RECORD_CHANGED");
+            }
+        })
     }
 
     cancelChanges() {

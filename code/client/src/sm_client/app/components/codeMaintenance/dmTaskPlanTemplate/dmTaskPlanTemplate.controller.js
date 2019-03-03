@@ -1,4 +1,4 @@
-// LINT_TAG 982DD9725976DC24811B6BFD541F070372F5F91B43922CDCB1F22875A3C7A82E
+// LINT_TAG 617964F40FADFA0E39026B82FEA8F1FF767F48266DC5249D2EFED198D37AC54F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -187,7 +187,7 @@ class DMTaskPlanTemplateController extends ComponentController {
         this.domain.recordEdited = true;
     }
     checkNavigationValidity() {
-        if (this.domain.recordEdited) {
+        if (this.domain.recordEdited || this.domain.relationRecordEdited) {
             this.openSaveCancelWarningModal();
             return true;
         }
@@ -195,8 +195,9 @@ class DMTaskPlanTemplateController extends ComponentController {
     }
 
     openSaveCancelWarningModal() {
-        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-        angular.element('#warningChLetterType').modal('show');
+        if (this.name != 'dmTaskPlanTemplate') {
+            this.showWarningMessage('SAVE_DATA_WARNING');
+        }
     }
 
     cleanup(eventType, event) {
@@ -208,8 +209,6 @@ class DMTaskPlanTemplateController extends ComponentController {
                 $log.info("goingtostate=", super.getGoingToState());
                 if (this.checkNavigationValidity()) {
                     event.preventDefault();
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element('#warningDepartment').modal('show');
                 }
                 doLogout = false;
 

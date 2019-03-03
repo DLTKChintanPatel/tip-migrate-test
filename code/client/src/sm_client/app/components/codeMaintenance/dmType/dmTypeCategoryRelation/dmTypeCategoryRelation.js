@@ -1,4 +1,4 @@
-// LINT_TAG C46A49E25E5A20340DCB2182898C1A9309760D7317B6BF2CC9530C7C82423849
+// LINT_TAG AAACBA11477FC0B92FF807F3D32A7B68F60B2AD2CEFE863A9942B39117F7178F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,7 +18,7 @@ let dmTypeCategoryRelation = angular.module( 'dmtypecategoryrelation', [
         $stateProvider
             .state( 'app.dmtype.dmtypecategoryrelation', {
                 //"abstract": true,
-                "url":      '/taskplantemplate',
+                "url":      '/dmtypecategoryrelation',
                 "template": '<dmtypecategoryrelation></dmtypecategoryrelation>'
             } );
     })

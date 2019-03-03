@@ -1,4 +1,4 @@
-// LINT_TAG AF09B793ADBC8A604B1B04100D73ED38B4CF1DFAC78D365E153D20F30362E164
+// LINT_TAG AE8808B353B138ABA3A9FEC03712B90245BA7E90C9B02C5B9C3A86BA9F9AF295
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,7 +9,7 @@ import issuetoUpdateService from './issuetoUpdate.svc';
 import loginIdFindFormModule from '../../common/loginIdFindForm/loginIdFindForm';
 import  assetNumberFindFormModule  from '../../common/assetNumberFindForm/assetNumberFindForm';
 import locationFindFormModule from '../../common/locationFindForm/locationFindForm';
-import  workCenterFindFormModule  from '../../common/workCenterFindForm/workCenterFindForm';
+import  workCenterFindFormModule  from '../../common/workCenterFind/workCenterFind';
 
 let issuetoUpdate = angular.module( 'app.issuetoupdate', [
     'ui.router',

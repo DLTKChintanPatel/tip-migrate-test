@@ -1,4 +1,4 @@
-// LINT_TAG 8202332B7C63DA8CE15F12021055ED01E8F6B6627B30120BAEE106646ED6E887
+// LINT_TAG 77C9219EFE2D42F6EA3FE7FE493743ABB1631545D62EF0C8D47B41848136CA6C
 'use strict';
 import $log from 'hlog';
 import DmTypeController from '../dmType.controller'
@@ -17,6 +17,7 @@ class DmTypeActivationController extends DmTypeController {
         this.frequencyNumberStatus = true;
         //this.manageScreenAccess();
         this.frequencyTypeList = ["", "D", "W", "M", "Y"];
+        this.allowTypeList = ["", "N", "P", "M"];
         let self = this;
 
         $scope.$on('LANGUAGE_READY', function () {
@@ -63,7 +64,7 @@ class DmTypeActivationController extends DmTypeController {
 
     loadData() {
         if (this.domain.dmType) {
-            this.domain.dmType.revisionDate = this.dateToFrmtDate(this.domain.dmType.revisionDate);
+            this.domain.dmType.revisionDate = this.frmtDateToDate(this.domain.dmType.revisionDate);
         }
     }
 

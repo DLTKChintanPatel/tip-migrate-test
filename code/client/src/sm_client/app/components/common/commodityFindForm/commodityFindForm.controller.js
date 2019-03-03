@@ -1,8 +1,10 @@
+// LINT_TAG BFAFF0A4751E3DFBFA18C8AA09A19BB81DCD12BEC1652BFBAF1F1FBD76D88E81
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
+var findForm = {};
 
 class CommodityFindFormController {
     constructor ( $stateParams, $state, $q, $scope, dataService ) {
@@ -12,6 +14,8 @@ class CommodityFindFormController {
         this.commodityListGridContainer = 'commodityListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.mode = 'multiple';
+        findForm = this;
         this.initialize();
     }
 
@@ -55,11 +59,12 @@ class CommodityFindFormController {
         gridConfig.columns = this.getCommodityListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.selection = {
-            "mode": "multiple"
-        };
+        // gridConfig.selection = {
+        //     "mode": "multiple"
+        // };
         gridConfig.bindingOptions = {
-            "dataSource": 'vm.results'
+            "dataSource": 'vm.results',
+            "selection.mode": 'vm.mode'
         };
         gridConfig.height = 320;
         let superOnContentReady = gridConfig.onContentReady;
@@ -121,9 +126,11 @@ class CommodityFindFormController {
     }
 }
 
-export function openCommodityFindForm ( pageScope ) {
+export function openCommodityFindForm ( pageScope, multiple = true ) {
     angular.element( '#findCmdtyQuery' ).trigger( 'click' );
+    findForm.mode = multiple ? 'multiple' : 'single';
     parentScope = pageScope;
+    getGridInstance( this.commodityListGridContainer ).refresh();
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
 }
 

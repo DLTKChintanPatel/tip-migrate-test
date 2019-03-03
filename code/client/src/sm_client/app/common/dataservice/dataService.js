@@ -1,4 +1,4 @@
-// LINT_TAG FA6DB3689BAAC74F1100D90B0947ACE227389F8512F25F8A4E1160D263E861F
+// LINT_TAG 4D5FEFCB86A36EF301CA0D1EAF07A3C4D89D2B43D6E0660E8821DEFD78202F96
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2210,6 +2210,10 @@ class DataService {
         return this.doPut('ch/saveUpdateChType', params);
     }
 
+    deleteChType(params) {
+        return this.doPut('ch/deleteChType', params);
+    }
+
     getChTypeToCaTypeList(params) {
         return this.doPut('ch/getChTypeToCaTypeList', params);
     }
@@ -2625,6 +2629,10 @@ class DataService {
         } else {
             return this.doPut('nc/validateAssignTo', params);
         }
+    }
+
+    getApprGroupsIds(params) {
+        return this.doPut('ac/getApprGroupsIds', params);
     }
 
     validateNcWorkFlow(params) {
@@ -5737,7 +5745,7 @@ class DataService {
         return this.doPut("gt/getGtStnRelation", params);
     }
     getgtMasterTestStation(params) {
-        return this.doPut("gt/getGtTestStation", params);
+        return this.doPut("gt/getGtTstStation", params);
     }
     listTransactionOut(params) {
         return this.doPut("cm/getOutTransactions", params);
@@ -5781,6 +5789,10 @@ class DataService {
     getGtType(params) {
         return this.doPut('gt/getGtType', params);
     }
+    saveAndUpdateGtTstStation(params) {
+        return this.doPut('gt/saveAndUpdateGtTstStation', params);
+    }
+
     getDmDocumentHistoryList(params) {
         return this.doPut("dm/getDmDocumentHistoryList", params);
     }
@@ -6504,11 +6516,11 @@ class DataService {
     }
 
     cloneDataExport(params) {
-        return this.doPut('cm/cloneDataExport', params);
+        return this.doPut('cm/cloneDataExport', params, true);
     }
 
     cloneDataImport(params) {
-        return this.doPut('cm/cloneDataImport', params);
+        return this.doPut('cm/cloneDataImport', params, true);
     }
 
     checkRepairOrderClose(params) {
@@ -6619,6 +6631,9 @@ class DataService {
        return this.doPut('dm/validateFiles', params); 
     }
 
+    documentProcessToNextStatus(params) {
+        return this.doPut('dm/documentProcessToNextStatus', params); 
+    }
     createIndependentTcRecord(params){
         return this.doPut('tc/standaloneCreate', params); 
     }

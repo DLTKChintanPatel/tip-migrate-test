@@ -1,4 +1,4 @@
-// LINT_TAG 102EE2B91F3791760CAB6F6B1CBBABB8F820B332BB11C8C3C8AC2493568CDF71
+// LINT_TAG 26297D846CB52BD4CAC5CBF891F34C4EBCE5467F335FC9AFEFB3BD3247D9B16F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -88,6 +88,7 @@ class WorkInstructionController extends ComponentController {
             "businessUnit":         this.userData.businessUnit,
             "routeCode":            req.routeCode,
             // "routeRev":             req.routeRev,
+            "routeNumber":          req.routeNumber,
             "routingSequenceId":    req.routingSequenceId
         };
         this.dataService.getRoutingStepRelation( params )

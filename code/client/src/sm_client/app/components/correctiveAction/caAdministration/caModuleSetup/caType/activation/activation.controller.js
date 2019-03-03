@@ -1,4 +1,4 @@
-// LINT_TAG F876137F8E74C599F62CD3541ED1C833225D382B58930F56AD9D61B1A42C83B0
+// LINT_TAG 442664C693DB0D7A011D58EFDA6CDC127313D03E6BBDA859085B20EE20F95FE5
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller';
@@ -12,7 +12,12 @@ class ActivationController extends CaTypeController {
         this.$state = $state;
         this.activationService = activationService;
         this.parentScope = $scope.$parent.$parent;
+        this.isTypeStyleStandard = this.domain.currentSelectedRecord.typeStyle == 'S';
         let self = this;
+
+        this.scope.$on('CA_TYPE_RECORD_CHANGED', (event, arg) => {
+            this.isTypeStyleStandard = this.domain.currentSelectedRecord.typeStyle == 'S';
+        });
     }
 
     openLoginIdFindForm(loginIdFindFormFor) {
@@ -31,6 +36,21 @@ class ActivationController extends CaTypeController {
 
     changedTypeStyle() {
         this.isTypeStyleStandard = this.domain.currentSelectedRecord.typeStyle == 'S';
+        if(this.isTypeStyleStandard){
+            this.domain.currentSelectedRecord.emergencyResponseValue = false;
+            this.domain.currentSelectedRecord.containmentValue = false;
+            this.domain.currentSelectedRecord.useRiskAssessmentValue = false;
+            this.domain.currentSelectedRecord.effectivenessValue = false;
+            this.domain.currentSelectedRecord.mustEnterContainmentTextValue = false;
+            this.domain.currentSelectedRecord.mustEnterEffectivenessTextValue = false;
+        }else {
+            this.domain.currentSelectedRecord.emergencyResponseValue = true;
+            this.domain.currentSelectedRecord.containmentValue = true;
+            this.domain.currentSelectedRecord.useRiskAssessmentValue = false;
+            this.domain.currentSelectedRecord.effectivenessValue = true;
+            this.domain.currentSelectedRecord.mustEnterContainmentTextValue = false;
+            this.domain.currentSelectedRecord.mustEnterEffectivenessTextValue = false;
+        }
         this.dataModified();
     }
 }

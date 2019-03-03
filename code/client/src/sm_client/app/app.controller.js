@@ -1,4 +1,4 @@
-// LINT_TAG 66E77814158F2261C8F9DA09CAC0BE55F8F4CF862C89FA53AEA18E9C27A2805
+// LINT_TAG C9B3D54A6379D748B24384560258911D3C1BD1DA2D69BF7DC94E464A9A27C8F6
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2567,7 +2567,7 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.SRfrmSrPCodeStatus467 ? this.userData.menuAccessMap.SRfrmSrPCodeStatus467.accessType : "N"
                                     },
                                     {
-                                        "isVisible": false,//(!this.userData.restrictSupplier), //TODO: need to update
+                                        "isVisible": true,//(!this.userData.restrictSupplier), //TODO: need to update
                                         "name": lang.QUALITATIVE_INDICATOR,
                                         "url": "app.codemaintenance.qualitativeindicator",
                                     },

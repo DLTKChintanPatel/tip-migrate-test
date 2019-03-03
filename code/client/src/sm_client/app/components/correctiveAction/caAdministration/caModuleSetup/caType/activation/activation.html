@@ -192,13 +192,13 @@
                         <div class="row equal-margin">
                             <div class="col-sm-12">
                                 <label>{{vm.vari[0].MUST_ENTER_CONTAINMENT_TEXT}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || vm.isTypeStyleStandard'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.mustEnterContainmentTextValue"></div>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.containmentValue'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.mustEnterContainmentTextValue"></div>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12">
                                 <label>{{vm.vari[0].MUST_ENTER_EFFECTIVENESS_TEXT}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || vm.isTypeStyleStandard'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.mustEnterEffectivenessTextValue"></div>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.effectivenessValue'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.mustEnterEffectivenessTextValue"></div>
                             </div>
                         </div>
                     </div>

@@ -4465,6 +4465,16 @@ span.left-menu-icon {
   
 // }
 
+.icon-position-1 {
+    left: calc(100% - 46px);
+    line-height: 34px;
+}
+
+.icon-position-2 {
+    left: calc(100% - 84px);
+    line-height: 34px;
+}
+
 .side_Menu a {
   border: solid;
   color: #BFC1C5;
@@ -4487,4 +4497,8 @@ span.left-menu-icon {
 
 .side_Menu:hover{
   background-color:#2C3542
+}
+
+div.camera-modal > div.modal-dialog {
+  width: 360px !important;
 }

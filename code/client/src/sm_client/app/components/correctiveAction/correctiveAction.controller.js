@@ -1,4 +1,4 @@
-// LINT_TAG FE8B3AAB86630610601686713122A9FB5CA894065511B01746711BD2F1BFDEF4
+// LINT_TAG 93078CE912393794F8CBE46D7C05B9D20CA6BD90DA7360ED375FAB6041F951DB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1571,6 +1571,7 @@ class CorrectiveActionController extends ComponentController {
             });
         }
     }
+
 }
 
 export default CorrectiveActionController;

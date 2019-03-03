@@ -1,4 +1,4 @@
-// LINT_TAG B1A2E7749CD476C5871D05B0113647326160F2541CB97974AE2A984CBFA8B09F
+// LINT_TAG 58068B48461DFD13025A525170E0A76F31735486B62A90AB49E6075EDCBC7BFC
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller'
@@ -336,7 +336,12 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             let dkey = this.domain.displayLabelID[key];
 
             this.domain.focusId = key;
-            let createWarningMessage = this.vari[0][ekey];
+            let createWarningMessage;
+            if(this.vari[0][ekey]) {
+                createWarningMessage = this.vari[0][ekey];
+            } else {
+                createWarningMessage = ekey ? ekey : 'undefined';
+            }
             createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
             this.confirmMessage = createWarningMessage;
             angular.element('#riconfirmmodal').modal('show');

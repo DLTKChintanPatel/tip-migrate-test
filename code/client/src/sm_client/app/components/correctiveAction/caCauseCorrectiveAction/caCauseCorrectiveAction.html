@@ -43,25 +43,25 @@
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsSubTierSupplierView" ng-model="vm.subTierSupplierView">
+        <div class="tipitem margin-betn-divs" ng-show="vm.isFromCaUIConfig || (vm.subTierSupplierView && vm.subTierSupplierView.length > 0)" ui-sortable="vm.sortableOptionsSubTierSupplierView" ng-model="vm.subTierSupplierView">
             <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.subTierSupplierView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCauseDescriptionView" ng-model="vm.causeDescriptionView">
+        <div class="tipitem margin-betn-divs" ng-show="vm.isFromCaUIConfig || (vm.causeDescriptionView && vm.causeDescriptionView.length > 0)" ui-sortable="vm.sortableOptionsCauseDescriptionView" ng-model="vm.causeDescriptionView">
             <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.causeDescriptionView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCorrectiveActionDescView" ng-model="vm.correctiveActionDescView">
+        <div class="tipitem margin-betn-divs" ng-show="vm.isFromCaUIConfig || (vm.correctiveActionDescView && vm.correctiveActionDescView.length > 0)" ui-sortable="vm.sortableOptionsCorrectiveActionDescView" ng-model="vm.correctiveActionDescView">
             <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.correctiveActionDescView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsPreventiveActionDescView" ng-model="vm.preventiveActionDescView">
+        <div class="tipitem margin-betn-divs" ng-show="vm.isFromCaUIConfig || (vm.preventiveActionDescView && vm.preventiveActionDescView.length > 0)" ui-sortable="vm.sortableOptionsPreventiveActionDescView" ng-model="vm.preventiveActionDescView">
             <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.preventiveActionDescView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>

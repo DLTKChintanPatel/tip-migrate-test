@@ -1,4 +1,4 @@
-// LINT_TAG 69A428F0CC636B2D9276893FFDD672B290A001782A5ACB48DE063BB3DA438405
+// LINT_TAG BCC19AB50571FC7F3B6B6261F1BE6625F36F50B14E2253A1B4AAB7F4CDED4B77
 'use strict';
 
 class Enums {
@@ -139,6 +139,9 @@ class Enums {
 
         this.GT_ASSET_TRANS_GRID_CONTAINER = 'gtAssetTransGridContainter';
         this.GT_ASSET_TRANS_GENERIC_NAME = 'gtAssetTransactionsList';
+
+        this.GT_MASTER_TEST_LIST_GRID_CONTAINER = 'gtMasterTestListGridContainer';
+        this.GT_MASTER_TEST_LIST_GENERIC_NAME = 'gtMasterTestList';
 
         //SN
         this.SN_RANGE_GRID_CONTAINER = 'snRangeGridContainer';

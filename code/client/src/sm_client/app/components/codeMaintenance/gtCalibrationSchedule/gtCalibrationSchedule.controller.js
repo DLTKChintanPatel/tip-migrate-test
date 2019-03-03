@@ -1,4 +1,4 @@
-// LINT_TAG 26A150F2FF6E8F71DCE01E7AFAA405AD540AF3C26D44328C886C751A2E9AD847
+// LINT_TAG 8F9074A67CD1A27C73D51B1AD2C928DDCBA1210B548DBE230E903A2000D6AE88
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -31,18 +31,9 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.activate();
-
-        angular.element("#date-created").daterangepicker({
-            opens: 'left'
-        }, (start, end, label) => {
-            this.record.dateCreatedFrom = start.toDate();
-            this.record.dateCreatedTo = end.toDate();
-        });
     }
 
     activate(){
-        $('#date-created').daterangepicker({ startDate: this.record.dateCreatedFrom, endDate: this.record.dateCreatedTo });
-
         this.auditTypes = [];
         let params = {
             businessUnit: this.userData.businessUnit

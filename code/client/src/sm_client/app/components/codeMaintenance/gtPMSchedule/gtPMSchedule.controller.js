@@ -1,4 +1,4 @@
-// LINT_TAG 26A150F2FF6E8F71DCE01E7AFAA405AD540AF3C26D44328C886C751A2E9AD847
+// LINT_TAG 6A6093AF32B7EBC88EF7E4E486C2DAEC82B243632474E94085319060492BA21B
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -31,18 +31,9 @@ class gtPMScheduleController extends CodeMaintenanceController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.activate();
-
-        angular.element("#date-created").daterangepicker({
-            opens: 'left'
-        }, (start, end, label) => {
-            this.record.dateCreatedFrom = start.toDate();
-            this.record.dateCreatedTo = end.toDate();
-        });
     }
 
     activate(){
-        $('#date-created').daterangepicker({ startDate: this.record.dateCreatedFrom, endDate: this.record.dateCreatedTo });
-
         this.auditTypes = [];
         let params = {
             businessUnit: this.userData.businessUnit

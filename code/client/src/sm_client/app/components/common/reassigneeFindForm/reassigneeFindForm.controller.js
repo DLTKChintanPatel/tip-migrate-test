@@ -30,7 +30,7 @@ class ReassigneeFindFormController {
         this.assigneeListGridConfig = this.getAssigneeListGridConfig();
         this.assigneeListGridData = [];
         this.assigneeFindForm = {}
-        this.searchBy = 'personOrApprGroup';
+        this.searchBy = 'person';
         this.isNewAssigneeValid = false
         this.errorShow = false
     }
@@ -48,6 +48,8 @@ class ReassigneeFindFormController {
         this.assigneeFindForm = {};
         this.assigneeRowData = {};
         this.assigneeListGridData = {};
+        this.appGroup = null;
+        this.newWhoResp = null;
     }
 
     findAssigneeModalClickCancel() {
@@ -295,8 +297,123 @@ class ReassigneeFindFormController {
         }
 
         angular.element('#reassignModel').modal('hide');
-        this.reassign();
+        if(this.appGroup && this.appGroup.forceLoginidUse === 'T'){
+            this.getAppIds();
+        } else {
+            this.reassign();
+        }
 
+    }
+
+    getAppIds(){
+        let params = {
+            approvalGroup: this.appGroup.approvalGroup,
+            businessUnit: this.userData.businessUnit,
+            module: fromModuleScreen,
+        }
+        this.dataService.getApprGroupsIds(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#reassignWarnMess').modal('show');
+            }
+            else {
+                if(data.data.approvalGroupRelOverview && data.data.approvalGroupRelOverview.length > 0){
+                    this.approvalIdsListGridContainer = 'approvalIdsListGridContainer'
+                    this.approvalIdsListGridConfig = this.getApprovalIdsListGridConfig();
+                    this.approvalIdsListGridData = data.data.approvalGroupRelOverview;
+                    angular.element('#approvalIds').modal('show');
+                } else {
+                    this.warningMessage = this.vari[0].INVALID_APPROVAL_SETUP
+                    angular.element('#reassignWarnMess').modal('show');
+                }
+            }
+        });
+    }
+
+    getApprovalIdsListGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = []
+        gridConfig['columns'] = this.getApprovalIdsListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] = {
+            dataSource: 'vm.results'
+        }
+        gridConfig['height'] = 320
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady');
+            getGridInstance(this.approvalIdsListGridContainer).option('selection.mode', 'single');
+            var dataGrid = getGridInstance(this.approvalIdsListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+                this.assigneeRowData = e.component.getSelectedRowsData(0)[0];
+            }
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            this.assigneeRowData = e.data;
+        }
+        return gridConfig;
+    }
+
+    getApprovalIdsListGridColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'loginid',
+                caption: lang.LOGIN_ID,
+            },
+            {
+                alignment: 'center',
+                dataField: 'firstname',
+                caption: lang.FIRST_NAME,
+            },
+            {
+                alignment: 'center',
+                dataField: 'lastname',
+                caption: lang.LAST_NAME,
+            },
+            {
+                alignment: 'center',
+                dataField: 'personnelTitle',
+                caption: lang.PERSONNEL_TITLE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'phone',
+                caption: lang.TELEPHONE_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'phoneExtension',
+                caption: lang.TELEPHONE_NUMBER_EXTENSION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'email',
+                caption: lang.EMAIL,
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT,
+            },
+        ]
+
+        return columns;
+
+    }
+
+    approvalIdsOkClick(){
+        var dataGrid = getGridInstance(this.approvalIdsListGridContainer);
+        let assigneeRowData = dataGrid.getSelectedRowsData()[0];
+        if (assigneeRowData) {
+            angular.element('#approvalIds').modal('hide');
+            this.newWhoResp = assigneeRowData.loginid;
+            this.reassign();
+        }
     }
 
     commentTextChanged() {
@@ -342,11 +459,17 @@ class ReassigneeFindFormController {
         var dataGrid = getGridInstance(this.assigneeListGridContainer);
         let assigneeRowData = dataGrid.getSelectedRowsData()[0];
         if (assigneeRowData) {
-            if (assigneeRowData.apprGrp || assigneeRowData.description) {
+            if (this.searchBy == "apprGroup" && assigneeRowData.apprGrp ) {
                 this.newWhoResp = assigneeRowData.apprGrp;
+                angular.element('#reassignModel').modal('show');
+                this.validateAssignee();
+                return;
             }
             else {
                 this.newWhoResp = assigneeRowData.loginId;
+                angular.element('#reassignModel').modal('show');
+                this.validateAssignee();
+                return;
             }
             $("#newAssigneeId").css("border-color", "");
             this.errorShow = false
@@ -416,7 +539,7 @@ class ReassigneeFindFormController {
     reassign() {
         switch (fromModuleScreen) {
             case "NC":
-                parentScope.reassignNc(this.newWhoResp);
+                parentScope.reassignNc(this.newWhoResp);    
                 break;
             case "NC_TYPE_FIELD":
                 parentScope.reassignNcTypeId(this.newWhoResp);
@@ -467,6 +590,7 @@ class ReassigneeFindFormController {
                 }
                 else {
                     $("#newAssigneeId").css("border-color", "");
+                    this.appGroup = data.data.appGroup;
                     this.isNewAssigneeValid = true
                     this.errorShow = false
                 }

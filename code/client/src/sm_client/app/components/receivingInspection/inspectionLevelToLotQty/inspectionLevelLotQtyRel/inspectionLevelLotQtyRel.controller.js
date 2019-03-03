@@ -1,4 +1,4 @@
-// LINT_TAG CF1CF77E55B1F907D36655AD4D3DF84890F17DDF8774627DA877534258CB6A83
+// LINT_TAG 6BB310345DC7DAE8B0F5AFC9AB6590F98CF6F59A19BDBC672BD553384B110063
 'use strict';
 import $log from 'hlog';
 import InspectionLevelToLotQtyController from '../inspectionLevelToLotQty.controller'
@@ -259,9 +259,11 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
     }
 
     deactivateLotQtyRel(){
+        let sampleLetter = angular.copy(this.currentSelectedRecord);
+        sampleLetter.rStatus = 'I';
         let params = {
-            sampleLetter: this.currentSelectedRecord,
-            inspectionLevel: this.domain.currentSelectedRecord,
+            sampleLetter: sampleLetter,
+            inspectionLevel: this.domain.currentSelectedRecord.inspectionLevel,
             isNew: false,
             useHistory: false,
             businessUnit: this.userData.businessUnit,

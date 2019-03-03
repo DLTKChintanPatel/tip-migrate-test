@@ -1,4 +1,4 @@
-// LINT_TAG 7DFA5895DD9F3C66017209A894FB0DFD3E1C0BAF24FEE5A013603278B6473111
+// LINT_TAG 9909FEE3CFADF703261BECAA76D78E949080816F122E476D4FEA9CBA3DC0E01C
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -14,7 +14,7 @@ import { openDepartmentFindForm } from '../../../../common/departmentFindForm/de
 import { openPoNumberFindForm } from '../../../../common/poNumberFindForm/poNumberFindForm.controller';
 import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
 import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
-import { openWorkCenterFindForm } from '../../../../common/workCenterFindForm/workCenterFindForm.controller';
+import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
 import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class caReportsParetoController extends caReportsController {
@@ -31,13 +31,6 @@ class caReportsParetoController extends caReportsController {
         this.record.dateCreatedFrom = fromDate;
         this.setupReport();
         this.activate();
-
-        angular.element("#date-created").daterangepicker({
-            opens: 'left'
-        }, (start, end, label) => {
-            this.record.dateCreatedFrom = start.toDate();
-            this.record.dateCreatedTo = end.toDate();
-        });
     }
 
     activate(){
@@ -54,9 +47,6 @@ class caReportsParetoController extends caReportsController {
         this.projectMRUValues = this.dataService.getMRUList('projectMRU');
         this.programCodeMRUValues = this.dataService.getMRUList('programCodeMRU');
         this.workCenterMRUValues = this.dataService.getMRUList('workCenterMRU');
-
-        $('#date-created').daterangepicker({ startDate: this.record.dateCreatedFrom, endDate: this.record.dateCreatedTo });
-
         this.caTypes = [];
         this.caReportsParetoService.getCaTypeCurrentList()
             .then( data => {

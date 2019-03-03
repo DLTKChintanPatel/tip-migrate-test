@@ -27,9 +27,20 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-4">
-                    <label>{{vm.vari[0].DATE_RECEIVED}}</label>
-                    <input type="text" class="form-control" id="date-received">
+                <div class="col-md-6">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_CREATED}}">{{vm.vari[0].DATE_RECEIVED}}</legend>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                                <input type="date" class="form-control" ng-model="vm.domain.query.dateRecFrom">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                                <input type="date" class="form-control" ng-model="vm.domain.query.dateRecTo">
+                            </div>
+                        </div>
+                    </fieldset>
                 </div>
             </div>
             <div class="row">

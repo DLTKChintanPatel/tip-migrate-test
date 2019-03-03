@@ -4,18 +4,24 @@
                 ng-disabled="settings.isViewOnly" ng-class="{'disabled': settings.isViewOnly, 'enabled': !settings.isViewOnly}">
       </button>
       <fieldset ng-show="!showDelete" class="uib-dropdown-menu" aria-labelledby="attachment-management">
-        <div role="menuitem" class="padLeft" ng-show="!settings.useDmTemplate">
+        <div role="menuitem" class="padLeft">
           <input type="radio" value="insert" ng-model="maintenanceType" id="insert" ng-disabled="insertDisable">
           <label class="smallText padLeft" for="insert">{{vari[0].INSERT_FILE }}
           </label>
         </div>
         <div role="menuitem" class="padLeft">
-          <input type="radio" value="remove" ng-model="maintenanceType" id="remove">
+          <input type="radio" value="remove" ng-model="maintenanceType">
           <label class="smallText padLeft" for="remove">{{ vari[0].REMOVE_ATTACHMENT}}
           </label>
         </div>
-        <div role="menuitem" class="padLeft" ng-show="settings.useDmTemplate && businessUnitObj.attachmentDoc == 'T'">
-          <input type="radio" value="linkDmTemplate" ng-model="maintenanceType" id="insert">
+        <div role="menuitem" class="padLeft" ng-show="businessUnitObj.attachmentWeb == 'T'">
+          <input type="radio" value="linkUrl" ng-model="maintenanceType">
+          <label class="smallText padLeft" for="insert">{{ vari[0].LINK_TO_WEB}}
+          </label>
+        </div>
+        <!-- <div role="menuitem" class="padLeft" ng-show="settings.useDmTemplate && businessUnitObj.attachmentDoc == 'T'"> -->
+        <div role="menuitem" class="padLeft" ng-show="businessUnitObj.attachmentDoc == 'T'">
+          <input type="radio" value="linkDmTemplate" ng-model="maintenanceType">
           <label class="smallText padLeft" for="insert">{{ vari[0].LINK_DM_TEMPLATE}}
           </label>
         </div>
@@ -53,8 +59,11 @@
         </button>
       </div>
     </div>
+    <button type="button" class='glyphicon glyphicon-camera noMargin' title="Capture Image" ng-click="captureImage()"
+                ng-disabled="settings.isViewOnly || !isCameraAvailable" ng-class="{'disabled': settings.isViewOnly || !isCameraAvailable, 'enabled': !settings.isViewOnly && isCameraAvailable}">
+    </button>
     <div uib-keyboard-nav uib-dropdown class="btn-group">
-      <button id="attachment-list" type="button" class="glyphicon glyphicon-search noMargin" uib-dropdown-toggle title="List Attachments"
+      <button type="button" class="glyphicon glyphicon-search noMargin" uib-dropdown-toggle title="List Attachments"
                 ng-disabled="!hasAttachments" ng-class="{'disabled': !hasAttachments, 'enabled': hasAttachments}">
       </button>
       <table class="uib-dropdown-menu" aria-labelledby="attachment-list">
@@ -73,27 +82,71 @@
     </div>        
     &nbsp;<div class="btn-group" ng-repeat="attachment in attachments">
       <a href>
-        <button class="glyphicon glyphicon-file enabled noOutline largeText" title="{{attachment.filename}}" ng-click="downloadFile(attachment)">
-          </button></a>
+        <div ng-if="attachment.storeFile == 'T' && attachment.storeDoc != 'T'">
+          <button class="glyphicon glyphicon-file enabled noOutline largeText" title="{{attachment.filename}}" ng-click="downloadFile(attachment)"></button>
+        </div>
+        <div ng-if="attachment.storeDoc == 'T'">
+          <button class="glyphicon glyphicon-link enabled noOutline largeText" title="{{attachment.filename}}" ng-click="downloadFile(attachment)"></button>
+        </div>
+        <div ng-if="attachment.storeFile != 'T' && attachment.storeDoc != 'T'">
+          <button class="glyphicon glyphicon-globe enabled noOutline largeText" title="{{attachment.filename}}" ng-click="downloadFile(attachment)"></button>
+        </div>
+      </a>
     </div>
   </div>
+
+<div ng-controller="AttachmentBarCtrl">
+    <script type="text/ng-template" id="modalInputMessage.html">
+        <div class="modal-header">
+            <h4 class="modal-title">{{modalHeader}}</h4>
+        </div>
+        <div class="modal-body">
+            {{modalMessage}}<input type="text" class="form-control " ng-model="modalInput" />
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" type="button" ng-click="ok()">{{modalOkText}}</button>
+            <button class="btn btn-primary" type="button" ng-show="canShowCancel" ng-click="cancel()">{{modalCancelText}}</button>
+        </div>
+    </script>
+</div>
   
 <div ng-controller="AttachmentBarCtrl">
     <script type="text/ng-template" id="modalMessage.html">
         <div class="modal-header">
-            <h3 class="modal-title">{{modalHeader}}</h3>
+            <h4 class="modal-title">{{modalHeader}}</h4>
         </div>
         <div class="modal-body">
             {{modalMessage}}
         </div>
         <div class="modal-footer">
-            <button class="btn btn-primary" id="ok" type="button" ng-click="ok()">{{modalOkText}}</button>
-            <button class="btn btn-primary" id="cancel" type="button" ng-show="canShowCancel" ng-click="cancel()">{{modalCancelText}}</button>
+            <button class="btn btn-primary" type="button" ng-click="ok()">{{modalOkText}}</button>
+            <button class="btn btn-primary" type="button" ng-show="canShowCancel" ng-click="cancel()">{{modalCancelText}}</button>
         </div>
     </script>
 </div>
 
-<div ng-if="settings.useDmTemplate">
-  <tipdmtemplatefindform lang="vari[0]"></tipdmtemplatefindform>
+<div ng-controller="AttachmentBarCtrl">
+    <script type="text/ng-template" id="modalImageMessage.html">
+        <div class="modal-header">
+            <h4 class="modal-title">{{modalHeader}}</h4>
+        </div>
+        <div class="modal-body">
+          <video id="previewVideo" width="320" height="240" autoplay></video>
+          <canvas id="imageCanvas" width="320" height="240" ng-show="state.showImage"></canvas>
+          <video id="recordVideo" width="320" height="240" autoplay controls ng-show="state.showVideo"></video>
+          <label>{{modalMessage}}</label><input type="text" class="form-control " ng-model="modalInput" />
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary" type="button" id="startRecord" ng-show="!state.recording" ng-click="startRecord()"><i class="glyphicon glyphicon-play"></i></button>
+          <button class="btn btn-primary" type="button" id="stopRecord" ng-show="state.recording" ng-click="stopRecord()"><i class="glyphicon glyphicon-stop"></i></button>
+          <button class="btn btn-primary" type="button" id="imageCapture" ng-click="imageCapture()"><i class="glyphicon glyphicon-camera"></i></button>
+          <button class="btn btn-primary" id="ok" type="button" ng-click="ok()">{{modalOkText}}</button>
+          <button class="btn btn-primary" id="cancel" type="button" ng-show="canShowCancel" ng-click="cancel()">{{modalCancelText}}</button>
+        </div>
+    </script>
 </div>
+
+<!-- <div ng-if="settings.useDmTemplate"> -->
+  <tipdmtemplatefindform lang="vari[0]"></tipdmtemplatefindform>
+<!-- </div> -->
 
