@@ -1,4 +1,4 @@
-// LINT_TAG DD84DF5A2F2BF72DFA61154F7473B6FEF367A5BA8A4DBECD0E86CBCF07560766
+// LINT_TAG ACD74C22238D5E33F6ECFF91175B1AEBBF52116C8DBF5EB6CA887516D945E52D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -6,6 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import chTypeUiConfigIdentification from './chTypeUiConfigIdentification/chTypeUiConfigIdentification';
 import chTypeUiConfigEvaluation from './chTypeUiConfigEvaluation/chTypeUiConfigEvaluation';
+import chTypeUiConfigProductComplaint from './chTypeUiConfigProductComplaint/chTypeUiConfigProductComplaint';
 import template from './chTypeUiConfig.html!text';
 import controller from '../chTypeState.controller';
 
@@ -24,7 +25,8 @@ let chTypeUiConfig = angular.module('chTypeUiConfig', [
     'ui.router',
     'ui.bootstrap',
     chTypeUiConfigIdentification.name,
-    chTypeUiConfigEvaluation.name
+    chTypeUiConfigEvaluation.name,
+    chTypeUiConfigProductComplaint.name
 ])
 .config(($stateProvider, $urlRouterProvider ) => {
         $urlRouterProvider.otherwise('/');
