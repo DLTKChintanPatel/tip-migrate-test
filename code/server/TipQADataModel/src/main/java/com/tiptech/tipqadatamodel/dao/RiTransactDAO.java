@@ -165,6 +165,18 @@ public class RiTransactDAO extends BaseDAO {
         return response;
 
     }
+    
+    @Transactional
+    public List<RiTransact> getRiTransactList(String businessUnit, String serialNumber, String partNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiTransact.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("beginningSn", serialNumber));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<RiTransact> riTransactList = cr.list();
+        return riTransactList;
+    }
 
     @Transactional
     public RiTransact saveRiTransact(RiTransact riTransact) {

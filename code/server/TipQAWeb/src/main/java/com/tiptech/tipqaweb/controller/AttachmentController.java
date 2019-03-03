@@ -1,4 +1,4 @@
-// LINT_TAG 41F150063D8531F24DD0A48A71BF3D3EEF4765DF41D180C28FD437C85B0AF279
+// LINT_TAG 8C541C37932DD2E1241E77009843221E5CD4642B2ACB39DC97AB54B069858038
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -17,7 +17,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -29,7 +29,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
  *
  * @author rjw
  */
-@Controller(value = "AttachmentController")
+@RestController(value = "AttachmentController")
 public class AttachmentController {
 
     final static Logger logger = LogManager.getLogger(AttachmentController.class);

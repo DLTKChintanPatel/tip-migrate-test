@@ -1,4 +1,4 @@
-// LINT_TAG C8B101A6294BA9B6748C842160FC8E10DB3B0694FBA9CBED79C788C53F10C371
+// LINT_TAG D0EB455E1A27A3F7AB2317A093792AF5C6207B2A68022E3FB31255A7D27A5D16
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,14 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-
-import javax.persistence.Entity;
-
 /**
  *
  * @author Paul
  */
-@Entity
 public class QTypeFields extends DomainBase {
 
     private String qType;

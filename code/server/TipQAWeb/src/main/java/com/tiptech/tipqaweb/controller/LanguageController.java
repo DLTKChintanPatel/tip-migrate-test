@@ -1,3 +1,4 @@
+// LINT_TAG 8F5D4A3BD6C3660B0B4A27CCB74E7EA4247C8B21836F0B34E80AF94E070C41EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,10 +6,6 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.type.TypeFactory;
-import com.tiptech.tipqadatamodel.dto.LanguageListDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.GetLanguagePreferanceRequestDTO;
 import com.tiptech.tipqaservices.dto.GetLanguagePreferanceResponseDTO;
@@ -16,18 +13,8 @@ import com.tiptech.tipqaservices.dto.LanguageResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateLanguagePreferanceRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateLanguagePreferanceResponseDTO;
 import com.tiptech.tipqaservices.service.LanguageService;
-import edu.emory.mathcs.backport.java.util.Collections;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Set;
-import javax.json.JsonArray;
-import javax.json.JsonObject;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.opensaml.saml2.core.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestBody;

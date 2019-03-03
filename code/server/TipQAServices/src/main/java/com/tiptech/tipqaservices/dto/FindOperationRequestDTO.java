@@ -27,6 +27,7 @@ public class FindOperationRequestDTO extends BaseRequestDTO{
     private String factory;
     private String filterOpcodeFindForm;
     private String workOrder;
+    private Boolean onlyLBURecord;
 
     public FindOperationRequestDTO () {
     }
@@ -126,5 +127,15 @@ public class FindOperationRequestDTO extends BaseRequestDTO{
     public void setWorkOrder(String workOrder) {
         this.workOrder = workOrder;
     }
+
+    public Boolean getOnlyLBURecord() {
+        return onlyLBURecord;
+    }
+
+    public void setOnlyLBURecord(Boolean onlyLBURecord) {
+        this.onlyLBURecord = onlyLBURecord;
+    }
+    
+    
 
 }

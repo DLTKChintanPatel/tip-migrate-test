@@ -5,7 +5,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -21,6 +21,8 @@ public class TcCreateResponseDTO extends BaseDTO{
     private List<AssignedSerialNumberForWorkOrderDTO> assignedSerialNumberList;
     private List<String> invalidSerialList;
     private boolean askToContinue;
+    private List<SnBomUpper> snBomUpperList;
+    private String ulPartRev;
 
     public List<SnUpperLevel> getSnUpperLevelList() {
         return snUpperLevelList;
@@ -53,5 +55,23 @@ public class TcCreateResponseDTO extends BaseDTO{
     public void setInvalidSerialList(List<String> invalidSerialList) {
         this.invalidSerialList = invalidSerialList;
     }
+
+    public List<SnBomUpper> getSnBomUpperList() {
+        return snBomUpperList;
+    }
+
+    public void setSnBomUpperList(List<SnBomUpper> snBomUpperList) {
+        this.snBomUpperList = snBomUpperList;
+    }
+
+    public String getUlPartRev() {
+        return ulPartRev;
+    }
+
+    public void setUlPartRev(String ulPartRev) {
+        this.ulPartRev = ulPartRev;
+    }
+    
+    
     
 }

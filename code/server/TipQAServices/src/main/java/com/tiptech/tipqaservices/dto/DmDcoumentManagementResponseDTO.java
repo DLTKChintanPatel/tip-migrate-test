@@ -1,4 +1,4 @@
-// LINT_TAG F0FA7F1471AE1C438E316E9FB171463B1A12D44897669FD86FCD634D0149072F
+// LINT_TAG 3B939F53BA9E66E2364F5C5807F594C5A9D8AE46A290EC3207DE7D473BE91560
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -19,6 +20,15 @@ public class DmDcoumentManagementResponseDTO extends BaseDTO {
     
    private  DmDocument dmDocument;
    private List<DmDocumentToKeyword> dmDocumentToKeywordList;
+   private List<DmAppr> dmApprGroup;
+
+    public List<DmAppr> getDmApprGroup() {
+        return dmApprGroup;
+    }
+
+    public void setDmApprGroup(List<DmAppr> dmApprGroup) {
+        this.dmApprGroup = dmApprGroup;
+    }
 
     public List<DmDocumentToKeyword> getDmDocumentToKeywordList() {
         return dmDocumentToKeywordList;

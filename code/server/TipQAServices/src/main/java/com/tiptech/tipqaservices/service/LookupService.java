@@ -86,6 +86,7 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
+import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.dto.BinLocationDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
@@ -210,6 +211,7 @@ import com.tiptech.tipqaservices.dto.WorkShiftFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
+import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -855,7 +857,7 @@ public class LookupService {
         return response;
     }
 
-    public FindOperationResponseDTO findOperationList(FindOperationRequestDTO req) {
+    public FindOperationResponseDTO findOperationList(FindOperationRequestDTO req) throws Exception {
         FindOperationResponseDTO response = new FindOperationResponseDTO();
         OperationCodeQueryRequestDTO opRequest = new OperationCodeQueryRequestDTO();
 //        BeanUtils.copyProperties(opRequest, req);
@@ -879,7 +881,15 @@ public class LookupService {
             };
         });
         
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        
+        List<String> businessUnits = new ArrayList<>();
+        if(!isNull(req.getOnlyLBURecord()) && req.getOnlyLBURecord() == true){
+             businessUnits.add(req.getBusinessUnit());
+        }
+        else{
+            businessUnits.addAll(businessUnitService.getBusinessUnitList(req.getBusinessUnit()));
+        }
+                
         //opRequest.setOpCodeList(new ArrayList<>());
         if(req.getFilterOpcodeFindForm().equals("T")){
             List<GWorkOrderOperationSteps> woOpList = routeCodeDAO.getOpCodesFromWo(req.getWorkOrder(), businessUnits);
@@ -889,6 +899,20 @@ public class LookupService {
         }
         
         List<GOperation> operations = operationDAO.getOperationCodes(opRequest, businessUnits);
+        
+        if(req.getAppliesTo().get(0).equals("APPLIES_TO_SN")){
+            SnPwadmin snPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SnPwadmin.class);
+            if(snPwadmin.getAllowLimitOpcodeConfigs().equals("F") ){
+                List<GOperation> filteredList = new ArrayList<>();
+                for(GOperation opRecord:  operations){
+                    if(opRecord.getLimitConfigAccess().equals("F") ){
+                        filteredList.add(opRecord);
+                    } 
+                }
+                response.setOperationList(filteredList);
+                return response;
+            }
+        }
         response.setOperationList(operations);
 
         return response;

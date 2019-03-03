@@ -1,4 +1,4 @@
-// LINT_TAG 949C82B3E060D04F14E89A0AB9A623138C0B5222F58D5467F3DD91DC6863DE1B
+// LINT_TAG B4656E61DA93693AC623F214DA17E994871FF5813C58A33AF281C34C18319041
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,12 +8,15 @@ package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.UtilDAO.logger;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
+import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
+import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -37,6 +40,7 @@ public class DmApprDAO extends BaseDAO{
         Criteria cr = session.createCriteria(DmAppr.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.in("dmsn", dmsn));
+        cr.addOrder(Order.desc("asmntOrder"));
        List<DmAppr> list = cr.list();
         return list;
    }
@@ -91,4 +95,22 @@ public class DmApprDAO extends BaseDAO{
         query.executeUpdate();
         return true;
     }
+     
+    public List<DmTypeToAprovals> getDmApprToType(List<String> businessUnits, String dmTypeCode){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(DmTypeToAprovals.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("dmTypeCode", dmTypeCode));
+        List<DmTypeToAprovals> list = cr.list();
+        return list;
+   }
+    
+    public List<DmCatToAprovals> getDmApprToCat(List<String> businessUnits, List<String> dmCategory){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(DmCatToAprovals.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.in("dmCategory", dmCategory));
+        List<DmCatToAprovals> list = cr.list();
+        return list;
+   }
 }
