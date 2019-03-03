@@ -18,7 +18,10 @@ let tcList = angular.module( 'tcList', [
         $stateProvider
             .state( 'app.traceableconfiguration.tclist', {
                 "url":      '/tclist',
-                "template": '<tclist></tclist>'
+                "template": '<tclist></tclist>',
+                params: {
+                    accessType : null, 
+                },
             } );
     } )
     .directive( 'tclist', tcListComponent )

@@ -279,22 +279,31 @@ class ReceiverFindFormController {
     }
 }
 
-export function openReceiverFindForm ( pageScope ) {
+export function openReceiverFindForm ( pageScope, pnValue ) {
     angular.element( '#receiverQueryTab' ).trigger( 'click' );
     parentScope = pageScope;
-    if ( parentScope.addNewReceiversFlag == true ) {
-        modalScope.findForm.partNumber = parentScope.ncRecord.ncPn;
-        modalScope.findForm.supplier = parentScope.ncRecord.ncSupplier;
-        modalScope.findForm.siteCode = parentScope.ncRecord.siteCode;
-        modalScope.isPartNumReadOnly = true;
-        modalScope.isSupplierReadOnly = true;
-    } else {
-        modalScope.isPartNumReadOnly = false;
-        modalScope.isSupplierReadOnly = false;
-        modalScope.findForm.partNumber = "";
-        modalScope.findForm.supplier = "";
-        modalScope.findForm.siteCode = "";
+    modalScope.isPartNumReadOnly = false;
+    modalScope.isSupplierReadOnly = false;
+    if(!pnValue){
+        if ( parentScope.addNewReceiversFlag == true ) {
+            modalScope.findForm.partNumber = parentScope.ncRecord.ncPn;
+            modalScope.findForm.supplier = parentScope.ncRecord.ncSupplier;
+            modalScope.findForm.siteCode = parentScope.ncRecord.siteCode;
+            modalScope.isPartNumReadOnly = true;
+            modalScope.isSupplierReadOnly = true;
+        } else {
+            modalScope.isPartNumReadOnly = false;
+            modalScope.isSupplierReadOnly = false;
+            modalScope.findForm.partNumber = "";
+            modalScope.findForm.supplier = "";
+            modalScope.findForm.siteCode = "";
+        }
     }
+    else if (pnValue){
+        modalScope.findForm.partNumber = pnValue;
+        modalScope.isPartNumReadOnly = true; 
+    }
+
 }
 
 export default ReceiverFindFormController;

@@ -17,7 +17,12 @@ class TcListController extends TraceableConfigurationController {
         this.tcListGridContainer = this.enums.TC_LIST_GRID_CONTAINER;
         this.tcListConfigGenericName = this.enums.TC_LIST_GRID_GENERIC_NAME;
         var self = this;
-//user to navigate between Traceable Configuration records using the navigation function
+
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType
+        }
+
+        //user to navigate between Traceable Configuration records using the navigation function
         $scope.$on('OPERATION_CHANGED',function(event,arg){
             $log.info("getTcList OPERATION_CHANGED");
             self.getTcList();
@@ -85,7 +90,7 @@ class TcListController extends TraceableConfigurationController {
                 this.domain.currentRecordIndex = this.traceableConfigList.indexOf(self.domain.tcSelectedRow);
                 this.domain.partNumberList.push( e.key.ulPartNumber );
                 this.domain.partList.push({ partNo: e.key.ulPartNumber, ulsn: e.key.ulsn });
-                self.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
+                this.navigateDetailsPage();
             }
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.tcListGridContainer, this.tcListConfigGenericName );
@@ -113,7 +118,40 @@ class TcListController extends TraceableConfigurationController {
                     }
                 } );
         } else {
-            //TODO standalone TC
+            // standalone TC
+            let params = {
+                "workOrder":    "N/A",
+                "businessUnit": "ORA"
+            };
+            this.tcListService.getTraceableConfigList( params )
+                .then( data => {
+                    let message = data.message;
+                    if ( message ) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        angular.element( '#warningMessageTcList' ).modal( 'show' );
+                    } else {
+                        this.traceableConfigList = data.tcList ? data.tcList : [];
+                        this.domain.tcList = this.traceableConfigList 
+                        if(this.traceableConfigList && this.traceableConfigList.length == 1 ){
+                            this.domain.partNumberList = [];
+                            this.domain.partList = [];
+                            this.domain.tcSelectedRow = this.traceableConfigList[0];
+                            this.domain.currentRecordIndex = this.traceableConfigList.indexOf(this.domain.tcSelectedRow);
+                            this.domain.partNumberList.push( this.domain.tcSelectedRow.ulPartNumber );
+                            this.domain.partList.push({ partNo: this.domain.tcSelectedRow.ulPartNumber, ulsn: this.domain.tcSelectedRow.ulsn });
+                            this.navigateDetailsPage();
+                        }
+                    }
+                } );
+        }
+    }
+
+    navigateDetailsPage(){
+        if(this.domain.isShopFloorTc ){
+            this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
+        }
+        else{
+            this.$state.go( 'app.traceableconfiguration.tcdetail' );
         }
     }
 }

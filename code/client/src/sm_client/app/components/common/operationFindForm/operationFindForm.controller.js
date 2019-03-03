@@ -76,7 +76,7 @@ class OperationFindFormController extends ComponentController {
             "factory":                ( lookupParams.factory ) ? lookupParams.factory : "",
             "filterOpcodeFindForm":   ( lookupParams.filterOpcodeFindForm && lookupParams.filterOpcodeFindForm == "T" ) ? "T" : "F",
             "workOrder":              ( lookupParams.workOrder ) ? lookupParams.workOrder : "",
-
+            "onlyLBURecord":          lookupParams.onlyLBURecord
         };
 
         this.dataService.findOperationList( params ).then( data => {

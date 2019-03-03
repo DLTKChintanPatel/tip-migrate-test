@@ -14,7 +14,7 @@ import workOrderFindForm from '../workOrderFindForm/workOrderFindForm';
 
 let serialAssignFindFormModule = angular.module( 'serialassignfindform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar',
-    'documentBar', 'partnumber', 'workorder'
+    'documentBar', 'partnumberfindform', 'workorderfindform'
 ] )
     .directive( 'tipserialassignfindform', serialAssignFindFormComponent );
 
