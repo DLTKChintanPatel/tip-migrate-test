@@ -10,6 +10,7 @@ import checkInTransactionDomain from './checkInTransaction.domain';
 import messageDialogBox from "../../../../messageDialogBox/messageDialogBox";
 import fromCustomer from "./fromCustomer/fromCustomer";
 import fromSupplier from "./fromSupplier/fromSupplier";
+import byEmployee from "./byEmployee/byEmployee";
 import treeList from "../../../../treeList/treeList";
 import 'angular-ui-sortable';
 import loginIdFindForm from '../../../../common/loginIdFindForm/loginIdFindForm';
@@ -21,6 +22,7 @@ let checkInTransaction = angular.module('gtcheckintransaction', [
         treeList.name,
         fromCustomer.name,
         fromSupplier.name,
+        byEmployee.name,
         loginIdFindForm.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
