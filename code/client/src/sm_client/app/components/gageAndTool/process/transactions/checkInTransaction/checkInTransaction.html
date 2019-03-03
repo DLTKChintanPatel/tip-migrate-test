@@ -3,8 +3,8 @@
         <div class="col-md-2 has-feedback"> 
             <label ng-attr-title="{{vm.vari[0].REQUESTING_EMPLOYEE}}">{{vm.vari[0].REQUESTING_EMPLOYEE}}</label>
             <input type="text" class="form-control" maxlength="8" ng-model="vm.header.loginId">
-            <span ng-click="vm.showLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
-                class="form-control-feedback">
+            <span ng-click="vm.showLoginIdFindForm()"
+                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
             </span>
         </div>
@@ -31,11 +31,12 @@
                 <button type="button" class="btn btn-primary">{{vm.vari[0].FIND_MULTIPLE}}</button>
             </div>
         </div>
-        <div class="col-xs-6 has-feedback"> <!-- TODO: CHECK NG-CLICK-->
+        <div class="col-xs-6 has-feedback">
+            <!-- TODO: CHECK NG-CLICK-->
             <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
             <input type="text" class="form-control" ng-model="vm.header.toolNum">
-                <span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" 
-                class="form-control-feedback">
+            <span ng-click="vm.openAssetNumberFindForm()"
+                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
             </span>
         </div>
@@ -45,20 +46,23 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" ui-sref-active="active" ng-hide="vm.customerTabIsDisabled">
-                <a id="nav_tab_checkintransaction_1" ng-attr-title="{{vm.vari[0].IN_FROM_CUSTOMER}}" class="inner_tab wrap-lablel" ui-sref="app.gtcheckintransaction.transferinfromcustomer" aria-controls="tab_disposition"
-                    role="tab">
+                <a id="nav_tab_checkintransaction_1" ng-attr-title="{{vm.vari[0].IN_FROM_CUSTOMER}}"
+                    class="inner_tab wrap-lablel" ui-sref="app.gtcheckintransaction.transferinfromcustomer"
+                    aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].IN_FROM_CUSTOMER}}
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active" ng-hide="vm.employeeTabIsDisabled">
-                <a id="nav_tab_checkintransaction_2" ng-attr-title="{{vm.vari[0].IN_BY_EMPLOYEE}}" class="inner_tab wrap-lablel" ui-sref="app.gtcheckintransaction.transferinfromcustomer2" aria-controls="tab_disposition"
-                    role="tab">
+                <a id="nav_tab_checkintransaction_2" ng-attr-title="{{vm.vari[0].IN_BY_EMPLOYEE}}"
+                    class="inner_tab wrap-lablel" ui-sref="app.gtcheckintransaction.transferinbyemployee"
+                    aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].IN_BY_EMPLOYEE}}
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active" ng-hide="vm.supplierTabIsDisabled">
-                <a id="nav_tab_checkintransaction_3" ng-attr-title="{{vm.vari[0].IN_FROM_SUPPLIER}}" class="inner_tab wrap-lablel" ui-sref="app.gtcheckintransaction.transferinfromsupplier" aria-controls="tab_disposition"
-                    role="tab">
+                <a id="nav_tab_checkintransaction_3" ng-attr-title="{{vm.vari[0].IN_FROM_SUPPLIER}}"
+                    class="inner_tab wrap-lablel" ui-sref="app.gtcheckintransaction.transferinfromsupplier"
+                    aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].IN_FROM_SUPPLIER}}
                 </a>
             </li>
@@ -75,29 +79,34 @@
 
 <div class="white-bk">
     <div class="row margin-btn-rows">
-        <div class="col-md-12"> <!-- TODO: -->
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS_CHECK_OUT}}">{{vm.vari[0].COMMENTS_CHECK_OUT}}</label>
-            <div id="checkInTransactionMemo1" ng-model="vm.commentsOutMemoText" contenteditable="true" class="form-control input-md"
-                style="overflow:auto;resize:both;height:100px;">
+        <div class="col-md-12">
+            <!-- TODO: -->
+            <label class="wrap-lablel"
+                ng-attr-title="{{vm.vari[0].COMMENTS_CHECK_OUT}}">{{vm.vari[0].COMMENTS_CHECK_OUT}}</label>
+            <div id="checkInTransactionMemo1" ng-model="vm.commentsOutMemoText" contenteditable="true"
+                class="form-control input-md" style="overflow:auto;resize:both;height:100px;">
             </div>
         </div>
     </div>
     <div class="row margin-btn-rows">
-        <div class="col-md-12"> <!-- TODO: -->
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS_CHECK_IN}}">{{vm.vari[0].COMMENTS_CHECK_IN}}</label>
-            <div id="checkInTransactionMemo2" ng-model="vm.commentsInMemoText" contenteditable="true" class="form-control input-md"
-                style="overflow:auto;resize:both;height:300px;">
+        <div class="col-md-12">
+            <!-- TODO: -->
+            <label class="wrap-lablel"
+                ng-attr-title="{{vm.vari[0].COMMENTS_CHECK_IN}}">{{vm.vari[0].COMMENTS_CHECK_IN}}</label>
+            <div id="checkInTransactionMemo2" ng-model="vm.commentsInMemoText" contenteditable="true"
+                class="form-control input-md" style="overflow:auto;resize:both;height:300px;">
             </div>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-6">
-            <label>{{vm.vari[0].NOTE_ONLY_ITEMS_WHICH_ARE_HIGHLIGHTED_SELECTED_ON_THE_GRID_WILL_BE_PROCESSED_AT_CHECK_OUT_OR_CHECK_IN }}</label>
+            <label
+                >{{vm.vari[0].NOTE_ONLY_ITEMS_WHICH_ARE_HIGHLIGHTED_SELECTED_ON_THE_GRID_WILL_BE_PROCESSED_AT_CHECK_OUT_OR_CHECK_IN }}</label>
         </div>
         <div class="col-md-6">
             <!-- <div class="text-center"> TODO: ng-click -->
-                <button type="button" class="btn btn-md btn-primary" ng-click="">{{vm.vari[0].CHECK_IN}}</button>
-                <button type="button" class="btn btn-md btn-primary" ng-click="">{{vm.vari[0].CANCEL_CHECK_IN}}</button>
+            <button type="button" class="btn btn-md btn-primary" ng-click="">{{vm.vari[0].CHECK_IN}}</button>
+            <button type="button" class="btn btn-md btn-primary" ng-click="">{{vm.vari[0].CANCEL_CHECK_IN}}</button>
             <!-- </div> -->
         </div>
     </div>
