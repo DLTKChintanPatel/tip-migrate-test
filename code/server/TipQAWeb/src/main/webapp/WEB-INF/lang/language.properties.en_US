@@ -9394,6 +9394,15 @@ AC_PARAMETERS = AC ParametersENTER_KEYWORD = Please enter a valid Keyword before
 DM_REVISION_NOT_FORMATTED_CORRECTLY = DM Revision not formatted correctly. A DM Revision needs to contain up to a three (3) position numeric and a two (2) position Alpha.
 PURGE_IMMEDIATELY = (Null - No Purging; 0 - Purge Immediately)
 LOG = Log
+DOCUMENT_FILE_STATUS_INFO = Document File Status Info
+INVALID_REQUEST = Invalid Request
+DM_DOCUMENT_NOT_FOUND = DM Document not found
+DM_DOCUMENT_CHECK_OUT_WARNING = DM Document will be checked out to default download directory of web browser. Do you want to continue?
+DM_DOCUMENT_IS_ALREADY_CHECKED_OUT = DM Document is already checked out.
+DM_DOCUMENT_IS_ALREADY_CHECKED_IN = DM Document is already checked in.
+CHECK_IN_OUT_REASON = Comments on why this Document Check Out/Check In
+ENTER_FILE_STATUS_COMMENT = Please enter a File Status Comment before continuing.
+UNABLE_TO_CHECK_OUT_DUE_TO_UNKNOWN_ERROR = Unable to check out due to unknown error.
 SCHEDULE = Schedule
 ALLOW_TYPE_OVER_OF_PART_REVISION = Allow Type Over of Part Revision
 RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO = The Recorded value is outside of the Minimum / Maximum Range %1%. Do you wish to continue?

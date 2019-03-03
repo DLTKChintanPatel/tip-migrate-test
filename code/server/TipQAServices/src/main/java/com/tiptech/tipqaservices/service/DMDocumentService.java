@@ -1,4 +1,4 @@
-// LINT_TAG CD67C00303A6B622D361B7ECE3552C70B6CBBAB584D8CC6E09FD9AAD019ADB1B
+// LINT_TAG 3A08E6F9AFFC20A483B11B3E54BB84B6387A090821EF65E912690B09E07CE99D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -91,6 +91,7 @@ import com.tiptech.tipqaservices.dto.DMVoidDocumentRequestDTO;
 import com.tiptech.tipqaservices.dto.DmApprResponseListDTO;
 import com.tiptech.tipqaservices.dto.DmApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.DmDcoumentManagementResponseDTO;
+import com.tiptech.tipqaservices.dto.DmDocumentCheckInOutRequestDTO;
 import com.tiptech.tipqaservices.dto.DmDocumentNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.DmNotificationsListResponseDTO;
 import com.tiptech.tipqaservices.dto.DmSortApprovalRequestDTO;
@@ -755,6 +756,53 @@ public class DMDocumentService {
         }      
         List<DmDocumentToKeyword> keyword = dmDocumentDAO.getDmDocumentToKeywordList(saveDocument.getBusinessUnit(), saveDocument.getDmsn());
         response.setDmDocumentToKeywordList(keyword);
+        return response;
+    }
+     
+    public DmDcoumentManagementResponseDTO checkInCheckOutDmDocument(DmDocumentCheckInOutRequestDTO req) throws Exception, Throwable {
+        DmDcoumentManagementResponseDTO response = new DmDcoumentManagementResponseDTO();
+        boolean updateAging = false;
+        DmDocument dmDocument = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), req.getBusinessUnit());
+        if(dmDocument != null) {
+            Date now = dateUtils.getCurrentDBDate();
+            if(req.isCheckOut()) {
+                if(dmDocument.getDateCheckedout() != null) {
+                    response.setMessage("DM_DOCUMENT_IS_ALREADY_CHECKED_OUT");
+                    return response;
+                }
+                dmDocument.setDateCheckedout(now);
+                dmDocument.setCheckedoutBy(req.getLoginId());
+                dmDocument.setDocPath("Web Download");
+                dmDocument.setDateCheckedin(null);
+                dmDocument.setCheckedinBy(null);
+                updateAging = true;
+            } else if(req.isCheckIn()) {
+                if(dmDocument.getDateCheckedin()!= null) {
+                    response.setMessage("DM_DOCUMENT_IS_ALREADY_CHECKED_IN");
+                    return response;
+                }
+                dmDocument.setDateCheckedout(null);
+                dmDocument.setCheckedoutBy(null);
+                dmDocument.setDocPath(null);
+                dmDocument.setDateCheckedin(now);
+                dmDocument.setCheckedinBy(req.getLoginId());
+                updateAging = true;
+            } else {
+                response.setMessage("INVALID_REQUEST");
+            }
+            if(updateAging) {
+                dmDocument.setRevision(dmDocument.getRevision() + 1);
+                dmDocument.setDateModified(now);
+                dmDocument.setWhoModified(req.getLoginId());
+                dmDocumentDAO.saveDmDocument(dmDocument);
+                agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),
+                    dmDocument.getWhoResp(), " ", dmDocument.getDocRev(),
+                    req.getAgingComments(), userInfo.getLoginId(), dmDocument.getBusinessUnit());
+            }
+            response.setDmDocument(dmDocument);
+        } else {
+            response.setMessage("DM_DOCUMENT_NOT_FOUND");
+        }
         return response;
     }
      
