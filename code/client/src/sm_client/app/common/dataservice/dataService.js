@@ -1,4 +1,4 @@
-// LINT_TAG 672DFF5BE24EAB0BFF11F71711162972BCAA6287B4B31F208C894701743DC51
+// LINT_TAG 856B1EA60670EC9100A78E4558538EEB90DCB6E9481B387BB2C2EB655EE438D9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5704,6 +5704,9 @@ class DataService {
     }
     saveOrUpdateDmDocument(params) {
         return this.doPut("dm/saveOrUpdateDmDocument", params);
+    }
+    checkInCheckOutDmDocument(params) {
+        return this.doPut("dm/checkInCheckOutDmDocument", params);
     }
     getData(params) {
         return this.doPut("cm/getCommonRelation", params)

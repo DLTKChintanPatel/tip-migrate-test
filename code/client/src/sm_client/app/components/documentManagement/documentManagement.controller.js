@@ -1,4 +1,4 @@
-// LINT_TAG C14062287422937EF1A20A64D5CB3A4EAC2D6D408255A90358593E4C0A6A7968
+// LINT_TAG 7134328C9A0DCA324D4F792DCB21127128A255EB2C01291DBE6F7094A41150F3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6,7 +6,7 @@ import ComponentController from '../components.controller';
 import * as dx from 'DevExpress';
 
 class documentManagementController extends ComponentController {
-    constructor ( name, dataService, documentManagementdomain, documentManagementservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService ) {
+    constructor ( name, dataService, documentManagementdomain, documentManagementservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, $http ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = documentManagementdomain;
         this.documentManagementservice = documentManagementservice;
@@ -24,7 +24,7 @@ class documentManagementController extends ComponentController {
         if( !this.domain.getPwadmin() ) {
             this.getPwadmin();
         }
-
+        this.domain.userHasEditAccess = this.getUserHasEditAccess( this );
         this.currentState = $state.current.name;
 
         let self = this;
@@ -45,6 +45,10 @@ class documentManagementController extends ComponentController {
             }
         });
         
+    }
+
+    getUserHasEditAccess ( thisScope ) {
+        return ( !thisScope.objectIsEmpty( thisScope.userData.menuAccessMap.DMfrmDmProcess646 ) && thisScope.userData.menuAccessMap.DMfrmDmProcess646.accessType == 'E' );
     }
 
     getPwadmin () {

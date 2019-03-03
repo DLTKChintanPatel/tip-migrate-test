@@ -1,4 +1,4 @@
-// LINT_TAG 40288AC16F2C517CECB73DDF27FFB22F725C41944991ADA86DBE365E1C5EEC40
+// LINT_TAG A0ADD66427E4B70E5939FF2918AF9E119F120F6AF788AA483259C6BC4F7267EB
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../../dmProcess.controller';
@@ -21,13 +21,14 @@ import { openkeywordFindForm } from '../../../../common/keywordFindForm/keywordF
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
 
 class DmParentDocumentController extends dmProcessController {
-    constructor(dmParentDocumentService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService ) {
-        super(dmParentDocumentService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService);
+    constructor(dmParentDocumentService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http ) {
+        super(dmParentDocumentService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $http);
         this.scope = $scope;
         this.location = $location;
         this.dmParentDocumentService = dmParentDocumentService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.$compile = $compile;
+        this.$http = $http;
         this.fromState = $stateParams.fromState;
         this.dataService = dataService;
         this.domain = documentManagementdomain;
@@ -51,6 +52,11 @@ class DmParentDocumentController extends dmProcessController {
                 self.springlogout();
             }
         });
+
+        $scope.$on('tip:download', () => {
+            $log.info("dmParentDocument tip:download");
+        });
+
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         });
@@ -64,7 +70,7 @@ class DmParentDocumentController extends dmProcessController {
         }
 
         this.activate();
-
+        this.setAccess();
     }
 
     activate() {
@@ -73,6 +79,34 @@ class DmParentDocumentController extends dmProcessController {
         this.loadFracasIdentifier();
         this.loadCommentData(this.domain.dmData.dmRecord);
         this.dmDocumentToKeywordList = this.domain.dmData.keyword;
+    }
+
+    setAccess() {
+        if (this.isFromDmUIConfig) {    
+            // this.setIsStatusViewOnly(true);
+        } else {
+            let userCanEdit = (this.domain.userHasEditAccess && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus && (this.domain.dmData.dmRecord.dmDocumentPk == 0 || !this.domain.dmData.dmRecord.recordAlreadyLocked));
+            this.canEditWithoutReverse = false;
+            this.canEditThisStatus = false;
+            if (userCanEdit) {
+                this.canEditThisStatus = (this.domain.dmData.dmRecord.dmStatus == "WE");
+                // if (!this.canEditThisStatus) {
+                //     switch (this.domain.dmData.dmRecord.dmStatus) {
+                //         case "VD":
+                //             this.canEditWithoutReverse = false;
+                //             break;
+                //         case "REL":
+                //             this.canEditWithoutReverse = (this.dmPwAdmin.alwEditWoRevCls == 'T') ? true : false;
+                //             break;
+                //         default:
+                //             this.canEditWithoutReverse = (this.dmPwAdmin.alwEditWoRev == 'T') ? true : false;
+                //     }
+                // }
+            }
+            if (!userCanEdit || !this.canEditThisStatus) {
+                this.screenIsViewOnly = true;
+            }
+        }
     }
 
     loadFracasIdentifier() {
@@ -615,62 +649,199 @@ class DmParentDocumentController extends dmProcessController {
         this.downloadFile(this.domain.dmData.dmRecord);
     }
 
+    // downloadFile(data) {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + 'downloadDMDocument';
+    //     var form = document.createElement("form");
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
+
+    //     var hiddenField = document.createElement("input");
+    //     hiddenField.setAttribute("type", "hidden");
+    //     hiddenField.setAttribute("name", "dmsn");
+    //     hiddenField.setAttribute("value", data.dmsn);
+    //     form.appendChild(hiddenField);
+
+    //     hiddenField = document.createElement("input");
+    //     hiddenField.setAttribute("type", "hidden");
+    //     hiddenField.setAttribute("name", "docRev");
+    //     hiddenField.setAttribute("value", data.docRev);
+    //     form.appendChild(hiddenField);
+
+    //     hiddenField = document.createElement("input");
+    //     hiddenField.setAttribute("type", "hidden");
+    //     hiddenField.setAttribute("name", "fileName");
+    //     hiddenField.setAttribute("value", data.filename);
+    //     form.appendChild(hiddenField);
+
+    //     hiddenField = document.createElement("input");
+    //     hiddenField.setAttribute("type", "hidden");
+    //     hiddenField.setAttribute("name", "businessUnit");
+    //     hiddenField.setAttribute("value", data.businessUnit);
+    //     form.appendChild(hiddenField);
+
+    //     hiddenField = document.createElement("input");
+    //     hiddenField.setAttribute("type", "hidden");
+    //     hiddenField.setAttribute("name", "useDmDocument");
+    //     hiddenField.setAttribute("value", true);
+    //     form.appendChild(hiddenField);
+
+    //     hiddenField = document.createElement("input");
+    //     hiddenField.setAttribute("type", "hidden");
+    //     hiddenField.setAttribute("name", "_csrf");
+    //     hiddenField.setAttribute("value", this.xsrf);
+    //     form.appendChild(hiddenField);
+
+    //     document.body.appendChild(form);
+    //     form.submit();
+    //     document.body.removeChild(form);
+    //     return form.data;
+    // }
+
     downloadFile(data) {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
         var url = this.API_BASE_URL + 'downloadDMDocument';
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+        let downloadFileParams = {}
+        downloadFileParams.dmsn = data.dmsn;
+        downloadFileParams.docRev = data.docRev;
+        downloadFileParams.fileName = data.filename;
+        downloadFileParams.businessUnit = data.businessUnit;
+        downloadFileParams.useDmDocument = true;
+        downloadFileParams._csrf = this.xsrf;
+        return this.$http({
+            method: 'POST',
+            url: url,
+            data:'dmsn='+data.dmsn+'&docRev='+data.docRev+'&fileName='+data.filename+'&businessUnit='+data.businessUnit+'&useDmDocument='+true+'&_csrf='+data._csrf,
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                'Accept': 'text/html, */*'
+            },
+            responseType: 'arraybuffer'
+        }).then( function (resp, status) {
+                let respData = resp.data;
+                console.log('success');
+                let headers = new Headers();
+        
+                var filename = headers['x-filename'];
+                var contentType = headers['content-type'];
+        
+                var linkElement = document.createElement('a');
+                try {
+                    var blob = new Blob([respData], { type: contentType });
+                    var downloadUrl = window.URL.createObjectURL(blob);
+        
+                    linkElement.setAttribute('href', downloadUrl);
+                    linkElement.setAttribute("download", data.filename);
+        
+                    var clickEvent = new MouseEvent("click", {
+                        "view": window,
+                        "bubbles": true,
+                        "cancelable": false
+                    });
+                    linkElement.dispatchEvent(clickEvent);
+                } catch (ex) {
+                    console.log(ex);
+                }
+                return true;
+            }, 
+            function ( response ) {
+                console.log('error');
+                return false;
+            } 
+         );
+    }
 
-        var hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "dmsn");
-        hiddenField.setAttribute("value", data.dmsn);
-        form.appendChild(hiddenField);
+    checkIn() {
 
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "docRev");
-        hiddenField.setAttribute("value", data.docRev);
-        form.appendChild(hiddenField);
+    }
 
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "fileName");
-        hiddenField.setAttribute("value", data.filename);
-        form.appendChild(hiddenField);
+    checkOutPrepare(confirm) {
+        if(!confirm) {
+            let warningMessage = this.vari[0].DM_DOCUMENT_CHECK_OUT_WARNING;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.checkOutPrepare(true);
+                    }
+                });
+        } else {
+            if(this.domain.dmData.dmType && this.domain.dmData.dmType.promptForCommentsStatus == 'T') {
+                this.activateCheckOut = true;
+                this.activateCheckIn = false;
+                this.agingCommentModel = "";
+                angular.element("#agingMess").modal("show");
+            } else {
+                this.checkOut();
+            }
+        }
+    }
 
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "businessUnit");
-        hiddenField.setAttribute("value", data.businessUnit);
-        form.appendChild(hiddenField);
+    checkInPrepare() {
+        if(this.domain.dmData.dmType && this.domain.dmData.dmType.promptForCommentsStatus == 'T') {
+            this.activateCheckIn = true;
+            this.activateCheckOut = false;
+            this.agingCommentModel = "";
+            angular.element("#agingMess").modal("show");
+        } else {
+            this.checkIn();
+        }
+    }
 
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "useDmDocument");
-        hiddenField.setAttribute("value", true);
-        form.appendChild(hiddenField);
+    agingCommentClickOk() {
+        if(!this.agingCommentModel) {
+            angular.element("#agingMess").modal("hide");
+            let warningMessage = this.vari[0].ENTER_FILE_STATUS_COMMENT;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(response => {
+                    if(response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                        angular.element("#agingMess").modal("show");
+                    }
+                });
+        } else {
+            angular.element("#agingMess").modal("hide");
+            if(this.activateCheckOut) {
+                this.checkOut();
+            } else if(this.activateCheckIn) {
+                this.checkIn();
+            }
+        }
+    }
 
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "_csrf");
-        hiddenField.setAttribute("value", this.xsrf);
-        form.appendChild(hiddenField);
-
-        document.body.appendChild(form);
-        form.submit();
-        document.body.removeChild(form);
-        return form.data;
+    checkOut( ) {
+        this.downloadFile(this.domain.dmData.dmRecord).then(success => {
+            if(success) {
+                let params = {
+                    checkIn: true,
+                    dmsn: this.domain.dmData.dmRecord.dmsn,
+                    businessUnit: this.domain.dmData.dmRecord.businessUnit,
+                    agingComments: this.agingCommentModel,
+                    checkOut: true,
+                    loginId: this.userData.loginId
+                }
+                this.dataService.checkInCheckOutDmDocument(params).then(data => {
+                    if (data.data.message) {
+                        this.warningMessage = this.getVariMessage(data.data.message);
+                        angular.element("#warningMess").modal("show");
+                    } else if(data.data.dmDocument) {
+                        this.agingCommentModel = "";
+                        this.domain.dmData.dmRecord = data.data.dmDocument;
+                    }
+                });
+            } else {
+                this.warningMessage = this.getVariMessage('UNABLE_TO_CHECK_OUT_DUE_TO_UNKNOWN_ERROR');
+                angular.element("#warningMess").modal("show");
+            }
+        })
+        
     }
 
     allowCheckIn(){
-
+        return (!this.screenIsViewOnly && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dateCheckedout && this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T');
     }
 
     allowCheckOut(){
-
+        return (!this.screenIsViewOnly && this.domain.dmData.dmRecord && !this.domain.dmData.dmRecord.dateCheckedout && this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T');
     }
 
     allowUndoCheckout(){
@@ -686,14 +857,6 @@ class DmParentDocumentController extends dmProcessController {
     }
 
     allowTaskPlanning(){
-
-    }
-
-    checkIn(){
-        
-    }
-
-    checkIn(){
 
     }
 

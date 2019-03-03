@@ -8,10 +8,10 @@
             </div>
             <div class="col-md-10">
                 <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.checkIn()"
-                        ng-disabled="!vm.allowCheckIn()" >{{vm.vari[0].CHECK_OUT}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.checkIn()"
-                        ng-disabled="!vm.allowCheckOut()">{{vm.vari[0].CHECK_IN}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.checkOutPrepare()"
+                        ng-disabled="!vm.allowCheckOut()" >{{vm.vari[0].CHECK_OUT}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.checkInPrepare()"
+                        ng-disabled="!vm.allowCheckIn()">{{vm.vari[0].CHECK_IN}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.undoCheckOut()"
                         ng-disabled="!vm.allowUndoCheckout()">{{vm.vari[0].UNDO_CHECK_OUT}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.viewDocumentFamily()"
@@ -279,6 +279,28 @@
                     ng-attr-title="{{vm.vari[0].OK }}">
                     <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div>
                 </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CDocument File Status Info -->
+<div class="modal" id="agingMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-header">
+            <h5 class="modal-title text-center">{{vm.vari[0].DOCUMENT_FILE_STATUS_INFO}}</h5>
+        </div>
+        <div class="modal-content">
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row" style="margin-left: 15px; margin-right: 15px;">
+                    <div class="row">{{vm.vari[0].CHECK_IN_OUT_REASON}}<span class="red-color">*</span></div>
+                    <div class="row"><div id="agingComments" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:400px" ng-model="vm.agingCommentModel"></div></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.agingCommentModel = ''">{{vm.vari[0].RESTORE}}</button>
+                <button type="button" class="btn btn-default" ng-click="vm.agingCommentClickOk()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.agingCommentModel = ''">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>

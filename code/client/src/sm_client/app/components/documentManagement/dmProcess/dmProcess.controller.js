@@ -1,4 +1,4 @@
-// LINT_TAG 203F1DA5510000DF923FD9C7A0B6AD20D4B2BB352A27BB45F470A6BD31B233DB
+// LINT_TAG FC940F00524A7C134D914F136C0788873D9BE25F0E25FEFD18063F5085E54682
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
@@ -8,8 +8,8 @@ import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFin
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class dmProcessController extends documentManagementController {
-    constructor(dmProcessService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
-        super('dmProcess', dataService, documentManagementdomain, dmProcessService, $state, $stateParams, $q, $scope, $compile, $timeout, $location, messageDialogBoxService);
+    constructor(dmProcessService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http) {
+        super('dmProcess', dataService, documentManagementdomain, dmProcessService, $state, $stateParams, $q, $scope, $compile, $timeout, $location, messageDialogBoxService, $http);
         this.dmProcessService = dmProcessService;
         this.domain = documentManagementdomain;
         this.dataService = dataService;
