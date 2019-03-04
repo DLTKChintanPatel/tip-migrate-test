@@ -101,7 +101,6 @@ import scenarios.SupplierManagement.SM_REQN_1539;
 import scenarios.SupplierManagement.SM_REQN_1540;
 import scenarios.SupplierManagement.SM_REQN_1541;
 import scenarios.SupplierManagement.SM_REQN_1552;
-import scenarios.SupplierManagement.SM_REQN_1566;
 import scenarios.SupplierManagement.SM_REQN_1567;
 import scenarios.SupplierManagement.SM_REQN_1569;
 import scenarios.SupplierManagement.SM_REQ_435;
@@ -5255,6 +5254,22 @@ public class TestCases {
 		TestEnd();
 	}
 	
+
+	@Test(alwaysRun = true)
+	public void SM_REQN_1609(Method method) {
+		TestStart(method.getName());
+		SM_REQN_1609 sM_REQN_1609 = new SM_REQN_1609(obj);
+		sM_REQN_1609.login();
+			for (int i = 0; i < sM_REQN_1609.iterationCount.size(); i++) {
+			
+				sM_REQN_1609.dataRowNo = Integer.parseInt(sM_REQN_1609.iterationCount.get(i).toString());
+				sM_REQN_1609.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+				sM_REQN_1609.sM_REQN_1609();
+		}
+		obj.testFailure = sM_REQN_1609.testFailure;
+		sM_REQN_1609.logout();
+}
 	
 	@Test(alwaysRun = true)
 	public void SM_REQ_935(Method method) {
@@ -5273,6 +5288,61 @@ public class TestCases {
 		TestEnd();
 	}
 
+	@Test(alwaysRun = true)
+	public void SM_REQ_857(Method method) {
+
+		TestStart(method.getName());
+		SM_REQ_857 SM = new SM_REQ_857(obj);
+		SM.login();
+		for (int i = 0; i < SM.iterationCount.size(); i++) {
+			SM.dataRowNo = Integer.parseInt(SM.iterationCount.get(i).toString());
+			SM.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			SM.sM_REQ_857();
+		}
+		obj.testFailure = SM.testFailure;
+		SM.logout();
+		TestEnd();
+	}
+
+	
+	
+	@Test(alwaysRun = true)
+	public void SM_REQN_1625(Method method) {
+
+		TestStart(method.getName());
+		SM_REQN_1625 SM = new SM_REQN_1625(obj);
+		for (int i = 0; i < SM.iterationCount.size(); i++) {
+			SM.dataRowNo = Integer.parseInt(SM.iterationCount.get(i).toString());
+			SM.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			SM.sM_REQN_1625();
+		}
+		obj.testFailure = SM.testFailure;
+		SM.logout();
+		TestEnd();
+	}
+	
+	
+	
+	
+	@Test(alwaysRun = true)
+	public void SM_REQ_925(Method method) {
+
+		TestStart(method.getName());
+		SM_REQ_925 SM = new SM_REQ_925(obj);
+		for (int i = 0; i < SM.iterationCount.size(); i++) {
+			SM.dataRowNo = Integer.parseInt(SM.iterationCount.get(i).toString());
+			SM.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			SM.sM_REQ_925();
+		}
+		obj.testFailure = SM.testFailure;
+		SM.logout();
+		TestEnd();
+	}
+	
+	
 
 	
 	private void TestEnd() {

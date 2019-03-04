@@ -54,8 +54,8 @@ public class SM_REQ_881 extends ApplicationKeywords {
 		nonconformance.createNcTypeIn("ncLotQty","1");
 		nonconformance.isEditable("ncDrawNum", "Drawing Number");
 		nonconformance.createNcTypeIn("ncDrawNum", "12");
-		nonconformance.promptDrawingNumberNc();
 		nonconformance.ncActionButtons("Save");
+		nonconformance.promptDrawingNumberNc();
 		nonconformance.clickOnPopupSave();
 		if (obj.testFailure ||accessControl.testFailure || nonconformance.testFailure) {
 			this.testFailure = true;
