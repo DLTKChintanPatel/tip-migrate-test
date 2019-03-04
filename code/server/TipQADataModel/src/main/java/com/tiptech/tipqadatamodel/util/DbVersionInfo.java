@@ -1,4 +1,4 @@
-// LINT_TAG F04911333ADE901B65CF1E1FC789B3F67AE9039867BD19A2591B6F251791BA38
+// LINT_TAG AFD519CB53CE2B32F5072CEC5E2C6DACACBC1F8CE75FD2787751FDD8EC3F390B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,20 +27,27 @@ public class DbVersionInfo {
     final static Logger logger = LogManager.getLogger( DbVersionInfo.class );
     
     public String getDatabaeVersionInfo(Session session) {
-        String dbVersionInfo = "";
+        String dbVersionInfo = "Un Available";
         StringBuilder sql = new StringBuilder(256);
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append("select * from v$version ");
             NativeQuery query = session.createNativeQuery(sql.toString());
-            List<Object[]> qlist = query.list();
-            for (Object item[] : qlist) {
-                logger.debug(Arrays.toString(item));
-                if(!(item[0] instanceof Object[])) {
-                    dbVersionInfo = (String) item[0];
-                    break;
-                } else {
-                    Object[] itemArr = (Object[])item[0];
-                    dbVersionInfo = Arrays.toString(itemArr);
+            List<Object> qlist = query.list();
+            for (Object objItem : qlist) {
+                logger.debug("The database return value is :" + objItem);
+                if (objItem instanceof Arrays) {
+                    Object[] item = ((Object[]) objItem);
+                    logger.debug(Arrays.toString(item));
+                    if (!(item[0] instanceof Object[])) {
+                        dbVersionInfo = (String) item[0];
+                        break;
+                    } else {
+                        Object[] itemArr = (Object[]) item[0];
+                        dbVersionInfo = Arrays.toString(itemArr);
+                        break;
+                    }
+                } else if (objItem instanceof String) {
+                    dbVersionInfo = (String) objItem;
                     break;
                 }
             }
