@@ -1,4 +1,4 @@
-// LINT_TAG 856B1EA60670EC9100A78E4558538EEB90DCB6E9481B387BB2C2EB655EE438D9
+// LINT_TAG 1CA15A23AB77F3F98F586CFE23BA96D6F63DA0319D3576B9655220CB48E33546
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -49,7 +49,7 @@ class DataService {
     }
 
     getVersionInfo() {
-        return this.doPut('getVersionInfo', {});
+        return this.doPut('api/getVersionInfo', {});
     }
 
     getSystemDelimiter() {
