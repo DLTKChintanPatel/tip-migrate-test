@@ -75,7 +75,7 @@ public class SM_REQN_1626 extends ApplicationKeywords {
 		clickOnButton("Process");
 		nonConformance.getTextNc("WPD");
 		ncSetup.setLabelMandatoryVerifications("GeneralView", "Process Code");
-		//Reset the Configuration
+		//Reset the Configurations
 		clickOnSideTab("Nonconformance");	
 		waitTime(3);
 		clickOnAccessControlTab(" NC Type Setup ");

@@ -18,12 +18,19 @@ public class SM_REQN_1645 extends ApplicationKeywords{
 
 	}
 
-	public void sM_REQN_2101() {
+	public void sM_REQN_1645() {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		nonconformance = new Nonconformance(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
+		String new_Btn = retrieve("New_Button");
+	/*	String new_Btn = retrieve("New_Button");
+		String new_Btn = retrieve("New_Button");
+		String new_Btn = retrieve("New_Button");
+		String new_Btn = retrieve("New_Button");
+		String new_Btn = retrieve("New_Button");*/
+
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("LogIn Id");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
@@ -32,7 +39,23 @@ public class SM_REQN_1645 extends ApplicationKeywords{
 		clickOnTab("Nonconformance");
 		clickOnConfigurationButton("New", "ncPageContainer");
 		nonconformance.clickOnNonconformanceExistingRow("NC Type", "VR", "NcTypeSelect");
-		
+		//nonconformance.clickOnNCpopupOkButton();
+		nonconformance.enterDatainTextField("ncSummary", "Testing");
+		nonconformance.enterDatainTextField("ncLotQty", "1");
+		clickOnConfigurationButton("Save", "ncPageContainer");
+		waitTime(3);
+		clickOnConfigurationButton("Save", "tracebility");
+		waitTime(3);
+		nonconformance.enterDatainTextField("lineQty", "3");
+		waitTime(3);
+		clickOnConfigurationButton("Save", "ncPageContainer");
+		waitTime(3);
+		nonconformance.verifyUserCanEditinWPDStatus("Status", "WPD");
+		clickOnTab("Discrepancy");
+		nonconformance.enterDatainTextField("lineQty", "5");
+		clickOnConfigurationButton("Save", "ncPageContainer");
+		nonconformance.verifyTextfieldValue("lineQty","5");
+
 		
 
 		
