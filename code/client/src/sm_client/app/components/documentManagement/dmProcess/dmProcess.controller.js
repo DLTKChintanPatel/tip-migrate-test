@@ -1,4 +1,4 @@
-// LINT_TAG 64B43460681B67644F14F0F4E4F6BEF77BC2C1BFC721E0BCDD5AC3292C45C572
+// LINT_TAG 45388DF5E2D0B3541418F7792C9F1036835B664A66C3225BA75CB8A26F28EA82
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
@@ -592,7 +592,7 @@ class dmProcessController extends documentManagementController {
         let disable = false;
         if(this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly){
             if(this.domain.dmData.dmRecord.dmStatus == "WE"){
-                if(!this.$state.current.name.includes("dmevaluation")){
+                if(!this.$state.current.name.includes("dmevaluation") || this.domain.dmData.dmRecord.dateCheckedout){ //Disable process when document is checked out
                     disable = true;
                 }
             } else if (this.domain.dmData.dmRecord.dmStatus == "WA"){
