@@ -1,4 +1,4 @@
-// LINT_TAG 2275AEF3E2C6BBDC9EC177C3DEC05950B27BE4E9DFEAD32087BD29B6BFB5340B
+// LINT_TAG A069D6A77EF7E7C0F71A362CCD16E1118817B3B7DCB3C3B57D5F5FAC0149FDD6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1070,6 +1070,16 @@ public class DMDocumentDAO extends BaseDAO {
         }
     }
     
+    public void deleteDmDocumentToKeywordRelations(long dmsn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder();
+        sql.append(" DELETE FROM DM_DOCUMENT_TO_KEYWORD WHERE DMSN = :dmsn AND BUSINESS_UNIT = :businessUnit ");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("dmsn", dmsn);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+    }
+    
     public boolean saveOrUpdateDmDocumentToKeyword(DmDocumentToKeyword dmDocumentToKeyword) throws Throwable {
         Transaction tx = null;
         try (Session session = sessionFactory.openSession()) {
@@ -1885,7 +1895,7 @@ public List<String> getPartsByDoc(long dmsn, String busUnit) {
         ca.add( Restrictions.eq( "dmTypeCode", dmTypeCode ) );
         List<DmTypeToCatRel> result = ca.list();
         return result;
-    }
+}
     
     public List<DmChildDocsResponseDTO> getDmChildDocsForRelList(long dmsn, String BusinessUnit, Boolean linkedPc) {
 

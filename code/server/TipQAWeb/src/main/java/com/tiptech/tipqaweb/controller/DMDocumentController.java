@@ -1,4 +1,4 @@
-// LINT_TAG 127EA851B51803FCBEB9A75F4629129F1D191973B5E4A71DF9BB6714FF0B9D20
+// LINT_TAG 4D92FA700944B6DBD82CA32EFD432F6362CA7FA234136D4BA8138CCD4A4B23EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,6 +63,7 @@ import com.tiptech.tipqaservices.dto.DMVoidDocumentRequestDTO;
 import com.tiptech.tipqaservices.dto.DmApprResponseListDTO;
 import com.tiptech.tipqaservices.dto.DmApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.DmDcoumentManagementResponseDTO;
+import com.tiptech.tipqaservices.dto.DmDocumentCheckInOutRequestDTO;
 import com.tiptech.tipqaservices.dto.DmDocumentNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.DmNotificationsListResponseDTO;
 import com.tiptech.tipqaservices.dto.DmSortApprovalRequestDTO;
@@ -528,6 +529,22 @@ public class DMDocumentController {
         try {
             if (request != null) {
                 dmDocument = dmDocumentService.saveOrUpdateDmDocument(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            dmDocument = new DmDcoumentManagementResponseDTO();
+            dmDocument.setMessage(e.getMessage());
+            dmDocument.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return dmDocument;
+    }
+    
+    @RequestMapping(value = "/dm/checkInCheckOutDmDocument", method = RequestMethod.PUT)
+    public DmDcoumentManagementResponseDTO checkInCheckOutDmDocument(@RequestBody DmDocumentCheckInOutRequestDTO request) throws Throwable {
+        DmDcoumentManagementResponseDTO dmDocument = null;
+        try {
+            if (request != null) {
+                dmDocument = dmDocumentService.checkInCheckOutDmDocument(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

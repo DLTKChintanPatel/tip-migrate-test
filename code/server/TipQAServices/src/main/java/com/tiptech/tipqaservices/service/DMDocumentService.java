@@ -1,4 +1,4 @@
-// LINT_TAG 4FC2B41DAED11B4F733A614DFE5E16DAFA3402B681C1DF80B91B00FEE7D596BD
+// LINT_TAG 3A08E6F9AFFC20A483B11B3E54BB84B6387A090821EF65E912690B09E07CE99D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -92,6 +92,7 @@ import com.tiptech.tipqaservices.dto.DMVoidDocumentRequestDTO;
 import com.tiptech.tipqaservices.dto.DmApprResponseListDTO;
 import com.tiptech.tipqaservices.dto.DmApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.DmDcoumentManagementResponseDTO;
+import com.tiptech.tipqaservices.dto.DmDocumentCheckInOutRequestDTO;
 import com.tiptech.tipqaservices.dto.DmDocumentNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.DmNotificationsListResponseDTO;
 import com.tiptech.tipqaservices.dto.DmSortApprovalRequestDTO;
@@ -665,11 +666,19 @@ public class DMDocumentService {
     }
      
     public void saveOrUpdateDmDocumentToKeyword(DmDocumentManagementRequestDTO req) throws Exception, Throwable { 
+        if(req.isKeywordsUpdated()) {
         //remove old keyword List
+            dmDocumentDAO.deleteDmDocumentToKeywordRelations(req.getDmsn(), req.getBusinessUnit());
+            //Add new records
+            if(req.getDmDocumentToKeywordList() != null) {
         for(DmDocumentToKeyword dmDocToKeyword : req.getDmDocumentToKeywordList()){
-            dmDocToKeyword.setDmsn(req.getDmsn());
-            dmDocToKeyword.setBusinessUnit(req.getBusinessUnit());
-            dmDocumentDAO.saveOrUpdateDmDocumentToKeyword(dmDocToKeyword); 
+                    DmDocumentToKeyword recordToSave = new DmDocumentToKeyword();
+                    recordToSave.setKeyword(dmDocToKeyword.getKeyword());
+                    recordToSave.setDmsn(req.getDmsn());
+                    recordToSave.setBusinessUnit(req.getBusinessUnit());
+                    dmDocumentDAO.saveOrUpdateDmDocumentToKeyword(recordToSave); 
+        }
+    }
         }
     }
      
@@ -710,11 +719,8 @@ public class DMDocumentService {
             saveDocument.setDmrsn(saveDmDocumentAttach(req.getCreateAttach()));
             
             saveDocument = dmDocumentDAO.saveOrUpdateDmDocument(saveDocument);
-            if(req.getDmDocumentToKeywordList().size()>0){
                 req.setDmsn(saveDocument.getDmsn());
                 saveOrUpdateDmDocumentToKeyword(req);
-                response.setDmDocumentToKeywordList(req.getDmDocumentToKeywordList());
-            }
              
             agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), req.getDmStatus(),
                                 saveDocument.getWhoResp(), " ", saveDocument.getDocRev(),
@@ -751,16 +757,61 @@ public class DMDocumentService {
 //                dmReleasedDAO.saveDmReleased(dmReleased);
 //            }
             saveDocument = dmDocumentDAO.saveOrUpdateDmDocument(saveDocument);
-            if(req.getDmDocumentToKeywordList().size()>0){
                 saveOrUpdateDmDocumentToKeyword(req);
-                saveDocument.setDmDocumentToKeywordList(req.getDmDocumentToKeywordList());
-            }
             response.setDmDocument(saveDocument);
             agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), req.getDmStatus(),
                                 saveDocument.getWhoResp(), " ", saveDocument.getDocRev(),
                                 null, userInfo.getLoginId(), saveDocument.getBusinessUnit());
         }      
+        List<DmDocumentToKeyword> keyword = dmDocumentDAO.getDmDocumentToKeywordList(saveDocument.getBusinessUnit(), saveDocument.getDmsn());
+        response.setDmDocumentToKeywordList(keyword);
+        return response;
+    }
         
+    public DmDcoumentManagementResponseDTO checkInCheckOutDmDocument(DmDocumentCheckInOutRequestDTO req) throws Exception, Throwable {
+        DmDcoumentManagementResponseDTO response = new DmDcoumentManagementResponseDTO();
+        boolean updateAging = false;
+        DmDocument dmDocument = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), req.getBusinessUnit());
+        if(dmDocument != null) {
+            Date now = dateUtils.getCurrentDBDate();
+            if(req.isCheckOut()) {
+                if(dmDocument.getDateCheckedout() != null) {
+                    response.setMessage("DM_DOCUMENT_IS_ALREADY_CHECKED_OUT");
+        return response;
+    }
+                dmDocument.setDateCheckedout(now);
+                dmDocument.setCheckedoutBy(req.getLoginId());
+                dmDocument.setDocPath("Web Download");
+                dmDocument.setDateCheckedin(null);
+                dmDocument.setCheckedinBy(null);
+                updateAging = true;
+            } else if(req.isCheckIn()) {
+                if(dmDocument.getDateCheckedin()!= null) {
+                    response.setMessage("DM_DOCUMENT_IS_ALREADY_CHECKED_IN");
+                    return response;
+                }
+                dmDocument.setDateCheckedout(null);
+                dmDocument.setCheckedoutBy(null);
+                dmDocument.setDocPath(null);
+                dmDocument.setDateCheckedin(now);
+                dmDocument.setCheckedinBy(req.getLoginId());
+                updateAging = true;
+            } else {
+                response.setMessage("INVALID_REQUEST");
+            }
+            if(updateAging) {
+                dmDocument.setRevision(dmDocument.getRevision() + 1);
+                dmDocument.setDateModified(now);
+                dmDocument.setWhoModified(req.getLoginId());
+                dmDocumentDAO.saveDmDocument(dmDocument);
+                agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),
+                    dmDocument.getWhoResp(), " ", dmDocument.getDocRev(),
+                    req.getAgingComments(), userInfo.getLoginId(), dmDocument.getBusinessUnit());
+            }
+            response.setDmDocument(dmDocument);
+        } else {
+            response.setMessage("DM_DOCUMENT_NOT_FOUND");
+        }
         return response;
     }
      
