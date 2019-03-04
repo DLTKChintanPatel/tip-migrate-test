@@ -29,7 +29,7 @@
                 <input class="form-control   input-sm" ng-change="vm.recordEdited()" maxlength="255" id="docTitle2" ng-model="vm.domain.dmData.dmRecord.docTitle">
                 <div class="has-feedback">
                     <label for="filename">{{vm.vari[0].PRIMARY_DOCUMENT}}</label>
-                    <input class="form-control input-sm" id="filename" ng-model="vm.domain.dmData.dmRecord.filename" capitalize="true" readonly>
+                    <input class="form-control input-sm uppercase" id="filename" ng-model="vm.domain.dmData.dmRecord.filename" readonly>
                     <span ng-click="vm.clickDownload()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-download-alt"></i></span>
                 </div>
                 <label for="identifier">{{vm.vari[0].IDENTIFIER}}</label><span ng-show="vm.domain.dmData.dmType && vm.domain.dmData.dmType.identifierValidate == 'T'" class="required">*</span>
