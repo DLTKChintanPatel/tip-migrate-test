@@ -2030,29 +2030,7 @@ public class Nonconformance extends ApplicationKeywords {
                }
 
 
-               public void enterDatainTextField(String id, String inputValue) {
-                              String textarea = "Textarea#xpath=//textarea[@id='"+id+"']";
-                              String textfield = "textfield#xpath=//input[@id='"+id+"']";
-
-                              try {
-                                             if(isElementPresent(textarea)) {
-
-                                                            typeIn(textarea, inputValue);
-                                             }
-                                             else if(isElementPresent(textfield)) {
-                                                            typeIn(textfield, inputValue);
-                                             }
-                                             else {
-                                                            testStepFailed("No field is Displayed");
-                                             }
-                              }
-
-                              catch(Exception e) {
-                                             writeToLogFile("INFO", "Exception :"+e);
-                              }
-               }
-
-
+              
 public void clickOnListTypeOK() {
                try {
                               String btn_ok = "OK #xpath=//div[@id='NcTypeSelect']/div/div/div[@class='modal-footer']//button[text()='Ok']";
@@ -2363,6 +2341,80 @@ public void SelectLabelUIConfigurationMIcons(String table,String labelName,Strin
 		testStepFailed("Failed in Selecting Mandatory Label Icon");
 	}
 }
+
+public void verifyUserCanEditinWPDStatus(String fieldlabel,String fieldValue) {
+    boolean flag = false;
+try {
+String status = "Status#xpath=//div[@title='"+fieldlabel+"']/following-sibling::div[1]"; 
+for(int index=1;index<=6;index++) {
+String statusValue = findWebElement(status).getText().trim();
+if(statusValue.equalsIgnoreCase(fieldValue)) {
+testStepPassed("Status is in "+fieldValue+"");
+flag = true;
+break;
+
+  }
+	else {
+    clickOnButton("Process");
+
+	waitTime(4);
+	flag = false;
+	}
+
+}
+	if(!flag) {
+	testStepFailed("No any "+fieldValue+" is displayed in "+fieldlabel+" ");
+	}
+ }
+	catch(Exception e) {
+	e.printStackTrace();
+}
+}
+
+
+
+public void verifyEditfielddata(String filedid,String fieldValue) {
+ boolean status =false;
+  try{
+	   
+	   WebElement textbox = driver.findElement(By.xpath("//textarea[@id='"+filedid+"']"));
+		   String ActualValue = textbox.getAttribute("value");
+		   if(ActualValue.equals(fieldValue)) {
+			   status=true;
+		   }
+		   else {
+			   status=false;
+		   }		   
+}
+  catch(Exception e) {
+	   e.printStackTrace();
+	   
+  }
+}
+
+public void enterDatainTextField(String id, String inputValue) {
+	String textarea = "Textarea#xpath=//textarea[@id='"+id+"']";
+	String textfield = "textfield#xpath=//input[@id='"+id+"']";
+
+	try {
+		if(isElementPresent(textarea)) {
+		
+		typeIn(textarea, inputValue);
+		}
+		else if(isElementPresent(textfield)) {
+			typeIn(textfield, inputValue);
+		}
+		else {
+			testStepFailed("No field is Displayed");
+		}
+	}
+	
+	catch(Exception e) {
+		e.printStackTrace();
+	}
+}
+
+
 
 
 }
