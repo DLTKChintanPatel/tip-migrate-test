@@ -1,4 +1,4 @@
-// LINT_TAG 763C79C1CF6A264847CCB735BA73AE7D493E3077C9104E15F93EE18A8648CDBB
+// LINT_TAG 7293F5C9A5E496F5AB10C4887D71BC0DCB1C0A9C8F387EDF274C5D929D44D8E7
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -13,6 +13,7 @@ class dmListController extends dmProcessController {
         this.dmListService = dmListService;
         this.domain = documentManagementdomain;
         this.qyeryButton = false;
+        this.disObsoleteBtn(true);
 
         this.autoload = (this.domain.dmResults.length > 0 || this.passedQuery) ? false : true;
         this.queryArg = {
@@ -92,6 +93,7 @@ class dmListController extends dmProcessController {
                     self.dmRowData = e.component.getSelectedRowsData(0)[0];
                     self.domain.setSelectedListRow(self.dmRowData);
                     self.listGridSelect(self.dmRowData);
+                    self.domain.obsoleteDis = (self.dmRowData.dmStatus == 'OBS' ? true : false || self.dmRowData.dmStatus == 'VD' ? true : false);
                     // if (self.chPwAdmin.allowViewWdPriorToWcl == 'F' && self.isLowerThanWCL(self.chRowData)) {
                     //     $('#chDisposition').hide();
                     // } else {
@@ -137,9 +139,6 @@ class dmListController extends dmProcessController {
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            // if (e.currentDeselectedRowKeys.length > 0) {
-            //     super.unlockCh(e.currentDeselectedRowKeys[0].chsn);
-            // }
             self.domain.clear();
         };
         gridConfig.onRowClick = (e) => {
@@ -149,7 +148,6 @@ class dmListController extends dmProcessController {
                 clearTimeout(this.clickTimer);
                 this.clickTimer = null;
                 this.lastRowCLickedId = e.rowIndex;
-                // console.log('double');
                 self.listGridSelect(e.key);
             } else {
                 this.clickTimer = setTimeout(function () {
@@ -157,6 +155,7 @@ class dmListController extends dmProcessController {
                     self.listGridSelect(e.key);
                 }, 350);
             }
+            self.domain.obsoleteDis = (e.data.dmStatus == 'OBS' ? true : false || e.data.dmStatus == 'VD' ? true : false);
             this.lastRowCLickedId = e.rowIndex;
         };
         gridConfig.onRowRemoving = (e) => {

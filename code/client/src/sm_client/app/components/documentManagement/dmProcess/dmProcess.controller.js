@@ -1,4 +1,4 @@
-// LINT_TAG FC940F00524A7C134D914F136C0788873D9BE25F0E25FEFD18063F5085E54682
+// LINT_TAG 42C39A4D373B381067506355089A70470439CBEEDED6CFE682061E6E528F4F6D
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
@@ -29,14 +29,14 @@ class dmProcessController extends documentManagementController {
         this.dmTypeListGridData = [];
         this.findDmTypeCodes();
         this.inputElem = null;
-        let self = this;
 
         this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? false : true );
+        this.pwAdmin = this.domain.getPwadmin();
+        this.domain.obsoleteDis = this.pwAdmin && this.pwAdmin.allowMarkObs == 'F' ? true : false;
     }
 
     warningClickOk () {
         this.okAction();
-        angular.element('#warningMessDm').modal('hide');
     }
 
     findDmTypeCodes () {
@@ -106,21 +106,40 @@ class dmProcessController extends documentManagementController {
         return columns;
     }
 
-    showDmObosolete() {
-        let abc = 'test';
+    showDmObosolete(){
+        this.warningMessage = this.vari[0].MARK_DOC_OBSOLETE_YES_NO;
+        this.isObsoleteFlag = true;
+        angular.element('#warningMessYesNoDm').modal('show');
+    }
+
+    setDmObosolete(comments) {
         let params = angular.copy(this.domain.dmData.dmRecord);
+        params.comments = comments;
         params.dmStatus = 'OBS';
             this.dataService.saveOrUpdateDmDocument(params).then(data => {
                 if (data.data.message) {
                     this.warningMessage = data.message
-                    angular.element("#warningMess").modal("show");
+                    angular.element("#warningMessDm").modal("show");
                 } else if(data.data.dmDocument) {
                     this.domain.dmData.dmRecord = data.data.dmDocument;
                     this.dmDocumentToKeywordList = data.data.dmDocument.dmDocumentToKeywordList;
                     this.domain.createNewDisable = false;
                     this.domain.saveDataDisable = true;
+                    this.domain.obsoleteDis = this.domain.dmData.dmRecord.dmStatus == 'OBS' ? true : false;
+                    this.documentObsoletedClickRestore();
                 }
+                this.isObsoleteFlag = false;
             });
+    }
+
+    documentObsoletedClickRestore () {
+        $('#documentObsoletedComments').html('');
+    }
+
+    documentObsoletedClickOk () {
+        let comments = $('#documentObsoletedComments').html();
+        angular.element('#obsoleteCommentsModal').modal('hide');
+        this.setDmObosolete(comments);
     }
 
     openDmTypeListGrid() {
@@ -177,10 +196,9 @@ class dmProcessController extends documentManagementController {
     }
 
     allowCreate(){
-        let pwAdmin = this.domain.getPwadmin();
         let disable = true
-        if( pwAdmin ) {
-            if(pwAdmin.allowDocumentCreation === "T" && !this.domain.getScreenViewOnly()){
+        if( this.pwAdmin ) {
+            if(this.pwAdmin.allowDocumentCreation === "T" && !this.domain.getScreenViewOnly()){
                 disable = false;
             }
         }
@@ -222,6 +240,14 @@ class dmProcessController extends documentManagementController {
     clickWarningYes(){
         angular.element('#warningMessYesNoDm').modal('hide');
         this.yesAction();
+        if(this.isObsoleteFlag){
+            if(this.domain.dmData.dmType.promptForCommentsStatus === "T"){
+                angular.element('#obsoleteCommentsModal').modal('show');
+            }
+            else{
+                this.setDmObosolete("");
+            }
+        }
     }
 
     clickWarningNo(){
@@ -603,6 +629,14 @@ class dmProcessController extends documentManagementController {
         }
 
         return disable;
+    }
+
+    disObsoleteBtn(disFlag){
+        if( (this.pwAdmin && this.pwAdmin.allowMarkObs == 'F') || disFlag){  
+            this.domain.obsoleteDis = true;
+        }else if( (this.pwAdmin &&this.pwAdmin.allowMarkObs == 'T') && !disFlag){
+            this.domain.obsoleteDis = false;
+        }
     }
    
 }

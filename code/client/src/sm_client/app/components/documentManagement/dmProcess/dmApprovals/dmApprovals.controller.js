@@ -1,4 +1,4 @@
-// LINT_TAG 34A42ACD6D24657A2007F02941C95BBDB3D39F620987C9D249A190A4E9C68767
+// LINT_TAG C3550A10FEDAFEC6DA341206BEB9113AB60943ABEBEE65AC37B2301A9142B18F
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -16,6 +16,7 @@ class DmApprovalsController extends dmProcessController {
         this.dmApprovalsService = dmApprovalsService;
         this.$scope = $scope;
         this.$compile = $compile;
+        this.disObsoleteBtn(false);
         this.dmApprovalsGridContainer = 'dmApprovalsGridContainer';
         //this.domain.setProcessEnabled(false);
         this.setIsStatusViewOnly(true);
