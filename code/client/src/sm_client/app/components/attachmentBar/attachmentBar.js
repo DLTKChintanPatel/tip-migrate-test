@@ -1,4 +1,4 @@
-// LINT_TAG 4A09F472E5A96CA91001AF3E9B93D3286D5129CEDA73F8C57164A463EFF7666
+// LINT_TAG 3FFFE833D4E5C318CC99DB14FA13580E1DB77507B95E895622937403AE5A610C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,8 +16,9 @@ import dmtemplatefindform from '../common/dmTemplateFindForm/dmTemplateFindForm'
 
 let attachmentBarModule = angular.module( 'attachmentBar', [ 'ui.router', 'ui.bootstrap', dmtemplatefindform.name ] );
 
-attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $filter, $uibModal, $timeout, restService, $log, dataService ) {
+attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $scope, $http, $filter, $uibModal, $timeout, restService, $log, dataService ) {
     var API_BASE_URL = restService.getUrl();
+    let rootScope = $rootScope;
     var thisScope = $scope;
     thisScope.attachments = [];
     var generateUid = function (separator) {
@@ -41,6 +42,10 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
     $scope.$on( 'UPDATE_LANG', function ( event, arg ) {
         self.vari = self.dataService.returnLanguage();
     } );
+    let dmTemplateWarningIssued = false;
+    $scope.$on('DM_TEMPLATE_WARNING', function (event, arg) {
+        dmTemplateWarningIssued = true;
+    });
 
     thisScope.$watch( function ( scope ) {
         return scope.attachments;
@@ -107,7 +112,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
             "animation":   true,
             "templateUrl": 'modalMessage.html',
             "controller":  modalController,
-            "size":        'sm',
+            "size":        modalSettings.size || 'sm',
             "backdrop":    'static'
         });
     };
@@ -352,6 +357,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
             let fileExtention = filenameSplit[filenameSplit.length -1];
             if(thisScope.settings.allowedFileTypes.indexOf(fileExtention) == -1){
                 modalSettings = getDefaultModalSettings();
+                modalSettings.size = 'md';
 
                 if(thisScope.settings.invalidFileMessage){
                     modalSettings.modalHeader = "Error:";
@@ -400,6 +406,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
 
             modalSettings.modalHeader = "Warning:";
             modalSettings.modalMessage = "An existing attachment with that name already exists. Do you wish to update it?";
+            modalSettings.size = 'md';
             modalSettings.canShowCancel = true;
 
             modalInstance = showModal( modalSettings );
@@ -424,6 +431,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
             modalSettings.canShowCancel = true;
             modalSettings.modalOkText = "Yes";
             modalSettings.modalCancelText = "No";
+            modalSettings.size = 'md';
 
             modalInstance = showModal( modalSettings );
 
@@ -465,6 +473,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
             modalSettings.canShowCancel = true;
             modalSettings.modalOkText = thisScope.vari[0].YES;
             modalSettings.modalCancelText = thisScope.vari[0].NO;
+            modalSettings.size = 'md';
 
             let modalInstance = showModal(modalSettings);
 
@@ -581,60 +590,78 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
                 window.open(aFile.filename);
             }
         } else {
-            var url = API_BASE_URL + "downloadAttachment";
+            let downloadFile = function () {
+                var url = API_BASE_URL + "downloadAttachment";
 
-            thisScope.settings.viewingDoc = true;
+                thisScope.settings.viewingDoc = true;
 
-            var form = document.createElement("form");
-            form.method = "POST";
-            form.action = url;
-            form.encoding = "application/x-www-form-urlencoded";
+                var form = document.createElement("form");
+                form.method = "POST";
+                form.action = url;
+                form.encoding = "application/x-www-form-urlencoded";
 
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", "moduleType");
-            hiddenField.setAttribute("value", thisScope.settings.moduleType);
-            form.appendChild(hiddenField);
+                var hiddenField = document.createElement("input");
+                hiddenField.setAttribute("type", "hidden");
+                hiddenField.setAttribute("name", "moduleType");
+                hiddenField.setAttribute("value", thisScope.settings.moduleType);
+                form.appendChild(hiddenField);
 
-            hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", "atSn");
-            hiddenField.setAttribute("value", aFile.atSn);
-            form.appendChild(hiddenField);
+                hiddenField = document.createElement("input");
+                hiddenField.setAttribute("type", "hidden");
+                hiddenField.setAttribute("name", "atSn");
+                hiddenField.setAttribute("value", aFile.atSn);
+                form.appendChild(hiddenField);
 
-            hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", "atRev");
-            hiddenField.setAttribute("value", aFile.atRev);
-            form.appendChild(hiddenField);
+                hiddenField = document.createElement("input");
+                hiddenField.setAttribute("type", "hidden");
+                hiddenField.setAttribute("name", "atRev");
+                hiddenField.setAttribute("value", aFile.atRev);
+                form.appendChild(hiddenField);
 
-            hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", "businessUnit");
-            hiddenField.setAttribute("value", aFile.businessUnit);
-            form.appendChild(hiddenField);
+                hiddenField = document.createElement("input");
+                hiddenField.setAttribute("type", "hidden");
+                hiddenField.setAttribute("name", "businessUnit");
+                hiddenField.setAttribute("value", aFile.businessUnit);
+                form.appendChild(hiddenField);
 
-            hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", "dmsn");
-            hiddenField.setAttribute("value", aFile.dmsn);
-            form.appendChild(hiddenField);
+                hiddenField = document.createElement("input");
+                hiddenField.setAttribute("type", "hidden");
+                hiddenField.setAttribute("name", "dmsn");
+                hiddenField.setAttribute("value", aFile.dmsn);
+                form.appendChild(hiddenField);
 
-            hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", "docRev");
-            hiddenField.setAttribute("value", aFile.docRev);
-            form.appendChild(hiddenField);
+                hiddenField = document.createElement("input");
+                hiddenField.setAttribute("type", "hidden");
+                hiddenField.setAttribute("name", "docRev");
+                hiddenField.setAttribute("value", aFile.docRev);
+                form.appendChild(hiddenField);
 
-            hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", "dmsnBusinessUnit");
-            hiddenField.setAttribute("value", aFile.dmsnBusinessUnit);
-            form.appendChild(hiddenField);
+                hiddenField = document.createElement("input");
+                hiddenField.setAttribute("type", "hidden");
+                hiddenField.setAttribute("name", "dmsnBusinessUnit");
+                hiddenField.setAttribute("value", aFile.dmsnBusinessUnit);
+                form.appendChild(hiddenField);
 
-            document.body.appendChild(form);
-            form.submit();
-            document.body.removeChild(form);
+                document.body.appendChild(form);
+                form.submit();
+                document.body.removeChild(form);
+            };
+            if(aFile.storeDoc != 'T' || dmTemplateWarningIssued) {
+                downloadFile();
+            } else {
+                let modalSettings = getDefaultModalSettings();
+                modalSettings.modalHeader = thisScope.vari[0].DOWNLOADING_LINKED_DM_TEMPLATE;
+                modalSettings.modalMessage = thisScope.vari[0].LINKED_DM_TEMPLATE_WARNING;
+                modalSettings.canShowCancel = false;
+                modalSettings.modalOkText = thisScope.vari[0].OK;
+                modalSettings.modalCancelText = thisScope.vari[0].CANCEL;
+                modalSettings.size = 'md'
+                showModal(modalSettings).result.then(function () {
+                    dmTemplateWarningIssued = true;
+                    rootScope.$broadcast('DM_TEMPLATE_WARNING');
+                    downloadFile();
+                });
+            }
         }
     };
 
