@@ -1,4 +1,4 @@
-// LINT_TAG B9EFCFB6176DA0431B366228FB2319571B847564B174244B231D52D298FEFA2A
+// LINT_TAG 4A09F472E5A96CA91001AF3E9B93D3286D5129CEDA73F8C57164A463EFF7666
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -749,15 +749,22 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
 
     thisScope.captureImage = function () {
         let cleanup = null;
+        let canvas = null;
         let modalController = function ( thisScope_, $uibModalInstance ) {
             let state = {
                 showImage: false,
                 showVideo: false,
                 recording: false,
-                recordedUrl: null
+                recordedUrl: null,
+                captured: false
             };
-            thisScope_.modalHeader = thisScope.vari[0].CAPTURE_IMAGE;
+            thisScope_.modalHeader = thisScope.vari[0].CAPTURE_IMAGE_OR_VIDEO;
             thisScope_.modalMessage = thisScope.vari[0].FILENAME;
+            thisScope_.modalPreviewText = thisScope.vari[0].PREVIEW;
+            thisScope_.modalCapturedText = thisScope.vari[0].CAPTURED;
+            thisScope_.modalRecordVideoText = thisScope.vari[0].RECORD_VIDEO;
+            thisScope_.modalStopRecordingVideoText = thisScope.vari[0].STOP_RECORDING_VIDEO;
+            thisScope_.modalCaptureImageText = thisScope.vari[0].CAPTURE_IMAGE
             thisScope_.canShowCancel = true;
             thisScope_.modalOkText = thisScope.vari[0].OK;
             thisScope_.modalCancelText = thisScope.vari[0].CANCEL;
@@ -773,7 +780,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
 
             setTimeout(function () {
                 let previewVideo = document.getElementById('previewVideo');
-                let canvas = document.getElementById('imageCanvas');
+                canvas = document.getElementById('imageCanvas');
                 let recordVideo = document.getElementById('recordVideo');
                 let context = canvas.getContext('2d');
                 let recorder = null;
@@ -796,35 +803,34 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
                         fileData = null;
                         state.showImage = true;
                         state.showVideo = false;
+                        state.captured = true;
                         context.drawImage(previewVideo, 0, 0, canvas.width, canvas.height);
                     };
                     thisScope_.startRecord = function () {
                         $log.info('clicked start record');
                         if (!recorder) {
                             $log.info('starting record');
-                            recorder = new MediaRecorder(stream);
+                            recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
                             let data = [];
                             let handleRecordStop = function () {
                                 $log.info('handling record stop');
                                 if (recorder) {
-                                    setTimeout(function () {
-                                        $log.info('actually handling record stop');
-                                        fileData = new Blob(data, { type: 'video/webm' });
-                                        if (state.recordedUrl) {
-                                            URL.revokeObjectURL(state.recordedUrl);
-                                        }
-                                        state.recordedUrl = URL.createObjectURL(fileData);
-                                        state.showImage = false;
-                                        state.showVideo = true;
-                                        recorder = null;
-                                        recordVideo.src = state.recordedUrl;
-                                        recordVideo.load();
-                                        recordVideo.play();
-                                        state.recording = false;
-                                    }, 0);
-                                } else {
-                                    setTimeout(function () { state.recording = false; }, 0);
+                                    $log.info('actually handling record stop');
+                                    fileData = new Blob(data, { type: 'video/webm' });
+                                    if(state.recordedUrl) {
+                                        URL.revokeObjectURL(state.recordedUrl);
+                                    }
+                                    state.recordedUrl = URL.createObjectURL(fileData);
+                                    state.showImage = false;
+                                    state.showVideo = true;
+                                    state.captured = true;
+                                    recorder = null;
+                                    recordVideo.src = state.recordedUrl;
+                                    recordVideo.load();
+                                    recordVideo.play();
                                 }
+                                state.recording = false;
+                                thisScope_.$apply();
                             };
                             recorder.onstop = handleRecordStop;
                             recorder.onerror = handleRecordStop;
@@ -873,10 +879,20 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
                 fileName = name;
                 if (!fileData) {
                     canvas.toBlob(function (blob) {
+                        let index = fileName.indexOf('.png');
+                        if(index == -1 || index != fileName.length - 4) {
+                            fileName = fileName + '.png';
+                        }
                         fileData = blob;
+                        thisScope.uploadFileChecks();
                     });
+                } else {
+                    let index = fileName.indexOf('.webm');
+                    if(index == -1 || index != fileName.length - 5) {
+                        fileName = fileName + '.webm';
+                    }
+                    thisScope.uploadFileChecks();
                 }
-                thisScope.uploadFileChecks();
             }, function () {
                 cleanup();
                 fileRef = null;
