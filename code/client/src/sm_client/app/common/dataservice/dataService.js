@@ -1,4 +1,4 @@
-// LINT_TAG 856B1EA60670EC9100A78E4558538EEB90DCB6E9481B387BB2C2EB655EE438D9
+// LINT_TAG 5D98144E8DB5FE38EE41A6D6638A00197F69233863F03341F9C5CAA030518D51
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6643,6 +6643,10 @@ class DataService {
 
     deleteTcRecord(params){
         return this.doPut('tc/deleteRecord', params); 
+    }
+
+    dmObsoloteProcess(params){
+        return this.doPut('dm/dmObsoloteProcess', params); 
     }
 
 

@@ -1,4 +1,4 @@
-// LINT_TAG FC940F00524A7C134D914F136C0788873D9BE25F0E25FEFD18063F5085E54682
+// LINT_TAG 64B43460681B67644F14F0F4E4F6BEF77BC2C1BFC721E0BCDD5AC3292C45C572
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
@@ -180,7 +180,7 @@ class dmProcessController extends documentManagementController {
         let pwAdmin = this.domain.getPwadmin();
         let disable = true
         if( pwAdmin ) {
-            if(pwAdmin.allowDocumentCreation === "T" && !this.domain.getScreenViewOnly()){
+            if(pwAdmin.allowDocumentCreation === "T" && !this.domain.getScreenViewOnly() && this.domain.saveDataDisable){
                 disable = false;
             }
         }
@@ -497,7 +497,8 @@ class dmProcessController extends documentManagementController {
             dmsn: this.domain.dmData.dmRecord.dmsn,
             dmStatus: this.domain.dmData.dmRecord.dmStatus,
             byPassSecondary: this.dmProcessValid.byPassSecondary,
-            byPassParent: this.dmProcessValid.byPassParent
+            byPassParent: this.dmProcessValid.byPassParent,
+            byPassUpdateChild: this.dmProcessValid.byPassUpdateChild
         };
         this.dataService.documentProcessToNextStatus(params).then(data => {
             if (data.data.message) {
@@ -536,6 +537,16 @@ class dmProcessController extends documentManagementController {
 }
                     this.warningMessage = this.warningMessage.replace("%1%", childDocsFailureList);
                     angular.element("#warningMessDm").modal("show");
+                } else if (data.data.message == "UPDATE_OWNED_CHILD_DOCUMENTS_WARN") {
+                    this.warningMessage = this.vari[0].UPDATE_OWNED_CHILD_DOCUMENTS_WARN;
+                    //bypass secondary warning and reprocess
+                    this.yesAction = () => { angular.element('#warningMessYesNoDm').modal('hide'); 
+                                             this.dmProcessValid.byPassUpdateChild = "F";
+                                             this.processDm();};
+                    //cancel process
+                    this.noAction = () => { angular.element('#warningMessYesNoDm').modal('hide'); 
+                                            this.dmProcessValid.byPassUpdateChild = "T";
+                                            this.processDm();};
                 } else {
                     this.warningMessage = this.vari[0].data.message;
                     angular.element("#warningMessDm").modal("show");
@@ -570,6 +581,8 @@ class dmProcessController extends documentManagementController {
                     this.$state.go( 'app.documentmanagement.dmprocess.dmrelease', {} );
                 } else if (params.dmStatus == "WR"){
                     this.$state.go( 'app.documentmanagement.dmprocess.dmreleaseddocument', {} );
+                }else if (params.dmStatus == "REL"){
+                    this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
                 }
             }
         });
@@ -618,8 +631,7 @@ class dmProcessController extends documentManagementController {
             disable = true;
         }
         return disable;
-    }
-   
+    }   
 }
 
 export default dmProcessController;
