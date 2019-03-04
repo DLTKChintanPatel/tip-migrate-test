@@ -45,7 +45,6 @@ public class SM_REQN_1762_CompletedNC extends ApplicationKeywords {
 				.findElement(By.xpath("//a[@title='Approvals']"));
 		js.executeScript("arguments[0].scrollIntoView(false);", scrollBar);
 		clickOnTab("Identification");
-		//nonconformance.navigatedTabCheck("Identification");
 		testStepInfo("Identification Tab Fields");
 		nonconformance.verifyTextareaFieldsDisabled("ncSummary");
 		nonconformance.verifyFieldsDisabled("workOrder");
