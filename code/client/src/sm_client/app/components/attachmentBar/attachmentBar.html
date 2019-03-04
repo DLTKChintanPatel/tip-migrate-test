@@ -20,7 +20,7 @@
           </label>
         </div>
         <!-- <div role="menuitem" class="padLeft" ng-show="settings.useDmTemplate && businessUnitObj.attachmentDoc == 'T'"> -->
-        <div role="menuitem" class="padLeft" ng-show="businessUnitObj.attachmentDoc == 'T'">
+        <div role="menuitem" class="padLeft" ng-show="businessUnitObj.attachmentDoc == 'T' && userData.licenseInfo.dm">
           <input type="radio" value="linkDmTemplate" ng-model="maintenanceType">
           <label class="smallText padLeft" for="insert">{{ vari[0].LINK_DM_TEMPLATE}}
           </label>
@@ -131,17 +131,19 @@
             <h4 class="modal-title">{{modalHeader}}</h4>
         </div>
         <div class="modal-body">
+          <label>{{modalPreviewText}}</label>
           <video id="previewVideo" width="320" height="240" autoplay></video>
+          <label ng-show="state.showImage || state.showVideo">{{modalCapturedText}}</label>
           <canvas id="imageCanvas" width="320" height="240" ng-show="state.showImage"></canvas>
           <video id="recordVideo" width="320" height="240" autoplay controls ng-show="state.showVideo"></video>
           <label>{{modalMessage}}</label><input type="text" class="form-control " ng-model="modalInput" />
         </div>
         <div class="modal-footer">
-          <button class="btn btn-primary" type="button" id="startRecord" ng-show="!state.recording" ng-click="startRecord()"><i class="glyphicon glyphicon-play"></i></button>
-          <button class="btn btn-primary" type="button" id="stopRecord" ng-show="state.recording" ng-click="stopRecord()"><i class="glyphicon glyphicon-stop"></i></button>
-          <button class="btn btn-primary" type="button" id="imageCapture" ng-click="imageCapture()"><i class="glyphicon glyphicon-camera"></i></button>
-          <button class="btn btn-primary" id="ok" type="button" ng-click="ok()">{{modalOkText}}</button>
-          <button class="btn btn-primary" id="cancel" type="button" ng-show="canShowCancel" ng-click="cancel()">{{modalCancelText}}</button>
+          <button class="btn btn-primary" ng-attr-title="{{modalRecordVideoText}}" type="button" id="startRecord" ng-show="!state.recording" ng-click="startRecord()"><i class="glyphicon glyphicon-record"></i></button>
+          <button class="btn btn-primary" ng-attr-title="{{modalStopRecordingVideoText}}" type="button" id="stopRecord" ng-show="state.recording" ng-click="stopRecord()"><i class="glyphicon glyphicon-stop"></i></button>
+          <button class="btn btn-primary" ng-attr-title="{{modalCaptureImageText}}" type="button" id="imageCapture" ng-click="imageCapture()"><i class="glyphicon glyphicon-camera"></i></button>
+          <button class="btn btn-primary" ng-attr-title="{{modalOkText}}" id="ok" type="button" ng-disabled="!state.captured || !modalInput" ng-click="ok()">{{modalOkText}}</button>
+          <button class="btn btn-primary" ng-attr-title="{{modalCancelText}}" id="cancel" type="button" ng-show="canShowCancel" ng-click="cancel()">{{modalCancelText}}</button>
         </div>
     </script>
 </div>

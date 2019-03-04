@@ -198,7 +198,7 @@ class dmProcessController extends documentManagementController {
     allowCreate(){
         let disable = true
         if( this.pwAdmin ) {
-            if(this.pwAdmin.allowDocumentCreation === "T" && !this.domain.getScreenViewOnly()){
+            if(this.pwAdmin.allowDocumentCreation === "T" && !this.domain.getScreenViewOnly() && this.domain.saveDataDisable){
                 disable = false;
             }
         }
@@ -523,7 +523,8 @@ class dmProcessController extends documentManagementController {
             dmsn: this.domain.dmData.dmRecord.dmsn,
             dmStatus: this.domain.dmData.dmRecord.dmStatus,
             byPassSecondary: this.dmProcessValid.byPassSecondary,
-            byPassParent: this.dmProcessValid.byPassParent
+            byPassParent: this.dmProcessValid.byPassParent,
+            byPassUpdateChild: this.dmProcessValid.byPassUpdateChild
         };
         this.dataService.documentProcessToNextStatus(params).then(data => {
             if (data.data.message) {
@@ -562,6 +563,16 @@ class dmProcessController extends documentManagementController {
 }
                     this.warningMessage = this.warningMessage.replace("%1%", childDocsFailureList);
                     angular.element("#warningMessDm").modal("show");
+                } else if (data.data.message == "UPDATE_OWNED_CHILD_DOCUMENTS_WARN") {
+                    this.warningMessage = this.vari[0].UPDATE_OWNED_CHILD_DOCUMENTS_WARN;
+                    //bypass secondary warning and reprocess
+                    this.yesAction = () => { angular.element('#warningMessYesNoDm').modal('hide'); 
+                                             this.dmProcessValid.byPassUpdateChild = "F";
+                                             this.processDm();};
+                    //cancel process
+                    this.noAction = () => { angular.element('#warningMessYesNoDm').modal('hide'); 
+                                            this.dmProcessValid.byPassUpdateChild = "T";
+                                            this.processDm();};
                 } else {
                     this.warningMessage = this.vari[0].data.message;
                     angular.element("#warningMessDm").modal("show");
@@ -596,6 +607,8 @@ class dmProcessController extends documentManagementController {
                     this.$state.go( 'app.documentmanagement.dmprocess.dmrelease', {} );
                 } else if (params.dmStatus == "WR"){
                     this.$state.go( 'app.documentmanagement.dmprocess.dmreleaseddocument', {} );
+                }else if (params.dmStatus == "REL"){
+                    this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
                 }
             }
         });
@@ -605,7 +618,7 @@ class dmProcessController extends documentManagementController {
         let disable = false;
         if(this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly){
             if(this.domain.dmData.dmRecord.dmStatus == "WE"){
-                if(!this.$state.current.name.includes("dmevaluation")){
+                if(!this.$state.current.name.includes("dmevaluation") || this.domain.dmData.dmRecord.dateCheckedout){ //Disable process when document is checked out
                     disable = true;
                 }
             } else if (this.domain.dmData.dmRecord.dmStatus == "WA"){
@@ -631,6 +644,21 @@ class dmProcessController extends documentManagementController {
         return disable;
     }
 
+    updateDisable(){
+        let disable = false;
+        if(this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly){
+            if(!this.$state.current.name.includes("dmrelease")){
+                disable = true;
+            }
+            if(this.domain.dmData.dmRecord.dmStatus != "REL"){
+                disable = true;
+            }
+        } else {
+            disable = true;
+        }
+        return disable;
+    }
+	
     disObsoleteBtn(disFlag){
         if( (this.pwAdmin && this.pwAdmin.allowMarkObs == 'F') || disFlag){  
             this.domain.obsoleteDis = true;
