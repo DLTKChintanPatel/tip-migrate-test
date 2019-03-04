@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 
@@ -438,6 +439,7 @@ public class Nonconformance extends ApplicationKeywords {
 		String actualResult = null;
 		String table = "Table#xpath=//div[@id='" + id + "']";
 		try {
+			waitTime(5);
 			int coloumnheaderIndex = getTableColumnIndexs(id, table, nonConformance_tableHeader, headerName);
 			int rowindex = getTableRowIndexs(id, nonConformance_tableHeader, headerName, expectedResult);
 			List<WebElement> tableRows = getTableRows(table, tableRow);
@@ -1710,6 +1712,11 @@ public void ncTypesDataCheck(String ncName ,String value1, String ncName1 , Stri
 		int rows_count = rows.size();
 		testStepInfo("List of rows in the grid" + rows_count);
 		
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+		WebElement scrollBar = driver.findElement(By.xpath(
+		"//tr[contains(@class,'dx-data-row')][1]"));
+		js.executeScript("arguments[0].scrollIntoView(false);", scrollBar);
+		
 		if(rows_count==0 || rows.isEmpty()) {
 			testStepInfo("No data in the grid");
 			
@@ -1741,57 +1748,47 @@ public void textvalues() {
 	}
 }
 
-
 public void clickOnFilter(String filtername) {
-	waitTime(6);
-	
-	String filterBtn = "Filter selection #xpath=//div[@class='dx-datagrid-headers']//tbody/tr/td/div[text()='"+filtername+"']/preceding-sibling::div[2]/span[2]";
-	String appliedfilter="Filtered applied #xpath= //div[@class='dx-column-indicators']//span[@class='dx-header-filter']";
-	if(isElementPresent(filterBtn) || isElementPresent(appliedfilter)) {
-		
-		if (isElementPresent(filterBtn)) {
-			
-			clickOn(filterBtn);
-			
-		} else {
-			
-			clickOn(appliedfilter);
-
-		}
-		
-		
-	}else {
-		testStepInfo("Filter button is not present");
-	}
-
-	
-	
-	
-	
+try {
+String filterBtn = "Filter Button #xpath=//div[@class='dx-datagrid-headers']//tbody/tr/td/div[text()='"+filtername+"']/preceding-sibling::div[2]/span[2]";
+if(isElementPresent(filterBtn)) {
+clickOn(filterBtn);
+}else {
+testStepInfo("Filter button is not present");
 }
+}catch (Exception e) {
+// TODO: handle exception
+e.getMessage();
+}
+
+}
+
+	
+	
+	
+	
+
 
 public void resultCheck(String filtername, String search, String result) {
 	try {
 		String field = "Field #xpath=//div[@class='dx-popup-content']//input[@class='dx-texteditor-input']";
-		String button="Selecting ok button #xpath=//span[text()='"+result+"']";
-	
-		WebElement checkbox=driver.findElement(By.xpath("//div[@class='dx-list-select-all']//div[contains(@class,'dx-checkbox-checked')]"));
-		String uncheckcheckbox=" Checkbox #xpath =//div[@class='dx-list-select-all']//div[contains(@class,'dx-checkbox-container')]";
-	if(checkbox.isEnabled()) {
-	
-		checkbox.click();
-	}
-	
-	else {
-		
-		testStepInfo("Checkbox is notenabled");
-	} 
+		String button="Selecting ok button #xpath=//div[@class='dx-toolbar-after']//div[@class='dx-button-content']//span[@class='dx-button-text' and text()='OK']";
+		String  checkbox="Checking the checkbox #xpath=//div[@class='dx-list-select-all']//div[contains(@class,'dx-checkbox-checked')]";
+		String uncheckcheckbox=" Checkbox #xpath=//div[@class='dx-list-select-all']//div[contains(@class,'dx-checkbox-container')]";
+		waitTime(5);
+		if(isElementPresent(checkbox)) {
+			clickOn(checkbox);
+		}
+		else {
+			System.out.println("Checkbox is available");
+		}
+
 		
 			typeIn(field, search);
 			waitTime(5);
-			clickOnSpecialElement(uncheckcheckbox);
-			clickOnButton(button);
-		
+			clickOn(uncheckcheckbox);
+			waitTime(5);
+			clickOnSpecialElement(button);		
 	} catch (Exception e) {
 		e.printStackTrace();
 	}
@@ -1871,7 +1868,198 @@ public void approvalgrid() {
 	
 }
 
+public void actionsOnFilterPopUpWindow(String filterName,String isSelectBoolean) {
+	try {
+		String xpathFilterValue=filterName+" #xpath=//div[text()='"+filterName+"']/preceding-sibling::div//input[@value='"+isSelectBoolean+"']";
+		if(isElementPresent(xpathFilterValue)) {
+			clickOnSpecialElement(xpathFilterValue);
+		}
+		else {
+			if(isSelectBoolean=="true") {
+				testStepInfo(filterName+ " checkbox is already unchecked");
+			}
+			else if(isSelectBoolean=="false") {
+				testStepInfo(filterName+ " checkbox is already checked");
+			}
+			else {
+				testStepFailed(filterName+" fail to display");
+			}
+		}
+	}
+	catch (Exception e) {
+		
+		e.printStackTrace();
+	}
+}
+public void enterQueryDetails(String fieldName, String inputData) {
+	try {
+		String fieldXpath = "" + fieldName + " Field Name#xpath=//label[normalize-space(text()) ='" + fieldName + "']/following-sibling::input";
+		typeIn(fieldXpath, inputData);
+	} catch (Exception e) {
+		testStepFailed("Entering data in field name [" + fieldName + "] failed.ERROR :" + e.getMessage());
+		e.printStackTrace();
+	}
+}
 
+
+public void filterrevert (String filtername,String username, String password,String loginIdFieldName, String loginId, String result,String filterName) {
+	try {
+		
+		
+		logout();
+		login(username, password);
+		waitTime(8);
+		clickOnSideTab("Nonconformance");
+		clickOnAccessControlTab("NC Type Setup");
+		waitTime(5);
+		clickOnFilter(filtername);
+			String uncheckcheckbox=" Checkbox #xpath=//div[@class='dx-list-select-all']//div[contains(@class,'dx-checkbox-container')]";
+			clickOn(uncheckcheckbox);
+
+		actionsOnFilterPopUpWindow("Select All", "");
+		String button="Selecting ok button #xpath=//div[@class='dx-toolbar-after']//div[@class='dx-button-content']//span[@class='dx-button-text' and text()='OK']";
+		clickOn(button);
+		
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+
+}
+
+
+			public void enterDataincommentField(String id, String inputValue) {
+				String textarea = "Textarea#xpath=//textarea[@id='"+id+"']";
+			try {
+					if(isElementPresent(textarea)) {
+					
+					typeIn(textarea, inputValue);
+					}
+
+					else {
+						testStepFailed("No field is Displayed");
+					}
+				}
+				
+				catch(Exception e) {
+					e.printStackTrace();
+				}
+			}
+
+
+			public void enterDatainTextField(String id, String inputValue) {
+				String textfield = "textfield#xpath=//input[@id='"+id+"']";
+			
+				try {
+					if(isElementPresent(textfield)) {
+						typeIn(textfield, inputValue);
+					}
+					else {
+						testStepFailed("No field is Displayed");
+					}
+				}
+				
+				catch(Exception e) {
+					e.printStackTrace();
+				}
+			}
+
+			
+			
+			  public void VerifyProcessCode(String filedid,String fieldValue, String tabname1,String tabname2) {
+		    	//  boolean status =false;
+		    	   try{
+		    		   
+		    		   clickOnTab(tabname1);
+		    		   clickOnTab(tabname2);
+		    		   waitTime(3);
+
+		    		   WebElement textbox = driver.findElement(By.xpath("//select[@id='"+filedid+"']/option[@selected='selected']"));
+		    		   //   WebElement textbox = driver.findElement(By.xpath("//select[@id='"+filedid+"']"));
+		    		   String ActualValue = textbox.getText();
+
+		    		   if(ActualValue.equals(fieldValue)) {
+		    			   testStepPassed("If Dropdown value in  Status matches  with "+fieldValue+" value Correctly updated ");
+		    			 
+		    		   }
+		    		   else {
+		    			  
+		    			   testStepFailed("If Dropdown value in  Status doesn't matches  with "+fieldValue+" value Corectly updated ");
+		    		   }		   
+		    	   }
+		    	   catch(Exception e) {
+		    		   e.printStackTrace();
+		    		   
+		    	   }
+		       }
+			  
+			  
+			  public void verifyUserCanEditinWPDStatus(String fieldlabel,String fieldValue) {
+		             boolean flag = false;
+				try {
+				String status = "Status#xpath=//div[@title='"+fieldlabel+"']/following-sibling::div[1]"; 
+				for(int index=1;index<=6;index++) {
+				String statusValue = findWebElement(status).getText().trim();
+				if(statusValue.equalsIgnoreCase(fieldValue)) {
+				testStepPassed("Status is in "+fieldValue+"");
+				flag = true;
+				break;
+
+		           }
+					else {
+				     clickOnButton("Process");
+
+					waitTime(4);
+					flag = false;
+					}
+
+		         }
+					if(!flag) {
+					testStepFailed("No any "+fieldValue+" is displayed in "+fieldlabel+" ");
+					}
+		          }
+					catch(Exception e) {
+					e.printStackTrace();
+		    }
+		  }
+
+			
+			public void enterTab() {
+				try {
+					clickOn(Releasenumber_txt);
+					
+					WebElement webElement = driver.findElement(By.xpath("//input[@id='releaseNum']"));
+					webElement.sendKeys(Keys.TAB);
+					webElement.sendKeys(Keys.ENTER);
+				} catch (Exception e) {
+					
+				}
+				
+				
+					
+				}
+			public void readbleAutoPopulate(String value) {
+				
+				
+				try {
+					
+					String id="id's of each readble text box #xpath=//input[@id='"+value+"']";
+					testStepInfo(id);
+					
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+			
+			public void editable_check() {
+				try {
+					
+					
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+			
 }
 
 
