@@ -1083,6 +1083,8 @@ public class DMDocumentService {
                 dmDocument.setRevision(dmDocument.getRevision() + 1);  
                 dmDocument.setNextEscDate(setDmEscDate("REL",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 
+                dmDocument.setDateReleased(dateUtils.getCurrentDBDate());
+                
                 //updates current and saves current into hist
                 dmDocumentDAO.saveDmDocument(dmDocument);
                 
