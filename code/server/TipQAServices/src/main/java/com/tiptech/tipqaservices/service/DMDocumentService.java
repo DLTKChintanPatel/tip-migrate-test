@@ -1,4 +1,4 @@
-// LINT_TAG 3A08E6F9AFFC20A483B11B3E54BB84B6387A090821EF65E912690B09E07CE99D
+// LINT_TAG 36F374F33D5F0202AE583D352F84C41152E8729E4BD38509F5217DCA5177A0D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -777,8 +777,8 @@ public class DMDocumentService {
             if(req.isCheckOut()) {
                 if(dmDocument.getDateCheckedout() != null) {
                     response.setMessage("DM_DOCUMENT_IS_ALREADY_CHECKED_OUT");
-        return response;
-    }
+                    return response;
+                }
                 dmDocument.setDateCheckedout(now);
                 dmDocument.setCheckedoutBy(req.getLoginId());
                 dmDocument.setDocPath("Web Download");
@@ -790,9 +790,13 @@ public class DMDocumentService {
                     response.setMessage("DM_DOCUMENT_IS_ALREADY_CHECKED_IN");
                     return response;
                 }
+                DmCreateAttachmentDTO saveDocumentDto = new DmCreateAttachmentDTO(req.getFilename(), req.getBusinessUnit(), "P", req.getAttachment());
+                dmDocument.setDmrsn(saveDmDocumentAttach(saveDocumentDto));
+                dmDocument.setFilename(req.getFilename());
                 dmDocument.setDateCheckedout(null);
                 dmDocument.setCheckedoutBy(null);
                 dmDocument.setDocPath(null);
+                dmDocument.setDateFileModifiedPrimary(now);
                 dmDocument.setDateCheckedin(now);
                 dmDocument.setCheckedinBy(req.getLoginId());
                 updateAging = true;

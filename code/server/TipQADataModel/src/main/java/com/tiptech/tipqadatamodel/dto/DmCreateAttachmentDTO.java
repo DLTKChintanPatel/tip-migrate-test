@@ -1,4 +1,4 @@
-// LINT_TAG B7FE681C143CC278EB3D829A2EAB8FB685F9E188DF0717F4842156864ACB094B
+// LINT_TAG 9E9282AFE81F12D8D394B26442687F98D1CA81A742F1108A6777FA85165A6CC3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,16 @@ public class DmCreateAttachmentDTO {
     private String autoProcessFromWe;
     private String autoReleaseDoc;
     private byte[] document;
+
+    public DmCreateAttachmentDTO() {
+    }
+
+    public DmCreateAttachmentDTO(String filename, String businessUnit, String documentStoredAs, byte[] document) {
+        this.filename = filename;
+        this.businessUnit = businessUnit;
+        this.documentStoredAs = documentStoredAs;
+        this.document = document;
+    }
 
     public byte[] getDocument() {
         return document;
