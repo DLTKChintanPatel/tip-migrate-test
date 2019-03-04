@@ -1,4 +1,4 @@
-// LINT_TAG FC940F00524A7C134D914F136C0788873D9BE25F0E25FEFD18063F5085E54682
+// LINT_TAG 93A3FC879F486B400C266C251F5E3BA637A6CCA09C0223754E6B48CB2D2F33F9
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
@@ -595,6 +595,8 @@ class dmProcessController extends documentManagementController {
                 if(!this.$state.current.name.includes("dmrelease")){
                     disable = true;
                 }
+            } else if (this.domain.dmData.dmRecord.dateCheckedout) { //Disable process when document is checked out
+                disable = true;
             } else {
                 disable = true;
             }

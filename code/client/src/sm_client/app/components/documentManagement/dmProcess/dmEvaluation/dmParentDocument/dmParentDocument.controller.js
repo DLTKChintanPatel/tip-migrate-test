@@ -1,4 +1,4 @@
-// LINT_TAG A0ADD66427E4B70E5939FF2918AF9E119F120F6AF788AA483259C6BC4F7267EB
+// LINT_TAG CD37948E5EC4B01D633B32F7330D06EA0DAFEED43CA78A05D32094B624BDA8EE
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../../dmProcess.controller';
@@ -700,6 +700,7 @@ class DmParentDocumentController extends dmProcessController {
     // }
 
     downloadFile(data) {
+        let self = this;
         this.API_BASE_URL = this.dataService.API_BASE_URL;
         var url = this.API_BASE_URL + 'downloadDMDocument';
         let downloadFileParams = {}
@@ -709,6 +710,7 @@ class DmParentDocumentController extends dmProcessController {
         downloadFileParams.businessUnit = data.businessUnit;
         downloadFileParams.useDmDocument = true;
         downloadFileParams._csrf = this.xsrf;
+        this.dataService.updateRequests(false); //Show load panel
         return this.$http({
             method: 'POST',
             url: url,
@@ -719,6 +721,7 @@ class DmParentDocumentController extends dmProcessController {
             },
             responseType: 'arraybuffer'
         }).then( function (resp, status) {
+                self.dataService.updateReponses(false); //Hide load panel
                 let respData = resp.data;
                 console.log('success');
                 let headers = new Headers();
@@ -746,14 +749,33 @@ class DmParentDocumentController extends dmProcessController {
                 return true;
             }, 
             function ( response ) {
+                self.dataService.updateReponses(false);
                 console.log('error');
                 return false;
             } 
          );
     }
 
-    checkIn() {
-
+    checkIn(fileSelected) {
+        if(fileSelected) {
+            let params = this.checkInReqDto;
+            params.checkIn = true;
+            params.dmsn = this.domain.dmData.dmRecord.dmsn;
+            params.businessUnit = this.domain.dmData.dmRecord.businessUnit;
+            params.agingComments = this.agingCommentModel;
+            params.loginId = this.userData.loginId;
+            this.dataService.checkInCheckOutDmDocument(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = this.getVariMessage(data.data.message);
+                    angular.element("#warningMess").modal("show");
+                } else if(data.data.dmDocument) {
+                    this.agingCommentModel = "";
+                    this.domain.dmData.dmRecord = data.data.dmDocument;
+                }
+            });
+        } else {
+            this.selectFilesForCheckIn();
+        }
     }
 
     checkOutPrepare(confirm) {
@@ -785,6 +807,81 @@ class DmParentDocumentController extends dmProcessController {
             angular.element("#agingMess").modal("show");
         } else {
             this.checkIn();
+        }
+    }
+
+    selectFilesForCheckIn () {
+        this.attachedDocuments = [];
+        this.documentNames = [];
+        let self = this;
+        // if ( this.checkInFileChooser == null ) {
+            this.checkInFileChooser = document.createElement( "INPUT" );
+            this.checkInFileChooser.setAttribute( "type", "file" );
+            this.checkInFileChooser.setAttribute( "ng-model", "file" );
+            this.checkInFileChooser.setAttribute( "ng-change", "checkInFileChecks()" );
+            this.checkInFileChooser.addEventListener( 'change', function ( evt ) {
+                let selectedFiles = evt.target.files;
+                self.fileRef = selectedFiles[0];
+                self.checkInFileChecks();
+                evt.target.value = null; 
+            }, false );
+        // }
+        this.checkInFileChooser.click();
+    }
+
+    checkInFileChecks () {
+        //User presses cancel on the file dialog the fileRef can be null.
+        if ( !this.fileRef ) {
+            return;
+        }
+        if ( this.fileRef ) {
+            this.disableSubmitBtn = false;
+            // self.preparedCheckInFile( this.fileRef );
+            this.validateDocument();
+        }
+    }
+
+    preparedCheckInFile ( fileInfo ) {
+        let attachmentUploadDTO = {};
+
+        attachmentUploadDTO.filename = fileInfo.name;
+        attachmentUploadDTO.businessUnit = this.userData.businessUnit;
+        attachmentUploadDTO.documentStoredAs = "P";
+        let self = this;
+        //converting Base64
+        var reader = new FileReader();
+        reader.onload = ( function ( evt ) {
+            var binary = '';
+            var bytes = new Uint8Array( evt.target.result );
+            var len = bytes.byteLength;
+            for ( var i = 0; i < len; i++ ) {
+                binary += String.fromCharCode( bytes[i] );
+            }
+            attachmentUploadDTO.attachment = window.btoa( binary );
+            self.checkInReqDto = attachmentUploadDTO;
+            self.checkIn(true);
+        } );
+        reader.readAsArrayBuffer( fileInfo );
+        // this.documentNames.push(attachmentUploadDTO.filename);
+    }
+
+    validateDocument(){
+        if(this.fileRef.name != this.domain.dmData.dmRecord.filename) {
+            let warningMessage = this.vari[0].CHECK_IN_DOCUMENT_WARN_ON_NEW_DOC;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        //continue
+                        // this.checkIn(true);
+                        this.preparedCheckInFile( this.fileRef );
+                    } else if(response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                        //Open file chooser
+                        this.selectFilesForCheckIn();
+                    }
+                });
+        } else {
+            // this.checkIn(true);
+            this.preparedCheckInFile( this.fileRef );
         }
     }
 
