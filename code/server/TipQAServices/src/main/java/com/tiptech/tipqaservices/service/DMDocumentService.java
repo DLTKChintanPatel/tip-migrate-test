@@ -1,4 +1,4 @@
-// LINT_TAG 3A08E6F9AFFC20A483B11B3E54BB84B6387A090821EF65E912690B09E07CE99D
+// LINT_TAG 36F374F33D5F0202AE583D352F84C41152E8729E4BD38509F5217DCA5177A0D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -667,18 +667,18 @@ public class DMDocumentService {
      
     public void saveOrUpdateDmDocumentToKeyword(DmDocumentManagementRequestDTO req) throws Exception, Throwable { 
         if(req.isKeywordsUpdated()) {
-            //remove old keyword List
+        //remove old keyword List
             dmDocumentDAO.deleteDmDocumentToKeywordRelations(req.getDmsn(), req.getBusinessUnit());
             //Add new records
             if(req.getDmDocumentToKeywordList() != null) {
-                for(DmDocumentToKeyword dmDocToKeyword : req.getDmDocumentToKeywordList()){
+        for(DmDocumentToKeyword dmDocToKeyword : req.getDmDocumentToKeywordList()){
                     DmDocumentToKeyword recordToSave = new DmDocumentToKeyword();
                     recordToSave.setKeyword(dmDocToKeyword.getKeyword());
                     recordToSave.setDmsn(req.getDmsn());
                     recordToSave.setBusinessUnit(req.getBusinessUnit());
                     dmDocumentDAO.saveOrUpdateDmDocumentToKeyword(recordToSave); 
-                }       
-            }
+        }
+    }
         }
     }
      
@@ -719,9 +719,9 @@ public class DMDocumentService {
             saveDocument.setDmrsn(saveDmDocumentAttach(req.getCreateAttach()));
             
             saveDocument = dmDocumentDAO.saveOrUpdateDmDocument(saveDocument);
-            req.setDmsn(saveDocument.getDmsn());
-            saveOrUpdateDmDocumentToKeyword(req);
-
+                req.setDmsn(saveDocument.getDmsn());
+                saveOrUpdateDmDocumentToKeyword(req);
+             
             agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), req.getDmStatus(),
                                 saveDocument.getWhoResp(), " ", saveDocument.getDocRev(),
                                 null, userInfo.getLoginId(), saveDocument.getBusinessUnit());
@@ -757,7 +757,7 @@ public class DMDocumentService {
 //                dmReleasedDAO.saveDmReleased(dmReleased);
 //            }
             saveDocument = dmDocumentDAO.saveOrUpdateDmDocument(saveDocument);
-            saveOrUpdateDmDocumentToKeyword(req);
+                saveOrUpdateDmDocumentToKeyword(req);
             response.setDmDocument(saveDocument);
             agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), req.getDmStatus(),
                                 saveDocument.getWhoResp(), " ", saveDocument.getDocRev(),
@@ -767,7 +767,7 @@ public class DMDocumentService {
         response.setDmDocumentToKeywordList(keyword);
         return response;
     }
-     
+        
     public DmDcoumentManagementResponseDTO checkInCheckOutDmDocument(DmDocumentCheckInOutRequestDTO req) throws Exception, Throwable {
         DmDcoumentManagementResponseDTO response = new DmDcoumentManagementResponseDTO();
         boolean updateAging = false;
@@ -790,9 +790,13 @@ public class DMDocumentService {
                     response.setMessage("DM_DOCUMENT_IS_ALREADY_CHECKED_IN");
                     return response;
                 }
+                DmCreateAttachmentDTO saveDocumentDto = new DmCreateAttachmentDTO(req.getFilename(), req.getBusinessUnit(), "P", req.getAttachment());
+                dmDocument.setDmrsn(saveDmDocumentAttach(saveDocumentDto));
+                dmDocument.setFilename(req.getFilename());
                 dmDocument.setDateCheckedout(null);
                 dmDocument.setCheckedoutBy(null);
                 dmDocument.setDocPath(null);
+                dmDocument.setDateFileModifiedPrimary(now);
                 dmDocument.setDateCheckedin(now);
                 dmDocument.setCheckedinBy(req.getLoginId());
                 updateAging = true;
@@ -844,7 +848,7 @@ public class DMDocumentService {
                 if(!isNullorEmpty(processResponse.getMessage())){
                     saveDocument = processResponse.getDmDocument();
                     //response.setDmApprGroup(processResponse.getDmApprGroup());
-        }
+                }
             }
         }
         return response;
@@ -1073,7 +1077,7 @@ public class DMDocumentService {
         DmDocument dmDocument = new DmDocument();
         dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), 0, null, null);
         DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
-
+            
         switch (req.getDmStatus()){
             case "WE":  
                 //validate WE process
@@ -1083,18 +1087,18 @@ public class DMDocumentService {
                     return response;
                 }
                 
-            dmDocument.setDmStatus("WA");
-            dmDocument.setRevision(dmDocument.getRevision() + 1);
+                dmDocument.setDmStatus("WA");
+                dmDocument.setRevision(dmDocument.getRevision() + 1);  
                 dmDocument.setNextEscDate(setDmEscDate("WA",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
-            
+                
                 //update approvals
                 List<DmAppr> approvalList = getDmWaApprovalList(dmDocument.getDmTypeCode(), dmDocument.getDmsn(), dmDocument.getDocRev(), req.getBusinessUnit());
                 for(DmAppr tempGrp : approvalList){
                     dmApprDAO.saveOrUpdate(tempGrp);   
-        }
+                }
                 List<DmAppr> approvalResponse = dmApprDAO.getDmAppr(businessUnits, dmDocument.getDmsn());
                 dmDocument.setWhoResp(approvalResponse.get(0).getPresp());
-        
+                
                 //updates current and saves current into hist
                 dmDocumentDAO.saveDmDocument(dmDocument);
                 
@@ -1113,9 +1117,9 @@ public class DMDocumentService {
                 }
                 
                 dmDocument.setDmStatus("WR");
-            dmDocument.setRevision(dmDocument.getRevision() + 1);
+                dmDocument.setRevision(dmDocument.getRevision() + 1);  
                 dmDocument.setNextEscDate(setDmEscDate("WR",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
-            
+                
                 //updates current and saves current into hist
                 dmDocumentDAO.saveDmDocument(dmDocument);
                  
@@ -1128,12 +1132,14 @@ public class DMDocumentService {
                     response.setMessage("CHILD_DOCS_NOT_READY_FOR_RELEASE");
                     response.setChildDocsFailures(validateWr);
                     return response;
-        }
-        
-            dmDocument.setDmStatus("REL");
-            dmDocument.setRevision(dmDocument.getRevision() + 1);
+                }
+                
+                dmDocument.setDmStatus("REL");
+                dmDocument.setRevision(dmDocument.getRevision() + 1);  
                 dmDocument.setNextEscDate(setDmEscDate("REL",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
-            
+                
+                dmDocument.setDateReleased(dateUtils.getCurrentDBDate());
+                
                 //updates current and saves current into hist
                 dmDocumentDAO.saveDmDocument(dmDocument);
                 
@@ -1142,7 +1148,7 @@ public class DMDocumentService {
             default:
                 break;
         }
-         
+        
         //modify aging service
         agingService.saveAgingInfo("DM", dmDocument.getDmsn(), req.getDmStatus(), dmDocument.getDmStatus(),
             dmDocument.getWhoResp(), " ", dmDocument.getDocRev(),
