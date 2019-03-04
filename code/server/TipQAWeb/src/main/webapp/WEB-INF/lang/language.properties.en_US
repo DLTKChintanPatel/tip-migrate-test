@@ -9497,3 +9497,4 @@ RECORD_VIDEO = Record Video
 STOP_RECORDING_VIDEO = Stop Recording Video
 DOWNLOADING_LINKED_DM_TEMPLATE = Downloading Linked DM Template
 LINKED_DM_TEMPLATE_WARNING = Linked DM templates are not automatically uploaded upon modification.
+UPDATE_OWNED_CHILD_DOCUMENTS_WARN = You have selected to Update a Parent Document that 'Owns' one or more associated Child Documents. Do you wish to Update the children as well?
