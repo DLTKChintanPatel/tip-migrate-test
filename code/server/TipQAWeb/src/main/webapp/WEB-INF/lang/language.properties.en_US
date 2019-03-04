@@ -9495,3 +9495,5 @@ CAPTURED = Captured
 CAPTURE_IMAGE_OR_VIDEO = Capture Image or Video
 RECORD_VIDEO = Record Video
 STOP_RECORDING_VIDEO = Stop Recording Video
+DOWNLOADING_LINKED_DM_TEMPLATE = Downloading Linked DM Template
+LINKED_DM_TEMPLATE_WARNING = Linked DM templates are not automatically uploaded upon modification.
