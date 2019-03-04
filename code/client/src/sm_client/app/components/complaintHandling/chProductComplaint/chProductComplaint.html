@@ -102,7 +102,7 @@
         </div>
 
         <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromChUIConfig && vm.userData.isWebAdmin"></div>
-        <div class="fixed-footer-button" ng-show="vm.isFromChUIConfig && vm.userData.isWebAdmin">
+        <div class="fixed-footer-button" ng-show="vm.isFromChUIConfig && vm.userData.isWebAdmin && vm.chTypeDomain && !vm.chTypeDomain.showHistory">
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>

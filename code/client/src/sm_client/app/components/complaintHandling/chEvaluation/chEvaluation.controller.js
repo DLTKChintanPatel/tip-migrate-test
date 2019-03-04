@@ -1,4 +1,4 @@
-// LINT_TAG 328A92F75556CF477241A84BDA66290B09B9A3F22E0207809703245DB03CA66
+// LINT_TAG CDBAE6D2EC16891E3C7205DF97B58EF518C39318B81411B8D88DA4DEC01AB0D4
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -47,6 +47,12 @@ class ChEvaluationController extends ComplaintHandlingController {
             this.domain.clear();
             this.chTypeDomain = chTypeDomain;
             this.domain.setChType(this.chTypeDomain.currentSelectedRecord);
+            $scope.$on('CH_TYPE_RECORD_CHANGED', () => {
+                this.$state.go(this.stateName, {}, { "reload": this.stateName });
+            });
+            $scope.$on('CH_SHOW_HISTORY_CHANGED', () => {
+                this.$state.go(this.stateName, {}, { "reload": this.stateName });
+            });
         }
         this.creatingCH = false;
         this.caChanged = new Set();
