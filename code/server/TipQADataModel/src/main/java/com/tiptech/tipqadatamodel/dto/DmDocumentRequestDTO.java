@@ -1,4 +1,4 @@
-// LINT_TAG 2A0484D00FCE1048AB9A378DD79039580B94496DCDBB4B392647DBAEB7698835
+// LINT_TAG D211B02F128A4F718A06501A2DED55CD817D775130F03847A668EEB674175263
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,14 +19,21 @@ public class DmDocumentRequestDTO {
      
      private boolean byPassSecondary = false;
      private boolean byPassParent = false;
+     private String byPassUpdateChild;
 
     public DmDocumentRequestDTO(String businessUnit, Long dmsn, String dmStatus) {
         this.businessUnit = businessUnit;
         this.dmsn = dmsn;
         this.dmStatus = dmStatus;
     }
-     
-     
+
+    public String getByPassUpdateChild() {
+        return byPassUpdateChild;
+    }
+
+    public void setByPassUpdateChild(String byPassUpdateChild) {
+        this.byPassUpdateChild = byPassUpdateChild;
+    }
 
     public boolean isByPassParent() {
         return byPassParent;

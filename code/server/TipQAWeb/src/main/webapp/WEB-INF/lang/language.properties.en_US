@@ -9489,3 +9489,4 @@ CHILD_DOCS_NOT_READY_FOR_RELEASE = The Following associated Child Documents: (%1
 REQUIRE_THESE_FIELDS_TO_BE_FILLED_IN_BEFORE_PROCESSING_FROM_EVALUATION_IS_ALLOWED = Require these fields to be filled in before processing from Evaluation is Allowed
 ALL_RECORDS_MUST_BE_APPROVED = All records must be marked as approved or NA before processing
 FAILED_TO_PROCESS_CHILD_DOCS = The Following associated Child Documents: (%1%) failed to process.ALL_RECORDS_MUST_BE_APPROVED = All records must be marked as approved or NA before processing
+UPDATE_OWNED_CHILD_DOCUMENTS_WARN = You have selected to Update a Parent Document that 'Owns' one or more associated Child Documents. Do you wish to Update the children as well?
