@@ -604,6 +604,21 @@ class dmProcessController extends documentManagementController {
 
         return disable;
     }
+
+    updateDisable(){
+        let disable = false;
+        if(this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly){
+            if(!this.$state.current.name.includes("dmrelease")){
+                disable = true;
+            }
+            if(this.domain.dmData.dmRecord.dmStatus != "REL"){
+                disable = true;
+            }
+        } else {
+            disable = true;
+        }
+        return disable;
+    }
    
 }
 
