@@ -8,10 +8,10 @@
             </div>
             <div class="col-md-10">
                 <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.checkIn()"
-                        ng-disabled="!vm.allowCheckIn()" >{{vm.vari[0].CHECK_OUT}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.checkIn()"
-                        ng-disabled="!vm.allowCheckOut()">{{vm.vari[0].CHECK_IN}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.checkOutPrepare()"
+                        ng-disabled="!vm.allowCheckOut()" >{{vm.vari[0].CHECK_OUT}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.checkInPrepare()"
+                        ng-disabled="!vm.allowCheckIn()">{{vm.vari[0].CHECK_IN}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.undoCheckOut()"
                         ng-disabled="!vm.allowUndoCheckout()">{{vm.vari[0].UNDO_CHECK_OUT}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.viewDocumentFamily()"
@@ -33,19 +33,19 @@
                     <span ng-click="vm.clickDownload()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-download-alt"></i></span>
                 </div>
                 <label for="identifier">{{vm.vari[0].IDENTIFIER}}</label><span ng-show="vm.domain.dmData.dmType && vm.domain.dmData.dmType.identifierValidate == 'T'" class="required">*</span>
-                <input class="form-control   input-sm" ng-change="vm.recordEdited()" id="documentIdentifier" ng-model="vm.domain.dmData.dmRecord.documentIdentifier">
+                <input class="form-control   input-sm" ng-change="vm.recordEdited()" id="documentIdentifier" maxlength="45" ng-model="vm.domain.dmData.dmRecord.documentIdentifier">
                 <label for="referenceDocument">{{vm.vari[0].DOCUMENT_REVISION}}</label><span ng-show="vm.domain.dmData.dmType && vm.domain.dmData.dmType.documentrevValidate == 'T'" class="required">*</span>
-                <input class="form-control   input-sm" ng-change="vm.recordEdited()" id="documentRevision" ng-model="vm.domain.dmData.dmRecord.documentRevision" capitalize="true">
+                <input class="form-control   input-sm" ng-change="vm.recordEdited()" id="documentRevision" maxlength="30" ng-model="vm.domain.dmData.dmRecord.documentRevision">
                 <div class="has-feedback">
                     <label for="author">{{vm.vari[0].AUTHOR}}</label>
-                    <input class="form-control input-sm" ng-change="vm.recordEdited()" id="docAuthor" ng-model="vm.domain.dmData.dmRecord.docAuthor"
-                        capitalize="true"><span ng-click="vm.openAuthorFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                    <input class="form-control input-sm" ng-change="vm.recordEdited()" id="docAuthor" maxlength="8" ng-model="vm.domain.dmData.dmRecord.docAuthor"
+                        tolowercase="true"><span ng-click="vm.openAuthorFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label for="owner">{{vm.vari[0].OWNER}}</label>
                     <input class="form-control   input-sm" ng-change="vm.recordEdited()" maxlength="8" id="owner" ng-model="vm.domain.dmData.dmRecord.owner"
-                        capitalize="true"><span ng-click="vm.openOwnerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                        tolowercase="true"><span ng-click="vm.openOwnerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
@@ -56,8 +56,7 @@
                 </div>
                 <div class="has-feedback">
                     <label for="dateCreate">{{vm.vari[0].DATE_CREATED}}</label>
-                    <input type="text" ng-change="vm.recordEdited()" class="form-control   input-sm" id="dateCreate" ng-model="vm.domain.dmData.dmRecord.dateCreate"
-                        capitalize="true" readonly>
+                    <input type="text" ng-change="vm.recordEdited()" class="form-control   input-sm" id="dateCreate" ng-model="vm.domain.dmData.dmRecord.dateCreate" readonly>
                 </div>
                 <div class="has-feedback">
                     <label >{{vm.vari[0].PARENT_DOCUMENT}}</label>
@@ -68,18 +67,16 @@
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <div class="has-feedback">
                     <label for="checkedoutBy">{{vm.vari[0].CHECKED_OUT_BY}}</label>
-                    <input class="form-control   input-sm" ng-change="vm.recordEdited()" id="checkedoutBy" ng-model="vm.domain.dmData.dmRecord.checkedoutBy" capitalize="true" readonly>
+                    <input class="form-control   input-sm" ng-change="vm.recordEdited()" id="checkedoutBy" ng-model="vm.domain.dmData.dmRecord.checkedoutBy" readonly>
                 </div>
                 <div class="has-feedback">
                     <label for="programCode">{{vm.vari[0].CHECKED_OUT_LOCATION}}</label>
                     <input class="form-control input-sm" ng-change="vm.recordEdited()" id="docPath" ng-model="vm.domain.dmData.dmRecord.docPath" capitalize="true" readonly>
                 </div>
                 <label for="dateCheckedout">{{vm.vari[0].DATE_CHECKED_OUT}}</label>
-                <input type="text" class="form-control   input-sm" ng-change="vm.recordEdited()" id="dateCheckedout" ng-model="vm.domain.dmData.dmRecord.dateCheckedout"
-                    capitalize="true" readonly>
+                <input type="text" class="form-control   input-sm" ng-change="vm.recordEdited()" id="dateCheckedout" ng-model="vm.domain.dmData.dmRecord.dateCheckedout" readonly>
                 <label for="datePeriodicReviewDue">{{vm.vari[0].FILES_DATE_MODIFIED}}</label>
-                <input type="text" class="form-control   input-sm" ng-change="vm.recordEdited()" id="datePeriodicReviewDue" ng-model="vm.domain.dmData.dmRecord.datePeriodicReviewDue"
-                    capitalize="true" readonly>
+                <input type="text" class="form-control   input-sm" ng-change="vm.recordEdited()" id="dateFileModifiedPrimary" ng-model="vm.domain.dmData.dmRecord.dateFileModifiedPrimary" readonly>
 
                 <div class="has-feedback">
                     <label for="location">{{vm.vari[0].LOCATION_CODE}}</label>
@@ -88,7 +85,7 @@
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <label for="dmReferenceDoc">{{vm.vari[0].REFERENCE_DOCUMENT}}</label><span ng-show="vm.domain.dmData.dmType && vm.domain.dmData.dmType.referencedocValidate == 'T'" class="required">*</span>
-                <input class="form-control   input-sm" ng-change="vm.recordEdited()" id="dmReferenceDoc" ng-model="vm.domain.dmData.dmRecord.dmReferenceDoc" capitalize="true">
+                <input class="form-control   input-sm" ng-change="vm.recordEdited()" id="dmReferenceDoc" maxlength="30" ng-model="vm.domain.dmData.dmRecord.dmReferenceDoc">
                 <div style="margin-top: 10px;">
                     <label style="margin-left:5px;">{{vm.vari[0].TASK_PLAN_REQ}}</label>
                     <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
@@ -278,10 +275,32 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="warningClickOk()"
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.warningClickOk()"
                     ng-attr-title="{{vm.vari[0].OK }}">
                     <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div>
                 </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CDocument File Status Info -->
+<div class="modal" id="agingMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-header">
+            <h5 class="modal-title text-center">{{vm.vari[0].DOCUMENT_FILE_STATUS_INFO}}</h5>
+        </div>
+        <div class="modal-content">
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row" style="margin-left: 15px; margin-right: 15px;">
+                    <div class="row">{{vm.vari[0].CHECK_IN_OUT_REASON}}<span class="red-color">*</span></div>
+                    <div class="row"><div id="agingComments" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:400px" ng-model="vm.agingCommentModel"></div></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.agingCommentModel = ''">{{vm.vari[0].RESTORE}}</button>
+                <button type="button" class="btn btn-default" ng-click="vm.agingCommentClickOk()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.agingCommentModel = ''">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -302,4 +321,5 @@
 <tipproductgroupfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipproductgroupfindform>
 <tipproductsubgroupfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipproductsubgroupfindform>
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tiploginidfindform>
-<tipkeywordFindForm lang="vm.vari[0]" pagescope="vm"></tipkeywordFindForm>
+<tipkeywordfindform lang="vm.vari[0]" pagescope="vm"></tipkeywordfindform>
+<tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>

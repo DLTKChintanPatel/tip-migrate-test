@@ -1,4 +1,4 @@
-// LINT_TAG 485FA70FBD6C2D728143DC1209B988B31D367E2D35957F407DF811CE0A508E29
+// LINT_TAG AFBABE8011D400B41846C9B8C719B56965A0FCEC35692C4F27DE5839370777ED
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -31,18 +31,18 @@ class keywordFindFormController {
         return false
     }
 
-    findDMCategoryCodes(){
-        angular.element('#fndDeptListTab').trigger('click');
+    findKeywords(){
+        angular.element('#keywordListTab').trigger('click');
         this.keywordListGridData = [];
-        let params ={
-            dmCategory: this.findForm.keyword ? this.findForm.keyword : null,
-            rstatus: "A"
+        let params = {
+            gKeyword: this.findForm.keyword ? this.findForm.keyword : null,
+            rstatus: "A",
+            businessUnit: this.userData.businessUnit
         }
-
         this.dataService.getKeywordList(params).then(data =>{
             if(data.message){
                 this.warningMessage = data.data.message;
-                angular.element('#dmCategoryQuery').modal('hide');
+                angular.element('#fndDeptQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
             }
             else{
@@ -54,7 +54,7 @@ class keywordFindFormController {
 
     getkeywordListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getDMCategoryListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.getKeywordListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
@@ -65,31 +65,31 @@ class keywordFindFormController {
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
             superOnContentReady(e); 
-            var dataGrid = getGridInstance(this.dmCategoryListGridContainer);
+            var dataGrid = getGridInstance(this.keywordListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-                this.dmCategoryRowData = e.component.getSelectedRowsData(0)[0];
+                this.keywordRowData = e.component.getSelectedRowsData(0)[0];
             }
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.dmCategoryRowData = e.data;
+            this.keywordRowData = e.data;
         }
         return gridConfig;
     }
 
-    getDMCategoryListGridColumns(lang){
+    getKeywordListGridColumns(lang){
         let columns = [{
             alignment: 'center',
             dataField: 'keyword',
             caption: lang.KEYWORD_CODE
         },
-        
         {
             alignment: 'center',
             dataField: 'appliesToDmViewer',
-            caption: lang.ALLOW_KEYWOTD_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS
+            caption: lang.ALLOW_KEYWOTD_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS,
+            gKeywordList: 258
         },
         {
             alignment: 'center',
@@ -106,26 +106,25 @@ class keywordFindFormController {
     }
 
     clickKeywordOkFunction(){
-        let dataGrid = getGridInstance(this.dmCategoryListGridContainer);
+        let dataGrid = getGridInstance(this.keywordListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.keywordFindFormGridClickOK(selectedRows)
     }
 
-    dmCategoryGridClickCancel() {
+    keywordGridClickCancel() {
         this.clearFields();
     }
 
     clearFields() {
         this.findForm ={}
-        this.dmCategoryRowData = {}
+        this.keywordRowData = {}
     }
 
 }
 
 export function openkeywordFindForm(pageScope, type){
-    angular.element('#keywordQueryDm').trigger('click');
+    angular.element('#keywordQuery').trigger('click');
     parentScope = pageScope;
-    openTab(event, 'findKeywordQuery');
 }
 
 export default keywordFindFormController;

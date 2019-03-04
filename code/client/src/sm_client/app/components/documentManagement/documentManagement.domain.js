@@ -1,4 +1,4 @@
-// LINT_TAG 2E7E287A82BB41C5D741DCCCDCBC8CF23B239FFE3872DBFDF951518CF2B1EB92
+// LINT_TAG 40B4E34EB154714DA6105B0357EF43C5ACB59BBF5E21BA191F18186D84F69E28
 'use strict';
 import $log from 'hlog';
 
@@ -83,9 +83,10 @@ class DocumentManagementDomain {
             "dmDocumentToKeywordList": []
         }
         if(dmType.type.autoAssignDocAuthor === "T"){
-            this.dmData.dmRecord.whoModified = userData.loginId;
-        } 
-        if(dmType.type.autoAssignDocOwner != null){
+            this.dmData.dmRecord.docAuthor = userData.loginId;
+        }
+        this.dmData.dmRecord.whoModified = userData.loginId; 
+        if(!dmType.type.autoAssignDocOwner){
             this.dmData.dmRecord.owner = dmType.type.autoAssignDocOwner;
         }
         if(dmType.type.autoFillTitle === "T"){

@@ -51,11 +51,11 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
             getDmTypeFromHist:true
         }
         this.dataService.getDmTypeHistoryList(params).then(data => {
-            if (data.message) {
-                this.warningMessage = data.message
+            if (data.data.message) {
+                this.warningMessage = data.data.message
                 angular.element("#warningMess").modal("show");
             } else {
-                this.dmTypeHistoryList = data.dmTypeHistList ? data.dmTypeHistList : []
+                this.dmTypeHistoryList = data.data.dmTypeHistList ? data.data.dmTypeHistList : []
             }
         })
     }
@@ -99,6 +99,7 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
             superOnContentReady(e);
             let dataGrid = e.component;
             if (this.dmTypeHistoryList.length > 0) {
+                this.loadHistoryData(this.dmTypeHistoryList[0]);
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0) {
                     e.component.selectRowsByIndexes(0);
@@ -112,6 +113,7 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
+            this.loadHistoryData(e.data);
         }
         gridConfig.stateStoring = initGridStateStoring(self, self.dmTypeListGridContainer, self.dmTypeListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
@@ -120,21 +122,21 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
         return gridConfig;
     }
 
-    loadHistoryData(currentSelectedRowKeys) {
-        if (currentSelectedRowKeys && currentSelectedRowKeys[0]) {
-            this.loadCommentData(currentSelectedRowKeys[0]);
-            this.commentAttachmentSetting.attachmentGrp = currentSelectedRowKeys[0].attachmentGrp;
+    loadHistoryData(data) {
+        if (data) {
+            this.loadCommentData(data);
+            this.commentAttachmentSetting.attachmentGrp = data.attachmentGrp;
         }
     }
 
-    loadCommentData(ncTypeHist) {
+    loadCommentData(data) {
         $('#commentsText').attr('contenteditable', false);
-        if (ncTypeHist && ncTypeHist.commentsMtsn > 0) {
+        if (data && data.commentsMtsn > 0) {
             let memoRequestDto = {
-                "moduleType": "NC",
-                "rStatus": "A",
-                "mtsn": ncTypeHist.commentsMtsn,
-                "businessUnit": ncTypeHist.businessUnit
+                "moduleType": "DM",
+                "rStatus": "I",
+                "mtsn": data.commentsMtsn,
+                "businessUnit": data.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
                 this.dataService.getMemo(memoRequestDto)

@@ -2352,6 +2352,31 @@ class tcDetailService {
         return upperLevel;
     }
 
+    getBomPartRevListColumns ( lang) {
+        return [
+            {
+                "alignment": "center",
+                "dataField": 'ulPartNumber',
+                "caption":   lang.PART_NUMBER
+            },
+            {
+                "alignment": "center",
+                "dataField": 'ulPartRev',
+                "caption":   lang.PART_REVISION
+            },
+            {
+                "alignment": "center",
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
+            }
+
+        ];
+    }
+
+    createIndependentTcRecord(params){
+        return this.dataService.createIndependentTcRecord( params ).then( result => result.data );
+    }
+
     static factory ( dataService ) {
         return new tcDetailService( dataService );
     }

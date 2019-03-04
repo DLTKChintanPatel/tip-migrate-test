@@ -1,4 +1,4 @@
-// LINT_TAG 4D5FEFCB86A36EF301CA0D1EAF07A3C4D89D2B43D6E0660E8821DEFD78202F96
+// LINT_TAG 856B1EA60670EC9100A78E4558538EEB90DCB6E9481B387BB2C2EB655EE438D9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5705,6 +5705,9 @@ class DataService {
     saveOrUpdateDmDocument(params) {
         return this.doPut("dm/saveOrUpdateDmDocument", params);
     }
+    checkInCheckOutDmDocument(params) {
+        return this.doPut("dm/checkInCheckOutDmDocument", params);
+    }
     getData(params) {
         return this.doPut("cm/getCommonRelation", params)
     }
@@ -6633,6 +6636,13 @@ class DataService {
 
     documentProcessToNextStatus(params) {
         return this.doPut('dm/documentProcessToNextStatus', params); 
+    }
+    createIndependentTcRecord(params){
+        return this.doPut('tc/standaloneCreate', params); 
+    }
+
+    deleteTcRecord(params){
+        return this.doPut('tc/deleteRecord', params); 
     }
 
 

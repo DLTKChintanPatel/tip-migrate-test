@@ -34,10 +34,16 @@
                 <button class="btn btn-default btn-sm" ng-click="vm.lastRecord()">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button id="saveSFETcDetailFrom" name="saveSFETcDetailFrom" class="btn btn-default btn-sm" ng-disabled="!vm.isSFETcDetailFromChange" ng-click="vm.clickSave(vm.snUpperLevel,sfeTcDetailFrom)">
+                <button class="btn btn-default btn-sm" ng-hide="vm.domain.isShopFloorTc || vm.domain.snPwadmin.allowCreateNewConfig == 'F'" ng-disabled=" vm.isTcDetailFromChange || vm.tcdomain.accessType != 'E'" ng-click="vm.openCreateIndependentTcModal()">
+                    <span class="glyphicon glyphicon-plus "></span>
+                </button>
+                <button class="btn btn-default btn-sm" ng-hide="vm.domain.isShopFloorTc || vm.domain.snPwadmin.upperConfigDel == 'F'" ng-disabled=" vm.isTcDetailFromChange || !vm.tcdomain.tcSelectedRow || vm.tcdomain.tcSelectedRow.isConfigComplete == 'T' || vm.tcdomain.accessType != 'E'" ng-click="vm.promptForDeleteRecord()">
+                    <span class="glyphicon glyphicon-minus "></span>
+                </button>
+                <button id="saveSFETcDetailFrom" name="saveSFETcDetailFrom" class="btn btn-default btn-sm" ng-disabled="!vm.isTcDetailFromChange" ng-click="vm.clickSave(vm.snUpperLevel,sfeTcDetailFrom)">
                     <span class="glyphicon glyphicon-ok"></span>
                 </button>
-                <button id="cancelSFETcDetailFrom" name="cancelSFETcDetailFrom" class="btn btn-default btn-sm"   ng-click="vm.clickCancel(sfeTcDetailFrom)">
+                <button id="cancelSFETcDetailFrom" name="cancelSFETcDetailFrom" class="btn btn-default btn-sm" ng-disabled="!vm.isTcDetailFromChange"  ng-click="vm.clickCancel(sfeTcDetailFrom)">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button> 
             </div>
@@ -397,6 +403,50 @@
     </div>
 </div>
 
+<!-- general Yes No warning model -->
+<div class="modal2" id="warningMessageYesNoModal2" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessageYesNo2}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.softWarningClickNo2()" ng-attr-title="{{vm.vari[0].NO}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.softWarningClickYes2()" ng-attr-title="{{vm.vari[0].YES}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- general Yes No warning model -->
+<div class="modal2" id="warningMessageYesNoModal3" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{vm.warningMessageYesNo3}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default"  ng-click="vm.softWarningClickNo3()" ng-attr-title="{{vm.vari[0].NO}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.softWarningClickYes3()" ng-attr-title="{{vm.vari[0].YES}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- General warning model2 -->
+<div class="modal2" id="warningMessageTcDetail2" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{vm.warningMessage2}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 <!-- Force password Modal -->
 <div class="modal" id="forcePasswordModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -560,3 +610,190 @@
         </div>
     </div>
 </div>
+
+
+<!-- TC create modal -->
+<div class="modal" id="tcCreateModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <label> {{ vm.vari[0].ENTER_NEW_CONFIGURATION }}</label>
+            </div>
+            <div class="modal-body">
+                <div class='row'>
+                    <div class="col-md-12 col-sm-12 col-xs-12">   
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-6 col-xs-6">    
+                                <label>{{ vm.vari[0].PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
+                                <input class="form-control required-field" ng-model="vm.newTcRecord.ulPartNumber" type="text" ng-blur="vm.getItemMasterRecordData()" capitalize="true"><span ng-click="vm.openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>     
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-6 col-xs-6">    
+                                <label>{{ vm.vari[0].PART_REVISION}}</label>
+                            </div>
+                            <div class="col-md-7 col-sm-6 col-xs-6">    
+                                <input class="form-control" ng-model="vm.newTcRecord.ulPartRevision" type="text">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-6 col-xs-6">    
+                                <label>{{ vm.vari[0].OPERATION_CODE}}</label>
+                            </div>
+                            <div class="col-md-5 col-sm-6 col-xs-6 has-feedback">    
+                                <input class="form-control" ng-model="vm.newTcRecord.ulOperation" type="text" capitalize="true"> <span ng-click="vm.openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>  
+                        <div class="row margin-btn-rows">
+                            <div class=" col-md-offset-3 col-sm-offset-6 col-md-5 col-sm-6 col-xs-6">    
+                                <input ng-model="vm.newTcRecord.popLowerLvlUsingWoPickList" type="checkbox" ng-disabled="!vm.newTcRecord.workOrder"> <label>{{ vm.vari[0].USE_WO_PICK_LIST}}</label>
+                            </div>
+                        </div> 
+                        <hr style="margin-bottom: 2px">
+                        <hr style="margin-top: 2px">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-6 col-xs-6">    
+                                <label>{{ vm.vari[0].SERIAL_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
+                                <input class="form-control" ng-model="vm.newTcRecord.ulSerialNumber" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceBySerialNumber == 'T' }]"><span ng-click="vm.openSerialAssignFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div> 
+                        <hr style="margin-bottom: 2px">
+                        <hr style="margin-top: 2px">
+                        <div ng-if="vm.tcdomain.showTraceCodes">
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <label>{{ vm.vari[0].LOT_CODE}}</label>
+                                </div>
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <input class="form-control" ng-disabled="vm.userData.businessUnitObj.workOrderAsLotCode == 'T'" ng-model="vm.newTcRecord.ulLotCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByLotCode == 'T' }]">
+                                </div>
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <label>{{ vm.vari[0].QUANTITY}}</label>
+                                </div>
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <input class="form-control" ng-model="vm.newTcRecord.quantity" type="number">
+                                </div>
+                            </div> 
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <label>{{ vm.vari[0].DATE_CODE}}</label>
+                                </div>
+                                <div class="col-md-5 col-sm-6 col-xs-6">    
+                                    <input class="form-control" ng-model="vm.newTcRecord.ulDateCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByDateCode == 'T' }]">
+                                </div>
+                            </div> 
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <label>{{ vm.vari[0].HEAT_CODE}}</label>
+                                </div>
+                                <div class="col-md-5 col-sm-6 col-xs-6">    
+                                    <input class="form-control" ng-model="vm.newTcRecord.ulHeatCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByHeatCode == 'T' }]">
+                                </div>
+                            </div> 
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <label>{{ vm.vari[0].TRACE_CODE}}</label>
+                                </div>
+                                <div class="col-md-5 col-sm-6 col-xs-6">    
+                                    <input class="form-control" ng-model="vm.newTcRecord.ulTraceCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByTraceCode == 'T' }]">
+                                </div>
+                            </div> 
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <label>{{ vm.vari[0].WORK_ORDER}}</label>
+                                </div>
+                                <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
+                                    <input class="form-control" ng-model="vm.newTcRecord.workOrder" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByWorkOrder == 'T' }]"><span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </div> 
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <label>{{ vm.vari[0].RECEIVER_NUMBER}}</label>
+                                </div>
+                                <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
+                                    <input class="form-control" ng-model="vm.newTcRecord.ulReceiverNumber" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByReceiverNumber == 'T' }]"><span ng-click="vm.openReceiverFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </div>
+                            <hr style="margin-bottom: 2px">
+                            <hr style="margin-top: 2px">
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-12 col-sm-12 col-xs-12">    
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].UPPER_LEVEL_COMMENTS}}">{{vm.vari[0].UPPER_LEVEL_COMMENTS}}</legend>
+                                    <textarea ng-model="vm.newTcRecord.upperLevelComments" class="form-control input-md input-sm" rows="4"></textarea>
+                                </fieldset>
+                            </div> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="pull-right">
+                    <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.lang.CANCEL}}" >{{vm.vari[0].CANCEL}}</button>
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.lang.OK}}" ng-click="vm.createTcConfigValidate()">{{vm.vari[0].OK}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- BOM Part Rev Select -->
+<div class="modal2" id="bomPartRevModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].SELECT_BOM_PART_REVISION}}</h5>
+            </div>
+            <div class="modal-body" >
+                <div class="row margin-btn-rows">   
+                    <div class="col-md-3 col-sm-4 col-xs-6">
+                        <label>{{vm.vari[0].UPPER_LEVEL_PART_REVISION}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-4 col-xs-6">
+                        <input type="text" class="form-control" readonly ng-model="vm.ulPartRevFromServer">
+                    </div>
+                </div>  
+                <div class="row margin-btn-rows"> 
+                    <div class="col-md-12">  
+                        <label>{{ vm.vari[0].INFO_SELECT_PART_REV_FROM_LIST_FOR_TC }}</label>
+                    </div>
+                </div> 
+                <div class="row margin-btn-rows">  
+                    <div class="col-md-12">   
+                        <span style="color: red">{{ vm.partSelectWarnMessage }}</span>
+                    </div>
+                </div> 
+                <div class="row margin-btn-rows">   
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <tipgrid
+                            gridcontainer="vm.selectBOMPartRevContainer"
+                            gridconfig="vm.bomPartRevGridConfig"
+                            results= "vm.snBOMUpperList"
+                            lang="vm.vari[0]"
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.cancelBomPartRevModal()"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.okBomPartRevModal()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
+<tipserialassignfindform lang="vm.vari[0]" pagescope="vm"></tipserialassignfindform>
+<tipreceiverfindform lang="vm.vari[0]" pagescope="vm"></tipreceiverfindform>
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
+
+
+

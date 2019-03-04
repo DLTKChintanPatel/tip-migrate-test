@@ -5,6 +5,13 @@ import TraceableConfigurationController from '../traceableConfiguration.controll
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridClearFilter, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsDataAll, gridSaveEditData } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
+import { openSerialAssignFindForm } from '../../common/serialAssignFindForm/serialAssignFindForm.controller';
+import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
+import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
+
+
 
 class TcDetailController extends TraceableConfigurationController {
     constructor ( tcDetailService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain ) {
@@ -16,7 +23,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.tcDetailService = tcDetailService;
         this.parentScope = $scope.$parent.$parent.vm;
         var self = this;
-        this.isSFETcDetailFromChange = false;
+        this.isTcDetailFromChange = false;
         this.UlCompleteDefer = [];
 
         this.tcLowerAuditGridContainer = this.enums.TC_LOWER_AUDIT_GRID_CONTAINER;
@@ -1006,7 +1013,7 @@ class TcDetailController extends TraceableConfigurationController {
                 self.isScreenViewOnly = true;
                 self.gridCanEdit = self.userCanEditLower;
             }
-            self.domain.snUpperLevel = self.snUpperLevel;
+            self.tcdomain.snUpperLevel = self.snUpperLevel;
             self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
 
             // wait to apply filter so all is prepped before we do
@@ -1099,7 +1106,7 @@ class TcDetailController extends TraceableConfigurationController {
                 self.snUpperLevel = data.snUpperLevel;
                 self.upperLevelComments = data.upperLevelComments;
                 //$("#saveSFETcDetailFrom").attr('disabled', 'disabled');
-                this.isSFETcDetailFromChange = false;
+                this.isTcDetailFromChange = false;
             }
         } );
     }
@@ -1110,7 +1117,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     isInputFieldDataChange(){
-        this.isSFETcDetailFromChange = true;
+        this.isTcDetailFromChange = true;
        // $("#saveSFETcDetailFrom").removeAttr("disabled");
     }
     changeState () {
@@ -1157,6 +1164,8 @@ class TcDetailController extends TraceableConfigurationController {
         let params = {};
         params.businessUnit = this.userData.businessUnit;
         params.ulSerialNumber = this.snUpperLevel.ulSerialNumber;
+        params.ulPartNumber = this.snUpperLevel.ulPartNumber;
+        params.ulsn = this.snUpperLevel.ulsn;
         var self = this;
         this.tcDetailService.getTcUpperLevelAudit( params ).then ( data => {
             $log.info( "getTcUpperLevelAudit: ", data );
@@ -1165,7 +1174,7 @@ class TcDetailController extends TraceableConfigurationController {
                 self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
                 angular.element( '#warningMessageTcDetail' ).modal( 'show' );
             } else {
-                self.tcUpperLevelAuditList = data.tcList;
+                self.tcUpperLevelAuditList = data.tcList ? data.tcList : [];
 
                 angular.element( '#upperLevelAuditModal' ).modal( 'show' );
             }
@@ -1200,25 +1209,27 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     onCurrentSelectedUpperLevelAuditRow ( row ) {
-        this.loadUpperLevelAuditCommentAttachments( row );
-        // get data from server
-        let params = {};
-        params.businessUnit = this.snUpperLevel.businessUnit;
-        params.ulsn = this.snUpperLevel.ulsn;
-        params.ulRev = row.ulRev;
-        params.partNumber = row.ulPartNumber;
-        var self = this;
+        if(row){
+            this.loadUpperLevelAuditCommentAttachments( row );
+            // get data from server
+            let params = {};
+            params.businessUnit = this.snUpperLevel.businessUnit;
+            params.ulsn = this.snUpperLevel.ulsn;
+            params.ulRev = row.ulRev;
+            params.partNumber = row.ulPartNumber;
+            var self = this;
 
-        this.tcDetailService.getTcLowerLevelAudit( params ).then ( data => {
-            $log.info( "getTcLowerAudit: ", data );
-            let message = data.message;
-            if ( message ) {
-                console.log( 'message', message );
-            } else {
-                self.tcLowerAuditList = data.lowerLevelHistList;
-                this.loadLowerLevelAuditCommentAttachments( self.tcLowerAuditList[0] );
-            }
-        } );
+            this.tcDetailService.getTcLowerLevelAudit( params ).then ( data => {
+                $log.info( "getTcLowerAudit: ", data );
+                let message = data.message;
+                if ( message ) {
+                    console.log( 'message', message );
+                } else {
+                    self.tcLowerAuditList = data.lowerLevelHistList ? data.lowerLevelHistList : [];
+                    this.loadLowerLevelAuditCommentAttachments( self.tcLowerAuditList[0] );
+                }
+            } );
+        }
     }
     getLowerLevelAuditGridConfig ( lang ) {
         let gridConfig = new GridController().getGridDefaultConfig();
@@ -1261,6 +1272,9 @@ class TcDetailController extends TraceableConfigurationController {
                     this.tcdomain.manageIndenturedList = data;
                     if ( this.tcdomain.isShopFloorTc ) {
                         this.$state.go( "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureconfig" );
+                    }
+                    else{
+                        this.$state.go( "app.traceableconfiguration.tcmanageindenture.tcmanageindentureconfig" );
                     }
                 }
             } );
@@ -1936,7 +1950,7 @@ class TcDetailController extends TraceableConfigurationController {
             row.llcustText = this.lowerLevelComments;
         }
         //$("#saveSFETcDetailFrom").removeAttr("disabled");
-        this.isSFETcDetailFromChange = true;
+        this.isTcDetailFromChange = true;
     }
 
     saveLowerLevelAttachments ( attachmentGrp ) {
@@ -1955,7 +1969,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.isUpperLevelCommentsChange = true;
         console.log( this.snUpperLevel );
         //$("#saveSFETcDetailFrom").removeAttr("disabled");
-        this.isSFETcDetailFromChange = true;
+        this.isTcDetailFromChange = true;
     }
     saveUpperLevelAttachments ( attachmentGrp ) {
         this.snUpperLevel.attachmentGrp = attachmentGrp;
@@ -2028,6 +2042,489 @@ class TcDetailController extends TraceableConfigurationController {
         this.getTcLowerLevelList();
     }
 
+    openCreateIndependentTcModal(){
+        // this.isTcDetailFromChange = true;
+        this.partSelectWarnMessage = "";
+        this.newTcRecord = {};
+        this.newTcRecord.businessUnit = this.userData.businessUnit;
+        this.newTcRecord.quantity = 1;
+        this.newTcRecord.traceBomPartRev = null;
+        this.newTcRecord.useTraceBom = "F";
+        this.newTcRecord.isPnAccepted = false;
+        this.newTcRecord.isLotCodePnCombAccepted = false;
+        this.newTcRecord.isLotCodeAccepted = false;
+        this.newTcRecord.isTraceCodePnCombAccepted = false;
+        this.newTcRecord.isTraceCodeAccepted = false;
+        this.newTcRecord.isHeatCodePnCombAccepted = false;
+        this.newTcRecord.isHeatCodeAccepted = false;
+        this.newTcRecord.isDateCodePnCombAccepted = false;
+        this.newTcRecord.isDateCodeAccepted = false;
+        this.newTcRecord.isPnSnCombAccepted = false;
+        this.newTcRecord.skipBomUpperLevelValidation = false;
+        this.newTcRecord.loginId = this.userData.loginId;
+        this.ulPartRevFromServer = null;
+        this.isTraceBomConfirmed = false;
+        this.newTcRecord.popLowerLvlUsingWoPickList = this.userData.businessUnitObj.usePickListCreateConfig == "T" ? true : false;
+        this.itemMasterRec = {};
+        angular.element("#tcCreateModal").modal("show");
+        this.checkForSessionVariable();
+    }
+
+    checkForSessionVariable(){
+        if(this.tcdomain.getTcSessionObjectEnableFlag() ==  true ){
+            if(this.tcdomain.getTcSessionObjectConfirmSessionUseFlag() ==  true){
+                this.warningMessageYesNo2 = this.vari[0].WOULD_YOU_LIKE_TO_TO_USE_OPERATION_CODE
+                this.warningMessageYesNo2 = this.warningMessageYesNo2.replace("%1%", this.tcdomain.getTcSessionObjectDefaultOpCodeForTc());
+                angular.element("#warningMessageYesNoModal2").modal("show");
+                this.softWarningClickYes2 = this.useDefaultOpCodeFromSessionVaribale;
+                this.softWarningClickNo2 = null;
+            }
+            else{
+                this.useDefaultOpCodeFromSessionVaribale();
+            }
+        }
+        else{
+            this.newTcRecord.ulOperation = this.tcdomain.snSetup.defaultOpcodeConfig;
+        }
+    }
+
+    useDefaultOpCodeFromSessionVaribale(){
+        this.newTcRecord.ulOperation = this.tcdomain.getTcSessionObjectDefaultOpCodeForTc();
+        this.softWarningClickYes2 = null;
+    }
+    
+
+    // Create Tc Find Form Start
+    openPartNumberFindFormModal(){
+        if(this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T'){
+            openPartNumberFindForm(this, true);
+        }
+        else{
+            this.warningMessage = this.vari[0].SECURITY_GROUP_PREVILEGES_ITAR_RESTRICTED
+            angular.element("#warningMessageTcDetail").modal("show");
+        }
+    }
+
+    partNumberFindFormGridClickOK(selectedRows){
+        if(selectedRows && selectedRows[0]){
+            this.newTcRecord.ulPartNumber = selectedRows[0].partNumber;
+        }
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+    }
+
+    openOperationFindFormModal(){
+        let params = {
+            appliesTo: ["APPLIES_TO_SN"]
+        } 
+        openOperationFindForm(this, params, false);
+    }
+
+    selectOperationFind(selectedRows){
+        if(selectedRows && selectedRows[0]){
+            this.newTcRecord.ulOperation = selectedRows[0].operationCode;
+        }
+    }
+
+    openSerialAssignFindFormModal(){
+        angular.element("#serialAssignQuery").modal("show");
+        openSerialAssignFindForm(this, this.newTcRecord.ulPartNumber, this.newTcRecord.workOrder);
+    }
+
+    serialAssignFindFormGridClickOK(selectedRow){
+        if(selectedRow && selectedRow.serialnum){
+            this.newTcRecord.ulSerialNumber = selectedRow.serialnum;
+        }
+    }
+
+    openReceiverFindFormModal(){
+        angular.element("#receiverQuery").modal("show");
+        openReceiverFindForm(this, this.newTcRecord.ulPartNumber);
+    }
+
+    receiverFindFormGridClickOK(selectedRow){
+        if(selectedRow && selectedRow.receiverNum){
+            this.newTcRecord.ulReceiverNumber = selectedRow.receiverNum;
+            this.newTcRecord.ulPartNumber = selectedRow.partNumber;
+            if(this.tcdomain.snSetup.revFromBomRecv == "T"){
+                this.newTcRecord.ulPartRevision = selectedRow.partRevision;
+            }
+        }
+    }
+
+    openWorkOrderFindFormModal(){
+        angular.element("#WorkOrderFind").modal("show");
+        openWorkOrderFindForm(this, null, null);
+    }
+
+    selectWorkOrderFind(selectedRow){
+        if(selectedRow && selectedRow.workOrder){
+            this.newTcRecord.workOrder = selectedRow.workOrder;
+            this.newTcRecord.ulPartNumber = selectedRow.partNumber;
+            if(this.tcdomain.snSetup.revFromBomRecv == "T"){
+                this.newTcRecord.ulPartRevision = selectedRow.partRevision;
+            }
+            
+        }
+        angular.element("#WorkOrderFind").modal("hide");
+    }
+
+    // Create Tc Find Form End
+
+    validateCreateTcData(){
+        if(!this.newTcRecord.ulPartNumber){
+            this.warningMessage2 = this.vari[0].PLEASE_ENTER_A_PART_NUMBER_BEFORE_CONTINUING;
+            angular.element("#warningMessageTcDetail2").modal("show");
+            return false;
+        }
+        else if((this.tcdomain.showTraceCodes && ((this.itemMasterRec.traceByDateCode == 'T' && !this.newTcRecord.ulDateCode) || (this.itemMasterRec.traceByHeatCode == 'T' && !this.newTcRecord.ulHeatCode)
+                || (this.itemMasterRec.traceByLotCode == 'T' && !this.newTcRecord.ulLotCode) || (this.itemMasterRec.traceByTraceCode == 'T' && !this.newTcRecord.ulTraceCode)
+                || (this.itemMasterRec.traceByWorkOrder == 'T' && !this.newTcRecord.workOrder) || (this.itemMasterRec.traceByReceiverNumber == 'T' && !this.newTcRecord.ulReceiverNumber)))
+                || (this.itemMasterRec.traceBySerialNumber == 'T' && !this.newTcRecord.ulSerialNumber)){ // DDD 3/2/2019 : Added this.tcdomain.showTraceCodes param-check in the validation otherwise it will fail validation even when fields are hidden
+            
+            this.warningMessage2 = this.vari[0].PLEASE_ENTER_TRACEABLE_ELEMENT_BEFORE_CONTINUING;
+            angular.element("#warningMessageTcDetail2").modal("show");
+            return false;
+        }
+        return true;
+    }
+
+    promptTcBomWhenTcCreate(){
+        if(!this.isTraceBomConfirmed && this.tcdomain.snPwadmin.promptUserForBom == 'T' ){
+            this.warningMessageYesNo2 = this.vari[0].DO_YOU_WANT_TO_USE_BOM;
+            angular.element("#warningMessageYesNoModal2").modal("show");
+            this.softWarningClickYes2 = this.useTcBom;
+            this.softWarningClickNo2 = this.doNotUseTcBom;
+            return false;
+        }
+        return true;
+    }
+
+    useTcBom(){
+        this.newTcRecord.useTraceBom = "T";
+        this.isTraceBomConfirmed = true;
+        angular.element( '#warningMessageYesNoModal2' ).modal( 'hide' );
+        this.createIndependentTc(  );
+    }
+
+    doNotUseTcBom(){
+        this.newTcRecord.useTraceBom = "F";
+        this.isTraceBomConfirmed = true;
+        angular.element( '#warningMessageYesNoModal2' ).modal( 'hide' );
+        this.createIndependentTc(  );
+    }
+
+    createTcConfigValidate(){
+        if(this.userData.businessUnitObj.workOrderAsLotCode == "T"){
+            this.newTcRecord.ulLotCode = angular.copy(this.newTcRecord.workOrder);
+        }
+        if(!this.promptTcBomWhenTcCreate()){
+            return;
+        }
+
+        this.createIndependentTc()
+
+    }
+
+    createIndependentTc(){
+        if(!this.validateCreateTcData()){
+            return;
+        }
+        let params = this.newTcRecord
+        this.tcDetailService.createIndependentTcRecord(params).then(data =>{
+            if(data.message){
+                this.errorMessageKeyValue = data.message;
+                let errorMessageTcCreate = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                if(data.message.includes("YES_NO")){
+                    this.warningMessageYesNo3 = errorMessageTcCreate;
+                    this.fillDataInErrorMessage();
+                    angular.element( '#warningMessageYesNoModal3' ).modal( 'show' );
+                }
+                else{
+                    if(errorMessageTcCreate != "MULTIPLE_TRACEABLE_BOM_EXIST"){
+                        this.warningMessage2 = errorMessageTcCreate;
+                        this.fillDataInErrorMessage();
+                        angular.element( '#warningMessageTcDetail2' ).modal( 'show' );
+                    }
+                    else{
+                        this.ulPartRevFromServer = data.ulPartRev;
+                        this.openBomPartRevModal(data.snBomUpperList);
+                    }
+                    
+                }
+            }
+            else{
+                if(data.snUpperLevelList){
+                    this.tcdomain.partNumberList = [];
+                    this.tcdomain.partList = [];
+                    this.tcdomain.tcSelectedRow = data.snUpperLevelList[0];
+                    this.tcdomain.tcList.push(this.tcdomain.tcSelectedRow);
+                    this.tcdomain.currentRecordIndex = this.tcdomain.tcList.length-1;
+                    this.tcdomain.partNumberList.push( data.snUpperLevelList[0].ulPartNumber );
+                    this.tcdomain.partList.push({ partNo: data.snUpperLevelList[0].ulPartNumber, ulsn: data.snUpperLevelList[0].ulsn });
+                    this.$state.go( "app.traceableconfiguration.tcdetail", {},  { "reload": 'app.traceableconfiguration.tcdetail' } );
+                }
+            }
+        })
+    }
+
+    fillDataInErrorMessage(){
+        switch(this.errorMessageKeyValue){
+            case "INVALID_RECIVER_PN_HEAT_CODE_COMBINATION":
+            case "YES_NO_RECIVER_PN_HEAT_CODE_COMBINATION":
+            case "INVALID_RECIVER_PN_TRACE_CODE_COMBINATION":
+            case "YES_NO_RECIVER_PN_TRACE_CODE_COMBINATION":
+            case "INVALID_RECIVER_PN_LOT_CODE_COMBINATION":
+            case "YES_NO_RECIVER_PN_LOT_CODE_COMBINATION":
+                this.warningMessageYesNo3 = this.warningMessageYesNo3.replace("%1%",this.newTcRecord.ulPartNumber)
+                break;
+            case "YES_NO_NO_TRACEABLE_BOM_FOR_PN":
+                this.warningMessageYesNo3 = this.warningMessageYesNo3.replace("%1%",this.newTcRecord.ulPartNumber);
+                this.warningMessageYesNo3 = this.warningMessageYesNo3.replace("%2%",this.newTcRecord.workOrder? this.newTcRecord.workOrder : this.tcdomain.snSetup.substWorkOrder )
+                this.warningMessageYesNo3 = this.warningMessageYesNo3.replace("%3%",this.newTcRecord.ulPartRevision? this.newTcRecord.ulPartRevision : this.tcdomain.snSetup.substPartRev)
+                break;
+            default: 
+                break;
+        }
+    }
+
+    softWarningClickYes3(){
+        switch(this.errorMessageKeyValue){
+            case "YES_NO_TC_PN":
+                this.newTcRecord.isPnAccepted = true;
+                this.createIndependentTc();
+                break;
+            case "YES_NO_RECIVER_PN_LOT_CODE_COMBINATION":
+                this.newTcRecord.isLotCodePnCombAccepted = true;
+                this.createIndependentTc();
+                break;
+            case "YES_NO_RECEIVER_LOT_CODE":
+                this.newTcRecord.isLotCodeAccepted = true;
+                this.createIndependentTc();
+                break;
+            case "YES_NO_RECIVER_PN_TRACE_CODE_COMBINATION":
+                this.newTcRecord.isTraceCodePnCombAccepted = true;
+                this.createIndependentTc();
+                break;
+            case "YES_NO_RECEIVER_TRACE_CODE":
+                this.newTcRecord.isTraceCodeAccepted = true;
+                this.createIndependentTc();
+                break;
+            case "YES_NO_RECIVER_PN_HEAT_CODE_COMBINATION":
+                this.newTcRecord.isHeatCodePnCombAccepted = true;
+                this.createIndependentTc();
+                break;
+            case "YES_NO_RECEIVER_HEAT_CODE":
+                this.newTcRecord.isHeatCodeAccepted = true;
+                this.createIndependentTc();
+                break;
+            case "YES_NO_RECIVER_PN_DATE_CODE_COMBINATION":
+                this.newTcRecord.isDateCodePnCombAccepted = true;
+                this.createIndependentTc();
+                break;
+            case "YES_NO_RECEIVER_DATE_CODE":
+                this.newTcRecord.isDateCodeAccepted = true;
+                this.createIndependentTc();
+                break;
+            case "YES_NO_INVALID_PN_SN_COMBINATION":
+                this.newTcRecord.isPnSnCombAccepted = true;
+                this.createIndependentTc();
+                break;
+            case "YES_NO_NO_TRACEABLE_BOM_FOR_PN":
+                this.newTcRecord.skipBomUpperLevelValidation = true;
+                this.createIndependentTc();
+                break;
+            case "YES_NO_LOSE_SESSION_CHANGES_FOR_TC":
+                this.newTcRecord.skipBomUpperLevelValidation = true;
+                angular.element("#tcCreateModal").modal("hide");
+                break;
+            case "DELETE_TC_RECORD":
+                this.deleteTcRecord();
+                break;
+            default: 
+                break;
+        }
+    }
+
+    softWarningClickNo3(){
+        switch(this.errorMessageKeyValue){
+            case "YES_NO_TC_PN":
+                this.newTcRecord.isPnAccepted = false;
+                angular.element( '#warningMessageYesNoModal3' ).modal( 'hide' );
+                break;
+            case "YES_NO_RECIVER_PN_LOT_CODE_COMBINATION":
+                this.newTcRecord.isLotCodePnCombAccepted = false;
+                angular.element( '#warningMessageYesNoModal3' ).modal( 'hide' );
+                // this.createIndependentTc();
+                break;
+            case "YES_NO_RECEIVER_LOT_CODE":
+                this.newTcRecord.isLotCodeAccepted = false;
+                angular.element( '#warningMessageYesNoModal3' ).modal( 'hide' );
+                // this.createIndependentTc();
+                break;
+            case "YES_NO_RECIVER_PN_TRACE_CODE_COMBINATION":
+                this.newTcRecord.isTraceCodePnCombAccepted = false;
+                angular.element( '#warningMessageYesNoModal3' ).modal( 'hide' );
+                // this.createIndependentTc();
+                break;
+            case "YES_NO_RECEIVER_TRACE_CODE":
+                this.newTcRecord.isTraceCodeAccepted = false;
+                angular.element( '#warningMessageYesNoModal3' ).modal( 'hide' );
+                // this.createIndependentTc();
+                break;
+            case "YES_NO_RECIVER_PN_HEAT_CODE_COMBINATION":
+                this.newTcRecord.isHeatCodePnCombAccepted = false;
+                angular.element( '#warningMessageYesNoModal3' ).modal( 'hide' );
+                // this.createIndependentTc();
+                break;
+            case "YES_NO_RECEIVER_HEAT_CODE":
+                this.newTcRecord.isHeatCodeAccepted = false;
+                angular.element( '#warningMessageYesNoModal3' ).modal( 'hide' );
+                // this.createIndependentTc();
+                break;
+            case "YES_NO_RECIVER_PN_DATE_CODE_COMBINATION":
+                this.newTcRecord.isDateCodePnCombAccepted = false;
+                angular.element( '#warningMessageYesNoModal3' ).modal( 'hide' );
+                // this.createIndependentTc();
+                break;
+            case "YES_NO_RECEIVER_DATE_CODE":
+                this.newTcRecord.isDateCodeAccepted = false;
+                angular.element( '#warningMessageYesNoModal3' ).modal( 'hide' );
+                // this.createIndependentTc();
+                break;
+            case "YES_NO_INVALID_PN_SN_COMBINATION":
+                this.newTcRecord.isPnSnCombAccepted = false;
+                angular.element( '#warningMessageYesNoModal3' ).modal( 'hide' );
+                // this.createIndependentTc();
+                break;
+            case "YES_NO_NO_TRACEABLE_BOM_FOR_PN":
+                this.newTcRecord.skipBomUpperLevelValidation = false;
+                this.errorMessageKeyValue = "YES_NO_LOSE_SESSION_CHANGES_FOR_TC";
+                this.warningMessageYesNo3 = this.vari[0].YES_NO_LOSE_SESSION_CHANGES_FOR_TC;
+                break;
+            case "DELETE_TC_RECORD":
+                angular.element( '#warningMessageYesNoModal3' ).modal( 'hide' );
+                break;
+            default: 
+                break;
+        }
+    }
+
+    openBomPartRevModal(gridData){
+        angular.element("#bomPartRevModal").modal("show");
+        this.newTcRecord.traceBomPartRev = null;
+        this.selectBOMPartRevContainer = "selectBOMPartRevContainerForTc";
+        // this.selectBOMPartRev = this.enums.SELECT_BOM_PART_REVISION;
+        this.bomPartRevGridConfig = this.getBomPartRevisionGrid( this.vari[0] );
+        this.snBOMUpperList = gridData? gridData : [];
+    }
+
+    getBomPartRevisionGrid ( lang ) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.tcDetailService.getBomPartRevListColumns( lang );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.paging.enabled = false;
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.height = 300;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                let BOMPartRevRowSelectedData = e.component.getSelectedRowsData( 0 )[0];
+                if ( BOMPartRevRowSelectedData ) {
+                    this.newTcRecord.traceBomPartRev = BOMPartRevRowSelectedData.ulPartRev;
+                }
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            let BOMPartRevRowSelectedData = e.data;
+            if ( BOMPartRevRowSelectedData ) {
+                this.newTcRecord.traceBomPartRev = BOMPartRevRowSelectedData.ulPartRev;
+            }
+        };
+        return gridConfig;
+    }
+
+    cancelBomPartRevModal(){
+        this.newTcRecord.traceBomPartRev = null;
+    }
+
+    okBomPartRevModal(){
+        if(this.newTcRecord.traceBomPartRev){
+            angular.element("#bomPartRevModal").modal("hide");
+            this.createIndependentTc();
+        }
+        else{
+            this.partSelectWarnMessage = this.vari[0].PLEASE_SELCET_A_PART_REVISION;
+        }
+    }
+
+
+    getItemMasterRecordData(){
+        if(this.newTcRecord.ulPartNumber) {
+            let params = {
+                partNumber: this.newTcRecord.ulPartNumber,
+                businessUnit: this.newTcRecord.businessUnit
+            }
+            this.dataService.getItemMaster(params, true).then(data => {
+                if (!data.data.message && data.data.itemMaster) {
+                    this.itemMasterRec = data.data.itemMaster;
+                    this.newTcRecord.ulPartRevision = this.itemMasterRec.partRevision
+                }
+            });
+        }
+    }
+
+
+    // Delete record
+    promptForDeleteRecord(){
+        if(this.tcdomain.tcSelectedRow && this.tcdomain.tcSelectedRow.ulsn){
+            this.errorMessageKeyValue = "DELETE_TC_RECORD";
+            this.warningMessageYesNo3 = this.vari[0].DELETE_TC_RECORD;
+            angular.element("#warningMessageYesNoModal3").modal("show");
+        }
+    }
+
+    deleteTcRecord(){
+        if(this.tcdomain.tcSelectedRow && this.tcdomain.tcSelectedRow.ulsn){
+            let params ={
+                ulsn : this.tcdomain.tcSelectedRow.ulsn,
+                businessUnit: this.tcdomain.tcSelectedRow.businessUnit
+            }
+            this.tcDetailService.deleteTcRecord(params).then(data =>{
+                if(data.mesasge){
+                    this.warningMessage2 = data.mesasge;
+                    angular.element("#warningMessageTcDetail2").modal("show");
+                }
+                else{
+                    this.tcdomain.partNumberList = [];
+                    this.tcdomain.partList = [];
+                    let currentIndex = this.tcdomain.tcList.indexOf(this.tcdomain.tcSelectedRow);
+                    if(currentIndex > -1 && this.tcdomain.tcList && this.tcdomain.tcList.length > 0){
+                        this.tcdomain.tcList.splice(currentIndex , 1);
+                        this.tcdomain.tcSelectedRow = null;
+                        if(this.tcdomain.tcList.length > 0){
+                            this.tcdomain.currentRecordIndex = 0;
+                        }
+                    }
+                    this.$state.go( "app.traceableconfiguration.tclist");
+                }
+            })
+        }
+    }
 
 }
 

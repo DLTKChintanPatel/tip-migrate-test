@@ -1,4 +1,4 @@
-// LINT_TAG 384890D7763E45BFA3D8550FECB3A05A8F863EC453AC212770201BE4E681903F
+// LINT_TAG 1CC3A4E622C751C325258C68B78266776BF2D305124367116F9A295E65A97067
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -18,7 +18,7 @@ import { openStandardTextFindForm } from '../../common/standardTextFindForm/stan
 
 
 class ChProductComplaintController extends ComplaintHandlingController {
-    constructor ( chProductComplaintService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain ) {
+    constructor ( chProductComplaintService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain) {
         super( 'chProductComplaint', dataService, complainthandlingdomain, chProductComplaintService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
         this.stateName = $state.current.name;
         this.$stateParams = $stateParams;
@@ -50,11 +50,17 @@ class ChProductComplaintController extends ComplaintHandlingController {
         this.processClick = false;
         // this.isProcessVisible = true;
         this.isFromChUIConfig = false;
-        if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
+        if ( this.$state.current.name.includes('chtypeuiconfig') ) {
             this.isFromChUIConfig = true;
             this.domain.clear();
-            this.nctypesetupdomain = nctypesetupdomain;
-            this.domain.setChType( this.nctypesetupdomain.chType );
+            this.chTypeDomain = chTypeDomain;
+            this.domain.setChType(this.chTypeDomain.currentSelectedRecord);
+            $scope.$on('CH_TYPE_RECORD_CHANGED', () => {
+                this.$state.go(this.stateName, {}, { "reload": this.stateName });
+            });
+            $scope.$on('CH_SHOW_HISTORY_CHANGED', () => {
+                this.$state.go(this.stateName, {}, { "reload": this.stateName });
+            });
         }
         this.creatingCH = false;
         this.caChanged = new Set();
@@ -430,7 +436,12 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "drawRedBorder":  false,
                 "numMinValue": 0,
                 "ngBlurEventName": "limitByCHQty",
-                "ngChangeEventName": "dataModified"
+                "ngChangeEventName": "dataModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": true,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
             },
         ]
 
@@ -449,9 +460,9 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isAddButtonEnable": false,
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true
             },
             {
                 "id": "partNumber",
@@ -467,9 +478,9 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true
             },
             {
                 "id": "partDescription",
@@ -514,7 +525,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "bindValue": "manufactureSite",
                 "ngClickEventName": "openManufacturingSiteFindForm",
                 "ngChangeEventName": "dataModified",
-                "isLockIconVisible": true,
+                "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": true,
                 "isNullIconVisible": true,
@@ -533,9 +544,9 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true
             },
             {
                 "id": "workSupervisor",
@@ -548,11 +559,11 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "ngChangeEventName": "dataModified",
                 "isDrilldown": true,
                 "drilldownClickEventName": "drilldownSupervisor",
-                "isLockIconVisible": false,
+                "isLockIconVisible": true,
                 "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true
             },
             {
                 "id": "deviceType",
@@ -565,7 +576,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "bindValue": "deviceType",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
+                "isRequiredIconVisible": true,
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false
@@ -581,7 +592,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "bindValue": "productModelNum",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
+                "isRequiredIconVisible": true,
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false
@@ -597,7 +608,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "bindValue": "lotNumber",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
+                "isRequiredIconVisible": true,
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false
@@ -663,7 +674,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "bindValue": "contract",
                 "ngChangeEventName": "dataModified",
                 "ngClickEventName": "openContractFindForm",
-                "isLockIconVisible": true,
+                "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": true,
                 "isNullIconVisible": true,
@@ -682,9 +693,9 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "ngClickEventName": "openProjectFindForm",
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true
             },
             {
                 "id": "returnAuthNumber",
@@ -809,7 +820,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "bindValue": "customerQarNumber",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
+                "isRequiredIconVisible": true,
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false
@@ -826,7 +837,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "ngChangeEventName": "dataModified",
                 "numMinValue": 0,
                 "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
+                "isRequiredIconVisible": true,
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false
@@ -912,7 +923,12 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "attachmentSaveEventName": "saveProblemAttachments",
                 "ngChangeEventName":       "updateProblemText",
                 "zoomMemoEventName":        "openZoomMemoForm",
-                "drawRedBorder":           false
+                "drawRedBorder":           false,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": true,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
             },
         ];
 
@@ -996,7 +1012,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "bindValue": "programCode",
                 "ngChangeEventName": "dataModified",
                 "ngClickEventName": "openProgramFindForm",
-                "isLockIconVisible": true,
+                "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": true,
                 "isNullIconVisible": true,
@@ -1014,7 +1030,12 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "codePropertyName":  "complaintCode",
                 "descriptionPropertyName":  "complaintDesc",
                 "ngChangeEventName": "dataModified",
-                "drawRedBorder":     false
+                "drawRedBorder":     false,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true
             },  
             {
                 "id":                "productGroup",
@@ -1028,7 +1049,12 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "codePropertyName":  "productGroup",
                 "descriptionPropertyName":  "productGroupDesc",
                 "ngChangeEventName": "dataModified",
-                "drawRedBorder":     false
+                "drawRedBorder":     false,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true
             },  
             {
                 "id":                "productSubGroup",
@@ -1042,7 +1068,12 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "codePropertyName":  "productSubgroup",
                 "descriptionPropertyName":  "productSubgroupDesc",
                 "ngChangeEventName": "dataModified",
-                "drawRedBorder":     false
+                "drawRedBorder":     false,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true
             },  
             {
                 "id":                "environment",
@@ -1056,7 +1087,12 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "codePropertyName":  "environment",
                 "descriptionPropertyName":  "environmentDesc",
                 "ngChangeEventName": "dataModified",
-                "drawRedBorder":     false
+                "drawRedBorder":     false,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true
             },  
             {
                 "id":                      "deviceSiteLoc",
@@ -1236,9 +1272,14 @@ class ChProductComplaintController extends ComplaintHandlingController {
             this.setElementState("project", "F", this.chType.projectValidate, "F");
             this.setElementState("workOrder", "F", this.chType.woValidate, "F");
             this.setElementState("partNumber", "F", this.chType.pnValidate, "F");
-            this.setElementState("workSupervisor", "F", this.chType.workSupervisorValidate, "F");
+            this.setElementState("workSupervisor", this.chType.lockWorkSupervisorFld, this.chType.workSupervisorValidate, "F");
             this.setElementState("manufactureSite", "F", this.chType.manSiteValidate, "F");
             this.setElementState("programCode", "F", this.chType.programValidate, "F");
+
+            this.setElementState("complaintCode", "F", this.chType.complaintValidate, "F");
+            this.setElementState("environment", "F", this.chType.environmentCodeValidate, "F");
+            this.setElementState("productGroup", "F", this.chType.productGroupValidate, "F");
+            this.setElementState("productSubGroup", "F", this.chType.productSubGroupValidate, "F");
 
         //     this.setElementState("defectQty", "F", "O", this.chType.forceDefectQty);
         //     this.setElementState("defectLocation", this.chType.lockDefLocFld, this.chType.defLocValidate, "F");
@@ -1253,7 +1294,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
                 this.isChNonTraceable = this.chRecord.chSerials == 'F';
                 let lineQtyReadOnly = this.isChNonTraceable == false ? "T" : "F";
-                this.setElementState("lineQty", lineQtyReadOnly, "O", "F");
+                this.setElementState("lineQty", lineQtyReadOnly, "O", this.chType.forceLotQty);
                 // this.lookUpUIElementById.lineQty.isRequired = true;
                 this.setElementState("eventProblemDescription", "F", "O", (this.chType.reqEventDescription == "P") ? "T" : "F", "F");
                 // this.problemAttachSettings.isViewOnly = readOnly === 'T' || this.getIsStatusViewOnly();
@@ -1273,11 +1314,34 @@ class ChProductComplaintController extends ComplaintHandlingController {
     uiConfigSetup() {
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
+        this.setScreenViewOnly();
     }
 
     /**When user click on validation icons for ChType setup, it doesn't update the actual value in ChType object. So we have to manualy update the ChType in domain object */
     updateChType( scope ) {
         let self = scope;
+        self.chType.forceLotQty = self.lookUpUIElementById.lineQty.forceRequired ? 'T' : 'F';
+        self.chType.reqDeviceType = self.lookUpUIElementById.deviceType.forceRequired ? 'T' : 'F';
+        self.chType.reqModelNumber = self.lookUpUIElementById.productModelNum.forceRequired ? 'T' : 'F';
+        self.chType.reqLotCode = self.lookUpUIElementById.lotNumber.forceRequired ? 'T' : 'F';
+        self.chType.reqRmaNumber = self.lookUpUIElementById.returnAuthNumber.forceRequired ? 'T' : 'F';
+        self.chType.reqCustQarNumber = self.lookUpUIElementById.customerQarNumber.forceRequired ? 'T' : 'F';
+        self.chType.reqValue = self.lookUpUIElementById.value.forceRequired ? 'T' : 'F';
+        self.chType.locationValidate = self.lookUpUIElementById.locateCode.validationType;
+        self.chType.contractValidate = self.lookUpUIElementById.contract.validationType;
+        self.chType.projectValidate = self.lookUpUIElementById.project.validationType;
+        self.chType.woValidate = self.lookUpUIElementById.workOrder.validationType;
+        self.chType.pnValidate = self.lookUpUIElementById.partNumber.validationType;
+        self.chType.workSupervisorValidate = self.lookUpUIElementById.workSupervisor.validationType;
+        self.chType.lockWorkSupervisorFld = self.lookUpUIElementById.workSupervisor.isLocked ? "T" : "F";
+        self.chType.manSiteValidate = self.lookUpUIElementById.manufactureSite.validationType;
+        self.chType.programValidate = self.lookUpUIElementById.programCode.validationType;
+
+        self.chType.complaintValidate = self.lookUpUIElementById.complaintCode.validationType;
+        self.chType.environmentCodeValidate = self.lookUpUIElementById.environment.validationType;
+        self.chType.productGroupValidate = self.lookUpUIElementById.productGroup.validationType;
+        self.chType.productSubGroupValidate = self.lookUpUIElementById.productSubGroup.validationType;
+
         // self.chType.forceDefectQty = self.lookUpUIElementById.defectQty.forceRequired? "T" : "F";
         // self.chType.defLocValidate = self.lookUpUIElementById.defectLocation.validationType;
         // self.chType.lockDefLocFld = self.lookUpUIElementById.defectLocation.isLocked? "T" : "F";
@@ -2422,7 +2486,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.name,
-                "typeCode":     this.chType.typeCode,
+                "typeCode":     this.chType.chType,
                 "typeRev":      this.chType.typeRev,
                 "businessUnit": this.userData.businessUnit
             };
@@ -2528,7 +2592,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         this.saveChType().then( success => {
             if(success) {
                 this.updateRecordsToElementsRelation();
-                let chType = this.chType.typeCode;
+                let chType = this.chType.chType;
                 let typeRev = this.chType.typeRev;
                 let generalView = this.getViewWithoutDataSources( this.generalView );
                 let complaintView = this.getViewWithoutDataSources( this.complaintView );
@@ -2543,7 +2607,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 let params = {
                     "loginId":      this.userData.loginId,
                     "screenName":   this.name,
-                    "typeCode":     chType,
+                    "typeCode":     this.chType.chType,
                     "typeRev":      typeRev,
                     "businessUnit": this.userData.businessUnit,
                     "layoutObject": uiLayoutString

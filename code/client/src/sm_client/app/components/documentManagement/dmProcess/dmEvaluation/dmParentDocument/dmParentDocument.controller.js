@@ -1,4 +1,4 @@
-// LINT_TAG 9196C33BDA7EE7E302A96951B1ABA9143EAC7EA938B2AA88D796F33D7290C51D
+// LINT_TAG A0ADD66427E4B70E5939FF2918AF9E119F120F6AF788AA483259C6BC4F7267EB
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../../dmProcess.controller';
@@ -21,12 +21,14 @@ import { openkeywordFindForm } from '../../../../common/keywordFindForm/keywordF
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
 
 class DmParentDocumentController extends dmProcessController {
-    constructor(dmParentDocumentService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
-        super(dmParentDocumentService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $location, $timeout);
+    constructor(dmParentDocumentService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http ) {
+        super(dmParentDocumentService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $http);
         this.scope = $scope;
         this.location = $location;
         this.dmParentDocumentService = dmParentDocumentService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.$compile = $compile;
+        this.$http = $http;
         this.fromState = $stateParams.fromState;
         this.dataService = dataService;
         this.domain = documentManagementdomain;
@@ -50,6 +52,11 @@ class DmParentDocumentController extends dmProcessController {
                 self.springlogout();
             }
         });
+
+        $scope.$on('tip:download', () => {
+            $log.info("dmParentDocument tip:download");
+        });
+
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         });
@@ -63,7 +70,7 @@ class DmParentDocumentController extends dmProcessController {
         }
 
         this.activate();
-
+        this.setAccess();
     }
 
     activate() {
@@ -72,6 +79,34 @@ class DmParentDocumentController extends dmProcessController {
         this.loadFracasIdentifier();
         this.loadCommentData(this.domain.dmData.dmRecord);
         this.dmDocumentToKeywordList = this.domain.dmData.keyword;
+    }
+
+    setAccess() {
+        if (this.isFromDmUIConfig) {    
+            // this.setIsStatusViewOnly(true);
+        } else {
+            let userCanEdit = (this.domain.userHasEditAccess && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus && (this.domain.dmData.dmRecord.dmDocumentPk == 0 || !this.domain.dmData.dmRecord.recordAlreadyLocked));
+            this.canEditWithoutReverse = false;
+            this.canEditThisStatus = false;
+            if (userCanEdit) {
+                this.canEditThisStatus = (this.domain.dmData.dmRecord.dmStatus == "WE");
+                // if (!this.canEditThisStatus) {
+                //     switch (this.domain.dmData.dmRecord.dmStatus) {
+                //         case "VD":
+                //             this.canEditWithoutReverse = false;
+                //             break;
+                //         case "REL":
+                //             this.canEditWithoutReverse = (this.dmPwAdmin.alwEditWoRevCls == 'T') ? true : false;
+                //             break;
+                //         default:
+                //             this.canEditWithoutReverse = (this.dmPwAdmin.alwEditWoRev == 'T') ? true : false;
+                //     }
+                // }
+            }
+            if (!userCanEdit || !this.canEditThisStatus) {
+                this.screenIsViewOnly = true;
+            }
+        }
     }
 
     loadFracasIdentifier() {
@@ -156,6 +191,7 @@ class DmParentDocumentController extends dmProcessController {
         this.domain.dmData.dmRecord.project = selectedRow[0].project;
         this.domain.dmData.dmRecord.contract = selectedRow[0].contract;
         this.domain.dmData.dmRecord.priorityRating = selectedRow[0].priorityRating;
+        this.recordEdited();
     }
 
     openContractFindForm() {
@@ -168,6 +204,7 @@ class DmParentDocumentController extends dmProcessController {
         this.domain.dmData.dmRecord.project = selectedRow[0].project;
         this.domain.dmData.dmRecord.contract = selectedRow[0].contract;
         this.domain.dmData.dmRecord.priorityRating = selectedRow[0].priorityRating;
+        this.recordEdited();
     }
 
     openProgramFindForm() {
@@ -185,6 +222,7 @@ class DmParentDocumentController extends dmProcessController {
     programFindFormGridClickOK(selectedRow) {
         angular.element( '#programQuery' ).modal( 'hide' );
         this.domain.dmData.dmRecord.programCode = selectedRow[0].programCode;
+        this.recordEdited();
     }
 
     openLocationForm() {
@@ -195,6 +233,7 @@ class DmParentDocumentController extends dmProcessController {
     locationFindFormGridClickOK(selectedRow) {
         this.domain.dmData.dmRecord.location = selectedRow[0].locateCode;
         angular.element( '#locationQuery' ).modal( 'hide' );
+        this.recordEdited();
     }
 
     openFactoryFindForm() {
@@ -205,6 +244,7 @@ class DmParentDocumentController extends dmProcessController {
     factoryFindFormGridClickOK(selectedRow) {
         angular.element( '#factoryQuery' ).modal( 'hide' );
         this.domain.dmData.dmRecord.factoryCode = selectedRow[0].factoryCode;
+        this.recordEdited();
     }
 
     openDepartmentFindForm() {
@@ -215,6 +255,7 @@ class DmParentDocumentController extends dmProcessController {
     departmentFindFormGridClickOK(selectedRow) {
         angular.element( '#departmentQuery' ).modal( 'hide' );
         this.domain.dmData.dmRecord.deptNumber = selectedRow[0].deptNumber;
+        this.recordEdited();
     }
 
     openAuthorFindForm() {
@@ -238,6 +279,7 @@ class DmParentDocumentController extends dmProcessController {
         angular.element('#productSubGroupQuery').modal('hide');
         if (selectedRow && selectedRow[0].productSubgroup) {
             this.domain.dmData.dmRecord.productSubgroup = selectedRow[0].productSubgroup;
+            this.recordEdited();
         }
     }
 
@@ -250,6 +292,7 @@ class DmParentDocumentController extends dmProcessController {
         angular.element('#productGroupQuery').modal('hide');
         if (selectedRow && selectedRow[0].productGroup) {
             this.domain.dmData.dmRecord.productGroup = selectedRow[0].productGroup;
+            this.recordEdited();
         }
     }
 
@@ -260,6 +303,7 @@ class DmParentDocumentController extends dmProcessController {
 
     dmCategoryFindFormGridClickOK(selectedRows) {
         this.domain.dmData.dmRecord.dmCategory = selectedRows[0].dmCategory;
+        this.recordEdited();
         angular.element('#dmCategoryQuery').modal('hide');
     }
 
@@ -269,7 +313,8 @@ class DmParentDocumentController extends dmProcessController {
     }
 
     keywordFindFormGridClickOK(selectedRows) {
-        this.domain.dmData.dmRecord.dmCategory = selectedRows[0].dmCategory;
+        this.dmDocumentToKeywordList[this.selectedRelationIndex].keyword = selectedRows[0].keyword
+        this.recordEdited();
         angular.element('#keywordQueryDm').modal('hide');
     }
 
@@ -286,19 +331,29 @@ class DmParentDocumentController extends dmProcessController {
         this.selectedRelationIndex = this.dmDocumentToKeywordList.length - 1;
         let dataGrid = getGridInstance(this.keywordDmGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
+        this.domain.dmData.dmRecord.keywordsUpdated = true;
         this.recordEdited();
     }
 
-    deleteKeywordRelation() {
-        this.dmDocumentToKeywordList.splice(this.selectedRelationIndex,1);
-        if(this.dmDocumentToKeywordList.length > 0){
+    deleteKeywordRelation(confirm) {
+        if(confirm){
+            this.dmDocumentToKeywordList.splice(this.selectedRelationIndex,1);
             if(this.selectedRelationIndex != 0){
                 this.selectedRelationIndex--;
             }
             let dataGrid = getGridInstance(this.keywordDmGridContainer);
             dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
+            this.domain.dmData.dmRecord.keywordsUpdated = true;
+            this.recordEdited();
+        } else {
+            let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.deleteKeywordRelation(true);
+                    }
+                });
         }
-        this.recordEdited();
     }
 
     saveKeywordRelation() {
@@ -375,6 +430,10 @@ class DmParentDocumentController extends dmProcessController {
             this.keyWordRow = angular.copy(e.data);
             e.component.selectRowsByIndexes( this.selectedRelationIndex );
         };
+        gridConfig.onRowUpdated = ( e ) => {
+            $log.info( 'onRowUpdated', e );
+            this.domain.dmData.dmRecord.keywordsUpdated = true;
+        };
         gridConfig.export = {
             "enabled": false
         };
@@ -393,7 +452,7 @@ class DmParentDocumentController extends dmProcessController {
                             container.append(`${""} `);
                         }
                         if (this.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openKeyword(${options.rowIndex})"></i>`)(self.Scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openKeyword(${options.rowIndex})"></i>`)(self.Scope));
                         }
                     };
                 }
@@ -407,9 +466,11 @@ class DmParentDocumentController extends dmProcessController {
         switch ( this.idSwitch ) {
             case 'author':
                 this.domain.dmData.dmRecord.author = rowData[0].loginId;
+                this.recordEdited();
                 break;
             case 'owner':
                 this.domain.dmData.dmRecord.owner = rowData[0].loginId;
+                this.recordEdited();
                 break;
             default:
         }
@@ -417,15 +478,18 @@ class DmParentDocumentController extends dmProcessController {
 
     saveData() {
         let params = angular.copy(this.domain.dmData.dmRecord);
-        params.dmDocumentToKeywordList = angular.copy(this.domain.dmData.keyword);
+        params.dmDocumentToKeywordList = this.dmDocumentToKeywordList;
+        params.keywordsUpdated = this.domain.dmData.dmRecord.keywordsUpdated;
         if (this.isValidationPass()) {
             this.dataService.saveOrUpdateDmDocument(params).then(data => {
                 if (data.data.message) {
-                    this.warningMessage = this.vari[0].data.message;
+                    this.warningMessage = this.getVariMessage(data.data.message);
                     angular.element("#warningMess").modal("show");
                 } else if(data.data.dmDocument) {
                     this.domain.dmData.dmRecord = data.data.dmDocument;
-                    // this.dmDocumentToKeywordList = data.data. ;
+                    this.dmDocumentToKeywordList = data.data.dmDocumentToKeywordList;
+                    //Original copy for use
+                    this.domain.dmData.keyword = angular.copy(this.dmDocumentToKeywordList);
                     this.domain.createNewDisable = false;
                     this.domain.deleteDisable = false;
                     this.domain.saveDataDisable = true;
@@ -532,19 +596,19 @@ class DmParentDocumentController extends dmProcessController {
                 return false;
         }
 
-        if (!this.domain.dmData.dmRecord.factoryCode) {
-            this.warningMessage = this.vari[0].VALID_FACTORY_DM;
-                angular.element("#warningMess").modal("show");
-                this.focusId = "factoryCode";
-                return false;
-        }
-
-        if (!this.domain.dmData.dmRecord.dmCategory) {
-            this.warningMessage = this.vari[0].VALID_CATEGORY_DM;
-                angular.element("#warningMess").modal("show");
-                this.focusId = "dmCategory";
-                return false;
-        }
+        //Only based on validation tab params
+        // if (!this.domain.dmData.dmRecord.factoryCode) {
+        //     this.warningMessage = this.vari[0].VALID_FACTORY_DM;
+        //         angular.element("#warningMess").modal("show");
+        //         this.focusId = "factoryCode";
+        //         return false;
+        // }
+        // if (!this.domain.dmData.dmRecord.dmCategory) {
+        //     this.warningMessage = this.vari[0].VALID_CATEGORY_DM;
+        //         angular.element("#warningMess").modal("show");
+        //         this.focusId = "dmCategory";
+        //         return false;
+        // }
         return true;
     }
 
@@ -573,10 +637,11 @@ class DmParentDocumentController extends dmProcessController {
 
     doFocus() {
         if (this.focusId) { //set focus for validation.
-            // setTimeout(function () {
-                $('#' + this.focusId).focus();
-                this.focusId = "";
-            // }, 300);
+            let self = this;
+            setTimeout(function () {
+                $('#' + self.focusId).focus();
+                self.focusId = "";
+            }, 300);
         }
     }
 
@@ -584,62 +649,199 @@ class DmParentDocumentController extends dmProcessController {
         this.downloadFile(this.domain.dmData.dmRecord);
     }
 
+    // downloadFile(data) {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + 'downloadDMDocument';
+    //     var form = document.createElement("form");
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
+
+    //     var hiddenField = document.createElement("input");
+    //     hiddenField.setAttribute("type", "hidden");
+    //     hiddenField.setAttribute("name", "dmsn");
+    //     hiddenField.setAttribute("value", data.dmsn);
+    //     form.appendChild(hiddenField);
+
+    //     hiddenField = document.createElement("input");
+    //     hiddenField.setAttribute("type", "hidden");
+    //     hiddenField.setAttribute("name", "docRev");
+    //     hiddenField.setAttribute("value", data.docRev);
+    //     form.appendChild(hiddenField);
+
+    //     hiddenField = document.createElement("input");
+    //     hiddenField.setAttribute("type", "hidden");
+    //     hiddenField.setAttribute("name", "fileName");
+    //     hiddenField.setAttribute("value", data.filename);
+    //     form.appendChild(hiddenField);
+
+    //     hiddenField = document.createElement("input");
+    //     hiddenField.setAttribute("type", "hidden");
+    //     hiddenField.setAttribute("name", "businessUnit");
+    //     hiddenField.setAttribute("value", data.businessUnit);
+    //     form.appendChild(hiddenField);
+
+    //     hiddenField = document.createElement("input");
+    //     hiddenField.setAttribute("type", "hidden");
+    //     hiddenField.setAttribute("name", "useDmDocument");
+    //     hiddenField.setAttribute("value", true);
+    //     form.appendChild(hiddenField);
+
+    //     hiddenField = document.createElement("input");
+    //     hiddenField.setAttribute("type", "hidden");
+    //     hiddenField.setAttribute("name", "_csrf");
+    //     hiddenField.setAttribute("value", this.xsrf);
+    //     form.appendChild(hiddenField);
+
+    //     document.body.appendChild(form);
+    //     form.submit();
+    //     document.body.removeChild(form);
+    //     return form.data;
+    // }
+
     downloadFile(data) {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
         var url = this.API_BASE_URL + 'downloadDMDocument';
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+        let downloadFileParams = {}
+        downloadFileParams.dmsn = data.dmsn;
+        downloadFileParams.docRev = data.docRev;
+        downloadFileParams.fileName = data.filename;
+        downloadFileParams.businessUnit = data.businessUnit;
+        downloadFileParams.useDmDocument = true;
+        downloadFileParams._csrf = this.xsrf;
+        return this.$http({
+            method: 'POST',
+            url: url,
+            data:'dmsn='+data.dmsn+'&docRev='+data.docRev+'&fileName='+data.filename+'&businessUnit='+data.businessUnit+'&useDmDocument='+true+'&_csrf='+data._csrf,
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                'Accept': 'text/html, */*'
+            },
+            responseType: 'arraybuffer'
+        }).then( function (resp, status) {
+                let respData = resp.data;
+                console.log('success');
+                let headers = new Headers();
+        
+                var filename = headers['x-filename'];
+                var contentType = headers['content-type'];
+        
+                var linkElement = document.createElement('a');
+                try {
+                    var blob = new Blob([respData], { type: contentType });
+                    var downloadUrl = window.URL.createObjectURL(blob);
+        
+                    linkElement.setAttribute('href', downloadUrl);
+                    linkElement.setAttribute("download", data.filename);
+        
+                    var clickEvent = new MouseEvent("click", {
+                        "view": window,
+                        "bubbles": true,
+                        "cancelable": false
+                    });
+                    linkElement.dispatchEvent(clickEvent);
+                } catch (ex) {
+                    console.log(ex);
+                }
+                return true;
+            }, 
+            function ( response ) {
+                console.log('error');
+                return false;
+            } 
+         );
+    }
 
-        var hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "dmsn");
-        hiddenField.setAttribute("value", data.dmsn);
-        form.appendChild(hiddenField);
+    checkIn() {
 
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "docRev");
-        hiddenField.setAttribute("value", data.docRev);
-        form.appendChild(hiddenField);
+    }
 
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "fileName");
-        hiddenField.setAttribute("value", data.filename);
-        form.appendChild(hiddenField);
+    checkOutPrepare(confirm) {
+        if(!confirm) {
+            let warningMessage = this.vari[0].DM_DOCUMENT_CHECK_OUT_WARNING;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.checkOutPrepare(true);
+                    }
+                });
+        } else {
+            if(this.domain.dmData.dmType && this.domain.dmData.dmType.promptForCommentsStatus == 'T') {
+                this.activateCheckOut = true;
+                this.activateCheckIn = false;
+                this.agingCommentModel = "";
+                angular.element("#agingMess").modal("show");
+            } else {
+                this.checkOut();
+            }
+        }
+    }
 
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "businessUnit");
-        hiddenField.setAttribute("value", data.businessUnit);
-        form.appendChild(hiddenField);
+    checkInPrepare() {
+        if(this.domain.dmData.dmType && this.domain.dmData.dmType.promptForCommentsStatus == 'T') {
+            this.activateCheckIn = true;
+            this.activateCheckOut = false;
+            this.agingCommentModel = "";
+            angular.element("#agingMess").modal("show");
+        } else {
+            this.checkIn();
+        }
+    }
 
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "useDmDocument");
-        hiddenField.setAttribute("value", true);
-        form.appendChild(hiddenField);
+    agingCommentClickOk() {
+        if(!this.agingCommentModel) {
+            angular.element("#agingMess").modal("hide");
+            let warningMessage = this.vari[0].ENTER_FILE_STATUS_COMMENT;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(response => {
+                    if(response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                        angular.element("#agingMess").modal("show");
+                    }
+                });
+        } else {
+            angular.element("#agingMess").modal("hide");
+            if(this.activateCheckOut) {
+                this.checkOut();
+            } else if(this.activateCheckIn) {
+                this.checkIn();
+            }
+        }
+    }
 
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "_csrf");
-        hiddenField.setAttribute("value", this.xsrf);
-        form.appendChild(hiddenField);
-
-        document.body.appendChild(form);
-        form.submit();
-        document.body.removeChild(form);
-        return form.data;
+    checkOut( ) {
+        this.downloadFile(this.domain.dmData.dmRecord).then(success => {
+            if(success) {
+                let params = {
+                    checkIn: true,
+                    dmsn: this.domain.dmData.dmRecord.dmsn,
+                    businessUnit: this.domain.dmData.dmRecord.businessUnit,
+                    agingComments: this.agingCommentModel,
+                    checkOut: true,
+                    loginId: this.userData.loginId
+                }
+                this.dataService.checkInCheckOutDmDocument(params).then(data => {
+                    if (data.data.message) {
+                        this.warningMessage = this.getVariMessage(data.data.message);
+                        angular.element("#warningMess").modal("show");
+                    } else if(data.data.dmDocument) {
+                        this.agingCommentModel = "";
+                        this.domain.dmData.dmRecord = data.data.dmDocument;
+                    }
+                });
+            } else {
+                this.warningMessage = this.getVariMessage('UNABLE_TO_CHECK_OUT_DUE_TO_UNKNOWN_ERROR');
+                angular.element("#warningMess").modal("show");
+            }
+        })
+        
     }
 
     allowCheckIn(){
-
+        return (!this.screenIsViewOnly && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dateCheckedout && this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T');
     }
 
     allowCheckOut(){
-
+        return (!this.screenIsViewOnly && this.domain.dmData.dmRecord && !this.domain.dmData.dmRecord.dateCheckedout && this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T');
     }
 
     allowUndoCheckout(){
@@ -655,14 +857,6 @@ class DmParentDocumentController extends dmProcessController {
     }
 
     allowTaskPlanning(){
-
-    }
-
-    checkIn(){
-        
-    }
-
-    checkIn(){
 
     }
 

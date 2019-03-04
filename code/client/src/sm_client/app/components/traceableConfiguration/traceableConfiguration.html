@@ -1,4 +1,35 @@
 <div id="print-view-container">
+        <!-- <div class="row margin-btn-rows">
+            <div class="col-md-7 col-sm-12">
+                {{ vm.vari[0].TRACEABLE_CONFIGURATION }}
+            </div>
+            <div class=" col-md-5  col-sm-12">
+                <button class="btn btn-default btn-sm" ng-click="vm.firstRecord()">
+                    <span class="glyphicon glyphicon-step-backward "></span>
+                </button>
+                <button class="btn btn-default btn-sm" ng-click="vm.prevRecord()">
+                    <span class="glyphicon glyphicon-backward "></span>
+                </button>
+                <button class="btn btn-default btn-sm" ng-click="vm.nextRecord()">
+                    <span class="glyphicon glyphicon-forward "></span>
+                </button>
+                <button class="btn btn-default btn-sm" ng-click="vm.lastRecord()">
+                    <span class="glyphicon glyphicon-step-forward "></span>
+                </button>
+                <button class="btn btn-default btn-sm" ng-hide="vm.domain.isShopFloorTc || vm.domain.snPwadmin.allowCreateNewConfig == 'F'" ng-disabled=" vm.domain.isTcDetailFromChange" ng-click="vm.createIndependentTc()">
+                    <span class="glyphicon glyphicon-plus "></span>
+                </button>
+                <button class="btn btn-default btn-sm" ng-hide="vm.domain.isShopFloorTc || vm.domain.snPwadmin.upperConfigDel == 'T'" ng-disabled=" vm.domain.isTcDetailFromChange" ng-click="vm.deleteTc()">
+                    <span class="glyphicon glyphicon-minus "></span>
+                </button>
+                <button id="saveSFETcDetailFrom" name="saveSFETcDetailFrom" class="btn btn-default btn-sm" ng-disabled="!vm.domain.isTcDetailFromChange" ng-click="vm.clickSave(vm.snUpperLevel,sfeTcDetailFrom)">
+                    <span class="glyphicon glyphicon-ok"></span>
+                </button>
+                <button id="cancelSFETcDetailFrom" name="cancelSFETcDetailFrom" class="btn btn-default btn-sm"   ng-click="vm.clickCancel(sfeTcDetailFrom)">
+                    <span class="glyphicon glyphicon-remove"></span>
+                </button> 
+            </div>
+        </div> -->
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li id="caList" role="presentation" ui-sref-active="active" style="max-width:7em">

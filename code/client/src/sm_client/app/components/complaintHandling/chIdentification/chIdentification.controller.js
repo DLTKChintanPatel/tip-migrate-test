@@ -1,4 +1,4 @@
-// LINT_TAG E3D61B653A9D526F9833654DB9E9D18E1A6374A25197842733353CAC9DB49F87
+// LINT_TAG 3878C56A2933A06A8097C0DD3EF190B47694C8FD0A4C60820401E978A13D40BA
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -8,7 +8,7 @@ import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, g
 import ComplaintHandlingController from '../complaintHandling.controller';
 
 class ChIdentificationController extends ComplaintHandlingController {
-    constructor(chIdentificationService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain) {
+    constructor(chIdentificationService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain) {
         super('chIdentification', dataService, complainthandlingdomain, chIdentificationService, $state, $stateParams, $q, $scope, $compile, $timeout, $location);
         this.stateName = $state.current.name;
         this.$state = $state;
@@ -45,11 +45,17 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.addNewReceiversFlag = false;
         // this.isSaveDisable = false;
         this.isFromChUIConfig = false;
-        if (this.$state.current.name.includes('chtypesetupuiconfig')) {
+        if (this.$state.current.name.includes('chtypeuiconfig')) { 
             this.isFromChUIConfig = true;
             this.domain.clear();
-            this.nctypesetupdomain = nctypesetupdomain;
-            this.domain.setChType(this.nctypesetupdomain.chType);
+            this.chTypeDomain = chTypeDomain;
+            this.domain.setChType(this.chTypeDomain.currentSelectedRecord);
+            $scope.$on('CH_TYPE_RECORD_CHANGED', () => {
+                this.$state.go(this.stateName, {}, { "reload": this.stateName });
+            });
+            $scope.$on('CH_SHOW_HISTORY_CHANGED', () => {
+                this.$state.go(this.stateName, {}, { "reload": this.stateName });
+            });
         }
         this.isTraceBySerialDisabled = false;
         this.isTraceByLotDateHeatDisabled = false;
@@ -1147,7 +1153,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.setElementState("customerType", "F", this.chType.customerTypeValidate, "F");
         this.setElementState("sourceCode", "F", this.chType.sourceValidate, "F");
         this.setElementState("fracasIdentifier", "F", this.chType.validateFracasIdentifier, "F");
-        this.setElementState("institution", "F", this.chType.institutionValidate, "F");
+        this.setElementState("institution", "F", this.chType.institutionValidate, this.chType.reqInstitution);
         this.disableChQtyFldIfSerialized();
     }
 
@@ -1155,18 +1161,20 @@ class ChIdentificationController extends ComplaintHandlingController {
     uiConfigSetup() {
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
+        this.setScreenViewOnly();
     }
 
     /**When user click on validation icons for ChType setup, it doesn't update the actual value in ChType object. So we have to manualy update the ChType in domain object */
     updateChType(scope) {
         let self = scope;
-        self.chType.forceChSummary = self.lookUpUIElementById.chSummary.isLocked ? "T" : "F";
-        self.chType.reqComplaintQuantity = self.lookUpUIElementById.chQtyCh.isLocked ? "T" : "F";
+        self.chType.forceChSummary = self.lookUpUIElementById.chSummary.forceRequired ? "T" : "F";
+        self.chType.reqComplaintQuantity = self.lookUpUIElementById.chQtyCh.forceRequired ? "T" : "F";
         self.chType.customerValidate = self.lookUpUIElementById.customerNumber.validationType;
         self.chType.customerTypeValidate = self.lookUpUIElementById.customerType.validationType;
         self.chType.sourceValidate = self.lookUpUIElementById.sourceCode.validationType;
         self.chType.validateFracasIdentifier = self.lookUpUIElementById.fracasIdentifier.validationType;
         self.chType.institutionValidate = self.lookUpUIElementById.institution.validationType;
+        self.chType.reqInstitution = self.lookUpUIElementById.institution.forceRequired ? "T" : "F";
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -1367,7 +1375,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             "bindValue": "chQtyCh",
             "ngChangeEventName": "dataModified",
             "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
+            "isRequiredIconVisible": true,
             "isLookupIconVisible": false,
             "isNullIconVisible": false,
             "isValidationIconVisible": false,
@@ -1566,9 +1574,9 @@ class ChIdentificationController extends ComplaintHandlingController {
             "dropdownselection": "sourceCodeList",
             "isLockIconVisible": false,
             "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
+            "isLookupIconVisible": true,
+            "isNullIconVisible": true,
+            "isValidationIconVisible": true
         },
         {
             "id": "fracasIdentifier",
@@ -1601,7 +1609,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             "bindValue": "customerNumber",
             "ngClickEventName": "openCustomerFindForm",
             "ngChangeEventName": "loadCustomerDetails",
-            "isLockIconVisible": true,
+            "isLockIconVisible": false,
             "isRequiredIconVisible": false,
             "isLookupIconVisible": true,
             "isNullIconVisible": true,
@@ -1619,7 +1627,12 @@ class ChIdentificationController extends ComplaintHandlingController {
             "codePropertyName":  "customerType",
             "descriptionPropertyName":  "customerTypeDesc",
             "ngChangeEventName": "dataModified",
-            "drawRedBorder":     false
+            "drawRedBorder":     false,
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": true,
+            "isNullIconVisible": true,
+            "isValidationIconVisible": true
         },  
         {
             "id": "customerName",
@@ -1808,10 +1821,10 @@ class ChIdentificationController extends ComplaintHandlingController {
             "bindValue": "institution",
             "ngChangeEventName": "dataModified",
             "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
-            "isValidationIconVisible": false
+            "isRequiredIconVisible": true,
+            "isLookupIconVisible": true,
+            "isNullIconVisible": true,
+            "isValidationIconVisible": true
         },
         {
             "id": "customerContact",

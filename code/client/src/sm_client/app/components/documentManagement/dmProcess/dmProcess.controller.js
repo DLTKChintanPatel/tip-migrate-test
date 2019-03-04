@@ -1,4 +1,4 @@
-// LINT_TAG 6BA2B9B3BC27A6DF83B9392C55114604E3837C8483CB0C5F81E4EB983A70DCEC
+// LINT_TAG FC940F00524A7C134D914F136C0788873D9BE25F0E25FEFD18063F5085E54682
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
@@ -8,8 +8,8 @@ import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFin
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class dmProcessController extends documentManagementController {
-    constructor(dmProcessService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
-        super('dmProcess', dataService, documentManagementdomain, dmProcessService, $state, $stateParams, $q, $scope, $compile, $timeout, $location);
+    constructor(dmProcessService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http) {
+        super('dmProcess', dataService, documentManagementdomain, dmProcessService, $state, $stateParams, $q, $scope, $compile, $timeout, $location, messageDialogBoxService, $http);
         this.dmProcessService = dmProcessService;
         this.domain = documentManagementdomain;
         this.dataService = dataService;
@@ -490,7 +490,7 @@ class dmProcessController extends documentManagementController {
             this.loginIdFindForm = "owner";
         }
     }
-
+   
     processDm(){
         let params = {
             businessUnit: this.userData.businessUnit,
@@ -533,14 +533,14 @@ class dmProcessController extends documentManagementController {
                     let childDocsFailureList = [];
                     for(var i=0;i<data.data.childDocsFailures.length;i++){
                         childDocsFailureList.push(data.data.childDocsFailures[i].dmsn);
-                    }
+}
                     this.warningMessage = this.warningMessage.replace("%1%", childDocsFailureList);
                     angular.element("#warningMessDm").modal("show");
                 } else {
                     this.warningMessage = this.vari[0].data.message;
                     angular.element("#warningMessDm").modal("show");
                 }
-                
+
             } else {
                 this.dmProcessValid = {};
                 //set approvals if processing to WA
