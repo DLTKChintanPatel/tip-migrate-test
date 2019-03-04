@@ -796,5 +796,35 @@ public class ApplicationKeywords extends APIKeywords {
 		}
 	}
 	
-
+	public void printFieldHeading(String headerText) {
+		try {
+			testStepInfo("Field header : "+headerText);
+		}
+		catch (Exception e) {
+			// TODO: handle exception
+			e.printStackTrace();
+		}
+	}
+	
+	public void warningVerification(String warningcontent)
+	{
+		try
+		{
+		String warningMessage = "Warning #xpath=//div[@id='warningMessNcIdent']/div[@class='modal-dialog']//div[normalize-space()='"+warningcontent+"']";
+		String message = driver.findElement(By.xpath("//div[@id='warningMessNcIdent']/div[@class='modal-dialog']//div[contains(@class,'body')]")).getText();  //[normalize-space()='"+warningcontent+"']
+		
+		boolean status = warningcontent.contains(message);
+		if(status == false)
+		{
+			testStepFailed("Warning Verification Failed");
+		}
+		else
+		{
+			testStepPassed("Warning Verified");
+		}
+		}
+		catch (Exception e) {
+			testStepFailed("Warning Verification Failed");
+		}		
+	}
 }

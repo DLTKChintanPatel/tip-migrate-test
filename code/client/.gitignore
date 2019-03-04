@@ -19,6 +19,7 @@ reports
 temp
 /automation/eclipse-workspace/iSafe_3.0_TIP_JAR/TestResults/2019_02_22_03_22_51_AM/testng
 /automation/eclipse-workspace/iSafe_3.0_TIP_JAR/TestResults/2019_02_22_03_11_27_AM/Desktop1-Windows(10)-Chrome-60/Resultfiles
+<<<<<<< HEAD
 SM_REQ_529.html
 *.html
 *.png
@@ -31,3 +32,18 @@ SM_REQ_529.html
 *.gif
 *.zip
 *.xls#
+=======
+*.class
+*.xls#
+<<<<<<< HEAD
+*.png
+=======
+*.html
+>>>>>>> 1d2f6622982bde88816cf03c0d5c7eceba9b10a0
+*.css
+*.gif
+*.jpg
+*.js
+*.log
+*.xml
+>>>>>>> a8f536f3c461a44b0e1f54df165f8e46001ec015

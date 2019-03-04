@@ -785,7 +785,7 @@ catch(Exception e) {
 					waitTime(2);
 					Actions action = new Actions(driver);
 					WebElement element = driver.findElement(By.xpath("//div[@id='tab_identification']//tr[contains(@class,'dx-data-row')][" + rowheaderIndex + "]//td[" + coloumnheaderIndex + "]"));
-					action.doubleClick(element).build().perform();
+					action.click(element).build().perform();
 				} else {
 					testStepFailed("No Dropdown icon is Present");
 

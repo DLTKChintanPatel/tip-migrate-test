@@ -143,13 +143,46 @@ public class QueryPage extends ApplicationKeywords {
 		}
 		return columnIndex;
 	}
+	
+	
+	public int retrieveNonZeroValueInSupplierTable(String columnName,int columnIndex) {
+		int rowValue=0;
+		try {
+			int listIteration=0;
+			String xpathselectedRowValue="//div[@id='smListGridContainer']//tr[contains(@class,'dx-data-row')]/td["+columnIndex+"]";
+			List<WebElement> selectedRowValue=driver.findElementsByXPath(xpathselectedRowValue);
+			for(listIteration=0;listIteration<selectedRowValue.size();listIteration++) {
+				System.out.println(selectedRowValue.get(listIteration).getText());
+				if(selectedRowValue.get(listIteration).getText().equalsIgnoreCase(" ")) {
+					continue;
+				}
+				else if(Double.parseDouble(selectedRowValue.get(listIteration).getText())!=0) {
+					testStepPassed("Value for \""+columnName+"\" with index \""+columnIndex+"\" is :"+selectedRowValue.get(listIteration).getText());
+					rowValue=listIteration + 1;
+					break;
+				}
+				else {
+					if(listIteration==((selectedRowValue.size())-1)) {
+						testStepFailed("Value for \""+columnName+"\" with index \""+columnIndex+"\" is not exist");
+					}
+				}
+			}
+		}
+		catch (Exception e) {
+			// TODO: handle exception
+			e.printStackTrace();
+		}
+		return rowValue;
+	}
+	
 
-
-	public void retrieveValueInSupplierTable(String columnName,int columnIndex) {
+	public String retrieveValueInSupplierTable(String columnName,int columnIndex) {
+		String cellValue=null;
 		try {
 			String xpathselectedRowValue="//div[@id='smListGridContainer']//tr[contains(@class,'dx-selection')]/td["+columnIndex+"]";
 			WebElement selectedRowValue=driver.findElementByXPath(xpathselectedRowValue);
 			if(selectedRowValue.isDisplayed()) {
+				cellValue=selectedRowValue.getText();
 				testStepPassed("Value for \""+columnName+"\" with index \""+columnIndex+"\" is :"+selectedRowValue.getAttribute("innerHTML"));
 			}
 			else {
@@ -160,7 +193,28 @@ public class QueryPage extends ApplicationKeywords {
 			// TODO: handle exception
 			e.printStackTrace();
 		}
+		return cellValue;
 	}
+	
+	
+	public void clickSpecificRowDataInGridTable(int rowToBeSelect)
+	{
+		try {
+			String xpathSpecifiedRow="\""+rowToBeSelect+"\" row in Grid Supplier Master Query page #xpath=//div[@id='smListGridContainer']//tr[contains(@class,'dx-data-row')]["+rowToBeSelect+"]/td[1]";
+			if(isElementPresent(xpathSpecifiedRow)) {
+				clickOnSpecialElement(xpathSpecifiedRow);
+			}
+			else {
+				testStepFailed("Row \""+rowToBeSelect+"\" is fail to display in grid Supplier Master");
+			}
+		}
+		catch (Exception e) {
+			// TODO: handle exception
+			testStepFailed("Data in grid Supplier Master is fail to display");
+			e.printStackTrace();
+		}
+	}
+	
 	
 	public void clickFirstDataInGridTable()
 	{
