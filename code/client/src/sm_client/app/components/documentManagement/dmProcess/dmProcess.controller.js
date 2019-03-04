@@ -1,4 +1,4 @@
-// LINT_TAG 93A3FC879F486B400C266C251F5E3BA637A6CCA09C0223754E6B48CB2D2F33F9
+// LINT_TAG 45388DF5E2D0B3541418F7792C9F1036835B664A66C3225BA75CB8A26F28EA82
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
@@ -579,7 +579,7 @@ class dmProcessController extends documentManagementController {
         let disable = false;
         if(this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly){
             if(this.domain.dmData.dmRecord.dmStatus == "WE"){
-                if(!this.$state.current.name.includes("dmevaluation")){
+                if(!this.$state.current.name.includes("dmevaluation") || this.domain.dmData.dmRecord.dateCheckedout){ //Disable process when document is checked out
                     disable = true;
                 }
             } else if (this.domain.dmData.dmRecord.dmStatus == "WA"){
@@ -595,8 +595,6 @@ class dmProcessController extends documentManagementController {
                 if(!this.$state.current.name.includes("dmrelease")){
                     disable = true;
                 }
-            } else if (this.domain.dmData.dmRecord.dateCheckedout) { //Disable process when document is checked out
-                disable = true;
             } else {
                 disable = true;
             }
