@@ -1,11 +1,16 @@
 package pages.NonconformanceModule.Nonconformance;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
@@ -26,7 +31,8 @@ public class Nonconformance extends ApplicationKeywords {
 	private static final String PopOkbutton="Selecting ok button #xpath=//div[@id='NcTypeSelect']//h5[text()='Please Select an NC Type']/parent::div/../div[@class='modal-footer']//button[text()='Ok']";
 	private static final String quantitylot="Entering the quantity #xpath=//input[@id='ncLotQty']"; 
 	private static final String NC_save="Save button #xpath=//div[@id='ncPageContainer']//div[@class='pull-right']//button[@title='Save']";
-	private static final String Nc_confirmation_save="Saving #xpath=//div[@id='tracebility']//button[@title='Save']";
+
+	private static final String Nc_confirmation_save="Saving#xpath=//div[@id='tracebility']//button[@title='Save']//div[text()='Save']";
 	private static final String dis_process="Id of #xpath=//select[@id='processCode']";
 	private static final String defectcode="Id of #xpath=//select[@id='defectCode']";
 	private static final String ncnumbertitle="Getting the Nc number #xpath=//div[@title='Status']/preceding-sibling::div[@class='blue-text ng-binding']";
@@ -58,7 +64,25 @@ public class Nonconformance extends ApplicationKeywords {
 	private static final String Po_number = "PONumber in Find Po Numberpopup#xpath=//table//tbody//tr//td[text()='18551']";
 	private static final String OK_btn_FindPO = "OK button  in  Find Po Numberpopup#xpath=//div[@id='poNumberQuery']//button[@title='Ok']";
 	private static final String Save_NC_btn = "Save button in NonConfirmance#xpath=//i[@class='glyphicon glyphicon-ok noMargin']//parent::button[@class='btn ng-scope']";
+	private static final String processButton = "process button in NonConformance#xpath=//button[text()='Process']";
+	private static final String NC_CreatedDate = "Created Date in NonConformance#xpath=//input[@id='ncDateCreat']";
+	private static final String DrawingNum="Drawing number#xpath=//input[@id='ncDrawNum']";
+	private static final String NonTraceble_checkbox="Non Tracable checkbox#xpath=//label[@title='Not Traceable']//preceding-sibling::input[@type='checkbox']";
+	private static final String plusIconin_discrepancytab="Plus Icon above Letter Textbox in discrepancy tab#xpath=//div[@class='col-sm-4']//button//span[@class='glyphicon glyphicon-plus']";
+	private static final String LetterTxt_discrepancytab="Letter Textbox in discrepancy tab#xpath=//input[@id='ncLetter']";
+	private static final String PoLineNumber="Po Line Number#xpath=//input[@id='ncLn']";
+	private static final String DefectCode_dropdown="Defect code dropdown#xpath=//label[text()='Defect Code']//parent::div//div//div//select[@id='defectCode']";
+	private static final String quantity="Quantity field#xpath=//input[@id='lineQty']";
+	private static final String Predisposition_dropdown="Predisposition dropdown#xpath=//label[text()='Predisposition']//parent::div//div//div//select[@id='disposition']";
+	private static final String Processcode_dropdown="Process code dropdown#xpath=//label[text()='Process Code']//parent::div//div//div//select[@id='processCode']";
+	private static final String Component_part_information="Subassy/component part information#xpath=//div[@id='panel1']//div//h4//a[text()='Subassy/Component Part Information']";
+	private static final String Reference_designatr_txt="Reference Designator field#xpath=//input[@id='referenceDesignator']";
+	private static final String Process_btn="Process button#xpath=//button[text()='Process']";
+	private static final String WPD_status="WPD Status#xpath=//div[@title='Waiting Predisposition']";
+	private static final String WD_status="WD Status#xpath=//div[@title='Waiting Disposition']";
+	private static final String Discrepancy_tab="Discrepancy tab#xpath=//a[@title='Discrepancy']";
 	
+	private static final String NEW_status="New Status#xpath=//div[@title='New']";
 	
 	String Nc_number;
 	String value;
@@ -996,6 +1020,18 @@ public void verifyDataAddedNotInGrid(String headerName, String expectedResult, S
 }
 
 
+
+
+public void clickOnSaveIcon() {
+	 if(isElementPresent(Save_NC_btn)) {
+	 		clickOnSpecialElement(Save_NC_btn);
+	 		testStepPassed("Clicked on Save Icon");
+	 	}
+	 	else {
+	 		
+	 		testStepFailed("Failed to Click on Save Icon");
+	 	}
+}
 public void verifyPopUp(String popupButtons, String data)
 {
 	 
@@ -1224,7 +1260,463 @@ public void nc_Creation() {
 		e.printStackTrace();
 	}
 }
+//LetterGroupVerificationIn_DiscrepancyAfterPlus
+public void LetterGroupVerificationIn_DiscrepancyAfterPlus() {
+	try {
+		String LetterGroup = null;
+		if(isElementPresent(plusIconin_discrepancytab)) {
+			clickOn(plusIconin_discrepancytab);
+			testStepPassed("clicked succesfully on Plus Icon ");
+			 LetterGroup= getAttributeValue(LetterTxt_discrepancytab, "value");
+			 
+			 if(LetterGroup.equals("B")) {
+				 testStepPassed("Letter group succesfully verified After clicking on + icon");
+			 }
+			 else{
+				 testStepFailed("Letter group failed to  verified After clicking on + icon");
+			 }
+		}
+		else {
+			testStepFailed("Plus Icon is not present");
+		}
+	}
+	catch(Exception e) {
+		
+		e.printStackTrace();
+		testStepFailed("Failure in LetterGroupVerificationIn_DiscrepancyAfterPlus method");
+	}
+}
 
+
+public void NcType_NCStatus_AssignedTo_Validation(String Actual,String Expected) {
+	waitTime(5);
+	if(Expected.contains(Actual)) {
+		testStepPassed("Succesfully created  "+Expected);
+		}
+		else {
+			testStepFailed("Failed to create "+Expected);
+		}
+}
+public void LetterGroupVerificationIn_DiscrepancyBeforePlus() {
+	try {
+		String LetterGroup = null;
+		WebDriverWait wait = new WebDriverWait(driver,15);
+		wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[@class='col-sm-4']//button//span[@class='glyphicon glyphicon-plus']")));
+		if(isElementPresent(plusIconin_discrepancytab)) {
+			 LetterGroup= getAttributeValue(LetterTxt_discrepancytab, "value");
+			 testStepPassed("Plus Icon is present");
+			 if(LetterGroup.equals("A")) {
+				 testStepPassed("Letter group succesfully verified before clicking on + icon");
+			 }
+			 else{
+				 testStepFailed("Letter group failed to  verified before clicking on + icon");
+			 }
+		}
+		else {
+			testStepFailed("Plus Icon is not present");
+		}
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+		testStepFailed("Failure in LetterGroupVerificationIn_DiscrepancyBeforePlus method");
+	}
+}
+
+
+
+public void FillMandatoryFieldsInDiscrepancyTab(String defectcode,String Quantity,String predisposition,String processcode,String referencedesignator) {
+	
+	if(isElementPresent(DefectCode_dropdown)) {
+		
+	selectFromDropdown(DefectCode_dropdown,defectcode.trim());
+	testStepPassed("Succesfully selected defect code ");
+	}
+	else {
+		testStepFailed("Failed to select defect code");
+	}
+	
+	typeIn(quantity,Quantity);	
+	if(isElementPresent(Predisposition_dropdown)) {
+	selectFromDropdown(Predisposition_dropdown,predisposition.trim());
+	testStepPassed("Succesfully selected Predisposition");
+	}
+	else {
+		testStepFailed("Failed to select predisposition");
+	}
+	if(isElementPresent(Processcode_dropdown)) {
+	selectFromDropdown(Processcode_dropdown,processcode.trim());
+	testStepPassed("Succesfully selected processcode ");
+	}
+	else {
+		testStepFailed("Failed to select process code");
+	}
+	if(isElementDisplayed(Reference_designatr_txt)) {
+	testStepPassed("Reference designator is displayed");
+		
+	}
+	else {
+		clickOnSpecialElement(Component_part_information);
+	}
+	waitForElement(Reference_designatr_txt);
+	typeIn(Reference_designatr_txt,referencedesignator);
+	
+}
+public void DefectCodeValidation(String defectcode,String Quantity,String predisposition,String processcode,String referencedesignator,String defectcode1,String defectcode2) {
+	try {
+		for(int i=0;i<=2;i++) {
+		String LetterGroup= null;
+		if(isElementPresent(plusIconin_discrepancytab)) {
+			 testStepPassed("Plus Icon is present");
+			 if(i!=0) {
+				 clickOnSpecialElement(plusIconin_discrepancytab);
+			 }
+			 LetterGroup= getAttributeValue(LetterTxt_discrepancytab, "value");
+			 testStepPassed("Value in Letter field is"+LetterGroup);
+			
+		  }	
+		if(i==0) {
+			   if(LetterGroup.equals("A")) {
+				 testStepPassed("Letter group succesfully verified before clicking on + icon"+LetterGroup);
+				 FillMandatoryFieldsInDiscrepancyTab( defectcode, Quantity, predisposition, processcode, referencedesignator);
+				 if(isElementPresent(Save_NC_btn)) {
+				 		clickOnSpecialElement(Save_NC_btn);
+				 		testStepPassed("Clicked on Save Icon");
+				 	}
+				 	else {
+				 		
+				 		testStepFailed("Failed to Click on Save Icon");
+				 	}
+				//	i++;
+			     }
+			   else {
+				   testStepFailed("Failed to verify Letter group before clicking on + icon"+LetterGroup); 
+			   }
+		}
+		else if(i==1) {
+			 if(LetterGroup.equals("B")) {
+			     testStepPassed("Letter group succesfully verified before clicking on + icon"+LetterGroup);
+			     FillMandatoryFieldsInDiscrepancyTab( defectcode, Quantity, predisposition, processcode, referencedesignator);
+			     
+			 	if(isElementPresent(Save_NC_btn)) {
+			 		clickOnSpecialElement(Save_NC_btn);
+			 		testStepPassed("Clicked on Save Icon");
+			 	}
+			 	else {
+			 		
+			 		testStepFailed("Failed to Click on Save Icon");
+			 	}
+				// i++;
+		      }
+			 else {
+				   testStepFailed("Failed to verify Letter group before clicking on + icon"+LetterGroup); 
+			   }
+			
+		}
+		else if(i==2){
+			 if(LetterGroup.equals("C")) {
+			 testStepPassed("Letter group succesfully verified before clicking on + icon"+LetterGroup);
+			 FillMandatoryFieldsInDiscrepancyTab( defectcode, Quantity, predisposition, processcode, referencedesignator);
+			 if(isElementPresent(Save_NC_btn)) {
+			 		clickOnSpecialElement(Save_NC_btn);
+			 		testStepPassed("Clicked on Save Icon");
+			 	}
+			 	else {
+			 		
+			 		testStepFailed("Failed to Click on Save Icon");
+			 	}	
+			 
+	 //add code to click on process and change the status
+			String Status =getText(NEW_status);
+			if(Status.equalsIgnoreCase("NEW")) {
+			testStepPassed("The status is "+Status);
+			}
+			else {
+				testStepFailed("The Status is not new");
+			}
+			 if(isElementPresent(Process_btn)) {
+					clickOn(Process_btn);
+					testStepPassed("Succesfully clicked on Process button ");
+					}
+					else {
+						testStepFailed("Failed to click on process button");
+					}
+			 
+					 if(isElementPresent(DefectCode_dropdown)) {
+							selectFromDropdown(DefectCode_dropdown, defectcode1.trim());
+							testStepPassed("Succesfully selected defect code1 ");
+							}
+							else {
+								testStepFailed("Failed to select defect code1");
+							}	
+					 if(isElementPresent(Save_NC_btn)) {
+					 		clickOnSpecialElement(Save_NC_btn);
+					 		testStepPassed("Clicked on Save Icon");
+					 	}
+					 	else {
+					 		
+					 		testStepFailed("Failed to Click on Save Icon");
+					 	}	
+					 //---
+					 if(isElementPresent(Process_btn)) {
+							clickOn(Process_btn);
+							testStepPassed("Succesfully clicked on Process button ");
+							}
+							else {
+								testStepFailed("Failed to click on process button");
+							}
+					 //--
+					 
+					 if(isElementPresent(Process_btn)) {
+							clickOn(Process_btn);
+							testStepPassed("Succesfully clicked on Process button ");
+							}
+							else {
+								testStepFailed("Failed to click on process button");
+							}
+					 if(isElementPresent(DefectCode_dropdown)) {
+							selectFromDropdown(DefectCode_dropdown, defectcode2.trim());
+							testStepPassed("Succesfully selected defect code2 ");
+							}
+							else {
+								testStepFailed("Failed to select defect code2");
+							}
+					 String Status1 =getText(WPD_status);
+					 if(Status1.equalsIgnoreCase("WPD")) {
+						testStepPassed("The status is "+Status1);
+					 }
+					 else {
+						 testStepFailed("The status is "+Status1);
+					 }
+			   //  i++;
+		     }
+			 else {
+				   testStepFailed("Failed to verify Letter group before clicking on + icon"+LetterGroup); 
+			   }
+		}
+	
+		
+		 else{
+			 testStepFailed("Failed to  verify Letter group ");
+		 }
+		 
+		
+	
+		}
+	}	
+			catch(Exception e) {
+		e.printStackTrace();
+		testStepFailed("Issue in Defect code validation method");
+	}
+	
+}
+public void PredispositionValidation(String defectcode,String Quantity,String predisposition,String processcode,String referencedesignator,String predisposition1,String predisposition2) {
+	try {
+		for(int i=0;i<=2;i++) {
+		String LetterGroup= null;
+		if(isElementPresent(plusIconin_discrepancytab)) {
+			 testStepPassed("Plus Icon is present");
+			 if(i!=0) {
+				 clickOnSpecialElement(plusIconin_discrepancytab);
+			 }
+			 LetterGroup= getAttributeValue(LetterTxt_discrepancytab, "value");
+			 testStepPassed("Value in Letter field is"+LetterGroup);
+			
+		  }	
+		if(i==0) {
+			   if(LetterGroup.equals("A")) {
+				 testStepPassed("Letter group succesfully verified before clicking on + icon"+LetterGroup);
+				 FillMandatoryFieldsInDiscrepancyTab( defectcode, Quantity, predisposition, processcode, referencedesignator);
+				 if(isElementPresent(Save_NC_btn)) {
+				 		clickOnSpecialElement(Save_NC_btn);
+				 		testStepPassed("Clicked on Save Icon");
+				 	}
+				 	else {
+				 		
+				 		testStepFailed("Failed to Click on Save Icon");
+				 	}
+				//	i++;
+			     }
+			   else {
+				   testStepFailed("Failed to verify Letter group before clicking on + icon"+LetterGroup); 
+			   }
+		}
+		else if(i==1) {
+			 if(LetterGroup.equals("B")) {
+			     testStepPassed("Letter group succesfully verified before clicking on + icon"+LetterGroup);
+			     FillMandatoryFieldsInDiscrepancyTab( defectcode, Quantity, predisposition, processcode, referencedesignator);
+			     
+			 	if(isElementPresent(Save_NC_btn)) {
+			 		clickOnSpecialElement(Save_NC_btn);
+			 		testStepPassed("Clicked on Save Icon");
+			 	}
+			 	else {
+			 		
+			 		testStepFailed("Failed to Click on Save Icon");
+			 	}
+				// i++;
+		      }
+			 else {
+				   testStepFailed("Failed to verify Letter group before clicking on + icon"+LetterGroup); 
+			   }
+			
+		}
+		else if(i==2){
+			 if(LetterGroup.equals("C")) {
+			 testStepPassed("Letter group succesfully verified before clicking on + icon"+LetterGroup);
+			 FillMandatoryFieldsInDiscrepancyTab( defectcode, Quantity, predisposition, processcode, referencedesignator);
+			 if(isElementPresent(Save_NC_btn)) {
+			 		clickOnSpecialElement(Save_NC_btn);
+			 		testStepPassed("Clicked on Save Icon");
+			 	}
+			 	else {
+			 		
+			 		testStepFailed("Failed to Click on Save Icon");
+			 	}	
+			 
+	 //add code to click on process and change the status
+			String Status =getText(NEW_status);
+			if(Status.equalsIgnoreCase("NEW")) {
+			testStepPassed("The status is "+Status);
+			}
+			else {
+				testStepFailed("The Status is not new");
+			}
+			 if(isElementPresent(Process_btn)) {
+					clickOn(Process_btn);
+					testStepPassed("Succesfully clicked on Process button ");
+					}
+					else {
+						testStepFailed("Failed to click on process button");
+					}
+			 
+					 if(isElementPresent(Predisposition_dropdown)) {
+							selectFromDropdown(Predisposition_dropdown, predisposition1.trim());
+							testStepPassed("Succesfully selected Predisposition value ");
+							}
+							else {
+								testStepFailed("Failed to select Predisposition");
+							}	
+					 if(isElementPresent(Save_NC_btn)) {
+					 		clickOnSpecialElement(Save_NC_btn);
+					 		testStepPassed("Clicked on Save Icon");
+					 	}
+					 	else {
+					 		
+					 		testStepFailed("Failed to Click on Save Icon");
+					 	}	
+					 //---
+					 if(isElementPresent(Process_btn)) {
+							clickOn(Process_btn);
+							testStepPassed("Succesfully clicked on Process button ");
+							}
+							else {
+								testStepFailed("Failed to click on process button");
+							}
+					 //--
+					 
+					 if(isElementPresent(Process_btn)) {
+							clickOn(Process_btn);
+							testStepPassed("Succesfully clicked on Process button ");
+							}
+							else {
+								testStepFailed("Failed to click on process button");
+							}
+					 if(isElementPresent(Predisposition_dropdown)) {
+							selectFromDropdown(Predisposition_dropdown, predisposition2.trim());
+							testStepPassed("Succesfully selected Predisposition value ");
+							}
+							else {
+								testStepFailed("Failed to select Predisposition");
+							}
+					 String Status1 =getText(WPD_status);
+					 if(Status1.equalsIgnoreCase("WPD")) {
+						testStepPassed("The status is "+Status1);
+					 }
+					 else {
+						 testStepFailed("The status is "+Status1);
+					 }
+			   //  i++;
+		     }
+			 else {
+				   testStepFailed("Failed to verify Letter group before clicking on + icon"+LetterGroup); 
+			   }
+		}
+	
+		
+		 else{
+			 testStepFailed("Failed to  verify Letter group ");
+		 }
+		 
+		
+	
+		}
+	}	
+			catch(Exception e) {
+		e.printStackTrace();
+		testStepFailed("Issue in Defect code validation method");
+	}
+	
+}
+public void clickonProcessbtn() {
+	for(int i=0;i<=2;i++) {
+		
+	 if(isElementPresent(Process_btn)) {
+			clickOn(Process_btn);
+			testStepPassed("Succesfully clicked on Process button ");
+			}
+			else {
+				testStepFailed("Failed to click on process button");
+			}
+	}
+	String Status1 =getText(WPD_status);
+	 if(Status1.equalsIgnoreCase("WPD")) {
+		testStepPassed("The status is "+Status1);
+	 }
+	 else {
+		 testStepFailed("The status is "+Status1);
+	 }
+	 
+	 if(isElementDisplayed(plusIconin_discrepancytab)) {
+		testStepFailed("Plus Icon is displayed in UI");
+	 }
+	 else {
+		 testStepPassed("Plus Icon is not displayed in UI");
+	 }
+	 
+	 if(isElementPresent(Process_btn)) {
+			clickOn(Process_btn);
+			testStepPassed("Succesfully clicked on Process button ");
+			}
+			else {
+				testStepFailed("Failed to click on process button");
+			}
+	 String Status2 =getText(WD_status);
+	 if(Status2.equalsIgnoreCase("WD")) {
+		testStepPassed("The status is "+Status2);
+		clickOn(Discrepancy_tab);
+	 }
+	 else {
+		 testStepFailed("The status is "+Status2);
+	 }
+	 String plusIconin_discrepancytab="//div[@class='col-sm-4']//button//span[@class='glyphicon glyphicon-plus']/parent::button";
+	 ISDisabled(plusIconin_discrepancytab);
+/*	 if(isButtonEnabled(plusIconin_discrepancytab)) {
+		testStepFailed("Plus Icon is present");
+	 }
+	 else {
+		 testStepPassed("Plus Icon is not present");
+	 }*/
+}
+
+public void ISDisabled(String ele) {
+	String status =driver.findElementByXPath(ele).getAttribute("disabled");
+	if(status.equals("true")) {
+		testStepFailed("element is enabled");
+	}
+	else {
+		testStepPassed("element is not enabled");
+	}
+}
 
 public void poNumber(String loginid) {
 	try {
@@ -1319,6 +1811,103 @@ public void supplierValue() {
 		e.printStackTrace();
 	}
 }
+public String  getsystemCurrentdate() {
+	// Create object of SimpleDateFormat class and decide the format
+	 DateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy ");
+	 
+	 //get current date time with Date()
+	 Date date = new Date();
+	 
+	 // Now format the date
+	 String date1= dateFormat.format(date);
+	 
+	 // Print the Date
+	 System.out.println(date1);
+	 return date1;
+}
+public void SaveandCheckTracebility() {
+	clickOnSpecialElement(Save_NC_btn);
+	if(isCheckBoxSelected(NonTraceble_checkbox)) {
+		testStepPassed("Non Traceble checkbox is selected");
+	}
+	else {
+		clickOn(NonTraceble_checkbox);
+		testStepPassed("Non Traceble checkbox is selected");
+	}
+	WebDriverWait wait = new WebDriverWait(driver,10);
+	wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[@id='tracebility']//button[@title='Save']//div[text()='Save']")));
+	clickOnSpecialElement(Nc_confirmation_save);
+}
+
+public String GetStatus(String title) {
+	String text = null;
+ String Ele="Nc Number or Status or Assigned to#xpath=//div[@title='"+title+"']/following-sibling::div[1]";	
+ if(isElementPresent(Ele)) {
+	  text =getText(Ele);
+	  testStepPassed("Succesfully got the "+title);
+	 
+ }
+ else {
+	 testStepFailed("Failed to get the text of"+title);
+ }
+ return text;
+}
+public void Verify_NC_Created_Date() {
+	
+	
+	try {
+		
+		if(isElementPresent(NC_CreatedDate)) {
+			String  CreatedDate= getAttributeValue(NC_CreatedDate, "value");
+			testStepPassed("Succesfully got the NC Created date"+CreatedDate);
+			String SystemCurrentdate=getsystemCurrentdate();
+			SimpleDateFormat dmyFormat= new SimpleDateFormat("yyyy-MM-dd");
+			String SystemCurrentdate1=dmyFormat.format(SystemCurrentdate);
+			if(CreatedDate.equals(SystemCurrentdate1)) {
+				testStepPassed("NC Created date is same as System current date ");
+			     }
+			else {
+				testStepFailed("NC Created date is NOT  same as System current date ");
+			    }
+			}
+		else{
+			testStepFailed("Failed to get the NC Created date");
+		}
+		
+	}
+	catch(Exception e) {
+		
+	}
+}
+public void CreateNewNC(String nctype,String expectednctype) {
+	try {
+		if(isElementPresent(New_NC_btn)){
+			clickOn(New_NC_btn);
+			testStepPassed("Click on New NC button is  performed");
+			String NC_tytpe = "NC type in NonConfirmance#xpath=//table//tbody//tr//td[text()='"+nctype+"']";
+			waitForElement(NC_tytpe);
+			clickOnSpecialElement(NC_tytpe);
+			String NCType = getText(NC_tytpe);
+			
+			if(NCType.equals(expectednctype)) {
+				 testStepPassed("Sucessfully verified the NCType "+NCType);
+			 }
+			 else {
+				 testStepFailed("Expected NCType is not displayed "+NCType);
+			 }
+			
+			clickOnSpecialElement(OK_btn);
+		}
+		
+			else {
+				testStepFailed("Click on New NC button is Failed");
+			}
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+	}
+}
+
 
 public void	CreateNewNC_VerifyNCType(String ExpectedNCType){
 	try {
@@ -1327,7 +1916,7 @@ public void	CreateNewNC_VerifyNCType(String ExpectedNCType){
 			clickOn(New_NC_btn);
 			testStepPassed("Click on New NC button is  performed");
 			waitForElement(NC_tytpe);
-			clickOn(NC_tytpe);
+			clickOnSpecialElement(NC_tytpe);
 			String NCType = getText(NC_tytpe);
 			
 			if(NCType.equals(ExpectedNCType)) {
@@ -1518,15 +2107,98 @@ public void CreateNewNC() {
 	
 }
 
+
 public void SelectPONumber() {
+	try {
 	clickOn(POnumberField_DotsIcon);
 	clickOn(Query_btn);
 	clickOn(Po_number);
 	clickOn(OK_btn_FindPO);
 //	clickOn(Save_NC_btn);
-	
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+		testStepFailed("Issue in SelectPONumber method");
+	}
 	
 }
+
+public void CreateNC_MandatoryFieldsInIdentificationTab(String NCtype,String NCsummary,String Ponumber,String lotqty,String DrawingNumber,String PoLinenumber) {
+	try {
+		if(isElementPresent(New_NC_btn)){
+			clickOn(New_NC_btn);
+			testStepPassed("Click on New NC button is  performed");
+		}
+		else {
+			testStepFailed("Failed loclick on New NC button ");
+			}
+		String NC_type = "NC type in NonConfirmance#xpath=//table//tbody//tr//td[text()='"+NCtype+"']";
+			waitForElement(NC_type);
+			if(isElementPresent(NC_type)){
+			clickOnSpecialElement(NC_type);
+			testStepPassed("Clicked succesfully on NCType ");
+			}
+			else {
+				testStepFailed("Failed to click on NCType");
+			}
+			if(isElementPresent(OK_btn)){
+			clickOnSpecialElement(OK_btn);
+			testStepPassed("Clicked succesfully on Ok button ");
+			}
+			else {
+				testStepFailed("Failed to click on OK button");
+			}
+		if(isElementPresent(Nc_summary)) {
+	    typeIn(Nc_summary,NCsummary);
+	    testStepPassed("Succesfully entered data in NC Summary field");
+		}
+		else {
+		testStepFailed("Failed to enter data in NC Summary  field");
+		}
+		
+		SelPONumber(Ponumber);
+	    enterLOT_QTY(lotqty);
+	    enterDrawingNumber(DrawingNumber);
+	   /* if(isElementPresent(PoLineNumber)) {
+		    typeIn(PoLineNumber,PoLinenumber);
+		    testStepPassed("Succesfully entered data in PoLinenumber field");
+			}
+			else {
+			testStepFailed("Failed to enter data in PoLinenumber  field");
+			}*/
+	    SaveandCheckTracebility();
+	    
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+		testStepFailed("Failure in MandatoryFieldsInIdentificationTab method");
+	}
+	
+}
+
+
+
+public void SelPONumber(String Ponumber) {
+	try {
+	String Po_number = "PONumber in Find Po Numberpopup#xpath=//table//tbody//tr//td[text()='"+Ponumber+"']";
+	clickOn(POnumberField_DotsIcon);
+	clickOn(Query_btn);
+	if(isElementPresent(Po_number)) {
+	clickOn(Po_number);
+	testStepPassed("succesfully Selected the ponumber");
+	}
+	else {
+		testStepFailed("Failed to select the Ponumber");
+	}
+	
+	clickOn(OK_btn_FindPO);
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+		testStepFailed("Issue in Selecting the Po number");
+	}
+}
+
 
 public void ReleaseNumberValidation() {
 	try {
@@ -1566,7 +2238,139 @@ public void LockPoNumberField() {
 		}
 	}
 
+/*public void clickOnNCpopupOkButton() {
+	try {
+		if(isElementDisplayed(CreateNC_popupOkBtn)) {
+		
+		clickOn(CreateNC_popupOkBtn);
+		}
+		else {
+			testStepFailed("No butto is Displayed");
+		}
+	}
+	
+	catch(Exception e) {
+		e.printStackTrace();
+	}
+}*/
 
+public void enterDatainTextField(String id, String inputValue) {
+	String textarea = "Textarea#xpath=//textarea[@id='"+id+"']";
+	String textfield = "textfield#xpath=//input[@id='"+id+"']";
+
+	try {
+		if(isElementPresent(textarea)) {
+		
+		typeIn(textarea, inputValue);
+		}
+		else if(isElementPresent(textfield)) {
+			typeIn(textfield, inputValue);
+		}
+		else {
+			testStepFailed("No field is Displayed");
+		}
+	}
+	
+	catch(Exception e) {
+		e.printStackTrace();
+	}
+}
+
+public void enterLOT_QTY(String lotqty) {
+	try {
+		if(isElementPresent(quantitylot)) {
+		 typeIn(quantitylot,lotqty);
+		 testStepPassed("Succesfully entered lotQty ");
+		}
+		else {
+			testStepFailed("Failed to  enter lotQty ");
+		}
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+	}
+}
+
+public void enterDrawingNumber(String Drawingnum) {
+	try {
+		clickOnSpecialElement(DrawingNum);
+		if(isElementPresent(DrawingNum)) {
+		 typeIn(DrawingNum,Drawingnum);
+		 testStepPassed("Succesfully entered Drawingnumber ");
+		}
+		else {
+			testStepFailed("Failed to  enter Drawingnumber ");
+		}
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+	}
+}
+
+public void selectNCdropdownValue(String nonConformanceCategory, String id) {
+	String dropdown="DropdownValue#xpath=//select[@id='"+id+"']";
+	try {
+		selectFromDropdown(dropdown, nonConformanceCategory);
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+
+}
+
+public void verifyUserCanEditinWPDStatus(String fieldlabel,String fieldValue) {
+	boolean flag = false;
+	try {
+		String status = "Status#xpath=//div[@title='"+fieldlabel+"']/following-sibling::div[1]"; 
+		for(int index=1;index<=6;index++) {
+			String statusValue = findWebElement(status).getText().trim();
+		if(statusValue.equalsIgnoreCase(fieldValue)) {
+			testStepPassed("Status is in "+fieldValue+"");
+			flag = true;
+			break;
+			
+		}
+		else {
+			clickOn(processButton);
+			waitTime(4);
+			flag = false;
+		}
+
+	}
+		if(!flag) {
+			testStepFailed("No any "+fieldValue+" is displayed in "+fieldlabel+" ");
+		}
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+	}
+}
+
+public void verifyTextfieldValue(String id, String inputValue) {
+	
+	String textfield = "textfield#xpath=//input[@id='"+id+"']";
+
+	try {
+		 if(isElementPresent(textfield)) {
+			String fieldValue = findWebElement(textfield).getText().trim();
+			
+			if(inputValue.equalsIgnoreCase(fieldValue)) {
+				
+				testStepPassed(""+inputValue+" value is displayed.");
+			}
+			else {
+				testStepFailed(""+inputValue+" is not displayed in this field. Instead of we get "+fieldValue+"");
+
+			}
+		}
+		else {
+			testStepFailed("No field is Displayed");
+		}
+	}
+	
+	catch(Exception e) {
+		e.printStackTrace();
+	}
+}
 
 }
 
