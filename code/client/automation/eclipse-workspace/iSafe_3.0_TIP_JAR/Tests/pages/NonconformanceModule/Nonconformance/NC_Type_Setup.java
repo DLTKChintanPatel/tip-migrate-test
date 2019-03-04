@@ -205,8 +205,8 @@ public void labelDropdownSelection(String labelName , String uisortableValue,int
 	public void UncheckbeforeProcessingFollowingStatus(String groupBoxValue,String mandatoryCheckBox)//Status NEW
 	{
 		try {
-			String setMandatoryFieldGroupBoxisUncheck = " "+groupBoxValue+ "GroupBox #xpath=//legend[@class='scheduler-border ng-binding' and text()='"+groupBoxValue+"']/parent::fieldset//label[text()='"+groupBoxValue+"']/../input[contains(@class,'ng-empty')]";
-			String setMandatoryFieldGroupBoxisCheck = " "+groupBoxValue+ "GroupBox #xpath=//legend[@class='scheduler-border ng-binding' and text()='"+groupBoxValue+"']/parent::fieldset//label[text()='"+groupBoxValue+"']/../input[contains(@class,'ng-not-empty')]";
+			String setMandatoryFieldGroupBoxisUncheck = " "+groupBoxValue+ "GroupBox #xpath=//legend[@class='scheduler-border ng-binding' and text()='"+groupBoxValue+"']/parent::fieldset//label[text()='"+mandatoryCheckBox+"']/../input[contains(@class,'ng-empty')]/../input";
+			String setMandatoryFieldGroupBoxisCheck = " "+groupBoxValue+ "GroupBox #xpath=//legend[@class='scheduler-border ng-binding' and text()='"+groupBoxValue+"']/parent::fieldset//label[text()='"+mandatoryCheckBox+"']/../input[contains(@class,'ng-not-empty')]/../input";
 			if(isElementPresent(setMandatoryFieldGroupBoxisUncheck))
 			{
 				testStepInfo(mandatoryCheckBox+ " is Already UnChecked");
@@ -225,8 +225,8 @@ public void labelDropdownSelection(String labelName , String uisortableValue,int
 	public void checkbeforeProcessingFollowingStatus(String groupBoxValue,String mandatoryCheckBox)//Status NEW
 	{
 		try {
-			String setMandatoryFieldGroupBoxisUncheck = " "+groupBoxValue+ "GroupBox #xpath=//legend[@class='scheduler-border ng-binding' and text()='"+groupBoxValue+"']/parent::fieldset//label[text()='"+groupBoxValue+"']/../input[contains(@class,'ng-empty')]";
-			String setMandatoryFieldGroupBoxisCheck = " "+groupBoxValue+ "GroupBox #xpath=//legend[@class='scheduler-border ng-binding' and text()='"+groupBoxValue+"']/parent::fieldset//label[text()='"+groupBoxValue+"']/../input[contains(@class,'ng-not-empty')]";
+			String setMandatoryFieldGroupBoxisUncheck = " "+groupBoxValue+ "GroupBox #xpath=//legend[@class='scheduler-border ng-binding' and text()='"+groupBoxValue+"']/parent::fieldset//label[text()='"+mandatoryCheckBox+"']/../input[contains(@class,'ng-empty')]/../input";
+			String setMandatoryFieldGroupBoxisCheck = " "+groupBoxValue+ "GroupBox #xpath=//legend[@class='scheduler-border ng-binding' and text()='"+groupBoxValue+"']/parent::fieldset//label[text()='"+mandatoryCheckBox+"']/../input[contains(@class,'ng-not-empty')]/../input";
 			if(isElementPresent(setMandatoryFieldGroupBoxisCheck))
 			{
 				testStepInfo(mandatoryCheckBox+ " is Already Checked");
