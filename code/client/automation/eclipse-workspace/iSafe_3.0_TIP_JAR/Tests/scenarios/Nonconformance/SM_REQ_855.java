@@ -38,8 +38,8 @@ public class SM_REQ_855 extends ApplicationKeywords {
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		
-		String txt_Supplier=retrieve("Supplier");
-		String txt_SuppValue=retrieve("Supplier_Value");
+		//String txt_Supplier=retrieve("Supplier");
+		//String txt_SuppValue=retrieve("Supplier_Value");
 		
 		String txt_Lot=retrieve("Lot ");
 		String txt_LotValue=retrieve("Lot_Value");
@@ -55,22 +55,39 @@ public class SM_REQ_855 extends ApplicationKeywords {
 		clickOnAccessControlTab("LogIn Id");
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
+		clickOnTab("Supplier Access");
+		clickOnConfigurationButton("New", "reporting");
+		clickOnButton("Query");
+		nonConformance.clickOnFindSuplierOkButton("Ok");
+		clickOnConfigurationButton("Save", "pageContent");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab(" Menu Item Access ");
+		waitTime(10);
+		accessControl.clickOnExistingGridColumn("Security Group","PS_E","tab_identification");
+		
+		accessControl.selectDropdownMenuItemAccessValue("NC");
+		clickOnTab("Menu Item Access");
+		
+		nonConformance.clickOnNCSetupOkButton("Ok");
+		logout();
+		login("presup1", "presup1");
+		
 		clickOnSideTab("Nonconformance");
 		clickOnAccessControlTab("Nonconformance ");
 		clickOnConfigurationButton("New", "ncPageContainer");
 		//nonConformance.addButton();
 		
-		accessControl.clickOnExistingGridColumn("NC Type", "JW","ncTypeListGridContainer");
+		accessControl.clickOnExistingGridColumn("NC Type", "VR","ncTypeListGridContainer");
 		//clickOnButton("Ok");
 		nonConformance.clickOnButton("Ok");
-		nonConformance.enterText(txt_Supplier, txt_SuppValue);
+		//nonConformance.enterText(txt_Supplier, txt_SuppValue);
 		nonConformance.enterText(txt_Lot, txt_LotValue);
 		nonConformance.enterText(txt_Nonconform, txt_NonconformValue);
 		clickOnConfigurationButton("Save","ncPageContainer");
 		waitTime(5);
 		nonConformance.clickOnSaveButton("Save");
 		waitTime(5);
-		nonConformance.clickOnDropDown("DEF2 - ");
+		nonConformance.clickOnDropDown("MRB - mrb");
 		//nonConformance.enterText(txt_Quantity, txt_QuantityValue);
 		clickOnConfigurationButton("Save","ncPageContainer");
 		clickOnTab("List");

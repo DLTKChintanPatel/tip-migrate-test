@@ -44,16 +44,11 @@ public class SM_REQN_1590  extends ApplicationKeywords {
 		accessControl = new AccessControl(obj);
 		setup = new Setup(obj); 
 		nonConformance =new Nonconformance(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
 		
 		
 		
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		
-		clickOnButton("Ok");
+		
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");
 		/*JavascriptExecutor js = (JavascriptExecutor) driver;
@@ -66,34 +61,41 @@ public class SM_REQN_1590  extends ApplicationKeywords {
 		clickOnTab("Menu Item Access");
 		nonConformance.selectDropdownMenu("V");
 		clickOnButton("Default All");
+		clickOnButton("Save");
 		logout();
-		login();
-		String loginIdFieldName1 = retrieve("LoginIdFieldName1");
-		String loginId1 = retrieve("LoginId1");
+	login("presup1", "presup1");
 		
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");
-		accessControl.enterQueryDetails(loginIdFieldName1, loginId1);
-		clickOnButton("Ok");
+		
 		
 		clickOnSideTab("Nonconformance");
 		clickOnAccessControlTab("Nonconformance ");
-		waitTime(5);
+		
 		clickOnButton("Find");
 		waitTime(5);
-		nonConformance.clickOnNonConformanceExistingRow("Status", "WA", "ncListGridContainer");
 		
+		//nonConformance.clickOnNonConformanceExistingRow("NC Number","AX00000109", "ncListGridContainer");
+		clickOnTab("Identification");
+		waitTime(5);
 		nonConformance.isReadOnly("workOrder","Work Order");
-		nonConformance.isReadOnly("PO Number","ncPo");
+		//nonConformance.isReadOnly("PO Number","ncPo");
 		/*nonConformance.isReadOnly("PO Line Number","ncLn");
 		nonConformance.isReadOnly("","");
 		nonConformance.isReadOnly("","");
 		nonConformance.isReadOnly("","");
 		nonConformance.isReadOnly("","");
 		*/
+		logout();
+		login("ex12", "ex12");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Menu Item Access");
+		waitTime(10);
+		accessControl.clickOnExistingGridColumn("Security Group","PS_E","tab_identification");
 		
-		
-		
+		accessControl.selectDropdownMenuItemAccessValue("NC");
+		clickOnTab("Menu Item Access");
+		nonConformance.selectDropdownMenu("E");
+		clickOnButton("Default All");
+		clickOnButton("Save");
 		
 		
 		
