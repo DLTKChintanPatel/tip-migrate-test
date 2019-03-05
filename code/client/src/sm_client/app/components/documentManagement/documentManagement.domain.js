@@ -1,4 +1,4 @@
-// LINT_TAG 40B4E34EB154714DA6105B0357EF43C5ACB59BBF5E21BA191F18186D84F69E28
+// LINT_TAG B79019C37B59409B73F8FAFBBC2ED79199C29FB78CF44A41AED09D1F71047C67
 'use strict';
 import $log from 'hlog';
 
@@ -120,11 +120,13 @@ class DocumentManagementDomain {
     setDmData(data){
         this.dmData = data;
         this.copyDmData = angular.copy(data);
+        this.sortApprovals();
     }
 
     //for when only certain screens are updated and not all data is returned
     makeDmCopy(){
         this.copyDmData = angular.copy(this.dmData);
+        this.sortApprovals();
     }
 
     resetDmData(){
@@ -223,6 +225,13 @@ class DocumentManagementDomain {
 
     getScreenViewOnly(){
         return this.screenViewOnly;
+    }
+
+    sortApprovals(){
+        if(this.dmData && this.dmData.approvals){
+            this.dmData.approvals.sort((a,b) => (a.asmntOrder > b.asmntOrder) ? 1 : ((b.asmntOrder > a.asmntOrder) ? -1 : 0));
+            this.copyDmData.approvals.sort((a,b) => (a.asmntOrder > b.asmntOrder) ? 1 : ((b.asmntOrder > a.asmntOrder) ? -1 : 0));
+        }
     }
 
     static factory() {

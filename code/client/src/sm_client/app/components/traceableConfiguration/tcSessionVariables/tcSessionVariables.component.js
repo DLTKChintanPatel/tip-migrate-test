@@ -1,4 +1,4 @@
-// LINT_TAG 6F9CEC0B5F7120154964EE990A24B6BAA07C8C7738DB27E7751A50106445BBCF
+// LINT_TAG 8C373DF8EDCD3BF6F5ECF1A0ED772363595B8DE8A97FBE98EED70BEDCECC71A2
 'use strict';
 import template from './tcSessionVariables.html!text';
 import controller from './tcSessionVariables.controller';

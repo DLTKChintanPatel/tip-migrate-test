@@ -1,4 +1,4 @@
-// LINT_TAG CCD3FD61D752B93BA13722E55EB73284E7C16B3AB2938CFFF42D960B35B9C14
+// LINT_TAG F7599D0B7C0759E72CF66061639A4293A06AABBB84146813709981524CB79EA
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -19,14 +19,10 @@ class DmApprovalsController extends dmProcessController {
         this.disObsoleteBtn(false);
         this.dmApprovalsGridContainer = 'dmApprovalsGridContainer';
         //this.domain.setProcessEnabled(false);
-        this.setIsStatusViewOnly(true);
         this.todayDate = new Date();
         this.parentScope = $scope.$parent.$parent.vm;
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         this.defaultContacts = [];
-        if (this.userData.restrictSupplier) {
-            //this.getDefaultContacts();
-        }
         this.dmApprovalsgridCanEdit = false;
 
         if (this.vari) {
@@ -80,64 +76,20 @@ class DmApprovalsController extends dmProcessController {
         });
 
         let self = this;
-        $scope.$on('CA_RECORD_CHANGED', function () {
-            self.$state.go(self.stateName, {}, { "reload": self.stateName });
-            self.activate();
-        });
-
-        $scope.$on('DM_PROCESS_SAVE', () => {
-            this.process();
-        });
-
         this.activate();
     }
 
 
     activate() {
         super.activate();
-        // this.caData = this.domain.getCaData();
-        // this.caPwadmin = this.domain.getCaPwadmin();
-        // this.caRecord = this.caData.caResults;
-        // this.caData.descriptionText = "";
-        // this.curruntRevision = "";
-        // this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
-
-        // if ( this.caRecord ) {
-        //     this.loadCAApprovalsGrid();
-        //     this.commentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
-        // }
-        // this.addApprovalGrp = false;
-        //this.applyMenuItemAccess();
-        // if ( this.caRecord && this.caRecord.casn > 0 ) {
-        //     this.applyMenuItemAccess();
-        //     this.loadCommentMemoText();
-        //     super.lockCa( this.caRecord.casn );
-        // }
-       // if (this.domain.documentBean.dmsn) {
-            //this.loadDmApprovalsGrid();
-            // this.commentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
-        //}
-    }
-
-    setIsStatusViewOnly(disabled) {
-        this.isStatusViewOnly = disabled;
     }
 
     applyMenuItemAccess() {
-        // this.domain.userHasEditAccess = false;
-        // if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.PStsApprovals336, this.userData.menuAccessMap.CAtsApprovals336 ) ) {
-        //     if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.PStsApprovals336, this.userData.menuAccessMap.CAtsApprovals336 ) ) {
-        //         this.setIsStatusViewOnly( false );
-        //         this.domain.userHasEditAccess = true;
-        //     } else {
-        //         this.setIsStatusViewOnly( true );
-        //     }
-        // } else {
-        //     this.setIsStatusViewOnly( true );
-        //     this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_WA;
-        //     this.$state.go( 'error', { "data": this.warningMessage } );
-        // }
-        this.setIsStatusViewOnly(false);
+        if(this.userData.menuAccessMap.DMtsApprovals659.accessType === "E"){
+            this.isStatusViewOnly = false;
+        } else {
+            this.isStatusViewOnly = true;
+        }
     }
 
     getApprovalsGridConfig(vari) {
@@ -196,7 +148,7 @@ class DmApprovalsController extends dmProcessController {
             {
                 alignment: 'center',
                 dataField: 'presp',
-                caption: lang.RESPONSIBLE_APPRO
+                caption: lang.RESP_FOR_APPROVAL
             },
             {
                 alignment: 'center',
@@ -218,63 +170,13 @@ class DmApprovalsController extends dmProcessController {
         return columns;
     }
 
-    // loadDmApprovalsGrid() {
-    //     let param = {
-    //         "dmsn": this.domain.documentBean.dmsn,
-    //         "businessUnit": this.userData.businessUnit,
-    //     };
-    //     this.dmApprovalsGridData = this.dataService.getDmAppr(param)
-    //         .then(data => {
-    //             $log.info('Received: ', data);
-    //             if (data.message) {
-    //                 this.$state.go('error', { "data": data.message });
-    //             } else {
-    //                 this.dmApprovalsGridData = data.data.dmApprList;
-    //                 this.getCurruntRevision(this.dmApprovalsGridData);
-    //             }
-    //         });
-    // }
-
-    getCurruntRevision(data) {
-        let revisions = [];
-        for (let i = 0; i < data.length; i++) {
-            revisions.push(data[i].revision);
-        }
-        revisions.sort();
-        let result = revisions[revisions.length - 1];
-        this.curruntRevision = result;
-    }
-
-    getDefaultContacts() {
-        if (this.caRecord) {
-            let params = {
-                "supplier": this.caRecord.caSupplier,
-                "siteCode": this.caRecord.siteCode,
-                "businessUnit": this.caRecord.businessUnit
-            };
-            this.dataService.getSupplierDefaultContacts(params).then(data => {
-                if (data.data.message) {
-                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
-                    angular.element('#warningMessDmAppr').modal('show');
-                } else {
-                    if (data.data.contactList.length > 0) {
-                        this.defaultContacts[0] = data.data.contactList[0];
-                        if (data.data.contactList[1]) {
-                            this.defaultContacts[1] = data.data.contactList[1];
-                        }
-                    }
-                }
-            });
-        }
-    }
-
     addRequirement() {
         this.addApprovalGrp = true;
         openPersonApprovalGroupModal(this, "DM_APPROVALS");
     }
 
+    //add requirement click ok
     approvalGroupClickOk(newWhoResp) {
-        this.incrementOrd();
         let params = {
             "dmApprPk": 0,
             "dmsn": this.domain.documentBean.dmsn,
@@ -288,84 +190,87 @@ class DmApprovalsController extends dmProcessController {
             "isNew": true
 
         };
-        this.createApproval(params).then(data => {
-            let message = data.message;
-            if (message) {
-                if (message.indexOf("exception") >= 0) {
-                    this.warningMessage = message;
-                } else {
-                    this.warningMessage = this.vari[0][message];
-                }
-                angular.element('#warningMessDmAppr').modal('show');
+        this.saveOrUpdateDmAppr(params);
+    }
+
+    //mark not appli
+    yesMarkNotAppli() {
+        let params = {
+            "dmApprPk": this.selectedRowData.dmApprPk,
+            "dmsn": this.domain.documentBean.dmsn,
+            "docRev": this.domain.documentBean.docRev,
+            "approvedBy": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "datetimeAppr": this.dateToFrmtDate(this.todayDate),
+            "presp": this.selectedRowData.presp,
+            "asmntOrder": this.selectedRowData.asmntOrder,
+            "approvalStatus": 'N/A',
+            "isNew": false,
+
+        };
+        this.saveOrUpdateDmAppr(params);
+    }
+
+    //mark as approved
+    markAsApproved() {
+        let params = {
+            "dmApprPk": this.selectedRowData.dmApprPk,
+            "dmsn": this.domain.documentBean.dmsn,
+            "docRev": this.domain.documentBean.docRev,
+            "approvedBy": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "datetimeAppr": this.dateToFrmtDate(this.todayDate),
+            "presp": this.selectedRowData.presp,
+            "asmntOrder": this.selectedRowData.asmntOrder,
+            "approvalStatus": 'ACC',
+            "isNew": false
+        };
+        this.saveOrUpdateDmAppr(params);
+    }
+
+    saveOrUpdateDmAppr(params) {
+        this.dataService.saveOrUpdateDmAppr(params).then(data => {
+            if(data.data.message){
+
             } else {
-                angular.element('#findAssigneeModel').modal('hide');
-                this.dmApprovalsGridData = data.dmApprGroup;
-                // super.setHeaderInfo( this.caData.caResults, this.parentScope );
-                // this.$state.go( 'app.documentmanagement.dmapprovals', {}, { "reload": 'app.documentmanagement.dmapprovals' } );
+
             }
         });
     }
 
-    incrementOrd() {
-        let orders = [];
-        for (var i = 0; i < this.dmApprovalsGridData.length; i++) {
-            orders.push(this.dmApprovalsGridData[i].asmntOrder);
+    allowAddReq(){
+        let disable = false;
+        if(this.isStatusViewOnly){
+            disable = true;
         }
-        orders.sort();
-        let lastOrder = orders.slice(-1).pop();
-        this.nextOrder = lastOrder + 1;
+        if(this.domain.dmData.dmRecord.dmStatus != 'WA'){
+            disable = true;
+        }
+        if(this.domain.pwAdmin.alwApprGroupAdd != "T"){
+            disable = true;
+        }
+
+        return disable;
     }
 
-    createApproval(params) {
-        return this.dataService.saveOrUpdateDmAppr(params).then(result => result.data);
+    allowNotApplicable(){
+        let disable = false;
+        if(this.isStatusViewOnly){
+            disable = true;
+        }
+        if(this.domain.dmData.dmRecord.dmStatus != 'WA'){
+            disable = true;
+        }
+        if(this.domain.pwAdmin.apprOverride != "T"){
+            disable = true;
+        }
+
+        return disable;
     }
 
-    initDragging($gridElement, self) {
-        $gridElement.find('.myRow').draggable({
-            "cursor": "move",
-            "helper": 'clone',
-            "start": function (event, ui) {
-                var $originalRow = $(this),
-                    $clonedRow = ui.helper;
-                var $originalRowCells = $originalRow.children(),
-                    $clonedRowCells = $clonedRow.children();
-                for (var i = 0; i < $originalRowCells.length; i++) {
-                    $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
-                }
-                $clonedRow
-                    .width($originalRow.width())
-                    .addClass('drag-helper');
-            }
-        });
-        $gridElement.find('.myRow').droppable({
-            "drop": function (event, ui) {
-                let draggingRowKey = ui.draggable.data("keyValue");
-                let targetRowKey = $(event.target).data("keyValue");
-                let draggingIndex = null;
-                let targetIndex = null;
-                if ((draggingRowKey.revision == self.curruntRevision) && (targetRowKey.revision == self.curruntRevision)) {
-                    draggingIndex = self.dmApprovalsGridData.indexOf(draggingRowKey);
-                    targetIndex = self.dmApprovalsGridData.indexOf(targetRowKey);
-                    let draggingSequence = null;
-                    let targetSequence = null;
-                    draggingSequence = draggingRowKey.asmntOrder;
-                    targetSequence = targetRowKey.asmntOrder;
-                    var draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
-                    var moveTo = angular.copy(self.dmApprovalsGridData[targetIndex]);
-                    for (var dataIndex = 0; dataIndex < self.dmApprovalsGridData.length; dataIndex++) {
-                        if ((self.dmApprovalsGridData[dataIndex].asmntOrder > Math.min(targetSequence, draggingSequence)) && (self.dmApprovalsGridData[dataIndex].asmntOrder < Math.max(targetSequence, draggingSequence))) {
-                            self.dmApprovalsGridData[dataIndex].asmntOrder += draggingDirection;
-                        }
-                    }
-                    self.dmApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
-                    self.dmApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
-                    $gridElement.dxDataGrid("instance").refresh();
-                    $gridElement.dxDataGrid("instance").repaint();
-                    self.sortApprovals();
-                }
-            }
-        });
-    }
+
+
+    ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     markNotAppli() {
         if (this.selectedRowData.approvalStatus === 'N/A') {
@@ -377,75 +282,7 @@ class DmApprovalsController extends dmProcessController {
         }
     }
 
-    yesMarkNotAppli() {
-        console.log('asbshj');
-        let params = {
-            "dmApprPk": this.selectedRowData.dmApprPk,
-            "dmsn": this.domain.documentBean.dmsn,
-            "docRev": this.domain.documentBean.docRev,
-            "approvedBy": this.userData.loginId,
-            "businessUnit": this.userData.businessUnit,
-            "datetimeAppr": this.dateToFrmtDate(this.todayDate),
-            "presp": this.selectedRowData.presp,
-            "asmntOrder": this.selectedRowData.asmntOrder,
-            "approvalStatus": 'N/A',
-            "isNew": false
 
-        };
-        this.createApproval(params).then(data => {
-            let message = data.message;
-            if (message) {
-                if (message.indexOf("exception") >= 0) {
-                    this.warningMessage = message;
-                } else {
-                    this.warningMessage = this.vari[0][message];
-                }
-                angular.element('#warningMessDmAppr').modal('show');
-            } else {
-                angular.element('#infoMess').modal('hide');
-                this.dmApprovalsGridData = data.dmApprGroup;
-                if (data.dmDocument !== null) {
-                    this.domain.documentBean = data.dmDocument;
-                    if (this.domain.documentBean.dmStatus === 'WR') {
-                        this.$state.go("app.documentmanagement.dmrelease");
-                    } else if (this.domain.documentBean.dmStatus === 'REL') {
-                        this.$state.go("app.documentmanagement.dmrelease");
-                    }
-                }
-                // super.setHeaderInfo( this.caData.caResults, this.parentScope );
-                // this.$state.go( 'app.documentmanagement.dmapprovals', {}, { "reload": 'app.documentmanagement.dmapprovals' } );
-            }
-        });
-    }
-
-    markAsApprove() {
-        if (this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby) {
-            this.warningMessage = "This approval has already been marked.";
-            angular.element('#warningMessDmAppr').modal('show');
-        } else {
-            let params = {
-                "loginid": this.userData.loginId,
-                "businessUnit": this.userData.businessUnit,
-                "responsibleForAppr": this.selectedRowData.presp,
-                "moduleName": "CA"
-            };
-            this.validateApprovedGrp = this.dmApprovalsService.validateApprovedGrp(params)
-                .then(data => {
-                    $log.info('Received: ', data);
-                    if (data.message) {
-                        this.warningMessage = data.message;
-                        angular.element('#warningMessDmAppr').modal('show');
-                    } else {
-                        if (data.isValid == true) {
-                            this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.selectedRowData.presp + " ?";
-                            angular.element('#markAsApproval').modal('show');
-                        } else {
-                            angular.element('#changeApprovalModel').modal('show');
-                        }
-                    }
-                });
-        }
-    }
 
     changeAppr() {
         if (!this.ApprUserName && !this.ApprPassword) {
@@ -489,20 +326,8 @@ class DmApprovalsController extends dmProcessController {
     }
 
     yesMarkAsApproved() {
-        console.log('asbshj');
-        let params = {
-            "dmApprPk": this.selectedRowData.dmApprPk,
-            "dmsn": this.domain.documentBean.dmsn,
-            "docRev": this.domain.documentBean.docRev,
-            "approvedBy": this.userData.loginId,
-            "businessUnit": this.userData.businessUnit,
-            "datetimeAppr": this.dateToFrmtDate(this.todayDate),
-            "presp": this.selectedRowData.presp,
-            "asmntOrder": this.selectedRowData.asmntOrder,
-            "approvalStatus": 'ACC',
-            "isNew": false
-        };
-        this.createApproval(params).then(data => {
+
+        this.saveOrUpdateDmAppr(params).then(data => {
             let message = data.message;
             if (message) {
                 if (message.indexOf("exception") >= 0) {
@@ -528,19 +353,6 @@ class DmApprovalsController extends dmProcessController {
         });
     }
 
-    loadCommentMemoText() {
-        let descriptionMemoReqDto = {
-            "moduleType": "CA",
-            "rStatus": "A",
-            "mtsn": this.caRecord.approvalMtsn ? this.caRecord.approvalMtsn : 0,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.dmApprovalsService.getMemoText(descriptionMemoReqDto)
-            .then(data => {
-                this.caData.descriptionText = data.text;
-            });
-    }
-
     addMemoText() {
         this.updatecommentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
         angular.element('#approvalCommentsModel').modal('show');
@@ -564,52 +376,6 @@ class DmApprovalsController extends dmProcessController {
                 this.domain.setCaRecord(data.caRecord);
                 angular.element('#approvalCommentsModel').modal('hide');
             });
-    }
-
-    process() {
-        let approvedList = [];
-        for (let i = 0; i < this.dmApprovalsGridData.length; i++) {
-            approvedList.push(this.dmApprovalsGridData[i].datetimeAppr);
-        }
-        let count = 0;
-        for (let j = 0; j < approvedList.length; j++) {
-            if (approvedList[j] == null) {
-                count = count + 1;
-            }
-        }
-        if (count == 0) {
-            this.processToWFL();
-        }
-    }
-
-    processToWFL() {
-        let params = {
-            "nextState": 'WFL',
-            "currentState": this.caRecord.caStatus,
-            "casn": this.caRecord.casn,
-            "caType": this.caType.type,
-            "enableApprovalByLocateCode": this.caType.enableApprovalRelation == 'T' ? true : false,
-            "locateCode": this.caRecord.caLocation,
-            "businessUnit": this.userData.businessUnit,
-            "loginId": this.userData.loginId,
-            "isCreateApprovalGroup": false,
-            "isInternalUser": this.internalUser
-        };
-        this.processCa(params).then(data => {
-            let message = data.message;
-            if (message) {
-                if (message.indexOf("exception") >= 0) {
-                    this.warningMessage = message;
-                } else {
-                    this.warningMessage = this.vari[0][message];
-                }
-                angular.element('#warningMessDmAppr').modal('show');
-            } else {
-                this.caData.caResults = data.caRecord;
-                this.$state.go('app.correctiveaction.cafollowup', params);
-                super.setHeaderInfo(this.caData.caResults, this.parentScope);
-            }
-        });
     }
 
     saveCommentAttachments(attachmentGrp) {
@@ -721,7 +487,7 @@ class DmApprovalsController extends dmProcessController {
             "approvalStatus": 'REJ',
             "isNew": false
         };
-        this.createApproval(params).then(data => {
+        this.saveOrUpdateDmAppr(params).then(data => {
             let message = data.message;
             if (message) {
                 if (message.indexOf("exception") >= 0) {

@@ -1,4 +1,4 @@
-// LINT_TAG 6F84144EDDECE3DF0AD5306DB19D1954E2728FFA21C79FC28985363F096FE7F1
+// LINT_TAG E9C49B7D6B7AC1A5E4D45A8C3F1377B57CBFE72F5F750678B700D816B865B963
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
@@ -27,7 +27,6 @@ class dmProcessController extends documentManagementController {
         // for getting dmType
         this.dmTypeListGridConfig = this.getDmTypeListGridConfig();
         this.dmTypeListGridData = [];
-        this.findDmTypeCodes();
         this.inputElem = null;
 
         this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? false : true );
@@ -54,6 +53,7 @@ class dmProcessController extends documentManagementController {
             else{
                 this.dmTypeListGridData = data.data.dmTypeList;
                 this.isOKDisabled = (!this.dmTypeListGridData || (this.dmTypeListGridData.length == 0));
+                this.toggleCreate();
             }
         });
     }

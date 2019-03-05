@@ -1,4 +1,4 @@
-// LINT_TAG 4F5DE114887081A652D773C0AA2E373886618763701BF440B521DBB2288553C3
+// LINT_TAG 30F175EEC0010A7AC4418E388F08DCBE2D5D18AAC729792B03C4A60F980152C4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -899,7 +899,7 @@ class NonconformanceController extends ComponentController {
             pagePath = 'app.shopfloorexecution.sfenonconformance.sfe' + pageName;
         }
         if ( reloadPage ) {
-            this.$state.go( pagePath, params, { "reload": true } );
+            this.$state.go( pagePath, params, { "reload": pagePath } );
         } else {
             this.$state.go( pagePath, params );
         }

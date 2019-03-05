@@ -14,13 +14,15 @@
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
                 <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly"
-                    ng-click="vm.addMemoText()">{{vm.vari[0].AUDIT_TRIAL}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly"
+                    ng-click="">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.allowAddReq()"
                     ng-click="vm.addRequirement()">{{vm.vari[0].ADD_REQUIREMENT}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly"
+                <!-- <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly"
+                    ng-click="vm.sortReq()">{{vm.vari[0].SORT_REQUIREMENTS}}</button> -->
+                <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.allowNotApplicable()"
                     ng-click="vm.markNotAppli()">{{vm.vari[0].MARK_NOT_APPLICABLE}}</button>
                 <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly"
-                    ng-click="vm.markAsApprove()">{{vm.vari[0].MARK_AS_APPROVED}}</button>
+                    ng-click="vm.markAsApproved()">{{vm.vari[0].MARK_AS_APPROVED}}</button>
                 <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly"
                     ng-click="vm.markAsReject()">{{vm.vari[0].MARK_AS_REJECT}}</button>
                 <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly"

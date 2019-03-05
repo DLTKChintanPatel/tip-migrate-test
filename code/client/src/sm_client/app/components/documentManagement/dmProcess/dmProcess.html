@@ -7,11 +7,11 @@
 
     <div class="row">
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.toggleCreate()" ng-disabled="vm.allowCreate()">{{vm.vari[0].CREATE_DM}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.findDmTypeCodes()" ng-disabled="vm.allowCreate()">{{vm.vari[0].CREATE_DM}}</button>
             <!-- <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="">{{vm.vari[0].REASSIGN}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="" ng-click="">{{vm.vari[0].REVERSE}}</button> -->
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].OBOSOLETE}}" ng-disabled="vm.domain.obsoleteDis" ng-click="vm.showDmObosolete()">{{vm.vari[0].OBOSOLETE}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].UPDATE}}" ng-disabled="" ng-click="">{{vm.vari[0].UPDATE}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].UPDATE}}" ng-disabled="vm.updateDisable()" ng-click="vm.processDm()">{{vm.vari[0].UPDATE}}</button>
             <!-- <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIBE}}" ng-disabled="" ng-click="">{{vm.vari[0].SUBSCRIBE}}</button> -->
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.processDm()" ng-disabled="vm.processDisable()">{{vm.vari[0].PROCESS}}</button>
         </div>
