@@ -282,6 +282,7 @@
     <security:authentication-manager alias="authenticationManagerForRest">
         <security:authentication-provider ref="tipAuthenticationProvider" />
         <security:authentication-provider ref="samlAuthenticationProvider" />
+        <security:authentication-provider ref="jwtAuthenticationProvider" />
     </security:authentication-manager>
     
 <!--
@@ -309,6 +310,15 @@
         <property name="passwordParameter" value="j_password"/>
         <property name="postOnly" value="true"/>
     </bean>
+    
+    <bean id="jwtAuthenticationSuccessHandler" class="com.tiptech.tipqaweb.security.JwtAuthenticationSuccessHandler" />
+    
+    <bean id="jwtAuthenticationFilter" class="com.tiptech.tipqaweb.security.JwtAuthenticationFilter">
+        <property name="authenticationManager" ref="authenticationManagerForRest" />
+        <property name="authenticationSuccessHandler" ref="jwtAuthenticationSuccessHandler" />
+    </bean>
+    
+    <bean id="jwtAuthenticationProvider" class="com.tiptech.tipqaweb.security.JwtAuthenticationProvider"/>
         
     <!-- Unsecured pages -->
     <security:http security="none" pattern="/authorize"/>
@@ -317,7 +327,7 @@
     <!-- Rest authentication entry point configuration -->
     <security:http use-expressions="true" entry-point-ref="restServicesEntryPoint" authentication-manager-ref="authenticationManagerForRest">
         <security:csrf disabled="true"/>
-        <security:intercept-url pattern="/api/*/**" access="permitAll"/>
+        <security:intercept-url pattern="/api/**" access="permitAll"/>
         <security:intercept-url pattern="/views/home.html" access="permitAll"/>
         <security:intercept-url pattern="/views/login.html" access="permitAll"/>
         <security:intercept-url pattern="/sfe/home.html" access="permitAll"/>
@@ -341,7 +351,8 @@
 <!--        <security:intercept-url pattern="/nc/cleanup" access="permitAll"/>
         <security:intercept-url pattern="/Nonconformances/Unlock" access="permitAll"/>-->
         <security:intercept-url pattern="/**" access="isAuthenticated()"/>
-        <security:custom-filter ref="loginFilter" position="FORM_LOGIN_FILTER"/>
+        <!--<security:custom-filter ref="loginFilter" position="FORM_LOGIN_FILTER"/>-->
+        <security:custom-filter before="FORM_LOGIN_FILTER" ref="jwtAuthenticationFilter"/> 
         <security:custom-filter before="FIRST" ref="metadataGeneratorFilter"/>
         <security:custom-filter after="BASIC_AUTH_FILTER" ref="samlFilter"/>
         <security:access-denied-handler ref="myAuthenticationAccessDeniedHandler" />
