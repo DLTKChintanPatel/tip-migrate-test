@@ -1,4 +1,4 @@
-// LINT_TAG 3A08E6F9AFFC20A483B11B3E54BB84B6387A090821EF65E912690B09E07CE99D
+// LINT_TAG 240E7B6FE3C2167FEE5328FD2077E7C5AAEC2E619A4D677F458973DB8BDCE313
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -792,9 +792,13 @@ public class DMDocumentService {
                     response.setMessage("DM_DOCUMENT_IS_ALREADY_CHECKED_IN");
                     return response;
                 }
+                DmCreateAttachmentDTO saveDocumentDto = new DmCreateAttachmentDTO(req.getFilename(), req.getBusinessUnit(), "P", req.getAttachment());
+                dmDocument.setDmrsn(saveDmDocumentAttach(saveDocumentDto));
+                dmDocument.setFilename(req.getFilename());
                 dmDocument.setDateCheckedout(null);
                 dmDocument.setCheckedoutBy(null);
                 dmDocument.setDocPath(null);
+                dmDocument.setDateFileModifiedPrimary(now);
                 dmDocument.setDateCheckedin(now);
                 dmDocument.setCheckedinBy(req.getLoginId());
                 updateAging = true;
@@ -885,7 +889,7 @@ public class DMDocumentService {
         
         
         Date escDate = dateUtils.getCurrentDBDate();
-        if(escDelay > 0){
+        if(escDelay != null &&  escDelay > 0){
             escDate = nextDateInRange.calculateNextDate(escDate, escDelay, businessUnit);
         } else {
             escDate = null;
@@ -1145,6 +1149,41 @@ public class DMDocumentService {
                 
                 response.setDmDocument(dmDocument);
                 break;
+            case "REL":
+                //update function
+                
+                //validate Update
+                String validateRel = dmValidateRel(req, dmDocument);
+                if(!isNullorEmpty(validateRel)){
+                    response.setMessage(validateRel);
+                    return response;
+                }
+
+                //clear out release information
+                dmDocument.setRevSupersedesPreRev("F");
+                dmDocument.setDocReviewDate(null);
+                dmDocument.setVerifiedBy(null);
+                dmDocument.setDateVerified(null);
+                dmDocument.setDateReleased(null);
+                dmDocument.setIsVerified("F");
+
+                //set state back to We
+                dmDocument.setDmStatus("WE");
+                dmDocument.setRevision(dmDocument.getRevision() + 1);  
+                dmDocument.setWhoModified(userInfo.getLoginId());
+                dmDocument.setDateModified(dateUtils.getCurrentDBDate());
+                dmDocument.setNextEscDate(setDmEscDate("WE",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
+                
+                dmDocument.setDocRev(incrementDocRev(dmDocument.getDocRev()));
+      
+                //clear notifications
+                dmDocumentDAO.clearDmNotifications(null, dmDocument.getBusinessUnit(), dmDocument.getDmsn());
+
+                //save and add to hist
+                dmDocumentDAO.saveDmDocument(dmDocument);
+
+                response.setDmDocument(dmDocument);
+                break;
             default:
                 break;
         }
@@ -1154,8 +1193,14 @@ public class DMDocumentService {
             dmDocument.getWhoResp(), " ", dmDocument.getDocRev(),
             null, userInfo.getLoginId(), dmDocument.getBusinessUnit());
         
-        //process all child documents with same status if type parameter is set
-        if(dmDocument.getParentDocument().equals("T") && dmType.getEnableLinkedPc().equals("T")){
+        //by Pass process children
+        boolean byPassProcessChild = false;
+        if(!isNullorEmpty(req.getByPassUpdateChild()) && req.getByPassUpdateChild().equals("T")){
+            byPassProcessChild = true;
+        }
+        
+        //process all child documents with same status if type parameter is set 
+        if(dmDocument.getParentDocument().equals("T") && dmType.getEnableLinkedPc().equals("T") && !byPassProcessChild){
             List<DmChildDocsResponseDTO> failedProcessList = new ArrayList<>();
             List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(), dmDocument.getBusinessUnit());
             for(DmChildDocsResponseDTO child : childDocs) {
@@ -1227,6 +1272,42 @@ public class DMDocumentService {
         return response; 
      }
      
+     public String dmValidateRel(DmDocumentRequestDTO req, DmDocument dmDocument){
+        String response = null;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
+        if(dmDocument.getParentDocument().equals("T") && dmType.getEnableLinkedPc().equals("T")){
+            List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(), dmDocument.getBusinessUnit());
+            for(DmChildDocsResponseDTO child : childDocs){
+                if(child.getOwnedByParent().equals("T")){
+                    response = "UPDATE_OWNED_CHILD_DOCUMENTS_WARN";
+                    return response;
+                }
+            }
+        }
+        return response;
+     }
+     
+     private String incrementDocRev(String docRev){
+        String parts[] = docRev.split("");
+        String leading = "";
+        String trailing = "";
+        boolean trailingTrigger = false;
+        for(String aPart : parts){
+            boolean numeric = aPart.matches("-?\\d+(\\.\\d+)?");
+            if(numeric && !trailingTrigger){
+                leading = leading + aPart;
+            } else {
+                trailingTrigger = true;
+                trailing = trailing + aPart;
+            }
+        }
+        int lead = Integer.parseInt(leading);	
+        lead++;
+        String result = Integer.toString(lead) + trailing;
+        return result;
+     }
+     
      public List<DmChildDocsResponseDTO> dmWrValidation(DmDocumentRequestDTO req, DmDocument dmDocument) {
          List<DmChildDocsResponseDTO> response = new ArrayList<>();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
@@ -1260,11 +1341,13 @@ public class DMDocumentService {
         for(DmTypeToCatRel typeTemp : typeToCat){
             catTypes.add(typeTemp.getDmCategory());
         }
-        List<DmCatToAprovals> catToApprovals = dmApprDAO.getDmApprToCat(businessUnits, catTypes);
-        for(DmCatToAprovals typeTemp : catToApprovals){
-            if(typeTemp.getApprovals().equals("T")){
-                DmAppr tempAppr = new DmAppr( dmsn, typeTemp.getApprovalGroup(), docRev, typeTemp.getAsmntOrder(), businessUnit);
-                dmApprGroup.add(tempAppr);
+        if(catTypes.size() > 0){
+            List<DmCatToAprovals> catToApprovals = dmApprDAO.getDmApprToCat(businessUnits, catTypes);
+            for(DmCatToAprovals typeTemp : catToApprovals){
+                if(typeTemp.getApprovals().equals("T")){
+                    DmAppr tempAppr = new DmAppr( dmsn, typeTemp.getApprovalGroup(), docRev, typeTemp.getAsmntOrder(), businessUnit);
+                    dmApprGroup.add(tempAppr);
+                }
             }
         }
         
@@ -1487,5 +1570,5 @@ public class DMDocumentService {
         }
         return response;
     }
-
+    
 }
