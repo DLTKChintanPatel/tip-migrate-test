@@ -1,7 +1,8 @@
-// LINT_TAG 54A866A970BC3820837FD6A3DB0305F314BE88E538FE010715802DC41FF89B5A
+// LINT_TAG 6F593771B47D46E640AA80ABCCF71A5F1A0C8F9C54D46ECF93943E1396ABCD6B
 'use strict';
 import $log from 'hlog';
-import dmProcessController from '../../dmProcess.controller';
+//import dmProcessController from '../../dmProcess.controller';
+import dmEvaluationController from '../dmEvaluation.controller';
 import GridController from './../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,9 +13,9 @@ import {
 
 import {openCauseCodeFindForm} from '../../../../common/causeCodeFindForm/causeCodeFindForm.controller';
 import {openPartNumberFindForm} from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
-class DmAssociatedPartNumbersController extends dmProcessController {
-    constructor(dmAssociatedPartNumbersService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
-        super(dmAssociatedPartNumbersService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $location, $timeout);
+class DmAssociatedPartNumbersController extends dmEvaluationController {
+    constructor(dmAssociatedPartNumbersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
+        super(dmAssociatedPartNumbersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $location, $timeout);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

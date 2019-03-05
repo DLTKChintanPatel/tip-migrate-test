@@ -1,4 +1,4 @@
-// LINT_TAG 9F1347236EF5A83F074CC24F53B1A6DE048B1FFCDF02885CFBA8EC7C640B5A5E
+// LINT_TAG BE5BD0CC660F29A9E060F54C5C1981416DC34E3D216CA3CFD0A3DD0ACC3B4A03
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -6,11 +6,11 @@ import GridController from '../../../grid/grid.controller';
 import { getToolBarConfig, initGridStateStoring, getGridInstance } from '../../../grid/grid.controller';
 
 class dmActionHistoryController extends dmProcessController {
-    constructor ( dmActionHistoryService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
-        super( dmActionHistoryService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout );
+    constructor (dmActionHistoryService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
+        super( 'dmActionHistory', dmActionHistoryService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout );
         super.activate();
         this.stateName = $state.current.name;
-        this.domain = documentManagementdomain;
+        this.domain = dmprocessdomain;
         this.ncActionHistoryService = dmActionHistoryService;
         this.warningMessage = "";
         this.$scope = $scope;

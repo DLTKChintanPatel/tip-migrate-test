@@ -1,23 +1,26 @@
-// LINT_TAG E9C49B7D6B7AC1A5E4D45A8C3F1377B57CBFE72F5F750678B700D816B865B963
+// LINT_TAG C7E08ACFAEB996472F45CC4657D14C936B7160EA82957EF6D9F25BEED75AC376
 'use strict';
 import $log from 'hlog';
-import documentManagementController from '../documentManagement.controller';
+//import documentManagementController from '../documentManagement.controller';
+import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridDoubleClick, initGridStateStoring  } from '../../grid/grid.controller';
 import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 
-class dmProcessController extends documentManagementController {
-    constructor(dmProcessService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http) {
-        super('dmProcess', dataService, documentManagementdomain, dmProcessService, $state, $stateParams, $q, $scope, $compile, $timeout, $location, messageDialogBoxService, $http);
+class dmProcessController extends ComponentController {
+    constructor(name, dmProcessService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http) {
+        super( name, dataService, $state, $q, $scope );
         this.dmProcessService = dmProcessService;
-        this.domain = documentManagementdomain;
+        this.domain = dmprocessdomain;
         this.dataService = dataService;
         this.$compile = $compile;
         this.$state = $state;
         this.Scope = $scope;
         this.timeout = $timeout;
         this.name = name;
+        this.vari = this.dataService.returnLanguage();
+        this.userData = this.dataService.getUser().getUserData();
         this.yesAction = () => { angular.element('#warningMessYesNoDm').modal('hide'); };
         this.noAction = () => { angular.element('#warningMessYesNoDm').modal('hide'); };
         this.okAction = () => { angular.element('#warningMessDm').modal('hide'); };

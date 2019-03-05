@@ -1,4 +1,4 @@
-// LINT_TAG 42DC857C88D148C2155064AF32ADDBAEE0A424096E777412B073EF7AF5D7ADF
+// LINT_TAG 72C73763F1AA0F45DBBCE124A0A295CC565EF0FE573B403947A029DB2379EC90
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
 
 class DmEvaluationController extends dmProcessController {
-    constructor(dmEvaluationService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout, shopfloorexecutiondomain, $window) {
-        super(dmEvaluationService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout);
+    constructor(dmEvaluationService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, shopfloorexecutiondomain, $window) {
+        super('dmEvaluation', dmEvaluationService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout);
 
         this.scope = $scope;
         this.location = $location;
@@ -20,7 +20,7 @@ class DmEvaluationController extends dmProcessController {
         //this.parentScope = $scope.$parent.$parent;
         let self = this;
         this.timeout = $timeout;
-        this.name = name;
+        //this.name = name;
         this.fromState = $stateParams.fromState;
         //this.dmListService = dmListService;
         this.dmListGridContainer = 'dmListGridContainer';

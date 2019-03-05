@@ -1,4 +1,4 @@
-// LINT_TAG 9DCDE06DD961A4E49ABD7A3EC7D12031FE29AFB2DE346E0B1327775B9823417E
+// LINT_TAG C0A57B4687AEEFD2B023E35522331185D57AF1018FC099E199B96CC2E75E8F25
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -10,20 +10,20 @@ import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.cont
 import { openCorrectiveActionFindForm } from '../../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
 
 class dmReleaseController extends dmProcessController {
-    constructor(dmReleaseService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
-        super(dmReleaseService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout);
+    constructor(dmReleaseService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
+        super('dmRelease',dmReleaseService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout);
         this.stateName = $state.current.name;
         this.$stateParams = $stateParams;
-        this.domain = documentManagementdomain;
+        this.domain = dmprocessdomain;
         this.saveDataDisable = false;
         this.ncScope = $scope;
         this.disObsoleteBtn(false);
         this.dmReleaseService = dmReleaseService;
-        if (this.domain.getSiStateData()) {
-            this.siState = this.domain.getSiStateData();
-        } else {
-            this.siState = this.$state.previousState.name;
-        }
+        // if (this.domain.getSiStateData()) {
+        //     this.siState = this.domain.getSiStateData();
+        // } else {
+        //     this.siState = this.$state.previousState.name;
+        // }
 
         this.lookUp = {};
         this.todayDate = new Date();
@@ -137,7 +137,7 @@ class dmReleaseController extends dmProcessController {
 
     loadData(self) {
         self.dataLoading = true;
-        if (this.domain.documentBean.dmStatus === 'OBS') {
+        if (this.domain.dmData.dmRecord.dmStatus === 'OBS') {
             this.isStatusViewOnly = true;
             this.domain.setProcessEnabled(true);
         }
@@ -356,15 +356,15 @@ class dmReleaseController extends dmProcessController {
         return deferred.promise;
     }
 
-    checkFromState() {
-        if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.$state.go('app.sourceinspection.sourceresults');
-        } else if (this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate") {
-            this.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate');
-        } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
-        }
-    }
+    // checkFromState() {
+    //     if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
+    //         this.$state.go('app.sourceinspection.sourceresults');
+    //     } else if (this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate") {
+    //         this.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate');
+    //     } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
+    //         this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
+    //     }
+    // }
 
     processToNextNcStatus() {
         let self = this;

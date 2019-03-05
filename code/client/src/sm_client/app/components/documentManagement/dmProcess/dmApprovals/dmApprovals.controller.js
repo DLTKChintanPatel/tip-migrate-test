@@ -1,4 +1,4 @@
-// LINT_TAG F7599D0B7C0759E72CF66061639A4293A06AABBB84146813709981524CB79EA
+// LINT_TAG B982BC4BF924BEC09F53B623DE672E3DD7086065679B7D3B32A358DB567310FB
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -7,8 +7,8 @@ import { getGridInstance } from '../../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class DmApprovalsController extends dmProcessController {
-    constructor(dmApprovalsService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
-        super(dmApprovalsService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout);
+    constructor( dmApprovalsService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
+        super( 'dmApprovals', dmApprovalsService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout);
         this.scope = $scope;
         this.stateName = $state.current.name;
         this.location = $location;
@@ -89,7 +89,7 @@ class DmApprovalsController extends dmProcessController {
             this.isStatusViewOnly = false;
         } else {
             this.isStatusViewOnly = true;
-        }
+    }
     }
 
     getApprovalsGridConfig(vari) {
@@ -191,9 +191,9 @@ class DmApprovalsController extends dmProcessController {
 
         };
         this.saveOrUpdateDmAppr(params);
-    }
+                }
 
-    //mark not appli
+                // super.setHeaderInfo( this.caData.caResults, this.parentScope );
     yesMarkNotAppli() {
         let params = {
             "dmApprPk": this.selectedRowData.dmApprPk,
@@ -211,7 +211,7 @@ class DmApprovalsController extends dmProcessController {
         this.saveOrUpdateDmAppr(params);
     }
 
-    //mark as approved
+                // this.$state.go( 'app.documentmanagement.dmapprovals', {}, { "reload": 'app.documentmanagement.dmapprovals' } );
     markAsApproved() {
         let params = {
             "dmApprPk": this.selectedRowData.dmApprPk,
@@ -226,7 +226,7 @@ class DmApprovalsController extends dmProcessController {
             "isNew": false
         };
         this.saveOrUpdateDmAppr(params);
-    }
+            }
 
     saveOrUpdateDmAppr(params) {
         this.dataService.saveOrUpdateDmAppr(params).then(data => {
@@ -245,7 +245,7 @@ class DmApprovalsController extends dmProcessController {
         }
         if(this.domain.dmData.dmRecord.dmStatus != 'WA'){
             disable = true;
-        }
+    }
         if(this.domain.pwAdmin.alwApprGroupAdd != "T"){
             disable = true;
         }
@@ -257,16 +257,16 @@ class DmApprovalsController extends dmProcessController {
         let disable = false;
         if(this.isStatusViewOnly){
             disable = true;
-        }
+                }
         if(this.domain.dmData.dmRecord.dmStatus != 'WA'){
             disable = true;
-        }
+            }
         if(this.domain.pwAdmin.apprOverride != "T"){
             disable = true;
-        }
+                        }
 
         return disable;
-    }
+                    }
 
 
 

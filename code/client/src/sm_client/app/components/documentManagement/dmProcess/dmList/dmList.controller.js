@@ -1,4 +1,4 @@
-// LINT_TAG A48F9361389B683D2A390189ED1740A357EE54AD6F7E772576D43D53F64D2062
+// LINT_TAG 7390346DC220DDB29A524BD4F66602BE605EF4F34EF0BA4D288AD5FA85B41FFB
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -6,12 +6,12 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
 
 class dmListController extends dmProcessController {
-    constructor(dmListService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
-        super(dmListService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout);
+    constructor(dmListService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
+        super('dmList', dmListService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout);
         this.dmListGridContainer = 'dmListGridContainer';
         this.dmListGenericName = this.enums.DOCUMENT_MANAGMENT_LIST_GENERIC_NAME;
         this.dmListService = dmListService;
-        this.domain = documentManagementdomain;
+        this.domain = dmprocessdomain;
         this.qyeryButton = false;
         this.disObsoleteBtn(true);
 
@@ -26,7 +26,6 @@ class dmListController extends dmProcessController {
         };
 
         this.dmListGridData = this.domain.dmResults;
-
         let self = this;
         if (this.vari) {
             this.dmListGridConfig = this.listGetGridConfig(this);
