@@ -1,4 +1,6 @@
 package scenarios.Nonconformance;
+import org.openqa.selenium.By;
+
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
@@ -10,6 +12,8 @@ public class SM_REQN_1651 extends ApplicationKeywords {
 	AccessControl accessControl;
 	Login_Logout login_logout;
 	Nonconformance nonConformance;
+	
+	private static final String quantity = "Quantity#xpath=//tr[contains(@class,'dx-data-row')]";
 	public SM_REQN_1651(BaseClass obj) {
 		super(obj);
 		this.obj = obj;
@@ -25,13 +29,38 @@ public class SM_REQN_1651 extends ApplicationKeywords {
 		clickOnAccessControlTab("LogIn Id");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
+		
+		
+	//	String txt_Lot=retrieve("Lot ");
+	//	String txt_LotValue=retrieve("Lot_Value");
+		
 		clickOnSideTab("Nonconformance");
 		clickOnTab("Nonconformance");
 		clickOnConfigurationButton("New", "ncPageContainer");
 		nonConformance.clickOnNonconformanceExistingRow("NC Type", "VR", "NcTypeSelect");
-		
-	
-		if (login_logout.testFailure || accessControl.testFailure || nonConformance.testFailure) {
+		nonConformance.clickOnButton("Ok");
+
+		//nonConformance.enterText(txt_Lot, txt_LotValue);
+		nonConformance.enterText("Lot", "1");
+		//input[@id='ncDrawNum']
+		nonConformance.enterText("Drawing Number", "10");
+
+		clickOnConfigurationButton("Save","ncPageContainer");
+		waitTime(5);
+		nonConformance.clickOnSaveButton("Save");
+		waitTime(5);	
+		typeIn(quantity, "1");
+       // nonConformance.enterDatainTextField("lineQty", "1");
+		nonConformance.selectDropdownValueinNonconformance("disposition","MRB - mrb");	
+		clickOnConfigurationButton("Save", "ncPageContainer");
+		waitTime(5);
+        clickOnButton("Process");
+        clickOnButton("Process");      
+        nonConformance.enterDatainTextField("causeDescription", "Editable");
+		clickOnConfigurationButton("Save", "ncPageContainer");
+		nonConformance.verifyUserCanEditinWPDStatus("Status","WCA");
+		nonConformance.verifyEditfielddata("causeDescription", "Editable");	
+		if ( accessControl.testFailure || nonConformance.testFailure) {
 			this.testFailure = true;
 		}
 }
@@ -73,3 +102,5 @@ public class SM_REQN_1651 extends ApplicationKeywords {
 	
 	
 }
+
+

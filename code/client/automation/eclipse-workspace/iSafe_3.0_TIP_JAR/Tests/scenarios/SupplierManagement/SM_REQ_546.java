@@ -40,14 +40,15 @@ public class SM_REQ_546 extends ApplicationKeywords {
 		clickOnAccessControlTab("Supplier Master");
 		waitTime(20);
 		clickOnButton("Find");
-		waitLoadingSpinExist();
+	//	waitLoadingSpinExist();
 		clickOnTab("Part Status");
 		supplierManagement.navigatedTabCheck("Part Status");
+		supplierManagement.deleteDetailsinGrid();
 		partstatus.manipulation();
 		accessControl.enterQueryDetailsofProjectAccess("Part Number", "MBUTESTPART");
 		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("partNumberQuery","Ok");
-		supplierManagement.addDropdownandsupplierstatus("APPROVED","Supplier Status","Part Number","SMPartStatusParentId", "MBUTESTPART");
+		supplierManagement.addDropdownandsupplierstatus("Approved","Supplier Status","Part Number","SMPartStatusParentId", "MBUTESTPART");
 		waitTime(3);
 		supplierManagement.addDropdownandsupplierstatus("AM1", "Host Organization","Part Number","SMPartStatusParentId", "MBUTESTPART");
 		supplierManagement.saveButton();
