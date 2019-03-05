@@ -1,4 +1,4 @@
-// LINT_TAG E4074E26D43D47446A337A2E9C40A8121DAB2DEEAE9F408EA67A1C3FF24ED9C
+// LINT_TAG 1AB107F40984730B55CA81135E436C357BDD32A374C62337D7ECA1E7D2E1DE41
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqaweb.security.model.JwtAuthenticationToken;
 import com.tiptech.tipqaweb.security.model.JwtUserDetails;
 import com.tiptech.tipqaweb.security.model.JwtUser;
 import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.authentication.dao.AbstractUserDetailsAuthenticationProvider;
 import org.springframework.security.core.AuthenticationException;
@@ -22,6 +23,7 @@ import org.springframework.stereotype.Component;
 @Component(value = "JwtAuthenticationProvider")
 public class JwtAuthenticationProvider extends AbstractUserDetailsAuthenticationProvider {
     
+    @Autowired
     private JwtUtil jwtUtil;
 
     @Override
