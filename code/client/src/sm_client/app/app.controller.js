@@ -1846,6 +1846,12 @@ class AppController extends ComponentController {
                                         "name": lang.TRACEABLE_BOM,
                                         "url": "app.traceablebom.traceablebomquery",
                                         "accessType": this.userData.menuAccessMap.SNfrmSnBOM20 ? this.userData.menuAccessMap.SNfrmSnBOM20.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('SNfrmSnSessionVars5'),
+                                        "name": lang.SESSION_VARIABLES,
+                                        "url": "app.tcsessionvariables",
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnSessionVars5 ? this.userData.menuAccessMap.SNfrmSnSessionVars5.accessType : "N"
                                     }
                                 ]
                             }

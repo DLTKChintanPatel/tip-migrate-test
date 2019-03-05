@@ -52,6 +52,7 @@ import './fai/fai';
 import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
 import './documentViewer/documentViewer';
 import './traceableConfiguration/traceableConfiguration';
+import tcSessionVariables from './traceableConfiguration/tcSessionVariables/tcSessionVariables';
 import './masterData/masterData';
 import './operationToCommonRelation/operationToCommonRelation';
 import './partGroupToCommonRelation/partGroupToCommonRelation';
@@ -287,6 +288,7 @@ export default angular.module( 'app.components', [
     'app.gtprocess',
     'workordertraveller',
     'app.massdocreassignment',
-    'app.configurationInterface'
+    'app.configurationInterface',
+    tcSessionVariables.name
 ] )
     .controller( 'ComponentController', ComponentController );
