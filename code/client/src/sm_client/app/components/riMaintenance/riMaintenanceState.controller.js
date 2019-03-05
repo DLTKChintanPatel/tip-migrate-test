@@ -1,4 +1,4 @@
-// LINT_TAG B0BC2CF77CF69447CD9AA4AC149D31728CE4B2342D789BA65A8932E0CEF835DE
+// LINT_TAG 984406C2A1E0BAF56EC2B9CA931C5DCAC903CD07B8F382C9B0ED5870BD4E2A43
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller'
@@ -38,6 +38,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
         this.scope = $scope;
         this.timeout = $timeout;
         this.$compile = $compile;
+        this.$state = $state;
         this.RIPurchasingDetailsGridContainer = this.enums.RI_PURCHASING_DETAILS_GRID_CONTAINER;
         this.inspectionTypeList = ['F', 'L', 'P', 'E'];
         this.keyDataGridContainer = this.enums.RI_MODIFY_KEY_DATA_GRID_CONTAINER;
@@ -217,6 +218,45 @@ class RiMaintenanceStateController extends RiMaintenanceController {
         //     }
         // });
         // this.segmentScope.$broadcast('SAVE_RI_MAINTENANCE_CHANGES');
+    }
+
+    deleteRecord() {
+        if (!this.domain.recordIsEdited && !this.domain.subrecordIsEdited) {
+            let params = {
+                risn: this.domain.currentSelectedRI.risn,
+                businessUnit: this.userData.businessUnit
+            };
+            this.riMaintenanceService.deleteRiRecord(params).then(data => {
+                if(data.message) {
+                    let message = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let visibleIndex = this.domain.currentRiMaintenanceGridResults.indexOf(this.domain.currentSelectedRI);
+                    let index = this.domain.riMaintenanceListData.indexOf(this.domain.currentSelectedRI);
+                    if(index != -1) {
+                        this.domain.riMaintenanceListData.splice(index, 1);
+                        if(visibleIndex != -1) {
+                            if(this.$state.current.name.indexOf('list') == -1) {
+                                this.domain.currentRiMaintenanceGridResults.splice(visibleIndex, 1);
+                            }
+                        } else {
+                            visibleIndex = this.domain.currentRIIndex;
+                        }
+                        if(visibleIndex > 0) {
+                            visibleIndex -= 1;
+                            this.domain.currentRIIndex = visibleIndex;
+                            this.setRecord(this.domain.currentRiMaintenanceGridResults[visibleIndex]);
+                        } else if(visibleIndex == 0) {
+                            if(this.$state.current.name.indexOf('list') == -1) {
+                                this.setRecord(this.domain.currentRiMaintenanceGridResults[1]);
+                            } else {
+                                this.setRecord(this.domain.currentRiMaintenanceGridResults[0]);
+                            }
+                        }
+                    }
+                }
+            });
+        }
     }
 
     focusIdentificationField(id) {

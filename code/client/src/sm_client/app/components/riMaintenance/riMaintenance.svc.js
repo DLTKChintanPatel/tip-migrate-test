@@ -1,4 +1,4 @@
-// LINT_TAG 961217272D5E262E6E296A2475A8420032220F631250670F6E7C391F821CB2C4
+// LINT_TAG D64B6F6F9FF1F3A0A3DEB22A445353A1ECE03361CD77C47E4CACF565C10C1C80
 'use strict';
 
 class ReceivingInspectionService {
@@ -32,6 +32,10 @@ class ReceivingInspectionService {
 
     getRIIdent(params) {
         return this.dataService.getRIIdent(params).then(result => result.data);
+    }
+
+    deleteRiRecord(params) {
+        return this.dataService.deleteRiRecord(params).then(result => result.data);
     }
 
     riGetRiFirstArticle(params) {

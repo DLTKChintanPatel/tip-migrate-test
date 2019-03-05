@@ -1,4 +1,4 @@
-// LINT_TAG 1CA15A23AB77F3F98F586CFE23BA96D6F63DA0319D3576B9655220CB48E33546
+// LINT_TAG B6CCCCB7A547D403813744D3E8E8F37764F5BA39285FE84A86CA53DD718FCB52
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4976,6 +4976,10 @@ class DataService {
 
     getRIIdent(params) {
         return this.doPut("ri/getRiIdentRecord", params);
+    }
+
+    deleteRiRecord(params) {
+        return this.doPut("ri/deleteRiRecord", params);
     }
 
     saveRITransactList(params) {
