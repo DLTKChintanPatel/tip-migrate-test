@@ -9476,3 +9476,12 @@ CHILD_DOCS_NOT_READY_FOR_RELEASE = The Following associated Child Documents: (%1
 REQUIRE_THESE_FIELDS_TO_BE_FILLED_IN_BEFORE_PROCESSING_FROM_EVALUATION_IS_ALLOWED = Require these fields to be filled in before processing from Evaluation is Allowed
 ALL_RECORDS_MUST_BE_APPROVED = All records must be marked as approved or NA before processing
 FAILED_TO_PROCESS_CHILD_DOCS = The Following associated Child Documents: (%1%) failed to process.ALL_RECORDS_MUST_BE_APPROVED = All records must be marked as approved or NA before processing
+ENABLE_SESSION_VARIABLES = Enable Session Variables
+CONFIRM_SESSION_VARIABLES_USE = Confirm Session Variables Use
+WHEN_PROCESSING_AN_SN_RECORD_INSTEAD_OF_PROMPTING_USE_THE_FOLLOWING = When processing an SN record, instead of prompting, use the following
+DEFAULT_OPERATION_CODE_FOR_A_NEW_TRACEABLE_CONFIGURATION = Default Operation Code for a new Traceable Configuration
+UPDATE_SESSION_VARIABLES = Update Session Variables
+SESSION_VARIABLES_SUCCESSFULLY_UPDATED = Session Variables successfully updated.
+ACCESS_DENIED_BY_BROWSER_TO_LOAD_SESSION_DATA = Access Denied by Browser to Load Session Data.
+UPDATING_SESSION_VARIABLES_FAILED_DUE_TO_INSUFFICIENT_BROWSER_MEMORY = Updating Session Variables failed due to insufficient browser memory.
+UPDATING_SESSION_VARIABLES_FAILED = Updating Session Variables failed.
