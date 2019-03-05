@@ -1,4 +1,4 @@
-// LINT_TAG 76A6DE53C9197EF6F2A32BBE238998240ED123402A88317496303184E690DF8F
+// LINT_TAG B587F73FE4550F362D1970F93E5CFB211292A75D920439089726C23129CB3555
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -461,15 +461,15 @@ class ReassigneeFindFormController {
         if (assigneeRowData) {
             if (this.searchBy == "apprGroup" && assigneeRowData.apprGrp ) {
                 this.newWhoResp = assigneeRowData.apprGrp;
-                angular.element('#reassignModel').modal('show');
+                //angular.element('#reassignModel').modal('show');
                 this.validateAssignee();
-                return;
+                //return;
             }
             else {
                 this.newWhoResp = assigneeRowData.loginId;
-                angular.element('#reassignModel').modal('show');
+               // angular.element('#reassignModel').modal('show');
                 this.validateAssignee();
-                return;
+                //return;
             }
             $("#newAssigneeId").css("border-color", "");
             this.errorShow = false
@@ -539,6 +539,7 @@ class ReassigneeFindFormController {
     reassign() {
         switch (fromModuleScreen) {
             case "NC":
+            case "NC_APPROVALS":
                 parentScope.reassignNc(this.newWhoResp);    
                 break;
             case "NC_TYPE_FIELD":
@@ -552,6 +553,7 @@ class ReassigneeFindFormController {
                 break;
             case "SI":
                 parentScope.reassignSi(this.newWhoResp);
+                break;
             case "DM_CATEGORY_APPROVALS_NOTIFICATION":
                 parentScope.reassignPersonGroup(this.newWhoResp);
                 break;

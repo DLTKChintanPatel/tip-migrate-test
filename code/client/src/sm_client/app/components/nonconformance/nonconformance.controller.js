@@ -1,4 +1,4 @@
-// LINT_TAG 9846025B48E2E01861E1289A29B8630CEE4243289259416CD9743F808A9429EA
+// LINT_TAG 92C601AB468886D56B951DAC7DEAA180E52BC8B1FDF96CA3B98F04CD1D038E1B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -498,7 +498,7 @@ class NonconformanceController extends ComponentController {
             this.domain.isNcCreating = false;
             this.domain.isNcCreateInit = false;
             this.setRecord( this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope );
-            this.scope.$broadcast( 'NC_RECORD_CHANGED' );
+            this.ncscope.$broadcast( 'NC_RECORD_CHANGED' );
         } else {
             this.domain.clear();
             this.domain.isNcUpdating = false;
@@ -949,7 +949,7 @@ class NonconformanceController extends ComponentController {
                     this.domain.ncData.ncRecord = data.data.ncRecord;
                     this.setHeaderInfo( data.data.ncRecord, this );
                     this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.data.ncRecord.ncWhoResp;
-                    this.scope.$broadcast( 'NC_RECORD_CHANGED' );
+                    this.ncscope.$broadcast( 'NC_RECORD_CHANGED' );
                 }
             } );
         } else {
