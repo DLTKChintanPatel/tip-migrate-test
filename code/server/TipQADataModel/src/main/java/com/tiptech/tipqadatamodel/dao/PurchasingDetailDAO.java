@@ -1,4 +1,4 @@
-// LINT_TAG BD1EA85E5A8F0C7BD923E39E1E170E26CACF263E49D03262A42697992E594D03
+// LINT_TAG CE451BB2318D4CA9594359BFDE7ADEFB7A05A21D266DD37C5BC3B67E37296FA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -230,15 +230,15 @@ public class PurchasingDetailDAO extends BaseDAO {
         }
 
         if (request.getDateScheduled() != null) {
-            sql.append("and RIS.SCHEDULE_DATE = :dateScheduled ");
+            sql.append("and CAST(RIS.SCHEDULE_DATE AS DATE) = CAST(:dateScheduled AS DATE) ");
         }
 
         if (request.getDateOriginallyPromised() != null) {
-            sql.append("and RIS.DATE_ORG_PROMISED = :datePromised ");
+            sql.append("and CAST(RIS.DATE_ORG_PROMISED AS DATE) = CAST(:datePromised AS DATE) ");
         }
 
         if (request.getDateProcessed() != null) {
-            sql.append("and RI.PROCESS_DATE = :dateProcessed ");
+            sql.append("and CAST(RI.PROCESS_DATE AS DATE) = CAST(:dateProcessed AS DATE) ");
         }
 
         if (!StringHelper.isNullorEmpty(request.getPartGroup())) {
@@ -282,7 +282,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         }
 
         if (request.getDateMrpNeeded() != null) {
-            sql.append("and RIS.DATE_MRP_NEEDED = :dateMrpNeeded ");
+            sql.append("and CAST(RIS.DATE_MRP_NEEDED AS DATE) = CAST(:dateMrpNeeded AS DATE) ");
         }
 
         logger.debug(sql.toString());
