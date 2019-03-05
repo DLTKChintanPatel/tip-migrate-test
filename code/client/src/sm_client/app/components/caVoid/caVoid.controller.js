@@ -1,4 +1,4 @@
-// LINT_TAG 38143EA8EB86024B968EA89423ACF0FFAD3C3BEF33488D7911E911046B50E829
+// LINT_TAG BFF741F8F01C2EFA9F49D94B2AAE7DEEF2A058811D50DBE5EED890E0DCB09062
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -53,7 +53,7 @@ class CaVoidController extends ComponentController {
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.cavoid.' + pageName;
         if (reloadPage) {
-            this.$state.go(pagePath, params, { "reload": true });
+            this.$state.go(pagePath, params, { "reload": pagePath });
         } else {
             this.$state.go(pagePath, params);
         }
