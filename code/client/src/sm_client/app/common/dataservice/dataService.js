@@ -1,4 +1,4 @@
-// LINT_TAG 1CA15A23AB77F3F98F586CFE23BA96D6F63DA0319D3576B9655220CB48E33546
+// LINT_TAG 99A7D02A038546699B49EB298150371B5E67ECEA7E6610E1683481986BE4DB89
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3777,6 +3777,10 @@ class DataService {
     //Traceable Configuration
     getTraceableConfigList(params) {
         return this.doPut('tc/list', params);
+    }
+
+    queryTraceableList(params) {
+        return this.doPut('tc/queryTcList', params);
     }
 
     getTraceableConfig(params) {

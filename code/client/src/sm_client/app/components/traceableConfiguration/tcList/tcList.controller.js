@@ -1,3 +1,4 @@
+// LINT_TAG 92E16A7E89115EA810C8E6F746031721D5AA9EAEE33CF8A959D3295087D3093C
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -62,8 +63,35 @@ class TcListController extends TraceableConfigurationController {
             this.domain.externalDomain = null;
         }
 
+        this.queryArg = {
+            queryType: 'SN_TC',
+            accessName: '',
+            useDefault: true,
+            loadFunction: this.getTcList,
+            autoLoad: true,
+            ctx: this
+        };
+
+        if (this.domain.externalDomain) {
+            if (this.domain.tcList) {
+                this.traceableConfigList = this.domain.tcList;
+            } else {
+                this.getTcList();
+            }
+        } else if (this.domain.tcList) {
+            this.queryArg.autoload = false;
+            this.traceableConfigList = this.domain.tcList;
+        } else if (this.domain.lastQuery) {
+            this.queryArg.autoload = false;
+            this.getTcList(this.domain.lastQuery);
+        }
+
+        $scope.$on('SEND_QB_PREP', function (event, arg) {
+            $log.info("Broadcast for prep_querybuilder");
+            $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
+        });
+
         this.tcListGridConfig = this.getListGridConfig( self.vari );
-        this.getTcList();
         this.activate();
         this.getSnSetup();
         this.getSnPwadmin();
@@ -100,49 +128,36 @@ class TcListController extends TraceableConfigurationController {
         return gridConfig;
     }
 
-    getTcList () {
-        if ( this.domain.externalDomain && this.domain.externalDomain.selectedWorkOrderData ) {
-            let params = {
-                "workOrder":    this.domain.externalDomain.selectedWorkOrderData.workOrder,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.tcListService.getTraceableConfigList( params )
-                .then( data => {
+    getTcList(params) {
+        if (this.domain.externalDomain) {
+            if (this.domain.externalDomain.selectedWorkOrderData) {
+                let wparams = {
+                    "workOrder": this.domain.externalDomain.selectedWorkOrderData.workOrder,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.tcListService.getTraceableConfigList(wparams).then(data => {
                     let message = data.message;
-                    if ( message ) {
+                    if (message) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                        angular.element( '#warningMessageTcList' ).modal( 'show' );
+                        angular.element('#warningMessageTcList').modal('show');
                     } else {
                         this.traceableConfigList = data.tcList;
                         this.domain.tcList = this.traceableConfigList
                     }
-                } );
+                });
+            }
         } else {
-            // standalone TC
-            let params = {
-                "workOrder":    "N/A",
-                "businessUnit": "ORA"
-            };
-            this.tcListService.getTraceableConfigList( params )
-                .then( data => {
-                    let message = data.message;
-                    if ( message ) {
-                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                        angular.element( '#warningMessageTcList' ).modal( 'show' );
-                    } else {
-                        this.traceableConfigList = data.tcList ? data.tcList : [];
-                        this.domain.tcList = this.traceableConfigList 
-                        if(this.traceableConfigList && this.traceableConfigList.length == 1 ){
-                            this.domain.partNumberList = [];
-                            this.domain.partList = [];
-                            this.domain.tcSelectedRow = this.traceableConfigList[0];
-                            this.domain.currentRecordIndex = this.traceableConfigList.indexOf(this.domain.tcSelectedRow);
-                            this.domain.partNumberList.push( this.domain.tcSelectedRow.ulPartNumber );
-                            this.domain.partList.push({ partNo: this.domain.tcSelectedRow.ulPartNumber, ulsn: this.domain.tcSelectedRow.ulsn });
-                            this.navigateDetailsPage();
-                        }
-                    }
-                } );
+            this.domain.lastQuery = params;
+            this.tcListService.queryTraceableList(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element('#warningMessageTcList').modal('show');
+                } else {
+                    this.traceableConfigList = data.tcList;
+                    this.domain.tcList = this.traceableConfigList
+                }
+            });
         }
     }
 

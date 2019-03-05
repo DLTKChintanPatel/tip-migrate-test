@@ -1,4 +1,10 @@
-<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 10px">
+    <div id="" class="white-bk" ng-if="!vm.domain.externalDomain">
+        <div id="QueryParentId" class="white-bk">
+            <tipquery lang='vm.vari[0]' pagescope='vm'></tipquery>
+        </div>
+        <div style="clear: both;"></div>
+    </div>
     <div id="" class="white-bk">
         <label style="font-size:1.3em;">{{vm.vari[0].TRACEABLE_CONFIGURATION}}</label>
         <tipgrid 
