@@ -1,4 +1,4 @@
-// LINT_TAG B9EFCFB6176DA0431B366228FB2319571B847564B174244B231D52D298FEFA2A
+// LINT_TAG 3FFFE833D4E5C318CC99DB14FA13580E1DB77507B95E895622937403AE5A610C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,8 +16,9 @@ import dmtemplatefindform from '../common/dmTemplateFindForm/dmTemplateFindForm'
 
 let attachmentBarModule = angular.module( 'attachmentBar', [ 'ui.router', 'ui.bootstrap', dmtemplatefindform.name ] );
 
-attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $filter, $uibModal, $timeout, restService, $log, dataService ) {
+attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $scope, $http, $filter, $uibModal, $timeout, restService, $log, dataService ) {
     var API_BASE_URL = restService.getUrl();
+    let rootScope = $rootScope;
     var thisScope = $scope;
     thisScope.attachments = [];
     var generateUid = function (separator) {
@@ -41,6 +42,10 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
     $scope.$on( 'UPDATE_LANG', function ( event, arg ) {
         self.vari = self.dataService.returnLanguage();
     } );
+    let dmTemplateWarningIssued = false;
+    $scope.$on('DM_TEMPLATE_WARNING', function (event, arg) {
+        dmTemplateWarningIssued = true;
+    });
 
     thisScope.$watch( function ( scope ) {
         return scope.attachments;
@@ -107,7 +112,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
             "animation":   true,
             "templateUrl": 'modalMessage.html',
             "controller":  modalController,
-            "size":        'sm',
+            "size":        modalSettings.size || 'sm',
             "backdrop":    'static'
         });
     };
@@ -352,6 +357,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
             let fileExtention = filenameSplit[filenameSplit.length -1];
             if(thisScope.settings.allowedFileTypes.indexOf(fileExtention) == -1){
                 modalSettings = getDefaultModalSettings();
+                modalSettings.size = 'md';
 
                 if(thisScope.settings.invalidFileMessage){
                     modalSettings.modalHeader = "Error:";
@@ -400,6 +406,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
 
             modalSettings.modalHeader = "Warning:";
             modalSettings.modalMessage = "An existing attachment with that name already exists. Do you wish to update it?";
+            modalSettings.size = 'md';
             modalSettings.canShowCancel = true;
 
             modalInstance = showModal( modalSettings );
@@ -424,6 +431,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
             modalSettings.canShowCancel = true;
             modalSettings.modalOkText = "Yes";
             modalSettings.modalCancelText = "No";
+            modalSettings.size = 'md';
 
             modalInstance = showModal( modalSettings );
 
@@ -465,6 +473,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
             modalSettings.canShowCancel = true;
             modalSettings.modalOkText = thisScope.vari[0].YES;
             modalSettings.modalCancelText = thisScope.vari[0].NO;
+            modalSettings.size = 'md';
 
             let modalInstance = showModal(modalSettings);
 
@@ -581,60 +590,78 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
                 window.open(aFile.filename);
             }
         } else {
-            var url = API_BASE_URL + "downloadAttachment";
+            let downloadFile = function () {
+                var url = API_BASE_URL + "downloadAttachment";
 
-            thisScope.settings.viewingDoc = true;
+                thisScope.settings.viewingDoc = true;
 
-            var form = document.createElement("form");
-            form.method = "POST";
-            form.action = url;
-            form.encoding = "application/x-www-form-urlencoded";
+                var form = document.createElement("form");
+                form.method = "POST";
+                form.action = url;
+                form.encoding = "application/x-www-form-urlencoded";
 
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", "moduleType");
-            hiddenField.setAttribute("value", thisScope.settings.moduleType);
-            form.appendChild(hiddenField);
+                var hiddenField = document.createElement("input");
+                hiddenField.setAttribute("type", "hidden");
+                hiddenField.setAttribute("name", "moduleType");
+                hiddenField.setAttribute("value", thisScope.settings.moduleType);
+                form.appendChild(hiddenField);
 
-            hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", "atSn");
-            hiddenField.setAttribute("value", aFile.atSn);
-            form.appendChild(hiddenField);
+                hiddenField = document.createElement("input");
+                hiddenField.setAttribute("type", "hidden");
+                hiddenField.setAttribute("name", "atSn");
+                hiddenField.setAttribute("value", aFile.atSn);
+                form.appendChild(hiddenField);
 
-            hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", "atRev");
-            hiddenField.setAttribute("value", aFile.atRev);
-            form.appendChild(hiddenField);
+                hiddenField = document.createElement("input");
+                hiddenField.setAttribute("type", "hidden");
+                hiddenField.setAttribute("name", "atRev");
+                hiddenField.setAttribute("value", aFile.atRev);
+                form.appendChild(hiddenField);
 
-            hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", "businessUnit");
-            hiddenField.setAttribute("value", aFile.businessUnit);
-            form.appendChild(hiddenField);
+                hiddenField = document.createElement("input");
+                hiddenField.setAttribute("type", "hidden");
+                hiddenField.setAttribute("name", "businessUnit");
+                hiddenField.setAttribute("value", aFile.businessUnit);
+                form.appendChild(hiddenField);
 
-            hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", "dmsn");
-            hiddenField.setAttribute("value", aFile.dmsn);
-            form.appendChild(hiddenField);
+                hiddenField = document.createElement("input");
+                hiddenField.setAttribute("type", "hidden");
+                hiddenField.setAttribute("name", "dmsn");
+                hiddenField.setAttribute("value", aFile.dmsn);
+                form.appendChild(hiddenField);
 
-            hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", "docRev");
-            hiddenField.setAttribute("value", aFile.docRev);
-            form.appendChild(hiddenField);
+                hiddenField = document.createElement("input");
+                hiddenField.setAttribute("type", "hidden");
+                hiddenField.setAttribute("name", "docRev");
+                hiddenField.setAttribute("value", aFile.docRev);
+                form.appendChild(hiddenField);
 
-            hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", "dmsnBusinessUnit");
-            hiddenField.setAttribute("value", aFile.dmsnBusinessUnit);
-            form.appendChild(hiddenField);
+                hiddenField = document.createElement("input");
+                hiddenField.setAttribute("type", "hidden");
+                hiddenField.setAttribute("name", "dmsnBusinessUnit");
+                hiddenField.setAttribute("value", aFile.dmsnBusinessUnit);
+                form.appendChild(hiddenField);
 
-            document.body.appendChild(form);
-            form.submit();
-            document.body.removeChild(form);
+                document.body.appendChild(form);
+                form.submit();
+                document.body.removeChild(form);
+            };
+            if(aFile.storeDoc != 'T' || dmTemplateWarningIssued) {
+                downloadFile();
+            } else {
+                let modalSettings = getDefaultModalSettings();
+                modalSettings.modalHeader = thisScope.vari[0].DOWNLOADING_LINKED_DM_TEMPLATE;
+                modalSettings.modalMessage = thisScope.vari[0].LINKED_DM_TEMPLATE_WARNING;
+                modalSettings.canShowCancel = false;
+                modalSettings.modalOkText = thisScope.vari[0].OK;
+                modalSettings.modalCancelText = thisScope.vari[0].CANCEL;
+                modalSettings.size = 'md'
+                showModal(modalSettings).result.then(function () {
+                    dmTemplateWarningIssued = true;
+                    rootScope.$broadcast('DM_TEMPLATE_WARNING');
+                    downloadFile();
+                });
+            }
         }
     };
 
@@ -749,15 +776,22 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
 
     thisScope.captureImage = function () {
         let cleanup = null;
+        let canvas = null;
         let modalController = function ( thisScope_, $uibModalInstance ) {
             let state = {
                 showImage: false,
                 showVideo: false,
                 recording: false,
-                recordedUrl: null
+                recordedUrl: null,
+                captured: false
             };
-            thisScope_.modalHeader = thisScope.vari[0].CAPTURE_IMAGE;
+            thisScope_.modalHeader = thisScope.vari[0].CAPTURE_IMAGE_OR_VIDEO;
             thisScope_.modalMessage = thisScope.vari[0].FILENAME;
+            thisScope_.modalPreviewText = thisScope.vari[0].PREVIEW;
+            thisScope_.modalCapturedText = thisScope.vari[0].CAPTURED;
+            thisScope_.modalRecordVideoText = thisScope.vari[0].RECORD_VIDEO;
+            thisScope_.modalStopRecordingVideoText = thisScope.vari[0].STOP_RECORDING_VIDEO;
+            thisScope_.modalCaptureImageText = thisScope.vari[0].CAPTURE_IMAGE
             thisScope_.canShowCancel = true;
             thisScope_.modalOkText = thisScope.vari[0].OK;
             thisScope_.modalCancelText = thisScope.vari[0].CANCEL;
@@ -773,7 +807,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
 
             setTimeout(function () {
                 let previewVideo = document.getElementById('previewVideo');
-                let canvas = document.getElementById('imageCanvas');
+                canvas = document.getElementById('imageCanvas');
                 let recordVideo = document.getElementById('recordVideo');
                 let context = canvas.getContext('2d');
                 let recorder = null;
@@ -796,35 +830,34 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
                         fileData = null;
                         state.showImage = true;
                         state.showVideo = false;
+                        state.captured = true;
                         context.drawImage(previewVideo, 0, 0, canvas.width, canvas.height);
                     };
                     thisScope_.startRecord = function () {
                         $log.info('clicked start record');
                         if (!recorder) {
                             $log.info('starting record');
-                            recorder = new MediaRecorder(stream);
+                            recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
                             let data = [];
                             let handleRecordStop = function () {
                                 $log.info('handling record stop');
                                 if (recorder) {
-                                    setTimeout(function () {
-                                        $log.info('actually handling record stop');
-                                        fileData = new Blob(data, { type: 'video/webm' });
-                                        if (state.recordedUrl) {
-                                            URL.revokeObjectURL(state.recordedUrl);
-                                        }
-                                        state.recordedUrl = URL.createObjectURL(fileData);
-                                        state.showImage = false;
-                                        state.showVideo = true;
-                                        recorder = null;
-                                        recordVideo.src = state.recordedUrl;
-                                        recordVideo.load();
-                                        recordVideo.play();
-                                        state.recording = false;
-                                    }, 0);
-                                } else {
-                                    setTimeout(function () { state.recording = false; }, 0);
+                                    $log.info('actually handling record stop');
+                                    fileData = new Blob(data, { type: 'video/webm' });
+                                    if(state.recordedUrl) {
+                                        URL.revokeObjectURL(state.recordedUrl);
+                                    }
+                                    state.recordedUrl = URL.createObjectURL(fileData);
+                                    state.showImage = false;
+                                    state.showVideo = true;
+                                    state.captured = true;
+                                    recorder = null;
+                                    recordVideo.src = state.recordedUrl;
+                                    recordVideo.load();
+                                    recordVideo.play();
                                 }
+                                state.recording = false;
+                                thisScope_.$apply();
                             };
                             recorder.onstop = handleRecordStop;
                             recorder.onerror = handleRecordStop;
@@ -873,10 +906,20 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
                 fileName = name;
                 if (!fileData) {
                     canvas.toBlob(function (blob) {
+                        let index = fileName.indexOf('.png');
+                        if(index == -1 || index != fileName.length - 4) {
+                            fileName = fileName + '.png';
+                        }
                         fileData = blob;
+                        thisScope.uploadFileChecks();
                     });
+                } else {
+                    let index = fileName.indexOf('.webm');
+                    if(index == -1 || index != fileName.length - 5) {
+                        fileName = fileName + '.webm';
+                    }
+                    thisScope.uploadFileChecks();
                 }
-                thisScope.uploadFileChecks();
             }, function () {
                 cleanup();
                 fileRef = null;

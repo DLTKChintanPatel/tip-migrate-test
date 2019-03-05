@@ -14,11 +14,6 @@ class TraceableConfigurationDomain {
         this.partList = [];
         this.snUpperLevel = {};
         
-        // Session variable for opeartion field
-        this.tcSessionObject = {}
-        this.tcSessionObject.enableSessionVar = false;
-        this.tcSessionObject.confirmSessionVarUse =  false;
-        this.tcSessionObject.defaultOpCodeForTc = null;
     }
 
     clear () {
@@ -27,30 +22,6 @@ class TraceableConfigurationDomain {
 
     dumpToLog () {
         $log.info( 'traceableConfigurationDomain ', AP.get( this ) );
-    }
-
-    getTcSessionObjectEnableFlag(){
-        return this.tcSessionObject.enableSessionVar;
-    }
-
-    setTcSessionObjectEnableFlag(enableSessionVar){
-        this.tcSessionObject.enableSessionVar = enableSessionVar;
-    }
-
-    getTcSessionObjectConfirmSessionUseFlag(){
-        return this.tcSessionObject.confirmSessionVarUse;
-    }
-
-    setTcSessionObjectConfirmSessionUseFlag(confirmSessionVarUse){
-        this.tcSessionObject.confirmSessionVarUse = confirmSessionVarUse;
-    }
-
-    getTcSessionObjectDefaultOpCodeForTc(){
-        return this.tcSessionObject.defaultOpCodeForTc;
-    }
-
-    setTcSessionObjectDefaultOpCodeForTc(){
-        this.tcSessionObject.defaultOpCodeForTc = defaultOpCodeForTc;
     }
 
     static factory () {

@@ -6645,6 +6645,10 @@ class DataService {
         return this.doPut('tc/deleteRecord', params); 
     }
 
+    dmObsoloteProcess(params){
+        return this.doPut('dm/dmObsoloteProcess', params); 
+    }
+
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
