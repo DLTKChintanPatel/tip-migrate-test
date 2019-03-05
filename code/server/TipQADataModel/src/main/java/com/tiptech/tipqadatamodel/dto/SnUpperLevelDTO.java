@@ -1,3 +1,4 @@
+// LINT_TAG AB805EE5E24D8D89D7BB631EFF1FBDC79771701018A3FD77D896078058F5675C
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -6,6 +7,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 
 public class SnUpperLevelDTO {
@@ -57,6 +59,8 @@ public class SnUpperLevelDTO {
     private String partCriticality;
     private String externallyManaged;
     private String customerSerialNumber;
+    
+    private List<CustomDataDTO> additionalFields;
 
     public SnUpperLevelDTO(Object[] record) {
         ulsn = ((BigDecimal) record[0]).longValue();
@@ -432,6 +436,14 @@ public class SnUpperLevelDTO {
 
     public void setCustomerSerialNumber(String customerSerialNumber) {
         this.customerSerialNumber = customerSerialNumber;
+    }
+
+    public List<CustomDataDTO> getAdditionalFields() {
+        return additionalFields;
+    }
+
+    public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
+        this.additionalFields = additionalFields;
     }
 
 }
