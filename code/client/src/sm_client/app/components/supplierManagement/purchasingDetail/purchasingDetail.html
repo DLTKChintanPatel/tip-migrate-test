@@ -17,8 +17,9 @@
         <button class="btn" ng-disabled="!vm.pdService.anyPurchaseOrders" title="Next" ng-click="vm.moveNext()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
         <button class="btn" ng-disabled="!vm.pdService.anyPurchaseOrders" title="Last" ng-click="vm.moveToLast()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>  
         <button class="btn" ng-disabled="!vm.pdService.canDelete" title="Delete" ng-click="vm.deletePO()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-        <button class="btn" ng-disabled="!vm.pdService.canSave" title="Save" ng-click="vm.savePO()"><i class="glyphicon glyphicon-ok noMargin"></i></button>   
-        <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.displayAuditTrail()"><i class="fa fa-history"></i></button>
+        <button class="btn" ng-disabled="!vm.pdService.canSave" title="Save" ng-click="vm.savePO()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+        <button class="btn" ng-disabled="!vm.pdService.canSave" title="Save" ng-click="vm.cancelPO()"><i class="glyphicon glyphicon-remove noMargin"></i></button>   </button>  
+        <!-- <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.displayAuditTrail()"><i class="fa fa-history"></i></button> -->
         <button class="btn" title="Download" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>                    
         <button class="btn btn-primary btn-xs" type="button" name="button" ng-hide="!vm.viewReactivateButton()" ng-click="vm.reactivatePO()">{{vm.vari[0].REACTIVATE}}</button>
     </div>
@@ -33,9 +34,9 @@
                 <div class="col-sm-6">
                     <input type="text" class="form-control input-sm" id="poNumber" readonly ng-model="vm.purchaseData.poNumber">
                 </div>
-                <div class="col-sm-3">
+                <!-- <div class="col-sm-3">
                     <button class="btn btn-primary" ng-attr-title=" {{ vm.vari[0].PREVIEW_CRITERIA }}" ng-disabled="!vm.pdService.anyPurchaseOrders || vm.purchaseData.inspRequired=='F'" ng-click="vm.getInspectionPlan()">{{ vm.vari[0].PREVIEW_CRITERIA }}</button>
-                </div>
+                </div> -->
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-3">

@@ -1,4 +1,4 @@
-// LINT_TAG A93CFF7881CA90059F5158C377A3160ADFC2AEE15DFAC5D36BDB719025ACFA81
+// LINT_TAG 164E45E39344B6460C65A84497B9F4FEC885E9F6D8C16A825C407A10484A3B57
 'use strict';
 import $log from 'hlog';
 
@@ -7,6 +7,7 @@ class PurchasingDetailService {
 
     constructor(dataService) {
         this.dataService = dataService;
+        this.origPoLine = {};
         this.purchaseData = {};
         this.purchaseData.activeStatus = true;
         this.poLineList = [];
@@ -101,7 +102,7 @@ class PurchasingDetailService {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message];
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
                 angular.element('#warningMess').modal('show');
             } else {
@@ -125,7 +126,7 @@ class PurchasingDetailService {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message];
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
                 angular.element('#warningMess').modal('show');
             } else {
@@ -147,7 +148,7 @@ class PurchasingDetailService {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message];
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
                 angular.element('#warningMess').modal('show');
             } else {
@@ -179,7 +180,7 @@ class PurchasingDetailService {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message];
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
                 angular.element('#warningMess').modal('show');
             } else {
@@ -207,7 +208,7 @@ class PurchasingDetailService {
                             if (message.indexOf("exception") >= 0) {
                                 this.warningMessage = message;
                             } else {
-                                this.warningMessage = this.vari[0][message];
+                                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                             }
                             angular.element('#warningMess').modal('show');
                         } else {   
@@ -224,7 +225,7 @@ class PurchasingDetailService {
                             if (message.indexOf("exception") >= 0) {
                                 this.warningMessage = message;
                             } else {
-                                this.warningMessage = this.vari[0][message];
+                                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                             }
                             angular.element('#warningMess').modal('show');
                         } else {   
@@ -648,7 +649,7 @@ class PurchasingDetailService {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message];
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
                 angular.element('#warningMess').modal('show');
             } else {
@@ -672,7 +673,7 @@ class PurchasingDetailService {
                     if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message];
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
                 angular.element('#warningMess').modal('show');
             } else {
@@ -689,7 +690,7 @@ class PurchasingDetailService {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message];
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
                 angular.element('#warningMess').modal('show');
             } else {
@@ -706,7 +707,7 @@ class PurchasingDetailService {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message];
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
                 angular.element('#warningMess').modal('show');
             } else {
@@ -724,7 +725,7 @@ class PurchasingDetailService {
                     if (message.indexOf("exception") >= 0) {
                         this.warningMessage = message;
                     } else {
-                        this.warningMessage = this.vari[0][message];
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     }
                     angular.element('#warningMess').modal('show');
                 } else {
@@ -737,6 +738,7 @@ class PurchasingDetailService {
                     this.currentPOLine.rStatus = this.BooleanToAStatus(this.activeStatusToggle);
                     this.currentPOLine.revision = this.UpdatePDData.riPoLineItem.revision;
                     this.origPoLineNotes = this.currentPOLine.poLineNotes;
+                    this.origPoLine = angular.copy(this.currentPOLine);
                 }
             });
         }
