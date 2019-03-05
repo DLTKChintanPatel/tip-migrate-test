@@ -164,4 +164,20 @@ public class NC_Type_Setup extends ApplicationKeywords{
 		testStepFailed("Failed to click "+value);
 		}
 	}
+
+
+
+public void clickOnNcTypeOkButton(String buttonName) {
+	try {
+		String buttonXpath = "" + buttonName + " Button#xpath=//div[@id='NcTypeSelect']//h5[text()='Please Select an NC Type']/parent::div/parent::div/div[@class='modal-footer']/button[text()='"+buttonName+"']";
+		if (isElementDisplayed(buttonXpath)) {
+			clickOn(buttonXpath);
+		} else {
+			testStepFailed("[" + buttonName + "] button is not available");
+		}
+	} catch (Exception e) {
+		testStepFailed("Click on button [" + buttonName + "]");
+	}
+
+}
 }
