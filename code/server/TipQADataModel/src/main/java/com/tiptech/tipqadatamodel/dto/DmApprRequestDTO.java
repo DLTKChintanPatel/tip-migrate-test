@@ -1,4 +1,4 @@
-// LINT_TAG 57281B4C01A4C515AA5C69E4BB5ACC4C5F2D8DF952DD6C395EAECA71668D6BC2
+// LINT_TAG 627DCEF9C8BE13EF8F0EDCA9C2E13032BB28E1D89B3273F421A99324BE8C5067
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,15 @@ public class DmApprRequestDTO extends BaseRequestDTO {
     private String businessUnit;
     private boolean isNew;
     private String groupId;
+    private boolean byPassPntControl = false;
+
+    public boolean isByPassPntControl() {
+        return byPassPntControl;
+    }
+
+    public void setByPassPntControl(boolean byPassPntControl) {
+        this.byPassPntControl = byPassPntControl;
+    }
 
     public long getDmApprPk() {
         return dmApprPk;

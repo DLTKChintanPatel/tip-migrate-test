@@ -9499,3 +9499,5 @@ LINKED_DM_TEMPLATE_WARNING = Linked DM templates are not automatically uploaded 
 UPDATE_OWNED_CHILD_DOCUMENTS_WARN = You have selected to Update a Parent Document that 'Owns' one or more associated Child Documents. Do you wish to Update the children as well?
 MARK_DOC_OBSOLETE_YES_NO = Are you sure you want to mark this document as Obsolete?
 COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_OBSOLETE = Comments on why this Document is being Obsoleted
+MARK_AS_REJECT = Mark As Reject
+APPROVALS_CONTROLLED_AT_PARENT_LEVEL_WARN = Approvals can be controlled at the parent level for this document. Do you wish to continue?

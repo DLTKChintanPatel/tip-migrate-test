@@ -1,4 +1,4 @@
-// LINT_TAG 240E7B6FE3C2167FEE5328FD2077E7C5AAEC2E619A4D677F458973DB8BDCE313
+// LINT_TAG 46D86D42C10DD33DC552063038773F2E51654DAE63DF947942BBF1099E812148
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.domain.GContract;
+import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.domain.GEmailMsg;
 import com.tiptech.tipqadatamodel.domain.GKeyword;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO;
@@ -1025,51 +1026,69 @@ public class DMDocumentService {
         DmDocument dmDocument = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         dmApprList = dmApprDAO.getDmAppr( businessUnits,req.getDmsn());
-        //boolean isUpdate = false;
-       
-       if(isNullorEmpty(req.getPresp())){ // Here we are seting approvedby but we need to set groupid we need to set
-            response.setMessage("SELECT_LOGINID_OR_APPROVAL_GRP");
+        
+        String validation = updateApprovalValidate(req);
+        if(!isNullorEmpty(validation)){
+            response.setMessage(validation);
+            return response;
+        }
+
+        DmAppr dmAppr = new DmAppr (req.getDmApprPk(), req.getDmsn(), req.getPresp(), req.getDocRev(), req.getAsmntOrder(), 
+                req.getApprovedBy(), null, req.getApprovalStatus(), req.getBusinessUnit());
+        if(req.getApprovalStatus()!= null){
+            dmAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
+        }
+
+        //update approval 
+        dmApprDAO.saveOrUpdate(dmAppr);
+
+
+        dmApprList = dmApprDAO.getDmAppr( businessUnits,req.getDmsn());
+
+        //check process to next state
+        int count = dmDocumentDAO.processToWR(req.getDmsn(), req.getBusinessUnit(), true);
+        int count1 = dmDocumentDAO.processToWR(req.getDmsn(), req.getBusinessUnit(), false);
+        if(count==count1){
+            //use process method
+            DmDocumentRequestDTO processRequest = new DmDocumentRequestDTO(dmDocument.getBusinessUnit(), dmDocument.getDmsn(), dmDocument.getDmStatus());
+            DmDocumentNextStatusResponseDTO processResponse = documentProcessToNextStatus(processRequest);
+            dmDocument = processResponse.getDmDocument();
+        }
+
+        response.setDmDocument(dmDocument);
+        response.setDmApprGroup(dmApprList);
+
+        return response;
+    }
+    
+    private String updateApprovalValidate(DmApprRequestDTO req){
+        String response = "";
+        
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<DmAppr> dmApprList = dmApprDAO.getDmAppr( businessUnits,req.getDmsn());
+        
+        if(isNullorEmpty(req.getPresp())){
+            response = "SELECT_LOGINID_OR_APPROVAL_GRP";
             return response;
         }
         for(DmAppr dmApproval : dmApprList){
             String approvedBy = dmApproval.getPresp();
-            if(req.getDmApprPk()==0 && approvedBy.equals(req.getPresp())){
-                response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
+            if(req.getDmApprPk() == 0 && approvedBy.equals(req.getPresp())){
+                response = "DUPLICATE_LOGINID_APPROVAL_GRP" ;
                 return response;
             }
         }
-       
-        DmAppr dmAppr = new DmAppr();
-        dmAppr.setDmsn(req.getDmsn());
-        dmAppr.setPresp(req.getPresp());
-        if(req.getApprovalStatus()!= null){
-            dmAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
-            //isUpdate = true;
+        
+        if(!req.isByPassPntControl()){
+            List<DmChildDocs> childList = dmDocumentDAO.checkIfChildDoc(req.getDmsn(), businessUnits);
+            if(childList != null && childList.size() > 0){
+                response = "APPROVALS_CONTROLLED_AT_PARENT_LEVEL_WARN" ;
+                return response;
+            }
+            
         }
-        dmAppr.setApprovedBy(req.getApprovedBy());
-        dmAppr.setApprovalStatus(req.getApprovalStatus());
-        dmAppr.setDmApprPk(req.getDmApprPk());
-        dmAppr.setBusinessUnit(req.getBusinessUnit());
-        dmAppr.setAsmntOrder(req.getAsmntOrder());
-        dmAppr.setDocRev(req.getDocRev());
-        dmApprDAO.saveOrUpdate(dmAppr);
-//        if(isUpdate){
-//            assignToNextApproval(req, dmDocument, req.getBusinessUnit());
-//            this.updateNDm(dmDocument, "", true);
-//        }
-         dmApprList = dmApprDAO.getDmAppr( businessUnits,req.getDmsn());
-       
-        int count = dmDocumentDAO.processToWR(req.getDmsn(), req.getBusinessUnit(), true);
-        int count1 = dmDocumentDAO.processToWR(req.getDmsn(), req.getBusinessUnit(), false);
-        if(count==count1){
-        dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), 0, null, null);
-        dmDocument.setDmStatus("WR");
-        dmDocument.setRevision(dmDocument.getRevision()+1);
-        dmDocument = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument);
-        }
-        response.setDmDocument(dmDocument);
-        response.setDmApprGroup(dmApprList);
-        response.setIsCreateApprovalGroup(Boolean.TRUE);
+        
+        
         
         return response;
     }
@@ -1096,7 +1115,7 @@ public class DMDocumentService {
                 dmDocument.setNextEscDate(setDmEscDate("WA",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 
                 //update approvals
-                List<DmAppr> approvalList = getDmWaApprovalList(dmDocument.getDmTypeCode(), dmDocument.getDmsn(), dmDocument.getDocRev(), req.getBusinessUnit());
+                List<DmAppr> approvalList = getDmWaApprovalList(dmDocument.getDmTypeCode(), dmDocument.getDmsn(), dmDocument.getDocRev(), req.getBusinessUnit(), dmDocument.getDeptNumber());
                 for(DmAppr tempGrp : approvalList){
                     dmApprDAO.saveOrUpdate(tempGrp);   
                 }
@@ -1141,6 +1160,11 @@ public class DMDocumentService {
                 dmDocument.setDmStatus("REL");
                 dmDocument.setRevision(dmDocument.getRevision() + 1);  
                 dmDocument.setNextEscDate(setDmEscDate("REL",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
+                if(dmType.getAssignAuthOwner().equals("O")){
+                    dmDocument.setWhoResp(dmDocument.getOwner());
+                } else {
+                    dmDocument.setWhoResp(dmDocument.getDocAuthor());
+                }
                 
                 dmDocument.setDateReleased(dateUtils.getCurrentDBDate());
                 
@@ -1322,7 +1346,7 @@ public class DMDocumentService {
         return response;
      }
      
-    public List<DmAppr> getDmWaApprovalList(String typeCode, long dmsn, String docRev, String businessUnit){
+    public List<DmAppr> getDmWaApprovalList(String typeCode, long dmsn, String docRev, String businessUnit, String deptNumber){
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
         Set<DmAppr> dmApprGroup = new LinkedHashSet<>(); 
         
@@ -1344,6 +1368,17 @@ public class DMDocumentService {
         if(catTypes.size() > 0){
             List<DmCatToAprovals> catToApprovals = dmApprDAO.getDmApprToCat(businessUnits, catTypes);
             for(DmCatToAprovals typeTemp : catToApprovals){
+                if(typeTemp.getApprovals().equals("T")){
+                    DmAppr tempAppr = new DmAppr( dmsn, typeTemp.getApprovalGroup(), docRev, typeTemp.getAsmntOrder(), businessUnit);
+                    dmApprGroup.add(tempAppr);
+                }
+            }
+        }
+        
+        //get list from departmentNumber
+        if(!isNullorEmpty(deptNumber)){
+            List<GDepartmentToAprovals> typeToDep = dmDocumentDAO.getDmDocumentDepartToAppList(deptNumber, businessUnits);
+            for(GDepartmentToAprovals typeTemp : typeToDep){
                 if(typeTemp.getApprovals().equals("T")){
                     DmAppr tempAppr = new DmAppr( dmsn, typeTemp.getApprovalGroup(), docRev, typeTemp.getAsmntOrder(), businessUnit);
                     dmApprGroup.add(tempAppr);
