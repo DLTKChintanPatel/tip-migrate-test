@@ -1,4 +1,4 @@
-// LINT_TAG 2E3AF0AC201FDE21070C0E605A8A49FE5BA880FDC3FFC3B87A358F9130FE0CEF
+// LINT_TAG 4BB749A0D26B8A567EC5086562E9593A276207C0BB7C735E3F82AC7AD8CD06F4
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,9 +9,9 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import keywordFindFormComponent from './keywordFindForm.component';
 
-let keywordFindFormModule = angular.module('keywordFindForm', [
+let keywordFindFormModule = angular.module('keywordfindform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'
 ])
-.directive('tipkeywordFindForm', keywordFindFormComponent);
+.directive('tipkeywordfindform', keywordFindFormComponent);
 
 export default keywordFindFormModule;

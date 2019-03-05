@@ -1,4 +1,4 @@
-// LINT_TAG 74CF907009F5A95371283689039C4F416A0200939155A906ADE48DE1C017A46D
+// LINT_TAG CDBAE6D2EC16891E3C7205DF97B58EF518C39318B81411B8D88DA4DEC01AB0D4
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -10,7 +10,7 @@ import { openStandardTextFindForm } from '../../common/standardTextFindForm/stan
 
 
 class ChEvaluationController extends ComplaintHandlingController {
-    constructor ( chEvaluationService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain ) {
+    constructor ( chEvaluationService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain ) {
         super( 'chEvaluation', dataService, complainthandlingdomain, chEvaluationService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
         this.stateName = $state.current.name;
         this.$stateParams = $stateParams;
@@ -42,11 +42,17 @@ class ChEvaluationController extends ComplaintHandlingController {
         this.processClick = false;
         // this.isProcessVisible = true;
         this.isFromChUIConfig = false;
-        if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
+        if ( this.$state.current.name.includes('chtypeuiconfig') ) {
             this.isFromChUIConfig = true;
             this.domain.clear();
-            this.nctypesetupdomain = nctypesetupdomain;
-            this.domain.setChType( this.nctypesetupdomain.chType );
+            this.chTypeDomain = chTypeDomain;
+            this.domain.setChType(this.chTypeDomain.currentSelectedRecord);
+            $scope.$on('CH_TYPE_RECORD_CHANGED', () => {
+                this.$state.go(this.stateName, {}, { "reload": this.stateName });
+            });
+            $scope.$on('CH_SHOW_HISTORY_CHANGED', () => {
+                this.$state.go(this.stateName, {}, { "reload": this.stateName });
+            });
         }
         this.creatingCH = false;
         this.caChanged = new Set();
@@ -346,7 +352,12 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "drawRedBorder":  false,
                 "numMinValue": 0,
                 "ngBlurEventName": "limitByCHQty",
-                "ngChangeEventName": "dataModified"
+                "ngChangeEventName": "dataModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": true,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
             }
         ]
 
@@ -395,7 +406,12 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "codePropertyName":  "complaintCode",
                 "descriptionPropertyName":  "complaintDesc",
                 "ngChangeEventName": "dataModified",
-                "drawRedBorder":     false
+                "drawRedBorder":     false,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true
             },  
             {
                 "id":                "costWorkType",
@@ -409,7 +425,12 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "codePropertyName":  "costWorkType",
                 "descriptionPropertyName":  "costWorkTypeDesc",
                 "ngChangeEventName": "dataModified",
-                "drawRedBorder":     false
+                "drawRedBorder":     false,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": true,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
             },  
             {
                 "id": "returnAuthNumber",
@@ -422,7 +443,7 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "bindValue": "returnAuthNumber",
                 "ngChangeEventName": "dataModified",
                 "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
+                "isRequiredIconVisible": true,
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false
@@ -454,11 +475,11 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "bindValue": "defectCode",
                 "ngChangeEventName": "dataModified",
                 "ngClickEventName": "openDefectFindFindForm",
-                "isLockIconVisible": true,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": true,
-                "isNullIconVisible": true,
-                "isValidationIconVisible": true
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": true,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false
             },
             {
                 "id":                "casn",
@@ -597,11 +618,14 @@ class ChEvaluationController extends ComplaintHandlingController {
 
     enableDisableFields() {
         if (this.lookUpUIElementById) {
-        //     this.setElementState("lineQty", "F", "O", this.chType.forceLotQty);
+            this.setElementState("complaintCode", "F", this.chType.complaintValidate, false);
+            this.setElementState("costWorkType", "F", "O", this.chType.forceCostWorkType);
+            this.setElementState("defectCode", "F", "O", this.chType.reqDefectCode);
+            this.setElementState("lineQty", "F", "O", this.chType.forceLotQty);
+            this.setElementState("returnAuthNumber", "F", "O", this.chType.reqRmaNumber);
         //     this.setElementState("deviceType", "F", "O", this.chType.reqDeviceType);
         //     this.setElementState("productModelNum", "F", "O", this.chType.reqModelNumber);
         //     this.setElementState("lotNumber", "F", "O", this.chType.reqLotCode);
-        //     this.setElementState("returnAuthNumber", "F", "O", this.chType.reqRmaNumber);
         //     this.setElementState("customerQarNumber", "F", "O", this.chType.reqCustQarNumber);
         //     this.setElementState("value", "F", "O", this.chType.reqValue);
         //     this.setElementState("locateCode", "F", this.chType.locationValidate, "F");
@@ -631,11 +655,17 @@ class ChEvaluationController extends ComplaintHandlingController {
     uiConfigSetup() {
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
+        this.setScreenViewOnly();
     }
 
     /**When user click on validation icons for ChType setup, it doesn't update the actual value in ChType object. So we have to manualy update the ChType in domain object */
     updateChType( scope ) {
         let self = scope;
+        self.chType.complaintValidate = self.lookUpUIElementById.complaintCode.validationType;
+        self.chType.forceCostWorkType = self.lookUpUIElementById.defectCode.validationType;
+        self.chType.reqDefectCode = self.lookUpUIElementById.defectCode.forceRequired ? "T" : "F";
+        self.chType.forceLotQty = self.lookUpUIElementById.lineQty.forceRequired ? "T" : "F";
+        self.chType.reqRmaNumber = self.lookUpUIElementById.returnAuthNumber.forceRequired ? "T" : "F";
         // self.chType.forceDefectQty = self.lookUpUIElementById.defectQty.forceRequired? "T" : "F";
         // self.chType.defLocValidate = self.lookUpUIElementById.defectLocation.validationType;
         // self.chType.lockDefLocFld = self.lookUpUIElementById.defectLocation.isLocked? "T" : "F";
@@ -1484,7 +1514,7 @@ class ChEvaluationController extends ComplaintHandlingController {
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.name,
-                "typeCode":     this.chType.typeCode,
+                "typeCode":     this.chType.chType,
                 "typeRev":      this.chType.typeRev,
                 "businessUnit": this.userData.businessUnit
             };
@@ -1493,7 +1523,7 @@ class ChEvaluationController extends ComplaintHandlingController {
                     let uiLayoutObj = angular.fromJson( result.layoutObject );
                     if ( uiLayoutObj ) {
                         $log.info( "Loading custom layout from server" );
-                        let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.standardView, uiLayoutObj.commentView, uiLayoutObj.CHDrawerView ] );
+                        let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.standardView, uiLayoutObj.commentView, uiLayoutObj.adminDrawerView ] );
                         let allDefaultElements = super.createAndLoadLookUpMap( [ this.generalView, this.standardView, this.commentView, this.CHDrawerView ] );
                         if ( uiLayoutObj.generalView ) {
                             this.generalView = this.mergeUiLayout( uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements );
@@ -1504,8 +1534,8 @@ class ChEvaluationController extends ComplaintHandlingController {
                         if ( uiLayoutObj.commentView ) {
                             this.commentView = this.mergeUiLayout( uiLayoutObj.commentView, this.commentView, allSavedElements, allDefaultElements );
                         }
-                        if ( uiLayoutObj.CHDrawerView ) {
-                            this.CHDrawerView = this.mergeUiLayout( uiLayoutObj.CHDrawerView, this.CHDrawerView, allSavedElements, allDefaultElements );
+                        if ( uiLayoutObj.adminDrawerView ) {
+                            this.CHDrawerView = this.mergeUiLayout( uiLayoutObj.adminDrawerView, this.CHDrawerView, allSavedElements, allDefaultElements );
                         }
                     }
                 } else {
@@ -1565,14 +1595,14 @@ class ChEvaluationController extends ComplaintHandlingController {
         this.saveChType().then( success => {
             if(success) {
                 this.updateRecordsToElementsRelation();
-                let chType = this.chType.typeCode;
+                let chType = this.chType.chType;
                 let typeRev = this.chType.typeRev;
                 let generalView = this.getViewWithoutDataSources( this.generalView );
                 let standardView = this.getViewWithoutDataSources( this.standardView );
                 let commentView = this.getViewWithoutDataSources( this.commentView );
                 let CHDrawerView = this.getViewWithoutDataSources( this.CHDrawerView );
         
-                let uiLayout = { "generalView": generalView, "standardView" : standardView, "commentView": commentView, "CHDrawerView": CHDrawerView };
+                let uiLayout = { "generalView": generalView, "standardView" : standardView, "commentView": commentView, "adminDrawerView": CHDrawerView };
                 let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
         
                 let params = {

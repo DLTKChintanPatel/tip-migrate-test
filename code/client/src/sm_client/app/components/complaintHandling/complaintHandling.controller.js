@@ -1,4 +1,4 @@
-// LINT_TAG D74368BD3C9F47A79085DB13D811DE8ACAA11FBF6B219F21357BA86E0B358090
+// LINT_TAG 583E7114E0665522C678BE7F5E1DDF96F8548DA4507D89B23EB64CD3F12725
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2109,17 +2109,24 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     saveChType(){
-        let params = this.chtypesetupdomain.getSaveChTypeReqDto();
-        return this.dataService.saveOrUpdateChType(params).then(data =>{
+        let params = {
+            chType: this.chType,
+            businessUnit: this.userData.businessUnit
+        }
+        return this.dataService.saveUpdateChType(params).then(data =>{
             if(data.data.message){
                 this.displayErrorMessage( data.data.message );
-                return false
+                return false;
             }
             else{
                 if(data.data.chType){
-                    this.chtypesetupdomain.saveChTypeCallback( data.data.chType, params.newChType );
                     this.domain.setChType( data.data.chType );
-                    this.chType = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChType();
+                    this.chType = this.domain.getChType();
+                    this.chTypeDomain.currentSelectedRecordOriginalData = this.chType;
+                    this.chTypeDomain.convertDataForUi(this.chTypeDomain.currentSelectedRecordOriginalData);
+                    this.chTypeDomain.currentSelectedRecord = angular.copy(this.chTypeDomain.currentSelectedRecordOriginalData);
+                    this.chTypeDomain.updateChTypeGridData();
+                    this.chTypeDomain.clearFlags();
                 }
                 return true;
             }

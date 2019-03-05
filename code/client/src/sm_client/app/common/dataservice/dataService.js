@@ -1,4 +1,4 @@
-// LINT_TAG 4D5FEFCB86A36EF301CA0D1EAF07A3C4D89D2B43D6E0660E8821DEFD78202F96
+// LINT_TAG 1CA15A23AB77F3F98F586CFE23BA96D6F63DA0319D3576B9655220CB48E33546
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -49,7 +49,7 @@ class DataService {
     }
 
     getVersionInfo() {
-        return this.doPut('getVersionInfo', {});
+        return this.doPut('api/getVersionInfo', {});
     }
 
     getSystemDelimiter() {
@@ -5705,6 +5705,9 @@ class DataService {
     saveOrUpdateDmDocument(params) {
         return this.doPut("dm/saveOrUpdateDmDocument", params);
     }
+    checkInCheckOutDmDocument(params) {
+        return this.doPut("dm/checkInCheckOutDmDocument", params);
+    }
     getData(params) {
         return this.doPut("cm/getCommonRelation", params)
     }
@@ -6640,6 +6643,10 @@ class DataService {
 
     deleteTcRecord(params){
         return this.doPut('tc/deleteRecord', params); 
+    }
+
+    dmObsoloteProcess(params){
+        return this.doPut('dm/dmObsoloteProcess', params); 
     }
 
 

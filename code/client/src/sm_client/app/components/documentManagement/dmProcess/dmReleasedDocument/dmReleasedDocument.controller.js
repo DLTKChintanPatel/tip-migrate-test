@@ -1,4 +1,4 @@
-// LINT_TAG 1B3BD55B62767B102F0824F335C8539E10F222A3C188F18DC4A47B390DF2944
+// LINT_TAG 78FE7650975C7D7A8DDD6108EA8C3F8937A75F8985813A7CD615D3DDDE0E7A8A
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -23,6 +23,7 @@ class DmReleasedDocumentController extends dmProcessController {
         this.dmViewerListgridCanEdit = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
         this.rowClickCount = 0;
+        this.disObsoleteBtn(true);
         var self = this;
 
         //dynamic setting of column width

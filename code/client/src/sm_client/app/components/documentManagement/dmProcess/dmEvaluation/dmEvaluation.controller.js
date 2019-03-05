@@ -1,4 +1,4 @@
-// LINT_TAG 3F6F910C4D398ECDF597D42616DC04D98849A28522D0DA85B1F5F8DEC29D891D
+// LINT_TAG E2CCD89821019F1CF415CF922613C14FFF0F3FB2F688BFF0925BAEE9DABFF1A1
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -15,6 +15,7 @@ class DmEvaluationController extends dmProcessController {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.dmEvaluationService = dmEvaluationService;
+        this.disObsoleteBtn(false);
         this.vari = this.dataService.returnLanguage();
         //this.parentScope = $scope.$parent.$parent;
         let self = this;
