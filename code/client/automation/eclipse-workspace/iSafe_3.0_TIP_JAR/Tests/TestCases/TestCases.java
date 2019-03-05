@@ -5537,7 +5537,7 @@ public class TestCases {
 	
 	
 	@Test(alwaysRun = true)
-<<<<<<< HEAD
+
 	public void SM_REQN_1642(Method method) {
 		TestStart(method.getName());
 		SM_REQN_1642 sM_REQN_1642 = new SM_REQN_1642(obj);
@@ -5553,7 +5553,7 @@ public class TestCases {
 		sM_REQN_1642.logout();
 		TestEnd();
 	}
-=======
+
 	public void SM_REQN_1628(Method method) {
 
 		TestStart(method.getName());
@@ -5570,7 +5570,6 @@ public class TestCases {
 		TestEnd();
 	}
 	
->>>>>>> 931358d7a1e85b89d68bd26bf220ad782ca09514
 
 	
 	private void TestEnd() {
