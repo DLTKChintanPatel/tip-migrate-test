@@ -30,7 +30,6 @@ class dmProcessController extends ComponentController {
         // for getting dmType
         this.dmTypeListGridConfig = this.getDmTypeListGridConfig();
         this.dmTypeListGridData = [];
-        this.findDmTypeCodes();
         this.inputElem = null;
 
         this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? false : true );
@@ -57,6 +56,7 @@ class dmProcessController extends ComponentController {
             else{
                 this.dmTypeListGridData = data.data.dmTypeList;
                 this.isOKDisabled = (!this.dmTypeListGridData || (this.dmTypeListGridData.length == 0));
+                this.toggleCreate();
             }
         });
     }

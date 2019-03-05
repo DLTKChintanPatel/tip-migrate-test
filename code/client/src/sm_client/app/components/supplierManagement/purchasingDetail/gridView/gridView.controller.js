@@ -1,4 +1,4 @@
-// LINT_TAG 941CCAAE231AFCF5F381FC8880D0E13AAA657A1B1B0A9C64F17EFBEC8B9D8F03
+// LINT_TAG 6E303A6C4572E4FDBE63A0CAFFB917A7735A0DEA04A3DE4DD78940508729DE2B
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -241,6 +241,7 @@ class GridViewController extends PurchasingDetailController{
         let dataGrid = getGridInstance(this.gridContainer);
         let selectedRowData = this.gridViewService.sortedFilteredGpoLineList[this.gridViewService.opLineIndex];
         dataGrid.selectRows(selectedRowData, false);
+        this.gridViewService.origPoLine = angular.copy(selectedRowData);
     }
 
     

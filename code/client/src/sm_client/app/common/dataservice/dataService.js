@@ -1,4 +1,4 @@
-// LINT_TAG 1CA15A23AB77F3F98F586CFE23BA96D6F63DA0319D3576B9655220CB48E33546
+// LINT_TAG E0BC3C8D126A6BED015515C37B1B4877226F7107C9ED8A7BEFC44A5B8A716B96
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3779,6 +3779,10 @@ class DataService {
         return this.doPut('tc/list', params);
     }
 
+    queryTraceableList(params) {
+        return this.doPut('tc/queryTcList', params);
+    }
+
     getTraceableConfig(params) {
         return this.doPut('tc/get', params);
     }
@@ -4976,6 +4980,10 @@ class DataService {
 
     getRIIdent(params) {
         return this.doPut("ri/getRiIdentRecord", params);
+    }
+
+    deleteRiRecord(params) {
+        return this.doPut("ri/deleteRiRecord", params);
     }
 
     saveRITransactList(params) {

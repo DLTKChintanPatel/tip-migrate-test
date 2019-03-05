@@ -1,4 +1,4 @@
-// LINT_TAG 583E7114E0665522C678BE7F5E1DDF96F8548DA4507D89B23EB64CD3F12725
+// LINT_TAG 15E630722FF17084695286851AC311697F3E4EC99F66095E0292819B8BB3585F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -802,7 +802,7 @@ class ComplaintHandlingController extends ComponentController {
             pagePath = 'app.shopfloorexecution.sfecomplainthandling.sfe' + pageName;
         }
         if ( reloadPage ) {
-            this.$state.go( pagePath, params, { "reload": true } );
+            this.$state.go( pagePath, params, { "reload": pagePath } );
         } else {
             this.$state.go( pagePath, params );
         }
