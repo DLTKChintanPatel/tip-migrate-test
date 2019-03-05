@@ -1,5 +1,7 @@
 package pages.NonconformanceModule.Nonconformance;
 
+import java.util.List;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
@@ -13,6 +15,9 @@ public class NC_Type_Setup extends ApplicationKeywords{
 	public NC_Type_Setup (BaseClass obj) {
 		super(obj);
 	}
+	private static final String tableHeader = "Table Header Xpath#xpath=//tr[contains(@class,'dx-header-row')]//div[contains(@class,'dx-datagrid-text-content')]";
+	private static final String tableRow = "List Table Rows#xpath=//tr[contains(@class,'dx-data-row')]";
+
 
 	public void setLabelVerifications(String table,String labelName,String iconName)
 	{
@@ -153,6 +158,7 @@ public class NC_Type_Setup extends ApplicationKeywords{
 		}
 	}
 	
+	
 	public void setLabelMandatoryVerifications(String table,String labelName)
 	{
 	try {
@@ -259,7 +265,92 @@ public void labelDropdownSelection(String labelName , String uisortableValue,int
 			// TODO: handle exception
 		}
 	}
+	
+	public void clickOnTripleDot(String fieldLabel) {
+		try {
+			String tripleDot = "Triple Dot#xpath=//label[text()='"+fieldLabel+"']/following-sibling::input/parent::div/span/i[@class='fa fa-ellipsis-v']";
+			if(isElementDisplayed(tripleDot)) {
+				clickOn(tripleDot);
+				testStepPassed(fieldLabel+" input field triple dot is clicked");
+			}
+			else {
+				testStepFailed("No any triple dot is available for "+fieldLabel+"");
+			}
+		}
+		catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+	}
+	
+	public void enterFindForminputData(String findformID,String fieldName, String inputData) {
+		try {
+			String fieldXpath = "" + fieldName + " Field Name#xpath=//div[@id='"+findformID+"']//label[text()='"+fieldName+"']/../following-sibling::div//input[@type='text']";
+			typeIn(fieldXpath, inputData);
 
+		} catch (Exception e) {
+			testStepFailed("Entering data in field name [" + fieldName + "] failed.ERROR :" + e.getMessage());
+		}
+	}
+	
+	public void clickOnfirstRowinFindForm(String findformId) {
+		String table = "Table#xpath=//div[@id='"+findformId+"']";
+		try {
+			List < WebElement > tableRows = getTableRows(table, tableRow);
+			if (!tableRows.isEmpty()) {
+			String tablefirstRow = "Table Row#xpath=//div[@id='"+findformId+"']//tr[contains(@class,'dx-data-row')][1]/td[2]";
+			if(isElementDisplayed(tablefirstRow)) {
+				clickOnSpecialElement(tablefirstRow);
+				testStepPassed("Table First row is clicked");
+			}
+			else {
+				testStepFailed("No any expected row is displayed in findform");
+			}
+			} else {
+				testStepFailed("No data present in the column");
+			}
+
+		} catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+			e.printStackTrace();
+		}
+	}
+
+	public void verifyUserCanAllowEditinSPR(String labelName , String uisortableValue,String fieldValue, String existingFieldValue) {
+		try {
+	
+			typeInputLabel(labelName, uisortableValue, fieldValue);
+			if(!existingFieldValue.equalsIgnoreCase(fieldValue)) {
+				testStepPassed("Portal user can allow to edit in SPR process");
+
+			}
+			else {
+				testStepFailed("Portal user can't allow to edit in SPR process");
+			}
+		} catch (Exception e) {
+			testStepFailed("Failed to select DropDownvalue in "+labelName);
+		}
+		
+	}
+	
+	public String existingFieldValue(String labelName , String uisortableValue) {
+		String existingfieldValue = null;
+		try {
+			
+			String inputField = ""+labelName+" #xpath=//div[@ui-sortable='vm.sortableOptions"+uisortableValue+"']//following-sibling::label[text()='"+labelName+"']/parent::div/textarea";
+			existingfieldValue = findWebElement(inputField).getAttribute("value");
+			if(isElementDisplayed(inputField)) {
+				testStepPassed(existingfieldValue+" value is already displayed in "+labelName+" field");
+			}
+			else {
+				testStepFailed(existingfieldValue+" value is not displayed in "+labelName+" field");
+			}
+		} catch (Exception e) {
+			testStepFailed("No any "+labelName+" field is displayed in this page");
+		}
+		return existingfieldValue;
+
+	}
+	
 }
 
 
