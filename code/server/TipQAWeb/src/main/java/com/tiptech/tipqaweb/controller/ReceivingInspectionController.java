@@ -1,4 +1,4 @@
-// LINT_TAG 5AFEA2B9110FC5F3D396D91A42CFA2C5EDB2D10D6DDB5AB725BE59855AB8A6AC
+// LINT_TAG 196A3634930E328BF64ACC593D821DF5409DCFFA7C7770B4E5D66A6FB64FA0
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dto.RIIdentificationRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RiMaintainLocByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiRecordDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaRequestDTO;
@@ -92,6 +93,21 @@ public class ReceivingInspectionController {
             }
         } catch (Throwable e) {
             response = new RIListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/deleteRiRecord", method = RequestMethod.PUT)
+    public BaseDTO queryRiList(@RequestBody RiRecordDeleteRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if(true || (req != null && req.validate())) {
+                response = receivingInspectionService.deleteRiRecord(req);
+            }
+        } catch (Throwable e) {
+            response = new BaseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
