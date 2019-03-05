@@ -1,4 +1,4 @@
-// LINT_TAG C3550A10FEDAFEC6DA341206BEB9113AB60943ABEBEE65AC37B2301A9142B18F
+// LINT_TAG B982BC4BF924BEC09F53B623DE672E3DD7086065679B7D3B32A358DB567310FB
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -7,8 +7,8 @@ import { getGridInstance } from '../../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class DmApprovalsController extends dmProcessController {
-    constructor(dmApprovalsService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
-        super(dmApprovalsService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout);
+    constructor( dmApprovalsService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
+        super( 'dmApprovals', dmApprovalsService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout);
         this.scope = $scope;
         this.stateName = $state.current.name;
         this.location = $location;
