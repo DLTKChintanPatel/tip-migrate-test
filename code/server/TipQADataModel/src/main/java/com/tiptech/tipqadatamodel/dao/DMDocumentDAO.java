@@ -1,4 +1,4 @@
-// LINT_TAG A069D6A77EF7E7C0F71A362CCD16E1118817B3B7DCB3C3B57D5F5FAC0149FDD6
+// LINT_TAG 755F6E083627FDD6DC0E163115DC131C84FC47C32EF9F39C0204A57E243DDBF6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1916,8 +1916,8 @@ public List<String> getPartsByDoc(long dmsn, String busUnit) {
         }
         
         sql.append("and (chd.BUSINESS_UNIT=:BU)\n"
-                + "and chd.child_use_group = \n"
                 + "and CHD.OWNED_BY_PARENT = 'T'"
+                + "and chd.child_use_group = \n"
                 + "  (select max(child_use_group) \n"
                 + "  from DM_CHILD_DOCS x \n"
                 + "  where x.dmsn = doc.dmsn\n"
@@ -1935,6 +1935,23 @@ public List<String> getPartsByDoc(long dmsn, String busUnit) {
             result.add(record);
         }
         return result;
+    }
+    
+    public void clearDmNotifications ( Session session, String businessUnit, Long dmsn ) {
+
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( " DELETE FROM DM_NOTIFICATIONS \n" );
+        sb.append( " WHERE DM_NOTIFICATIONS.DMSN = :DMSN AND \n" );
+        sb.append( " DM_NOTIFICATIONS.BUSINESS_UNIT = :BUSINESS_UNIT" );
+
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
+        SQLQuery query = session.createSQLQuery( sb.toString() );
+        query.addEntity( DmDocument.class );
+        query.setParameter( "BUSINESS_UNIT", businessUnit );
+        query.setParameter( "DMSN", dmsn );
+        query.executeUpdate();
     }
     
 }
