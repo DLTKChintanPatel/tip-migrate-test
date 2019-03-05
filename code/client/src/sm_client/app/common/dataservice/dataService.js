@@ -49,7 +49,7 @@ class DataService {
     }
 
     getVersionInfo() {
-        return this.doPut('api/getVersionInfo', {});
+        return this.doPut('getBuildVersionDetails', {});
     }
 
     getSystemDelimiter() {
