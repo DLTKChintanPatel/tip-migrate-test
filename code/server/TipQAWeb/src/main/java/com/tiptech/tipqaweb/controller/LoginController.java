@@ -1,9 +1,10 @@
-// LINT_TAG C0944504ACB9659B0A9D084D17A566DF0EB042599B862FB8578D17188F733F79
+// LINT_TAG 5FF1D29AD6F55D2D7BC0F137595C31278F42BCDB562C9FF7CA2680A3D49D2FD2
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.VersionInfoResponse;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
@@ -30,6 +31,7 @@ import com.tiptech.tipqaservices.service.TransactionLogService;
 import com.tiptech.tipqaservices.service.UserInfo;
 //import com.tiptech.tipqaservices.service.SrAgentService;
 import com.tiptech.tipqaservices.service.UserService;
+import com.tiptech.tipqaservices.service.VersionInfoService;
 import com.tiptech.tipqaweb.aspect.Loggable;
 import com.tiptech.tipqaweb.security.TipUser;
 import java.io.FileNotFoundException;
@@ -60,6 +62,7 @@ import org.springframework.security.saml.SAMLCredential;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 
@@ -82,6 +85,9 @@ public class LoginController {
 
     @Autowired
     private TransactionLogService transactionLogService;
+    
+    @Autowired
+    private VersionInfoService versionInfoService;
 
     public LoginController() {
     }
@@ -127,7 +133,7 @@ public class LoginController {
             return response;
         }
    }
-
+    
     @RequestMapping(value = "/authorize", method = RequestMethod.PUT)
     public Object authorization(@RequestBody String client, HttpServletRequest request) throws FileNotFoundException, IOException{
         return PropertyUtil.getSystemPropertyObjectAsJSON(context.getRealPath(""));
@@ -552,5 +558,20 @@ public class LoginController {
         transactionLogService.processTransactionLog(transactLog);
         return true;
    }
+    
+    @RequestMapping(value = "/getBuildVersionDetails", method = RequestMethod.PUT)
+    public @ResponseBody VersionInfoResponse getVersionInfo(){
+        VersionInfoResponse response = new VersionInfoResponse();
+        String warPath = context.getRealPath("");
+        try {
+            response = versionInfoService.getVersionInfo(warPath);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception. " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     
 }

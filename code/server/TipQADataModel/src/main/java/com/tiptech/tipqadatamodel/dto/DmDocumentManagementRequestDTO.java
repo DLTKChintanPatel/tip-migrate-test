@@ -127,6 +127,7 @@ public class DmDocumentManagementRequestDTO {
     private String detailTaskPlanReq;
     private String taskPlanReadyToExecute;
     private boolean isDeleted;
+    private String comments;
     
     private List<DmDocumentToKeyword> dmDocumentToKeywordList;
     private boolean keywordsUpdated;
@@ -821,6 +822,14 @@ public class DmDocumentManagementRequestDTO {
 
     public void setKeywordsUpdated(boolean keywordsUpdated) {
         this.keywordsUpdated = keywordsUpdated;
+    }
+
+    public String getComments() {
+        return comments;
+    }
+
+    public void setComments(String comments) {
+        this.comments = comments;
     }
     
 }

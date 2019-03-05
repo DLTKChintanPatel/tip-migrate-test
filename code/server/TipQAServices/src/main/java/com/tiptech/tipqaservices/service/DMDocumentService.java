@@ -756,12 +756,14 @@ public class DMDocumentService {
 //                DmReleased dmReleased = new DmReleased(0, req.getDmsn(), req.getDocRev(), req.getDmrsn(), req.getFilename(), req.getDateReleased(), req.getDocSuperseded(), req.getRevSupersedesPreRev(), req.getBusinessUnit(), req.getFactoryCode(), req.getLocation(), req.getDmReferenceDoc(), req.getDocumentRevision(), null, req.getDocumentIdentifier(), req.getNcsn(), null);
 //                dmReleasedDAO.saveDmReleased(dmReleased);
 //            }
+            saveDocument.setDateModified(dateUtils.getCurrentDBDate());
+            saveDocument.setWhoModified(userInfo.getLoginId());
             saveDocument = dmDocumentDAO.saveOrUpdateDmDocument(saveDocument);
                 saveOrUpdateDmDocumentToKeyword(req);
             response.setDmDocument(saveDocument);
             agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), req.getDmStatus(),
                                 saveDocument.getWhoResp(), " ", saveDocument.getDocRev(),
-                                null, userInfo.getLoginId(), saveDocument.getBusinessUnit());
+                                req.getComments(), userInfo.getLoginId(), saveDocument.getBusinessUnit());
         }      
         List<DmDocumentToKeyword> keyword = dmDocumentDAO.getDmDocumentToKeywordList(saveDocument.getBusinessUnit(), saveDocument.getDmsn());
         response.setDmDocumentToKeywordList(keyword);
@@ -952,22 +954,24 @@ public class DMDocumentService {
                 validMessage = "DMCATEGORY_IS_NOT_VALID";
             }
         }
-        
-        for(DmDocumentToKeyword key : req.getDmDocumentToKeywordList()){
-            GKeyword wordTable = keywordDAO.getGKeyword(businessUnits, key.getKeyword());
-            if(wordTable == null){
-                validMessage = "ENTER_VALID_KEYWORD";
-            }
-            int count = 0;
-            for(DmDocumentToKeyword key2 : req.getDmDocumentToKeywordList()){
-                if(key2.getKeyword().equals(key.getKeyword())){
-                    count++;
+        if(req.getDmDocumentToKeywordList() != null){
+            for(DmDocumentToKeyword key : req.getDmDocumentToKeywordList()){
+                GKeyword wordTable = keywordDAO.getGKeyword(businessUnits, key.getKeyword());
+                if(wordTable == null){
+                    validMessage = "ENTER_VALID_KEYWORD";
+                }
+                int count = 0;
+                for(DmDocumentToKeyword key2 : req.getDmDocumentToKeywordList()){
+                    if(key2.getKeyword().equals(key.getKeyword())){
+                        count++;
+                    }
+                }
+                if(count>1){
+                    validMessage = "DUPLICATE_KEYWORD";
                 }
             }
-            if(count>1){
-                validMessage = "DUPLICATE_KEYWORD";
-            }
         }
+
         return validMessage;
     }
 	
