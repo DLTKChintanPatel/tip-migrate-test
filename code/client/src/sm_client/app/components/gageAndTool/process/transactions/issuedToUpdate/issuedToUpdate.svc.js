@@ -1,7 +1,7 @@
 // LINT_TAG F12CC70F9E949D4877C6D4B5CEF1BAECCAD95D4DF0B6DF81EEF1AF2F2F47E2D3
 'use strict';
 
-class issuetoUpdateService {
+class issuedToUpdateService {
     constructor (dataService) {
         this.dataService = dataService;
     }
@@ -11,9 +11,9 @@ class issuetoUpdateService {
     }
 
     static factory (dataService) {
-        return new issuetoUpdateService(dataService);
+        return new issuedToUpdateService(dataService);
     }
 }
 
-issuetoUpdateService.factory.$inject = ['dataService'];
-export default issuetoUpdateService;
+issuedToUpdateService.factory.$inject = ['dataService'];
+export default issuedToUpdateService;

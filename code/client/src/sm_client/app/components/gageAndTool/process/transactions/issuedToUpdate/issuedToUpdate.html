@@ -1,0 +1,127 @@
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-12 col-lg-12">
+            <div class="">
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUEST_EMPLOYEEE}}">{{vm.vari[0].REQUESTING_EMPLOYEE}}</label>
+                            <input id="loginId" type="text" min="0" class="form-control"
+                                   ng-model="vm.domain.queryData.loginId"><span
+                            ng-click="vm.openLoginIdFindForm()"
+                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 73px"
+                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                        <div class="col-md-3"><label class="wrap-lablel">&nbsp;</label>
+                            <input type="text" class="form-control" ng-model="vm.domain.queryData.firstName"
+                                   disabled="disabled">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="wrap-lablel">&nbsp;</label>
+                            <input type="text" class="form-control" ng-model="vm.domain.queryData.lastName"
+                                   disabled="disabled">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="wrap-lablel">&nbsp;</label>
+                            <input type="text" class="form-control" ng-model="vm.domain.queryData.deptNum"
+                                   disabled="disabled">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.queryData.toolNum">
+                                <span class="input-group-btn">
+                                <button class="btn btn-default" type="button" ng-click="vm.checkAssetNumberValidity()"><strong>+</strong></button>
+                              </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ISSUED_TO}}">
+                                    {{vm.vari[0].ISSUED_TO}}
+                                </legend>
+                                <div class="col-md-4">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
+                                    <input type="text" class="form-control"
+                                           ng-model="vm.domain.queryData.locateCode"><span
+                                    ng-click="vm.openLocationFindForm()"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
+                                    <input type="text" class="form-control"
+                                           ng-model="vm.domain.queryData.factoryCode"><span
+                                    ng-click="vm.openFactoryFindForm()"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
+                                    <input type="text" class="form-control"
+                                           ng-model="vm.domain.queryData.workCenter"><span
+                                    ng-click="vm.openWorkCenterFindForm()"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
+                                    <input type="text" class="form-control"
+                                           ng-model="vm.domain.queryData.workOrder"><span
+                                    ng-click="vm.openWorkOrderFindForm()"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label class="wrap-lablel"
+                                   ng-attr-title="{{vm.vari[0].CUSTODIAN}}">{{vm.vari[0].CUSTODIAN}}</label>
+                            <input type="text" class="form-control"
+                                   ng-model="vm.domain.queryData.custodian">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">
+                                    {{vm.vari[0].COMMENTS}}
+                                </legend>
+                                <input type="text" id="commentsText" ng-model="vm.domain.queryData.comments"
+                                       ng-change="vm.commentChanged()" class="form-control input-md input-sm"
+                                       style="overflow:auto;resize:both;height:300px"></input>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="col-md-6">
+                                <button class="btn" title="Download" ng-click="vm.saveData()"><i
+                                    class="glyphicon glyphicon-ok noMargin"></i> Update Issued To
+                                </button>
+                                <button class="btn" title="Download" ng-click="clearQuery()"><i
+                                    class="glyphicon glyphicon-remove noMargin"></i>
+                                    Cancel Issued To
+                                    Update
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Find Form -->
+    <tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
+    <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+    <tipworkcenterfindform lang="vm.vari[0]" pagescope="vm"></tipworkcenterfindform>
+    <tipwordorderfindform lang="vm.vari[0]" pagescope="vm"></tipwordorderfindform>
+    <tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
+</div>
