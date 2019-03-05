@@ -81,9 +81,10 @@ public class SM_REQN_1628 extends ApplicationKeywords {
 		clickOnAccessControlTab(" NC Type Setup ");
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","VR","ncTypeListGridContainer");
 		clickOnTab("Code Usage");
-		ncSetup.UncheckbeforeProcessingFollowingStatus("Status NEW", "Process Code");
-		ncSetup.UncheckbeforeProcessingFollowingStatus("Status WPD", "Process Code");
-		ncSetup.UncheckbeforeProcessingFollowingStatus("Status SPR", "Process Code");
+		ncSetup.checkbeforeProcessingFollowingStatus("Status NEW", "Cause Code");
+		ncSetup.checkbeforeProcessingFollowingStatus("Status WPD", "Cause Code");
+		ncSetup.checkbeforeProcessingFollowingStatus("Status WCA", "Cause Code");
+		ncSetup.checkbeforeProcessingFollowingStatus("Status NEW", "Predisposition");
 		clickOnConfigurationButton("Save", "pageContent");
 
 		if (accessControl.testFailure || setup.testFailure|| nonConformance.testFailure || obj.testFailure || ncSetup.testFailure ) {
