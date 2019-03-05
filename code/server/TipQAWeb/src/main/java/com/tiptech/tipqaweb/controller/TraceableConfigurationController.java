@@ -1,4 +1,4 @@
-// LINT_TAG CA4D96CF1DE2D1C375D6B562CD0B693447960EBFE72EBAF3A009ABDC53AB763A
+// LINT_TAG F2F71128ECCC61984A59EEFCF414307939B0E35F6CC1C87ED71F7B4EC50BC8B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -15,6 +15,7 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaservices.service.TraceableConfigurationListService;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpdateRequestDTO;
@@ -491,14 +492,30 @@ public class TraceableConfigurationController {
     }
 
     @RequestMapping(value = "/tc/list", method = RequestMethod.PUT)
-    public TcConfigListResponseDTO traceableConfigurationList(@RequestBody TcListRequestDTO request) throws Exception {
+    public TcConfigListResponseDTO traceableConfigurationList(@RequestBody TcListRequestDTO request) {
         TcConfigListResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
                 response = traceableConfigurationListService.getTcList(request);
             }
 
-        } catch (Exception e) {
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new TcConfigListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "tc/queryTcList", method = RequestMethod.PUT)
+    public TcConfigListResponseDTO traceableConfigurationList(@RequestBody QueryRequestDTO request) {
+        TcConfigListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.queryTcList(request);
+            }
+
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new TcConfigListResponseDTO();
             response.setMessage(e.getMessage());
