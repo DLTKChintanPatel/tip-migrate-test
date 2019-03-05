@@ -1,4 +1,4 @@
-// LINT_TAG 3A666AE0923111F4621BEAB7785BBDA9BE13A0B9A7E714B860D4F3B71AB338EE
+// LINT_TAG 7B978E60E215348C87E3E8284C88EDC8191A4A0B55BA616C49E011970FC7CE24
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -17,6 +17,7 @@ class dmReleaseController extends dmProcessController {
         this.domain = documentManagementdomain;
         this.saveDataDisable = false;
         this.ncScope = $scope;
+        this.disObsoleteBtn(false);
         this.dmReleaseService = dmReleaseService;
         if (this.domain.getSiStateData()) {
             this.siState = this.domain.getSiStateData();

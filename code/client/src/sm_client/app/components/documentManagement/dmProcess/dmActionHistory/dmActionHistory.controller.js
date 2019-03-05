@@ -1,4 +1,4 @@
-// LINT_TAG EE7D62DA87FB10BAFDAFA4476585F913E6B117F7AAF8E3904D1D724B428A0F7C
+// LINT_TAG 98118A935DB42C8E9865886122572890EB6C9CD0992AF58E7AE188B40932807D
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -15,6 +15,7 @@ class dmActionHistoryController extends dmProcessController {
         this.warningMessage = "";
         this.$scope = $scope;
         this.$compile = $compile;
+        this.disObsoleteBtn(true);
 
         this.ncActionHistoryGridContainer = this.enums.NONCONFORMANCE_ACTION_HISTORY_GRID_CONTAINER;
         this.ncActionHistoryGenericName = this.enums.NONCONFORMANCE_ACTION_HISTORY_GENERIC_NAME;

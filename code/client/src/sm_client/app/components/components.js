@@ -1,4 +1,4 @@
-// LINT_TAG 569C18856B43DA414C20B1183CC7A509B1FF118528C30BCFE5CEE196E2765BB4
+// LINT_TAG 3E473F5A5CCE765A4C17940A409930FB3A9F80DB13C17F552ACAB0B6D19E09D2
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -52,6 +52,7 @@ import './fai/fai';
 import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
 import './documentViewer/documentViewer';
 import './traceableConfiguration/traceableConfiguration';
+import tcSessionVariables from './traceableConfiguration/tcSessionVariables/tcSessionVariables';
 import './masterData/masterData';
 import './operationToCommonRelation/operationToCommonRelation';
 import './partGroupToCommonRelation/partGroupToCommonRelation';
@@ -287,6 +288,7 @@ export default angular.module( 'app.components', [
     'app.gtprocess',
     'workordertraveller',
     'app.massdocreassignment',
-    'app.configurationInterface'
+    'app.configurationInterface',
+    tcSessionVariables.name
 ] )
     .controller( 'ComponentController', ComponentController );

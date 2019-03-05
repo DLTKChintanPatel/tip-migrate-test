@@ -1,4 +1,4 @@
-// LINT_TAG 716E5CFF8C417F2F87201C59623A77E0954C7FCC9D102BC43312A44B1D7AA19
+// LINT_TAG 85E4AA08C976857B02B45E84188AFDAD93BA1ABE2A0D229E5B15D1C8B6E59974
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2071,10 +2071,10 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     checkForSessionVariable(){
-        if(this.tcdomain.getTcSessionObjectEnableFlag() ==  true ){
-            if(this.tcdomain.getTcSessionObjectConfirmSessionUseFlag() ==  true){
+        if(localStorage.getItem('tcEnableSessionVar')  ==  'T' ){
+            if(localStorage.getItem('tcConfirmSessionVarUse') ==  'T'){
                 this.warningMessageYesNo2 = this.vari[0].WOULD_YOU_LIKE_TO_TO_USE_OPERATION_CODE
-                this.warningMessageYesNo2 = this.warningMessageYesNo2.replace("%1%", this.tcdomain.getTcSessionObjectDefaultOpCodeForTc());
+                this.warningMessageYesNo2 = this.warningMessageYesNo2.replace("%1%", localStorage.getItem('dfltOpCodeForTc'));
                 angular.element("#warningMessageYesNoModal2").modal("show");
                 this.softWarningClickYes2 = this.useDefaultOpCodeFromSessionVaribale;
                 this.softWarningClickNo2 = null;
@@ -2089,7 +2089,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     useDefaultOpCodeFromSessionVaribale(){
-        this.newTcRecord.ulOperation = this.tcdomain.getTcSessionObjectDefaultOpCodeForTc();
+        this.newTcRecord.ulOperation = localStorage.getItem('dfltOpCodeForTc');
         this.softWarningClickYes2 = null;
     }
     

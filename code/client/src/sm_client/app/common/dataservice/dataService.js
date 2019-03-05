@@ -1,4 +1,4 @@
-// LINT_TAG B6CCCCB7A547D403813744D3E8E8F37764F5BA39285FE84A86CA53DD718FCB52
+// LINT_TAG 99A7D02A038546699B49EB298150371B5E67ECEA7E6610E1683481986BE4DB89
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -49,7 +49,7 @@ class DataService {
     }
 
     getVersionInfo() {
-        return this.doPut('api/getVersionInfo', {});
+        return this.doPut('getBuildVersionDetails', {});
     }
 
     getSystemDelimiter() {
@@ -3777,6 +3777,10 @@ class DataService {
     //Traceable Configuration
     getTraceableConfigList(params) {
         return this.doPut('tc/list', params);
+    }
+
+    queryTraceableList(params) {
+        return this.doPut('tc/queryTcList', params);
     }
 
     getTraceableConfig(params) {

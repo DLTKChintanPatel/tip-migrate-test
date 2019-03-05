@@ -1,3 +1,4 @@
+// LINT_TAG C70DA9286D3AEE10F62658F8CF6620ACDD036DFD75B7F60576CCC192808F1222
 'use strict';
 
 class documentViewerQueryService {
@@ -11,6 +12,10 @@ class documentViewerQueryService {
 
     getTraceableConfigList ( params ) {
         return this.dataService.getTraceableConfigList( params ).then( result => result.data );
+    }
+
+    queryTraceableList ( params ) {
+        return this.dataService.queryTraceableList( params ).then( result => result.data );
     }
 
     getTcListGridColumns ( lang ) {

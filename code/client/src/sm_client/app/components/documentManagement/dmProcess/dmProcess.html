@@ -10,8 +10,8 @@
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.toggleCreate()" ng-disabled="vm.allowCreate()">{{vm.vari[0].CREATE_DM}}</button>
             <!-- <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="">{{vm.vari[0].REASSIGN}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="" ng-click="">{{vm.vari[0].REVERSE}}</button> -->
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].OBOSOLETE}}" ng-disabled="vm.obosolate()" ng-click="vm.showDmObosolete()">{{vm.vari[0].OBOSOLETE}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].UPDATE}}" ng-disabled="vm.updateDisable()" ng-click="vm.processDm()">{{vm.vari[0].UPDATE}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].OBOSOLETE}}" ng-disabled="vm.domain.obsoleteDis" ng-click="vm.showDmObosolete()">{{vm.vari[0].OBOSOLETE}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].UPDATE}}" ng-disabled="" ng-click="">{{vm.vari[0].UPDATE}}</button>
             <!-- <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIBE}}" ng-disabled="" ng-click="">{{vm.vari[0].SUBSCRIBE}}</button> -->
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.processDm()" ng-disabled="vm.processDisable()">{{vm.vari[0].PROCESS}}</button>
         </div>
@@ -376,6 +376,35 @@
         </div>
     </div>
 </div>
+
+<!-- Obsolete Comments Modal -->
+<div class="modal fade" id="obsoleteCommentsModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog modal-lg" role="document" style="margin-top: 50px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-center">{{vm.vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_OBSOLETE}}</h5>
+                </div>
+                <div class="modal-body" >
+                    <div class="row">
+                        <div class="col-md-12 col-sm-12">
+                                <hr>
+                                <div class="row"><div id="documentObsoletedComments" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:400px" ng-model="vm.documentObsoleteCommentModel"></div></div>
+                            <!-- <div class="equal-margin">
+                                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</label>
+                                <textarea id="" class="form-control" rows="10" ng-model="vm.specificInstructionAuditTrailSelectedRecord.specificInstruction" ng-readonly="true"></textarea>
+                                <attachmentbar class="dropdown" settings="vm.specificInstructionAuditTrailAttachmentSettings"></attachmentbar>
+                            </div> -->
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" ng-click="vm.documentObsoletedClickRestore()">{{vm.vari[0].RESTORE}}</button>
+                    <button type="button" class="btn btn-default" ng-click="vm.documentObsoletedClickOk()">{{vm.vari[0].OK}}</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
 <tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
 
