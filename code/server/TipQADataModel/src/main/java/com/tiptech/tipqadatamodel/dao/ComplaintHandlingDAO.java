@@ -2279,6 +2279,14 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return apprSet;
     }
 
+    public <T> List<T> getChToRelations(Class<T> domain, String keyField, List<String> keyList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>(3);
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN, keyField, keyList));
+        List<T> relationList = queryList(domain, conditions);
+        return relationList;
+    }
+
     public Set<String> getLoginidSet(List<String> loginids, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>(3);
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
@@ -2303,9 +2311,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
         saveOrUpdate(chTypeRptTypeRel);
     }
 
-    public ChTypeRptTypeRel getChTypeRptTypeRel(String chRptType, String businessUnit) {
+    public ChTypeRptTypeRel getChTypeRptTypeRel(String chType, String chRptType, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>(3);
         conditions.add(new QueryCondition(ConditionType.EQ, "chRptType", chRptType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "chType", chType));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
 
         return querySingle(ChTypeRptTypeRel.class, conditions);

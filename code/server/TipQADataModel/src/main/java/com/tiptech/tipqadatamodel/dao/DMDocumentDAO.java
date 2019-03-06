@@ -1,4 +1,4 @@
-// LINT_TAG 755F6E083627FDD6DC0E163115DC131C84FC47C32EF9F39C0204A57E243DDBF6
+// LINT_TAG 186B9E8FD77E969888F907B6AC43C653C09495395A63F68B92E86B7A062F0DB0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.domain.GContract;
+import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
@@ -1895,7 +1896,25 @@ public List<String> getPartsByDoc(long dmsn, String busUnit) {
         ca.add( Restrictions.eq( "dmTypeCode", dmTypeCode ) );
         List<DmTypeToCatRel> result = ca.list();
         return result;
-}
+    }
+    
+    public List<GDepartmentToAprovals> getDmDocumentDepartToAppList(String deptNumber, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria( GDepartmentToAprovals.class );
+        ca.add( Restrictions.in( "businessUnit", businessUnitList ) );
+        ca.add( Restrictions.eq( "deptNumber", deptNumber ) );
+        List<GDepartmentToAprovals> result = ca.list();
+        return result;
+    }
+    
+    public List<DmChildDocs> checkIfChildDoc(Long childDmsn, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria( DmChildDocs.class );
+        ca.add( Restrictions.in( "businessUnit", businessUnitList ) );
+        ca.add( Restrictions.eq( "childDmsn", childDmsn ) );
+        List<DmChildDocs> result = ca.list();
+        return result;
+    }
     
     public List<DmChildDocsResponseDTO> getDmChildDocsForRelList(long dmsn, String BusinessUnit, Boolean linkedPc) {
 
