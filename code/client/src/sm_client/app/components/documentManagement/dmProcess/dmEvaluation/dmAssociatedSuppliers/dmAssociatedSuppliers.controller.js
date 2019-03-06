@@ -1,20 +1,16 @@
-// LINT_TAG 81FBC18789EA890F6340E2AB950C2617D44C7A26D8C276E71913E5B775417621
+// LINT_TAG 62E010C08E605B2EDC4D65FABB6FCA401E4D5C5348E07E3F289437E410693675
 'use strict';
 import $log from 'hlog';
-import dmProcessController from '../../dmProcess.controller';
+//import dmProcessController from '../../dmProcess.controller';
+import dmEvaluationController from '../dmEvaluation.controller';
 import GridController from './../../../../grid/grid.controller';
-import {
-    getGridInstance,
-    getToolBarConfig,
-    initGridStateStoring,
-    gridDoubleClick
-} from './../../../../grid/grid.controller';
-
+import {getGridInstance} from './../../../../grid/grid.controller';
 import {openCaCategoryFindForm} from '../../../../common/caCategoryFindForm/caCategoryFindForm.controller';
 import {openSupplierFindForm} from '../../../../common/supplierFindForm/supplierFindForm.controller';
-class DmAssociatedSuppliersController extends dmProcessController {
-    constructor(dmAssociatedSuppliersService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
-        super( dmAssociatedSuppliersService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $location, $timeout );
+
+class DmAssociatedSuppliersController extends dmEvaluationController {
+    constructor(dmAssociatedSuppliersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
+        super( dmAssociatedSuppliersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $location, $timeout );
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -22,30 +18,30 @@ class DmAssociatedSuppliersController extends dmProcessController {
         this.dmAssociatedSuppliersService = dmAssociatedSuppliersService;
         this.parentScope = $scope.$parent.$parent;
         let self = this;
-        this.gridData = {};
-        this.domain = documentManagementdomain;
-        this.isCreatingNewRelation = false;
-        this.domain.relationDataEdited = false;
-        this.selectedRelationIndex = 0;
-        this.selectedRelation = {};
-        this.selectMultipleRelation = false;
-        this.dataService = dataService;
-        this.todayDate=new Date();
-        //this.userData = this.dataService.getUser().getUserData();
-        this.gridContainer = "dmAssociatedSuppliers";
-        if(this.userData.menuAccessMap.CAfrmCaTypeToCategory160 && this.userData.menuAccessMap.CAfrmCaTypeToCategory160.accessType == 'E') {
-            this.relationIsScreenReadOnly = false;
+        self.gridData = {};
+        self.domain = dmprocessdomain;
+        self.isCreatingNewRelation = false;
+        self.domain.relationDataEdited = false;
+        self.selectedRelationIndex = 0;
+        self.selectedRelation = {};
+        self.selectMultipleRelation = false;
+        self.dataService = dataService;
+        self.todayDate=new Date();
+        //self.userData = self.dataService.getUser().getUserData();
+        self.gridContainer = "dmAssociatedSuppliers";
+        if(self.userData.menuAccessMap.CAfrmCaTypeToCategory160 && self.userData.menuAccessMap.CAfrmCaTypeToCategory160.accessType == 'E') {
+            self.relationIsScreenReadOnly = false;
         } else {
-            this.relationIsScreenReadOnly = true;
+            self.relationIsScreenReadOnly = true;
         }
-        this.scope.$on('CA_TYPE_RECORD_CHANGED',function(event,arg){
+        self.scope.$on('CA_TYPE_RECORD_CHANGED',function(event,arg){
             self.loadGridData.call(self);
         });
-        this.loadGridData();
+        self.loadGridData();
     }
 
     // loadGridData() {
-    //     this.gridConfig = this.getGridConfig();
+    //     this.gridConfig = this.getAssoSuppliersGridConfig();
     //     //if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
     //         let params = {
     //             //type: this.domain.currentSelectedRecord.type,
@@ -69,16 +65,16 @@ class DmAssociatedSuppliersController extends dmProcessController {
     // }
 
     loadGridData() {
-        this.gridConfig = this.getGridConfig();
+        this.gridConfig = this.getAssoSuppliersGridConfig();
         if(this.domain.dmData.suppliers){
             this.gridData = this.domain.dmData.suppliers;
         }
     }
 
-    getGridConfig() {
+    getAssoSuppliersGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.dmAssociatedSuppliersService.getGridColumns(this.vari[0]);
+        gridConfig.columns = self.dmAssociatedSuppliersService.getAssoSuppliersGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

@@ -1,7 +1,8 @@
-// LINT_TAG CD37948E5EC4B01D633B32F7330D06EA0DAFEED43CA78A05D32094B624BDA8EE
+// LINT_TAG 2E39017D557C8A68C66CD9B6BE4E68B75646CB8C2E500EDD6CA23AF95D40266F
 'use strict';
 import $log from 'hlog';
-import dmProcessController from '../../dmProcess.controller';
+//import dmProcessController from '../../dmProcess.controller';
+import dmEvaluationController from '../dmEvaluation.controller';
 import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../../grid/grid.controller';
 import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -20,9 +21,9 @@ import { openProductSubGroupFindForm } from '../../../../common/productSubGroupF
 import { openkeywordFindForm } from '../../../../common/keywordFindForm/keywordFindForm.controller';
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
 
-class DmParentDocumentController extends dmProcessController {
-    constructor(dmParentDocumentService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http ) {
-        super(dmParentDocumentService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $http);
+class DmParentDocumentController extends dmEvaluationController {
+    constructor(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http ) {
+        super(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $http);
         this.scope = $scope;
         this.location = $location;
         this.dmParentDocumentService = dmParentDocumentService;
@@ -31,7 +32,7 @@ class DmParentDocumentController extends dmProcessController {
         this.$http = $http;
         this.fromState = $stateParams.fromState;
         this.dataService = dataService;
-        this.domain = documentManagementdomain;
+        this.domain = dmprocessdomain;
         this.service = dmParentDocumentService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();

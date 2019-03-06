@@ -1,4 +1,4 @@
-// LINT_TAG C4D278CEBB6FA1E6991A4CF438AF59FFBC0DB75B17C13E32D607DD690103D2AB
+// LINT_TAG 1659AF5824A56A89269FBFB1F9557849E80ABCB2A17A96104FA231EAA92AA6EC
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -173,7 +173,7 @@ class ChTypeRelComplaintCodeController extends ChTypeController{
             if(e.dataField == "complaintCode"){
                 e.editorOptions.onValueChanged = function(args){
                     $log.info('onValueChanged', args);
-                    e.row.data.complaintCode = args.value;
+                    e.row.data.complaintCode = args.value.toUpperCase();
                     self.domain.relationDataEdited = true;
                 };
             }

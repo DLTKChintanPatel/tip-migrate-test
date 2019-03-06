@@ -1,3 +1,4 @@
+// LINT_TAG CD132957C4D1BC5471DC034DDB569B81F4CEDAE9601AA9AFFB6D4F184EB06F72
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -8,9 +9,10 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import tcListComponent from './tcList.component';
 import tcListService from './tcList.svc';
+import queryBuilder from "../../common/queryBuilder/queryBuilder";
 
 let tcList = angular.module( 'tcList', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', queryBuilder.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

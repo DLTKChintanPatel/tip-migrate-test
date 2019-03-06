@@ -1,7 +1,8 @@
-// LINT_TAG F39089B0E345F0EFD2197484DFB97E67896BEBB9EE7D96E202324F48D4A79926
+// LINT_TAG BCEE4910CB28BC89EB582D0A8606FA0C57504439027619234B1DD26521CCCB41
 'use strict';
 import $log from 'hlog';
-import dmProcessController from '../../dmProcess.controller';
+//import dmProcessController from '../../dmProcess.controller';
+import dmEvaluationController from '../dmEvaluation.controller';
 import GridController from './../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,9 +13,9 @@ import {
 
 import {openCaTaskPlanTemplateFindForm} from '../../../../common/caTaskPlanTemplateFindForm/caTaskPlanTemplateFindForm.controller';
 import {openCustomerFindForm} from '../../../../common/customerFindForm/customerFindForm.controller';
-class DmAssociatedCustomersController extends dmProcessController {
-    constructor(dmAssociatedCustomersService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
-        super(dmAssociatedCustomersService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout);
+class DmAssociatedCustomersController extends dmEvaluationController {
+    constructor(dmAssociatedCustomersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
+        super(dmAssociatedCustomersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

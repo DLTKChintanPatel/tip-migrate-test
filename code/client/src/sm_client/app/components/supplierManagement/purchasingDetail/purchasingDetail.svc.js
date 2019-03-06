@@ -1,4 +1,4 @@
-// LINT_TAG A93CFF7881CA90059F5158C377A3160ADFC2AEE15DFAC5D36BDB719025ACFA81
+// LINT_TAG 5DBA04D58BA3D596CFE8754487AE4F030CC83503207DE2D92DA9D58C4D9CA8B1
 'use strict';
 import $log from 'hlog';
 
@@ -7,6 +7,7 @@ class PurchasingDetailService {
 
     constructor(dataService) {
         this.dataService = dataService;
+        this.origPoLine = {};
         this.purchaseData = {};
         this.purchaseData.activeStatus = true;
         this.poLineList = [];
@@ -101,7 +102,7 @@ class PurchasingDetailService {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message];
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
                 angular.element('#warningMess').modal('show');
             } else {
@@ -125,7 +126,7 @@ class PurchasingDetailService {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message];
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
                 angular.element('#warningMess').modal('show');
             } else {
@@ -147,7 +148,7 @@ class PurchasingDetailService {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message];
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
                 angular.element('#warningMess').modal('show');
             } else {
@@ -179,7 +180,7 @@ class PurchasingDetailService {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message];
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
                 angular.element('#warningMess').modal('show');
             } else {
@@ -207,7 +208,7 @@ class PurchasingDetailService {
                             if (message.indexOf("exception") >= 0) {
                                 this.warningMessage = message;
                             } else {
-                                this.warningMessage = this.vari[0][message];
+                                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                             }
                             angular.element('#warningMess').modal('show');
                         } else {   
@@ -224,7 +225,7 @@ class PurchasingDetailService {
                             if (message.indexOf("exception") >= 0) {
                                 this.warningMessage = message;
                             } else {
-                                this.warningMessage = this.vari[0][message];
+                                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                             }
                             angular.element('#warningMess').modal('show');
                         } else {   
@@ -275,6 +276,33 @@ class PurchasingDetailService {
         this.purchaseData.dateMrpNeeded = null;
     }
 
+    dateToFrmtDate(dateObj) {
+        if ( dateObj ) {
+            let date = new Date( dateObj );
+            let str = "" + ( date.getMonth() + 1 );
+            let pad = "00";
+            let month = pad.substring( 0, pad.length - str.length ) + str;
+            str = "" + date.getDate();
+            let day = pad.substring( 0, pad.length - str.length ) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring( 0, pad.length - str.length ) + str;
+            pad = "00";
+            str = "" + date.getHours();
+            let hours = pad.substring( 0, pad.length - str.length ) + str;
+            str = "" + date.getMinutes();
+            let minutes = pad.substring( 0, pad.length - str.length ) + str;
+            str = "" + date.getSeconds();
+            let seconds = pad.substring( 0, pad.length - str.length ) + str;
+            let amOrPm = hours >= 12 ? ' pm' : ' am';
+
+            let frmtDate = ( month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
+            return frmtDate;
+        } else {
+            return null;
+        }
+    }
+
     mapToQueryFields() {
         let params = this.getParamBase();
 
@@ -293,9 +321,9 @@ class PurchasingDetailService {
         params.commodityCode = this.purchaseData.commodityCode;
         params.partGroup = this.purchaseData.partGroup;
         params.routeCode = this.purchaseData.routeCode;
-        params.dateScheduled = this.purchaseData.dateScheduled;
-        params.dateOriginallyPromised = this.purchaseData.dateOriginallyPromised;
-        params.dateProcessed = this.frmtDateToDate(this.purchaseData.dateProcessed, true);
+        params.dateScheduled = this.purchaseData.dateScheduled ? this.dateToFrmtDate(this.purchaseData.dateScheduled) : null;
+        params.dateOriginallyPromised = this.purchaseData.dateOriginallyPromised ? this.dateToFrmtDate(this.purchaseData.dateOriginallyPromised) : null;
+        params.dateProcessed = this.purchaseData.dateProcessed ? this.dateToFrmtDate(this.purchaseData.dateProcessed) : null;
         params.poLineStatus = this.purchaseData.poLineStatus;
         params.inspRequired = this.BooleanToTF(this.purchaseData.inspectionRequired);
         params.planningStatus = this.purchaseData.planningStatus;
@@ -306,7 +334,7 @@ class PurchasingDetailService {
         params.transactionStatus = this.purchaseData.transactionStatus;
         params.releaseNumber = this.purchaseData.releaseNumSearch;
         //params.shipmentNumber = this.purchaseData.shipNumSearch;
-        params.dateMrpNeeded = this.purchaseData.dateMrpNeeded;
+        params.dateMrpNeeded = this.purchaseData.dateMrpNeeded ? this.dateToFrmtDate(this.purchaseData.dateMrpNeeded) : null;
 
         return params;
     }
@@ -648,7 +676,7 @@ class PurchasingDetailService {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message];
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
                 angular.element('#warningMess').modal('show');
             } else {
@@ -672,7 +700,7 @@ class PurchasingDetailService {
                     if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message];
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
                 angular.element('#warningMess').modal('show');
             } else {
@@ -689,7 +717,7 @@ class PurchasingDetailService {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message];
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
                 angular.element('#warningMess').modal('show');
             } else {
@@ -706,7 +734,7 @@ class PurchasingDetailService {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message];
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
                 angular.element('#warningMess').modal('show');
             } else {
@@ -724,7 +752,7 @@ class PurchasingDetailService {
                     if (message.indexOf("exception") >= 0) {
                         this.warningMessage = message;
                     } else {
-                        this.warningMessage = this.vari[0][message];
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     }
                     angular.element('#warningMess').modal('show');
                 } else {
@@ -737,6 +765,7 @@ class PurchasingDetailService {
                     this.currentPOLine.rStatus = this.BooleanToAStatus(this.activeStatusToggle);
                     this.currentPOLine.revision = this.UpdatePDData.riPoLineItem.revision;
                     this.origPoLineNotes = this.currentPOLine.poLineNotes;
+                    this.origPoLine = angular.copy(this.currentPOLine);
                 }
             });
         }

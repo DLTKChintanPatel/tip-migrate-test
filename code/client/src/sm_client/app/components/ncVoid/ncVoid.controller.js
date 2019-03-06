@@ -1,4 +1,4 @@
-// LINT_TAG 7DA0E372BF6E659A33ABD7CEDD4C4739480376D458D24FBB6013660F347F542F
+// LINT_TAG 9F239FFAE8BADCAC754E35C7108B47F1DE8227670AD4CEFC67C26586102FDF57
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -53,7 +53,7 @@ class NcVoidController extends ComponentController {
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.ncvoid.' + pageName;
         if (reloadPage) {
-            this.$state.go(pagePath, params, { "reload": true });
+            this.$state.go(pagePath, params, { "reload": pagePath });
         } else {
             this.$state.go(pagePath, params);
         }

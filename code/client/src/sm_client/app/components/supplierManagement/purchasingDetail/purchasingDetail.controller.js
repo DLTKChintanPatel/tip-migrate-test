@@ -1,4 +1,4 @@
-// LINT_TAG 8AA8C857E8F2B5A932A3E5486754F528DD77E1932E42E596E18FDD4B8A57AE2C
+// LINT_TAG FA11968222CF8FEF879FD0C77D907F83B8CB51AAE74F7A92FBC189E81A89684F
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -12,6 +12,7 @@ class PurchasingDetailController extends SupplierManagementController{
         this.pdService = purchasingDetailService;   
         this.pdService.scope = $scope;  
         this.vari = this.dataService.returnLanguage();  
+        this.pdService.vari = this.vari;
         
         this.currentShipmentIndex = 0;
         this.purchaseData = this.pdService.purchaseData;
@@ -21,6 +22,7 @@ class PurchasingDetailController extends SupplierManagementController{
         let self = this;
         $scope.$on('UPDATE_LANG',function(){
             self.vari = self.dataService.returnLanguage();
+            self.pdService.vari = self.vari;
         });          
         
         this.pdService.shipFirst = false;
@@ -49,8 +51,9 @@ class PurchasingDetailController extends SupplierManagementController{
             if (this.pdService.currentPOLine.shipments.length > 0) {
                 this.moveToFirstShipment();
             }
-        }       
+        }
 
+        this.pdService.getRouteCodeList({ businessUnit: this.userData.businessUnit });
     }
 
     moveToFirstShipment(){
@@ -124,6 +127,7 @@ class PurchasingDetailController extends SupplierManagementController{
     // }
 
     selectPOLine(rowData){
+        this.pdService.origPoLine = angular.copy(rowData);
         this.pdService.purchaseData.poNumber = rowData.poNumber; 
         this.pdService.purchaseData.releaseNumber = rowData.releaseNumber;
         this.pdService.purchaseData.poLineNumber = rowData.poLine;
@@ -150,6 +154,11 @@ class PurchasingDetailController extends SupplierManagementController{
     moveToLast(){
         this.pdService.opLineIndex = this.pdService.sortedFilteredGpoLineList.length-1;
         this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]); 
+    }
+
+    cancelPO() {
+        this.pdService.canSave = false;
+        this.selectPOLine(this.pdService.origPoLine);
     }
 
     savePO() {
