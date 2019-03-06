@@ -1,4 +1,4 @@
-// LINT_TAG 93078CE912393794F8CBE46D7C05B9D20CA6BD90DA7360ED375FAB6041F951DB
+// LINT_TAG 9A9248D012669C3E5220AA9CC2463965738206F45A321D625B25AB095E704039
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1055,6 +1055,12 @@ class CorrectiveActionController extends ComponentController {
 
     allowSubscription () {
         return this.caSubscriptionCasn && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T');
+    }
+
+    warningClickOk () {
+        let okAction = this.okAction;
+        this.okAction = () => { angular.element('#warningMessCa').modal('hide'); };
+        okAction();
     }
 
     caSubscriptionClickOk () {
