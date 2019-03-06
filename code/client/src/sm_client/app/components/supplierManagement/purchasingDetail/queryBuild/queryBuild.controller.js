@@ -1,4 +1,4 @@
-// LINT_TAG 299BB313128A9E8DA6A2726A4064B5E1CFADCFB34A2254517E4C38EF1CC93F8F
+// LINT_TAG 773EBC4BF5546EDFDC68D337CC112106AA72883E271ADAE12FDC1097AA8B7122
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -11,7 +11,7 @@ class QueryBuildController extends PurchasingDetailController{
         this.dataService = dataService;  
         this.queryBuildService = queryBuildService;   
         this.vari = this.dataService.returnLanguage();    
-        
+        this.siteCodeArray = [];
         this.purchaseData = this.queryBuildService.purchaseData;
 
         let self = this;
@@ -36,7 +36,6 @@ class QueryBuildController extends PurchasingDetailController{
                 this.queryBuildService.getDefaultPurchaseData(this.userData);
             }
         }
-
     }
 
     setLanguageAfterInit() {
@@ -71,6 +70,17 @@ class QueryBuildController extends PurchasingDetailController{
         } 
     }
     
+    supplierChanged() {
+        if (this.purchaseData && this.purchaseData.supplierSearch) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier": this.purchaseData.supplierSearch
+            };
+            this.dataService.getSupplierName(params).then(data => {
+                this.siteCodeArray = data.data.siteCodeList;
+            });
+        }
+    }
 }
 
 export default QueryBuildController;

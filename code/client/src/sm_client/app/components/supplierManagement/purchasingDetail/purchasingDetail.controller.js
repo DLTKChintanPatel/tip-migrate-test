@@ -1,4 +1,4 @@
-// LINT_TAG A5EDDA9DE1AAD273A5F5E056CCE6D84B68380CA2485722887C52050A82938967
+// LINT_TAG FA11968222CF8FEF879FD0C77D907F83B8CB51AAE74F7A92FBC189E81A89684F
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -51,8 +51,9 @@ class PurchasingDetailController extends SupplierManagementController{
             if (this.pdService.currentPOLine.shipments.length > 0) {
                 this.moveToFirstShipment();
             }
-        }       
+        }
 
+        this.pdService.getRouteCodeList({ businessUnit: this.userData.businessUnit });
     }
 
     moveToFirstShipment(){
