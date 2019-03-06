@@ -1,4 +1,4 @@
-// LINT_TAG 1CC3A4E622C751C325258C68B78266776BF2D305124367116F9A295E65A97067
+// LINT_TAG 755650154EF867C8AFE964FE64CC5A3B2B196C58989F5618BEFFF873806352EE
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -1960,7 +1960,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         $log.info ( 'changeState from ' + this.chRecord.chStatus );
         if ( this.chRecord.chStatus == 'WE' ) {
             // this.$state.go('app.complainthandling.chcausecorrectiveaction');
-            super.navigateToPage( 'chwaitingevaluation' );
+            super.navigateToPage( 'chevaluation' );
         } else if ( this.chRecord.chStatus == 'WCA' ) {
             // this.$state.go('app.complainthandling.chcausecorrectiveaction');
             super.navigateToPage( 'chcausecorrectiveaction' );
@@ -1969,7 +1969,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             super.navigateToPage( 'chproductcomplaint', {}, true );
         } else if ( this.chRecord.chStatus == 'WA' ) {
             // this.$state.go('app.complainthandling.chproductcomplaint', {}, {reload: true});
-            super.navigateToPage( 'chproductcomplaint', {}, true );
+            super.navigateToPage( 'chapprovals', {}, true );
         } else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS' ) {
             // this.$state.go('app.complainthandling.chclosure');
             super.navigateToPage( 'chclosure' );
@@ -3242,7 +3242,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 }
                 this.chProductComplaintService.getWorkOrder(params).then(data => {
                     if (data.message) {
-                        this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         angular.element('#warningMessChDiscrep').modal('show');
                     } else if (data.workOrder) {
                         let workOrder = data.workOrder;
