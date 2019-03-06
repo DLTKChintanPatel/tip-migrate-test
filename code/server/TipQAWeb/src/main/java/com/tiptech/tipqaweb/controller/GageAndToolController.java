@@ -1,4 +1,4 @@
-// LINT_TAG 8B3759A8E519CBB5A6EA939E5D9B658AB5F25604CC61E3BBE0E156BBD80E21F6
+// LINT_TAG 1175E95B38A1B7B843AF6B37FB5AEED0EC9A4E5491C19FE7EC9381B983DE8C5E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -120,7 +120,9 @@ public class GageAndToolController {
     public SaveGtTransactionInFromSupplierResponseDTO saveGtTransactionInFromSupplier(@RequestBody SaveGtTransactionInFromSupplierRequestDTO request) {
         SaveGtTransactionInFromSupplierResponseDTO response = null;
         try {
-            response = gageAndToolService.saveTransactionInFromSupplier(request);
+            if (request != null && request.validate()) {
+                response = gageAndToolService.saveTransactionInFromSupplier(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveGtTransactionInFromSupplierResponseDTO();

@@ -1,4 +1,4 @@
-// LINT_TAG EBEA5C9889F3E3FD1E81EFFA705036C22A030D464618EE697903DF258383C726
+// LINT_TAG A20D9748AD6EDB1BC22EFD3A2C54A3E28106F934D4A33531E3F4CBF826DEEF01
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -50,6 +50,10 @@ public class GtCustTrans  extends DomainBase {
      private String programCode;
      private Date contractDate;
      private String sendProgramNotification;
+     private String gtStatusCode;
+     private String inPrimaryGtLocContact;
+     private String inSecondaryGtLocContact;
+     private String inAlternateGtLocContact;
 
     public GtCustTrans() {
     }
@@ -372,9 +376,36 @@ public class GtCustTrans  extends DomainBase {
         this.sendProgramNotification = sendProgramNotification;
     }
 
+    public String getGtStatusCode() {
+        return gtStatusCode;
+    }
 
+    public void setGtStatusCode(String gtStatusCode) {
+        this.gtStatusCode = gtStatusCode;
+    }
 
+    public String getInPrimaryGtLocContact() {
+        return inPrimaryGtLocContact;
+    }
+
+    public void setInPrimaryGtLocContact(String inPrimaryGtLocContact) {
+        this.inPrimaryGtLocContact = inPrimaryGtLocContact;
+    }
+
+    public String getInSecondaryGtLocContact() {
+        return inSecondaryGtLocContact;
+    }
+
+    public void setInSecondaryGtLocContact(String inSecondaryGtLocContact) {
+        this.inSecondaryGtLocContact = inSecondaryGtLocContact;
+    }
+
+    public String getInAlternateGtLocContact() {
+        return inAlternateGtLocContact;
+    }
+
+    public void setInAlternateGtLocContact(String inAlternateGtLocContact) {
+        this.inAlternateGtLocContact = inAlternateGtLocContact;
+    }
 
 }
-
-

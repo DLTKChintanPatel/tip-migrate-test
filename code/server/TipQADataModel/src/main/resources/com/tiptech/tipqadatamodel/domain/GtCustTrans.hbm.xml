@@ -120,5 +120,26 @@
     <property name="sendProgramNotification" type="string">
       <column length="1" name="SEND_PROGRAM_NOTIFICATION"/>
     </property>
+    <property name="gtStatusCode" type="string">
+      <column length="4" name="GT_STATUS_CODE">
+        <comment>Tool Status: A user-defined field to describe whether a tool is in stock, out for repair, checked out, etc., so the user knows if the unit is
+                available.</comment>
+      </column>
+    </property>
+    <property name="inPrimaryGtLocContact" type="string">
+      <column length="8" name="IN_PRIMARY_GT_LOC_CONTACT">
+        <comment>In Primary Stock Room Contact</comment>
+      </column>
+    </property>
+    <property name="inSecondaryGtLocContact" type="string">
+      <column length="8" name="IN_SECONDARY_GT_LOC_CONTACT">
+        <comment>In Secondary Stock Room Contact</comment>
+      </column>
+    </property>
+    <property name="inAlternateGtLocContact" type="string">
+      <column length="8" name="IN_ALTERNATE_GT_LOC_CONTACT">
+        <comment>In Alternate Stock Room Contact</comment>
+      </column>
+    </property>
   </class>
 </hibernate-mapping>
