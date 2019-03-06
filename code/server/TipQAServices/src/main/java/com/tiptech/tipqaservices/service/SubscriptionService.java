@@ -1,4 +1,4 @@
-// LINT_TAG 2C926A39849D1B1E2D201E4FC0669B632055862D8633DDE63E17054E12A83532
+// LINT_TAG 4F1B1D29341BB82F57B338E08B48070B8ABFD2B1A2C5F737EAC0D9FEAB214E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
@@ -14,7 +14,6 @@ import com.tiptech.tipqaservices.dto.NcSubscriptionSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CaSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaSubscriptionSaveRequestDTO;
-import java.util.List;
 import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -34,15 +33,11 @@ public class SubscriptionService {
     private UtilDAO utilDAO;
     
     @Autowired
-    private BusinessUnitService businessUnitService;
-    
-    @Autowired
     private UserInfo userInfo;
     
     public NcSubscriptionListResponseDTO getNcSubscriptionList(NcSubscriptionListRequestDTO req){
         NcSubscriptionListResponseDTO response = new NcSubscriptionListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        response.setSubscriptions(subscriptionDAO.getNcSubscriptionList(null, req, businessUnits));
+        response.setSubscriptions(subscriptionDAO.getNcSubscriptionList(null, req));
         return response;
     }
     
@@ -62,8 +57,7 @@ public class SubscriptionService {
     
     public CaSubscriptionListResponseDTO getCaSubscriptionList(CaSubscriptionListRequestDTO req){
         CaSubscriptionListResponseDTO response = new CaSubscriptionListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        response.setSubscriptions(subscriptionDAO.getCaSubscriptionList(null, req, businessUnits));
+        response.setSubscriptions(subscriptionDAO.getCaSubscriptionList(null, req));
         return response;
     }
     
