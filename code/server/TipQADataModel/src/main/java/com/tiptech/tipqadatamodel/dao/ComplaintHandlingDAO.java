@@ -1,4 +1,4 @@
-// LINT_TAG FCCE290E7306ADACF48EA874085051BD396947FDFD26725A26571A4E9ED7A671
+// LINT_TAG 2C704273890ECEB98297DDC7ED54481899E5193F5CCC86F00BFD3B168B6CBB7C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -888,8 +888,11 @@ public class ComplaintHandlingDAO extends BaseDAO {
     public List<ChSerialEvaluation> getChSerialMasterFromChSerialEvaluation(long chsn, String aLetter, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(ChSerialEvaluation.class);
-        cr.add(Restrictions.eq("chsn", chsn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("chsn", chsn));
+        if(aLetter != null) {
+            cr.add(Restrictions.eq("chLetter", aLetter));
+        }
         List<ChSerialEvaluation> chSerialEvaluationList = cr.list();
         return chSerialEvaluationList;
     }
@@ -2275,7 +2278,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         apprSet.addAll(personSet);
         return apprSet;
     }
-    
+
     public <T> List<T> getChToRelations(Class<T> domain, String keyField, List<String> keyList, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>(3);
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));

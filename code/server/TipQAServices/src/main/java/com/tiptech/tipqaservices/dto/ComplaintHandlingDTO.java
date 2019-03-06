@@ -1,4 +1,4 @@
-// LINT_TAG 1F2F50126AB895CA00CD564C877A797A27643750050A9B3B2D6204783FA0D22D
+// LINT_TAG 7CCA08110708DE7EDBCE8DAFB94D29E1495BF1B2A6273B35102E7CFDE8F8D44B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,7 +13,6 @@ import com.tiptech.tipqadatamodel.domain.ChClosure;
 import com.tiptech.tipqadatamodel.domain.ChCostWorkType;
 import com.tiptech.tipqadatamodel.domain.ChCustomerType;
 import com.tiptech.tipqadatamodel.domain.ChEnvironment;
-import com.tiptech.tipqadatamodel.domain.ChEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChEventLocation;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChProductGroup;
@@ -32,7 +31,7 @@ public class ComplaintHandlingDTO extends BaseDTO {
     
     private ChIdentification chRecord;
     private List<ChProductComplaintDTO> chProductComplaint;
-    private List<ChEvaluation> chEvaluation;
+    private List<ChEvaluationDTO> chEvaluation;
     private List<ChCca> causeCorrectiveActions;
     private List<ChAppr> chApprovals;
     private List<ChClosure> chClosures;
@@ -70,11 +69,11 @@ public class ComplaintHandlingDTO extends BaseDTO {
         this.chProductComplaint = chProductComplaint;
     }
 
-    public List<ChEvaluation> getChEvaluation() {
+    public List<ChEvaluationDTO> getChEvaluation() {
         return chEvaluation;
     }
 
-    public void setChEvaluation(List<ChEvaluation> chEvaluation) {
+    public void setChEvaluation(List<ChEvaluationDTO> chEvaluation) {
         this.chEvaluation = chEvaluation;
     }
 
