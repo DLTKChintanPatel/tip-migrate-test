@@ -1,4 +1,4 @@
-// LINT_TAG 9243CBDEE410CD2627A0A6534A03DBC9B11FE2E07DF30F363CE5CE5BB49F7476
+// LINT_TAG 1CD7E9549FA15BD80FB045B58EEEBE608091E64CA2D41F221EC2B9B7D8A0E9D8
 'use strict';
 
 class FromCustomer {
@@ -90,7 +90,7 @@ class FromCustomer {
             },
             {
                 alignment: 'center',
-                dataField: '???',
+                dataField: 'programCode',
                 caption: lang.PROGRAM_CODE
             },
             {
@@ -100,12 +100,12 @@ class FromCustomer {
             },
             {
                 alignment: 'center',
-                dataField: '???',
+                dataField: 'receivingDocument',
                 caption: lang.RECEIVING_DOCUMENT
             },
             {
                 alignment: 'center',
-                dataField: '???',
+                dataField: 'inStockRoom',
                 caption: lang.IN_STOCK_ROOM
             },
             {
