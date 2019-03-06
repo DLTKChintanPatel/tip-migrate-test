@@ -1,4 +1,4 @@
-// LINT_TAG 138A3A5092F4D09D7AF2E77B860FDDCBD3E8C35C809328D351640B0C2D849A73
+// LINT_TAG C27C3A7AEC0CF875E8071C406072261BFDB58BFC8BE9CE2B6EF5A17DF2A00390
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -541,7 +541,7 @@ public class ComplaintHandlingService {
         chResponse.setChRecord(chRecord);
               
         List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit());
-        List<ChEvaluation> chEvaluations = complaintHandlingDAO.getChEvaluations(chRecord.getChsn(), chRecord.getBusinessUnit());
+        List<ChEvaluationDTO> chEvaluations = this.getChEvaluationList(chRecord.getChsn(), chRecord.getBusinessUnit());
         List<ChCca> chCca = complaintHandlingDAO.getChCauseCorrectiveActions(chRecord.getChsn(), chRecord.getBusinessUnit());
         List<ChAppr> chApprovals = complaintHandlingDAO.getChApprovals(chRecord.getChsn(), chRecord.getBusinessUnit());
         List<ChClosure> chClosures = complaintHandlingDAO.getChClosures(chRecord.getChsn(), chRecord.getBusinessUnit());
@@ -820,6 +820,7 @@ public class ComplaintHandlingService {
                 } else {
                     String[] excludedProperties = {"chProductPk"};
                     BeanUtils.copyProperties(updatesChProduct, chProductUpdate, excludedProperties);
+                    BeanUtils.copyProperties(updatesChProductStd, chProductStdUpdate, excludedProperties);
                     chProductUpdate.setRevision(chProductUpdate.getRevision() + 1);
                     chProductStdUpdate.setRevision(chProductStdUpdate.getRevision() + 1);
                     complaintHandlingDAO.updateChProduct(chProductUpdate, chProductStdUpdate, chProductUpdate.getCommentsText());
@@ -971,7 +972,6 @@ public class ComplaintHandlingService {
     public ChEvaluationListDTO saveChEvaluation(ChEvaluationListDTO req) throws Exception {
         Date now = dateUtils.getCurrentDBDate();
         ChEvaluationListDTO response = new ChEvaluationListDTO();
-        List<ChEvaluationDTO> chEvaluationResponse = new ArrayList<>();
         List<ChEvaluationDTO> chEvaluationList = req.getChEvaluation();
         List<ChEvaluation> chEvaluationListFromDb = complaintHandlingDAO.getChEvaluations(req.getChsn(), req.getBusinessUnit());
         List<ChEvaluationStd> chEvaluationStdListFromDb = complaintHandlingDAO.getChEvaluationsStd(req.getChsn(), req.getBusinessUnit());
@@ -998,6 +998,7 @@ public class ComplaintHandlingService {
             });
         }
         this.saveEvaluation(chEvaluationList, chEvaluationListFromDb, chEvaluationStdListFromDb, req.getChsn(), now, req.getLoginId(), req.getBusinessUnit());
+        List<ChEvaluationDTO> chEvaluationResponse = this.getChEvaluationList(req.getChsn(), req.getBusinessUnit());
         response.setChEvaluation(chEvaluationResponse);
         return response;
     }
@@ -1045,7 +1046,7 @@ public class ComplaintHandlingService {
                     canSave = (PropertyHelper.isModified(fetchedChEvaluation, updateChEvaluation, false, excludedProperties) ||
                             ("T".equalsIgnoreCase(chEvaluation.getIsTextRevised()))  ||
                             ("T".equalsIgnoreCase(chEvaluation.getIsAttachmentRevised())));
-                    String[] excludedProperties2 = {"chEvaluationStdPk"};
+                    String[] excludedProperties2 = {"chEvaluationStdPk", "dateModified", "whoModified"};
                     canSave = canSave || (PropertyHelper.isModified(fetchedChEvaluationStd, updateChEvaluationStd, false, excludedProperties2));
                     chEvaluationUpdate = fetchedChEvaluation;
                     chEvaluationStdUpdate = fetchedChEvaluationStd;
@@ -1068,6 +1069,7 @@ public class ComplaintHandlingService {
                 } else {
                     String[] excludedProperties = {"chEvaluationPk"};
                     BeanUtils.copyProperties(updateChEvaluation, chEvaluationUpdate, excludedProperties);
+                    BeanUtils.copyProperties(updateChEvaluationStd, chEvaluationStdUpdate, excludedProperties);
                     chEvaluationUpdate.setRevision(chEvaluationUpdate.getRevision() + 1);
                     chEvaluationStdUpdate.setRevision(chEvaluationStdUpdate.getRevision() + 1);
                     complaintHandlingDAO.updateChEvaluation(chEvaluationUpdate, chEvaluationStdUpdate, chEvaluationUpdate.getCommentsText());
