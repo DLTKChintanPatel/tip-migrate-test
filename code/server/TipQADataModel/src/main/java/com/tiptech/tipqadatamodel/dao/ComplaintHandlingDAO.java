@@ -1,4 +1,4 @@
-// LINT_TAG F6013F168E30BAD3822EEACFFD3F3F2D0AD2F56F02EDE3FA88F98F497D12DEDA
+// LINT_TAG FCCE290E7306ADACF48EA874085051BD396947FDFD26725A26571A4E9ED7A671
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2275,6 +2275,14 @@ public class ComplaintHandlingDAO extends BaseDAO {
         apprSet.addAll(personSet);
         return apprSet;
     }
+    
+    public <T> List<T> getChToRelations(Class<T> domain, String keyField, List<String> keyList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>(3);
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN, keyField, keyList));
+        List<T> relationList = queryList(domain, conditions);
+        return relationList;
+    }
 
     public Set<String> getLoginidSet(List<String> loginids, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>(3);
@@ -2300,9 +2308,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
         saveOrUpdate(chTypeRptTypeRel);
     }
 
-    public ChTypeRptTypeRel getChTypeRptTypeRel(String chRptType, String businessUnit) {
+    public ChTypeRptTypeRel getChTypeRptTypeRel(String chType, String chRptType, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>(3);
         conditions.add(new QueryCondition(ConditionType.EQ, "chRptType", chRptType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "chType", chType));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
 
         return querySingle(ChTypeRptTypeRel.class, conditions);
