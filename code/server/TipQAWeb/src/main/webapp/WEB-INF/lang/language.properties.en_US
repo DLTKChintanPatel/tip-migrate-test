@@ -9488,7 +9488,7 @@ ONE_OR_MORE_CHILD_DOC_REQ_PROCESS_WARN = One or more child documents are associa
 CHILD_DOCS_NOT_READY_FOR_RELEASE = The Following associated Child Documents: (%1%) are not ready for release. Please update these documents to a status of WR or REL, prior to releasing the parent.
 REQUIRE_THESE_FIELDS_TO_BE_FILLED_IN_BEFORE_PROCESSING_FROM_EVALUATION_IS_ALLOWED = Require these fields to be filled in before processing from Evaluation is Allowed
 ALL_RECORDS_MUST_BE_APPROVED = All records must be marked as approved or NA before processing
-FAILED_TO_PROCESS_CHILD_DOCS = The Following associated Child Documents: (%1%) failed to process.ALL_RECORDS_MUST_BE_APPROVED = All records must be marked as approved or NA before processing
+FAILED_TO_PROCESS_CHILD_DOCS = The Following associated Child Documents: (%1%) failed to process.
 PREVIEW = Preview
 CAPTURED = Captured
 CAPTURE_IMAGE_OR_VIDEO = Capture Image or Video
@@ -9505,5 +9505,11 @@ INACTIVE = Inactive
 UL_PART_NUMBER = Upper Part Number
 UL_SERIAL_NUMBER = Upper Serial Number
 LL_PART_NUMBER = Lower Part Number
-LL_SERIAL_NUMBER = Lower Serial NumberMARK_AS_REJECT = Mark As Reject
+LL_SERIAL_NUMBER = Lower Serial Number
+MARK_AS_REJECT = Mark As Reject
 APPROVALS_CONTROLLED_AT_PARENT_LEVEL_WARN = Approvals can be controlled at the parent level for this document. Do you wish to continue?
+MARK_NOT_APPLICABLE_WARN = Do you wish to mark as "Not Applicable" the line assigned to %1%?
+NOT_AUTHORIZED_TO_MARK_APPROVALS = You have not been authorized to mark approvals for this Login ID / Group. Mark as another user?
+USER_ID = User ID
+MARK_LINE_AS_APPROVED = Do you want to mark as "Approved" the line assigned to %1%?
+MARK_LINE_AS_REJECT = Do you want to mark as "Reject" the line assigned to %1%?

@@ -1,4 +1,4 @@
-// LINT_TAG 46D86D42C10DD33DC552063038773F2E51654DAE63DF947942BBF1099E812148
+// LINT_TAG CE76E2FA5BD2318D6876AFFAB4ECFE9D477C3CF3D5C93DA93D35452EDD9A6FDA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -747,6 +747,9 @@ public class DMDocumentService {
             if(req.isRelMtsnEdited()){
                 saveDocument.setRelMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getRelStringMtsn(), dmDocument.getRelMtsn()));
             }
+            if(req.isApprovalMtsnEdited()){
+                saveDocument.setRelMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getApprovalStringMtsn(), dmDocument.getApprovalMtsn()));
+            }
             if(req.isIsDeleted()){
                 saveDocument.setFilenameSecondary(null);
                 saveDocument.setDateCreateSecondary(null);
@@ -1032,24 +1035,64 @@ public class DMDocumentService {
             response.setMessage(validation);
             return response;
         }
+       
+        switch (req.getApprovalStatus()){
+            case "N/A":
+            case "ACC":
+                DmAppr dmAppr = new DmAppr (req.getDmApprPk(), req.getDmsn(), req.getPresp(), req.getDocRev(), req.getAsmntOrder(), 
+                    req.getApprovedBy(), null, req.getApprovalStatus(), req.getBusinessUnit());
+                
+                if(req.getApprovalStatus()!= null){
+                    dmAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
+                }
 
-        DmAppr dmAppr = new DmAppr (req.getDmApprPk(), req.getDmsn(), req.getPresp(), req.getDocRev(), req.getAsmntOrder(), 
-                req.getApprovedBy(), null, req.getApprovalStatus(), req.getBusinessUnit());
-        if(req.getApprovalStatus()!= null){
-            dmAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
+                //update approval 
+                dmApprDAO.saveOrUpdate(dmAppr);
+                break;
+            case "REJ":
+                DmAppr dmApprRej = new DmAppr (req.getDmApprPk(), req.getDmsn(), req.getPresp(), req.getDocRev(), req.getAsmntOrder(), 
+                    req.getApprovedBy(), null, req.getApprovalStatus(), req.getBusinessUnit());
+                
+                if(req.getApprovalStatus()!= null){
+                    dmApprRej.setDatetimeAppr(dateUtils.getCurrentDBDate());
+                }
+
+                //update approval 
+                dmApprDAO.saveOrUpdate(dmApprRej);
+                
+                //new Rej record
+                DmAppr dmApprRejNew = new DmAppr (req.getDmsn(), req.getPresp(), req.getDocRev(), req.getAsmntOrder(), req.getBusinessUnit());
+                dmApprDAO.saveOrUpdate(dmApprRejNew);
+                break;
+            default:
+                //new record
+                DmAppr dmApprNew = new DmAppr (req.getDmsn(), req.getPresp(), req.getDocRev(), req.getAsmntOrder(), req.getBusinessUnit());
+                dmApprDAO.saveOrUpdate(dmApprNew);
+                break;
         }
 
-        //update approval 
-        dmApprDAO.saveOrUpdate(dmAppr);
-
-
         dmApprList = dmApprDAO.getDmAppr( businessUnits,req.getDmsn());
+        
+        //mark child document rows
+        
+//        //process all child documents with same status if type parameter is set 
+//        if(dmDocument.getParentDocument().equals("T")){
+//            List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(), dmDocument.getBusinessUnit());
+//            for(DmChildDocsResponseDTO child : childDocs) {
+//                if(child.getOwnedByParent().equals("T")){
+//                    DmDocumentRequestDTO tempRequest = new DmDocumentRequestDTO(child.getBusinessUnit(), child.getDmsn().longValue(), child.getChildDmStaus());
+//                    
+//                }
+//            }
+//        }
+        
+        
 
         //check process to next state
         int count = dmDocumentDAO.processToWR(req.getDmsn(), req.getBusinessUnit(), true);
         int count1 = dmDocumentDAO.processToWR(req.getDmsn(), req.getBusinessUnit(), false);
         if(count==count1){
-            //use process method
+            //use process method also need to add list of what could not be processed
             DmDocumentRequestDTO processRequest = new DmDocumentRequestDTO(dmDocument.getBusinessUnit(), dmDocument.getDmsn(), dmDocument.getDmStatus());
             DmDocumentNextStatusResponseDTO processResponse = documentProcessToNextStatus(processRequest);
             dmDocument = processResponse.getDmDocument();
@@ -1086,9 +1129,7 @@ public class DMDocumentService {
                 return response;
             }
             
-        }
-        
-        
+        }     
         
         return response;
     }
@@ -1100,7 +1141,13 @@ public class DMDocumentService {
         DmDocument dmDocument = new DmDocument();
         dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), 0, null, null);
         DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
-            
+        
+        String generalValidate = genValidation(req, dmDocument);
+        if(!isNullorEmpty(generalValidate)){
+            response.setMessage(generalValidate);
+            return response;
+        }  
+        
         switch (req.getDmStatus()){
             case "WE":  
                 //validate WE process
@@ -1269,6 +1316,12 @@ public class DMDocumentService {
                 return response;
             }
         }
+                
+        return response;
+     }
+     
+    public String genValidation(DmDocumentRequestDTO req, DmDocument dmDocument){
+        String response = null;
         
         //check for one or more child documents that require processing
         if(dmDocument.getParentDocument().equals("T") && !req.isByPassParent()){
@@ -1497,7 +1550,7 @@ public class DMDocumentService {
     public BaseDTO sortDmApprovals (DmSortApprovalRequestDTO req) throws Exception, Throwable {
         BaseDTO response = new BaseDTO();
         for(DmAppr dmApprRecord : req.getDmApprList()){
-            dmApprDAO.saveOrUpdate(dmApprRecord);
+            dmApprDAO.saveOrUpdateAppr(dmApprRecord);
         }
         return response;
     }

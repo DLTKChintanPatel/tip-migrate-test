@@ -1,4 +1,4 @@
-// LINT_TAG B4656E61DA93693AC623F214DA17E994871FF5813C58A33AF281C34C18319041
+// LINT_TAG D31FD026D447BBF6ABE698EE7C68F3B02A13DAEF25A7B6F021570DC9AC0BCF4D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -54,7 +54,8 @@ public class DmApprDAO extends BaseDAO{
         DmAppr response = (DmAppr) cr.uniqueResult();
         return response;
     }
-    public DmAppr saveOrUpdate(DmAppr dmAppr) throws Throwable {
+    
+    public DmAppr saveOrUpdateAppr(DmAppr dmAppr) throws Throwable {
 
         Transaction tx = null;
         try (Session session = sessionFactory.openSession()) {
