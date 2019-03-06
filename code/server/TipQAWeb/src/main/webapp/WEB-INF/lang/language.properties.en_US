@@ -9523,3 +9523,5 @@ NOT_AUTHORIZED_TO_MARK_APPROVALS = You have not been authorized to mark approval
 USER_ID = User ID
 MARK_LINE_AS_APPROVED = Do you want to mark as "Approved" the line assigned to %1%?
 MARK_LINE_AS_REJECT = Do you want to mark as "Reject" the line assigned to %1%?
+REPROCESS = Reprocess
+CLOSED = Closed
