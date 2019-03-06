@@ -1,4 +1,4 @@
-// LINT_TAG F99B56A32E9190E0439033A5A5F6D7D0E35DFF9FCBD8A14B1E7003B7CE11E56E
+// LINT_TAG 8B3759A8E519CBB5A6EA939E5D9B658AB5F25604CC61E3BBE0E156BBD80E21F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,8 @@ import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
 import com.tiptech.tipqaservices.dto.GtTypeGetRequestDTO;
 import com.tiptech.tipqaservices.dto.GtTypeRespDTO;
+import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromSupplierRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromSupplierResponseDTO;
 import com.tiptech.tipqaservices.service.GageAndToolService;
 import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
@@ -108,6 +110,20 @@ public class GageAndToolController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GtMasterResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/saveGtTransactionInFromSupplier", method = RequestMethod.PUT)
+    public SaveGtTransactionInFromSupplierResponseDTO saveGtTransactionInFromSupplier(@RequestBody SaveGtTransactionInFromSupplierRequestDTO request) {
+        SaveGtTransactionInFromSupplierResponseDTO response = null;
+        try {
+            response = gageAndToolService.saveTransactionInFromSupplier(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveGtTransactionInFromSupplierResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

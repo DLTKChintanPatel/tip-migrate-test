@@ -1,4 +1,4 @@
-// LINT_TAG 6D8A40EF3D66A914DB2F096855B698DDC54C57949B0255A49A8AB0866F0F5A47
+// LINT_TAG 42BCE286FE46CA5BFC16E9EFC67EE579D141AB7FFE10A663799513A6F0643D05
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -766,5 +766,32 @@ public class GtMasterDAO extends BaseDAO {
         }
         
         return records;
+    }
+    
+    public GtMaster getGtMasterByPk(long gtMasterPk) {
+        Session session = sessionFactory.getCurrentSession();
+        return session.get(GtMaster.class, gtMasterPk);
+    }
+    
+    public void saveOrUpdateTransactionInAndGtMaster(Object transactionInObject, GtMaster gtMaster) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(2000);
+            session.update(transactionInObject);
+            session.update(gtMaster);
+            GtMasterHist gtMasterHist = new GtMasterHist();
+            PropertyHelper.copyProperties(gtMaster, gtMasterHist);
+            session.save(gtMasterHist);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
     }
 }
