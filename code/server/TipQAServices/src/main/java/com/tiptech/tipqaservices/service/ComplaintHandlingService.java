@@ -1,4 +1,4 @@
-// LINT_TAG 138A3A5092F4D09D7AF2E77B860FDDCBD3E8C35C809328D351640B0C2D849A73
+// LINT_TAG C27C3A7AEC0CF875E8071C406072261BFDB58BFC8BE9CE2B6EF5A17DF2A00390
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,8 +59,11 @@ import com.tiptech.tipqadatamodel.domain.ChTypeToProductGroup;
 import com.tiptech.tipqadatamodel.domain.ChTypeToProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.ChTypeToProgramCode;
 import com.tiptech.tipqadatamodel.domain.ChTypeToSource;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
+import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -541,7 +544,7 @@ public class ComplaintHandlingService {
         chResponse.setChRecord(chRecord);
               
         List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit());
-        List<ChEvaluation> chEvaluations = complaintHandlingDAO.getChEvaluations(chRecord.getChsn(), chRecord.getBusinessUnit());
+        List<ChEvaluationDTO> chEvaluations = this.getChEvaluationList(chRecord.getChsn(), chRecord.getBusinessUnit());
         List<ChCca> chCca = complaintHandlingDAO.getChCauseCorrectiveActions(chRecord.getChsn(), chRecord.getBusinessUnit());
         List<ChAppr> chApprovals = complaintHandlingDAO.getChApprovals(chRecord.getChsn(), chRecord.getBusinessUnit());
         List<ChClosure> chClosures = complaintHandlingDAO.getChClosures(chRecord.getChsn(), chRecord.getBusinessUnit());
@@ -820,6 +823,7 @@ public class ComplaintHandlingService {
                 } else {
                     String[] excludedProperties = {"chProductPk"};
                     BeanUtils.copyProperties(updatesChProduct, chProductUpdate, excludedProperties);
+                    BeanUtils.copyProperties(updatesChProductStd, chProductStdUpdate, excludedProperties);
                     chProductUpdate.setRevision(chProductUpdate.getRevision() + 1);
                     chProductStdUpdate.setRevision(chProductStdUpdate.getRevision() + 1);
                     complaintHandlingDAO.updateChProduct(chProductUpdate, chProductStdUpdate, chProductUpdate.getCommentsText());
@@ -971,7 +975,6 @@ public class ComplaintHandlingService {
     public ChEvaluationListDTO saveChEvaluation(ChEvaluationListDTO req) throws Exception {
         Date now = dateUtils.getCurrentDBDate();
         ChEvaluationListDTO response = new ChEvaluationListDTO();
-        List<ChEvaluationDTO> chEvaluationResponse = new ArrayList<>();
         List<ChEvaluationDTO> chEvaluationList = req.getChEvaluation();
         List<ChEvaluation> chEvaluationListFromDb = complaintHandlingDAO.getChEvaluations(req.getChsn(), req.getBusinessUnit());
         List<ChEvaluationStd> chEvaluationStdListFromDb = complaintHandlingDAO.getChEvaluationsStd(req.getChsn(), req.getBusinessUnit());
@@ -998,6 +1001,7 @@ public class ComplaintHandlingService {
             });
         }
         this.saveEvaluation(chEvaluationList, chEvaluationListFromDb, chEvaluationStdListFromDb, req.getChsn(), now, req.getLoginId(), req.getBusinessUnit());
+        List<ChEvaluationDTO> chEvaluationResponse = this.getChEvaluationList(req.getChsn(), req.getBusinessUnit());
         response.setChEvaluation(chEvaluationResponse);
         return response;
     }
@@ -1045,7 +1049,7 @@ public class ComplaintHandlingService {
                     canSave = (PropertyHelper.isModified(fetchedChEvaluation, updateChEvaluation, false, excludedProperties) ||
                             ("T".equalsIgnoreCase(chEvaluation.getIsTextRevised()))  ||
                             ("T".equalsIgnoreCase(chEvaluation.getIsAttachmentRevised())));
-                    String[] excludedProperties2 = {"chEvaluationStdPk"};
+                    String[] excludedProperties2 = {"chEvaluationStdPk", "dateModified", "whoModified"};
                     canSave = canSave || (PropertyHelper.isModified(fetchedChEvaluationStd, updateChEvaluationStd, false, excludedProperties2));
                     chEvaluationUpdate = fetchedChEvaluation;
                     chEvaluationStdUpdate = fetchedChEvaluationStd;
@@ -1068,6 +1072,7 @@ public class ComplaintHandlingService {
                 } else {
                     String[] excludedProperties = {"chEvaluationPk"};
                     BeanUtils.copyProperties(updateChEvaluation, chEvaluationUpdate, excludedProperties);
+                    BeanUtils.copyProperties(updateChEvaluationStd, chEvaluationStdUpdate, excludedProperties);
                     chEvaluationUpdate.setRevision(chEvaluationUpdate.getRevision() + 1);
                     chEvaluationStdUpdate.setRevision(chEvaluationStdUpdate.getRevision() + 1);
                     complaintHandlingDAO.updateChEvaluation(chEvaluationUpdate, chEvaluationStdUpdate, chEvaluationUpdate.getCommentsText());
@@ -2701,19 +2706,21 @@ public class ComplaintHandlingService {
         return response;
     }
 
-    public ChTypeToCaTypeSaveUpdateResponseDTO saveUpdateChTypeToCaType(
-            ChTypeToCaTypeSaveUpdateRequestDTO request) throws Exception {
+    public ChTypeToCaTypeSaveUpdateResponseDTO saveUpdateChTypeToCaType(ChTypeToCaTypeSaveUpdateRequestDTO request) throws Exception {
         ChTypeToCaTypeSaveUpdateResponseDTO response = new ChTypeToCaTypeSaveUpdateResponseDTO();
-
         ChTypeCaTypeRel chTypeCaTypeRel = request.getChTypeCaTypeRel();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(chTypeCaTypeRel.getBusinessUnit());
+
+        if(caTypeDAO.getCaType(businessUnitList, chTypeCaTypeRel.getCaType()) != null) {
         chTypeCaTypeRel.setBusinessUnit(request.getBusinessUnit());
-
         complaintHandlingDAO.saveUpdateChTypeToCaType(chTypeCaTypeRel);
-
         ChTypeCaTypeRel updatedChTypeCaTypeRel = complaintHandlingDAO.getChTypeCaTypeRel(
                 chTypeCaTypeRel.getChType(), chTypeCaTypeRel.getCaType(), request.getBusinessUnit());
+            response.setChTypeCaTypeRel(updatedChTypeCaTypeRel);    
+        } else {
+            response.setMessage("PLEASE_ENTER_A_VALID_CA_TYPE_BEFORE_CONTINUING");
+        }
 
-        response.setChTypeCaTypeRel(updatedChTypeCaTypeRel);
         return response;
     }
 
@@ -2742,24 +2749,31 @@ public class ComplaintHandlingService {
 
     public ChTypeToCauseCodeListResponseDTO saveUpdateChTypeToCauseCode(ChTypeToCauseCodeSaveRequestDTO request) {
         ChTypeToCauseCodeListResponseDTO response = new ChTypeToCauseCodeListResponseDTO();
-
         List<ChTypeToCause> chTypeToCauseList = request.getChTypeToCauseList();
         String businessUnit = request.getBusinessUnit();
-
-        for (ChTypeToCause chTypeToCause: chTypeToCauseList) {
-            chTypeToCause.setBusinessUnit(businessUnit);
-        }
-
-        complaintHandlingDAO.saveUpdateChTypeToCauseCode(chTypeToCauseList);
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
 
         List<String> causeCodeList = chTypeToCauseList
                 .stream()
                 .map(c -> c.getCauseCode())
                 .collect(Collectors.toList());
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
 
+        List<String> validCauseCodeKeyList = complaintHandlingDAO.getChToRelations(GCauseCodes.class, "causeCode", causeCodeList, businessUnitList)
+                .stream()
+                .map(causeCode -> causeCode.getCauseCode())
+                .collect(Collectors.toList());
+        
+        if(validCauseCodeKeyList.containsAll(causeCodeList)) {
+            for (ChTypeToCause chTypeToCause: chTypeToCauseList) {
+                chTypeToCause.setBusinessUnit(businessUnit);
+            }
+            complaintHandlingDAO.saveUpdateChTypeToCauseCode(chTypeToCauseList);
         response.setChTypeToCauseList(complaintHandlingDAO.getChTypeToCauseCodeList(
                 chTypeToCauseList.get(0).getChType(), causeCodeList, businessUnitList));
+        } else {
+            response.setMessage("PLEASE_ENTER_VALID_CAUSE_CODE_BEFORE_CONTINUING");
+        }
+        
         return response;
     }
 
@@ -2788,25 +2802,32 @@ public class ComplaintHandlingService {
 
     public ChTypeToApprovalGroupListResponseDTO saveUpdateChTypeToApprovalGroup(ChTypeToApprovalGroupSaveUpdateRequestDTO request) {
         ChTypeToApprovalGroupListResponseDTO response = new ChTypeToApprovalGroupListResponseDTO();
-
         List<ChApprovals> chTypeToApprovalList = request.getChTypeToApprovalGroupList();
         String businessUnit = request.getBusinessUnit();
-
-        for (ChApprovals chTypeToApproval: chTypeToApprovalList) {
-            chTypeToApproval.setBusinessUnit(businessUnit);
-        }
-
-        complaintHandlingDAO.saveUpdateChTypeToApprovalGroup(chTypeToApprovalList);
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
 
         List<String> approvalGroupList = chTypeToApprovalList
                 .stream()
                 .map(chTypeToApproval -> chTypeToApproval.getGroupId())
                 .collect(Collectors.toList());
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        
+        List<String> validApprovalGroupKeyList = complaintHandlingDAO.getChToRelations(GApprGroups.class, "approvalGroup", approvalGroupList, businessUnitList)
+                .stream()
+                .map(approvalGroup -> approvalGroup.getApprovalGroup())
+                .collect(Collectors.toList());
+        
+        if(validApprovalGroupKeyList.containsAll(approvalGroupList)) {
+        for (ChApprovals chTypeToApproval: chTypeToApprovalList) {
+            chTypeToApproval.setBusinessUnit(businessUnit);
+        }
+        complaintHandlingDAO.saveUpdateChTypeToApprovalGroup(chTypeToApprovalList);
         List<ChTypeToApprovalGroupDTO> chTypeToApprovalGroupList = complaintHandlingDAO.getChTypeToApprovalGroupList(
                 chTypeToApprovalList.get(0).getChType(), approvalGroupList, businessUnitList);
+            response.setChTypeToApprovalGroupList(chTypeToApprovalGroupList);
+        } else {
+            response.setMessage("PLEASE_ENTER_VALID_APPROVAL_GROUP_BEFORE_CONTINUING");
+        }
 
-        response.setChTypeToApprovalGroupList(chTypeToApprovalGroupList);
         return response;
     }
 
@@ -2834,26 +2855,32 @@ public class ComplaintHandlingService {
 
     public ChTypeToComplaintListResponseDTO saveUpdateChTypeToComplaint(ChTypeToComplaintSaveUpdateRequestDTO request) {
         ChTypeToComplaintListResponseDTO response = new ChTypeToComplaintListResponseDTO();
-
         List<ChTypeToComplaint> chTypeToComplaintList = request.getChTypeToComplaintList();
         String businessUnit = request.getBusinessUnit();
-
-        for (ChTypeToComplaint chTypeToComplaint: chTypeToComplaintList) {
-            chTypeToComplaint.setBusinessUnit(businessUnit);
-        }
-
-        complaintHandlingDAO.saveUpdateChTypeToComplaint(chTypeToComplaintList);
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
 
         List<String> complaintCodeList = chTypeToComplaintList
                 .stream()
                 .map(chTypeToComplaint -> chTypeToComplaint.getComplaintCode())
                 .collect(Collectors.toList());
 
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<String> validComplaintCodeKeyList = complaintHandlingDAO.getChToRelations(GComplaintCode.class, "complaintCode", complaintCodeList, businessUnitList)
+                .stream()
+                .map(complaintCode -> complaintCode.getComplaintCode())
+                .collect(Collectors.toList());
+
+        if(validComplaintCodeKeyList.containsAll(complaintCodeList)) {
+            for (ChTypeToComplaint chTypeToComplaint: chTypeToComplaintList) {
+                chTypeToComplaint.setBusinessUnit(businessUnit);
+            }
+            complaintHandlingDAO.saveUpdateChTypeToComplaint(chTypeToComplaintList);
         List<ChTypeToComplaintDTO> updatedChTypeToComplaintList = complaintHandlingDAO.getChTypeToComplaintList(
                 chTypeToComplaintList.get(0).getChType(), complaintCodeList, businessUnitList);
+            response.setChTypeToComplaintList(updatedChTypeToComplaintList);
+        } else {
+            response.setMessage("PLEASE_ENTER_VALID_COMPLAINT_CODE_BEFORE_CONTINUING");
+        }
 
-        response.setChTypeToComplaintList(updatedChTypeToComplaintList);
         return response;
     }
 
@@ -2878,26 +2905,32 @@ public class ComplaintHandlingService {
 
     public ChTypeToSourceListResponseDTO saveUpdateChTypeToSource(ChTypeToSourceSaveUpdateRequestDTO request) {
         ChTypeToSourceListResponseDTO response = new ChTypeToSourceListResponseDTO();
-
-        List<ChTypeToSource> chTypeToSourceList = request.getChTypeToSourceList();
         String businessUnit = request.getBusinessUnit();
-
-        for (ChTypeToSource chTypeToSource: chTypeToSourceList) {
-            chTypeToSource.setBusinessUnit(businessUnit);
-        }
-
-        complaintHandlingDAO.saveUpdateChTypeToSource(chTypeToSourceList);
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<ChTypeToSource> chTypeToSourceList = request.getChTypeToSourceList();
 
         List<String> sourceCodeList = chTypeToSourceList
                 .stream()
                 .map(chTypeToSource -> chTypeToSource.getSourceCode())
                 .collect(Collectors.toList());
 
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<String> validSourceCodeKeyList = complaintHandlingDAO.getChToRelations(ChSource.class, "sourceCode", sourceCodeList, businessUnitList)
+                .stream()
+                .map(sourceCode -> sourceCode.getSourceCode())
+                .collect(Collectors.toList());
+
+        if(validSourceCodeKeyList.containsAll(sourceCodeList)) {
+            for (ChTypeToSource chTypeToSource: chTypeToSourceList) {
+                chTypeToSource.setBusinessUnit(businessUnit);
+            }
+            complaintHandlingDAO.saveUpdateChTypeToSource(chTypeToSourceList);
         List<ChTypeToSourceDTO> updatedChTypeToSourceList = complaintHandlingDAO.getChTypeToSourceList(
                 chTypeToSourceList.get(0).getChType(), sourceCodeList, businessUnitList);
+            response.setChTypeToSourceList(updatedChTypeToSourceList);
+        } else {
+            response.setMessage("PLEASE_ENTER_VALID_SOURCE_CODE_BEFORE_CONTINUING");
+        }
 
-        response.setChTypeToSourceList(updatedChTypeToSourceList);
         return response;
     }
 
@@ -2922,26 +2955,32 @@ public class ComplaintHandlingService {
 
     public ChTypeToProgramListResponseDTO saveUpdateChTypeToProgram(ChTypeToProgramSaveUpdateRequestDTO request) {
         ChTypeToProgramListResponseDTO response = new ChTypeToProgramListResponseDTO();
-
         List<ChTypeToProgramCode> chTypeToProgramList = request.getChTypeToProgramList();
         String businessUnit = request.getBusinessUnit();
-
-        for (ChTypeToProgramCode chTypeToProgram: chTypeToProgramList) {
-            chTypeToProgram.setBusinessUnit(businessUnit);
-        }
-
-        complaintHandlingDAO.saveUpdateChTypeToProgram(chTypeToProgramList);
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
 
         List<String> programCodeList = chTypeToProgramList
                 .stream()
                 .map(chTypeToProgram -> chTypeToProgram.getProgramCode())
                 .collect(Collectors.toList());
 
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<String> validProgramCodeKeyList = complaintHandlingDAO.getChToRelations(GProgramCode.class, "programCode", programCodeList, businessUnitList)
+                .stream()
+                .map(programCode -> programCode.getProgramCode())
+                .collect(Collectors.toList());
+        
+        if(validProgramCodeKeyList.containsAll(programCodeList)) {
+            for (ChTypeToProgramCode chTypeToProgram: chTypeToProgramList) {
+                chTypeToProgram.setBusinessUnit(businessUnit);
+            }
+            complaintHandlingDAO.saveUpdateChTypeToProgram(chTypeToProgramList);
         List<ChTypeToProgramCodeDTO> updatedChTypeToProgramList = complaintHandlingDAO.getChTypeToProgramList(
                 chTypeToProgramList.get(0).getChType(), programCodeList, businessUnitList);
+            response.setChTypeToProgramList(updatedChTypeToProgramList);    
+        } else {
+            response.setMessage("PLEASE_ENTER_VALID_PROGRAM_CODE_BEFORE_CONTINUING");
+        }
 
-        response.setChTypeToProgramList(updatedChTypeToProgramList);
         return response;
     }
 
@@ -2966,26 +3005,32 @@ public class ComplaintHandlingService {
 
     public ChTypeToProductGroupListResponseDTO saveUpdateChTypeToProductGroup(ChTypeToProductGroupSaveUpdateRequestDTO request) {
         ChTypeToProductGroupListResponseDTO response = new ChTypeToProductGroupListResponseDTO();
-
         List<ChTypeToProductGroup> chTypeToProductGroupList = request.getChTypeToProductGroupList();
         String businessUnit = request.getBusinessUnit();
-
-        for (ChTypeToProductGroup chTypeToProductGroup: chTypeToProductGroupList) {
-            chTypeToProductGroup.setBusinessUnit(businessUnit);
-        }
-
-        complaintHandlingDAO.saveUpdateChTypeToProductGroup(chTypeToProductGroupList);
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
 
         List<String> productGroupList = chTypeToProductGroupList
                 .stream()
                 .map(chTypeToProductGroup -> chTypeToProductGroup.getProductGroup())
                 .collect(Collectors.toList());
 
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<String> validProductGroupKeyList = complaintHandlingDAO.getChToRelations(ChProductGroup.class, "productGroup", productGroupList, businessUnitList)
+                .stream()
+                .map(productGroup -> productGroup.getProductGroup())
+                .collect(Collectors.toList());
+        
+        if(validProductGroupKeyList.containsAll(productGroupList)) {
+            for (ChTypeToProductGroup chTypeToProductGroup: chTypeToProductGroupList) {
+                chTypeToProductGroup.setBusinessUnit(businessUnit);
+            }
+            complaintHandlingDAO.saveUpdateChTypeToProductGroup(chTypeToProductGroupList);
         List<ChTypeToProductGroupDTO> updatedChTypeToProductGroupList = complaintHandlingDAO.getChTypeToProductGroupList(
                 chTypeToProductGroupList.get(0).getChType(), productGroupList, businessUnitList);
+            response.setChTypeToProductGroupList(updatedChTypeToProductGroupList);
+        } else {
+            response.setMessage("PLEASE_ENTER_VALID_PRODUCT_GROUP_BEFORE_CONTINUING");
+        }
 
-        response.setChTypeToProductGroupList(updatedChTypeToProductGroupList);
         return response;
     }
 
@@ -3010,26 +3055,32 @@ public class ComplaintHandlingService {
 
     public ChTypeToProductSubgroupListResponseDTO saveUpdateChTypeToProductSubgroup(ChTypeToProductSubgroupSaveUpdateRequestDTO request) {
         ChTypeToProductSubgroupListResponseDTO response = new ChTypeToProductSubgroupListResponseDTO();
-
         List<ChTypeToProductSubgroup> chTypeToProductSubgroupList = request.getChTypeToProductSubgroupList();
         String businessUnit = request.getBusinessUnit();
-
-        for (ChTypeToProductSubgroup chTypeToProductSubgroup: chTypeToProductSubgroupList) {
-            chTypeToProductSubgroup.setBusinessUnit(businessUnit);
-        }
-
-        complaintHandlingDAO.saveUpdateChTypeToProductSubgroup(chTypeToProductSubgroupList);
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
 
         List<String> productSubgroupList = chTypeToProductSubgroupList
                 .stream()
                 .map(chTypeToProductSubgroup -> chTypeToProductSubgroup.getProductSubgroup())
                 .collect(Collectors.toList());
 
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<String> validProductSubGroupKeyList = complaintHandlingDAO.getChToRelations(ChProductSubgroup.class, "productSubgroup", productSubgroupList, businessUnitList)
+                .stream()
+                .map(productSubGroup -> productSubGroup.getProductSubgroup())
+                .collect(Collectors.toList());
+        
+        if(validProductSubGroupKeyList.containsAll(productSubgroupList)) {
+            for (ChTypeToProductSubgroup chTypeToProductSubgroup: chTypeToProductSubgroupList) {
+                chTypeToProductSubgroup.setBusinessUnit(businessUnit);
+            }
+            complaintHandlingDAO.saveUpdateChTypeToProductSubgroup(chTypeToProductSubgroupList);
         List<ChTypeToProductSubgroupDTO> updatedChTypeToProductSubgroupList = complaintHandlingDAO.getChTypeToProductSubgroupList(
                 chTypeToProductSubgroupList.get(0).getChType(), productSubgroupList, businessUnitList);
+            response.setChTypeToProductSubgroupList(updatedChTypeToProductSubgroupList);    
+        } else {
+            response.setMessage("PLEASE_ENTER_VALID_PRODUCT_SUB_GROUP_BEFORE_CONTINUING");
+        }
 
-        response.setChTypeToProductSubgroupList(updatedChTypeToProductSubgroupList);
         return response;
     }
 
@@ -3052,18 +3103,20 @@ public class ComplaintHandlingService {
         return response;
     }
 
-    public ChTypeToProcessReportTypeSaveUpdateResponseDTO saveUpdateChTypeToProcessReportType(
-            ChTypeToProcessReportTypeSaveUpdateRequestDTO request) {
+    public ChTypeToProcessReportTypeSaveUpdateResponseDTO saveUpdateChTypeToProcessReportType(ChTypeToProcessReportTypeSaveUpdateRequestDTO request) {
         ChTypeToProcessReportTypeSaveUpdateResponseDTO response = new ChTypeToProcessReportTypeSaveUpdateResponseDTO();
         String businessUnit = request.getBusinessUnit();
         ChTypeRptTypeRel chTypeRptTypeRel = request.getChTypeRptTypeRel();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        
+        if(complaintHandlingDAO.getChProcessReport(chTypeRptTypeRel.getChRptType(), businessUnitList) != null) {
         chTypeRptTypeRel.setBusinessUnit(businessUnit);
-
         complaintHandlingDAO.saveUpdateChTypeToProcessReportType(chTypeRptTypeRel);
-
-        ChTypeRptTypeRel updatedChTypeRptTypeRel = complaintHandlingDAO.getChTypeRptTypeRel(
-                chTypeRptTypeRel.getChRptType(), businessUnit);
+            ChTypeRptTypeRel updatedChTypeRptTypeRel = complaintHandlingDAO.getChTypeRptTypeRel(chTypeRptTypeRel.getChType(), chTypeRptTypeRel.getChRptType(), businessUnit);
         response.setChTypeRptTypeRel(updatedChTypeRptTypeRel);
+        } else {
+            response.setMessage("PLEASE_ENTER_A_VALID_PROCESS_REPORT_TYPE_BEFORE_CONTINUING");
+        }
 
         return response;
     }
