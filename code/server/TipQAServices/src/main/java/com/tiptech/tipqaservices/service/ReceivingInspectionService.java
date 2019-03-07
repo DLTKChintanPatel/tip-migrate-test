@@ -1,4 +1,4 @@
-// LINT_TAG 8F98F135E9167BA04F3A95EA74CC7A81EF01FBD84870B976A8B3E195D5593179
+// LINT_TAG B4CAA929AD046D286CB3481240312060DBD15EDD3A521BB8F6FCF94DA3FDD1D9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -83,6 +83,7 @@ import com.tiptech.tipqadatamodel.dto.RiMaintainLocByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityWithNamesDTO;
+import com.tiptech.tipqadatamodel.dto.RiRecordDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaRequestDTO;
@@ -2699,6 +2700,20 @@ public class ReceivingInspectionService {
 
         }
 
+        return response;
+    }
+    
+    @Transactional
+    public BaseDTO deleteRiRecord(RiRecordDeleteRequestDTO req) throws Exception {
+        BaseDTO response = new BaseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        RiRecord record = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
+        if(!isNull(record)) {
+            record.setRStatus("I");
+            receivingDAO.saveRiRecord(session, record);
+        } else {
+            response.setMessage("RECORD_NOT_FOUND");
+        }
         return response;
     }
 

@@ -1,16 +1,20 @@
-// LINT_TAG 1B3F0C6D59C3CD2D326321901F30C4E9A1D0DE907316E33EA676BC40AD1E968D
+// LINT_TAG 8E641FE7F1FB4DEE465BB3A1F1EBF6E9414DDE0FBFDD1C0EA84EE2A852C9E36F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -19,6 +23,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -139,49 +144,55 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         
     }
     
+    private void getSnUpperLevelSelects(StringBuilder sql) {
+        sql.append("SN_UPPER_LEVEL.ULSN, \n");
+        sql.append("SN_UPPER_LEVEL.UL_SERIAL_NUMBER, \n");
+        sql.append("SN_UPPER_LEVEL.UL_PART_NUMBER, \n");
+        sql.append("SN_UPPER_LEVEL.UL_REV, \n");
+        sql.append("SN_UPPER_LEVEL.UL_OPERATION, \n");
+        sql.append("SN_UPPER_LEVEL.R_STATUS, \n");
+        sql.append("SN_UPPER_LEVEL.WHO_MODIFIED, \n");
+        sql.append("SN_UPPER_LEVEL.DATE_MODIFIED, \n");
+        sql.append("SN_UPPER_LEVEL.UL_PART_REV, \n");
+        sql.append("SN_UPPER_LEVEL.BUSINESS_UNIT, \n");
+        sql.append("SN_UPPER_LEVEL.ATTACHMENT_GRP, \n");
+        sql.append("SN_UPPER_LEVEL.UL_CONFIG_MTSN, \n");
+        sql.append("SN_UPPER_LEVEL.DEVICE_APPROVED, \n");
+        sql.append("SN_UPPER_LEVEL.IS_CONFIG_COMPLETE, \n");
+        sql.append("SN_UPPER_LEVEL.UL_LOT_CODE, \n");
+        sql.append("SN_UPPER_LEVEL.UL_DATE_CODE, \n");
+        sql.append("SN_UPPER_LEVEL.UL_HEAT_CODE, \n");
+        sql.append("SN_UPPER_LEVEL.UL_TRACE_CODE, \n");
+        sql.append("SN_UPPER_LEVEL.UID_CONFIRMED, \n");
+        sql.append("SN_UPPER_LEVEL.DATE_CONFIRMED, \n");
+        sql.append("SN_UPPER_LEVEL.WHO_CONFIRMED, \n");
+        sql.append("SN_UPPER_LEVEL.STORED_UID, \n");
+        sql.append("SN_UPPER_LEVEL.UL_QUANTITY, \n");
+        sql.append("SN_UPPER_LEVEL.CONFIG_EFF_DATE, \n");
+        sql.append("SN_UPPER_LEVEL.WORK_ORDER, \n");
+        sql.append("SN_UPPER_LEVEL.RAW_UID, \n");
+        sql.append("SN_UPPER_LEVEL.CONCATENATED_UID, \n");
+        sql.append("SN_UPPER_LEVEL.UL_BOM_REV, \n");
+        sql.append("SN_UPPER_LEVEL.SYSTEM_VERSION, \n");
+        sql.append("SN_UPPER_LEVEL.SYSTEM_REVISION, \n");
+        sql.append("SN_UPPER_LEVEL.LINE_REPLACEABLE_UNIT, \n");
+        sql.append("SN_UPPER_LEVEL.DRAWING_REV, \n");
+        sql.append("SN_UPPER_LEVEL.DRAWING_NUMBER, \n");
+        sql.append("SN_UPPER_LEVEL.UL_RECEIVER_NUMBER, \n");
+        sql.append("SN_UPPER_LEVEL.CUSTOMER_REPORTABLE, \n");
+        sql.append("SN_UPPER_LEVEL.UL_PART_PLANNER, \n");
+        sql.append("SN_UPPER_LEVEL.SN_UPPER_LEVEL_PK, \n");
+        sql.append("G_ITEM_MASTER.PART_DESC, \n");
+        sql.append("G_ITEM_MASTER.EXTERNALLY_MANAGED, \n");
+        sql.append("G_ITEM_MASTER.PART_CRITICALITY_CODE, \n");
+        sql.append("G_SERIAL_ASSIGN.CUST_SERIAL_NUMBER");
+    }
+    
     private StringBuilder getSnUpperLevelQuery() {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT SN_UPPER_LEVEL.ULSN, ");
-        sql.append("    SN_UPPER_LEVEL.UL_SERIAL_NUMBER, ");
-        sql.append("    SN_UPPER_LEVEL.UL_PART_NUMBER, ");
-        sql.append("    SN_UPPER_LEVEL.UL_REV, ");
-        sql.append("    SN_UPPER_LEVEL.UL_OPERATION, ");
-        sql.append("    SN_UPPER_LEVEL.R_STATUS, ");
-        sql.append("    SN_UPPER_LEVEL.WHO_MODIFIED, ");
-        sql.append("    SN_UPPER_LEVEL.DATE_MODIFIED, ");
-        sql.append("    SN_UPPER_LEVEL.UL_PART_REV, ");
-        sql.append("    SN_UPPER_LEVEL.BUSINESS_UNIT, ");
-        sql.append("    SN_UPPER_LEVEL.ATTACHMENT_GRP, ");
-        sql.append("    SN_UPPER_LEVEL.UL_CONFIG_MTSN, ");
-        sql.append("    SN_UPPER_LEVEL.DEVICE_APPROVED, ");
-        sql.append("    SN_UPPER_LEVEL.IS_CONFIG_COMPLETE, ");
-        sql.append("    SN_UPPER_LEVEL.UL_LOT_CODE, ");
-        sql.append("    SN_UPPER_LEVEL.UL_DATE_CODE, ");
-        sql.append("    SN_UPPER_LEVEL.UL_HEAT_CODE, ");
-        sql.append("    SN_UPPER_LEVEL.UL_TRACE_CODE, ");
-        sql.append("    SN_UPPER_LEVEL.UID_CONFIRMED, ");
-        sql.append("    SN_UPPER_LEVEL.DATE_CONFIRMED, ");
-        sql.append("    SN_UPPER_LEVEL.WHO_CONFIRMED, ");
-        sql.append("    SN_UPPER_LEVEL.STORED_UID, ");
-        sql.append("    SN_UPPER_LEVEL.UL_QUANTITY, ");
-        sql.append("    SN_UPPER_LEVEL.CONFIG_EFF_DATE, ");
-        sql.append("    SN_UPPER_LEVEL.WORK_ORDER, ");
-        sql.append("    SN_UPPER_LEVEL.RAW_UID, ");
-        sql.append("    SN_UPPER_LEVEL.CONCATENATED_UID, ");
-        sql.append("    SN_UPPER_LEVEL.UL_BOM_REV, ");
-        sql.append("    SN_UPPER_LEVEL.SYSTEM_VERSION, ");
-        sql.append("    SN_UPPER_LEVEL.SYSTEM_REVISION, ");
-        sql.append("    SN_UPPER_LEVEL.LINE_REPLACEABLE_UNIT, ");
-        sql.append("    SN_UPPER_LEVEL.DRAWING_REV, ");
-        sql.append("    SN_UPPER_LEVEL.DRAWING_NUMBER, ");
-        sql.append("    SN_UPPER_LEVEL.UL_RECEIVER_NUMBER, ");
-        sql.append("    SN_UPPER_LEVEL.CUSTOMER_REPORTABLE, ");
-        sql.append("    SN_UPPER_LEVEL.UL_PART_PLANNER, ");
-        sql.append("    SN_UPPER_LEVEL.SN_UPPER_LEVEL_PK, ");
-        sql.append("    G_ITEM_MASTER.PART_DESC, ");
-        sql.append("    G_ITEM_MASTER.EXTERNALLY_MANAGED, ");
-        sql.append("    G_ITEM_MASTER.PART_CRITICALITY_CODE, ");
-        sql.append("    G_SERIAL_ASSIGN.CUST_SERIAL_NUMBER ");
+        sql.append("SELECT ");
+        this.getSnUpperLevelSelects(sql);
+        sql.append(" \n");
         sql.append("FROM SN_UPPER_LEVEL SN_UPPER_LEVEL ");
         sql.append(" LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER ");
         sql.append("      ON (SN_UPPER_LEVEL.UL_PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) ");
@@ -195,10 +206,96 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         return sql;
     }
     
+    private List<SnUpperLevelDTO> resultToUpperLevelList(List<Object[]> queryResponse, List<SelectDTO> selects) {
+
+        List<SnUpperLevelDTO> results = new ArrayList<>();
+
+        if(queryResponse != null) {
+            for(Object[] item : queryResponse) {
+                SnUpperLevelDTO dto = new SnUpperLevelDTO(item);
+
+                List<CustomDataDTO> addFields = new ArrayList<>();
+                if(selects.size() > 0) {
+                    int i = 40;
+                    for(SelectDTO s : selects) {
+                        i++;
+                        CustomDataDTO data = new CustomDataDTO();
+                        data.setName(s.getSelectAs());
+                        data.setDisplayName(s.getDisplayKey());
+                        data.setCustomValue(item[i]);
+                        addFields.add(data);
+                    }
+                }
+                dto.setAdditionalFields(addFields);
+                results.add(dto);
+            }
+        }
+
+        return results;
+    }
+
+    public List<SnUpperLevelDTO> queryTraceableConfigurationList(String busUnit, List<String> buList, QueryOptionsDTO qOptions) {
+        List<SelectDTO> selects = qOptions.getSelects();
+
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT DISTINCT ");
+        this.getSnUpperLevelSelects(sql);
+        // handle selection additions here
+        for(SelectDTO s : selects) {
+            sql.append(", \n");
+            sql.append(s.getDbField());
+            sql.append(" AS ");
+            sql.append(s.getSelectAs());
+        }
+        sql.append(" \n");
+
+        sql.append("FROM SN_UPPER_LEVEL \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER ");
+        sql.append("ON (SN_UPPER_LEVEL.UL_PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) ");
+        sql.append("AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:buList)) \n");
+        sql.append("LEFT JOIN G_SERIAL_ASSIGN ");
+        sql.append("ON (SN_UPPER_LEVEL.UL_SERIAL_NUMBER = G_SERIAL_ASSIGN.SERIALNUM) ");
+        sql.append("AND (SN_UPPER_LEVEL.UL_PART_NUMBER = G_SERIAL_ASSIGN.PART_NUMBER) ");
+        sql.append("AND (SN_UPPER_LEVEL.BUSINESS_UNIT = G_SERIAL_ASSIGN.BUSINESS_UNIT) \n");
+        for(String join : qOptions.getJoins()) {
+            sql.append(join);
+            sql.append("\n");
+        }
+        sql.append("WHERE SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit ");
+
+        for(String crit : qOptions.getCriteria()) {
+            sql.append(crit);
+            sql.append("\n");
+        }
+
+        logger.debug("queryTcList: " + sql.toString());
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameter("businessUnit", busUnit);
+        query.setParameterList("buList", buList);
+        
+        Map<String, List> vars = qOptions.getLists();
+        for(String key : vars.keySet()) {
+            query.setParameterList(key, vars.get(key));
+        }
+        Map<String, Date> dates = qOptions.getDates();
+        for(String key : dates.keySet()) {
+            query.setParameter(key, dates.get(key));
+        }
+
+        List<Object[]> queryResponse = query.list();
+
+        List<SnUpperLevelDTO> results = resultToUpperLevelList(queryResponse, selects);
+
+        return results;
+    }
+    
     public List<SnUpperLevelDTO> getTraceableConfigurationList(String businessUnit, List<String> businessUnitList, String workOrder) throws Exception{
         StringBuilder sql = new StringBuilder(2048);
         sql.append(this.getSnUpperLevelQuery());
-        if(!StringHelper.isNullorEmpty(workOrder)){
+        if(!isNullorEmpty(workOrder)){
             sql.append(" AND SN_UPPER_LEVEL.WORK_ORDER = :workOrder ");
         }
         sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
@@ -207,7 +304,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("businessUnitList", businessUnitList);
-        if(!StringHelper.isNullorEmpty(workOrder)){
+        if(!isNullorEmpty(workOrder)){
             query.setParameter("workOrder", workOrder);
         }
         List<Object[]> queryResponse = query.list();

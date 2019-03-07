@@ -1,4 +1,4 @@
-// LINT_TAG 35774EF425BC723549ABDDB4F3D825FDF6B55F92FEBF167CB3209537C972CC7E
+// LINT_TAG 80E999EE994E6EA5638B0C0C70FEAF2630639073F08119474D4763E15A7BF441
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -187,9 +187,7 @@ public class EmailService {
             NcSubscriptionListRequestDTO req = new NcSubscriptionListRequestDTO();
             req.setNcsn(docSn);
             req.setBusinessUnit(businessUnit);
-            //List<String> businessUnits = businessUnitService.getBusinessUnitListWithSession(session, businessUnit);
-            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
-            List<NcSubscriptionInfoDTO> subscriptions = subscriptionDAO.getNcSubscriptionList(session, req, businessUnits);
+            List<NcSubscriptionInfoDTO> subscriptions = subscriptionDAO.getNcSubscriptionList(session, req);
             for(NcSubscriptionInfoDTO subscription : subscriptions) {
                 extraRecipients.add(subscription.getLoginId());
             }
@@ -217,8 +215,7 @@ public class EmailService {
             CaSubscriptionListRequestDTO req = new CaSubscriptionListRequestDTO();
             req.setCasn(docSn);
             req.setBusinessUnit(businessUnit);
-            List<String> businessUnits = businessUnitService.getBusinessUnitListWithSession(session, businessUnit);
-            List<CaSubscriptionInfoDTO> subscriptions = subscriptionDAO.getCaSubscriptionList(session, req, businessUnits);
+            List<CaSubscriptionInfoDTO> subscriptions = subscriptionDAO.getCaSubscriptionList(session, req);
             for(CaSubscriptionInfoDTO subscription : subscriptions) {
                 extraRecipients.add(subscription.getLoginId());
             }

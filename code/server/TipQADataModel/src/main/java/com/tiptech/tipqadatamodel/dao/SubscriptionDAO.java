@@ -1,4 +1,4 @@
-// LINT_TAG EB3CD445F617B6686CF66768AF9126986915BD2969EA214D63DE8ACE5DAC601A
+// LINT_TAG EC8C798CF5667BCEF67CBECB87916F60E114D5FE3F5F9D743723EB65F01D5B39
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,7 +48,7 @@ public class SubscriptionDAO extends BaseDAO {
     @Autowired
     private UtilDAO utilDAO;
     
-    public List<NcSubscriptionInfoDTO> getNcSubscriptionList(Session session, NcSubscriptionListRequestDTO req, List<String> businessUnitList){
+    public List<NcSubscriptionInfoDTO> getNcSubscriptionList(Session session, NcSubscriptionListRequestDTO req){
         List<NcSubscriptionInfoDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT DISTINCT " +
@@ -89,7 +89,7 @@ public class SubscriptionDAO extends BaseDAO {
         
         SQLQuery query = session.createSQLQuery(sql.toString());
         
-        query.setParameterList("businessUnits", businessUnitList);
+        query.setParameter("businessUnits", req.getBusinessUnit());
         
         if(!StringHelper.isNullorEmpty(req.getLoginId())){
            query.setParameter("loginId", req.getLoginId());
@@ -122,7 +122,7 @@ public class SubscriptionDAO extends BaseDAO {
         return response;
     }
 
-    public List<CaSubscriptionInfoDTO> getCaSubscriptionList(Session session, CaSubscriptionListRequestDTO req, List<String> businessUnitList){
+    public List<CaSubscriptionInfoDTO> getCaSubscriptionList(Session session, CaSubscriptionListRequestDTO req){
         List<CaSubscriptionInfoDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT DISTINCT " +
@@ -163,7 +163,7 @@ public class SubscriptionDAO extends BaseDAO {
         
         SQLQuery query = session.createSQLQuery(sql.toString());
         
-        query.setParameterList("businessUnits", businessUnitList);
+        query.setParameter("businessUnits", req.getBusinessUnit());
         
         if(!StringHelper.isNullorEmpty(req.getLoginId())){
            query.setParameter("loginId", req.getLoginId());
@@ -304,7 +304,7 @@ public class SubscriptionDAO extends BaseDAO {
 
         try {
             Criteria cr = session.createCriteria(NcSubscriptionRelation.class);
-            cr.add(Restrictions.eq("casn", relation.getNcsn()));
+            cr.add(Restrictions.eq("ncsn", relation.getNcsn()));
             cr.add(Restrictions.eq("businessUnit", relation.getBusinessUnit()));
             cr.add(Restrictions.eq("loginid", relation.getLoginid()));
             List<NcSubscriptionRelation> results = (List<NcSubscriptionRelation>)cr.list();

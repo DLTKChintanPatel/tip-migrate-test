@@ -126,7 +126,7 @@ public class AuditTrailService {
         faiHistTables.put( IpFirstReceiptAudit.class, "ipFirstRecptId" );
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.FAI.toString(), faiHistTables);
 		
-		//RI FAI audit trail config
+        //RI FAI audit trail config
         Map riFaiHistTables = new LinkedHashMap();
         riFaiHistTables.put( RiFirstArticleAudit.class, "riFirstArticleId" );
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.RI_FAI.toString(), riFaiHistTables);

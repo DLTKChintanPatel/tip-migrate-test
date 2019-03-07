@@ -24,7 +24,7 @@
 
     <import resource="classpath:tipQADataModelContext.xml"/>
     
-    <context:component-scan base-package="com.tiptech.tipqaservices, org.springframework.security.saml" />
+    <context:component-scan base-package="com.tiptech.tipqaservices, com.tiptech.tipqaweb.security, org.springframework.security.saml" />
 <!--    <bean id="configProperties" class="org.springframework.beans.factory.config.PropertiesFactoryBean">
         <property name="location">
             <value>/WEB-INF/security.properties</value>
@@ -282,6 +282,7 @@
     <security:authentication-manager alias="authenticationManagerForRest">
         <security:authentication-provider ref="tipAuthenticationProvider" />
         <security:authentication-provider ref="samlAuthenticationProvider" />
+        <security:authentication-provider ref="jwtAuthenticationProvider" />
     </security:authentication-manager>
     
 <!--
@@ -309,15 +310,30 @@
         <property name="passwordParameter" value="j_password"/>
         <property name="postOnly" value="true"/>
     </bean>
+    
+    <bean id="jwtAuthenticationSuccessHandler" class="com.tiptech.tipqaweb.security.JwtAuthenticationSuccessHandler" />
+    
+    <bean id="jwtAuthenticationFilter" class="com.tiptech.tipqaweb.security.JwtAuthenticationFilter">
+        <property name="authenticationManager" ref="authenticationManagerForRest" />
+        <property name="authenticationSuccessHandler" ref="jwtAuthenticationSuccessHandler" />
+    </bean>
+    
+    <bean id="jwtAuthenticationProvider" class="com.tiptech.tipqaweb.security.JwtAuthenticationProvider"/>
         
     <!-- Unsecured pages -->
     <security:http security="none" pattern="/authorize"/>
     <security:http security="none" pattern="/views/home.html"/>
+    <security:http security="none" pattern="/api/generateToken"/>
         
-    <!-- Rest authentication entry point configuration -->
-    <security:http use-expressions="true" entry-point-ref="restServicesEntryPoint" authentication-manager-ref="authenticationManagerForRest">
+    <security:http pattern="/api/**" entry-point-ref="restServicesEntryPoint" create-session="stateless">
         <security:csrf disabled="true"/>
-        <security:intercept-url pattern="/api/*/**" access="permitAll"/>
+        <security:custom-filter before="FORM_LOGIN_FILTER" ref="jwtAuthenticationFilter"/>
+    </security:http>
+    
+    <!-- Rest authentication entry point configuration -->
+    <security:http use-expressions="true" entry-point-ref="restServicesEntryPoint" authentication-manager-ref="authenticationManagerForRest" >
+        <security:csrf disabled="true"/>
+        <security:intercept-url pattern="/api/**" access="permitAll"/>
         <security:intercept-url pattern="/views/home.html" access="permitAll"/>
         <security:intercept-url pattern="/views/login.html" access="permitAll"/>
         <security:intercept-url pattern="/sfe/home.html" access="permitAll"/>
@@ -342,6 +358,7 @@
         <security:intercept-url pattern="/Nonconformances/Unlock" access="permitAll"/>-->
         <security:intercept-url pattern="/**" access="isAuthenticated()"/>
         <security:custom-filter ref="loginFilter" position="FORM_LOGIN_FILTER"/>
+        <!--<security:custom-filter before="FORM_LOGIN_FILTER" ref="jwtAuthenticationFilter"/>--> 
         <security:custom-filter before="FIRST" ref="metadataGeneratorFilter"/>
         <security:custom-filter after="BASIC_AUTH_FILTER" ref="samlFilter"/>
         <security:access-denied-handler ref="myAuthenticationAccessDeniedHandler" />
