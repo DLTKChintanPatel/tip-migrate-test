@@ -1,4 +1,4 @@
-// LINT_TAG 658948D7656D48C1980523A4805A8DFF1F878F294E337D7A7B964AA07B2A24C8
+// LINT_TAG 72C6643B65B40280CF720FC37506FB93639DD97B7D08FB5D230FB9EE9D5DEE7B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -219,4 +219,9 @@ public class GtVendUseDAO extends BaseDAO{
         }
     }
      
+    public GtVendUse getVendUseByPk(long gtVendUsePk) {
+        Session session = sessionFactory.getCurrentSession();
+        return session.get(GtVendUse.class, gtVendUsePk);
+    }
+
 }
