@@ -1,4 +1,4 @@
-// LINT_TAG 93078CE912393794F8CBE46D7C05B9D20CA6BD90DA7360ED375FAB6041F951DB
+// LINT_TAG 2F662E3DBFB48A1EFDB29163AA4C651CE1F49908B85D116B07CCF4C13A70483
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -383,9 +383,6 @@ class CorrectiveActionController extends ComponentController {
             } );
     }
 
-    returnToParent() {
-
-    }
 
     updateDomainData ( caData, scope ) {
         this.formatDatesUX( caData.caResults );
@@ -1055,6 +1052,12 @@ class CorrectiveActionController extends ComponentController {
 
     allowSubscription () {
         return this.caSubscriptionCasn && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T');
+    }
+
+    warningClickOk () {
+        let okAction = this.okAction;
+        this.okAction = () => { angular.element('#warningMessCa').modal('hide'); };
+        okAction();
     }
 
     caSubscriptionClickOk () {

@@ -52,7 +52,12 @@
                         <label for="partNumSearch" style="float:right">{{vm.vari[0].PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="partNumSearch" ng-model="vm.purchaseData.partNumSearch" capitalize="true">
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control input-sm" id="partNumSearch" ng-model="vm.purchaseData.partNumSearch" capitalize="true">
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openPartNumberFindForm()">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -84,7 +89,12 @@
                         <label for="supplierSearch" style="float:right">{{vm.vari[0].SUPPLIER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="supplierSearch" ng-change="vm.supplierChanged()" ng-model="vm.purchaseData.supplierSearch" capitalize="true">
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control input-sm" id="supplierSearch" ng-change="vm.supplierChanged()" ng-model="vm.purchaseData.supplierSearch" capitalize="true">
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openSupplierFindForm()">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -100,7 +110,12 @@
                         <label for="partFamily" style="float:right">{{vm.vari[0].PART_FAMILY}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="partFamily" ng-model="vm.purchaseData.partFamily" capitalize="true">
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control input-sm" id="partFamily" ng-model="vm.purchaseData.partFamily" capitalize="true">
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openPartFamilyFindForm()">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -108,7 +123,12 @@
                         <label for="partCriticalityCode" style="float:right">{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="partCriticalityCode" ng-model="vm.purchaseData.partCriticalityCode" capitalize="true">
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control input-sm" id="partCriticalityCode" ng-model="vm.purchaseData.partCriticalityCode" capitalize="true">
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openPartCriticalityFindForm()">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -116,7 +136,12 @@
                         <label for="commodityCode" style="float:right">{{vm.vari[0].COMMODITY_CODE}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="commodityCode" ng-model="vm.purchaseData.commodityCode" capitalize="true">
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control input-sm" id="commodityCode" ng-model="vm.purchaseData.commodityCode" capitalize="true">
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openCommodityFindForm()">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -126,7 +151,12 @@
                         <label for="partGroup" style="float:right">{{vm.vari[0].PART_GROUP}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="partGroup" ng-model="vm.purchaseData.partGroup" capitalize="true">
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control input-sm" id="partGroup" ng-model="vm.purchaseData.partGroup" capitalize="true">
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openPartGroupFindForm()">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -182,7 +212,7 @@
                         <label ng-attr-title="vm.vari[0].PO_LINE_STATUS" class="wrap-lablel" style="float:right">{{vm.vari[0].PO_LINE_STATUS}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <select type="text" class="form-control input-sm" id="poLineStatus" ng-options="key as value for (key, value) in vm.poLineStatus" ng-model="vm.purchaseData.poLineStatus" ng-disabled="!vm.pdService.userCanEdit"></select>
+                        <select type="text" class="form-control input-sm" id="poLineStatus" ng-options="key as value for (key, value) in vm.poLineStatus" ng-model="vm.purchaseData.poLineStatus"></select>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -198,7 +228,7 @@
                         <label ng-attr-title="{{vm.vari[0].PURCHASE_TYPE}}" class="wrap-lablel" style="float:right">{{vm.vari[0].PURCHASE_TYPE}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <select type="text" class="form-control input-sm" id="purchaseType" ng-options="key as value for (key, value) in vm.purchaseType" ng-model="vm.purchaseData.purchaseType" ng-disabled="!vm.pdService.userCanEdit"></select>
+                        <select type="text" class="form-control input-sm" id="purchaseType" ng-options="key as value for (key, value) in vm.purchaseType" ng-model="vm.purchaseData.purchaseType"></select>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -222,9 +252,7 @@
                         <label for="transactionStatus" style="float:right">{{vm.vari[0].TRANSACTION_STATUS}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <select type="text" class="form-control input-sm" id="transactionStatus" ng-model="vm.purchaseData.transactionStatus" capitalize="true">
-                                
-                    </select>
+                        <select type="text" class="form-control input-sm" id="transactionStatus" ng-options="key as value for (key, value) in vm.transactionStatusMap" ng-model="vm.purchaseData.transactionStatus"></select>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -246,3 +274,10 @@
     </div>
 
 </div>
+
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
+<tipcommodityfindform lang='vm.vari[0]' pagescope="vm"></tipcommodityfindform>
+<tippartfamilyfindform lang="vm.vari[0]" pagescope="vm"></tippartfamilyfindform>
+<tippartgroupfindform lang="vm.vari[0]" pagescope="vm"></tippartgroupfindform>
+<tippartcriticalityfindform lang="vm.vari[0]" pagescope="vm"></tippartcriticalityfindform>

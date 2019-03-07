@@ -1,4 +1,4 @@
-// LINT_TAG 2F58EBC190324E8E8707973415940C25CD00B966136D343145417C9C290FEF44
+// LINT_TAG D25D537B26FD0141B270C3230AF74C056B2C2ED7F1933B8597C51F501EF0FA84
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -633,6 +633,66 @@ class NcApprovalsController extends NonconformanceController {
         }
     }
 
+    //copyed functionality not ideal but works for now
+    markAsReject( clickedYes ) {
+        if ( !clickedYes ) {
+            if ( this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby ) {
+                this.warningMessage = "This approval has already been marked.";
+                angular.element( '#warningMessNcAppr' ).modal( 'show' );
+            } else {
+                this.apprModelClear();
+                let params = {
+                    "loginid":            this.userData.loginId,
+                    "businessUnit":       this.userData.businessUnit,
+                    "responsibleForAppr": this.selectedRowData.presp,
+                    "moduleName":         "NC"
+                };
+                this.validateApprovedGrp = this.ncApprovalsService.validateApprovedGrp( params )
+                    .then( data => {
+                        $log.info( 'Received: ', data );
+                        if ( data.message ) {
+                            this.warningMessage = data.message;
+                            angular.element( '#warningMessNcAppr' ).modal( 'show' );
+                        } else {
+                            if ( data.isValid == true ) {
+                                this.markAsApprovalMsg = "Do you want to mark as 'Reject' the line assigned to " + this.selectedRowData.presp + " ?";
+                                angular.element( '#markAsReject' ).modal( 'show' );
+                            } else {
+                                angular.element( '#changeRejectModel' ).modal( 'show' );
+                            }
+                        }
+                    } );
+            }
+        } else {
+            let params = {
+                "ncsn":             this.ncRecord.ncsn,
+                "ncType":           this.ncType.type,
+                "businessUnit":     this.userData.businessUnit,
+                "groupId":          this.selectedRowData.presp,
+                "ncWhoResp":        this.ApprUserName ? this.ApprUserName : this.userData.loginId,
+                "approvalStatus":   "REJ",
+                "ncApprPk":         this.selectedRowData.ncApprPk,
+                "asmntOrder":       this.selectedRowData.asmntOrder,
+                "revision":         this.selectedRowData.revision,
+                "markNoNaAppr":     this.selectedRowData.markNoNaAppr
+            };
+            this.createOrUpdateNcApproval = this.ncApprovalsService.createOrUpdateNcApproval( params )
+                .then( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        this.warningMessage = data.message;
+                        angular.element( '#warningMessNcAppr' ).modal( 'show' );
+                    } else {
+                        this.apprModelClear();
+                        this.ncData.ncRecord = data.ncRecord;
+                        super.setHeaderInfo( this.ncData.ncRecord, this.parentScope );
+                        super.navigateToPage( 'ncapprovals', {}, true );
+                        // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
+                    }
+                } );
+        }
+    }
+
     changeAppr () {
         if ( !this.ApprUserName && !this.ApprPassword ) {
             this.warningMessage = "Please enter a valid login and Password combination before continuing.";
@@ -662,6 +722,41 @@ class NcApprovalsController extends NonconformanceController {
                         } else {
                             this.apprModelClear();
                             angular.element( '#changeApprovalModel' ).modal( 'show' );
+                        }
+                    }
+                } );
+        }
+    }
+
+    changeRej () {
+        if ( !this.ApprUserName && !this.ApprPassword ) {
+            this.warningMessage = "Please enter a valid login and Password combination before continuing.";
+            angular.element( '#warningMessNcAppr' ).modal( 'show' );
+        } else {
+            let params = {
+                "loginid":            this.ApprUserName,
+                "passwd":             this.ApprPassword,
+                "businessUnit":       this.userData.businessUnit,
+                "responsibleForAppr": this.selectedRowData.presp,
+                "userChanged":        true,
+                "moduleName":         "NC"
+            };
+            this.validateApprovedGrp = this.ncApprovalsService.validateApprovedGrp( params )
+                .then( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        angular.element( '#changeRejectModel' ).modal( 'hide' );
+                        this.warningMessage = data.message;
+                        angular.element( '#warningMessNcAppr' ).modal( 'show' );
+                        this.apprModelClear();
+                    } else {
+                        if ( data.isValid == true ) {
+                            angular.element( '#changeRejectModel' ).modal( 'hide' );
+                            this.markAsApprovalMsg = "Do you want to mark as 'Reject' the line assigned to " + this.selectedRowData.presp + " ?";
+                            angular.element( '#markAsReject' ).modal( 'show' );
+                        } else {
+                            this.apprModelClear();
+                            angular.element( '#changeRejectModel' ).modal( 'show' );
                         }
                     }
                 } );

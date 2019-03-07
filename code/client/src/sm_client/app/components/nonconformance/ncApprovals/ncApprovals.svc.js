@@ -1,4 +1,4 @@
-// LINT_TAG 6BEE7E965047D8EBCA9D80791BFA638F964584C57B3D8DE9E6824A115EF48DC7
+// LINT_TAG 96A37E838241BCE95FD96B4680057EF1526A46BA1576D0CB66753F29265E143
 'use strict';
 import $log from 'hlog';
 
@@ -57,37 +57,22 @@ class ncApprovalsService {
             {
                 alignment: 'center',
                 dataField: 'presp',
-                caption: lang.RESPONSIBLE_APPRO
+                caption: lang.RESP_FOR_APPROVAL
             },
             {
                 alignment: 'center',
                 dataField: 'datetimeAppr',
-                caption: lang.DATE_TIME_APPRO
+                caption: lang.TRANSACTION_COMPLETED
             },
             {
                 alignment: 'center',
                 dataField: 'approvedby',
-                caption: lang.APPROVED_BY,
-                cellTemplate: (container, options) => {
-                    if(options.data.approvedby) {
-                        container.append(`${options.data.approvedby} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownApprovedBy(${options.rowIndex})"></i>`)($scope));
-                    }
-                }
+                caption: lang.TRANSACTED_BY,
             },
             {
                 alignment: 'center',
-                dataField: 'na',
-                caption: lang.N_A,
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.na == 'T') ? true : false;
-                    return cellvalue;
-                },
-                setCellValue: function (rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
-                }
+                dataField: 'approvalStatus',
+                caption: lang.APPROVAL_STATUS,
             },
             {
                 alignment: 'center',
@@ -102,17 +87,11 @@ class ncApprovalsService {
                     var newValue = (value == true ? 'T' : 'F');
                     this.defaultSetCellValue(rowData, newValue);
                 }
-            },
-            {
-                alignment: 'center',
-                dataField: 'asmntOrder',
-                caption: lang.TASK_SEQUENCE,
-                sortOrder: 'asc',
-                visible: false
             }
         ];
         return columns;
     }
+
     
     static factory(dataService) {
         return new ncApprovalsService(dataService);

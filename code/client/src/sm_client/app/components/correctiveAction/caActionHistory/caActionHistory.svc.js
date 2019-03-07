@@ -1,4 +1,4 @@
-// LINT_TAG CA79C73EFCBA98359B4A64DBFDCF2F14366439E432DC88D2E0055FE015F243D2
+// LINT_TAG C4C3E6BC2C3E1B3C2810AE3C8A14707BD9B91E7604523A0C88C6B5936561BD2E
 'use strict';
 import $log from 'hlog';
 
@@ -106,7 +106,7 @@ class CaActionHistoryService {
         //moduleType
         //rStatus
         //mtsn
-        params.moduleType = "NC";
+        params.moduleType = "CA";
         params.rStatus = "A";
         return this.dataService.getMemo(params).then(result => result.data);
     }

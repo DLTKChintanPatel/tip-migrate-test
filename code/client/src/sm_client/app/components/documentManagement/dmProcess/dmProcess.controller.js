@@ -1,4 +1,4 @@
-// LINT_TAG C7E08ACFAEB996472F45CC4657D14C936B7160EA82957EF6D9F25BEED75AC376
+// LINT_TAG 96DD1C24103CF880EAD15ABD7F56E26233A5458B5658D3B0A4698E28CAF7FD84
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -33,8 +33,37 @@ class dmProcessController extends ComponentController {
         this.inputElem = null;
 
         this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? false : true );
-        this.pwAdmin = this.domain.getPwadmin();
+        if( !this.domain.getPwadmin() ) {
+            this.getPwadmin();
+        } else {
+            this.pwAdmin = this.domain.getPwadmin();
+        }
+        
         this.domain.obsoleteDis = this.pwAdmin && this.pwAdmin.allowMarkObs == 'F' ? true : false;
+
+        let self = this;
+        //sets warning message
+        $scope.$on('PROCESS_DM', function (event, data) {
+            self.processDm();
+        });
+    }
+
+    getPwadmin () {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.dataService.getDmPwAdmin( params )
+            .then( data => {
+                $log.info( 'get pwadmin: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.domain.setPwadmin( data.data.dmPwadmin );
+                    this.pwAdmin = this.domain.getPwadmin();
+                }
+            } );
     }
 
     warningClickOk () {
