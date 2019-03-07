@@ -1906,6 +1906,7 @@ public class Nonconformance extends ApplicationKeywords {
 			String chk_popUp = " " + value + "#xpath=//div[@id='" + id + "']//button/div[text()='" + value + "']";
 			if (isElementPresent(chk_popUp)) {
 				clickOn(chk_popUp);
+				testStepPassed("Successfully verified that the checkbox is selected");
 			} else {
 				testStepFailed("Failed to verify the alert pop up");
 			}

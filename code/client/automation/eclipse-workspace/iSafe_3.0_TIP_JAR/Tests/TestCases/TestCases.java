@@ -111,6 +111,10 @@ import scenarios.SupplierManagement.SM_REQ_453;
 import scenarios.SupplierManagement.SM_REQ_454;
 import scenarios.SupplierManagement.SM_REQ_455;
 import scenarios.SupplierManagement.SM_REQ_456;
+import scenarios.SupplierManagement.SM_REQ_486;
+import scenarios.SupplierManagement.SM_REQ_478;
+import scenarios.SupplierManagement.SM_REQ_479;
+import scenarios.SupplierManagement.SM_REQN_1566;
 import scenarios.SupplierManagement.*;
 import scenarios.Nonconformance.*;
 import scenarios.Nonconformance.SM_REQ_969;
@@ -1874,7 +1878,7 @@ public class TestCases {
 		history.logout();
 		TestEnd();
 	}
-	
+
 	@Test(alwaysRun = true)
 	public void SM_REQ_478(Method method) {
 
@@ -5412,10 +5416,25 @@ public class TestCases {
 		TestEnd();
 	}
 	
+	@Test(alwaysRun = true)
+	public void SM_REQN_1626(Method method) {
+
+		TestStart(method.getName());
+		SM_REQN_1626 SM_REQN_1626 = new SM_REQN_1626(obj);
+		SM_REQN_1626.login();
+		for (int i = 0; i < SM_REQN_1626.iterationCount.size(); i++) {
+			SM_REQN_1626.dataRowNo = Integer.parseInt(SM_REQN_1626.iterationCount.get(i).toString());
+			SM_REQN_1626.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			SM_REQN_1626.SM_REQN_1626();
+		}
+		obj.testFailure = SM_REQN_1626.testFailure;
+		SM_REQN_1626.logout();
+		TestEnd();
+	}
 	
 	@Test(alwaysRun = true)
 	public void SM_REQN_1628(Method method) {
-
 		TestStart(method.getName());
 		SM_REQN_1628 SM_REQN_1628 = new SM_REQN_1628(obj);
 		SM_REQN_1628.login();
