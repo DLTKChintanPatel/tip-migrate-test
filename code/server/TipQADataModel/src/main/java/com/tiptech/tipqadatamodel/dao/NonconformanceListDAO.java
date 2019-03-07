@@ -1,4 +1,4 @@
-// LINT_TAG 54116662DD9A0EA37797F8F376638B063ED2AD3E5C48EC4FC221741F8F954198
+// LINT_TAG 1A707F2DC4ED212F0220BBA93994CFE814450D1B2EDEE5BD27D6F6E4A6D2B70F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -630,12 +630,14 @@ public class NonconformanceListDAO extends BaseDAO {
                 Long ncLn = (item[9] != null ? ((BigDecimal) item[9]).longValue() : null);
                 ncRecord.setNcLn(ncLn);
                 long ncsn = ((BigDecimal) item[10]).longValue();
-                long typeRev = ((BigDecimal) item[11]).longValue();
+                Long typeRev = (item[11] != null ? ((BigDecimal) item[11]).longValue() : null);
                 ncRecord.setNcWhoResp((String) item[12]);
                 Long relNum = ((item[13] != null) ? ((BigDecimal) item[13]).longValue() : null);
                 ncRecord.setReleaseNum(relNum);
                 ncRecord.setNcsn(ncsn);
-                ncRecord.setNcTypeRev(typeRev);
+                if (typeRev != null) {
+                    ncRecord.setNcTypeRev(typeRev);
+                }
                 ncRecord.setNcSupplier((String) item[14]);
                 ncRecord.setNcLotQty((BigDecimal) item[15]);
                 ncRecord.setNcQtyNc((BigDecimal) item[16]);

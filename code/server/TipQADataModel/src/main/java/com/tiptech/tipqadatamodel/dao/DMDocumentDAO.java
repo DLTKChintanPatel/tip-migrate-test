@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.DmChildDocsHist;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
+import com.tiptech.tipqadatamodel.domain.DmNotifications;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmReleased;
 import com.tiptech.tipqadatamodel.domain.DmType;
@@ -1263,7 +1264,7 @@ public class DMDocumentDAO extends BaseDAO {
         return gContract;
     }
     
-    public List<DmDocumentHist> getDmDocumentHistoryList ( String businessUnit, long dmsn ,boolean isReleased) {
+    public List<DmDocumentHist> getDmDocumentReleasedList ( String businessUnit, long dmsn ,boolean isReleased) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria( DmDocumentHist.class );
         ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
@@ -1320,7 +1321,7 @@ public class DMDocumentDAO extends BaseDAO {
         count = (Integer) query.uniqueResult();
         }else{
          String sql = "select COUNT(1) as cnt from DM_APPR "
-                + "WHERE BUSINESS_UNIT = :BUSINESS_UNIT AND DMSN =:DMSN AND approval_status is not null and approval_status <>'REJ' ";
+                + "WHERE BUSINESS_UNIT = :BUSINESS_UNIT AND DMSN =:DMSN AND approval_status is not null ";
           SQLQuery query = session.createSQLQuery(sql).addScalar("CNT", IntegerType.INSTANCE);
            query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("DMSN", dmsn);
@@ -1329,7 +1330,8 @@ public class DMDocumentDAO extends BaseDAO {
         }
        return count;
     }
-public List<String> getPartsByDoc(long dmsn, String busUnit) {
+    
+    public List<String> getPartsByDoc(long dmsn, String busUnit) {
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sql = new StringBuilder(128);
@@ -1348,7 +1350,9 @@ public List<String> getPartsByDoc(long dmsn, String busUnit) {
             response = new ArrayList<>();
         }
         return response;
-    } public List<DmAging> getDmDocumentActionList ( String businessUnit, long dmsn) {
+    } 
+    
+    public List<DmAging> getDmDocumentActionList ( String businessUnit, long dmsn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria( DmAging.class );
         ca.add( Restrictions.in( "businessUnit", businessUnit ) );
@@ -1913,6 +1917,16 @@ public List<String> getPartsByDoc(long dmsn, String busUnit) {
         ca.add( Restrictions.in( "businessUnit", businessUnitList ) );
         ca.add( Restrictions.eq( "childDmsn", childDmsn ) );
         List<DmChildDocs> result = ca.list();
+        return result;
+    }
+    
+    public List<DmNotifications> getDmNotificationsList(String docRev, String businessUnit, long dmsn ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria( DmNotifications.class );
+        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        ca.add( Restrictions.eq( "dmsn", dmsn ) );
+        ca.add( Restrictions.eq( "docRev", docRev ) );
+        List<DmNotifications> result = ca.list();
         return result;
     }
     

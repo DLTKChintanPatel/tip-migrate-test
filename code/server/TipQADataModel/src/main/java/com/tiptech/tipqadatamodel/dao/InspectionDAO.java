@@ -2757,5 +2757,16 @@ public class InspectionDAO extends BaseDAO {
         return response;
     }
     
+    @Transactional
+    public List<IpRecord> getInspectionRecordsByDpmSn(long dpmSn, String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpRecord.class);
+        cr.add(Restrictions.eq("businessUnit", busUnit));
+        cr.add(Restrictions.eq("dpmSn", dpmSn));
+        List<IpRecord> responseList = cr.list();
+
+        return responseList;
+    }
+    
     
 }

@@ -1,0 +1,321 @@
+// LINT_TAG BA49018F3B50DEF081180AC90A9D79311BE5D3FAEECC69828E55B686BDFD35E5
+package com.tiptech.tipqadatamodel.dto;
+
+import java.math.BigDecimal;
+import java.util.Date;
+
+public class GtTransactionInFromSupplierDTO {
+    private String toolNum;
+    private String toolNumDesc;
+    private String testStationNum;
+    private String outLocation; // GT_VEND_USE
+    private String vnumber;
+    private String vname;
+    private String siteCode;
+    private String shipperNumber; // GT_VEND_USE
+    private Date shipperDate; // GT_VEND_USE
+    private String partNumber;
+    private String partDesc;
+    private String partRevision;
+    private Date lastCalDate;
+    private String poNumber;
+    private Long lineNumber;
+    private Date dueDate;
+    private Date outDate; // GT_VEND_USE
+    private String outStockRoom; // GT_VEND_USE
+    private String contractAuthDoc;
+    private String gtStatusCode;
+    
+    // Fields
+    private BigDecimal calibrationCost;
+    private String certificateNum;
+    private String supplierAuthDoc;
+    private Date supplierAuthDate;
+    private Date calDueDate;
+    private Date inDateCompleted; // GT_VEND_USE
+    private String location;
+    
+    // Additional Fields
+    private long gtMasterPk;
+    private String stockRoom;
+    private String gtype;
+    private Long frequency;
+    private String frequencyType;
+    private long gtVendUsePk;
+    private String commentInText;
+
+    public GtTransactionInFromSupplierDTO() {
+    }
+
+    public String getToolNum() {
+        return toolNum;
+    }
+
+    public void setToolNum(String toolNum) {
+        this.toolNum = toolNum;
+    }
+
+    public String getToolNumDesc() {
+        return toolNumDesc;
+    }
+
+    public void setToolNumDesc(String toolNumDesc) {
+        this.toolNumDesc = toolNumDesc;
+    }
+
+    public String getTestStationNum() {
+        return testStationNum;
+    }
+
+    public void setTestStationNum(String testStationNum) {
+        this.testStationNum = testStationNum;
+    }
+
+    public String getOutLocation() {
+        return outLocation;
+    }
+
+    public void setOutLocation(String outLocation) {
+        this.outLocation = outLocation;
+    }
+
+    public String getVnumber() {
+        return vnumber;
+    }
+
+    public void setVnumber(String vnumber) {
+        this.vnumber = vnumber;
+    }
+
+    public String getVname() {
+        return vname;
+    }
+
+    public void setVname(String vname) {
+        this.vname = vname;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public String getShipperNumber() {
+        return shipperNumber;
+    }
+
+    public void setShipperNumber(String shipperNumber) {
+        this.shipperNumber = shipperNumber;
+    }
+
+    public Date getShipperDate() {
+        return shipperDate;
+    }
+
+    public void setShipperDate(Date shipperDate) {
+        this.shipperDate = shipperDate;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getPartDesc() {
+        return partDesc;
+    }
+
+    public void setPartDesc(String partDesc) {
+        this.partDesc = partDesc;
+    }
+
+    public String getPartRevision() {
+        return partRevision;
+    }
+
+    public void setPartRevision(String partRevision) {
+        this.partRevision = partRevision;
+    }
+
+    public Date getLastCalDate() {
+        return lastCalDate;
+    }
+
+    public void setLastCalDate(Date lastCalDate) {
+        this.lastCalDate = lastCalDate;
+    }
+
+    public String getPoNumber() {
+        return poNumber;
+    }
+
+    public void setPoNumber(String poNumber) {
+        this.poNumber = poNumber;
+    }
+
+    public Long getLineNumber() {
+        return lineNumber;
+    }
+
+    public void setLineNumber(Long lineNumber) {
+        this.lineNumber = lineNumber;
+    }
+
+    public Date getDueDate() {
+        return dueDate;
+    }
+
+    public void setDueDate(Date dueDate) {
+        this.dueDate = dueDate;
+    }
+
+    public Date getOutDate() {
+        return outDate;
+    }
+
+    public void setOutDate(Date outDate) {
+        this.outDate = outDate;
+    }
+
+    public String getOutStockRoom() {
+        return outStockRoom;
+    }
+
+    public void setOutStockRoom(String outStockRoom) {
+        this.outStockRoom = outStockRoom;
+    }
+
+    public String getContractAuthDoc() {
+        return contractAuthDoc;
+    }
+
+    public void setContractAuthDoc(String contractAuthDoc) {
+        this.contractAuthDoc = contractAuthDoc;
+    }
+
+    public String getGtStatusCode() {
+        return gtStatusCode;
+    }
+
+    public void setGtStatusCode(String gtStatusCode) {
+        this.gtStatusCode = gtStatusCode;
+    }
+
+    public BigDecimal getCalibrationCost() {
+        return calibrationCost;
+    }
+
+    public void setCalibrationCost(BigDecimal calibrationCost) {
+        this.calibrationCost = calibrationCost;
+    }
+
+    public String getCertificateNum() {
+        return certificateNum;
+    }
+
+    public void setCertificateNum(String certificateNum) {
+        this.certificateNum = certificateNum;
+    }
+
+    public String getSupplierAuthDoc() {
+        return supplierAuthDoc;
+    }
+
+    public void setSupplierAuthDoc(String supplierAuthDoc) {
+        this.supplierAuthDoc = supplierAuthDoc;
+    }
+
+    public Date getCalDueDate() {
+        return calDueDate;
+    }
+
+    public void setCalDueDate(Date calDueDate) {
+        this.calDueDate = calDueDate;
+    }
+
+    public Date getInDateCompleted() {
+        return inDateCompleted;
+    }
+
+    public void setInDateCompleted(Date inDateCompleted) {
+        this.inDateCompleted = inDateCompleted;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public long getGtMasterPk() {
+        return gtMasterPk;
+    }
+
+    public void setGtMasterPk(long gtMasterPk) {
+        this.gtMasterPk = gtMasterPk;
+    }
+
+    public String getStockRoom() {
+        return stockRoom;
+    }
+
+    public void setStockRoom(String stockRoom) {
+        this.stockRoom = stockRoom;
+    }
+
+    public String getGtype() {
+        return gtype;
+    }
+
+    public void setGtype(String gtype) {
+        this.gtype = gtype;
+    }
+
+    public long getGtVendUsePk() {
+        return gtVendUsePk;
+    }
+
+    public void setGtVendUsePk(long gtVendUsePk) {
+        this.gtVendUsePk = gtVendUsePk;
+    }
+
+    public String getCommentInText() {
+        return commentInText;
+    }
+
+    public void setCommentInText(String commentInText) {
+        this.commentInText = commentInText;
+    }
+
+    public Date getSupplierAuthDate() {
+        return supplierAuthDate;
+    }
+
+    public void setSupplierAuthDate(Date supplierAuthDate) {
+        this.supplierAuthDate = supplierAuthDate;
+    }
+
+    public Long getFrequency() {
+        return frequency;
+    }
+
+    public void setFrequency(Long frequency) {
+        this.frequency = frequency;
+    }
+
+    public String getFrequencyType() {
+        return frequencyType;
+    }
+
+    public void setFrequencyType(String frequencyType) {
+        this.frequencyType = frequencyType;
+    }
+}

@@ -1,4 +1,4 @@
-// LINT_TAG B4656E61DA93693AC623F214DA17E994871FF5813C58A33AF281C34C18319041
+// LINT_TAG 1B675F8F8BE81C21F24EAA4FF06C8761B24893DE413539A555D42CA5F758242F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,7 +40,8 @@ public class DmApprDAO extends BaseDAO{
         Criteria cr = session.createCriteria(DmAppr.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.in("dmsn", dmsn));
-        cr.addOrder(Order.desc("asmntOrder"));
+        cr.addOrder(Order.asc("presp"));
+        cr.addOrder(Order.asc("asmntOrder"));
        List<DmAppr> list = cr.list();
         return list;
    }
@@ -54,7 +55,8 @@ public class DmApprDAO extends BaseDAO{
         DmAppr response = (DmAppr) cr.uniqueResult();
         return response;
     }
-    public DmAppr saveOrUpdate(DmAppr dmAppr) throws Throwable {
+    
+    public DmAppr saveOrUpdateAppr(DmAppr dmAppr) throws Throwable {
 
         Transaction tx = null;
         try (Session session = sessionFactory.openSession()) {

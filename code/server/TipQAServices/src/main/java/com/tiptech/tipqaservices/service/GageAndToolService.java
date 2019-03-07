@@ -1,4 +1,4 @@
-// LINT_TAG C8B7886CE1244560915856321C60523EC15DC23637F68D3E6D6EB24C3279672E
+// LINT_TAG C99F10B3213DBD75EDDB62317A3523121C459500133589C73804262B96F64EE0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,18 +7,33 @@
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.GtCustTransDAO;
+import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
+import com.tiptech.tipqadatamodel.dao.GtToolUseDAO;
+import com.tiptech.tipqadatamodel.dao.GtTransUseDAO;
 import com.tiptech.tipqadatamodel.dao.GtTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
+import com.tiptech.tipqadatamodel.dao.GtVendUseDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
+import com.tiptech.tipqadatamodel.domain.GtCustTrans;
+import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtToolUse;
+import com.tiptech.tipqadatamodel.domain.GtTransUse;
 import com.tiptech.tipqadatamodel.domain.GtType;
+import com.tiptech.tipqadatamodel.domain.GtVendUse;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtAllowPairDTO;
+import com.tiptech.tipqadatamodel.dto.GtCommonTransactionInDataDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransRecordDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionInFromCustomerDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionInByEmployeeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionInFromSupplierDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionInTransferInDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
@@ -28,10 +43,18 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GtAssetTransactionsResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
+import com.tiptech.tipqaservices.dto.GtTransactionInByEmployeeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTypeGetRequestDTO;
 import com.tiptech.tipqaservices.dto.GtTypeRespDTO;
+import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromCustomerRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromCustomerResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveGtTransactionInByEmployeeRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromSupplierRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromSupplierResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveGtTransactionInTransferInResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -87,7 +110,31 @@ public class GageAndToolService {
     private GtMasterDAO gtMasterDAO;
     
     @Autowired
+    private GtVendUseDAO gtVendUseDAO;
+    
+    @Autowired
+    private GtToolUseDAO gtToolUseDAO;
+    
+//    @Autowired
+//    private GtLocationDAO gtLocationDAO;
+//
+//    @Autowired
+//    private GLocationCodeDAO gLocationCodeDAO;
+    
+    @Autowired
     private ValidationService validationService;
+    
+    @Autowired
+    private GtLocationDAO gtLocationdao;
+    
+    @Autowired
+    private GtCustTransDAO gtCustTransDAO;
+    
+    @Autowired
+    private GtTransUseDAO gtTransUseDAO;
+    
+    @Autowired
+    private MemoService memoService;
     
     @Autowired
     private com.tiptech.tipqadatamodel.util.DateUtils dateUtils;
@@ -532,7 +579,8 @@ public class GageAndToolService {
     
     public GtMasterResponseDTO deleteReactiveGtMaster(GtMasterRequestDTO req) {
         GtMasterResponseDTO response = new GtMasterResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+//        Avoid unused local variables such as 'businessUnits'
+//        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtMaster gtMaster = gtMasterDao.getGtMaster(req.getBusinessUnit(), req.getToolNum());
 
         if(gtMaster == null) {
@@ -785,5 +833,320 @@ public class GageAndToolService {
     private boolean addThisFailure(ResultAndMessage resultPair, ValidationType validation, boolean userAcceptedWarnings) {
         boolean fail = (!resultPair.isSuccessful && (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings)));
         return fail;
+    }
+    
+    private Map<String, String> validateTransactionInCommon(GtType gtType, List<String> warningAccepted,
+            List<String> businessUnitList, GtCommonTransactionInDataDTO commonData) {
+        Map<String, String> fails = new HashMap();
+        ResultAndMessage resultPair;
+        ValidationType validation;
+        validation = ValidationType.fromString(gtType.getLocValidate());
+        if (warningAccepted.contains("location") == false) {
+            resultPair = validationService.validateStockRoomLocation(commonData.getLocation(), commonData.getStockRoom(),
+                    gtType.getGtype(), businessUnitList, validation);
+            if (addThisFailure(resultPair, validation, false)) {
+                fails.put("location", validation.getText());
+            }
+        }
+        return fails;
+    }
+
+    private Map<String, String> validateTransactionInFromSupplier(GtType gtType, List<String> warningAccepted,
+            List<String> businessUnitList, GtTransactionInFromSupplierDTO itemSepecificData) {
+        GtCommonTransactionInDataDTO commonData = new GtCommonTransactionInDataDTO();
+        BeanUtils.copyProperties(itemSepecificData, commonData);
+        Map<String, String> fails = validateTransactionInCommon(gtType, warningAccepted, businessUnitList, commonData);
+        if (warningAccepted.contains("calDueDate") == false) {
+            if ("P".equals(gtType.getCalDueReq()) && itemSepecificData.getCalDueDate() == null) {
+                fails.put("calDueDate", ValidationType.Validation.getText());
+            } else if ("M".equals(gtType.getCalDueReq()) && itemSepecificData.getCalDueDate() == null) {
+                fails.put("calDueDate", ValidationType.Lookup.getText());
+            }
+        }
+        if (warningAccepted.contains("certificateNum") == false) {
+            if ("P".equals(gtType.getCertificateReq()) && StringHelper.isNullorEmpty(itemSepecificData.getCertificateNum())) {
+                fails.put("certificateNum", ValidationType.Validation.getText());
+            } else if ("M".equals(gtType.getCertificateReq()) && StringHelper.isNullorEmpty(itemSepecificData.getCertificateNum())) {
+                fails.put("certificateNum", ValidationType.Lookup.getText());
+            }
+        }
+        return fails;
+    }
+
+    private Map<String, String> validateTransactionInFromCustomer(GtType gtType, List<String> warningAccepted,
+            List<String> businessUnitList, GtTransactionInFromCustomerDTO itemSepecificData) {
+        GtCommonTransactionInDataDTO commonData = new GtCommonTransactionInDataDTO();
+        BeanUtils.copyProperties(itemSepecificData, commonData);
+        Map<String, String> fails = validateTransactionInCommon(gtType, warningAccepted, businessUnitList, commonData);
+        ResultAndMessage resultPair;
+        ValidationType validation;
+        validation = ValidationType.Validation;
+        resultPair = validationService.validateCustomer(itemSepecificData.getCustomerNumber(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, false)) {
+            fails.put("customerNumber", validation.getText());
+        }
+        if (warningAccepted.contains("owningContract") == false) {
+            validation = ValidationType.fromString(gtType.getContractValidate());
+            resultPair = validationService.validateContract(itemSepecificData.getOwningContract(), businessUnitList, validation);
+            if (addThisFailure(resultPair, validation, false)) {
+                fails.put("owningContract", validation.getText());
+            }
+        }
+        
+        return fails;
+    }
+
+    private GtMaster updateTransactionInCommonData(GtMaster gtMaster, Date currentDbDate) throws SQLException {
+        if (currentDbDate == null) {
+            currentDbDate = dateUtils.getCurrentDBDate();
+        }
+        gtMaster.setLastActivityDate(currentDbDate);
+        gtMaster.setStatusCodeDate(currentDbDate);
+        gtMaster.setStatusCodeLogin(userInfo.getLoginId());
+        gtMaster.setDateModified(currentDbDate);
+        gtMaster.setWhoConfirmed(userInfo.getLoginId());
+        gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+        gtMaster.setDueDate(null);
+        gtMaster.setLocationCode(null);
+        gtMaster.setEscCalibDate(null);
+        gtMaster.setEscCalibLoginid(null);
+        gtMaster.setEscTransDate(null);
+        gtMaster.setEscTransLoginid(null);
+        return gtMaster;
+    }
+
+    public SaveGtTransactionInFromSupplierResponseDTO saveTransactionInFromSupplier(SaveGtTransactionInFromSupplierRequestDTO request) throws SQLException {
+        SaveGtTransactionInFromSupplierResponseDTO response = new SaveGtTransactionInFromSupplierResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        Map<String, Map<String, String>> failsList = new HashMap();
+        Date currentDbDate = dateUtils.getCurrentDBDate();
+        List<GtTransactionInFromSupplierDTO> transactionList = request.getTransactionList();
+        GtType gtType = gtTypeDao.getGtType(request.getGtType(), businessUnitList);
+        for (GtTransactionInFromSupplierDTO transaction : transactionList) {
+            Map<String, String> fails = validateTransactionInFromSupplier(gtType, request.getWarningAccepted(), businessUnitList,
+                    transaction);
+            if (!fails.isEmpty()) {
+                failsList.put(transaction.getToolNum(), fails);
+            }
+        }
+        if (failsList.isEmpty()) {
+            for (GtTransactionInFromSupplierDTO transaction : transactionList) {
+                GtVendUse gtVendUse = gtVendUseDAO.getVendUseByPk(transaction.getGtVendUsePk());
+                GtMaster gtMaster = gtMasterDAO.getGtMasterByPk(transaction.getGtMasterPk());
+                GtLocation gtLocation = gtLocationdao.getStockRoomLocation(transaction.getLocation(), request.getGtType(),
+                        request.getStockRoom(), "A", businessUnitList);
+                // Update GT Master
+                gtMaster = updateTransactionInCommonData(gtMaster, currentDbDate);
+                gtMaster.setGtStatusCode("IS");
+                gtMaster.setCalDueDate(transaction.getCalDueDate());
+                gtMaster.setCalibrationCost(transaction.getCalibrationCost());
+                gtMaster.setCertificateNum(transaction.getCertificateNum());
+                gtMaster.setLastCalDate(transaction.getLastCalDate());
+                gtMaster.setLocation(transaction.getLocation());
+
+                // Update Vend Use
+                gtVendUse.setToolNumStatus("I");
+                gtVendUse.setGtStatusCode(gtMaster.getGtStatusCode());
+                gtVendUse.setInEmployee(request.getEmployee());
+                gtVendUse.setInDate(currentDbDate); // TODO: Confused. Transaction Date or current date? Items specific or global?
+                gtVendUse.setInStockRoom(gtMaster.getStockRoom());
+                gtVendUse.setInLocation(transaction.getLocation());
+                gtVendUse.setInPrimaryGtLocContact(gtLocation.getPrimaryGtLocationContact());
+                gtVendUse.setInSecondaryGtLocContact(gtLocation.getSecondaryGtLocationContact());
+                gtVendUse.setInAlternateGtLocContact(gtLocation.getAlternateGtLocationContact());
+                // TODO: gtVendUse save memo text
+                gtVendUse.setSupplierAuthDoc(transaction.getSupplierAuthDoc());
+                gtVendUse.setSupplierAuthDate(transaction.getSupplierAuthDate());
+
+                gtMasterDAO.saveOrUpdateTransactionInAndGtMaster(gtVendUse, gtMaster);
+            }
+        }
+        response.setFailsList(failsList);
+        return response;
+    }
+    
+    public SaveGtTransactionInFromCustomerResponseDTO saveTransactionInFromCustomer(SaveGtTransactionInFromCustomerRequestDTO request) throws SQLException {
+        SaveGtTransactionInFromCustomerResponseDTO response = new SaveGtTransactionInFromCustomerResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        Map<String, Map<String, String>> failsList = new HashMap();
+        Date currentDbDate = dateUtils.getCurrentDBDate();
+        List<GtTransactionInFromCustomerDTO> transactionList = request.getTransactionList();
+        GtType gtType = gtTypeDao.getGtType(request.getGtType(), businessUnitList);
+        for (GtTransactionInFromCustomerDTO transaction : transactionList) {
+            Map<String, String> fails = validateTransactionInFromCustomer(gtType, request.getWarningAccepted(), businessUnitList,
+                    transaction);
+            if (!fails.isEmpty()) {
+                failsList.put(transaction.getToolNum(), fails);
+            }
+        }
+        if (failsList.isEmpty()) {
+            for (GtTransactionInFromCustomerDTO transaction : transactionList) {
+                GtCustTrans gtCustTrans = gtCustTransDAO.getCustTransByPk(transaction.getGtCustTransPk());
+                GtMaster gtMaster = gtMasterDAO.getGtMasterByPk(transaction.getGtMasterPk());
+                GtLocation gtLocation = gtLocationdao.getStockRoomLocation(transaction.getLocation(), request.getGtType(),
+                        request.getStockRoom(), "A", businessUnitList);
+                // Update GT Master
+                gtMaster = updateTransactionInCommonData(gtMaster, currentDbDate);
+                gtMaster.setGtStatusCode("IC");
+                gtMaster.setLocation(transaction.getLocation());
+                gtMaster.setOwningOrganization(transaction.getCustomerNumber());
+                gtMaster.setOwningContract(transaction.getOwningContract());
+                gtMaster.setContractAuthDoc(transaction.getContractAuthDoc());
+                gtMaster.setContractAuthDate(transaction.getContractAuthDate());
+                gtMaster.setContractPostDate(transaction.getContractPostDate());
+                
+
+                // Update Vend Use
+                gtCustTrans.setToolNumStatus("I");
+                gtCustTrans.setGtStatusCode(gtMaster.getGtStatusCode());
+                gtCustTrans.setInEmployee(request.getEmployee());
+                gtCustTrans.setInDate(currentDbDate); // TODO: Confused. Transaction Date or current date? Items specific or global?
+                gtCustTrans.setInStockRoom(gtMaster.getStockRoom());
+                gtCustTrans.setInLocation(transaction.getLocation());
+                gtCustTrans.setInPrimaryGtLocContact(gtLocation.getPrimaryGtLocationContact());
+                gtCustTrans.setInSecondaryGtLocContact(gtLocation.getSecondaryGtLocationContact());
+                gtCustTrans.setInAlternateGtLocContact(gtLocation.getAlternateGtLocationContact());
+                if(!StringHelper.isNullorEmpty(transaction.getCommentInText())) {
+                    gtCustTrans.setCustUseInMtsn(
+                            memoService.saveMemo("GT", gtCustTrans.getBusinessUnit(), transaction.getCommentInText(), 0L)
+                    );
+                }
+                gtCustTrans.setCustomerNumber(transaction.getCustomerNumber());
+                gtCustTrans.setOwningContract(transaction.getOwningContract());
+                gtCustTrans.setReceivingDocument(transaction.getReceivingDocument());
+                gtCustTrans.setContractAuthDoc(transaction.getContractAuthDoc());
+                gtCustTrans.setContractAuthDate(transaction.getContractAuthDate());
+                gtCustTrans.setContractDate(transaction.getContractPostDate());
+                gtCustTrans.setProgramCode(transaction.getProgramCode());
+                gtMasterDAO.saveOrUpdateTransactionInAndGtMaster(gtCustTrans, gtMaster);
+            }
+        }
+        response.setFailsList(failsList);
+        return response;
+    }
+    
+    public GtTransactionInByEmployeeResponseDTO checkInTransactionInByEmployee(SaveGtTransactionInByEmployeeRequestDTO request) throws Exception{
+        GtTransactionInByEmployeeResponseDTO response = new GtTransactionInByEmployeeResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        Map<String, Map<String, String> > failsList = new HashMap();
+        Date currentDbDate = dateUtils.getCurrentDBDate();
+        List<GtTransactionInByEmployeeRequestDTO> transactionList = request.getTransactionList();
+        GtType gtType = gtTypeDao.getGtType(request.getGtType(), businessUnitList);
+        
+        for(GtTransactionInByEmployeeRequestDTO transaction : transactionList){
+            GtCommonTransactionInDataDTO commonData = new GtCommonTransactionInDataDTO();
+            BeanUtils.copyProperties(transaction, commonData);
+            Map<String, String> fails = validateTransactionInCommon(gtType, request.getWarningAccepted(), businessUnitList, commonData);
+            if(!fails.isEmpty()){
+                failsList.put(transaction.getToolNum(), fails);
+            }
+        }
+        
+        if(failsList.isEmpty()){
+            for(GtTransactionInByEmployeeRequestDTO transaction : transactionList){
+
+                GtToolUse gtToolUse = gtToolUseDAO.getGtToolUse(transaction.getGtToolUsePk());
+                GtMaster gtMaster = gtMasterDAO.getGtMasterByPk(transaction.getGtMasterPk());
+
+                if(transaction.isToolUseInUpdated() && (!StringHelper.isNullorEmpty(transaction.getToolUseInText()))){
+                    gtToolUse.setToolUseInMtsn(memoService.saveMemo("GT", gtToolUse.getBusinessUnit(), transaction.getToolUseInText(), gtToolUse.getToolUseInMtsn()));
+                }
+
+                gtToolUse.setToolNumStatus("I");
+                gtToolUse.setInEmployee(transaction.getInEmployee());
+                gtToolUse.setInDate(currentDbDate);
+                gtToolUse.setInLocation(transaction.getLocation());
+                gtToolUse.setInStockRoom(transaction.getInStockRoom());
+
+//                GLocationCodes gLocationCodes = gLocationCodeDAO.getLocationCode(transaction.getLocationCode(), businessUnitList);
+//                gtToolUse.setInPrimaryLocContact(gLocationCodes.getPrimaryLocationContact());
+//                gtToolUse.setInSecondaryLocContact(gLocationCodes.getSecondaryLocationContact());
+//                gtToolUse.setInAlternateLocContact(gLocationCodes.getAlternateLocationContact());
+
+                
+                GtLocation gtLocation = gtLocationdao.getStockRoomLocation(transaction.getLocation(), request.getGtType(),
+                        request.getStockRoom(), "A", businessUnitList);
+                gtToolUse.setInPrimaryGtLocContact(gtLocation.getPrimaryGtLocationContact());
+                gtToolUse.setInSecondaryGtLocContact(gtLocation.getSecondaryGtLocationContact());
+                gtToolUse.setInAlternateGtLocContact(gtLocation.getAlternateGtLocationContact());
+                gtToolUse.setGtStatusCode("IE");
+
+
+                gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+                gtMaster.setStockRoom(transaction.getInStockRoom());
+                gtMaster.setLocation(transaction.getLocation()); 
+                gtMaster.setLastActivityDate(currentDbDate);
+                gtMaster.setGtStatusCode("IE");
+                gtMaster.setStatusCodeDate(currentDbDate);
+                gtMaster.setStatusCodeLogin(transaction.getInEmployee());
+                gtMaster.setDueDate(null);
+                gtMaster.setDateModified(currentDbDate);
+                gtMaster.setWhoModified(transaction.getWhoModified());
+                gtMaster.setEscTransDate(null);
+                gtMaster.setEscTransLoginid(null);
+                gtMaster.setLocationCode(null); 
+                gtMaster.setToolCriticalityCode(transaction.getToolCriticalityCode());
+                gtMaster.setPriority(transaction.getPriority());
+
+                gtMasterDAO.saveOrUpdateTransactionInAndGtMaster(gtToolUse, gtMaster);
+            }
+            
+        }
+        response.setFailsList(failsList);
+        return response;
+        
+    }
+    
+    public SaveGtTransactionInTransferInResponseDTO saveGtTransactionInTransferIn(SaveGtTransactionInTransferInRequestDTO request) throws Exception{
+        SaveGtTransactionInTransferInResponseDTO response = new SaveGtTransactionInTransferInResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        Map<String, Map<String, String> > failsList = new HashMap();
+        Date currentDbDate = dateUtils.getCurrentDBDate();
+        List<GtTransactionInTransferInDTO> transactionList = request.getTransactionList();
+        GtType gtType = gtTypeDao.getGtType(request.getGtType(), businessUnitList);
+        for(GtTransactionInTransferInDTO transaction : transactionList){
+            GtCommonTransactionInDataDTO commonData = new GtCommonTransactionInDataDTO();
+            BeanUtils.copyProperties(transaction, commonData);
+            Map<String, String> fails = validateTransactionInCommon(gtType, request.getWarningAccepted(), businessUnitList, commonData);
+            if(!fails.isEmpty()){
+                failsList.put(transaction.getToolNum(), fails);
+            }
+        }
+        
+        if(failsList.isEmpty()){
+            for(GtTransactionInTransferInDTO transaction : transactionList){
+                GtTransUse gtTransUse = gtTransUseDAO.getGtTransUseByPk(transaction.getGtTransUsePk());
+                GtMaster gtMaster = gtMasterDAO.getGtMasterByPk(transaction.getGtMasterPk());
+                GtLocation gtLocation = gtLocationdao.getStockRoomLocation(transaction.getLocation(), request.getGtType(),
+                        request.getStockRoom(), "A", businessUnitList);
+//              TODO:  String outGtType = gtMaster.getGtype(); // for other table's updating
+                
+                //Update GT Master
+                gtMaster = updateTransactionInCommonData(gtMaster, currentDbDate);
+                gtMaster.setGtStatusCode("TI");
+                gtMaster.setCalDueDate(transaction.getCalDueDate());
+                gtMaster.setGtype(request.getGtType());
+                gtMaster.setLocation(transaction.getLocation());
+                gtMaster.setToolFamily(request.getGtType());
+                gtMaster.setStockRoom(request.getStockRoom());
+                
+                //Update Gt Trans Use  
+                gtTransUse.setToolNumStatus("I");
+                gtTransUse.setInEmployee(request.getEmployee());
+                gtTransUse.setInDate(currentDbDate);
+                if(!StringHelper.isNullorEmpty(transaction.getCommentInText())){
+                    gtTransUse.setTransUseInMtsn(memoService.saveMemo("GT", gtTransUse.getBusinessUnit(), transaction.getCommentInText(), 0L));
+                }
+                gtTransUse.setInLocation(transaction.getLocation());
+                gtTransUse.setInPrimaryGtLocContact(gtLocation.getPrimaryGtLocationContact());
+                gtTransUse.setInSecondaryGtLocContact(gtLocation.getSecondaryGtLocationContact());
+                gtTransUse.setInAlternateGtLocContact(gtLocation.getAlternateGtLocationContact());
+                gtTransUse.setGtStatusCode("TI");
+                
+                gtMasterDAO.saveOrUpdateTransactionInAndGtMaster(gtTransUse, gtMaster);
+            }
+        }
+        response.setFailsList(failsList);
+        return response;
     }
 }

@@ -1,0 +1,286 @@
+// LINT_TAG 7E72CFA048CE9E7B97ED4857D5929B8FBCC7565F073EA74451307B807DFE355A
+package com.tiptech.tipqadatamodel.dto;
+
+import java.util.Date;
+
+public class GtTransactionInFromCustomerDTO {
+
+    private String toolNum;
+    private String testStationNum;
+    private String toolNumDesc;
+    private String partNumber;
+    private String partDesc;
+    private String partRevision;
+    private String transOutDisplayMessage;
+    private String gtStatusCode;
+    private Date statusCodeDate;
+    private Date recalcCalStatusDate;
+    private String customerName;
+    private String inStockRoom;
+    private String storedUid;
+    private String concatenatedUid;
+
+    // Fields
+    private String customerNumber;
+    private String owningContract;
+    private String programCode;
+    private String receivingDocument;
+    private String contractAuthDoc;
+    private String location;
+    private Date contractAuthDate;
+    private Date contractPostDate;
+    private Date calDueDate;
+
+    // Additional Fields
+    private long gtMasterPk;
+    private String stockRoom;
+    private String gtype;
+    private Long frequency;
+    private String frequencyType;
+    private long gtCustTransPk;
+    private String commentInText;
+
+    public GtTransactionInFromCustomerDTO() {
+    }
+
+    public String getToolNum() {
+        return toolNum;
+    }
+
+    public void setToolNum(String toolNum) {
+        this.toolNum = toolNum;
+    }
+
+    public String getTestStationNum() {
+        return testStationNum;
+    }
+
+    public void setTestStationNum(String testStationNum) {
+        this.testStationNum = testStationNum;
+    }
+
+    public String getToolNumDesc() {
+        return toolNumDesc;
+    }
+
+    public void setToolNumDesc(String toolNumDesc) {
+        this.toolNumDesc = toolNumDesc;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getPartDesc() {
+        return partDesc;
+    }
+
+    public void setPartDesc(String partDesc) {
+        this.partDesc = partDesc;
+    }
+
+    public String getPartRevision() {
+        return partRevision;
+    }
+
+    public void setPartRevision(String partRevision) {
+        this.partRevision = partRevision;
+    }
+
+    public String getTransOutDisplayMessage() {
+        return transOutDisplayMessage;
+    }
+
+    public void setTransOutDisplayMessage(String transOutDisplayMessage) {
+        this.transOutDisplayMessage = transOutDisplayMessage;
+    }
+
+    public String getGtStatusCode() {
+        return gtStatusCode;
+    }
+
+    public void setGtStatusCode(String gtStatusCode) {
+        this.gtStatusCode = gtStatusCode;
+    }
+
+    public Date getStatusCodeDate() {
+        return statusCodeDate;
+    }
+
+    public void setStatusCodeDate(Date statusCodeDate) {
+        this.statusCodeDate = statusCodeDate;
+    }
+
+    public Date getRecalcCalStatusDate() {
+        return recalcCalStatusDate;
+    }
+
+    public void setRecalcCalStatusDate(Date recalcCalStatusDate) {
+        this.recalcCalStatusDate = recalcCalStatusDate;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
+    public String getInStockRoom() {
+        return inStockRoom;
+    }
+
+    public void setInStockRoom(String inStockRoom) {
+        this.inStockRoom = inStockRoom;
+    }
+
+    public String getStoredUid() {
+        return storedUid;
+    }
+
+    public void setStoredUid(String storedUid) {
+        this.storedUid = storedUid;
+    }
+
+    public String getConcatenatedUid() {
+        return concatenatedUid;
+    }
+
+    public void setConcatenatedUid(String concatenatedUid) {
+        this.concatenatedUid = concatenatedUid;
+    }
+
+    public String getCustomerNumber() {
+        return customerNumber;
+    }
+
+    public void setCustomerNumber(String customerNumber) {
+        this.customerNumber = customerNumber;
+    }
+
+    public String getOwningContract() {
+        return owningContract;
+    }
+
+    public void setOwningContract(String owningContract) {
+        this.owningContract = owningContract;
+    }
+
+    public String getProgramCode() {
+        return programCode;
+    }
+
+    public void setProgramCode(String programCode) {
+        this.programCode = programCode;
+    }
+
+    public String getReceivingDocument() {
+        return receivingDocument;
+    }
+
+    public void setReceivingDocument(String receivingDocument) {
+        this.receivingDocument = receivingDocument;
+    }
+
+    public String getContractAuthDoc() {
+        return contractAuthDoc;
+    }
+
+    public void setContractAuthDoc(String contractAuthDoc) {
+        this.contractAuthDoc = contractAuthDoc;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public Date getContractAuthDate() {
+        return contractAuthDate;
+    }
+
+    public void setContractAuthDate(Date contractAuthDate) {
+        this.contractAuthDate = contractAuthDate;
+    }
+
+    public Date getContractPostDate() {
+        return contractPostDate;
+    }
+
+    public void setContractPostDate(Date contractPostDate) {
+        this.contractPostDate = contractPostDate;
+    }
+
+    public Date getCalDueDate() {
+        return calDueDate;
+    }
+
+    public void setCalDueDate(Date calDueDate) {
+        this.calDueDate = calDueDate;
+    }
+
+    public long getGtMasterPk() {
+        return gtMasterPk;
+    }
+
+    public void setGtMasterPk(long gtMasterPk) {
+        this.gtMasterPk = gtMasterPk;
+    }
+
+    public String getStockRoom() {
+        return stockRoom;
+    }
+
+    public void setStockRoom(String stockRoom) {
+        this.stockRoom = stockRoom;
+    }
+
+    public String getGtype() {
+        return gtype;
+    }
+
+    public void setGtype(String gtype) {
+        this.gtype = gtype;
+    }
+
+    public Long getFrequency() {
+        return frequency;
+    }
+
+    public void setFrequency(Long frequency) {
+        this.frequency = frequency;
+    }
+
+    public String getFrequencyType() {
+        return frequencyType;
+    }
+
+    public void setFrequencyType(String frequencyType) {
+        this.frequencyType = frequencyType;
+    }
+
+    public long getGtCustTransPk() {
+        return gtCustTransPk;
+    }
+
+    public void setGtCustTransPk(long gtCustTransPk) {
+        this.gtCustTransPk = gtCustTransPk;
+    }
+
+    public String getCommentInText() {
+        return commentInText;
+    }
+
+    public void setCommentInText(String commentInText) {
+        this.commentInText = commentInText;
+    }
+    
+}
