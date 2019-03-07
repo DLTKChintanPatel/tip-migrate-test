@@ -1,4 +1,4 @@
-// LINT_TAG E0BC3C8D126A6BED015515C37B1B4877226F7107C9ED8A7BEFC44A5B8A716B96
+// LINT_TAG 120E83CC7DAA1F0236805D3EF17896726149FFFDF9BEEE7800607A8481F5F69
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1362,8 +1362,8 @@ class DataService {
         return this.doPut('sf/getNoncompleteSnOperations', params);
     }
 
-    getUserFromServer() {
-        return this.doPut('sqm/getUser', {});
+    getUserFromServer(params) {
+        return this.doPut('sqm/getUser', params);
     }
 
     getUserFromServerWhenChangeBusinessUnit(params) {
