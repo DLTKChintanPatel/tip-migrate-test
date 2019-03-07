@@ -3,7 +3,8 @@
         <div class="col-md-2 has-feedback"> 
             <label ng-attr-title="{{vm.vari[0].REQUESTING_EMPLOYEE}}">{{vm.vari[0].REQUESTING_EMPLOYEE}}</label>
             <span ng-show="vm.gtSetup.employeeValidateTrans == 'T' || vm.gtSetup.employeeValidate == 'V'" class="required">*</span>
-            <input type="text" class="form-control" maxlength="8" ng-model="vm.header.loginId">
+            <input id="CheckInTransactionRequestEmployee" type="text" class="form-control" maxlength="8" ng-model="vm.domain.header.loginId"
+                ng-blur="vm.getRequestEmployee()" ng-change="vm.requestEmployeeChanged()">
             <span ng-click="vm.showLoginIdFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
@@ -11,19 +12,19 @@
         </div>
         <div class="col-md-2">
             <label ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
-            <input type="text" class="form-control" ng-model="vm.header.firstName" readonly>
+            <input type="text" class="form-control" ng-model="vm.domain.header.firstName" readonly>
         </div>
         <div class="col-md-2">
             <label ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
-            <input type="text" class="form-control" ng-model="vm.header.lastName" readonly>
+            <input type="text" class="form-control" ng-model="vm.domain.header.lastName" readonly>
         </div>
         <div class="col-md-2">
             <label ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
-            <input type="text" class="form-control" ng-model="vm.header.deptNum" readonly>
+            <input type="text" class="form-control" ng-model="vm.domain.header.deptNum" readonly>
         </div>
         <div class="col-md-4">
             <label ng-attr-title="{{vm.vari[0].WORK_SHIFT}}">{{vm.vari[0].WORK_SHIFT}}</label>
-            <input type="text" class="form-control" ng-model="vm.header.workShift" readonly>
+            <input type="text" class="form-control" ng-model="vm.domain.header.workShift" readonly>
         </div>
     </div>
     <div class="row margin-btn-rows" style="margin-top:5px">
@@ -35,7 +36,7 @@
         <div class="col-xs-6 has-feedback">
             <!-- TODO: CHECK NG-CLICK-->
             <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
-            <input type="text" class="form-control" capitalize="true" ng-model="vm.header.toolNum">
+            <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.header.toolNum">
             <span ng-click="vm.openAssetNumberFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
@@ -106,8 +107,8 @@
         </div>
         <div class="col-md-6">
             <!-- <div class="text-center"> TODO: ng-click -->
-            <button type="button" class="btn btn-md btn-primary" ng-click="">{{vm.vari[0].CHECK_IN}}</button>
-            <button type="button" class="btn btn-md btn-primary" ng-click="">{{vm.vari[0].CANCEL_CHECK_IN}}</button>
+            <button type="button" class="btn btn-md btn-primary" ng-click="" ng-disabled="vm.allowCheckIn()">{{vm.vari[0].CHECK_IN}}</button>
+            <button type="button" class="btn btn-md btn-primary" ng-click="" ng-disabled="vm.allowCancelCheckIn()">{{vm.vari[0].CANCEL_CHECK_IN}}</button>
             <!-- </div> -->
         </div>
     </div>

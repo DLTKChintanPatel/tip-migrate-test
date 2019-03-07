@@ -25,7 +25,7 @@
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].CUSTOMER}}</label>
                                 <span class="required">*</span>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="owningOrganizationFromCustomer" ng-model="vm.currentSelectedRecord.owningOrganization" ng-disabled="vm.fieldReadOnly()"/>
+                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="customerNumberFromCustomer" ng-model="vm.currentSelectedRecord.customerNumber" ng-disabled="vm.fieldReadOnly()"/>
                                 <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                                     class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>

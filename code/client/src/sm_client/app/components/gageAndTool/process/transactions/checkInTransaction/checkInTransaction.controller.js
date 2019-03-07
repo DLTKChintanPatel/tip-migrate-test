@@ -1,12 +1,9 @@
-// LINT_TAG 14C5C8597BBAB3670C6E5AD35F32825D18DB64EC8FF2B1B0838826413D98FF49
+// LINT_TAG 58148FC46DD40C67576FEC26A238735B9B80B1E063EB0E8862FCADF9B7D47520
 'use strict';
 import $log from 'hlog';
+import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import ComponentController from '../../../../components.controller';
-import TreeListController from "../../../../treeList/treeList.controller";
-import {
-    getTreeListInstance
-} from "../../../../treeList/treeList.controller";
-import {openLoginIdFindForm} from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
+import TreeListController, { getTreeListInstance } from "../../../../treeList/treeList.controller";
 
 class CheckInTransactionController extends ComponentController {
     constructor(name, checkInTransactionService, dataService, $state, checkInTransactionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -15,11 +12,17 @@ class CheckInTransactionController extends ComponentController {
         this.Scope = $scope.vm;
         this.$stateParams = $stateParams;
         this.$scope = $scope;
+        this.$timeout = $timeout;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.checkInTransactionService = checkInTransactionService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
+        this.domain.stateChanging = false;
+        this.domain.clearTab();
+        if (this.name != 'checkInTransaction') {
+            this.focusId('CheckInTransactionRequestEmployee');
+        }
         if (this.userData.gtData) {
             this.domain.gtPwAdmin = this.userData.gtData.gtPwadmin;
         }
@@ -70,6 +73,10 @@ class CheckInTransactionController extends ComponentController {
             }
         });
 
+        if (this.name == 'checkInTransaction') {
+            this.getCurrentLoggedInUserData();
+        }
+
     }
 
     getGtType() {
@@ -80,6 +87,117 @@ class CheckInTransactionController extends ComponentController {
         this.checkInTransactionService.getGtType(params).then(data => {
             this.domain.gtSetup = data.gtType;
         });
+    }
+
+    getCurrentLoggedInUserData() {
+        let params = {
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit
+        };
+        this.checkInTransactionService.getLoginIdList(params).then(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                this.domain.currentUserData = data.loginIdList[0];
+                if (this.name != 'checkInTransaction' && this.name != 'ByEmployee') {
+                    this.domain.header = {
+                        ...this.domain.currentUserData
+                    };
+                    this.domain.requestingEmployee = angular.copy(this.domain.currentUserData);
+                }
+            }
+        });
+    }
+
+    getRequestEmployee() {
+        if (this.domain.stateChanging) {
+            return;
+        } else if (this.domain.header.loginId == null || this.domain.header.loginId == "") {
+            this.domain.requestingEmployee = {};
+            this.validateEmployee();
+        } else if (this.domain.requestingEmployee.loginId == this.domain.header.loginId) {
+            this.domain.header = {
+                ...this.domain.requestingEmployee
+            };
+        } else {
+            let params = {
+                loginId: this.domain.header.loginId,
+                businessUnit: this.userData.businessUnit
+            };
+            this.checkInTransactionService.getLoginIdList(params).then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else if (!data.loginIdList || data.loginIdList.length == 0) {
+                    this.domain.requestingEmployee = {};
+                    this.validateEmployee();
+                } else {
+                    this.domain.requestingEmployee = data.loginIdList[0];
+                    this.domain.header = {
+                        ...this.domain.requestingEmployee
+                    };
+                    this.validateEmployee();
+                }
+            });
+        }
+    }
+
+    requestEmployeeChanged() {
+        this.domain.requestingEmployee = {};
+        this.domain.header = {
+            ...this.domain.header,
+            firstName: '',
+            lastName: '',
+            deptNum: '',
+            workShift: ''
+        };
+    }
+
+    invalidHeader() {
+        this.domain.invalidHeader = true;
+        this.domain.header = {};
+        this.domain.requestingEmployee = {};
+        angular.element('#CheckInTransactionRequestEmployee').focus();
+    }
+
+    validateEmployee() {
+        if (this.domain.gtSetup.employeeValidateTrans == 'T' && this.objectIsEmpty(this.domain.requestingEmployee)) {
+            this.showWarningMessage('ENTER_VALID_LOGINID').then(res => {
+                this.invalidHeader();
+            }).catch(err => {
+                this.invalidHeader();
+            });
+        } else if (this.domain.gtSetup.employeeValidate == this.enums.VALIDATION_TYPE.OFF) {
+            this.domain.invalidHeader = false;
+        } else if (this.domain.gtSetup.employeeValidate == this.enums.VALIDATION_TYPE.NULL_ALLOW && (this.domain.header.loginId == null || this.domain.header.loginId == '')) {
+            this.domain.invalidHeader = false;
+        } else {
+            if (this.objectIsEmpty(this.domain.requestingEmployee)) {
+                if (this.domain.gtSetup.employeeValidate != this.enums.VALIDATION_TYPE.LOOKUP) {
+                    this.showWarningMessage('ENTER_VALID_LOGINID').then(res => {
+                        this.invalidHeader();
+                    }).catch(err => {
+                        this.invalidHeader();
+                    });
+                } else {
+                    this.messageDialogBoxService.show('THE_REQUESTING_EMPLOYEE_IS_NOT_A_VALID_LOGIN_ID_DO_YOU_WISH_TO_CONTINUE',
+                        this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                            if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.domain.invalidHeader = false;
+                            } else {
+                                this.invalidHeader();
+                            }
+                        }).catch(err => {
+                            this.invalidHeader();
+                        });
+                }
+            }
+        }
+    }
+
+    promptForPassword() {
+        if (this.domain.gtSetup.promptPasswd == 'T' && this.userData.loginId != this.domain.requestingEmployee.loginId) {
+
+        }
     }
 
     // common tree list functions
@@ -296,7 +414,7 @@ class CheckInTransactionController extends ComponentController {
     }
 
     loginIdFindFormGridClickOK(selectedRows){
-        this.header = {
+        this.domain.header = {
             ...selectedRows[0]
         }
         angular.element("#loginIdQuery").modal('hide');
@@ -315,7 +433,7 @@ class CheckInTransactionController extends ComponentController {
     }
 
     showWarningMessage(message) {
-        this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     openSaveCancelWarningModal() {
@@ -347,24 +465,24 @@ class CheckInTransactionController extends ComponentController {
         var doLogout = true;
         switch (eventType) {
             case "stateChange":
-                super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
                 if (this.checkNavigationValidity()) {
                     event.preventDefault();
+                } else {
+                    this.domain.stateChanging = true;
                 }
                 doLogout = false;
-
                 break;
-            case "tip:download":
-                doLogout = false;
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                $log.info("unloadHandler");
-                doLogout = false;
-                break;
+            default:
+                super.cleanup();
         }
         return doLogout;
+    }
+
+    focusId(id) {
+        this.$timeout(() => {
+            angular.element('#' + id).focus();
+        }, 0);
     }
 
 }

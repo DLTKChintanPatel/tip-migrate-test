@@ -1,4 +1,4 @@
-// LINT_TAG 1CD7E9549FA15BD80FB045B58EEEBE608091E64CA2D41F221EC2B9B7D8A0E9D8
+// LINT_TAG 7E9BB2084460EC9D7C46CE759D02CEF6B0815EC100F266B22FE003DD298F5C8E
 'use strict';
 
 class FromCustomer {
@@ -80,7 +80,7 @@ class FromCustomer {
             },
             {
                 alignment: 'center',
-                dataField: 'owningOrganization',
+                dataField: 'customerNumber',
                 caption: lang.CUSTOMER_NUMBER
             },
             {

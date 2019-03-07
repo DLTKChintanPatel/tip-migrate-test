@@ -1,4 +1,4 @@
-// LINT_TAG A7032125520110A5443EF36F19BE29358B3A4D93541DFCA35689028546525F66
+// LINT_TAG 805ECD9FAA527146CC4EEF174293086E49EDF05C2DFED4446557CB9AAA8CCC9
 'use strict';
 import $log from 'hlog';
 
@@ -10,14 +10,24 @@ class CheckInTransactionDomain {
 
     clear () {
         AP.set(this, {});
-        this.active = true;
-        this.queryData = [];
         this.recordEdited = false;
         this.originalGridData = [];
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = 0;
         this.gtSetup = {};
         this.gtPwAdmin = {};
+        this.requestingEmployee = {};
+        this.invalidHeader = true;
+        this.currentUserData = {};
+        this.header = {};
+    }
+
+    clearTab() {
+        this.recordEdited = false;
+        this.originalGridData = [];
+        this.currentRecordIndex = 0;
+        this.currentSelectedRecord = 0;
+        this.invalidHeader = true;
     }
 
     dumpToLog () {

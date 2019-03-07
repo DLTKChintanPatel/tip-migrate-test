@@ -1,4 +1,4 @@
-// LINT_TAG B5C38AEEE3CB002368326065C8099130850D927D4D99368CAA5C7AEE4D430066
+// LINT_TAG D0E0ECC19A6C454335172087275F3E64EF2E6604ADFCCB89C3BD0027F06821F2
 'use strict';
 import CheckInTransactionController from '../checkInTransaction.controller';
 import TreeListController from "../../../../../treeList/treeList.controller";
@@ -19,6 +19,10 @@ class FromCustomerController extends CheckInTransactionController {
         this.treeNodesByToolNum = {};
         this.childList = {};
         this.visited = {};
+        this.domain.header = {
+            ...this.domain.currentUserData
+        };
+        this.domain.requestingEmployee = {...this.domain.currentUserData};
         this.currentSelectedRecord = {};
         this.currentCustomerFindFormField = '';
         this.loadTreeList();

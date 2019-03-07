@@ -1,4 +1,4 @@
-// LINT_TAG 74C08CD2B1A32839359D7928F859E4B29F9D393A5698C17B439EEA7DC7EAEE8D
+// LINT_TAG E6971C5BEC2FF6262D95C7E0506FB604561E5B20C61B80BAA84FF88564809250
 'use strict';
 
 class Enums {
@@ -925,6 +925,13 @@ class Enums {
         this.GT_IN_FROM_SUPPLIER_TREE_LIST_CONTAINER = "gtInFromSupplierTreeListContainer";
         this.GT_IN_TRANSFER_IN_TREE_LIST_CONTAINER = "gtInTransferInTreeListContainer";
         this.GT_IN_BY_EMPLOYEE_TREE_LIST_CONTAINER = "gtInByEmployeeTreeListContainer";
+        this.VALIDATION_TYPE = {
+            'OFF': 'O',
+            'LOOKUP': 'L',
+            'VALIDATION': 'V',
+            'NULL_ALLOW': 'N',
+            'DISABLED': 'D'
+        };
     }
 }
 
