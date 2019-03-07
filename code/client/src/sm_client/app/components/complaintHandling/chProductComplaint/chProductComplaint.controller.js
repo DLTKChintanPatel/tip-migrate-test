@@ -1,4 +1,4 @@
-// LINT_TAG 755650154EF867C8AFE964FE64CC5A3B2B196C58989F5618BEFFF873806352EE
+// LINT_TAG 8A09C5813D52971AD51D948DF7397B927AD41F794A7FD25BD27B4C9A7C3D45B5
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -2641,6 +2641,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         gridConfig.columns = this.chProductComplaintService.getSerialAssignGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.allowGrouping = false;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -3137,7 +3138,6 @@ class ChProductComplaintController extends ComplaintHandlingController {
     
     selectWorkOrderFind(selectedRow) {
         angular.element('#WorkOrderFind').modal('hide');
-        angular.element( '#productTabId' ).trigger( 'click' );
         this.chProductComplaint.product.workOrder = selectedRow.workOrder;
         this.chProductComplaint.product.partNumber = selectedRow.partNumber;
         this.chProductComplaint.product.project = selectedRow.project;
@@ -3151,7 +3151,6 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     partNumberFindFormGridClickOK(selectedRow) {
         angular.element('#partNumberQuery').modal('hide');
-        angular.element( '#productTabId' ).trigger( 'click' );
         this.chProductComplaint.product.partNumber = selectedRow[0].partNumber;
         this.dataModified();
     }
@@ -3168,7 +3167,6 @@ class ChProductComplaintController extends ComplaintHandlingController {
     locationFindFormGridClickOK(selectedRow) {
         this.chProductComplaint.product.locateCode = selectedRow[0].locateCode;
         angular.element('#locationQuery').modal('hide');
-        angular.element( '#productTabId' ).trigger( 'click' );
     }
 
     openProjectFindForm() {
@@ -3178,7 +3176,6 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     projectFindFormGridClickOK(selectedRow) {
         angular.element('#projectQuery').modal('hide');
-        angular.element( '#productTabId' ).trigger( 'click' );
         this.chProductComplaint.product.project = selectedRow[0].project;
     }
 
@@ -3189,7 +3186,6 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     contractFindFormGridClickOK(selectedRow) {
         angular.element('#contractQuery').modal('hide');
-        angular.element( '#productTabId' ).trigger( 'click' );
         this.chProductComplaint.product.contract = selectedRow[0].contract;
     }
 
@@ -3207,7 +3203,6 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     alternatePartGridClickOK(selectedRow) {
         angular.element('#alternatePartQuery').modal('hide');
-        angular.element( '#productTabId' ).trigger( 'click' );
         if (this.focusId == 'supplierPartNumber') {
             this.chProductComplaint.product.supplierPartNumber = selectedRow.supplierPartNumber;
             this.dataModified();

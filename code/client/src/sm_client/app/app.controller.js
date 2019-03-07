@@ -1852,6 +1852,12 @@ class AppController extends ComponentController {
                                         "name": lang.SESSION_VARIABLES,
                                         "url": "app.tcsessionvariables",
                                         "accessType": this.userData.menuAccessMap.SNfrmSnSessionVars5 ? this.userData.menuAccessMap.SNfrmSnSessionVars5.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('SNfrmViewDPMResults5'),
+                                        "name": lang.VIEW_DPM_RESULTS,
+                                        "url": "app.viewdpmresults.viewdpmresultsquery",
+                                        "accessType": this.userData.menuAccessMap.SNfrmViewDPMResults5 ? this.userData.menuAccessMap.SNfrmViewDPMResults5.accessType : "N"
                                     }
                                 ]
                             }

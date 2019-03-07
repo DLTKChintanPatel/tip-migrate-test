@@ -146,6 +146,10 @@ class Enums {
         //SN
         this.SN_RANGE_GRID_CONTAINER = 'snRangeGridContainer';
         this.SN_RANGE_GENERIC_NAME = 'snRangeGenericName';
+        this.VIEW_DPM_RESULTS_LIST_GRID_CONTAINER = 'viewDpmResultsListGridContainer';
+        this.VIEW_DPM_RESULTS_LIST_GENERIC_NAME = 'viewDpmResultsListGenericName';
+        this.VIEW_DPM_RESULTS_IP_RECORD_LIST_GRID_CONTAINER = 'viewDpmResultsIpRecordGridContainer';
+        this.VIEW_DPM_RESULTS_IP_RECORD_LIST_GENERIC_NAME = 'viewDpmResultsIpRecordGenericName';
 
         this.GT_TOOL_USAGE_LIST_GRID_CONTAINER = 'gtToolUsageListGridContainer';
         this.GT_TOOL_USAGE_LIST_GENERIC_NAME = 'gtToolUsageList';

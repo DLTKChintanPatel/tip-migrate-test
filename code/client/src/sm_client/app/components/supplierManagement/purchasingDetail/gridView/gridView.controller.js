@@ -1,4 +1,4 @@
-// LINT_TAG 6E303A6C4572E4FDBE63A0CAFFB917A7735A0DEA04A3DE4DD78940508729DE2B
+// LINT_TAG 3D3E3A421C31733E23DF9546810893E180C4250505A3E8AE2499B41894D92499
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -155,7 +155,7 @@ class GridViewController extends PurchasingDetailController{
         this.gridViewService.opLineIndex = this.gridViewService.sortedFilteredGpoLineList.indexOf(rowData);
         this.gridViewService.purchaseData.poNumber = rowData.poNumber; 
         this.gridViewService.purchaseData.releaseNumber = rowData.releaseNumber;
-        this.gridViewService.purchaseData.poLineNumber = rowData.poLine;
+        this.gridViewService.purchaseData.poLine = rowData.poLine;
         //this.gridViewService.purchaseData.shipmentNumber = rowData.shipmentNumber;
         this.gridViewService.purchaseData.businessUnit = rowData.businessUnit;
 
@@ -243,8 +243,6 @@ class GridViewController extends PurchasingDetailController{
         dataGrid.selectRows(selectedRowData, false);
         this.gridViewService.origPoLine = angular.copy(selectedRowData);
     }
-
-    
 }
 
 export default GridViewController;

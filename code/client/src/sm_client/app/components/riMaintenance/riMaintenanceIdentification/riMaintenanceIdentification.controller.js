@@ -1,4 +1,4 @@
-// LINT_TAG 42CA5C57A111BFC6B843ED958B7AB34B4CBC3D47E7438A6B172682C1C26D4A2E
+// LINT_TAG 5B04DB19402D28A3AC1444535C6B519763E86634EFB3B378A010EBA002546086
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller'
@@ -1901,7 +1901,10 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
 
     supplierFindFormGridClickOK(supplierRowData) {
         //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
-        this.domain.modifiedRiIdentRec.riRecord.supplier = supplierRowData.supplierNumber;
+        if(supplierRowData && supplierRowData.supplierNumber) {
+            this.domain.modifiedRiIdentRec.riRecord.supplier = supplierRowData.supplierNumber;
+            this.valueChanged();
+        }
     }
 
     handlePartNumberUpdate () {
@@ -1965,8 +1968,10 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
 
     partNumberFindFormGridClickOK ( rowData ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        this.domain.modifiedRiIdentRec.riRecord.partNumber = rowData[0].partNumber;
-        this.handlePartNumberUpdate();
+        if(rowData && rowData.length > 0 && rowData[0] && rowData[0].partNumber) {
+            this.domain.modifiedRiIdentRec.riRecord.partNumber = rowData[0].partNumber;
+            this.handlePartNumberUpdate();
+        }
     }
 
     openPartCriticalityFindForm() {
@@ -1974,9 +1979,11 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     }
 
     partCriticalityFindFormGridClickOK(rowData) {
-        this.domain.modifiedRiIdentRec.riRecord.partCriticalityCode = rowData.partCriticalityCode;
-        this.domain.modifiedRiIdentRec.partCriticalityDesc = rowData.description;
-        this.valueChanged();
+        if(rowData && rowData.partCriticalityCode) {
+            this.domain.modifiedRiIdentRec.riRecord.partCriticalityCode = rowData.partCriticalityCode;
+            this.domain.modifiedRiIdentRec.partCriticalityDesc = rowData.description;
+            this.valueChanged();
+        }
     }
 
     openProjectFindForm() {
@@ -1984,8 +1991,10 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         openProjectFindForm(this);
     }
     projectFindFormGridClickOK(rowData) {
-        this.domain.modifiedRiIdentRec.riRecord.wdsProject = rowData[0].project;
-        this.valueChanged();
+        if(rowData && rowData.length > 0 && rowData[0] && rowData[0].project) {
+            this.domain.modifiedRiIdentRec.riRecord.wdsProject = rowData[0].project;
+            this.valueChanged();
+        }
         angular.element('#projectQuery').modal('hide');
     }
 
@@ -1994,8 +2003,10 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         openContractFindForm(this);
     }
     contractFindFormGridClickOK(rowData) {
-        this.domain.modifiedRiIdentRec.riRecord.contract = rowData[0].contract;
-        this.valueChanged();
+        if(rowData && rowData.length > 0 && rowData[0] && rowData[0].contract) {
+            this.domain.modifiedRiIdentRec.riRecord.contract = rowData[0].contract;
+            this.valueChanged();
+        }
         angular.element('#contractQuery').modal('hide');
     }
 
@@ -2003,8 +2014,10 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         openFactoryFindForm(this);
     }
     factoryFindFormGridClickOK(rowData) {
-        this.domain.modifiedRiIdentRec.riRecord.factoryCode = rowData[0].factoryCode;
-        this.valueChanged();
+        if(rowDataa && rowData.length > 0 && rowData[0] && rowData[0].factoryCode) {
+            this.domain.modifiedRiIdentRec.riRecord.factoryCode = rowData[0].factoryCode;
+            this.valueChanged();
+        }
         angular.element('#factoryQuery').modal('hide');
     }
 
@@ -2013,8 +2026,10 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         openProgramFindForm(this);
     }
     programFindFormGridClickOK(rowData) {
-        this.domain.modifiedRiIdentRec.riRecord.programCode = rowData[0].programCode;
-        this.valueChanged();
+        if(rowData && rowData.length > 0 && rowData[0] && rowData[0].programCode) {
+            this.domain.modifiedRiIdentRec.riRecord.programCode = rowData[0].programCode;
+            this.valueChanged();
+        }
     }
 
     openWarehouseFindForm() {
@@ -2022,8 +2037,10 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         openWarehouseFindForm(this);
     }
     warehouseFindFormGridClickOK(rowData) {
-        this.domain.modifiedRiIdentRec.riRecord.warehouse = rowData.warehouse;
-        this.valueChanged();
+        if(rowData && rowData.warehouse) {
+            this.domain.modifiedRiIdentRec.riRecord.warehouse = rowData.warehouse;
+            this.valueChanged();
+        }
         angular.element('#warehouseQuery').modal('hide');
     }
 
@@ -2032,8 +2049,10 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         openLocationFindForm(this);
     }
     locationFindFormGridClickOK(rowData) {
-        this.domain.modifiedRiIdentRec.riRecord.location = rowData[0].locateCode;
-        this.valueChanged();
+        if(rowData && rowData.length > 0 && rowData[0] && rowData[0].locateCode) {
+            this.domain.modifiedRiIdentRec.riRecord.location = rowData[0].locateCode;
+            this.valueChanged();
+        }
         angular.element('#locationQuery').modal('hide');
     }
 
@@ -2057,7 +2076,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
 
     commodityFindFormGridClickOK(selectedRows) {
         angular.element('#commodityQuery').modal('hide');
-        if(selectedRows && selectedRows.length > 0 && selectedRows[0].commRefNum) {
+        if(selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].commRefNum) {
             this.domain.modifiedRiIdentRec.riRecord.commRefNum = selectedRows[0].commRefNum;
             this.valueChanged();
         }
@@ -2069,7 +2088,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     }
     partFamilyFindFormGridClickOK(data) {
         angular.element('#partFamilyQuery').modal('hide');
-        if(data && data.length > 0 && data[0].partFamily) {
+        if(data && data.length > 0 && data[0] && data[0].partFamily) {
             this.domain.modifiedRiIdentRec.riRecord.partFamily = data[0].partFamily;
             this.valueChanged();
         }
@@ -2082,7 +2101,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
 
     customerFindFormGridClickOK(selectedRow) {
         angular.element("#customerQuery").modal("hide");
-        if(selectedRow && selectedRow[0].customer) {
+        if(selectedRow && selectedRow[0] && selectedRow[0].customer) {
             this.domain.modifiedRiIdentRec.riRecord.customerNumber = selectedRow[0].customer;
             this.valueChanged();
         }
@@ -2121,7 +2140,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
 
     partGroupFindFormGridClickOK(selectedRow) {
         angular.element('#partGroupQuery').modal('hide');
-        if (selectedRow && selectedRow[0].partGroup) {
+        if (selectedRow && selectedRow[0] && selectedRow[0].partGroup) {
             this.domain.modifiedRiIdentRec.riRecord.partGroup = selectedRow[0].partGroup;
             this.valueChanged();
         }

@@ -1,4 +1,4 @@
-// LINT_TAG F391C75356B5353F9F1BAE90FFE3C4ADAD3032B911C3252A29D69B7AC0099F9E
+// LINT_TAG CC9A097642E874BB0B6C386AAEB6252DCBD404BFA4F3B18E25EB0F38B4E52D71
 'use strict';
 import $log from 'hlog';
 
@@ -280,6 +280,10 @@ class dmReleaseService {
 
     updateRecordsToElementsRelation ( params ) {
         return this.dataService.updateRecordsToElementsRelation( params ).then( result => result.data );
+    }
+
+    getAuditTrailData(params) {
+        return this.dataService.getAuditTrailDataForSecurityGroup(params).then(result => result.data);
     }
 
     static factory(dataService) {

@@ -1,9 +1,9 @@
-// LINT_TAG C0A57B4687AEEFD2B023E35522331185D57AF1018FC099E199B96CC2E75E8F25
+// LINT_TAG 2610AA3B5D0FB1E6EE9A2EB19CC43AE76A2353B8A9B39818D434643E31F3943A
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance } from '../../../grid/grid.controller';
+import { getGridInstance, gridGetSelectedRowKeys } from '../../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.controller';
@@ -19,21 +19,11 @@ class dmReleaseController extends dmProcessController {
         this.ncScope = $scope;
         this.disObsoleteBtn(false);
         this.dmReleaseService = dmReleaseService;
-        // if (this.domain.getSiStateData()) {
-        //     this.siState = this.domain.getSiStateData();
-        // } else {
-        //     this.siState = this.$state.previousState.name;
-        // }
-
         this.lookUp = {};
         this.todayDate = new Date();
-        this.standardDispoGridContainer = 'standardDispoGridContainer';
-        this.serialAssignGridContainer = 'serialAssignGridContainer';
-        this.traceGridContainer = 'traceGridContainer';
-        this.assignGridContainer = 'assignGridContainer';
-        this.loginIdContainer = 'loginIdContainer';
+        this.dmReleaseGridContainer = 'dmReleaseListGridContainer';
         this.parentScope = $scope.$parent.$parent.vm;
-        this.serialAssignGridData = [];
+        this.dmReleaseGridData = [];
         this.location = $location;
         this.scope = {};
         this.ncLineItem = {};
@@ -63,16 +53,6 @@ class dmReleaseController extends dmProcessController {
         this.investTextLoadedSet = new Set();
         this.hasDependency = true;
         this.initAttachmentBars();
-        // if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" || this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-        //     this.domain.setNcData( this.dataService.getNcData() );
-        //     this.domain.setSiStateData( this.siState );
-        //     this.domain.setSelectedListRow( this.dataService.getNcData().ncRecord );
-        //     this.domain.selectedListRow.isNcViewOnly = false;
-        // } else if ( this.$state.previousState.name == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
-        //     this.domain.setNcData( this.$stateParams.ncData );
-        //     this.domain.setSelectedListRow( this.domain.getNcData().ncRecord );
-        //     this.domain.selectedListRow.isNcViewOnly = false;
-        // }
 
         this.setIsStatusViewOnly(true);
         this.loadData(this);
@@ -128,10 +108,10 @@ class dmReleaseController extends dmProcessController {
 
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
-            self.serialAssignGridConfig = self.getSerialAssignGridConfig();
+            self.dmReleaseGridConfig = self.getDmReleaseGridConfig();
         });
         if (self.vari) {
-            self.serialAssignGridConfig = self.getSerialAssignGridConfig();
+            self.dmReleaseGridConfig = self.getDmReleaseGridConfig();
         }
     }
 
@@ -155,10 +135,10 @@ class dmReleaseController extends dmProcessController {
         if (this.userData.restrictSupplier) {
             this.getDefaultContacts();
         }
-        if (this.domain.documentBean && this.domain.documentBean.dmsn) {
-            this.canEditThisStatus = true;
+        // if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
+        //     this.canEditThisStatus = true;
             this.activate();
-        }
+        // }
         setTimeout(function () {
             self.dataLoading = false;
         }, 250);
@@ -167,31 +147,31 @@ class dmReleaseController extends dmProcessController {
     activate() {
         super.activate();
         // this.initUISortingOptions();
-        this.loadSerialAssignGridWithData()
+        this.loadDmReleaseGridWithData()
         this.setDocumentAsPerDmSetUp();
     }
 
     setDocumentAsPerDmSetUp() {
 
-        this.domain.documentBean.dateModified = this.dateToFrmtDate(this.todayDate);
+        this.domain.dmData.dmRecord.dateModified = this.dateToFrmtDate(this.todayDate);
         if (this.domain.dmTypeInDM) {
             if (this.domain.dmTypeInDM.forcePriorRevSuperseded === "T") {
-                this.domain.documentBean.revSupersedesPreRev = 'T';
+                this.domain.dmData.dmRecord.revSupersedesPreRev = 'T';
             }
 
             if (this.domain.dmTypeInDM.alwReleaseSecdOnly === "T") {
-                this.domain.documentBean.alwReleaseSecdOnly = 'T';
+                this.domain.dmData.dmRecord.alwReleaseSecdOnly = 'T';
             }
         }
     }
 
     verifyNoUpdate() {
-        if (this.domain.documentBean.isVerified === 'T') {
-            this.domain.documentBean.verifiedBy = this.userData.loginId;
-            this.domain.documentBean.dateVerified = this.dateToFrmtDate(this.todayDate);
-        } else if (this.domain.documentBean.isVerified === 'F') {
-            this.domain.documentBean.isVerified = null;
-            this.domain.documentBean.dateVerified = null;
+        if (this.domain.dmData.dmRecord.isVerified === 'T') {
+            this.domain.dmData.dmRecord.verifiedBy = this.userData.loginId;
+            this.domain.dmData.dmRecord.dateVerified = this.dateToFrmtDate(this.todayDate);
+        } else if (this.domain.dmData.dmRecord.isVerified === 'F') {
+            this.domain.dmData.dmRecord.isVerified = null;
+            this.domain.dmData.dmRecord.dateVerified = null;
         }
     }
 
@@ -317,9 +297,9 @@ class dmReleaseController extends dmProcessController {
         // }, () => {
         // });
         let params = {
-            'dmsn': this.domain.documentBean.dmsn,
-            'businessUnit': this.domain.documentBean.businessUnit,
-            'dmStatus': this.domain.documentBean.dmStatus
+            'dmsn': this.domain.dmData.dmRecord.dmsn,
+            'businessUnit': this.domain.dmData.dmRecord.businessUnit,
+            'dmStatus': this.domain.dmData.dmRecord.dmStatus
         }
         this.dataService.documentProcessToNextStatus(params)
         .then( data => {
@@ -328,12 +308,12 @@ class dmReleaseController extends dmProcessController {
                 this.$state.go( 'error', { "data": data.message } );
             } else {
                 this.domain.setProcessEnabled(true);
-                this.domain.documentBean = data.data.dmDocument;
-                if (this.domain.documentBean.dmStatus === 'WA') {
+                this.domain.dmData.dmRecord = data.data.dmDocument;
+                if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
                     this.$state.go("app.documentmanagement.dmapprovals");
-                } else if (this.domain.documentBean.dmStatus === 'WR') {
+                } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
                     this.$state.go("app.documentmanagement.dmrelease");
-                } else if (this.domain.documentBean.dmStatus === 'REL'){
+                } else if (this.domain.dmData.dmRecord.dmStatus === 'REL'){
                     this.$state.go("app.documentmanagement.dmrelease");
                 }
             }
@@ -355,16 +335,6 @@ class dmReleaseController extends dmProcessController {
         });
         return deferred.promise;
     }
-
-    // checkFromState() {
-    //     if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-    //         this.$state.go('app.sourceinspection.sourceresults');
-    //     } else if (this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate") {
-    //         this.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate');
-    //     } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-    //         this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
-    //     }
-    // }
 
     processToNextNcStatus() {
         let self = this;
@@ -450,19 +420,19 @@ class dmReleaseController extends dmProcessController {
     }
 
     clickFirst() {
-        let params = angular.copy(this.domain.documentBean);
+        let params = angular.copy(this.domain.dmData.dmRecord);
         if (!params.dmDocumentToKeywordList) {
             params.dmDocumentToKeywordList = [];
         }
         if (params.docReviewDate !== null) {
-            params.docReviewDate = this.dateToFrmtDate(this.domain.documentBean.docReviewDate);
+            params.docReviewDate = this.dateToFrmtDate(this.domain.dmData.dmRecord.docReviewDate);
         }
             this.dataService.saveOrUpdateDmDocument(params).then(data => {
                 if (data.data.message) {
                     this.warningMessage = data.message
                     angular.element("#warningMess").modal("show");
                 } else if(data.data.dmDocument) {
-                    this.domain.documentBean = data.data.dmDocument;
+                    this.domain.dmData.dmRecord = data.data.dmDocument;
                     this.saveDataDisable = true;
                     this.domain.setProcessEnabled(false);
                 }
@@ -471,9 +441,9 @@ class dmReleaseController extends dmProcessController {
 
     saveData() {
         let params = {
-            "dmsn": this.domain.documentBean.dmsn,
-            "businessUnit": this.domain.documentBean.dmsn,
-            "dmNotificationsList": this.serialAssignGridData,
+            "dmsn": this.domain.dmData.dmRecord.dmsn,
+            "businessUnit": this.domain.dmData.dmRecord.dmsn,
+            "dmNotificationsList": this.dmReleaseGridData,
         }
         this.dataService.saveOrUpdateDmNotifications(params).then(data => {
             if (data.data.message) {
@@ -496,17 +466,17 @@ class dmReleaseController extends dmProcessController {
         let params =
             {
                 "dmNotificationsPk": 0,
-                "dmsn": this.domain.documentBean.dmsn,
+                "dmsn": this.domain.dmData.dmRecord.dmsn,
                 "approvalGroup": null,
                 "businessUnit": this.userData.businessUnit,
                 "revision": 1,
                 "lastEscLoginid": '',
-                "docRev": this.domain.documentBean.docRev,
+                "docRev": this.domain.dmData.dmRecord.docRev,
                 "Status": '',
                 "isVerified": 'T',
                 "docReviewDate": null
             };
-        this.serialAssignGridData.push(params);
+        this.dmReleaseGridData.push(params);
     }
 
     clickDelete() {
@@ -698,7 +668,7 @@ class dmReleaseController extends dmProcessController {
         }
     }
 
-    getSerialAssignGridConfig() {
+    getDmReleaseGridConfig() {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.dmReleaseService.getSerialAssignGridColumns(this.vari[0]);
@@ -725,7 +695,7 @@ class dmReleaseController extends dmProcessController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e); 
-            var dataGrid = getGridInstance( self.serialAssignGridContainer );
+            var dataGrid = getGridInstance( self.dmReleaseGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 && !this.newRecIndex) {
                 self.selectedRelationIndex = 0;
@@ -757,7 +727,7 @@ class dmReleaseController extends dmProcessController {
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            let index = self.serialAssignGridData.indexOf(e.data);
+            let index = self.dmReleaseGridData.indexOf(e.data);
         };
         gridConfig.onCellClick = (e) => {
             // $log.info('onCellClick', e);
@@ -799,9 +769,14 @@ class dmReleaseController extends dmProcessController {
         return gridConfig;
     }
 
-    loadSerialAssignGridWithData() {
-        this.serialAssignGridConfig = this.getSerialAssignGridConfig();
-        this.serialAssignGridData = [];
+    loadDmReleaseGridWithData() {
+        this.dmReleaseGridConfig = this.getDmReleaseGridConfig();
+        if(this.domain.dmData && this.domain.dmData.dmNotoficationsList){
+            this.dmReleaseGridData = this.domain.dmData.dmNotoficationsList;
+        }else{
+            this.dmReleaseGridData = [];
+        }
+        
     }
 
     cleanup(eventType) {

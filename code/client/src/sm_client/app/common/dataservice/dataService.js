@@ -6657,6 +6657,14 @@ class DataService {
         return this.doPut('dm/dmObsoloteProcess', params); 
     }
 
+    getViewDpmResultsQueryResult(params){
+        return this.doPut('sn/viewDpmResultsQuery', params); 
+    }
+
+    getInspectionRecordsList(params){
+        return this.doPut('sn/getIpRecordsByDpmSn', params); 
+    }
+
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
