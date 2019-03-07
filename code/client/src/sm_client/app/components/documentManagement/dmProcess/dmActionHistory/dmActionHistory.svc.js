@@ -1,4 +1,4 @@
-// LINT_TAG B2A95FBB3071087E3238C6B640838B685149206810F6CFFBBE33BDE9369D1193
+// LINT_TAG 36175A9759F858C905F4BF484CB13C4ED8BAB4CEFEED34B0A1D18DFBF4B25CE7
 'use strinct';
 import $log from 'hlog';
 
@@ -6,8 +6,8 @@ class dmActionHistoryService {
     constructor(dataService) {
         this.dataService = dataService;
     }
-    getDmDocumentHistoryList(request){
-        return this.dataService.getDmDocumentHistoryList(request).then(result => result.data);
+    getDmDocumentActionList(request){
+        return this.dataService.getDmDocumentActionList(request).then(result => result.data);
     }
 
     getActionHistoryGridColumns(lang, vm, $scope, $compile){
@@ -48,7 +48,7 @@ class dmActionHistoryService {
                 calculateCellValue: function (data) {
                     let cellvalue = data.agingMtsn ? 'X': '';
                     return cellvalue;
-                    },
+                },
             },
             {
                 alignment:'center',
