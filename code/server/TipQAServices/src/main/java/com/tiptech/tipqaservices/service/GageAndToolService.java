@@ -1,4 +1,4 @@
-// LINT_TAG FB3526BC1289812707E48D69FB5532588278EE152FCC1AC7CFD8FAB9FEF88489
+// LINT_TAG 33F46FBB8ECB353C7C82209753EFC9DAB235B429BBC2EF28F86BC356730DD999
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -933,7 +933,7 @@ public class GageAndToolService {
             for (GtTransactionInFromSupplierDTO transaction : transactionList) {
                 GtVendUse gtVendUse = gtVendUseDAO.getVendUseByPk(transaction.getGtVendUsePk());
                 GtMaster gtMaster = gtMasterDAO.getGtMasterByPk(transaction.getGtMasterPk());
-                GtLocation gtlocation = gtLocationdao.getStockRoomLocation(transaction.getLocation(), request.getGtType(),
+                GtLocation gtLocation = gtLocationdao.getStockRoomLocation(transaction.getLocation(), request.getGtType(),
                         request.getStockRoom(), "A", businessUnitList);
                 // Update GT Master
                 gtMaster = updateTransactionInCommonData(gtMaster, currentDbDate);
@@ -951,9 +951,9 @@ public class GageAndToolService {
                 gtVendUse.setInDate(currentDbDate); // TODO: Confused. Transaction Date or current date? Items specific or global?
                 gtVendUse.setInStockRoom(gtMaster.getStockRoom());
                 gtVendUse.setInLocation(transaction.getLocation());
-                gtVendUse.setInPrimaryGtLocContact(gtlocation.getPrimaryGtLocationContact());
-                gtVendUse.setInSecondaryGtLocContact(gtlocation.getSecondaryGtLocationContact());
-                gtVendUse.setInAlternateGtLocContact(gtlocation.getAlternateGtLocationContact());
+                gtVendUse.setInPrimaryGtLocContact(gtLocation.getPrimaryGtLocationContact());
+                gtVendUse.setInSecondaryGtLocContact(gtLocation.getSecondaryGtLocationContact());
+                gtVendUse.setInAlternateGtLocContact(gtLocation.getAlternateGtLocationContact());
                 // TODO: gtVendUse save memo text
                 gtVendUse.setSupplierAuthDoc(transaction.getSupplierAuthDoc());
                 gtVendUse.setSupplierAuthDate(transaction.getSupplierAuthDate());
@@ -983,7 +983,7 @@ public class GageAndToolService {
             for (GtTransactionInFromCustomerDTO transaction : transactionList) {
                 GtCustTrans gtCustTrans = gtCustTransDAO.getCustTransByPk(transaction.getGtCustTransPk());
                 GtMaster gtMaster = gtMasterDAO.getGtMasterByPk(transaction.getGtMasterPk());
-                GtLocation gtlocation = gtLocationdao.getStockRoomLocation(transaction.getLocation(), request.getGtType(),
+                GtLocation gtLocation = gtLocationdao.getStockRoomLocation(transaction.getLocation(), request.getGtType(),
                         request.getStockRoom(), "A", businessUnitList);
                 // Update GT Master
                 gtMaster = updateTransactionInCommonData(gtMaster, currentDbDate);
@@ -1003,9 +1003,9 @@ public class GageAndToolService {
                 gtCustTrans.setInDate(currentDbDate); // TODO: Confused. Transaction Date or current date? Items specific or global?
                 gtCustTrans.setInStockRoom(gtMaster.getStockRoom());
                 gtCustTrans.setInLocation(transaction.getLocation());
-                gtCustTrans.setInPrimaryGtLocContact(gtlocation.getPrimaryGtLocationContact());
-                gtCustTrans.setInSecondaryGtLocContact(gtlocation.getSecondaryGtLocationContact());
-                gtCustTrans.setInAlternateGtLocContact(gtlocation.getAlternateGtLocationContact());
+                gtCustTrans.setInPrimaryGtLocContact(gtLocation.getPrimaryGtLocationContact());
+                gtCustTrans.setInSecondaryGtLocContact(gtLocation.getSecondaryGtLocationContact());
+                gtCustTrans.setInAlternateGtLocContact(gtLocation.getAlternateGtLocationContact());
                 if(!StringHelper.isNullorEmpty(transaction.getCommentInText())) {
                     gtCustTrans.setCustUseInMtsn(
                             memoService.saveMemo("GT", gtCustTrans.getBusinessUnit(), transaction.getCommentInText(), 0L)
