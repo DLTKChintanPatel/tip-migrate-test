@@ -1,4 +1,4 @@
-// LINT_TAG F3D719267BC1E13498D67CA3B3DEEA51B54E11BE03CD753B17C8B6CFED00519F
+// LINT_TAG D1BCEB92FE93A074CCD21C877DFCB8EEDACC0BF2AEF4F0B89A9A51D0DBFC4697
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -113,30 +113,30 @@ class TransferController extends ComponentController {
 
         //This is for redirecting to nonconformance identification from other app
         let url = new URL(window.location.href);
-        if ((url.search !== "") && (this.userData.licenseInfo.nc && (this.userData.moduleId != this.enums.MODULE_NAME.SFE))) { 
+        if ((this.userData.licenseInfo.nc && (this.userData.moduleId != this.enums.MODULE_NAME.SFE))) { 
             if ((this.userData.menuAccessMap.PSfrmNcProcess65 || !this.userData.restrictSupplier)
                     && (this.userData.menuAccessMap.NCfrmNcProcess65 || (!this.userData.isWebAdmin && this.userData.restrictSupplier))) {
-            let state = url.searchParams.get("state");
-            if (state.includes("app.nonconformance")) {
-                let params = {
-                    ncsn: url.searchParams.get("ncsn")
-                }
-                if (state !== "" && params.ncsn !== "") {
-                    //url.search = "";
-                    //window.location.replace(url.href);
+                let state = url.searchParams.get("state");
+                if (state && state.includes("app.nonconformance")) {
+                    let params = {
+                        ncsn: url.searchParams.get("ncsn")
+                    }
+                    if (state !== "" && params.ncsn !== "") {
+                        //url.search = "";
+                        //window.location.replace(url.href);
 
-                        //Clear the url-params by setting inherit to false
-                        this.$state.go(state, params, {inherit: false});
-                    return;
+                            //Clear the url-params by setting inherit to false
+                            this.$state.go(state, params, {inherit: false});
+                        return;
+                    }
                 }
             }
-        }
 
-        //This is for redirecting to CA identification from other app
-        if ((this.userData.menuAccessMap.PSfrmCaProcess1 || !this.userData.restrictSupplier)
+            //This is for redirecting to CA identification from other app
+            if ((this.userData.menuAccessMap.PSfrmCaProcess1 || !this.userData.restrictSupplier)
                     && (this.userData.menuAccessMap.CAfrmCaProcess1 || (!this.userData.isWebAdmin && this.userData.restrictSupplier))) {
                 let state = url.searchParams.get("state");
-                if (state.includes("app.correctiveaction")) {
+                if (state && state.includes("app.correctiveaction")) {
                     let params = {
                         ncsn: url.searchParams.get("casn")
                     }

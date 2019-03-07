@@ -1,4 +1,4 @@
-// LINT_TAG 974B24C153EB8F8722E8714762DB0B524AC47F2C758417C041735E8E84ED99E5
+// LINT_TAG 4FD92EF09BBBAC8AA12F1716C07B5F30487DBCCEA8FEDF4A04329EBCE9B15B33
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -34,7 +34,20 @@ class NcIdentificationController extends NonconformanceController {
         $log.info(this.$state.includes.params);
         this.stateParams = $stateParams;
         this.location = $location;
-        this.ncsn = $stateParams.ncsn;
+        
+        //if redirected from an nc-link
+        let url = new URL(window.location.href);
+        if (url.searchParams.get("ncsn"))  {
+            let ncsn = url.searchParams.get("ncsn");
+            if (ncsn) {
+                this.ncsn = ncsn;
+                //need to clear the ncsn from URL
+            }
+        } 
+        else {
+            this.ncsn = $stateParams.ncsn;
+        } 
+        
         this.userData = this.dataService.getUser().getUserData();
         this.ncPwAdmin = this.domain.getPwadmin();
         this.ncIdentificationService = ncIdentificationService;
