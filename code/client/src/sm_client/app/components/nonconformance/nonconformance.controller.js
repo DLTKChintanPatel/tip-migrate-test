@@ -1,4 +1,4 @@
-// LINT_TAG 9378D099F7C6560B1B2EFF666FED68BA7A5134BDEB5A895903552063A9AF229F
+// LINT_TAG 423482CEF6F81D952B137E9BC4DD461CD62AC355E316B47D755B11D5704574AE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -29,6 +29,19 @@ class NonconformanceController extends ComponentController {
             this.savePreviousState();
         }
         
+        //if redirected from an nc-link
+        let url = new URL(window.location.href);
+        if (url.search !== "")  {
+            let ncsn = url.searchParams.get("ncsn");
+            if (ncsn) {
+                this.ncsn = ncsn;
+                //need to clear the ncsn from URL
+            }
+        } 
+        else {
+            this.ncsn = $stateParams.ncsn;
+        } 
+
         this.getPwadmin();
         this.messageDialogBoxService = messageDialogBoxService;
         this.ncTypeListGridContainer = this.enums.NC_TYPE_LIST_GRID_CONTAINER;
