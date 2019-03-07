@@ -1,4 +1,4 @@
-// LINT_TAG 277786A926F82926E9D4A81B598B83BF86956B2D0FFB5C9CCBE158162ABDCF3D
+// LINT_TAG 8A0F21C65F69F626073125F5716E536A08C1DB1E62D48A80570FA0505CFE21CF
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -853,7 +853,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     }
 
     toggleSpcCriteria(){
-        angular.element("#commonriteriaSpcCritModal").modal("show");
+        angular.element("#commonCriteriaSpcCritModal").modal("show");
     }
 
     createSpcCriteria(){

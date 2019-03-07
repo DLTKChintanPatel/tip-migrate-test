@@ -6,8 +6,8 @@ class dmActionHistoryService {
     constructor(dataService) {
         this.dataService = dataService;
     }
-    getDmDocumentHistoryList(request){
-        return this.dataService.getDmDocumentHistoryList(request).then(result => result.data);
+    getDmDocumentActionList(request){
+        return this.dataService.getDmDocumentActionList(request).then(result => result.data);
     }
 
     getActionHistoryGridColumns(lang, vm, $scope, $compile){
@@ -48,7 +48,7 @@ class dmActionHistoryService {
                 calculateCellValue: function (data) {
                     let cellvalue = data.agingMtsn ? 'X': '';
                     return cellvalue;
-                    },
+                },
             },
             {
                 alignment:'center',
