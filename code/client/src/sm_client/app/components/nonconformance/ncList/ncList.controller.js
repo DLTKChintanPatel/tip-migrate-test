@@ -1,4 +1,4 @@
-// LINT_TAG E211D2B4696694A825A7275AE3E29CDB8F010ECF09B865917B26D1FFF1EEE3B0
+// LINT_TAG 16E1E65A432F636F361D4F0A824F2E426B7CA67AA4D7205B0AB36DB85B5DDAF
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -647,8 +647,10 @@ class NcListController extends NonconformanceController {
             $('#ncDisposition').show();
         }
         let dataGrid = getGridInstance(this.ncListGridContainer);
-        dataGrid.selectRows(this.domain.selectedListRow, false);
-        this.scrollToSelectedListRow(dataGrid, this.domain.currentNcRecordIndex);
+        if ( dataGrid ) {
+            dataGrid.selectRows(this.domain.selectedListRow, false);
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentNcRecordIndex);
+        }
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page

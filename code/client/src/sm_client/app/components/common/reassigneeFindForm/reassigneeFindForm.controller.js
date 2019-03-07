@@ -1,4 +1,4 @@
-// LINT_TAG 5CB47B53CDCD413B7E4C0D87B44F8CC85BA0B43950FE5927B15CABB2BDCB7BA1
+// LINT_TAG 286E8B8008633F7256BDBC8FB7C29D3E0A72E1984BB91193241812A94D6125DA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -318,12 +318,12 @@ class ReassigneeFindFormController {
             }
             else {
                 if(data.data.approvalGroupRelOverview && data.data.approvalGroupRelOverview.length > 0){
-                    this.approvalIdsListGridContainer = 'approvalIdsListGridContainer'
+                    this.approvalIdsListGridContainer = 'approvalIdsListGridContainer';
                     this.approvalIdsListGridConfig = this.getApprovalIdsListGridConfig();
                     this.approvalIdsListGridData = data.data.approvalGroupRelOverview;
                     angular.element('#approvalIds').modal('show');
                 } else {
-                    this.warningMessage = this.vari[0].INVALID_APPROVAL_SETUP
+                    this.warningMessage = this.vari[0].INVALID_APPROVAL_SETUP;
                     angular.element('#reassignWarnMess').modal('show');
                 }
             }

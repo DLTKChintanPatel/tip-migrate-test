@@ -146,6 +146,10 @@ class Enums {
         //SN
         this.SN_RANGE_GRID_CONTAINER = 'snRangeGridContainer';
         this.SN_RANGE_GENERIC_NAME = 'snRangeGenericName';
+        this.VIEW_DPM_RESULTS_LIST_GRID_CONTAINER = 'viewDpmResultsListGridContainer';
+        this.VIEW_DPM_RESULTS_LIST_GENERIC_NAME = 'viewDpmResultsListGenericName';
+        this.VIEW_DPM_RESULTS_IP_RECORD_LIST_GRID_CONTAINER = 'viewDpmResultsIpRecordGridContainer';
+        this.VIEW_DPM_RESULTS_IP_RECORD_LIST_GENERIC_NAME = 'viewDpmResultsIpRecordGenericName';
 
         this.GT_TOOL_USAGE_LIST_GRID_CONTAINER = 'gtToolUsageListGridContainer';
         this.GT_TOOL_USAGE_LIST_GENERIC_NAME = 'gtToolUsageList';
@@ -924,6 +928,18 @@ class Enums {
         // AC Mass Doc Reassignment
         this.MASS_DOC_REASSIGNMENT_LIST_GRID_CONTAINER = "massDocReassignmentListGridContainer";
         this.MASS_DOC_REASSIGNMENT_LIST_GENERIC_NAME = "massDocReassignmentListGenericName";
+
+        this.GT_IN_FROM_CUSTOMER_TREE_LIST_CONTAINER = "gtInFromCustomerTreeListContainer";
+        this.GT_IN_FROM_SUPPLIER_TREE_LIST_CONTAINER = "gtInFromSupplierTreeListContainer";
+        this.GT_IN_TRANSFER_IN_TREE_LIST_CONTAINER = "gtInTransferInTreeListContainer";
+        this.GT_IN_BY_EMPLOYEE_TREE_LIST_CONTAINER = "gtInByEmployeeTreeListContainer";
+        this.VALIDATION_TYPE = {
+            'OFF': 'O',
+            'LOOKUP': 'L',
+            'VALIDATION': 'V',
+            'NULL_ALLOW': 'N',
+            'DISABLED': 'D'
+        };
     }
 }
 

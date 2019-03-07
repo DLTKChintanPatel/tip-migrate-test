@@ -98,6 +98,23 @@ class DMCategoryFormViewController extends DMCategoryController {
         this.setupApprovalGrid();
     }
 
+    cleanup(eventType, event) {
+        switch (eventType) {
+            case "stateChange":
+                if (this.domain.formMode == this.enums.FROM_MODE_EDIT ||
+                    this.domain.formMode == this.enums.FROM_MODE_NEW) {
+                    event.preventDefault();
+                }
+                else{
+                    super.cleanup();
+                }
+                break;
+            default:
+                super.cleanup();
+                break;
+        }
+    }
+
     checkBoxToggled() {
         this.valueChanged();
     }
@@ -263,49 +280,25 @@ class DMCategoryFormViewController extends DMCategoryController {
         this.resetApprovalsDomain();
     }
 
-    resetApprovalsDomain() {
-
-        this.resetBtnState();
-        this.gridData = [];
-        this.currentRecordIndex = -1;
-        this.currentSelectedRecord = null;
-        this.visibleItems = [];
-        this.customEditField = {};
-    }
-
-    resetBtnState() {
-        this.disableBtn = {
-            First: true,
-            Prev: true,
-            Next: true,
-            Last: true,
-            New: this.isReadOnly(),
-            Delete: true,
-            Accept: true,
-            Cancel: true
-        };
-    }
-
-    isReadOnly(data) {
-        if (data && data.businessUnit != this.userData.businessUnit) {
-            return true;
-        }
-        return this.readOnly;
-    }
-
     getListGridColumns(lang) {
         let columns = [
             {
                 "dataField": 'dmCategory',
                 "visible": false,
+                "allowEditing": false,
+                "showInColumnChooser": false
             },
             {
                 "dataField": 'businessUnit',
                 "visible": false,
+                "allowEditing": false,
+                "showInColumnChooser": false
             },
             {
                 "dataField": 'dmCatToAprovalsPk',
                 "visible": false,
+                "allowEditing": false,
+                "showInColumnChooser": false
             },
             {
                 "alignment": 'center',
@@ -394,12 +387,12 @@ class DMCategoryFormViewController extends DMCategoryController {
         }
 
         gridConfig.onRowInserting = (e) => {
-            self.saveAprovalRecord(e.data);
+            e.cancel = self.saveAprovalRecord(e.data);
         };
 
-        gridConfig.onRowUpdating = (e) => {
-            self.saveAprovalRecord(e.data);
-        };
+        // gridConfig.onRowUpdating = (e) => {
+        //     e.cancel = self.saveAprovalRecord(e.data);
+        // };
 
         gridConfig.onRowInserted = (e) => {
             //self.saveAprovalRecord(e.data);
@@ -530,6 +523,221 @@ class DMCategoryFormViewController extends DMCategoryController {
         };
     }
 
+    /*CRUD Events */
+
+    deleteRecord() {
+        let datagrid = getGridInstance(this.gridParameters.containerName);
+        datagrid.deleteRow(this.currentRecordIndex);
+    }
+
+    delete() {
+        let record = this.currentSelectedRecord;
+        this.dmCategoryFormViewService
+            .deleteDMCatToApprovalRecord(record).then(response => {
+                if (response.message != 'RECORD_DELETED') {
+                    let warningMessage = response.message;
+                    this.messageDialogBoxService.show(warningMessage,
+                        this.enums.MESSAGE_DIALOG_BOX.OK)
+                }
+                else {
+                    this.currentRecordIndex = -1;
+                    this.resetBtnState();
+                    this.setApprovalsBrowseModeBtnState();
+                }
+            })
+    }
+
+    newRecord() {
+        this.formMode = this.enums.FROM_MODE_NEW;
+        this.customEditField.approvalGroup = '';
+        this.timeout(() => {
+            this.setApprovalsEditModeBtnState();
+        }, 0)
+        let datagrid = getGridInstance(this.gridParameters.containerName);
+        datagrid.addRow();
+    }
+
+    cancelChange() {
+
+        if (this.formMode == this.enums.FROM_MODE_EDIT) {
+            this.currentSelectedRecord.approvalGroup
+                = this.oldDataForCancel.approvalGroup;
+            this.currentSelectedRecord.asmntOrder
+                = this.oldDataForCancel.asmntOrder;
+            this.currentSelectedRecord.approvals
+                = this.oldDataForCancel.approvals;
+            this.currentSelectedRecord.notification
+                = this.oldDataForCancel.notification;
+        }
+        let datagrid = getGridInstance(this.gridParameters.containerName);
+        datagrid.cancelEditData();
+
+        this.formMode = this.enums.FROM_MODE_BROWSE;
+
+        this.timeout(() => {
+            this.setApprovalsBrowseModeBtnState();
+        }, 0)
+    }
+
+    acceptChange() {
+        let datagrid = getGridInstance(this.gridParameters.containerName);
+        let that = this;
+        this.currentSelectedRecord.approvalGroup
+            = this.customEditField.approvalGroup;
+        datagrid.saveEditData().done((e) => {
+            //We need to additionaly handle update here,
+            //because onRowUpdating will not fire bacase of custom edit template
+            if (that.formMode == that.enums.FROM_MODE_EDIT) {
+                that.saveAprovalRecord()
+                    .done(() => {
+
+                    })
+                    .fail(() => {
+                        datagrid.editRow(this.currentRecordIndex);
+                    })
+            }
+        });
+    }
+
+    saveAprovalRecord(data, e) {
+
+        var d = $.Deferred();
+
+        let saveParam = {
+            isNew: this.formMode == this.enums.FROM_MODE_NEW,
+            businessUnit: this.userData.businessUnit
+        }
+
+        if (this.formMode == this.enums.FROM_MODE_NEW) {
+            saveParam.dmCatToAprovals = data;
+            saveParam.dmCatToAprovals.dmCategory = this.record.dmCategory;
+            saveParam.dmCatToAprovals.businessUnit = this.userData.businessUnit;
+        }
+        else {
+            saveParam.dmCatToAprovals = this.visibleItems[this.currentRecordIndex];
+        }
+
+        saveParam.dmCatToAprovals.approvalGroup = this.customEditField.approvalGroup
+
+        saveParam.dmCatToAprovals.approvals =
+            saveParam.dmCatToAprovals.approvals ? 'T' : 'F';
+        saveParam.dmCatToAprovals.notification =
+            saveParam.dmCatToAprovals.notification ? 'T' : 'F';
+
+        if (this.formMode == this.enums.FROM_MODE_EDIT
+            && !this.validateApprovalEditedRecord()) {
+            return;
+
+        } else if (this.formMode == this.enums.FROM_MODE_NEW
+            && !this.validateApprovalNewRecord()) {
+            return;
+        }
+
+        this.dmCategoryFormViewService.updateDMCatToApproval(saveParam)
+            .then(data => {
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then(response => {
+                            d.reject(warningMessage);
+                        });
+                }
+                else {
+                    //this.curr.0
+                    this.setApprovalsBrowseModeBtnState();
+                    d.resolve();
+                }
+            });
+
+        return d.promise();
+    }
+
+    loadApprovalsList() {
+        let params = {
+            dmCategory: this.record.dmCategory,
+            businessUnit: this.userData.businessUnit,
+        };
+
+        this.dmCategoryFormViewService.getDMCatToApprovalList(params)
+            .then(data => {
+
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+
+
+                    this.gridData = [];
+                    this.currentRecordIndex = -1;
+                    this.currentSelectedRecord = null;
+
+                    if (data.dmCatToAprovalsList != null) {
+                        this.gridData = data.dmCatToAprovalsList;
+
+                        this.currentRecordIndex = -1;
+                        this.currentSelectedRecord = {};
+                    }
+                }
+            });
+    }
+
+    validateApprovalEditedRecord() {
+        if (!this.record.dmCategory) {
+            let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(response => {
+                    //@TODO Set focus on code
+                });
+
+            return false;
+        }
+        return true;
+    }
+
+    validateApprovalNewRecord() {
+        if (!this.record.dmCategory) {
+            let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(response => {
+                    //@TODO Set focus on code
+                });
+
+            return false;
+        }
+        return true;
+    }
+
+
+    resetApprovalsDomain() {
+
+        this.resetBtnState();
+        this.gridData = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
+        this.visibleItems = [];
+        this.customEditField = {};
+    }
+
+    resetBtnState() {
+        this.disableBtn = {
+            First: true,
+            Prev: true,
+            Next: true,
+            Last: true,
+            New: this.isReadOnly(),
+            Delete: true,
+            Accept: true,
+            Cancel: true
+        };
+    }
+
+    isReadOnly(data) {
+        if (data && data.businessUnit != this.userData.businessUnit) {
+            return true;
+        }
+        return this.readOnly;
+    }
+
     /*Navigations */
     firstRecord() {
         this.selectRow(this.visibleItems[0]);
@@ -619,169 +827,6 @@ class DMCategoryFormViewController extends DMCategoryController {
         dataGrid.selectRows(row, false);
         this.setApprovalsBrowseModeBtnState();
         this.formMode = this.enums.FROM_MODE_BROWSE;
-    }
-
-    /*CRUD Events */
-
-    loadApprovalsList() {
-        let params = {
-            dmCategory: this.record.dmCategory,
-            businessUnit: this.userData.businessUnit,
-        };
-
-        this.dmCategoryFormViewService.getDMCatToApprovalList(params)
-            .then(data => {
-
-                if (data.message) {
-                    let warningMessage = data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-
-
-                    this.gridData = [];
-                    this.currentRecordIndex = -1;
-                    this.currentSelectedRecord = null;
-
-                    if (data.dmCatToAprovalsList != null) {
-                        this.gridData = data.dmCatToAprovalsList;
-
-                        this.currentRecordIndex = -1;
-                        this.currentSelectedRecord = {};
-                    }
-                }
-            });
-    }
-
-    delete() {
-        let record = this.currentSelectedRecord;
-        this.dmCategoryFormViewService
-            .deleteDMCatToApprovalRecord(record).then(response => {
-                if (response.message != 'RECORD_DELETED') {
-                    let warningMessage = response.message;
-                    this.messageDialogBoxService.show(warningMessage,
-                        this.enums.MESSAGE_DIALOG_BOX.OK)
-                }
-                else {
-                    this.currentRecordIndex = -1;
-                    this.resetBtnState();
-                    this.setApprovalsBrowseModeBtnState();
-                }
-            })
-    }
-
-    deleteRecord() {
-        let datagrid = getGridInstance(this.gridParameters.containerName);
-        datagrid.deleteRow(this.currentRecordIndex);
-    }
-
-    saveAprovalRecord(data, e) {
-
-        let saveParam = {
-            isNew: this.formMode == this.enums.FROM_MODE_NEW,
-            businessUnit: this.userData.businessUnit
-        }
-
-        if (this.formMode == this.enums.FROM_MODE_NEW) {
-            saveParam.dmCatToAprovals = data;
-            saveParam.dmCatToAprovals.dmCategory = this.record.dmCategory;
-            saveParam.dmCatToAprovals.businessUnit = this.userData.businessUnit;
-        }
-        else {
-            saveParam.dmCatToAprovals = this.visibleItems[this.currentRecordIndex];
-        }
-
-        saveParam.dmCatToAprovals.approvalGroup = this.customEditField.approvalGroup
-
-        saveParam.dmCatToAprovals.approvals =
-            saveParam.dmCatToAprovals.approvals ? 'T' : 'F';
-        saveParam.dmCatToAprovals.notification =
-            saveParam.dmCatToAprovals.notification ? 'T' : 'F';
-
-        if (this.formMode == this.enums.FROM_MODE_EDIT
-            && !this.validateApprovalEditedRecord()) {
-            return;
-
-        } else if (this.formMode == this.enums.FROM_MODE_NEW
-            && !this.validateApprovalNewRecord()) {
-            return;
-        }
-
-        return this.dmCategoryFormViewService.updateDMCatToApproval(saveParam)
-            .then(data => {
-                if (data.message) {
-                    let warningMessage = data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                        .then(response => {
-                            //@TODO Set Focus on code 
-                        });
-                }
-                else {
-                    //this.curr
-                    this.setApprovalsBrowseModeBtnState();
-                }
-            });
-    }
-
-    validateApprovalEditedRecord() {
-        if (!this.record.dmCategory) {
-            let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                .then(response => {
-                    //@TODO Set focus on code
-                });
-
-            return false;
-        }
-        return true;
-    }
-
-    validateApprovalNewRecord() {
-        if (!this.record.dmCategory) {
-            let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                .then(response => {
-                    //@TODO Set focus on code
-                });
-
-            return false;
-        }
-        return true;
-    }
-
-    acceptChange() {
-        let datagrid = getGridInstance(this.gridParameters.containerName);
-        let that = this;
-        this.currentSelectedRecord.approvalGroup
-            = this.customEditField.approvalGroup;
-        datagrid.saveEditData().done((e) => {
-            if (that.formMode == that.enums.FROM_MODE_EDIT) {
-                that.saveAprovalRecord().then(() => {
-                })
-            }
-        });
-    }
-
-    cancelChange() {
-        let datagrid = getGridInstance(this.gridParameters.containerName);
-        datagrid.cancelEditData();
-        this.formMode = this.enums.FROM_MODE_BROWSE;
-        this.currentSelectedRecord.approvalGroup
-            = this.oldDataForCancel.approvalGroup;
-        //this.visibleItems[this.currentRecordIndex] = this.oldDataForCancel;
-        //this.selectRow()
-        this.timeout(() => {
-            this.setApprovalsBrowseModeBtnState();
-        }, 0)
-    }
-
-    newRecord() {
-        this.formMode = this.enums.FROM_MODE_NEW;
-        this.customEditField.approvalGroup = '';
-        this.timeout(() => {
-            this.setApprovalsEditModeBtnState();
-        }, 0)
-        let datagrid = getGridInstance(this.gridParameters.containerName);
-        datagrid.addRow();
     }
 
     gridValueChanged(field, value) {
