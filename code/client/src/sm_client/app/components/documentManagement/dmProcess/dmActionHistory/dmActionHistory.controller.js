@@ -52,16 +52,16 @@ class dmActionHistoryController extends dmProcessController {
                 "dmsn":         this.domain.dmData.dmRecord.dmsn,
                 "businessUnit": this.userData.businessUnit
             };
-            this.ncActionHistoryService.getDmDocumentHistoryList( params ).then( data =>{
+            this.ncActionHistoryService.getDmDocumentActionList( params ).then( data =>{
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     angular.element( "#warningMessDmAction" ).modal( "show" );
                 } else {
-                    if ( data.dmDocumentHist ) {
-                        this.dmActionHistoryData = data.dmDocumentHist;
+                    if ( data.dmDocumentActionList ) {
+                        this.dmActionHistoryData = data.dmDocumentActionList;
                     } else {
                         this.dmActionHistoryData = [];
-                    }
+                    } 
                     this.firstLoad = true;
                     this.repaintGrid = true;
                 }
@@ -100,7 +100,6 @@ class dmActionHistoryController extends dmProcessController {
                     self.domain.setSelectedListRow(self.dmRowData);
                     this.selectedListRow = self.dmRowData;
                     self.getActionHistoryComments( this.selectedListRow );
-                    self.listGridSelect(self.dmRowData);
                 } else if (lastSelectedRow) {
                     self.changeSelectedRow();
                     self.selectedListRow = lastSelectedRow;
@@ -116,8 +115,7 @@ class dmActionHistoryController extends dmProcessController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             self.selectedListRow = e.data;
-            self.listGridSelect(self.selectedListRow);
-            self.getActionHistoryComments( e.data );
+            self.getActionHistoryComments( self.selectedListRow );
         };
 
         gridConfig.stateStoring = initGridStateStoring( self, self.dmActionHistoryGridContainer, self.dmActionHistoryGenericName );
