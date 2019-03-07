@@ -240,7 +240,8 @@
         <exclude name="SM_REQN_1592"/>
         <exclude name="SM_REQN_1550"/>
         <exclude name="SQM_35371_0507"/>
-        <include name="SM_REQN_1626"/>
+        <exclude name="SM_REQN_1626"/>
+        <include name="SM_REQN_1628"/>
       </methods>
     </classes>
   </test>
