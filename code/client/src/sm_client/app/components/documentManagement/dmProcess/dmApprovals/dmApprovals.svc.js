@@ -1,18 +1,10 @@
-// LINT_TAG F87613582B2C63E01736848CDC82994F975989C3CECE7671362332F0C22E28B2
+// LINT_TAG 2345ED8FD2D774DCF26F62BCA96EAABACCBF2A5C3CBD8B3A89C85377FE1E550E
 'use strict';
 import $log from 'hlog';
 
 class dmApprovalsService {
     constructor(dataService) {
         this.dataService = dataService;
-    }
-
-    getDmApprovalsData(param) {
-        return this.dataService.getDmApprovals(param).then(result => result.data);
-    }
-
-    markNotApplicable(param){
-        return this.dataService.createOrUpdateCaApproval(param).then(result => result.data);
     }
 
     validateApprovedGrp(param){
@@ -23,12 +15,36 @@ class dmApprovalsService {
         return this.dataService.getMemo(request).then(result => result.data);
     }
 
-    updateApprovalComment(request) {
-        return this.dataService.updateCAApprovalComment(request).then(result => result.data);
-    }
+    getApprovalsGridColumns(lang, $scope, $compile) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'docRev',
+                caption: lang.REVISION
+            },
+            {
+                alignment: 'center',
+                dataField: 'presp',
+                caption: lang.RESP_FOR_APPROVAL
+            },
+            {
+                alignment: 'center',
+                dataField: 'datetimeAppr',
+                caption: lang.TRANSACTION_COMPLETED
+            },
+            {
+                alignment: 'center',
+                dataField: 'approvedBy',
+                caption: lang.TRANSACTED_BY,
+            },
+            {
+                alignment: 'center',
+                dataField: 'approvalStatus',
+                caption: lang.APPROVAL_STATUS,
+            },
 
-    sortApprovals(request){
-        return this.dataService.sortDmApprovals(request).then(result => result.data);
+        ];
+        return columns;
     }
 
       static factory(dataService) {

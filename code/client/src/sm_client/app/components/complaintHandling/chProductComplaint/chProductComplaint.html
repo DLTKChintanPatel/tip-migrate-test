@@ -58,18 +58,18 @@
             <div ng-class="{'col-md-12' : vm.isChNonTraceable, 'col-md-10' : !vm.isChNonTraceable}">
                 <div>
                     <ul class="nav nav-tabs" role="tablist">
-                        <li id="productTab" role="presentation" class="tablinks active" onclick="openTab(event, 'product')">
+                        <li id="productTab" role="presentation" class="tablinks active" onclick="openTab(event, 'product', 'productComplaintTab')">
                             <a id="productTabId" ng-attr-title="{{vm.vari[0].PRODUCT}}" ng-click="vm.complaintVisible = false" class="inner_tab wrap-lablel " aria-controls="">
                                 {{vm.vari[0].PRODUCT}}
                             </a>
                         </li>
-                        <li id="complaintTab" role="presentation" class="tablinks" onclick="openTab(event, 'complaint')">
+                        <li id="complaintTab" role="presentation" class="tablinks" onclick="openTab(event, 'complaint', 'productComplaintTab')">
                             <a id="complaintTabId" ng-attr-title="{{vm.vari[0].COMPLAINT}}" ng-click="vm.complaintVisible = true" class="inner_tab wrap-lablel " aria-controls="">
                                 {{vm.vari[0].COMPLAINT}}
                             </a>
                         </li>
                     </ul>
-                    <div id="product" class="tabcontent" style="display: block;">
+                    <div id="product" class="productComplaintTab" style="display: block;">
                         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsProductInfoView" ng-model="vm.productInfoView">
                             <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"   ng-repeat="element in vm.productInfoView">
                                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
@@ -83,7 +83,7 @@
                             <div style="clear: both;"></div>
                         </div>
                     </div>
-                    <div id="complaint" class="tabcontent" style="display: none;">
+                    <div id="complaint" class="productComplaintTab" style="display: none;">
                         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsComplaintView" ng-model="vm.complaintView" >
                             <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"   ng-repeat="element in vm.complaintView">
                                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>

@@ -5,10 +5,14 @@
 <script src="./assets/layouts/layout/scripts/demo.min.js"></script>
 <!--<script src="./scripts/sortable.js"></script>-->
 <script>
-        function openTab(evt, idName) {
+        function openTab(evt, idName, specificTab) {
             console.log(evt, idName);
             var i, tabcontent, tablinks;
-            tabcontent = document.getElementsByClassName("tabcontent");
+            if(specificTab) {
+                tabcontent = document.getElementsByClassName(specificTab);
+            } else {
+                tabcontent = document.getElementsByClassName("tabcontent");
+            }
             for (i = 0; i < tabcontent.length; i++) {
                 tabcontent[i].style.display = "none";
             }

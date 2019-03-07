@@ -1,4 +1,4 @@
-// LINT_TAG 6A18A714E903952AC56F747AAB90209D96CCC36CF186EF85275903A6B488EA6E
+// LINT_TAG D5293DB88169B8B198A5CF916132FCEF0BAFE430E021FC9CD5CE98C12323CAA2
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -171,7 +171,7 @@ class ChTypeRelSourceCodeController extends ChTypeController {
             if (e.dataField == "sourceCode") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
-                    e.row.data.sourceCode = args.value;
+                    e.row.data.sourceCode = args.value.toUpperCase();
                     self.domain.relationDataEdited = true;
                 };
             }
