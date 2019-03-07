@@ -20,7 +20,10 @@ let tcSessionVariables = angular.module( 'tcSessionVariables', [
         $stateProvider
             .state( 'app.tcsessionvariables', {
                 "url":  '/tcsessionvariables',
-                "template": '<tcsessionvariables></tcsessionvariables>'
+                "template": '<tcsessionvariables></tcsessionvariables>',
+                params: {
+                    accessType: null,
+                },
             } );
     } )
     .directive( 'tcsessionvariables', tcSessionVariablesComponent );

@@ -20,6 +20,7 @@ import './nonconformance/ncadministration/ncGeneral/ncEscalation/ncEscalation';
 import './correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation';
 import './correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate';
 import './serializedTestInspection/snGeneral/traceableelementtransactions/traceableelementtransactions';
+import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncadministration/ncReports/ncReports';
@@ -289,6 +290,7 @@ export default angular.module( 'app.components', [
     'workordertraveller',
     'app.massdocreassignment',
     'app.configurationInterface',
-    tcSessionVariables.name
+    tcSessionVariables.name,
+    'app.viewdpmresults'
 ] )
     .controller( 'ComponentController', ComponentController );

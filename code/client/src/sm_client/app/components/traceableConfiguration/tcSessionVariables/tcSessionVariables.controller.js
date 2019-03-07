@@ -20,6 +20,14 @@ class TcSessionVariablesController extends ComponentController {
         var self = this;
         this.localStorage = null;
         this.screenViewOnly = false;
+        if($stateParams && $stateParams.accessType){
+            if($stateParams.accessType == "E"){
+                this.screenViewOnly = false;
+            }
+            else{
+                this.screenViewOnly = true;
+            }
+        }
 
         this.loadDataFromLocalStorage();
 
@@ -48,17 +56,16 @@ class TcSessionVariablesController extends ComponentController {
             this.localStorage = window.localStorage
             this.sessionVarObj.tcEnableSessionVar = this.localStorage.getItem('tcEnableSessionVar') || 'F' ;
             this.sessionVarObj.tcConfirmSessionVarUse = this.localStorage.getItem('tcConfirmSessionVarUse') || 'F';
-            this.sessionVarObj.dfltOpCodeForTc = this.localStorage.getItem('dfltOpCodeForTc');
+            this.sessionVarObj.dfltOpCodeForTc = this.localStorage.getItem('dfltOpCodeForTc') || "";
         }
         catch(e){
             this.warningMessage = this.vari[0].ACCESS_DENIED_BY_BROWSER_TO_LOAD_SESSION_DATA;
             angular.element("#warningMessageTcSessionVariables").modal("show");
             this.sessionVarObj.tcEnableSessionVar = 'F' ;
             this.sessionVarObj.tcConfirmSessionVarUse = 'F';
-            this.sessionVarObj.dfltOpCodeForTc = null;
+            this.sessionVarObj.dfltOpCodeForTc = "";
             this.screenViewOnly = true;
         }
-        
         
     }
 
@@ -66,7 +73,7 @@ class TcSessionVariablesController extends ComponentController {
         try{
             this.localStorage.setItem('tcEnableSessionVar', (this.sessionVarObj.tcEnableSessionVar && this.sessionVarObj.tcEnableSessionVar == 'T') ? "T" : "F" );
             this.localStorage.setItem('tcConfirmSessionVarUse', (this.sessionVarObj.tcConfirmSessionVarUse && this.sessionVarObj.tcConfirmSessionVarUse == 'T') ? "T" : "F" );
-            this.localStorage.setItem('dfltOpCodeForTc', this.sessionVarObj.dfltOpCodeForTc || null);
+            this.localStorage.setItem('dfltOpCodeForTc', this.sessionVarObj.dfltOpCodeForTc || "");
             this.warningMessage = this.vari[0].SESSION_VARIABLES_SUCCESSFULLY_UPDATED;
             angular.element("#warningMessageTcSessionVariables").modal("show");
         }

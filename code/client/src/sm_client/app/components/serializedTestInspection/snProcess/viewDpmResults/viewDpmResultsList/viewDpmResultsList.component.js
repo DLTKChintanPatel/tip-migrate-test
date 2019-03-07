@@ -1,0 +1,17 @@
+// LINT_TAG C2F803D83D9BD4340555F6598FE3F7332F43FE2EB35757E03CCDD34FDFE4FB2D
+'use strict';
+import template from './viewDpmResultsList.html!text';
+import controller from './viewDpmResultsList.controller';
+
+let viewDpmResultsListComponent = function(){
+	return {
+		template,
+		controller,
+		restrict: 'E',
+		controllerAs: 'vm',
+		scope: {},
+		bindToController: true
+	};
+};
+
+export default viewDpmResultsListComponent;
