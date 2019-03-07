@@ -1,4 +1,4 @@
-// LINT_TAG 7E0F96C92ABBB5F8F91D4473D94CCFCDB336CF6E9A3B48083D36A900C00AE0F6
+// LINT_TAG F8A2B9F3E9D01E12505FB35F19F0358C84F7C37D8AD23FF1E2077EB6437E5A55
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -58,8 +58,8 @@ class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
         this.domain.queryObject.critCode ="";
         this.domain.queryObject.critDesc = "";
         this.domain.queryObject.classification = "";
-        this.domain.queryObject.dateRevisedFrom = undefined;
-        this.domain.queryObject.dateRevisedTo=undefined;
+        this.domain.queryObject.revisedDateFrom = undefined;
+        this.domain.queryObject.revisedDateTo=undefined;
         this.domain.queryObject.revisedBy = "";
         this.domain.queryObject.skillLevel = "";
         this.domain.queryObject.accountabilityType = "";
@@ -77,9 +77,9 @@ class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
             revisedBy: this.domain.queryObject.revisedBy,
             skillLevel : this.domain.queryObject.skillLevel,
             accountabilityType: this.domain.queryObject.accountabilityType,
-            dateRevisedFrom: this.domain.queryObject.dateRevisedFrom? this.dateToFrmtDate(this.domain.queryObject.dateRevisedFrom) : this.domain.queryObject.dateRevisedFrom,
-            dateRevisedTo: this.domain.queryObject.dateRevisedTo? this.dateToFrmtDate(this.domain.queryObject.dateRevisedTo) : this.domain.queryObject.dateRevisedTo,
-            dateCompleted: this.domain.queryObject.dateCompleted? this.dateToFrmtDate(this.domain.queryObject.dateCompleted) : this.domain.queryObject.dateCompleted,
+            revisedDateFrom: this.domain.queryObject.revisedDateFrom? this.dateToFrmtDate(this.domain.queryObject.revisedDateFrom) : this.domain.queryObject.revisedDateFrom,
+            revisedDateTo: this.domain.queryObject.revisedDateTo? this.dateToFrmtDate(this.domain.queryObject.revisedDateTo) : this.domain.queryObject.revisedDateTo,
+            // dateCompleted: this.domain.queryObject.dateCompleted? this.dateToFrmtDate(this.domain.queryObject.dateCompleted) : this.domain.queryObject.dateCompleted,
             includeChildBu: this.domain.queryObject.includeChildBu,
             businessUnit: this.userData.businessUnit
         }
