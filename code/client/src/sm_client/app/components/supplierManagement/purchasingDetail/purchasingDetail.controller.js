@@ -1,7 +1,8 @@
-// LINT_TAG A5EDDA9DE1AAD273A5F5E056CCE6D84B68380CA2485722887C52050A82938967
+// LINT_TAG 5B2319052740A71349D2A3F4887074C4C552E57AFEFEA76AD95862743C9150C9
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class PurchasingDetailController extends SupplierManagementController{
     constructor(purchasingDetailService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout) {
@@ -13,6 +14,7 @@ class PurchasingDetailController extends SupplierManagementController{
         this.pdService.scope = $scope;  
         this.vari = this.dataService.returnLanguage();  
         this.pdService.vari = this.vari;
+        this.$state = $state;
         
         this.currentShipmentIndex = 0;
         this.purchaseData = this.pdService.purchaseData;
@@ -51,8 +53,11 @@ class PurchasingDetailController extends SupplierManagementController{
             if (this.pdService.currentPOLine.shipments.length > 0) {
                 this.moveToFirstShipment();
             }
-        }       
+        }
 
+        this.pdService.getRouteCodeList({ businessUnit: this.userData.businessUnit });
+
+        this.pdService.canDelete = this.pdService.userCanEdit
     }
 
     moveToFirstShipment(){
@@ -129,7 +134,7 @@ class PurchasingDetailController extends SupplierManagementController{
         this.pdService.origPoLine = angular.copy(rowData);
         this.pdService.purchaseData.poNumber = rowData.poNumber; 
         this.pdService.purchaseData.releaseNumber = rowData.releaseNumber;
-        this.pdService.purchaseData.poLineNumber = rowData.poLine;
+        this.pdService.purchaseData.poLine = rowData.poLine;
         this.pdService.purchaseData.businessUnit = rowData.businessUnit;
 
         this.pdService.getPurchaseLineData(rowData);
@@ -247,7 +252,7 @@ class PurchasingDetailController extends SupplierManagementController{
         let params = {
             poNumber: this.pdService.currentPOLine.poNumber,
             releaseNumber: this.pdService.currentPOLine.releaseNumber,
-            poLine: this.pdService.currentPOLine.poLineNumber,
+            poLine: this.pdService.currentPOLine.poLine,
             businessUnit: this.pdService.currentPOLine.businessUnit
         }
         this.dataService.deletePO(params).then(data => {
@@ -256,8 +261,7 @@ class PurchasingDetailController extends SupplierManagementController{
                 this.$state.go('error', { data: this.warningMessage });     
             }
             else {
-                //TODO Reload data!
-                //this.pdService.currentPOLine.rstatus = 'A';
+                this.removePO();
             }            
         });
     }
@@ -278,7 +282,7 @@ class PurchasingDetailController extends SupplierManagementController{
         let params = {
             poNumber: this.pdService.currentPOLine.poNumber,
             releaseNumber: this.pdService.currentPOLine.releaseNumber,
-            poLine: this.pdService.currentPOLine.poLineNumber,
+            poLine: this.pdService.currentPOLine.poLine,
             businessUnit: this.pdService.currentPOLine.businessUnit
         }
         this.dataService.reactivatePO(params).then(data => {
@@ -287,10 +291,47 @@ class PurchasingDetailController extends SupplierManagementController{
                 this.$state.go('error', { data: this.warningMessage });     
             }
             else {
-                //TODO Reload data!
-                //this.pdService.currentPOLine.rstatus = 'A';
-            }            
+                this.removePO();   
+            }    
         });
+    }
+
+    removePO () {
+        this.pdService.poLineList.splice(this.pdService.poLineList.indexOf(this.pdService.currentPOLine), 1);
+        if (this.pdService.opLineIndex == null) {
+            this.pdService.opLineIndex = 0;
+        }
+        if (this.pdService.sortedFilteredGpoLineList.length > 0) {
+            if (this.pdService.opLineIndex > 0) {
+                this.pdService.opLineIndex -= 1;
+            } else {
+                if(this.$state.current.name.indexOf('gridview') == -1) {
+                    this.pdService.sortedFilteredGpoLineList.splice(0, 1);
+                }
+            }
+            let rowData = this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex];
+            this.pdService.opLineIndex = this.pdService.sortedFilteredGpoLineList.indexOf(rowData);
+            this.pdService.purchaseData.poNumber = rowData.poNumber;
+            this.pdService.purchaseData.releaseNumber = rowData.releaseNumber;
+            this.pdService.purchaseData.poLine = rowData.poLine;
+            //this.pdService.purchaseData.shipmentNumber = rowData.shipmentNumber;
+            this.pdService.purchaseData.businessUnit = rowData.businessUnit;
+            this.pdService.getPurchaseLineData(rowData);
+            this.pdService.origPoLine = angular.copy(rowData);
+            this.pdService.currentPOLine = rowData;
+            if (this.$state.current.name.indexOf('gridview') != -1) {
+                getGridInstance('gridViewContainer').selectRows(rowData, false);
+            }
+        } else {
+            this.pdService.opLineIndex = 0;
+            this.pdService.purchaseData.poNumber = null;
+            this.pdService.purchaseData.releaseNumber = null;
+            this.pdService.purchaseData.poLine = null;
+            //this.pdService.purchaseData.shipmentNumber = null;
+            this.pdService.purchaseData.businessUnit = null;
+            this.pdService.origPoLine = null;
+            this.pdService.currentPOLine = null;
+        }
     }
 
     downloadReport () {
@@ -338,7 +379,7 @@ class PurchasingDetailController extends SupplierManagementController{
                     //  this.pdService.currentPOLine.partNumber
                     //  this.pdService.currentPOLine.partRevision
                     //  this.pdService.currentPOLine.poNumber
-                    //  his.pdService.currentPOLine.poLineNumber
+                    //  his.pdService.currentPOLine.poLine
                     //  this.pdService.currentPOLine.commodityCode
                     //  this.pdService.currentPOLine.supplier
                     //  this.pdService.currentPOLine.siteCode

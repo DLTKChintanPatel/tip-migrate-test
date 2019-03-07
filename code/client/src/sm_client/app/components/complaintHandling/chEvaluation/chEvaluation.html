@@ -205,57 +205,6 @@
     </div>
 </div>
 
-<!--Alllocate/Deallocate Modal  -->
-<div class="modal" id="allocateDeallocate" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-5">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <span>{{vm.vari[0].UNASSIGNED}}</span>
-                                <tipgrid gridcontainer="vm.traceGridContainer" gridconfig="vm.traceGridConfig" results="vm.traceGridData"></tipgrid>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-2" style="padding:40px;text-align: center">
-                        <div class="row" style="margin-bottom:40%">
-                            <div class="col-sm-12">
-                                <button class="btn btn-default" ng-click="vm.moveTraceToAssign()">
-                                    <span class="glyphicon glyphicon-chevron-right"></span>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <button class="btn btn-default" ng-click="vm.moveAssignToTrace()">
-                                    <span class="glyphicon glyphicon-chevron-left"></span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-5">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <span>{{vm.vari[0].ASSIGNED}}</span>
-                                <tipgrid gridcontainer="vm.assignGridContainer" gridconfig="vm.assignGridConfig" results="vm.assignGridData"></tipgrid>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.closeAllocateDeallocate()">{{vm.vari[0].SAVE}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!--CH Letter List-->
 <div class="modal" id="letterList" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
@@ -293,4 +242,5 @@
 <tipalternatepartfindform lang="vm.vari[0]" pagescope="vm"></tipalternatepartfindform>
 <tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
 <tipstandardtextfindform lang="vm.vari[0]" pagescope="vm"></tipstandardtextfindform>
+<tipdefectcodefindform lang="vm.vari[0]" pagescope="vm"></tipdefectcodefindform>
 

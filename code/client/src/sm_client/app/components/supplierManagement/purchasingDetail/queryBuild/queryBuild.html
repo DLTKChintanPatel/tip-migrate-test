@@ -10,7 +10,7 @@
                     {{vm.vari[0].ACTIVE_STATUS}}
                 </label>
                 <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR }}" ng-click="vm.clearFields()"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CLEAR }}</div></button>
-                <button type="submit" class="btn btn-primary" ng-disabled="!vm.pdService.userCanEdit" ng-attr-title="{{vm.vari[0].OK }}"
+                <button type="submit" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}"
                     ng-click="vm.getQueryData()"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].OK }}</div></button>
             </div>
             <div class="col-sm-12">&nbsp;</div>
@@ -20,7 +20,7 @@
                         <label for="poNumberSearch" style="float:right">{{vm.vari[0].PO_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="poNumberSearch" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.poNumberSearch">
+                        <input type="text" class="form-control input-sm" id="poNumberSearch" ng-model="vm.purchaseData.poNumberSearch" capitalize="true">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -28,7 +28,7 @@
                         <label for="releaseNumSearch" style="float:right">{{vm.vari[0].RELEASE_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="releaseNumSearch" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.releaseNumSearch">
+                        <input type="number" step="1" class="form-control input-sm" id="releaseNumSearch" ng-model="vm.purchaseData.releaseNumSearch">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -36,23 +36,28 @@
                         <label for="poLineNumSearch" style="float:right">{{vm.vari[0].PO_LINE_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="poLineNumSearch" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.poLineNumSearch">
+                        <input type="number" step="1" class="form-control input-sm" id="poLineNumSearch" ng-model="vm.purchaseData.poLineNumSearch">
                     </div>
                 </div>
-                <div class="col-sm-12">
+                <!-- <div class="col-sm-12">
                     <div class="col-sm-5">
                         <label for="shipNumSearch" style="float:right">{{vm.vari[0].SHIPMENT_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="shipNumSearch" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.shipNumSearch">
+                        <input type="text" class="form-control input-sm" id="shipNumSearch" ng-model="vm.purchaseData.shipNumSearch">
                     </div>
-                </div>
+                </div> -->
                 <div class="col-sm-12">
                     <div class="col-sm-5">
                         <label for="partNumSearch" style="float:right">{{vm.vari[0].PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="partNumSearch" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.partNumSearch">
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control input-sm" id="partNumSearch" ng-model="vm.purchaseData.partNumSearch" capitalize="true">
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openPartNumberFindForm()">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -60,7 +65,7 @@
                         <label for="altPartNumSearch" style="float:right">{{vm.vari[0].ALT_PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="altPartNumSearch" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.altPartNumSearch">
+                        <input type="text" class="form-control input-sm" id="altPartNumSearch" ng-model="vm.purchaseData.altPartNumSearch" capitalize="true">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -68,7 +73,7 @@
                         <label for="mfgPartNumSearch" style="float:right">{{vm.vari[0].MFG_PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="mfgPartNumSearch" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.mfgPartNumSearch">
+                        <input type="text" class="form-control input-sm" id="mfgPartNumSearch" ng-model="vm.purchaseData.mfgPartNumSearch" capitalize="true">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -76,7 +81,7 @@
                         <label for="supplierPartNumSearch" style="float:right">{{vm.vari[0].SUPPLIER_PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="supplierPartNumSearch" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.supplierPartNumSearch">
+                        <input type="text" class="form-control input-sm" id="supplierPartNumSearch" ng-model="vm.purchaseData.supplierPartNumSearch" capitalize="true">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -84,7 +89,12 @@
                         <label for="supplierSearch" style="float:right">{{vm.vari[0].SUPPLIER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="supplierSearch" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.supplierSearch">
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control input-sm" id="supplierSearch" ng-change="vm.supplierChanged()" ng-model="vm.purchaseData.supplierSearch" capitalize="true">
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openSupplierFindForm()">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -92,7 +102,7 @@
                         <label for="siteCodeSearch" style="float:right">{{vm.vari[0].SITE_CODE}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <select type="text" class="form-control input-sm" id="siteCodeSearch" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.siteCodeSearch"></select>
+                        <select class="form-control input-sm" ng-model="vm.purchaseData.siteCodeSearch"  ng-options="item for item in vm.siteCodeArray" id="siteCodeSearch"></select>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -100,7 +110,12 @@
                         <label for="partFamily" style="float:right">{{vm.vari[0].PART_FAMILY}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="partFamily" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.partFamily">
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control input-sm" id="partFamily" ng-model="vm.purchaseData.partFamily" capitalize="true">
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openPartFamilyFindForm()">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -108,7 +123,12 @@
                         <label for="partCriticalityCode" style="float:right">{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="partCriticalityCode" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.partCriticalityCode">
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control input-sm" id="partCriticalityCode" ng-model="vm.purchaseData.partCriticalityCode" capitalize="true">
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openPartCriticalityFindForm()">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -116,7 +136,12 @@
                         <label for="commodityCode" style="float:right">{{vm.vari[0].COMMODITY_CODE}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="commodityCode" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.commodityCode">
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control input-sm" id="commodityCode" ng-model="vm.purchaseData.commodityCode" capitalize="true">
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openCommodityFindForm()">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -126,7 +151,12 @@
                         <label for="partGroup" style="float:right">{{vm.vari[0].PART_GROUP}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="partGroup" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.partGroup">
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control input-sm" id="partGroup" ng-model="vm.purchaseData.partGroup" capitalize="true">
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openPartGroupFindForm()">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -134,7 +164,7 @@
                         <label for="routeCode" style="float:right">{{vm.vari[0].ROUTE_CODE}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="routeCode" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.routeCode">
+                        <select class="form-control input-sm" id="routeCode" ng-model="vm.purchaseData.routeCode" ng-options="x for x in vm.poLineService.routeCodeList"></select>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -142,7 +172,7 @@
                         <label for="contractHeader" style="float:right">{{vm.vari[0].CONTRACT_HEADER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="contractHeader" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.contractHeader">
+                        <input type="text" class="form-control input-sm" id="contractHeader" ng-model="vm.purchaseData.contractHeader" capitalize="true">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -150,7 +180,7 @@
                         <label for="contractLineItem" style="float:right">{{vm.vari[0].CONTRACT_LINE_ITEM}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="contractLineItem" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.contractLineItem">
+                        <input type="number" step="1" class="form-control input-sm" id="contractLineItem" ng-model="vm.purchaseData.contractLineItem">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -158,7 +188,7 @@
                         <label for="priorityRating" style="float:right">{{vm.vari[0].PRIORITY_RATING}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="priorityRating" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.priorityRating">
+                        <input type="text" class="form-control input-sm" id="priorityRating" ng-model="vm.purchaseData.priorityRating" capitalize="true">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -166,7 +196,7 @@
                         <label for="planningStatus" style="float:right">{{vm.vari[0].PLANNING_STATUS}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="planningStatus" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.planningStatus">
+                        <input type="text" class="form-control input-sm" id="planningStatus" ng-model="vm.purchaseData.planningStatus">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -174,7 +204,7 @@
                         <label for="dateScheduled" style="float:right">{{vm.vari[0].DATE_SCHEDULED}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="date" class="form-control input-sm" id="dateScheduled" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.dateScheduled">
+                        <input type="date" class="form-control input-sm" id="dateScheduled" ng-model="vm.purchaseData.dateScheduled">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -182,7 +212,7 @@
                         <label ng-attr-title="vm.vari[0].PO_LINE_STATUS" class="wrap-lablel" style="float:right">{{vm.vari[0].PO_LINE_STATUS}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <select type="text" class="form-control input-sm" id="poLineStatus" ng-options="key as value for (key, value) in vm.poLineStatus" ng-model="vm.purchaseData.poLineStatus" ng-disabled="!vm.pdService.userCanEdit"></select>
+                        <select type="text" class="form-control input-sm" id="poLineStatus" ng-options="key as value for (key, value) in vm.poLineStatus" ng-model="vm.purchaseData.poLineStatus"></select>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -190,7 +220,7 @@
                         <label for="dateOriginallyPromised" style="float:right">{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="date" class="form-control input-sm" id="dateOriginallyPromised" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.dateOriginallyPromised">
+                        <input type="date" class="form-control input-sm" id="dateOriginallyPromised" ng-model="vm.purchaseData.dateOriginallyPromised">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -198,7 +228,7 @@
                         <label ng-attr-title="{{vm.vari[0].PURCHASE_TYPE}}" class="wrap-lablel" style="float:right">{{vm.vari[0].PURCHASE_TYPE}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <select type="text" class="form-control input-sm" id="purchaseType" ng-options="key as value for (key, value) in vm.purchaseType" ng-model="vm.purchaseData.purchaseType" ng-disabled="!vm.pdService.userCanEdit"></select>
+                        <select type="text" class="form-control input-sm" id="purchaseType" ng-options="key as value for (key, value) in vm.purchaseType" ng-model="vm.purchaseData.purchaseType"></select>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -206,7 +236,7 @@
                         <label for="dateProcessed" style="float:right">{{vm.vari[0].DATE_PROCESSED}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="date" class="form-control input-sm" id="dateProcessed" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.dateProcessed">
+                        <input type="date" class="form-control input-sm" id="dateProcessed" ng-model="vm.purchaseData.dateProcessed">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -214,7 +244,7 @@
                         <label for="dateMRPNeeded" style="float:right">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="date" class="form-control input-sm" id="dateMRPNeeded" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.dateMRPNeeded">
+                        <input type="date" class="form-control input-sm" id="dateMRPNeeded" ng-model="vm.purchaseData.dateMRPNeeded">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -222,9 +252,7 @@
                         <label for="transactionStatus" style="float:right">{{vm.vari[0].TRANSACTION_STATUS}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <select type="text" class="form-control input-sm" id="transactionStatus" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.transactionStatus">
-                                
-                    </select>
+                        <select type="text" class="form-control input-sm" id="transactionStatus" ng-options="key as value for (key, value) in vm.transactionStatusMap" ng-model="vm.purchaseData.transactionStatus"></select>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -235,7 +263,7 @@
                         <div id="inspectionRequired" 
                             dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" 
                             placeholder="" 
-                            ng-disabled="!vm.pdService.userCanEdit" 
+                            
                             ng-model="vm.purchaseData.inspectionRequired">
                         </div>
                     </div>
@@ -246,3 +274,10 @@
     </div>
 
 </div>
+
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
+<tipcommodityfindform lang='vm.vari[0]' pagescope="vm"></tipcommodityfindform>
+<tippartfamilyfindform lang="vm.vari[0]" pagescope="vm"></tippartfamilyfindform>
+<tippartgroupfindform lang="vm.vari[0]" pagescope="vm"></tippartgroupfindform>
+<tippartcriticalityfindform lang="vm.vari[0]" pagescope="vm"></tippartcriticalityfindform>

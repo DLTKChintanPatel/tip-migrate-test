@@ -1,4 +1,4 @@
-// LINT_TAG CDBAE6D2EC16891E3C7205DF97B58EF518C39318B81411B8D88DA4DEC01AB0D4
+// LINT_TAG 39F06B4297384F972C0364E5F814B9BFF1B82DD3CCDFF7BFEDF9E0112F93F4CC
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -7,6 +7,7 @@ import { getGridInstance } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
+import { openDefectCodeFindForm } from '../../common/defectCodeFindForm/defectCodeFindForm.controller';
 
 
 class ChEvaluationController extends ComplaintHandlingController {
@@ -60,7 +61,6 @@ class ChEvaluationController extends ComplaintHandlingController {
         this.userClickedOkayForChDescWarning = [];
         this.userClickedOkayForEventProblemWarning = [];
         this.defaultContacts = [];
-        this.traceGridData = [];
         this.assignGridData = [];
         this.internalUser = this.userData.restrictSupplier ? false : true;
         this.textLoadedSet = new Set();
@@ -115,10 +115,10 @@ class ChEvaluationController extends ComplaintHandlingController {
 
         $scope.$on( 'CH_RECORD_SAVE', () => {
             // this.saveCustomElementsData(this.chEvaluation.chLetter);  //TODO
-            //this.validateChEvaluationData().then( () => {
+            // this.validateChEvaluationData().then( () => {   //Uncommented in current commit
                 this.saveData();
-            //}, () => {
-            //} );
+            // }, () => {
+            // } );
         } );
 
         $scope.$on( 'CH_RECORD_PROCESS', () => {
@@ -142,6 +142,14 @@ class ChEvaluationController extends ComplaintHandlingController {
         if( self.vari ) {
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();
         }
+
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            if (self.domain.isChUpdating) {
+                event.preventDefault();
+                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                angular.element( '#warningMessChDiscrep' ).modal( 'show' );
+            }
+        });
     }
 
     loadData ( self ) {
@@ -346,7 +354,7 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "elementType":    "number",
                 "displayLabelID": "QUANTITY",
                 "isVisible":      true,
-                "isReadOnly":     false,
+                "isReadOnly":     true,
                 "dataSourceName": "chEvaluation",
                 "bindValue":      "lineQty",
                 "drawRedBorder":  false,
@@ -420,7 +428,7 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "chEvaluation",
-                "dropdownselection": "complaintCodeList",
+                "dropdownselection": "costWorkTypeList",
                 "bindValue":         "costWorkType",
                 "codePropertyName":  "costWorkType",
                 "descriptionPropertyName":  "costWorkTypeDesc",
@@ -572,10 +580,7 @@ class ChEvaluationController extends ComplaintHandlingController {
     populateCodes () {
         if ( !super.objectIsEmpty( this.chEvaluation ) ) {
             this.chEvaluation.complaintCodeList = this.chData.complaintCodes;
-            this.chEvaluation.environmentList = this.chData.environmentCodes;
-            this.chEvaluation.productGroupList = this.chData.productGroups;
-            this.chEvaluation.productSubGroupList = this.chData.productSubGroups;
-            this.chEvaluation.eventLocationList = this.chData.eventLocations;
+            this.chEvaluation.costWorkTypeList = this.chData.chCostWorkType;
         }
     }
 
@@ -621,31 +626,13 @@ class ChEvaluationController extends ComplaintHandlingController {
             this.setElementState("complaintCode", "F", this.chType.complaintValidate, false);
             this.setElementState("costWorkType", "F", "O", this.chType.forceCostWorkType);
             this.setElementState("defectCode", "F", "O", this.chType.reqDefectCode);
-            this.setElementState("lineQty", "F", "O", this.chType.forceLotQty);
             this.setElementState("returnAuthNumber", "F", "O", this.chType.reqRmaNumber);
-        //     this.setElementState("deviceType", "F", "O", this.chType.reqDeviceType);
-        //     this.setElementState("productModelNum", "F", "O", this.chType.reqModelNumber);
-        //     this.setElementState("lotNumber", "F", "O", this.chType.reqLotCode);
-        //     this.setElementState("customerQarNumber", "F", "O", this.chType.reqCustQarNumber);
-        //     this.setElementState("value", "F", "O", this.chType.reqValue);
-        //     this.setElementState("locateCode", "F", this.chType.locationValidate, "F");
-        //     this.setElementState("contract", "F", this.chType.contractValidate, "F");
-        //     this.setElementState("project", "F", this.chType.projectValidate, "F");
-        //     this.setElementState("workOrder", "F", this.chType.woValidate, "F");
-        //     this.setElementState("partNumber", "F", this.chType.pnValidate, "F");
-        //     this.setElementState("workSupervisor", "F", this.chType.workSupervisorValidate, "F");
-        //     this.setElementState("manufactureSite", "F", this.chType.manSiteValidate, "F");
-        //     this.setElementState("programCode", "F", this.chType.programValidate, "F");
-        // // // user can't edit Qty if it's traceable, they need to use allocate/deallocate screen
-        // // // however a line qty is ALWAYS required
-        //     if( this.chRecord ) {
-
-        //         this.isChNonTraceable = this.chRecord.chSerials == 'F';
-        //         let lineQtyReadOnly = this.isChNonTraceable == false ? "T" : "F";
-        //         this.setElementState("lineQty", lineQtyReadOnly, "O", "F");
-        //         // this.lookUpUIElementById.lineQty.isRequired = true;
-        //         this.setElementState("eventProblemDescription", "F", "O", (this.chType.reqEventDescription == "P") ? "T" : "F", "F");
-        //    }
+            if( this.chRecord ) {
+                this.isChNonTraceable = this.chRecord.chSerials == 'F';
+                let ncFieldsVisible = this.isChNonTraceable == false ? "O" : "D";
+                this.setElementState("ncsn", "F", ncFieldsVisible, "F");
+                this.setElementState("ncStatus", "F", ncFieldsVisible, "F");
+           }
         } else {
             setTimeout(() => this.enableDisableFields());
         }
@@ -664,17 +651,7 @@ class ChEvaluationController extends ComplaintHandlingController {
         self.chType.complaintValidate = self.lookUpUIElementById.complaintCode.validationType;
         self.chType.forceCostWorkType = self.lookUpUIElementById.defectCode.validationType;
         self.chType.reqDefectCode = self.lookUpUIElementById.defectCode.forceRequired ? "T" : "F";
-        self.chType.forceLotQty = self.lookUpUIElementById.lineQty.forceRequired ? "T" : "F";
         self.chType.reqRmaNumber = self.lookUpUIElementById.returnAuthNumber.forceRequired ? "T" : "F";
-        // self.chType.forceDefectQty = self.lookUpUIElementById.defectQty.forceRequired? "T" : "F";
-        // self.chType.defLocValidate = self.lookUpUIElementById.defectLocation.validationType;
-        // self.chType.lockDefLocFld = self.lookUpUIElementById.defectLocation.isLocked? "T" : "F";
-        // self.chType.dispPnValidate = self.lookUpUIElementById.dispPn.validationType;
-        // self.chType.lockDispPnFld = self.lookUpUIElementById.dispPn.isLocked? "T" : "F";
-        // self.chType.dispSnValidate = self.lookUpUIElementById.dispPnSn.validationType;
-        // self.chType.lockDispSnFld = self.lookUpUIElementById.dispPnSn.isLocked? "T" : "F";
-        // self.chType.dispRefDesigValidate = self.lookUpUIElementById.referenceDesignator.validationType;
-        // self.chType.forceReferenceDesig = self.lookUpUIElementById.referenceDesignator.forceRequired? "T" : "F";
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -869,22 +846,30 @@ class ChEvaluationController extends ComplaintHandlingController {
         if ( index < this.chData.chEvaluation.length ) {
             this.scope.currentNumber = index;
             this.chEvaluation = this.getChEvaluation( index );
-            if ( this.isRequired( "locateCode", this.chEvaluation.locateCode, this.vari[0].ENTER_VALID_LOCATION_CODE ) ) {
+            if ( this.isRequired( "costWorkType", this.chEvaluation.costWorkType, this.vari[0].ENTER_VALID_COST_WORK_TYPE ) ) {
                 // this.checkModifyChEvaluation();
                 deferred.reject( "chEvaluation validation failed" );
                 return;
             }
-
-            // if ( this.lookUpUIElementById.lineQty.isRequired && this.chRecord.chQtyCh < this.chEvaluation.lineQty) {
-            //     this.lookUpUIElementById.lineQty.drawRedBorder = true;
-            //     this.warningMessage = this.vari[0].CH_PRODUCT_LETTER_QTY_GREATER_THAN_LOT + ": " + this.chEvaluation.chLetter;
-            //     this.focusId = "lineQty";
-            //     angular.element( '#warningMessChDiscrep' ).modal( 'show' );
-            //     // this.checkModifyChEvaluation();    //TODO
-            //     this.checkViewUpdate();
-            //     deferred.reject( "chEvaluation validation failed" );
-            //     return;
-            // }
+            if ( this.isRequired( "returnAuthNumber", this.chEvaluation.returnAuthNumber, this.vari[0].ENTER_VALID_RMA_NUMBER ) ) {
+                // this.checkModifyChEvaluation();
+                deferred.reject( "chEvaluation validation failed" );
+                return;
+            }
+            if ( this.isRequired( "defectCode", this.chEvaluation.defectCode, this.vari[0].ENTER_VALID_DEFECT_CODE ) ) {
+                // this.checkModifyChProductComplaint();
+                deferred.reject( "chEvaluation validation failed" );
+                return;
+            }
+            if ( this.chEvaluation.complaintValid == "F" && this.isNullOrEmpty(this.chEvaluation.commentsText) ) {
+                // this.checkModifyChEvaluation();
+                this.warningMessage = this.vari[0].ENTER_COMMENT_TO_PROCEED_WITHOUT_VERIFY + ": " + this.chEvaluation.chLetter;
+                this.focusId = "commentsText";
+                angular.element( '#warningMessChDiscrep' ).modal( 'show' );
+                this.checkViewUpdate();
+                deferred.reject( "chEvaluation validation failed" );
+                return;
+            }
 
             if ( this.isRequired( "commentsText", this.chEvaluation.commentsText, this.vari[0].CH_DESC_REQUIRED ) ) {
                 deferred.reject( "chEvaluation validation failed" );
@@ -1219,17 +1204,14 @@ class ChEvaluationController extends ComplaintHandlingController {
         $log.info ( 'changeState from ' + this.chRecord.chStatus );
         if ( this.chRecord.chStatus == 'WE' ) {
             // this.$state.go('app.complainthandling.chcausecorrectiveaction');
-            super.navigateToPage( 'chwaitingevaluation' );
+            super.navigateToPage( 'chevaluation' );
         } else if ( this.chRecord.chStatus == 'WCA' ) {
             // this.$state.go('app.complainthandling.chcausecorrectiveaction');
             super.navigateToPage( 'chcausecorrectiveaction' );
         } else if ( this.chRecord.chStatus == 'WA' ) {
             // this.$state.go('app.complainthandling.chevaluation', {}, {reload: true});
-            super.navigateToPage( 'chevaluation', {}, true );
-        } else if ( this.chRecord.chStatus == 'WA' ) {
-            // this.$state.go('app.complainthandling.chevaluation', {}, {reload: true});
-            super.navigateToPage( 'chevaluation', {}, true );
-        } else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS' ) {
+            super.navigateToPage( 'chapprovals', {}, true );
+        }  else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS' ) {
             // this.$state.go('app.complainthandling.chclosure');
             super.navigateToPage( 'chclosure' );
         }
@@ -1255,8 +1237,8 @@ class ChEvaluationController extends ComplaintHandlingController {
                     // this.checkModifyChEvaluation();    //TODO - Need to implement
                     this.getAllocatedBasedOnLetterForEvaluation();
                 } );
-            //}, () => {
-            //} );
+            // }, () => {
+            // } );
         }
     }
 
@@ -1563,9 +1545,6 @@ class ChEvaluationController extends ComplaintHandlingController {
                                 case "VD":
                                     this.canEditWithoutReverse = false;
                                     break;
-                                case "CLS":
-                                    this.canEditWithoutReverse = ( this.chPwAdmin.alwEditWoRevCls == 'T' ) ? true : false;
-                                    break;
                                 default:
                                     this.canEditWithoutReverse = ( this.chPwAdmin.alwEditWoRev == 'T' ) ? true : false;
                             }
@@ -1685,79 +1664,8 @@ class ChEvaluationController extends ComplaintHandlingController {
         return gridConfig;
     }
 
-    /* Assign grid */
-    getAssignGridConfig () {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.chEvaluationService.getAssignGridColumns( this.vari[0] );
-        gridConfig.height = 200;
-        gridConfig.scrolling = {
-            "mode": 'infinite'
-        };
-        gridConfig.selection = {
-            "mode": 'multiple'
-        };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClickForAssign', e );
-            this.setDataToGlobalVar( e );
-        };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-            this.setDataToGlobalVar( e );
-            // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
-            //     this.getStandardTextMemo(e.selectedRowsData[0]);
-            // }
-        };
-
-        gridConfig.showBorders = true;
-
-        return gridConfig;
-    }
-
-    setDataToGlobalVar ( e ) {
-        this.moveData = e.component.getSelectedRowsData();
-        this.eventObjFor = e;
-    }
-
-
-    loadAllocateDeallocateTrace ( chSerialMasterListBasedOnLetterForTrace ) {
-        this.traceGridData = [];
-        if ( chSerialMasterListBasedOnLetterForTrace ) {
-            for ( var i = 0; i < chSerialMasterListBasedOnLetterForTrace.length; i++ ) {
-                let element = {
-                    "chsn":         chSerialMasterListBasedOnLetterForTrace[i].chsn,
-                    "chLetter":     this.chEvaluation.chLetter,
-                    "sn": chSerialMasterListBasedOnLetterForTrace[i].sn,
-                    "storedUid":      chSerialMasterListBasedOnLetterForTrace[i].storedUid,
-                    "rawUid":     chSerialMasterListBasedOnLetterForTrace[i].rawUid,
-                    "concatenatedUid":     chSerialMasterListBasedOnLetterForTrace[i].concatenatedUid,
-                    "businessUnit": chSerialMasterListBasedOnLetterForTrace[i].businessUnit
-                };
-                this.traceGridData.push( element );
-            }
-        }
-    }
-
-    loadAllocateDeallocateAssign ( chSerialMasterListBasedOnLetterForAssign ) {
-        this.assignGridData = [];
-        if ( chSerialMasterListBasedOnLetterForAssign ) {
-            for ( var i = 0; i < chSerialMasterListBasedOnLetterForAssign.length; i++ ) {
-                let element = {
-                    "chsn":         chSerialMasterListBasedOnLetterForAssign[i].chsn,
-                    "chLetter":     this.chEvaluation.chLetter,
-                    "sn": chSerialMasterListBasedOnLetterForAssign[i].sn,
-                    "storedUid":      chSerialMasterListBasedOnLetterForAssign[i].storedUid,
-                    "rawUid":     chSerialMasterListBasedOnLetterForAssign[i].rawUid,
-                    "concatenatedUid":     chSerialMasterListBasedOnLetterForAssign[i].concatenatedUid,
-                    "businessUnit": chSerialMasterListBasedOnLetterForAssign[i].businessUnit
-                };
-                this.assignGridData.push( element );
-            }
-        }
-        this.serialAssignGridData = this.assignGridData;
-    }
-
     getAllocatedBasedOnLetterForEvaluation ( notUpdateViews ) {
-        if ( this.chRecord.chSerials == 'T' || this.chRecord.chLotControlled == 'T' ) {
+        if ( this.chRecord.chSerials == 'T' ) {
             let self = this;
             let params = {
                 "chsn":         this.chRecord.chsn,
@@ -1769,20 +1677,8 @@ class ChEvaluationController extends ComplaintHandlingController {
                     if ( data.message ) {
 
                     } else {
-                        if ( data.chSerialMasterList || data.chSerialMasterForUnassigned ) {
-                            self.chSerialMasterListBasedOnLetterForAssign = data.chSerialMasterList;
-                            self.chSerialMasterListBasedOnLetterForTrace = data.chSerialMasterForUnassigned;
-                            this.autoAssignSerial = false;
-                            if(self.chSerialMasterListBasedOnLetterForTrace.length == 1 && self.chSerialMasterListBasedOnLetterForAssign.length == 0){
-                                this.moveData = self.chSerialMasterListBasedOnLetterForTrace;
-                                this.moveData[0].chLetter = "A";
-                                this.autoAssignSerial = true;
-                                this.insertChSerialProduct ( this.moveData );
-                                self.chSerialMasterListBasedOnLetterForAssign = self.chSerialMasterListBasedOnLetterForTrace;
-                                self.chSerialMasterListBasedOnLetterForTrace = [];
-                            }
-                            self.loadAllocateDeallocateAssign( self.chSerialMasterListBasedOnLetterForAssign );
-                            self.loadAllocateDeallocateTrace( self.chSerialMasterListBasedOnLetterForTrace );
+                        if ( data.chSerialEvaluationList ) {
+                            self.serialAssignGridData = data.chSerialEvaluationList;
                         }
                     }
                     self.dataLoading = true;
@@ -1980,7 +1876,7 @@ class ChEvaluationController extends ComplaintHandlingController {
         let params = {
             chsn: this.chRecord.chsn,
             businessUnit: this.userData.businessUnit,
-            status: 'NEW'
+            status: 'WE'
         };
         this.chEvaluationService.getChLetterList(params).then(data => {
             if (data.message) {
@@ -2005,6 +1901,18 @@ class ChEvaluationController extends ComplaintHandlingController {
             this.chEvaluation.commentsText = memo;
         }
         this.updateCommentsText();
+    }
+
+    openDefectFindFindForm() {
+        angular.element('#defectCodeFindForm').modal('show');
+        let findFormParams = {};
+        findFormParams.moduleType = "CH";
+        openDefectCodeFindForm(this, findFormParams);
+    }
+
+    defectCodeFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#defectCodeFindForm' ).modal( 'hide' );
+        this.chEvaluation.defectCode = selectedRow[0].defectCode;
     }
 
 }

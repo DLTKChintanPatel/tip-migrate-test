@@ -1,4 +1,4 @@
-// LINT_TAG 164E45E39344B6460C65A84497B9F4FEC885E9F6D8C16A825C407A10484A3B57
+// LINT_TAG BB22E2C8E236BAB25298A49C0782B5F47A6A453F5CBF71B28F6643D83D4B4148
 'use strict';
 import $log from 'hlog';
 
@@ -22,7 +22,7 @@ class PurchasingDetailService {
         this.routeCodeList = [];
         this.unprocessedMassUpdateMessage = "";
         this.listLoaded = false;
-        
+        this.currentlyActive = true;
         this.multipleSelection = false;
         this.getRiSetupData();
     }
@@ -242,7 +242,7 @@ class PurchasingDetailService {
         //Main Page Variables
         this.purchaseData.poNumber = "";
         this.purchaseData.releaseNumber = "";
-        this.purchaseData.poLineNumber = "";
+        this.purchaseData.poLine = "";
         //this.purchaseData.shipmentNumber = "";
         this.purchaseData.businessUnit = "";
 
@@ -276,6 +276,33 @@ class PurchasingDetailService {
         this.purchaseData.dateMrpNeeded = null;
     }
 
+    dateToFrmtDate(dateObj) {
+        if ( dateObj ) {
+            let date = new Date( dateObj );
+            let str = "" + ( date.getMonth() + 1 );
+            let pad = "00";
+            let month = pad.substring( 0, pad.length - str.length ) + str;
+            str = "" + date.getDate();
+            let day = pad.substring( 0, pad.length - str.length ) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring( 0, pad.length - str.length ) + str;
+            pad = "00";
+            str = "" + date.getHours();
+            let hours = pad.substring( 0, pad.length - str.length ) + str;
+            str = "" + date.getMinutes();
+            let minutes = pad.substring( 0, pad.length - str.length ) + str;
+            str = "" + date.getSeconds();
+            let seconds = pad.substring( 0, pad.length - str.length ) + str;
+            let amOrPm = hours >= 12 ? ' pm' : ' am';
+
+            let frmtDate = ( month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
+            return frmtDate;
+        } else {
+            return null;
+        }
+    }
+
     mapToQueryFields() {
         let params = this.getParamBase();
 
@@ -294,9 +321,9 @@ class PurchasingDetailService {
         params.commodityCode = this.purchaseData.commodityCode;
         params.partGroup = this.purchaseData.partGroup;
         params.routeCode = this.purchaseData.routeCode;
-        params.dateScheduled = this.purchaseData.dateScheduled;
-        params.dateOriginallyPromised = this.purchaseData.dateOriginallyPromised;
-        params.dateProcessed = this.frmtDateToDate(this.purchaseData.dateProcessed, true);
+        params.dateScheduled = this.purchaseData.dateScheduled ? this.dateToFrmtDate(this.purchaseData.dateScheduled) : null;
+        params.dateOriginallyPromised = this.purchaseData.dateOriginallyPromised ? this.dateToFrmtDate(this.purchaseData.dateOriginallyPromised) : null;
+        params.dateProcessed = this.purchaseData.dateProcessed ? this.dateToFrmtDate(this.purchaseData.dateProcessed) : null;
         params.poLineStatus = this.purchaseData.poLineStatus;
         params.inspRequired = this.BooleanToTF(this.purchaseData.inspectionRequired);
         params.planningStatus = this.purchaseData.planningStatus;
@@ -307,7 +334,7 @@ class PurchasingDetailService {
         params.transactionStatus = this.purchaseData.transactionStatus;
         params.releaseNumber = this.purchaseData.releaseNumSearch;
         //params.shipmentNumber = this.purchaseData.shipNumSearch;
-        params.dateMrpNeeded = this.purchaseData.dateMrpNeeded;
+        params.dateMrpNeeded = this.purchaseData.dateMrpNeeded ? this.dateToFrmtDate(this.purchaseData.dateMrpNeeded) : null;
 
         return params;
     }
@@ -618,6 +645,7 @@ class PurchasingDetailService {
         if (!this.purchaseData.activeStatus) {
             activeStatus = 'I';
         }
+        this.currentlyActive = this.purchaseData.activeStatus;
         return {
             "loginId": userData.loginId,
             "businessUnit": userData.businessUnit,
