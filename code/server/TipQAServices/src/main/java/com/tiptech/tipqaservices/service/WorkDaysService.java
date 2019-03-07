@@ -1,4 +1,4 @@
-// LINT_TAG 91EB1BCD39F39C193EB427886CF8F28AB680DEA17F58BC939F25F5DFC48623F6
+// LINT_TAG B7F64B914E4D3A73F57470C5EA09DEEBD4A1DA774A0CDBEEDE220F9A8E48DBCA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -41,9 +41,6 @@ public class WorkDaysService {
     final static Logger logger = LogManager.getLogger(WorkDaysService.class);
     
     @Autowired
-    private BusinessUnitService businessUnitService;
-    
-    @Autowired
     private GWorkDaysDAO gWorkDaysDAO;
     
     @Autowired
@@ -55,9 +52,7 @@ public class WorkDaysService {
         
         Session session = sessionFactory.getCurrentSession();
         
-        List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
-        
-        List<GWorkDays> list = gWorkDaysDAO.getWorkDaysList(session, buList, req.getRangeStart(), req.getRangeEnd());
+        List<GWorkDays> list = gWorkDaysDAO.getWorkDaysList(session, req.getBusinessUnit(), req.getRangeStart(), req.getRangeEnd());
         
         response.setRecords(list);
         

@@ -1,4 +1,4 @@
-// LINT_TAG 65CF763A0F3696CFDB89DE1CC6AA02BD902E48BF262C15891C0C8759A10DE719
+// LINT_TAG C4B349C1B738AA104CE853D09C8D08F5794412557D248A72EB4E59D91AA89D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,7 +37,7 @@ public class NcSQMListDTO {
     private String ncPo;
     private Long ncLn;
     private long ncsn;
-    private long ncTypeRev;
+    private Long ncTypeRev;
     private Boolean isNcViewOnly;
     private String ncWhoResp;
     private Long releaseNum;
@@ -202,11 +202,11 @@ public class NcSQMListDTO {
         this.ncsn = ncsn;
     }
 
-    public long getNcTypeRev() {
+    public Long getNcTypeRev() {
         return ncTypeRev;
     }
 
-    public void setNcTypeRev(long ncTypeRev) {
+    public void setNcTypeRev(Long ncTypeRev) {
         this.ncTypeRev = ncTypeRev;
     }
 
