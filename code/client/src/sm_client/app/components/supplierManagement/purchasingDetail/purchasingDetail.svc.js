@@ -1,4 +1,4 @@
-// LINT_TAG 5DBA04D58BA3D596CFE8754487AE4F030CC83503207DE2D92DA9D58C4D9CA8B1
+// LINT_TAG BB22E2C8E236BAB25298A49C0782B5F47A6A453F5CBF71B28F6643D83D4B4148
 'use strict';
 import $log from 'hlog';
 
@@ -22,7 +22,7 @@ class PurchasingDetailService {
         this.routeCodeList = [];
         this.unprocessedMassUpdateMessage = "";
         this.listLoaded = false;
-        
+        this.currentlyActive = true;
         this.multipleSelection = false;
         this.getRiSetupData();
     }
@@ -242,7 +242,7 @@ class PurchasingDetailService {
         //Main Page Variables
         this.purchaseData.poNumber = "";
         this.purchaseData.releaseNumber = "";
-        this.purchaseData.poLineNumber = "";
+        this.purchaseData.poLine = "";
         //this.purchaseData.shipmentNumber = "";
         this.purchaseData.businessUnit = "";
 
@@ -645,6 +645,7 @@ class PurchasingDetailService {
         if (!this.purchaseData.activeStatus) {
             activeStatus = 'I';
         }
+        this.currentlyActive = this.purchaseData.activeStatus;
         return {
             "loginId": userData.loginId,
             "businessUnit": userData.businessUnit,
