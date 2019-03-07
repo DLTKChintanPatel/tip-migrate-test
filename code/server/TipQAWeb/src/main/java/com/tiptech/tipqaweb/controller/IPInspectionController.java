@@ -47,6 +47,8 @@ import com.tiptech.tipqaservices.dto.IPSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCommonCriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaDetailDropDownInfoResponseDTO;
+import com.tiptech.tipqaservices.dto.IpRecordListResponseDTO;
+import com.tiptech.tipqaservices.dto.IpRecordsByDpmSnRequestDTO;
 import com.tiptech.tipqaservices.dto.IpReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpSetupDTO;
 import com.tiptech.tipqaservices.dto.IpSpecificCriteriaResponseDTO;
@@ -892,6 +894,25 @@ public class IPInspectionController {
             logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
             th.printStackTrace();
             response = new IPInspectionResponseDTO();
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sn/getIpRecordsByDpmSn", method = RequestMethod.PUT)
+    public IpRecordListResponseDTO getInspectionRecordsByDpmSn(@RequestBody IpRecordsByDpmSnRequestDTO req) {
+        IpRecordListResponseDTO response;
+        try {
+            if (req != null && req.validate()) {
+                response = inspectionService.getIpRecordsList(req);
+            } else {
+                throw new Exception( "ipMaintenanceSave has no request parameters." );
+            }
+        } catch (Throwable th) {
+            logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
+            th.printStackTrace();
+            response = new IpRecordListResponseDTO();
             response.setMessage(th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

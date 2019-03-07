@@ -2,6 +2,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GDpmResultsDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.OperationCustomPopupDAO;
@@ -26,6 +27,8 @@ import com.tiptech.tipqadatamodel.dto.OpenNcSnListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnRefDesignatorDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierSiteDTO;
+import com.tiptech.tipqadatamodel.dto.ViewDpmResultsQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ViewDpmResultsResponse;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMRequestDTO;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMResponseDTO;
 import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMRequestDTO;
@@ -46,6 +49,7 @@ import com.tiptech.tipqaservices.dto.SupplierFromReceiverRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.ViewDPMResultsQueryRequestDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -111,6 +115,12 @@ public class TestInspectService {
 
     @Autowired
     private SecurityDAO securityDAO;
+    
+    @Autowired
+    private ExportLicenseService exportLicenseSvc;
+        
+    @Autowired
+    private GDpmResultsDAO gDpmResultsDAO;
     
     @Autowired
     private UserInfo userInfo;
@@ -444,4 +454,20 @@ public class TestInspectService {
         response.setSnPwadmin( pwadmin );
         return response;
     }    
+    
+    public ViewDpmResultsQueryResponseDTO getViewDpmResultsQueryResult(ViewDPMResultsQueryRequestDTO request) throws Exception {
+        ViewDpmResultsQueryResponseDTO response = null;
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response = gDpmResultsDAO.getDpmResultList(buList, request.getPartNumber(), request.getPartGrp(), request.getOperationCode(), request.getOpportunities(), request.getDefects(), request.getOnePointDpm(), request.getThreePointDpm(), request.getDateCalculatedFrom(), request.getDateCalculatedTo(), request.getAppliesToAll(), request.getAppliesToIp(), request.getAppliesToSn());
+        List<ViewDpmResultsResponse> viewDpmResultsList = new ArrayList<>();
+        if(response != null && response.getViewDpmResultsList() != null){
+            for ( ViewDpmResultsResponse record : response.getViewDpmResultsList() ) {
+                if ( !exportLicenseSvc.exportRestricted( record.getPartNumber(), record.getCountryCode(), Boolean.TRUE ) ) {
+                    viewDpmResultsList.add( record );
+                }
+            }
+        }
+        response.setViewDpmResultsList(viewDpmResultsList);
+        return response;
+    }  
 }

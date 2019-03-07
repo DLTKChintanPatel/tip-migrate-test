@@ -12,17 +12,17 @@ import java.util.Date;
 public class GDpmResults  extends DomainBase {
 
 
-     private long GDpmResultsPk;
-     private long dpmSn;
-     private String partNumber;
-     private String operationCode;
-     private Date calcDate;
-     private BigDecimal opportunityQty;
-     private BigDecimal defectQty;
-     private BigDecimal dpm1;
-     private BigDecimal dpm3;
-     private String appliesTo;
-     private String businessUnit;
+     protected long GDpmResultsPk;
+     protected long dpmSn;
+     protected String partNumber;
+     protected String operationCode;
+     protected Date calcDate;
+     protected BigDecimal opportunityQty;
+     protected BigDecimal defectQty;
+     protected BigDecimal dpm1;
+     protected BigDecimal dpm3;
+     protected String appliesTo;
+     protected String businessUnit;
 
     public GDpmResults() {
     }

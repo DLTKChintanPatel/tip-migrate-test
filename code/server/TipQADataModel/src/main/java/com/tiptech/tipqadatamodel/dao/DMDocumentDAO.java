@@ -1,4 +1,4 @@
-// LINT_TAG 2275AEF3E2C6BBDC9EC177C3DEC05950B27BE4E9DFEAD32087BD29B6BFB5340B
+// LINT_TAG 755F6E083627FDD6DC0E163115DC131C84FC47C32EF9F39C0204A57E243DDBF6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1070,6 +1070,16 @@ public class DMDocumentDAO extends BaseDAO {
         }
     }
     
+    public void deleteDmDocumentToKeywordRelations(long dmsn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder();
+        sql.append(" DELETE FROM DM_DOCUMENT_TO_KEYWORD WHERE DMSN = :dmsn AND BUSINESS_UNIT = :businessUnit ");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("dmsn", dmsn);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+    }
+    
     public boolean saveOrUpdateDmDocumentToKeyword(DmDocumentToKeyword dmDocumentToKeyword) throws Throwable {
         Transaction tx = null;
         try (Session session = sessionFactory.openSession()) {
@@ -1337,7 +1347,9 @@ public List<String> getPartsByDoc(long dmsn, String busUnit) {
             response = new ArrayList<>();
         }
         return response;
-    } public List<DmAging> getDmDocumentActionList ( String businessUnit, long dmsn) {
+    } 
+
+public List<DmAging> getDmDocumentActionList ( String businessUnit, long dmsn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria( DmAging.class );
         ca.add( Restrictions.in( "businessUnit", businessUnit ) );
@@ -1885,7 +1897,7 @@ public List<String> getPartsByDoc(long dmsn, String busUnit) {
         ca.add( Restrictions.eq( "dmTypeCode", dmTypeCode ) );
         List<DmTypeToCatRel> result = ca.list();
         return result;
-    }
+}
     
     public List<DmChildDocsResponseDTO> getDmChildDocsForRelList(long dmsn, String BusinessUnit, Boolean linkedPc) {
 
@@ -1906,8 +1918,8 @@ public List<String> getPartsByDoc(long dmsn, String busUnit) {
         }
         
         sql.append("and (chd.BUSINESS_UNIT=:BU)\n"
-                + "and chd.child_use_group = \n"
                 + "and CHD.OWNED_BY_PARENT = 'T'"
+                + "and chd.child_use_group = \n"
                 + "  (select max(child_use_group) \n"
                 + "  from DM_CHILD_DOCS x \n"
                 + "  where x.dmsn = doc.dmsn\n"
@@ -1925,6 +1937,23 @@ public List<String> getPartsByDoc(long dmsn, String busUnit) {
             result.add(record);
         }
         return result;
+    }
+    
+    public void clearDmNotifications ( Session session, String businessUnit, Long dmsn ) {
+
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( " DELETE FROM DM_NOTIFICATIONS \n" );
+        sb.append( " WHERE DM_NOTIFICATIONS.DMSN = :DMSN AND \n" );
+        sb.append( " DM_NOTIFICATIONS.BUSINESS_UNIT = :BUSINESS_UNIT" );
+
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
+        SQLQuery query = session.createSQLQuery( sb.toString() );
+        query.addEntity( DmDocument.class );
+        query.setParameter( "BUSINESS_UNIT", businessUnit );
+        query.setParameter( "DMSN", dmsn );
+        query.executeUpdate();
     }
     
 }

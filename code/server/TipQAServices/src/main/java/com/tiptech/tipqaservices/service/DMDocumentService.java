@@ -1,4 +1,4 @@
-// LINT_TAG 4FC2B41DAED11B4F733A614DFE5E16DAFA3402B681C1DF80B91B00FEE7D596BD
+// LINT_TAG 240E7B6FE3C2167FEE5328FD2077E7C5AAEC2E619A4D677F458973DB8BDCE313
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -92,6 +92,7 @@ import com.tiptech.tipqaservices.dto.DMVoidDocumentRequestDTO;
 import com.tiptech.tipqaservices.dto.DmApprResponseListDTO;
 import com.tiptech.tipqaservices.dto.DmApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.DmDcoumentManagementResponseDTO;
+import com.tiptech.tipqaservices.dto.DmDocumentCheckInOutRequestDTO;
 import com.tiptech.tipqaservices.dto.DmDocumentNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.DmNotificationsListResponseDTO;
 import com.tiptech.tipqaservices.dto.DmSortApprovalRequestDTO;
@@ -665,11 +666,19 @@ public class DMDocumentService {
     }
      
     public void saveOrUpdateDmDocumentToKeyword(DmDocumentManagementRequestDTO req) throws Exception, Throwable { 
+        if(req.isKeywordsUpdated()) {
         //remove old keyword List
+            dmDocumentDAO.deleteDmDocumentToKeywordRelations(req.getDmsn(), req.getBusinessUnit());
+            //Add new records
+            if(req.getDmDocumentToKeywordList() != null) {
         for(DmDocumentToKeyword dmDocToKeyword : req.getDmDocumentToKeywordList()){
-            dmDocToKeyword.setDmsn(req.getDmsn());
-            dmDocToKeyword.setBusinessUnit(req.getBusinessUnit());
-            dmDocumentDAO.saveOrUpdateDmDocumentToKeyword(dmDocToKeyword); 
+                    DmDocumentToKeyword recordToSave = new DmDocumentToKeyword();
+                    recordToSave.setKeyword(dmDocToKeyword.getKeyword());
+                    recordToSave.setDmsn(req.getDmsn());
+                    recordToSave.setBusinessUnit(req.getBusinessUnit());
+                    dmDocumentDAO.saveOrUpdateDmDocumentToKeyword(recordToSave); 
+        }
+    }
         }
     }
      
@@ -710,11 +719,8 @@ public class DMDocumentService {
             saveDocument.setDmrsn(saveDmDocumentAttach(req.getCreateAttach()));
             
             saveDocument = dmDocumentDAO.saveOrUpdateDmDocument(saveDocument);
-            if(req.getDmDocumentToKeywordList().size()>0){
                 req.setDmsn(saveDocument.getDmsn());
                 saveOrUpdateDmDocumentToKeyword(req);
-                response.setDmDocumentToKeywordList(req.getDmDocumentToKeywordList());
-            }
              
             agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), req.getDmStatus(),
                                 saveDocument.getWhoResp(), " ", saveDocument.getDocRev(),
@@ -750,17 +756,68 @@ public class DMDocumentService {
 //                DmReleased dmReleased = new DmReleased(0, req.getDmsn(), req.getDocRev(), req.getDmrsn(), req.getFilename(), req.getDateReleased(), req.getDocSuperseded(), req.getRevSupersedesPreRev(), req.getBusinessUnit(), req.getFactoryCode(), req.getLocation(), req.getDmReferenceDoc(), req.getDocumentRevision(), null, req.getDocumentIdentifier(), req.getNcsn(), null);
 //                dmReleasedDAO.saveDmReleased(dmReleased);
 //            }
+            saveDocument.setDateModified(dateUtils.getCurrentDBDate());
+            saveDocument.setWhoModified(userInfo.getLoginId());
             saveDocument = dmDocumentDAO.saveOrUpdateDmDocument(saveDocument);
-            if(req.getDmDocumentToKeywordList().size()>0){
                 saveOrUpdateDmDocumentToKeyword(req);
-                saveDocument.setDmDocumentToKeywordList(req.getDmDocumentToKeywordList());
-            }
             response.setDmDocument(saveDocument);
             agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), req.getDmStatus(),
                                 saveDocument.getWhoResp(), " ", saveDocument.getDocRev(),
-                                null, userInfo.getLoginId(), saveDocument.getBusinessUnit());
+                                req.getComments(), userInfo.getLoginId(), saveDocument.getBusinessUnit());
         }      
+        List<DmDocumentToKeyword> keyword = dmDocumentDAO.getDmDocumentToKeywordList(saveDocument.getBusinessUnit(), saveDocument.getDmsn());
+        response.setDmDocumentToKeywordList(keyword);
+        return response;
+    }
         
+    public DmDcoumentManagementResponseDTO checkInCheckOutDmDocument(DmDocumentCheckInOutRequestDTO req) throws Exception, Throwable {
+        DmDcoumentManagementResponseDTO response = new DmDcoumentManagementResponseDTO();
+        boolean updateAging = false;
+        DmDocument dmDocument = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), req.getBusinessUnit());
+        if(dmDocument != null) {
+            Date now = dateUtils.getCurrentDBDate();
+            if(req.isCheckOut()) {
+                if(dmDocument.getDateCheckedout() != null) {
+                    response.setMessage("DM_DOCUMENT_IS_ALREADY_CHECKED_OUT");
+        return response;
+    }
+                dmDocument.setDateCheckedout(now);
+                dmDocument.setCheckedoutBy(req.getLoginId());
+                dmDocument.setDocPath("Web Download");
+                dmDocument.setDateCheckedin(null);
+                dmDocument.setCheckedinBy(null);
+                updateAging = true;
+            } else if(req.isCheckIn()) {
+                if(dmDocument.getDateCheckedin()!= null) {
+                    response.setMessage("DM_DOCUMENT_IS_ALREADY_CHECKED_IN");
+                    return response;
+                }
+                DmCreateAttachmentDTO saveDocumentDto = new DmCreateAttachmentDTO(req.getFilename(), req.getBusinessUnit(), "P", req.getAttachment());
+                dmDocument.setDmrsn(saveDmDocumentAttach(saveDocumentDto));
+                dmDocument.setFilename(req.getFilename());
+                dmDocument.setDateCheckedout(null);
+                dmDocument.setCheckedoutBy(null);
+                dmDocument.setDocPath(null);
+                dmDocument.setDateFileModifiedPrimary(now);
+                dmDocument.setDateCheckedin(now);
+                dmDocument.setCheckedinBy(req.getLoginId());
+                updateAging = true;
+            } else {
+                response.setMessage("INVALID_REQUEST");
+            }
+            if(updateAging) {
+                dmDocument.setRevision(dmDocument.getRevision() + 1);
+                dmDocument.setDateModified(now);
+                dmDocument.setWhoModified(req.getLoginId());
+                dmDocumentDAO.saveDmDocument(dmDocument);
+                agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),
+                    dmDocument.getWhoResp(), " ", dmDocument.getDocRev(),
+                    req.getAgingComments(), userInfo.getLoginId(), dmDocument.getBusinessUnit());
+            }
+            response.setDmDocument(dmDocument);
+        } else {
+            response.setMessage("DM_DOCUMENT_NOT_FOUND");
+        }
         return response;
     }
      
@@ -832,7 +889,7 @@ public class DMDocumentService {
         
         
         Date escDate = dateUtils.getCurrentDBDate();
-        if(escDelay > 0){
+        if(escDelay != null &&  escDelay > 0){
             escDate = nextDateInRange.calculateNextDate(escDate, escDelay, businessUnit);
         } else {
             escDate = null;
@@ -897,22 +954,24 @@ public class DMDocumentService {
                 validMessage = "DMCATEGORY_IS_NOT_VALID";
             }
         }
-        
-        for(DmDocumentToKeyword key : req.getDmDocumentToKeywordList()){
-            GKeyword wordTable = keywordDAO.getGKeyword(businessUnits, key.getKeyword());
-            if(wordTable == null){
-                validMessage = "ENTER_VALID_KEYWORD";
-            }
-            int count = 0;
-            for(DmDocumentToKeyword key2 : req.getDmDocumentToKeywordList()){
-                if(key2.getKeyword().equals(key.getKeyword())){
-                    count++;
+        if(req.getDmDocumentToKeywordList() != null){
+            for(DmDocumentToKeyword key : req.getDmDocumentToKeywordList()){
+                GKeyword wordTable = keywordDAO.getGKeyword(businessUnits, key.getKeyword());
+                if(wordTable == null){
+                    validMessage = "ENTER_VALID_KEYWORD";
+                }
+                int count = 0;
+                for(DmDocumentToKeyword key2 : req.getDmDocumentToKeywordList()){
+                    if(key2.getKeyword().equals(key.getKeyword())){
+                        count++;
+                    }
+                }
+                if(count>1){
+                    validMessage = "DUPLICATE_KEYWORD";
                 }
             }
-            if(count>1){
-                validMessage = "DUPLICATE_KEYWORD";
-            }
         }
+
         return validMessage;
     }
 	
@@ -1083,9 +1142,46 @@ public class DMDocumentService {
                 dmDocument.setRevision(dmDocument.getRevision() + 1);  
                 dmDocument.setNextEscDate(setDmEscDate("REL",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 
+                dmDocument.setDateReleased(dateUtils.getCurrentDBDate());
+                
                 //updates current and saves current into hist
                 dmDocumentDAO.saveDmDocument(dmDocument);
                 
+                response.setDmDocument(dmDocument);
+                break;
+            case "REL":
+                //update function
+                
+                //validate Update
+                String validateRel = dmValidateRel(req, dmDocument);
+                if(!isNullorEmpty(validateRel)){
+                    response.setMessage(validateRel);
+                    return response;
+                }
+
+                //clear out release information
+                dmDocument.setRevSupersedesPreRev("F");
+                dmDocument.setDocReviewDate(null);
+                dmDocument.setVerifiedBy(null);
+                dmDocument.setDateVerified(null);
+                dmDocument.setDateReleased(null);
+                dmDocument.setIsVerified("F");
+
+                //set state back to We
+                dmDocument.setDmStatus("WE");
+                dmDocument.setRevision(dmDocument.getRevision() + 1);  
+                dmDocument.setWhoModified(userInfo.getLoginId());
+                dmDocument.setDateModified(dateUtils.getCurrentDBDate());
+                dmDocument.setNextEscDate(setDmEscDate("WE",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
+                
+                dmDocument.setDocRev(incrementDocRev(dmDocument.getDocRev()));
+      
+                //clear notifications
+                dmDocumentDAO.clearDmNotifications(null, dmDocument.getBusinessUnit(), dmDocument.getDmsn());
+
+                //save and add to hist
+                dmDocumentDAO.saveDmDocument(dmDocument);
+
                 response.setDmDocument(dmDocument);
                 break;
             default:
@@ -1097,8 +1193,14 @@ public class DMDocumentService {
             dmDocument.getWhoResp(), " ", dmDocument.getDocRev(),
             null, userInfo.getLoginId(), dmDocument.getBusinessUnit());
         
-        //process all child documents with same status if type parameter is set
-        if(dmDocument.getParentDocument().equals("T") && dmType.getEnableLinkedPc().equals("T")){
+        //by Pass process children
+        boolean byPassProcessChild = false;
+        if(!isNullorEmpty(req.getByPassUpdateChild()) && req.getByPassUpdateChild().equals("T")){
+            byPassProcessChild = true;
+        }
+        
+        //process all child documents with same status if type parameter is set 
+        if(dmDocument.getParentDocument().equals("T") && dmType.getEnableLinkedPc().equals("T") && !byPassProcessChild){
             List<DmChildDocsResponseDTO> failedProcessList = new ArrayList<>();
             List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(), dmDocument.getBusinessUnit());
             for(DmChildDocsResponseDTO child : childDocs) {
@@ -1170,6 +1272,42 @@ public class DMDocumentService {
         return response; 
      }
      
+     public String dmValidateRel(DmDocumentRequestDTO req, DmDocument dmDocument){
+        String response = null;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
+        if(dmDocument.getParentDocument().equals("T") && dmType.getEnableLinkedPc().equals("T")){
+            List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(), dmDocument.getBusinessUnit());
+            for(DmChildDocsResponseDTO child : childDocs){
+                if(child.getOwnedByParent().equals("T")){
+                    response = "UPDATE_OWNED_CHILD_DOCUMENTS_WARN";
+                    return response;
+                }
+            }
+        }
+        return response;
+     }
+     
+     private String incrementDocRev(String docRev){
+        String parts[] = docRev.split("");
+        String leading = "";
+        String trailing = "";
+        boolean trailingTrigger = false;
+        for(String aPart : parts){
+            boolean numeric = aPart.matches("-?\\d+(\\.\\d+)?");
+            if(numeric && !trailingTrigger){
+                leading = leading + aPart;
+            } else {
+                trailingTrigger = true;
+                trailing = trailing + aPart;
+            }
+        }
+        int lead = Integer.parseInt(leading);	
+        lead++;
+        String result = Integer.toString(lead) + trailing;
+        return result;
+     }
+     
      public List<DmChildDocsResponseDTO> dmWrValidation(DmDocumentRequestDTO req, DmDocument dmDocument) {
          List<DmChildDocsResponseDTO> response = new ArrayList<>();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
@@ -1203,11 +1341,13 @@ public class DMDocumentService {
         for(DmTypeToCatRel typeTemp : typeToCat){
             catTypes.add(typeTemp.getDmCategory());
         }
-        List<DmCatToAprovals> catToApprovals = dmApprDAO.getDmApprToCat(businessUnits, catTypes);
-        for(DmCatToAprovals typeTemp : catToApprovals){
-            if(typeTemp.getApprovals().equals("T")){
-                DmAppr tempAppr = new DmAppr( dmsn, typeTemp.getApprovalGroup(), docRev, typeTemp.getAsmntOrder(), businessUnit);
-                dmApprGroup.add(tempAppr);
+        if(catTypes.size() > 0){
+            List<DmCatToAprovals> catToApprovals = dmApprDAO.getDmApprToCat(businessUnits, catTypes);
+            for(DmCatToAprovals typeTemp : catToApprovals){
+                if(typeTemp.getApprovals().equals("T")){
+                    DmAppr tempAppr = new DmAppr( dmsn, typeTemp.getApprovalGroup(), docRev, typeTemp.getAsmntOrder(), businessUnit);
+                    dmApprGroup.add(tempAppr);
+                }
             }
         }
         
@@ -1430,5 +1570,5 @@ public class DMDocumentService {
         }
         return response;
     }
-
+    
 }

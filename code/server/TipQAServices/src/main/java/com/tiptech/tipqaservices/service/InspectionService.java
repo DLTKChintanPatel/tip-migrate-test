@@ -152,6 +152,8 @@ import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCommCritWithText;
 import com.tiptech.tipqaservices.dto.IpCommonCriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaDetailDropDownInfoResponseDTO;
+import com.tiptech.tipqaservices.dto.IpRecordListResponseDTO;
+import com.tiptech.tipqaservices.dto.IpRecordsByDpmSnRequestDTO;
 import com.tiptech.tipqaservices.dto.IpReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpSetupDTO;
 import com.tiptech.tipqaservices.dto.IpSpecificCriteriaResponseDTO;
@@ -4519,6 +4521,13 @@ public class InspectionService {
                 break;
         }
         return inspectLevel;
+    }
+    
+    public IpRecordListResponseDTO getIpRecordsList(IpRecordsByDpmSnRequestDTO request){
+        IpRecordListResponseDTO response = new IpRecordListResponseDTO();
+        List<IpRecord> ipList = inspectionDAO.getInspectionRecordsByDpmSn(request.getDpmSn(), request.getBusinessUnit());
+        response.setIpRecordList(ipList);
+        return response;
     }
     
 }

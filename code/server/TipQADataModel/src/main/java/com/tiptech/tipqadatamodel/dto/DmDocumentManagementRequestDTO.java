@@ -1,4 +1,4 @@
-// LINT_TAG 3F8D842DE348B1DF38684577C5BE15151C667821A809EF0E50D7584F152C681A
+// LINT_TAG 4A50302E5CC92523AB65CB4CD7D8F33D395C4ED11DDBC82E9FC103D993D725A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -127,9 +127,10 @@ public class DmDocumentManagementRequestDTO {
     private String detailTaskPlanReq;
     private String taskPlanReadyToExecute;
     private boolean isDeleted;
+    private String comments;
     
     private List<DmDocumentToKeyword> dmDocumentToKeywordList;
-    
+    private boolean keywordsUpdated;
     private boolean evalMtsnEdited = false;
     private boolean relMtsnEdited = false;
     
@@ -813,6 +814,22 @@ public class DmDocumentManagementRequestDTO {
 
     public void setIsDeleted(boolean isDeleted) {
         this.isDeleted = isDeleted;
+    }
+
+    public boolean isKeywordsUpdated() {
+        return keywordsUpdated;
+    }
+
+    public void setKeywordsUpdated(boolean keywordsUpdated) {
+        this.keywordsUpdated = keywordsUpdated;
+    }
+
+    public String getComments() {
+        return comments;
+    }
+
+    public void setComments(String comments) {
+        this.comments = comments;
     }
     
 }
