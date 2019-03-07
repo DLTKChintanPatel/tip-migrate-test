@@ -1,4 +1,4 @@
-// LINT_TAG BF5EF1D74133B7EB2961FE60591911C8C3F42372BDA8D1920776B7F834D2D9E5
+// LINT_TAG 9D7D57CF8739341467A61E34B98CEB2EC388A5FE3CEEBA63566BEA6D324C63D9
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -9,7 +9,7 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class chCauseCorrectiveActionController extends ComplaintHandlingController {
-    constructor ( chCauseCorrectiveActionService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain ) {
+    constructor ( chCauseCorrectiveActionService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain ) {
         super( 'chCauseCorrectiveAction', dataService, complainthandlingdomain, chCauseCorrectiveActionService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
         this.stateName = $state.current.name;
         this.chScope = $scope;
@@ -28,8 +28,8 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
         if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
             this.isFromChUIConfig = true;
             this.domain.clear();
-            this.chtypesetupdomain = nctypesetupdomain;
-            this.domain.setChType( this.chtypesetupdomain.chType );
+            this.chTypeDomain = chTypeDomain;
+            this.domain.setChType( this.chTypeDomain.chType );
         }
         this.defaultContacts = [];
         this.hasDependency = true;

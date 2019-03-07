@@ -1,4 +1,4 @@
-// LINT_TAG 6D91530C3912775E4E379C17D0BC1774465C383BEAF33CAAA3005F32F8FC91DC
+// LINT_TAG 693D428BBDEA489D2F8EE2FF72CEE66753D878C88A33073F4660C5E9ADF4B09A
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -70,6 +70,10 @@ class NcTaskPlanController extends NonconformanceController {
             } else {
                 this.springlogout();
             }
+        } );
+
+        $scope.$on( 'NC_RECORD_CHANGED', () => {
+            self.cancelAndNavBack();
         } );
     }
 
