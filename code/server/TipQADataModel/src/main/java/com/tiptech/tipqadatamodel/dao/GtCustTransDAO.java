@@ -1,3 +1,4 @@
+// LINT_TAG 31A42E3393AA07BCE056422E9CF2B55F32D5E46D8D85D72AF032E5BB19FF5C4C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -341,6 +342,11 @@ public class GtCustTransDAO extends BaseDAO{
             session.close();
             throw e;
         }
+    }
+       
+    public GtCustTrans getCustTransByPk(long gtCustTransPk) {
+        Session session = sessionFactory.getCurrentSession();
+        return session.get(GtCustTrans.class, gtCustTransPk);
     }
   
 }
