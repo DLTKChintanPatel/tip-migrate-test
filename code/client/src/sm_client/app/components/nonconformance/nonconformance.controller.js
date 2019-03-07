@@ -1,4 +1,4 @@
-// LINT_TAG 30F175EEC0010A7AC4418E388F08DCBE2D5D18AAC729792B03C4A60F980152C4
+// LINT_TAG 9378D099F7C6560B1B2EFF666FED68BA7A5134BDEB5A895903552063A9AF229F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -174,7 +174,7 @@ class NonconformanceController extends ComponentController {
         this.dataService.getCaPwAdmin(params).then(data => {
             $log.info('get pwadmin: ', data.data);
             if (data.data.message) {
-                let warningMessage = vm.vari[0][data.data.message] ? vm.vari[0][data.data.message] : data.data.message;
+                let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.caPwadmin = data.data.caPwadmin;
@@ -2245,7 +2245,7 @@ class NonconformanceController extends ComponentController {
         this.nonconformanceservice.getCaTypesListForSpc(params).then(data => {
             $log.info('Received: ', data);
             if (data.message) {
-                this.warningMessage = vm.vari[0][data.message] ? vm.vari[0][data.message] : data.message;
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warningMessNc').modal('show');
             } else {
                 this.caTypeListGridData = data.caTypes;
@@ -2278,15 +2278,33 @@ class NonconformanceController extends ComponentController {
             businessUnit: this.userData.businessUnit,
             correct: {
                 caType: caType.type,
+                typeRev: caType.typeRev,
                 caStatus: 'NEW',
-                // caPn: this.domain.currentSelectedRecord.partNumber,
-                // caPnRev: this.domain.currentSelectedRecord.partRevision,
-                // workOrder: this.domain.currentSelectedRecord.workOrder,
-                caPn: '',
-                caPnRev: '',
-                workOrder: '',
                 businessUnit: this.userData.businessUnit,
-                typeRev: caType.typeRev
+                caNcnumber: this.domain.ncData.ncRecord.ncsn,
+                caPn: this.domain.ncData.ncRecord.ncPn,
+                caPnRev: this.domain.ncData.ncRecord.ncPnRev,
+                partDescription: this.domain.ncData.ncRecord.ncPnDesc,
+                caSupplier: this.domain.ncData.ncRecord.ncSupplier,
+                siteCode: this.domain.ncData.ncRecord.siteCode,
+                workOrder: this.domain.ncData.ncRecord.workOrder,
+                caCommodity: this.domain.ncData.ncRecord.ncCommodity,
+                caContract: this.domain.ncData.ncRecord.ncContract,
+                caModelNumber: this.domain.ncData.ncRecord.ncModelNumber,
+                caProject: this.domain.ncData.ncRecord.ncProject,
+                caPo: this.domain.ncData.ncRecord.ncPo,
+                caLn: this.domain.ncData.ncRecord.ncLn, //PO Line Number
+                releaseNum: this.domain.ncData.ncRecord.releaseNum,
+                mslLevel: this.domain.ncData.ncRecord.mslLevel,
+                caPartCriticality: this.domain.ncData.ncRecord.ncPartCriticality,
+                caPriority: this.domain.ncData.ncRecord.ncPriority,
+                modLinkFrom: 'NC',
+                modLinkSn: this.domain.ncData.ncRecord.ncsn,
+                caWhoResp: this.userData.loginId,
+                caLocation: this.domain.ncData.ncRecord.ncLocation,
+                caFactoryCode: this.domain.ncData.ncRecord.ncFactoryCode,
+                fracasIdentifier: this.domain.ncData.ncRecord.fracasIdentifier,
+                caProgramCode: this.domain.ncData.ncRecord.ncProgramcode
             },
             followupText: '',
             effectivenessText: '',
@@ -2296,7 +2314,7 @@ class NonconformanceController extends ComponentController {
             if(data.isSuccess) {
                 this.handleCreatedCaRecord(data.caRecord, caType);
             } else {
-                this.warningMessage = vm.vari[0][data.message] ? vm.vari[0][data.message] : data.message;
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 if(this.warningMessage) {
                     angular.element('#warningMessNc').modal('show');
                 }
@@ -2313,10 +2331,18 @@ class NonconformanceController extends ComponentController {
         };
         this.nonconformanceservice.getCaRecord(params).then(data => {
             if(data.message) {
-                let warningMessage = vm.vari[0][data.message] ? vm.vari[0][data.message] : data.message;
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 $log.info('getCaRecord', data);
+                this.domain.ncData.canumber = data.caResults.canumber;
+                if(this.domain.ncData && this.domain.ncData.nclines){
+                    for ( let i = 0; i < this.domain.ncData.nclines.length; i++ ) {
+                        this.domain.ncData.nclines[i].canumber = data.caResults.caNumber;
+                    }
+                }
+                this.domain.isNcUpdating = true;
+                this.ncscope.$broadcast( 'NC_RECORD_CHANGED' );
 //                this.dataService.setCaData(data);
                 // this.dataService.setCaReturnState(this.$state.current.name);
                 this.$state.go('app.correctiveaction.caidentification', { caParams: data, caReturnState: this.$state.current.name } );

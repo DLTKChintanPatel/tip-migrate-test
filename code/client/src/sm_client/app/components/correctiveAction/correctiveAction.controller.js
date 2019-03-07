@@ -1,4 +1,4 @@
-// LINT_TAG 9A9248D012669C3E5220AA9CC2463965738206F45A321D625B25AB095E704039
+// LINT_TAG 2F662E3DBFB48A1EFDB29163AA4C651CE1F49908B85D116B07CCF4C13A70483
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -383,9 +383,6 @@ class CorrectiveActionController extends ComponentController {
             } );
     }
 
-    returnToParent() {
-
-    }
 
     updateDomainData ( caData, scope ) {
         this.formatDatesUX( caData.caResults );
