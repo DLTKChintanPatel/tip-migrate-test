@@ -1,4 +1,4 @@
-// LINT_TAG 262AB3DF4917E012FACA3FF456AAD3562412FEB30FC299F07F653BCC04FE6BCB
+// LINT_TAG 93E83788BF96192BE6FC7DCED04938BACB4C15292CC4E8DCEBB4B2470505BA8B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,9 @@ import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -133,6 +136,21 @@ public class GtLocationDAO extends BaseDAO{
         cr.add(Restrictions.eq("RStatus", rstatus));
         GtLocation response = (GtLocation) cr.uniqueResult();
         return response;
+    }
+    
+    public GtLocation getGtStockRoomLocation(String Location, String gType, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GtLocation> criteria = builder.createQuery(GtLocation.class);
+        Root<GtLocation> root = criteria.from(GtLocation.class);
+        
+        criteria.select(root).where(
+            builder.equal(root.get("location"), Location),
+            builder.equal(root.get("gtype"), gType),
+            builder.in(root.get("businessUnit")).value(businessUnits)
+        );
+        GtLocation gtLocation = session.createQuery(criteria).uniqueResult();
+        return gtLocation;
     }
 
     public void saveOrUpdateStockRoomLocation(GtLocation gtLocation, Boolean isNewRecord) throws Exception {

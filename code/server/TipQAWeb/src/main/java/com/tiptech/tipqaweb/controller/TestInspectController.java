@@ -3,6 +3,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ViewDpmResultsQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMRequestDTO;
@@ -24,6 +25,7 @@ import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.ViewDPMResultsQueryRequestDTO;
 import com.tiptech.tipqaservices.service.SupplierService;
 import com.tiptech.tipqaservices.service.TestInspectSaveService;
 import com.tiptech.tipqaservices.service.TestInspectService;
@@ -224,6 +226,22 @@ public class TestInspectController {
 //            }
         } catch (Exception e) {
             response = new SnPwAdminResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sn/viewDpmResultsQuery", method = RequestMethod.PUT)
+    public @ResponseBody
+    ViewDpmResultsQueryResponseDTO getViewDpmResultsQueryResult(@RequestBody ViewDPMResultsQueryRequestDTO req) {
+        ViewDpmResultsQueryResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = testInspectService.getViewDpmResultsQueryResult(req);
+            }
+        } catch (Exception e) {
+            response = new ViewDpmResultsQueryResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

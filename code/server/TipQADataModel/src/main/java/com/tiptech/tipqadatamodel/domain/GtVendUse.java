@@ -1,4 +1,4 @@
-// LINT_TAG 962FAF741A3B789FAA7E243CA435E2C504D78AF4FE85562814C1D9C6C82D4D23
+// LINT_TAG 491DE19681120C2FBE8DFD84B3FA6FEE17B4022B183BEE4663DA93588B302D49
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -37,6 +37,10 @@ public class GtVendUse  extends DomainBase {
      private String parentToolNum;
      private Date inDateCompleted;
      private String siteCode;
+     private String gtStatusCode;
+     private String inPrimaryGtLocContact;
+     private String inSecondaryGtLocContact;
+     private String inAlternateGtLocContact;
 
     public GtVendUse() {
     }
@@ -259,7 +263,37 @@ public class GtVendUse  extends DomainBase {
         this.siteCode = siteCode;
     }
 
+    public String getGtStatusCode() {
+        return gtStatusCode;
+    }
 
+    public void setGtStatusCode(String gtStatusCode) {
+        this.gtStatusCode = gtStatusCode;
+    }
+
+    public String getInPrimaryGtLocContact() {
+        return inPrimaryGtLocContact;
+    }
+
+    public void setInPrimaryGtLocContact(String inPrimaryGtLocContact) {
+        this.inPrimaryGtLocContact = inPrimaryGtLocContact;
+    }
+
+    public String getInSecondaryGtLocContact() {
+        return inSecondaryGtLocContact;
+    }
+
+    public void setInSecondaryGtLocContact(String inSecondaryGtLocContact) {
+        this.inSecondaryGtLocContact = inSecondaryGtLocContact;
+    }
+
+    public String getInAlternateGtLocContact() {
+        return inAlternateGtLocContact;
+    }
+
+    public void setInAlternateGtLocContact(String inAlternateGtLocContact) {
+        this.inAlternateGtLocContact = inAlternateGtLocContact;
+    }
 
 
 }

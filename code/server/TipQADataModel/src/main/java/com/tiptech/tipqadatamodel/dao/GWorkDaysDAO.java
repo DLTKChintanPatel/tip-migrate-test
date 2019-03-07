@@ -1,4 +1,4 @@
-// LINT_TAG 33C34E0106A323D70138CDE6EB15F403B304F1B22B12F860580C0F572261841A
+// LINT_TAG B4F0864494112A7BFD3E0044C3855F08BA04FFD4620928D11414F5FF302849D7
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -190,11 +190,11 @@ public class GWorkDaysDAO extends BaseDAO{
         return workingHours;
     }
 
-    public List<GWorkDays> getWorkDaysList(Session session, List<String> buList, Date from, Date to) {
+    public List<GWorkDays> getWorkDaysList(Session session, String busUnit, Date from, Date to) {
         StringBuilder sql = new StringBuilder(512);
 
         sql.append("SELECT * FROM G_WORK_DAYS \n");
-        sql.append("WHERE BUSINESS_UNIT IN ( :buList ) \n");
+        sql.append("WHERE BUSINESS_UNIT = :busUnit \n");
 
         if(from != null) {
             sql.append("AND CALENDAR_DATE >= :from \n");
@@ -207,7 +207,7 @@ public class GWorkDaysDAO extends BaseDAO{
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GWorkDays.class);
-        query.setParameterList("buList", buList);
+        query.setParameter("busUnit", busUnit);
         if(from != null) {
             Calendar c = Calendar.getInstance(); // locale-specific
             c.setTime(from);
