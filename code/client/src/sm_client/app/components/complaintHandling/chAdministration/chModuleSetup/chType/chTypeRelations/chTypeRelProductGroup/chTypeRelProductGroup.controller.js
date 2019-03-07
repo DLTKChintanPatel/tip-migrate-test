@@ -1,4 +1,4 @@
-// LINT_TAG EE08F9C020E686181306B077389D6B39AE1ACC884F39B85EC6FC4D57327D29D8
+// LINT_TAG 8034A4243E5D5427B0047EB1CB29864E06776845FBD085AD5DF34FFB30C0AB74
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -171,7 +171,7 @@ class ChTypeRelProductGroupController extends ChTypeController {
             if (e.dataField == "productGroup") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
-                    e.row.data.productGroup = args.value;
+                    e.row.data.productGroup = args.value.toUpperCase();
                     self.domain.relationDataEdited = true;
                 };
             }

@@ -1,4 +1,4 @@
-// LINT_TAG A425D119794C8DE330B4EED6EEFD6C79A5B37087DB83557C4B3715C11978B2CF
+// LINT_TAG 6F15BD076E6B4DDC777E04FC6315C0249605EF41A83EF380494CC451ABC5A8CA
 'use strict';
 import $log from 'hlog';
 
@@ -110,6 +110,16 @@ class chEvaluationService {
                 alignment: 'center',
                 dataField: 'sn',
                 caption: lang.SERIAL_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncsn',
+                caption: lang.NCSN
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncStatus',
+                caption: lang.NC_STATUS
             }
         ];
         return columns;

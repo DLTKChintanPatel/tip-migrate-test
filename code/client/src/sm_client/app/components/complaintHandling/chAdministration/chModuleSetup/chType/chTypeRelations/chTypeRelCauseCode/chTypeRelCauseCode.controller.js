@@ -1,4 +1,4 @@
-// LINT_TAG 9FF3E274035FA8D5001774A35F60D9D4EBA9070D9CBE3CABAA97458650E97E81
+// LINT_TAG 68F81D9823AA2FB7FF55C42ACDE3A8D7B70058FD8788DEC996029C545228F474
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -171,7 +171,7 @@ class ChTypeRelCauseCodeController extends ChTypeController {
             if (e.dataField == "causeCode") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
-                    e.row.data.causeCode = args.value;
+                    e.row.data.causeCode = args.value.toUpperCase();
                     self.domain.relationDataEdited = true;
                 };
             }

@@ -1,7 +1,8 @@
-// LINT_TAG A7CBB3606C7D5000BCE41953E57C6D7580F5E80F8764AA85A27CAB5557EA7EBC
+// LINT_TAG C4C2A518DDE1FF87C70F08B560641E7A9299727C05C82BF6392ECD52CAA0C56D
 'use strict';
 import $log from 'hlog';
-import dmProcessController from '../../dmProcess.controller';
+//import dmProcessController from '../../dmProcess.controller';
+import dmEvaluationController from '../dmEvaluation.controller';
 import { openNonconformanceFindForm } from '../../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
 import { openDmTypeFindForm } from '../../../../common/dmTypeFindForm/dmTypeFindForm.controller';
 import { openDmNumberFindForm } from '../../../../common/dmNumberFindForm/dmNumberFindForm.controller';
@@ -9,7 +10,7 @@ import { openDepartmentFindForm } from '../../../../common/departmentFindForm/de
 //import { openDmNumbersFindForm } from '../../../../common/dmNumbersFindForm/dmNumbersFindForm.controller';
 
 
-class dmSecondaryDocumentController extends dmProcessController {
+class dmSecondaryDocumentController extends dmEvaluationController {
     constructor(dmSecondaryDocumentService, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $timeout) {
         super(dmSecondaryDocumentService, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $timeout);
         // super.activate();

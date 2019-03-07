@@ -1,4 +1,4 @@
-// LINT_TAG 1CC3A4E622C751C325258C68B78266776BF2D305124367116F9A295E65A97067
+// LINT_TAG 8A09C5813D52971AD51D948DF7397B927AD41F794A7FD25BD27B4C9A7C3D45B5
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -1960,7 +1960,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         $log.info ( 'changeState from ' + this.chRecord.chStatus );
         if ( this.chRecord.chStatus == 'WE' ) {
             // this.$state.go('app.complainthandling.chcausecorrectiveaction');
-            super.navigateToPage( 'chwaitingevaluation' );
+            super.navigateToPage( 'chevaluation' );
         } else if ( this.chRecord.chStatus == 'WCA' ) {
             // this.$state.go('app.complainthandling.chcausecorrectiveaction');
             super.navigateToPage( 'chcausecorrectiveaction' );
@@ -1969,7 +1969,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             super.navigateToPage( 'chproductcomplaint', {}, true );
         } else if ( this.chRecord.chStatus == 'WA' ) {
             // this.$state.go('app.complainthandling.chproductcomplaint', {}, {reload: true});
-            super.navigateToPage( 'chproductcomplaint', {}, true );
+            super.navigateToPage( 'chapprovals', {}, true );
         } else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS' ) {
             // this.$state.go('app.complainthandling.chclosure');
             super.navigateToPage( 'chclosure' );
@@ -2641,6 +2641,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         gridConfig.columns = this.chProductComplaintService.getSerialAssignGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.allowGrouping = false;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -3137,7 +3138,6 @@ class ChProductComplaintController extends ComplaintHandlingController {
     
     selectWorkOrderFind(selectedRow) {
         angular.element('#WorkOrderFind').modal('hide');
-        angular.element( '#productTabId' ).trigger( 'click' );
         this.chProductComplaint.product.workOrder = selectedRow.workOrder;
         this.chProductComplaint.product.partNumber = selectedRow.partNumber;
         this.chProductComplaint.product.project = selectedRow.project;
@@ -3151,7 +3151,6 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     partNumberFindFormGridClickOK(selectedRow) {
         angular.element('#partNumberQuery').modal('hide');
-        angular.element( '#productTabId' ).trigger( 'click' );
         this.chProductComplaint.product.partNumber = selectedRow[0].partNumber;
         this.dataModified();
     }
@@ -3168,7 +3167,6 @@ class ChProductComplaintController extends ComplaintHandlingController {
     locationFindFormGridClickOK(selectedRow) {
         this.chProductComplaint.product.locateCode = selectedRow[0].locateCode;
         angular.element('#locationQuery').modal('hide');
-        angular.element( '#productTabId' ).trigger( 'click' );
     }
 
     openProjectFindForm() {
@@ -3178,7 +3176,6 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     projectFindFormGridClickOK(selectedRow) {
         angular.element('#projectQuery').modal('hide');
-        angular.element( '#productTabId' ).trigger( 'click' );
         this.chProductComplaint.product.project = selectedRow[0].project;
     }
 
@@ -3189,7 +3186,6 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     contractFindFormGridClickOK(selectedRow) {
         angular.element('#contractQuery').modal('hide');
-        angular.element( '#productTabId' ).trigger( 'click' );
         this.chProductComplaint.product.contract = selectedRow[0].contract;
     }
 
@@ -3207,7 +3203,6 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     alternatePartGridClickOK(selectedRow) {
         angular.element('#alternatePartQuery').modal('hide');
-        angular.element( '#productTabId' ).trigger( 'click' );
         if (this.focusId == 'supplierPartNumber') {
             this.chProductComplaint.product.supplierPartNumber = selectedRow.supplierPartNumber;
             this.dataModified();
@@ -3242,7 +3237,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 }
                 this.chProductComplaintService.getWorkOrder(params).then(data => {
                     if (data.message) {
-                        this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         angular.element('#warningMessChDiscrep').modal('show');
                     } else if (data.workOrder) {
                         let workOrder = data.workOrder;

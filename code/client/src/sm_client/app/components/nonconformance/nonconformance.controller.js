@@ -1,4 +1,4 @@
-// LINT_TAG 9846025B48E2E01861E1289A29B8630CEE4243289259416CD9743F808A9429EA
+// LINT_TAG 30F175EEC0010A7AC4418E388F08DCBE2D5D18AAC729792B03C4A60F980152C4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -498,7 +498,7 @@ class NonconformanceController extends ComponentController {
             this.domain.isNcCreating = false;
             this.domain.isNcCreateInit = false;
             this.setRecord( this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope );
-            this.scope.$broadcast( 'NC_RECORD_CHANGED' );
+            this.ncscope.$broadcast( 'NC_RECORD_CHANGED' );
         } else {
             this.domain.clear();
             this.domain.isNcUpdating = false;
@@ -899,7 +899,7 @@ class NonconformanceController extends ComponentController {
             pagePath = 'app.shopfloorexecution.sfenonconformance.sfe' + pageName;
         }
         if ( reloadPage ) {
-            this.$state.go( pagePath, params, { "reload": true } );
+            this.$state.go( pagePath, params, { "reload": pagePath } );
         } else {
             this.$state.go( pagePath, params );
         }
@@ -949,7 +949,7 @@ class NonconformanceController extends ComponentController {
                     this.domain.ncData.ncRecord = data.data.ncRecord;
                     this.setHeaderInfo( data.data.ncRecord, this );
                     this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.data.ncRecord.ncWhoResp;
-                    this.scope.$broadcast( 'NC_RECORD_CHANGED' );
+                    this.ncscope.$broadcast( 'NC_RECORD_CHANGED' );
                 }
             } );
         } else {

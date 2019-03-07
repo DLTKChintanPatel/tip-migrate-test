@@ -1,4 +1,4 @@
-// LINT_TAG EAE6A54953DE674B06E44853C50606E06C37EA7DDCBC5B8D88BC03027536B9D5
+// LINT_TAG 520333061F29778A5D6EA58978871DE96A6B96B68FE5BE44F8E8772FC180C0C2
 'use strict';
 
 class DmAssociatedSuppliersService {
@@ -18,7 +18,7 @@ class DmAssociatedSuppliersService {
         return this.dataService.deleteAssociateSuplRecord(params).then(result => result.data);
     }
 
-    getGridColumns(lang) {
+    getAssoSuppliersGridColumns(lang) {
         let columns = [
             {
                 alignment: 'center',

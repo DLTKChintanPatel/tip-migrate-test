@@ -1,3 +1,4 @@
+// LINT_TAG 4DF34C01DAF53F684028F5DD74C8BF46805F5EB40913A6B4AFA716B30A0A68D9
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -8,6 +9,7 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import dmProcessComponent from './dmProcess.component';
 import dmProcessService from './dmProcess.svc';
+import dmProcessDomain from './dmProcess.domain';
 import dmList from './dmList/dmList';
 import dmApprovals from './dmApprovals/dmApprovals';
 import dmRelease from './dmRelease/dmRelease';
@@ -25,12 +27,12 @@ import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm'
 import LoginIdFindForm from '../../common/loginIdFindForm/loginIdFindForm';
 
 let dmProcess = angular.module('dmProcess', [
-	'ui.router','dx','ngSanitize','app.common',
-     'grid','infodrilldownform',
+    'ui.router','dx','ngSanitize','app.common',
+    'grid','infodrilldownform',
     'infodrilldownform',
     'loginidfindform',
-     dmList.name,
-     dmApprovals.name,
+    dmList.name,
+    dmApprovals.name,
     dmRelease.name,
     dmReleasedDocument.name,
     dmActionHistory.name,
@@ -52,6 +54,7 @@ let dmProcess = angular.module('dmProcess', [
             });
     })
 .directive('dmprocess', dmProcessComponent)
+.factory( 'dmprocessdomain', dmProcessDomain.factory )
 .factory('dmProcessService', dmProcessService.factory);
 
 export default dmProcess;

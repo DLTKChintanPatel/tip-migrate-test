@@ -1,8 +1,9 @@
-// LINT_TAG 27BD61256CCC375B8255DE7742F55790A9460B62B9C1EEBE6F060754146495C2
+// LINT_TAG 15962001D5AE78137698C7043EF8904BC4BF93A1993DE5C099C103540722CCD7
 'use strict';
 
 import $log from 'hlog';
-import dmProcessController from '../../dmProcess.controller';
+//import dmProcessController from '../../dmProcess.controller';
+import dmEvaluationController from '../dmEvaluation.controller';
 import GridController from '../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -14,9 +15,9 @@ import {
 import {openLocationFindForm} from '../../../../common/locationFindForm/locationFindForm.controller';
 import {openPersonApprovalGroupModal} from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openDmNumberFindForm } from '../../../../common/dmNumberFindForm/dmNumberFindForm.controller.js';
-class DmAssociatedChildDocumentController extends dmProcessController {
-    constructor ( dmAssociatedChildDocumentService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
-        super( dmAssociatedChildDocumentService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout);
+class DmAssociatedChildDocumentController extends dmEvaluationController {
+    constructor ( dmAssociatedChildDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
+        super( dmAssociatedChildDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

@@ -1,23 +1,26 @@
-// LINT_TAG 42C39A4D373B381067506355089A70470439CBEEDED6CFE682061E6E528F4F6D
+// LINT_TAG 4D3FA0E1D0B26A4783BB2A14D4F12BCF93E8B26B8FC3541F8FBE599B6EAA98AC
 'use strict';
 import $log from 'hlog';
-import documentManagementController from '../documentManagement.controller';
+//import documentManagementController from '../documentManagement.controller';
+import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridDoubleClick, initGridStateStoring  } from '../../grid/grid.controller';
 import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 
-class dmProcessController extends documentManagementController {
-    constructor(dmProcessService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http) {
-        super('dmProcess', dataService, documentManagementdomain, dmProcessService, $state, $stateParams, $q, $scope, $compile, $timeout, $location, messageDialogBoxService, $http);
+class dmProcessController extends ComponentController {
+    constructor(name, dmProcessService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http) {
+        super( name, dataService, $state, $q, $scope );
         this.dmProcessService = dmProcessService;
-        this.domain = documentManagementdomain;
+        this.domain = dmprocessdomain;
         this.dataService = dataService;
         this.$compile = $compile;
         this.$state = $state;
         this.Scope = $scope;
         this.timeout = $timeout;
         this.name = name;
+        this.vari = this.dataService.returnLanguage();
+        this.userData = this.dataService.getUser().getUserData();
         this.yesAction = () => { angular.element('#warningMessYesNoDm').modal('hide'); };
         this.noAction = () => { angular.element('#warningMessYesNoDm').modal('hide'); };
         this.okAction = () => { angular.element('#warningMessDm').modal('hide'); };
@@ -27,12 +30,34 @@ class dmProcessController extends documentManagementController {
         // for getting dmType
         this.dmTypeListGridConfig = this.getDmTypeListGridConfig();
         this.dmTypeListGridData = [];
-        this.findDmTypeCodes();
         this.inputElem = null;
 
         this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? false : true );
-        this.pwAdmin = this.domain.getPwadmin();
+        if( !this.domain.getPwadmin() ) {
+            this.getPwadmin();
+        } else {
+            this.pwAdmin = this.domain.getPwadmin();
+        }
+        
         this.domain.obsoleteDis = this.pwAdmin && this.pwAdmin.allowMarkObs == 'F' ? true : false;
+    }
+
+    getPwadmin () {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.dataService.getDmPwAdmin( params )
+            .then( data => {
+                $log.info( 'get pwadmin: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.domain.setPwadmin( data.data.dmPwadmin );
+                    this.pwAdmin = this.domain.getPwadmin();
+                }
+            } );
     }
 
     warningClickOk () {
@@ -54,6 +79,7 @@ class dmProcessController extends documentManagementController {
             else{
                 this.dmTypeListGridData = data.data.dmTypeList;
                 this.isOKDisabled = (!this.dmTypeListGridData || (this.dmTypeListGridData.length == 0));
+                this.toggleCreate();
             }
         });
     }

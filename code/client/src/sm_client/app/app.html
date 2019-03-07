@@ -5,10 +5,14 @@
 <script src="./assets/layouts/layout/scripts/demo.min.js"></script>
 <!--<script src="./scripts/sortable.js"></script>-->
 <script>
-        function openTab(evt, idName) {
+        function openTab(evt, idName, specificTab) {
             console.log(evt, idName);
             var i, tabcontent, tablinks;
-            tabcontent = document.getElementsByClassName("tabcontent");
+            if(specificTab) {
+                tabcontent = document.getElementsByClassName(specificTab);
+            } else {
+                tabcontent = document.getElementsByClassName("tabcontent");
+            }
             for (i = 0; i < tabcontent.length; i++) {
                 tabcontent[i].style.display = "none";
             }
@@ -317,7 +321,7 @@
                             <span class="title">{{vm.vari[0].RECEIVING_INSPECTION}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'  && vm.hasModuleAccess('SN') && vm.userData.licenseInfo.ti && vm.userData.clientModuleList[9].enabled">
+                    <li class="nav-item side_Menu" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'  && vm.hasModuleAccess('SN') && vm.userData.licenseInfo.sn && vm.userData.clientModuleList[9].enabled">
                         <a ng-click="vm.megaMenu('SN', 'images/icons/serialized_inspection.png')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/serialized_inspection.png" title="Serialized Inspection">
