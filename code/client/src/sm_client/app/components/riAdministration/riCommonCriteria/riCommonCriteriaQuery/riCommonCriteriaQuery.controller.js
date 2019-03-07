@@ -1,4 +1,4 @@
-// LINT_TAG F8A2B9F3E9D01E12505FB35F19F0358C84F7C37D8AD23FF1E2077EB6437E5A55
+// LINT_TAG D407E837E8EAE09751E026266243824AE05231DF895321CD70B6D2CC3571838B
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -122,8 +122,8 @@ class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
 
     loginIdFindFormGridClickOK ( selectedRowData ) {
         angular.element( '#loginIdQuery' ).modal( 'hide' );
-        if(selectedRowData && selectedRowData[0]){  
-            this.domain.queryObject.revisedBy = selectedRow[0].loginId;
+        if(selectedRowData && selectedRowData[0] && selectedRowData[0].loginId){  
+            this.domain.queryObject.revisedBy = selectedRowData[0].loginId;
         }
     }
 
@@ -134,7 +134,7 @@ class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
 
     skillLevelFindFormGridClickOK ( rowData ) {
         angular.element( '#skillLevelQuery' ).modal( 'hide' );
-        if(rowData){
+        if(rowData && rowData.skillLevel){
             this.domain.queryObject.skillLevel = rowData.skillLevel;
         }
     }
