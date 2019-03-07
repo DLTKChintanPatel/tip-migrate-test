@@ -9534,7 +9534,8 @@ PLEASE_ENTER_A_VALID_PROCESS_REPORT_TYPE_BEFORE_CONTINUING = Please enter a vali
 PLEASE_ENTER_VALID_PRODUCT_GROUP_BEFORE_CONTINUING = Please enter valid Product Group before continuing
 PLEASE_ENTER_VALID_PRODUCT_SUB_GROUP_BEFORE_CONTINUING = Please enter valid Product Sub Group before continuing
 PLEASE_ENTER_VALID_PROGRAM_CODE_BEFORE_CONTINUING = Please enter valid Program Code before continuing
-PLEASE_ENTER_VALID_APPROVAL_GROUP_BEFORE_CONTINUING = Please enter valid Approval Group before continuingMARK_NOT_APPLICABLE_WARN = Do you wish to mark as "Not Applicable" the line assigned to %1%?
+PLEASE_ENTER_VALID_APPROVAL_GROUP_BEFORE_CONTINUING = Please enter valid Approval Group before continuing
+MARK_NOT_APPLICABLE_WARN = Do you wish to mark as "Not Applicable" the line assigned to %1%?
 NOT_AUTHORIZED_TO_MARK_APPROVALS = You have not been authorized to mark approvals for this Login ID / Group. Mark as another user?
 USER_ID = User ID
 MARK_LINE_AS_APPROVED = Do you want to mark as "Approved" the line assigned to %1%?

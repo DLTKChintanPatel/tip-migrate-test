@@ -1,4 +1,4 @@
-// LINT_TAG 186B9E8FD77E969888F907B6AC43C653C09495395A63F68B92E86B7A062F0DB0
+// LINT_TAG 6E26A04541049BB227C1DE79545E1D0BB0487D9AE4E14F246A22B409075543C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1321,7 +1321,7 @@ public class DMDocumentDAO extends BaseDAO {
         count = (Integer) query.uniqueResult();
         }else{
          String sql = "select COUNT(1) as cnt from DM_APPR "
-                + "WHERE BUSINESS_UNIT = :BUSINESS_UNIT AND DMSN =:DMSN AND approval_status is not null and approval_status <>'REJ' ";
+                + "WHERE BUSINESS_UNIT = :BUSINESS_UNIT AND DMSN =:DMSN AND approval_status is not null ";
           SQLQuery query = session.createSQLQuery(sql).addScalar("CNT", IntegerType.INSTANCE);
            query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("DMSN", dmsn);

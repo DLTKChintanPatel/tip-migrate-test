@@ -1,4 +1,4 @@
-// LINT_TAG 46D86D42C10DD33DC552063038773F2E51654DAE63DF947942BBF1099E812148
+// LINT_TAG BA7A8C695ADC930209623863D12358730C39D2861BEF13511282043B606DE076
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -748,7 +748,7 @@ public class DMDocumentService {
                 saveDocument.setRelMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getRelStringMtsn(), dmDocument.getRelMtsn()));
             }
             if(req.isApprovalMtsnEdited()){
-                saveDocument.setRelMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getApprovalStringMtsn(), dmDocument.getApprovalMtsn()));
+                saveDocument.setApprovalMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getApprovalStringMtsn(), dmDocument.getApprovalMtsn()));
             }
             if(req.isIsDeleted()){
                 saveDocument.setFilenameSecondary(null);
@@ -1026,7 +1026,6 @@ public class DMDocumentService {
     public DmDocumentNextStatusResponseDTO saveOrUpdateDmAppr(DmApprRequestDTO req) throws Exception, Throwable {
         DmDocumentNextStatusResponseDTO response = new DmDocumentNextStatusResponseDTO();
         List<DmAppr> dmApprList = null;
-        DmDocument dmDocument = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         dmApprList = dmApprDAO.getDmAppr( businessUnits,req.getDmsn());
         
@@ -1039,26 +1038,26 @@ public class DMDocumentService {
         switch (req.getApprovalStatus()){
             case "N/A":
             case "ACC":
-        DmAppr dmAppr = new DmAppr (req.getDmApprPk(), req.getDmsn(), req.getPresp(), req.getDocRev(), req.getAsmntOrder(), req.getApprovedBy(), null, req.getApprovalStatus(), req.getBusinessUnit());
-                
-        if(req.getApprovalStatus()!= null){
-            dmAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
-        }
+                DmAppr dmAppr = new DmAppr (req.getDmApprPk(), req.getDmsn(), req.getPresp(), req.getDocRev(), req.getAsmntOrder(), req.getApprovedBy(), null, req.getApprovalStatus(), req.getBusinessUnit());
 
-        //update approval 
-        dmApprDAO.saveOrUpdate(dmAppr);
-                break;
+                if(req.getApprovalStatus()!= null){
+                    dmAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
+                }
+
+                //update approval 
+                dmApprDAO.saveOrUpdate(dmAppr);
+                        break;
             case "REJ":
                 DmAppr dmApprRej = new DmAppr (req.getDmApprPk(), req.getDmsn(), req.getPresp(), req.getDocRev(), req.getAsmntOrder(), 
                     req.getApprovedBy(), null, req.getApprovalStatus(), req.getBusinessUnit());
-                
+
                 if(req.getApprovalStatus()!= null){
                     dmApprRej.setDatetimeAppr(dateUtils.getCurrentDBDate());
                 }
 
                 //update approval 
                 dmApprDAO.saveOrUpdate(dmApprRej);
-                
+
                 //new Rej record
                 DmAppr dmApprRejNew = new DmAppr (req.getDmsn(), req.getPresp(), req.getDocRev(), req.getAsmntOrder(), req.getBusinessUnit());
                 dmApprDAO.saveOrUpdate(dmApprRejNew);
@@ -1072,9 +1071,7 @@ public class DMDocumentService {
 
         dmApprList = dmApprDAO.getDmAppr( businessUnits,req.getDmsn());
         
-        //mark child document rows
-        
-
+        //mark child document rows  
 //        if(dmDocument.getParentDocument().equals("T")){
 //            List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(), dmDocument.getBusinessUnit());
 //            for(DmChildDocsResponseDTO child : childDocs) {
@@ -1084,7 +1081,6 @@ public class DMDocumentService {
 //                }
 //            }
 //        }
-        //check process to next state
         
 
         //check process to next state
@@ -1092,12 +1088,19 @@ public class DMDocumentService {
         int count1 = dmDocumentDAO.processToWR(req.getDmsn(), req.getBusinessUnit(), false);
         if(count==count1){
             //use process method
-            DmDocumentRequestDTO processRequest = new DmDocumentRequestDTO(dmDocument.getBusinessUnit(), dmDocument.getDmsn(), dmDocument.getDmStatus());
-            DmDocumentNextStatusResponseDTO processResponse = documentProcessToNextStatus(processRequest);
-            dmDocument = processResponse.getDmDocument();
+//            DmDocumentRequestDTO processRequest = new DmDocumentRequestDTO(dmDocument.getBusinessUnit(), dmDocument.getDmsn(), dmDocument.getDmStatus());
+//            DmDocumentNextStatusResponseDTO processResponse = documentProcessToNextStatus(processRequest);
+//            if(!isNullorEmpty(processResponse.getMessage())){
+//                dmDocument = processResponse.getDmDocument();
+//            } else {
+//                response.setMessage(processResponse.getMessage());
+//            }
+
+            //moved to client side check because of scope issues
+            response.setMessage("PROCESS_TO_NEXT_STATE");
+            
         }
 
-        response.setDmDocument(dmDocument);
         response.setDmApprGroup(dmApprList);
 
         return response;
@@ -1579,7 +1582,7 @@ public class DMDocumentService {
         dmRecord = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), req.getRowBu());
         response.setDmRecord(dmRecord);
         
-        List<DmAppr> approvals = dmDocumentDAO.getDmApprovalsList(dmRecord.getBusinessUnit(), dmRecord.getDmsn());
+        List<DmAppr> approvals = dmApprDAO.getDmAppr(businessUnits, dmRecord.getDmsn());
         List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmRecord.getDmsn(), dmRecord.getBusinessUnit());
         List<DmCustomersDTO> customers = dmDocumentDAO.getDmCustomerList(dmRecord.getDmDocumentPk(), dmRecord.getBusinessUnit());
         List<DmSupplierDTO> suppliers = dmDocumentDAO.getDmSupplierList(dmRecord.getDmsn(), dmRecord.getBusinessUnit(), businessUnits);
