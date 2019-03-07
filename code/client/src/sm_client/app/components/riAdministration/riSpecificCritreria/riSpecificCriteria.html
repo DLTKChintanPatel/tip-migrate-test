@@ -137,23 +137,23 @@
             </div>
             <div class="modal-body" >
                 <ul class="nav nav-tabs" role="tablist">
-                    <li id="critQueryTab" role="presentation" class="active" onclick="openTab(event, 'critQuery')">
+                    <li id="critQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'critQuery')">
                         <a id="fndContQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
-                    <li id="critQueryResultTab" role="presentation" onclick="openTab(event, 'critQueryResult')">
+                    <li id="critQueryResultTab" role="presentation" class="tablinks inactive" onclick="openTab(event, 'critQueryResult')">
                         <a id="fndContResult" ng-attr-title="{{vm.vari[0].QUERY_RESULT_COPY_FROM}}" class="inner_tab wrap-lablel " ng-click="vm.refreshQueryResultGrid()" aria-controls="">
                             {{vm.vari[0].QUERY_RESULT_COPY_FROM}}
                         </a>
                     </li>
-                    <li id="newHeaderTab" role="presentation" onclick="openTab(event, 'newHeader')">
-                        <a id="fndContResult" ng-attr-title="{{vm.vari[0].NEW_HEADER_ENTRY_COPY_TO}}" class="inner_tab wrap-lablel " aria-controls="">
+                    <li id="newHeaderTab" role="presentation" class="tablinks" onclick="openTab(event, 'newHeader')">
+                        <a id="fndContNewHeader" ng-attr-title="{{vm.vari[0].NEW_HEADER_ENTRY_COPY_TO}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].NEW_HEADER_ENTRY_COPY_TO}}
                         </a>
                     </li>
-                    <li id="copyCriteriaResultTab" role="presentation" onclick="openTab(event, 'copyCriteriaResult')">
-                        <a id="fndContResult" ng-attr-title="{{vm.vari[0].COPY_CRITERIA_RESULTS}}" class="inner_tab wrap-lablel " ng-click="vm.refreshCopyCritResultGrids()" aria-controls="">
+                    <li id="copyCriteriaResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'copyCriteriaResult')">
+                        <a id="fndContCopyCriteria" ng-attr-title="{{vm.vari[0].COPY_CRITERIA_RESULTS}}" class="inner_tab wrap-lablel " ng-click="vm.refreshCopyCritResultGrids()" aria-controls="">
                             {{vm.vari[0].COPY_CRITERIA_RESULTS}}
                         </a>
                     </li>
