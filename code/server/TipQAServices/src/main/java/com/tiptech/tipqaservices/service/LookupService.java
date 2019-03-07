@@ -1,4 +1,4 @@
-// LINT_TAG DA6EC9110E4F78BE8B4381FB5B4D6F6133928D106704091CA9F069D51433C51A
+// LINT_TAG BD51D56F882BCDBFECAE24E9652E1025E46C683CCDD711EFE76E898E1AE9A199
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BinLocationDAO;
 import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
 import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
@@ -87,6 +88,8 @@ import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
+import com.tiptech.tipqadatamodel.dto.AuditFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AuditFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BinLocationDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
@@ -380,6 +383,9 @@ public class LookupService {
     
     @Autowired
     private TmPersonnelDAO tmPersonnelDAO;
+    
+    @Autowired
+    private AuditDAO auditDAO;
     
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
@@ -1111,6 +1117,13 @@ public class LookupService {
         PersonnelIdFindFormResponseListDTO response = null;
         List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response = tmPersonnelDAO.getTmPersonnelRecordList(businessUnitsWithMBU, null, request.getLoginId(), request.getPersonnelId(), request.getFirstName(), request.getLastName(), request.getDeptNum(), request.getSupervisor(), request.getJobCode(), request.getInstructorType(), request.getSupplier(), request.getIgnoreFld());
+        return response;
+    }
+    
+    public AuditFindFormResponseDTO getAuditListForFindForm(AuditFindFormRequestDTO request) {
+        AuditFindFormResponseDTO response = new AuditFindFormResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildBusinessUnits(request.getBusinessUnit());
+        response.setAuditList(auditDAO.getAuditListForFindForm(request, businessUnitList));
         return response;
     }
 }

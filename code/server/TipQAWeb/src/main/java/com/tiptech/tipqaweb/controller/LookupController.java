@@ -1,4 +1,4 @@
-// LINT_TAG D15DCD87AAE328CDA56EF14E3454A7ACC7B3B53BA00233785356194AC94AEF81
+// LINT_TAG BF617CD6E1D2E5EE79AC76E082B081FC34957400FDCCCCE03F26F52472EFF40A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.AuditFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AuditFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BinLocationDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
@@ -1145,5 +1147,18 @@ public class LookupController {
         return response;
     }
     
-    
+    @RequestMapping(value = "/find/getAuditListForFindForm", method = RequestMethod.PUT)
+    public AuditFindFormResponseDTO getAuditListForFindForm(@RequestBody AuditFindFormRequestDTO request) {
+        AuditFindFormResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = lookupService.getAuditListForFindForm(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AuditFindFormResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }
