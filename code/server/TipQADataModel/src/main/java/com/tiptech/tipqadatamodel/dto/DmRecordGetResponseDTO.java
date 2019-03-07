@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.DmAging;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
+import com.tiptech.tipqadatamodel.domain.DmNotifications;
 import com.tiptech.tipqadatamodel.domain.DmReleased;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import java.util.List;
@@ -28,6 +29,7 @@ public class DmRecordGetResponseDTO extends BaseDTO{
     private DmReleased released; 
     private DmType dmType;
     private List<DmReleased> releasedList;
+    private List<DmNotifications> dmNotoficationsList;
     private List<DmAging> history;
     private List<DmDocumentToKeyword> keyword;
 
@@ -118,4 +120,13 @@ public class DmRecordGetResponseDTO extends BaseDTO{
     public void setDmType(DmType dmType) {
         this.dmType = dmType;
     }
+
+    public List<DmNotifications> getDmNotoficationsList() {
+        return dmNotoficationsList;
+    }
+
+    public void setDmNotoficationsList(List<DmNotifications> dmNotoficationsList) {
+        this.dmNotoficationsList = dmNotoficationsList;
+    }
+    
 }

@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.DmChildDocsHist;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
+import com.tiptech.tipqadatamodel.domain.DmNotifications;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmReleased;
 import com.tiptech.tipqadatamodel.domain.DmType;
@@ -1913,6 +1914,16 @@ public List<String> getPartsByDoc(long dmsn, String busUnit) {
         ca.add( Restrictions.in( "businessUnit", businessUnitList ) );
         ca.add( Restrictions.eq( "childDmsn", childDmsn ) );
         List<DmChildDocs> result = ca.list();
+        return result;
+    }
+    
+    public List<DmNotifications> getDmNotificationsList(String docRev, String businessUnit, long dmsn ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria( DmNotifications.class );
+        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        ca.add( Restrictions.eq( "dmsn", dmsn ) );
+        ca.add( Restrictions.eq( "docRev", docRev ) );
+        List<DmNotifications> result = ca.list();
         return result;
     }
     

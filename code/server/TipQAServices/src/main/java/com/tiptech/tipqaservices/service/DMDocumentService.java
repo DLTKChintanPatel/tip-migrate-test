@@ -1033,8 +1033,7 @@ public class DMDocumentService {
             return response;
         }
 
-        DmAppr dmAppr = new DmAppr (req.getDmApprPk(), req.getDmsn(), req.getPresp(), req.getDocRev(), req.getAsmntOrder(), 
-                req.getApprovedBy(), null, req.getApprovalStatus(), req.getBusinessUnit());
+        DmAppr dmAppr = new DmAppr (req.getDmApprPk(), req.getDmsn(), req.getPresp(), req.getDocRev(), req.getAsmntOrder(), req.getApprovedBy(), null, req.getApprovalStatus(), req.getBusinessUnit());
         if(req.getApprovalStatus()!= null){
             dmAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
         }
@@ -1534,6 +1533,7 @@ public class DMDocumentService {
         List<DmItemDTO> items = dmDocumentDAO.getDmItemList(dmRecord.getDmsn(), businessUnits);
         DmReleased released = dmDocumentDAO.getDmReleased(dmRecord.getBusinessUnit(), dmRecord.getDmsn(), dmRecord.getDocRev());
         List<DmReleased> releasedList = dmDocumentDAO.getDmReleasedList(dmRecord.getBusinessUnit(), dmRecord.getDmsn());
+        List<DmNotifications> dmNotoficationsList = dmDocumentDAO.getDmNotificationsList(dmRecord.getDocRev(),dmRecord.getBusinessUnit(), dmRecord.getDmsn() );
         List<DmAging> history = dmDocumentDAO.getDmDocumentActionList(dmRecord.getBusinessUnit(), dmRecord.getDmsn());
         List<DmDocumentToKeyword> keyword = dmDocumentDAO.getDmDocumentToKeywordList(dmRecord.getBusinessUnit(), dmRecord.getDmsn());
 
@@ -1549,6 +1549,7 @@ public class DMDocumentService {
         response.setItems(items);
         response.setReleased(released);
         response.setReleasedList(releasedList);
+        response.setDmNotoficationsList(dmNotoficationsList);
         response.setHistory(history);
         response.setKeyword(keyword);
         
