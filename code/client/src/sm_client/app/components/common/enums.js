@@ -1,4 +1,4 @@
-// LINT_TAG BCC19AB50571FC7F3B6B6261F1BE6625F36F50B14E2253A1B4AAB7F4CDED4B77
+// LINT_TAG 5305776A890D2079E26148C996D300FEE004CC4C2910FE27029B3391A2041E85
 'use strict';
 
 class Enums {
@@ -924,6 +924,18 @@ class Enums {
         // AC Mass Doc Reassignment
         this.MASS_DOC_REASSIGNMENT_LIST_GRID_CONTAINER = "massDocReassignmentListGridContainer";
         this.MASS_DOC_REASSIGNMENT_LIST_GENERIC_NAME = "massDocReassignmentListGenericName";
+
+        this.GT_IN_FROM_CUSTOMER_TREE_LIST_CONTAINER = "gtInFromCustomerTreeListContainer";
+        this.GT_IN_FROM_SUPPLIER_TREE_LIST_CONTAINER = "gtInFromSupplierTreeListContainer";
+        this.GT_IN_TRANSFER_IN_TREE_LIST_CONTAINER = "gtInTransferInTreeListContainer";
+        this.GT_IN_BY_EMPLOYEE_TREE_LIST_CONTAINER = "gtInByEmployeeTreeListContainer";
+        this.VALIDATION_TYPE = {
+            'OFF': 'O',
+            'LOOKUP': 'L',
+            'VALIDATION': 'V',
+            'NULL_ALLOW': 'N',
+            'DISABLED': 'D'
+        };
     }
 }
 
