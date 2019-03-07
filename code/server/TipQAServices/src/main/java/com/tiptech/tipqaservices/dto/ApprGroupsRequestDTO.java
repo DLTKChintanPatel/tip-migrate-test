@@ -1,4 +1,4 @@
-// LINT_TAG D0EEC03F06A3C778BC92CE59D783A75AE2A686C29AF9022EDE0678D63021CBBE
+// LINT_TAG 568EAA74B3B87F1D39BEFD8DAD4FAAB6ADC3590F8204A70A5C36F54B2A4D0BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ public class ApprGroupsRequestDTO extends RequestDTO {
     private String sendReminderEmail;
     private String RStatus;
     private String module;
+    private boolean approval;
     
     public ApprGroupsRequestDTO() {}
 
@@ -78,6 +79,14 @@ public class ApprGroupsRequestDTO extends RequestDTO {
 
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
+    }
+
+    public boolean isApproval() {
+        return approval;
+    }
+
+    public void setApproval(boolean approval) {
+        this.approval = approval;
     }
     
     @Override
