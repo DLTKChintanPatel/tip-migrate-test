@@ -1,4 +1,4 @@
-// LINT_TAG 37BDAE333465E93574DC94C2A1D42857F55A145284FE2EFDE08192B75F2ABC36
+// LINT_TAG 12CC16447A1C10B3E03A822CBD779F5AC11603B38953230BC83A19D3F6C395F2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -38,7 +38,7 @@ class StockRoomLocFindFormController {
     }
 
     findAssetFamilyCodes() {
-        angular.element('#findlogResult').trigger('click');
+        angular.element('#findStockLocResult').trigger('click');
         this.stockLocationListGridData = [];
         let params = {
             location: this.findForm.location,
@@ -175,7 +175,7 @@ class StockRoomLocFindFormController {
 }
 
 export function openStockRoomLocFindForm(pageScope, selectionModeMultiple) {
-    angular.element('#findlogQuery').trigger('click');
+    angular.element('#findStockLocQuery').trigger('click');
     parentScope = pageScope;
 
     if (selectionModeMultiple) {

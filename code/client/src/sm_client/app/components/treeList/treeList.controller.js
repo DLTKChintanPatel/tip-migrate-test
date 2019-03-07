@@ -1,4 +1,4 @@
-// LINT_TAG 75AFF5EFA747195BCAEF002CCAD2647C4D53567085B29B14421361640BBBA74F
+// LINT_TAG AA7B6E5CBC8764E2FE2B93D6C5EBDC7BCD3392E79286EEB23E519B879132C947
 'use strict';
 
 class TreeListController{
@@ -97,6 +97,10 @@ class TreeListController{
     closeModal(modal) {
         angular.element('#'+modal).modal('hide');
     }
+}
+
+export function getTreeListInstance(containerName) {
+    return $('#' + containerName).dxTreeList('instance');
 }
 
 // export function SelectRows ( element, keys, preserve ) {
