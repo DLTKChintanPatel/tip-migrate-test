@@ -1,4 +1,4 @@
-// LINT_TAG EE85073C545AE379DDE7CC5BB2E599B267FF0A4EE77D62F6D27C3AC6CD417337
+// LINT_TAG DDD25A13F9AA5299551F281A29F08F1A4554BD6DD00E945FCA973D94FD048C07
 'use strinct';
 import $log from 'hlog';
 
@@ -90,7 +90,7 @@ class ChActionHistoryService {
         //moduleType
         //rStatus
         //mtsn
-        params.moduleType = "NC";
+        params.moduleType = "CH";
         params.rStatus = "A";
         return this.dataService.getMemo(params).then(result => result.data);
     }
