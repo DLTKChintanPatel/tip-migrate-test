@@ -1,4 +1,4 @@
-// LINT_TAG 404A10D75BDD020BE079E6B0DB935839AB4B191841ED9E213B06CF0182FBAFC1
+// LINT_TAG 6C5F5F5CDADB23A18F483254E483742A88B578F498ED4E9DC024C2CB603D97C
 import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
@@ -48,7 +48,19 @@ let appModule = angular.module( 'app', [
                     "userService": 'userService',
                     "user":        function ( userService, dataService, $localStorage ) {
                         "use strict";
-                        var userObj = dataService.getUserFromServer().then( data => {
+
+                        let url = new URL(window.location.href);
+                        console.log( "url: ", url.href );
+                        let userLoginReq = {};
+                        if (url.search !== "") {
+                            let bu = url.searchParams.get("businessUnit");
+                            if (bu !== "") {
+                                userLoginReq = {
+                                    businessUnit: bu
+                                }
+                            }
+                        }    
+                        var userObj = dataService.getUserFromServer(userLoginReq).then( data => {
                             console.log( "User Data: ", data.data );
                             let myuser = userService.validateUser( data.data );
                             console.log( "User Data let: ", myuser );

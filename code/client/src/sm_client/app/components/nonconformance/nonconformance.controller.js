@@ -1,4 +1,4 @@
-// LINT_TAG 9378D099F7C6560B1B2EFF666FED68BA7A5134BDEB5A895903552063A9AF229F
+// LINT_TAG 9A82B44047816E5561B26EE5BE8C55A931CAA60E89741D6A2096ECE75CCF2B38
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2304,7 +2304,22 @@ class NonconformanceController extends ComponentController {
                 caLocation: this.domain.ncData.ncRecord.ncLocation,
                 caFactoryCode: this.domain.ncData.ncRecord.ncFactoryCode,
                 fracasIdentifier: this.domain.ncData.ncRecord.fracasIdentifier,
-                caProgramCode: this.domain.ncData.ncRecord.ncProgramcode
+                caProgramCode: this.domain.ncData.ncRecord.ncProgramcode,
+                caSummary: this.domain.ncData.ncRecord.ncSummary,
+                caBuyer: this.domain.ncData.ncRecord.ncBuyer,
+                caSupPn: this.domain.ncData.ncRecord.ncSupPn,
+                mfgPartNumber: this.domain.ncData.ncRecord.mfgPartNumber,
+                caDrawNum: this.domain.ncData.ncRecord.ncDrawNum,
+                caDrawRev: this.domain.ncData.ncRecord.ncDrawRev,
+                workCenter: this.domain.ncData.ncRecord.workCenter,
+                planner: this.domain.ncData.ncRecord.planner,
+                lotNumber: this.domain.ncData.ncRecord.lotNumber,
+                productGroup: this.domain.ncData.ncRecord.productGroup,
+                productSubgroup: this.domain.ncData.ncRecord.productSubgroup,
+                customerNumber: this.domain.ncData.ncRecord.customerNumber,
+                salesOrderNumber: this.domain.ncData.ncRecord.salesOrderNumber,
+                salesOrderLineNumber: this.domain.ncData.ncRecord.salesOrderLineNumber,
+                workSupervisor: this.domain.ncData.ncRecord.workSupervisor,
             },
             followupText: '',
             effectivenessText: '',
@@ -2343,9 +2358,9 @@ class NonconformanceController extends ComponentController {
                 }
                 this.domain.isNcUpdating = true;
                 this.ncscope.$broadcast( 'NC_RECORD_CHANGED' );
-//                this.dataService.setCaData(data);
-                // this.dataService.setCaReturnState(this.$state.current.name);
                 this.$state.go('app.correctiveaction.caidentification', { caParams: data, caReturnState: this.$state.current.name } );
+                //this.$state.go('app.correctiveaction.cadiscrepancy', { caParams: data, caReturnState: this.$state.current.name } );
+                
             }
         });
     }
@@ -2392,6 +2407,54 @@ class NonconformanceController extends ComponentController {
             }
         ];
         return columns;
+    }
+
+    getCaLineItem (casn, currentNumber, businessUnit) {
+        let caLineItem =
+                {
+                    "casn":                       casn,
+                    "caLetter":                   this.getLetterFromNumber(currentNumber ),
+                    "discrepMtsn":                0,
+                    "revisedBy":                  null,
+                    "revisedDate":                null,
+                    "popupComplete":              'F',
+                    "attachmentGrp":              0,
+                    "caCategory":                 '',
+                    "businessUnit":               businessUnit,
+                    "revision":                   1,
+                    "isTextRevised":              'F',
+                    "processCode":                '',
+                    "caLetterOrd":                0,
+                    "isPopupRevised":             'F',
+                    "isAttachmentRevised":        'F',
+                    "eraImplemented":             'F',
+                    "eraPerformedBy":             '',
+                    "dateEraComplete":            null,
+                    "eraMtsn":                    0,
+                    "eraAttachmentGrp":           0,
+                    "isEraTextRevised":           'F',
+                    "isEraAttachmentRevised":     'F',
+                    "containImplemented":         'F',
+                    "containPerformedBy":         '',
+                    "dateContainComplete":        null,
+                    "containMtsn":                0,
+                    "containAttachmentGrp":       0,
+                    "isContainTextRevised":       'F',
+                    "isContainAttachmentRevised": 'F',
+                    "d2ProblemDefined":           'F',
+                    "dateContainmentDue":         null, //Not sure how to handle this here
+                    "isLetterDeleted":            'F',
+                    "defectLocation":             '',
+                    "riskCompleted":              'F',
+                    "riskCompletedBy":            '',
+                    "dateRiskCompleted":          null,
+                    "riskMtsn":                   0,
+                    "riskAttachmentGrp":          0,
+                    "isRiskTextRevised":          'F',
+                    "isRiskAttachmentRevised":    'F',
+                    "riskAssessmentLevel":        ''
+                };
+                return caLineItem;
     }
 
 }

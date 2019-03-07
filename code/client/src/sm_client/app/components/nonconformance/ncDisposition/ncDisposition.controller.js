@@ -1,4 +1,4 @@
-// LINT_TAG DC8CE3A115149759108BBA9012A58D0ECD608B43A3895A7F16F26775FC5904B6
+// LINT_TAG 90542DC490736F507C7806A77ACF9A77319AD210B064527756C436455775A9F3
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1319,18 +1319,18 @@ class ncDispositionController extends NonconformanceController {
                             "approvalGroup": self.nextStatusAssignee
                         };
                         self.ncDispositionService.getApprovalData( params )
-                            .then( function () {
-                                if ( data.message ) {
-                                    self.warningMessage = data.message;
+                            .then( appData =>  {
+                                if ( appData.message ) {
+                                    self.warningMessage = appData.message;
                                     //angular.element( '#warningMessNcDisp' ).modal( 'show' );
                                     self.displayErrorMessage(self.warningMessage);
                                 } else {
-                                    self.loginIdGridData = data.loginIdList;
+                                    self.loginIdGridData = appData.loginIdList;
                                     if ( self.loginIdGridData && self.loginIdGridData.length > 0 ) {
                                         self.loginIdGridConfig = self.getLoginIdGridConfig();
                                         angular.element( '#loginIdModal' ).modal( 'show' );
                                     } else {
-                                        self.ncRecord.ncWhoResp = data.approvalGroup;
+                                        self.ncRecord.ncWhoResp = appData.approvalGroup;
                                         self.processToNextStatus();
                                     }
                                 }
@@ -1344,9 +1344,13 @@ class ncDispositionController extends NonconformanceController {
     }
 
     loginIdModalClickOk () {
-        this.ncRecord.ncWhoResp = this.assignToTemp;
-        angular.element( '#loginIdModal' ).modal( 'hide' );
-        this.processToNextStatus();
+        let dataGrid = getGridInstance( this.loginIdContainer );
+        let selectedRows = dataGrid.getSelectedRowsData( 0 );
+        if(selectedRows){
+            this.ncRecord.ncWhoResp = selectedRows[0].loginid;
+            angular.element( '#loginIdModal' ).modal( 'hide' );
+            this.processToNextStatus();
+        }
     }
 
     loginIdModalClickCancel () {

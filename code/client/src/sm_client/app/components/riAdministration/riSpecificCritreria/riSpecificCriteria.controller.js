@@ -1,4 +1,4 @@
-// LINT_TAG B61756B61151FB9A10122B733047990CEE24005DA02E3C30192D18CF649D90C0
+// LINT_TAG 32728D02C298869682AD53418ACC3CF38116E8AE34C152E5254D21F62574C312
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -550,10 +550,11 @@ class RiSpecificCriteriaController extends ComponentController {
         this.isCritCreated = false;
         this.prevSpecCritList = []
         this.newSpecCritList = []
-        $("#critQueryResultTab").hide();
-        $("#newHeaderTab").hide();
-        $("#copyCriteriaResultTab").hide();
+        // $("#critQueryResultTab").hide();
+        // $("#newHeaderTab").hide();
+        // $("#copyCriteriaResultTab").hide();
         angular.element("#critQueryTab").tab('show')
+        angular.element("#critQueryTab").click();
     }
 
     queryCriteria(){
@@ -574,20 +575,20 @@ class RiSpecificCriteriaController extends ComponentController {
                 angular.element("#specCriteriaParentWarningModal").modal("show")
             }
             else{
-                $("#critQueryResultTab").show();
                 this.specCritWizList = []
                 this.newHeaderObj = {}
                 this.selectedCritCopyFromList = []
                 this.isCritCreated = false;
                 this.specCritWizList = data.data.riCriteriaRecords?  data.data.riCriteriaRecords : [];
                 angular.element("#critQueryResultTab").tab('show')
+                angular.element("#critQueryResultTab").click();
                 this.refreshQueryResultGrid()
             }
         })
     }
 
     refreshQueryResultGrid(){
-        setTimeout(getGridInstance(this.specCritWizListGridContainer).refresh(), 50);
+        setTimeout(() => { getGridInstance(this.specCritWizListGridContainer).refresh() }, 50);
     }
 
     refreshCopyCritResultGrids(){
@@ -661,8 +662,9 @@ class RiSpecificCriteriaController extends ComponentController {
 
     openNewHeader(){
         if(this.selectedCritCopyFromList && this.selectedCritCopyFromList.length > 0){
-            $("#newHeaderTab").show();
+            // $("#newHeaderTab").show();
             angular.element("#newHeaderTab").tab('show')
+            angular.element("#newHeaderTab").click();
         }
         else{
             this.warningMessage = this.vari[0].SELECT_ATLEAST_ONE_CRITERIA_TO_PROCEED;
@@ -680,7 +682,8 @@ class RiSpecificCriteriaController extends ComponentController {
             angular.element("#specCriteriaParentWarningModal").modal("show")
         }
         else{
-            $("#copyCriteriaResultTab").show()
+            angular.element("#copyCriteriaResultTab").tab('show')
+            angular.element("#copyCriteriaResultTab").click();
             this.validateNewCritEntries();
         }
     }
@@ -716,7 +719,7 @@ class RiSpecificCriteriaController extends ComponentController {
                 this.newSpecCritList = data.data.riCritList
                 this.newSpecCritGridConfig = this.getNewSpecCritWizListGridConfig();
                 angular.element("#copyCriteriaResultTab").tab('show')
-                
+                angular.element("#copyCriteriaResultTab").click();
             }
         })
 
@@ -781,7 +784,8 @@ class RiSpecificCriteriaController extends ComponentController {
     }
 
     navBackTab(backToTabName){
-        $("#"+backToTabName).hide();
+        //angular.element("#"+backToTabName).tab('show')
+        //angular.element("#"+backToTabName).click();
         if(backToTabName == "critQueryResultTab"){
             this.initializeWizardObjs();
         }
