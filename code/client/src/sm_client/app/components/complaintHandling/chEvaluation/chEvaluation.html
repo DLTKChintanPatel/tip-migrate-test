@@ -46,10 +46,10 @@
             <div style="clear: both;"></div>
         </div>
         <div class="row">
-            <div class="col-md-2" ng-if="!vm.isChNonTraceable">
+            <div class="col-md-3" ng-if="!vm.isChNonTraceable">
                 <tipgrid gridcontainer="vm.serialAssignGridContainer" gridconfig="vm.serialAssignGridConfig" results="vm.serialAssignGridData"></tipgrid>
             </div>
-            <div ng-class="{'col-md-12' : vm.isChNonTraceable, 'col-md-10' : !vm.isChNonTraceable}">
+            <div ng-class="{'col-md-12' : vm.isChNonTraceable, 'col-md-9' : !vm.isChNonTraceable}">
                 <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView">
                     <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"   ng-repeat="element in vm.standardView">
                         <tipqaui element="element" lang="vm.vari[0]"></tipqaui>

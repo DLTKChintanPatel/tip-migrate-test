@@ -1,4 +1,4 @@
-// LINT_TAG 39F06B4297384F972C0364E5F814B9BFF1B82DD3CCDFF7BFEDF9E0112F93F4CC
+// LINT_TAG 3F2CDD27599374B458A11F20F328CFC20BEE681A1034EF54F75722AF210C7722
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -629,7 +629,7 @@ class ChEvaluationController extends ComplaintHandlingController {
             this.setElementState("returnAuthNumber", "F", "O", this.chType.reqRmaNumber);
             if( this.chRecord ) {
                 this.isChNonTraceable = this.chRecord.chSerials == 'F';
-                let ncFieldsVisible = this.isChNonTraceable == false ? "O" : "D";
+                let ncFieldsVisible = this.isChNonTraceable? "O" : "D";
                 this.setElementState("ncsn", "F", ncFieldsVisible, "F");
                 this.setElementState("ncStatus", "F", ncFieldsVisible, "F");
            }
@@ -966,11 +966,7 @@ class ChEvaluationController extends ComplaintHandlingController {
                         $log.info( 'Received: ', data );
                         let message = data.message;
                         if ( message ) {
-                            if ( message.indexOf( "exception" ) >= 0 ) {
-                                this.warningMessage = message;
-                            } else {
-                                this.warningMessage = this.vari[0][message];
-                            }
+                            this.warningMessage = this.getVariMessage(message);
                             angular.element( '#warningMessChDiscrep' ).modal( 'show' );
                         } else {
                             self.chData.chEvaluation = data.chEvaluation;
@@ -1609,6 +1605,7 @@ class ChEvaluationController extends ComplaintHandlingController {
         gridConfig.columns = this.chEvaluationService.getSerialAssignGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.allowGrouping = false;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
