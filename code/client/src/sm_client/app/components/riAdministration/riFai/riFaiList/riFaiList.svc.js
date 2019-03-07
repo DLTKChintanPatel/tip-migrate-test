@@ -1,4 +1,4 @@
-// LINT_TAG A6527A533EC6A6E582A18AE6EC39B5D7BA01516707254AB59C997F0AFA1152E
+// LINT_TAG 111FB9E9AF68BE755752947D0CA0C79C97EB796264BD2310C10E51D8216120E2
 'use strict';
 import $log from 'hlog';
 
@@ -118,6 +118,17 @@ class riFaiListService {
                 "dataField": 'dateModified',
                 "caption":   lang.DATE_REVISED,
                 "dataType":  "date"
+            },
+            {
+                "alignment": "center",
+                "dataField": 'completedBy',
+                "caption":   lang.COMPLETED_BY,
+                "dataType": "date"
+            },
+            {
+                "alignment": "center",
+                "dataField": 'hardCopy',
+                "caption":   lang.HARD_COPY_PRINTOUT_ON_FILE,
             }
         ];
     }
