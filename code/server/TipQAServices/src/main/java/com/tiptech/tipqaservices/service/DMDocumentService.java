@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmChildDocs;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
 import com.tiptech.tipqadatamodel.domain.DmNotifications;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
@@ -61,6 +62,7 @@ import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmCreateAttachmentDTO;
 import com.tiptech.tipqadatamodel.dto.DmCreateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmCustomersDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentManagementRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentRequestDTO;
@@ -998,8 +1000,18 @@ public class DMDocumentService {
         }
         return response;
     }
+         
+    public DmDocumentHistoryResponseDTO getDmDocumentReleasedList(DmDocumentManagementRequestDTO req) {
+        
+        DmDocumentHistoryResponseDTO response = new DmDocumentHistoryResponseDTO();
+        List<DmDocumentHist> dmDocuHistList = new ArrayList<>();      
+        dmDocuHistList = dmDocumentDAO.getDmDocumentReleasedList(req.getBusinessUnit(), req.getDmsn(),false);
+       
+        response.setDmDocumentHist(dmDocuHistList);
+        return response;
+    }
       
-      public DmNotificationsListResponseDTO getDmNotifications(DmNotificationsRequestDTO req) {
+    public DmNotificationsListResponseDTO getDmNotifications(DmNotificationsRequestDTO req) {
         
           DmNotificationsListResponseDTO response = new DmNotificationsListResponseDTO();        
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -1049,8 +1061,7 @@ public class DMDocumentService {
         dmApprDAO.saveOrUpdate(dmAppr);
                 break;
             case "REJ":
-                DmAppr dmApprRej = new DmAppr (req.getDmApprPk(), req.getDmsn(), req.getPresp(), req.getDocRev(), req.getAsmntOrder(), 
-                    req.getApprovedBy(), null, req.getApprovalStatus(), req.getBusinessUnit());
+                DmAppr dmApprRej = new DmAppr (req.getDmApprPk(), req.getDmsn(), req.getPresp(), req.getDocRev(), req.getAsmntOrder(), req.getApprovedBy(), null, req.getApprovalStatus(), req.getBusinessUnit());
                 
                 if(req.getApprovalStatus()!= null){
                     dmApprRej.setDatetimeAppr(dateUtils.getCurrentDBDate());

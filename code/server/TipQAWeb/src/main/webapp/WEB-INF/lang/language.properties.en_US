@@ -6093,8 +6093,8 @@ AUDIT_SCHEDULE_CALENDAR = Audit Schedule Calendar
 AM_TO_CA_RELATION = AM to CA Relation
 AUDIT_COMPLETION = Audit Completion
 SELECT_INSPECTION_STATUS_FIRST = You must select Inspection Status before continuing.
-STATUS_BEFORE = Before Stat
-STATUS_AFTER = After Stat
+STATUS_BEFORE = Status Before
+STATUS_AFTER = Status After
 AFTER_RESP = After Resp
 AFTER_DEPT = After Dept
 ENTER_VALID_GROUP_ID = Enter valid Group Id
@@ -9525,3 +9525,6 @@ MARK_LINE_AS_APPROVED = Do you want to mark as "Approved" the line assigned to %
 MARK_LINE_AS_REJECT = Do you want to mark as "Reject" the line assigned to %1%?
 REPROCESS = Reprocess
 CLOSED = Closed
+DATE_OF_ACTION = Date of Action
+ACTION_DELAY_TIME = Action Delay Time
+

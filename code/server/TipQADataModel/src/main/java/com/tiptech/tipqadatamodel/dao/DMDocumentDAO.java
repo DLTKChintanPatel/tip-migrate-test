@@ -1264,7 +1264,7 @@ public class DMDocumentDAO extends BaseDAO {
         return gContract;
     }
     
-    public List<DmDocumentHist> getDmDocumentHistoryList ( String businessUnit, long dmsn ,boolean isReleased) {
+    public List<DmDocumentHist> getDmDocumentReleasedList ( String businessUnit, long dmsn ,boolean isReleased) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria( DmDocumentHist.class );
         ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
@@ -1330,7 +1330,8 @@ public class DMDocumentDAO extends BaseDAO {
         }
        return count;
     }
-public List<String> getPartsByDoc(long dmsn, String busUnit) {
+    
+    public List<String> getPartsByDoc(long dmsn, String busUnit) {
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sql = new StringBuilder(128);
@@ -1349,7 +1350,9 @@ public List<String> getPartsByDoc(long dmsn, String busUnit) {
             response = new ArrayList<>();
         }
         return response;
-    } public List<DmAging> getDmDocumentActionList ( String businessUnit, long dmsn) {
+    } 
+    
+    public List<DmAging> getDmDocumentActionList ( String businessUnit, long dmsn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria( DmAging.class );
         ca.add( Restrictions.in( "businessUnit", businessUnit ) );
