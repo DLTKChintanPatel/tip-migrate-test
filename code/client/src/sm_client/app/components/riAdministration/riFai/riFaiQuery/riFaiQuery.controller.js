@@ -1,4 +1,4 @@
-// LINT_TAG 7F295CF9DE725BF31342F9DB3037823F915DF435B66B35DAFF9F07B842B97D89
+// LINT_TAG 2432B95B513CE829BCC1AE8BCD323570F2FBD706482BDCB0278A0B83F6D938B7
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -110,10 +110,10 @@ class RiFaiQueryController extends RiFaiController {
         params.faiOrgCode = this.domain.queryData.faiOrgCode;
         params.poNumber = this.domain.queryData.poNumber;
         params.risn = this.domain.queryData.risn;
-        params.faiComplete = this.domain.queryData.faiComplete;
+        params.faiComplete = this.domain.queryData.faiComplete === true ? 'T' : this.domain.queryData.faiComplete === false ? 'F' : null;
         params.completedBy = this.domain.queryData.completedBy;
         params.dateCompleted = this.dateToFrmtDate( this.domain.queryData.dateCompleted );
-        params.hardCopy = this.domain.queryData.hardCopy;
+        params.hardCopy = this.domain.queryData.hardCopy === true ? 'T' : this.domain.queryData.hardCopy === false ? 'F' : null;
 
         // execute/store/goto list
         var self = this;
