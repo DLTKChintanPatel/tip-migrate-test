@@ -1,4 +1,4 @@
-// LINT_TAG 2C704273890ECEB98297DDC7ED54481899E5193F5CCC86F00BFD3B168B6CBB7C
+// LINT_TAG 11D556DF51C658DC4B004AA04E266C91B399AF0640F6BB7E12F09F472EBA4F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -864,6 +864,15 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return record;
     }
     
+    public List<ChSerialProduct> getChSerialProduct(long chsn, String aBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(ChSerialProduct.class);
+        cr.add(Restrictions.eq("chsn", chsn));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        List<ChSerialProduct> records = cr.list();
+        return records;
+    }
+    
     public List<ChSerialMaster> getChSerialMasterFromChSerialProduct(long chsn, String aLetter, String businessUnit, boolean forAssigned) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(ChSerialMaster.class);
@@ -885,7 +894,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return chSerialMasterList;
     }
     
-    public List<ChSerialEvaluation> getChSerialMasterFromChSerialEvaluation(long chsn, String aLetter, String businessUnit) {
+    public List<ChSerialEvaluation> getChSerialEvaluation(long chsn, String aLetter, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(ChSerialEvaluation.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -1307,6 +1316,17 @@ public class ComplaintHandlingDAO extends BaseDAO {
         ChEvaluation chEval = (ChEvaluation)cr.uniqueResult();
         return chEval;
     }
+    
+    public ChCca getChCcaLetter(long chsn, String businessUnit, String chLetter) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(ChCca.class);
+        cr.add(Restrictions.eq("chsn", chsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("chLetter", chLetter));
+        ChCca chCca = (ChCca)cr.uniqueResult();
+        return chCca;
+    }
+    
     public List<ChStandardLetter> getChLetterTypeList(List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();

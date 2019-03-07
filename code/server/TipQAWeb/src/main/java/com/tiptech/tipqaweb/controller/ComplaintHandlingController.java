@@ -1,4 +1,4 @@
-// LINT_TAG 30F1526B2D2A94B771A164B6CCB6E577BFA34BAD88D16992E80B02CC5380A80F
+// LINT_TAG 8282428FF09EAC8F69738984B84E8EC35865A4487052067EB47EABEFE88F7A72
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -111,7 +111,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController(value = "ComplaintHandlingController")
 public class ComplaintHandlingController {
     
-    final static Logger logger = LogManager.getLogger(NonconformanceController.class);
+    final static Logger logger = LogManager.getLogger(ComplaintHandlingController.class);
     
     @Autowired
     private ComplaintHandlingService complaintHandlingService;
