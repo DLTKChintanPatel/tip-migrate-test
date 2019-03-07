@@ -1,4 +1,4 @@
-// LINT_TAG F5689C8654BE3F1E72E702BB8D5DB79236D1E315529AD9FC8751000FC2A2A811
+// LINT_TAG A6527A533EC6A6E582A18AE6EC39B5D7BA01516707254AB59C997F0AFA1152E
 'use strict';
 import $log from 'hlog';
 
@@ -22,7 +22,7 @@ class riFaiListService {
             },
             {
                 "alignment": "center",
-                "dataField": 'VNumber',
+                "dataField": 'vnumber',
                 "caption":   lang.SUPPLIER
             },
             {

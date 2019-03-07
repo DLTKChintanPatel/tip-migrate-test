@@ -1,4 +1,4 @@
-// LINT_TAG 2432B95B513CE829BCC1AE8BCD323570F2FBD706482BDCB0278A0B83F6D938B7
+// LINT_TAG 2F23E6DAC7A16DD0880C4F38F569E9AD68D18930D040CD0BE393B244DE8DB55A
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -100,7 +100,7 @@ class RiFaiQueryController extends RiFaiController {
         params.partNumber = this.domain.queryData.partNumber;
         params.partRevision = this.domain.queryData.partRevision;
         params.manufacturer = this.domain.queryData.manufacturer;
-        params.VNumber = this.domain.queryData.VNumber;
+        params.vnumber = this.domain.queryData.vnumber;
         params.siteCode = this.domain.queryData.siteCode;
         params.firstDate = this.dateToFrmtDate( this.domain.queryData.firstDate );
         params.partType = this.domain.queryData.partType;
@@ -164,7 +164,7 @@ class RiFaiQueryController extends RiFaiController {
 
     supplierFindFormGridClickOK(selectedRow) {
         if (selectedRow != null) {
-            this.domain.queryData.VNumber = selectedRow.supplierNumber;
+            this.domain.queryData.vnumber = selectedRow.supplierNumber;
         }
         angular.element('#supplierQuery').modal('hide');
     }
