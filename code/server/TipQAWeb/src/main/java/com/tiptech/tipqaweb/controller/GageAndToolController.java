@@ -1,4 +1,4 @@
-// LINT_TAG 1175E95B38A1B7B843AF6B37FB5AEED0EC9A4E5491C19FE7EC9381B983DE8C5E
+// LINT_TAG C5616B3C3EE4AA522D502A8C6A14A3CEBB87D9F21A72BE57F797A0EB73CD45C7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,11 +14,15 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.GtAssetTransactionsResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
+import com.tiptech.tipqaservices.dto.GtTransactionInByEmployeeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTypeGetRequestDTO;
 import com.tiptech.tipqaservices.dto.GtTypeRespDTO;
+import com.tiptech.tipqaservices.dto.SaveGtTransactionInByEmployeeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromSupplierRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromSupplierResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveGtTransactionInTransferInResponseDTO;
 import com.tiptech.tipqaservices.service.GageAndToolService;
+import com.tiptech.tipqaservices.service.SaveGtTransactionInTransferInRequestDTO;
 import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -126,6 +130,36 @@ public class GageAndToolController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveGtTransactionInFromSupplierResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/gt/checkInTransactionInByEmployee", method = RequestMethod.PUT)
+    public GtTransactionInByEmployeeResponseDTO checkInTransactionInByEmployee(@RequestBody SaveGtTransactionInByEmployeeRequestDTO request){
+        GtTransactionInByEmployeeResponseDTO response = null;
+        try{
+            response = gageAndToolService.checkInTransactionInByEmployee(request);
+        } catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new GtTransactionInByEmployeeResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/saveGtTransactionInTransferIn", method = RequestMethod.PUT)
+    public SaveGtTransactionInTransferInResponseDTO saveGtTransactionInTransferIn(@RequestBody SaveGtTransactionInTransferInRequestDTO request) {
+        SaveGtTransactionInTransferInResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.saveGtTransactionInTransferIn(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveGtTransactionInTransferInResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

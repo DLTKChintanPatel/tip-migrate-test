@@ -1,0 +1,120 @@
+// LINT_TAG 828199F982267921005C6EF9F45C136744353ED05008AD2B7A1850FFB0D008FC
+
+package com.tiptech.tipqadatamodel.dto;
+
+import java.util.Date;
+
+
+public class GtTransactionInTransferInDTO {
+    private String location; // GT_LOCATION
+    
+    private String toolNum; //GT_Trans_USE
+    private String inToolType;
+    
+    // Additional Fields
+    private long gtMasterPk;
+    private long gtTransUsePk;
+    private Long frequency;
+    private String frequencyType;
+    private String gtype;
+    private String stockRoom;
+    private Date calDueDate;
+    private long inQty;
+    private String commentInText;
+    
+    public String getToolNum() {
+        return toolNum;
+    }
+
+    public void setToolNum(String toolNum) {
+        this.toolNum = toolNum;
+    }
+    
+    public String getInToolType() {
+        return inToolType;
+    }
+
+    public void setInToolType(String inToolType) {
+        this.inToolType = inToolType;
+    }
+    
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public long getGtMasterPk() {
+        return gtMasterPk;
+    }
+
+    public void setGtMasterPk(long gtMasterPk) {
+        this.gtMasterPk = gtMasterPk;
+    }
+    
+    public long getGtTransUsePk() {
+        return gtTransUsePk;
+    }
+
+    public void setGtTransUsePk(long gtTransUsePk) {
+        this.gtTransUsePk = gtTransUsePk;
+    }
+    
+    public String getStockRoom() {
+        return stockRoom;
+    }
+
+    public void setStockRoom(String stockRoom) {
+        this.stockRoom = stockRoom;
+    }
+
+    public String getGtype() {
+        return gtype;
+    }
+
+    public void setGtype(String gtype) {
+        this.gtype = gtype;
+    }
+    
+    public Date getCalDueDate() {
+        return calDueDate;
+    }
+
+    public void setCalDueDate(Date calDueDate) {
+        this.calDueDate = calDueDate;
+    }
+    
+    public long getInQty() {
+        return inQty;
+    }
+
+    public void setInQty(long inQty) {
+        this.inQty = inQty;
+    }
+    
+    public String getCommentInText() {
+        return commentInText;
+    }
+
+    public void setCommentInText(String commentInText) {
+        this.commentInText = commentInText;
+    }
+    
+    public Long getFrequency() {
+        return frequency;
+    }
+
+    public void setFrequency(Long frequency) {
+        this.frequency = frequency;
+    }
+
+    public String getFrequencyType() {
+        return frequencyType;
+    }
+
+    public void setFrequencyType(String frequencyType) {
+        this.frequencyType = frequencyType;
+    }
+}

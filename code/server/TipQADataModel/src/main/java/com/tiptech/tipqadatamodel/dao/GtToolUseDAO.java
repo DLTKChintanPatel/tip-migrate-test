@@ -1,3 +1,4 @@
+// LINT_TAG 99FDC9BA7BEA4C8C35DB7D6E77301F714FA2BC086F1952F27BCF2D58CDC6A69
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,10 +6,16 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -200,8 +207,8 @@ public class GtToolUseDAO extends BaseDAO{
           System.out.println("list is geteting from db"+list);
         return list;
     
-}
-       public GtToolUse getInTransactions(String ToolNum,List<String> businessUnits) {
+    }
+    public GtToolUse getInTransactions(String ToolNum,List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtToolUse.class);
         cr.add(Restrictions.eq("toolNum", ToolNum));
@@ -209,6 +216,35 @@ public class GtToolUseDAO extends BaseDAO{
         //cr.add(Restrictions.eq("RStatus", "A"));
         GtToolUse response = (GtToolUse) cr.uniqueResult();
         return response;
+    }
+       
+    public GtToolUse getGtToolUse(String toolNum, String gType, String toolNumStatus, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GtToolUse> criteria = builder.createQuery(GtToolUse.class);
+        Root<GtToolUse> root = criteria.from(GtToolUse.class);
+        
+        criteria.select(root).where(
+            builder.equal(root.get("toolNum"), toolNum),
+            builder.equal(root.get("gtype"), gType),
+            builder.equal(root.get("toolNumStatus"), toolNumStatus),
+            builder.in(root.get("businessUnit")).value(businessUnits)
+        );
+        GtToolUse gtToolUse = session.createQuery(criteria).uniqueResult();
+        return gtToolUse;
+    } 
+    
+    public GtToolUse getGtToolUse(long gtToolUsePk){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GtToolUse> criteria = builder.createQuery(GtToolUse.class);
+        Root<GtToolUse> root = criteria.from(GtToolUse.class);
+        
+        criteria.select(root).where(
+            builder.equal(root.get("gtToolUsePk"), gtToolUsePk)
+        );
+        GtToolUse gtToolUse = session.createQuery(criteria).uniqueResult();
+        return gtToolUse;
     }
          
     public void saveOrUpdateInTransactions(GtToolUse gtToolUse, boolean isNewRecord) throws Exception {
@@ -233,6 +269,29 @@ public class GtToolUseDAO extends BaseDAO{
             }
             session.close();
             e.printStackTrace();
+            throw e;
+        }
+    }
+    
+    public void saveOrUpdateToolUseAndMaster(GtToolUse gtToolUse, GtMaster gtMaster) throws Exception {
+        
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.update(gtToolUse);
+            session.update(gtMaster);
+            GtMasterHist gtMasterHist = new GtMasterHist();
+            PropertyHelper.copyProperties(gtMaster, gtMasterHist);
+            session.save(gtMasterHist);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
             throw e;
         }
     }
