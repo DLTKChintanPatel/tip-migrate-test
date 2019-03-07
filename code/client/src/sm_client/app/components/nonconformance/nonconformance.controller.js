@@ -1,4 +1,4 @@
-// LINT_TAG D409FB1BC0D1F7B18211997CA2D69EF841A6DEFE3D2031269A66944536F06AA2
+// LINT_TAG 9A82B44047816E5561B26EE5BE8C55A931CAA60E89741D6A2096ECE75CCF2B38
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2407,6 +2407,54 @@ class NonconformanceController extends ComponentController {
             }
         ];
         return columns;
+    }
+
+    getCaLineItem (casn, currentNumber, businessUnit) {
+        let caLineItem =
+                {
+                    "casn":                       casn,
+                    "caLetter":                   this.getLetterFromNumber(currentNumber ),
+                    "discrepMtsn":                0,
+                    "revisedBy":                  null,
+                    "revisedDate":                null,
+                    "popupComplete":              'F',
+                    "attachmentGrp":              0,
+                    "caCategory":                 '',
+                    "businessUnit":               businessUnit,
+                    "revision":                   1,
+                    "isTextRevised":              'F',
+                    "processCode":                '',
+                    "caLetterOrd":                0,
+                    "isPopupRevised":             'F',
+                    "isAttachmentRevised":        'F',
+                    "eraImplemented":             'F',
+                    "eraPerformedBy":             '',
+                    "dateEraComplete":            null,
+                    "eraMtsn":                    0,
+                    "eraAttachmentGrp":           0,
+                    "isEraTextRevised":           'F',
+                    "isEraAttachmentRevised":     'F',
+                    "containImplemented":         'F',
+                    "containPerformedBy":         '',
+                    "dateContainComplete":        null,
+                    "containMtsn":                0,
+                    "containAttachmentGrp":       0,
+                    "isContainTextRevised":       'F',
+                    "isContainAttachmentRevised": 'F',
+                    "d2ProblemDefined":           'F',
+                    "dateContainmentDue":         null, //Not sure how to handle this here
+                    "isLetterDeleted":            'F',
+                    "defectLocation":             '',
+                    "riskCompleted":              'F',
+                    "riskCompletedBy":            '',
+                    "dateRiskCompleted":          null,
+                    "riskMtsn":                   0,
+                    "riskAttachmentGrp":          0,
+                    "isRiskTextRevised":          'F',
+                    "isRiskAttachmentRevised":    'F',
+                    "riskAssessmentLevel":        ''
+                };
+                return caLineItem;
     }
 
 }
