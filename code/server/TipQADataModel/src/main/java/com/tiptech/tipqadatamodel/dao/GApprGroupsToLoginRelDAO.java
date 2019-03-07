@@ -1,4 +1,4 @@
-// LINT_TAG 250A9E3454F23538FD24983DAF0A9E33057754D0241451973FEA694B9A9822D2
+// LINT_TAG CD49A9CD4A72466F8CF3A9E18DE6C23C00457DD08B8740AA8474338D605E8664
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -277,7 +277,7 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
         return result;
     }
     
-    public List<ApprGroupsOverviewDTO> getApprGroupsIds(String approvalGroup, String appliesToModule, String businessUnit) {
+    public List<ApprGroupsOverviewDTO> getApprGroupsIds(String approvalGroup, String appliesToModule, String businessUnit, boolean isApproval) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.LOGINID, \n");
         sql.append("       A.FIRSTNAME, \n");
@@ -303,7 +303,9 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
         sql.append("       AND A.R_STATUS = 'A' \n");
         sql.append("       AND G.BUSINESS_UNIT = :busUnit \n");
         sql.append("       AND (A.LOGINID = G.LOGINID) \n");
-        sql.append("       AND G.APPLIES_TO_APPROVALS = 'T' \n");
+        if(isApproval) {
+            sql.append("       AND G.APPLIES_TO_APPROVALS = 'T' \n");
+        }
         sql.append("       AND G.APPLIES_TO_MODULE = :appliesToModule ");
 
         logger.debug(sql.toString());

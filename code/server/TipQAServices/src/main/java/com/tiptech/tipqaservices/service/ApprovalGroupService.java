@@ -1,4 +1,4 @@
-// LINT_TAG CC34FCE53BD285485640934FD2F3D9AE8A4E87AD030F5CE5ADFC392572E3D1D3
+// LINT_TAG 1AA03D0976CD155F38CFFFB4BE8936E167CCE6A6F8AC38A18EE4BB28F5E5F3DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -511,7 +511,7 @@ public class ApprovalGroupService {
     
     public ApprGroupsOverviewResponseDTO getApprGroupsIds(ApprGroupsRequestDTO req) throws Throwable {
         ApprGroupsOverviewResponseDTO response = new ApprGroupsOverviewResponseDTO();
-        List<ApprGroupsOverviewDTO> res = gApprGroupsToLoginRelDAO.getApprGroupsIds(req.getApprovalGroup(), req.getModule(), req.getBusinessUnit());
+        List<ApprGroupsOverviewDTO> res = gApprGroupsToLoginRelDAO.getApprGroupsIds(req.getApprovalGroup(), req.getModule(), req.getBusinessUnit(), req.isApproval());
         response.setApprovalGroupRelOverview(res);
         return response;
     }
