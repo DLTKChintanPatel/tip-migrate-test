@@ -102,9 +102,10 @@ public class DMDocumentController {
     @Autowired
     private DMTypeDAO dmTypeDAO;
     
-     @Autowired
+    @Autowired
     private DMDocumentDAO dMDocumentDAO;
-     @Autowired
+    
+    @Autowired
     private  DmApprDAO dmApprDAO;
     @Autowired
     private DmNotificationDAO dmNotificationsDAO;
@@ -607,25 +608,8 @@ public class DMDocumentController {
         }
         return dmChildDocs;
     }
-    
-    @RequestMapping(value = "/dm/getDmDocumentHistoryList", method = RequestMethod.PUT) // This method can be usefull for audittrail and released documnets
-    public DmDocumentHistoryResponseDTO getDmDocumentHistoryList(@RequestBody DmDocumentManagementRequestDTO req) throws Exception, Throwable {
-        DmDocumentHistoryResponseDTO response = new DmDocumentHistoryResponseDTO();
- List<DmDocumentHist> dmDocuHistList = new ArrayList<>();        try {
-            if (req != null) {
-                
-                dmDocuHistList = dMDocumentDAO.getDmDocumentHistoryList(req.getBusinessUnit(), req.getDmsn(),false);
-            }
-            response.setDmDocumentHist(dmDocuHistList);
-        } catch (Exception e) { 
-            logger.error(e.getMessage(), e);
-            response = new DmDocumentHistoryResponseDTO();
-            response.setMessage(e.getMessage());
-        }
-        return response;
-    }
-	
-	 @RequestMapping(value = "/dm/getDmNotifications", method = RequestMethod.PUT)
+   
+    @RequestMapping(value = "/dm/getDmNotifications", method = RequestMethod.PUT)
     public DmNotificationsListResponseDTO getDmNotifications(@RequestBody DmNotificationsRequestDTO req) {
          DmNotificationsListResponseDTO response = null;
         try {
@@ -831,12 +815,10 @@ public class DMDocumentController {
    @RequestMapping(value = "/dm/getDmDocumentReleasedList", method = RequestMethod.PUT)
  public DmDocumentHistoryResponseDTO getDmDocumentReleasedList(@RequestBody DmDocumentManagementRequestDTO req) throws Exception, Throwable {
         DmDocumentHistoryResponseDTO response = new DmDocumentHistoryResponseDTO();
-        List<DmDocumentHist> dmDocuHistList = new ArrayList<>();
         try {
             if (req != null) {
-                dmDocuHistList = dMDocumentDAO.getDmDocumentHistoryList(req.getBusinessUnit(), req.getDmsn(),true);
+                response = dmDocumentService.getDmDocumentReleasedList(req);
             }
-            response.setDmDocumentHist(dmDocuHistList);
         } catch (Exception e) { 
             logger.error(e.getMessage(), e);
             response = new DmDocumentHistoryResponseDTO();

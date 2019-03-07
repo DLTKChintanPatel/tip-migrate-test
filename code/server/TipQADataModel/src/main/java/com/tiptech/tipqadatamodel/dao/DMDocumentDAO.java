@@ -1,4 +1,4 @@
-// LINT_TAG 6E26A04541049BB227C1DE79545E1D0BB0487D9AE4E14F246A22B409075543C
+// LINT_TAG 186B9E8FD77E969888F907B6AC43C653C09495395A63F68B92E86B7A062F0DB0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1264,7 +1264,7 @@ public class DMDocumentDAO extends BaseDAO {
         return gContract;
     }
     
-    public List<DmDocumentHist> getDmDocumentHistoryList ( String businessUnit, long dmsn ,boolean isReleased) {
+    public List<DmDocumentHist> getDmDocumentReleasedList ( String businessUnit, long dmsn ,boolean isReleased) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria( DmDocumentHist.class );
         ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
@@ -1330,7 +1330,8 @@ public class DMDocumentDAO extends BaseDAO {
         }
        return count;
     }
-public List<String> getPartsByDoc(long dmsn, String busUnit) {
+    
+    public List<String> getPartsByDoc(long dmsn, String busUnit) {
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sql = new StringBuilder(128);
@@ -1350,8 +1351,8 @@ public List<String> getPartsByDoc(long dmsn, String busUnit) {
         }
         return response;
     } 
-
-public List<DmAging> getDmDocumentActionList ( String businessUnit, long dmsn) {
+    
+    public List<DmAging> getDmDocumentActionList ( String businessUnit, long dmsn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria( DmAging.class );
         ca.add( Restrictions.in( "businessUnit", businessUnit ) );
