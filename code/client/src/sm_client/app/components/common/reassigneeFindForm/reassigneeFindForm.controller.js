@@ -1,4 +1,4 @@
-// LINT_TAG 286E8B8008633F7256BDBC8FB7C29D3E0A72E1984BB91193241812A94D6125DA
+// LINT_TAG ADA5CBA42921B9D52A226FB95AD3CCAAF998A8837D0A1481065301B498600258
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -49,7 +49,6 @@ class ReassigneeFindFormController {
         this.assigneeRowData = {};
         this.assigneeListGridData = {};
         this.appGroup = null;
-        this.newWhoResp = null;
     }
 
     findAssigneeModalClickCancel() {
@@ -111,17 +110,17 @@ class ReassigneeFindFormController {
     }
 
     getAssigneeListGridConfig() {
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = []
-        gridConfig['columns'] = this.getAssigneeListGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['bindingOptions'] = {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = []
+        gridConfig.columns = this.getAssigneeListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.bindingOptions = {
             dataSource: 'vm.results'
         }
-        gridConfig['height'] = 320
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {
+        gridConfig.height = 320
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
             if (multiSelect) {
@@ -136,7 +135,7 @@ class ReassigneeFindFormController {
                 this.assigneeRowData = e.component.getSelectedRowsData(0)[0];
             }
         }
-        gridConfig['onRowClick'] = (e) => {
+        gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.assigneeRowData = e.data;
         }
@@ -331,17 +330,17 @@ class ReassigneeFindFormController {
     }
 
     getApprovalIdsListGridConfig() {
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = []
-        gridConfig['columns'] = this.getApprovalIdsListGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['bindingOptions'] = {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = []
+        gridConfig.columns = this.getApprovalIdsListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.bindingOptions = {
             dataSource: 'vm.results'
         }
-        gridConfig['height'] = 320
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {
+        gridConfig.height = 320
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             getGridInstance(this.approvalIdsListGridContainer).option('selection.mode', 'single');
             var dataGrid = getGridInstance(this.approvalIdsListGridContainer);
@@ -351,7 +350,7 @@ class ReassigneeFindFormController {
                 this.assigneeRowData = e.component.getSelectedRowsData(0)[0];
             }
         }
-        gridConfig['onRowClick'] = (e) => {
+        gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.assigneeRowData = e.data;
         }
@@ -451,8 +450,10 @@ class ReassigneeFindFormController {
     }
 
     findAssignee() {
+        this.clearFieldsForAssigneeFindForm();
         angular.element('#reassignModel').modal('hide');
         angular.element('#findAssigneeModel').modal('show');
+        angular.element('#approvalGroupQueryTab').trigger('click');
     }
 
     assigneeGridClickOK() {
@@ -523,17 +524,13 @@ class ReassigneeFindFormController {
             else {
                 if (this.newWhoResp) {
                     this.isNewAssigneeValid = true;
-                    angular.element('#findAssigneeModel').modal('hide');
-                    angular.element('#reassignModel').modal('show');
-                } else {
-                    angular.element('#findAssigneeModel').modal('hide');
-                    angular.element('#reassignModel').modal('show');
                 }
+                angular.element('#findAssigneeModel').modal('hide');
+                angular.element('#reassignModel').modal('show');
             }
             this.clearFieldsForAssigneeFindForm();
         }
-
-
+        
     }
 
     reassign() {
