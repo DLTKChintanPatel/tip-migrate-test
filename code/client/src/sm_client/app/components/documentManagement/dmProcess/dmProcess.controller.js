@@ -1,4 +1,4 @@
-// LINT_TAG 4D3FA0E1D0B26A4783BB2A14D4F12BCF93E8B26B8FC3541F8FBE599B6EAA98AC
+// LINT_TAG 96DD1C24103CF880EAD15ABD7F56E26233A5458B5658D3B0A4698E28CAF7FD84
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -40,6 +40,12 @@ class dmProcessController extends ComponentController {
         }
         
         this.domain.obsoleteDis = this.pwAdmin && this.pwAdmin.allowMarkObs == 'F' ? true : false;
+
+        let self = this;
+        //sets warning message
+        $scope.$on('PROCESS_DM', function (event, data) {
+            self.processDm();
+        });
     }
 
     getPwadmin () {

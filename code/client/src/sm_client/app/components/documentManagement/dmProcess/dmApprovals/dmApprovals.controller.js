@@ -1,4 +1,4 @@
-// LINT_TAG ADB406D85A98CFE038D9986949D7759C61F190474C4FC457004FF95B5DA013F4
+// LINT_TAG D8560B473E2F36EBBEF6B5C23D370ED1802FDFBAFC4C585E28E46296465AF9A
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -120,6 +120,7 @@ class DmApprovalsController extends dmProcessController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.selectedRowData = e.data;
+            this.selectedRowIndex = e.rowIndex;
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -128,9 +129,13 @@ class DmApprovalsController extends dmProcessController {
             var dataGrid = getGridInstance(this.dmApprovalsGridContainer);
             if (dataGrid) {
                 var keys = dataGrid.getSelectedRowKeys();
-                if (keys.length == 0) {
+                if (keys.length == 0  && !this.selectedRowIndex) {
                     e.component.selectRowsByIndexes(0);
                     this.selectedRowData = e.component.getSelectedRowsData(0)[0];
+                    this.selectedRowIndex = 0;
+                } else {
+                    e.component.selectRowsByIndexes(this.selectedRowIndex);
+                    this.selectedRowData = this.domain.dmData.approvals[this.selectedRowIndex];
                 }
             }
         };
@@ -161,7 +166,7 @@ class DmApprovalsController extends dmProcessController {
             "datetimeAppr": null,
             "presp": newWhoResp,
             "asmntOrder": 0,
-            "approvalStatus": null,
+            "approvalStatus": "",
             "isNew": true
 
         };
@@ -234,6 +239,11 @@ class DmApprovalsController extends dmProcessController {
                     this.yesApprAction = () => { angular.element('#warningMessYesNoDmAppr').modal('hide');
                                                  this.saveOrUpdateDmAppr(params); };
                     this.noApprAction = () => { angular.element('#warningMessYesNoDmAppr').modal('hide'); };  
+                } else if(data.data.message === "PROCESS_TO_NEXT_STATE"){
+                    this.domain.dmData.approvals = data.data.dmApprGroup;
+                    //reset domain copy
+                    this.domain.makeDmCopy();
+                    this.scope.$emit("PROCESS_DM","PROCESS_DM");
                 } else {
                     this.warningMessage = data.data.message;
                     angular.element('#warningMessDmAppr').modal('show');
@@ -242,6 +252,8 @@ class DmApprovalsController extends dmProcessController {
                 this.domain.dmData.approvals = data.data.dmApprGroup;
                 //reset domain copy
                 this.domain.makeDmCopy();
+                let gridInstance = getGridInstance(this.dmApprovalsGridContainer);
+                gridInstance.selectRowsByIndexes([gridInstance.selectRowsByIndexes(this.selectedRowIndex)]);
             }
         });
     }
@@ -482,8 +494,6 @@ class DmApprovalsController extends dmProcessController {
         }
     }
 
-    ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
     addMemoText() {
         this.memoChanged = false;
         this.updatecommentsAttachSettings.attachmentGrp = angular.copy(this.domain.dmData.dmRecord.attachGrpAppr);
@@ -508,29 +518,6 @@ class DmApprovalsController extends dmProcessController {
                 this.setApprovalData();
             }
         });
-
-    }
-
-    saveData() {
-        let params = angular.copy(this.domain.dmData.dmRecord);
-        params.dmDocumentToKeywordList = this.dmDocumentToKeywordList;
-        params.keywordsUpdated = this.domain.dmData.dmRecord.keywordsUpdated;
-        if (this.isValidationPass()) {
-            this.dataService.saveOrUpdateDmDocument(params).then(data => {
-                if (data.data.message) {
-                    this.warningMessage = this.getVariMessage(data.data.message);
-                    angular.element("#warningMess").modal("show");
-                } else if(data.data.dmDocument) {
-                    this.domain.dmData.dmRecord = data.data.dmDocument;
-                    this.dmDocumentToKeywordList = data.data.dmDocumentToKeywordList;
-                    //Original copy for use
-                    this.domain.dmData.keyword = angular.copy(this.dmDocumentToKeywordList);
-                    this.domain.createNewDisable = false;
-                    this.domain.deleteDisable = false;
-                    this.domain.saveDataDisable = true;
-                }
-            });
-        }
     }
 
     cleanup(eventType) {

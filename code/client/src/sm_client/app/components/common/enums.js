@@ -1,4 +1,4 @@
-// LINT_TAG 5305776A890D2079E26148C996D300FEE004CC4C2910FE27029B3391A2041E85
+// LINT_TAG 87DC3FE57B42733DEDC7CF89DC60204C4236F34BCCC6243F763D8B50B4D77C2F
 'use strict';
 
 class Enums {
@@ -920,6 +920,10 @@ class Enums {
         this.DM_TASK_TEMPLATE_UPPER_LIST_GENERIC_NAME = "dmTaskTemplateUpperListGenericName";
         this.DM_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER = "dmTaskTemplateLowerListGridContainer";
         this.DM_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME = "dmTaskTemplateLowerListGenericName";
+
+        // DM Action History
+        this.DM_ACTION_HISTORY_GRID_CONTAINER = "ncActionHistoryGridContainer";
+        this.DM_ACTION_HISTORY_GENERIC_NAME = "ncActionHistoryGenericName";
 
         // AC Mass Doc Reassignment
         this.MASS_DOC_REASSIGNMENT_LIST_GRID_CONTAINER = "massDocReassignmentListGridContainer";

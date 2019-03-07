@@ -98,8 +98,8 @@
 
 <!-- ApprovalComments model -->
 <div class="modal" id="approvalCommentsModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="container" role="document" style="margin-top: 160px;">
-        <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
             <div class="modal-header">
                 <div class="modal-title text-center">{{vm.vari[0].APPROVAL_COMMENTS}}</div>
             </div>
@@ -117,15 +117,13 @@
                     </div>
                 </div>
             </div>
-            <div style="margin-top:10px" class="form-group">
-                <div class="col-sm-12 controls">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
-                        <div class="fixed-length" style="width: 30px;">{{vm.vari[0].CANCEL}}</div>
-                    </button>
-                    <button type="button" class="btn btn-primary" ng-click="vm.saveComments()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
-                        <div class="fixed-length" data-dismiss="modal" style="width: 30px;">{{vm.vari[0].OK}}</div>
-                    </button>
-                </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                    <div class="fixed-length">{{vm.vari[0].CANCEL}}</div>
+                </button>
+                <button type="button" class="btn btn-primary" ng-click="vm.saveComments()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
+                    <div class="fixed-length" data-dismiss="modal" >{{vm.vari[0].OK}}</div>
+                </button>
             </div>
         </div>
     </div>
