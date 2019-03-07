@@ -1,4 +1,4 @@
-// LINT_TAG 32899EA1566A499CD75550994A881FE20B4A03DDADFE4A68E37582AD7C33C77
+// LINT_TAG 31E773AC102A708E170EFF0F24C27CF327DB172F7FB8AF2CFB0FB267141D728B
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -241,12 +241,23 @@ class CaListController extends CorrectiveActionController {
                     this.caRowData.isCaViewOnly = false;
                 });
             }
+
         };
+
         gridConfig.onRowClick = ( e ) => {
-            if(gridDoubleClick(e)) {
-                $log.info( 'onRowClick', e );
+            // standard gridDoubleClick doesn't work, as we need both single & double click.
+            // the only difference is whether or not we navigate to the new page
+            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                clearTimeout(this.clickTimer);
+                this.clickTimer = null;
+                this.lastRowCLickedId = e.rowIndex;
                 self.getDataAndGo(e.data);
+            } else {
+                this.clickTimer = setTimeout(function () {
+                   
+                }, 300);
             }
+            this.lastRowCLickedId = e.rowIndex;
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.caListGridContainer, this.caListConfigGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
