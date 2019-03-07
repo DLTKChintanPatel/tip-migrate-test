@@ -9434,3 +9434,4 @@ COMMENTS_CHECK_OUT = Comments / Check Out
 CANCEL_CHECK_IN = Cancel Check In
 NOTE_ONLY_ITEMS_WHICH_ARE_HIGHLIGHTED_SELECTED_ON_THE_GRID_WILL_BE_PROCESSED_AT_CHECK_OUT_OR_CHECK_IN = NOTE: Only Items Which are Highlighted (selected) on the Grid will be Processed at Check Out or Check In
 DATE_OF_RETURN = Date of Return
+THE_REQUESTING_EMPLOYEE_IS_NOT_A_VALID_LOGIN_ID_DO_YOU_WISH_TO_CONTINUE = The Requesting Employee is not a valid Login ID. Do you wish to Continue?

@@ -1,4 +1,4 @@
-// LINT_TAG C5616B3C3EE4AA522D502A8C6A14A3CEBB87D9F21A72BE57F797A0EB73CD45C7
+// LINT_TAG D7D22BC66BBD0D5B112AEE0DE57DBE50843133ED1038FD7C94BBB82DEDC3A34A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,8 @@ import com.tiptech.tipqaservices.dto.GtTransactionInByEmployeeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTypeGetRequestDTO;
 import com.tiptech.tipqaservices.dto.GtTypeRespDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInByEmployeeRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromCustomerRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromCustomerResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromSupplierRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromSupplierResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInTransferInResponseDTO;
@@ -135,12 +137,30 @@ public class GageAndToolController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/gt/saveGtTransactionInFromCustomer", method = RequestMethod.PUT)
+    public SaveGtTransactionInFromCustomerResponseDTO saveGtTransactionInFromCustomer(@RequestBody SaveGtTransactionInFromCustomerRequestDTO request) {
+        SaveGtTransactionInFromCustomerResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.saveTransactionInFromCustomer(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveGtTransactionInFromCustomerResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 
     @RequestMapping(value = "/gt/checkInTransactionInByEmployee", method = RequestMethod.PUT)
     public GtTransactionInByEmployeeResponseDTO checkInTransactionInByEmployee(@RequestBody SaveGtTransactionInByEmployeeRequestDTO request){
         GtTransactionInByEmployeeResponseDTO response = null;
         try{
-            response = gageAndToolService.checkInTransactionInByEmployee(request);
+            if (request != null && request.validate()) {
+                response = gageAndToolService.checkInTransactionInByEmployee(request);
+            }
         } catch(Exception e){
             logger.error(e.getMessage(), e);
             response = new GtTransactionInByEmployeeResponseDTO();
