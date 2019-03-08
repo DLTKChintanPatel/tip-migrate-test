@@ -1,4 +1,4 @@
-// LINT_TAG 6A35527C7E25C5E84F8F5D2388500263F73F17AA699E04E981539AA37D03F414
+// LINT_TAG CF10B7A7C2062CAD0D7FAEE895FD9BBC5136FE9A568F8D13DE71AD3643ABBFBF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -297,7 +297,7 @@ class NonconformanceController extends ComponentController {
         }
     }
 
-    unlockNc(ncsn, cleanup) {
+    unlockNc(ncsn, cleanup, hideLoadPanel) {
         // if ( this.domain.lockedNcsn != 0 ) {
         if (ncsn != 0) {
             let params = {
@@ -307,7 +307,7 @@ class NonconformanceController extends ComponentController {
                 "moduleCode": "NC"
             };
 
-            this.dataService.unlockNc(params, cleanup);
+            this.dataService.unlockNc(params, cleanup, hideLoadPanel);
             this.domain.lockedNcsn = 0;
         }
     }

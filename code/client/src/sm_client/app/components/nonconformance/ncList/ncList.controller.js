@@ -1,4 +1,4 @@
-// LINT_TAG F8986E42B26F882191A0150EF3707A87A50C93EC087379C4E9B50401900B4ED4
+// LINT_TAG 33E1FB2BF7EA08EB3FD13833369A87AC7615B54E2D7744A6D0BDFDBCE16A02B9
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -345,7 +345,7 @@ class NcListController extends NonconformanceController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             if (e.currentDeselectedRowKeys.length > 0) {
-                super.unlockNc(e.currentDeselectedRowKeys[0].ncsn);
+                super.unlockNc(e.currentDeselectedRowKeys[0].ncsn, true);
             }
             self.domain.clear();
             self.setPhysAcctButtons(e);
@@ -362,7 +362,7 @@ class NcListController extends NonconformanceController {
             } else {
                 this.clickTimer = setTimeout(function () {
                     // console.log('single');
-                    self.listGridSelect(e.data, false);
+                    self.listGridSelect(e.data, false, true);
                 }, 350);
             }
             this.lastRowCLickedId = e.rowIndex;
@@ -458,7 +458,7 @@ class NcListController extends NonconformanceController {
         }
     }
 
-    listGridSelect(rowData, navigateToPage) {
+    listGridSelect(rowData, navigateToPage, hideLoadPanel) {
         $log.info('listGridSelect', rowData);
         if (rowData) {
             self = this;
@@ -478,26 +478,26 @@ class NcListController extends NonconformanceController {
                 "supplierNumber": self.userData.restrictSupplier,
                 "isNcViewOnly": navigateToPage ? rowData.isNcViewOnly : true
             };
-            this.dataService.getNcRecord(request)
+            this.dataService.getNcRecord(request, hideLoadPanel)
                 .then(data => {
                     if (!data.message || data.messageType === 'INFO') {
                         self.domain.setNcData(data.data);
                         super.setHeaderInfo(data.data.ncRecord, this.parentScope);
-                        self.loadNCTypeObject(data.data.ncRecord.ncType, data.data.ncRecord.ncTypeRev, navigateToPage, rowData);
+                        self.loadNCTypeObject(data.data.ncRecord.ncType, data.data.ncRecord.ncTypeRev, navigateToPage, rowData, hideLoadPanel);
 
                     }
                 });
         }
     }
 
-    loadNCTypeObject(ncType, ncTypeRev, navigateToPage, rowData) {
+    loadNCTypeObject(ncType, ncTypeRev, navigateToPage, rowData, hideLoadPanel) {
 
         let params = {
             "typeCode":                   ncType,
             "businessUnit":               this.userData.businessUnit,
             "typeRev":                    ncTypeRev
         };
-        this.dataService.nonconformanceGetNcType(params)
+        this.dataService.nonconformanceGetNcType(params, hideLoadPanel)
         .then( data => {
             $log.info( 'Received: ', data.data );
             if ( data.data.message ) {
