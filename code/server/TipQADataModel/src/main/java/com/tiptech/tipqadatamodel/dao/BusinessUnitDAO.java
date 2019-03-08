@@ -1,4 +1,4 @@
-// LINT_TAG 6A253262339B0A1B3038DB894F0F11254CD4312A797A2E89369703787F829913
+// LINT_TAG 8B9758F44E5D480BE9DD7C82082C29DC0EB8A5F8B314C5F9A936115AB830728F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -113,7 +113,11 @@ public class BusinessUnitDAO extends BaseDAO {
         return gBusinessUnit;
     }
     
+    @Transactional
     public GBusinessUnit getGBusinessUnitWithSession(String businessUnit, Session session) {
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
         Criteria cr = session.createCriteria(GBusinessUnit.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("RStatus", "A"));

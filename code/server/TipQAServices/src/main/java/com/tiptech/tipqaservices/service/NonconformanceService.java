@@ -1,4 +1,4 @@
-// LINT_TAG B22BDA06B260B4282E180FBC796B86D58A907D63EE59AE8E75D016D1E2BFCABA
+// LINT_TAG 864F0AB5DA5E66FB7AAC609131384B31A23842498DE87552F7D9E7FDA9599C20
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -365,7 +365,7 @@ public class NonconformanceService {
 
     @Autowired
     private InspectionService inspectionService;
-
+    
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
     public List<PortalNonconformanceResponseDTO> getPortalNonconformances(PortalRequestDTO aPortalRequest) throws Exception{
@@ -3327,6 +3327,7 @@ public class NonconformanceService {
                 nonconformObj = processNcToWD(nonconformObj, acIdsBumObj, response, ncTypeHistObj);
                 break;
             case WA:
+                
                 response = checkForApprovalGrp(nonconformObj, acIdsBumObj, response, ncTypeHistObj, req);
                 if(response.getApprovalGroups() != null || req.isIsCreateApprovalGroup()){
                     nonconformObj = processNcToWA(nonconformObj, acIdsBumObj, response, ncTypeHistObj, response.getApprovalGroups(), req);
@@ -3567,16 +3568,20 @@ public class NonconformanceService {
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(aNonconformance.getBusinessUnit());
             List<NcProgramToLogin> programLogins = nonconformanceDAO.getProgramToNCRRelation(businessUnitList, aNonconformance.getNcProgramcode());
             List<NcProLog> projectLogins = nonconformanceDAO.getProjectToNCRRelation(businessUnitList, aNonconformance.getNcProject());
- 
+
             if (ncTypeHistObj.getBypassStatusWa().equals("T") && (isNull(approvalGroups) || approvalGroups.isEmpty()) &&
                     programLogins.isEmpty() && projectLogins.isEmpty()) {
                 processNcToWCL(aNonconformance, acIdsBumObj, response, ncTypeHistObj);
             } else {
                 aNonconformance.setNcStatus("WA");
-                
-                if ((!isNull(approvalGroups) && !approvalGroups.isEmpty()) || !programLogins.isEmpty() || !projectLogins.isEmpty()) {
+
+                if ((!isNull(approvalGroups) && !approvalGroups.isEmpty()) || !programLogins.isEmpty() || !projectLogins.isEmpty() || !isNullorEmpty(req.getNcWhoResp())) {
                     boolean found = false;
                     long lastAsmntOrder = 1;
+                    if(!isNullorEmpty(req.getNcWhoResp())) {
+                        reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, req.getNcWhoResp());
+                        found = true;
+                    }
                     if (!isNull(approvalGroups)) {
                         for (int i = 0; i < approvalGroups.size(); i++) {
                             //Reassign to fist approval group in list
@@ -4796,6 +4801,13 @@ public class NonconformanceService {
                 approvalGroup = getConditionalAssignTo(nonconformObj, ncTypeHistObj.getAutoAssignAuthorWa(),
                             ncTypeHistObj.getAutoAssignBuyerWa(), ncTypeHistObj.getAutoAssignPlannerWa(),
                             "");
+                            if (isNullorEmpty(approvalGroup)) {
+                                List<NcApprovals> appGrp = nonconformanceDAO.getNcApprovalGroups(businessUnitList, ncTypeHistObj.getTypeCode());
+                                if(appGrp != null && appGrp.size() > 0){
+                                    //asmnt order or if no asmnt order then techinically bad setup default to whatever one the db selects first
+                                    approvalGroup = appGrp.get(0).getApprovalGroup();
+                                }
+                            }
                 break;
             case WCL:
                 if("T".equals(ncTypeHistObj.getAutoAssignTaskplanWcl())){

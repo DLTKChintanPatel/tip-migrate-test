@@ -9026,6 +9026,7 @@ WCL_WAITING_CLOSURE = WCL - Waiting Closure
 COMBINE_PRODUCT_AND_COMPLAINT = Combine Product and Complaint
 WCL_WAITING_CLOSURE = WCL - Waiting Closure
 WC_ONLY = WC
+NC_NOT_CREATED_FOR_CH_LETTER = The CH Type Requires that all linked NC to be closed prior to closing the CH Record.
 SN_TEST_AND_INSPECTION_SETUP = SN Test and Inspection Setup
 ALLOW_DELETE_OF_AN_UPPER_LEVEL_TRACEABLE_CONFIGURATION = Allow Delete of an Upper Level Traceable Configuration
 ALLOW_DELETE_OF_A_LOWER_LEVEL_TRACEABLE_CONFIGURATION_RELATION = Allow Delete of a Lower Level Traceable Configuration Relation

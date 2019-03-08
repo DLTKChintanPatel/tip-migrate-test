@@ -1,4 +1,4 @@
-// LINT_TAG 466D4DDF4363F60533DE22327D4C65571E043A1328E54C8E518A895DA055075F
+// LINT_TAG 826C185499A47933093BA124D3B409DDE3F0A29E00C2FB8E49EE55748C550475
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
@@ -29,6 +29,8 @@ import java.util.Map;
 import oracle.jdbc.OracleTypes;
 import org.apache.commons.codec.binary.Base32;
 import org.apache.commons.collections.map.MultiKeyMap;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.SessionFactory;
 
 import org.hibernate.internal.SessionImpl;
@@ -39,6 +41,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "TablesNameDAO")
 @Transactional
 public class TablesNameDAO {
+    
+    final static Logger logger = LogManager.getLogger( TablesNameDAO.class );
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -55,7 +59,7 @@ public class TablesNameDAO {
             DatabaseMetaData databaseMetaData = connection.getMetaData();
             String schemaName = connection.getSchema();
             String catalogName = connection.getCatalog();
-            
+            logger.debug( "Getting table list - catalogName: " + catalogName + ", schemaName: " + schemaName + " fieldName: " + fieldName );
             ResultSet resultSet = databaseMetaData.getColumns(catalogName, schemaName, null, fieldName);
             while (resultSet.next()) {
                 list.add(resultSet.getString("TABLE_NAME"));
@@ -64,6 +68,7 @@ public class TablesNameDAO {
             TablesNameDAO.close(resultSet, sessionImpl, connection);
 
         } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
             e.printStackTrace();
         }
         return list;
@@ -77,8 +82,9 @@ public class TablesNameDAO {
         try (Connection conn = sessionImpl.connection()){
             conn.setAutoCommit(false);
             Statement stmt = conn.createStatement();
+            logger.debug( "Getting table data: SELECT * FROM " + tableName + " WHERE " + fieldName + " = '" + fieldValue + "' " );
             ResultSet rset = stmt.executeQuery("SELECT * FROM " + tableName + " WHERE " + fieldName + " = '" + fieldValue + "' ");
-            //ResultSet rset = stmt.executeQuery("select * from GT_COMM_TO_CRIT where BUSINESS_UNIT='DEM'");
+            
             ResultSetMetaData rsmd = rset.getMetaData();
             //mwi 2/6/2019 - the following line does not pass linting, but doesn't appear to be needed. The message is:  Always check the return of one of the navigation method (next,previous,first,last) of a ResultSet.
             //rset.next();
@@ -100,7 +106,7 @@ public class TablesNameDAO {
             fileWriter.append(tableName);
             //separte the line 
             fileWriter.append(System.getProperty("line.separator"));
-            // System.out.println("No of columns in the table:"+ rsmd.getColumnCount());
+            
             for (int i = 1; i <= rsmd.getColumnCount(); i++) {
                 System.out.print(rsmd.getColumnName(i) + " ");
 
@@ -110,9 +116,6 @@ public class TablesNameDAO {
 
             }
 
-            //  arr=new String[rsmd.getColumnCount()];
-            //  size = rset.getRow();
-            //   System.out.println(size);
             System.out.println();//to change the line
             fileWriter.append(System.getProperty("line.separator"));
             while (rset.next()) {
@@ -163,6 +166,7 @@ public class TablesNameDAO {
             fileWriter.close();
         
         } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
             System.err.println("Unable to connect to database: " + e);
         }
 
@@ -426,12 +430,16 @@ public class TablesNameDAO {
             }//end of while
             
             if (oraclePstmt == null){
+                logger.debug( "Before executing the batch - tableName: " + tableName );
                 System.out.println("Before executing the batch");
                 int[] updatedRowCount = Pstmt.executeBatch();
                 int len = updatedRowCount.length;
+                logger.debug( "Batch executed successfully - tableName: " + tableName );
                 System.out.println("Batch executed successfully ");
+                logger.debug(len + " Row Updated" );
                 System.out.println(len + " Row Updated");
             }
+            logger.debug(tableName + " Csv Imported Successfully" );
             System.out.println(tableName + " Csv Imported Successfully");
             
             rset.close();
@@ -442,6 +450,7 @@ public class TablesNameDAO {
             return oldNewDataMap;
 
         } catch (Throwable e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
             e.printStackTrace();
             return oldNewDataMap;
         }
@@ -488,8 +497,10 @@ public class TablesNameDAO {
             }
             br.close();
         } catch (SQLException e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
             e.printStackTrace();
         } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
             e.printStackTrace();
         }
         return sb.toString();
@@ -500,18 +511,21 @@ public class TablesNameDAO {
             try {
                 resultSet.close();
             } catch (SQLException e) {
+                logger.error("Exception Occured : " + e.getMessage(), e);
                 e.printStackTrace();
             } finally {
                 if (session != null) {
                     try {
                         session.close();
                     } catch (Exception e) {
+                        logger.error("Exception Occured : " + e.getMessage(), e);
                         e.printStackTrace();
                     } finally {
                         if (connection != null) {
                             try {
                                 connection.close();
                             } catch (SQLException e) {
+                                logger.error("Exception Occured : " + e.getMessage(), e);
                                 e.printStackTrace();
                             }
                         }
