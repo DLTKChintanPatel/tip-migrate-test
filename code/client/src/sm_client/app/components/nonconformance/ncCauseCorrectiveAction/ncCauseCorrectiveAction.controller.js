@@ -1,4 +1,4 @@
-// LINT_TAG 7791CDB804A0CA4A9ABBE70273A5543B69439A645EE37D14A2A5CA3404F57E6D
+// LINT_TAG FBEF9D5EECD4AFE1DB2274B9CE4722509F1F34829D106E5053D569F3D6393F48
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -127,7 +127,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             "helper": 'clone'
         };
 
-        if ( this.userData.isWebAdmin == false ) {
+        if ( !this.userData.isWebAdmin || !this.isFromNcUIConfig ) {
             this.sortableOptionsAdminDrawerView = {
                 "disabled": true
             };

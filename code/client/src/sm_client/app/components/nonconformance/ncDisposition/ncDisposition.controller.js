@@ -1,4 +1,4 @@
-// LINT_TAG CA3038819AF2B60F7020328D37CF9E9C71EDC8547E1ACAB61B99E6F75D7992AE
+// LINT_TAG F9CFF1DB7E60299A6842C0BD53B1628ACCB3F185C3BD070EF7AE3A575B73DAD3
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -297,7 +297,7 @@ class ncDispositionController extends NonconformanceController {
             }
         };
 
-        if ( this.userData.isWebAdmin == false ) {
+        if ( !this.userData.isWebAdmin || !this.isFromNcUIConfig ) {
             this.sortableOptionsNCDrawer = {
                 "disabled": true
             };
