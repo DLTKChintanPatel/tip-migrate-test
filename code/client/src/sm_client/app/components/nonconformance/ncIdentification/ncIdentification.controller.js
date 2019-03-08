@@ -1,4 +1,4 @@
-// LINT_TAG C39B83391E249143A6877E990661A67F47F05734C672F90D579D958117756DD5
+// LINT_TAG B22573288B4D6DA024DFAD125D29264920B4E13A42BB29D8CA2F2557D0BA849E
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -443,7 +443,7 @@ class NcIdentificationController extends NonconformanceController {
             }
         };
 
-        if (this.userData.isWebAdmin == false) {
+        if (!this.userData.isWebAdmin || !this.isFromNcUIConfig) {
             this.sortableOptionsNCDrawer = {
                 "disabled": true,
             };

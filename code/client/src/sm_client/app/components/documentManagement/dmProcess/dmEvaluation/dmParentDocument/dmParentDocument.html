@@ -14,8 +14,8 @@
                         ng-disabled="!vm.allowCheckIn()">{{vm.vari[0].CHECK_IN}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.undoCheckOut()"
                         ng-disabled="!vm.allowUndoCheckout()">{{vm.vari[0].UNDO_CHECK_OUT}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.viewDocumentFamily()"
-                        ng-disabled="!vm.allowViewFamily()">{{vm.vari[0].VIEW_DOCUMENT_FAMILY}}</button>
+                        <!-- ng-disabled="!vm.allowViewFamily()" -->
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.viewDocFamily()">{{vm.vari[0].VIEW_DOCUMENT_FAMILY}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].GENERATE_NC}}"
                         ng-disabled="!vm.allowNc()" ng-click="vm.generateNc()">{{vm.vari[0].GENERATE_NC}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].TASK_PLANNING}}"
@@ -301,6 +301,54 @@
                 <button type="button" class="btn btn-primary" ng-click="vm.agingCommentModel = ''">{{vm.vari[0].RESTORE}}</button>
                 <button type="button" class="btn btn-default" ng-click="vm.agingCommentClickOk()">{{vm.vari[0].OK}}</button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.agingCommentModel = ''">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Modal to View Document Family-->
+<div class="modal" id="dmViewDocumentFamily" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].VIEW_DOC_FAMILY}}</h5>
+            </div>
+            <div class="row">
+                <div class="{{vm.chartWidth}}">
+                    <div class="white-bk">
+                        <div class="row" style="margin-bottom: 5%">
+                            <div class="col-lg-4 col-md-4 col-sm-6">
+                                <label for="showTreeView">{{vm.vari[0].PARENT_DM_NUMBER}}</label>
+                                <input type="input" id="parentDmNumber" ng-model="vm.parentDmNumber" style="width: 55px;" readonly>
+                            </div>
+                            <div class="col-lg-4 col-md-4 col-sm-6">
+                                <input type="radio" id="showTreeView" name="switchView" ng-model="vm.showChartView" value="true" checked>
+                                <label for="showTreeView">{{vm.vari[0].SHOW_TREE_VIEW}}</label>
+                                <input type="radio" id="showNodeView" name="switchView" ng-model="vm.showChartView" value="false">
+                                <label for="showNodeView">{{vm.vari[0].SHOW_NODE_VIEW}}</label>
+                            </div>
+                        </div>
+                        <hr/>
+                        <div id="showChart" ng-hide="vm.showChartView == 'false'">
+                            <tiptreelist treelistcontainer="vm.treeViewListGridContainer" treelistconfig="vm.treeListOptions" results="vm.dmTreeGridList"></tiptreelist>
+                        </div>
+                        <div id="showNode" ng-hide="vm.showChartView == 'true'">
+                            <div id="chart-container"></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="row">
+                            <div class="pull-right">
+                                <button type="button" class="btn btn-primary" style="margin-right: 15px;" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
+                                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="{{vm.pageWidth}}" ng-hide="vm.pageWidth == 'hide'">
+                    <ui-view></ui-view>
+                </div>
             </div>
         </div>
     </div>
