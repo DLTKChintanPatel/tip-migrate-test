@@ -1,4 +1,4 @@
-// LINT_TAG 8F515C7E39C835E9D958457A89CAB57B9A25237511DAF24AADCD87DDC43F2A90
+// LINT_TAG BEFDA5CCD8F2DB43FB8E7A1BEB5B50DA6F3E9240F125E4B4FDEEA4FF1FB1A549
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3329,7 +3329,7 @@ public class NonconformanceService {
             case WA:
                 
                 response = checkForApprovalGrp(nonconformObj, acIdsBumObj, response, ncTypeHistObj, req);
-                if(response.getApprovalGroups() != null || req.isIsCreateApprovalGroup() || (!isNullorEmpty(req.getNcWhoResp()) && !req.isIsCreateApprovalGroup())){
+                if(response.getApprovalGroups() != null || req.isIsCreateApprovalGroup() || (!isNullorEmpty(req.getNcWhoResp()) && !isNullorEmpty(req.getApprGroup()) )){
                     nonconformObj = processNcToWA(nonconformObj, acIdsBumObj, response, ncTypeHistObj, response.getApprovalGroups(), req);
                 }else{
                     doSave = false;
@@ -3578,7 +3578,7 @@ public class NonconformanceService {
                 if ((!isNull(approvalGroups) && !approvalGroups.isEmpty()) || !programLogins.isEmpty() || !projectLogins.isEmpty() || !isNullorEmpty(req.getNcWhoResp())) {
                     boolean found = false;
                     long lastAsmntOrder = 1;
-                    if(!isNullorEmpty(req.getNcWhoResp())) {
+                    if(!isNullorEmpty(req.getNcWhoResp()) && !isNullorEmpty(req.getApprGroup())) {
                         reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, req.getNcWhoResp());
                         found = true;
                         if(!isNullorEmpty(req.getApprGroup())){
@@ -4811,11 +4811,12 @@ public class NonconformanceService {
                             ncTypeHistObj.getAutoAssignBuyerWa(), ncTypeHistObj.getAutoAssignPlannerWa(),
                             "");
                             if (isNullorEmpty(approvalGroup)) {
-                                List<NcApprovals> appGrp = nonconformanceDAO.getNcApprovalGroups(businessUnitList, ncTypeHistObj.getTypeCode());
-                                if(appGrp != null && appGrp.size() > 0){
-                                    //asmnt order or if no asmnt order then techinically bad setup default to whatever one the db selects first
-                                    approvalGroup = appGrp.get(0).getApprovalGroup();
-                                }
+                               approvalGroup = "";
+                               if(approvalGroupCheck != null 
+                                       && approvalGroupCheck.getApprovalGroups() != null
+                                       && approvalGroupCheck.getApprovalGroups().size() > 0) {
+                                   approvalGroup = approvalGroupCheck.getApprovalGroups().get(0).getApprovalGroup();
+                               }
                             }
                 break;
             case WCL:
