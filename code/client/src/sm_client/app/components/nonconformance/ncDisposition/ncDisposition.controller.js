@@ -1,4 +1,4 @@
-// LINT_TAG 90542DC490736F507C7806A77ACF9A77319AD210B064527756C436455775A9F3
+// LINT_TAG CA3038819AF2B60F7020328D37CF9E9C71EDC8547E1ACAB61B99E6F75D7992AE
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1386,7 +1386,7 @@ class ncDispositionController extends NonconformanceController {
                         this.ncScope.$emit("SET_WARNING_MESS",this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED);
                         angular.element('#warningMess').modal('show'); 
                     }
-                    if ( data.isCreateApprovalGroup ) {
+                    if ( data.isCreateApprovalGroup && !this.ncRecord.ncWhoResp) {
                         self.isCreateApprovalGroup = data.isCreateApprovalGroup;
                         openPersonApprovalGroupModal( this, "NC_APPROVALS" );
                     } else {
