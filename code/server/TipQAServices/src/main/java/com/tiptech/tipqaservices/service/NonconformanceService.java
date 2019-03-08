@@ -1,4 +1,4 @@
-// LINT_TAG C38FD332FA7A0443D28398023F781C5F18BDB4B57E1D4BF64BFB4D2619A6C93E
+// LINT_TAG 8F515C7E39C835E9D958457A89CAB57B9A25237511DAF24AADCD87DDC43F2A90
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3581,18 +3581,15 @@ public class NonconformanceService {
                     if(!isNullorEmpty(req.getNcWhoResp())) {
                         reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, req.getNcWhoResp());
                         found = true;
-                        
-                        NcAppr ncAppr = new NcAppr();
-                        ncAppr.setNcsn(aNonconformance.getNcsn());
                         if(!isNullorEmpty(req.getApprGroup())){
+                            NcAppr ncAppr = new NcAppr();
+                            ncAppr.setNcsn(aNonconformance.getNcsn());
                             ncAppr.setPresp(req.getApprGroup());
-                        } else {
-                           ncAppr.setPresp(req.getNcWhoResp()); 
+                            ncAppr.setRevision(aNonconformance.getNcRev());
+                            ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
+                            ncAppr.setAsmntOrder(++lastAsmntOrder);
+                            nonconformanceDAO.saveNcAppr(ncAppr);
                         }
-                        ncAppr.setRevision(aNonconformance.getNcRev());
-                        ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
-                        ncAppr.setAsmntOrder(++lastAsmntOrder);
-                        nonconformanceDAO.saveNcAppr(ncAppr);
                     }
                     if (!isNull(approvalGroups)) {
                         for (int i = 0; i < approvalGroups.size(); i++) {
