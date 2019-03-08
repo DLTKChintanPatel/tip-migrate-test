@@ -1,4 +1,4 @@
-// LINT_TAG 61F77EB70416245935B036EB7427C93D5C8B1ED8AB0FBC5E967D50A3A8C79C57
+// LINT_TAG 574308B3061736580E1B689EF42496AC757D4F7BCEB48F1866130C30763AB8BF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2342,6 +2342,9 @@ class NonconformanceController extends ComponentController {
                 caModelNumber: ncData.ncModelNumber ? ncData.ncModelNumber : '',
                 caProject: ncData.ncProject ? ncData.ncProject : '',
                 caPo: ncData.ncPo ? ncData.ncPo : '',
+                caQtyNc: ncData.ncQtyNc ? ncData.ncQtyNc : 0,
+                caLotQty: ncData.ncLotQty ? ncData.ncLotQty : 0,
+                caQtyInsp: ncData.ncQtyInsp ? ncData.ncQtyInsp : 0,
                 caLn: ncData.ncLn ? ncData.ncLn : 0, //PO Line Number
                 releaseNum: ncData.releaseNum ? ncData.releaseNum : 0,
                 mslLevel: ncData.mslLevel ? ncData.mslLevel : '',
@@ -2441,7 +2444,7 @@ class NonconformanceController extends ComponentController {
                                     let warningMessage = this.vari[0][data2.message] ? this.vari[0][data2.message] : data2.message;
                                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
-                                    this.$state.go('app.correctiveaction.caidentification', { caParams: data, caReturnState: this.$state.current.name });
+                                    this.$state.go('app.correctiveaction.caidentification', { casn: caRecord.casn, caReturnState: this.$state.current.name });
                                 }
                             });
                         }
