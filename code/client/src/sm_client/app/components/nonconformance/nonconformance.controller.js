@@ -1,4 +1,4 @@
-// LINT_TAG 68F8FA4593D0FF12EE45D30917E663B700726053C6974938711AC5E596F3394F
+// LINT_TAG 9718E4C7A4D511ACDF0454BCCB4A22924CC3D637E0AEDB514EBFBEDD00A9FF26
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2402,7 +2402,7 @@ class NonconformanceController extends ComponentController {
                 this.domain.ncData.canumber = data.caResults.canumber;
                 this.caLineDList = [];
                 for (let i = 0; i < this.selectedLetters.length; i++) {
-                    this.domain.ncData.nclines[i].canumber = data.caResults.canumber;
+                    this.selectedLetters.canumber = data.caResults.canumber;
                     this.caLineDList.push(this.getCaLineItem(
                         caRecord.casn, i, this.userData.businessUnit, 
                         this.domain.ncData.nclines[i].processCode, this.domain.ncData.nclines[i].defectLocation));
@@ -2426,7 +2426,7 @@ class NonconformanceController extends ComponentController {
                             angular.element('#warningMessNc').modal('show');
                         } else {
                             let params_C = {
-                                "ncLineList":   this.domain.ncData.nclines,
+                                "ncLineList":   this.selectedLetters,
                                 "ncsn":         this.domain.ncData.ncRecord.ncsn,
                                 "businessUnit": this.userData.businessUnit,
                                 "loginId":      this.userData.loginId
