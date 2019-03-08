@@ -1,4 +1,4 @@
-// LINT_TAG CA3038819AF2B60F7020328D37CF9E9C71EDC8547E1ACAB61B99E6F75D7992AE
+// LINT_TAG D5C110759EB08EF1696E9A7A1400F15427BCF52F7FED97EFBB700F2C9B164F36
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1293,6 +1293,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     processToNextNcStatus () {
+        this.nextStatusAssignee = null;
         let self = this;
         let params = {
             "ncsn":                       this.ncRecord.ncsn,
@@ -1331,6 +1332,7 @@ class ncDispositionController extends NonconformanceController {
                                         angular.element( '#loginIdModal' ).modal( 'show' );
                                     } else {
                                         self.ncRecord.ncWhoResp = appData.approvalGroup;
+                                        self.nextStatusAssignee = null;
                                         self.processToNextStatus();
                                     }
                                 }
@@ -1387,7 +1389,7 @@ class ncDispositionController extends NonconformanceController {
                         this.ncScope.$emit("SET_WARNING_MESS",this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED);
                         angular.element('#warningMess').modal('show'); 
                     }
-                    if ( data.isCreateApprovalGroup && !this.ncRecord.ncWhoResp) {
+                    if ( data.isCreateApprovalGroup ) {
                         self.isCreateApprovalGroup = data.isCreateApprovalGroup;
                         openPersonApprovalGroupModal( this, "NC_APPROVALS" );
                     } else {
