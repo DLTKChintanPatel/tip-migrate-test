@@ -1,10 +1,10 @@
-// LINT_TAG B3014CC64B11396B888EB8977CA41FF68B09AD9D959158A68B9733AD15C8B89C
+// LINT_TAG 18B963E5D1A1F43575A7D1814B0D6F7B43470998F6A6E7B43FEB99536653B950
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.tiptech.tipqaservices.service;
+package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;

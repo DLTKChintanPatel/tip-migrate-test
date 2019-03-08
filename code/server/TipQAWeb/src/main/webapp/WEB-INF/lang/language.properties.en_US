@@ -9565,3 +9565,6 @@ THE_REQUESTING_EMPLOYEE_IS_NOT_A_VALID_LOGIN_ID_DO_YOU_WISH_TO_CONTINUE = The Re
 CREATE_CORRECTIVE_ACTION = Create a Corrective Action
 QTY = Qty
 STATUS = Status
+SKIP_LOTS_MUST_BE_GREATER_THAN_ZERO = Skip Lots must be greater than zero
+MUST_ENTER_REASON_CHANGED_BEFORE_UPDATING = Must enter Reason Changed before updating
+PLEASE_SELECT_ONE_OR_MORE_RECORDS = Please select one or more records

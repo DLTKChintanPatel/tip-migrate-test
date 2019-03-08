@@ -1,4 +1,4 @@
-// LINT_TAG E29E8DD2550DEA0BF7B63F02D58FBD74494A69D581E9C4B2860505C3E0B5902D
+// LINT_TAG 887ECEA21EB98B3C8F8FD07C2A7C79F1154E1E83F8B579AD51C9F4ED087618CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.RiSampLevelHist;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotHist;
 import com.tiptech.tipqadatamodel.dto.RIMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiMasterQueryResultRecordDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqadatamodel.util.TipUtils;
@@ -321,8 +322,8 @@ public class RiMasterDAO extends BaseDAO {
         }
         
         if( dateLastInspected != null){
-            sql.append("         AND (RI_MASTER.LAST_INSPECTION >= :dateOfLastInspFrom)\n" );
-            sql.append("         AND (RI_MASTER.LAST_INSPECTION < :dateOfLastInspTo)\n" );
+            sql.append("         AND (RI_MASTER.LAST_INSPECTION >= :dateLastInspectedFrom)\n" );
+            sql.append("         AND (RI_MASTER.LAST_INSPECTION < :dateLastInspectedTo)\n" );
         }
                 
         if( dateLastSkipped != null){
@@ -448,6 +449,7 @@ public class RiMasterDAO extends BaseDAO {
             }
             
             if(dateRevised != null){
+                dateRevised = DateUtils.truncate(dateRevised);
                 query.setParameter( "dateRevisedFrom", dateRevised);
                 query.setParameter( "dateRevisedTo", dateUtils.addDay(dateRevised, 1));
             }
@@ -489,19 +491,20 @@ public class RiMasterDAO extends BaseDAO {
             query.setParameter("recordUsedInFirstReceiptChecking", recordUsedInFirstReceiptChecking);
         }
         
-
-        
         if(dateOfFirstReceipt != null){
+            dateOfFirstReceipt = DateUtils.truncate(dateOfFirstReceipt);
             query.setParameter( "dateOfFirstReceiptFrom", dateOfFirstReceipt);
             query.setParameter( "dateOfFirstReceiptTo", dateUtils.addDay(dateOfFirstReceipt, 1));
         }
         
         if(dateLastInspected != null){
+            dateLastInspected = DateUtils.truncate(dateLastInspected);
             query.setParameter( "dateLastInspectedFrom", dateLastInspected);
             query.setParameter( "dateLastInspectedTo", dateUtils.addDay(dateLastInspected, 1));
         }
                 
         if(dateLastSkipped != null){
+            dateLastSkipped = DateUtils.truncate(dateLastSkipped);
             query.setParameter( "dateLastSkippedFrom", dateLastSkipped);
             query.setParameter( "dateLastSkippedTo", dateUtils.addDay(dateLastSkipped, 1));
         }
@@ -821,7 +824,9 @@ public class RiMasterDAO extends BaseDAO {
        cr.add(Restrictions.eq("siteCode", siteCode)); 
        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
        RiSkipLotHist riSkipLotHist = (RiSkipLotHist) cr.uniqueResult();
-       session.evict(riSkipLotHist); //Detach object from hibernate so further update will not persist in database
+       if(!isNull(riSkipLotHist)) {
+           session.evict(riSkipLotHist); //Detach object from hibernate so further update will not persist in database
+       }
        return riSkipLotHist;
     }
     
