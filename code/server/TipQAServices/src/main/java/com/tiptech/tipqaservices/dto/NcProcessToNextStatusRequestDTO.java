@@ -28,6 +28,15 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
     private String revision;
     private String markNoNaAppr;
     private boolean userAcceptedAllWarnings;
+    private String apprGroup;
+
+    public String getApprGroup() {
+        return apprGroup;
+    }
+
+    public void setApprGroup(String apprGroup) {
+        this.apprGroup = apprGroup;
+    }
 
     public String getNextState() {
         return nextState;

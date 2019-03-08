@@ -3584,7 +3584,11 @@ public class NonconformanceService {
                         
                         NcAppr ncAppr = new NcAppr();
                         ncAppr.setNcsn(aNonconformance.getNcsn());
-                        ncAppr.setPresp(req.getNcWhoResp());
+                        if(!isNullorEmpty(req.getApprGroup())){
+                            ncAppr.setPresp(req.getApprGroup());
+                        } else {
+                           ncAppr.setPresp(req.getNcWhoResp()); 
+                        }
                         ncAppr.setRevision(aNonconformance.getNcRev());
                         ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
                         ncAppr.setAsmntOrder(++lastAsmntOrder);
