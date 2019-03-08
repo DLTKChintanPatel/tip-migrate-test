@@ -1,4 +1,4 @@
-// LINT_TAG 2E39017D557C8A68C66CD9B6BE4E68B75646CB8C2E500EDD6CA23AF95D40266F
+// LINT_TAG 867FD7695B06DE1A0620396B82E982B9FEEB5DB3E83BF2F4114C10FFEEE6EC29
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -22,8 +22,8 @@ import { openkeywordFindForm } from '../../../../common/keywordFindForm/keywordF
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
 
 class DmParentDocumentController extends dmEvaluationController {
-    constructor(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http ) {
-        super(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $http);
+    constructor(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window ) {
+        super(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
         this.scope = $scope;
         this.location = $location;
         this.dmParentDocumentService = dmParentDocumentService;
@@ -483,7 +483,7 @@ class DmParentDocumentController extends dmEvaluationController {
         params.keywordsUpdated = this.domain.dmData.dmRecord.keywordsUpdated;
         if (this.isValidationPass()) {
             this.dataService.saveOrUpdateDmDocument(params).then(data => {
-                if (data.data.message) {
+                if (data.data.message && data.data.message != "AUTO_PROCESS") {
                     this.warningMessage = this.getVariMessage(data.data.message);
                     angular.element("#warningMess").modal("show");
                 } else if(data.data.dmDocument) {
@@ -494,6 +494,9 @@ class DmParentDocumentController extends dmEvaluationController {
                     this.domain.createNewDisable = false;
                     this.domain.deleteDisable = false;
                     this.domain.saveDataDisable = true;
+                    if(data.data.message && data.data.message === "AUTO_PROCESS"){
+                        this.scope.$emit("PROCESS_DM","PROCESS_DM");
+                    }
                 }
             });
         }

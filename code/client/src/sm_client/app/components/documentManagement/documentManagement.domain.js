@@ -80,6 +80,7 @@ class DocumentManagementDomain {
             "dmStatus": "WE",
             "dmTypeCode": dmType.type.dmTypeCode,
             "documentRevision": dmType.documentRevision,
+            "filename": filename,
             "dmDocumentToKeywordList": []
         }
         if(dmType.type.autoAssignDocAuthor === "T"){
