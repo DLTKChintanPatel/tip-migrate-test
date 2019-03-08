@@ -1,4 +1,4 @@
-// LINT_TAG 53CA00F87F64803F9918022AF5481FD8F78BD949A592C8D6F9F5130958AA3795
+// LINT_TAG 93CE5858B313CD6EE1B6518BD0CF407F17DE45A2A8CD6656FBAF2DBA6BF476E2
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -100,7 +100,7 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
         let params ={
             businessUnit: this.userData.businessUnit,
             partNumber: this.domain.queryObject.partNumber,
-            partRevision: this.domain.queryObject.partRevision,
+            partRev: this.domain.queryObject.partRev,
             supplier: this.domain.queryObject.supplier,
             siteCode: this.domain.queryObject.siteCode,
             manufacturer : this.domain.queryObject.manufacturer,
@@ -110,7 +110,7 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
             lotsSkipped: this.domain.queryObject.lotsSkipped,
             qualificationLots : this.domain.queryObject.qualificationLots,
             skipLots: this.domain.queryObject.skipLots,
-            qualifyingLotsRequested: this.domain.queryObject.qualifyingLotsRequested,
+            qualifyingLotsReq: this.domain.queryObject.qualifyingLotsReq,
             overrideNumberOfDays: this.domain.queryObject.overrideNumberOfDays ,
             reasonChangedSkipLot: this.domain.queryObject.reasonChangedSkipLot,
             dateLastInspected: this.domain.queryObject.dateLastInspected ? this.dateToFrmtDate(this.domain.queryObject.dateLastInspected) : this.domain.queryObject.dateLastInspected,
