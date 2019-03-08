@@ -297,7 +297,7 @@ class NonconformanceController extends ComponentController {
         }
     }
 
-    unlockNc(ncsn, cleanup) {
+    unlockNc(ncsn, cleanup, hideLoadPanel) {
         // if ( this.domain.lockedNcsn != 0 ) {
         if (ncsn != 0) {
             let params = {
@@ -307,7 +307,7 @@ class NonconformanceController extends ComponentController {
                 "moduleCode": "NC"
             };
 
-            this.dataService.unlockNc(params, cleanup);
+            this.dataService.unlockNc(params, cleanup, hideLoadPanel);
             this.domain.lockedNcsn = 0;
         }
     }

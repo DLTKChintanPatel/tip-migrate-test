@@ -1,4 +1,4 @@
-// LINT_TAG 1D3ECF1727A6BBCE3755CD511108DE7347E81DAB3A0B90CDFC09CEB145744EE2
+// LINT_TAG 64F582E81F4EA51F2AA7AFAB473C6D3823FE9831B1E48452D52D5FF8F1D81709
 'use strict';
 
 class caListService {
@@ -27,7 +27,7 @@ class caListService {
         return this.dataService.getCaTypeList( request ).then( result => result.data );
     }
 
-    getCaData ( data ) {
+    getCaData ( data, hideLoadPanel ) {
         let userData = this.dataService.getUser().getUserData();
         let request = {
             "supplierNumber": userData.restrictSupplier,
@@ -39,7 +39,7 @@ class caListService {
             "loginId":        userData.loginId,
             "isCaViewOnly":   data.isCaViewOnly
         };
-        return this.dataService.getCaRecord( request ).then( result => result.data );
+        return this.dataService.getCaRecord( request, hideLoadPanel ).then( result => result.data );
     }
 
     getSummaryPartListGridColumns ( lang ) {
