@@ -1,4 +1,4 @@
-// LINT_TAG F2494E9F99F71BCDC1EA63B5DE75171BE8E0A4446488A9F7C1D534E17ABA0609
+// LINT_TAG 1174CFE23F0924C7FB9D3CD510AD3335B2941A61B3B42532C0F7F7338A25D91
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +14,7 @@ import java.sql.Clob;
 import java.util.Arrays;
 import org.apache.maven.shared.utils.StringUtils;
 import org.aspectj.lang.ProceedingJoinPoint;
-import org.aspectj.lang.annotation.Around;
+//import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -35,7 +35,9 @@ public class LoggingAspect {
     @Autowired
     private DateUtils dateUtils;
 
-    @Around("@annotation(com.tiptech.tipqaweb.aspect.Loggable)")
+    //Disabled the logging for now until we fix the displaying of the log in the
+    // UI in AccessControl>Admin/General>TransactionLog after BO release
+    //@Around("@annotation(com.tiptech.tipqaweb.aspect.Loggable)")
     public Object loggingControllerAdviceAroundLoggable(ProceedingJoinPoint joinPoint) throws Throwable {
         System.out.println("####### loggingControllerAdviceAroundLoggable() start ####### ");
         
