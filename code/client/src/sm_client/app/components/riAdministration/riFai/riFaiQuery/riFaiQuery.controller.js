@@ -1,4 +1,4 @@
-// LINT_TAG 7F295CF9DE725BF31342F9DB3037823F915DF435B66B35DAFF9F07B842B97D89
+// LINT_TAG 2F23E6DAC7A16DD0880C4F38F569E9AD68D18930D040CD0BE393B244DE8DB55A
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -100,7 +100,7 @@ class RiFaiQueryController extends RiFaiController {
         params.partNumber = this.domain.queryData.partNumber;
         params.partRevision = this.domain.queryData.partRevision;
         params.manufacturer = this.domain.queryData.manufacturer;
-        params.VNumber = this.domain.queryData.VNumber;
+        params.vnumber = this.domain.queryData.vnumber;
         params.siteCode = this.domain.queryData.siteCode;
         params.firstDate = this.dateToFrmtDate( this.domain.queryData.firstDate );
         params.partType = this.domain.queryData.partType;
@@ -110,10 +110,10 @@ class RiFaiQueryController extends RiFaiController {
         params.faiOrgCode = this.domain.queryData.faiOrgCode;
         params.poNumber = this.domain.queryData.poNumber;
         params.risn = this.domain.queryData.risn;
-        params.faiComplete = this.domain.queryData.faiComplete;
+        params.faiComplete = this.domain.queryData.faiComplete === true ? 'T' : this.domain.queryData.faiComplete === false ? 'F' : null;
         params.completedBy = this.domain.queryData.completedBy;
         params.dateCompleted = this.dateToFrmtDate( this.domain.queryData.dateCompleted );
-        params.hardCopy = this.domain.queryData.hardCopy;
+        params.hardCopy = this.domain.queryData.hardCopy === true ? 'T' : this.domain.queryData.hardCopy === false ? 'F' : null;
 
         // execute/store/goto list
         var self = this;
@@ -164,7 +164,7 @@ class RiFaiQueryController extends RiFaiController {
 
     supplierFindFormGridClickOK(selectedRow) {
         if (selectedRow != null) {
-            this.domain.queryData.VNumber = selectedRow.supplierNumber;
+            this.domain.queryData.vnumber = selectedRow.supplierNumber;
         }
         angular.element('#supplierQuery').modal('hide');
     }

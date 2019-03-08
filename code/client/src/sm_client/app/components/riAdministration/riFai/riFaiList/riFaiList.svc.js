@@ -1,4 +1,4 @@
-// LINT_TAG F5689C8654BE3F1E72E702BB8D5DB79236D1E315529AD9FC8751000FC2A2A811
+// LINT_TAG 111FB9E9AF68BE755752947D0CA0C79C97EB796264BD2310C10E51D8216120E2
 'use strict';
 import $log from 'hlog';
 
@@ -22,7 +22,7 @@ class riFaiListService {
             },
             {
                 "alignment": "center",
-                "dataField": 'VNumber',
+                "dataField": 'vnumber',
                 "caption":   lang.SUPPLIER
             },
             {
@@ -118,6 +118,17 @@ class riFaiListService {
                 "dataField": 'dateModified',
                 "caption":   lang.DATE_REVISED,
                 "dataType":  "date"
+            },
+            {
+                "alignment": "center",
+                "dataField": 'completedBy',
+                "caption":   lang.COMPLETED_BY,
+                "dataType": "date"
+            },
+            {
+                "alignment": "center",
+                "dataField": 'hardCopy',
+                "caption":   lang.HARD_COPY_PRINTOUT_ON_FILE,
             }
         ];
     }
