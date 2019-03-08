@@ -1,4 +1,4 @@
-// LINT_TAG 6A35527C7E25C5E84F8F5D2388500263F73F17AA699E04E981539AA37D03F414
+// LINT_TAG 2BFCAA09C94C35ACB0CBB590B714871CC9241767F81338B7AE7153993D372F13
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2311,6 +2311,7 @@ class NonconformanceController extends ComponentController {
     }
 
     createCaWithCaType(caType) {
+        let ncData = this.domain.ncData.ncRecord;
         let params = {
             loginId: this.userData.loginId,
             isCaCreating: true,
@@ -2323,45 +2324,45 @@ class NonconformanceController extends ComponentController {
                 typeRev: caType.typeRev,
                 caStatus: 'NEW',
                 businessUnit: this.userData.businessUnit,
-                caNcnumber: this.domain.ncData.ncRecord.ncsn,
-                caPn: this.domain.ncData.ncRecord.ncPn,
-                caPnRev: this.domain.ncData.ncRecord.ncPnRev,
-                partDescription: this.domain.ncData.ncRecord.ncPnDesc,
-                caSupplier: this.domain.ncData.ncRecord.ncSupplier,
-                siteCode: this.domain.ncData.ncRecord.siteCode,
-                workOrder: this.domain.ncData.ncRecord.workOrder,
-                caCommodity: this.domain.ncData.ncRecord.ncCommodity,
-                caContract: this.domain.ncData.ncRecord.ncContract,
-                caModelNumber: this.domain.ncData.ncRecord.ncModelNumber,
-                caProject: this.domain.ncData.ncRecord.ncProject,
-                caPo: this.domain.ncData.ncRecord.ncPo,
-                caLn: this.domain.ncData.ncRecord.ncLn, //PO Line Number
-                releaseNum: this.domain.ncData.ncRecord.releaseNum,
-                mslLevel: this.domain.ncData.ncRecord.mslLevel,
-                caPartCriticality: this.domain.ncData.ncRecord.ncPartCriticality,
-                caPriority: this.domain.ncData.ncRecord.ncPriority,
+                caNcnumber: ncData.ncsn,
+                caPn: ncData.ncPn ? ncData.ncPn : '',
+                caPnRev: ncData.ncPnRev ?  ncData.ncPnRev: '',
+                partDescription: ncData.ncPnDesc ? ncData.ncPnDesc: '',
+                caSupplier: ncData.ncSupplier ? ncData.ncSupplier: '',
+                siteCode: ncData.siteCode ?  ncData.siteCode : '',
+                workOrder: ncData.workOrder ?  ncData.workOrder : '',
+                caCommodity: ncData.ncCommodity ? ncData.ncCommodity : '',
+                caContract: ncData.ncContract ? ncData.ncContract : '',
+                caModelNumber: ncData.ncModelNumber ? ncData.ncModelNumber : '',
+                caProject: ncData.ncProject ? ncData.ncProject : '',
+                caPo: ncData.ncPo ? ncData.ncPo : '',
+                caLn: ncData.ncLn ? ncData.ncLn : 0, //PO Line Number
+                releaseNum: ncData.releaseNum ? ncData.releaseNum : 0,
+                mslLevel: ncData.mslLevel ? ncData.mslLevel : '',
+                caPartCriticality: ncData.ncPartCriticality ? ncData.ncPartCriticality : '',
+                caPriority: ncData.ncPriority ? ncData.ncPriority : '',
                 modLinkFrom: 'NC',
-                modLinkSn: this.domain.ncData.ncRecord.ncsn,
+                modLinkSn: ncData.ncsn ? ncData.ncsn : 0,
                 caWhoResp: this.userData.loginId,
-                caLocation: this.domain.ncData.ncRecord.ncLocation,
-                caFactoryCode: this.domain.ncData.ncRecord.ncFactoryCode,
-                fracasIdentifier: this.domain.ncData.ncRecord.fracasIdentifier,
-                caProgramCode: this.domain.ncData.ncRecord.ncProgramcode,
-                caSummary: this.domain.ncData.ncRecord.ncSummary,
-                caBuyer: this.domain.ncData.ncRecord.ncBuyer,
-                caSupPn: this.domain.ncData.ncRecord.ncSupPn,
-                mfgPartNumber: this.domain.ncData.ncRecord.mfgPartNumber,
-                caDrawNum: this.domain.ncData.ncRecord.ncDrawNum,
-                caDrawRev: this.domain.ncData.ncRecord.ncDrawRev,
-                workCenter: this.domain.ncData.ncRecord.workCenter,
-                planner: this.domain.ncData.ncRecord.planner,
-                lotNumber: this.domain.ncData.ncRecord.lotNumber,
-                productGroup: this.domain.ncData.ncRecord.productGroup,
-                productSubgroup: this.domain.ncData.ncRecord.productSubgroup,
-                customerNumber: this.domain.ncData.ncRecord.customerNumber,
-                salesOrderNumber: this.domain.ncData.ncRecord.salesOrderNumber,
-                salesOrderLineNumber: this.domain.ncData.ncRecord.salesOrderLineNumber,
-                workSupervisor: this.domain.ncData.ncRecord.workSupervisor
+                caLocation: ncData.ncLocation ? ncData.ncLocation : '',
+                caFactoryCode: ncData.ncFactoryCode ? ncData.ncFactoryCode : '',
+                fracasIdentifier: ncData.fracasIdentifier ? ncData.fracasIdentifier : '',
+                caProgramCode: ncData.ncProgramcode ? ncData.ncProgramcode : '',
+                caSummary: ncData.ncSummary ? ncData.ncSummary : '',
+                caBuyer: ncData.ncBuyer ? ncData.ncBuyer : '',
+                caSupPn: ncData.ncSupPn ? ncData.ncSupPn : '',
+                mfgPartNumber: ncData.mfgPartNumber ? ncData.mfgPartNumber : '',
+                caDrawNum: ncData.ncDrawNum ? ncData.ncDrawNum : '',
+                caDrawRev: ncData.ncDrawRev ? ncData.ncDrawRev : '',
+                workCenter: ncData.workCenter ? ncData.workCenter : '',
+                planner: ncData.planner ? ncData.planner : '',
+                lotNumber: ncData.lotNumber ? ncData.lotNumber : '',
+                productGroup: ncData.productGroup ? ncData.productGroup : '',
+                productSubgroup: ncData.productSubgroup ? ncData.productSubgroup : '',
+                customerNumber: ncData.customerNumber ? ncData.customerNumber : '',
+                salesOrderNumber: ncData.salesOrderNumber ? ncData.salesOrderNumber : '',
+                salesOrderLineNumber: ncData.salesOrderLineNumber ?  ncData.salesOrderLineNumber : '',
+                workSupervisor: ncData.workSupervisor ?  ncData.workSupervisor : ''
             },
             followupText: '',
             effectivenessText: '',
@@ -2396,7 +2397,9 @@ class NonconformanceController extends ComponentController {
                 this.caLineDList = [];
                 for (let i = 0; i < this.selectedLetters.length; i++) {
                     this.domain.ncData.nclines[i].canumber = data.caResults.caNumber;
-                    this.caLineDList.push(this.getCaLineItem(caRecord.casn, i, this.userData.businessUnit));
+                    this.caLineDList.push(this.getCaLineItem(
+                        caRecord.casn, i, this.userData.businessUnit, 
+                        this.domain.ncData.nclines[i].processCode, this.domain.ncData.nclines[i].defectLocation));
                 }
                 let param_B = {
                     "caLineDList": this.caLineDList,
@@ -2479,7 +2482,7 @@ class NonconformanceController extends ComponentController {
         return columns;
     }
 
-    getCaLineItem(casn, currentNumber, businessUnit) {
+    getCaLineItem(casn, currentNumber, businessUnit, processCode, defectLocation) {
         let caLineItem =
         {
             "casn": casn,
@@ -2493,7 +2496,7 @@ class NonconformanceController extends ComponentController {
             "businessUnit": businessUnit,
             "revision": 1,
             "isTextRevised": 'F',
-            "processCode": '',
+            "processCode": processCode ? processCode : '',
             "caLetterOrd": 0,
             "isPopupRevised": 'F',
             "isAttachmentRevised": 'F',
@@ -2514,7 +2517,7 @@ class NonconformanceController extends ComponentController {
             "d2ProblemDefined": 'F',
             "dateContainmentDue": null, //Not sure how to handle this here
             "isLetterDeleted": 'F',
-            "defectLocation": '',
+            "defectLocation": defectLocation ? defectLocation : '',
             "riskCompleted": 'F',
             "riskCompletedBy": '',
             "dateRiskCompleted": null,
