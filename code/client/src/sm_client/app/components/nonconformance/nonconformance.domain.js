@@ -1,4 +1,4 @@
-// LINT_TAG 3A844FF996B1DDA2FDE9B0EA302625029AA6870CD05C161D8A1F5F29A937CF73
+// LINT_TAG 46E0D881F8AC56430668E07542EA6B348681F844D9D7DF9EEA535B0FFEE5348F
 'use strict';
 import $log from 'hlog';
 
@@ -197,7 +197,8 @@ class NonconformanceDomain {
             (this.getProcessEnabled() && 
             this.caPwadmin && 
             this.caPwadmin.allowDocumentCreation == 'T' && 
-            this.ncData.ncTypeObject && this.ncData.ncTypeObject.usingCaTrace == 'T') ? true : false);
+            this.ncData && this.ncData.ncTypeObject && this.ncData.ncTypeObject.usingCaTrace == 'T' &&
+            this.ncData.nclines && this.ncData.nclines.length > 0) ? true : false);
     }
 
     setProcessEnabled ( processEnabled ) {

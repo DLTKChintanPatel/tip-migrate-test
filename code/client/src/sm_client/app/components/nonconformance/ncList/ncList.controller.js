@@ -1,4 +1,4 @@
-// LINT_TAG 16E1E65A432F636F361D4F0A824F2E426B7CA67AA4D7205B0AB36DB85B5DDAF
+// LINT_TAG F8986E42B26F882191A0150EF3707A87A50C93EC087379C4E9B50401900B4ED4
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -146,6 +146,9 @@ class NcListController extends NonconformanceController {
                 self.loadNcListGrid(self.domain.query);
             }
         });
+        $scope.$on( 'NC_RECORD_SAVE', () => {
+            self.saveData();
+        } );
     }
 
     setGridOptions() {
