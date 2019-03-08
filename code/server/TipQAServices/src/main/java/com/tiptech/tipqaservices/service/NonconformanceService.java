@@ -1,4 +1,4 @@
-// LINT_TAG 8F515C7E39C835E9D958457A89CAB57B9A25237511DAF24AADCD87DDC43F2A90
+// LINT_TAG 37A1A21ED90134EE5BD490F86DBC35F6150F96CDFD11D463DA993066E62461B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4811,10 +4811,9 @@ public class NonconformanceService {
                             ncTypeHistObj.getAutoAssignBuyerWa(), ncTypeHistObj.getAutoAssignPlannerWa(),
                             "");
                             if (isNullorEmpty(approvalGroup)) {
-                                List<NcApprovals> appGrp = nonconformanceDAO.getNcApprovalGroups(businessUnitList, ncTypeHistObj.getTypeCode());
-                                if(appGrp != null && appGrp.size() > 0){
-                                    //asmnt order or if no asmnt order then techinically bad setup default to whatever one the db selects first
-                                    approvalGroup = appGrp.get(0).getApprovalGroup();
+                                approvalGroup = "";
+                                if(approvalGroupCheck.getApprovalGroups() != null && approvalGroupCheck.getApprovalGroups().size() > 0) {
+                                    approvalGroup = approvalGroupCheck.getApprovalGroups().get(0).getApprovalGroup();
                                 }
                             }
                 break;
