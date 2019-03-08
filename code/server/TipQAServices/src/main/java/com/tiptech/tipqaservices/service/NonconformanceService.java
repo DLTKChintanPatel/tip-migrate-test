@@ -1,4 +1,4 @@
-// LINT_TAG BEFDA5CCD8F2DB43FB8E7A1BEB5B50DA6F3E9240F125E4B4FDEEA4FF1FB1A549
+// LINT_TAG 46A9F9DAD3E56F28ACB8B09746F681F77FCF15B09154ACD688B3839076FC3442
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3581,15 +3581,16 @@ public class NonconformanceService {
                     if(!isNullorEmpty(req.getNcWhoResp()) && !isNullorEmpty(req.getApprGroup())) {
                         reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, req.getNcWhoResp());
                         found = true;
-                        if(!isNullorEmpty(req.getApprGroup())){
-                            NcAppr ncAppr = new NcAppr();
-                            ncAppr.setNcsn(aNonconformance.getNcsn());
-                            ncAppr.setPresp(req.getApprGroup());
-                            ncAppr.setRevision(aNonconformance.getNcRev());
-                            ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
-                            ncAppr.setAsmntOrder(++lastAsmntOrder);
-                            nonconformanceDAO.saveNcAppr(ncAppr);
-                        }
+                        //I dont think this is needed we just needed to make sure we were reassigning to the right person
+//                        if(!isNullorEmpty(req.getApprGroup())){
+//                            NcAppr ncAppr = new NcAppr();
+//                            ncAppr.setNcsn(aNonconformance.getNcsn());
+//                            ncAppr.setPresp(req.getApprGroup());
+//                            ncAppr.setRevision(aNonconformance.getNcRev());
+//                            ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
+//                            ncAppr.setAsmntOrder(++lastAsmntOrder);
+//                            nonconformanceDAO.saveNcAppr(ncAppr);
+//                        }
                     }
                     if (!isNull(approvalGroups)) {
                         for (int i = 0; i < approvalGroups.size(); i++) {
