@@ -1,4 +1,4 @@
-// LINT_TAG 9718E4C7A4D511ACDF0454BCCB4A22924CC3D637E0AEDB514EBFBEDD00A9FF26
+// LINT_TAG 733DA7228C7A91C979C4B5401608F53DFB5D2FAE559A30449356057C3F091C81
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2401,11 +2401,15 @@ class NonconformanceController extends ComponentController {
                 $log.info('getCaRecord', data);
                 this.domain.ncData.canumber = data.caResults.canumber;
                 this.caLineDList = [];
-                for (let i = 0; i < this.selectedLetters.length; i++) {
-                    this.selectedLetters.canumber = data.caResults.canumber;
-                    this.caLineDList.push(this.getCaLineItem(
-                        caRecord.casn, i, this.userData.businessUnit, 
-                        this.domain.ncData.nclines[i].processCode, this.domain.ncData.nclines[i].defectLocation));
+                for(let j = 0; j < this.domain.ncData.nclines.length; j++){
+                    for (let i = 0; i < this.selectedLetters.length; i++) {
+                        if(this.domain.ncData.nclines[j].ncLetter == this.selectedLetters[i].ncLetter){
+                            this.domain.ncData.nclines[j].canumber = data.caResults.canumber;
+                            this.caLineDList.push(this.getCaLineItem(
+                                caRecord.casn, i, this.userData.businessUnit, 
+                                this.domain.ncData.nclines[i].processCode, this.domain.ncData.nclines[i].defectLocation));
+                        }
+                    }
                 }
                 let param_B = {
                     "caLineDList": this.caLineDList,
@@ -2426,7 +2430,7 @@ class NonconformanceController extends ComponentController {
                             angular.element('#warningMessNc').modal('show');
                         } else {
                             let params_C = {
-                                "ncLineList":   this.selectedLetters,
+                                "ncLineList":   his.domain.ncData.nclines,
                                 "ncsn":         this.domain.ncData.ncRecord.ncsn,
                                 "businessUnit": this.userData.businessUnit,
                                 "loginId":      this.userData.loginId
