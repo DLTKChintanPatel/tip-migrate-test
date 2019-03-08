@@ -34,6 +34,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.caIdentificationService = caIdentificationService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.casn = $stateParams.casn;
+        this.domain.caReturnState = $stateParams.caReturnState;
         this.isFromCaUIConfig = false;
         this.continueWithoutSaving = false;
         this.isPoValid = true;
@@ -2335,7 +2336,7 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     extendedCommentsOk() {
-        return (this.caType.requireDateExtendedComment == "F" || this.dateExtendedComments != "");
+        return ((this.caType && this.caType.requireDateExtendedComment == "F" )|| this.dateExtendedComments != "");
     }
 
     extendedCommentsOkClick() {
