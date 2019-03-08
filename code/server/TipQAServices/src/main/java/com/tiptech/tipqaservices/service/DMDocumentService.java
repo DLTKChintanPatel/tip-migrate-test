@@ -731,12 +731,14 @@ public class DMDocumentService {
             
             //auto process from create(WE) to WA
             if(dmType.getAutoProcessFromWe().equals("T")){
-                DmDocumentRequestDTO processReq = new DmDocumentRequestDTO(saveDocument.getBusinessUnit(), saveDocument.getDmsn(), saveDocument.getDmStatus());
-                DmDocumentNextStatusResponseDTO processResponse = documentProcessToNextStatus(processReq);
-                if(!isNullorEmpty(processResponse.getMessage())){
-                    saveDocument = processResponse.getDmDocument();
-                    response.setDmApprGroup(processResponse.getDmApprGroup());
-                }
+//                DmDocumentRequestDTO processReq = new DmDocumentRequestDTO(saveDocument.getBusinessUnit(), saveDocument.getDmsn(), saveDocument.getDmStatus());
+//                DmDocumentNextStatusResponseDTO processResponse = documentProcessToNextStatus(processReq);
+//                if(!isNullorEmpty(processResponse.getMessage())){
+//                    saveDocument = processResponse.getDmDocument();
+//                    response.setDmApprGroup(processResponse.getDmApprGroup());
+//                }
+                //moved to client side due to scope issue
+                response.setMessage("AUTO_PROCESS");
             }
             
             response.setDmDocument(saveDocument);
