@@ -9391,7 +9391,8 @@ SELECT_AT_LEASE_ONE_MODULE = Please select a Module before continuing.
 PLEASE_SELECT_ONE_OR_MORE_RECORDS_TO_PERFORM_AN_UPDATE = Please Select One or More Records to perform an update.
 REASSIGN_WANING_MESSAGE = You are about to reassign all selected records. Do you wish to continue?
 CANNOT_REASSIGN_TO_A_BLANK_LOGINID_APPROVAL_GRP = Cannot reassign to a blank Login ID / Approval Group
-AC_PARAMETERS = AC ParametersENTER_KEYWORD = Please enter a valid Keyword before continuing
+AC_PARAMETERS = AC Parameters
+ENTER_KEYWORD = Please enter a valid Keyword before continuing
 DM_REVISION_NOT_FORMATTED_CORRECTLY = DM Revision not formatted correctly. A DM Revision needs to contain up to a three (3) position numeric and a two (2) position Alpha.
 PURGE_IMMEDIATELY = (Null - No Purging; 0 - Purge Immediately)
 LOG = Log
