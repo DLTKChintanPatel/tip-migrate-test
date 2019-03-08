@@ -1,4 +1,4 @@
-// LINT_TAG 62E010C08E605B2EDC4D65FABB6FCA401E4D5C5348E07E3F289437E410693675
+// LINT_TAG C3C371FE7B2F4BDEAAB5A6C3BAE3A83030170211B3FCBC6D5C8E3B33B293AEF2
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -9,8 +9,8 @@ import {openCaCategoryFindForm} from '../../../../common/caCategoryFindForm/caCa
 import {openSupplierFindForm} from '../../../../common/supplierFindForm/supplierFindForm.controller';
 
 class DmAssociatedSuppliersController extends dmEvaluationController {
-    constructor(dmAssociatedSuppliersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
-        super( dmAssociatedSuppliersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $location, $timeout );
+    constructor(dmAssociatedSuppliersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $location, $timeout, $compile, messageDialogBoxService, $http, $window) {
+        super( dmAssociatedSuppliersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

@@ -1,4 +1,4 @@
-// LINT_TAG 72C73763F1AA0F45DBBCE124A0A295CC565EF0FE573B403947A029DB2379EC90
+// LINT_TAG 6AA17635C321E9E380A713DBC08669397CA44EE06311B65393E29C6543504465
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
 
 class DmEvaluationController extends dmProcessController {
-    constructor(dmEvaluationService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, shopfloorexecutiondomain, $window) {
-        super('dmEvaluation', dmEvaluationService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout);
+    constructor(dmEvaluationService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window) {
+        super('dmEvaluation', dmEvaluationService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http);
 
         this.scope = $scope;
         this.location = $location;

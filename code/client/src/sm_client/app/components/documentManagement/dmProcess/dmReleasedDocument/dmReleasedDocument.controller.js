@@ -1,4 +1,4 @@
-// LINT_TAG 8CF9C848E29E6EB38D985832C558A67048D85788AAD33B84764D625B07429615
+// LINT_TAG 7F8A7DF5769ACC1D1B948FD5F0D9CAC045F0EAC2C05948CC65D2F71297E744AE
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -8,8 +8,8 @@ import NodeViewController from '../../../nodeView/nodeView.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class DmReleasedDocumentController extends dmProcessController {
-    constructor(dmReleasedDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $location, $timeout, restService) {
-        super('dmReleasedDocument', dmReleasedDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $location, $timeout);
+    constructor(dmReleasedDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, restService, messageDialogBoxService, $http) {
+        super('dmReleasedDocument', dmReleasedDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http);
         this.scope = $scope;
         this.state = $state;
         this.location =  $location;

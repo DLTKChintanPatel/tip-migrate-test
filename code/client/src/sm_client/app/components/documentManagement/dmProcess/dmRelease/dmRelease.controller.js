@@ -1,4 +1,4 @@
-// LINT_TAG 2610AA3B5D0FB1E6EE9A2EB19CC43AE76A2353B8A9B39818D434643E31F3943A
+// LINT_TAG 693CB3FBD414085EA438DC52823E881EDF0433C839875F746877B0DAB8EAB36A
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -10,8 +10,8 @@ import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.cont
 import { openCorrectiveActionFindForm } from '../../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
 
 class dmReleaseController extends dmProcessController {
-    constructor(dmReleaseService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
-        super('dmRelease',dmReleaseService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout);
+    constructor(dmReleaseService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http) {
+        super('dmRelease',dmReleaseService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http);
         this.stateName = $state.current.name;
         this.$stateParams = $stateParams;
         this.domain = dmprocessdomain;

@@ -1,4 +1,4 @@
-// LINT_TAG C4C2A518DDE1FF87C70F08B560641E7A9299727C05C82BF6392ECD52CAA0C56D
+// LINT_TAG 6FEFBA281259D9D0E110E9841C2D63E1411AB6B245CFB672C5B9CC92A9C52538
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -11,8 +11,8 @@ import { openDepartmentFindForm } from '../../../../common/departmentFindForm/de
 
 
 class dmSecondaryDocumentController extends dmEvaluationController {
-    constructor(dmSecondaryDocumentService, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $timeout) {
-        super(dmSecondaryDocumentService, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $timeout);
+    constructor(dmSecondaryDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window) {
+        super(dmSecondaryDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;

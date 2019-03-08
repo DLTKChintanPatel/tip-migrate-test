@@ -1,4 +1,4 @@
-// LINT_TAG E1330A8F8E5D5F1C89A7961DCEA0731B976144723DE7F757AB33F87042E3ADC1
+// LINT_TAG A5AC5D5225B613C51023DF01FF20C917EB0F03D6EB69034CB2E0C760C66C38B2
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getToolBarConfig, initGridStateStoring, getGridInstance } from '../../../grid/grid.controller';
 
 class dmActionHistoryController extends dmProcessController {
-    constructor (dmActionHistoryService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
-        super( 'dmActionHistory', dmActionHistoryService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout );
+    constructor (dmActionHistoryService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http ) {
+        super( 'dmActionHistory', dmActionHistoryService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http );
         super.activate();
         this.stateName = $state.current.name;
         this.domain = dmprocessdomain;

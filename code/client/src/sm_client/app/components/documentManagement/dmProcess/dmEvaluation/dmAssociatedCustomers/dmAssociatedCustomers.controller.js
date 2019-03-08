@@ -1,4 +1,4 @@
-// LINT_TAG BCEE4910CB28BC89EB582D0A8606FA0C57504439027619234B1DD26521CCCB41
+// LINT_TAG CC6060292A7AD96A15E974C03A07F80FE4F337A9CC491EE881F1DF5C62A934C6
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -14,8 +14,8 @@ import {
 import {openCaTaskPlanTemplateFindForm} from '../../../../common/caTaskPlanTemplateFindForm/caTaskPlanTemplateFindForm.controller';
 import {openCustomerFindForm} from '../../../../common/customerFindForm/customerFindForm.controller';
 class DmAssociatedCustomersController extends dmEvaluationController {
-    constructor(dmAssociatedCustomersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
-        super(dmAssociatedCustomersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout);
+    constructor(dmAssociatedCustomersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window) {
+        super(dmAssociatedCustomersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
