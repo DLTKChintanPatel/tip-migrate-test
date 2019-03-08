@@ -1,4 +1,4 @@
-// LINT_TAG 733DA7228C7A91C979C4B5401608F53DFB5D2FAE559A30449356057C3F091C81
+// LINT_TAG 61F77EB70416245935B036EB7427C93D5C8B1ED8AB0FBC5E967D50A3A8C79C57
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2430,7 +2430,7 @@ class NonconformanceController extends ComponentController {
                             angular.element('#warningMessNc').modal('show');
                         } else {
                             let params_C = {
-                                "ncLineList":   his.domain.ncData.nclines,
+                                "ncLineList":   this.domain.ncData.nclines,
                                 "ncsn":         this.domain.ncData.ncRecord.ncsn,
                                 "businessUnit": this.userData.businessUnit,
                                 "loginId":      this.userData.loginId
