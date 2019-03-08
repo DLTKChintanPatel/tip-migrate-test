@@ -1,4 +1,4 @@
-// LINT_TAG 867FD7695B06DE1A0620396B82E982B9FEEB5DB3E83BF2F4114C10FFEEE6EC29
+// LINT_TAG F964723C857D8CC42ADB036C9D8A47FAB6C88D4862C3A7917736ACC6A6A3A653
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -20,11 +20,14 @@ import { openProductGroupFindForm } from '../../../../common/productGroupFindFor
 import { openProductSubGroupFindForm } from '../../../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
 import { openkeywordFindForm } from '../../../../common/keywordFindForm/keywordFindForm.controller';
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
+import TreeListController from '../../../../treeList/treeList.controller';
+import NodeViewController from '../../../../nodeView/nodeView.controller';
 
 class DmParentDocumentController extends dmEvaluationController {
     constructor(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window ) {
         super(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
         this.scope = $scope;
+        this.state = $state;
         this.location = $location;
         this.dmParentDocumentService = dmParentDocumentService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -33,11 +36,12 @@ class DmParentDocumentController extends dmEvaluationController {
         this.fromState = $stateParams.fromState;
         this.dataService = dataService;
         this.domain = dmprocessdomain;
-        this.service = dmParentDocumentService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.keywordDmGridContainer = 'keywordDmGridContainer';
         this.dmDocumentToKeywordList = [];
+        this.treeViewListGridContainer = 'treeViewListGridContainer';
+        this.showChartView = "true";
         var self = this;
 
         $scope.$on('tip:logout', () => {
@@ -965,9 +969,84 @@ class DmParentDocumentController extends dmEvaluationController {
 
     }
 
-    viewDocumentFamily(){
+    viewDocFamily(){
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            dmsn: this.domain.dmData.dmRecord.dmsn
+        }
 
+        this.dataService.getDMFamilyViewerList(params)
+            .then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.dmTreeGridList = data.data.documentFamilyTreeView;
+                    this.dmNodeView = data.data.documentFamilyNodeView;
+                    this.treeListOptions = this.getTreeListGridConfig();
+                    let nodeView = new NodeViewController();
+                    nodeView.nodeViewConfig(this.dmNodeView, this.state);
+
+                    angular.element('#dmViewDocumentFamily').modal('show');
+                }
+            });
     }
+
+    getTreeListGridConfig(){
+        let gridConfig = new TreeListController().getGridDefaultConfig();
+        gridConfig['columns'] = this.dmParentDocumentService.getIndentureGridColumns(this.vari[0]);
+        gridConfig['height'] = 550
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results',
+        }
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['keyExpr'] = "keyId";
+        gridConfig['parentIdExpr'] = "parentId";
+        gridConfig['showRowLines'] = true;    
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);
+            // this.traceableIndenturedListsData(e.selectedRowsData[0]);
+            // this.traceableconfigurationdomain.manageIndenturedSelectedRow = e.selectedRowsData[0]
+            
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            
+        }
+
+        return gridConfig;   
+    }
+
+    // traceableIndenturedListsData(data){
+    //     let params = [];
+    //     if(data.ulsn){
+    //        params = {
+    //             ulsn: data.ulsn,
+    //             businessUnit: this.userData.businessUnit
+    //         } 
+    //     }else{
+    //         params = {
+    //             llPartNumber: data.llPartNumber,
+    //             llSerialNumber: data.llSerialNumber,
+    //             lotCode: data.lotCode,
+    //             heatCode: data.heatCode,
+    //             dateCode: data.dateCode,
+    //             businessUnit: data.businessUnit,
+    //         }
+    //     }
+        
+    //     this.tcManageIndentureService.getTraceableIndenturedLists(params)
+    //     .then(result => {
+    //         if (result.message) {
+    //             this.warningMessage = result.message;
+    //             angular.element('#warningMessageTcDetail').modal('show');
+    //         } else {
+    //             this.traceableconfigurationdomain.manageIndenturedListsData = result;
+    //             this.scope.$broadcast('tcManageIndentureRowChange');
+    //         }
+    //     });
+    // }
 
     generateNc(){
 
