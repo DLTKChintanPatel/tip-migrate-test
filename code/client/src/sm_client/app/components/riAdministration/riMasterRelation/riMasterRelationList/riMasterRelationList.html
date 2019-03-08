@@ -61,7 +61,7 @@
                                     <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].RECORD_USED_IN_SKIP_LOT_CHECKING}}">{{vm.vari[0].RECORD_USED_IN_SKIP_LOT_CHECKING}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-2">
-                                    <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.massUpdateParams.useAsSkipLot" ></div> 
+                                    <div id ="useAsSkipLot" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.massUpdateParams.useAsSkipLot" ></div> 
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -69,7 +69,7 @@
                                     <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].ALLOW_AUTOMATIC_FROM_UPDATED_FROM_SKIP_LOT_TEMPLATE}}">{{vm.vari[0].ALLOW_AUTOMATIC_FROM_UPDATED_FROM_SKIP_LOT_TEMPLATE}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-2">
-                                    <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.massUpdateParams.allowSkipLotTmpl" ></div> 
+                                    <div id="allowSkipLotTmpl" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.massUpdateParams.allowSkipLotTmpl" ></div> 
                                 </div>
                             </div>
                         </fieldset>
@@ -81,13 +81,10 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SKIP_PARAMETERS}}">{{vm.vari[0].SKIP_PARAMETERS}}</legend>
                         <div class="row margin-btn-rows">
                             <div class="col-md-5 col-sm-4">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SKIP}}">{{vm.vari[0].SKIP}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SKIP_LOTS}}">{{vm.vari[0].SKIP_LOTS}}</label>
                             </div>
                             <div class="col-md-4 col-sm-6">
                                 <input type="number" id="skipLotsFld" class="form-control" ng-model="vm.massUpdateParams.skipFrequency"   ng-disabled="vm.isRiMasterViewOnly()">
-                            </div>
-                            <div class="col-md-2 col-sm-2">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].LOTS}}">{{vm.vari[0].LOTS}}</label>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">

@@ -1,4 +1,4 @@
-// LINT_TAG E533A0E5272D44E959703A72614A7FE789164EC75F31AAAF1AD4ADEF97278B6F
+// LINT_TAG 53A89282CF894C43A172BAE055152FF728777CC1359331E3A791F0543B36A09C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -257,7 +257,7 @@ class RiMasterRelationController extends ComponentController {
 
     createNewRecord(){
         this.domain.recordCreationInProcess = true;
-        this.domain.saveDataDisable = this.domain.recordCreationInProcess ? false : true;
+        this.domain.saveDataDisable = false;
         this.domain.createNewDisable = true
         this.domain.deleteDisable = true
 

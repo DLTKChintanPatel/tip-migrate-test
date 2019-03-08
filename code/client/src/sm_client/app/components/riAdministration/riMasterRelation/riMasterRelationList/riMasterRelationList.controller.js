@@ -1,4 +1,4 @@
-// LINT_TAG BB681419A504B8B9F16AA5B3F6BB7D0E03BBBB1BA1958862D5B4CF8D890C65D4
+// LINT_TAG 1FE1D71B1D5BB1E06A9385260B986E362E72C4A366A706430550F20066B1A0E9
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -6,7 +6,7 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
 
 class RiCommonCriteriaListController extends RiMasterRelationController {
-    constructor(riMasterRelationListService, dataService, $state, rimasterrelationdomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(riMasterRelationListService, dataService, $state, rimasterrelationdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super('riMasterRelationList', dataService, rimasterrelationdomain,riMasterRelationListService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
@@ -17,6 +17,7 @@ class RiCommonCriteriaListController extends RiMasterRelationController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService
+        this.messageDialogBoxService = messageDialogBoxService;
 
         this.riMasterRelationListGridContainer = this.enums.RI_MASTER_RELATION_LIST_GRID_CONTAINER
         this.riMasterRelationListGenericName = this.enums.RI_MASTER_RELATION_LIST_GENERIC_NAME
@@ -237,8 +238,9 @@ class RiCommonCriteriaListController extends RiMasterRelationController {
             angular.element("#riMasterRelationMassUpdate").modal("show");
         }
         else{
-            this.warningMessage = PLEASE_SELECT_ONE_OR_MORE_RECORDS;
-            angular.element("#riMasterRelationListWarningModal").modal("show");
+            this.messageDialogBoxService.show(this.getVariMessage('PLEASE_SELECT_ONE_OR_MORE_RECORDS'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.handleWarningClick(this.getVariMessage('PLEASE_SELECT_ONE_OR_MORE_RECORDS'));
+            });
         }
     }
 
@@ -253,10 +255,10 @@ class RiCommonCriteriaListController extends RiMasterRelationController {
             params.massUpdateParams.allowSkipLotTmpl = params.massUpdateParams.allowSkipLotTmpl? "T":"F";
             this.riMasterRelationListService.riMasterMassUpdate(params).then(data =>{
                 if(data.message){
-                    this.warningMessage = data.message;
-                    angular.element("#riMasterRelationListWarningModal").modal("show");
-                }
-                else{
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.handleWarningClick(this.getVariMessage(data.message));
+                    });
+                } else {
                     for(let i=0;i<selectedGridRows.length ;i++){
                         let currentIndex = this.riMasterRelationList.indexOf(selectedGridRows[i]);
                         this.riMasterRelationList[currentIndex] =  data.riMasterRecordList[i];
@@ -269,25 +271,26 @@ class RiCommonCriteriaListController extends RiMasterRelationController {
         }
         else{
             if(!this.massUpdateParams.skipFrequency){
-                this.warningMessage = this.vari[0].SKIP_LOTS_MUST_BE_GREATER_THAN_ZERO;
-                angular.element("#riMasterRelationListWarningModal").modal("show");
+                this.messageDialogBoxService.show(this.vari[0].SKIP_LOTS_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.handleWarningClick(this.vari[0].SKIP_LOTS_MUST_BE_GREATER_THAN_ZERO);
+                });
             }
             else if(!this.massUpdateParams.skipChngReason){
-                this.warningMessage = this.vari[0].MUST_ENTER_REASON_CHANGED_BEFORE_UPDATING;
-                angular.element("#riMasterRelationListWarningModal").modal("show");
+                this.messageDialogBoxService.show(this.vari[0].MUST_ENTER_REASON_CHANGED_BEFORE_UPDATING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.handleWarningClick(this.vari[0].MUST_ENTER_REASON_CHANGED_BEFORE_UPDATING);
+                });
             }
         }
     }
 
-    listWarningMessageClickOk(){
-
-        if(this.warningMessage == this.vari[0].SKIP_LOTS_MUST_BE_GREATER_THAN_ZERO){
+    handleWarningClick(warningMessage){
+        if(warningMessage == this.vari[0].SKIP_LOTS_MUST_BE_GREATER_THAN_ZERO){
             // angular.element("#riMasterRelationMassUpdate").modal("show");
             setTimeout(function(){
                 $("#skipLotsFld").focus();
             },200)
         }
-        else if(this.warningMessage == this.vari[0].MUST_ENTER_REASON_CHANGED_BEFORE_UPDATING){
+        else if(warningMessage == this.vari[0].MUST_ENTER_REASON_CHANGED_BEFORE_UPDATING){
             // angular.element("#riMasterRelationMassUpdate").modal("show");
             setTimeout(function(){
                 $("#skipChngReasonFld").focus();skipChngReasonFld
