@@ -1,4 +1,4 @@
-// LINT_TAG FA9679AEAE59446FFD2BBF26B79012E7F7449171913AA6BEEBECD64AEDFC7076
+// LINT_TAG F654CC41C181B11DB86151312688C930C7BA723472F6C1CD1DC3E434C69C9745
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -267,7 +267,7 @@ class ncDiscrepancyController extends NonconformanceController {
             }
         };
 
-        if ( this.userData.isWebAdmin == false ) {
+        if ( !this.userData.isWebAdmin || !this.isFromNcUIConfig ) {
             this.sortableOptionsNCDrawer = {
                 "disabled": true
             };

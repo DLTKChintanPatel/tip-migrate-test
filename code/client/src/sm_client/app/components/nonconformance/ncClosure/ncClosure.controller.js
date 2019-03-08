@@ -1,4 +1,4 @@
-// LINT_TAG 9667275A5E51D4F0D20C31D30B58E94217B9823D074CBEC589EC7C9686B9F1B9
+// LINT_TAG BE34731CDF3F90F7950180B038BBB099B8A3707D88BBF90D21CFE4ADE87A3F47
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -156,7 +156,7 @@ class ncClosureController extends NonconformanceController {
             "helper": 'clone'
         };
 
-        if ( this.userData.isWebAdmin == false ) {
+        if ( !this.userData.isWebAdmin || !this.isFromNcUIConfig ) {
             this.sortableOptionsNCDrawer = {
                 "disabled": true
             };
