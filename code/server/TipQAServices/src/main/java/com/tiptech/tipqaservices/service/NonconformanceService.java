@@ -1,4 +1,4 @@
-// LINT_TAG 864F0AB5DA5E66FB7AAC609131384B31A23842498DE87552F7D9E7FDA9599C20
+// LINT_TAG C38FD332FA7A0443D28398023F781C5F18BDB4B57E1D4BF64BFB4D2619A6C93E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3329,7 +3329,7 @@ public class NonconformanceService {
             case WA:
                 
                 response = checkForApprovalGrp(nonconformObj, acIdsBumObj, response, ncTypeHistObj, req);
-                if(response.getApprovalGroups() != null || req.isIsCreateApprovalGroup()){
+                if(response.getApprovalGroups() != null || req.isIsCreateApprovalGroup() || (!isNullorEmpty(req.getNcWhoResp()) && !req.isIsCreateApprovalGroup())){
                     nonconformObj = processNcToWA(nonconformObj, acIdsBumObj, response, ncTypeHistObj, response.getApprovalGroups(), req);
                 }else{
                     doSave = false;
@@ -3581,6 +3581,14 @@ public class NonconformanceService {
                     if(!isNullorEmpty(req.getNcWhoResp())) {
                         reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, req.getNcWhoResp());
                         found = true;
+                        
+                        NcAppr ncAppr = new NcAppr();
+                        ncAppr.setNcsn(aNonconformance.getNcsn());
+                        ncAppr.setPresp(req.getNcWhoResp());
+                        ncAppr.setRevision(aNonconformance.getNcRev());
+                        ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
+                        ncAppr.setAsmntOrder(++lastAsmntOrder);
+                        nonconformanceDAO.saveNcAppr(ncAppr);
                     }
                     if (!isNull(approvalGroups)) {
                         for (int i = 0; i < approvalGroups.size(); i++) {
