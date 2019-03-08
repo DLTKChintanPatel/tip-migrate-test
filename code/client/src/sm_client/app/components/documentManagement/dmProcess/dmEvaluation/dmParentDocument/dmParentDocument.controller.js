@@ -483,7 +483,7 @@ class DmParentDocumentController extends dmEvaluationController {
         params.keywordsUpdated = this.domain.dmData.dmRecord.keywordsUpdated;
         if (this.isValidationPass()) {
             this.dataService.saveOrUpdateDmDocument(params).then(data => {
-                if (data.data.message) {
+                if (data.data.message && data.data.message != "AUTO_PROCESS") {
                     this.warningMessage = this.getVariMessage(data.data.message);
                     angular.element("#warningMess").modal("show");
                 } else if(data.data.dmDocument) {
@@ -494,6 +494,9 @@ class DmParentDocumentController extends dmEvaluationController {
                     this.domain.createNewDisable = false;
                     this.domain.deleteDisable = false;
                     this.domain.saveDataDisable = true;
+                    if(data.data.message && data.data.message === "AUTO_PROCESS"){
+                        this.scope.$emit("PROCESS_DM","PROCESS_DM");
+                    }
                 }
             });
         }

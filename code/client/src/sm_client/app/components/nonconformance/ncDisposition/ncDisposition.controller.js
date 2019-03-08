@@ -1370,7 +1370,8 @@ class ncDispositionController extends NonconformanceController {
             "locateCode":                 this.ncRecord.ncLocation,
             "isCreateApprovalGroup":      false,
             "isInternalUser":             this.internalUser,
-            "ncWhoResp":                  this.ncRecord.ncWhoResp
+            "ncWhoResp":                  this.ncRecord.ncWhoResp,
+            "apprGroup":                  this.nextStatusAssignee ? this.nextStatusAssignee : null
         };
         this.ncDispositionService.processToNextNcStatus( params )
             .then( data => {
