@@ -1,4 +1,4 @@
-// LINT_TAG 2BFCAA09C94C35ACB0CBB590B714871CC9241767F81338B7AE7153993D372F13
+// LINT_TAG 574308B3061736580E1B689EF42496AC757D4F7BCEB48F1866130C30763AB8BF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -297,7 +297,7 @@ class NonconformanceController extends ComponentController {
         }
     }
 
-    unlockNc(ncsn, cleanup) {
+    unlockNc(ncsn, cleanup, hideLoadPanel) {
         // if ( this.domain.lockedNcsn != 0 ) {
         if (ncsn != 0) {
             let params = {
@@ -307,7 +307,7 @@ class NonconformanceController extends ComponentController {
                 "moduleCode": "NC"
             };
 
-            this.dataService.unlockNc(params, cleanup);
+            this.dataService.unlockNc(params, cleanup, hideLoadPanel);
             this.domain.lockedNcsn = 0;
         }
     }
@@ -1908,7 +1908,7 @@ class NonconformanceController extends ComponentController {
                 let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
                 if (duplicateElement) {
                     this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB;
-                    this.displayErrorMessage(this.warningMessage);
+                    angular.element('#warningMessNc').modal('show');
                 } else {
                     let newElementToAdd = angular.copy(selectedElements[i]);
                     // newElementToAdd.isRequired = 'T';
@@ -1994,7 +1994,7 @@ class NonconformanceController extends ComponentController {
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    this.displayErrorMessage(this.warningMessage);
+                    angular.element('#warningMessNc').modal('show');
                 } else {
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
@@ -2034,7 +2034,7 @@ class NonconformanceController extends ComponentController {
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    this.displayErrorMessage(this.warningMessage);
+                    angular.element('#warningMessNc').modal('show');
                 } else {
                     if (data.customElementsData) {
                         this.assignCustomDataToElement(data.customElementsData);
@@ -2124,7 +2124,7 @@ class NonconformanceController extends ComponentController {
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    this.displayErrorMessage(this.warningMessage);
+                    angular.element('#warningMessNc').modal('show');
                 }
             });
         }
@@ -2213,7 +2213,7 @@ class NonconformanceController extends ComponentController {
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    this.displayErrorMessage(this.warningMessage);
+                    angular.element('#warningMessNc').modal('show');
                 } else {
                     //
                     this.isCustomElementUpdated = false;
@@ -2226,7 +2226,8 @@ class NonconformanceController extends ComponentController {
         let params = this.nctypesetupdomain.getSaveNcTypeReqDto();
         return this.dataService.saveOrUpdateNcType(params).then(data => {
             if (data.data.message) {
-                this.displayErrorMessage(data.data.message);
+                this.warningMessage = data.data.message;
+                angular.element('#warningMessNc').modal('show');
                 return false
             }
             else {
@@ -2241,18 +2242,23 @@ class NonconformanceController extends ComponentController {
     }
 
     createCa() {
-        this.lettersForCreateCAListData = [];
-        if (this.domain.ncData && this.domain.ncData.nclines && this.domain.ncData.nclines.length > 0) {
-            this.letterDataGridConfig = this.getLetterDataGridConfig();
-            for (let i = 0; i < this.domain.ncData.nclines.length; i++) {
-                if (!this.domain.ncData.nclines[i].canumber) {
-                    this.lettersForCreateCAListData.push(this.domain.ncData.nclines[i]);
+        if(this.domain.isNcUpdating){
+            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            angular.element('#warningMessNc').modal('show');
+        }else{
+            this.lettersForCreateCAListData = [];
+            if (this.domain.ncData && this.domain.ncData.nclines && this.domain.ncData.nclines.length > 0) {
+                this.letterDataGridConfig = this.getLetterDataGridConfig();
+                for (let i = 0; i < this.domain.ncData.nclines.length; i++) {
+                    if (!this.domain.ncData.nclines[i].canumber) {
+                        this.lettersForCreateCAListData.push(this.domain.ncData.nclines[i]);
+                    }
                 }
             }
-        }
-        if (this.lettersForCreateCAListData.length > 0) {
-            //view Multi select letter modal
-            angular.element('#ncLetterSelect').modal('show');
+            if (this.lettersForCreateCAListData.length > 0) {
+                //view Multi select letter modal
+                angular.element('#ncLetterSelect').modal('show');
+            }
         }
 
     }
@@ -2336,6 +2342,9 @@ class NonconformanceController extends ComponentController {
                 caModelNumber: ncData.ncModelNumber ? ncData.ncModelNumber : '',
                 caProject: ncData.ncProject ? ncData.ncProject : '',
                 caPo: ncData.ncPo ? ncData.ncPo : '',
+                caQtyNc: ncData.ncQtyNc ? ncData.ncQtyNc : 0,
+                caLotQty: ncData.ncLotQty ? ncData.ncLotQty : 0,
+                caQtyInsp: ncData.ncQtyInsp ? ncData.ncQtyInsp : 0,
                 caLn: ncData.ncLn ? ncData.ncLn : 0, //PO Line Number
                 releaseNum: ncData.releaseNum ? ncData.releaseNum : 0,
                 mslLevel: ncData.mslLevel ? ncData.mslLevel : '',
@@ -2395,11 +2404,15 @@ class NonconformanceController extends ComponentController {
                 $log.info('getCaRecord', data);
                 this.domain.ncData.canumber = data.caResults.canumber;
                 this.caLineDList = [];
-                for (let i = 0; i < this.selectedLetters.length; i++) {
-                    this.domain.ncData.nclines[i].canumber = data.caResults.caNumber;
-                    this.caLineDList.push(this.getCaLineItem(
-                        caRecord.casn, i, this.userData.businessUnit, 
-                        this.domain.ncData.nclines[i].processCode, this.domain.ncData.nclines[i].defectLocation));
+                for(let j = 0; j < this.domain.ncData.nclines.length; j++){
+                    for (let i = 0; i < this.selectedLetters.length; i++) {
+                        if(this.domain.ncData.nclines[j].ncLetter == this.selectedLetters[i].ncLetter){
+                            this.domain.ncData.nclines[j].canumber = data.caResults.canumber;
+                            this.caLineDList.push(this.getCaLineItem(
+                                caRecord.casn, i, this.userData.businessUnit, 
+                                this.domain.ncData.nclines[i].processCode, this.domain.ncData.nclines[i].defectLocation));
+                        }
+                    }
                 }
                 let param_B = {
                     "caLineDList": this.caLineDList,
@@ -2419,19 +2432,21 @@ class NonconformanceController extends ComponentController {
                             }
                             angular.element('#warningMessNc').modal('show');
                         } else {
-                            this.domain.isNcUpdating = true;
-                            return Promise.resolve(this.saveData())
-                                .then(data2 => {
-                                    if (data2.message) {
-                                        let warningMessage = this.vari[0][data2.message] ? this.vari[0][data2.message] : data2.message;
-                                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                    } else {
-                                        if (!this.domain.isNcUpdating) {
-                                            this.$state.go('app.correctiveaction.caidentification', { caParams: data, caReturnState: this.$state.current.name });
-                                            //this.$state.go('app.correctiveaction.cadiscrepancy', { caParams: data, caReturnState: this.$state.current.name } );
-                                        }
-                                    }
-                                });
+                            let params_C = {
+                                "ncLineList":   this.domain.ncData.nclines,
+                                "ncsn":         this.domain.ncData.ncRecord.ncsn,
+                                "businessUnit": this.userData.businessUnit,
+                                "loginId":      this.userData.loginId
+                            };
+                            return this.nonconformanceservice.saveNcDiscrepancy( params_C )
+                            .then( data2 => {
+                                if (data2.message) {
+                                    let warningMessage = this.vari[0][data2.message] ? this.vari[0][data2.message] : data2.message;
+                                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                } else {
+                                    this.$state.go('app.correctiveaction.caidentification', { casn: caRecord.casn, caReturnState: this.$state.current.name });
+                                }
+                            });
                         }
                     });
             }
