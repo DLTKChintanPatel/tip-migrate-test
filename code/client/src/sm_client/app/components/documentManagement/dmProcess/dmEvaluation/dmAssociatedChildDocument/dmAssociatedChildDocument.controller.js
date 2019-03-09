@@ -1,4 +1,4 @@
-// LINT_TAG 15962001D5AE78137698C7043EF8904BC4BF93A1993DE5C099C103540722CCD7
+// LINT_TAG 79440F7248A8555E34415E4975E45942592FA1CA9AB67EE957A7AA52685FD6F7
 'use strict';
 
 import $log from 'hlog';
@@ -16,8 +16,8 @@ import {openLocationFindForm} from '../../../../common/locationFindForm/location
 import {openPersonApprovalGroupModal} from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openDmNumberFindForm } from '../../../../common/dmNumberFindForm/dmNumberFindForm.controller.js';
 class DmAssociatedChildDocumentController extends dmEvaluationController {
-    constructor ( dmAssociatedChildDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
-        super( dmAssociatedChildDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout);
+    constructor ( dmAssociatedChildDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window) {
+        super( dmAssociatedChildDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

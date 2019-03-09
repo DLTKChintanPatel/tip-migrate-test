@@ -1,4 +1,4 @@
-// LINT_TAG 93078CE912393794F8CBE46D7C05B9D20CA6BD90DA7360ED375FAB6041F951DB
+// LINT_TAG F96D1E8727300A5F7EB55912D1B58E8BF8792545CB05639EA481B8E18A172177
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -284,7 +284,7 @@ class CorrectiveActionController extends ComponentController {
         return this.dataService.saveAndCleanupCa( request, cleanup );
     }
 
-    unlockCa ( casn, cleanup ) {
+    unlockCa ( casn, cleanup, hideLoadPanel ) {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId,
@@ -292,7 +292,7 @@ class CorrectiveActionController extends ComponentController {
             "moduleCode":   "CA"
         };
 
-        this.dataService.unlockCa( params, cleanup );
+        this.dataService.unlockCa( params, cleanup, hideLoadPanel );
         this.domain.setSelectedViewOnlyStatus( true );
         this.setReassignButton();
     }
@@ -383,9 +383,6 @@ class CorrectiveActionController extends ComponentController {
             } );
     }
 
-    returnToParent() {
-
-    }
 
     updateDomainData ( caData, scope ) {
         this.formatDatesUX( caData.caResults );
@@ -1055,6 +1052,12 @@ class CorrectiveActionController extends ComponentController {
 
     allowSubscription () {
         return this.caSubscriptionCasn && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T');
+    }
+
+    warningClickOk () {
+        let okAction = this.okAction;
+        this.okAction = () => { angular.element('#warningMessCa').modal('hide'); };
+        okAction();
     }
 
     caSubscriptionClickOk () {

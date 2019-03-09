@@ -1,4 +1,4 @@
-// LINT_TAG 6F593771B47D46E640AA80ABCCF71A5F1A0C8F9C54D46ECF93943E1396ABCD6B
+// LINT_TAG E702BEDA4526D74C6A4627FC58E944C3DD509F0CBBFD0293328C441F8538F03A
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -14,8 +14,8 @@ import {
 import {openCauseCodeFindForm} from '../../../../common/causeCodeFindForm/causeCodeFindForm.controller';
 import {openPartNumberFindForm} from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
 class DmAssociatedPartNumbersController extends dmEvaluationController {
-    constructor(dmAssociatedPartNumbersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
-        super(dmAssociatedPartNumbersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $location, $timeout);
+    constructor(dmAssociatedPartNumbersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $location, $timeout, $compile, messageDialogBoxService, $http, $window) {
+        super(dmAssociatedPartNumbersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

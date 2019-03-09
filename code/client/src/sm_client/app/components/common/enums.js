@@ -1,4 +1,4 @@
-// LINT_TAG BCC19AB50571FC7F3B6B6261F1BE6625F36F50B14E2253A1B4AAB7F4CDED4B77
+// LINT_TAG 87DC3FE57B42733DEDC7CF89DC60204C4236F34BCCC6243F763D8B50B4D77C2F
 'use strict';
 
 class Enums {
@@ -923,9 +923,25 @@ class Enums {
         this.DM_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER = "dmTaskTemplateLowerListGridContainer";
         this.DM_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME = "dmTaskTemplateLowerListGenericName";
 
+        // DM Action History
+        this.DM_ACTION_HISTORY_GRID_CONTAINER = "ncActionHistoryGridContainer";
+        this.DM_ACTION_HISTORY_GENERIC_NAME = "ncActionHistoryGenericName";
+
         // AC Mass Doc Reassignment
         this.MASS_DOC_REASSIGNMENT_LIST_GRID_CONTAINER = "massDocReassignmentListGridContainer";
         this.MASS_DOC_REASSIGNMENT_LIST_GENERIC_NAME = "massDocReassignmentListGenericName";
+
+        this.GT_IN_FROM_CUSTOMER_TREE_LIST_CONTAINER = "gtInFromCustomerTreeListContainer";
+        this.GT_IN_FROM_SUPPLIER_TREE_LIST_CONTAINER = "gtInFromSupplierTreeListContainer";
+        this.GT_IN_TRANSFER_IN_TREE_LIST_CONTAINER = "gtInTransferInTreeListContainer";
+        this.GT_IN_BY_EMPLOYEE_TREE_LIST_CONTAINER = "gtInByEmployeeTreeListContainer";
+        this.VALIDATION_TYPE = {
+            'OFF': 'O',
+            'LOOKUP': 'L',
+            'VALIDATION': 'V',
+            'NULL_ALLOW': 'N',
+            'DISABLED': 'D'
+        };
     }
 }
 

@@ -198,7 +198,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()">
-                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                    <div class="fixed-length" data-dismiss="modal" style="width: 30px;">{{ vm.vari[0].OK }}</div>
                 </button>
             </div>
         </div>
@@ -242,11 +242,11 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()">
-                    <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div>
-                </button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()">
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()">
                     <div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div>
+                </button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()">
+                    <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div>
                 </button>
             </div>
         </div>

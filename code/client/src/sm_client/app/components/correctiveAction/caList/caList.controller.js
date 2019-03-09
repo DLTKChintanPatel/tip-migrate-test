@@ -1,4 +1,4 @@
-// LINT_TAG 32899EA1566A499CD75550994A881FE20B4A03DDADFE4A68E37582AD7C33C77
+// LINT_TAG DB4446B77323272A30C16D1195D940695644F5C90654202036006977333FA1FE
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -32,7 +32,7 @@ class CaListController extends CorrectiveActionController {
         this.queryArg = {
             "queryType":    'CA',
             "accessName":   '',
-            "useDefault":   false,
+            "useDefault":   true,
             "loadFunction": this.loadCAList,
             "autoLoad":     this.autoload,
             "ctx":          this,
@@ -197,7 +197,7 @@ class CaListController extends CorrectiveActionController {
                         });
                     }
                 } else if (lastSelectedRow) {
-                    this.changeSelectedRow(true);
+                    this.changeSelectedRow(false);
                 }
 
                 this.mapSource.filter(filter ? filter : null);
@@ -226,27 +226,43 @@ class CaListController extends CorrectiveActionController {
             $log.info( 'onSelectionChanged', e );
             //Unlock ca record unselected row
             if ( e.currentDeselectedRowKeys.length > 0 ) {
-                super.unlockCa( e.currentDeselectedRowKeys[0].casn );
-            }
-            if(e.currentSelectedRowKeys.length > 0) {
-                this.domain.setSelectedListRow(e.currentSelectedRowKeys[0]);
-                this.caRowData = e.currentSelectedRowKeys[0];
-                this.caRowData.isCaViewOnly = true;
-                let defer = this.getCA(this.caRowData);
-                defer.then(data => {
-                    if (!data.message || data.messageType === 'INFO') {
-                        super.updateDomainData(data, this.parentScope);
-                    }
-
-                    this.caRowData.isCaViewOnly = false;
-                });
+                //Unlock ca record unselected row
+                super.unlockCa( e.currentDeselectedRowKeys[0].casn, true );
             }
         };
+
         gridConfig.onRowClick = ( e ) => {
-            if(gridDoubleClick(e)) {
-                $log.info( 'onRowClick', e );
+            $log.info( 'onRowClick', e );
+            // standard gridDoubleClick doesn't work, as we need both single & double click.
+            // the only difference is whether or not we navigate to the new page
+            if (( self.clickTimer && self.lastRowCLickedId === e.rowIndex )) {
+                $log.info("rowIndex: ", e.rowIndex);
+                clearTimeout(self.clickTimer);
+                self.clickTimer = null;
+                self.lastRowCLickedId = e.rowIndex;
                 self.getDataAndGo(e.data);
+            } else {
+                self.lastRowCLickedId = e.rowIndex;
+                $log.info("lastRowCLickedId: ", self.lastRowCLickedId);
+                self.clickTimer = setTimeout(function () {
+                    //single click
+                    $log.info("single");
+                    if(e.data) {
+                        self.domain.setSelectedListRow(e.data);
+                        self.caRowData = e.data;
+                        self.caRowData.isCaViewOnly = true;
+                        let defer = self.getCA(self.caRowData, true);
+                        defer.then(data => {
+                            if (!data.message || data.messageType === 'INFO') {
+                                self.updateDomainData(data, self.parentScope);
+                            }
+        
+                            self.caRowData.isCaViewOnly = false;
+                        });
+                    }
+                }, 400);
             }
+            self.lastRowCLickedId = e.rowIndex;
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.caListGridContainer, this.caListConfigGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -355,8 +371,8 @@ class CaListController extends CorrectiveActionController {
     }
 
     //**Get all the data to process CA and store into domain for use in another tabs*/
-    getCA ( rowData ) {
-        return this.caListService.getCaData( rowData );
+    getCA ( rowData , hideLoadPanel ) {
+        return this.caListService.getCaData( rowData, hideLoadPanel );
     }
     navigateToIdentificationTab ( caRecord ) {
         super.setHeaderInfo( caRecord, this.parentScope );

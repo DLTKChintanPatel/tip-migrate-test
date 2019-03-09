@@ -1,4 +1,4 @@
-// LINT_TAG 3DFDDCF007BFD482E164DBA553CC7F3407824197BE174B557AB7624C00A2C40B
+// LINT_TAG 63506BA50597CAB142FA5429149470909B5156050CBAC354DFE92813B7E7B80F
 /**
  * Base controller class
  */
@@ -1360,6 +1360,21 @@ class ComponentController {
         else{
             return memoText;
         }
+    }
+
+    getLetterFromNumber ( currentNumber ) {
+        if ( currentNumber < 0 ) {
+            return '';
+        }
+        let firstLetter = '';
+        let secondLetter = '';
+        if ( currentNumber / 26 < 1 ) {
+            firstLetter = '';
+        } else {
+            firstLetter = String.fromCharCode( ( currentNumber / 26 ) + 64 );
+        }
+        secondLetter = String.fromCharCode( ( currentNumber % 26 ) + 65 );
+        return firstLetter + secondLetter;
     }
 }
 //ComponentController.controller.$inject = [$timeout];

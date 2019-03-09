@@ -1,4 +1,4 @@
-// LINT_TAG 2E39017D557C8A68C66CD9B6BE4E68B75646CB8C2E500EDD6CA23AF95D40266F
+// LINT_TAG DA2326D1FCCF3FAC2A031C37C71D4156132D49932753D8D664CB09E6941D457E
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -20,11 +20,14 @@ import { openProductGroupFindForm } from '../../../../common/productGroupFindFor
 import { openProductSubGroupFindForm } from '../../../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
 import { openkeywordFindForm } from '../../../../common/keywordFindForm/keywordFindForm.controller';
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
+import TreeListController from '../../../../treeList/treeList.controller';
+import NodeViewController from '../../../../nodeView/nodeView.controller';
 
 class DmParentDocumentController extends dmEvaluationController {
-    constructor(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http ) {
-        super(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $http);
+    constructor(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window ) {
+        super(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
         this.scope = $scope;
+        this.state = $state;
         this.location = $location;
         this.dmParentDocumentService = dmParentDocumentService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -33,11 +36,12 @@ class DmParentDocumentController extends dmEvaluationController {
         this.fromState = $stateParams.fromState;
         this.dataService = dataService;
         this.domain = dmprocessdomain;
-        this.service = dmParentDocumentService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.keywordDmGridContainer = 'keywordDmGridContainer';
         this.dmDocumentToKeywordList = [];
+        this.treeViewListGridContainer = 'treeViewListGridContainer';
+        this.showChartView = "true";
         var self = this;
 
         $scope.$on('tip:logout', () => {
@@ -483,7 +487,7 @@ class DmParentDocumentController extends dmEvaluationController {
         params.keywordsUpdated = this.domain.dmData.dmRecord.keywordsUpdated;
         if (this.isValidationPass()) {
             this.dataService.saveOrUpdateDmDocument(params).then(data => {
-                if (data.data.message) {
+                if (data.data.message && data.data.message != "AUTO_PROCESS") {
                     this.warningMessage = this.getVariMessage(data.data.message);
                     angular.element("#warningMess").modal("show");
                 } else if(data.data.dmDocument) {
@@ -494,6 +498,9 @@ class DmParentDocumentController extends dmEvaluationController {
                     this.domain.createNewDisable = false;
                     this.domain.deleteDisable = false;
                     this.domain.saveDataDisable = true;
+                    if(data.data.message && data.data.message === "AUTO_PROCESS"){
+                        this.scope.$emit("PROCESS_DM","PROCESS_DM");
+                    }
                 }
             });
         }
@@ -962,10 +969,64 @@ class DmParentDocumentController extends dmEvaluationController {
 
     }
 
-    viewDocumentFamily(){
+    viewDocFamily(){
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            dmsn: this.domain.dmData.dmRecord.dmsn
+        }
 
+        this.dataService.getDMFamilyViewerList(params)
+            .then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.dmTreeGridList = data.data.documentFamilyTreeView;
+                    if(this.dmTreeGridList.length > 0){
+                        this.parentDmNumber = this.dmTreeGridList[0].dmsn;
+                    }
+                    this.dmNodeView = data.data.documentFamilyNodeView;
+                    this.treeListOptions = this.getTreeListGridConfig();
+                    let nodeView = new NodeViewController();
+                    nodeView.nodeViewConfig(this.dmNodeView, this.state);
+
+                    angular.element('#dmViewDocumentFamily').modal('show');
+                }
+            });
     }
 
+    getTreeListGridConfig(){
+        let gridConfig = new TreeListController().getGridDefaultConfig();
+        gridConfig['columns'] = this.getIndentureGridColumns(this.vari[0]);
+        gridConfig['height'] = 550
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results',
+        }
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['keyExpr'] = "keyId";
+        gridConfig['parentIdExpr'] = "parentId";
+        gridConfig['showRowLines'] = true;    
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);
+            
+        }
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+            }
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            let dmsn = e.data.dmsn;
+            this.parentDmNumber = dmsn;
+        }
+
+        return gridConfig;   
+    }
+    
     generateNc(){
 
     }
@@ -991,6 +1052,85 @@ class DmParentDocumentController extends dmEvaluationController {
             }
             
         ];
+        return columns;
+    }
+
+    getIndentureGridColumns(lang){
+        let columns = [
+            {
+                dataField: "dmsn",
+                caption: lang.DOC_NUM,
+                alignment: "center",
+            },
+            {
+                dataField: "docRev",
+                caption: lang.DM_REVISION,
+                alignment: "center",
+                "cellTemplate": function ( container, options ) {
+                    if ( options.data.docSuperseded == 'T' ) {
+                        container.addClass( 'tip-yellow-background' );
+                    }else if(options.data.dmStatus == 'OBS'){
+                        container.addClass( 'tip-red-background' );
+                    } 
+                    container[0].innerText = options.data.docRev ? options.data.docRev : "";
+                },
+            },
+            {
+                dataField: "dmStatus",
+                caption: lang.DOC_STATUS,
+                alignment: "center",
+            },
+            {
+                dataField: "docTitle",
+                caption: lang.DOC_TITLE,
+                alignment: "center",
+            },
+            {
+                dataField: "filename",
+                caption: lang.DOCUMENT,
+                alignment: "center",
+            },
+            {
+                dataField: "ownedByParent",
+                caption: lang.OWNED_BY_PARENT,
+                alignment: "center",
+            },
+            {
+                dataField: "docSuperseded",
+                caption: lang.DOC_SUPERESED,
+                alignment: "center",
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.docSuperseded == 'T' || data.docSuperseded == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                dataField: "documentRevision",
+                caption: lang.DOCUMENT_REVISION,
+                alignment: "center",
+            },
+            {
+                dataField: "dmCategory",
+                caption: lang.DM_CATEGORY_CODE,
+                alignment: "center",
+            },
+            {
+                dataField: "dmTypeCode",
+                caption: lang.DM_TYPE_CODE,
+                alignment: "center",
+            },
+            {
+                dataField: "dmReferenceDoc",
+                caption: lang.REFERENCE_DOCUMENT,
+                alignment: "center",
+            },
+            {
+                dataField: "documentIdentifier",
+                caption: lang.IDENTIFIER,
+                alignment: "center",
+            }
+        ]
         return columns;
     }
 

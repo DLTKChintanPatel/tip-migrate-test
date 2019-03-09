@@ -38,7 +38,7 @@
             <div class="col-md-4 col-sm-8">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                    <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.queryData.VNumber" capitalize="true"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.queryData.vnumber" capitalize="true"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>
@@ -142,7 +142,7 @@
             <div class="col-md-12">
                 <div class="pull-left">
                     <label>{{vm.vari[0].HARD_COPY_PRINTOUT_ON_FILE}}</label>
-                    <div id="chargeVChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.hardCopy"></div> 
+                    <div id="hardCopy" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.hardCopy"></div> 
                 </div>
             </div>
         </div>

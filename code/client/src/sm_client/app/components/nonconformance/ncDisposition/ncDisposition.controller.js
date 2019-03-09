@@ -1,4 +1,4 @@
-// LINT_TAG DC8CE3A115149759108BBA9012A58D0ECD608B43A3895A7F16F26775FC5904B6
+// LINT_TAG F9CFF1DB7E60299A6842C0BD53B1628ACCB3F185C3BD070EF7AE3A575B73DAD3
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -297,7 +297,7 @@ class ncDispositionController extends NonconformanceController {
             }
         };
 
-        if ( this.userData.isWebAdmin == false ) {
+        if ( !this.userData.isWebAdmin || !this.isFromNcUIConfig ) {
             this.sortableOptionsNCDrawer = {
                 "disabled": true
             };
@@ -1293,6 +1293,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     processToNextNcStatus () {
+        this.nextStatusAssignee = null;
         let self = this;
         let params = {
             "ncsn":                       this.ncRecord.ncsn,
@@ -1319,18 +1320,19 @@ class ncDispositionController extends NonconformanceController {
                             "approvalGroup": self.nextStatusAssignee
                         };
                         self.ncDispositionService.getApprovalData( params )
-                            .then( function () {
-                                if ( data.message ) {
-                                    self.warningMessage = data.message;
+                            .then( appData =>  {
+                                if ( appData.message ) {
+                                    self.warningMessage = appData.message;
                                     //angular.element( '#warningMessNcDisp' ).modal( 'show' );
                                     self.displayErrorMessage(self.warningMessage);
                                 } else {
-                                    self.loginIdGridData = data.loginIdList;
+                                    self.loginIdGridData = appData.loginIdList;
                                     if ( self.loginIdGridData && self.loginIdGridData.length > 0 ) {
                                         self.loginIdGridConfig = self.getLoginIdGridConfig();
                                         angular.element( '#loginIdModal' ).modal( 'show' );
                                     } else {
-                                        self.ncRecord.ncWhoResp = data.approvalGroup;
+                                        self.ncRecord.ncWhoResp = appData.approvalGroup;
+                                        self.nextStatusAssignee = null;
                                         self.processToNextStatus();
                                     }
                                 }
@@ -1344,9 +1346,13 @@ class ncDispositionController extends NonconformanceController {
     }
 
     loginIdModalClickOk () {
-        this.ncRecord.ncWhoResp = this.assignToTemp;
-        angular.element( '#loginIdModal' ).modal( 'hide' );
-        this.processToNextStatus();
+        let dataGrid = getGridInstance( this.loginIdContainer );
+        let selectedRows = dataGrid.getSelectedRowsData( 0 );
+        if(selectedRows){
+            this.ncRecord.ncWhoResp = selectedRows[0].loginid;
+            angular.element( '#loginIdModal' ).modal( 'hide' );
+            this.processToNextStatus();
+        }
     }
 
     loginIdModalClickCancel () {
@@ -1366,7 +1372,8 @@ class ncDispositionController extends NonconformanceController {
             "locateCode":                 this.ncRecord.ncLocation,
             "isCreateApprovalGroup":      false,
             "isInternalUser":             this.internalUser,
-            "ncWhoResp":                  this.ncRecord.ncWhoResp
+            "ncWhoResp":                  this.ncRecord.ncWhoResp,
+            "apprGroup":                  this.nextStatusAssignee ? this.nextStatusAssignee : null
         };
         this.ncDispositionService.processToNextNcStatus( params )
             .then( data => {

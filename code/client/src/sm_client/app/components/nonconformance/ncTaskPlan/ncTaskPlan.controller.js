@@ -1,4 +1,4 @@
-// LINT_TAG 6D91530C3912775E4E379C17D0BC1774465C383BEAF33CAAA3005F32F8FC91DC
+// LINT_TAG 28F82540E29EF0EF2BE96FA053D5C572A918B0A138057F0A72A33F00C6FBA069
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -70,6 +70,10 @@ class NcTaskPlanController extends NonconformanceController {
             } else {
                 this.springlogout();
             }
+        } );
+
+        $scope.$on( 'NC_RECORD_CHANGED', () => {
+            self.cancelAndNavBack();
         } );
     }
 
@@ -219,7 +223,7 @@ class NcTaskPlanController extends NonconformanceController {
                             } else {
                                 container.append(`${""} `);
                             }
-                            container.append(self1.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self1.ncscope));
+                            container.append(self1.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self1.ncscope));
                         };
                 }
             } );
@@ -959,17 +963,20 @@ class NcTaskPlanController extends NonconformanceController {
                 }
             }
         }
-        this.insertTask( selectedRows, lastSequence );
+        let selectedRowsCopy = angular.copy(selectedRows);
+        this.updateAttachmentAndMemoText(selectedRowsCopy, lastSequence);
     }
 
     insertTasksUsingTemplate () {
         $log.info( 'insertTask Template' );
         angular.element( '#taskPlanTemplateSelect' ).modal( 'hide' );
         let lastSequence = this.findLastSequenceNumber();
-        this.insertTask( this.taskPlanTemplateLower, lastSequence );
+        let selectedRowsCopy = angular.copy(this.taskPlanTemplateLower);
+        this.updateAttachmentAndMemoText(selectedRowsCopy, lastSequence);
     }
 
     insertTask ( selectedRows, lastSequence ) {
+        
         if ( !selectedRows ) {
             return;
         }
@@ -993,7 +1000,7 @@ class NcTaskPlanController extends NonconformanceController {
                 "inspectComplete":       "F",
                 "inspectCompleteBool":   false,
                 "isResultTextRevised":   "F",
-                "isTaskPlanTextRevised": "F",
+                "isTaskPlanTextRevised": selectedRows[i].ncTaskCodeText? "T" : "F",
                 "lastEscLoginid":        null,
                 "lineNumber":            this.lineNumber ? this.lineNumber : 1,
                 "ncsn":                  this.ncRecord.ncsn,
@@ -1010,7 +1017,7 @@ class NcTaskPlanController extends NonconformanceController {
                 "taskCompleteBool":      false,
                 "taskDesc":              selectedRows[i].taskDesc,
                 "taskId":                1,
-                "taskPlanMtsn":          selectedRows[i].taskPlanMtsn,
+                "taskPlanMtsn":          0,
                 "taskSequence":          ++lastSequence,
                 "tpsn":                  0,
                 "whoModified":           this.userData.loginId,
@@ -1022,6 +1029,54 @@ class NcTaskPlanController extends NonconformanceController {
             this.ncTaskPlanGridData.push( taskObject );
         }
         this.saveTaskPlans( true );
+    }
+
+    updateAttachmentAndMemoText( selectedRows, lastSequence ) {
+        var promiseList = [];
+        let self = this;
+        selectedRows.forEach( function ( rowData ) {
+            if(rowData.attachGrpTaskPlan) {
+                var copyAttachmentsDTO = {
+                    "copyFromAttachmentDTO": {},
+                    "copyToAttachmentDTO":   {}
+                };
+                copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = 'NC';
+                copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+                copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = rowData.businessUnit;
+                copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = rowData.attachGrpTaskPlan;
+                copyAttachmentsDTO.copyToAttachmentDTO.moduleType = 'NC';
+                copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+                copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = self.userData.businessUnit;
+                copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
+                let promise = self.dataService.copyAttachments( copyAttachmentsDTO )
+                    .then( result => {
+                        rowData.attachGrpTaskPlan = result.data;
+                    } );
+                promiseList.push(promise);
+            }
+        } );
+        selectedRows.forEach( function ( rowData ) {
+            if(rowData.taskPlanMtsn) {
+                let ncTaskCodeTextReqDto = {
+                    "moduleType":   "NC",
+                    "rStatus":      "A",
+                    "mtsn":         rowData.taskPlanMtsn,
+                    "businessUnit": rowData.businessUnit
+                };
+                if ( ncTaskCodeTextReqDto.mtsn != null && ncTaskCodeTextReqDto.mtsn != 0 ) {
+                    let promise = self.ncTaskPlanService.getMemoText( ncTaskCodeTextReqDto )
+                        .then( data => {
+                            rowData.ncTaskCodeText = data.text;
+                        } );
+                    promiseList.push(promise);
+                } else {
+                    rowData.ncTaskCodeText = '';
+                }
+            }
+        } );
+        Promise.all( promiseList ).then( function () {
+            self.insertTask( selectedRows, lastSequence );
+        } );
     }
 
     openNcTaskCodeGrid () {
@@ -1076,12 +1131,12 @@ class NcTaskPlanController extends NonconformanceController {
             if ( ncTaskCodeTextReqDto.mtsn != null && ncTaskCodeTextReqDto.mtsn != 0 ) {
                 self.ncTaskPlanService.getMemoText( ncTaskCodeTextReqDto )
                     .then( data => {
-                        rowData.ncTaskCodeText = data.text;
+                        // rowData.ncTaskCodeText = data.text;
                         self.ncTaskCodeText = data.text;
                     } );
             } else {
                 self.ncTaskCodeText = '';
-                rowData.ncTaskCodeText = '';
+                // rowData.ncTaskCodeText = '';
             }
         } );
     }

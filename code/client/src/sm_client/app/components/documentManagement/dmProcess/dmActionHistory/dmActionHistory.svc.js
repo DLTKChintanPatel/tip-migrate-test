@@ -1,4 +1,4 @@
-// LINT_TAG 71E453B04C3ACE88BC758D66680DF99A47976BBCE3B88A476F84711527587232
+// LINT_TAG 36175A9759F858C905F4BF484CB13C4ED8BAB4CEFEED34B0A1D18DFBF4B25CE7
 'use strinct';
 import $log from 'hlog';
 
@@ -6,8 +6,8 @@ class dmActionHistoryService {
     constructor(dataService) {
         this.dataService = dataService;
     }
-    getActionHistoryList(request){
-        return this.dataService.getNcActionHistoryList(request).then(result => result.data);
+    getDmDocumentActionList(request){
+        return this.dataService.getDmDocumentActionList(request).then(result => result.data);
     }
 
     getActionHistoryGridColumns(lang, vm, $scope, $compile){
@@ -39,7 +39,7 @@ class dmActionHistoryService {
                 calculateCellValue: function (data) {
                     let cellvalue = data.actionDate ? vm.dateToFrmtDateDetailed(data.actionDate) : "";
                     return cellvalue;
-                    },
+                },
             },
             {
                 alignment:'center',
@@ -48,7 +48,7 @@ class dmActionHistoryService {
                 calculateCellValue: function (data) {
                     let cellvalue = data.agingMtsn ? 'X': '';
                     return cellvalue;
-                    },
+                },
             },
             {
                 alignment:'center',
@@ -58,7 +58,7 @@ class dmActionHistoryService {
             {
                 alignment:'center',
                 dataField:'revision',
-                caption: lang.DM_REVISIOM
+                caption: lang.DM_REVISION
             },
             {
                 alignment:'center',
@@ -70,12 +70,7 @@ class dmActionHistoryService {
     }
 
     getComments(params){
-        //Needs 
-        //businessUnit
-        //moduleType
-        //rStatus
-        //mtsn
-        params.moduleType = "NC";
+        params.moduleType = "DM";
         params.rStatus = "A";
         return this.dataService.getMemo(params).then(result => result.data);
     }

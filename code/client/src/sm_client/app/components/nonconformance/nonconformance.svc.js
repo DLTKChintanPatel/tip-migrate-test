@@ -1,4 +1,4 @@
-// LINT_TAG CEE68D3D478850AA243726DBA557008E6BA504C6DC17E69EB6F4A21C6BFB9A3A
+// LINT_TAG AFA4312D81D651FC49A6241F91E7991621107A170718EC562DC59941ECADDA3C
 'use strict';
 
 class NonconformanceService {
@@ -58,6 +58,14 @@ class NonconformanceService {
 
     getCaRecord(params) {
         return this.dataService.getCaRecord(params).then(result => result.data);
+    }
+
+    saveCaDiscrepancy(request) {
+        return this.dataService.saveCaDiscrepancy(request).then(result => result.data);
+    }
+
+    saveNcDiscrepancy(request) {
+        return this.dataService.saveNcDiscrepancy(request).then(result => result.data);
     }
 
     getNcSubscriptionGridColumns ( lang ) {
@@ -168,6 +176,32 @@ class NonconformanceService {
                 "alignment": 'center',
                 "dataField": 'lotCode',
                 "caption":   lang.LOT_CODE
+            }
+        ];
+        return columns;
+    }
+
+    getLetterDataGridColumns ( lang ) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'ncLetter',
+                "caption":   lang.NC_LETTER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lineQty',
+                "caption":   lang.QTY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'canumber',
+                "caption":   lang.CA
+            },
+            {
+                "alignment": 'center',
+                "dataField": '',
+                "caption":   lang.STATUS
             }
         ];
         return columns;

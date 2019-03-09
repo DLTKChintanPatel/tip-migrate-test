@@ -1,4 +1,4 @@
-// LINT_TAG BE5BD0CC660F29A9E060F54C5C1981416DC34E3D216CA3CFD0A3DD0ACC3B4A03
+// LINT_TAG A5AC5D5225B613C51023DF01FF20C917EB0F03D6EB69034CB2E0C760C66C38B2
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getToolBarConfig, initGridStateStoring, getGridInstance } from '../../../grid/grid.controller';
 
 class dmActionHistoryController extends dmProcessController {
-    constructor (dmActionHistoryService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
-        super( 'dmActionHistory', dmActionHistoryService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout );
+    constructor (dmActionHistoryService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http ) {
+        super( 'dmActionHistory', dmActionHistoryService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http );
         super.activate();
         this.stateName = $state.current.name;
         this.domain = dmprocessdomain;
@@ -17,12 +17,12 @@ class dmActionHistoryController extends dmProcessController {
         this.$compile = $compile;
         this.disObsoleteBtn(true);
 
-        this.ncActionHistoryGridContainer = this.enums.NONCONFORMANCE_ACTION_HISTORY_GRID_CONTAINER;
-        this.ncActionHistoryGenericName = this.enums.NONCONFORMANCE_ACTION_HISTORY_GENERIC_NAME;
-        this.ncActionHistoryData = [];
+        this.dmActionHistoryGridContainer = this.enums.DM_ACTION_HISTORY_GRID_CONTAINER;
+        this.dmActionHistoryGenericName = this.enums.DM_ACTION_HISTORY_GENERIC_NAME;
+        this.dmActionHistoryData = [];
 
         this.count = 0;
-        this.currentActionHistoryComments;
+        this.currentActionHistoryComments = '';
 
         let self = this;
         this.screenIsViewOnly = true;
@@ -31,11 +31,11 @@ class dmActionHistoryController extends dmProcessController {
         } else {
         //if((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65!='N')){
             if ( this.vari ) {
-                this.ncActionHistoryGridConfig = this.getActionHistoryGridConfig( this );
+                this.dmActionHistoryGridConfig = this.getActionHistoryGridConfig( self );
             } else {
                 $scope.$on( 'LANGUAGE_READY', function () {
                     self.vari = self.dataService.returnLanguage();
-                    self.ncActionHistoryGridConfig = self.getActionHistoryGridConfig( self );
+                    self.dmActionHistoryGridConfig = self.getActionHistoryGridConfig( self );
                 } );
             }
             this.loadData();
@@ -47,21 +47,23 @@ class dmActionHistoryController extends dmProcessController {
 
     loadData () {
         this.screenIsViewOnly = true;
-        if ( this.domain.selectedListRow ) {
+        if ( this.domain.dmData.dmRecord ) {
             let params = {
-                "ncsn":         this.domain.selectedListRow.ncsn,
+                "dmsn":         this.domain.dmData.dmRecord.dmsn,
                 "businessUnit": this.userData.businessUnit
             };
-            this.ncActionHistoryService.getActionHistoryList( params ).then( data =>{
+            this.ncActionHistoryService.getDmDocumentActionList( params ).then( data =>{
                 if ( data.message ) {
                     this.warningMessage = data.message;
-                    angular.element( "#warningMessNcAction" ).modal( "show" );
+                    angular.element( "#warningMessDmAction" ).modal( "show" );
                 } else {
-                    if ( data.ncActionHistoryList ) {
-                        this.ncActionHistoryData = data.ncActionHistoryList;
+                    if ( data.dmDocumentActionList ) {
+                        this.dmActionHistoryData = data.dmDocumentActionList;
                     } else {
-                        this.ncActionHistoryData = [];
-                    }
+                        this.dmActionHistoryData = [];
+                    } 
+                    this.firstLoad = true;
+                    this.repaintGrid = true;
                 }
             } );
         }
@@ -82,37 +84,87 @@ class dmActionHistoryController extends dmProcessController {
         gridConfig.scrolling = {
             "mode": "virtual"
         };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+
+            if (this.dmActionHistoryData.length > 0 && this.firstLoad) {
+                this.firstLoad = false;
+                var dataGrid = getGridInstance(self.dmActionHistoryGridContainer);
+                var lastSelectedRow = self.domain.getSelectedListRow();
+                var keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && lastSelectedRow == null) {
+                    e.component.selectRowsByIndexes(0);
+                    self.dmRowData = e.component.getSelectedRowsData(0)[0];
+                    self.domain.setSelectedListRow(self.dmRowData);
+                    this.selectedListRow = self.dmRowData;
+                    self.getActionHistoryComments( this.selectedListRow );
+                } else if (lastSelectedRow) {
+                    self.changeSelectedRow();
+                    self.selectedListRow = lastSelectedRow;
+                    self.getActionHistoryComments( self.selectedListRow );
+                }
+
+                if (self.repaintGrid) { // grid isn't always loading showing all data
+                    self.repaintGrid = false;
+                    dataGrid.repaint();
+                }
+            }
+        };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            let params = {
-                "mtsn":         e.data.agingMtsn,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.getActionHistoryComments( params );
+            self.selectedListRow = e.data;
+            self.getActionHistoryComments( self.selectedListRow );
         };
 
-        gridConfig.stateStoring = initGridStateStoring( self, self.ncActionHistoryGridContainer, self.ncActionHistoryGenericName );
+        gridConfig.stateStoring = initGridStateStoring( self, self.dmActionHistoryGridContainer, self.dmActionHistoryGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.ncActionHistoryGridContainer, self.ncActionHistoryGenericName, self.ncActionHistoryGridConfig, self.vari[0], self.qyeryButton );
+            getToolBarConfig( e, self, self.dmActionHistoryGridContainer, self.dmActionHistoryGenericName, self.dmActionHistoryGridConfig, self.vari[0], self.qyeryButton );
         };
         return gridConfig;
     }
+    
+    changeSelectedRow() {
+        let dataGrid = getGridInstance(this.dmActionHistoryGridContainer);
+        dataGrid.selectRows(this.selectedListRow, false);
+        this.scrollToSelectedListRow(dataGrid, this.currentDmHistRecordIndex);
+    }
 
-    getActionHistoryComments ( params ) {
+    scrollToSelectedListRow(dataGrid, rowIndex) {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            if (pageIndex !== dataGrid.pageIndex()) {
+                dataGrid.pageIndex(pageIndex);
+            }
+        }
+    }
+
+    getActionHistoryComments ( rowData ) {
+
+        this.currentDmHistRecordIndex = this.domain.dmResults.indexOf(rowData);
+        this.domain.selectedListRow = this.domain.dmResults[this.currentDmHistRecordIndex];
+        this.domain.setSelectedListRow(rowData);
+        this.changeSelectedRow();
+        let params = {
+            "mtsn":         rowData.dmsn,
+            "businessUnit": this.userData.businessUnit
+        };
         this.currentActionHistoryComments = '';
         this.ncActionHistoryService.getComments( params )
             .then( data => {
                 $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.$state.go( 'error', { "data": data.message } );
+                }else{
+                    this.currentActionHistoryComments = data.text;
                 }
-                this.currentActionHistoryComments = data.text;
-                $log.info( 'RESULTS: ', this.currentActionHistoryComments );
             } );
     }
 
     drilldownActionBy(index) {
-        let datagrid = getGridInstance(this.ncActionHistoryGridContainer);
+        let datagrid = getGridInstance(this.dmActionHistoryGridContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
