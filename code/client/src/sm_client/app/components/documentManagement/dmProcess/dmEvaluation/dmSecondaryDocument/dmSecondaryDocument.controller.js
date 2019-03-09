@@ -1,4 +1,4 @@
-// LINT_TAG 6FEFBA281259D9D0E110E9841C2D63E1411AB6B245CFB672C5B9CC92A9C52538
+// LINT_TAG EEBFBE68C4CFC0E23528C87BA30A7C143984C3781D76F75C4F9853C8A2959141
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -16,7 +16,7 @@ class dmSecondaryDocumentController extends dmEvaluationController {
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
-        this.domain = dmescalationdomain;
+        this.domain = dmprocessdomain;
         this.dmSecondaryDocumentService = dmSecondaryDocumentService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();

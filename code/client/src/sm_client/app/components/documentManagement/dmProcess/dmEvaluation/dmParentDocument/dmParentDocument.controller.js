@@ -1,4 +1,4 @@
-// LINT_TAG DA2326D1FCCF3FAC2A031C37C71D4156132D49932753D8D664CB09E6941D457E
+// LINT_TAG 9E9C264BC514C49F745C188FEA42BFAA6EB7B30EC45EC9D29E816A96FA0226AC
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -86,7 +86,9 @@ class DmParentDocumentController extends dmEvaluationController {
         this.initAttachmentBars();
         this.loadFracasIdentifier();
         this.loadCommentData(this.domain.dmData.dmRecord);
-        this.dmDocumentToKeywordList = this.domain.dmData.keyword;
+        if(this.domain.dmData.keyword) {
+            this.dmDocumentToKeywordList = this.domain.dmData.keyword;
+        }
     }
 
     setAccess() {
@@ -401,13 +403,13 @@ class DmParentDocumentController extends dmEvaluationController {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);  
             var dataGrid = getGridInstance(self.keywordDmGridContainer);  
-            if( this.dmDocumentToKeywordList.length > 0 ) {
-                if (this.selectedRelationIndex  ) {
-                    e.component.selectRowsByIndexes( this.selectedRelationIndex );
+            if( self.dmDocumentToKeywordList.length > 0 ) {
+                if (self.selectedRelationIndex  ) {
+                    e.component.selectRowsByIndexes( self.selectedRelationIndex );
             }   else {
                     e.component.selectRowsByIndexes( 0 );
                 }
-                this.keyWordRow = angular.copy(this.dmDocumentToKeywordList[this.selectedRelationIndex]);
+                self.keyWordRow = angular.copy(self.dmDocumentToKeywordList[this.selectedRelationIndex]);
             }     
         };
         gridConfig.editing = {
@@ -489,6 +491,7 @@ class DmParentDocumentController extends dmEvaluationController {
         let params = angular.copy(this.domain.dmData.dmRecord);
         params.dmDocumentToKeywordList = this.dmDocumentToKeywordList;
         params.keywordsUpdated = this.domain.dmData.dmRecord.keywordsUpdated;
+        params.createAttach = this.domain.dmData.attachedDocuments[0];
         if (this.isValidationPass()) {
             this.dataService.saveOrUpdateDmDocument(params).then(data => {
                 if (data.data.message && data.data.message != "AUTO_PROCESS") {
