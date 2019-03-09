@@ -1,4 +1,4 @@
-// LINT_TAG DE0CD183D6FF856F1EFC6C2FB0007BF930E79A34064BD4D2E726035D8018AD48
+// LINT_TAG FDE161C334B1BB1F52C6A9749683ACEB11973C92D050484BA49D65E2327A2ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4942,10 +4942,9 @@ public class CommonCodeMaintService {
         return response;
     }
     
-    public GTransactLogResponseListDTO getGTransactLog(GTransactLogRequestDTO req) {
+    public GTransactLogResponseListDTO getGTransactLog(GTransactLogRequestDTO req) throws SQLException {
         GTransactLogResponseListDTO response = new GTransactLogResponseListDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GTransactLog> gttrans = gtransactLogDAO.getGTransactLog(businessUnits, req);
+        List<GTransactLog> gttrans = gtransactLogDAO.getGTransactLog(req.getBusinessUnit(), req);
         List<GTransactLogResponseDTO> gttranslist = new ArrayList<>();
 
         for (GTransactLog gtTranlog : gttrans) {

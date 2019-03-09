@@ -1,3 +1,4 @@
+// LINT_TAG 9C2AEA032D1FF2B036CA234C7FFE7C25ED734A2F77974B368217A66FC939FBC3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -166,14 +167,16 @@ public class GTransactLogResponseDTO extends BaseDTO{
     public static final String clobToString(Clob data) {
         StringBuilder sb = new StringBuilder();
         try {
-            Reader reader = data.getCharacterStream();
-            BufferedReader br = new BufferedReader(reader);
+            if (data != null) {
+                Reader reader = data.getCharacterStream();
+                BufferedReader br = new BufferedReader(reader);
 
-            String line;
-            while (null != (line = br.readLine())) {
-                sb.append(line);
+                String line;
+                while (null != (line = br.readLine())) {
+                    sb.append(line);
+                }
+                br.close();
             }
-            br.close();
         } catch (SQLException e) {
             e.printStackTrace();
         } catch (IOException e) {
