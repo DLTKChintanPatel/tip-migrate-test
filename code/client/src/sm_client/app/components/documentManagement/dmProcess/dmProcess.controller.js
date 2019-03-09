@@ -1,4 +1,4 @@
-// LINT_TAG 96DD1C24103CF880EAD15ABD7F56E26233A5458B5658D3B0A4698E28CAF7FD84
+// LINT_TAG B7BA541DF193506210C338D2F5E71B68285092C0713B11D2E9DF5DBB34B51B28
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -198,6 +198,7 @@ class dmProcessController extends ComponentController {
 
     revisionOk() {
         if(this.validateRevision(this.createDm.docRev)){
+            this.createDm.docRev = this.createDm.docRev.toUpperCase();
             angular.element( '#DmRevisionSelect' ).modal( 'hide' );
             this.selectFiles();
         } else {
@@ -209,17 +210,9 @@ class dmProcessController extends ComponentController {
 
     validateRevision(rev){
         var validRevision = false;
-        if(rev != null && rev != ""){
-            var fst = rev.slice(0,1);
-            if(!isNaN(fst)){
-                if (rev.match(/[a-z]/i)) {
-                    validRevision = true;
-                } 
-            } else {
-                validRevision = false
-            }
+        if(rev != null && rev != "" && rev.match(/^\d{1,3}[A-Za-z]{1,2}$/)){
+            validRevision = true;
         }
-
         return validRevision;
     }
 
@@ -355,8 +348,9 @@ class dmProcessController extends ComponentController {
             businessUnit: this.userData.businessUnit
         };
         this.dataService.validateDocumentAttachment(params).then(data => {
+            $log.info("validateDocumentAttachment result: ", data);
             if (data.data.message) {
-                this.warningMessage = this.vari[0].ALREADY_EXISTING_DOCUMENT_TYPE;
+                this.warningMessage = this.vari[0].ALREADY_EXISTING_DOCUMENT_TYPE + "\n" + this.getVariMessage(data.data.message);
                 this.okAction = () => { this.selectFiles(); };
                 angular.element("#warningMessDm").modal("show");
             } else {
@@ -422,11 +416,17 @@ class dmProcessController extends ComponentController {
     }
 
     createDmDocument(){
+        $log.info("createDmDocument: ", this.documentNames[0]);
         this.domain.setDefaults(this.userData, this.createDm, this.documentNames[0]);
         this.domain.saveDataDisable = false;
         if(this.createDm.type.autoSaveDoc === "T"){
             let params = angular.copy(this.domain.dmData.dmRecord);
+            if(this.attachedDocuments && this.attachedDocuments.length > 0) {
+                params.createAttach = this.attachedDocuments[0];
+                params.filename = this.attachedDocuments[0].filename;
+            }
             this.dataService.saveOrUpdateDmDocument(params).then(data => {
+                $log.info("saveOrUpdateDmDocument response: ", data);
                 if (data.data.message) {
                     this.warningMessage = this.vari[0].data.message;
                     angular.element("#warningMessDm").modal("show");
@@ -440,6 +440,7 @@ class dmProcessController extends ComponentController {
                 }
             });
         } else {
+            this.domain.dmData.attachedDocuments = this.attachedDocuments;
             this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
         }
         

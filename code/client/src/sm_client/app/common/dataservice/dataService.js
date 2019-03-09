@@ -6665,6 +6665,15 @@ class DataService {
         return this.doPut('sn/getIpRecordsByDpmSn', params); 
     }
 
+    // SN Setup
+    getSnParamsHistList(){
+        return this.doPut('sn/snParamsHistList');
+    }
+
+    updateSnSetup(params){
+        return this.doPut('sn/updateSnSetup', params); 
+    }
+
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

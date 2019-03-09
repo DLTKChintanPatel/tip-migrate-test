@@ -1,4 +1,4 @@
-// LINT_TAG 24CC784A8FDCDF8FEFCF76D9E68942476BCDB8B32779EC96D5EE42B97F7FE22F
+// LINT_TAG AE092F025ABFC570A26CD360B5E0A4E896A9DDDD8B3271E9A0C023BF0CE31370
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,10 +9,11 @@ import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
 import riMasterRelationListComponent from './riMasterRelationList.component';
 import riMasterRelationListService from './riMasterRelationList.svc';
+import messageDialogBox from '../../../messageDialogBox/messageDialogBox';
 
 let riMasterRelationList = angular.module('riMasterRelationList', [
     'ui.router','dx','ngSanitize','app.common', 
-    'grid',
+    'grid', messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

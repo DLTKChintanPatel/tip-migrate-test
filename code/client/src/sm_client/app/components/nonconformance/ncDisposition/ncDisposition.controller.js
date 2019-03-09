@@ -1293,6 +1293,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     processToNextNcStatus () {
+        this.nextStatusAssignee = null;
         let self = this;
         let params = {
             "ncsn":                       this.ncRecord.ncsn,
@@ -1331,6 +1332,7 @@ class ncDispositionController extends NonconformanceController {
                                         angular.element( '#loginIdModal' ).modal( 'show' );
                                     } else {
                                         self.ncRecord.ncWhoResp = appData.approvalGroup;
+                                        self.nextStatusAssignee = null;
                                         self.processToNextStatus();
                                     }
                                 }
@@ -1387,7 +1389,7 @@ class ncDispositionController extends NonconformanceController {
                         this.ncScope.$emit("SET_WARNING_MESS",this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED);
                         angular.element('#warningMess').modal('show'); 
                     }
-                    if ( data.isCreateApprovalGroup && !this.ncRecord.ncWhoResp) {
+                    if ( data.isCreateApprovalGroup ) {
                         self.isCreateApprovalGroup = data.isCreateApprovalGroup;
                         openPersonApprovalGroupModal( this, "NC_APPROVALS" );
                     } else {

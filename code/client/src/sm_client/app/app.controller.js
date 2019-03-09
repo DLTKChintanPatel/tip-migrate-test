@@ -1896,6 +1896,12 @@ class AppController extends ComponentController {
                         "ul": [
                             {
                                 "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('SNfrmSnSetup482'),
+                                        "name": lang.SN_PARAMTERS,
+                                        "url": "app.snparams.snparamshistlist",
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnSetup482 ? this.userData.menuAccessMap.SNfrmSnSetup482.accessType : "N"
+                                    }
                                 ]
                             }
                         ]

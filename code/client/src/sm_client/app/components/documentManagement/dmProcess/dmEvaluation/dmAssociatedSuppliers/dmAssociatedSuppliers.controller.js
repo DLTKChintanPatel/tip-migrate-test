@@ -1,4 +1,4 @@
-// LINT_TAG C3C371FE7B2F4BDEAAB5A6C3BAE3A83030170211B3FCBC6D5C8E3B33B293AEF2
+// LINT_TAG 3A6268B2E25626100DA379577583B06F2C89F93EB1BBEEFA5FF0621A9DB285F7
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -16,28 +16,33 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
         this.$state = $state;
         this.$compile = $compile;
         this.dmAssociatedSuppliersService = dmAssociatedSuppliersService;
+        $log.info("dmAssociatedSuppliersService: ", dmAssociatedSuppliersService);
         this.parentScope = $scope.$parent.$parent;
-        let self = this;
-        self.gridData = {};
-        self.domain = dmprocessdomain;
-        self.isCreatingNewRelation = false;
-        self.domain.relationDataEdited = false;
-        self.selectedRelationIndex = 0;
-        self.selectedRelation = {};
-        self.selectMultipleRelation = false;
-        self.dataService = dataService;
-        self.todayDate=new Date();
+        
+        this.gridData = {};
+        this.domain = dmprocessdomain;
+        this.isCreatingNewRelation = false;
+        this.domain.relationDataEdited = false;
+        this.selectedRelationIndex = 0;
+        this.selectedRelation = {};
+        this.selectMultipleRelation = false;
+        this.dataService = dataService;
+        this.todayDate=new Date();
         //self.userData = self.dataService.getUser().getUserData();
-        self.gridContainer = "dmAssociatedSuppliers";
-        if(self.userData.menuAccessMap.CAfrmCaTypeToCategory160 && self.userData.menuAccessMap.CAfrmCaTypeToCategory160.accessType == 'E') {
-            self.relationIsScreenReadOnly = false;
+        this.gridContainer = "dmAssociatedSuppliers";
+        this.gridConfig = this.getAssoSuppliersGridConfig();
+        
+        if(this.userData.menuAccessMap.CAfrmCaTypeToCategory160 && this.userData.menuAccessMap.CAfrmCaTypeToCategory160.accessType == 'E') {
+            this.relationIsScreenReadOnly = false;
         } else {
-            self.relationIsScreenReadOnly = true;
+            this.relationIsScreenReadOnly = true;
         }
-        self.scope.$on('CA_TYPE_RECORD_CHANGED',function(event,arg){
+
+        let self = this;
+        this.scope.$on('CA_TYPE_RECORD_CHANGED',function(event,arg){
             self.loadGridData.call(self);
         });
-        self.loadGridData();
+        this.loadGridData();
     }
 
     // loadGridData() {
@@ -49,7 +54,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
     //             businessUnit: this.userData.businessUnit
     //         };
 
-    //         this.dmAssociatedSuppliersService.getdmAssociateRelList(params).then(data => {
+    //         this.getdmAssociateRelList(params).then(data => {
     //             if(data.message) {
     //                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
     //                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -65,7 +70,6 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
     // }
 
     loadGridData() {
-        this.gridConfig = this.getAssoSuppliersGridConfig();
         if(this.domain.dmData.suppliers){
             this.gridData = this.domain.dmData.suppliers;
         }
@@ -74,7 +78,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
     getAssoSuppliersGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.dmAssociatedSuppliersService.getAssoSuppliersGridColumns(this.vari[0]);
+        gridConfig.columns = self.getAssoSuppliersGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -289,7 +293,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
                 dmVendorRelList:angular.copy(dataToSave)
             };
             if(params.dmsn>0) {
-                this.dmAssociatedSuppliersService.updateSavedmAssociateRecord(params).then(data => {
+                this.updateSavedmAssociateRecord(params).then(data => {
                     if(data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -334,7 +338,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
             businessUnit: this.userData.businessUnit
         }
 
-        this.dmAssociatedSuppliersService.deleteAssociateSuplRecord(params).then(data => {
+        this.deleteAssociateSuplRecord(params).then(data => {
             if(data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -363,6 +367,75 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
                 }
             }
         }
+    }
+
+    // from service
+    getdmAssociateRelList(params) {
+        return this.dataService.getdmAssociateRelList(params).then(result => result.data);
+    }
+
+    updateSavedmAssociateRecord(params) {
+        return this.dataService.updateSavedmAssociateRecord(params).then(result => result.data);
+    }
+
+    deleteAssociateSuplRecord(params) {
+        return this.dataService.deleteAssociateSuplRecord(params).then(result => result.data);
+    }
+
+    getAssoSuppliersGridColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'supplier',
+                caption: lang.SUPPLIER
+            },
+            {
+                alignment: 'center',
+                dataField: 'supplierName',
+                caption: lang.SUPPLIER_NAME,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'srCategory',
+                caption: lang.SR_CATEGORY,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'supplierType',
+                caption: lang.SUPPLIER_TYPE,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED,
+                allowEditing: false,
+                cssClass:     'readonly',
+                // calculateCellValue: function (data) {
+                //     return self.dateToFrmtDate(data.dateModified);
+                // }
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+        ]
+        return columns;
     }
 }
 
