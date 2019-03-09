@@ -9654,3 +9654,5 @@ SKIP_LOTS_MUST_BE_GREATER_THAN_ZERO = Skip Lots must be greater than zero
 MUST_ENTER_REASON_CHANGED_BEFORE_UPDATING = Must enter Reason Changed before updating
 PLEASE_SELECT_ONE_OR_MORE_RECORDS = Please select one or more records
 SEL_CA_TYPE = Select CA Type
+DM_PROPERTIES = DM Properties
+DOCUMENT_CLASSIFICATION = Document Classification
