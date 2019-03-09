@@ -1,4 +1,4 @@
-// LINT_TAG CDC6612BF1F5D20225F5B6E084C77353AF248CF144F9BC0C23AE200F242C102A
+// LINT_TAG E022ABE4A8785B6B5E431701A4DE6094196F828763B4146E4DCB454F2FCBA41C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2370,7 +2370,7 @@ class DataService {
         return this.doPut('ch/letterList', params);
     } 
 
-    saveCaCoForNc(params) {
+    saveCaCoForCh(params) {
         return this.doPut('ch/saveChCca', params);
     }
 
