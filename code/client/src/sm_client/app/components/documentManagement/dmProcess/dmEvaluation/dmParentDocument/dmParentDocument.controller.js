@@ -1138,9 +1138,6 @@ class DmParentDocumentController extends dmEvaluationController {
         return columns;
     }
 
-
-}
-
     loadUILayout(dmType) {
         //dm does not have type so default to 1 always get the latest config
         let params = {
@@ -1192,35 +1189,6 @@ class DmParentDocumentController extends dmEvaluationController {
             this.enableDisableFields();
             this.drawAsterisks();
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
             // if(this.$state.current.name.includes('amtypeuiconfig')){
             //     this.enableDisableTypeFields();
             // }
@@ -1230,6 +1198,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 self.dataChanged = false;
             }, 250);
         });
+    }
 
     assingViewDataSources(criticalView, projectView, classificationView, linkView, nonconfomView, adminDrawerView) {
         this.assignUILayoutDataSources(criticalView);
@@ -1240,7 +1209,7 @@ class DmParentDocumentController extends dmEvaluationController {
         this.assignUILayoutDataSources(adminDrawerView);
 
     }
-
+    
     setScreenViewOnly() {
         this.commentAttachmentSetting.isViewOnly = true;
         let combinedArrayOfAllSection = [];
@@ -1820,7 +1789,8 @@ class DmParentDocumentController extends dmEvaluationController {
                 isValidationIconVisible: false
             },
         ];
-    }
+    }   
 
 }
+
 export default DmParentDocumentController;
