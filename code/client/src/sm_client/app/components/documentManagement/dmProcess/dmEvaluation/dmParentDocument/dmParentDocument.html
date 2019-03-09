@@ -1,5 +1,5 @@
-<div class="form-horizontal white-bk">
-    <div ng-class="form-group">
+<div role="tabpanel" class="tab-pane active" id="tab_parentDoc">
+    <div id="parentDocumentId" class="white-bk">
         <div class="row">
             <div class="col-md-2">
                 <button class="btn" title="Save" ng-click="vm.saveData()" ng-disabled="vm.domain.saveDataDisable"><i class="glyphicon glyphicon-ok noMargin"></i></button>
@@ -67,20 +67,6 @@
                     </button>
                 </div>
                 <tipgrid gridcontainer="vm.keywordDmGridContainer" gridconfig="vm.keywordDmGridConfig" results="vm.dmDocumentToKeywordList"></tipgrid>
-            </div>
-            <div class="col-xs-12 col-sm-6 col-md-6">
-                <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
-                    <div>
-                        <textarea id="commentsText" contenteditable="false" ng-model="vm.commentsForType" ng-change="vm.commentChanged()"
-                            class="form-control input-md input-sm" style="overflow:auto;resize:both;height:300px"></textarea>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-12">
-                            <attachmentbar class="dropdown" settings="vm.commentAttachmentSetting" save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)"></attachmentbar>
-                        </div>
-                    </div>
-                </fieldset>
             </div>
         </div>
         <div class="row">

@@ -1,4 +1,4 @@
-// LINT_TAG F964723C857D8CC42ADB036C9D8A47FAB6C88D4862C3A7917736ACC6A6A3A653
+// LINT_TAG D69C0F6A34338E5B6D5ECF898821B906D6F479101099F084A62C9195D0C030DE
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -45,6 +45,7 @@ class DmParentDocumentController extends dmEvaluationController {
         this.treeViewListGridContainer = 'treeViewListGridContainer';
         this.showChartView = "true";
         var self = this;
+        this.loadUILayout(this.domain.dmData.dmRecord.dmTypeCode);
 
         $scope.$on('tip:logout', () => {
             $log.info("dmParentDocument tip:logout");
@@ -1260,21 +1261,6 @@ class DmParentDocumentController extends dmEvaluationController {
                 isValidationIconVisible: false
             },
             {
-                id: 6,
-                elementType: "input",
-                displayLabelID: "",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
-                isValidationIconVisible: false
-            },
-            {
                 id: 7,
                 elementType: "input",
                 displayLabelID: "OWNER",
@@ -1298,21 +1284,6 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "factoryCode",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
-                isValidationIconVisible: false
-            },
-            {
-                id: 9,
-                elementType: "input",
-                displayLabelID: "",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "",
                 isLockIconVisible:       false,
                 isRequiredIconVisible:   false,
                 isLookupIconVisible:     false,
@@ -1441,7 +1412,7 @@ class DmParentDocumentController extends dmEvaluationController {
             },
         ];
 
-        this.criticalView = [
+        this.projectView = [
             {
                 id: 18,
                 elementType: "searchableinput",
