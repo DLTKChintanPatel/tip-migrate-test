@@ -941,6 +941,7 @@ public class DeviceApprovalService {
     public SnSetupResponseDTO saveDeviceApprovalSetup(SnSetupRequestDTO request) throws Exception{
         SnSetupResponseDTO response = new SnSetupResponseDTO();
         SnSetup snSetup = request.getSnSetup();
+        snSetup.setSnsetupSn(snSetup.getSnsetupSn() + 1);
         snSetupDAO.saveSnSetup(snSetup);
         response.setSnSetup(snSetup);
         return response;
