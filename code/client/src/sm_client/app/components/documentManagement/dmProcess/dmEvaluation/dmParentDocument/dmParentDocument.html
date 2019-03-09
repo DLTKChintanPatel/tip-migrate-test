@@ -52,27 +52,24 @@
             </div>
             <div class="form-group col-xs-12 col-sm-6 col-md-6">
                 <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ASSOCIATED_KEYS}}">{{vm.vari[0].ASSOCIATED_KEYS}}</legend>
-                <div>
-                                    <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-click="vm.addKeywordRelation()"
-                                        ng-disabled="vm.keywordGridEdited">
-                        <i class="glyphicon glyphicon-plus noMargin"></i>
-                    </button>
-                                    <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-click="vm.deleteKeywordRelation()"
-                                        ng-disabled="vm.keywordGridEdited && vm.dmDocumentToKeywordList.length > 0">
-                        <i class="glyphicon glyphicon-minus noMargin"></i>
-                    </button>
-                                    <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-click="vm.saveKeywordRelation()"
-                                        ng-disabled="!vm.keywordGridEdited">
-                        <i class="glyphicon glyphicon-ok noMargin"></i>
-                    </button>
-                                    <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.cancelKeywordChanges()"
-                                        ng-disabled="!vm.keywordGridEdited">
-                        <i class="glyphicon glyphicon-remove noMargin"></i>
-                    </button>
-                </div>
-                                <tipgrid gridcontainer="vm.keywordDmGridContainer" gridconfig="vm.keywordDmGridConfig"
-                                    results="vm.dmDocumentToKeywordList"></tipgrid>
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ASSOCIATED_KEYS}}">{{vm.vari[0].ASSOCIATED_KEYS}}</legend>
+                    <div>
+                        <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-click="vm.addKeywordRelation()" ng-disabled="vm.keywordGridEdited">
+                            <i class="glyphicon glyphicon-plus noMargin"></i>
+                        </button>
+                        <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-click="vm.deleteKeywordRelation()" ng-disabled="vm.keywordGridEdited && vm.dmDocumentToKeywordList.length > 0">
+                            <i class="glyphicon glyphicon-minus noMargin"></i>
+                        </button>
+                        <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-click="vm.saveKeywordRelation()" ng-disabled="!vm.keywordGridEdited">
+                            <i class="glyphicon glyphicon-ok noMargin"></i>
+                        </button>
+                        <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.cancelKeywordChanges()" ng-disabled="!vm.keywordGridEdited">
+                            <i class="glyphicon glyphicon-remove noMargin"></i>
+                        </button>
+                    </div>
+                    <tipgrid gridcontainer="vm.keywordDmGridContainer" gridconfig="vm.keywordDmGridConfig"
+                        results="vm.dmDocumentToKeywordList"></tipgrid>
+                </fieldset>
             </div>
         </div>
         <div class="row">
