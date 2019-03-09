@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.SnRefDesignatorDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierSiteDTO;
 import com.tiptech.tipqadatamodel.dto.ViewDpmResultsQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ViewDpmResultsResponse;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMRequestDTO;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMResponseDTO;
 import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMRequestDTO;
@@ -43,14 +44,18 @@ import com.tiptech.tipqaservices.dto.SerialReworkScrapRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkScrapResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialScrapRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialScrapResponseDTO;
+import com.tiptech.tipqaservices.dto.SnParamsHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SpecInstructionsDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateSnSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.ViewDPMResultsQueryRequestDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import java.io.IOException;
+import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -470,4 +475,32 @@ public class TestInspectService {
         response.setViewDpmResultsList(viewDpmResultsList);
         return response;
     }  
+    
+    
+    public SnParamsHistListResponseDTO getSnParamsHistotyList(){
+        SnParamsHistListResponseDTO response = new SnParamsHistListResponseDTO();
+        List<SnSetup> snSetupList = snSetupDAO.getSnSetupHistoryList(userInfo.getBusinessUnit());
+        snSetupList.get(0).setIsActive("T");
+        response.setSnSetupList(snSetupList);
+        return response;
+    }
+    
+    public UpdateSnSetupRequestDTO updateSnSetup(UpdateSnSetupRequestDTO request) throws InvalidParameterException, IOException, Exception{
+        UpdateSnSetupRequestDTO response = new UpdateSnSetupRequestDTO();
+        SnSetup potentiallyUpdatedSnSetup = request.getSnSetupRecord();
+        SnSetup snSetupFromDb = snSetupDAO.getSnSetup(request.getBusinessUnit());
+        String[] excludedProperties = {"isCommentRevised", "commentsText","isActive","snSetupPk","snsetupSn"};
+        boolean isUpdated = (PropertyHelper.isModified(snSetupFromDb, potentiallyUpdatedSnSetup, false, excludedProperties) ||
+                        ("T".equalsIgnoreCase(potentiallyUpdatedSnSetup.getIsCommentRevised())));
+        if(isUpdated){
+            if("T".equalsIgnoreCase(potentiallyUpdatedSnSetup.getIsCommentRevised())){
+                potentiallyUpdatedSnSetup.setCommentsMtsn(memoService.saveMemoHtml("SN", potentiallyUpdatedSnSetup.getBusinessUnit(), potentiallyUpdatedSnSetup.getCommentsText(), potentiallyUpdatedSnSetup.getCommentsMtsn()));
+            }
+            potentiallyUpdatedSnSetup.setRevisedBy(userInfo.getLoginId());
+            potentiallyUpdatedSnSetup.setSnsetupSn(potentiallyUpdatedSnSetup.getSnsetupSn() + 1);
+            snSetupDAO.saveSnSetup(potentiallyUpdatedSnSetup);
+            response.setSnSetupRecord(potentiallyUpdatedSnSetup);
+        }
+        return response;
+    }
 }

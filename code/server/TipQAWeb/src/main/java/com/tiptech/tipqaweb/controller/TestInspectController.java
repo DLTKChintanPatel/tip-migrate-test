@@ -16,6 +16,7 @@ import com.tiptech.tipqaservices.dto.SerialReworkScrapRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkScrapResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialScrapRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialScrapResponseDTO;
+import com.tiptech.tipqaservices.dto.SnParamsHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverResponseDTO;
@@ -25,6 +26,7 @@ import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateSnSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.ViewDPMResultsQueryRequestDTO;
 import com.tiptech.tipqaservices.service.SupplierService;
 import com.tiptech.tipqaservices.service.TestInspectSaveService;
@@ -242,6 +244,34 @@ public class TestInspectController {
             }
         } catch (Exception e) {
             response = new ViewDpmResultsQueryResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sn/snParamsHistList", method = RequestMethod.PUT)
+    public @ResponseBody
+    SnParamsHistListResponseDTO getViewDpmResultsQueryResult() {
+        SnParamsHistListResponseDTO response = null;
+        try {
+               response = testInspectService.getSnParamsHistotyList();
+        } catch (Exception e) {
+            response = new SnParamsHistListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sn/updateSnSetup", method = RequestMethod.PUT)
+    public @ResponseBody
+    UpdateSnSetupRequestDTO getViewDpmResultsQueryResult(@RequestBody UpdateSnSetupRequestDTO request) {
+        UpdateSnSetupRequestDTO response = null;
+        try {
+            response = testInspectService.updateSnSetup(request);
+        } catch (Exception e) {
+            response = new UpdateSnSetupRequestDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
