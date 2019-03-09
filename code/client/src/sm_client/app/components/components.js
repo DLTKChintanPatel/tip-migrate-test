@@ -21,6 +21,7 @@ import './correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation'
 import './correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate';
 import './serializedTestInspection/snGeneral/traceableelementtransactions/traceableelementtransactions';
 import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
+import './serializedTestInspection/snModuleSetup/snParams/snParams';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncadministration/ncReports/ncReports';
@@ -291,6 +292,7 @@ export default angular.module( 'app.components', [
     'app.massdocreassignment',
     'app.configurationInterface',
     tcSessionVariables.name,
-    'app.viewdpmresults'
+    'app.viewdpmresults',
+    'app.snparams'
 ] )
     .controller( 'ComponentController', ComponentController );
