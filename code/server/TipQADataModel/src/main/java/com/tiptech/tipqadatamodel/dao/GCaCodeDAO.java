@@ -1,3 +1,4 @@
+// LINT_TAG 6A3DB8CC0F0FB3D0F8B0BFBE20E9FA5B6021EC9B02BA792E92C33B87E51B8AAB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +7,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CaTypeCaCdRel;
-import com.tiptech.tipqadatamodel.domain.CaTypeCategoryCdRel;
-import com.tiptech.tipqadatamodel.domain.CaTypeStdLnRel;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -54,6 +53,16 @@ public class GCaCodeDAO {
         Criteria cr = session.createCriteria(GCaCode.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("ncTrace","T"));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<GCaCode> CaCode = cr.list();   
+        return CaCode;
+    }
+    
+    public List<GCaCode> getCaCodeForCh(List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GCaCode.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("chTrace","T"));
         cr.add(Restrictions.eq("RStatus", "A"));
         List<GCaCode> CaCode = cr.list();   
         return CaCode;
