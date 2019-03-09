@@ -1,4 +1,4 @@
-// LINT_TAG 6FBA122ACCD1E303B62C6971AFD6342A4C514C897E16EED370FC6F397C42DF3B
+// LINT_TAG C4DB8BA0D04908CB58D86DAFD5834D87620EC705CBF633EE488FE842A7568050
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,10 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -16,7 +20,11 @@ public class RiCommonCritQueryRequestDTO {
     private String critCode;
     private String critDesc;
     private String classification;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date revisedDateFrom;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date revisedDateTo;
     private String revisedBy;
     private String skillLevel;

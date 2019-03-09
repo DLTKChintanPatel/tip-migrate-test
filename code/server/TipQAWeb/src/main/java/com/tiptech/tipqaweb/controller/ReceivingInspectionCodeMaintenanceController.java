@@ -1,4 +1,4 @@
-// LINT_TAG E36613235634608CD65F748BF2DE8AB0D94BD9F5815D7FE2990D0E1385F2745A
+// LINT_TAG A2C51BAB8605DDBB1EF3B1857AE12CD71900F2BFFECD2112FA2D35F4F874A096
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,6 +37,7 @@ import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RiFirstRcptSkipLotSampleListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiFirstReceiptHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMasterMassUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiMasterQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMasterSaveUpdateDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSampleLevelListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSampleLevelListResponseDTO;
@@ -49,7 +50,6 @@ import com.tiptech.tipqaservices.dto.SaveDeleteRiCommonCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveMultipleRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionCodeMaintenanceService;
-import com.tiptech.tipqaservices.service.RiMasterQueryRequestDTO;
 import com.tiptech.tipqaweb.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

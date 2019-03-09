@@ -151,5 +151,29 @@
         <comment>GT Status Code: Current status of tool</comment>
       </column>
     </property>
+    <property name="inPrimaryLocContact" type="string">
+      <column length="8" name="IN_PRIMARY_LOC_CONTACT">
+      </column>
+    </property>
+    <property name="inSecondaryLocContact" type="string">
+      <column length="8" name="IN_SECONDARY_LOC_CONTACT">
+      </column>
+    </property>
+    <property name="inAlternateLocContact" type="string">
+      <column length="8" name="IN_ALTERNATE_LOC_CONTACT">
+      </column>
+    </property>
+    <property name="inPrimaryGtLocContact" type="string">
+      <column length="8" name="IN_PRIMARY_GT_LOC_CONTACT">
+      </column>
+    </property>
+    <property name="inSecondaryGtLocContact" type="string">
+      <column length="8" name="IN_SECONDARY_GT_LOC_CONTACT">
+      </column>
+    </property>
+    <property name="inAlternateGtLocContact" type="string">
+      <column length="8" name="IN_ALTERNATE_GT_LOC_CONTACT">
+      </column>
+    </property>
   </class>
 </hibernate-mapping>

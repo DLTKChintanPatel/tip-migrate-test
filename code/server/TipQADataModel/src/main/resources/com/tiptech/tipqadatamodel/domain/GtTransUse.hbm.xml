@@ -114,5 +114,21 @@
         <comment>Parent Tool Number will define parent/child relationships in GT_TOOL_US</comment>
       </column>
     </property>
+    <property name="gtStatusCode" type="string">
+      <column length="4" name="GT_STATUS_CODE">
+      </column>
+    </property>
+    <property name="inPrimaryGtLocContact" type="string">
+      <column length="8" name="IN_PRIMARY_GT_LOC_CONTACT">
+      </column>
+    </property>
+    <property name="inSecondaryGtLocContact" type="string">
+      <column length="8" name="IN_SECONDARY_GT_LOC_CONTACT">
+      </column>
+    </property>
+    <property name="inAlternateGtLocContact" type="string">
+      <column length="8" name="IN_ALTERNATE_GT_LOC_CONTACT">
+      </column>
+    </property>
   </class>
 </hibernate-mapping>

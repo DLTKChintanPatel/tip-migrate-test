@@ -1,4 +1,4 @@
-// LINT_TAG 52BDAE714A8C3B8899FD93838589F6CF77722841FE9B0AB783E25928634069BA
+// LINT_TAG D8074D75D485FBDF0BBDE3E08DCC0F7FFBEC08B3936E122D6B0AA234FE29F90D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -92,6 +92,7 @@ import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RiFirstRcptSkipLotSampleListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiFirstReceiptHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMasterMassUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiMasterQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMasterSaveUpdateDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSampleLevelListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSampleLevelListResponseDTO;
@@ -315,7 +316,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
             
             //spc criteria creation 
-            if(riCriteria.getSpcCritSn() == null) {
+            if(riCriteria.getSpcCritSn() != null && riCriteria.getSpcCritSn() == -1) {
                 SpcCommCrit spcCriteria = new SpcCommCrit();
                 String[] excluded = {"spcCommCritPk", "critSn", "instMtsn", "attachmentGrp", "critRev"};
                 copyProperties(riCriteria, spcCriteria, excluded);
@@ -366,7 +367,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         List<Object[]> objectArrayList =  riCommCritDAO.getCommonCritUsageList(request.getCritCode(), businessUnitList);
         for(Object[] record: objectArrayList){
             RiCommonCritUsageResponse element = new RiCommonCritUsageResponse();
-            element.setCritType(String.valueOf((char)record[0]));
+            element.setCritType(!isNull(record[0]) ? (record[0] instanceof Character ? String.valueOf((char)record[0]) : (String)record[0]) : null);
             element.setCritCode((String)record[1]);
             element.setDescription((String)record[3]);
             element.setDsiplayOrder(record[4] != null ?((Number)record[4]).longValue() : null);

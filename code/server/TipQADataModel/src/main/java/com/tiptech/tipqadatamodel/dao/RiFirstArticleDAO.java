@@ -1,4 +1,4 @@
-// LINT_TAG 880D64BD9B51D2212302F591977701EEA3B03E488266CF013B3FCD676A9CF018
+// LINT_TAG 266988EB1FFBA0B645EB63E2C87644119177D6090018297ED190084D10E8A230
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
@@ -6,9 +6,11 @@ import com.tiptech.tipqadatamodel.domain.RiFirstArticleAudit;
 import com.tiptech.tipqadatamodel.domain.RiFirstArticleTransact;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.RiFaiRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
@@ -22,6 +24,7 @@ import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -36,6 +39,9 @@ public class RiFirstArticleDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(RiFirstArticleDAO.class);
 
+    @Autowired
+    private DateUtils dateUtils;
+    
     public RiFirstArticle getRiFirstArticle(Session session, long risn, String busUnit) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<RiFirstArticle> criteria = builder.createQuery(RiFirstArticle.class);
@@ -182,7 +188,9 @@ public class RiFirstArticleDAO extends BaseDAO {
             }
         }
         if(req.getFirstDate() != null){
-            cr.add( Restrictions.eq( "firstDate", req.getFirstDate() ) );  
+            Date firstDate = DateUtils.truncate(req.getFirstDate());
+            cr.add( Restrictions.ge( "firstDate", firstDate) );
+            cr.add( Restrictions.lt( "firstDate", dateUtils.addDay(firstDate, 1) ) );
         }
         if (!isNullorEmpty(req.getPartType())) {
             if (req.getPartType().contains("%") || req.getPartType().contains("_")) {
@@ -202,7 +210,9 @@ public class RiFirstArticleDAO extends BaseDAO {
             }
         }
         if(req.getReviewDate() != null){
-            cr.add( Restrictions.eq( "reviewDate", req.getReviewDate() ) );
+            Date reviewDate = DateUtils.truncate(req.getFirstDate());
+            cr.add( Restrictions.ge( "reviewDate", reviewDate) );
+            cr.add( Restrictions.lt( "reviewDate", dateUtils.addDay(reviewDate, 1) ) );
         }
         if (!isNullorEmpty(req.getFaiOrgCode())) {
             if (req.getFaiOrgCode().contains("%") || req.getFaiOrgCode().contains("_")) {
@@ -239,7 +249,9 @@ public class RiFirstArticleDAO extends BaseDAO {
             }
         }
         if(req.getDateCompleted() != null){
-            cr.add( Restrictions.eq( "dateCompleted", req.getDateCompleted() ) );
+            Date dateCompleted = DateUtils.truncate(req.getDateCompleted());
+            cr.add( Restrictions.ge( "dateCompleted", dateCompleted ) );
+            cr.add( Restrictions.lt( "dateCompleted", dateUtils.addDay(dateCompleted, 1) ) );
         }
         if (!isNullorEmpty(req.getHardCopy())) {
             if (req.getHardCopy().contains("%") || req.getHardCopy().contains("_")) {

@@ -1,4 +1,4 @@
-// LINT_TAG C27C3A7AEC0CF875E8071C406072261BFDB58BFC8BE9CE2B6EF5A17DF2A00390
+// LINT_TAG F059149EFFD161799672FECEBE5D0A7B23988D4A63BEDE1FD929F040FDCF2396
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -978,28 +978,28 @@ public class ComplaintHandlingService {
         List<ChEvaluationDTO> chEvaluationList = req.getChEvaluation();
         List<ChEvaluation> chEvaluationListFromDb = complaintHandlingDAO.getChEvaluations(req.getChsn(), req.getBusinessUnit());
         List<ChEvaluationStd> chEvaluationStdListFromDb = complaintHandlingDAO.getChEvaluationsStd(req.getChsn(), req.getBusinessUnit());
-        if(!isNull(chEvaluationListFromDb)){
-            chEvaluationListFromDb.forEach((chEvaluationsFromDb) -> {
-                boolean found = false;
-                for(int i = 0; i < chEvaluationList.size() && !found; i++) {
-                    found = chEvaluationList.get(i).getChLetter().equals(chEvaluationsFromDb.getChLetter());
-                }
-                if (!found) {
-                    complaintHandlingDAO.deleteObject(chEvaluationsFromDb);
-                }
-            });
-        }
-        if(!isNull(chEvaluationStdListFromDb)){
-            chEvaluationStdListFromDb.forEach((chEvaluationsFromDb) -> {
-                boolean found = false;
-                for(int i = 0; i < chEvaluationList.size() && !found; i++) {
-                    found = chEvaluationList.get(i).getChLetter().equals(chEvaluationsFromDb.getChLetter());
-                }
-                if (!found) {
-                    complaintHandlingDAO.deleteObject(chEvaluationsFromDb);
-                }
-            });
-        }
+//        if(!isNull(chEvaluationListFromDb)){
+//            chEvaluationListFromDb.forEach((chEvaluationsFromDb) -> {
+//                boolean found = false;
+//                for(int i = 0; i < chEvaluationList.size() && !found; i++) {
+//                    found = chEvaluationList.get(i).getChLetter().equals(chEvaluationsFromDb.getChLetter());
+//                }
+//                if (!found) {
+//                    complaintHandlingDAO.deleteObject(chEvaluationsFromDb);
+//                }
+//            });
+//        }
+//        if(!isNull(chEvaluationStdListFromDb)){
+//            chEvaluationStdListFromDb.forEach((chEvaluationsFromDb) -> {
+//                boolean found = false;
+//                for(int i = 0; i < chEvaluationList.size() && !found; i++) {
+//                    found = chEvaluationList.get(i).getChLetter().equals(chEvaluationsFromDb.getChLetter());
+//                }
+//                if (!found) {
+//                    complaintHandlingDAO.deleteObject(chEvaluationsFromDb);
+//                }
+//            });
+//        }
         this.saveEvaluation(chEvaluationList, chEvaluationListFromDb, chEvaluationStdListFromDb, req.getChsn(), now, req.getLoginId(), req.getBusinessUnit());
         List<ChEvaluationDTO> chEvaluationResponse = this.getChEvaluationList(req.getChsn(), req.getBusinessUnit());
         response.setChEvaluation(chEvaluationResponse);
@@ -1932,7 +1932,7 @@ public class ComplaintHandlingService {
     
     public ChSerialEvaluationListResponseDTO getChSerialMasterFromChSerialEvaluation(ChSerialProductDTO req){
         ChSerialEvaluationListResponseDTO response = new ChSerialEvaluationListResponseDTO();
-        List<ChSerialEvaluation> chSerialEvaluationList  = complaintHandlingDAO.getChSerialMasterFromChSerialEvaluation(req.getChsn(), req.getChLetter(), req.getBusinessUnit());
+        List<ChSerialEvaluation> chSerialEvaluationList  = complaintHandlingDAO.getChSerialEvaluation(req.getChsn(), req.getChLetter(), req.getBusinessUnit());
         response.setChSerialEvaluationList(chSerialEvaluationList);
         return response;
     }
@@ -2107,7 +2107,7 @@ public class ComplaintHandlingService {
         String approvalGroup = "";
         switch (finalStatus) {
             case WE:
-                approvalGroup = getConditionalAssignTo(chRecordObj, chType.getAutoAssignAuthorWe(), chType.getDfltApprGrpWc());
+                approvalGroup = getConditionalAssignTo(chRecordObj, chType.getAutoAssignAuthorWe(), chType.getDfltApprGrpWe());
                 break;
             case WCA:
                 approvalGroup = getConditionalAssignTo(chRecordObj, chType.getAutoAssignAuthorWca(), chType.getDfltApprGrpWca());
@@ -2218,7 +2218,7 @@ public class ComplaintHandlingService {
                 chRecordObj = processChToWE(chRecordObj, acIdsBumObj, response, chTypeObj, req.isUserAcceptedAllWarnings());
                 break;
             case WCA:
-//                chRecordObj = processNcToWCA(chRecordObj, acIdsBumObj, response, chTypeObj);
+                chRecordObj = processChToWCA(chRecordObj, acIdsBumObj, response, chTypeObj);
                 break;
             case WA:
 //                response = checkForApprovalGrp(chRecordObj, acIdsBumObj, response, chTypeObj, req);
@@ -2341,9 +2341,10 @@ public class ComplaintHandlingService {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return null;
             }
-           insertIntoChEvaluationFromChProductComplaint(chProductComplaintList);
+           insertIntoChEvaluationFromChProductComplaint(chRecord, chProductComplaintList);
         }
         chRecord.setChStatus("WE");
+        chRecord.setLastEscLoginid(null);
         //Set next escalation date
         if(chRecord.getChDateCreat() != null && chTypeObj.getEscNotifyWe()!= null){
             chRecord.setNextEscDate(nextDateInRange.calculateNextDate(chRecord.getChDateCreat(), chTypeObj.getEscNotifyWe(), chRecord.getBusinessUnit()));
@@ -2355,7 +2356,52 @@ public class ComplaintHandlingService {
         return chRecord;
     }
     
-    private void insertIntoChEvaluationFromChProductComplaint(List<ChProductComplaintDTO> chProductComplaints) throws SQLException, IllegalAccessException, InvocationTargetException{
+    private ChIdentification processChToWCA(ChIdentification chRecord, AcIdsBum acIdsBumObj, ChProcessToNextStatusResponseDTO response, ChType chTypeObj) throws Exception {
+        if(isNull(acIdsBumObj)) {}
+        if(hasRequiredNc(chRecord, chTypeObj)){
+            List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit());
+            if(chProductComplaintList == null || chProductComplaintList.isEmpty()){
+                response.setMessage("Product/Complaint do not exist for Complaint Document: "+chRecord.getChsn());
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                return chRecord;
+            } else {
+                insertIntoChCcaFromChProductComplaint(chRecord, chProductComplaintList);
+            }
+            
+            chRecord.setChStatus("WCA");
+            chRecord.setLastEscLoginid(null);
+            //Set next escalation date
+            if(chRecord.getChDateCreat() != null && chTypeObj.getEscNotifyWca()!= null){
+                chRecord.setNextEscDate(nextDateInRange.calculateNextDate(chRecord.getChDateCreat(), chTypeObj.getEscNotifyWca(), chRecord.getBusinessUnit()));
+            }
+            chRecord.setProcessDateWca(dateUtils.getCurrentDBDate());
+            //chRecord.setNcWhoResp(acIdsBumObj.getSupervisor());
+        }
+        else{
+            response.setMessage("NC_NOT_CREATED_FOR_CH_LETTER");
+        }
+        return chRecord;
+    }
+    
+    private boolean hasRequiredNc(ChIdentification chRecord, ChType chTypeObj) {
+        boolean hasRequiredNc = true;
+        if( "T".equals(chTypeObj.getReqNcIfValid())) {
+            List<ChEvaluation> chEvaluations = complaintHandlingDAO.getChEvaluations(chRecord.getChsn(), chRecord.getBusinessUnit());
+            Map<String, ChEvaluation> chEvaluationMap = chEvaluations.stream().collect(Collectors.toMap(ChEvaluation::getChLetter, item -> item));
+            List<ChSerialEvaluation> chEvaluationSerial = complaintHandlingDAO.getChSerialEvaluation(chRecord.getChsn(), null, chRecord.getBusinessUnit());
+            for(ChSerialEvaluation evaluationSerial : chEvaluationSerial) {
+                if("T".equals(chEvaluationMap.get(evaluationSerial.getChLetter()).getComplaintValid()) && evaluationSerial.getNcsn() == null) { //Valid complaint and no NC genrated
+                    hasRequiredNc = false;
+                }
+                if(!hasRequiredNc) {
+                    break;
+                }
+            }
+        }
+        return hasRequiredNc;
+    }
+    
+    private void insertIntoChEvaluationFromChProductComplaint(ChIdentification chRecord, List<ChProductComplaintDTO> chProductComplaints) throws SQLException, IllegalAccessException, InvocationTargetException{
         for(ChProductComplaintDTO chProductComplaint: chProductComplaints){
             ChLetterRequestDTO req = new ChLetterRequestDTO();
             req.setChsn(chProductComplaint.getProduct().getChsn());
@@ -2368,8 +2414,39 @@ public class ComplaintHandlingService {
                 complaintHandlingDAO.saveChEvaluation(chEvaluation, chEvaluationStd, "");
             }
         }
+        if(chRecord.getChSerials().equals("T")){    //If serialized
+            List<ChSerialProduct> chSerialProductList = complaintHandlingDAO.getChSerialProduct(chRecord.getChsn(), chRecord.getBusinessUnit());
+            List<ChSerialEvaluation> chSerialEvaluationList = complaintHandlingDAO.getChSerialEvaluation(chRecord.getChsn(), null, chRecord.getBusinessUnit());
+            if(!chSerialProductList.isEmpty() && chSerialEvaluationList.isEmpty()) {
+                for(ChSerialProduct chSerailProduct : chSerialProductList) {
+                    ChSerialEvaluation chSerialEvaluation = new ChSerialEvaluation();
+                    BeanUtils.copyProperties(chSerailProduct, chSerialEvaluation); 
+                    complaintHandlingDAO.saveObject(chSerialEvaluation);
+                }
+            }
+        }
     }
-    
+       
+    private void insertIntoChCcaFromChProductComplaint(ChIdentification chRecord, List<ChProductComplaintDTO> chProductComplaints) throws SQLException, IllegalAccessException, InvocationTargetException{
+        List<ChEvaluation> chEvaluations = complaintHandlingDAO.getChEvaluations(chRecord.getChsn(), chRecord.getBusinessUnit());
+        //Insert data in intermidiate tab
+        if(chEvaluations.isEmpty()) {
+            insertIntoChEvaluationFromChProductComplaint(chRecord, chProductComplaints);
+        }
+        //Insert into ChCca
+        for(ChProductComplaintDTO chProductComplaint: chProductComplaints){
+            ChLetterRequestDTO req = new ChLetterRequestDTO();
+            req.setChsn(chProductComplaint.getProduct().getChsn());
+            req.setBusinessUnit(chProductComplaint.getProduct().getBusinessUnit());
+            req.setChLetter(chProductComplaint.getProduct().getChLetter());
+            if(checkModifyChCcaOnly(req).isModifiable()) {
+                ChCca chCca = new ChCca();
+                setFildsInChCca(chCca, chProductComplaint);
+                complaintHandlingDAO.saveChCca(chCca, "", "", "");
+            }
+        }
+    }
+     
     private void setFildsInChEvaluation(ChEvaluation chEvaluation, ChEvaluationStd chEvaluationStd, ChProductComplaintDTO chProductComplaint) throws SQLException{
         //ChEvaluation
         chEvaluation.setChsn(chProductComplaint.getProduct().getChsn());
@@ -2400,11 +2477,48 @@ public class ComplaintHandlingService {
         chEvaluationStd.setRevision(1);
     }
     
+    private void setFildsInChCca(ChCca chCca, ChProductComplaintDTO chProductComplaint) throws SQLException{
+        //ChEvaluation
+        chCca.setChsn(chProductComplaint.getProduct().getChsn());
+        chCca.setChLetter(chProductComplaint.getProduct().getChLetter());
+        chCca.setBusinessUnit(chProductComplaint.getProduct().getBusinessUnit());
+        chCca.setAttachGrpCause(0);
+        chCca.setAttachGrpCorr(0);
+        chCca.setAttachGrpPrev(0);
+        chCca.setCauseMtsn(new Long(0));
+        chCca.setCorrectMtsn(new Long(0));
+        chCca.setPreventMtsn(new Long(0));
+        chCca.setPopupComplete("F");
+        chCca.setIsPopupRevised("F");
+        chCca.setIsCaTextRevised("F");
+        chCca.setIsPaTextRevised("F");
+        chCca.setIsCauseTextRevised("F");
+        chCca.setIsCaAttachmentRevised("F");
+        chCca.setIsPaAttachmentRevised("F");
+        chCca.setIsCauseAttachmentRevised("F");
+        chCca.setRevision(1);
+        chCca.setIsLetterDeleted("F");
+        chCca.setWhoModified(userInfo.getLoginId());
+        Date now = dateUtils.getCurrentDBDate();
+        chCca.setDateModified(now);
+    }
+    
     public CheckModifyDTO checkModifyChEvaluationOnly(ChLetterRequestDTO req) throws SQLException {
         CheckModifyDTO response = new CheckModifyDTO();
         boolean found = false;
         ChEvaluation chEvaluations = complaintHandlingDAO.getChEvaluationLetter(req.getChsn(), req.getBusinessUnit(), req.getChLetter());
         if(chEvaluations != null && (chEvaluations.getIsLetterDeleted() == null || "F".equals(chEvaluations.getIsLetterDeleted()))) {
+            found = true;
+        }
+        response.setModifiable(!found);
+        return response;
+    }
+    
+    public CheckModifyDTO checkModifyChCcaOnly(ChLetterRequestDTO req) throws SQLException {
+        CheckModifyDTO response = new CheckModifyDTO();
+        boolean found = false;
+        ChCca chCca = complaintHandlingDAO.getChCcaLetter(req.getChsn(), req.getBusinessUnit(), req.getChLetter());
+        if(chCca != null && (chCca.getIsLetterDeleted() == null || "F".equals(chCca.getIsLetterDeleted()))) {
             found = true;
         }
         response.setModifiable(!found);

@@ -1,4 +1,4 @@
-// LINT_TAG 78709C937BCB86858E94F1AF505726E891109FB3B5BD252BB8356AC836E0C06C
+// LINT_TAG 780F91E8D6FC499DEBBD935551C8DF685D0E2F141887FC2FF8C3556053BE2CB1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1626,6 +1626,16 @@ public class NonconformanceDAO extends BaseDAO {
         List<NcApprovals> ncApprovals = cr.list();
         return ncApprovals;
     }
+    
+    public List<NcApprovals> getNcApprovalGroups(List<String> businessUnitList, String ncType) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcApprovals.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("ncType", ncType));
+        cr.addOrder(Order.asc("asmntOrder"));
+        List<NcApprovals> ncApprovals = cr.list();
+        return ncApprovals;
+    }
 
     public Boolean saveNcAppr(NcAppr ncAppr) {
         Transaction tx = null;
@@ -1638,6 +1648,8 @@ public class NonconformanceDAO extends BaseDAO {
             cr.add(Restrictions.eq("ncsn", ncAppr.getNcsn()));
             cr.add(Restrictions.eq("businessUnit", ncAppr.getBusinessUnit()));
             cr.add(Restrictions.eq("presp", ncAppr.getPresp()));
+            //had to add pk because you can reject and have multiple if the same ncsn and presp now
+            cr.add(Restrictions.eq("ncApprPk", ncAppr.getNcApprPk()));
             NcAppr result = (NcAppr)cr.uniqueResult();
             if(result != null) {
                 session.flush();

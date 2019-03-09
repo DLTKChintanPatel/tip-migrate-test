@@ -1,4 +1,4 @@
-// LINT_TAG C309F8451367EA8431C8DCC90D45D99D7B57F7F9E4A04EDBFF2564D992E1D051
+// LINT_TAG BF69F2194B747DF143BA8C12915021A92876969D9465C112CA74CC629C5ACC91
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,8 @@ import com.tiptech.tipqadatamodel.dto.AmToCaRelReportDTO;
 import com.tiptech.tipqadatamodel.dto.AmToCaRelationDTO;
 import com.tiptech.tipqadatamodel.dto.AuditCompletionDetailGroupsDTO;
 import com.tiptech.tipqadatamodel.dto.AuditCompletionReportDTO;
+import com.tiptech.tipqadatamodel.dto.AuditFindFormDTO;
+import com.tiptech.tipqadatamodel.dto.AuditFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
 import com.tiptech.tipqadatamodel.dto.AuditScheduleCalendarReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditScheduleReportRequestDTO;
@@ -3255,6 +3257,174 @@ public class AuditDAO extends BaseDAO{
         cr.add(Restrictions.in("businessUnit", businessUnits));
         List<AmTypeCaTypeRel> rel = cr.list();
         return rel; 
+    }
+    
+    public List<AuditFindFormDTO> getAuditListForFindForm(AuditFindFormRequestDTO request, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(4096);
+        sql.append("SELECT AM_RECORD.AM_RECORD_PK, AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SUPPLIER, AM_RECORD.FACTORY_CODE,\n");
+        sql.append(" AM_RECORD.LOCATION, AM_RECORD.DATE_STARTED, AM_RECORD.DATE_COMPLETED, AM_RECORD.DATE_MODIFIED, AM_RECORD.CUSTOMER_NUMBER,\n");
+        sql.append(" AM_RECORD.PROGRAM_CODE, AM_RECORD.PROJECT FROM AM_RECORD AM_RECORD\n");
+        
+        if(!StringHelper.isNullorEmpty(request.getPartNumber())){
+            sql.append(" LEFT JOIN AM_AUDIT_TO_PN AM_AUDIT_TO_PN ON (AM_RECORD.AMSN=AM_AUDIT_TO_PN.AMSN)\n");
+            sql.append(" AND (AM_RECORD.BUSINESS_UNIT= AM_AUDIT_TO_PN.BUSINESS_UNIT)\n");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getCommRefNumb())){
+            sql.append(" LEFT JOIN AM_AUDIT_TO_PGRP AM_AUDIT_TO_PGRP ON (AM_RECORD.AMSN=AM_AUDIT_TO_PGRP.AMSN)\n");
+            sql.append(" AND (AM_RECORD.BUSINESS_UNIT=AM_AUDIT_TO_PGRP.BUSINESS_UNIT)\n");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getPartGroup())){
+            sql.append(" LEFT JOIN AM_AUDIT_TO_COMM AM_AUDIT_TO_COMM ON (AM_RECORD.AMSN=AM_AUDIT_TO_COMM.AMSN)\n");
+            sql.append(" AND (AM_RECORD.BUSINESS_UNIT=AM_AUDIT_TO_COMM.BUSINESS_UNIT)\n");
+        }
+        
+        sql.append(" WHERE\n");
+        sql.append(" AM_RECORD.R_STATUS = 'A'\n");
+        sql.append(" AND AM_RECORD.BUSINESS_UNIT IN ( :businessUnitList )\n");
+        
+        if(request.getAmsn() != 0){
+            sql.append(" AM_RECORD.AMSN = :amsn\n");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getSupplier())){
+            sql.append(" AM_RECORD.SUPPLIER = :supplier\n");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getFactoryCode())){
+            sql.append(" AM_RECORD.FACTORY_CODE = :factoryCode\n");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getLocation())){
+            sql.append(" AM_RECORD.LOCATION = :location\n");
+        }
+        
+        if(request.getDateStartedFrom() != null){
+            sql.append(" AM_RECORD.DATE_STARTED >= :dateStartedFrom\n");
+        }
+        
+        if(request.getDateStartedTo() != null){
+            sql.append(" AM_RECORD.DATE_STARTED <= :dateStartedTo\n");
+        }
+        
+        if(request.getDateCompletedFrom() != null){
+            sql.append(" AM_RECORD.DATE_COMPLETED >= :dateCompletedFrom\n");
+        }
+        
+        if(request.getDateCompletedTo() != null){
+            sql.append(" AM_RECORD.DATE_COMPLETED <= :dateCompletedTo\n");
+        }
+        
+        if(request.getDateModifiedFrom() != null){
+            sql.append(" AM_RECORD.DATE_MODIFIED >= :dateModifiedFrom\n");
+        }
+        
+        if(request.getDateModifiedTo() != null){
+            sql.append(" AM_RECORD.DATE_MODIFIED <= :dateModifiedTo\n");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getCustomerNumber())){
+            sql.append(" AM_RECORD.CUSTOMER_NUMBER = :customerNumber\n");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getProgramCode())){
+            sql.append(" AM_RECORD.PROGRAM_CODE = :programCode\n");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getProject())){
+            sql.append(" AM_RECORD.PROJECT = :project\n");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getPartNumber())){
+            sql.append(" AM_AUDIT_TO_PN.PART_NUMBER = :partNumber\n");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getCommRefNumb())){
+            sql.append(" AM_AUDIT_TO_COMM.COMM_REF_NUM = :commRefNumb\n");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getPartGroup())){
+            sql.append(" AM_AUDIT_TO_PGRP.PART_GROUP = :partGroup\n");
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        query.setParameter("businessUnitList", businessUnitList);
+        
+        if(request.getAmsn() != 0){            
+            query.setParameter("amsn", request.getAmsn());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getSupplier())){
+            query.setParameter("supplier", request.getSupplier());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getFactoryCode())){
+            query.setParameter("factoryCode", request.getFactoryCode());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getLocation())){
+            query.setParameter("location", request.getLocation());
+        }
+        
+        if(request.getDateStartedFrom() != null){
+            query.setParameter("dateStartedFrom", request.getDateStartedFrom());
+        }
+        
+        if(request.getDateStartedTo() != null){
+            query.setParameter("dateStartedTo", request.getDateStartedTo());
+        }
+        
+        if(request.getDateCompletedFrom() != null){
+            query.setParameter("dateCompletedFrom", request.getDateCompletedFrom());
+        }
+        
+        if(request.getDateCompletedTo() != null){
+            query.setParameter("dateCompletedTo", request.getDateCompletedTo());
+        }
+        
+        if(request.getDateModifiedFrom() != null){
+            query.setParameter("dateModifiedFrom", request.getDateModifiedFrom());
+        }
+        
+        if(request.getDateModifiedTo() != null){
+            query.setParameter("dateModifiedTo", request.getDateModifiedTo());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getCustomerNumber())){
+            query.setParameter("customerNumber", request.getCustomerNumber());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getProgramCode())){
+            query.setParameter("programCode", request.getProgramCode());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getProject())){
+            query.setParameter("project", request.getProject());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getPartNumber())){
+            query.setParameter("partNumber", request.getPartNumber());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getCommRefNumb())){
+            query.setParameter("commRefNumb", request.getCommRefNumb());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getPartGroup())){
+            query.setParameter("partGroup", request.getPartGroup());
+        }
+        
+        List<Object[]> queryResult = query.list();
+        List<AuditFindFormDTO> response = new ArrayList();
+        for (Object[] element : queryResult) {
+            AuditFindFormDTO record = new AuditFindFormDTO(element);
+            response.add(record);
+        }
+        
+        return response;
     }
     
 }

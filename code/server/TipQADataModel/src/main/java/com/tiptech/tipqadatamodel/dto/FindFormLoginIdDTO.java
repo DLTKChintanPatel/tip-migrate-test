@@ -1,4 +1,4 @@
-// LINT_TAG 52DAD497E49AA4D4E79CAC41FAE981A8E4D1022A6FDAA552AABA6AC187EBE3D4
+// LINT_TAG 49EBAF7B6433A3A874548285CA04A02902A2ECA430C7B438B1C50F6892BDD86
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ public class FindFormLoginIdDTO {
     private String partBuyer;
     private String partPlanner;
     private String businessUnit;
+    private String workShift;
 
     public String getLoginId() {
         return loginId;
@@ -109,6 +110,14 @@ public class FindFormLoginIdDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getWorkShift() {
+        return workShift;
+    }
+
+    public void setWorkShift(String workShift) {
+        this.workShift = workShift;
     }
     
 }
