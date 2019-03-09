@@ -1,4 +1,4 @@
-// LINT_TAG 46A7E740751D113FA9F1F20CBBE71F0E23FC752A9620E527FC94D1F4A34BD5B1
+// LINT_TAG 6F76D492061A5D45140BD74941E154B1CA9797DECEB53C8B8B2986142B3A94EB
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -24,7 +24,7 @@ import TreeListController from '../../../../treeList/treeList.controller';
 import NodeViewController from '../../../../nodeView/nodeView.controller';
 
 class DmParentDocumentController extends dmEvaluationController {
-    constructor(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window ) {
+    constructor(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window, dmtypedomain ) {
         super(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
         this.name = 'dmParentDocument';
         this.name = 'dmParentDocument';
@@ -52,6 +52,9 @@ class DmParentDocumentController extends dmEvaluationController {
         this.initAttachmentBars();
         if (this.$state.current.name.includes('dmtypeuiconfig')) {
             this.isFromUIConfiguration = true;
+            this.dmtypedomain = dmtypedomain;
+            this.domain.dmData.dmType = dmtypedomain.dmType;
+            this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
         } else {
             this.isFromUIConfiguration = false;
             if(this.domain.dmData && this.domain.dmData.dmRecord){
@@ -98,6 +101,7 @@ class DmParentDocumentController extends dmEvaluationController {
 
     activate() {
         super.activate();
+        this.initUISortingOptions();
         this.loadFracasIdentifier();
         this.loadCommentData(this.domain.dmData.dmRecord);
         if(this.domain.dmData.keyword) {
@@ -322,6 +326,22 @@ class DmParentDocumentController extends dmEvaluationController {
         angular.element('#dmCategoryQuery').modal('hide');
     }
 
+    keywordDisable(){
+        if(this.isFromUIConfiguration){
+            return true;
+        } else {
+            if(!this.screenIsViewOnly){
+                return false
+            } else {
+                if(this.keywordEditable){
+                    return false
+                } else {
+                    return true;
+                }
+            }  
+        }
+    }
+
     openKeyword() {
         angular.element('#keywordQueryDm').modal('show');
         openkeywordFindForm(this);
@@ -537,7 +557,6 @@ class DmParentDocumentController extends dmEvaluationController {
 
     loadCommentData(dmType) {
         this.commentsForType = undefined;
-        $('#commentsText').attr('contenteditable', !this.screenIsViewOnly);
         if (dmType && dmType.evalMtsn > 0) {
             this.commentAttachmentSetting.attachmentGrp = dmType.attachGrpEval;
             let memoRequestDto = {
@@ -551,15 +570,19 @@ class DmParentDocumentController extends dmEvaluationController {
                     .then(data => {
                         //$("#commentsText").html(data.data.memoHtml);
                         this.commentsForType = angular.copy(data.data.text);
+                        this.domain.dmData.dmRecord.evalStringMtsn = angular.copy(data.data.text);
                     });
             } else {
-                $("#commentsText").html("");
                 this.commentsForType = "";  
+                this.domain.dmData.dmRecord.evalStringMtsn = "";  
             }
         }
         else {
-            $("#commentsText").html("");
-            this.commentsForType = "";  
+            this.commentsForType = "";
+            if( this.domain.dmData && this.domain.dmData.dmRecord){
+                this.domain.dmData.dmRecord.evalStringMtsn = "";
+            }  
+              
         }
     }
 
@@ -1094,6 +1117,97 @@ class DmParentDocumentController extends dmEvaluationController {
         this.domain.saveDataDisable = false;
     }
 
+    /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
+    initUISortingOptions() {
+        this.sortableOptionsAdminDrawer = {
+            "connectWith": '#parentDocumentId .tipitem',
+            "ui-floating": true,
+            "stop": (e, ui) => {
+                var logEntry = this.adminDrawerView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+                // console.log('After: ' + logEntry);
+            },
+            "receive": () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                super.checkValidationType(this.adminDrawerView, this.receiving, this.updateDmType, this);
+            }
+        }
+        this.sortableOptionsCriticalView = {
+            connectWith: '#parentDocumentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.criticalView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+                //  console.log('After: ' + logEntry);
+            }
+        }
+        this.sortableOptionsProjectView = {
+            connectWith: '#parentDocumentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.projectView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+                //  console.log('After: ' + logEntry);
+            }
+        }
+        this.sortableOptionsClassificationView = {
+            connectWith: '#parentDocumentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.classificationView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+                //  console.log('After: ' + logEntry);
+            }
+        }
+        this.sortableOptionsLinkView = {
+            connectWith: '#parentDocumentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.linkView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+                //  console.log('After: ' + logEntry);
+            }
+        }
+        this.sortableOptionsNonconformView = {
+            connectWith: '#parentDocumentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.nonconfomView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+                //  console.log('After: ' + logEntry);
+            }
+        }
+		//Disable drag and drop when user not webAdmin
+        if(!this.userData.isWebAdmin){
+            this.sortableOptionsAdminDrawer = {
+                disabled : true
+            }
+            this.sortableOptionsCriticalView = {
+                disabled : true
+            }
+            this.sortableOptionsProjectView = {
+                disabled : true
+            }
+            this.sortableOptionsClassificationView = {
+                disabled : true
+            }
+            this.sortableOptionsLinkView = {
+                disabled : true
+            }
+            this.sortableOptionsNonconformView = {
+                disabled : true
+            }
+        }
+    }
+
     loadUILayout(dmType) {
         //dm does not have type so default to 1 always get the latest config
         let params = {
@@ -1202,9 +1316,10 @@ class DmParentDocumentController extends dmEvaluationController {
 
     checkEditPastWe(){
         this.keywordEditable = false;
-        if(this.domain.dmData.dmType){
+        if(this.domain.dmData.dmType && this.userData.menuAccessMap.DMtsEvaluation659.accessType === "E"){
             if(this.domain.dmData.dmType.editCommentsWoReverse === "T"){
                 this.lookUpUIElementById["27"].isReadOnly = false;
+                this.commentAttachmentSetting.isViewOnly = false;
             }
             if(this.domain.dmData.dmType.editKeywordsWoReverse === "T"){
                 this.keywordEditable = true;
@@ -1231,88 +1346,92 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     enableDisableFields(){
-        if(this.domain.dmData.dmType.categoryValidate === "D"){
-            this.lookUpUIElementById["25"].isVisible = false;
-        }
-        else{
-            this.lookUpUIElementById["25"].isVisible = true;
-        }
-        if(this.domain.dmData.dmType.factoryValidate === "D"){
-            this.lookUpUIElementById["8"].isVisible = false;
-        }
-        else{
-            this.lookUpUIElementById["8"].isVisible = true;
-        }
-        // if(this.domain.dmData.dmType.pnValidate === "D"){
-        //     this.lookUpUIElementById[""].isVisible = false;
-        // }
-        // else{
-        //     this.lookUpUIElementById[""].isVisible = true;
-        // }
-        if(this.domain.dmData.dmType.contractValidate === "D"){
-            this.lookUpUIElementById["19"].isVisible = false;
-        }
-        else{
-            this.lookUpUIElementById["19"].isVisible = true;
-        }
-        if(this.domain.dmData.dmType.projectValidate === "D"){
-            this.lookUpUIElementById["18"].isVisible = false;
-        }
-        else{
-            this.lookUpUIElementById["18"].isVisible = true;
-        }
-        if(this.domain.dmData.dmType.priorityValidate === "D"){
-            this.lookUpUIElementById["20"].isVisible = false;
-        }
-        else{
-            this.lookUpUIElementById["20"].isVisible = true;
+        if(this.domain.dmData && this.domain.dmData.dmType && !this.isFromUIConfiguration){
+            if(this.domain.dmData.dmType.categoryValidate === "D"){
+                this.lookUpUIElementById["25"].isVisible = false;
+            }
+            else{
+                this.lookUpUIElementById["25"].isVisible = true;
+            }
+            if(this.domain.dmData.dmType.factoryValidate === "D"){
+                this.lookUpUIElementById["8"].isVisible = false;
+            }
+            else{
+                this.lookUpUIElementById["8"].isVisible = true;
+            }
+            // if(this.domain.dmData.dmType.pnValidate === "D"){
+            //     this.lookUpUIElementById[""].isVisible = false;
+            // }
+            // else{
+            //     this.lookUpUIElementById[""].isVisible = true;
+            // }
+            if(this.domain.dmData.dmType.contractValidate === "D"){
+                this.lookUpUIElementById["19"].isVisible = false;
+            }
+            else{
+                this.lookUpUIElementById["19"].isVisible = true;
+            }
+            if(this.domain.dmData.dmType.projectValidate === "D"){
+                this.lookUpUIElementById["18"].isVisible = false;
+            }
+            else{
+                this.lookUpUIElementById["18"].isVisible = true;
+            }
+            if(this.domain.dmData.dmType.priorityValidate === "D"){
+                this.lookUpUIElementById["20"].isVisible = false;
+            }
+            else{
+                this.lookUpUIElementById["20"].isVisible = true;
+            }
         }
     }
 
     drawAsterisks(){
-        if(this.domain.dmData.dmRecord.dmStatus === "WE"){
-            this.lookUpUIElementById["1"].isRequired = false;
-            if(this.domain.dmData.dmType.titleValidate === "T"){
-                this.lookUpUIElementById["1"].isRequired = true;
+        if(this.domain.dmData && this.domain.dmData.dmType && !this.isFromUIConfiguration){
+            if(this.domain.dmData.dmRecord.dmStatus === "WE"){
+                this.lookUpUIElementById["1"].isRequired = false;
+                if(this.domain.dmData.dmType.titleValidate === "T"){
+                    this.lookUpUIElementById["1"].isRequired = true;
+                }
+                this.lookUpUIElementById["3"].isRequired = false;
+                if(this.domain.dmData.dmType.identifierValidate === "T"){
+                    this.lookUpUIElementById["3"].isRequired = true;
+                }
+                this.lookUpUIElementById["16"].isRequired = false;
+                if(this.domain.dmData.dmType.referencedocValidate === "T"){
+                    this.lookUpUIElementById["16"].isRequired = true;
+                }
+                this.lookUpUIElementById["4"].isRequired = false;
+                if(this.domain.dmData.dmType.documentrevValidate === "T"){
+                    this.lookUpUIElementById["4"].isRequired = true;
+                }
             }
-            this.lookUpUIElementById["3"].isRequired = false;
-            if(this.domain.dmData.dmType.identifierValidate === "T"){
-                this.lookUpUIElementById["3"].isRequired = true;
+
+            this.lookUpUIElementById["25"].isRequired = false;
+            if(this.domain.dmData.dmType.categoryValidate === "V"){
+                this.lookUpUIElementById["25"].isRequired = true;
             }
-            this.lookUpUIElementById["16"].isRequired = false;
-            if(this.domain.dmData.dmType.referencedocValidate === "T"){
-                this.lookUpUIElementById["16"].isRequired = true;
+            this.lookUpUIElementById["8"].isRequired = false;
+            if(this.domain.dmData.dmType.factoryValidate === "V"){
+                this.lookUpUIElementById["8"].isRequired = true;
             }
-            this.lookUpUIElementById["4"].isRequired = false;
-            if(this.domain.dmData.dmType.documentrevValidate === "T"){
-                this.lookUpUIElementById["4"].isRequired = true;
+            // if(this.domain.dmData.dmType.pnValidate === "V"){
+            //     this.lookUpUIElementById[""].isVisible = true;
+            // } 
+            this.lookUpUIElementById["19"].isRequired = false;
+            if(this.domain.dmData.dmType.contractValidate === "V"){
+                this.lookUpUIElementById["19"].isRequired = true;
             }
-        }
-
-        this.lookUpUIElementById["25"].isRequired = false;
-        if(this.domain.dmData.dmType.categoryValidate === "V"){
-            this.lookUpUIElementById["25"].isRequired = true;
-        }
-        this.lookUpUIElementById["8"].isRequired = false;
-        if(this.domain.dmData.dmType.factoryValidate === "V"){
-            this.lookUpUIElementById["8"].isRequired = true;
-        }
-        // if(this.domain.dmData.dmType.pnValidate === "V"){
-        //     this.lookUpUIElementById[""].isVisible = true;
-        // } 
-        this.lookUpUIElementById["19"].isRequired = false;
-        if(this.domain.dmData.dmType.contractValidate === "V"){
-            this.lookUpUIElementById["19"].isRequired = true;
-        }
-        this.lookUpUIElementById["18"].isRequired = false;
-        if(this.domain.dmData.dmType.projectValidate === "V"){
-            this.lookUpUIElementById["18"].isRequired = true;
-        }
+            this.lookUpUIElementById["18"].isRequired = false;
+            if(this.domain.dmData.dmType.projectValidate === "V"){
+                this.lookUpUIElementById["18"].isRequired = true;
+            }
 
 
 
-        this.lookUpUIElementById["5"].isRequired = true;
-        this.lookUpUIElementById["7"].isRequired = true;
+            this.lookUpUIElementById["5"].isRequired = true;
+            this.lookUpUIElementById["7"].isRequired = true;
+        }
     }
 
     validateFields(){
@@ -1389,6 +1508,41 @@ class DmParentDocumentController extends dmEvaluationController {
         }
 
         return isValid;
+    }
+
+    saveConfiguration() {
+        let type = this.domain.dmData.dmType.dmTypeCode;
+        this.saveUILayout(type);
+    }
+
+    /** saveUILayout */
+    saveUILayout(type) {
+        //remove dataSource so the object is not saved in the json string in the database.
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
+        let projectView = this.getViewWithoutDataSources(this.projectView);
+        let classificationView = this.getViewWithoutDataSources(this.classificationView);
+        let linkView = this.getViewWithoutDataSources(this.linkView);
+        let nonconfomView = this.getViewWithoutDataSources(this.nonconfomView);
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+        //Create the layout object for persistence.
+        let uiLayout = { criticalView: criticalView, projectView: projectView, classificationView: classificationView, linkView: linkView, nonconfomView: nonconfomView, adminDrawerView: adminDrawerView };
+        //Convert layout object to a string.
+        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+        let params = {
+            loginId: this.userData.loginId,
+            screenName: this.name,
+            typeCode: type,
+            typeRev: 1,
+            businessUnit: this.userData.businessUnit,
+            layoutObject: uiLayoutString
+        }
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.data.message;
+                angular.element('#warningMess').modal('show');
+            }
+        });
     }
 
     defaultUiFields() {
@@ -1494,10 +1648,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 ngChangeEventName: "dataUpdated",
                 bindValue: "factoryCode",
                 isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
-                isValidationIconVisible: false
+                isRequiredIconVisible:   true,
+                isLookupIconVisible:     true,
+                isNullIconVisible:       true,
+                isValidationIconVisible: true
             },
             {
                 id: 10,
@@ -1632,11 +1786,11 @@ class DmParentDocumentController extends dmEvaluationController {
                 bindValue: "project",
                 ngChangeEventName: "dataUpdated",
                 ngClickEventName: "openProjectFindForm",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
-                isValidationIconVisible: false
+                isLockIconVisible:       true,
+                isRequiredIconVisible:   true,
+                isLookupIconVisible:     true,
+                isNullIconVisible:       true,
+                isValidationIconVisible: true
             },
             {
                 id: 19,
@@ -1648,11 +1802,11 @@ class DmParentDocumentController extends dmEvaluationController {
                 bindValue: "contract",
                 ngChangeEventName: "dataUpdated",
                 ngClickEventName: "openContractFindForm",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
-                isValidationIconVisible: false
+                isLockIconVisible:       true,
+                isRequiredIconVisible:   true,
+                isLookupIconVisible:     true,
+                isNullIconVisible:       true,
+                isValidationIconVisible: true
             },
             {
                 id: 20,
@@ -1663,10 +1817,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "priorityRating",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
+                isLockIconVisible:       true,
+                isRequiredIconVisible:   true,
                 isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isNullIconVisible:       true,
                 isValidationIconVisible: false
             },
             {
@@ -1788,8 +1942,8 @@ class DmParentDocumentController extends dmEvaluationController {
                 displayLabelID: "COMMENTS", 
                 isVisible: true,
                 isReadOnly: false,
-                dataSourceName: "",
-                bindValue: "commentsForType",
+                dataSourceName: "domain.dmData.dmRecord",
+                bindValue: "evalStringMtsn",
                 ngChangeEventName: "commentChanged",
                 attachmentSettingsName: "commentAttachmentSetting",
                 attachmentSaveEventName: "commentAttachmentSaveEvent",
@@ -1940,8 +2094,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 isValidationIconVisible: false
             },
         ];
-    }   
-
+    } 
 }
 
 export default DmParentDocumentController;
