@@ -1,4 +1,4 @@
-// LINT_TAG 9203AE77317AA074B766980358C1B10B93EFD940023B7308CB6A1B12310495F7
+// LINT_TAG D0794490F728B013DE9246541EB35CE7D7DDE072A8C94D48A294AEC22E7D563F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CaTypeCcCdRel;
+import com.tiptech.tipqadatamodel.domain.ChTypeToCause;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.NcTypeCcCdRel;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -69,6 +70,24 @@ public class GCauseCodesDAO {
         cr.addOrder(Order.asc("causeCode"));
         List<GCauseCodes> causeCodesForNc = cr.list();   
         return causeCodesForNc;
+    }
+     
+    public List<GCauseCodes> getCuaseCodeForCh(List<String> businessUnits, String chType, String useChTypeRel){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GCauseCodes.class);
+        if ("T".equalsIgnoreCase(useChTypeRel)){
+            DetachedCriteria detachedCr = DetachedCriteria.forClass(ChTypeToCause.class);
+            detachedCr.add(Restrictions.in("businessUnit", businessUnits));
+            detachedCr.add(Restrictions.eq("chType", chType));
+            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("causeCode")));
+            cr.add(Subqueries.propertyIn("causeCode", detachedCr));
+        }
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("chTrace","T"));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("causeCode"));
+        List<GCauseCodes> causeCodesBasedOnChType = cr.list();   
+        return causeCodesBasedOnChType;
     }
      
     public GCauseCodes getCauseCode(String causeCode, List<String> businessUnitList){

@@ -1,4 +1,4 @@
-// LINT_TAG 11D556DF51C658DC4B004AA04E266C91B399AF0640F6BB7E12F09F472EBA4F8
+// LINT_TAG 9DC18E4FFA7DAA866C7F4A1A189CEFC8D3E68A9F48407E8C9639149904EBD5CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -426,7 +426,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
             tempMtsn = (chProduct.getProductMtsn()== null) ? 0 : chProduct.getProductMtsn();
             if("T".equals(chProduct.getIsTextRevised())) {
-                mtsn = memosDAO.updateMemo("CH", memoText, chProduct.getBusinessUnit(), tempMtsn);
+                mtsn = memosDAO.updateMemo("CH", memoText, chProduct.getBusinessUnit(), 0);
             } else {
                 mtsn = tempMtsn;
             }
@@ -507,7 +507,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
             tempMtsn = (chComplaint.getEventProbMtsn()== null) ? 0 : chComplaint.getEventProbMtsn();
             if("T".equals(chComplaint.getIsTextRevised())) {
-                mtsn = memosDAO.updateMemo("CH", memoText, chComplaint.getBusinessUnit(), tempMtsn);
+                mtsn = memosDAO.updateMemo("CH", memoText, chComplaint.getBusinessUnit(), 0);
             } else {
                 mtsn = tempMtsn;
             }
@@ -557,7 +557,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
             tempMtsn = (chEvaluation.getEvaluationMtsn()== null) ? 0 : chEvaluation.getEvaluationMtsn();
             if("T".equals(chEvaluation.getIsTextRevised())) {
-                mtsn = memosDAO.updateMemo("CH", memoText, chEvaluation.getBusinessUnit(), tempMtsn);
+                mtsn = memosDAO.updateMemo("CH", memoText, chEvaluation.getBusinessUnit(), 0);
             } else {
                 mtsn = tempMtsn;
             }
@@ -606,7 +606,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
             tempMtsn = (chCca.getCauseMtsn()== null) ? 0 : chCca.getCauseMtsn();
             if("T".equals(chCca.getIsCauseTextRevised())) {
-                mtsn = memosDAO.updateMemo("CH", causeDescription, chCca.getBusinessUnit(), tempMtsn);
+                mtsn = memosDAO.updateMemo("CH", causeDescription, chCca.getBusinessUnit(), 0);
             } else {
                 mtsn = tempMtsn;
             }
@@ -614,18 +614,18 @@ public class ComplaintHandlingDAO extends BaseDAO {
             
             tempMtsn = (chCca.getCorrectMtsn()== null) ? 0 : chCca.getCorrectMtsn();
             if("T".equals(chCca.getIsCaTextRevised())) {
-                mtsn = memosDAO.updateMemo("CH", caDescription, chCca.getBusinessUnit(), tempMtsn);
+                mtsn = memosDAO.updateMemo("CH", caDescription, chCca.getBusinessUnit(), 0);
             } else {
                 mtsn = tempMtsn;
             }
             chCca.setCorrectMtsn(mtsn);
             tempMtsn = (chCca.getPreventMtsn()== null) ? 0 : chCca.getPreventMtsn();
-            if("T".equals(chCca.getIsCaTextRevised())) {
-                mtsn = memosDAO.updateMemo("CH", preventDescription, chCca.getBusinessUnit(), tempMtsn);
+            if("T".equals(chCca.getIsPaTextRevised())) {
+                mtsn = memosDAO.updateMemo("CH", preventDescription, chCca.getBusinessUnit(), 0);
             } else {
                 mtsn = tempMtsn;
             }
-            chCca.setPreventMtsn(tempMtsn);
+            chCca.setPreventMtsn(mtsn);
             
             if(isNewRecord) {
                 session.save(chCca);
