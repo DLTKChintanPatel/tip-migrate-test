@@ -1,4 +1,4 @@
-// LINT_TAG B7BA541DF193506210C338D2F5E71B68285092C0713B11D2E9DF5DBB34B51B28
+// LINT_TAG 8A34B891BE5778EF9DE55D5D43D29E3E44D6857C47127FD86E5DC14D907AB2F4
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -46,6 +46,10 @@ class dmProcessController extends ComponentController {
         $scope.$on('PROCESS_DM', function (event, data) {
             self.processDm();
         });
+
+        $scope.$on('DM_Record_Selected', function (event, data) {
+            self.listGridSelect(data);
+        });
     }
 
     getPwadmin () {
@@ -71,6 +75,7 @@ class dmProcessController extends ComponentController {
     }
 
     findDmTypeCodes () {
+        this.domain.dmCreating = true;
         this.dmTypeListGridData = [];
         let params ={
             businessUnit: this.userData.businessUnit,
@@ -201,6 +206,7 @@ class dmProcessController extends ComponentController {
             this.createDm.docRev = this.createDm.docRev.toUpperCase();
             angular.element( '#DmRevisionSelect' ).modal( 'hide' );
             this.selectFiles();
+            this.domain.dmCreating = false;
         } else {
             this.warningMessage = this.vari[0].DM_REVISION_NOT_FORMATTED_CORRECTLY;
             this.okAction = () => { angular.element('#warningMessDm').modal('hide'); };
@@ -699,6 +705,89 @@ class dmProcessController extends ComponentController {
             this.domain.obsoleteDis = false;
         }
     }
+    
+    // isEditingRecord () {
+    //     return ( this.domain.dmResults && ( this.domain.dmCreating ) );
+    // }
+
+    // allowPrev () {
+    //     return ( this.domain.dmResults && !this.isEditingRecord() && this.domain.currentRecordIndex > 0 );
+    // }
+
+    // allowNext () {
+    //     return ( this.domain.dmResults && !this.isEditingRecord() && this.domain.currentRecordIndex < ( this.domain.dmResults.length - 1 ) );
+    // }
+
+    // prevRecord () {
+    //     this.navigateDmRecord ( -1 );
+    // }
+
+    // nextRecord () {
+    //     this.navigateDmRecord ( 1 );
+    // }
+
+    // firstRecord () {
+    //     this.navigateDmRecord ( 0 );
+    // }
+
+    // lastRecord () {
+    //     this.navigateDmRecord( this.domain.dmResults.length );
+    // }
+
+    // navigateDmRecord ( indexMove ) {
+    //     if ( this.domain.dmResults ) {
+    //         if ( indexMove == 0 ) {
+    //             this.selectDMGridRow( 0 );
+    //         } else if ( indexMove >= this.domain.dmResults.length - 1 ) {
+    //             this.selectDMGridRow( this.domain.dmResults.length - 1 );
+    //         } else {
+    //             this.selectDMGridRow( this.domain.currentRecordIndex + indexMove );
+    //         }
+    //     }
+    // }
+
+    // selectDMGridRow ( index ) {
+    //     if ( index > -1 ) {
+    //         // if ( this.domain.getCaRecord() && this.domain.getCaRecord().casn > 0 ) {
+    //         //     this.unlockCa( this.domain.getCaRecord().casn );
+    //         // }
+    //         this.domain.currentRecordIndex = index;
+    //         this.domain.dmData.dmRecord = this.domain.dmResults[this.domain.currentRecordIndex];
+    //         this.listGridSelect(this.domain.dmData.dmRecord);
+    //     }
+    // }
+
+    listGridSelect(rowData) {
+        $log.info('listGridSelect', rowData);
+        if (rowData) {
+
+            self = this;
+            this.domain.currentDmRecordIndex = this.domain.dmResults.indexOf(rowData);
+            this.domain.selectedListRow = this.domain.dmResults[this.domain.currentDmRecordIndex];
+            self.domain.setSelectedListRow(rowData);
+            this.Scope.$broadcast("Selected_Row_Changed");
+            self.domain.clearDmData();
+
+            let request = {
+                "dmsn": rowData.dmsn,
+                "rowBu": rowData.businessUnit,
+                "businessUnit": self.userData.businessUnit,
+            };
+            this.dataService.getDmRecord(request)
+                .then(data => {
+                    if (!data.message || data.messageType === 'INFO') {
+                        self.domain.setDmData(data.data);
+                        // super.setHeaderInfo(data.data.chRecord, this.parentScope);
+                        // this.domain.setChType(data.data.chRecord.chType);
+                        // if (navigateToPage) {
+                        //     self.navigateToIdentificationTab(rowData);
+                        // }
+                        console.log(self.domain.dmData)
+                    }
+                });
+        }
+    }
+
    
 }
 
