@@ -1,4 +1,4 @@
-// LINT_TAG D69C0F6A34338E5B6D5ECF898821B906D6F479101099F084A62C9195D0C030DE
+// LINT_TAG DA2326D1FCCF3FAC2A031C37C71D4156132D49932753D8D664CB09E6941D457E
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -986,6 +986,9 @@ class DmParentDocumentController extends dmEvaluationController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.dmTreeGridList = data.data.documentFamilyTreeView;
+                    if(this.dmTreeGridList.length > 0){
+                        this.parentDmNumber = this.dmTreeGridList[0].dmsn;
+                    }
                     this.dmNodeView = data.data.documentFamilyNodeView;
                     this.treeListOptions = this.getTreeListGridConfig();
                     let nodeView = new NodeViewController();
@@ -998,7 +1001,7 @@ class DmParentDocumentController extends dmEvaluationController {
 
     getTreeListGridConfig(){
         let gridConfig = new TreeListController().getGridDefaultConfig();
-        gridConfig['columns'] = this.dmParentDocumentService.getIndentureGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.getIndentureGridColumns(this.vari[0]);
         gridConfig['height'] = 550
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
@@ -1010,47 +1013,23 @@ class DmParentDocumentController extends dmEvaluationController {
         gridConfig['showRowLines'] = true;    
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
-            // this.traceableIndenturedListsData(e.selectedRowsData[0]);
-            // this.traceableconfigurationdomain.manageIndenturedSelectedRow = e.selectedRowsData[0]
             
+        }
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+            }
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            
+            let dmsn = e.data.dmsn;
+            this.parentDmNumber = dmsn;
         }
 
         return gridConfig;   
     }
-
-    // traceableIndenturedListsData(data){
-    //     let params = [];
-    //     if(data.ulsn){
-    //        params = {
-    //             ulsn: data.ulsn,
-    //             businessUnit: this.userData.businessUnit
-    //         } 
-    //     }else{
-    //         params = {
-    //             llPartNumber: data.llPartNumber,
-    //             llSerialNumber: data.llSerialNumber,
-    //             lotCode: data.lotCode,
-    //             heatCode: data.heatCode,
-    //             dateCode: data.dateCode,
-    //             businessUnit: data.businessUnit,
-    //         }
-    //     }
-        
-    //     this.tcManageIndentureService.getTraceableIndenturedLists(params)
-    //     .then(result => {
-    //         if (result.message) {
-    //             this.warningMessage = result.message;
-    //             angular.element('#warningMessageTcDetail').modal('show');
-    //         } else {
-    //             this.traceableconfigurationdomain.manageIndenturedListsData = result;
-    //             this.scope.$broadcast('tcManageIndentureRowChange');
-    //         }
-    //     });
-    // }
 
     generateNc(){
 
@@ -1079,6 +1058,88 @@ class DmParentDocumentController extends dmEvaluationController {
         ];
         return columns;
     }
+
+    getIndentureGridColumns(lang){
+        let columns = [
+            {
+                dataField: "dmsn",
+                caption: lang.DOC_NUM,
+                alignment: "center",
+            },
+            {
+                dataField: "docRev",
+                caption: lang.DM_REVISION,
+                alignment: "center",
+                "cellTemplate": function ( container, options ) {
+                    if ( options.data.docSuperseded == 'T' ) {
+                        container.addClass( 'tip-yellow-background' );
+                    }else if(options.data.dmStatus == 'OBS'){
+                        container.addClass( 'tip-red-background' );
+                    } 
+                    container[0].innerText = options.data.docRev ? options.data.docRev : "";
+                },
+            },
+            {
+                dataField: "dmStatus",
+                caption: lang.DOC_STATUS,
+                alignment: "center",
+            },
+            {
+                dataField: "docTitle",
+                caption: lang.DOC_TITLE,
+                alignment: "center",
+            },
+            {
+                dataField: "filename",
+                caption: lang.DOCUMENT,
+                alignment: "center",
+            },
+            {
+                dataField: "ownedByParent",
+                caption: lang.OWNED_BY_PARENT,
+                alignment: "center",
+            },
+            {
+                dataField: "docSuperseded",
+                caption: lang.DOC_SUPERESED,
+                alignment: "center",
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.docSuperseded == 'T' || data.docSuperseded == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                dataField: "documentRevision",
+                caption: lang.DOCUMENT_REVISION,
+                alignment: "center",
+            },
+            {
+                dataField: "dmCategory",
+                caption: lang.DM_CATEGORY_CODE,
+                alignment: "center",
+            },
+            {
+                dataField: "dmTypeCode",
+                caption: lang.DM_TYPE_CODE,
+                alignment: "center",
+            },
+            {
+                dataField: "dmReferenceDoc",
+                caption: lang.REFERENCE_DOCUMENT,
+                alignment: "center",
+            },
+            {
+                dataField: "documentIdentifier",
+                caption: lang.IDENTIFIER,
+                alignment: "center",
+            }
+        ]
+        return columns;
+    }
+
+
+}
 
     loadUILayout(dmType) {
         //dm does not have type so default to 1 always get the latest config
@@ -1131,6 +1192,35 @@ class DmParentDocumentController extends dmEvaluationController {
             this.enableDisableFields();
             this.drawAsterisks();
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             // if(this.$state.current.name.includes('amtypeuiconfig')){
             //     this.enableDisableTypeFields();
             // }
@@ -1140,7 +1230,6 @@ class DmParentDocumentController extends dmEvaluationController {
                 self.dataChanged = false;
             }, 250);
         });
-}
 
     assingViewDataSources(criticalView, projectView, classificationView, linkView, nonconfomView, adminDrawerView) {
         this.assignUILayoutDataSources(criticalView);

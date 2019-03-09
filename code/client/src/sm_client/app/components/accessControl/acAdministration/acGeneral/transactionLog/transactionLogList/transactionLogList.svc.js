@@ -1,4 +1,4 @@
-// LINT_TAG 3F8864553E6D234A277B6F7A8FF14DB71A9420FEAA0758F22F96A1C6CB5B0481
+// LINT_TAG C059DD94B459CF32A14EEA25DC873488DA47CEC7E97DF4F937B850F2539947B2
 'use strict';
 import $log from 'hlog';
 
@@ -7,8 +7,13 @@ class transactionLogListService {
         this.dataService = dataService;
     }
 
-    getSecurityGroupListGridColumns(lang) {
+    getTransactionLogListGridColumns(lang) {
         let columns = [
+            {
+                alignment: 'center',
+                dataField: 'transactDate',
+                caption: lang.TRANSACT_DATE
+            },
             {
                 alignment: 'center',
                 dataField: 'loginId',
@@ -16,8 +21,23 @@ class transactionLogListService {
             },
             {
                 alignment: 'center',
+                dataField: 'userType',
+                caption: lang.USER_TYPE
+            },
+            {
+                alignment: 'center',
                 dataField: 'transactId',
                 caption: lang.TRANSACT_ID
+            },
+            {
+                alignment: 'center',
+                dataField: 'operation',
+                caption: lang.OPERATION,
+                calculateCellValue: function (data) {
+                    let cellpos = (data.operation.lastIndexOf("."));
+                    let cellvalue = (cellpos > 0) ? data.operation.substring(cellpos+1, data.operation.length): "";
+                    return cellvalue;
+                }
             },
             {
                 alignment: 'center',
@@ -29,31 +49,16 @@ class transactionLogListService {
                 dataField: 'response',
                 caption: lang.RESPONSE
             },
-            {
-                alignment: 'center',
-                dataField: 'operation',
-                caption: lang.OPERATION
-            },
-            {
-                alignment: 'center',
-                dataField: 'userType',
-                caption: lang.USER_TYPE
-            },
-            {
-                alignment: 'center',
-                dataField: 'sourceKey',
-                caption: lang.SOURCE_KEY
-            },
-            {
-                alignment: 'center',
-                dataField: 'transactDate',
-                caption: lang.TRANSACT_DATE
-            },
-            {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            }
+            // // {
+            // //     alignment: 'center',
+            // //     dataField: 'sourceKey',
+            // //     caption: lang.SOURCE_KEY
+            // // },
+            // {
+            //     alignment: 'center',
+            //     dataField: 'businessUnit',
+            //     caption: lang.BUSINESS_UNIT
+            // }
         ];
         return columns;
     }
