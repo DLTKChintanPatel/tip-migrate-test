@@ -17,6 +17,8 @@ import com.tiptech.tipqaservices.dto.SerialReworkScrapResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialScrapRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialScrapResponseDTO;
 import com.tiptech.tipqaservices.dto.SnParamsHistListResponseDTO;
+import com.tiptech.tipqaservices.dto.SnProcReportTypeListDTO;
+import com.tiptech.tipqaservices.dto.SnProcReportTypeSaveUpdateDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverResponseDTO;
@@ -277,5 +279,32 @@ public class TestInspectController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "sn/getSnProcReportTypeList", method = RequestMethod.PUT)
+    public @ResponseBody
+    SnProcReportTypeListDTO getSnProcReportTypeList() {
+        SnProcReportTypeListDTO response = null;
+        try {
+               response = testInspectService.getSnRptTypeList();
+        } catch (Exception e) {
+            response = new SnProcReportTypeListDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 
+    @RequestMapping(value = "sn/saveUpdateDelSnProcRptType", method = RequestMethod.PUT)
+    public @ResponseBody
+    SnProcReportTypeSaveUpdateDeleteRequestDTO getViewDpmResultsQueryResult(@RequestBody SnProcReportTypeSaveUpdateDeleteRequestDTO request) {
+        SnProcReportTypeSaveUpdateDeleteRequestDTO response = null;
+        try {
+            response = testInspectService.saveUpdateDeleteSnProcRptType(request);
+        } catch (Exception e) {
+            response = new SnProcReportTypeSaveUpdateDeleteRequestDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }
