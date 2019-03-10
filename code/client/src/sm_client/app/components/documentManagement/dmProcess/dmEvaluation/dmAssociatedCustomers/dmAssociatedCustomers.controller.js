@@ -1,4 +1,4 @@
-// LINT_TAG CC6060292A7AD96A15E974C03A07F80FE4F337A9CC491EE881F1DF5C62A934C6
+// LINT_TAG 25E4AF6AD1D1F637841FD0FE0D767FF373945F1FCC64869D4AB7997F420C9F39
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -48,7 +48,7 @@ class DmAssociatedCustomersController extends dmEvaluationController {
     //     this.gridConfig = this.getGridConfig();
     //     if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
     //         let params = {
-    //             dmDocumentPk: this.domain.documentBean.dmDocumentPk,
+    //             dmDocumentPk: this.domain.dmData.dmRecord.dmDocumentPk,
     //             //businessUnit: this.userData.businessUnit
     //         }
 
@@ -301,7 +301,7 @@ class DmAssociatedCustomersController extends dmEvaluationController {
         }
         if(dataToSave.length>0){
             let params = {
-                dmDocumentPk:this.domain.documentBean.dmDocumentPk,
+                dmDocumentPk:this.domain.dmData.dmRecord.dmDocumentPk,
                 dmCustomerRelList:angular.copy(dataToSave)
             };
             if(params.dmDocumentPk>0){
@@ -344,7 +344,7 @@ class DmAssociatedCustomersController extends dmEvaluationController {
     deleteRelation() {
         let params = {
             GDmCustomerRelPk:0,
-                dmDocumentPk:this.domain.documentBean.dmDocumentP,
+                dmDocumentPk:this.domain.dmData.dmRecord.dmDocumentP,
                 customerPk:this.gridData[this.selectedrelationIndex].customerPk,
                 siteId:this.gridData[this.selectedRelationIndex].siteId,
                 businessUnit:this.userData.businessUnit,

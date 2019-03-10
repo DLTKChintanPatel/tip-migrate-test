@@ -1,4 +1,4 @@
-// LINT_TAG 3878C56A2933A06A8097C0DD3EF190B47694C8FD0A4C60820401E978A13D40BA
+// LINT_TAG B3768A68720DFD0426EE11562AA9F334C29B9364C82F7AE1F92755F3731777D5
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -126,8 +126,8 @@ class ChIdentificationController extends ComplaintHandlingController {
             $('#' + self.focusId).focus();
         });
 
-        var displayAdminPane = false
-        this.handleAdminUIPaneOpenClose("ChIdentificationParentId", displayAdminPane)
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("ChIdentificationParentId", displayAdminPane);
     }
 
     activate() {
@@ -330,7 +330,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             }
         };
 
-        if (this.userData.isWebAdmin == false) {
+        if (!this.userData.isWebAdmin || !this.isFromChUIConfig) {
             this.sortableOptionsCHDrawer = {
                 "disabled": true,
             };

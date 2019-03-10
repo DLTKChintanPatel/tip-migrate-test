@@ -1,4 +1,4 @@
-// LINT_TAG 282AA4D8BBA0D25DE76ABE78A6F98394A2B58737E8BB6F92BF004BF34B018560
+// LINT_TAG 9458D79F92CB9E899929424BCEE01D486B3DBFA36CB1232FB80DEF06FF2ED044
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,6 +9,7 @@ import * as dx from 'DevExpress';
 import Grid from '../../../../grid/grid';
 import dmParentDocumentComponent from './dmParentDocument.component';
 import dmParentDocumentService from './dmParentDocument.svc';
+import TipAdminUIDrawer from '../../../../common/adminUiDrawer/adminUiDrawer';
 import PartNumberFindForm from '../../../../common/partNumberFindForm/partNumberFindForm';
 import CustomerFindForm from '../../../../common/customerFindForm/customerFindForm';
 import SupplierFindForm from '../../../../common/supplierFindForm/supplierFindForm';
@@ -24,7 +25,7 @@ import  ProductSubGroupFindForm  from '../../../../common/productSubGroupFindFor
 import  openkeywordFindForm  from '../../../../common/keywordFindForm/keywordFindForm';
 import  LocationFindForm from '../../../../common/locationFindForm/locationFindForm';
 let dmParentDocument = angular.module('dmparentdocument', [
-    'ui.router','dx','ngSanitize','app.common', 'grid','partnumberfindform', 'customerfindform', 'supplierfindform', 'projectfindform', 'contractfindform', 'programfindform',
+    'ui.router','dx','ngSanitize','app.common', 'grid','partnumberfindform', 'adminuidrawer', 'tipqauicomponent', 'customerfindform', 'supplierfindform', 'projectfindform', 'contractfindform', 'programfindform',
      ,FactoryFindForm.name, DepartmentFindForm.name, loginidfindform.name, opendmcategoryFindForm.name, openkeywordFindForm.name, ProductGroupFindForm.name, ProductSubGroupFindForm.name, LocationFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

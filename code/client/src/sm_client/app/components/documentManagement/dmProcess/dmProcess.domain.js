@@ -1,4 +1,4 @@
-// LINT_TAG 40B4E34EB154714DA6105B0357EF43C5ACB59BBF5E21BA191F18186D84F69E28
+// LINT_TAG EA4BBFA171926DC15DD4EE72EAF2187000B6D31009A71DDC548A2B870350CB8C
 'use strict';
 import $log from 'hlog';
 
@@ -68,6 +68,8 @@ class DmProcessDomain {
             "docLinkActive": "F",
             "docRev": dmType.docRev,
             "docSuperseded": "F",
+            "docTitle": dmType.docTitle,
+            "filename": filename,
             "isApprovalAttachmentRevised": "F",
             "isApprovalTextRevised": "F",
             "isFillInTemplate": "F",
