@@ -4,19 +4,19 @@
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].VALIDATION_CODES}}">{{vm.vari[0].VALIDATION_CODES}}</legend>
                 <div class="row margin-btn-rows">
-                    <div class="col-md-6 col-sm-12 col-xs-12 ">
+                    <div class="col-md-5 col-sm-12 col-xs-12 ">
                         <label ng-attr-title="{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}">{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}</label>
                         <label ng-attr-title="{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}">{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}</label>
                         <label ng-attr-title="{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}">{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}</label>
                         <label ng-attr-title="{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}">{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}</label>
                         <label ng-attr-title="{{vm.vari[0].D_TO_DISABLE_USE_OF_THE_FIELD}}">{{vm.vari[0].D_TO_DISABLE_USE_OF_THE_FIELD}}</label>
                     </div>
-                    <div class="col-md-6 col-sm-12 col-xs-12 ">
+                    <div class="col-md-7 col-sm-12 col-xs-12">
                        <div class="row margin-btn-rows">
                             <div class="col-md-6">
                                 <label>{{ vm.vari[0].PART_NUMBER }}</label>
                             </div>
-                            <div class="col-md-5">
+                            <div class="col-md-4">
                                 <select class="form-control" ng-model="vm.domain.selectedListRow.pnValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                                     <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                 </select>
@@ -26,7 +26,7 @@
                             <div class="col-md-6">
                                 <label>{{ vm.vari[0].WORK_ORDER }}</label>
                             </div>
-                            <div class="col-md-5">
+                            <div class="col-md-4">
                                 <select class="form-control" ng-model="vm.domain.selectedListRow.woValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                                     <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                 </select>
@@ -36,7 +36,7 @@
                             <div class="col-md-6">
                                 <label>{{ vm.vari[0].DEFECT_CODE }}</label>
                             </div>
-                            <div class="col-md-5">
+                            <div class="col-md-4">
                                 <select class="form-control" ng-model="vm.domain.selectedListRow.defectValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                                     <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                 </select>
@@ -46,7 +46,7 @@
                             <div class="col-md-6">
                                 <label>{{ vm.vari[0].OPERATOR }}</label>
                             </div>
-                            <div class="col-md-5">
+                            <div class="col-md-4">
                                 <select class="form-control" ng-model="vm.domain.selectedListRow.employeeValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                                     <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                 </select>
@@ -56,7 +56,7 @@
                             <div class="col-md-6">
                                 <label>{{ vm.vari[0].OPERATION_CODE }}</label>
                             </div>
-                            <div class="col-md-5">
+                            <div class="col-md-4">
                                 <select class="form-control" ng-model="vm.domain.selectedListRow.operationValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                                     <option ng-repeat="select in ['O','L','V']" value="{{select}}">{{select}}</option>
                                 </select>
@@ -66,7 +66,7 @@
                             <div class="col-md-6">
                                 <label>{{ vm.vari[0].WORK_CENTER }}</label>
                             </div>
-                            <div class="col-md-5">
+                            <div class="col-md-4">
                                 <select class="form-control" ng-model="vm.domain.selectedListRow.workCenterValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                                     <option ng-repeat="select in ['O','L','V','N','D']" value="{{select}}">{{select}}</option>
                                 </select>
@@ -76,7 +76,7 @@
                             <div class="col-md-6">
                                 <label>{{ vm.vari[0].PHANTOM_NEXT_ASSEMBLY }}</label>
                             </div>
-                            <div class="col-md-5">
+                            <div class="col-md-4">
                                 <select class="form-control" ng-model="vm.domain.selectedListRow.validatePhantomNextAssembly" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                                     <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                 </select>
@@ -86,26 +86,26 @@
                             <div class="col-md-6">
                                 <label>{{ vm.vari[0].CONTACT }}</label>
                             </div>
-                            <div class="col-md-5">
+                            <div class="col-md-4">
                                 <select class="form-control" ng-model="vm.domain.selectedListRow.contractValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                                     <option ng-repeat="select in ['O','L','V','N','D']" value="{{select}}">{{select}}</option>
                                 </select>
                             </div>
-                            <div class="col-md-1">
-                                <input type="checkbox" ng-model="vm.domain.selectedListRow.lockContractFld" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
+                            <div class="col-md-2">
+                               <label>{{vm.vari[0].LOCK}}</label> <input type="checkbox" ng-model="vm.domain.selectedListRow.lockContractFld" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-6">
                                 <label>{{ vm.vari[0].PROJECT }}</label>
                             </div>
-                            <div class="col-md-5">
+                            <div class="col-md-4">
                                 <select class="form-control" ng-model="vm.domain.selectedListRow.projectValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                                     <option ng-repeat="select in ['O','L','V','N','D']" value="{{select}}">{{select}}</option>
                                 </select>
                             </div>
-                            <div class="col-md-1">
-                                <input type="checkbox" ng-model="vm.domain.selectedListRow.lockProjectFld" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
+                            <div class="col-md-2">
+                                <label>{{vm.vari[0].LOCK}}</label><input type="checkbox" ng-model="vm.domain.selectedListRow.lockProjectFld" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                             </div>
                         </div>
                     </div>
@@ -411,6 +411,16 @@
                                         </div>
                                         <div class="col-md-3 col-sm-4 col-xs-2 ">
                                             <input type="checkbox" ng-model="vm.domain.selectedListRow.allowSuppressExtParts" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">     
+                                        </div>
+                                    </div>
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-9 col-sm-8 col-xs-10">
+                                            <label style="float:right">{{vm.vari[0].ALLOW_MORE_SERIAL_NUMBER_ASSIGNMENTS_THAN_WO_QTY}}</label>
+                                        </div>
+                                        <div class="col-md-3 col-sm-4 col-xs-2 ">
+                                            <select class="form-control" ng-model="vm.domain.selectedListRow.snGtrThanWoQty" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
+                                                <option ng-repeat="select in ['N','P','M']" value="{{select}}">{{select}}</option>
+                                            </select>       
                                         </div>
                                     </div>
                                 </fieldset>
