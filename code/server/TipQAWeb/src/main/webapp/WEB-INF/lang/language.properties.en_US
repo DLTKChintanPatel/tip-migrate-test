@@ -9656,3 +9656,4 @@ PLEASE_SELECT_ONE_OR_MORE_RECORDS = Please select one or more records
 SEL_CA_TYPE = Select CA Type
 DM_PROPERTIES = DM Properties
 DOCUMENT_CLASSIFICATION = Document Classification
+PLEASE_ENTER_VALID_DM_TYPE = Please enter valid DM Type value. The DMType has to be atleast two characters long.
