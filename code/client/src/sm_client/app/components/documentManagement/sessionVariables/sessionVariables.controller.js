@@ -1,13 +1,14 @@
-// LINT_TAG 9FF693F0BF6CB478FE9C4EFF75C0D959ECF74DBCAEC2374BEDDCB8D872B1F7C9
+// LINT_TAG F82C8318EF5CAE67C14D7296BAD7C864950CB972A346E9DAEF33DF24B0174F8D
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
 import { openDmTypeFindForm } from '../../common/dmTypeFindForm/dmTypeFindForm.controller.js';
 
 class SessionVariablesController extends documentManagementController {
-    constructor(sessionVariablesService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
+    constructor(sessionVariablesService, dataService, $state, documentManagementdomain, $stateParams, $q, $scope, $compile, $location, $timeout, dmprocessdomain) {
         super('sessionVariables', dataService, documentManagementdomain, sessionVariablesService, $state, $stateParams, $q, $scope, $compile, $timeout, $location);
         this.scope = $scope;
+        this.domain = dmprocessdomain;
         this.location = $location;
         this.$state = $state;
         this.sessionVariablesService = sessionVariablesService;

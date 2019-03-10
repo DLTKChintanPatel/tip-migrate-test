@@ -1,0 +1,79 @@
+<div id="general" class=" white-bk" style="padding:20px">
+    <div class="row margin-btn-rows">   
+        <div class="col-md-2 col-sm-6">
+            <label>{{ vm.vari[0].REPORT_SETUP_TYPE}}</label>
+        </div>
+        <div class="col-md-4 col-sm-6">
+            <input type="text" ng-model="vm.domain.selectedListRow.snRptType" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly() || vm.domain.selectedListRow.snDevHistRptPk > 0">
+        </div>
+    </div>
+    <div class="row margin-btn-rows">   
+        <div class="col-md-2 col-sm-6">
+            <label>{{ vm.vari[0].DISPLAY_ORDER}}</label>
+        </div>
+        <div class="col-md-4 col-sm-6">
+            <input type="number" ng-model="vm.domain.selectedListRow.snRptTypeOrder" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()">
+        </div>
+    </div>
+    <div class="row margin-btn-rows">   
+        <div class="col-md-7 col-sm-6">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SN_DEVICE_HISTORY_REPORT}}">{{vm.vari[0].SN_DEVICE_HISTORY_REPORT}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-md-12">
+                        <fieldset class="scheduler-border">
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12">
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.listNc" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()"><label>{{ vm.vari[0].LIST_NC }}</label>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12">
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.listLinkedCa" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()"><label>{{ vm.vari[0].LIST_LINKED_CA }}</label>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12">
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.listRiSummary" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()"><label>{{ vm.vari[0].LIST_RI_SUMMARY }}</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="col-md-6 col-md-12">
+                        <fieldset class="scheduler-border">
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12">
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.listIpSummary" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()"><label>{{ vm.vari[0].LIST_IP_SUMMARY }}</label>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12">
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.listTiSummary" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()"><label>{{ vm.vari[0].LIST_TEST_INPSECTION_SUMMARY }}</label>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12">
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.showDevHistApproval" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()"><label>{{ vm.vari[0].SHOW_DEVICE_HISTORY_APPROVALS }}</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>
+
+<!-- Warning Modal -->
+<div class="modal fade" id="snProcReportTypeGeneralWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1117,6 +1117,7 @@ class DmParentDocumentController extends dmEvaluationController {
 
     dataUpdated() {
         this.domain.saveDataDisable = false;
+        this.domain.dmData.dmRecord.docTitle = this.lookUpUIElementById["1"].dataSource.docTitle;
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -1156,11 +1157,11 @@ class DmParentDocumentController extends dmEvaluationController {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             self.updateDMType(self);
-                        }
+            }
                         return i.id;
                     })
                     this.receiving = false;
-                }
+        }
             }
         }
         this.sortableOptionsProjectView = {
@@ -1182,11 +1183,11 @@ class DmParentDocumentController extends dmEvaluationController {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             self.updateDMType(self);
-                        }
+            }
                         return i.id;
                     })
                     this.receiving = false;
-                }
+        }
             }
         }
         this.sortableOptionsClassificationView = {
@@ -1208,11 +1209,11 @@ class DmParentDocumentController extends dmEvaluationController {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             self.updateDMType(self);
-                        }
+            }
                         return i.id;
                     })
                     this.receiving = false;
-                }
+        }
             }
         }
         this.sortableOptionsLinkView = {
@@ -1234,11 +1235,11 @@ class DmParentDocumentController extends dmEvaluationController {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             self.updateDMType(self);
-                        }
+            }
                         return i.id;
                     })
                     this.receiving = false;
-                }
+        }
             }
         }
         this.sortableOptionsNonconformView = {
@@ -1260,11 +1261,11 @@ class DmParentDocumentController extends dmEvaluationController {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             self.updateDMType(self);
-                        }
+            }
                         return i.id;
                     })
                     this.receiving = false;
-                }
+        }
             }
         }
 		//Disable drag and drop when user not webAdmin
@@ -1507,7 +1508,7 @@ class DmParentDocumentController extends dmEvaluationController {
             this.setElementState("19", this.domain.dmData.dmType.lockContractFld, this.domain.dmData.dmType.contractValidate, "F");
             this.setElementState("20", this.domain.dmData.dmType.lockPriorityFld, this.domain.dmData.dmType.priorityValidate, "F");
             this.setElementState("25", "F", this.domain.dmData.dmType.categoryValidate, "F");
-     }
+            }
 
     drawAsterisks(){
         if(this.domain.dmData && this.domain.dmData.dmType && !this.isFromUIConfiguration){

@@ -6674,6 +6674,14 @@ class DataService {
         return this.doPut('sn/updateSnSetup', params); 
     }
 
+    // SN Process Report Type
+    getSnProcReportTypeList(){
+        return this.doPut('sn/getSnProcReportTypeList');
+    }
+
+    saveUpdateDelSnProcRptType(params){
+        return this.doPut('sn/saveUpdateDelSnProcRptType', params); 
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

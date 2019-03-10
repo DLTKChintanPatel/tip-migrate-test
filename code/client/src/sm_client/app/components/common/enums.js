@@ -152,6 +152,8 @@ class Enums {
         this.VIEW_DPM_RESULTS_IP_RECORD_LIST_GENERIC_NAME = 'viewDpmResultsIpRecordGenericName';
         this.SN_SETUP_LIST_GRID_CONTAINER = "snSetupListGridContainer";
         this.SN_SETUP_LIST_GRID_GENERIC_NAME = "snSetupListGridGenericName";
+        this.SN_PROC_REPORT_TYPE_LIST_GRID_CONTAINER = "snProcReportTypeListGridContainer";
+        this.SN_PROC_REPORT_TYPE_LIST_GENERIC_NAME = "snProcReportTypeListGenericName";
 
         this.GT_TOOL_USAGE_LIST_GRID_CONTAINER = 'gtToolUsageListGridContainer';
         this.GT_TOOL_USAGE_LIST_GENERIC_NAME = 'gtToolUsageList';

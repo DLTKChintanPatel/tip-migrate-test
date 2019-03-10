@@ -120,6 +120,7 @@ class SnParamsHistListController extends SnParamsController {
         gridConfig.scrolling = {
             "mode": "virtual"
         };
+        gridConfig.headerFilter = { "visible": false }
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {

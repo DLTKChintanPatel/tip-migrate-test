@@ -80,7 +80,7 @@ class SnParamsController extends ComponentController {
         this.domain.dataChanged = true
         this.domain.saveDataDisable = false;
         this.domain.recordNotEditing = false;
-        this.snParamsScope.$broadcast('RECORD_EDITABLE_NON_EDITABLE');
+        this.snParamsScope.$broadcast('RECORD_EDITABLE');
     }
 
     cancelEdit(){
