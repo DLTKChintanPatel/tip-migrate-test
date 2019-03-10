@@ -1,4 +1,4 @@
-// LINT_TAG 37A1A21ED90134EE5BD490F86DBC35F6150F96CDFD11D463DA993066E62461B
+// LINT_TAG F6F144BA56F2094F8852C91AD591D9D6FB03087DCF507CF00A84763D8E4EAAF9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3329,7 +3329,7 @@ public class NonconformanceService {
             case WA:
                 
                 response = checkForApprovalGrp(nonconformObj, acIdsBumObj, response, ncTypeHistObj, req);
-                if(response.getApprovalGroups() != null || req.isIsCreateApprovalGroup() || (!isNullorEmpty(req.getNcWhoResp()) && !req.isIsCreateApprovalGroup())){
+                if(response.getApprovalGroups() != null || req.isIsCreateApprovalGroup() || (!isNullorEmpty(req.getNcWhoResp()) && !isNullorEmpty(req.getApprGroup()) )){
                     nonconformObj = processNcToWA(nonconformObj, acIdsBumObj, response, ncTypeHistObj, response.getApprovalGroups(), req);
                 }else{
                     doSave = false;
@@ -3578,18 +3578,19 @@ public class NonconformanceService {
                 if ((!isNull(approvalGroups) && !approvalGroups.isEmpty()) || !programLogins.isEmpty() || !projectLogins.isEmpty() || !isNullorEmpty(req.getNcWhoResp())) {
                     boolean found = false;
                     long lastAsmntOrder = 1;
-                    if(!isNullorEmpty(req.getNcWhoResp())) {
+                    if(!isNullorEmpty(req.getNcWhoResp()) && !isNullorEmpty(req.getApprGroup())) {
                         reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, req.getNcWhoResp());
                         found = true;
-                        if(!isNullorEmpty(req.getApprGroup())){
-                            NcAppr ncAppr = new NcAppr();
-                            ncAppr.setNcsn(aNonconformance.getNcsn());
-                            ncAppr.setPresp(req.getApprGroup());
-                            ncAppr.setRevision(aNonconformance.getNcRev());
-                            ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
-                            ncAppr.setAsmntOrder(++lastAsmntOrder);
-                            nonconformanceDAO.saveNcAppr(ncAppr);
-                        }
+                        //I dont think this is needed we just needed to make sure we were reassigning to the right person
+//                        if(!isNullorEmpty(req.getApprGroup())){
+//                            NcAppr ncAppr = new NcAppr();
+//                            ncAppr.setNcsn(aNonconformance.getNcsn());
+//                            ncAppr.setPresp(req.getApprGroup());
+//                            ncAppr.setRevision(aNonconformance.getNcRev());
+//                            ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
+//                            ncAppr.setAsmntOrder(++lastAsmntOrder);
+//                            nonconformanceDAO.saveNcAppr(ncAppr);
+//                        }
                     }
                     if (!isNull(approvalGroups)) {
                         for (int i = 0; i < approvalGroups.size(); i++) {
@@ -4811,10 +4812,12 @@ public class NonconformanceService {
                             ncTypeHistObj.getAutoAssignBuyerWa(), ncTypeHistObj.getAutoAssignPlannerWa(),
                             "");
                             if (isNullorEmpty(approvalGroup)) {
-                                approvalGroup = "";
-                                if(approvalGroupCheck.getApprovalGroups() != null && approvalGroupCheck.getApprovalGroups().size() > 0) {
-                                    approvalGroup = approvalGroupCheck.getApprovalGroups().get(0).getApprovalGroup();
-                                }
+                               approvalGroup = "";
+                               if(approvalGroupCheck != null 
+                                       && approvalGroupCheck.getApprovalGroups() != null
+                                       && approvalGroupCheck.getApprovalGroups().size() > 0) {
+                                   approvalGroup = approvalGroupCheck.getApprovalGroups().get(0).getApprovalGroup();
+                               }
                             }
                 break;
             case WCL:

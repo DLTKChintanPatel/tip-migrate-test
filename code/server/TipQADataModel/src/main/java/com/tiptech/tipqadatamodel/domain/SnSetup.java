@@ -1,8 +1,12 @@
-// LINT_TAG D4D86DDDA0E9DB5FA06CB75A25B8E3014CB4550E5DE7A1F771412CE90BD51B33
+// LINT_TAG 29A9F7064DCC2FEF490D0E2187007F1D726ADA807A4324085672F37143326060
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -13,6 +17,8 @@ public class SnSetup  extends DomainBase {
 
      private long snSetupPk;
      private long snsetupSn;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date revisionDate;
      private String revisedBy;
      private String snValidate;
@@ -145,6 +151,10 @@ public class SnSetup  extends DomainBase {
 //     private String showSerialSntestInspFail; //showAllSerializedSnTestInspectionFailuresAsException;
      private String prvntDevApprIncompWoRoute; //prvntDeviceApprIncompleteWoRoutingInspOps;
      private String evalLlLotCodeAsWo;
+     
+     private String isActive = "F";
+     private String commentsText;
+     private String isCommentRevised;
 
     public SnSetup() {
     }
@@ -1453,6 +1463,30 @@ public class SnSetup  extends DomainBase {
 
     public void setPrvntDevApprIncompWoRoute(String prvntDevApprIncompWoRoute) {
         this.prvntDevApprIncompWoRoute = prvntDevApprIncompWoRoute;
+    }
+
+    public String getIsActive() {
+        return isActive;
+    }
+
+    public void setIsActive(String isActive) {
+        this.isActive = isActive;
+    }
+
+    public String getCommentsText() {
+        return commentsText;
+    }
+
+    public void setCommentsText(String commentsText) {
+        this.commentsText = commentsText;
+    }
+
+    public String getIsCommentRevised() {
+        return isCommentRevised;
+    }
+
+    public void setIsCommentRevised(String isCommentRevised) {
+        this.isCommentRevised = isCommentRevised;
     }
     
     

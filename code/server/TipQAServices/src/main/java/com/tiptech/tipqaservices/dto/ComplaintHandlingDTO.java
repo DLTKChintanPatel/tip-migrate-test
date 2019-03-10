@@ -1,4 +1,4 @@
-// LINT_TAG 7CCA08110708DE7EDBCE8DAFB94D29E1495BF1B2A6273B35102E7CFDE8F8D44B
+// LINT_TAG C7E2CC5681323373161554D6180E2062F68411590BA90DF3FD1FD50810480A37
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,8 @@ import com.tiptech.tipqadatamodel.domain.ChPwadmin;
 import com.tiptech.tipqadatamodel.domain.ChSerialMaster;
 import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.ChType;
+import com.tiptech.tipqadatamodel.domain.GCaCode;
+import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -47,6 +49,8 @@ public class ComplaintHandlingDTO extends BaseDTO {
     private List<ChCostWorkType> chCostWorkType;    
     private List<ChEventLocation> eventLocations;
     private List<GFracasIdentifier> gFracasIdentifierList;
+    private List<GCaCode> correctiveActionCodes;
+    private List<GCauseCodes> causeCodes;
     private boolean validateOnly;
     private boolean userAcceptedAllWarnings;
     private boolean recordAlreadyLocked;
@@ -235,6 +239,22 @@ public class ComplaintHandlingDTO extends BaseDTO {
 
     public void setEventLocations(List<ChEventLocation> eventLocations) {
         this.eventLocations = eventLocations;
+    }
+
+    public List<GCaCode> getCorrectiveActionCodes() {
+        return correctiveActionCodes;
+    }
+
+    public void setCorrectiveActionCodes(List<GCaCode> correctiveActionCodes) {
+        this.correctiveActionCodes = correctiveActionCodes;
+    }
+
+    public List<GCauseCodes> getCauseCodes() {
+        return causeCodes;
+    }
+
+    public void setCauseCodes(List<GCauseCodes> causeCodes) {
+        this.causeCodes = causeCodes;
     }
 
 }
