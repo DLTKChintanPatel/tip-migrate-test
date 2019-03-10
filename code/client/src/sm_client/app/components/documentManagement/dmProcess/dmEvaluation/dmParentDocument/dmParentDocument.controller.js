@@ -1,4 +1,4 @@
-// LINT_TAG 272E53AF627A3B857E565ADA7BB1329796D1E44D1429AC0548A9B082ED2F0FEF
+// LINT_TAG A0C4371A503BFA6E202A752A4140202094DE5B891C2C773364B5E0751272C6D9
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1117,6 +1117,7 @@ class DmParentDocumentController extends dmEvaluationController {
 
     dataUpdated() {
         this.domain.saveDataDisable = false;
+        this.domain.dmData.dmRecord.docTitle = this.lookUpUIElementById["1"].dataSource.docTitle;
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
