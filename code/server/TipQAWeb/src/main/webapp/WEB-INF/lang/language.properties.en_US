@@ -2051,6 +2051,7 @@ PLEASE_ENTER_VALID_CRITERIA = Please enter a valid Common Criteria Code
 PLEASE_ENTER_VALID_OPERATION = Please enter a valid Operation Code.
 PLEASE_SELECT_AM_TYPE = Please Select Am Type
 PLEASE_SELECT_AN_NC_TYPE = Please Select an NC Type
+PLEASE_SELECT_AN_DM_TYPE = Please Select a DM Type
 PLEASE_SELECT_CURRENT_BOM_PART_REVISION = Please select the correct BOM Part Revision from the list below.
 PLEASE_SELECT_THE_SERIAL_NUMBERS = Please select the serial numbers.
 PLEASE_SERIALNUM =  Please enter a Serial Number
