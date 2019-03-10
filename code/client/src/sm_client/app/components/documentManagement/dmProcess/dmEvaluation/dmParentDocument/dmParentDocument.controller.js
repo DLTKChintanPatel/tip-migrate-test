@@ -1,4 +1,4 @@
-// LINT_TAG A4A521DC185A012ECFCEF7D4CC90A2A309ABC35038A2326CB4E5F203CC15D592
+// LINT_TAG 49D76CA25C82F8836DEC8A14EDF41D90736301D853EDB4EC180F196B1DAC60A4
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -56,14 +56,14 @@ class DmParentDocumentController extends dmEvaluationController {
             this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
         } else {
             this.isFromUIConfiguration = false;
-            if(this.domain.dmData && this.domain.dmData.dmRecord){
+            if (this.domain.dmData && this.domain.dmData.dmRecord) {
                 this.loadUILayout(this.domain.dmData.dmRecord.dmTypeCode);
             } else {
                 this.defaultScreenSetup();
             }
         }
 
-        
+
 
         $scope.$on('tip:logout', () => {
             $log.info("dmParentDocument tip:logout");
@@ -91,7 +91,7 @@ class DmParentDocumentController extends dmEvaluationController {
             this.process();
         });
 
-        if( self.vari ) {
+        if (self.vari) {
             self.keywordDmGridConfig = self.getKeywordDmGridConfig();
         }
 
@@ -103,28 +103,28 @@ class DmParentDocumentController extends dmEvaluationController {
         this.initUISortingOptions();
         this.loadFracasIdentifier();
         this.loadCommentData(this.domain.dmData.dmRecord);
-        if(this.domain.dmData.keyword) {
+        if (this.domain.dmData.keyword) {
             this.dmDocumentToKeywordList = this.domain.dmData.keyword;
         }
     }
 
     setAccess() {
-        if (this.isFromUIConfiguration) {    
+        if (this.isFromUIConfiguration) {
             this.setScreenViewOnly();
         } else {
-            if(this.userData.menuAccessMap.DMtsEvaluation659.accessType === "E"){
-                if(this.domain.dmData.dmRecord.dmStatus === 'WE'){
+            if (this.userData.menuAccessMap.DMtsEvaluation659.accessType === "E") {
+                if (this.domain.dmData.dmRecord.dmStatus === 'WE') {
                     this.screenIsViewOnly = false;
                 } else {
                     this.screenIsViewOnly = true;
                     this.setScreenViewOnly();
-                } 
+                }
             } else {
                 this.screenIsViewOnly = true;
                 this.setScreenViewOnly();
             }
-        }     
-        
+        }
+
     }
 
     loadFracasIdentifier() {
@@ -151,22 +151,22 @@ class DmParentDocumentController extends dmEvaluationController {
             'dmStatus': this.domain.dmData.dmRecord.dmStatus
         }
         this.dataService.documentProcessToNextStatus(params)
-        .then( data => {
-            $log.info( 'Received: ', data );
-            if ( data.message ) {
-                this.$state.go( 'error', { "data": data.message } );
-            } else {
-                this.domain.setProcessEnabled(true);
-                this.domain.dmData.dmRecord = data.data.dmDocument;
-                if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
-                    this.$state.go("app.documentmanagement.dmapprovals");
-                } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
-                    this.$state.go("app.documentmanagement.dmrelease");
-                } else if (this.domain.dmData.dmRecord.dmStatus === 'REL'){
-                    this.$state.go("app.documentmanagement.dmrelease");
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { "data": data.message });
+                } else {
+                    this.domain.setProcessEnabled(true);
+                    this.domain.dmData.dmRecord = data.data.dmDocument;
+                    if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
+                        this.$state.go("app.documentmanagement.dmapprovals");
+                    } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
+                        this.$state.go("app.documentmanagement.dmrelease");
+                    } else if (this.domain.dmData.dmRecord.dmStatus === 'REL') {
+                        this.$state.go("app.documentmanagement.dmrelease");
+                    }
                 }
-            }
-        });
+            });
     }
 
     setDocumentAsPerDmSetUp() {
@@ -238,40 +238,40 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     programFindFormGridClickOK(selectedRow) {
-        angular.element( '#programQuery' ).modal( 'hide' );
+        angular.element('#programQuery').modal('hide');
         this.domain.dmData.dmRecord.programCode = selectedRow[0].programCode;
         this.recordEdited();
     }
 
     openLocationForm() {
-        angular.element( '#locationQuery' ).modal( 'show' );
-        openLocationFindForm( this, null ); // Need to discuss for this param//enums.MODULE_NAME_NC
+        angular.element('#locationQuery').modal('show');
+        openLocationFindForm(this, null); // Need to discuss for this param//enums.MODULE_NAME_NC
     }
 
     locationFindFormGridClickOK(selectedRow) {
         this.domain.dmData.dmRecord.location = selectedRow[0].locateCode;
-        angular.element( '#locationQuery' ).modal( 'hide' );
+        angular.element('#locationQuery').modal('hide');
         this.recordEdited();
     }
 
     openFactoryFindForm() {
-        angular.element( '#factoryQuery' ).modal( 'show' );
-        openFactoryFindForm( this ); // Need to discuss for this param //"DM"
+        angular.element('#factoryQuery').modal('show');
+        openFactoryFindForm(this); // Need to discuss for this param //"DM"
     }
 
     factoryFindFormGridClickOK(selectedRow) {
-        angular.element( '#factoryQuery' ).modal( 'hide' );
+        angular.element('#factoryQuery').modal('hide');
         this.domain.dmData.dmRecord.factoryCode = selectedRow[0].factoryCode;
         this.recordEdited();
     }
 
     openDepartmentFindForm() {
-        angular.element( '#departmentQuery' ).modal( 'show' );
-        openDepartmentFindForm( this );
+        angular.element('#departmentQuery').modal('show');
+        openDepartmentFindForm(this);
     }
 
     departmentFindFormGridClickOK(selectedRow) {
-        angular.element( '#departmentQuery' ).modal( 'hide' );
+        angular.element('#departmentQuery').modal('hide');
         this.domain.dmData.dmRecord.deptNumber = selectedRow[0].deptNumber;
         this.recordEdited();
     }
@@ -353,11 +353,11 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     addKeywordRelation() {
-        let row ={     
+        let row = {
             "dmDocumentToKeywordPk": 0,
-            "dmsn":               this.domain.dmData.dmRecord.dmsn,
-            "keyword":             "",
-            "businessUnit":        this.userData.businessUnit
+            "dmsn": this.domain.dmData.dmRecord.dmsn,
+            "keyword": "",
+            "businessUnit": this.userData.businessUnit
         }
         this.keywordGridEdited = true;
         this.keywordGridNew = true;
@@ -370,9 +370,9 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     deleteKeywordRelation(confirm) {
-        if(confirm){
-            this.dmDocumentToKeywordList.splice(this.selectedRelationIndex,1);
-            if(this.selectedRelationIndex != 0){
+        if (confirm) {
+            this.dmDocumentToKeywordList.splice(this.selectedRelationIndex, 1);
+            if (this.selectedRelationIndex != 0) {
                 this.selectedRelationIndex--;
             }
             let dataGrid = getGridInstance(this.keywordDmGridContainer);
@@ -383,7 +383,7 @@ class DmParentDocumentController extends dmEvaluationController {
             let warningMessage = this.vari[0].DELETE_REC_YES_NO;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
-                    if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.deleteKeywordRelation(true);
                     }
                 });
@@ -391,7 +391,7 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     saveKeywordRelation() {
-        if(this.dmDocumentToKeywordList[this.selectedRelationIndex].keyword !== null && this.dmDocumentToKeywordList[this.selectedRelationIndex].keyword !== ''){
+        if (this.dmDocumentToKeywordList[this.selectedRelationIndex].keyword !== null && this.dmDocumentToKeywordList[this.selectedRelationIndex].keyword !== '') {
             this.keywordGridEdited = false;
             this.keywordGridNew = false;
         } else {
@@ -399,41 +399,41 @@ class DmParentDocumentController extends dmEvaluationController {
             angular.element("#warningMess").modal("show");
         }
     }
-    
+
     cancelKeywordChanges() {
-        if(this.keywordGridNew){
-            this.dmDocumentToKeywordList.splice(-1,1);
-            if(this.dmDocumentToKeywordList.length > 0){
+        if (this.keywordGridNew) {
+            this.dmDocumentToKeywordList.splice(-1, 1);
+            if (this.dmDocumentToKeywordList.length > 0) {
                 this.selectedRelationIndex = this.dmDocumentToKeywordList.length - 1;
                 let dataGrid = getGridInstance(this.keywordDmGridContainer);
                 dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
             }
-        } else{
+        } else {
             this.dmDocumentToKeywordList[this.selectedRelationIndex] = angular.copy(this.keyWordRow);
         }
         this.keywordGridEdited = false;
         this.keywordGridNew = false;
     }
 
-    getKeywordDmGridConfig () {
+    getKeywordDmGridConfig() {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getSerialAssignGridColumns( this.vari[0] );
+        gridConfig.columns = this.getSerialAssignGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            superOnContentReady(e);  
-            var dataGrid = getGridInstance(self.keywordDmGridContainer);  
-            if( self.dmDocumentToKeywordList.length > 0 ) {
-                if (self.selectedRelationIndex  ) {
-                    e.component.selectRowsByIndexes( self.selectedRelationIndex );
-            }   else {
-                    e.component.selectRowsByIndexes( 0 );
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+            var dataGrid = getGridInstance(self.keywordDmGridContainer);
+            if (self.dmDocumentToKeywordList.length > 0) {
+                if (self.selectedRelationIndex) {
+                    e.component.selectRowsByIndexes(self.selectedRelationIndex);
+                } else {
+                    e.component.selectRowsByIndexes(0);
                 }
                 self.keyWordRow = angular.copy(self.dmDocumentToKeywordList[this.selectedRelationIndex]);
-            }     
+            }
         };
         gridConfig.editing = {
             "mode": 'cell',
@@ -443,18 +443,18 @@ class DmParentDocumentController extends dmEvaluationController {
         gridConfig.paging = {
             "pageSize": 10
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
         };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
-            var dataGrid = getGridInstance(self.keywordDmGridContainer);   
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            var dataGrid = getGridInstance(self.keywordDmGridContainer);
             this.selectedRelationIndex = this.dmDocumentToKeywordList.indexOf(e.data);
             this.keyWordRow = angular.copy(e.data);
-            e.component.selectRowsByIndexes( this.selectedRelationIndex );
+            e.component.selectRowsByIndexes(this.selectedRelationIndex);
         };
-        gridConfig.onEditingStart = ( e ) => {
-            $log.info( 'onEditingStart', e );
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
             // if ( e.column.dataField == "measure" ) {
             //     if ( e.data.measurementType === 'A' ) {
             //         e.cancel = true;
@@ -462,23 +462,23 @@ class DmParentDocumentController extends dmEvaluationController {
             // }
             this.selectedRelationIndex = this.dmDocumentToKeywordList.indexOf(e.data);
             this.keyWordRow = angular.copy(e.data);
-            e.component.selectRowsByIndexes( this.selectedRelationIndex );
+            e.component.selectRowsByIndexes(this.selectedRelationIndex);
         };
-        gridConfig.onRowUpdated = ( e ) => {
-            $log.info( 'onRowUpdated', e );
+        gridConfig.onRowUpdated = (e) => {
+            $log.info('onRowUpdated', e);
             this.domain.dmData.dmRecord.keywordsUpdated = true;
         };
         gridConfig.export = {
             "enabled": false
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
-        gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
-            superCustomizeColumns( columns );
-            if ( refreshColumnOnly ) {
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
                 return;
             }
-            $.each( columns, ( index, col ) => {
-                if(col.dataField === 'keyword') {
+            $.each(columns, (index, col) => {
+                if (col.dataField === 'keyword') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.keyword) {
                             container.append(`${options.data.keyword} `);
@@ -490,14 +490,14 @@ class DmParentDocumentController extends dmEvaluationController {
                         }
                     };
                 }
-            } );
+            });
         };
         return gridConfig;
     }
 
     loginIdFindFormGridClickOK(rowData) {
         angular.element('#loginIdQuery').modal('hide');
-        switch ( this.idSwitch ) {
+        switch (this.idSwitch) {
             case 'author':
                 this.domain.dmData.dmRecord.author = rowData[0].loginId;
                 this.recordEdited();
@@ -514,7 +514,7 @@ class DmParentDocumentController extends dmEvaluationController {
         let params = angular.copy(this.domain.dmData.dmRecord);
         params.dmDocumentToKeywordList = this.dmDocumentToKeywordList;
         params.keywordsUpdated = this.domain.dmData.dmRecord.keywordsUpdated;
-        if(this.domain.dmData && this.domain.dmData.attachedDocuments && this.domain.dmData.attachedDocuments.length > 0){
+        if (this.domain.dmData && this.domain.dmData.attachedDocuments && this.domain.dmData.attachedDocuments.length > 0) {
             params.createAttach = this.domain.dmData.attachedDocuments[0];
         }
         if (this.validateFields()) {
@@ -522,7 +522,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 if (data.data.message && data.data.message != "AUTO_PROCESS") {
                     this.warningMessage = this.getVariMessage(data.data.message);
                     angular.element("#warningMess").modal("show");
-                } else if(data.data.dmDocument) {
+                } else if (data.data.dmDocument) {
                     this.domain.dmData.dmRecord = data.data.dmDocument;
                     this.dmDocumentToKeywordList = data.data.dmDocumentToKeywordList;
                     //Original copy for use
@@ -530,8 +530,8 @@ class DmParentDocumentController extends dmEvaluationController {
                     this.domain.createNewDisable = false;
                     this.domain.deleteDisable = false;
                     this.domain.saveDataDisable = true;
-                    if(data.data.message && data.data.message === "AUTO_PROCESS"){
-                        this.scope.$emit("PROCESS_DM","PROCESS_DM");
+                    if (data.data.message && data.data.message === "AUTO_PROCESS") {
+                        this.scope.$emit("PROCESS_DM", "PROCESS_DM");
                     }
                 }
             });
@@ -572,7 +572,7 @@ class DmParentDocumentController extends dmEvaluationController {
                         this.domain.dmData.dmRecord.evalStringMtsn = angular.copy(data.data.text);
                     });
             } else {
-                this.commentsForType = "";  
+                this.commentsForType = "";
                 this.domain.dmData.dmRecord.evalStringMtsn = "";  
             }
         }
@@ -596,16 +596,16 @@ class DmParentDocumentController extends dmEvaluationController {
         this.recordEdited();
     }
 
-    recordEdited(){
+    recordEdited() {
         this.domain.saveDataDisable = false;
     }
 
-    cancelChanges(){
+    cancelChanges() {
         this.domain.saveDataDisable = true;
         this.domain.resetDmData();
         this.dmDocumentToKeywordList = this.domain.dmData.keyword;
 
-        if(this.dmDocumentToKeywordList.length > 0){
+        if (this.dmDocumentToKeywordList.length > 0) {
             this.selectedRelationIndex = 0;
         } else {
             this.selectedRelationIndex = null;
@@ -700,50 +700,50 @@ class DmParentDocumentController extends dmEvaluationController {
         return this.$http({
             method: 'POST',
             url: url,
-            data:'dmsn='+data.dmsn+'&docRev='+data.docRev+'&fileName='+data.filename+'&businessUnit='+data.businessUnit+'&useDmDocument='+true+'&_csrf='+data._csrf,
+            data: 'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.filename + '&businessUnit=' + data.businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
             headers: {
                 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
                 'Accept': 'text/html, */*'
             },
             responseType: 'arraybuffer'
-        }).then( function (resp, status) {
-                self.dataService.updateReponses(false); //Hide load panel
-                let respData = resp.data;
-                console.log('success');
-                let headers = new Headers();
-        
-                var filename = headers['x-filename'];
-                var contentType = headers['content-type'];
-        
-                var linkElement = document.createElement('a');
-                try {
-                    var blob = new Blob([respData], { type: contentType });
-                    var downloadUrl = window.URL.createObjectURL(blob);
-        
-                    linkElement.setAttribute('href', downloadUrl);
-                    linkElement.setAttribute("download", data.filename);
-        
-                    var clickEvent = new MouseEvent("click", {
-                        "view": window,
-                        "bubbles": true,
-                        "cancelable": false
-                    });
-                    linkElement.dispatchEvent(clickEvent);
-                } catch (ex) {
-                    console.log(ex);
-                }
-                return true;
-            }, 
-            function ( response ) {
+        }).then(function (resp, status) {
+            self.dataService.updateReponses(false); //Hide load panel
+            let respData = resp.data;
+            console.log('success');
+            let headers = new Headers();
+
+            var filename = headers['x-filename'];
+            var contentType = headers['content-type'];
+
+            var linkElement = document.createElement('a');
+            try {
+                var blob = new Blob([respData], { type: contentType });
+                var downloadUrl = window.URL.createObjectURL(blob);
+
+                linkElement.setAttribute('href', downloadUrl);
+                linkElement.setAttribute("download", data.filename);
+
+                var clickEvent = new MouseEvent("click", {
+                    "view": window,
+                    "bubbles": true,
+                    "cancelable": false
+                });
+                linkElement.dispatchEvent(clickEvent);
+            } catch (ex) {
+                console.log(ex);
+            }
+            return true;
+        },
+            function (response) {
                 self.dataService.updateReponses(false);
                 console.log('error');
                 return false;
-            } 
-         );
+            }
+        );
     }
 
     checkIn(fileSelected) {
-        if(fileSelected) {
+        if (fileSelected) {
             let params = this.checkInReqDto;
             params.checkIn = true;
             params.dmsn = this.domain.dmData.dmRecord.dmsn;
@@ -754,7 +754,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 if (data.data.message) {
                     this.warningMessage = this.getVariMessage(data.data.message);
                     angular.element("#warningMess").modal("show");
-                } else if(data.data.dmDocument) {
+                } else if (data.data.dmDocument) {
                     this.agingCommentModel = "";
                     this.domain.dmData.dmRecord = data.data.dmDocument;
                 }
@@ -765,16 +765,16 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     checkOutPrepare(confirm) {
-        if(!confirm) {
+        if (!confirm) {
             let warningMessage = this.vari[0].DM_DOCUMENT_CHECK_OUT_WARNING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
-                    if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.checkOutPrepare(true);
                     }
                 });
         } else {
-            if(this.domain.dmData.dmType && this.domain.dmData.dmType.promptForCommentsStatus == 'T') {
+            if (this.domain.dmData.dmType && this.domain.dmData.dmType.promptForCommentsStatus == 'T') {
                 this.activateCheckOut = true;
                 this.activateCheckIn = false;
                 this.agingCommentModel = "";
@@ -786,7 +786,7 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     checkInPrepare() {
-        if(this.domain.dmData.dmType && this.domain.dmData.dmType.promptForCommentsStatus == 'T') {
+        if (this.domain.dmData.dmType && this.domain.dmData.dmType.promptForCommentsStatus == 'T') {
             this.activateCheckIn = true;
             this.activateCheckOut = false;
             this.agingCommentModel = "";
@@ -796,38 +796,38 @@ class DmParentDocumentController extends dmEvaluationController {
         }
     }
 
-    selectFilesForCheckIn () {
+    selectFilesForCheckIn() {
         this.attachedDocuments = [];
         this.documentNames = [];
         let self = this;
         // if ( this.checkInFileChooser == null ) {
-            this.checkInFileChooser = document.createElement( "INPUT" );
-            this.checkInFileChooser.setAttribute( "type", "file" );
-            this.checkInFileChooser.setAttribute( "ng-model", "file" );
-            this.checkInFileChooser.setAttribute( "ng-change", "checkInFileChecks()" );
-            this.checkInFileChooser.addEventListener( 'change', function ( evt ) {
-                let selectedFiles = evt.target.files;
-                self.fileRef = selectedFiles[0];
-                self.checkInFileChecks();
-                evt.target.value = null; 
-            }, false );
+        this.checkInFileChooser = document.createElement("INPUT");
+        this.checkInFileChooser.setAttribute("type", "file");
+        this.checkInFileChooser.setAttribute("ng-model", "file");
+        this.checkInFileChooser.setAttribute("ng-change", "checkInFileChecks()");
+        this.checkInFileChooser.addEventListener('change', function (evt) {
+            let selectedFiles = evt.target.files;
+            self.fileRef = selectedFiles[0];
+            self.checkInFileChecks();
+            evt.target.value = null;
+        }, false);
         // }
         this.checkInFileChooser.click();
     }
 
-    checkInFileChecks () {
+    checkInFileChecks() {
         //User presses cancel on the file dialog the fileRef can be null.
-        if ( !this.fileRef ) {
+        if (!this.fileRef) {
             return;
         }
-        if ( this.fileRef ) {
+        if (this.fileRef) {
             this.disableSubmitBtn = false;
             // self.preparedCheckInFile( this.fileRef );
             this.validateDocument();
         }
     }
 
-    preparedCheckInFile ( fileInfo ) {
+    preparedCheckInFile(fileInfo) {
         let attachmentUploadDTO = {};
 
         attachmentUploadDTO.filename = fileInfo.name;
@@ -836,64 +836,64 @@ class DmParentDocumentController extends dmEvaluationController {
         let self = this;
         //converting Base64
         var reader = new FileReader();
-        reader.onload = ( function ( evt ) {
+        reader.onload = (function (evt) {
             var binary = '';
-            var bytes = new Uint8Array( evt.target.result );
+            var bytes = new Uint8Array(evt.target.result);
             var len = bytes.byteLength;
-            for ( var i = 0; i < len; i++ ) {
-                binary += String.fromCharCode( bytes[i] );
+            for (var i = 0; i < len; i++) {
+                binary += String.fromCharCode(bytes[i]);
             }
-            attachmentUploadDTO.attachment = window.btoa( binary );
+            attachmentUploadDTO.attachment = window.btoa(binary);
             self.checkInReqDto = attachmentUploadDTO;
             self.checkIn(true);
-        } );
-        reader.readAsArrayBuffer( fileInfo );
+        });
+        reader.readAsArrayBuffer(fileInfo);
         // this.documentNames.push(attachmentUploadDTO.filename);
     }
 
-    validateDocument(){
-        if(this.fileRef.name != this.domain.dmData.dmRecord.filename) {
+    validateDocument() {
+        if (this.fileRef.name != this.domain.dmData.dmRecord.filename) {
             let warningMessage = this.vari[0].CHECK_IN_DOCUMENT_WARN_ON_NEW_DOC;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
-                    if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         //continue
                         // this.checkIn(true);
-                        this.preparedCheckInFile( this.fileRef );
-                    } else if(response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                        this.preparedCheckInFile(this.fileRef);
+                    } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                         //Open file chooser
                         this.selectFilesForCheckIn();
                     }
                 });
         } else {
             // this.checkIn(true);
-            this.preparedCheckInFile( this.fileRef );
+            this.preparedCheckInFile(this.fileRef);
         }
     }
 
     agingCommentClickOk() {
-        if(!this.agingCommentModel) {
+        if (!this.agingCommentModel) {
             angular.element("#agingMess").modal("hide");
             let warningMessage = this.vari[0].ENTER_FILE_STATUS_COMMENT;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 .then(response => {
-                    if(response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                         angular.element("#agingMess").modal("show");
                     }
                 });
         } else {
             angular.element("#agingMess").modal("hide");
-            if(this.activateCheckOut) {
+            if (this.activateCheckOut) {
                 this.checkOut();
-            } else if(this.activateCheckIn) {
+            } else if (this.activateCheckIn) {
                 this.checkIn();
             }
         }
     }
 
-    checkOut( ) {
+    checkOut() {
         this.downloadFile(this.domain.dmData.dmRecord).then(success => {
-            if(success) {
+            if (success) {
                 let params = {
                     checkIn: true,
                     dmsn: this.domain.dmData.dmRecord.dmsn,
@@ -906,7 +906,7 @@ class DmParentDocumentController extends dmEvaluationController {
                     if (data.data.message) {
                         this.warningMessage = this.getVariMessage(data.data.message);
                         angular.element("#warningMess").modal("show");
-                    } else if(data.data.dmDocument) {
+                    } else if (data.data.dmDocument) {
                         this.agingCommentModel = "";
                         this.domain.dmData.dmRecord = data.data.dmDocument;
                     }
@@ -916,38 +916,38 @@ class DmParentDocumentController extends dmEvaluationController {
                 angular.element("#warningMess").modal("show");
             }
         })
-        
+
     }
 
-    allowCheckIn(){
+    allowCheckIn() {
         return (!this.screenIsViewOnly && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dateCheckedout && this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T');
     }
 
-    allowCheckOut(){
+    allowCheckOut() {
         return (!this.screenIsViewOnly && this.domain.dmData.dmRecord && !this.domain.dmData.dmRecord.dateCheckedout && this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T');
     }
 
-    allowUndoCheckout(){
+    allowUndoCheckout() {
 
     }
 
-    allowViewFamily(){
+    allowViewFamily() {
 
     }
 
-    allowNc(){
+    allowNc() {
 
     }
 
-    allowTaskPlanning(){
+    allowTaskPlanning() {
 
     }
 
-    undoCheckOut(){
+    undoCheckOut() {
 
     }
 
-    viewDocFamily(){
+    viewDocFamily() {
         let params = {
             businessUnit: this.userData.businessUnit,
             dmsn: this.domain.dmData.dmRecord.dmsn
@@ -960,7 +960,7 @@ class DmParentDocumentController extends dmEvaluationController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.dmTreeGridList = data.data.documentFamilyTreeView;
-                    if(this.dmTreeGridList.length > 0){
+                    if (this.dmTreeGridList.length > 0) {
                         this.parentDmNumber = this.dmTreeGridList[0].dmsn;
                     }
                     this.dmNodeView = data.data.documentFamilyNodeView;
@@ -973,27 +973,27 @@ class DmParentDocumentController extends dmEvaluationController {
             });
     }
 
-    getTreeListGridConfig(){
+    getTreeListGridConfig() {
         let gridConfig = new TreeListController().getGridDefaultConfig();
         gridConfig['columns'] = this.getIndentureGridColumns(this.vari[0]);
         gridConfig['height'] = 550
-        gridConfig['bindingOptions'] =  {
+        gridConfig['bindingOptions'] = {
             dataSource: 'vm.results',
         }
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['keyExpr'] = "keyId";
         gridConfig['parentIdExpr'] = "parentId";
-        gridConfig['showRowLines'] = true;    
-        gridConfig['onSelectionChanged'] = (e) => {    
+        gridConfig['showRowLines'] = true;
+        gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
-            
+
         }
-        gridConfig['onContentReady'] = (e) => {    
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
-            if ( keys.length == 0 ) {
-                e.component.selectRowsByIndexes( 0 );
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
             }
         }
         gridConfig['onRowClick'] = (e) => {
@@ -1002,20 +1002,20 @@ class DmParentDocumentController extends dmEvaluationController {
             this.parentDmNumber = dmsn;
         }
 
-        return gridConfig;   
+        return gridConfig;
     }
 
-    generateNc(){
-
-    }
-
-    showTaskPlanning(){
+    generateNc() {
 
     }
 
-    getSerialAssignGridColumns(lang){
+    showTaskPlanning() {
+
+    }
+
+    getSerialAssignGridColumns(lang) {
         let columns = [
-          {
+            {
                 alignment: 'center',
                 dataField: 'keyword',
                 caption: lang.KEYWORD,
@@ -1026,14 +1026,14 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly',
             }
-            
+
         ];
         return columns;
     }
 
-    getIndentureGridColumns(lang){
+    getIndentureGridColumns(lang) {
         let columns = [
             {
                 dataField: "dmsn",
@@ -1044,12 +1044,12 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataField: "docRev",
                 caption: lang.DM_REVISION,
                 alignment: "center",
-                "cellTemplate": function ( container, options ) {
-                    if ( options.data.docSuperseded == 'T' ) {
-                        container.addClass( 'tip-yellow-background' );
-                    }else if(options.data.dmStatus == 'OBS'){
-                        container.addClass( 'tip-red-background' );
-                    } 
+                "cellTemplate": function (container, options) {
+                    if (options.data.docSuperseded == 'T') {
+                        container.addClass('tip-yellow-background');
+                    } else if (options.data.dmStatus == 'OBS') {
+                        container.addClass('tip-red-background');
+                    }
                     container[0].innerText = options.data.docRev ? options.data.docRev : "";
                 },
             },
@@ -1079,7 +1079,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 alignment: "center",
                 dataType: 'boolean',
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.docSuperseded == 'T' || data.docSuperseded == true)? true: false;
+                    let cellvalue = (data.docSuperseded == 'T' || data.docSuperseded == true) ? true : false;
                     return cellvalue;
                 },
             },
@@ -1112,7 +1112,7 @@ class DmParentDocumentController extends dmEvaluationController {
         return columns;
     }
 
-    dataUpdated(){
+    dataUpdated() {
         this.domain.saveDataDisable = false;
     }
 
@@ -1259,13 +1259,13 @@ class DmParentDocumentController extends dmEvaluationController {
             this.drawAsterisks();
 
             self = this;
-            setTimeout(function(){ 
+            setTimeout(function () {
                 self.dataChanged = false;
             }, 250);
         });
     }
 
-    defaultScreenSetup(){
+    defaultScreenSetup() {
         this.defaultUiFields();
         let combinedArrayOfAllSection = [this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView];
         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
@@ -1283,62 +1283,62 @@ class DmParentDocumentController extends dmEvaluationController {
         this.assignUILayoutDataSources(adminDrawerView);
 
     }
-    
+
     setScreenViewOnly() {
         this.commentAttachmentSetting.isViewOnly = true;
         let combinedArrayOfAllSection = [];
-        if ( this.criticalView ) {
+        if (this.criticalView) {
             combinedArrayOfAllSection.push(this.criticalView);
         }
-        if ( this.projectView ) {
+        if (this.projectView) {
             combinedArrayOfAllSection.push(this.projectView);
         }
-        if ( this.classificationView ) {
+        if (this.classificationView) {
             combinedArrayOfAllSection.push(this.classificationView);
         }
-        if ( this.linkView ) {
+        if (this.linkView) {
             combinedArrayOfAllSection.push(this.linkView);
         }
-        if ( this.nonconfomView ) {
+        if (this.nonconfomView) {
             combinedArrayOfAllSection.push(this.nonconfomView);
         }
         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         super.setScreenViewOnly(combinedArrayOfAllSection);
         this.assingViewDataSources(this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView);
 
-        if(this.domain.dmData && this.domain.dmData.dmRecord){
-            if(this.domain.dmData.dmRecord.dmStatus === "WA" || this.domain.dmData.dmRecord.dmStatus === "WR" || this.domain.dmData.dmRecord.dmStatus === "REL"){
+        if (this.domain.dmData && this.domain.dmData.dmRecord) {
+            if (this.domain.dmData.dmRecord.dmStatus === "WA" || this.domain.dmData.dmRecord.dmStatus === "WR" || this.domain.dmData.dmRecord.dmStatus === "REL") {
                 this.checkEditPastWe();
             }
         }
     }
 
-    checkEditPastWe(){
+    checkEditPastWe() {
         this.keywordEditable = false;
         if(this.domain.dmData.dmType && this.userData.menuAccessMap.DMtsEvaluation659.accessType === "E"){
             if(this.domain.dmData.dmType.editCommentsWoReverse === "T"){
                 this.lookUpUIElementById["27"].isReadOnly = false;
                 this.commentAttachmentSetting.isViewOnly = false;
             }
-            if(this.domain.dmData.dmType.editKeywordsWoReverse === "T"){
+            if (this.domain.dmData.dmType.editKeywordsWoReverse === "T") {
                 this.keywordEditable = true;
             }
-            if(this.domain.dmData.dmType.editParentdocWoReverse === "T"){
+            if (this.domain.dmData.dmType.editParentdocWoReverse === "T") {
                 this.lookUpUIElementById["11"].isReadOnly = false;
             }
-            if(this.domain.dmData.dmType.editTitleWoReverse === "T"){
+            if (this.domain.dmData.dmType.editTitleWoReverse === "T") {
                 this.lookUpUIElementById["1"].isReadOnly = false;
             }
-            if(this.domain.dmData.dmType.editIdentifierWoReverse === "T"){
+            if (this.domain.dmData.dmType.editIdentifierWoReverse === "T") {
                 this.lookUpUIElementById["3"].isReadOnly = false;
             }
-            if(this.domain.dmData.dmType.editAuthorWoReverse === "T"){
+            if (this.domain.dmData.dmType.editAuthorWoReverse === "T") {
                 this.lookUpUIElementById["5"].isReadOnly = false;
             }
-            if(this.domain.dmData.dmType.editOwnerWoReverse === "T"){
+            if (this.domain.dmData.dmType.editOwnerWoReverse === "T") {
                 this.lookUpUIElementById["7"].isReadOnly = false;
             }
-            if(this.domain.dmData.dmType.editDocRevisionWoReverse === "T"){
+            if (this.domain.dmData.dmType.editDocRevisionWoReverse === "T") {
                 this.lookUpUIElementById["4"].isReadOnly = false;
             }
         }
@@ -1349,13 +1349,13 @@ class DmParentDocumentController extends dmEvaluationController {
             if(this.domain.dmData.dmType.categoryValidate === "D"){
                 this.lookUpUIElementById["25"].isVisible = false;
             }
-            else{
+            else {
                 this.lookUpUIElementById["25"].isVisible = true;
             }
-            if(this.domain.dmData.dmType.factoryValidate === "D"){
+            if (this.domain.dmData.dmType.factoryValidate === "D") {
                 this.lookUpUIElementById["8"].isVisible = false;
             }
-            else{
+            else {
                 this.lookUpUIElementById["8"].isVisible = true;
             }
             // if(this.domain.dmData.dmType.pnValidate === "D"){
@@ -1364,22 +1364,22 @@ class DmParentDocumentController extends dmEvaluationController {
             // else{
             //     this.lookUpUIElementById[""].isVisible = true;
             // }
-            if(this.domain.dmData.dmType.contractValidate === "D"){
+            if (this.domain.dmData.dmType.contractValidate === "D") {
                 this.lookUpUIElementById["19"].isVisible = false;
             }
-            else{
+            else {
                 this.lookUpUIElementById["19"].isVisible = true;
             }
-            if(this.domain.dmData.dmType.projectValidate === "D"){
+            if (this.domain.dmData.dmType.projectValidate === "D") {
                 this.lookUpUIElementById["18"].isVisible = false;
             }
-            else{
+            else {
                 this.lookUpUIElementById["18"].isVisible = true;
             }
-            if(this.domain.dmData.dmType.priorityValidate === "D"){
+            if (this.domain.dmData.dmType.priorityValidate === "D") {
                 this.lookUpUIElementById["20"].isVisible = false;
             }
-            else{
+            else {
                 this.lookUpUIElementById["20"].isVisible = true;
             }
         }
@@ -1389,40 +1389,40 @@ class DmParentDocumentController extends dmEvaluationController {
         if(this.domain.dmData && this.domain.dmData.dmType && !this.isFromUIConfiguration){
             if(this.domain.dmData.dmRecord.dmStatus === "WE"){
                 this.lookUpUIElementById["1"].isRequired = false;
-                if(this.domain.dmData.dmType.titleValidate === "T"){
+                if (this.domain.dmData.dmType.titleValidate === "T") {
                     this.lookUpUIElementById["1"].isRequired = true;
                 }
                 this.lookUpUIElementById["3"].isRequired = false;
-                if(this.domain.dmData.dmType.identifierValidate === "T"){
+                if (this.domain.dmData.dmType.identifierValidate === "T") {
                     this.lookUpUIElementById["3"].isRequired = true;
                 }
                 this.lookUpUIElementById["16"].isRequired = false;
-                if(this.domain.dmData.dmType.referencedocValidate === "T"){
+                if (this.domain.dmData.dmType.referencedocValidate === "T") {
                     this.lookUpUIElementById["16"].isRequired = true;
                 }
                 this.lookUpUIElementById["4"].isRequired = false;
-                if(this.domain.dmData.dmType.documentrevValidate === "T"){
+                if (this.domain.dmData.dmType.documentrevValidate === "T") {
                     this.lookUpUIElementById["4"].isRequired = true;
                 }
             }
 
             this.lookUpUIElementById["25"].isRequired = false;
-            if(this.domain.dmData.dmType.categoryValidate === "V"){
+            if (this.domain.dmData.dmType.categoryValidate === "V") {
                 this.lookUpUIElementById["25"].isRequired = true;
             }
             this.lookUpUIElementById["8"].isRequired = false;
-            if(this.domain.dmData.dmType.factoryValidate === "V"){
+            if (this.domain.dmData.dmType.factoryValidate === "V") {
                 this.lookUpUIElementById["8"].isRequired = true;
             }
             // if(this.domain.dmData.dmType.pnValidate === "V"){
             //     this.lookUpUIElementById[""].isVisible = true;
             // } 
             this.lookUpUIElementById["19"].isRequired = false;
-            if(this.domain.dmData.dmType.contractValidate === "V"){
+            if (this.domain.dmData.dmType.contractValidate === "V") {
                 this.lookUpUIElementById["19"].isRequired = true;
             }
             this.lookUpUIElementById["18"].isRequired = false;
-            if(this.domain.dmData.dmType.projectValidate === "V"){
+            if (this.domain.dmData.dmType.projectValidate === "V") {
                 this.lookUpUIElementById["18"].isRequired = true;
             }
 
@@ -1433,76 +1433,76 @@ class DmParentDocumentController extends dmEvaluationController {
         }
     }
 
-    validateFields(){
+    validateFields() {
         let isValid = true;
-        if(this.lookUpUIElementById["1"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.docTitle)){
+        if (this.lookUpUIElementById["1"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.docTitle)) {
             this.lookUpUIElementById["1"].drawRedBorder = true;
             isValid = false;
         }
-        else{
+        else {
             this.lookUpUIElementById["1"].drawRedBorder = false;
         }
-        if(this.lookUpUIElementById["3"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.documentIdentifier)){
+        if (this.lookUpUIElementById["3"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.documentIdentifier)) {
             this.lookUpUIElementById["3"].drawRedBorder = true;
             isValid = false;
         }
-        else{
+        else {
             this.lookUpUIElementById["3"].drawRedBorder = false;
         }
-        if(this.lookUpUIElementById["16"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.dmReferenceDoc)){
+        if (this.lookUpUIElementById["16"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.dmReferenceDoc)) {
             this.lookUpUIElementById["16"].drawRedBorder = true;
             isValid = false;
         }
-        else{
+        else {
             this.lookUpUIElementById["16"].drawRedBorder = false;
         }
-        if(this.lookUpUIElementById["4"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.documentRevision)){
+        if (this.lookUpUIElementById["4"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.documentRevision)) {
             this.lookUpUIElementById["4"].drawRedBorder = true;
             isValid = false;
         }
-        else{
+        else {
             this.lookUpUIElementById["4"].drawRedBorder = false;
         }
-        if(this.lookUpUIElementById["5"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.docAuthor)){
+        if (this.lookUpUIElementById["5"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.docAuthor)) {
             this.lookUpUIElementById["5"].drawRedBorder = true;
             isValid = false;
         }
-        else{
+        else {
             this.lookUpUIElementById["5"].drawRedBorder = false;
         }
-        if(this.lookUpUIElementById["7"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.owner)){
+        if (this.lookUpUIElementById["7"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.owner)) {
             this.lookUpUIElementById["7"].drawRedBorder = true;
             isValid = false;
         }
-        else{
+        else {
             this.lookUpUIElementById["7"].drawRedBorder = false;
         }
-        if(this.lookUpUIElementById["25"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.dmCategory)){
+        if (this.lookUpUIElementById["25"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.dmCategory)) {
             this.lookUpUIElementById["25"].drawRedBorder = true;
             isValid = false;
         }
-        else{
+        else {
             this.lookUpUIElementById["25"].drawRedBorder = false;
         }
-        if(this.lookUpUIElementById["8"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.factoryCode)){
+        if (this.lookUpUIElementById["8"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.factoryCode)) {
             this.lookUpUIElementById["8"].drawRedBorder = true;
             isValid = false;
         }
-        else{
+        else {
             this.lookUpUIElementById["8"].drawRedBorder = false;
         }
-        if(this.lookUpUIElementById["19"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.contract)){
+        if (this.lookUpUIElementById["19"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.contract)) {
             this.lookUpUIElementById["19"].drawRedBorder = true;
             isValid = false;
         }
-        else{
+        else {
             this.lookUpUIElementById["19"].drawRedBorder = false;
         }
-        if(this.lookUpUIElementById["18"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.project)){
+        if (this.lookUpUIElementById["18"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.project)) {
             this.lookUpUIElementById["18"].drawRedBorder = true;
             isValid = false;
         }
-        else{
+        else {
             this.lookUpUIElementById["18"].drawRedBorder = false;
         }
 
@@ -1556,10 +1556,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "docTitle",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -1571,10 +1571,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "filename",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -1586,10 +1586,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "documentIdentifier",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -1601,10 +1601,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "documentRevision",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -1616,10 +1616,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "docAuthor",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -1631,10 +1631,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "owner",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -1646,7 +1646,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "factoryCode",
-                isLockIconVisible:       false,
+                isLockIconVisible: false,
                 isRequiredIconVisible:   true,
                 isLookupIconVisible:     true,
                 isNullIconVisible:       true,
@@ -1661,10 +1661,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "dateCreate",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -1676,10 +1676,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "checkedoutBy",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -1691,10 +1691,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "docPath",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -1706,10 +1706,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "dateCheckedout",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -1721,10 +1721,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "location",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -1736,10 +1736,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "dmReferenceDoc",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -1751,10 +1751,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "parentDocument",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -1766,10 +1766,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "detailTaskPlanReq",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
         ];
@@ -1818,7 +1818,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 bindValue: "priorityRating",
                 isLockIconVisible:       true,
                 isRequiredIconVisible:   true,
-                isLookupIconVisible:     false,
+                isLookupIconVisible: false,
                 isNullIconVisible:       true,
                 isValidationIconVisible: false
             },
@@ -1832,10 +1832,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dropdownselection: "domain.fracasIdentifierList",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "fracasIdentifier",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -1848,10 +1848,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 bindValue: "productGroup",
                 ngChangeEventName: "dataUpdated",
                 ngClickEventName: "openProductgroup",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -1864,10 +1864,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 bindValue: "productSubgroup",
                 ngChangeEventName: "dataUpdated",
                 ngClickEventName: "openProductSubgroup",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -1880,10 +1880,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 bindValue: "programCode",
                 ngChangeEventName: "dataUpdated",
                 ngClickEventName: "openProgramFindForm",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
         ];
@@ -1897,10 +1897,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "dmTypeCode",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -1913,10 +1913,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 bindValue: "dmCategory",
                 ngChangeEventName: "dataUpdated",
                 ngClickEventName: "openDmCategory",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -1929,16 +1929,16 @@ class DmParentDocumentController extends dmEvaluationController {
                 bindValue: "deptNumber",
                 ngChangeEventName: "dataUpdated",
                 ngClickEventName: "openDepartmentFindForm",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
                 id: 27,
                 elementType: "attachmentbarWithTextarea",
-                displayLabelID: "COMMENTS", 
+                displayLabelID: "COMMENTS",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "domain.dmData.dmRecord",
@@ -1947,10 +1947,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 attachmentSettingsName: "commentAttachmentSetting",
                 attachmentSaveEventName: "commentAttachmentSaveEvent",
                 zoomMemoEventName: "openZoomMemoForm",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
         ];
@@ -1964,10 +1964,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "docLinkFrom",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -1979,10 +1979,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "poNumber",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -1994,10 +1994,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "releaseNum",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -2009,10 +2009,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "docLinkSn",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -2024,10 +2024,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "poLine",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
         ];
@@ -2041,10 +2041,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "ncsn",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -2056,10 +2056,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "ncDateCreate",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -2071,10 +2071,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "ncStatus",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
             {
@@ -2086,14 +2086,14 @@ class DmParentDocumentController extends dmEvaluationController {
                 dataSourceName: "domain.dmData.dmRecord",
                 ngChangeEventName: "dataUpdated",
                 bindValue: "ncDateClosed",
-                isLockIconVisible:       false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
+                isLockIconVisible: false,
+                isRequiredIconVisible: false,
+                isLookupIconVisible: false,
+                isNullIconVisible: false,
                 isValidationIconVisible: false
             },
         ];
-    } 
+    }
 }
 
 export default DmParentDocumentController;

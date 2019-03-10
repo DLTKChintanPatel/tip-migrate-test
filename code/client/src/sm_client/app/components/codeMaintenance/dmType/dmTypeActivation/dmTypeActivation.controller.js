@@ -1,4 +1,4 @@
-// LINT_TAG 77C9219EFE2D42F6EA3FE7FE493743ABB1631545D62EF0C8D47B41848136CA6C
+// LINT_TAG 4396660013A53B1C2E18F23F17DB7D196031CE1C730EA28092C3950558CAFC90
 'use strict';
 import $log from 'hlog';
 import DmTypeController from '../dmType.controller'
@@ -64,7 +64,7 @@ class DmTypeActivationController extends DmTypeController {
 
     loadData() {
         if (this.domain.dmType) {
-            this.domain.dmType.revisionDate = this.frmtDateToDate(this.domain.dmType.revisionDate);
+            this.revisionDate = this.frmtDateToDate(this.domain.dmType.revisionDate);
         }
     }
 
