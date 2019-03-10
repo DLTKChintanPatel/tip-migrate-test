@@ -1,4 +1,4 @@
-// LINT_TAG F059149EFFD161799672FECEBE5D0A7B23988D4A63BEDE1FD929F040FDCF2396
+// LINT_TAG DC3DCBA4E83A0B333BEF07CA49A3547AEC9497641BF5D4829C3C7D9EBE56D7CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,8 @@ import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
+import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
 import com.tiptech.tipqadatamodel.dao.ProductGroupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -60,6 +62,7 @@ import com.tiptech.tipqadatamodel.domain.ChTypeToProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.ChTypeToProgramCode;
 import com.tiptech.tipqadatamodel.domain.ChTypeToSource;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
@@ -268,6 +271,12 @@ public class ComplaintHandlingService {
     
     @Autowired
     private ProductGroupDAO productGroupDao;
+    
+    @Autowired
+    private GCauseCodesDAO gCauseCodesDAO;
+    
+    @Autowired
+    private GCaCodeDAO gCaCodeDAO;
     
     @Autowired
     private QueryService queryService;
@@ -588,6 +597,8 @@ public class ComplaintHandlingService {
         } else {
             productSubGroups = productGroupDao.getProductSubGroupList(null, null, businessUnits);
         }
+        List<GCaCode> correctiveActionCodes = gCaCodeDAO.getCaCodeForCh(businessUnits);
+        List<GCauseCodes> causeCodes = gCauseCodesDAO.getCuaseCodeForCh(businessUnits, chType.getChType(), chType.getUseCauseToTypeRel());
         List<ChEnvironment> environmentCodes = chEnvironmentDAO.getChEnvironment(businessUnits, "A");
         List<ChCostWorkType> chCostWorkType = chCostWorkTypeDAO.getCostWorkType(businessUnits, "A");    
         List<GFracasIdentifier> gFracasIdentifierList = fracasIdentifierDAO.getAcitveOrDeactiveFracasIdentifier(businessUnits, "A");
@@ -601,7 +612,9 @@ public class ComplaintHandlingService {
         chResponse.setChCostWorkType(chCostWorkType);
         chResponse.setgFracasIdentifierList(gFracasIdentifierList);
         chResponse.setEventLocations(eventLocationList);
-               
+        chResponse.setCauseCodes(causeCodes);
+        chResponse.setCorrectiveActionCodes(correctiveActionCodes);
+        
         if(!aRequest.isIsChViewOnly()){
             RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(chRecord.getChsn(), "CH", aRequest.getLoginId(), chRecord.getBusinessUnit(), false);
             if (!lockResponse.isSuccess()) {
@@ -1045,7 +1058,7 @@ public class ComplaintHandlingService {
                 } else {
                     updateChEvaluation.setRevision(fetchedChEvaluation.getRevision());
                     updateChEvaluationStd.setRevision(fetchedChEvaluationStd.getRevision());
-                    String[] excludedProperties = {"commentsText","isAttachmentRevised","isTextRevised","chEvaluationPk"};
+                    String[] excludedProperties = {"commentsText","isAttachmentRevised","isTextRevised","chEvaluationPk", "dateModified", "whoModified"};
                     canSave = (PropertyHelper.isModified(fetchedChEvaluation, updateChEvaluation, false, excludedProperties) ||
                             ("T".equalsIgnoreCase(chEvaluation.getIsTextRevised()))  ||
                             ("T".equalsIgnoreCase(chEvaluation.getIsAttachmentRevised())));
@@ -1132,7 +1145,7 @@ public class ComplaintHandlingService {
                     setDeafultChCcaFields(chCcaUpdate);
                 } else {
                     updateChCca.setRevision(fetchedChCca.getRevision());
-                    String[] excludedProperties = {"commentsText","isAttachmentRevised","isTextRevised","chCcaPk"};
+                    String[] excludedProperties = {"isCauseAttachmentRevised", "isPaAttachmentRevised", "isCaAttachmentRevised", "isCaTextRevised", "isCauseTextRevised", "isPaTextRevised", "chCcaPk", "causeDescription", "correctiveActionDescription", "preventiveActionDescription", "dateModified", "whoModified"};
                     canSave = (PropertyHelper.isModified(fetchedChCca, updateChCca, false, excludedProperties) ||
                             ("T".equalsIgnoreCase(chCca.getIsCauseTextRevised()))  ||
                             ("T".equalsIgnoreCase(chCca.getIsCaTextRevised()))  ||

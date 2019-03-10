@@ -1,4 +1,4 @@
-// LINT_TAG 46D86D42C10DD33DC552063038773F2E51654DAE63DF947942BBF1099E812148
+// LINT_TAG 87F139D1CA7BC61D79117F984FC657AD3E83885FE13CD795EEBF8693DC6E7649
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -692,7 +692,12 @@ public class DMDocumentService {
         
         DmDocument dmDocument = new DmDocument();
 
-        dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(),req.getDmDocumentPk(),req.getDmTypeCode(),req.getFilename());
+        dmDocument = dmDocumentDAO.getDmDocument(
+                req.getBusinessUnit(), 
+                req.getDmsn(),
+                req.getDmDocumentPk(),
+                req.getDmTypeCode(),
+                req.getCreateAttach() != null ? req.getCreateAttach().getFilename():null, req.getDocTitle());
 
         String saveValidation = getValidationMsg(req);
         if(!isNullorEmpty(saveValidation)){
@@ -744,7 +749,7 @@ public class DMDocumentService {
             response.setDmDocument(saveDocument);
         } else {
             PropertyHelper.copyProperties(req, saveDocument);
-            saveDocument.setRevision(dmDocument.getRevision()+1);
+            saveDocument.setRevision(dmDocument !=null ? (dmDocument.getRevision()+1) : req.getRevision());
             if(req.isEvalMtsnEdited()){
                 saveDocument.setEvalMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getEvalStringMtsn(), dmDocument.getEvalMtsn()));
             }
@@ -1154,7 +1159,7 @@ public class DMDocumentService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
          
         DmDocument dmDocument = new DmDocument();
-        dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), 0, null, null);
+        dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), 0, null, null, null);
         DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
             
         String generalValidate = genValidation(req, dmDocument);
@@ -1466,7 +1471,7 @@ public class DMDocumentService {
      
     public ReassignDmResponseDTO reassignDmDocument(ReassignDmRequestDTO req) throws Exception, Throwable{
         ReassignDmResponseDTO response = new ReassignDmResponseDTO();
-        DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), 0, null, null);
+        DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), 0, null, null, null);
         if( req.getNewDmWhoResp() == null || req.getNewDmWhoResp().length() == 0 ) {
             dmDocument.setWhoResp(req.getNewDmWhoResp());
         } 
@@ -1485,7 +1490,8 @@ public class DMDocumentService {
        
     public ReassignDmResponseDTO saveUpdatedDmApprovalComments(DmApprovalCommentsRequestDTO req) throws Exception, Throwable {
         ReassignDmResponseDTO response = new ReassignDmResponseDTO();
-        DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), 0, null, null);
+        DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), 0, null, null, 
+                req.getDmDocument() != null ? req.getDmDocument().getDocTitle(): null);
         BeanUtils.copyProperties(req.getDmDocument(), dmDocument);
         if (req.getApprovalMtsn() == null) {
             Integer zero = 0;

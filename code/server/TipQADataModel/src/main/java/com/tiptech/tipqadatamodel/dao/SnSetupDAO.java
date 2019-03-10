@@ -1,3 +1,4 @@
+// LINT_TAG 126D77DAE8906D19185060840AC2C532468A7FDCA1BB91B4F48F61B8DFB12C14
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SnSetup;

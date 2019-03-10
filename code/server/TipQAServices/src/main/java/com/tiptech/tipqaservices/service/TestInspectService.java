@@ -1,3 +1,4 @@
+// LINT_TAG FA6591C5FB48732C50A67B777CCBDE2359B45EAF556DD83EDC1BFDB8F0B46209
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -351,10 +352,12 @@ public class TestInspectService {
         }
         // Add all new unique Ref Designator for this level
         for(SnRefDesignatorDTO record : result){
-            if (record.getLlPartNumber().equals(component) && record.getLlRefDesignator() != null && (!"".equals(record.getLlRefDesignator()))) {
-                if (!refDesigArray.contains(record.getLlRefDesignator())) {
-                    refDesigArray.add(record.getLlRefDesignator());
-                }
+            if (record != null &&
+                    record.getLlPartNumber().equals(component) && 
+                    record.getLlRefDesignator() != null && 
+                    (!"".equals(record.getLlRefDesignator())) &&
+                    (!refDesigArray.contains(record.getLlRefDesignator()))) {
+                refDesigArray.add(record.getLlRefDesignator());
             }
         }
         // now recurse for this level, looking for more Ref Designators
@@ -481,8 +484,8 @@ public class TestInspectService {
                     viewDpmResultsList.add( record );
                 }
             }
+            response.setViewDpmResultsList(viewDpmResultsList);
         }
-        response.setViewDpmResultsList(viewDpmResultsList);
         return response;
     }  
     
