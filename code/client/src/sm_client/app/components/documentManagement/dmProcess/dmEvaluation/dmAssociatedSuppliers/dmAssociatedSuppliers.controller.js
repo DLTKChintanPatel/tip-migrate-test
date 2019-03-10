@@ -1,16 +1,16 @@
-// LINT_TAG E1740ECE6F9BF84EA5EDC0A48787F5323577A2EB8F22FC32BE23ADDAEAF76EA0
+// LINT_TAG 595282AF221CEBBFA045D769751FDA50BCBAA16E78989DD2DD225730A42F7FAA
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
 import dmEvaluationController from '../dmEvaluation.controller';
 import GridController from './../../../../grid/grid.controller';
-import {getGridInstance} from './../../../../grid/grid.controller';
-import {openCaCategoryFindForm} from '../../../../common/caCategoryFindForm/caCategoryFindForm.controller';
-import {openSupplierFindForm} from '../../../../common/supplierFindForm/supplierFindForm.controller';
+import { getGridInstance } from './../../../../grid/grid.controller';
+import { openCaCategoryFindForm } from '../../../../common/caCategoryFindForm/caCategoryFindForm.controller';
+import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
 
 class DmAssociatedSuppliersController extends dmEvaluationController {
     constructor(dmAssociatedSuppliersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window) {
-        super( dmAssociatedSuppliersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
+        super(dmAssociatedSuppliersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -31,15 +31,15 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
         //self.userData = self.dataService.getUser().getUserData();
         this.gridContainer = "dmAssociatedSuppliers";
         this.gridConfig = this.getAssoSuppliersGridConfig();
-        
-        if(this.userData.menuAccessMap.CAfrmCaTypeToCategory160 && this.userData.menuAccessMap.CAfrmCaTypeToCategory160.accessType == 'E') {
+
+        if (this.userData.menuAccessMap.CAfrmCaTypeToCategory160 && this.userData.menuAccessMap.CAfrmCaTypeToCategory160.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
         }
 
         let self = this;
-        this.scope.$on('CA_TYPE_RECORD_CHANGED',function(event,arg){
+        this.scope.$on('CA_TYPE_RECORD_CHANGED', function (event, arg) {
             self.loadGridData.call(self);
         });
         this.loadGridData();
@@ -70,7 +70,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
     // }
 
     loadGridData() {
-        if(this.domain.dmData.suppliers){
+        if (this.domain.dmData.suppliers) {
             this.gridData = this.domain.dmData.suppliers;
         }
     }
@@ -92,7 +92,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
 
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            if(self.gridData.length > 0) {
+            if (self.gridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && !self.selectedRelationIndex) {
                     $log.info("Selecting First Row");
@@ -130,7 +130,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
                 e.component.columnOption("supplier", "allowEditing", true);
             }
             if (self.domain.relationDataEdited == false) {
-                if(e.data) {
+                if (e.data) {
                     self.selectedRecordIndex = self.gridData.indexOf(e.data);
                     e.component.selectRowsByIndexes(self.selectedRecordIndex);
                 }
@@ -150,12 +150,12 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
 
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-            superCustomizeColumns(columns); 
+            superCustomizeColumns(columns);
             if (refreshColumnOnly) {
                 return;
             }
             $.each(columns, function (index, col) {
-                if(col.dataField === 'supplier'){
+                if (col.dataField === 'supplier') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.supplier) {
                             container.append(`${options.data.supplier} `);
@@ -185,27 +185,27 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
         return gridConfig;
     }
 
-    openSupplierFindForm(index){
+    openSupplierFindForm(index) {
         //this.selectMultipleRelation=false;
-        this.userData.restrictSupplier=false;
-       // if(!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
+        this.userData.restrictSupplier = false;
+        // if(!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
         angular.element('#supplierQuery').modal('show');
         openSupplierFindForm(this);
         //}
     }
 
-    validateSupplierAndGetSiteCodes () {
+    validateSupplierAndGetSiteCodes() {
         // DO NOTHING HERE
     }
 
-    supplierFindFormGridClickOK(selectedRow){
+    supplierFindFormGridClickOK(selectedRow) {
         //alert(selectedRow);
-        this.gridData[this.selectedRelationIndex].supplier= selectedRow.supplierNumber;
-        this.gridData[this.selectedRelationIndex].siteCode= selectedRow.siteCode;
-        this.gridData[this.selectedRelationIndex].srCategory= selectedRow.srCategory;
-        this.gridData[this.selectedRelationIndex].supplierName= selectedRow.vName;
-        this.gridData[this.selectedRelationIndex].supplierType= selectedRow.vType;
-        this.domain.relationDataEdited = false;
+        this.gridData[this.selectedRelationIndex].supplier = selectedRow.supplierNumber;
+        this.gridData[this.selectedRelationIndex].siteCode = selectedRow.siteCode;
+        this.gridData[this.selectedRelationIndex].srCategory = selectedRow.srCategory;
+        this.gridData[this.selectedRelationIndex].supplierName = selectedRow.vName;
+        this.gridData[this.selectedRelationIndex].supplierType = selectedRow.vType;
+        this.domain.relationDataEdited = true;
     }
 
     addRelation() {
@@ -213,7 +213,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
         this.domain.relationDataEdited = true;
         let newRelation = {
             GDmVendorRelPk: 0,
-            dmsn: this.domain.dmData.dmRecord.dmsn, 
+            dmsn: this.domain.dmData.dmRecord.dmsn,
             supplier: null,
             siteCode: null,
             whoModified: null,
@@ -228,9 +228,9 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
     }
 
     cancelRelationChanges() {
-        if(this.isCreatingNewRelation) {
+        if (this.isCreatingNewRelation) {
             this.gridData.splice(this.gridData.length - 1, 1);
-            if(this.gridData.length > 0) {
+            if (this.gridData.length > 0) {
                 this.selectedRelationIndex = 0;
                 this.selectedRelation = this.gridData[this.selectedRelationIndex];
                 let dataGrid = getGridInstance(this.gridContainer);
@@ -245,30 +245,30 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
     }
 
     saveRelationChanges() {
-        let dataToSave = []; 
-        for(let i=0; i < this.gridData.length; i++){
+        let dataToSave = [];
+        if (this.gridData.length > 0) {
+            let new_record_Index = this.gridData.length - 1;
             let param_A = {
-                GDmVendorRelPk: this.gridData[i].GDmVendorRelPk ? this.gridData[i].GDmVendorRelPk : 0,
-                dmsn: this.gridData[i].dmsn ? this.gridData[i].dmsn : 0,
-                supplier: this.gridData[i].supplier,
-                siteCode: this.gridData[i].siteCode,
+                GDmVendorRelPk: this.gridData[new_record_Index].GDmVendorRelPk ? this.gridData[new_record_Index].GDmVendorRelPk : 0,
+                dmsn: this.gridData[new_record_Index].dmsn ? this.gridData[new_record_Index].dmsn : 0,
+                supplier: this.gridData[new_record_Index].supplier,
+                siteCode: this.gridData[new_record_Index].siteCode,
                 businessUnit: this.userData.businessUnit,
                 whoModified: this.userData.loginId,
                 dateModified: this.dateToFrmtDate(this.todayDate),
-                dmsnBusinessUnit: this.gridData[i].businessUnit
+                dmsnBusinessUnit: this.gridData[new_record_Index].businessUnit
             }
             dataToSave.push(param_A);
         }
-        if(dataToSave.length > 0)
-        {
+        if (dataToSave.length > 0) {
             let params = {
-                dmsn:this.domain.dmData.dmRecord.dmsn,
+                dmsn: this.domain.dmData.dmRecord.dmsn,
                 dmVendorRelList: angular.copy(dataToSave),
                 businessUnit: this.userData.businessUnit
             };
-            if(params.dmsn > 0) {
+            if (params.dmsn > 0) {
                 this.updateSavedmAssociateRecord(params).then(data => {
-                    if( (data.message != "RECORD_UPDATE") && (data.message != "RECORD_SAVE") ) {
+                    if ((data.message != "RECORD_UPDATE") && (data.message != "RECORD_SAVE")) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -286,31 +286,31 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         }
-        else{
+        else {
             let warningMessage = this.vari[0].ENTER_VALID_DOCUMENT_NUMBER;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
     openDeleteRelationConfirmation() {
         this.messageDialogBoxService.show(this.vari[0].DELETE_REC_YES_NO, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-        .then(response => {
-            if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.deleteRelation();
-            }
-        });
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteRelation();
+                }
+            });
     }
 
     deleteRelation() {
         let params = {
             supplier: this.gridData[this.selectedRelationIndex].supplier,
             siteCode: this.gridData[this.selectedRelationIndex].siteCode,
-            dmsn:this.domain.dmData.dmRecord.dmsn,
+            dmsn: this.domain.dmData.dmRecord.dmsn,
             businessUnit: this.userData.businessUnit
         }
 
         this.deleteAssociateSuplRecord(params).then(data => {
-            if(data.message != "RECORD_DELETED") {
+            if (data.message != "RECORD_DELETED") {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -321,12 +321,12 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
     }
 
     removeFromRelationGrid() {
-        if(this.gridData && this.gridData.length > 0) {
+        if (this.gridData && this.gridData.length > 0) {
             let index = this.gridData.indexOf(this.selectedRelation);
-            if(index != -1) {
+            if (index != -1) {
                 this.gridData.splice(index, 1);
-                if(this.gridData.length > 0) {
-                    if(this.gridData.length == index) {
+                if (this.gridData.length > 0) {
+                    if (this.gridData.length == index) {
                         this.selectedRelationIndex--;
                     }
                     let dataGrid = getGridInstance(this.gridContainer);
@@ -365,35 +365,35 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
                 dataField: 'supplierName',
                 caption: lang.SUPPLIER_NAME,
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
                 alignment: 'center',
                 dataField: 'siteCode',
                 caption: lang.SITE_CODE,
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
                 alignment: 'center',
                 dataField: 'srCategory',
                 caption: lang.SR_CATEGORY,
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
                 alignment: 'center',
                 dataField: 'supplierType',
                 caption: lang.SUPPLIER_TYPE,
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
                 alignment: 'center',
                 dataField: 'dateModified',
                 caption: lang.DATE_REVISED,
                 allowEditing: false,
-                cssClass:     'readonly',
+                cssClass: 'readonly',
                 // calculateCellValue: function (data) {
                 //     return self.dateToFrmtDate(data.dateModified);
                 // }
@@ -403,7 +403,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
                 dataField: 'whoModified',
                 caption: lang.REVISED_BY,
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
         ]
         return columns;
