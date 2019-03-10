@@ -1,4 +1,4 @@
-// LINT_TAG E702BEDA4526D74C6A4627FC58E944C3DD509F0CBBFD0293328C441F8538F03A
+// LINT_TAG A206AF59F11BC91B08BD6D20D3B568FC37B8528ECB9A7AA126BE2EA28BCC9DFE
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -48,7 +48,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
     //     this.gridConfig = this.getGridConfig();
     //     //if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
     //         let params = {
-    //             dmsn: this.domain.documentBean.dmsn,
+    //             dmsn: this.domain.dmData.dmRecord.dmsn,
     //             //dmsn: 19,
     //             businessUnit: this.userData.businessUnit
     //         }
@@ -291,7 +291,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
         this.domain.relationDataEdited = false;
         this.domain.relationDataEdited1 = true;
         let newRelation = {
-            dmsn: this.domain.documentBean.dmsn, 
+            dmsn: this.domain.dmData.dmRecord.dmsn, 
             partNumber: null,
             siteCode: null,
             whoModified: null,
@@ -354,7 +354,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
         }
         if(dataToSave.length>0){
             let params = {
-                dmsn:this.domain.documentBean.dmsn,
+                dmsn:this.domain.dmData.dmRecord.dmsn,
                 dmItemMasterRelList:angular.copy(dataToSave)
             };
             if(params.dmsn>0){
@@ -397,7 +397,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
     deleteRelation() {
         let params = {
             partNumber: this.gridData[this.selectedRelationIndex].partNumber,
-            dmsn: this.domain.documentBean.dmsn,
+            dmsn: this.domain.dmData.dmRecord.dmsn,
             businessUnit: this.userData.businessUnit
         }
 
