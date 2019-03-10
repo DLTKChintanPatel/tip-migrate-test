@@ -22,6 +22,7 @@ import './correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskP
 import './serializedTestInspection/snGeneral/traceableelementtransactions/traceableelementtransactions';
 import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
+import './serializedTestInspection/snModuleSetup/snProcReportType/snProcReportType';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncadministration/ncReports/ncReports';
@@ -295,6 +296,7 @@ export default angular.module( 'app.components', [
     'app.configurationInterface',
     tcSessionVariables.name,
     'app.viewdpmresults',
-    'app.snparams'
+    'app.snparams',
+    'app.snprocreporttype'
 ] )
     .controller( 'ComponentController', ComponentController );

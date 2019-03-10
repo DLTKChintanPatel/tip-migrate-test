@@ -1897,8 +1897,14 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
+                                        "isVisible": this.userCanViewPage('SNfrmSnDeviceHistRptSetup482'),
+                                        "name": lang.SN_PROCESS_REPORT_TYPE, 
+                                        "url": "app.snprocreporttype.snprocreporttypelist",
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnDeviceHistRptSetup482 ? this.userData.menuAccessMap.SNfrmSnDeviceHistRptSetup482.accessType : "N"
+                                    },
+                                    {
                                         "isVisible": this.userCanViewPage('SNfrmSnSetup482'),
-                                        "name": lang.SN_PARAMTERS,
+                                        "name": lang.SN_PARAMTERS, 
                                         "url": "app.snparams.snparamshistlist",
                                         "accessType": this.userData.menuAccessMap.SNfrmSnSetup482 ? this.userData.menuAccessMap.SNfrmSnSetup482.accessType : "N"
                                     }
