@@ -1,4 +1,4 @@
-// LINT_TAG 186B9E8FD77E969888F907B6AC43C653C09495395A63F68B92E86B7A062F0DB0
+// LINT_TAG F593929748076DB91FD4B04B62979F6235C2282EA1D363BD0636A3394514ED70
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1147,7 +1147,7 @@ public class DMDocumentDAO extends BaseDAO {
     }
     
     
-     public DmDocument getDmDocument(String businessUnit, long dmsn,long dmDocumentPk ,String dmType,String fileNme ) {
+     public DmDocument getDmDocument(String businessUnit, long dmsn,long dmDocumentPk ,String dmType,String fileNme, String docTitle ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(DmDocument.class);
         ca.add(Restrictions.eq("businessUnit", businessUnit));
@@ -1156,13 +1156,16 @@ public class DMDocumentDAO extends BaseDAO {
         }
         if (dmDocumentPk > 0) {
            ca.add(Restrictions.eq("dmDocumentPk", dmDocumentPk));
-        }
+         }
          if (!StringHelper.isNullorEmpty(dmType)) {
-            ca.add(Restrictions.eq("dmTypeCode", dmType));
-        }
-          if (!StringHelper.isNullorEmpty(fileNme)) {
-            ca.add(Restrictions.eq("filename", fileNme));
-        }
+             ca.add(Restrictions.eq("dmTypeCode", dmType));
+         }
+         if (!StringHelper.isNullorEmpty(fileNme)) {
+             ca.add(Restrictions.eq("filename", fileNme));
+         }
+         if (!StringHelper.isNullorEmpty(docTitle)) {
+             ca.add(Restrictions.eq("docTitle", docTitle));
+         }
         DmDocument dmDocument = (DmDocument) ca.uniqueResult();
         return dmDocument;
     }
