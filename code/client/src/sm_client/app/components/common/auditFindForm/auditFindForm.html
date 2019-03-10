@@ -42,7 +42,7 @@
                             <label>{{vm.vari[0].SEQUENCE_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm uppercase"
+                            <input type="number" class="form-control input-sm uppercase"
                                    ng-model="vm.findForm.sequenceNumber"/>
                         </div>
                     </div>
@@ -51,7 +51,7 @@
                             <label>{{vm.vari[0].SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm" list="supplierMRUList"
+                            <input type="text" capitalize="true" class="form-control input-sm" list="supplierMRUList"
                                    ng-model="vm.findForm.supplier"/><span ng-click="vm.openSupplierFindForm()"
                                                                           style="pointer-events: auto;cursor:pointer;left: calc(95% - 46px)"
                                                                           class="form-control-feedback"><i
@@ -66,7 +66,7 @@
                             <label>{{vm.vari[0].FACTORY_CODE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm"
+                            <input type="text" capitalize="true" class="form-control input-sm"
                                    ng-model="vm.findForm.factoryCode"/><span ng-click="vm.openFactoryFindForm()"
                                                                              style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                                                              class="form-control-feedback"><i
@@ -78,7 +78,7 @@
                             <label>{{vm.vari[0].LOCATION_CODE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm"
+                            <input type="text" capitalize="true" class="form-control input-sm"
                                    ng-model="vm.findForm.locationCode"/><span ng-click="vm.openLocationCodeFindForm()"
                                                                               style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                                                               class="form-control-feedback"><i
@@ -87,29 +87,56 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label>{{vm.vari[0].DATE_STARTED}}</label>
+                            <label>{{vm.vari[0].DATE_STARTED_FROM}}</label>
                         </div>
                         <div class="col-sm-9">
                             <input type="date" class="form-control input-sm"
-                                   ng-model="vm.findForm.dateStarted"/>
+                                   ng-model="vm.findForm.dateStartedFrom"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label>{{vm.vari[0].DATE_COMPLETED}}</label>
+                            <label>{{vm.vari[0].DATE_STARTED_TO}}</label>
                         </div>
                         <div class="col-sm-9">
                             <input type="date" class="form-control input-sm"
-                                   ng-model="vm.findForm.dateCompleted"/>
+                                   ng-model="vm.findForm.dateStartedTo"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label>{{vm.vari[0].DATE_MODIFIED}}</label>
+                            <label>{{vm.vari[0].DATE_COMPLETED_FROM}}</label>
                         </div>
                         <div class="col-sm-9">
                             <input type="date" class="form-control input-sm"
-                                   ng-model="vm.findForm.dateModified"/>
+                                   ng-model="vm.findForm.dateCompletedFrom"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].DATE_COMPLETED_TO}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="date" class="form-control input-sm"
+                                   ng-model="vm.findForm.dateCompletedTo"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].DATE_MODIFIED_FROM}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="date" class="form-control input-sm"
+                                   ng-model="vm.findForm.dateModifiedFrom"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].DATE_MODIFIED_TO}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="date" class="form-control input-sm"
+                                   ng-model="vm.findForm.dateModifiedTo"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -117,7 +144,7 @@
                             <label>{{vm.vari[0].CUSTOMER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm"
+                            <input type="text" capitalize="true" class="form-control input-sm"
                                    ng-model="vm.findForm.customer"/><span ng-click="vm.openCustomerFindForm()"
                                                                           style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                                                           class="form-control-feedback"><i
@@ -129,7 +156,7 @@
                             <label>{{vm.vari[0].PROGRAM_CODE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm"
+                            <input type="text" capitalize="true" class="form-control input-sm"
                                    ng-model="vm.findForm.programCode"/><span ng-click="vm.openProgramFindForm()"
                                                                              style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                                                              class="form-control-feedback"><i
@@ -141,7 +168,7 @@
                             <label>{{vm.vari[0].PROJECT}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm"
+                            <input type="text" capitalize="true" class="form-control input-sm"
                                    ng-model="vm.findForm.project"/><span ng-click="vm.openProjectFindForm()"
                                                                          style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                                                          class="form-control-feedback"><i
@@ -153,7 +180,7 @@
                             <label>{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm" list="partNumberMRUList"
+                            <input type="text" capitalize="true" class="form-control input-sm" list="partNumberMRUList"
                                    ng-model="vm.findForm.partNumber"/><span ng-click="vm.openPartNumberFindForm()"
                                                                             style="pointer-events: auto;cursor:pointer;left: calc(95% - 46px)"
                                                                             class="form-control-feedback"><i
@@ -168,7 +195,7 @@
                             <label>{{vm.vari[0].COMMODITY_CODE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm" list="commodityMRUList"
+                            <input type="text" capitalize="true" class="form-control input-sm" list="commodityMRUList"
                                    ng-model="vm.findForm.commodityCode"/><span ng-click="vm.openCommodityFindForm()"
                                                                                style="pointer-events: auto;cursor:pointer;left: calc(95% - 46px)"
                                                                                class="form-control-feedback"><i
@@ -183,7 +210,7 @@
                             <label>{{vm.vari[0].PART_GROUP}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm"
+                            <input type="text" capitalize="true" class="form-control input-sm"
                                    ng-model="vm.findForm.partGroup"/><span ng-click="vm.openPartGroupFindForm()"
                                                                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                                                            class="form-control-feedback"><i

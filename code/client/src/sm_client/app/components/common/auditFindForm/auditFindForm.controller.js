@@ -27,6 +27,7 @@ class AuditFindFormController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
+
     }
 
     initialize() {
@@ -35,32 +36,9 @@ class AuditFindFormController {
         this.findForm = {};
         this.isOKDisabled = false;
 
-        const dummySupplierMRUValues = ['a', 'b'];
-        const supplierPromise = new Promise((resolve, reject) => {
-            resolve(dummySupplierMRUValues);
-        });
-
-        supplierPromise.then(data => {
-            this.findForm.supplierMRUValues = data;
-        });
-
-        const dummyPartNumberMRUValues = ['a', 'b'];
-        const partNumberPromise = new Promise((resolve, reject) => {
-            resolve(dummyPartNumberMRUValues);
-        });
-
-        partNumberPromise.then(data => {
-            this.findForm.partNumberMRUValues = data;
-        });
-
-        const dummyCommodityMRUValues = ['a', 'b'];
-        const commodityPromise = new Promise((resolve, reject) => {
-            resolve(dummyCommodityMRUValues);
-        });
-
-        commodityPromise.then(data => {
-            this.findForm.commodityMRUValues = data;
-        });
+        this.findForm.supplierMRUValues = this.dataService.getMRUList('supplierMRU');
+        this.findForm.commodityMRUValues = this.dataService.getMRUList('commodityCodeMRU');
+        this.findForm.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
     }
 
     isNullOrEmpty(field) {
@@ -75,46 +53,32 @@ class AuditFindFormController {
         this.auditListGridData = [];
 
         let params = {
-            sequenceNumber: this.findForm.sequenceNumber,
-            // More params need to be added after server side is complete
+            amsn: this.findForm.sequenceNumber,
+            supplier: this.findForm.supplier,
+            factoryCode: this.findForm.factoryCode,
+            location: this.findForm.locationCode,
+            dateStartedFrom: this.findForm.dateStartedFrom,
+            dateStartedTo: this.findForm.dateStartedTo,
+            dateCompletedFrom: this.findForm.dateCompletedFrom,
+            dateCompletedTo: this.findForm.dateCompletedTo,
+            dateModifiedFrom: this.findForm.dateModifiedFrom,
+            dateModifiedTo: this.findForm.dateModifiedTo,
+            customerNumber: this.findForm.customer,
+            programCode: this.findForm.programCode,
+            project: this.findForm.project,
+            partNumber: this.findForm.partNumber,
+            commRefNumb: this.findForm.commodityCode,
+            partGroup: this.findForm.partGroup,
+            businessUnit: this.userData.businessUnit
         };
 
         /// Here dataservice should be called after the server side implementation is done
 
-        const dummyData = [{
-            sequenceNumber: 0,
-            supplier: 'asldfkj',
-            factoryCode: '123',
-            locationCode: '234',
-            dateStarted: 'asdf',
-            dateCompleted: 'asdf',
-            dateModified: 'asdf',
-            customer: 'asdlkfj',
-            programCode: 'asdklfj',
-            project: 'asdfkj'
-        }, {
-            sequenceNumber: 1,
-            supplier: 'asldfkj',
-            factoryCode: '123',
-            locationCode: '234',
-            dateStarted: 'asdf',
-            dateCompleted: 'asdf',
-            dateModified: 'asdf',
-            customer: 'asdlkfj',
-            programCode: 'asdklfj',
-            project: 'asdfkj'
-        }];
-
-        const dataServicePromise = new Promise((resolve, reject) => {
-            resolve(dummyData);
-        });
-
-        dataServicePromise.then(data => {
-            this.auditListGridData = data;
-            if (!this.auditListGridData || !(this.auditListGridData.length > 0)) {
-                this.isOKDisabled = true
-            }
-        })
+        this.dataService
+            .getAuditListFindForm(params)
+            .then(data => {
+                this.auditListGridData = data.data.auditList;
+            })
     }
 
     getAuditListGridConfig() {
@@ -153,48 +117,53 @@ class AuditFindFormController {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'sequenceNumber',
-                caption: 'Sequence Number'
+                dataField: 'amsn',
+                caption: lang.SEQUENCE_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'supplier',
+                caption: lang.SUPPLIER
             },
             {
                 alignment: 'center',
                 dataField: 'factoryCode',
-                caption: 'Factory Code'
+                caption: lang.FACTORY_CODE
             },
             {
                 alignment: 'center',
-                dataField: 'locationCode',
-                caption: 'Location Code'
+                dataField: 'location',
+                caption: lang.LOCATION_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'dateStarted',
-                caption: 'Date Started'
+                caption: lang.DATE_STARTED
             },
             {
                 alignment: 'center',
                 dataField: 'dateCompleted',
-                caption: 'Date Completed'
+                caption: lang.DATE_COMPLETED
             },
             {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: 'Date Modified'
+                caption: lang.DATE_MODIFIED
             },
             {
                 alignment: 'center',
-                dataField: 'customer',
-                caption: 'Customer'
+                dataField: 'customerNumber',
+                caption: lang.CUSTOMER
             },
             {
                 alignment: 'center',
                 dataField: 'programCode',
-                caption: 'Program Code'
+                caption: lang.PROGRAM_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'project',
-                caption: 'Project'
+                caption: lang.PROJECT
             }
         ];
         return columns;
@@ -203,8 +172,7 @@ class AuditFindFormController {
     clickAuditOkFunction() {
         let dataGrid = getGridInstance(this.auditListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.auditFindFormGridClickOK(selectedRows)
-
+        parentScope.auditFindFormGridClickOK(selectedRows);
     }
 
     auditGridClickCancel() {
@@ -222,6 +190,10 @@ class AuditFindFormController {
     openLocationCodeFindForm() {
         angular.element('#locationQuery').modal('show');
         openLocationFindForm(this);
+        angular.element('#locationQuery').on('hide.bs.modal', () => {
+            angular.element('#findAudQuery').trigger('click');
+            angular.element('#locationQuery').on('hide.bs.modal', () => {});
+        });
     }
 
     locationFindFormGridClickOK(rowData) {
@@ -231,6 +203,10 @@ class AuditFindFormController {
 
     openFactoryFindForm() {
         openFactoryFindForm(this);
+        angular.element('#factoryQuery').on('hide.bs.modal', () => {
+            angular.element('#findAudQuery').trigger('click');
+            angular.element('#factoryQuery').on('hide.bs.modal', () => {});
+        });
     }
 
     factoryFindFormGridClickOK(rowData) {
@@ -242,6 +218,11 @@ class AuditFindFormController {
         angular.element('#auditQuery').modal('hide');
         angular.element('#programQuery').modal('show');
         openProgramFindForm(this);
+        angular.element('#programQuery').on('hide.bs.modal', () => {
+            angular.element('#findAudQuery').trigger('click');
+            angular.element('#auditQuery').modal('show');
+            angular.element('#programQuery').on('hide.bs.modal', () => {});
+        });
     }
 
     programFindFormGridClickOK(rowData) {
@@ -253,6 +234,10 @@ class AuditFindFormController {
     openCustomerFindForm() {
         angular.element('#customerQuery').modal('show');
         openCustomerFindForm(this);
+        angular.element('#customerQuery').on('hide.bs.modal', () => {
+            angular.element('#findAudQuery').trigger('click');
+            angular.element('#customerQuery').on('hide.bs.modal', () => {});
+        });
     }
 
     customerFindFormGridClickOK(rowData) {
@@ -263,6 +248,10 @@ class AuditFindFormController {
     openProjectFindForm() {
         angular.element('#projectQuery').modal('show');
         openProjectFindForm(this);
+        angular.element('#projectQuery').on('hide.bs.modal', () => {
+            angular.element('#findAudQuery').trigger('click');
+            angular.element('#projectQuery').on('hide.bs.modal', () => {});
+        });
     }
 
     projectFindFormGridClickOK(rowData) {
@@ -273,6 +262,10 @@ class AuditFindFormController {
     openPartGroupFindForm() {
         angular.element('#partGroupQuery').modal('show');
         openPartGroupFindForm(this);
+        angular.element('#partGroupQuery').on('hide.bs.modal', () => {
+            angular.element('#findAudQuery').trigger('click');
+            angular.element('#partGroupQuery').on('hide.bs.modal', () => {});
+        });
     }
 
     partGroupFindFormGridClickOK(rowData) {
@@ -283,6 +276,10 @@ class AuditFindFormController {
     openPartNumberFindForm() {
         angular.element('#partNumberQuery').modal('show');
         openPartNumberFindForm(this);
+        angular.element('#partNumberQuery').on('hide.bs.modal', () => {
+            angular.element('#findAudQuery').trigger('click');
+            angular.element('#partNumberQuery').on('hide.bs.modal', () => {});
+        });
     }
 
     partNumberFindFormGridClickOK(rowData) {
@@ -293,16 +290,24 @@ class AuditFindFormController {
     openSupplierFindForm() {
         angular.element('#supplierQuery').modal('show');
         openSupplierFindForm(this);
+        angular.element('#supplierQuery').on('hide.bs.modal', () => {
+            angular.element('#findAudQuery').trigger('click');
+            angular.element('#supplierQuery').on('hide.bs.modal', () => {});
+        });
     }
 
     supplierFindFormGridClickOK(rowData) {
-        this.findForm.supplier = rowData[0].supplier;
+        this.findForm.supplier = rowData[0].supplierNumber;
         angular.element('#supplierQuery').modal('hide');
     }
 
     openCommodityFindForm() {
         angular.element('#commodityQuery').modal('show');
         openCommodityFindForm(this);
+        angular.element('#commodityQuery').on('hide.bs.modal', () => {
+            angular.element('#findAudQuery').trigger('click');
+            angular.element('#commodityQuery').on('hide.bs.modal', () => {});
+        });
     }
 
     commodityFindFormGridClickOK(rowData) {
