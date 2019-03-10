@@ -1,4 +1,4 @@
-// LINT_TAG 6F76D492061A5D45140BD74941E154B1CA9797DECEB53C8B8B2986142B3A94EB
+// LINT_TAG A4A521DC185A012ECFCEF7D4CC90A2A309ABC35038A2326CB4E5F203CC15D592
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -27,7 +27,6 @@ class DmParentDocumentController extends dmEvaluationController {
     constructor(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window, dmtypedomain ) {
         super(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
         this.name = 'dmParentDocument';
-        this.name = 'dmParentDocument';
         this.scope = $scope;
         this.state = $state;
         this.location = $location;
@@ -52,8 +51,8 @@ class DmParentDocumentController extends dmEvaluationController {
         this.initAttachmentBars();
         if (this.$state.current.name.includes('dmtypeuiconfig')) {
             this.isFromUIConfiguration = true;
-            this.dmtypedomain = dmtypedomain;
-            this.domain.dmData.dmType = dmtypedomain.dmType;
+            this.dmtypedomain = dmprocessdomain;
+            this.domain.dmData.dmType = dmprocessdomain.dmType;
             this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
         } else {
             this.isFromUIConfiguration = false;
