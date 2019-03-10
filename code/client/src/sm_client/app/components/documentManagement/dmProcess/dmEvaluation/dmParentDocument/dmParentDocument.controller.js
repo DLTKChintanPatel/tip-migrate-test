@@ -1,4 +1,4 @@
-// LINT_TAG A0C4371A503BFA6E202A752A4140202094DE5B891C2C773364B5E0751272C6D9
+// LINT_TAG 4B30790D80A114CD83E72EB59DBBAE493234D579112B778B1974E7740E022ED0
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1135,7 +1135,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 this.receiving = true;
             },
             "update": () => {
-                super.checkValidationType(this.adminDrawerView, this.receiving, this.updateDmType, this);
+                super.checkValidationType(this.adminDrawerView, this.receiving, this.updateDMType, this);
             }
         }
         this.sortableOptionsCriticalView = {
@@ -1146,6 +1146,22 @@ class DmParentDocumentController extends dmEvaluationController {
                     return i.id;
                 }).join(', ');
                 //  console.log('After: ' + logEntry);
+            },
+            "helper": 'clone',
+            "receive": () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.criticalView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            self.updateDMType(self);
+            }
+                        return i.id;
+                    })
+                    this.receiving = false;
+        }
             }
         }
         this.sortableOptionsProjectView = {
@@ -1156,6 +1172,22 @@ class DmParentDocumentController extends dmEvaluationController {
                     return i.id;
                 }).join(', ');
                 //  console.log('After: ' + logEntry);
+            },
+            "helper": 'clone',
+            "receive": () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.projectView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            self.updateDMType(self);
+            }
+                        return i.id;
+                    })
+                    this.receiving = false;
+        }
             }
         }
         this.sortableOptionsClassificationView = {
@@ -1166,6 +1198,22 @@ class DmParentDocumentController extends dmEvaluationController {
                     return i.id;
                 }).join(', ');
                 //  console.log('After: ' + logEntry);
+            },
+            "helper": 'clone',
+            "receive": () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.classificationView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            self.updateDMType(self);
+            }
+                        return i.id;
+                    })
+                    this.receiving = false;
+        }
             }
         }
         this.sortableOptionsLinkView = {
@@ -1176,6 +1224,22 @@ class DmParentDocumentController extends dmEvaluationController {
                     return i.id;
                 }).join(', ');
                 //  console.log('After: ' + logEntry);
+            },
+            "helper": 'clone',
+            "receive": () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.linkView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            self.updateDMType(self);
+            }
+                        return i.id;
+                    })
+                    this.receiving = false;
+        }
             }
         }
         this.sortableOptionsNonconformView = {
@@ -1186,6 +1250,22 @@ class DmParentDocumentController extends dmEvaluationController {
                     return i.id;
                 }).join(', ');
                 //  console.log('After: ' + logEntry);
+            },
+            "helper": 'clone',
+            "receive": () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.nonconfomView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            self.updateDMType(self);
+            }
+                        return i.id;
+                    })
+                    this.receiving = false;
+        }
             }
         }
 		//Disable drag and drop when user not webAdmin
@@ -1255,6 +1335,9 @@ class DmParentDocumentController extends dmEvaluationController {
                     $log.warn("Error from server on uiLoad: ", result.message);
                 }
             }
+            if (this.isFromUIConfiguration) {
+                this.uiConfigSetup(); //Only for Type maintenance
+            }
             let combinedArrayOfAllSection = [this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.assingViewDataSources(this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView);
@@ -1262,12 +1345,83 @@ class DmParentDocumentController extends dmEvaluationController {
             this.enableDisableFields();
             this.drawAsterisks();
 
+            
             self = this;
             setTimeout(function () {
                 self.dataChanged = false;
             }, 250);
         });
     }
+    uiConfigSetup() {
+        this.activateTypeCodeSetup();
+        this.assignTypeCodeChangeEvent();
+        this.setScreenViewOnly();
+    }
+
+    /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
+    activateTypeCodeSetup() {
+        let combinedArrayOfAllSection = [this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView];
+        super.activateTypeCodeSetup(combinedArrayOfAllSection);
+    }
+
+    /**Assign typeCodeChange event so the when user click on validation icons, we can update the chType in domain. Somehow two way binding doesn't work*/
+    assignTypeCodeChangeEvent() {
+        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.customerIdentificationView, this.reportedByView, this.CHDrawerView];
+        super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateDMType);
+    }
+    updateDMType(scope) {
+        let self = scope;
+        //self.dmType.partNumber = self.lookUpUIElementById.chQtyCh.forceRequired ? "T" : "F";
+        self.dmtypedomain.dmType.contractValidate = self.lookUpUIElementById[19].validationType;
+        self.dmtypedomain.dmType.projectValidate = self.lookUpUIElementById[18].validationType;
+        self.dmtypedomain.dmType.categoryValidate = self.lookUpUIElementById[25].validationType;
+        self.dmtypedomain.dmType.priorityValidate = self.lookUpUIElementById[20].validationType;
+        self.dmtypedomain.dmType.factoryValidate = self.lookUpUIElementById[8].validationType;
+    }
+
+    //
+    /** Set element state based on CH type */
+    setElementState(element, readOnlyValue, validateValue, forceRequired) {
+        if (readOnlyValue == 'T' || this.screenIsViewOnly == true) {
+            this.lookUpUIElementById[element].isReadOnly = true;
+        } 
+        this.lookUpUIElementById[element].validationType = validateValue;
+        this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
+        this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
+        this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
+        this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+
+        //If field is disabled then move that field to side drawer instead of hiding it completely
+        if (validateValue == 'D') {
+            let alreadyHidden = false;
+            for (let i = 0; i < this.adminDrawerView.length; i++) {
+                let hiddenElement = this.adminDrawerView[i];
+                if (hiddenElement.id === element) {
+                    //Field is already in side drawer, then don't do anything
+                    alreadyHidden = true;
+                    this.lookUpUIElementById[element].isVisible = true;
+                }
+            }
+            if (!alreadyHidden) {
+                //Field is on screen, then move field to side drawer
+                let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
+                delete this.lookUpUIElementById[element];
+                elmentToMove.isVisible = true;
+              
+
+                this.criticalView = this.criticalView.filter(function (el) { return el.id != element; });
+                this.projectView = this.projectView.filter(function (el) { return el.id != element; });
+                this.classificationView = this.classificationView.filter(function (el) { return el.id != element; });
+                this.linkView = this.linkView.filter(function (el) { return el.id != element; });
+                this.nonconfomView = this.nonconfomView.filter(function (el) { return el.id != element; });
+                this.adminDrawerView.push(elmentToMove);
+                this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
+            }
+        }
+    }
+
+
+    //
 
     defaultScreenSetup() {
         this.defaultUiFields();
@@ -1349,45 +1503,12 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     enableDisableFields(){
-        if(this.domain.dmData && this.domain.dmData.dmType && !this.isFromUIConfiguration){
-            if(this.domain.dmData.dmType.categoryValidate === "D"){
-                this.lookUpUIElementById["25"].isVisible = false;
+            this.setElementState("8", "F", this.domain.dmData.dmType.factoryValidate, "F");
+            this.setElementState("18", this.domain.dmData.dmType.lockProjectFld, this.domain.dmData.dmType.projectValidate, "F");           
+            this.setElementState("19", this.domain.dmData.dmType.lockContractFld, this.domain.dmData.dmType.contractValidate, "F");
+            this.setElementState("20", this.domain.dmData.dmType.lockPriorityFld, this.domain.dmData.dmType.priorityValidate, "F");
+            this.setElementState("25", "F", this.domain.dmData.dmType.categoryValidate, "F");
             }
-            else {
-                this.lookUpUIElementById["25"].isVisible = true;
-            }
-            if (this.domain.dmData.dmType.factoryValidate === "D") {
-                this.lookUpUIElementById["8"].isVisible = false;
-            }
-            else {
-                this.lookUpUIElementById["8"].isVisible = true;
-            }
-            // if(this.domain.dmData.dmType.pnValidate === "D"){
-            //     this.lookUpUIElementById[""].isVisible = false;
-            // }
-            // else{
-            //     this.lookUpUIElementById[""].isVisible = true;
-            // }
-            if (this.domain.dmData.dmType.contractValidate === "D") {
-                this.lookUpUIElementById["19"].isVisible = false;
-            }
-            else {
-                this.lookUpUIElementById["19"].isVisible = true;
-            }
-            if (this.domain.dmData.dmType.projectValidate === "D") {
-                this.lookUpUIElementById["18"].isVisible = false;
-            }
-            else {
-                this.lookUpUIElementById["18"].isVisible = true;
-            }
-            if (this.domain.dmData.dmType.priorityValidate === "D") {
-                this.lookUpUIElementById["20"].isVisible = false;
-            }
-            else {
-                this.lookUpUIElementById["20"].isVisible = true;
-            }
-        }
-    }
 
     drawAsterisks(){
         if(this.domain.dmData && this.domain.dmData.dmType && !this.isFromUIConfiguration){
@@ -1550,8 +1671,7 @@ class DmParentDocumentController extends dmEvaluationController {
 
     defaultUiFields() {
         this.adminDrawerView = [];
-        //O or D - dont do anything
-        //Else update all to true except for isReadOnly and isRequiredIconVisible
+        
         this.criticalView = [
             {
                 id: 1,
@@ -1653,7 +1773,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 ngChangeEventName: "dataUpdated",
                 bindValue: "factoryCode",
                 isLockIconVisible: false,
-                isRequiredIconVisible:   true,
+                isRequiredIconVisible:   false,
                 isLookupIconVisible:     true,
                 isNullIconVisible:       true,
                 isValidationIconVisible: true
@@ -1825,7 +1945,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 isLockIconVisible:       true,
                 isRequiredIconVisible:   false,
                 isLookupIconVisible:     false,
-                isNullIconVisible:       true,
+                isNullIconVisible:       false,
                 isValidationIconVisible: false
             },
             {
@@ -1921,9 +2041,9 @@ class DmParentDocumentController extends dmEvaluationController {
                 ngClickEventName: "openDmCategory",
                 isLockIconVisible: false,
                 isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                isLookupIconVisible: true,
+                isNullIconVisible: true,
+                isValidationIconVisible: true
             },
             {
                 id: 26,
