@@ -1,4 +1,4 @@
-// LINT_TAG 8A34B891BE5778EF9DE55D5D43D29E3E44D6857C47127FD86E5DC14D907AB2F4
+// LINT_TAG AF962574C06615C3DA2B9F37821DA79602D5999F4CB80797C295B17745E952A5
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -26,7 +26,7 @@ class dmProcessController extends ComponentController {
         this.okAction = () => { angular.element('#warningMessDm').modal('hide'); };
         this.focusId = null;
         this.dmProcessValid = {};
-        this.dmTypeListGridContainer = 'dmTypeListGridContainer'
+        this.dmTypeListGridContainer = 'dmTypeListGridContainer';
         // for getting dmType
         this.dmTypeListGridConfig = this.getDmTypeListGridConfig();
         this.dmTypeListGridData = [];
@@ -127,7 +127,7 @@ class dmProcessController extends ComponentController {
             {
                 alignment: 'center',
                 dataField: 'dmTypeCode',
-                caption: lang.DEPARTMENT_CODE
+                caption: lang.FIND_FORM_DM_TYPE_CODE
             },
             {
                 alignment: 'center',
@@ -196,6 +196,9 @@ class dmProcessController extends ComponentController {
             this.createDm.docRev = sessionVar.enableRev;
             this.selectFiles();
         } else {
+            if(!this.createDm.docRev || this.createDm.docRev == '') {
+                this.createDm.docRev = '1A';
+            }
            angular.element( '#DmRevisionSelect' ).modal( 'show' ); 
         }
         
@@ -360,7 +363,8 @@ class dmProcessController extends ComponentController {
                 this.okAction = () => { this.selectFiles(); };
                 angular.element("#warningMessDm").modal("show");
             } else {
-                if(this.documentNames.length <= 1){
+                if(this.documentNames.length == 1){
+                    this.createDm.filename = this.documentNames[0];
                     this.createDmDocument();
                 } else {
                     this.dmAttachGridContainer = 'dmAttachGridContainer';
