@@ -1,4 +1,4 @@
-// LINT_TAG C2F7A6C2E710D14DF804EC2711A97FB9788F004F90068B5823B7298E07E6F8FC
+// LINT_TAG B3768A68720DFD0426EE11562AA9F334C29B9364C82F7AE1F92755F3731777D5
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -126,8 +126,8 @@ class ChIdentificationController extends ComplaintHandlingController {
             $('#' + self.focusId).focus();
         });
 
-        var displayAdminPane = false
-        this.handleAdminUIPaneOpenClose("ChIdentificationParentId", displayAdminPane)
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("ChIdentificationParentId", displayAdminPane);
     }
 
     activate() {

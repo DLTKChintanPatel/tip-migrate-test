@@ -1,4 +1,4 @@
-// LINT_TAG 49D76CA25C82F8836DEC8A14EDF41D90736301D853EDB4EC180F196B1DAC60A4
+// LINT_TAG 272E53AF627A3B857E565ADA7BB1329796D1E44D1429AC0548A9B082ED2F0FEF
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -51,8 +51,8 @@ class DmParentDocumentController extends dmEvaluationController {
         this.initAttachmentBars();
         if (this.$state.current.name.includes('dmtypeuiconfig')) {
             this.isFromUIConfiguration = true;
-            this.dmtypedomain = dmprocessdomain;
-            this.domain.dmData.dmType = dmprocessdomain.dmType;
+            this.dmtypedomain = dmtypedomain;
+            this.domain.dmData.dmType = dmtypedomain.dmType;
             this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
         } else {
             this.isFromUIConfiguration = false;
@@ -94,6 +94,9 @@ class DmParentDocumentController extends dmEvaluationController {
         if (self.vari) {
             self.keywordDmGridConfig = self.getKeywordDmGridConfig();
         }
+
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("parentDocumentId", displayAdminPane);
 
         this.activate();
     }
@@ -1185,7 +1188,7 @@ class DmParentDocumentController extends dmEvaluationController {
             }
         }
 		//Disable drag and drop when user not webAdmin
-        if(!this.userData.isWebAdmin){
+        if (!this.userData.isWebAdmin || !this.isFromUIConfiguration) {
             this.sortableOptionsAdminDrawer = {
                 disabled : true
             }
@@ -1524,7 +1527,7 @@ class DmParentDocumentController extends dmEvaluationController {
         let nonconfomView = this.getViewWithoutDataSources(this.nonconfomView);
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
         //Create the layout object for persistence.
-        let uiLayout = { criticalView: criticalView, projectView: projectView, classificationView: classificationView, linkView: linkView, nonconfomView: nonconfomView, adminDrawerView: adminDrawerView };
+        let uiLayout = { "criticalView": criticalView, "projectView": projectView, "classificationView": classificationView, "linkView": linkView, "nonconfomView": nonconfomView, "adminDrawerView": adminDrawerView };
         //Convert layout object to a string.
         let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
         let params = {
@@ -1546,6 +1549,8 @@ class DmParentDocumentController extends dmEvaluationController {
 
     defaultUiFields() {
         this.adminDrawerView = [];
+        //O or D - dont do anything
+        //Else update all to true except for isReadOnly and isRequiredIconVisible
         this.criticalView = [
             {
                 id: 1,
@@ -1786,7 +1791,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 ngChangeEventName: "dataUpdated",
                 ngClickEventName: "openProjectFindForm",
                 isLockIconVisible:       true,
-                isRequiredIconVisible:   true,
+                isRequiredIconVisible:   false,
                 isLookupIconVisible:     true,
                 isNullIconVisible:       true,
                 isValidationIconVisible: true
@@ -1802,7 +1807,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 ngChangeEventName: "dataUpdated",
                 ngClickEventName: "openContractFindForm",
                 isLockIconVisible:       true,
-                isRequiredIconVisible:   true,
+                isRequiredIconVisible:   false,
                 isLookupIconVisible:     true,
                 isNullIconVisible:       true,
                 isValidationIconVisible: true
@@ -1817,8 +1822,8 @@ class DmParentDocumentController extends dmEvaluationController {
                 ngChangeEventName: "dataUpdated",
                 bindValue: "priorityRating",
                 isLockIconVisible:       true,
-                isRequiredIconVisible:   true,
-                isLookupIconVisible: false,
+                isRequiredIconVisible:   false,
+                isLookupIconVisible:     false,
                 isNullIconVisible:       true,
                 isValidationIconVisible: false
             },
@@ -1947,6 +1952,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 attachmentSettingsName: "commentAttachmentSetting",
                 attachmentSaveEventName: "commentAttachmentSaveEvent",
                 zoomMemoEventName: "openZoomMemoForm",
+                width: 'col-xs-12 col-sm-12 col-md-12',
                 isLockIconVisible: false,
                 isRequiredIconVisible: false,
                 isLookupIconVisible: false,
