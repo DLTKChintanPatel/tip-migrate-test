@@ -1,4 +1,4 @@
-// LINT_TAG F90D60A0A18A689F2202F909D9FCD304782590867773EB57128A799DE1C0D2B3
+// LINT_TAG 1E638E4008FD6F690EEA900764EA363BB3789EC95D87247D109C57B8FCBC32B1
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -606,7 +606,7 @@ class DmParentDocumentController extends dmEvaluationController {
     cancelChanges() {
         this.domain.saveDataDisable = true;
         this.domain.resetDmData();
-        this.dmDocumentToKeywordList = this.domain.dmData.keyword;
+        this.dmDocumentToKeywordList = this.domain.dmData ? this.domain.dmData.keyword : [];
 
         if (this.dmDocumentToKeywordList.length > 0) {
             this.selectedRelationIndex = 0;
@@ -615,9 +615,10 @@ class DmParentDocumentController extends dmEvaluationController {
         }
         this.keywordGridEdited = false;
         this.keywordGridNew = false;
-        this.loadCommentData(this.domain.dmData.dmRecord);
-
-        this.loadUILayout(this.domain.dmData.dmRecord.dmTypeCode);
+        this.loadCommentData(this.domain.dmData ? this.domain.dmData.dmRecord : null);
+        if (this.domain.dmData && this.domain.dmData.dmRecord) {
+            this.loadUILayout(this.domain.dmData.dmRecord.dmTypeCode);
+        }
     }
 
     warningClickOk() {
@@ -923,11 +924,11 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     allowCheckIn() {
-        return (!this.screenIsViewOnly && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dateCheckedout && this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T');
+        return (!this.screenIsViewOnly && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dateCheckedout && this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T');
     }
 
     allowCheckOut() {
-        return (!this.screenIsViewOnly && this.domain.dmData.dmRecord && !this.domain.dmData.dmRecord.dateCheckedout && this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T');
+        return (!this.screenIsViewOnly && this.domain.dmData && this.domain.dmData.dmRecord && !this.domain.dmData.dmRecord.dateCheckedout && this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T');
     }
 
     allowUndoCheckout() {
@@ -1505,12 +1506,24 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     enableDisableFields(){
-            this.setElementState("8", "F", this.domain.dmData.dmType.factoryValidate, "F");
-            this.setElementState("18", this.domain.dmData.dmType.lockProjectFld, this.domain.dmData.dmType.projectValidate, "F");           
-            this.setElementState("19", this.domain.dmData.dmType.lockContractFld, this.domain.dmData.dmType.contractValidate, "F");
-            this.setElementState("20", this.domain.dmData.dmType.lockPriorityFld, this.domain.dmData.dmType.priorityValidate, "F");
-            this.setElementState("25", "F", this.domain.dmData.dmType.categoryValidate, "F");
+        if (this.domain.dmData && this.domain.dmData.dmType) {
+            if (this.domain.dmData.dmType.factoryValidate) {
+                this.setElementState("8", "F", this.domain.dmData.dmType.factoryValidate, "F");
             }
+            if (this.domain.dmData.dmType.lockProjectFld && this.domain.dmData.dmType.projectValidate) {
+                this.setElementState("18", this.domain.dmData.dmType.lockProjectFld, this.domain.dmData.dmType.projectValidate, "F");
+            }
+            if (this.domain.dmData.dmType.lockContractFld && this.domain.dmData.dmType.contractValidate) {           
+                this.setElementState("19", this.domain.dmData.dmType.lockContractFld, this.domain.dmData.dmType.contractValidate, "F");
+            }
+            if (this.domain.dmData.dmType.lockPriorityFld && this.domain.dmData.dmType.priorityValidate) {
+                this.setElementState("20", this.domain.dmData.dmType.lockPriorityFld, this.domain.dmData.dmType.priorityValidate, "F");
+            }
+            if (this.domain.dmData.dmType.categoryValidate) {
+                this.setElementState("25", "F", this.domain.dmData.dmType.categoryValidate, "F");
+            }
+        }
+    }
 
     drawAsterisks(){
         if(this.domain.dmData && this.domain.dmData.dmType && !this.isFromUIConfiguration){

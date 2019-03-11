@@ -1,4 +1,4 @@
-// LINT_TAG 2183E0CB2D28D7001874A102684A9EB644B84E18A35A6B182E355E1A7C0FD123
+// LINT_TAG 8F236DA77C4BD8AA354C7D0FCDC401E34DD726C36C15436D2A02C49A33DB9313
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -662,7 +662,7 @@ class dmProcessController extends ComponentController {
 
     processDisable(){
         let disable = false;
-        if(this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly){
+        if(this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly){
             if(this.domain.dmData.dmRecord.dmStatus == "WE"){
                 if(!this.$state.current.name.includes("dmevaluation") || this.domain.dmData.dmRecord.dateCheckedout){ //Disable process when document is checked out
                     disable = true;
@@ -692,7 +692,7 @@ class dmProcessController extends ComponentController {
 
     updateDisable(){
         let disable = false;
-        if(this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly){
+        if(this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly){
             if(!this.$state.current.name.includes("dmrelease")){
                 disable = true;
             }
