@@ -9459,7 +9459,9 @@ INVALID_RECEIVER_DATE_CODE = Please enter a valid Date Code before continuing
 
 INVALID_PN_SN_COMBINATION = Please enter a valid Serial Number / Part Number Combination before continuing
 YES_NO_INVALID_PN_SN_COMBINATION = This Serial Number/ Part Number is not on file. Do you wish to continue? 
-
+PRODUCT_COMPLAINT_LETTER_NOT_FOUND = Letter in Product/Complaint does not exist.
+PRODUCT_COMPLAINT_DO_NOT_EXIST_FOR_COMPLAINT_DOCUMENT = Product/Complaint do not exist for Complaint Document:
+CLOSE_CA_BEFORE_CLOSING_CH = Complaint cannot be closed. Please close associated Corrective Action record.
 DUPLICATE_NON_SERIALIZED_TC_RECORD_EXIST = A Non-Serialized Traceable Configuration already exists. Please re-enter.
 DUPLICATE_SERIALIZED_TC_RECORD_EXIST = A duplicate Upper Level Configuration already exists. Please re-enter.
 YES_NO_NO_TRACEABLE_BOM_FOR_PN = No Traceable BOM was found for this Part Number (%1%), Work Order (%2%), and Part Revision (%3%). Do you wich to create a Configuration with no Lower Level rows?
@@ -9527,6 +9529,7 @@ UL_SERIAL_NUMBER = Upper Serial Number
 LL_PART_NUMBER = Lower Part Number
 LL_SERIAL_NUMBER = Lower Serial Number
 MARK_AS_REJECT = Mark As Reject
+NOT_AUTHORIZED_CH_WA = You are not authorized to access Complaint at status 'Waiting Approval'.
 APPROVALS_CONTROLLED_AT_PARENT_LEVEL_WARN = Approvals can be controlled at the parent level for this document. Do you wish to continue?
 PLEASE_ENTER_A_VALID_CA_TYPE_BEFORE_CONTINUING = Please enter a valid CA Type before continuing
 PLEASE_ENTER_VALID_CAUSE_CODE_BEFORE_CONTINUING = Please enter valid Cause Code before continuing

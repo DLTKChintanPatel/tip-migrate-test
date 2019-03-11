@@ -1,4 +1,4 @@
-// LINT_TAG 94F6758993FFB06340B3D37715DE6D6D1547F7E53064982DFD884EFAA085C723
+// LINT_TAG EF007FDD647CFD40FAF03BFB9926CD8D335BF2BBC19668CFA4AAAF01CABCC183
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -31,6 +31,8 @@ public class ChClosure  extends DomainBase {
      private Date shipDate;
      private String trackingNumber;
      private String customerNotified;
+     //Non db fields
+     private String clsCommentsText;
 
     public ChClosure() {
     }
@@ -206,8 +208,13 @@ public class ChClosure  extends DomainBase {
         this.customerNotified = customerNotified;
     }
 
+    public String getClsCommentsText() {
+        return clsCommentsText;
+    }
 
-
+    public void setClsCommentsText(String clsCommentsText) {
+        this.clsCommentsText = clsCommentsText;
+    }
 
 }
 

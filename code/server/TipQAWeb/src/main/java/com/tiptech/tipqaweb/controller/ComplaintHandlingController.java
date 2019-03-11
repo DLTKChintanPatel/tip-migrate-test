@@ -1,4 +1,4 @@
-// LINT_TAG 8282428FF09EAC8F69738984B84E8EC35865A4487052067EB47EABEFE88F7A72
+// LINT_TAG DA3F4E27AE4BB10E58549D297A28D632CDAB66EBCF3DE1E9890019947B22C564
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,8 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
+import com.tiptech.tipqaservices.dto.CHApprovalCommentsRequestDTO;
+import com.tiptech.tipqaservices.dto.CHApprovalCommentsResponseDTO;
 import com.tiptech.tipqaservices.dto.ChActionHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.ChApprovalGroupListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChApprovalGroupListResp;
@@ -24,6 +26,7 @@ import com.tiptech.tipqaservices.dto.ChApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChBaseDTO;
 import com.tiptech.tipqaservices.dto.ChCcaListDTO;
+import com.tiptech.tipqaservices.dto.ChClosureListDTO;
 import com.tiptech.tipqaservices.dto.ChCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ChEscalationListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChEscalationListResponseDTO;
@@ -46,6 +49,7 @@ import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ChSerialEvaluationListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChSerialMasterListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChSerialProductListDTO;
+import com.tiptech.tipqaservices.dto.ChSortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
@@ -294,7 +298,6 @@ public class ComplaintHandlingController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "/ch/saveChCca", method = RequestMethod.PUT)
     public @ResponseBody
     ChCcaListDTO saveChCca(@RequestBody ChCcaListDTO req) {
@@ -305,6 +308,22 @@ public class ComplaintHandlingController {
             }
         } catch (Exception e) {
             response = new ChCcaListDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/saveChClosure", method = RequestMethod.PUT)
+    public @ResponseBody
+    ChClosureListDTO saveChClosure(@RequestBody ChClosureListDTO req) {
+        ChClosureListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.saveChClosure(req);
+            }
+        } catch (Exception e) {
+            response = new ChClosureListDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
@@ -1053,6 +1072,38 @@ public class ComplaintHandlingController {
             }
         } catch (Exception e) {
             response = new ChTypeToCaTypeSaveUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ch/saveUpdateApprovalComments", method = RequestMethod.PUT)
+    public @ResponseBody
+    CHApprovalCommentsResponseDTO saveUpdateApprovalComments(@RequestBody CHApprovalCommentsRequestDTO req) {
+        CHApprovalCommentsResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.saveUpdateApprovalComments(req);
+            }
+        } catch (Exception e) {
+            response = new CHApprovalCommentsResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ch/sortApprovals", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO sortApprovals(@RequestBody ChSortApprovalRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.getChApprList() != null) {
+                response = complaintHandlingService.sortApprovals(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
