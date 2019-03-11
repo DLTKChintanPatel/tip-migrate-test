@@ -1,4 +1,4 @@
-// LINT_TAG BFAFF0A4751E3DFBFA18C8AA09A19BB81DCD12BEC1652BFBAF1F1FBD76D88E81
+// LINT_TAG 551B06A16A1A90E165766FC802F4E238F2B3503476AB526BB2C68FE5E2B58038
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -130,7 +130,7 @@ export function openCommodityFindForm ( pageScope, multiple = true ) {
     angular.element( '#findCmdtyQuery' ).trigger( 'click' );
     findForm.mode = multiple ? 'multiple' : 'single';
     parentScope = pageScope;
-    getGridInstance( this.commodityListGridContainer ).refresh();
+    getGridInstance('commodityListGridContainer').refresh();
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
 }
 

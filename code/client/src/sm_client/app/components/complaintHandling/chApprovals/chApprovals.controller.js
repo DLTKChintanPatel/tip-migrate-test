@@ -1,4 +1,4 @@
-// LINT_TAG 6B938E60838ECD52561405719D46EB0707C82CE69B7EE4D2CA843DCE4A21761A
+// LINT_TAG B9E391A625DE373A83D91FB5A9BE246A5A77E9658AA4C9E9790476AD86FD7FC5
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -141,25 +141,25 @@ class ChApprovalsController extends ComplaintHandlingController {
     allowAccess () {
         /*Based on menu item access set following flag
         For accessType == "E" default permissions will apply*/
-        if ( this.userData.restrictSupplier ) {
-            if ( !this.userData.menuAccessMap.PStsApprovals349 ) {
-                this.warningMessage = this.vari[0].NOT_AUTHORIZED_NC_WA;
+        // if ( this.userData.restrictSupplier ) {
+        //     if ( !this.userData.menuAccessMap.PStsApprovals349 ) {
+        //         this.warningMessage = this.vari[0].NOT_AUTHORIZED_NC_WA;
+        //         this.$state.go( 'error', { "data": this.warningMessage } );
+        //     } else if ( this.userData.menuAccessMap.PStsApprovals349.accessType == "E" ) {
+        //         this.setIsStatusViewOnly( false );
+        //     } else if ( this.userData.menuAccessMap.PStsApprovals349.accessType == "V" ) {
+        //         this.setIsStatusViewOnly( true );
+        //     }
+        // } else if ( !this.userData.restrictSupplier ) {
+            if ( !this.userData.menuAccessMap.CHtsApprovals503 ) {
+                this.warningMessage = this.vari[0].NOT_AUTHORIZED_CH_WA;
                 this.$state.go( 'error', { "data": this.warningMessage } );
-            } else if ( this.userData.menuAccessMap.PStsApprovals349.accessType == "E" ) {
+            } else if ( this.userData.menuAccessMap.CHtsApprovals503.accessType == "E" ) {
                 this.setIsStatusViewOnly( false );
-            } else if ( this.userData.menuAccessMap.PStsApprovals349.accessType == "V" ) {
+            } else if ( this.userData.menuAccessMap.CHtsApprovals503.accessType == "V" ) {
                 this.setIsStatusViewOnly( true );
             }
-        } else if ( !this.userData.restrictSupplier ) {
-            if ( !this.userData.menuAccessMap.CHtsApprovals349 ) {
-                this.warningMessage = this.vari[0].NOT_AUTHORIZED_NC_WA;
-                this.$state.go( 'error', { "data": this.warningMessage } );
-            } else if ( this.userData.menuAccessMap.CHtsApprovals349.accessType == "E" ) {
-                this.setIsStatusViewOnly( false );
-            } else if ( this.userData.menuAccessMap.CHtsApprovals349.accessType == "V" ) {
-                this.setIsStatusViewOnly( true );
-            }
-        }
+        // }
         if ( ( this.chRecord.chStatus != "WA" ) || ( this.chData.recordAlreadyLocked ) ) {
             this.setIsStatusViewOnly( true );
         }

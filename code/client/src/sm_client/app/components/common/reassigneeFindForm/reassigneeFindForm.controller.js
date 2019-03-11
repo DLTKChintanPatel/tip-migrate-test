@@ -1,4 +1,4 @@
-// LINT_TAG 17B6A163D3B164CA731FE1A29488FF0CA3B8DE3DD8BC20A0683230A5931A5E99
+// LINT_TAG 40C9748DE52351CAF9BDEE8AE66FC3A6F2982E3F8AD50D5F4B37B2A385D9CAED
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -62,7 +62,7 @@ class ReassigneeFindFormController {
 
     findAssigneeModalClickCancel() {
         angular.element('#findAssigneeModel').modal('hide');
-        if ((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen == "NC_APPROVALS") || (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM") || (fromModuleScreen == "DM_VOID_DOCUMENT") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "MASS_DOC_REASSIGNMENT")) {
+        if ((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen == "NC_APPROVALS") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM") || (fromModuleScreen == "DM_VOID_DOCUMENT") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "MASS_DOC_REASSIGNMENT")) {
             angular.element('#reassignModel').modal('hide');
         }
         else {
@@ -427,6 +427,11 @@ class ReassigneeFindFormController {
                         parentScope.createNCApprovalGroup(this.newWhoResp);
                     }
                     break;
+                case "CH_APPROVALS":
+                    if (parentScope.addApprovalGrp || parentScope.isCreateApprovalGroup) {
+                        parentScope.createCHApprovalGroup(this.newWhoResp);
+                    }
+                    break;
                 default:
                     this.reassign();
                     break;
@@ -503,6 +508,9 @@ class ReassigneeFindFormController {
                     else if (fromModuleScreen == "NC_APPROVALS") {
                         parentScope.createNCApprovalGroup(this.newWhoResp);
                     }
+                    else if (fromModuleScreen == "CH_APPROVALS") {
+                        parentScope.createCHApprovalGroup(this.newWhoResp);
+                    }
                 } else if (parentScope.addApprovalGrp) {
                     if (fromModuleScreen == "CA_APPROVALS") {
                         parentScope.createCAApprovalGroup(this.newWhoResp);
@@ -512,6 +520,8 @@ class ReassigneeFindFormController {
                         } else {
                             parentScope.createNCApprovalGroup(this.newWhoResp);
                         }
+                    } else if (fromModuleScreen == "CH_APPROVALS") {
+                        parentScope.createCHApprovalGroup(this.newWhoResp);
                     } else if (fromModuleScreen == "DM_APPROVALS") {
                         parentScope.approvalGroupClickOk(this.newWhoResp);
                     }
@@ -558,6 +568,10 @@ class ReassigneeFindFormController {
             case "NC":
             case "NC_APPROVALS":
                 parentScope.reassignNc(this.newWhoResp);    
+                break;
+            case "CH":
+            case "CH_APPROVALS":
+                parentScope.reassignCh(this.newWhoResp);    
                 break;
             case "NC_TYPE_FIELD":
                 parentScope.reassignNcTypeId(this.newWhoResp);
@@ -680,6 +694,9 @@ export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly
     switch(fromModule) {
         case "NC_APPROVALS":
             funcModule = "NC";
+            break;
+        case "CH_APPROVALS":
+            funcModule = "CH";
             break;
         default:
             funcModule = fromModule;

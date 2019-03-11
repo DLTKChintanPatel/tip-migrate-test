@@ -1,4 +1,4 @@
-// LINT_TAG BCDFBAF3861750631375A1B69D8288112ED8BBF202728DE7A1F97125FBC78898
+// LINT_TAG 80EDEF2CD16D6EBEB4DBF1271A77F99B22F2C52E71575B9A856BE361D233BBAD
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -120,6 +120,7 @@ class SnParamsHistListController extends SnParamsController {
         gridConfig.scrolling = {
             "mode": "virtual"
         };
+        gridConfig.headerFilter = { "visible": false }
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {

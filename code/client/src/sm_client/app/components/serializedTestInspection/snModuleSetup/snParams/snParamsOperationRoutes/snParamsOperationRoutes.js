@@ -1,11 +1,11 @@
-// LINT_TAG CB64F9CCA519D158B8E334B508B253418784802C465511D31DEBAC230C6C86DB
+// LINT_TAG E29DBD144EF5DEA39C63387FF28FBB078798B8485E8BD5E554936F5DF560AC1D
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';;
+import * as dx from 'DevExpress';
 import snParamsOperationRoutesComponent from './snParamsOperationRoutes.component';
 import snParamsOperationRoutesService from './snParamsOperationRoutes.svc';
 import operationFindForm from '../../../../common/operationFindForm/operationFindForm';

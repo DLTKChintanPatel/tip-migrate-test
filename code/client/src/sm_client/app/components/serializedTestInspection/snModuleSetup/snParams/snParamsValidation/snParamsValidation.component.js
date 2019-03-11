@@ -1,4 +1,4 @@
-// LINT_TAG 859122F5A866F26F93AC8689B8A8A004DFAE7CF9D635983493A955159B9E79CC
+// LINT_TAG 3A388166900F9FCECBECFC7524155EC51BF293327C2BFA2572E8256FBDA39949
 'use strict';
 import template from './snParamsValidation.html!text';
 import controller from './snParamsValidation.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG 79440F7248A8555E34415E4975E45942592FA1CA9AB67EE957A7AA52685FD6F7
+// LINT_TAG 7E006D094C6DA9091D758694123843D345EE0BD716BAD58B3463034252CBB5AD
 'use strict';
 
 import $log from 'hlog';
@@ -49,10 +49,10 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
 
     // loadGridData() {
     //     this.gridConfig = this.getGridConfig();
-    //     if(this.domain.documentBean && this.domain.documentBean.dmsn > 0) {
+    //     if(this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn > 0) {
     //         let params = {
-    //             dmsn: this.domain.documentBean.dmsn,
-    //             businessUnit: this.domain.documentBean.businessUnit
+    //             dmsn: this.domain.dmData.dmRecord.dmsn,
+    //             businessUnit: this.domain.dmData.dmRecord.businessUnit
     //         }
 
     //         this.dataService.getDmChildDocumentList(params).then(data => {
@@ -79,9 +79,9 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
 
     process() {
         let params = {
-            'dmsn': this.domain.documentBean.dmsn,
-            'businessUnit': this.domain.documentBean.businessUnit,
-            'dmStatus': this.domain.documentBean.dmStatus
+            'dmsn': this.domain.dmData.dmRecord.dmsn,
+            'businessUnit': this.domain.dmData.dmRecord.businessUnit,
+            'dmStatus': this.domain.dmData.dmRecord.dmStatus
         }
         this.dataService.documentProcessToNextStatus(params)
         .then( data => {
@@ -90,12 +90,12 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                 this.$state.go( 'error', { "data": data.message } );
             } else {
                 this.domain.setProcessEnabled(true);
-                this.domain.documentBean = data.data.dmDocument;
-                if (this.domain.documentBean.dmStatus === 'WA') {
+                this.domain.dmData.dmRecord = data.data.dmDocument;
+                if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
                     this.$state.go("app.documentmanagement.dmapprovals");
-                } else if (this.domain.documentBean.dmStatus === 'WR') {
+                } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
                     this.$state.go("app.documentmanagement.dmrelease");
-                } else if (this.domain.documentBean.dmStatus === 'REL'){
+                } else if (this.domain.dmData.dmRecord.dmStatus === 'REL'){
                     this.$state.go("app.documentmanagement.dmrelease");
                 }
             }
@@ -300,16 +300,16 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
         this.domain.relationDataEdited = true;
         let newRelation = {
             dmChildDocsPk: 0,
-            dmsn: this.domain.documentBean.dmsn, 
+            dmsn: this.domain.dmData.dmRecord.dmsn, 
             childDmsn: null,
-            docRev: this.domain.documentBean.docRev,
+            docRev: this.domain.dmData.dmRecord.docRev,
             childDocRev: null,
             dateModified: this.dateToFrmtDate(this.todayDate),
             whoModified: this.userData.loginId,
             reasonModified: null,
             childUseGroup: 23,
             ownedByParent: 'T',
-            dmStaus: this.domain.documentBean.dmStatus,
+            dmStaus: this.domain.dmData.dmRecord.dmStatus,
             businessUnit: this.userData.businessUnit
         }
         this.gridData.push(newRelation);
@@ -345,7 +345,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
         delete selectedRecord.dmStaus;
         subObject.push(selectedRecord);
         let params = {
-            "dmsn": this.domain.documentBean.dmsn,
+            "dmsn": this.domain.dmData.dmRecord.dmsn,
             "dmChildDocsList": subObject
         };
 

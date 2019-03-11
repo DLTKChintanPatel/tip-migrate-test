@@ -1,4 +1,4 @@
-// LINT_TAG B79019C37B59409B73F8FAFBBC2ED79199C29FB78CF44A41AED09D1F71047C67
+// LINT_TAG 8FF2F6CED1AE24A564EA91B7DF28FB2E015752EEF5EF2C929C93C4C03FCE4B9C
 'use strict';
 import $log from 'hlog';
 
@@ -66,6 +66,7 @@ class DocumentManagementDomain {
             "dmsn": "",
             "dmDocumentPk": 0,
             "docLinkActive": "F",
+            //"docTitle": dmType.docTitle,
             "docRev": dmType.docRev,
             "docSuperseded": "F",
             "isApprovalAttachmentRevised": "F",

@@ -1,4 +1,4 @@
-// LINT_TAG 3E1A1E052AA0010AFE181DC159418EC8F7445CFF8C97162403205706BB4BA760
+// LINT_TAG 808932F600508C9E406E62F0DA0B720C2AD6A003A033EB062F3F055705EAE530
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -22,6 +22,7 @@ import './correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskP
 import './serializedTestInspection/snGeneral/traceableelementtransactions/traceableelementtransactions';
 import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
+import './serializedTestInspection/snModuleSetup/snProcReportType/snProcReportType';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncadministration/ncReports/ncReports';
@@ -96,6 +97,7 @@ import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
 import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
+import './auditAdministration/auditObjectiveComments/auditObjectiveComments';
 import './codeMaintenance/specificCalibration/specificCalibration';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection';
@@ -228,6 +230,7 @@ export default angular.module( 'app.components', [
     //'app.assetstatus',
     'app.amcommoncriteria',
     'app.amspecificcriteria',
+    'app.auditObjectiveComments',
     'app.riparameters',
     'app.rifai',
     'app.ricommoncriteria',
@@ -295,6 +298,7 @@ export default angular.module( 'app.components', [
     'app.configurationInterface',
     tcSessionVariables.name,
     'app.viewdpmresults',
-    'app.snparams'
+    'app.snparams',
+    'app.snprocreporttype'
 ] )
     .controller( 'ComponentController', ComponentController );

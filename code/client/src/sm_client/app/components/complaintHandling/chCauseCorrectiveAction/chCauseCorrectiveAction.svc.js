@@ -1,4 +1,4 @@
-// LINT_TAG 8046F94251F3A71A1FF62AEFA3FC741E358E9A2929716E15998437CACF14AAF1
+// LINT_TAG BAE26D65393C85864129985A9954D0B3B31334EF0B222FF251EF495D1D36AB6A
 'use strict';
 import $log from 'hlog';
 
@@ -36,7 +36,7 @@ class chCauseCorrectiveActionService {
     }
 
     getNextStatusAssignTo(request){
-        return this.dataService.getNextStatusAssignTo(request).then(result => result.data);
+        return this.dataService.getNextStatusAssignToCh(request).then(result => result.data);
     }
 
     checkModifyChlineC(request) {

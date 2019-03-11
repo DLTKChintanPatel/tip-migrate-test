@@ -1,4 +1,4 @@
-// LINT_TAG F1FB80F5609A8E49F4F29E9FBFCC08E522D752504C06212D23410FC85EB31AF3
+// LINT_TAG D9B9F49AEB7363285DFAE4618863ECC9BA4C832716EC294722669BF924CCEB1
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -520,12 +520,15 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         self.domain.setFlagChange(true);
                     }
                 } else {
-                    let params = {
-                        value: e.row.data.critCode,
-                        valueSn: e.row.data.riResultPk,
-                        valueType: "riCriteria"
+                    if(this.domain.currentSelectedRI.inspStatus != 'C') {
+                        let params = {
+                            value: e.row.data.critCode,
+                            valueSn: e.row.data.riResultPk,
+                            valueType: "riCriteria"
+                        }
+                        
+                        checkSkillValidation(self, params);
                     }
-                    checkSkillValidation(self, params);
                 }
             }
             //had issues with focus after grid was updating
@@ -589,12 +592,14 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 let currentRow = this.domain.RICriteriaListData.indexOf(e.selectedRowsData[0]);
                 if(currentRow != this.domain.currentRICriteriaIndex && currentRow != -1) {
                     this.validatedCriteria = false;
-                    let params = {
-                        value: e.selectedRowsData[0].critCode,
-                        valueSn: e.selectedRowsData[0].riResultPk,
-                        valueType: "riCriteria"
+                    if(this.domain.currentSelectedRI.inspStatus != 'C') {
+                        let params = {
+                            value: e.selectedRowsData[0].critCode,
+                            valueSn: e.selectedRowsData[0].riResultPk,
+                            valueType: "riCriteria"
+                        }
+                        checkSkillValidation(self, params);
                     }
-                    checkSkillValidation(self, params);
                     this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
                     this.domain.currentRICriteriaIndex = currentRow;
                     this.loadInspectionData();
@@ -621,14 +626,16 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                     this.domain.currentRICriteriaIndex = currentRow;
                                     e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
                                     this.validatedCriteria = false;
-                                    // Begin newly added code
-                                    let params = {
-                                        value: e.selectedRowsData[0].critCode,
-                                        valueSn: e.selectedRowsData[0].riResultPk,
-                                        valueType: "riCriteria"
+                                    if(this.domain.currentSelectedRI.inspStatus != 'C') {
+                                        // Begin newly added code
+                                        let params = {
+                                            value: e.selectedRowsData[0].critCode,
+                                            valueSn: e.selectedRowsData[0].riResultPk,
+                                            valueType: "riCriteria"
+                                        }
+                                        checkSkillValidation(self, params);
+                                        // End newly added code
                                     }
-                                    checkSkillValidation(self, params);
-                                    // End newly added code
                                     this.loadInspectionData();
                                 });
                             }

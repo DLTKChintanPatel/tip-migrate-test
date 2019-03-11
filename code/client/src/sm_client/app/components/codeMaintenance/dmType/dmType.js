@@ -1,4 +1,4 @@
-// LINT_TAG 533F27D4D4E428B4FA9728969EB6622DC5A52C98AA705FF192B24E0E65C143BB
+// LINT_TAG F5E3F825ED7DBBDF9681294A2F6C23D3B52A913A8BC426F91C610EC1C562FB
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -28,6 +28,7 @@ import dmTypeComments from './dmTypeComments/dmTypeComments';
 import dmTypeEscalation from './dmTypeEscalation/dmTypeEscalation';
 import dmTypeHistory from './dmTypeHistory/dmTypeHistory';
 import dmTypeCodeUsage from './dmTypeCodeUsage/dmTypeCodeUsage';
+import dmTypeUiConfig from './dmTypeUiConfig/dmTypeUiConfig';
 
 let dmtype = angular.module( 'app.dmtype', [
     'ui.router',
@@ -47,7 +48,8 @@ let dmtype = angular.module( 'app.dmtype', [
     dmTypeComments.name,
     dmTypeEscalation.name,
     dmTypeHistory.name,
-    dmTypeCodeUsage.name
+    dmTypeCodeUsage.name,
+    dmTypeUiConfig.name
     //dmTypeCauseCodeRelation.name,
     //dmTypeDefectCodeRelation.name,
     //dmTypeDispCodeRelation.name

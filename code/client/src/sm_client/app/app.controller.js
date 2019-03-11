@@ -1,4 +1,4 @@
-// LINT_TAG 787074140AB3B28913A8CA90AF214E2236845A205BC4E41B63B9DA99A63A7A6E
+// LINT_TAG 55BC29F6798B3F594CB4D4814972605A541F4CBCEB6E26D5A24990FEA8F47EF4
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1897,8 +1897,14 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
+                                        "isVisible": this.userCanViewPage('SNfrmSnDeviceHistRptSetup482'),
+                                        "name": lang.SN_PROCESS_REPORT_TYPE, 
+                                        "url": "app.snprocreporttype.snprocreporttypelist",
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnDeviceHistRptSetup482 ? this.userData.menuAccessMap.SNfrmSnDeviceHistRptSetup482.accessType : "N"
+                                    },
+                                    {
                                         "isVisible": this.userCanViewPage('SNfrmSnSetup482'),
-                                        "name": lang.SN_PARAMTERS,
+                                        "name": lang.SN_PARAMTERS, 
                                         "url": "app.snparams.snparamshistlist",
                                         "accessType": this.userData.menuAccessMap.SNfrmSnSetup482 ? this.userData.menuAccessMap.SNfrmSnSetup482.accessType : "N"
                                     }
@@ -3559,7 +3565,14 @@ class AppController extends ComponentController {
                         "ul": [
                             {
                                 "name": lang.CODE_MAINTENANCE,
-                                "li": []
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('AMfrmAmObjectiveComments398'),
+                                        "name": lang.AUDIT_OBJECTIVE_COMMENTS,
+                                        "url": "app.auditobjectivecomments.auditobjectivecommentslist",
+                                        "accessType": this.userData.menuAccessMap.AMfrmAmObjectiveComments398 ? this.userData.menuAccessMap.AMfrmAmObjectiveComments398.accessType : "N"
+                                    }
+                                ]
                                     },
                                     {
                                 "name": lang.GENERAL,

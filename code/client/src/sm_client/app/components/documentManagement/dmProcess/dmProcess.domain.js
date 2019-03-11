@@ -1,4 +1,4 @@
-// LINT_TAG 40B4E34EB154714DA6105B0357EF43C5ACB59BBF5E21BA191F18186D84F69E28
+// LINT_TAG 3A58791600AD319FDC42A68C27C27188B4B1E3B531DDD7A941AFF64CED97E9C4
 'use strict';
 import $log from 'hlog';
 
@@ -68,6 +68,8 @@ class DmProcessDomain {
             "docLinkActive": "F",
             "docRev": dmType.docRev,
             "docSuperseded": "F",
+            "docTitle": dmType.docTitle,
+            "filename": filename,
             "isApprovalAttachmentRevised": "F",
             "isApprovalTextRevised": "F",
             "isFillInTemplate": "F",
@@ -92,6 +94,7 @@ class DmProcessDomain {
         if(dmType.type.autoFillTitle === "T"){
             this.dmData.dmRecord.docTitle = filename;
         }
+        this.dmData.dmType = dmType.type;
     }
 
     clear() {
@@ -113,7 +116,8 @@ class DmProcessDomain {
             items: {}, 
             released: null, 
             releasedList: {},
-            history: {}
+            history: {},
+            keyword: {},
         }
     }
 
@@ -128,8 +132,11 @@ class DmProcessDomain {
     }
 
     resetDmData(){
-        let data = angular.copy(this.copyDmData);
-        this.setDmData(data);
+        this.clearDmData();
+        if(this.copyDmData){
+            let data = angular.copy(this.copyDmData);
+            this.setDmData(data);
+        } 
     }
 
     setPwadmin(pwadmin) {

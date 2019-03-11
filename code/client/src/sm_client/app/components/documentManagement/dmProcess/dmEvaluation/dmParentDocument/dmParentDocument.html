@@ -1,5 +1,6 @@
-<div role="tabpanel" class="tab-pane active" id="tab_parentDoc">
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="parentDocumentId" class="white-bk">
+        
         <div class="row">
             <div class="col-md-2">
                 <button class="btn" title="Save" ng-click="vm.saveData()" ng-disabled="vm.domain.saveDataDisable"><i
@@ -24,34 +25,39 @@
                 </div>
             </div>
         </div>
-        <tipadminuidrawer ng-show="vm.domain.isFromUIConfiguration"  sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+        <tipadminuidrawer ng-show="vm.isFromUIConfiguration && vm.userData.isWebAdmin"  sortable-obptions="vm.sortableOptionsAdminDrawer" 
+            elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true">
+        </tipadminuidrawer>
         <div class="row">
             <div class="col-md-12">
-                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
-                    <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.criticalView">
+                <fieldset class="scheduler-border tipitem" ng-show="vm.isFromUIConfiguration || (vm.criticalView && vm.criticalView.length > 0)" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DM_PROPERTIES}}">{{vm.vari[0].DM_PROPERTIES}}</legend>
+                    <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-if="element.isVisible" ng-repeat="element in vm.criticalView">
                         <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                     </div>
                     <div style="clear: both;"></div>
-                </div>
-                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsProjectView" ng-model="vm.projectView">
-                    <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.projectView">
+                </fieldset>
+                <fieldset class="scheduler-border tipitem" ng-show="vm.isFromUIConfiguration || (vm.projectView && vm.projectView.length > 0)" ui-sortable="vm.sortableOptionsProjectView" ng-model="vm.projectView">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</legend>
+                    <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-if="element.isVisible" ng-repeat="element in vm.projectView">
                         <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                     </div>
                     <div style="clear: both;"></div>
-                </div>
+                </fieldset>
             </div>
         </div>
         <div class="row">
-            <div class="form-group col-xs-12 col-sm-6 col-md-6">
-                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsClassificationView" ng-model="vm.classificationView">
-                    <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.classificationView">
+            <div class="form-group col-xs-12 col-sm-6 col-md-8" ng-show="vm.isFromUIConfiguration || (vm.classificationView && vm.classificationView.length > 0)" >
+                <fieldset class="scheduler-border tipitem" ui-sortable="vm.sortableOptionsClassificationView" ng-model="vm.classificationView">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DOCUMENT_CLASSIFICATION}}">{{vm.vari[0].DOCUMENT_CLASSIFICATION}}</legend>
+                    <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-if="element.isVisible" ng-repeat="element in vm.classificationView">
                         <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                     </div>
                     <div style="clear: both;"></div>
-                </div>
+                </fieldset>
             </div>
-            <div class="form-group col-xs-12 col-sm-6 col-md-6">
-                <fieldset class="scheduler-border">
+            <div class="form-group col-xs-12 col-sm-6 col-md-4">
+                <fieldset class="scheduler-border" ng-disabled="vm.keywordDisable()">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ASSOCIATED_KEYS}}">{{vm.vari[0].ASSOCIATED_KEYS}}</legend>
                     <div>
                         <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-click="vm.addKeywordRelation()" ng-disabled="vm.keywordGridEdited">
@@ -74,24 +80,26 @@
         </div>
         <div class="row">
             <div class="col-md-6">
-                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsLinkView" ng-model="vm.linkView">
-                    <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.linkView">
+                <fieldset class="scheduler-border tipitem" ng-show="vm.isFromUIConfiguration || (vm.linkView && vm.linkView.length > 0)" ui-sortable="vm.sortableOptionsLinkView" ng-model="vm.linkView">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].AUTO_LINK}}">{{vm.vari[0].AUTO_LINK}}</legend>
+                    <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-if="element.isVisible" ng-repeat="element in vm.linkView">
                         <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                     </div>
                     <div style="clear: both;"></div>
-                </div>
+                </fieldset>
             </div>
             <div class="col-md-6">
-                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsNonconformView" ng-model="vm.nonconfomView">
-                    <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.nonconfomView">
+                <fieldset class="scheduler-border tipitem" ng-show="vm.isFromUIConfiguration || (vm.nonconfomView && vm.nonconfomView.length > 0)" ui-sortable="vm.sortableOptionsNonconformView" ng-model="vm.nonconfomView">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].NONCONFORMANCE}}">{{vm.vari[0].NONCONFORMANCE}}</legend>
+                    <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-if="element.isVisible" ng-repeat="element in vm.nonconfomView">
                         <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                     </div>
                     <div style="clear: both;"></div>
-                </div>
+                </fieldset>
             </div>
         </div>
-        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.domain.isFromUIConfiguration"></div>
-        <div class="fixed-footer-button" ng-show="vm.domain.isFromUIConfiguration && vm.userData.isWebAdmin">
+        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromUIConfiguration"></div>
+        <div class="fixed-footer-button" ng-show="vm.isFromUIConfiguration && vm.userData.isWebAdmin">
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
