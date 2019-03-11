@@ -1,4 +1,4 @@
-// LINT_TAG 221D408F5E983152C4CADAF9BE6B90DB436BB1B931FD62A6F8593280BE0B3866
+// LINT_TAG 5100C621D3A860A1D449D3237E467F8D81CA8DE72316E319795D091B1C70B191
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -25,11 +25,17 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
         this.scope.currentNumber = 0;
         this.scope.letterHighest = 'A';
         this.isFromChUIConfig = false;
-        if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
+        if ( this.$state.current.name.includes('chtypeuiconfig') ) {
             this.isFromChUIConfig = true;
             this.domain.clear();
             this.chTypeDomain = chTypeDomain;
-            this.domain.setChType( this.chTypeDomain.chType );
+            this.domain.setChType(this.chTypeDomain.currentSelectedRecord);
+            $scope.$on('CH_TYPE_RECORD_CHANGED', () => {
+                this.$state.go(this.stateName, {}, { "reload": this.stateName });
+            });
+            $scope.$on('CH_SHOW_HISTORY_CHANGED', () => {
+                this.$state.go(this.stateName, {}, { "reload": this.stateName });
+            });
         }
         this.defaultContacts = [];
         this.hasDependency = true;

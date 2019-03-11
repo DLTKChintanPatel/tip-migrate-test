@@ -85,7 +85,7 @@
                 {{vm.vari[0].UI_CONFIG}}
             </a>
         </li>
-        <li id="samplingTab" role="presentation" ui-sref-active="active" >
+        <li id="samplingTab" role="presentation" ng-class="{active: $state.includes('app.riparameters.sampling')}" >
             <a id="tab_3" ng-attr-title="{{vm.vari[0].SAMPLING}}" class="inner_tab wrap-lablel" ui-sref="app.riparameters.sampling.general"
                 aria-controls="tab_disposition" role="tab">
                 {{vm.vari[0].SAMPLING}}

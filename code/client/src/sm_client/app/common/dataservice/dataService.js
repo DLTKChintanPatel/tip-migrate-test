@@ -1,4 +1,4 @@
-// LINT_TAG 2AAEA63795632911883928720A6B9D973265BE57DA6313E2B2E8D7F028720CE3
+// LINT_TAG EF0DDD9D81B51CD288E3DD008444DA31D4769B1E5CB511F65C7B3885826806E6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2194,6 +2194,10 @@ class DataService {
 
     sortChApprovals(params) {
         return this.doPut('ch/sortApprovals', params);
+    }
+
+    createOrUpdateChApproval(params) {
+        return this.doPut('ch/createOrUpdateApproval', params);
     }
 
     //CH Escalation

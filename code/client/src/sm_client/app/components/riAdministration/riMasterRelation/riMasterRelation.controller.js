@@ -1,4 +1,4 @@
-// LINT_TAG 53A89282CF894C43A172BAE055152FF728777CC1359331E3A791F0543B36A09C
+// LINT_TAG FD85DB4ECDB4A62359AF39E384D46535CB58FF07FF1F3D4D46227A13AB0D4019
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -129,7 +129,7 @@ class RiMasterRelationController extends ComponentController {
 
     saveDataToDb (isDeleting, isReactivating) {
         $log.info( "saveDataToDb" );
-        if(this.$state.current.name == "app.rimasterrelation.rimasterrelationsampling"){
+        if(!isDeleting && !isReactivating && this.$state.current.name == "app.rimasterrelation.rimasterrelationsampling"){
             this.riMasterRelationScope.$broadcast( 'SAVE_SAMPLING_DATA' );
         }
         else{

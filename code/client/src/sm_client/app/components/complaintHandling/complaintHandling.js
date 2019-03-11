@@ -1,4 +1,4 @@
-// LINT_TAG 86531E7A49840F3F8B181230A45B1A68C5A2CB7790577499902DDBD984FB6F20
+// LINT_TAG 285DEC30F25C55F1AF88D3CAD218F8734F4346D9EE5C2EE2B759D5ED7E308316
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import chList from './chList/chList';
 import chIdentification from './chIdentification/chIdentification';
 import chCauseCorrectiveAction from './chCauseCorrectiveAction/chCauseCorrectiveAction';
-// import ncClosure from './ncClosure/ncClosure';
+import chClosure from './chClosure/chClosure';
 import chApprovals from './chApprovals/chApprovals';
 import chProductComplaint from './chProductComplaint/chProductComplaint';
 import chEvaluation from './chEvaluation/chEvaluation';
@@ -49,7 +49,7 @@ let complaintHandling = angular.module( 'app.complainthandling', [
     chApprovals.name,
     // ncTaskPlan.name,
     // ncDisposition.name,
-    // ncClosure.name,
+    chClosure.name,
     chActionHistory.name,
     chPersonOrApprovalGroup.name,
     'reassigneefindform',
