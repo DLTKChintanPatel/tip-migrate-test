@@ -47,7 +47,7 @@
             </div>
         </div>
         <div class="row">
-            <div class="form-group col-xs-12 col-sm-6 col-md-6" ng-show="vm.isFromUIConfiguration || (vm.classificationView && vm.classificationView.length > 0)" >
+            <div class="form-group col-xs-12 col-sm-6 col-md-8" ng-show="vm.isFromUIConfiguration || (vm.classificationView && vm.classificationView.length > 0)" >
                 <fieldset class="scheduler-border tipitem" ui-sortable="vm.sortableOptionsClassificationView" ng-model="vm.classificationView">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DOCUMENT_CLASSIFICATION}}">{{vm.vari[0].DOCUMENT_CLASSIFICATION}}</legend>
                     <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-if="element.isVisible" ng-repeat="element in vm.classificationView">
@@ -56,7 +56,7 @@
                     <div style="clear: both;"></div>
                 </fieldset>
             </div>
-            <div class="form-group col-xs-12 col-sm-6 col-md-6">
+            <div class="form-group col-xs-12 col-sm-6 col-md-4">
                 <fieldset class="scheduler-border" ng-disabled="vm.keywordDisable()">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ASSOCIATED_KEYS}}">{{vm.vari[0].ASSOCIATED_KEYS}}</legend>
                     <div>

@@ -1,4 +1,4 @@
-// LINT_TAG 2A89F26D06DF246496AD7BA97FB22F68B05AA2CF18DAB7D74A36F04C68A2DB28
+// LINT_TAG EED294B268556DBCAE4D3730E05DE9BCFF67D735033775BAF04FC6F53BBDEA55
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -480,7 +480,7 @@ class DmTaskPlanController extends dmProcessController {
             "sn":                 this.domain.dmData.dmRecord.dmsn,
             "moduleType":         'DM'
         };
-        this.dmTaskPlanGridData = this.dmTaskPlanService.dmTaskPlanGridData( params )
+        this.dmTaskPlanGridData = this.dmTaskPlanService.getGTaskPlanGridData( params )
             .then( data => {
                 $log.info( 'Received: ', data );
                 let message = data.message;
@@ -604,11 +604,12 @@ class DmTaskPlanController extends dmProcessController {
     }
 
     saveTaskPlans ( hideLoadPanel, cleanup, continueWithoutResultComment, doNavBack ) {
-        if(!this.domain.dmData || !this.domain.dmData.dmRecord) {
-            return;
-        }
         this.validFail = false;
         this.doNavBack = doNavBack ? true : false;
+        
+        if(!this.domain.dmData || !this.domain.dmData.dmRecord) {
+            return this.validFail;
+        }
         for ( let i = 0;i < this.dmTaskPlanGridData.length;i++ ) {
             // if ( this.dmTaskPlanGridData[i].taskComplete == true || this.dmTaskPlanGridData[i].taskComplete == 'T' ) {
             //     this.dmTaskPlanGridData[i].taskComplete = 'T';
@@ -647,7 +648,7 @@ class DmTaskPlanController extends dmProcessController {
                 this.warningMessage = this.vari[0].DATE_ACTION_DUE_REQ + " " + this.dmTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + " " + this.dmTaskPlanGridData[i].taskSequence;
                 angular.element( '#warningMessDmTask' ).modal( 'show' );
                 this.validFail = true;
-                return;
+                return this.validFail;
             }
             if ( this.dmTaskPlanGridData[i].dateExtended && this.dmTaskPlanGridData[i].dateActionDue ) {
                 let dateExtended = this.frmtDateToDate( angular.copy( this.dmTaskPlanGridData[i].dateExtended ) );
@@ -656,7 +657,7 @@ class DmTaskPlanController extends dmProcessController {
                     this.warningMessage = this.vari[0].DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE + " " + this.dmTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + " " + this.dmTaskPlanGridData[i].taskSequence;
                     angular.element( '#warningMessDmTask' ).modal( 'show' );
                     this.validFail = true;
-                    return;
+                    return this.validFail;
                 }
             }
             /**Check if object is date type
@@ -1127,14 +1128,16 @@ class DmTaskPlanController extends dmProcessController {
 
     findLastSequenceNumber () {
         let sequences = [];
-        for ( var i = 0; i < this.dmTaskPlanGridData.length; i++ ) {
-            sequences.push( parseInt( this.dmTaskPlanGridData[i].taskSequence ) );
+        let lastSequenceNumber = 0;
+        if( this.dmTaskPlanGridData) {
+            for ( var i = 0; i < this.dmTaskPlanGridData.length; i++ ) {
+                sequences.push( parseInt( this.dmTaskPlanGridData[i].taskSequence ) );
+            }
+            if ( sequences.length > 0 ) {
+                lastSequenceNumber = Math.max.apply( null, sequences );
+            }
         }
-        if ( sequences.length > 0 ) {
-            return Math.max.apply( null, sequences );
-        } else {
-            return 0;
-        }
+        return lastSequenceNumber;
     }
 
     openTaskPlanTemplatesGrid () {
