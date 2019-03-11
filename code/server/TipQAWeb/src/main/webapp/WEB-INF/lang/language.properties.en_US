@@ -9457,7 +9457,10 @@ YES_NO_RECIVER_PN_DATE_CODE_COMBINATION = This Date Code does not match any Rece
 INVALID_RECIVER_PN_DATE_CODE_COMBINATION = This Date Code does not match any Receiving Inspection record for this Part Number %1%. Please enter a valid Date Code.
 YES_NO_RECEIVER_DATE_CODE = This Date Code is not on file. Would you like to continue?
 INVALID_RECEIVER_DATE_CODE = Please enter a valid Date Code before continuing
-
+APPROVAL_HAS_ALREADY_BEEN_MARKED = This approval has already been marked
+DO_YOU_WANT_TO_MARK_AS_REJECT_THE_LINE_ASSIGNED_TO = Do you want to mark as 'Reject' the line assigned to %1%?
+YOU_HAVE_NOT_BEEN_AUTHORIZED_TO_MARK_APPROVALS_FOR_THIS_LOGIN_ID = You have not been authorized to mark approvals for this Login ID / Group. Mark as another user?
+ENTER_VALID_LOGIN_AND_PASSWORD_COMBINATION_BEFORE_CONTINUING = Please enter a valid login and Password combination before continuing.
 INVALID_PN_SN_COMBINATION = Please enter a valid Serial Number / Part Number Combination before continuing
 YES_NO_INVALID_PN_SN_COMBINATION = This Serial Number/ Part Number is not on file. Do you wish to continue? 
 PRODUCT_COMPLAINT_LETTER_NOT_FOUND = Letter in Product/Complaint does not exist.

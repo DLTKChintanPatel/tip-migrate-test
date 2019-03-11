@@ -1,4 +1,4 @@
-// LINT_TAG DA3F4E27AE4BB10E58549D297A28D632CDAB66EBCF3DE1E9890019947B22C564
+// LINT_TAG B2A4011E2F11166107DBC0BDD643D6A4AE8E8E0D3AA0B713ED706C8EBEE917CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1072,6 +1072,22 @@ public class ComplaintHandlingController {
             }
         } catch (Exception e) {
             response = new ChTypeToCaTypeSaveUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/createOrUpdateApproval", method = RequestMethod.PUT)
+    public @ResponseBody
+    ChProcessToNextStatusResponseDTO createNewChApproval(@RequestBody ChProcessToNextStatusRequestDTO req) {
+        ChProcessToNextStatusResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.createNewChApproval(req);
+            }
+        } catch (Exception e) {
+            response = new ChProcessToNextStatusResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
