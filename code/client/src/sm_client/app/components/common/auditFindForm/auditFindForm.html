@@ -192,6 +192,18 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
+                            <label>{{vm.vari[0].PART_GROUP}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" capitalize="true" class="form-control input-sm" list="commodityMRUList"
+                                   ng-model="vm.findForm.partGrp"/><span ng-click="vm.openPartGroupFindForm()"
+                                                                         style="pointer-events: auto;cursor:pointer;left: calc(95% - 46px)"
+                                                                         class="form-control-feedback"><i
+                            class="fa fa-ellipsis-v"/></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
                             <label>{{vm.vari[0].COMMODITY_CODE}}</label>
                         </div>
                         <div class="col-sm-9">
@@ -205,18 +217,7 @@
                             </datalist>
                         </div>
                     </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-3">
-                            <label>{{vm.vari[0].PART_GROUP}}</label>
-                        </div>
-                        <div class="col-sm-9">
-                            <input type="text" capitalize="true" class="form-control input-sm"
-                                   ng-model="vm.findForm.partGroup"/><span ng-click="vm.openPartGroupFindForm()"
-                                                                           style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                                                                           class="form-control-feedback"><i
-                            class="fa fa-ellipsis-v"/></span>
-                        </div>
-                    </div>
+
                 </div>
                 <div id="findAuditQueryResult" class="tabcontent white-bk">
                     <div class="row margin-btn-rows">
