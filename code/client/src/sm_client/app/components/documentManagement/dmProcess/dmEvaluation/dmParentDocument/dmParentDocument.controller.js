@@ -1,4 +1,4 @@
-// LINT_TAG 23358CEE005A168CDD94C492D5FB39ACAF5C6F9EE5B3D40667C558D6B7B64FB
+// LINT_TAG B5F58D1759D5F0665B048379E897414177A36FE86D2818CBE9E5A380CEBC9779
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -944,7 +944,7 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     allowTaskPlanning() {
-
+        return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.detailTaskPlanReq === 'T');
     }
 
     undoCheckOut() {
@@ -1014,7 +1014,8 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     showTaskPlanning() {
-
+        this.$state.go("app.documentmanagement.dmprocess.dmtaskplan");
+        
     }
 
     getSerialAssignGridColumns(lang) {
@@ -1119,6 +1120,7 @@ class DmParentDocumentController extends dmEvaluationController {
     dataUpdated() {
         this.domain.saveDataDisable = false;
         this.domain.dmData.dmRecord.docTitle = this.lookUpUIElementById["1"].dataSource.docTitle;
+        this.domain.dmData.dmRecord.detailTaskPlanReq = this.lookUpUIElementById["17"].dataSource.detailTaskPlanReq;
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */

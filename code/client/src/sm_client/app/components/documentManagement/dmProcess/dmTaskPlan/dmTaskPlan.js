@@ -1,4 +1,4 @@
-// LINT_TAG 5C608DAABAA2261E7044BD149F5CA49B620527A553BDC8C0296442C49DC45EA7
+// LINT_TAG D2B91A0E8855DCDB81DFCBAB52BED07CAD5966FEE684D1D4EDA484B9747ED65E
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -27,7 +27,7 @@ let dmTaskPlan = angular.module('dmTaskPlan', [
                     currentLetter : null,
                     fromState: null,
                     lineNumber : null,
-                    recordIsViewOnly: null
+                    recordIsViewOnly: false
                 },
                 template: '<dmtaskplan></dmtaskplan>'
             });

@@ -1,4 +1,4 @@
-// LINT_TAG 8FA9CFAD3269A37113B9A0B4130728A9615B0557BDC03F311B7832CC9421558F
+// LINT_TAG 98F370FDD1E799493AFF1C1BAB5DAD415736665F34C3DD8488DF63144843FA16
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5644,7 +5644,7 @@ class DataService {
     }
 
     loadGTask(params) {
-        return this.doPut('g/loadGTask', params);
+        return this.doPut('/loadGTask', params);
     }
 
     getDmVoidDocumentList(params) {

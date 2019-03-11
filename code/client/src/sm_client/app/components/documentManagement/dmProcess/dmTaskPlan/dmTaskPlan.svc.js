@@ -1,4 +1,4 @@
-// LINT_TAG 276AA66F3B9482D7AEE3E532B53A027CD6A30C0450592A0BEE88A522D0623211
+// LINT_TAG E03BA1907EB693A9FC40F8F60CCE569676624D5398AB84D0D4702666C2E49708
 'use strict';
 import $log from 'hlog';
 
@@ -33,7 +33,7 @@ class dmTaskPlanService {
         return this.dataService.saveGTaskPlans(request, hideLoadPanel).then(result => result.data);
     }
 
-    GTaskPlanGridData(request){  
+    getGTaskPlanGridData(request){  
         return this.dataService.loadGTask(request).then(result => {
             $log.info('GTaskPlanGridData received', result);
             // for (let i = 0; i < result.data.taskPlanData.length; i++) {
