@@ -130,6 +130,7 @@ export function openCommodityFindForm ( pageScope, multiple = true ) {
     angular.element( '#findCmdtyQuery' ).trigger( 'click' );
     findForm.mode = multiple ? 'multiple' : 'single';
     parentScope = pageScope;
+    getGridInstance('commodityListGridContainer').refresh();
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
 }
 
