@@ -1,4 +1,4 @@
-// LINT_TAG 7C5643391E086A061309C40703B8B3371D1160B16786FC63A66F5328E48EB13
+// LINT_TAG 10EBC3BC7ABA2A0BD3A2F9A56883702322CD43452793B3CBB95D68428B14903E
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -14,6 +14,7 @@ import warehouseFindForm from '../../common/warehouseFindForm/warehouseFindForm'
 import locationFindForm from '../../common/locationFindForm/locationFindForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import tipqauicomponent from '../../common/tipqaui/tipqaUi';
+import DataSegmentFindForm from './../../common/dataSegmentFindForm/dataSegmentFindForm';
 
 let receivingInspectionIdentification = angular.module('receivingInspectionIdentification', [
     'ui.router','dx','ngSanitize','app.common', 'grid',
@@ -25,7 +26,8 @@ let receivingInspectionIdentification = angular.module('receivingInspectionIdent
     warehouseFindForm.name,
     locationFindForm.name,
     infoDrilldownForm.name,
-    tipqauicomponent.name
+    tipqauicomponent.name,
+    DataSegmentFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

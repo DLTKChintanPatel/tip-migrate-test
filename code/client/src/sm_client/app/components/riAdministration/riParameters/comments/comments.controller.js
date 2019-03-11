@@ -1,4 +1,4 @@
-// LINT_TAG 93CC693A1D64DCF0EFB423AA3EABA0A9EF66FA9D859BF93E5934071721400905
+// LINT_TAG EEF1CD464DE9657BA890ED39F267E00DC367D7C441C92D49466BB93BBCCC0BB7
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -70,7 +70,9 @@ class CommentsController extends RiParametersController {
         if (!this.memoLoading && $('#riSetupComments').html() != this.domain.currentSelectedRevision.commentsText) {
             this.domain.commentsTextUpdated = true;
             this.domain.currentSelectedRevision.commentsText = $('#riSetupComments').html();
+            this.domain.recordIsEdited = true;
         }
+        this.scope.$apply();
     }
 
     getAttachmentSettings() {

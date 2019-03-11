@@ -1,7 +1,8 @@
-// LINT_TAG 9FF192193268EE2E4AC791FA40A40DC7549B1147528CE3ED644F268C5785FE72
+// LINT_TAG 5BF92EF07B69D77043BA459F22F26557BA883B7E60E195F27A7A6015DA30982
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
+import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 
 class ReceivingInspectionController extends ComponentController {
     constructor(name, receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -49,6 +50,35 @@ class ReceivingInspectionController extends ComponentController {
             this.getPwAdmin();
         }
 
+    }
+
+    /**Called when user click on Add Data segment from NC Type setup */
+    addDataSegment() {
+        let findFormParams = {
+            appliesTo: "NC"
+        }
+        openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+    }
+
+    /**Called when user click on Ok button in data segment find form*/
+    dataSegmentFindFormGridClickOK(selectedRow) {
+        let selectedElements = selectedRow.length > 0 ? selectedRow : null;
+        if (selectedElements) {
+            for (let i = 0; i < selectedElements.length; i++) {
+                let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
+                if (duplicateElement) {
+                    this.messageDialogBoxService.show(this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let newElementToAdd = angular.copy(selectedElements[i]);
+                    // newElementToAdd.isRequired = 'T';
+                    this.prepareElementToDisplay(newElementToAdd);
+                    this.NCDrawerView.push(newElementToAdd);
+                    this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
+                    this.hasCustomElement = true;
+                    this.isCustomElementUpdated = true;
+                }
+            }
+        }
     }
 
     riSetupData() {

@@ -1,4 +1,4 @@
-// LINT_TAG 4856CFC1FBE5542CF54E139B248D3E9EFA1BC3366C5E2572A6629DB2CAA1600A
+// LINT_TAG 55BC29F6798B3F594CB4D4814972605A541F4CBCEB6E26D5A24990FEA8F47EF4
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3565,7 +3565,14 @@ class AppController extends ComponentController {
                         "ul": [
                             {
                                 "name": lang.CODE_MAINTENANCE,
-                                "li": []
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('AMfrmAmObjectiveComments398'),
+                                        "name": lang.AUDIT_OBJECTIVE_COMMENTS,
+                                        "url": "app.auditobjectivecomments.auditobjectivecommentslist",
+                                        "accessType": this.userData.menuAccessMap.AMfrmAmObjectiveComments398 ? this.userData.menuAccessMap.AMfrmAmObjectiveComments398.accessType : "N"
+                                    }
+                                ]
                                     },
                                     {
                                 "name": lang.GENERAL,
