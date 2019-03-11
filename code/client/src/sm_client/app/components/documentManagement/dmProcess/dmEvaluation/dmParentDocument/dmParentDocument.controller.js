@@ -1,4 +1,4 @@
-// LINT_TAG 23358CEE005A168CDD94C492D5FB39ACAF5C6F9EE5B3D40667C558D6B7B64FB
+// LINT_TAG 3B773DDB1BFF3B568B29493117BC79711231416520C967BAD2D590429A1A39A4
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -26,6 +26,7 @@ import NodeViewController from '../../../../nodeView/nodeView.controller';
 class DmParentDocumentController extends dmEvaluationController {
     constructor(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window, dmtypedomain ) {
         super(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
+        this.stateName = $state.current.name;
         this.name = 'dmParentDocument';
         this.scope = $scope;
         this.state = $state;
@@ -90,6 +91,10 @@ class DmParentDocumentController extends dmEvaluationController {
         $scope.$on('DM_PROCESS_SAVE', () => {
             this.process();
         });
+           
+        $scope.$on('SELECTED_ROW_CHANGED', () => {
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+        });     
 
         if (self.vari) {
             self.keywordDmGridConfig = self.getKeywordDmGridConfig();
@@ -608,7 +613,7 @@ class DmParentDocumentController extends dmEvaluationController {
         this.domain.resetDmData();
         this.dmDocumentToKeywordList = this.domain.dmData ? this.domain.dmData.keyword : [];
 
-        if (this.dmDocumentToKeywordList.length > 0) {
+        if (this.dmDocumentToKeywordList && this.dmDocumentToKeywordList.length > 0) {
             this.selectedRelationIndex = 0;
         } else {
             this.selectedRelationIndex = null;
@@ -618,6 +623,8 @@ class DmParentDocumentController extends dmEvaluationController {
         this.loadCommentData(this.domain.dmData ? this.domain.dmData.dmRecord : null);
         if (this.domain.dmData && this.domain.dmData.dmRecord) {
             this.loadUILayout(this.domain.dmData.dmRecord.dmTypeCode);
+        } else {
+            this.defaultScreenSetup();
         }
     }
 

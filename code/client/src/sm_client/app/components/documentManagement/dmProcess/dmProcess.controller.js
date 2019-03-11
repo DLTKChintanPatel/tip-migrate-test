@@ -1,4 +1,4 @@
-// LINT_TAG 958BAAFB31018006815562CB0221C096FFF69056C5C2DB3D913408EF0ACC103C
+// LINT_TAG E8B76D4640C7570C9F4D26B59EB09B6FCC4EDB9F0A022707FE37F9471A4B2840
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -449,12 +449,21 @@ class dmProcessController extends ComponentController {
                     this.domain.createNewDisable = false;
                     this.domain.deleteDisable = false;
                     this.domain.saveDataDisable = true;
-                    this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+                    if(this.$state.current.name.includes("dmparentdocument")){
+                        this.Scope.$broadcast("SELECTED_ROW_CHANGED");
+                    } else {
+                        this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+                    }
+                    
                 }
             });
         } else {
             this.domain.dmData.attachedDocuments = this.attachedDocuments;
-            this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+            if(this.$state.current.name.includes("dmparentdocument")){
+                this.Scope.$broadcast("SELECTED_ROW_CHANGED");
+            } else {
+                this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+            }
         }
         
     }

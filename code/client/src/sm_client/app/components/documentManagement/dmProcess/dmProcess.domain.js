@@ -1,4 +1,4 @@
-// LINT_TAG 3155C48B0DA9B21EF2883724F7834C9F600FB7DC7B3E5ACF0BBCF91C2C3CFFBD
+// LINT_TAG 791A8C643FC69859495B465BBD5C0BAA68AA2ADDFAF6C6A702680EA1680E5BC4
 'use strict';
 import $log from 'hlog';
 
@@ -115,7 +115,8 @@ class DmProcessDomain {
             items: {}, 
             released: null, 
             releasedList: {},
-            history: {}
+            history: {},
+            keyword: {},
         }
     }
 
@@ -130,8 +131,11 @@ class DmProcessDomain {
     }
 
     resetDmData(){
-        let data = angular.copy(this.copyDmData);
-        this.setDmData(data);
+        this.clearDmData();
+        if(this.copyDmData){
+            let data = angular.copy(this.copyDmData);
+            this.setDmData(data);
+        } 
     }
 
     setPwadmin(pwadmin) {
