@@ -67,7 +67,7 @@
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useEffDateToCreateConfig"/>
                     </div>
                 </div>
-                <div class="row margin-btn-rows">
+                <div class="row margin-btn-rows" ng-if="vm.domain.selectedListRow.useEffDateToCreateConfig == 'T'">
                     <div class="col-md-9">
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].WO_CONFIG_EFFECTIVE_DATE}}">{{vm.vari[0].WO_CONFIG_EFFECTIVE_DATE}}</legend>

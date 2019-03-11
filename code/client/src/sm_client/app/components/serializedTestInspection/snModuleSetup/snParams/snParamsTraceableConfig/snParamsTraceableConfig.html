@@ -158,7 +158,7 @@
                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.activateRevDiffCheck"/>
                 </div>
             </div>
-            <div class="row margin-btn-rows">
+            <div class="row margin-btn-rows" ng-if="vm.domain.selectedListRow.activateRevDiffCheck == 'T'">
                 <div class="col-md-offset-8 col-md-4 col-sm-6 col-xs-6 ">
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION_MANAGEMENT}}">{{vm.vari[0].DEFAULT_VALUE_FOR_ALLOW_REVISION_DIFF_FIELD}}</legend>

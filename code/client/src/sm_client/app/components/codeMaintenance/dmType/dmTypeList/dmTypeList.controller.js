@@ -1,4 +1,4 @@
-// LINT_TAG 2837C3C58C0E7EA5889EA96F6BC5AEF4036063992081CC71A0DFE43006BD7E1C
+// LINT_TAG BAA1CAA4FAD28C48A773BE97765CE4F08A6831A32A081063F3D8BF8CCF246DFF
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -108,7 +108,7 @@ class dmTypeListController extends dmTypeController {
             this.domain.dmType = this.domain.dmTypeListGridData[this.domain.currentRecordIndex];
             this.formatDate();
             if(gridDoubleClick(e)) {
-                this.$state.go("app.dmtype.dmtypeactivation.general");  
+                this.$state.go("app.dmtype.dmtypeactivation");  
             }
         };
         return gridConfig;

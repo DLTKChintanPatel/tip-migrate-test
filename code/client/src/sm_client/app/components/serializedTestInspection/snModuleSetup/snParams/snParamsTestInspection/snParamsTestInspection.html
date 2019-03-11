@@ -140,7 +140,7 @@
                                     <label>{{ vm.vari[0].VALIDATE_OBTAIN_THE_COMPONEN_PART_NUMBER_AND_OR_REFERENCE_DESIGNATOR_USING_BOM}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useRedesigCompFromBom"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged() ; vm.domain.selectedListRow.useRedesigCompFromBom == 'T' ? vm.domain.selectedListRow.forceCompDetailsByDefect = 'F' : vm.domain.selectedListRow.forceCompDetailsByDefect = 'T'" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useRedesigCompFromBom"/>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -148,7 +148,7 @@
                                     <label>{{ vm.vari[0].FORCE_COMPONENT_DETAILS_BY_DEFECT_CODE}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.forceCompDetailsByDefect"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged();vm.domain.selectedListRow.forceCompDetailsByDefect == 'T' ? vm.domain.selectedListRow.useRedesigCompFromBom = 'F' : vm.domain.selectedListRow.useRedesigCompFromBom = 'T' " ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.forceCompDetailsByDefect"/>
                                 </div>
                             </div>
                         </fieldset>
@@ -166,7 +166,7 @@
                                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.setRetestReinspct"/>
                                 </div>
                             </div>
-                            <div class="row margin-btn-rows">
+                            <div class="row margin-btn-rows" nf-if="vm.domain.selectedListRow.setRetestReinspct == 'T'">
                                 <div class="col-md-10 col-sm-6 col-xs-6 ">
                                     <label>{{ vm.vari[0].SET_RETEST_REINSP_FLD_TO_READ_ONLY_IF_FLD_WAS_MARKED_FOR_AUTOMATIC_RETEST_REINSP}}</label>
                                 </div>

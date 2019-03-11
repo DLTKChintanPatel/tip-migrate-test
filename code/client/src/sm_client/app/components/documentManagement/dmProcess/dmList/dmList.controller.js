@@ -1,4 +1,4 @@
-// LINT_TAG FE76D14D42DC6912EF54ADA6EA1CD80749BF3E70D40D6FD502047560A587B1FD
+// LINT_TAG 620D5C6B5A7FCC21CE36B12738AB5D494D90057646F39F769EB970451E80ED97
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -14,7 +14,7 @@ class dmListController extends dmProcessController {
         this.domain = dmprocessdomain;
         this.qyeryButton = false;
         this.disObsoleteBtn(true);
-
+        this.scope = $scope;
         this.autoload = (this.domain.dmResults.length > 0 || this.passedQuery) ? false : true;
         this.queryArg = {
             "queryType": 'DM',
@@ -40,6 +40,11 @@ class dmListController extends dmProcessController {
             $log.info("Broadcast for prep_querybuilder");
             $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
         });
+
+        $scope.$on('Selected_Row_Changed', function () {
+            self.changeSelectedRow();
+        });
+
 
     }
 
@@ -91,7 +96,8 @@ class dmListController extends dmProcessController {
                     e.component.selectRowsByIndexes(0);
                     self.dmRowData = e.component.getSelectedRowsData(0)[0];
                     self.domain.setSelectedListRow(self.dmRowData);
-                    self.listGridSelect(self.dmRowData);
+                    //self.listGridSelect(self.dmRowData);
+                    self.scope.$emit("DM_Record_Selected", self.dmRowData);
                     self.domain.obsoleteDis = (self.dmRowData.dmStatus == 'OBS' ? true : false || self.dmRowData.dmStatus == 'VD' ? true : false);
                     // if (self.chPwAdmin.allowViewWdPriorToWcl == 'F' && self.isLowerThanWCL(self.chRowData)) {
                     //     $('#chDisposition').hide();
@@ -100,7 +106,8 @@ class dmListController extends dmProcessController {
                     // }
                 } else if (lastSelectedRow) {
                     self.changeSelectedRow();
-                    self.listGridSelect(lastSelectedRow);
+                    //self.listGridSelect(lastSelectedRow);
+                    self.scope.$emit("DM_Record_Selected", lastSelectedRow);
                 }
 
                 self.mapSource.filter(filter ? filter : null);
@@ -147,12 +154,15 @@ class dmListController extends dmProcessController {
                 clearTimeout(this.clickTimer);
                 this.clickTimer = null;
                 this.lastRowCLickedId = e.rowIndex;
-                self.listGridSelect(e.key);
+                this.scope.$emit("DM_Record_Selected", e.data);
+                //super.listGridSelect(e.key);
             } else {
-                this.clickTimer = setTimeout(function () {
+                this.scope.$emit("DM_Record_Selected", e.data);
+                //this.clickTimer = setTimeout(function () {
                     // console.log('single');
-                    self.listGridSelect(e.key);
-                }, 350);
+                   // this.scope.$emit("DM_Record_Selected", e.data);
+                    //super.listGridSelect(e.key);
+               // }, 350);
             }
             self.domain.obsoleteDis = (e.data.dmStatus == 'OBS' ? true : false || e.data.dmStatus == 'VD' ? true : false);
             this.lastRowCLickedId = e.rowIndex;
@@ -253,39 +263,7 @@ class dmListController extends dmProcessController {
             }
         }
     }
-
-    listGridSelect(rowData) {
-        $log.info('listGridSelect', rowData);
-        if (rowData) {
-
-            self = this;
-            this.domain.currentDmRecordIndex = this.domain.dmResults.indexOf(rowData);
-            this.domain.selectedListRow = this.domain.dmResults[this.domain.currentDmRecordIndex];
-            self.domain.setSelectedListRow(rowData);
-            self.changeSelectedRow();
-
-            self.domain.clearDmData();
-
-            let request = {
-                "dmsn": rowData.dmsn,
-                "rowBu": rowData.businessUnit,
-                "businessUnit": self.userData.businessUnit,
-            };
-            this.dataService.getDmRecord(request)
-                .then(data => {
-                    if (!data.message || data.messageType === 'INFO') {
-                        self.domain.setDmData(data.data);
-                        // super.setHeaderInfo(data.data.chRecord, this.parentScope);
-                        // this.domain.setChType(data.data.chRecord.chType);
-                        // if (navigateToPage) {
-                        //     self.navigateToIdentificationTab(rowData);
-                        // }
-                        console.log(self.domain.dmData)
-                    }
-                });
-        }
-    }
-
+    
     getListGridColumns(lang, $scope, $compile) {
         let columns = [
             {

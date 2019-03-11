@@ -1,4 +1,4 @@
-// LINT_TAG 9FE49F8964F5E0E08C39C022EE312BD2F33610CD06E3C3C4C8017FCE62118668
+// LINT_TAG AB810F9F88A1660A1B4D8F41BBF4EA9DFCC79E3A3A1427DAFB4197C4CF5669C0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -80,7 +80,7 @@ class SnParamsController extends ComponentController {
         this.domain.dataChanged = true
         this.domain.saveDataDisable = false;
         this.domain.recordNotEditing = false;
-        this.snParamsScope.$broadcast('RECORD_EDITABLE_NON_EDITABLE');
+        this.snParamsScope.$broadcast('RECORD_EDITABLE');
     }
 
     cancelEdit(){

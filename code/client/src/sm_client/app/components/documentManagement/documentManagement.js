@@ -1,4 +1,4 @@
-// LINT_TAG F4D9F741610E29F9C4C51E7BC1974C5645D6BDA28CD9A301B53F85782389EDEB
+// LINT_TAG 23C678ED6C2DB713EB7969B5D6E05470347D9CB910BB94361F122FEA09CE59D4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -42,8 +42,8 @@ let documentManagement = angular.module( 'app.documentmanagement', [
                         scope.fileread = changeEvent.target.files[0];
                         angular.element( '#DmattachmentSelect' ).modal( 'hide' );
                         scope.$parent.vm.domain.filenameUpload= scope.fileread.name;
-                        scope.$parent.vm.domain.documentBean.docTitle = scope.fileread.name;
-                        scope.$parent.vm.domain.documentBean.filename = scope.fileread.name;
+                        scope.$parent.vm.domain.dmData.dmRecord.docTitle = scope.fileread.name;
+                        scope.$parent.vm.domain.dmData.dmRecord.filename = scope.fileread.name;
                         scope.$parent.vm.$state.go("app.documentmanagement.dmevaluation.dmparentdocument");
                     });
                 });

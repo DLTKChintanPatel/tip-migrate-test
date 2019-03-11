@@ -1,4 +1,4 @@
-// LINT_TAG 87DC3FE57B42733DEDC7CF89DC60204C4236F34BCCC6243F763D8B50B4D77C2F
+// LINT_TAG 21C3A28818560AD2BDF8C0861F33D8E43A7820295CCEF50D06F545EC1F6EABE3
 'use strict';
 
 class Enums {
@@ -152,6 +152,8 @@ class Enums {
         this.VIEW_DPM_RESULTS_IP_RECORD_LIST_GENERIC_NAME = 'viewDpmResultsIpRecordGenericName';
         this.SN_SETUP_LIST_GRID_CONTAINER = "snSetupListGridContainer";
         this.SN_SETUP_LIST_GRID_GENERIC_NAME = "snSetupListGridGenericName";
+        this.SN_PROC_REPORT_TYPE_LIST_GRID_CONTAINER = "snProcReportTypeListGridContainer";
+        this.SN_PROC_REPORT_TYPE_LIST_GENERIC_NAME = "snProcReportTypeListGenericName";
 
         this.GT_TOOL_USAGE_LIST_GRID_CONTAINER = 'gtToolUsageListGridContainer';
         this.GT_TOOL_USAGE_LIST_GENERIC_NAME = 'gtToolUsageList';

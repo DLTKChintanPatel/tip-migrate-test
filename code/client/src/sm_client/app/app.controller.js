@@ -1,4 +1,4 @@
-// LINT_TAG 787074140AB3B28913A8CA90AF214E2236845A205BC4E41B63B9DA99A63A7A6E
+// LINT_TAG 4856CFC1FBE5542CF54E139B248D3E9EFA1BC3366C5E2572A6629DB2CAA1600A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1897,8 +1897,14 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
+                                        "isVisible": this.userCanViewPage('SNfrmSnDeviceHistRptSetup482'),
+                                        "name": lang.SN_PROCESS_REPORT_TYPE, 
+                                        "url": "app.snprocreporttype.snprocreporttypelist",
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnDeviceHistRptSetup482 ? this.userData.menuAccessMap.SNfrmSnDeviceHistRptSetup482.accessType : "N"
+                                    },
+                                    {
                                         "isVisible": this.userCanViewPage('SNfrmSnSetup482'),
-                                        "name": lang.SN_PARAMTERS,
+                                        "name": lang.SN_PARAMTERS, 
                                         "url": "app.snparams.snparamshistlist",
                                         "accessType": this.userData.menuAccessMap.SNfrmSnSetup482 ? this.userData.menuAccessMap.SNfrmSnSetup482.accessType : "N"
                                     }

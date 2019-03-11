@@ -1,11 +1,11 @@
-// LINT_TAG CB64F9CCA519D158B8E334B508B253418784802C465511D31DEBAC230C6C86DB
+// LINT_TAG 10B90F6A2899911B8D9FF2C4F4DADC8D601DA030092F71732D2148599FB2255C
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';;
+import * as dx from 'DevExpress';
 import snParamsCommentsComponent from './snParamsComments.component';
 import snParamsCommentsService from './snParamsComments.svc';
 
