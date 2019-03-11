@@ -1,4 +1,4 @@
-// LINT_TAG 266988EB1FFBA0B645EB63E2C87644119177D6090018297ED190084D10E8A230
+// LINT_TAG 62789D82851BCB8FE71DD5D781E31100A3A2255241925B481E57D37511CBBCCD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
@@ -64,6 +64,28 @@ public class RiFirstArticleDAO extends BaseDAO {
         return faList.get(0);
     }
 
+    public RiFirstArticle getRiFirstArticleById(Session session, long riFirstArticleId, String busUnit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiFirstArticle> criteria = builder.createQuery(RiFirstArticle.class);
+        Root<RiFirstArticle> root = criteria.from(RiFirstArticle.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("riFirstArticleId"), riFirstArticleId));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.orderBy(builder.desc(root.get("riFirstArticleId")));
+
+        List<RiFirstArticle> faList = session.createQuery(criteria).getResultList();
+
+        if(faList.isEmpty()) {
+            return null;
+        }
+        return faList.get(0);
+    }
+        
     public List<RiFirstArticleTransact> getRiFirstArticleTransacts(Session session, long riFirstArticleId, String busUnit) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<RiFirstArticleTransact> criteria = builder.createQuery(RiFirstArticleTransact.class);

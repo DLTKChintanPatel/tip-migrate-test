@@ -1,4 +1,4 @@
-// LINT_TAG 6EB9460681952A7443229B92C9C2D114B674773A7613E17AF2C6AE23C67C2CBF
+// LINT_TAG CFF294643D125C2F256C7D6110B3A093040DE7F14ED58DF266B28A5B11C1E94A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -825,7 +825,7 @@ public class ReceivingInspectionCodeMaintenanceService {
     private RiFaiSaveUpdateDTO updateRiFirstArticle( RiFaiSaveUpdateDTO req ) throws Exception {
         List<String> warningsAccepted = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
-        RiFirstArticle rec = riFirstArticleDAO.getRiFirstArticle(session, req.getRisn(), req.getBusinessUnit());
+        RiFirstArticle rec = riFirstArticleDAO.getRiFirstArticleById(session, req.getRiFirstArticleId(), req.getBusinessUnit());
         RiFaiSaveUpdateDTO response = new RiFaiSaveUpdateDTO();
 
         if (!isNullorEmpty(req.getFaiComplete())
