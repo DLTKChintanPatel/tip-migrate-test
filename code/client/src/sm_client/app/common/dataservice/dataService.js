@@ -1,4 +1,4 @@
-// LINT_TAG E022ABE4A8785B6B5E431701A4DE6094196F828763B4146E4DCB454F2FCBA41C
+// LINT_TAG 8FA9CFAD3269A37113B9A0B4130728A9615B0557BDC03F311B7832CC9421558F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2182,6 +2182,18 @@ class DataService {
 
     complaintHandlingLock(nonconformanceGetRequestDto) {
         return this.doPut('ch/Lock', nonconformanceGetRequestDto);
+    }
+
+    getCHApprovals(params) {
+        return this.doPut('ch/ApprovalsList', params);
+    }
+
+    updateCHApprovalComment(params) {
+        return this.doPut('ch/saveUpdateApprovalComments', params);
+    }
+
+    sortChApprovals(params) {
+        return this.doPut('ch/sortApprovals', params);
     }
 
     //CH Escalation

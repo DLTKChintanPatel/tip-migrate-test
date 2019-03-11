@@ -1,4 +1,4 @@
-// LINT_TAG D92378380D1730F1113A857600260F3B171B1E06F62A7DB3F6434B5BE5FA6544
+// LINT_TAG 1D05D6F4EA43C94FBCA2EE6EB3C09AAC363E81972DE1BCF047A9BEBCB00357A4
 'use strict';
 import $log from 'hlog';
 
@@ -44,7 +44,7 @@ class chApprovalsService {
     }
 
     getNextStatusAssignTo(request){
-        return this.dataService.getNextStatusAssignTo(request).then(result => result.data);
+        return this.dataService.getNextStatusAssignToCh(request).then(result => result.data);
     }
 
     getApprovalsGridColumns(lang, $scope, $compile) {
@@ -62,12 +62,12 @@ class chApprovalsService {
             {
                 alignment: 'center',
                 dataField: 'datetimeAppr',
-                caption: lang.DATE_TIME_APPRO
+                caption: lang.TRANSACTION_COMPLETED
             },
             {
                 alignment: 'center',
                 dataField: 'approvedby',
-                caption: lang.APPROVED_BY,
+                caption: lang.TRANSACTED_BY,
                 cellTemplate: (container, options) => {
                     if(options.data.approvedby) {
                         container.append(`${options.data.approvedby} `);
@@ -77,31 +77,8 @@ class chApprovalsService {
             },
             {
                 alignment: 'center',
-                dataField: 'na',
-                caption: lang.N_A,
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.na == 'T') ? true : false;
-                    return cellvalue;
-                },
-                setCellValue: function (rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
-                }
-            },
-            {
-                alignment: 'center',
-                dataField: 'markNoNaAppr',
-                caption: lang.N_A_NOT_ALLOWED,
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.markNoNaAppr == 'T') ? true : false;
-                    return cellvalue;
-                },
-                setCellValue: function (rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
-                }
+                dataField: 'approvalStatus',
+                caption: lang.APPROVAL_STATUS,
             },
             {
                 alignment: 'center',

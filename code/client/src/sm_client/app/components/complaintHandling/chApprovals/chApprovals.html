@@ -1,9 +1,9 @@
 <div role="tabpanel" class="tab-pane active" id="tab_approvals" style="margin-bottom: 100px">
-    <div id="ncApprovalsView" class="white-bk">
+    <div id="chApprovalsView" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.ncPwadmin.alwApprGroupAdd =='F'" ng-click="vm.addRequirement()">{{vm.vari[0].ADD_REQUIREMENT}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.ncPwadmin.apprOverride == 'F' || vm.selectedRowData.markNoNaAppr == 'T'" ng-click="vm.markNotApplicable()">{{vm.vari[0].MARK_NOT_APPLICABLE}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.chPwadmin.alwApprGroupAdd =='F'" ng-click="vm.addRequirement()">{{vm.vari[0].ADD_REQUIREMENT}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.chPwadmin.apprOverride == 'F' || vm.selectedRowData.markNoNaAppr == 'T'" ng-click="vm.markNotApplicable()">{{vm.vari[0].MARK_NOT_APPLICABLE}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly" ng-click="vm.markAsApprove()">{{vm.vari[0].MARK_AS_APPROVED}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly" ng-click="vm.addMemoText()">{{vm.vari[0].COMMENTS}}</button>
             </div>
@@ -11,12 +11,12 @@
 
         <div>
             <tipgrid
-                gridcontainer= "vm.ncApprovalsGridContainer"
-                gridconfig= "vm.ncApprovalsGridConfig"
-                results= "vm.ncApprovalsGridData"
-                gridcanedit= "vm.ncApprovalsgridCanEdit"
-                stategenericname= "vm.ncListConfigGenericName"
-                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.ncListGridContainer]"
+                gridcontainer= "vm.chApprovalsGridContainer"
+                gridconfig= "vm.chApprovalsGridConfig"
+                results= "vm.chApprovalsGridData"
+                gridcanedit= "vm.chApprovalsgridCanEdit"
+                stategenericname= "vm.chListConfigGenericName"
+                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.chListGridContainer]"
                 lang= "vm.vari[0]"
                 securitygroups= "vm.securityGroups"
                 savestate= "vm.saveGridConfigOkClick"
@@ -28,7 +28,7 @@
         <div>
             <div class="row">
                 <div class="col-sm-12" id="approvalsContainer">
-                    <textarea id="instructionsMemo" class="form-control textarea-smaller" rows="3" ng-model="vm.ncIdentificationData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
+                    <textarea id="instructionsMemo" class="form-control textarea-smaller" rows="3" ng-model="vm.chIdentificationData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
                 </div>
             </div>
             <div class="row">
@@ -52,7 +52,7 @@
                 <form  class="form-horizontal" role="form">
                     <div class="row">
                         <div class="col-sm-12">
-                            <textarea class="form-control textarea-smaller" rows="3" ng-model="vm.ncIdentificationData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+                            <textarea class="form-control textarea-smaller" rows="3" ng-model="vm.chIdentificationData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
                         </div>
                     </div>
                     <div class="row">
@@ -77,7 +77,7 @@
 <tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
 
 <!-- General warning model -->
-<div class="modal2 fade" id="warningMessNcAppr" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+<div class="modal2 fade" id="warningMessChAppr" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
