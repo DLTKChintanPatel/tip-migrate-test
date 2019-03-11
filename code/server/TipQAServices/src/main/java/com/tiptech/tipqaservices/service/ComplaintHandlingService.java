@@ -1,4 +1,4 @@
-// LINT_TAG 2F104A34823CD08C446E1A73E9E4A7781973A31C8F525315D13EA57CDC55495E
+// LINT_TAG A23994F9A1080DE41944EB15098D1853B25D6726373BC277542A406A44CBBED6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1199,7 +1199,7 @@ public class ComplaintHandlingService {
         ChClosureListDTO response = new ChClosureListDTO();
         List<ChClosure> chClosureResponse = new ArrayList<>();
         List<ChClosure> chClosureList = req.getChClosures();
-        List<ChClosure> chClosureListFromDb = complaintHandlingDAO.getChClosure(req.getChsn(), req.getBusinessUnit());
+        List<ChClosure> chClosureListFromDb = complaintHandlingDAO.getChClosures(req.getChsn(), req.getBusinessUnit());
         if(!isNull(chClosureListFromDb)){
             chClosureListFromDb.forEach((chClosuresFromDb) -> {
                 boolean found = false;
@@ -2338,7 +2338,7 @@ public class ComplaintHandlingService {
                 chRecordObj = processNcToWCL(chRecordObj, response, chTypeObj);
                 break;
             case CLS:
-                chRecordObj = processNcToCLS(chRecordObj, response, chTypeObj, req);
+                chRecordObj = processChToCLS(chRecordObj, response, chTypeObj, req);
                 break;
             default:
                 doSave = false;
@@ -2628,7 +2628,7 @@ public class ComplaintHandlingService {
         else{
             if(hasRequiredNc(chRecord, chTypeObj)){
     //          if(chRecord.getNcStatus().equals("NEW") || chRecord.getNcStatus().equals("SPR") || chRecord.getNcStatus().equals("WPD") || chRecord.getNcStatus().equals("WCA")){
-                insertIntoChEvaluationFromChProductComplaint(chRecord, chProductComplaintList);
+                insertIntoChClosureFromChProductComplaint(chRecord, chProductComplaintList);
     //          }
             }else{
                 response.setMessage("NC_NOT_CREATED_FOR_CH_LETTER");
@@ -2646,7 +2646,7 @@ public class ComplaintHandlingService {
         return chRecord;
     }
 
-    private ChIdentification processNcToCLS(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj, ChProcessToNextStatusRequestDTO req) throws Exception { //NOPMD
+    private ChIdentification processChToCLS(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj, ChProcessToNextStatusRequestDTO req) throws Exception { //NOPMD
         // rjw 5/2/18: Changes here need to be reviewed for changes also in
         //  nonconformanceTaskService.performActionBasedOnSetup
         List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit());
@@ -2660,7 +2660,7 @@ public class ComplaintHandlingService {
     //            if(isTaskPlansCompleted(chRecord)){   //TODO check for closed NC
                     boolean clsOpen = isPventClsWOpenCaOk(chRecord, chTypeObj);
                     if ( clsOpen ) {
-                        insertIntoChEvaluationFromChProductComplaint(chRecord, chProductComplaintList);
+                        insertIntoChClosureFromChProductComplaint(chRecord, chProductComplaintList);
                         chRecord.setChStatus("CLS");
                         chRecord.setNextEscDate(null);
     //                    chRecord.setChDateCls(dateUtils.getCurrentDBDate());
@@ -2771,6 +2771,26 @@ public class ComplaintHandlingService {
             }
         }
     }
+    
+    private void insertIntoChClosureFromChProductComplaint(ChIdentification chRecord, List<ChProductComplaintDTO> chProductComplaints) throws SQLException, IllegalAccessException, InvocationTargetException{
+        List<ChCca> chCca = complaintHandlingDAO.getChCauseCorrectiveActions(chRecord.getChsn(), chRecord.getBusinessUnit());
+        //Insert data in intermidiate tab
+        if(chCca.isEmpty()) {
+            insertIntoChCcaFromChProductComplaint(chRecord, chProductComplaints);
+        }
+        //Insert into ChClosure
+        for(ChProductComplaintDTO chProductComplaint: chProductComplaints){
+            ChLetterRequestDTO req = new ChLetterRequestDTO();
+            req.setChsn(chProductComplaint.getProduct().getChsn());
+            req.setBusinessUnit(chProductComplaint.getProduct().getBusinessUnit());
+            req.setChLetter(chProductComplaint.getProduct().getChLetter());
+            if(checkModifyChClosureOnly(req).isModifiable()) {
+                ChClosure chClosure = new ChClosure();
+                setFildsInChClosure(chClosure, chProductComplaint);
+                complaintHandlingDAO.saveChClosure(chClosure, "");
+            }
+        }
+    }
      
     private void setFildsInChEvaluation(ChEvaluation chEvaluation, ChEvaluationStd chEvaluationStd, ChProductComplaintDTO chProductComplaint) throws SQLException{
         //ChEvaluation
@@ -2828,6 +2848,26 @@ public class ComplaintHandlingService {
         chCca.setDateModified(now);
     }
     
+    private void setFildsInChClosure(ChClosure chClosure, ChProductComplaintDTO chProductComplaint) throws SQLException{
+        //ChEvaluation
+        chClosure.setChsn(chProductComplaint.getProduct().getChsn());
+        chClosure.setChLetter(chProductComplaint.getProduct().getChLetter());
+        chClosure.setBusinessUnit(chProductComplaint.getProduct().getBusinessUnit());
+        chClosure.setLineQty(chProductComplaint.getProduct().getLineQty());
+        chClosure.setAttachmentGrp(0);
+        chClosure.setCloseMtsn(new Long(0));
+        chClosure.setPopupComplete("F");
+        chClosure.setIsPopupRevised("F");
+        chClosure.setIsTextRevised("F");
+        chClosure.setIsAttachmentRevised("F");
+        chClosure.setRevision(1);
+        chClosure.setIsLetterDeleted("F");
+        chClosure.setCustomerNotified("F");
+        chClosure.setWhoModified(userInfo.getLoginId());
+        Date now = dateUtils.getCurrentDBDate();
+        chClosure.setDateModified(now);
+    }
+    
     public CheckModifyDTO checkModifyChEvaluationOnly(ChLetterRequestDTO req) throws SQLException {
         CheckModifyDTO response = new CheckModifyDTO();
         boolean found = false;
@@ -2844,6 +2884,17 @@ public class ComplaintHandlingService {
         boolean found = false;
         ChCca chCca = complaintHandlingDAO.getChCcaLetter(req.getChsn(), req.getBusinessUnit(), req.getChLetter());
         if(chCca != null && (chCca.getIsLetterDeleted() == null || "F".equals(chCca.getIsLetterDeleted()))) {
+            found = true;
+        }
+        response.setModifiable(!found);
+        return response;
+    }
+    
+    public CheckModifyDTO checkModifyChClosureOnly(ChLetterRequestDTO req) throws SQLException {
+        CheckModifyDTO response = new CheckModifyDTO();
+        boolean found = false;
+        ChClosure chClosure = complaintHandlingDAO.getChClosureLetter(req.getChsn(), req.getBusinessUnit(), req.getChLetter());
+        if(chClosure != null && (chClosure.getIsLetterDeleted() == null || "F".equals(chClosure.getIsLetterDeleted()))) {
             found = true;
         }
         response.setModifiable(!found);
