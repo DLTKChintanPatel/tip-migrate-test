@@ -309,12 +309,12 @@ public void clickOnNcTypeOkButton(String buttonName) {
 		}
 	}
 	
-	public void clickOnfirstRowinFindForm(String findformId) {
+	public void clickOnfirstRowinFindForm(String findformId, int index) {
 		String table = "Table#xpath=//div[@id='"+findformId+"']";
 		try {
 			List < WebElement > tableRows = getTableRows(table, tableRow);
 			if (!tableRows.isEmpty()) {
-			String tablefirstRow = "Table Row#xpath=//div[@id='"+findformId+"']//tr[contains(@class,'dx-data-row')][1]/td[2]";
+			String tablefirstRow = "Table Row#xpath=//div[@id='"+findformId+"']//tr[contains(@class,'dx-data-row')]["+index+"]/td[2]";
 			if(isElementDisplayed(tablefirstRow)) {
 				clickOnSpecialElement(tablefirstRow);
 				testStepPassed("Table First row is clicked");

@@ -1,4 +1,3 @@
-
 package scenarios.Nonconformance;
 
 import baseClass.BaseClass;
