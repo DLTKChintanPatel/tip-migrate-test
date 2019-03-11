@@ -1,4 +1,4 @@
-// LINT_TAG BA49018F3B50DEF081180AC90A9D79311BE5D3FAEECC69828E55B686BDFD35E5
+// LINT_TAG 3801D3B9529B6C0E0533DF85EC1A35C49CD2C4ABF0C8382F01D8468ED41242EB
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -42,9 +42,55 @@ public class GtTransactionInFromSupplierDTO {
     private Long frequency;
     private String frequencyType;
     private long gtVendUsePk;
+    private long intervalCount;
+    private String businessUnit;
     private String commentInText;
 
     public GtTransactionInFromSupplierDTO() {
+    }
+    
+    public GtTransactionInFromSupplierDTO(Object[] element) {
+        int i = 0;
+        this.toolNum = (String) element[i++];
+        this.toolNumDesc = (String) element[i++];
+        this.testStationNum = (String) element[i++];
+        this.outLocation = (String) element[i++];
+        this.vnumber = (String) element[i++];
+        this.vname = (String) element[i++];
+        this.siteCode = (String) element[i++];
+        this.shipperNumber = (String) element[i++];
+        this.shipperDate = (Date) element[i++];
+        this.partNumber = (String) element[i++];
+        this.partDesc = (String) element[i++];
+        this.partRevision = (String) element[i++];
+        this.lastCalDate = (Date) element[i++];
+        this.poNumber = (String) element[i++];
+        this.lineNumber = element[i] == null ? null : ((Number) element[i]).longValue();
+        i++;
+        this.dueDate = (Date) element[i++];
+        this.outDate = (Date) element[i++];
+        this.outStockRoom = (String) element[i++];
+        this.contractAuthDoc = (String) element[i++];
+        this.gtStatusCode = (String) element[i++];
+        this.calibrationCost = (BigDecimal) element[i++];
+        this.certificateNum = (String) element[i++];
+        this.supplierAuthDoc = (String) element[i++];
+        this.supplierAuthDate = (Date) element[i++];
+        this.calDueDate = (Date) element[i++];
+        this.inDateCompleted = (Date) element[i++];
+        this.location = (String) element[i++];
+        this.gtMasterPk = element[i] == null ? null : ((Number) element[i]).longValue();
+        i++;
+        this.stockRoom = (String) element[i++];
+        this.gtype = (String) element[i++];
+        this.frequency = element[i] == null ? null : ((Number) element[i]).longValue();
+        i++;
+        this.frequencyType = (String) element[i++];
+        this.gtVendUsePk = element[i] == null ? null : ((Number) element[i]).longValue();
+        i++;
+        this.intervalCount = element[i] == null ? null : ((Number) element[i]).longValue();
+        i++;
+        this.businessUnit = (String) element[i++];
     }
 
     public String getToolNum() {
@@ -317,5 +363,21 @@ public class GtTransactionInFromSupplierDTO {
 
     public void setFrequencyType(String frequencyType) {
         this.frequencyType = frequencyType;
+    }
+
+    public long getIntervalCount() {
+        return intervalCount;
+    }
+
+    public void setIntervalCount(long intervalCount) {
+        this.intervalCount = intervalCount;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 }

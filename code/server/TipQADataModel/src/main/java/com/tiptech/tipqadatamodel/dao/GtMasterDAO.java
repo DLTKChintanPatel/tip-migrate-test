@@ -1,4 +1,4 @@
-// LINT_TAG 657DE927203193A316D43F055668B6B458F9DBAE56071160BEB2A826CF33239C
+// LINT_TAG 931CC3C099B5B62C4684754FC77FD8B8A2411F0CE53D3A7683B84F0A4D5BD3CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionInFromSupplierDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.interfaces.GtMasterIF;
@@ -793,5 +794,99 @@ public class GtMasterDAO extends BaseDAO {
             session.close();
             throw e;
         }
+    }
+    
+    public List<GtTransactionInFromSupplierDTO> getTransactionInFromSupplierList(List<String> toolNumList, String businessUnit, List<String> businessUnitList,
+            String gtype, String stockRoom) {
+        List<GtTransactionInFromSupplierDTO> response = new ArrayList<>();
+        List<String> allToolNumList = new ArrayList<>();
+        List<String> parentToolNumList = new ArrayList<>();
+        boolean firstLoop = true;
+        do {
+            StringBuilder sql = new StringBuilder(3000);
+            sql.append(" SELECT GT_MASTER.TOOL_NUM, ");
+            sql.append("        GT_MASTER.TOOL_NUM_DESC, ");
+            sql.append("        GT_MASTER.TEST_STATION_NUM, ");
+            sql.append("        GT_VEND_USE.OUT_LOCATION, ");
+            sql.append("        GT_MASTER.V_NUMBER, ");
+            sql.append("        G_VENDOR.V_NAME, ");
+            sql.append("        GT_MASTER.SITE_CODE, ");
+            sql.append("        GT_VEND_USE.SHIPPER_NUMBER, ");
+            sql.append("        GT_VEND_USE.SHIPPER_DATE, ");
+            sql.append("        GT_MASTER.PART_NUMBER, ");
+            sql.append("        G_ITEM_MASTER.PART_DESC, ");
+            sql.append("        GT_MASTER.PART_REVISION, ");
+            sql.append("        GT_MASTER.LAST_CAL_DATE, ");
+            sql.append("        GT_MASTER.PO_NUMBER, ");
+            sql.append("        GT_MASTER.LINE_NUMBER, ");
+            sql.append("        GT_MASTER.DUE_DATE, ");
+            sql.append("        GT_VEND_USE.OUT_DATE, ");
+            sql.append("        GT_VEND_USE.OUT_STOCK_ROOM, ");
+            sql.append("        GT_MASTER.CONTRACT_AUTH_DOC, ");
+            sql.append("        GT_MASTER.GT_STATUS_CODE, ");
+            sql.append("        GT_MASTER.CALIBRATION_COST, ");
+            sql.append("        GT_MASTER.CERTIFICATE_NUM, ");
+            sql.append("        GT_VEND_USE.SUPPLIER_AUTH_DOC, ");
+            sql.append("        GT_VEND_USE.SUPPLIER_AUTH_DATE, ");
+            sql.append("        GT_MASTER.CAL_DUE_DATE, ");
+            sql.append("        GT_VEND_USE.IN_DATE_COMPLETED, ");
+            sql.append("        GT_MASTER.LOCATION, ");
+            sql.append("        GT_MASTER.GT_MASTER_PK, ");
+            sql.append("        GT_MASTER.STOCK_ROOM, ");
+            sql.append("        GT_MASTER.GTYPE, ");
+            sql.append("        GT_MASTER.FREQUENCY, ");
+            sql.append("        GT_MASTER.FREQUENCY_TYPE, ");
+            sql.append("        GT_VEND_USE.GT_VEND_USE_PK, ");
+            sql.append("        (SELECT Count(*) ");
+            sql.append("         FROM   GT_PREVENT_MAINTENANCE ");
+            sql.append("         WHERE  TOOL_NUM = GT_MASTER.TOOL_NUM ");
+            sql.append("                AND PM_TYPE = 'Interval' ");
+            sql.append("                AND BUSINESS_UNIT = :businessUnit ) AS INTERVAL_COUNT, ");
+            sql.append("        GT_MASTER.BUSINESS_UNIT ");
+            sql.append(" FROM   GT_MASTER ");
+            sql.append("        LEFT JOIN GT_VEND_USE ");
+            sql.append("               ON ( GT_MASTER.TOOL_NUM = GT_VEND_USE.TOOL_NUM ) ");
+            sql.append("                  AND ( GT_MASTER.BUSINESS_UNIT = GT_VEND_USE.BUSINESS_UNIT ) ");
+            sql.append("        LEFT JOIN G_VENDOR ");
+            sql.append("               ON ( GT_MASTER.V_NUMBER = G_VENDOR.V_NUMBER ");
+            sql.append("                    AND G_VENDOR.BUSINESS_UNIT IN :businessUnitList ) ");
+            sql.append("        LEFT JOIN G_ITEM_MASTER ");
+            sql.append("               ON ( GT_MASTER.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
+            sql.append("                    AND G_ITEM_MASTER.BUSINESS_UNIT IN :businessUnitList ) ");
+            sql.append(" WHERE  ( GT_VEND_USE.GTYPE = :gtype ) ");
+            sql.append("        AND ( GT_VEND_USE.OUT_STOCK_ROOM = :stockRoom ) ");
+            sql.append("        AND GT_VEND_USE.BUSINESS_UNIT = :businessUnit ");
+            sql.append("        AND ( GT_VEND_USE.TOOL_NUM_STATUS = 'O' ) ");
+            sql.append("        AND GT_MASTER.R_STATUS = 'A' ");
+            sql.append("        AND GT_MASTER.GT_STATUS_CODE = 'OS' ");
+            if (firstLoop) {
+                sql.append(" AND GT_MASTER.TOOL_NUM IN :toolNumList ");
+            } else {
+                sql.append(" AND GT_MASTER.TEST_STATION_NUM IN :parentToolNumList ");
+                sql.append(" AND GT_MASTER.TOOL_NUM NOT IN :allToolNumList ");
+            }
+            Session session = sessionFactory.getCurrentSession();
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameter("gtype", gtype);
+            query.setParameter("businessUnit", businessUnit);
+            query.setParameter("stockRoom", stockRoom);
+            query.setParameterList("businessUnitList", businessUnitList);
+            if (firstLoop) {
+                query.setParameterList("toolNumList", toolNumList);
+            } else {
+                query.setParameterList("parentToolNumList", parentToolNumList);
+                query.setParameterList("allToolNumList", allToolNumList);
+            }
+            firstLoop = false;
+            List<Object[]> queryList = query.list();
+            parentToolNumList.clear();
+            queryList.forEach((element) -> {
+                GtTransactionInFromSupplierDTO record = new GtTransactionInFromSupplierDTO(element);
+                response.add(record);
+                allToolNumList.add(record.getToolNum());
+                parentToolNumList.add(record.getToolNum());
+            });
+        } while (!parentToolNumList.isEmpty());
+        return response;
     }
 }

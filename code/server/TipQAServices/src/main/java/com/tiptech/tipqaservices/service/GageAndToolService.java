@@ -1,4 +1,4 @@
-// LINT_TAG C99F10B3213DBD75EDDB62317A3523121C459500133589C73804262B96F64EE0
+// LINT_TAG 1220A4708A1436F309261DF8C9B05BBA2B5CA23B6635A8EAF085C65E963EC825
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,6 +40,8 @@ import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtAssetTransactionsResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
@@ -1147,6 +1149,14 @@ public class GageAndToolService {
             }
         }
         response.setFailsList(failsList);
+        return response;
+    }
+    
+    public GetTransactionInFromSupplierListResponseDTO getTransactionInFromSupplierList(GetTransactionInFromSupplierListRequestDTO request) {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GetTransactionInFromSupplierListResponseDTO response = new GetTransactionInFromSupplierListResponseDTO();
+        response.setTransactionList(gtMasterDAO.getTransactionInFromSupplierList(request.getToolNumList(), request.getBusinessUnit(), businessUnitList,
+                request.getGtype(), request.getStockRoom()));
         return response;
     }
 }
