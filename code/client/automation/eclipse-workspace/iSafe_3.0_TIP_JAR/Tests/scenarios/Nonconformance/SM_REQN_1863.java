@@ -32,26 +32,52 @@ public class SM_REQN_1863 extends ApplicationKeywords {
 		ncSetup = new NC_Type_Setup(obj);
 		nonConformance =new Nonconformance(obj);
 		sManagement = new SupplierManagement(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
 		
 		login("presup1", "presup1");
 		clickOnSideTab("Nonconformance");
 		waitTime(3);
 		clickOnAccessControlTab(" NC Type Setup ");
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","VR","ncTypeListGridContainer");
+//		nonConformance.clickOnNcTypeOkButton("Ok");
+		//clickOnConfigurationButton("New", "pageContent");
+		//double click Needed may be
+		scrollToTop();
 		clickOnTab("Code Usage");
-		ncSetup.checkbeforeProcessingFollowingStatus("Status NEW", "Cause Code");
-		ncSetup.checkbeforeProcessingFollowingStatus("Status WPD", "Cause Code");
-		ncSetup.checkbeforeProcessingFollowingStatus("Status WCA", "Cause Code");
-		ncSetup.checkbeforeProcessingFollowingStatus("Status NEW", "Predisposition");
+		ncSetup.subTabCodeUsage("Code Usage");
+		ncSetup.checkbeforeProcessingFollowingStatus("Cause Code","Use NC Type to Cause Code Relation");
+		scrollToTop();
+	//	scrollToTheElement("Save", "pageContent");
+		
 		clickOnConfigurationButton("Save", "pageContent");
+		////
 		clickOnSideTab("Nonconformance");
+		waitTime(3);
+		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnTab("Cause Code Relation");
+// Have to check		clickOnConfigurationButton("New", "ncPageContainer");
+ 		int columnHeaderLocator  = nonConformance.getColumnIndex("Cause Code");
+	    int rowSize = nonConformance.getRowSize("ncTypeCauseCodeRelationListGridContainer");
+	    for(int i = 0;i<rowSize;i++)
+	    {
+		ncSetup.clickOnfirstRowinFindForm("ncTypeCauseCodeRelationListGridContainer");
+		clickOnConfigurationButton("Delete", "pageContent");
+		sManagement.deleteYesNov2("Delete Record");
+	    }
+		click("button", "Insert Multiple");
+//		ncSetup.subTabCodeUsage("Insert Multiple");
+		clickOnConfigurationButton("Query", "causeCodeQuery");
+		sManagement.multiselectPartyStatus(2);
+		accessControl.clickOnOkButtonForFindProject("findPoNumberQueryResult", "Ok");
+		//int columnHeaderLocator  = nonConformance.getColumnIndex("Cause Code");
+		
+		
+	/*	//
+		clickOnSideTab("Nonconformance");
+		waitTime(3);
 		clickOnAccessControlTab(" Nonconformance ");
 		clickOnConfigurationButton("New", "ncPageContainer");
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","VR","ncTypeListGridContainer");
-		ncSetup.clickOnNcTypeOkButton("Ok");
-		//ok Button Needed
+		nonConformance.clickOnNcTypeOkButton("Ok");
 		ncSetup.typeInputLabel("NC Summary", "CriticalView", "Automation Test");
 		ncSetup.typeInputLabel("PO Number", "CriticalView", "18520");
 		ncSetup.typeInputLabel("Drawing Number", "StandardView", "123");
@@ -61,33 +87,29 @@ public class SM_REQN_1863 extends ApplicationKeywords {
 		clickOnConfigurationButton("Save", "ncPageContainer");
 		nonConformance.selectAlertPopUp("tracebility", "Save");
 		sManagement.navigatedTabCheckv2("Discrepancy");
-		ncSetup.setLabelMandatoryVerifications("GeneralView", "Cause Code"); 
-		ncSetup.labelDropdownSelection("Cause Code", "GeneralView", 1);
-		ncSetup.labelDropdownSelection("Predisposition", "GeneralView", 1);
-		ncSetup.typeInputLabel("Quantity", "GeneralView", "1");
-		ncSetup.typeInputLabel("Nonconformance Description", "StandardView", "Automation Testing");	
-		clickOnConfigurationButton("Save", "pageContent");
-		clickOnButton("Process");
-		nonConformance.getTextNc("SPR");
-		clickOnButton("Process");
-		nonConformance.getTextNc("WCA");
-		ncSetup.setLabelMandatoryVerifications("GeneralView", "Cause Code");
-		clickOnButton("Process");
-		nonConformance.getTextNc("WPD");
-		ncSetup.checkorUnchecktheLabel("Detail Task Planning Required for this line item", "GeneralView", "uncheck");
-		ncSetup.setLabelMandatoryVerifications("GeneralView", "Cause Code");
-		//Reset the Configurations
-		clickOnSideTab("Nonconformance");	
-		waitTime(3);
-		clickOnAccessControlTab(" NC Type Setup ");
+		*/
+		
+	
+		
+		//Mass Delete for Cause code
+	     rowSize = nonConformance.getRowSize("ncTypeCauseCodeRelationListGridContainer");
+	    for(int i = 0;i<rowSize;i++)
+	    {
+		ncSetup.clickOnfirstRowinFindForm("findPoNumberQueryResult");
+		clickOnConfigurationButton("Delete", "pageContent");
+		sManagement.deleteYesNo("Yes");
+	    }
+		
+		
+		////
+		clickOnSideTab("Nonconformance");
+		clickOnAccessControlTab(" Nonconformance ");
+		clickOnConfigurationButton("New", "ncPageContainer");
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","VR","ncTypeListGridContainer");
 		//ok needed
-		clickOnTab("Code Usage");
-		ncSetup.checkbeforeProcessingFollowingStatus("Status NEW", "Cause Code");
-		ncSetup.checkbeforeProcessingFollowingStatus("Status WPD", "Cause Code");
-		ncSetup.checkbeforeProcessingFollowingStatus("Status WCA", "Cause Code");
-		ncSetup.checkbeforeProcessingFollowingStatus("Status NEW", "Predisposition");
-		clickOnConfigurationButton("Save", "pageContent");
+		
+		
+		
 
 		if (accessControl.testFailure || setup.testFailure|| nonConformance.testFailure || obj.testFailure || ncSetup.testFailure ) {
 			this.testFailure = true;

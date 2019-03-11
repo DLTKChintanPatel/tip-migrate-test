@@ -15,9 +15,9 @@ public class NC_Type_Setup extends ApplicationKeywords{
 	public NC_Type_Setup (BaseClass obj) {
 		super(obj);
 	}
-	
-	private static final String tableRow = "List Table Rows#xpath=//tr[contains(@class,'dx-data-row')]";
 	private static final String btn_new = "Add Letter#xpath=//div[@id='NCDiscrepancyParentId']//button[contains(@ng-click,'Add')]";
+	private static final String tableHeader = "Table Header Xpath#xpath=//tr[contains(@class,'dx-header-row')]//div[contains(@class,'dx-datagrid-text-content')]";
+	private static final String tableRow = "List Table Rows#xpath=//tr[contains(@class,'dx-data-row')]";
 
 	public void setLabelVerifications(String table,String labelName,String iconName)
 	{
@@ -158,6 +158,7 @@ public class NC_Type_Setup extends ApplicationKeywords{
 		}
 	}
 	
+	
 	public void setLabelMandatoryVerifications(String table,String labelName)
 	{
 	try {
@@ -206,6 +207,8 @@ public void labelDropdownSelection(String labelName , String uisortableValue,int
 			testStepFailed("Failed to click "+value);
 		}
 	}
+
+
 
 	public void UncheckbeforeProcessingFollowingStatus(String groupBoxValue,String mandatoryCheckBox)//Status NEW
 	{
@@ -410,6 +413,44 @@ public void labelDropdownSelection(String labelName , String uisortableValue,int
 			testStepFailed(subTabName+" is not successfull");
 		}
 	}
+
+	public void verifyUserCanAllowEditinSPR(String labelName , String uisortableValue,String fieldValue, String existingFieldValue) {
+		try {
+	
+			typeInputLabel(labelName, uisortableValue, fieldValue);
+			if(!existingFieldValue.equalsIgnoreCase(fieldValue)) {
+				testStepPassed("Portal user can allow to edit in SPR process");
+
+			}
+			else {
+				testStepFailed("Portal user can't allow to edit in SPR process");
+			}
+		} catch (Exception e) {
+			testStepFailed("Failed to select DropDownvalue in "+labelName);
+		}
+		
+	}
+	
+	public String existingFieldValue(String labelName , String uisortableValue) {
+		String existingfieldValue = null;
+		try {
+			
+			String inputField = ""+labelName+" #xpath=//div[@ui-sortable='vm.sortableOptions"+uisortableValue+"']//following-sibling::label[text()='"+labelName+"']/parent::div/textarea";
+			existingfieldValue = findWebElement(inputField).getAttribute("value");
+			if(isElementDisplayed(inputField)) {
+				testStepPassed(existingfieldValue+" value is already displayed in "+labelName+" field");
+			}
+			else {
+				testStepFailed(existingfieldValue+" value is not displayed in "+labelName+" field");
+			}
+		} catch (Exception e) {
+			testStepFailed("No any "+labelName+" field is displayed in this page");
+		}
+		return existingfieldValue;
+
+	}
+	
 }
+
 
 

@@ -37,7 +37,7 @@ public class SM_REQN_2102 extends ApplicationKeywords{
 		String tabname2=retrieve("TabTitle1");
 		//nonconformance.ScrollUp();
 		nonconformance.NC_clickonTabs(tabname);
-		nonconformance.LockPoNumberField();
+		nonconformance.LockPoNumberFieldv2();
 		nonconformance.SaveConfigurationButton();
 		logout();
 		login("presup1", "presup1");

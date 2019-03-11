@@ -25,12 +25,6 @@ public class SM_REQN_1645 extends ApplicationKeywords{
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String new_Btn = retrieve("New_Button");
-	/*	String new_Btn = retrieve("New_Button");
-		String new_Btn = retrieve("New_Button");
-		String new_Btn = retrieve("New_Button");
-		String new_Btn = retrieve("New_Button");
-		String new_Btn = retrieve("New_Button");*/
-
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("LogIn Id");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);

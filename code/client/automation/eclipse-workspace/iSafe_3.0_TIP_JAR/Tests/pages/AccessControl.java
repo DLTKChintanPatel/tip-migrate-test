@@ -902,14 +902,12 @@ public class AccessControl extends ApplicationKeywords {
   }*/
 
 	public void enterQueryDetailsofProjectAccess(String fieldName, String inputData) {
-
 		try {
 			String fieldXpath = "" + fieldName + " Field Name#xpath=//label[text()='" + fieldName + "']/../following-sibling::div//input[@type='text']";
 			typeIn(fieldXpath, inputData);
 
 		} catch (Exception e) {
 			testStepFailed("Entering data in field name [" + fieldName + "] failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
 		}
 	}
 
