@@ -1,4 +1,4 @@
-// LINT_TAG CDC6612BF1F5D20225F5B6E084C77353AF248CF144F9BC0C23AE200F242C102A
+// LINT_TAG 913C43D1301D375672C78AEDBECB0524F11CD0B9EADEE1BBCA7A3346AA844D9D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -819,8 +819,8 @@ class DataService {
 
     //@RequestMapping(value = "/Nonconformances/getNcType", method = RequestMethod.PUT)
     //public @ResponseBody NcType getNcType(@RequestBody NcTypeRequestDTO aRequest) {
-    nonconformanceGetNcType(request, hideLoadPanel) {
-        return this.doPut('Nonconformances/getNcType', request, hideLoadPanel);
+    nonconformanceGetNcType(request) {
+        return this.doPut('Nonconformances/getNcType', request);
     }
 
     //@RequestMapping(value = "/Nonconformances/DefectCodes", method = RequestMethod.PUT)
@@ -1362,8 +1362,8 @@ class DataService {
         return this.doPut('sf/getNoncompleteSnOperations', params);
     }
 
-    getUserFromServer(params) {
-        return this.doPut('sqm/getUser', params);
+    getUserFromServer() {
+        return this.doPut('sqm/getUser', {});
     }
 
     getUserFromServerWhenChangeBusinessUnit(params) {
@@ -1800,8 +1800,8 @@ class DataService {
         return this.doPut('ca/ApprovalsList', params);
     }
 
-    getCaRecord(params, hideLoadPanel) {
-        return this.doPut('ca/get', params, hideLoadPanel);
+    getCaRecord(params) {
+        return this.doPut('ca/get', params);
     }
 
     saveCaIdentification(params) {
@@ -2102,11 +2102,11 @@ class DataService {
         }
     }
 
-    unlockCa(params, cleanup, hideLoadPanel) {
+    unlockCa(params, cleanup) {
         if (cleanup) {
-            return this.doSyncPut('ca/unlock', params, hideLoadPanel);
+            return this.doSyncPut('ca/unlock', params);
         } else {
-            return this.doPut('ca/unlock', params, hideLoadPanel);
+            return this.doPut('ca/unlock', params);
         }
     }
 
@@ -2429,8 +2429,8 @@ class DataService {
         return this.doPut('nc/queryNCList', params);
     }
 
-    getNcRecord(params, hideLoadPanel) {
-        return this.doPut('nc/get', params, hideLoadPanel);
+    getNcRecord(params) {
+        return this.doPut('nc/get', params);
     }
 
     getNcActionHistoryList(params) {
@@ -2589,11 +2589,11 @@ class DataService {
         return this.doPut('nc/saveClosure', params);
     }
 
-    unlockNc(params, cleanup, hideLoadPanel) {
+    unlockNc(params, cleanup) {
         if (cleanup) {
-            return this.doSyncPut('Nonconformances/Unlock', params, hideLoadPanel);
+            return this.doSyncPut('Nonconformances/Unlock', params);
         } else {
-            return this.doPut('Nonconformances/Unlock', params, hideLoadPanel);
+            return this.doPut('Nonconformances/Unlock', params);
         }
     }
 
@@ -3140,6 +3140,10 @@ class DataService {
 
     addDmDocument(params) {
         return this.doPut('/sm/addDmDocument', params);
+    }
+
+    saveGTaskPlans(params) {
+        return this.doPut('g/saveGTaskPlans', params);
     }
 
     getZNextId(params) {
@@ -5627,6 +5631,10 @@ class DataService {
         return this.doPut("g/deleteGTaskPlanTemplateLower", params);
     }
 
+    loadGTask(params) {
+        return this.doPut('g/loadGTask', params);
+    }
+
     getDmVoidDocumentList(params) {
         return this.doPut("dm/getDmVoidDocumentList", params);
     }
@@ -6665,6 +6673,9 @@ class DataService {
         return this.doPut('sn/getIpRecordsByDpmSn', params); 
     }
 
+    getGTaskPlanTemplates(params) {
+        return this.doPut("g/getGTaskPlanTemplates", params);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
