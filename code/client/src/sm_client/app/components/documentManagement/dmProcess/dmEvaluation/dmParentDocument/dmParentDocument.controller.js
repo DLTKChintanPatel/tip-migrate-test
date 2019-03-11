@@ -1,4 +1,4 @@
-// LINT_TAG 4B30790D80A114CD83E72EB59DBBAE493234D579112B778B1974E7740E022ED0
+// LINT_TAG F90D60A0A18A689F2202F909D9FCD304782590867773EB57128A799DE1C0D2B3
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1382,40 +1382,42 @@ class DmParentDocumentController extends dmEvaluationController {
     //
     /** Set element state based on CH type */
     setElementState(element, readOnlyValue, validateValue, forceRequired) {
-        if (readOnlyValue == 'T' || this.screenIsViewOnly == true) {
-            this.lookUpUIElementById[element].isReadOnly = true;
-        } 
-        this.lookUpUIElementById[element].validationType = validateValue;
-        this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
-        this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
-        this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
-        this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+        if(this.lookUpUIElementById[element]) {
+            if (readOnlyValue == 'T' || this.screenIsViewOnly == true) {
+                this.lookUpUIElementById[element].isReadOnly = true;
+            } 
+            this.lookUpUIElementById[element].validationType = validateValue;
+            this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
+            this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
+            this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
+            this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
 
-        //If field is disabled then move that field to side drawer instead of hiding it completely
-        if (validateValue == 'D') {
-            let alreadyHidden = false;
-            for (let i = 0; i < this.adminDrawerView.length; i++) {
-                let hiddenElement = this.adminDrawerView[i];
-                if (hiddenElement.id === element) {
-                    //Field is already in side drawer, then don't do anything
-                    alreadyHidden = true;
-                    this.lookUpUIElementById[element].isVisible = true;
+            //If field is disabled then move that field to side drawer instead of hiding it completely
+            if (validateValue == 'D') {
+                let alreadyHidden = false;
+                for (let i = 0; i < this.adminDrawerView.length; i++) {
+                    let hiddenElement = this.adminDrawerView[i];
+                    if (hiddenElement.id === element) {
+                        //Field is already in side drawer, then don't do anything
+                        alreadyHidden = true;
+                        this.lookUpUIElementById[element].isVisible = true;
+                    }
                 }
-            }
-            if (!alreadyHidden) {
-                //Field is on screen, then move field to side drawer
-                let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
-                delete this.lookUpUIElementById[element];
-                elmentToMove.isVisible = true;
-              
+                if (!alreadyHidden) {
+                    //Field is on screen, then move field to side drawer
+                    let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
+                    delete this.lookUpUIElementById[element];
+                    elmentToMove.isVisible = true;
+                
 
-                this.criticalView = this.criticalView.filter(function (el) { return el.id != element; });
-                this.projectView = this.projectView.filter(function (el) { return el.id != element; });
-                this.classificationView = this.classificationView.filter(function (el) { return el.id != element; });
-                this.linkView = this.linkView.filter(function (el) { return el.id != element; });
-                this.nonconfomView = this.nonconfomView.filter(function (el) { return el.id != element; });
-                this.adminDrawerView.push(elmentToMove);
-                this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
+                    this.criticalView = this.criticalView.filter(function (el) { return el.id != element; });
+                    this.projectView = this.projectView.filter(function (el) { return el.id != element; });
+                    this.classificationView = this.classificationView.filter(function (el) { return el.id != element; });
+                    this.linkView = this.linkView.filter(function (el) { return el.id != element; });
+                    this.nonconfomView = this.nonconfomView.filter(function (el) { return el.id != element; });
+                    this.adminDrawerView.push(elmentToMove);
+                    this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
+                }
             }
         }
     }

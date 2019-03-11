@@ -1,4 +1,4 @@
-// LINT_TAG AF962574C06615C3DA2B9F37821DA79602D5999F4CB80797C295B17745E952A5
+// LINT_TAG 2183E0CB2D28D7001874A102684A9EB644B84E18A35A6B182E355E1A7C0FD123
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -118,6 +118,9 @@ class dmProcessController extends ComponentController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.departmentRowData = e.data;
+            if(gridDoubleClick(e)) {
+                this.dmTypeSelectOkClick();  
+            }
         }
         return gridConfig;
     }
