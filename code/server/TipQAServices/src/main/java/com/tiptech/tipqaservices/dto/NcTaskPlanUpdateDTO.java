@@ -1,3 +1,4 @@
+// LINT_TAG B4855504E6A6BD2DD7A44A52998162D3BCB26780603408AD4FD4BE53D470823B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,16 +6,13 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
-import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
 import java.util.List;
-import static java.util.Objects.isNull;
 
 /**
  *
  * @author Dhaivat
  */
-public class NcTaskPlanUpdateDTO {
+ public class NcTaskPlanUpdateDTO {
     private String businessUnit;
     private long ncsn;
     private String loginId;

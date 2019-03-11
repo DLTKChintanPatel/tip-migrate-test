@@ -1,4 +1,4 @@
-// LINT_TAG F7429BB9FB0E1C2A8A3826677BA023B90EF4F8AF9CA8C7E7CB753E80A4E3A540
+// LINT_TAG DAA41954A14B034297D0A92889BAB15CDEBA30167E855B27EEAA3E07C3541494
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.CalineCaCoHist;
 import com.tiptech.tipqadatamodel.domain.CalineClsHist;
 import com.tiptech.tipqadatamodel.domain.CalineDHist;
 import com.tiptech.tipqadatamodel.domain.CorrectHist;
+import com.tiptech.tipqadatamodel.domain.DmChildDocsHist;
 import com.tiptech.tipqadatamodel.domain.IpFirstReceiptAudit;
 import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
 import com.tiptech.tipqadatamodel.domain.IpResultAudit;
@@ -130,6 +131,11 @@ public class AuditTrailService {
         Map riFaiHistTables = new LinkedHashMap();
         riFaiHistTables.put( RiFirstArticleAudit.class, "riFirstArticleId" );
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.RI_FAI.toString(), riFaiHistTables);
+        
+        //DM  audit trail config
+        Map dmChildDocsHistTables = new LinkedHashMap();
+        dmChildDocsHistTables.put( DmChildDocsHist.class, "dmsn" );
+        auditTrailTableByModule.put(EnumTypes.MODULE_NAME.DM.toString(), dmChildDocsHistTables);
     }
 
     public AuditTrailResponseDTO getAuditTrailRecords(long moduleSn, String moduleName, String businessUnit) throws Exception{

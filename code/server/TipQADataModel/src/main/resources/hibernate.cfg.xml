@@ -333,6 +333,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GStandardText.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GSubscriptionIdent.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GTaskCode.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GTaskPlan.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GTransactionAudit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GUiCustomRecords.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GUiElements.hbm.xml"/>
@@ -747,5 +748,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/SprIdentification.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SprIdentificationHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/DmProcessReportExt.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SnDevHistRpt.hbm.xml"/>
+
   </session-factory>
 </hibernate-configuration>
