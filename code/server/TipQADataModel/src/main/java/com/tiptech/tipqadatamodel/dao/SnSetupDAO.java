@@ -1,11 +1,15 @@
+// LINT_TAG 126D77DAE8906D19185060840AC2C532468A7FDCA1BB91B4F48F61B8DFB12C14
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SnSetup;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
 import java.util.Date;
+import java.util.List;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Property;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,7 +40,7 @@ public class SnSetupDAO extends BaseDAO{
         try {  //This list should never be so big we need to commit in batches. 
             Date currentDate = dateUtils.getCurrentDBDate();
             snSetup.setRevisionDate(currentDate);
-            snSetup.setSnsetupSn(snSetup.getSnsetupSn() + 1);
+//            snSetup.setSnsetupSn(snSetup.getSnsetupSn() + 1); DDD: added in the service
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
             session.save( snSetup );
@@ -51,5 +55,14 @@ public class SnSetupDAO extends BaseDAO{
             session.close();
             throw e;
         }
+    }
+    
+    public List<SnSetup> getSnSetupHistoryList(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnSetup.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.addOrder(Property.forName( "snsetupSn" ).desc());
+        List<SnSetup> responseList = cr.list();
+        return responseList;
     }
 }

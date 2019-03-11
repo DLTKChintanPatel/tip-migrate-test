@@ -1,3 +1,4 @@
+// LINT_TAG 9B2E847CA7558F78F479AD2C6326349193C44DBC6588D788DFD19922E163839A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,15 +6,16 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
 import com.tiptech.tipqadatamodel.dto.GTransactLogRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
+import java.sql.SQLException;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
@@ -32,6 +34,9 @@ public class GTransactLogDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
+    @Autowired
+    DateUtils dateUtils;
+    
     public List<GTransactLog> getOutGTransactLog(List<String> businessUnits, GTransactLogRequestDTO req) {
 
         Session session = sessionFactory.getCurrentSession();
@@ -103,60 +108,40 @@ public class GTransactLogDAO extends BaseDAO {
 
     }
 
-    public List<GTransactLog> getGTransactLog(List<String> businessUnits, GTransactLogRequestDTO req) {
-//        Session session = sessionFactory.getCurrentSession();
-//        Criteria cr = session.createCriteria(GTransactLog.class);
-
-//        if (req.getTransactDate() != null) {
-//            cr.add(Restrictions.like("transactDate", req.getTransactDate()));
-//        }
-        StringBuilder sql = new StringBuilder(200);
+    public List<GTransactLog> getGTransactLog(String businessUnit, GTransactLogRequestDTO req) throws SQLException {
         String fromDate = req.getFromDate();
         String toDate = req.getToDate();
-        // String query = "Select * from G_TRANSACT_LOG where TRANSACT_DATE between"+fromDate+" AND "+ toDate;
-        sql.append("Select * from G_TRANSACT_LOG\n");
-        sql.append("where TRANSACT_DATE between '");
-        sql.append(fromDate);
-        sql.append("' AND '");
-        sql.append(toDate);
-        sql.append("'");
+        SimpleDateFormat localDateFormat = new SimpleDateFormat("yyyy-MM-dd");
+        Date fDate = dateUtils.getCurrentSQLDate();
+        Date tDate = dateUtils.getCurrentSQLDate();
+        try {
+            if (!StringHelper.isNullorEmpty(fromDate)) {
+                fDate = localDateFormat.parse(fromDate);
+            }
+            if (!StringHelper.isNullorEmpty(toDate)) {
+                tDate = localDateFormat.parse(toDate);
+            }
+        }
+        catch (ParseException e) {
+            e.printStackTrace();
+        }
+
+        if (tDate.before(fDate)) {
+            tDate = fDate;
+        }
 
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GTransactLog.class);
-        SQLQuery query = session.createSQLQuery(sql.toString());
-
+        cr.add(Restrictions.in("businessUnit", businessUnit));
         if (!StringHelper.isNullorEmpty(req.getLoginId())) {
-            if (req.getLoginId().contains("%") || req.getLoginId().contains("_")) {
-                cr.add(Restrictions.like("loginId", req.getLoginId()));
-            } else {
-                cr.add(Restrictions.eq("loginId", req.getLoginId()));
-            }
+            cr.add(Restrictions.eq("loginId", req.getLoginId()));
         }
-
         if (!StringHelper.isNullorEmpty(req.getUserType())) {
-            if (req.getUserType().contains("%") || req.getUserType().contains("_")) {
-                cr.add(Restrictions.like("userType", req.getUserType()));
-            } else {
-                cr.add(Restrictions.eq("userType", req.getUserType()));
-            }
+            cr.add(Restrictions.eq("userType", req.getUserType()));
         }
-
-        List<Object[]> queryResult = query.list();
-        List<GTransactLog> response = new ArrayList();
-        for (Object[] element : queryResult) {
-            GTransactLog record = new GTransactLog(element);
-            response.add(record);
-        }
-
+        cr.add(Restrictions.between("transactDate", fDate, tDate));
+        List<GTransactLog> response = cr.list();
         return response;
     }
 
-    //cr.add(Restrictions.eq("deptNum", DeptNum));
-    //cr.add(Restrictions.eq("loginId", LoginId));
-//        cr.add(Restrictions.in("businessUnit", businessUnits));
-//        List<GTransactLog> response = new ArrayList<>();
-////        GTransactLog response = (GTransactLog) cr.uniqueResult();
-//        response = query.list();
-//        return response;
-//    }
 }

@@ -1,3 +1,4 @@
+// LINT_TAG FA6591C5FB48732C50A67B777CCBDE2359B45EAF556DD83EDC1BFDB8F0B46209
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -11,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SerialReworkOrScrapDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
+import com.tiptech.tipqadatamodel.dao.SnDevHistRptDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.StandardRemarkDAO;
@@ -18,6 +20,7 @@ import com.tiptech.tipqadatamodel.dao.TestInspectDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperationCustomPopup;
+import com.tiptech.tipqadatamodel.domain.SnDevHistRpt;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
@@ -29,6 +32,9 @@ import com.tiptech.tipqadatamodel.dto.SnRefDesignatorDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierSiteDTO;
 import com.tiptech.tipqadatamodel.dto.ViewDpmResultsQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ViewDpmResultsResponse;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMRequestDTO;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMResponseDTO;
 import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMRequestDTO;
@@ -43,20 +49,27 @@ import com.tiptech.tipqaservices.dto.SerialReworkScrapRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkScrapResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialScrapRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialScrapResponseDTO;
+import com.tiptech.tipqaservices.dto.SnParamsHistListResponseDTO;
+import com.tiptech.tipqaservices.dto.SnProcReportTypeListDTO;
+import com.tiptech.tipqaservices.dto.SnProcReportTypeSaveUpdateDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SpecInstructionsDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateSnSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.ViewDPMResultsQueryRequestDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import java.io.IOException;
+import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -127,6 +140,9 @@ public class TestInspectService {
     
     @Autowired
     private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private SnDevHistRptDAO snDevHistRptDAO;
     
     final static Logger logger = LogManager.getLogger(TestInspectService.class);  
     
@@ -336,10 +352,12 @@ public class TestInspectService {
         }
         // Add all new unique Ref Designator for this level
         for(SnRefDesignatorDTO record : result){
-            if (record.getLlPartNumber().equals(component) && record.getLlRefDesignator() != null && (!"".equals(record.getLlRefDesignator()))) {
-                if (!refDesigArray.contains(record.getLlRefDesignator())) {
-                    refDesigArray.add(record.getLlRefDesignator());
-                }
+            if (record != null &&
+                    record.getLlPartNumber().equals(component) && 
+                    record.getLlRefDesignator() != null && 
+                    (!"".equals(record.getLlRefDesignator())) &&
+                    (!refDesigArray.contains(record.getLlRefDesignator()))) {
+                refDesigArray.add(record.getLlRefDesignator());
             }
         }
         // now recurse for this level, looking for more Ref Designators
@@ -466,8 +484,112 @@ public class TestInspectService {
                     viewDpmResultsList.add( record );
                 }
             }
+            response.setViewDpmResultsList(viewDpmResultsList);
         }
-        response.setViewDpmResultsList(viewDpmResultsList);
         return response;
     }  
+    
+    
+    public SnParamsHistListResponseDTO getSnParamsHistotyList(){
+        SnParamsHistListResponseDTO response = new SnParamsHistListResponseDTO();
+        List<SnSetup> snSetupList = snSetupDAO.getSnSetupHistoryList(userInfo.getBusinessUnit());
+        snSetupList.get(0).setIsActive("T");
+        response.setSnSetupList(snSetupList);
+        return response;
+    }
+    
+    public UpdateSnSetupRequestDTO updateSnSetup(UpdateSnSetupRequestDTO request) throws InvalidParameterException, IOException, Exception{
+        UpdateSnSetupRequestDTO response = new UpdateSnSetupRequestDTO();
+        SnSetup potentiallyUpdatedSnSetup = request.getSnSetupRecord();
+        SnSetup snSetupFromDb = snSetupDAO.getSnSetup(request.getBusinessUnit());
+        String[] excludedProperties = {"isCommentRevised", "commentsText","isActive","snSetupPk","snsetupSn"};
+        boolean isUpdated = (PropertyHelper.isModified(snSetupFromDb, potentiallyUpdatedSnSetup, false, excludedProperties) ||
+                        ("T".equalsIgnoreCase(potentiallyUpdatedSnSetup.getIsCommentRevised())));
+        if(isUpdated){
+            if("T".equalsIgnoreCase(potentiallyUpdatedSnSetup.getIsCommentRevised())){
+                potentiallyUpdatedSnSetup.setCommentsMtsn(memoService.saveMemoHtml("SN", potentiallyUpdatedSnSetup.getBusinessUnit(), potentiallyUpdatedSnSetup.getCommentsText(), potentiallyUpdatedSnSetup.getCommentsMtsn()));
+            }
+            potentiallyUpdatedSnSetup.setRevisedBy(userInfo.getLoginId());
+            potentiallyUpdatedSnSetup.setSnsetupSn(potentiallyUpdatedSnSetup.getSnsetupSn() + 1);
+            snSetupDAO.saveSnSetup(potentiallyUpdatedSnSetup);
+            response.setSnSetupRecord(potentiallyUpdatedSnSetup);
+        }
+        return response;
+    }
+    
+    public SnProcReportTypeListDTO getSnRptTypeList(){
+        SnProcReportTypeListDTO response = new SnProcReportTypeListDTO();
+        List<SnDevHistRpt> snRptTypeList =  snDevHistRptDAO.getSnProcessReportTypeList(userInfo.getBusinessUnit());
+        response.setReportTypeList(snRptTypeList);
+        return response;
+    }
+    
+    public SnProcReportTypeSaveUpdateDeleteRequestDTO saveUpdateDeleteSnProcRptType(SnProcReportTypeSaveUpdateDeleteRequestDTO request) throws Exception {
+        SnDevHistRpt requestData = request.getSnProcRptRec();
+        SnDevHistRpt snDevHistRptRec = null;
+        long snDevHistRptPk = 0;
+        if(request.isIsDeleting()){
+            snDevHistRptRec = snDevHistRptDAO.getSnProcessRptType(requestData.getSnRptType(), requestData.getBusinessUnit());
+            snDevHistRptDAO.deleteSnProcessRptType(snDevHistRptRec);
+        }
+        else if(request.isIsUpdating()){
+            snDevHistRptRec = snDevHistRptDAO.getSnProcessRptType(requestData.getSnRptType(), requestData.getBusinessUnit());
+            if(!isNull(snDevHistRptRec)){
+                snDevHistRptPk = snDevHistRptRec.getSnDevHistRptPk();
+            }
+            else{
+                request.setMessage("SN_REPORT_TYPE_NOT_FOUND");
+                request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return request;
+            }
+        }
+        else if(request.isIsCreating()){
+            snDevHistRptRec = snDevHistRptDAO.getSnProcessRptType(requestData.getSnRptType(), requestData.getBusinessUnit());
+            if(!isNull(snDevHistRptRec)){
+                request.setMessage("DUPLICATE_SN_RPT_TYPE_EXIST");
+                request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                request.setSnProcRptRec(snDevHistRptRec);
+                return request;
+            }
+            snDevHistRptRec = new SnDevHistRpt();
+        }
+        
+        if(snDevHistRptRec != null && isNullorEmpty(request.getMessage()) && !request.isIsDeleting()){
+            // TODO: Validate the data based on requirements
+
+            if(snDevHistRptPk != 0){
+                snDevHistRptRec.setSnDevHistRptPk(snDevHistRptPk);
+            }
+
+            String[] excluded = {"snDevHistRptPk", "bodyText","isTextRevised"};
+            if(request.isIsCreating()){         
+                BeanUtils.copyProperties(requestData, snDevHistRptRec, excluded);
+                if(!isNull(requestData.getIsTextRevised()) && "T".equals(requestData.getIsTextRevised())){
+                    long instMtsn = memoService.saveMemoHtml("SN", requestData.getBusinessUnit(), requestData.getBodyText(), requestData.getPageFooterMtsn());
+                    snDevHistRptRec.setPageFooterMtsn(instMtsn);
+                }
+                snDevHistRptDAO.saveOrUpdateSnProcRptType(snDevHistRptRec, true);
+            }
+            else if(request.isIsUpdating()){
+                String[] excludedProperties = {"snDevHistRptPk", "bodyText", "isTextRevised"};
+                boolean canSave = (PropertyHelper.isModified(snDevHistRptRec, requestData, false, excludedProperties) ||
+                            ("T".equalsIgnoreCase(requestData.getBodyText())));
+                if(canSave){
+                    BeanUtils.copyProperties(requestData, snDevHistRptRec, excluded);
+                    if(!isNull(requestData.getIsTextRevised()) && "T".equals(requestData.getIsTextRevised())){
+                        long instMtsn = memoService.saveMemoHtml("SN", requestData.getBusinessUnit(), requestData.getBodyText(), requestData.getPageFooterMtsn());
+                        snDevHistRptRec.setPageFooterMtsn(instMtsn);
+                    }
+                    snDevHistRptDAO.saveOrUpdateSnProcRptType(snDevHistRptRec, false);
+                }
+                else{
+                    request.setMessage("NO_CHANGES_MADE");
+                    request.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                }
+            }
+            snDevHistRptRec.setIsTextRevised("F");
+            request.setSnProcRptRec(snDevHistRptRec);
+        }
+        return request;   
+    }
 }

@@ -23,6 +23,10 @@ public class SnDevHistRpt  extends DomainBase {
      private String showDevHistApproval;
      private String addPageFooter;
      private Long pageFooterMtsn;
+     
+     //Non DB fields
+     private String bodyText;
+     private String isTextRevised;
 
     public SnDevHistRpt() {
     }
@@ -148,6 +152,22 @@ public class SnDevHistRpt  extends DomainBase {
     
     public void setPageFooterMtsn(Long pageFooterMtsn) {
         this.pageFooterMtsn = pageFooterMtsn;
+    }
+
+    public String getBodyText() {
+        return bodyText;
+    }
+
+    public void setBodyText(String bodyText) {
+        this.bodyText = bodyText;
+    }
+
+    public String getIsTextRevised() {
+        return isTextRevised;
+    }
+
+    public void setIsTextRevised(String isTextRevised) {
+        this.isTextRevised = isTextRevised;
     }
 
 
