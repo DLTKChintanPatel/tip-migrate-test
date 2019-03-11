@@ -1,4 +1,4 @@
-// LINT_TAG BE333AC3BC5DC295E373CA24B746C74C2D4E7049C04B9BD236BED64AFFCC9272
+// LINT_TAG D5DC20840CF2E10DF6065518C52924D8B9579AEE7016F11521A5058100D057B4
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -547,7 +547,7 @@ class ChApprovalsController extends ComplaintHandlingController {
         } else {
             let params = {
                 "chsn":             this.chRecord.chsn,
-                "chType":           this.chType.type,
+                "chType":           this.chType.chType,
                 "businessUnit":     this.userData.businessUnit,
                 "groupId":          this.selectedRowData.presp,
                 "chWhoResp":        this.userData.loginId,
@@ -606,7 +606,7 @@ class ChApprovalsController extends ComplaintHandlingController {
         } else {
             let params = {
                 "chsn":             this.chRecord.chsn,
-                "chType":           this.chType.type,
+                "chType":           this.chType.chType,
                 "businessUnit":     this.userData.businessUnit,
                 "groupId":          this.selectedRowData.presp,
                 "chWhoResp":        this.ApprUserName ? this.ApprUserName : this.userData.loginId,
@@ -628,6 +628,64 @@ class ChApprovalsController extends ComplaintHandlingController {
                         super.setHeaderInfo( this.chData.chRecord, this.parentScope );
                         super.navigateToPage( 'chapprovals', {}, true );
                         // this.$state.go('app.complainthandling.chapprovals', {}, {reload: 'app.complainthandling.chapprovals'});
+                    }
+                } );
+        }
+    }
+
+    markAsReject( clickedYes ) {
+        if ( !clickedYes ) {
+            if ( this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby ) {
+                this.warningMessage = this.vari[0].APPROVAL_HAS_ALREADY_BEEN_MARKED;
+                angular.element( '#warningMessChAppr' ).modal( 'show' );
+            } else {
+                this.apprModelClear();
+                let params = {
+                    "loginid":            this.userData.loginId,
+                    "businessUnit":       this.userData.businessUnit,
+                    "responsibleForAppr": this.selectedRowData.presp,
+                    "moduleName":         "CH"
+                };
+                this.validateApprovedGrp = this.chApprovalsService.validateApprovedGrp( params )
+                    .then( data => {
+                        $log.info( 'Received: ', data );
+                        if ( data.message ) {
+                            this.warningMessage = data.message;
+                            angular.element( '#warningMessChAppr' ).modal( 'show' );
+                        } else {
+                            if ( data.isValid == true ) {
+                                this.markAsApprovalMsg = this.vari[0].DO_YOU_WANT_TO_MARK_AS_REJECT_THE_LINE_ASSIGNED_TO.replace( "%1%", this.selectedRowData.presp );
+                                angular.element( '#markAsReject' ).modal( 'show' );
+                            } else {
+                                angular.element( '#changeRejectModel' ).modal( 'show' );
+                            }
+                        }
+                    } );
+            }
+        } else {
+            let params = {
+                "chsn":             this.chRecord.chsn,
+                "chType":           this.chType.chType,
+                "businessUnit":     this.userData.businessUnit,
+                "groupId":          this.selectedRowData.presp,
+                "chWhoResp":        this.ApprUserName ? this.ApprUserName : this.userData.loginId,
+                "approvalStatus":   "REJ",
+                "chApprPk":         this.selectedRowData.chApprPk,
+                "asmntOrder":       this.selectedRowData.asmntOrder,
+                "revision":         this.selectedRowData.revision,
+                "markNoNaAppr":     this.selectedRowData.markNoNaAppr
+            };
+            this.createOrUpdateChApproval = this.chApprovalsService.createOrUpdateChApproval( params )
+                .then( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        this.warningMessage = data.message;
+                        angular.element( '#warningMessChAppr' ).modal( 'show' );
+                    } else {
+                        this.apprModelClear();
+                        this.chData.chRecord = data.chRecord;
+                        super.setHeaderInfo( this.chData.chRecord, this.parentScope );
+                        super.navigateToPage( 'chapprovals', {}, true );
                     }
                 } );
         }
@@ -662,6 +720,41 @@ class ChApprovalsController extends ComplaintHandlingController {
                         } else {
                             this.apprModelClear();
                             angular.element( '#changeApprovalModel' ).modal( 'show' );
+                        }
+                    }
+                } );
+        }
+    }
+
+    changeRej () {
+        if ( !this.ApprUserName && !this.ApprPassword ) {
+            this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_AND_PASSWORD_COMBINATION_BEFORE_CONTINUING;
+            angular.element( '#warningMessChAppr' ).modal( 'show' );
+        } else {
+            let params = {
+                "loginid":            this.ApprUserName,
+                "passwd":             this.ApprPassword,
+                "businessUnit":       this.userData.businessUnit,
+                "responsibleForAppr": this.selectedRowData.presp,
+                "userChanged":        true,
+                "moduleName":         "NC"
+            };
+            this.validateApprovedGrp = this.chApprovalsService.validateApprovedGrp( params )
+                .then( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        angular.element( '#changeRejectModel' ).modal( 'hide' );
+                        this.warningMessage = data.message;
+                        angular.element( '#warningMessChAppr' ).modal( 'show' );
+                        this.apprModelClear();
+                    } else {
+                        if ( data.isValid == true ) {
+                            angular.element( '#changeRejectModel' ).modal( 'hide' );
+                            this.markAsApprovalMsg = this.vari[0].DO_YOU_WANT_TO_MARK_AS_REJECT_THE_LINE_ASSIGNED_TO.replace( "%1%", this.selectedRowData.presp );
+                            angular.element( '#markAsReject' ).modal( 'show' );
+                        } else {
+                            this.apprModelClear();
+                            angular.element( '#changeRejectModel' ).modal( 'show' );
                         }
                     }
                 } );
