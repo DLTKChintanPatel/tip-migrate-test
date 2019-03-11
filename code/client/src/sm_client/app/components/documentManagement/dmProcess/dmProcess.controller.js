@@ -1,4 +1,4 @@
-// LINT_TAG 96DD1C24103CF880EAD15ABD7F56E26233A5458B5658D3B0A4698E28CAF7FD84
+// LINT_TAG 958BAAFB31018006815562CB0221C096FFF69056C5C2DB3D913408EF0ACC103C
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -26,7 +26,7 @@ class dmProcessController extends ComponentController {
         this.okAction = () => { angular.element('#warningMessDm').modal('hide'); };
         this.focusId = null;
         this.dmProcessValid = {};
-        this.dmTypeListGridContainer = 'dmTypeListGridContainer'
+        this.dmTypeListGridContainer = 'dmTypeListGridContainer';
         // for getting dmType
         this.dmTypeListGridConfig = this.getDmTypeListGridConfig();
         this.dmTypeListGridData = [];
@@ -45,6 +45,10 @@ class dmProcessController extends ComponentController {
         //sets warning message
         $scope.$on('PROCESS_DM', function (event, data) {
             self.processDm();
+        });
+
+        $scope.$on('DM_Record_Selected', function (event, data) {
+            self.listGridSelect(data);
         });
     }
 
@@ -71,6 +75,7 @@ class dmProcessController extends ComponentController {
     }
 
     findDmTypeCodes () {
+        this.domain.dmCreating = true;
         this.dmTypeListGridData = [];
         let params ={
             businessUnit: this.userData.businessUnit,
@@ -113,6 +118,9 @@ class dmProcessController extends ComponentController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.departmentRowData = e.data;
+            if(gridDoubleClick(e)) {
+                this.dmTypeSelectOkClick();  
+            }
         }
         return gridConfig;
     }
@@ -122,7 +130,7 @@ class dmProcessController extends ComponentController {
             {
                 alignment: 'center',
                 dataField: 'dmTypeCode',
-                caption: lang.DEPARTMENT_CODE
+                caption: lang.FIND_FORM_DM_TYPE_CODE
             },
             {
                 alignment: 'center',
@@ -191,6 +199,9 @@ class dmProcessController extends ComponentController {
             this.createDm.docRev = sessionVar.enableRev;
             this.selectFiles();
         } else {
+            if(!this.createDm.docRev || this.createDm.docRev == '') {
+                this.createDm.docRev = '1A';
+            }
            angular.element( '#DmRevisionSelect' ).modal( 'show' ); 
         }
         
@@ -198,8 +209,10 @@ class dmProcessController extends ComponentController {
 
     revisionOk() {
         if(this.validateRevision(this.createDm.docRev)){
+            this.createDm.docRev = this.createDm.docRev.toUpperCase();
             angular.element( '#DmRevisionSelect' ).modal( 'hide' );
             this.selectFiles();
+            this.domain.dmCreating = false;
         } else {
             this.warningMessage = this.vari[0].DM_REVISION_NOT_FORMATTED_CORRECTLY;
             this.okAction = () => { angular.element('#warningMessDm').modal('hide'); };
@@ -209,17 +222,9 @@ class dmProcessController extends ComponentController {
 
     validateRevision(rev){
         var validRevision = false;
-        if(rev != null && rev != ""){
-            var fst = rev.slice(0,1);
-            if(!isNaN(fst)){
-                if (rev.match(/[a-z]/i)) {
-                    validRevision = true;
-                } 
-            } else {
-                validRevision = false
-            }
+        if(rev != null && rev != "" && rev.match(/^\d{1,3}[A-Za-z]{1,2}$/)){
+            validRevision = true;
         }
-
         return validRevision;
     }
 
@@ -355,12 +360,14 @@ class dmProcessController extends ComponentController {
             businessUnit: this.userData.businessUnit
         };
         this.dataService.validateDocumentAttachment(params).then(data => {
+            $log.info("validateDocumentAttachment result: ", data);
             if (data.data.message) {
-                this.warningMessage = this.vari[0].ALREADY_EXISTING_DOCUMENT_TYPE;
+                this.warningMessage = this.vari[0].ALREADY_EXISTING_DOCUMENT_TYPE + "\n" + this.getVariMessage(data.data.message);
                 this.okAction = () => { this.selectFiles(); };
                 angular.element("#warningMessDm").modal("show");
             } else {
-                if(this.documentNames.length <= 1){
+                if(this.documentNames.length == 1){
+                    this.createDm.filename = this.documentNames[0];
                     this.createDmDocument();
                 } else {
                     this.dmAttachGridContainer = 'dmAttachGridContainer';
@@ -422,11 +429,17 @@ class dmProcessController extends ComponentController {
     }
 
     createDmDocument(){
+        $log.info("createDmDocument: ", this.documentNames[0]);
         this.domain.setDefaults(this.userData, this.createDm, this.documentNames[0]);
         this.domain.saveDataDisable = false;
         if(this.createDm.type.autoSaveDoc === "T"){
             let params = angular.copy(this.domain.dmData.dmRecord);
+            if(this.attachedDocuments && this.attachedDocuments.length > 0) {
+                params.createAttach = this.attachedDocuments[0];
+                params.filename = this.attachedDocuments[0].filename;
+            }
             this.dataService.saveOrUpdateDmDocument(params).then(data => {
+                $log.info("saveOrUpdateDmDocument response: ", data);
                 if (data.data.message) {
                     this.warningMessage = this.vari[0].data.message;
                     angular.element("#warningMessDm").modal("show");
@@ -440,6 +453,7 @@ class dmProcessController extends ComponentController {
                 }
             });
         } else {
+            this.domain.dmData.attachedDocuments = this.attachedDocuments;
             this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
         }
         
@@ -648,7 +662,7 @@ class dmProcessController extends ComponentController {
 
     processDisable(){
         let disable = false;
-        if(this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly){
+        if(this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly){
             if(this.domain.dmData.dmRecord.dmStatus == "WE"){
                 if(!this.$state.current.name.includes("dmevaluation") || this.domain.dmData.dmRecord.dateCheckedout){ //Disable process when document is checked out
                     disable = true;
@@ -678,7 +692,7 @@ class dmProcessController extends ComponentController {
 
     updateDisable(){
         let disable = false;
-        if(this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly){
+        if(this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly){
             if(!this.$state.current.name.includes("dmrelease")){
                 disable = true;
             }
@@ -698,6 +712,89 @@ class dmProcessController extends ComponentController {
             this.domain.obsoleteDis = false;
         }
     }
+    
+    // isEditingRecord () {
+    //     return ( this.domain.dmResults && ( this.domain.dmCreating ) );
+    // }
+
+    // allowPrev () {
+    //     return ( this.domain.dmResults && !this.isEditingRecord() && this.domain.currentRecordIndex > 0 );
+    // }
+
+    // allowNext () {
+    //     return ( this.domain.dmResults && !this.isEditingRecord() && this.domain.currentRecordIndex < ( this.domain.dmResults.length - 1 ) );
+    // }
+
+    // prevRecord () {
+    //     this.navigateDmRecord ( -1 );
+    // }
+
+    // nextRecord () {
+    //     this.navigateDmRecord ( 1 );
+    // }
+
+    // firstRecord () {
+    //     this.navigateDmRecord ( 0 );
+    // }
+
+    // lastRecord () {
+    //     this.navigateDmRecord( this.domain.dmResults.length );
+    // }
+
+    // navigateDmRecord ( indexMove ) {
+    //     if ( this.domain.dmResults ) {
+    //         if ( indexMove == 0 ) {
+    //             this.selectDMGridRow( 0 );
+    //         } else if ( indexMove >= this.domain.dmResults.length - 1 ) {
+    //             this.selectDMGridRow( this.domain.dmResults.length - 1 );
+    //         } else {
+    //             this.selectDMGridRow( this.domain.currentRecordIndex + indexMove );
+    //         }
+    //     }
+    // }
+
+    // selectDMGridRow ( index ) {
+    //     if ( index > -1 ) {
+    //         // if ( this.domain.getCaRecord() && this.domain.getCaRecord().casn > 0 ) {
+    //         //     this.unlockCa( this.domain.getCaRecord().casn );
+    //         // }
+    //         this.domain.currentRecordIndex = index;
+    //         this.domain.dmData.dmRecord = this.domain.dmResults[this.domain.currentRecordIndex];
+    //         this.listGridSelect(this.domain.dmData.dmRecord);
+    //     }
+    // }
+
+    listGridSelect(rowData) {
+        $log.info('listGridSelect', rowData);
+        if (rowData) {
+
+            self = this;
+            this.domain.currentDmRecordIndex = this.domain.dmResults.indexOf(rowData);
+            this.domain.selectedListRow = this.domain.dmResults[this.domain.currentDmRecordIndex];
+            self.domain.setSelectedListRow(rowData);
+            this.Scope.$broadcast("Selected_Row_Changed");
+            self.domain.clearDmData();
+
+            let request = {
+                "dmsn": rowData.dmsn,
+                "rowBu": rowData.businessUnit,
+                "businessUnit": self.userData.businessUnit,
+            };
+            this.dataService.getDmRecord(request)
+                .then(data => {
+                    if (!data.message || data.messageType === 'INFO') {
+                        self.domain.setDmData(data.data);
+                        // super.setHeaderInfo(data.data.chRecord, this.parentScope);
+                        // this.domain.setChType(data.data.chRecord.chType);
+                        // if (navigateToPage) {
+                        //     self.navigateToIdentificationTab(rowData);
+                        // }
+                        console.log(self.domain.dmData)
+                    }
+                });
+        }
+    }
+
    
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 913C43D1301D375672C78AEDBECB0524F11CD0B9EADEE1BBCA7A3346AA844D9D
+// LINT_TAG E022ABE4A8785B6B5E431701A4DE6094196F828763B4146E4DCB454F2FCBA41C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2370,7 +2370,7 @@ class DataService {
         return this.doPut('ch/letterList', params);
     } 
 
-    saveCaCoForNc(params) {
+    saveCaCoForCh(params) {
         return this.doPut('ch/saveChCca', params);
     }
 
@@ -6675,6 +6675,24 @@ class DataService {
 
     getGTaskPlanTemplates(params) {
         return this.doPut("g/getGTaskPlanTemplates", params);
+    }
+
+    // SN Setup
+    getSnParamsHistList(){
+        return this.doPut('sn/snParamsHistList');
+    }
+
+    updateSnSetup(params){
+        return this.doPut('sn/updateSnSetup', params); 
+    }
+
+    // SN Process Report Type
+    getSnProcReportTypeList(){
+        return this.doPut('sn/getSnProcReportTypeList');
+    }
+
+    saveUpdateDelSnProcRptType(params){
+        return this.doPut('sn/saveUpdateDelSnProcRptType', params); 
     }
 
     static factory($q, $http, restService) {

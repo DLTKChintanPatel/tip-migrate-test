@@ -1,4 +1,4 @@
-// LINT_TAG 904486F35C26E387DFEA6A0F1F01C134D11C5F2A6878E94C60B6621FB0B79187
+// LINT_TAG A23E2E227EC4ACCD184DDAC59FC3089415F5F4565FC77378395C71CA119B81B0
 'use strict';
 //import $log from 'hlog';
 import transactionLogController from '../transactionLog.controller';
@@ -10,6 +10,8 @@ class transactionLogQueryController extends transactionLogController {
         this.scope = $scope;
         this.domain = transactionlogdomain;
         this.queryData = {};
+        this.queryData.fromDate;
+        this.queryData.toDate;
         this.transactionLogQueryService = transactionLogQueryService;
         this.userData = this.dataService.getUser().getUserData();
         this.transactionType = ["", "Internal", "Supplier"];
@@ -23,8 +25,10 @@ class transactionLogQueryController extends transactionLogController {
         let params = {
             loginId: this.queryData.loginId,
             businessUnit: this.userData.businessUnit,
-            fromDate: this.dateTimeConvertion(this.queryData.fromDate),
-            toDate: this.dateTimeConvertion(this.queryData.toDate),
+            fromDate: this.queryData.fromDate,
+            toDate: this.queryData.toDate,
+            //fromDate: this.dateTimeConvertion(this.queryData.fromDate),
+            //toDate: this.dateTimeConvertion(this.queryData.toDate),
             userType: this.queryData.userType
         };
         this.transactionLogQueryService.getGTransactLog(params).then(data => {

@@ -1,4 +1,4 @@
-// LINT_TAG 3E1A1E052AA0010AFE181DC159418EC8F7445CFF8C97162403205706BB4BA760
+// LINT_TAG B562413D82E25533053DBB6873CBFECA8262FEF3BC8F635D0D4BAAAACAD4B2E5
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -21,6 +21,8 @@ import './correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation'
 import './correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate';
 import './serializedTestInspection/snGeneral/traceableelementtransactions/traceableelementtransactions';
 import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
+import './serializedTestInspection/snModuleSetup/snParams/snParams';
+import './serializedTestInspection/snModuleSetup/snProcReportType/snProcReportType';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncadministration/ncReports/ncReports';
@@ -293,6 +295,8 @@ export default angular.module( 'app.components', [
     'app.massdocreassignment',
     'app.configurationInterface',
     tcSessionVariables.name,
-    'app.viewdpmresults'
+    'app.viewdpmresults',
+    'app.snparams',
+    'app.snprocreporttype'
 ] )
     .controller( 'ComponentController', ComponentController );

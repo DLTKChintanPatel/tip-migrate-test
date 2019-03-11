@@ -1,4 +1,4 @@
-// LINT_TAG 1702043A22D9D40DA0DCD9C811D2C3CC0EBD638E63EE46A75BC9CF1344586A61
+// LINT_TAG EBB4C7A831D3900E5586D2978A04791AC2C670D0B894EA569511DE375D8BEE25
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -293,7 +293,9 @@ class IpInspectInspectController extends IpInspectController {
                         valueSn: e.selectedRowsData[0].pk,
                         valueType: "ipCriteria"
                     }
-                    checkSkillValidation(self, params);
+                    if (this.inspectionData.ipRec.inspStatus != 'C') {
+                        checkSkillValidation(self, params);
+                    }
                 }
                 this.selectedRowIndex = currentRow;
             } else if ( e.selectedRowsData.length > 0 ) {
@@ -451,7 +453,9 @@ class IpInspectInspectController extends IpInspectController {
                         valueSn: e.row.data.pk,
                         valueType: "ipCriteria"
                     }
-                    checkSkillValidation(self, params);
+                    if (this.inspectionData.ipRec.inspStatus != 'C') {
+                        checkSkillValidation(self, params);
+                    }
                 } 
             }
         };

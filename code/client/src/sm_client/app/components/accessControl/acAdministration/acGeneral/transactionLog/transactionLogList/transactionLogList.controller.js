@@ -1,4 +1,4 @@
-// LINT_TAG 16A0A9B90810C2D0849F24A9E561794187015E489C28ACE39AF2CB523CD776A3
+// LINT_TAG 6C76E60B1D445BDE5C18D1DF6CC31B95BA4B85F4ADC4AB8CAA4CF8D827B3C62B
 'use strict';
 import $log from 'hlog';
 import transactionLogController from '../transactionLog.controller';
@@ -24,14 +24,14 @@ class transactionLogListController extends transactionLogController {
             store: this.domain.securityGroupList,
             paginate: false
         });
-        $scope.$on('RECORD_CHANGED', function( event ){
+        $scope.$on('RECORD_CHANGED', function(){
             self.changeSelectedRow();
         });
     }
 
     getGridConfigs(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = self.transactionLogListService.getSecurityGroupListGridColumns(this.vari[0]);
+        gridConfig.columns = self.transactionLogListService.getTransactionLogListGridColumns(this.vari[0]);
         gridConfig.scrolling = {
             mode: 'virtual'
         }

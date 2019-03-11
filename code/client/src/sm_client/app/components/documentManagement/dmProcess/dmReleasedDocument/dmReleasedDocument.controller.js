@@ -1,4 +1,4 @@
-// LINT_TAG 7F8A7DF5769ACC1D1B948FD5F0D9CAC045F0EAC2C05948CC65D2F71297E744AE
+// LINT_TAG B149A1F9D2D6754FEF948CFFD3D80E1F06A1C31E3FCA60A855679894741E981C
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -12,7 +12,7 @@ class DmReleasedDocumentController extends dmProcessController {
         super('dmReleasedDocument', dmReleasedDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http);
         this.scope = $scope;
         this.state = $state;
-        this.location =  $location;
+        this.location = $location;
         this.restService = restService;
         this.fromState = $stateParams.fromState;
         this.domain = dmprocessdomain;
@@ -24,32 +24,23 @@ class DmReleasedDocumentController extends dmProcessController {
         this.treeViewListGridContainer = 'treeViewListGridContainer';
         this.rowClickCount = 0;
         this.disObsoleteBtn(true);
-        var self = this;
-
         //dynamic setting of column width
         this.chartWidth = "col-md-12";
         this.pageWidth = "hide";
         this.showChartView = "true";
         this.treeView = true;
+        this.viewDocFamily();
 
-        if ( this.vari ) {
-            this.dmViewerListGridConfig = this.getListGridConfig( this.vari[0] );
-            self.domain.dmViewerListGridData = this.domain.dmViewerListGridData;
-            //this.DMListRowSelectedData = this.domain.dmViewerListGridData[0];
-        } else {
-            $scope.$on( 'LANGUAGE_READY', function () {
-                self.vari = self.dataService.returnLanguage();
-                self.dmViewerListGridConfig = self.getListGridConfig( self.vari[0] );
-                self.domain.dmViewerListGridData = this.domain.dmViewerListGridData;
-                this.DMListRowSelectedData = this.domain.dmViewerListGridData[0];
-            } );
-        }
+        var self = this;
+        $scope.$on('LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+        });
 
-        $scope.$on( 'tip:logout', () => {
+        $scope.$on('tip:logout', () => {
             $log.info("dmReleasedDocument tip:logout");
             self.removeOrAddListeners(false);
             var doLogout = self.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
+            if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
             if (doLogout) {
@@ -61,168 +52,10 @@ class DmReleasedDocumentController extends dmProcessController {
 
     }
 
-    getListGridConfig ( lang ) {
-        var self = this;
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.dmReleasedDocumentService.getDmViewerListColumns( lang );
-        gridConfig.columnAutoWidth = true;
-        gridConfig.editing = {
-            "mode": 'row'
-        }
-        gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
-        }
-        gridConfig.paginate = false;
-        gridConfig.scrolling = {
-            "mode": 'virtual'
-        }
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            var keys = e.component.getSelectedRowKeys();
-            if ( keys.length == 0 ) {
-                e.component.selectRowsByIndexes( 0 );
-            }
-        }
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-        }
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
-            this.DMListRowSelectedData = e.data;
-            var dmsn = e.data.dmsn;
-            this.rowClickCount = this.rowClickCount + 1;
-            this.parentDmNumber = dmsn;
-            if (dmsn === undefined){
-                e.cancel = true;
-                return;                                
-            }
-            if(this.rowClickCount > 1 && this.temp_dmsn == dmsn){
-                this.validationBeforeDownload(e);  
-                this.rowClickCount = 0;
-            }else{
-                this.temp_dmsn = dmsn;
-            }
-        }
-        gridConfig.stateStoring = initGridStateStoring( self, self.gridContainer, self.dmViewerListGenericName );
-        gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.gridContainer, self.dmViewerListGenericName, self.dmViewerListGridConfig, self.vari[0], self.qyeryButton );
-        };
-        return gridConfig;
-    }
-
-    validationBeforeDownload(e){
-        let lang = this.vari[0];
-        let params= {
-            businessUnit:  e.data.businessUnit,
-            dmType: e.data.dmTypeCode
-        };
-        this.dmReleasedDocumentService.getDmType(params).then(dmTypeRtn => {
-            $log.info( 'DMType Received: ', dmTypeRtn.data );
-            let data = dmTypeRtn.data;
-            if ( data.message ) {
-                if ( lang[data.message] ) {
-                    this.warningMessage = lang[data.message];
-                } else {
-                    this.warningMessage = data.message;
-                }
-                angular.element( '#warningMess' ).modal( 'show' );
-            } else {
-                let dmType = data.dmType;
-                let dmDocumentDownloadRequestDTO = {
-                    dmsn: e.data.dmsn,
-                    docRev: e.data.docRev,
-                    fileName: e.data.filename,
-                    businessUnit:  e.data.businessUnit
-                };
-                this.dmDocumentDownloadRequestDTO = dmDocumentDownloadRequestDTO;
-                let currDate = new Date();
-               if((e.data.docSuperseded == "T") && (dmType.alwViewSupersededDoc == "M")){
-                    this.warningMessage = this.vari[0].DM_SUPERSED_DOCUMENT_DOWNLOAD_YES_NO;
-                    angular.element('#downloadWarningMessYesNo').modal('show');
-                }else if((e.data.docSuperseded == "T") && (dmType.alwViewSupersededDoc == "P")){
-                    this.warningMessage =  this.vari[0].DM_SUPERSED_DOCUMENT_DOWNLOAD_OK;
-                    angular.element('#warningMess').modal('show');
-                }else if((e.data.dmStatus == "OBS") && (dmType.alwViewObsDoc == "M")){
-                    this.warningMessage = this.vari[0].DM_OBS_DOCUMENT_DOWNLOAD_YES_NO;
-                    angular.element('#downloadWarningMessYesNo').modal('show');
-                }else if((e.data.dmStatus == "OBS") && (dmType.alwViewObsDoc == "P")){
-                    this.warningMessage =  this.vari[0].DM_OBS_DOCUMENT_DOWNLOAD_OK;
-                    angular.element('#warningMess').modal('show');
-                }else if((e.data.docReviewDate < this.dateToFrmtDate( currDate )) && (dmType.alwViewExpReviewDateDoc == "M")){
-                    this.warningMessage = this.vari[0].DM_PERIODIC_DOCUMENT_DOWNLOAD_YES_NO;
-                    angular.element('#downloadWarningMessYesNo').modal('show');
-                }else if((e.data.docReviewDate < this.dateToFrmtDate( currDate )) && (dmType.alwViewExpReviewDateDoc == "P")){
-                    this.warningMessage =  this.vari[0].DM_PERIODIC_DOCUMENT_DOWNLOAD_OK;
-                    angular.element('#warningMess').modal('show');
-                }else if((e.data.dmStatus == "REL")){
-                    this.showDocument(dmDocumentDownloadRequestDTO);
-                }
-        
-            }
-        });
-        
-    }
-    showDocument(data) {
-        this.downloadFile(data);
-    }
-
-    downloadFile(data) {
-
-        this.API_BASE_URL = this.restService.getUrl();
-        var url = this.API_BASE_URL + 'downloadDMDocument';
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-
-        var hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "dmsn");
-        hiddenField.setAttribute("value", data.dmsn);
-        form.appendChild(hiddenField);
-
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "docRev");
-        hiddenField.setAttribute("value", data.docRev);
-        form.appendChild(hiddenField);
-
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "fileName");
-        hiddenField.setAttribute("value", data.fileName);
-        form.appendChild(hiddenField);
-
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "businessUnit");
-        hiddenField.setAttribute("value", data.businessUnit);
-        form.appendChild(hiddenField);
-
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "_csrf");
-        hiddenField.setAttribute("value", this.xsrf);
-        form.appendChild(hiddenField);
-
-        document.body.appendChild(form);
-        form.submit();
-        document.body.removeChild(form);
-        return form.data;
-    }
-    
-
-    modalContinue(){
-        this.showDocument(this.dmDocumentDownloadRequestDTO);
-    }
-
-    viewDocFamily(){
+    viewDocFamily() {
         let params = {
             businessUnit: this.userData.businessUnit,
-            dmsn: this.DMListRowSelectedData.dmsn
+            dmsn: this.domain.dmData.dmRecord.dmsn
         }
 
         this.dmReleasedDocumentService.getDMFamilyViewerList(params)
@@ -237,66 +70,37 @@ class DmReleasedDocumentController extends dmProcessController {
                     let nodeView = new NodeViewController();
                     nodeView.nodeViewConfig(this.dmNodeView, this.state);
 
-                    angular.element('#viewDocumentFamily').modal('show');
+                    //angular.element('#viewDocumentFamily').modal('show');
                 }
             });
     }
 
-    getTreeListGridConfig(){
+    getTreeListGridConfig() {
         let gridConfig = new TreeListController().getGridDefaultConfig();
         gridConfig['columns'] = this.dmReleasedDocumentService.getIndentureGridColumns(this.vari[0]);
         gridConfig['height'] = 550
-        gridConfig['bindingOptions'] =  {
+        gridConfig['bindingOptions'] = {
             dataSource: 'vm.results',
         }
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['keyExpr'] = "keyId";
         gridConfig['parentIdExpr'] = "parentId";
-        gridConfig['showRowLines'] = true;    
-        gridConfig['onSelectionChanged'] = (e) => {    
+        gridConfig['showRowLines'] = true;
+        gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
-            this.traceableIndenturedListsData(e.selectedRowsData[0]);
-            this.traceableconfigurationdomain.manageIndenturedSelectedRow = e.selectedRowsData[0]
-            
+            //this.traceableIndenturedListsData(e.selectedRowsData[0]);
+            //this.traceableconfigurationdomain.manageIndenturedSelectedRow = e.selectedRowsData[0]
+
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            
+
         }
 
-        return gridConfig;   
+        return gridConfig;
     }
 
-    traceableIndenturedListsData(data){
-        let params = [];
-        if(data.ulsn){
-           params = {
-                ulsn: data.ulsn,
-                businessUnit: this.userData.businessUnit
-            } 
-        }else{
-            params = {
-                llPartNumber: data.llPartNumber,
-                llSerialNumber: data.llSerialNumber,
-                lotCode: data.lotCode,
-                heatCode: data.heatCode,
-                dateCode: data.dateCode,
-                businessUnit: data.businessUnit,
-            }
-        }
-        
-        this.tcManageIndentureService.getTraceableIndenturedLists(params)
-        .then(result => {
-            if (result.message) {
-                this.warningMessage = result.message;
-                angular.element('#warningMessageTcDetail').modal('show');
-            } else {
-                this.traceableconfigurationdomain.manageIndenturedListsData = result;
-                this.scope.$broadcast('tcManageIndentureRowChange');
-            }
-        });
-    }
 }
 
 export default DmReleasedDocumentController;
