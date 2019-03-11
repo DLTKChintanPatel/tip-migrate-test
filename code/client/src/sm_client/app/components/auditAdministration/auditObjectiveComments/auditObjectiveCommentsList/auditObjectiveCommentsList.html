@@ -1,0 +1,23 @@
+<div role="tabpanel" class="tab-pane active" id="tab_commodity_list">
+    <div id="" class="white-bk">
+        <div class="row">
+            <div class="col-sm-12">
+                <label>{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" id="desc" ng-model="vm.domain.descQuery">
+                &nbsp;
+                <input type="checkbox" ng-model="vm.domain.activeQuery" class="sqm-checkbox">
+                <span style="margin-left:5px;">{{vm.vari[0].ACTIVE_STATUS}}</span>
+                &nbsp;
+                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].QUERY}}"
+                    ng-click="vm.runQuery()">{{vm.vari[0].QUERY}}</button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <tipgrid gridcontainer="vm.aocListGridContainer" gridconfig="vm.aocListGridConfig"
+                    results="vm.domain.aocListGridData">
+                </tipgrid>
+            </div>
+        </div>
+    </div>
+</div>
