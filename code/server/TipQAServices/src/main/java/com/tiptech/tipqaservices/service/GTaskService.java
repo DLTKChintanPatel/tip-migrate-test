@@ -1,4 +1,4 @@
-// LINT_TAG E1FB61207079F5B006C67A8CA4F271AD99067DAEE91DDCFD9AFA0362131290D1
+// LINT_TAG 86CB9925CDB94D0C47CB6B4C48EA7B32028C5E2C20886D6B3A29261E0041C4ED
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -131,40 +131,41 @@ public class GTaskService {
             }
         }
         
-        for(GTaskPlanDTO gTaskPlanDTO: gTaskPlans){
-            boolean isNew = !gTaskPlanDTO.isIsExistInDb();
-            boolean canSave = false;
-            GTaskPlan gTaskPlan = new GTaskPlan();
+        if(gTaskPlans != null) {
+            for (GTaskPlanDTO gTaskPlanDTO : gTaskPlans) {
+                boolean isNew = !gTaskPlanDTO.isIsExistInDb();
+                boolean canSave = false;
+                GTaskPlan gTaskPlan = new GTaskPlan();
 
-            if(isNew){
-                canSave = true;
-                gTaskPlanDTO.setRevision(1);
-                updateTaskPlan(gTaskPlanDTO, gTaskPlan, request, isNew);
+                if (isNew) {
+                    canSave = true;
+                    gTaskPlanDTO.setRevision(1);
+                    updateTaskPlan(gTaskPlanDTO, gTaskPlan, request, isNew);
 //                updateTaskPlan(gTaskPlanDTO, gTaskPlan, request, gTypeHist, isNew, gRecord);
-                this.updateGTaskPlanMemoText(gTaskPlanDTO);
-                BeanUtils.copyProperties(gTaskPlanDTO, gTaskPlan);
-            }else{
-                GTaskPlan gTaskPlanOrig = gTaskPlansFromDb.get(gTaskPlanDTO.getIndex());
-                BeanUtils.copyProperties(gTaskPlanOrig, gTaskPlan);
-                String[] excludedProperties = {"gTaskPlanPk", "nextEscDate", "dateModified", "dateCompleted", "dateInspected", "isTaskResultTextRevised", "isTaskPlanTextRevised", "revision"};
-                updateTaskPlan(gTaskPlanDTO, gTaskPlanOrig, request, isNew);
+                    this.updateGTaskPlanMemoText(gTaskPlanDTO);
+                    BeanUtils.copyProperties(gTaskPlanDTO, gTaskPlan);
+                } else {
+                    GTaskPlan gTaskPlanOrig = gTaskPlansFromDb.get(gTaskPlanDTO.getIndex());
+                    BeanUtils.copyProperties(gTaskPlanOrig, gTaskPlan);
+                    String[] excludedProperties = {"gTaskPlanPk", "nextEscDate", "dateModified", "dateCompleted", "dateInspected", "isTaskResultTextRevised", "isTaskPlanTextRevised", "revision"};
+                    updateTaskPlan(gTaskPlanDTO, gTaskPlanOrig, request, isNew);
 //                updateTaskPlan(gTaskPlanDTO, gTaskPlanOrig, request, gTypeHist, isNew, gRecord);
-                updateGTaskPlanMemoText(gTaskPlanDTO);
-                BeanUtils.copyProperties(gTaskPlanDTO, gTaskPlan);
+                    updateGTaskPlanMemoText(gTaskPlanDTO);
+                    BeanUtils.copyProperties(gTaskPlanDTO, gTaskPlan);
 //                gTaskPlan.setGTaskPlanPk(gTaskPlanOrig.getGTaskPlanPk());
-                canSave = (PropertyHelper.isModified(gTaskPlanOrig, gTaskPlan, false, excludedProperties) || 
-                        ("T".equalsIgnoreCase(gTaskPlanDTO.getIsTaskResultTextRevised()))  ||
-                        ("T".equalsIgnoreCase(gTaskPlanDTO.getIsTaskPlanTextRevised())));
-                gTaskPlan.setRevision(canSave? gTaskPlanOrig.getRevision() + 1 : gTaskPlanOrig.getRevision());
-            }
-            if (canSave) {
-                gTaskPlan.setWhoModified(request.getLoginId());
-                gTaskPlan.setDateModified(dateUtils.getCurrentDBDate());
-                gTaskDAO.saveGTaskPlan(gTaskPlan);
-            }
-            BeanUtils.copyProperties(gTaskPlan, gTaskPlanDTO);
-            responseList.add(gTaskPlanDTO);
-            
+                    canSave = (PropertyHelper.isModified(gTaskPlanOrig, gTaskPlan, false, excludedProperties)
+                            || ("T".equalsIgnoreCase(gTaskPlanDTO.getIsTaskResultTextRevised()))
+                            || ("T".equalsIgnoreCase(gTaskPlanDTO.getIsTaskPlanTextRevised())));
+                    gTaskPlan.setRevision(canSave ? gTaskPlanOrig.getRevision() + 1 : gTaskPlanOrig.getRevision());
+                }
+                if (canSave) {
+                    gTaskPlan.setWhoModified(request.getLoginId());
+                    gTaskPlan.setDateModified(dateUtils.getCurrentDBDate());
+                    gTaskDAO.saveGTaskPlan(gTaskPlan);
+                }
+                BeanUtils.copyProperties(gTaskPlan, gTaskPlanDTO);
+                responseList.add(gTaskPlanDTO);
+
 //            if (!haveWhoResp && "WCL".equals(ncRecord.getGStatus())) {
 //                if ("t".equals(gTaskPlanDTO.getTaskPlanType().toLowerCase()) && !"T".equals(gTaskPlanDTO.getTaskComplete())) {
 //                    newWhoResp = gTaskPlanDTO.getAssignTo();
@@ -177,6 +178,7 @@ public class GTaskService {
 //                    haveWhoResp = true;                       
 //                }
 //            }
+            }
         }
         
         response.setGTaskPlans(responseList);
