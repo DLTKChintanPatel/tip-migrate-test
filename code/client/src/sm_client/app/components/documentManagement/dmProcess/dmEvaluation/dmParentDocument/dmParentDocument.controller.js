@@ -1,4 +1,4 @@
-// LINT_TAG B5F58D1759D5F0665B048379E897414177A36FE86D2818CBE9E5A380CEBC9779
+// LINT_TAG A1525655F64EB87D71D6E608D3417A129303AE9FB3B6EF114050002A5FA45847
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1014,6 +1014,7 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     showTaskPlanning() {
+        this.saveData();
         this.$state.go("app.documentmanagement.dmprocess.dmtaskplan");
         
     }
