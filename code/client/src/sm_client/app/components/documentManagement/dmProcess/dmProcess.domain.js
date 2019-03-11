@@ -94,6 +94,7 @@ class DmProcessDomain {
         if(dmType.type.autoFillTitle === "T"){
             this.dmData.dmRecord.docTitle = filename;
         }
+        this.dmData.dmType = dmType.type;
     }
 
     clear() {
