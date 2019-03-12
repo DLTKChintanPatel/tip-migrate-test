@@ -1,4 +1,4 @@
-// LINT_TAG C99F10B3213DBD75EDDB62317A3523121C459500133589C73804262B96F64EE0
+// LINT_TAG DF46A7559085973467D73B2268B6A5A3934E189FD4474CC849DAFAE79FD30B37
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,14 +17,18 @@ import com.tiptech.tipqadatamodel.dao.GtTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.GtVendUseDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtCustTrans;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.domain.GtTransUse;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.GtVendUse;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtAllowPairDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommonTransactionInDataDTO;
@@ -52,6 +56,7 @@ import com.tiptech.tipqaservices.dto.SaveGtTransactionInByEmployeeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromSupplierRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromSupplierResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInTransferInResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveUpdateRecordToolUsagesRequestDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.sql.SQLException;
@@ -141,6 +146,9 @@ public class GageAndToolService {
     
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
 
     public GtStockRoomListResponse getToolTypeToStockRoomLocation(BaseRequestDTO req) {
         GtStockRoomListResponse response = new GtStockRoomListResponse();
@@ -1147,6 +1155,50 @@ public class GageAndToolService {
             }
         }
         response.setFailsList(failsList);
+        return response;
+    }
+    
+    public BaseDTO saveOrUpdateRecordToolUsages(SaveUpdateRecordToolUsagesRequestDTO request) throws SQLException {
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(request.getWorkOrder(), businessUnitList);
+        if(gWorkOrder != null) {
+            GtMaster oldGtMaster = gtMasterDAO.getGtMaster(request.getToolNum(), request.getBusinessUnit());
+            if(oldGtMaster != null) {
+                if(gtToolUseDAO.checkGtStatusUsageMode(request.getToolNum(), request.getBusinessUnit(), businessUnitList)) {
+                    
+                    //Creating new GT_MASTER_USAGE
+                    GtMasterUsage gtMasterUsage = new GtMasterUsage();
+                    gtMasterUsage.setModule("GT");
+                    gtMasterUsage.setToolNum(request.getToolNum());
+                    gtMasterUsage.setDateUsed(dateUtils.getCurrentDBDate());
+                    gtMasterUsage.setLoginid(userInfo.getLoginId());
+                    gtMasterUsage.setBusinessUnit(request.getBusinessUnit());
+                    gtMasterUsage.setWorkOrder(request.getWorkOrder());
+                    gtMasterUsage.setOperation(request.getOperationCode());
+                    gtMasterUsage.setStepOrder(request.getStepOrder());
+                    gtMasterUsage.setStepOrderSub(request.getStepOrderSub());
+                    
+                    //Updateing GT_MASTER
+                    oldGtMaster.setToolNumRev(oldGtMaster.getToolNumRev() + 1);
+                    oldGtMaster.setTotalNumUses(oldGtMaster.getTotalNumUses() + 1);
+                    oldGtMaster.setCalUses(oldGtMaster.getCalUses() + 1);
+                    oldGtMaster.setCalDueDate(null);
+                    oldGtMaster.setDateModified(dateUtils.getCurrentDBDate());
+                    oldGtMaster.setWhoModified(userInfo.getLoginId());
+                    
+                    //Saving GT_MASTER_USAGE
+                    gtToolUseDAO.saveOrUpdateRecordToolUsages(gtMasterUsage, oldGtMaster);
+                } else {
+                    response.setMessage("GT Status Usage Mode Prevented");
+                }
+            } else {
+                response.setMessage("PLEASE_ENTER_VALID_TOOL_NUMBER");
+            }
+        } else {
+            response.setMessage("ENTER_VALID_WORK_ORDER");
+        }
+        
         return response;
     }
 }
