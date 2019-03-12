@@ -1,4 +1,4 @@
-// LINT_TAG 8FA9CFAD3269A37113B9A0B4130728A9615B0557BDC03F311B7832CC9421558F
+// LINT_TAG AAAC8D6F38E1351E5772FCDB24ABB82B03B38E5E06B4E166BDACF38A7586BA00
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6705,6 +6705,18 @@ class DataService {
 
     saveUpdateDelSnProcRptType(params){
         return this.doPut('sn/saveUpdateDelSnProcRptType', params); 
+    }
+
+    getTransactionInFromSupplierList(params) {
+        return this.doPut('gt/getTransactionInFromSupplierList', params);
+    }
+
+    findAssetNumberList(params) {
+        return this.doPut('find/getAssetNumberList', params);
+    }
+
+    getAssetStatusList(params) {
+        return this.doPut('gt/getAssetStatusList', params);
     }
 
     static factory($q, $http, restService) {

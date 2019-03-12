@@ -1,4 +1,4 @@
-// LINT_TAG 842830102F634FE3CCCC87F45EB0243EA9BF7CADB0E06742FB59582A94B23210
+// LINT_TAG B2E9448A986BE9B9BA127F5DB6199FFD20128C6A4564C9C633EE6C6041613B0D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -38,7 +38,7 @@ class AssetFamilyFindFormController {
     }
 
     findAssetFamilyCodes() {
-        angular.element('#findlogResult').trigger('click');
+        angular.element('#assetFamilyListTab').trigger('click');
         this.assetFamilyListGridData = [];
         let params = {
             assetFamily: this.findForm.assetFamily,
@@ -97,7 +97,7 @@ class AssetFamilyFindFormController {
             {
                 alignment: 'center',
                 dataField: 'assetFamily',
-                caption: 'Login Id',
+                caption: lang.ASSET_FAMILY,
             },
             {
                 alignment: 'center',
@@ -174,10 +174,8 @@ class AssetFamilyFindFormController {
 }
 
 export function openAssetFamilyFindForm(pageScope, selectionModeMultiple) {
-    angular.element('#assetFamilyQuery').trigger('click');
+    angular.element('#assetFamilyTab').trigger('click');
     parentScope = pageScope;
-    openTab(event, 'findAssetFamilyQuery');
-
 }
 
 export default AssetFamilyFindFormController;
