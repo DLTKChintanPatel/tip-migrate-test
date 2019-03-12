@@ -47,7 +47,6 @@
         <script src="./../views/scripts/jszip.min.js"></script>
 		<script src="./../views/scripts/globalize.js"></script>
         <script src="./../views/scripts/quill.min.js"></script>
-		<script src="./../views/scripts/jquery.orgchart.min.js"></script>
         <script src="./../views/scripts/moment.min.js"></script>
         <script src="./../views/scripts/daterangepicker.min.js"></script>
         <script>
@@ -64,6 +63,9 @@
                         cache: true,
                         success: function (data, textStatus, jqxhr) {
                             console.log("Load was performed.");
+                            $.getScript("./../views/scripts/jquery.orgchart.min.js", function(data2, textStatus2, jqxhr2) {
+                                console.log("Orgchart loaded");
+                            });
                         }
                     });
                 }

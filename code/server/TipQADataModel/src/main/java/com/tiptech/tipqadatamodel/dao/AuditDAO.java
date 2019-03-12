@@ -1,4 +1,4 @@
-// LINT_TAG BF69F2194B747DF143BA8C12915021A92876969D9465C112CA74CC629C5ACC91
+// LINT_TAG 9B9D9FD7566D31E4EE60872EF37C5F6760F210C19456D548FDC3592336BCFC7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3271,13 +3271,13 @@ public class AuditDAO extends BaseDAO{
         }
         
         if(!StringHelper.isNullorEmpty(request.getCommRefNumb())){
-            sql.append(" LEFT JOIN AM_AUDIT_TO_PGRP AM_AUDIT_TO_PGRP ON (AM_RECORD.AMSN=AM_AUDIT_TO_PGRP.AMSN)\n");
-            sql.append(" AND (AM_RECORD.BUSINESS_UNIT=AM_AUDIT_TO_PGRP.BUSINESS_UNIT)\n");
+            sql.append(" LEFT JOIN AM_AUDIT_TO_COMM AM_AUDIT_TO_COMM ON (AM_RECORD.AMSN=AM_AUDIT_TO_COMM.AMSN)\n");
+            sql.append(" AND (AM_RECORD.BUSINESS_UNIT=AM_AUDIT_TO_COMM.BUSINESS_UNIT)\n");
         }
         
         if(!StringHelper.isNullorEmpty(request.getPartGroup())){
-            sql.append(" LEFT JOIN AM_AUDIT_TO_COMM AM_AUDIT_TO_COMM ON (AM_RECORD.AMSN=AM_AUDIT_TO_COMM.AMSN)\n");
-            sql.append(" AND (AM_RECORD.BUSINESS_UNIT=AM_AUDIT_TO_COMM.BUSINESS_UNIT)\n");
+            sql.append(" LEFT JOIN AM_AUDIT_TO_PGRP AM_AUDIT_TO_PGRP ON (AM_RECORD.AMSN=AM_AUDIT_TO_PGRP.AMSN)\n");
+            sql.append(" AND (AM_RECORD.BUSINESS_UNIT=AM_AUDIT_TO_PGRP.BUSINESS_UNIT)\n");
         }
         
         sql.append(" WHERE\n");
@@ -3285,67 +3285,67 @@ public class AuditDAO extends BaseDAO{
         sql.append(" AND AM_RECORD.BUSINESS_UNIT IN ( :businessUnitList )\n");
         
         if(request.getAmsn() != 0){
-            sql.append(" AM_RECORD.AMSN = :amsn\n");
+            sql.append(" AND AM_RECORD.AMSN = :amsn\n");
         }
         
         if(!StringHelper.isNullorEmpty(request.getSupplier())){
-            sql.append(" AM_RECORD.SUPPLIER = :supplier\n");
+            sql.append(" AND AM_RECORD.SUPPLIER = :supplier\n");
         }
         
         if(!StringHelper.isNullorEmpty(request.getFactoryCode())){
-            sql.append(" AM_RECORD.FACTORY_CODE = :factoryCode\n");
+            sql.append(" AND AM_RECORD.FACTORY_CODE = :factoryCode\n");
         }
         
         if(!StringHelper.isNullorEmpty(request.getLocation())){
-            sql.append(" AM_RECORD.LOCATION = :location\n");
+            sql.append(" AND AM_RECORD.LOCATION = :location\n");
         }
         
         if(request.getDateStartedFrom() != null){
-            sql.append(" AM_RECORD.DATE_STARTED >= :dateStartedFrom\n");
+            sql.append(" AND AM_RECORD.DATE_STARTED >= :dateStartedFrom\n");
         }
         
         if(request.getDateStartedTo() != null){
-            sql.append(" AM_RECORD.DATE_STARTED <= :dateStartedTo\n");
+            sql.append(" AND AM_RECORD.DATE_STARTED < :dateStartedTo\n");
         }
         
         if(request.getDateCompletedFrom() != null){
-            sql.append(" AM_RECORD.DATE_COMPLETED >= :dateCompletedFrom\n");
+            sql.append(" AND AM_RECORD.DATE_COMPLETED >= :dateCompletedFrom\n");
         }
         
         if(request.getDateCompletedTo() != null){
-            sql.append(" AM_RECORD.DATE_COMPLETED <= :dateCompletedTo\n");
+            sql.append(" AND AM_RECORD.DATE_COMPLETED < :dateCompletedTo\n");
         }
         
         if(request.getDateModifiedFrom() != null){
-            sql.append(" AM_RECORD.DATE_MODIFIED >= :dateModifiedFrom\n");
+            sql.append(" AND AM_RECORD.DATE_MODIFIED >= :dateModifiedFrom\n");
         }
         
         if(request.getDateModifiedTo() != null){
-            sql.append(" AM_RECORD.DATE_MODIFIED <= :dateModifiedTo\n");
+            sql.append(" AND AM_RECORD.DATE_MODIFIED < :dateModifiedTo\n");
         }
         
         if(!StringHelper.isNullorEmpty(request.getCustomerNumber())){
-            sql.append(" AM_RECORD.CUSTOMER_NUMBER = :customerNumber\n");
+            sql.append(" AND AM_RECORD.CUSTOMER_NUMBER = :customerNumber\n");
         }
         
         if(!StringHelper.isNullorEmpty(request.getProgramCode())){
-            sql.append(" AM_RECORD.PROGRAM_CODE = :programCode\n");
+            sql.append(" AND AM_RECORD.PROGRAM_CODE = :programCode\n");
         }
         
         if(!StringHelper.isNullorEmpty(request.getProject())){
-            sql.append(" AM_RECORD.PROJECT = :project\n");
+            sql.append(" AND AM_RECORD.PROJECT = :project\n");
         }
         
         if(!StringHelper.isNullorEmpty(request.getPartNumber())){
-            sql.append(" AM_AUDIT_TO_PN.PART_NUMBER = :partNumber\n");
+            sql.append(" AND AM_AUDIT_TO_PN.PART_NUMBER = :partNumber\n");
         }
         
         if(!StringHelper.isNullorEmpty(request.getCommRefNumb())){
-            sql.append(" AM_AUDIT_TO_COMM.COMM_REF_NUM = :commRefNumb\n");
+            sql.append(" AND AM_AUDIT_TO_COMM.COMM_REF_NUM = :commRefNumb\n");
         }
         
         if(!StringHelper.isNullorEmpty(request.getPartGroup())){
-            sql.append(" AM_AUDIT_TO_PGRP.PART_GROUP = :partGroup\n");
+            sql.append(" AND AM_AUDIT_TO_PGRP.PART_GROUP = :partGroup\n");
         }
         
         Session session = sessionFactory.getCurrentSession();

@@ -1,4 +1,4 @@
-// LINT_TAG F3407C02611CFF86691F14FC6F6E869DCEF305EF7845100ECD22C8544DA8A7E
+// LINT_TAG 6776B2CCDA383A1993417208F5192F842EA629192313E8D45E17706E0413EDB7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -21,6 +22,7 @@ public class RiFaiRequestDTO extends BaseDTO{
     private String partNumber;
     private String partRevision;
     private String manufacturer;
+    @JsonProperty("vnumber")
     private String VNumber;
     private String siteCode;
     @JsonSerialize(using=JsonDateSerializer.class)

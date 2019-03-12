@@ -1,4 +1,4 @@
-// LINT_TAG AE14623A052A40C9D13D71551DC7A1E617D3BA4944D99E41070B7A5D5ADC2C7A
+// LINT_TAG 6A4DFEF3E7A49476E9DC0EE1F05CFEA374A0F7B8B0BB0F824979E618D23D1815
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
@@ -171,6 +171,14 @@ public class RiCriteriaDAO extends BaseDAO{
                     predicates.add(builder.like(root.<String>get("skillLevel"), skillLevel));
                 } else {
                     predicates.add(builder.equal(root.get("skillLevel"), skillLevel));
+                }
+            }
+            
+            if (!isNullorEmpty(customer)) {
+                if (customer.contains("%") || customer.contains("_")) {
+                    predicates.add(builder.like(root.<String>get("customerNumber"), customer));
+                } else {
+                    predicates.add(builder.equal(root.get("customerNumber"), customer));
                 }
             }
             

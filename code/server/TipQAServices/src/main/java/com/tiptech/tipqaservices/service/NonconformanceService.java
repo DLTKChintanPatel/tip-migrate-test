@@ -1,4 +1,4 @@
-// LINT_TAG F6F144BA56F2094F8852C91AD591D9D6FB03087DCF507CF00A84763D8E4EAAF9
+// LINT_TAG 67B1BD2FEAF5F00A542A3435C00BA5B8FFF3218F97492606C2BAA85BA5189D4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -796,7 +796,7 @@ public class NonconformanceService {
 
             }
             //mob 3/31/16 #32187: Added validation //pkk moved outside of part validation
-            String resp = validateNonconformanceData(nonconformance, aRequest.getNcTypeObject(), aRequest.isUserAcceptedAllWarnings());
+            String resp = validateNonconformanceData(nonconformance, aRequest.getBusinessUnit(), aRequest.getNcTypeObject(), aRequest.isUserAcceptedAllWarnings());
             if(!"".equals(resp)) {
                 aRequest.setMessage(resp);
                 return aRequest;
@@ -1400,11 +1400,13 @@ public class NonconformanceService {
         return fail;
     }
 
-    private String validateNonconformanceData(Nonconform aNonconformance, NcType aType, boolean userAcceptedWarnings) throws Exception {
+    private String validateNonconformanceData(Nonconform aNonconformance, String businessUnit, NcType aType, boolean userAcceptedWarnings) throws Exception {
 
         ResultAndMessage resultPair;
         Map<String, String> fails = new HashMap();
-        String businessUnit = aNonconformance.getBusinessUnit();
+        if(businessUnit == null) {
+           businessUnit = aNonconformance.getBusinessUnit(); 
+        }
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
 
         // rjw - Much was incorrect here, some major rewrite in addition to adding
@@ -2280,7 +2282,7 @@ public class NonconformanceService {
                     ncType = ncTypeDAO.getNcType(request.getNcType(), ncRecord.getNcTypeRev(), request.getBusinessUnit());
                 }
                
-                String resp = validateNonconformanceData(request, ncType, req.getUserAcceptedAllWarnings());
+                String resp = validateNonconformanceData(request, req.getBusinessUnit(), ncType, req.getUserAcceptedAllWarnings());
                 if (!("".equals(resp))) {
                     req.setMessage(resp);
                     req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
