@@ -1,4 +1,4 @@
-// LINT_TAG B351B496A137A39EFADEA5A41DE442862C04933CF218773C78887B492325FCBF
+// LINT_TAG 588E7BE97A794D736CEAB62B197B1914C6123682629FF17BBC059B4523F9F245
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -7,8 +7,8 @@ import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/ass
 import {openSupplierFindForm} from './../../../common/supplierFindForm/supplierFindForm.controller';
 
 class GTMasterCalibrationController extends GTMasterController {
-    constructor(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, gtmasterservice) {
-        super(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope);
+    constructor(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice) {
+        super(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $compile, gtmasterservice);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
