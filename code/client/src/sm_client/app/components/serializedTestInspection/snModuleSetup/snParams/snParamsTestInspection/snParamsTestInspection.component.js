@@ -1,4 +1,4 @@
-// LINT_TAG E04E8FCB5541D37766426C3C6CCA443D513BB5A7B670F7474D771DF00BDBE8B5
+// LINT_TAG 285D6255A82BF33FA1F3665516F40C723E675D6D3255B4FCB3A5B01F1C34E11D
 'use strict';
 import template from './snParamsTestInspection.html!text';
 import controller from './snParamsTestInspection.controller';

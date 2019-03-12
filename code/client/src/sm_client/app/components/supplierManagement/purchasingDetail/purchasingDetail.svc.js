@@ -1,4 +1,4 @@
-// LINT_TAG BB22E2C8E236BAB25298A49C0782B5F47A6A453F5CBF71B28F6643D83D4B4148
+// LINT_TAG 57DB632836D4D6CD58D365D6FDA470711EB260D6B96D9462A83B8D2A960F1C6F
 'use strict';
 import $log from 'hlog';
 
@@ -695,10 +695,10 @@ class PurchasingDetailService {
     }
 
     getRouteCodeList(params){
-        this.routeCodeList = this.dataService.getRouteCodeList(params).then(data => {
-            let message = data.message;
+        return this.dataService.getRouteCodeList(params).then(data => {
+            let message = data.data.message;
             if (message) {
-                    if (message.indexOf("exception") >= 0) {
+                if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -707,8 +707,7 @@ class PurchasingDetailService {
             } else {
                 this.routeCodeList = data.data;
             }
-        })
-        return this.routeCodeList;
+        });
     }
 
     deleteClause(params){

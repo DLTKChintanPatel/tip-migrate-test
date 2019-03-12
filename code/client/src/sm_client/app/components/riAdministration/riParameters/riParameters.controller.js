@@ -1,4 +1,4 @@
-// LINT_TAG A30A043A7E6A8977CD1FE2451DC9C7B99AE601457491FBDF599A5BBE802B71C2
+// LINT_TAG 1932E42B88B9EA93ABF384291AB48B7F6132CE295222B02CFAFEF4F674EF5DB3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -11,6 +11,7 @@ class RiParametersController extends ComponentController {
         this.segmentScope = $scope;
         this.dataService = dataService;
         this.$state = $state;
+        $scope.$state = $state;
         this.userData = this.dataService.getUser().getUserData();
         this.riParametersService = riParametersService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -31,7 +32,12 @@ class RiParametersController extends ComponentController {
         $scope.$on('RI_REVISION_HISTORY_RECORD_CHANGED', function () {
             if (!self.$state.current.name.includes('revisionhistory')) {
                 self.domain.loadRiSetupByRevision = false;
-                self.getRiSetupVersion(self.domain.currentSelectedRevision);
+                self.getRiSetupVersion(self.domain.currentSelectedRevision).then(()=>{
+                    self.segmentScope.$broadcast('RI_SETUP_LOADED');
+                })
+                .catch(() => {
+                    self.domain.loadRiSetupByRevision = true;
+                });
             }
         });
 

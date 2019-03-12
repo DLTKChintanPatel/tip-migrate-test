@@ -1,16 +1,16 @@
-// LINT_TAG 98F370FDD1E799493AFF1C1BAB5DAD415736665F34C3DD8488DF63144843FA16
+// LINT_TAG ED00C567648875491C5F3DA347306EE01447297BA96916AF847A29EA8E977551
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
+import DashboardRequestDto from './dataTransferObject/dashboardRequestDto';
+import NonconformanceListRequestDto from './dataTransferObject/nonconformanceListRequestDto';
+import WorkOrderSerialsRequestDTO from './dataTransferObject/workOrderSerialsRequestDTO';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
 const USER = new WeakMap();
 const MruMap = new Map();
 
-import NonconformanceListRequestDto from './dataTransferObject/nonconformanceListRequestDto';
-import DashboardRequestDto from './dataTransferObject/dashboardRequestDto';
-import WorkOrderSerialsRequestDTO from './dataTransferObject/workOrderSerialsRequestDTO';
 class DataService {
     constructor($q, $http, restService) {
         this.API_BASE_URL = restService.getUrl();
@@ -2196,6 +2196,10 @@ class DataService {
         return this.doPut('ch/sortApprovals', params);
     }
 
+    createOrUpdateChApproval(params) {
+        return this.doPut('ch/createOrUpdateApproval', params);
+    }
+
     //CH Escalation
     getChEscalationList(params) {
         return this.doPut('ch/getChEscalationList', params);
@@ -2384,6 +2388,10 @@ class DataService {
 
     saveCaCoForCh(params) {
         return this.doPut('ch/saveChCca', params);
+    }
+
+    saveChClosure(params) {
+        return this.doPut('ch/saveChClosure', params);
     }
 
     saveChEvaluation(params) {
@@ -6709,6 +6717,18 @@ class DataService {
 
     getAuditListFindForm(params) {
         return this.doPut('find/getAuditListForFindForm', params);
+    }
+
+    getTransactionInFromSupplierList(params) {
+        return this.doPut('gt/getTransactionInFromSupplierList', params);
+    }
+
+    findAssetNumberList(params) {
+        return this.doPut('find/getAssetNumberList', params);
+    }
+
+    getAssetStatusList(params) {
+        return this.doPut('gt/getAssetStatusList', params);
     }
 
     static factory($q, $http, restService) {

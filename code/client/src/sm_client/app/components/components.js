@@ -1,4 +1,4 @@
-// LINT_TAG B562413D82E25533053DBB6873CBFECA8262FEF3BC8F635D0D4BAAAACAD4B2E5
+// LINT_TAG 1CB5A1C488E760CBBBCA5C8631C1D4D6F0F5C12839B8A2FDD6A08FE0B47A35AE
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -97,6 +97,7 @@ import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
 import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
+import './auditAdministration/auditObjectiveComments/auditObjectiveComments';
 import './codeMaintenance/specificCalibration/specificCalibration';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection';
@@ -229,6 +230,7 @@ export default angular.module( 'app.components', [
     //'app.assetstatus',
     'app.amcommoncriteria',
     'app.amspecificcriteria',
+    'app.auditobjectivecomments',
     'app.riparameters',
     'app.rifai',
     'app.ricommoncriteria',

@@ -1,41 +1,127 @@
 
-// LINT_TAG 77241554EAC0BC4072710564C3054A75708E24A4EB1CEF5BEAEC6B66F35AEB15
+// LINT_TAG 5A485BA5045D9BE447BF2F5AE9F2D25509DCFEF860DE24E5C6F56EAB5B2F9F61
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
-import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openAssetCategoryFindForm } from '../../common/assetCategoryFindForm/assetCategoryFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
-// import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
+import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 import { openAssetFamilyFindForm } from '../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
 import { openStockRoomLocFindForm } from '../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
+import TreeListController, { getTreeListInstance } from "../../treeList/treeList.controller";
 
 import Enums from '../../common/enums';
 
 var parentScope = {};
+var childScope = {};
 var multiSelect = false;
 
 class AssetNumberFindFormController {
-    constructor($stateParams, $state, $q, $scope, $compile, dataService) {
+    constructor($stateParams, $state, $q, $scope, $compile, dataService, messageDialogBoxService) {
         this.name = 'assetNumberFindForm';
         this.dataService = dataService
         this.scope = $scope;
-        this.assetNumberListGridContainer = 'assetNumberListGridContainer'
+        this.assetNumberListGridContainer = 'assetNumberFindFormListGridContainer';
+        this.statusCodeGridContainer = 'statusCodeAuxillaryGridContainer';
         this.enums = new Enums();
         this.$scope = $scope;
+        this.clearObject = {};
+        this.fixedStatusList = [];
         this.$compile = $compile;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.initialize();
+        this.messageDialogBoxService = messageDialogBoxService;
+        childScope = this;
+        $scope.checkBoxToggled = function (e) {
+            $log.info(e);
+            if (e.value == undefined) {
+                /**
+                 * Return - in this case, else we get into a loop
+                 *  and go out of stack.
+                 */
+                return;
+            }
+            if (e.previousValue) {
+                /** Handles the case when the previous value is true */
+                $("#" + e.element.context.id).dxCheckBox({
+                    "value": false
+                });
+            } else {
+                if (e.previousValue === false) {
+                    /** Handles the case when the previous value is defined and is false */
+                    $("#" + e.element.context.id).dxCheckBox({
+                        "value": undefined
+                    });
+                } else {
+                    /** Handles the case when the previous value is undefined */
+                    $("#" + e.element.context.id).dxCheckBox({
+                        "value": true
+                    });
+                }
+            }
+        };
+        // this.initialize();
+    }
+
+    getMRUItems() {
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.customerMRUValues = this.dataService.getMRUList("customerMRU");
+    }
+
+    saveMRUItems() {
+        if (this.findForm.partNumber) {
+            this.dataService.addMRUEntry("partNumberMRU", this.findForm.partNumber);
+        }
+        if (this.findForm.supplier) {
+            this.dataService.addMRUEntry("supplierMRU", this.findForm.supplier);
+        }
+        if (this.findForm.customer) {
+            this.dataService.addMRUEntry("customerMRU", this.findForm.customer);
+        }
     }
 
     initialize() {
         this.assetNumberListGridConfig = this.getAssetNumberListGridConfig();
         this.assetNumberListGridData = [];
         this.findForm = {}
-        this.isOKDisabled = false
+        this.isOKDisabled = false;
+        this.toggleBtn = 1;
+        this.selectedRows = [];
+        this.clearFields();
+        this.getMRUItems();
+        this.getAssetStatusList();
+        this.statusCodeGridConfig = this.getStatusCodeGridConfig();
+    }
+
+    generateTree() {
+        this.toolNumbers = this.assetNumberListGridData.map(row => row.toolNum);
+        this.assetNumberListGridData.forEach(row => {
+            row.parentIdExpr = this.toolNumbers.includes(row['testStationNum']) ? row['testStationNum'] : null;
+        });
+    }
+
+    getAssetStatusList() {
+        let params = {
+            businessUnit: this.userData.businessUnit
+        };
+        this.dataService.getAssetStatusList(params).then(data => {
+            if(data.data.message) {
+                this.showWarningMessage(data.data.message);
+            } else {
+                this.statusCodeList = data.data.statusList ? data.data.statusList : [];
+                if (this.fixedStatusList && this.fixedStatusList.length) {
+                    this.statusCodeList = this.statusCodeList.filter(row => this.fixedStatusList.includes(row.gtStatusCode));
+                    if (this.statusCodeList.length == 0) {
+                        this.statusCodeList = this.fixedStatusList.map(row => {
+                            return {gtStatusCode: row};
+                        });
+                    }
+                }
+            }
+        });
     }
 
     isNullOrEmpty(field) {
@@ -46,227 +132,265 @@ class AssetNumberFindFormController {
     }
 
     findAssetNumberCodes() {
-        angular.element('#findlogResult').trigger('click');
         this.assetNumberListGridData = [];
         let params = {
-            assetNumber: this.findForm.assetNumber,
-            departmentNumber: this.findForm.departmentNumber,
+            ...this.findForm
+        };
+        let dataGrid = getGridInstance(this.statusCodeGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData();
+        params.statusList = selectedRows.map(row => row.gtStatusCode);
+        if(params.statusList.length == 0) {
+            this.showWarningMessage('YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING');
+            return;
         }
-        this.dataService.getAssetNumberList(params).then(data => {
+        params.calStandard = params.calStandard == true ? 'T' : (params.calStandard == 'F' ? 'F' : null);
+        this.saveMRUItems();
+        params.businessUnit = this.userData.businessUnit;
+        this.dataService.findAssetNumberList(params).then(data => {
             if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element('#assetNumberQuery').modal('hide');
-                angular.element('#warningMess').modal('show');
+                this.showWarningMessage(data.data.message);
             }
             else {
-                this.assetNumberListGridData = data.data.gtToolFamilyResponseList;
-                if (!this.assetNumberListGridData || !(this.assetNumberListGridData.length > 0)) {
-                    this.isOKDisabled = true
-                }
+                this.assetNumberListGridData = data.data.gtMasterList;
+                this.generateTree();
+                angular.element('#findAssetResult').trigger('click');
             }
         });
     }
 
     getAssetNumberListGridConfig() {
+        let treeListConfig = new TreeListController().getGridDefaultConfig();
+        treeListConfig.keyExpr = 'toolNum';
+        treeListConfig.columns = this.getAssetNumberListGridColumns(this.vari[0]);
+        treeListConfig.parentIdExpr = 'parentIdExpr';
+        treeListConfig.onContentReady = () => {
+            let treeList = getTreeListInstance(this.assetNumberListGridContainer);
+            if (multiSelect) {
+                treeList.option('selection.mode', 'multiple');
+                treeList.option('selection.recursive', true);
+            } else {
+                treeList.option('selection.mode', 'single');
+            }
+        }
+        treeListConfig.onSelectionChanged = (event) => {
+            this.selectedRows = event.selectedRowsData;
+            if (multiSelect) {
+                let parentList = [];
+                let allTools = [];
+                parentList = this.selectedRows.map(row => row.toolNum);
+                allTools = this.selectedRows.map(row => row.toolNum);
+                while(parentList.length) {
+                    let newList = this.assetNumberListGridData.filter(row => (!allTools.includes(row.toolNum)) && (parentList.includes(row.parentIdExpr)));
+                    parentList = [];
+                    newList.forEach(row=>{
+                        this.selectedRows.push(row);
+                        parentList.push(row.toolNum);
+                        allTools.push(row.toolNum);
+                    });
+                }
+            }
+        };
+        return treeListConfig;
+    }
+
+    getStatusCodeGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getAssetNumberListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.getStatusCodeGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
+        gridConfig.height = 300;
         gridConfig['bindingOptions'] = {
             dataSource: 'vm.results'
         }
-        gridConfig['height'] = 320
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady');
-            superOnContentReady(e);
-            if (multiSelect) {
-                getGridInstance(this.assetNumberListGridContainer).option('selection.mode', 'multiple');
-            } else {
-                getGridInstance(this.assetNumberListGridContainer).option('selection.mode', 'single');
-            }
-            var dataGrid = getGridInstance(this.assetNumberListGridContainer);
-            var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
-                this.assetNumberRowData = e.component.getSelectedRowsData(0)[0];
-            }
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-            this.assetNumberRowData = e.data;
+        gridConfig.selection = {
+            mode: 'multiple',
+            allowSelectAll: false,
+            selectAllMode: 'allPages',
+            showCheckBoxesMode: 'none'
         }
         return gridConfig;
+    }
+
+    getStatusCodeGridColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'gtStatusCode',
+                caption: lang.STATUS_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'statusDesc',
+                caption: lang.DESCRIPTION
+            },
+        ];
+        return columns;
     }
 
     getAssetNumberListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'assetNumber',
-                caption: 'Login Id',
-                cellTemplate: (container, options) => {
-                    if (options.data.assetNumber) {
-                        container.append(`${options.data.assetNumber} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssetNumber(${options.rowIndex})"></i>`)(this.$scope));
-                    }
-                }
-            },
-            {
-                alignment: 'center',
+                alignment: 'left',
                 dataField: 'toolNum',
-                caption: 'Tool Number'
+                caption: lang.ASSET_NUMBER
             },
             {
                 alignment: 'center',
                 dataField: 'toolNumDesc',
-                caption: 'Description'
+                caption: lang.DESCRIPTION
             },
             {
                 alignment: 'center',
                 dataField: 'stockRoom',
-                caption: 'Stock Room'
+                caption: lang.STOCK_ROOM
             },
             {
                 alignment: 'center',
                 dataField: 'gtype',
-                caption: 'Tool Type'
+                caption: lang.ASSET_TYPE
             },
             {
                 alignment: 'center',
                 dataField: 'category',
-                caption: 'Category Code'
+                caption: lang.CATEGORY_CODE
             },
             {
                 alignment: 'center',
-                dataField: 'locationCode',
-                caption: 'Stock Room Location'
+                dataField: 'location',
+                caption: lang.STOCK_ROOM_LOCATION
             },
             {
                 alignment: 'center',
                 dataField: 'lastCalDate',
-                caption: 'Date Last Calibration'
+                caption: lang.DATE_LAST_CALIBRATION
             },
             {
                 alignment: 'center',
                 dataField: 'calDueDate',
-                caption: 'Date Next calibration Due'
+                caption: lang.DATE_NEXT_CALIBRATION_DUE
             }, {
                 alignment: 'center',
                 dataField: 'totalNumUses',
-                caption: 'Total Number Uses'
+                caption: lang.TOTAL_NUMBER_USES
             }, {
                 alignment: 'center',
                 dataField: 'calUses',
-                caption: 'Calibration Uses'
+                caption: lang.CALIBRATION_USES
             }, {
                 alignment: 'center',
                 dataField: 'calIntOrExt',
-                caption: 'Internal or External'
+                caption: lang.INTERNAL_OR_EXTERNAL
             }, {
                 alignment: 'center',
                 dataField: 'calStandard',
-                caption: 'Standard Tool Number'
+                caption: lang.STANDARD_TOOL_NUMBER
             }, {
                 alignment: 'center',
                 dataField: 'manufacturerSn',
-                caption: 'Manufacturer Serial Number'
+                caption: lang.MANUFACTURER_SERIAL_NUMBER
             }, {
                 alignment: 'center',
                 dataField: 'gtStatusCode',
-                caption: 'Status Code'
+                caption: lang.STATUS_CODE
             }, {
                 alignment: 'center',
                 dataField: 'statusCodeLogin',
-                caption: 'Status Revised by'
+                caption: lang.STATUS_REVISED_BY
             }, {
                 alignment: 'center',
                 dataField: 'lastCalBy',
-                caption: 'Last Calibration By'
+                caption: lang.LAST_CALIBRATION_BY
             }, {
                 alignment: 'center',
                 dataField: 'partNumber',
-                caption: 'Part Number'
+                caption: lang.PART_NUMBER
             }, {
                 alignment: 'center',
                 dataField: 'partRevision',
-                caption: 'Part Revision'
+                caption: lang.PART_REVISION
             }, {
                 alignment: 'center',
                 dataField: 'fixedAssetNumber',
-                caption: 'Fixed Asset Number'
+                caption: lang.FIXED_ASSET_NUMBER
             }, {
                 alignment: 'center',
                 dataField: 'poNumber',
-                caption: 'PO Number'
+                caption: lang.PO_NUMBER
             }, {
                 alignment: 'center',
                 dataField: 'lineNumber',
-                caption: 'PO Line Number'
+                caption: lang.PO_LINE_NUMBER
             }, {
                 alignment: 'center',
                 dataField: 'calStatus',
-                caption: 'Calibration Status'
+                caption: lang.CALIBRATION_STATUS
             },
-            // {
-            //     alignment: 'center',
-            //     dataField: '',
-            //     caption: 'Customer'
-            // },
+            {
+                alignment: 'center',
+                dataField: 'useAsTstStation',
+                caption: lang.USE_AS_A_TEST_STATION
+            },
+            {
+                alignment: 'center',
+                dataField: 'vnumber',
+                caption: lang.CALIBRATION_SUPPLIER
+            },
+            {
+                alignment: 'center',
+                dataField: 'owningOrganization',
+                caption: lang.CUSTOMER
+            },
             {
                 alignment: 'center',
                 dataField: 'toolFamily',
-                caption: 'Tool Family'
+                caption: lang.ASSET_FAMILY
             },
             {
                 alignment: 'center',
                 dataField: 'skillLevel',
-                caption: 'Skill Level'
+                caption: lang.SKILL_LEVEL
             },
             {
                 alignment: 'center',
                 dataField: 'owningDepartment',
-                caption: 'Owning Department'
+                caption: lang.OWNING_DEPARTMENT
             },
             {
                 alignment: 'center',
                 dataField: 'owningContract',
-                caption: 'Owning Contact'
+                caption: lang.OWNING_CONTACT
             },
             {
                 alignment: 'center',
                 dataField: 'custodian',
-                caption: 'Custodian'
+                caption: lang.CUSTODIAN
             },
             {
                 alignment: 'center',
                 dataField: 'locationCode',
-                caption: 'Location Code'
+                caption: lang.LOCATION_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'locationCmnts',
-                caption: 'Location Comments'
+                caption: lang.LOCATION_COMMENTS
             },
             {
                 alignment: 'center',
                 dataField: 'modelNum',
-                caption: 'Model Number'
+                caption: lang.MODEL_NUMBER
             },
             {
                 alignment: 'center',
                 dataField: 'rangeNum',
-                caption: 'Range'
+                caption: lang.RANGE
             }
         ];
         return columns;
     }
 
     clickAssetNumberOkFunction() {
-        let dataGrid = getGridInstance(this.assetNumberListGridContainer);
-        let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.assetNumberFindFormGridClickOK(selectedRows);
-
+        parentScope.assetNumberFindFormGridClickOK(this.selectedRows, multiSelect);
     }
 
     assetNumberGridClickCancel() {
@@ -274,127 +398,121 @@ class AssetNumberFindFormController {
     }
 
     clearFields() {
-        this.findForm = {}
-        this.assetNumberRowData = {}
+        this.findForm = {
+            ...this.clearObject
+        };
+        this.assetNumberRowData = {};
+        this.toggleBtn = 0;
+        this.selectAllOpenStatus();
     }
 
-    drilldownAssetNumber(index) {
-        let datagrid = getGridInstance(this.assetNumberListGridContainer);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.assetNumber, this.vari[0].LOGIN_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-            });
-        }
+    showWarningMessage(msg) {
+        return this.messageDialogBoxService.show(this.vari[0][msg] ? this.vari[0][msg]: msg, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    drilldownBuyer(index) {
-        let datagrid = getGridInstance(this.assetNumberListGridContainer);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.partBuyer, this.vari[0].BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
-            });
-        }
-    }
-
-    drilldownPlanner(index) {
-        let datagrid = getGridInstance(this.assetNumberListGridContainer);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.partPlanner, this.vari[0].PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
-            });
-        }
-    }
-
-    drilldownSupervisor() {
-        this.viewInfoDrilldown(this.findForm.supervisor, this.vari[0].SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-    }
-
-    viewInfoDrilldown(value, caption, type) {
-        //caption is the title for said drilldown
-        if (!this.isNullOrEmpty(value) && type != null) {
-            let userData = this.dataService.getUser().getUserData();
-            let params = {
-                "drilldownValue": value,
-                "businessUnit": userData.businessUnit,
-                "drilldownType": type
-            };
-            showInfoDrilldown(this, caption, params);
-        }
+    hideSubModalEvent(div) {
+        angular.element("#"+div).on('hide.bs.modal', () => {
+            angular.element('#findAssetQuery').trigger('click');
+            angular.element("#"+div).on('hide.bs.modal', () => {});
+            setTimeout(() => {
+                if ($('.modal').hasClass('in')) {
+                    $('body').addClass('modal-open');
+                }
+            }, 100);
+        });
     }
 
     openPartNumberFind() {
         openPartNumberFindForm(this, true);
-        angular.element('#partNumberQuery').modal('show')
+        angular.element('#partNumberQuery').modal('show');
+        this.hideSubModalEvent('partNumberQuery');
     }
 
     partNumberFindFormGridClickOK ( row ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
         if(row && row[0].partNumber){
-            this.amspecificcriteriadomain.query.partNumber = row[0].partNumber;
+            this.findForm.partNumber = row[0].partNumber;
         }
     }
 
     openAssetCategoryFindForm() {
-        angular.element('#assetCategoryQuery').modal('show');
-        openAssetCategoryFindForm(this, this.selectMultipleRelation);
+        openAssetCategoryFindForm(this);
+        this.hideSubModalEvent('assetCategoryQuery');
+    }
+
+    assetCategoryFindFormGridClickOK(data) {
+        this.findForm.category = data.caCategory;
     }
 
     openSupplierFindForm () {
         angular.element( '#supplierQuery' ).modal( 'show' );
-        openSupplierFindForm( this );
+        openSupplierFindForm(this);
+        this.hideSubModalEvent('supplierQuery');
     }
 
     supplierFindFormGridClickOK ( selectedRow ) {
         angular.element( '#supplierQuery' ).modal( 'hide' );
-        this.record.supplier = selectedRow.supplierNumber;
+        this.findForm.supplier = selectedRow.supplierNumber;
     }
     openCustomerFindForm() {
         angular.element("#customerQuery").modal("show")
         openCustomerFindForm(this);
+        this.hideSubModalEvent('customerQuery');
     }
 
     customerFindFormGridClickOK(selectedRow) {
         angular.element("#customerQuery").modal("hide");
         if(selectedRow && selectedRow[0].customer) {
-            this.domain.currentBusinessUnitDetail.restrictCustomer = selectedRow[0].customer;
-            this.domain.currentBusinessUnitDetail.restrictCustomerName = selectedRow[0].customerName;
-            this.currentBusinessUnitDataChanged();
+            this.findForm.owningOrganization = selectedRow[0].customer;
         }
     }
+
     openAssetFamilyFindForm () {
         angular.element( '#assetFamilyQuery' ).modal( 'show' );
-        openAssetFamilyFindForm( this );
+        openAssetFamilyFindForm(this);
+        this.hideSubModalEvent('assetFamilyQuery');
     }
 
-    AssetFindFormGridClickOK ( selectedRow ) {
+    assetFamilyFindFormGridClickOK(selectedRow) {
         angular.element( '#assetFamilyQuery' ).modal( 'hide' );
-        this.record.supplier = selectedRow.supplierNumber;
+        this.findForm.toolFamily = selectedRow.assetFamily;
     }
 
     openStockRoomLocFindForm () {
         angular.element( '#stockRoomFamilyQuery' ).modal( 'show' );
-        openStockRoomLocFindForm( this );
+        openStockRoomLocFindForm(this);
+        this.hideSubModalEvent('stockRoomFamilyQuery');
     }
 
-    StockRoomLocFindFormGridClickOK ( selectedRow ) {
+    stockRoomLocFindFormGridClickOK(selectedRow) {
         angular.element( '#stockRoomFamilyQuery' ).modal( 'hide' );
-        this.record.supplier = selectedRow.supplierNumber;
+        this.findForm.location = selectedRow.location;
+    }
+
+    selectAllOpenStatus() {
+        let dataGrid = getGridInstance(this.statusCodeGridContainer);
+        if (this.toggleBtn) {
+            this.toggleBtn = 0;
+            dataGrid.selectAll();
+        } else {
+            this.toggleBtn = 1;
+            dataGrid.deselectAll();
+        }
+    }
+
+    triggerQueryTab() {
+        angular.element('#findAssetQuery').trigger('click');
+        setTimeout(() => {
+            if ($('.modal').hasClass('in')) {
+                $('body').addClass('modal-open');
+            }
+        }, 100);
     }
     
 }
-// export function openAssetNumberFindForm(pageScope){
-//     angular.element('#assetNumberQuery').trigger('click');
-//     parentScope = pageScope;
-//     openTab(event, 'findAssetNumberQuery');
-// }
 
-// export default AssetNumberFindFormController;
-
-export function openAssetNumberFindForm(pageScope, selectionModeMultiple) {
-    angular.element('#assetNumberQuery').trigger('click');
+export function openAssetNumberFindForm(pageScope, selectionModeMultiple, gtData, statusObj) {
+    angular.element('#findAssetQuery').trigger('click');
     parentScope = pageScope;
 
     if (selectionModeMultiple) {
@@ -406,7 +524,20 @@ export function openAssetNumberFindForm(pageScope, selectionModeMultiple) {
     } else {
         multiSelect = false;
     }
-
+    let clearObject = {};
+    childScope.gtDataReadOnly = false;
+    if(gtData) {
+        clearObject.gtype = gtData.gtype;
+        clearObject.stockRoom = gtData.stockRoom;
+        childScope.gtDataReadOnly = gtData.readOnly;
+    }
+    let fixedStatusList = [];
+    if(statusObj) {
+        fixedStatusList = statusObj.statusList;
+    }
+    childScope.clearObject = clearObject;
+    childScope.fixedStatusList = fixedStatusList;
+    childScope.initialize();
 }
 
 export default AssetNumberFindFormController;

@@ -1,4 +1,4 @@
-// LINT_TAG 571DABF2B22BB1997A2530E633EEA59B0D8ED56B877C140264EFB6572710B206
+// LINT_TAG F7F3FAA599F7C9F822DB04C5E7FEDAF4942CB72283A4722E2454E5CB3DEB4ED3
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -35,6 +35,7 @@ import manufacturerFindForm from '../common/manufacturerFindForm/manufacturerFin
 import customerFindForm from '../common/customerFindForm/customerFindForm';
 import warehouseFindForm from '../common/warehouseFindForm/warehouseFindForm';
 import partFamilyFindForm from '../common/partFamilyFindForm/partFamilyFindForm';
+import DataSegmentFindForm from './../common/dataSegmentFindForm/dataSegmentFindForm';
 
 import 'angular-ui-sortable';
 let receivingInspection = angular.module('app.receivinginspection', [
@@ -62,7 +63,8 @@ let receivingInspection = angular.module('app.receivinginspection', [
     RiCommodityToCommonCrit.name,
     RiPartGroupToCommonRelation.name,
     RiClauseToCommonRelation.name,
-    InspectionLevelToLotQty.name
+    InspectionLevelToLotQty.name,
+    DataSegmentFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
