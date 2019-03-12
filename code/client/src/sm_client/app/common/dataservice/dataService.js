@@ -1,4 +1,4 @@
-// LINT_TAG ED00C567648875491C5F3DA347306EE01447297BA96916AF847A29EA8E977551
+// LINT_TAG ED8338DA11508C24F6A1865EADCEFA29E61EF9B716013BE29E60A9DE40645ABC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2198,6 +2198,31 @@ class DataService {
 
     createOrUpdateChApproval(params) {
         return this.doPut('ch/createOrUpdateApproval', params);
+    }
+
+    reassignCh(params) {
+        return this.doPut('ch/reassigComplaint', params);
+    }
+
+    //CH Subscription
+    getChSubscriptionList(params) {
+        return this.doPut('subscription/getChSubscriptionList', params);
+    }
+
+    updateChSubscriptionRelation(params) {
+        return this.doPut('subscription/updateChSubscriptionRelation', params);
+    }
+
+    saveChSubscriptionRelation(params) {
+        return this.doPut('subscription/saveChSubscriptionRelation', params);
+    }
+
+    deleteChSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteChSubscriptionRelation', params);
+    }
+
+    reverseCh(params) {
+        return this.doPut('ch/reverse', params);
     }
 
     //CH Escalation

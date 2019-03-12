@@ -1,4 +1,4 @@
-// LINT_TAG 2A1075F6DE14FBA47523181FB96D70CF070296AC6A4ECBA5E42EA7E7D8B5D1FD
+// LINT_TAG 74E71CEE883FD575B39BCC161F5028CA9720BDA26F9696414B41F0C548698A23
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -292,6 +292,12 @@ class ReassigneeFindFormController {
                 return
             }
         }
+        else if (fromModuleScreen == "CH" && parentScope.chType.forceReassignComment == 'T') {
+            if (!this.reassignComntText || this.reassignComntText.length == 0) {
+                $("#reassignCmntTextArea").css("border-color", "red");
+                return
+            }
+        }
         else if (fromModuleScreen == "CA" && parentScope.caType.forceReassignComment == 'T') {
             if (!this.reassignComntText || this.reassignComntText.length == 0) {
                 $("#reassignCmntTextArea").css("border-color", "red");
@@ -440,7 +446,7 @@ class ReassigneeFindFormController {
     }
 
     commentTextChanged() {
-        if ((fromModuleScreen == "NC" && parentScope.ncType.reasCmntPrmpt == 'T') || (fromModuleScreen == "CA" && parentScope.caType.reasCmntPrmpt == 'T')) {
+        if ((fromModuleScreen == "NC" && parentScope.ncType.reasCmntPrmpt == 'T') || (fromModuleScreen == "CH" && parentScope.chType.reasCmntPrmpt == 'T') || (fromModuleScreen == "CA" && parentScope.caType.reasCmntPrmpt == 'T')) {
             if (parentScope.userData.restrictSupplier) {
                 if (this.reassignComntText) {
                     this.isNewAssigneeValid = true;
@@ -567,26 +573,26 @@ class ReassigneeFindFormController {
         switch (fromModuleScreen) {
             case "NC":
             case "NC_APPROVALS":
-                parentScope.reassignNc(this.newWhoResp);    
+                parentScope.reassignNc(this.newWhoResp, this.reassignComntText);    
                 break;
             case "CH":
             case "CH_APPROVALS":
-                parentScope.reassignCh(this.newWhoResp);    
+                parentScope.reassignCh(this.newWhoResp, this.reassignComntText);    
                 break;
             case "NC_TYPE_FIELD":
-                parentScope.reassignNcTypeId(this.newWhoResp);
+                parentScope.reassignNcTypeId(this.newWhoResp, this.reassignComntText);
                 break;
             case "CA":
-                parentScope.reassignCa(this.newWhoResp);
+                parentScope.reassignCa(this.newWhoResp, this.reassignComntText);
                 break;
             case "AM":
-                parentScope.reassignAm(this.newWhoResp);
+                parentScope.reassignAm(this.newWhoResp, this.reassignComntText);
                 break;
             case "SI":
-                parentScope.reassignSi(this.newWhoResp);
+                parentScope.reassignSi(this.newWhoResp, this.reassignComntText);
                 break;
             case "DM_CATEGORY_APPROVALS_NOTIFICATION":
-                parentScope.reassignPersonGroup(this.newWhoResp);
+                parentScope.reassignPersonGroup(this.newWhoResp, this.reassignComntText);
                 break;
         }
     }
@@ -666,6 +672,8 @@ export function openReassignModal(parentType, pageScope, fromModule) {
         case "NC":
             if (pageScope.ncType.reasCmntPrmpt != 'T') {
                 $('#commentSection').hide();
+            } else {
+                $('#commentSection').show()
             }
             break;
         case "NC_TYPE_FIELD":
@@ -674,6 +682,15 @@ export function openReassignModal(parentType, pageScope, fromModule) {
         case "CA":
             if (pageScope.caType.reasCmntPrmpt != 'T') {
                 $('#commentSection').hide();
+            } else {
+                $('#commentSection').show()
+            }
+            break;
+        case "CH":
+            if (pageScope.chType.reasCmntPrmpt != 'T') {
+                $('#commentSection').hide();
+            } else {
+                $('#commentSection').show()
             }
             break;
         case "AM":
