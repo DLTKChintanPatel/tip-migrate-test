@@ -1,4 +1,4 @@
-// LINT_TAG 24F247543DA1F14CBCE7AA450C9BCA43792A4695E1DD5602E935235629D7E70E
+// LINT_TAG C81FCE1192ADF70DBCDF2898330B7BB4AD412DCD343B6AF287999C042D185A3E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,9 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
+
 
 /**
  *
@@ -18,6 +20,7 @@ import java.util.List;
     private String moduleType;
     private String loginId;
     private String restrictTaskCompletion;
+    @JsonProperty("gTaskPlans")
     private List<GTaskPlanDTO> gTaskPlans;
 
     public String getBusinessUnit() {
@@ -67,6 +70,8 @@ import java.util.List;
     public void setGTaskPlans(List<GTaskPlanDTO> gTaskPlans) {
         this.gTaskPlans = gTaskPlans;
     }
+
+
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

@@ -9,10 +9,11 @@ package com.tiptech.tipqaservices.dto;
  *
  * @author rs
  */
-public class amObjectiveCommentsRequestDTO {
+public class AmObjectiveCommentsRequestDTO {
     
     private String description;
     private String businessUnit;
+    private String rStatus;
 
     public String getDescription() {
         return description;
@@ -28,6 +29,14 @@ public class amObjectiveCommentsRequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
     
     public boolean validate() throws Exception {
