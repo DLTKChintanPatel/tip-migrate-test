@@ -1,4 +1,4 @@
-// LINT_TAG 111FB9E9AF68BE755752947D0CA0C79C97EB796264BD2310C10E51D8216120E2
+// LINT_TAG 4EA78100222BD4179387F73B418B3370FBEAC78A08B8C3C002F54DC62444084E
 'use strict';
 import $log from 'hlog';
 
@@ -123,6 +123,11 @@ class riFaiListService {
                 "alignment": "center",
                 "dataField": 'completedBy',
                 "caption":   lang.COMPLETED_BY,
+            },
+            {
+                "alignment": "center",
+                "dataField": 'dateCompleted',
+                "caption":   lang.DATE_COMPLETED,
                 "dataType": "date"
             },
             {

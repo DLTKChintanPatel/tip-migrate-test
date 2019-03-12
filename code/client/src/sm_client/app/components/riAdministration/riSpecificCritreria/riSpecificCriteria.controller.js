@@ -1,4 +1,4 @@
-// LINT_TAG 32728D02C298869682AD53418ACC3CF38116E8AE34C152E5254D21F62574C312
+// LINT_TAG E577D22233E44A8834A7ECF7AE68506870C22A0670D0F47BB3C33D6A0B0BA616
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1101,7 +1101,7 @@ class RiSpecificCriteriaController extends ComponentController {
             },
             {
                 alignment: 'center',
-                dataField: 'customer',
+                dataField: 'customerNumber',
                 caption: lang.CUSTOMER
             },
             {

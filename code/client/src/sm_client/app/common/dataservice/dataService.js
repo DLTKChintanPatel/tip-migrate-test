@@ -1,16 +1,16 @@
-// LINT_TAG B1F057FC11F491265678D31F64B20426ED1B46444D9E3F24B2C05EE06D9E34D8
+// LINT_TAG 5F0114831B0431A93F217C84FD900CA5F924D5D11F9743559D7F71529FB06F4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
+import DashboardRequestDto from './dataTransferObject/dashboardRequestDto';
+import NonconformanceListRequestDto from './dataTransferObject/nonconformanceListRequestDto';
+import WorkOrderSerialsRequestDTO from './dataTransferObject/workOrderSerialsRequestDTO';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
 const USER = new WeakMap();
 const MruMap = new Map();
 
-import NonconformanceListRequestDto from './dataTransferObject/nonconformanceListRequestDto';
-import DashboardRequestDto from './dataTransferObject/dashboardRequestDto';
-import WorkOrderSerialsRequestDTO from './dataTransferObject/workOrderSerialsRequestDTO';
 class DataService {
     constructor($q, $http, restService) {
         this.API_BASE_URL = restService.getUrl();
