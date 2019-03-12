@@ -56,7 +56,6 @@
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignChPrompt()" ng-disabled="!vm.isReassignEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse()" ng-click="vm.reverseCh()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.allowSubscription()" ng-click="vm.showChSubscription()">{{vm.vari[0].SUBSCRIPTION}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].MODIFY_KEY_DATA}}" ng-disabled="!vm.allowModifyKeyData()" ng-click="vm.showModifyKeyData()">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.process()" ng-disabled="!vm.isProcessEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
         </div>
     </div>

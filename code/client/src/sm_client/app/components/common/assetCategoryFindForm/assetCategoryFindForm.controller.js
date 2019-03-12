@@ -1,4 +1,4 @@
-// LINT_TAG 74763D6FDA51C97962CC4E47850255C3FAF6D791F980BE2283BA238E0800F455
+// LINT_TAG 3F3FAAFAA59426BE24C29867648F5237533D10165797F43B6207E4F9E8E55948
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -13,7 +13,7 @@ class AssetCategoryFindFormController{
         this.$state = $state
         this.name = 'assetCategoryFindForm';
         this.dataService = dataService
-        this.caCategoryListGridContainer = 'caCategoryListGridContainer'
+        this.caCategoryListGridContainer = 'assetCategoryListGridContainer'
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
 

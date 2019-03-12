@@ -287,17 +287,17 @@ class dmTaskPlanService {
         let columns = [
             {            
                 alignment: 'center',
-                dataField: 'dmTaskPlanTemplateUpper.templateName',
+                dataField: 'gtaskPlanTemplateUpper.templateName',
                 caption: lang.TASK_PLAN_TEMPLATES_NAME
             }, 
             {
                 alignment: 'center',
-                dataField: 'dmTaskPlanTemplateUpper.templateDesc',
+                dataField: 'gtaskPlanTemplateUpper.templateDesc',
                 caption: lang.TASK_PLAN_DESCRIPTION
             },
             {
                 alignment: 'center',
-                dataField: 'dmTaskPlanTemplateUpper.businessUnit',
+                dataField: 'gtaskPlanTemplateUpper.businessUnit',
                 caption: lang.BUSINESS_UNIT
             } 
         ];

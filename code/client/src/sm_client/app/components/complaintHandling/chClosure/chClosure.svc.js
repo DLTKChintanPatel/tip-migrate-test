@@ -1,4 +1,4 @@
-// LINT_TAG 889114EAC1408CDC0AE794A5C54ED3E127FC1B216CCA7AC706CC8CB2787C41FE
+// LINT_TAG 8AEA4A4F54E7917542F06D69A10949303E3C7BF75C04135EEBE4911125BCF064
 'use strict';
 import $log from 'hlog';
 
@@ -266,6 +266,36 @@ class chClosureService {
 
     getStandardClosureData(request){
         return this.dataService.getStandardClosureData(request).then(result => result.data);
+    }
+
+    getChLetterList(request) {
+        return this.dataService.getChLetterList(request).then(result => result.data);
+    }
+
+    getLetterListGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'chLetter',
+                caption: lang.LETTER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'quantity',
+                caption: lang.QUANTITY,
+            },
+            {
+                alignment: 'center',
+                dataField: 'complaintCode',
+                caption: lang.COMPLAINT_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'complaintCodeDescription',
+                caption: lang.DESCRIPTION
+            }
+        ];
+        return columns;
     }
 
     // getStandardTextGridColumns(lang) {

@@ -1,4 +1,4 @@
-// LINT_TAG F96D1E8727300A5F7EB55912D1B58E8BF8792545CB05639EA481B8E18A172177
+// LINT_TAG C4B5DB72EE882C77C7C5690E384ED06158B1B4A9ADB5F89B4B8DF5501A11C735
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -799,14 +799,14 @@ class CorrectiveActionController extends ComponentController {
         }
     }
 
-    reassignCa ( newWhoResp ) {
+    reassignCa ( newWhoResp, reassignComntText ) {
         let caRecord = this.domain.getCaRecord();
         if ( !this.isNullOrEmpty( caRecord.casn ) && caRecord.casn != 0 ) {
             let params = {
                 "businessUnit":      this.userData.businessUnit,
                 "supplierNumber":    caRecord.caSupplier,
                 "casn":              caRecord.casn,
-                "reassignComntText": this.reassignComntText ? this.reassignComntText : null,
+                "reassignComntText": reassignComntText ? reassignComntText : null,
                 "newCaWhoResp":      newWhoResp,
                 "isSupplier":        this.userData.restrictSupplier ? true : false
             };

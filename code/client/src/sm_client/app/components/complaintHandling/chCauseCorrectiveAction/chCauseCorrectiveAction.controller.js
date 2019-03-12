@@ -1,4 +1,4 @@
-// LINT_TAG B9B775312D77B417D13E9AFAA6113EC10FE2A91E120EB7333DD4DFAF9501ABB8
+// LINT_TAG DD00D38A1E4B166A90F36D10BC92713C86C35655F5CA79E2829DDEE59768E609
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -7,6 +7,7 @@ import { getGridInstance } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
 
 class chCauseCorrectiveActionController extends ComplaintHandlingController {
     constructor ( chCauseCorrectiveActionService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain ) {
@@ -135,7 +136,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
             "helper": 'clone'
         };
 
-        if ( this.userData.isWebAdmin == false ) {
+        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig ) {
             this.sortableOptionsAdminDrawerView = {
                 "disabled": true
             };
@@ -371,11 +372,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                     $log.info( 'Received: ', data );
                     let message = data.message;
                     if ( message ) {
-                        if ( message.indexOf( "exception" ) >= 0 ) {
-                            self.warningMessage = message;
-                        } else {
-                            self.warningMessage = self.vari[0][message];
-                        }
+                        self.warningMessage = this.getVariMessage(message);
                         angular.element( '#warningMessChCause' ).modal( 'show' );
                     } else {
                         self.chDomainData.causeCorrectiveActions = data.causeCorrectiveActions;
@@ -1146,11 +1143,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
             self.createApproval( params ).then( data => {
                 let message = data.message;
                 if ( message ) {
-                    if ( message.indexOf( "exception" ) >= 0 ) {
-                        self.warningMessage = message;
-                    } else {
-                        self.warningMessage = self.vari[0][message];
-                    }
+                    self.warningMessage = this.getVariMessage(message);
                     angular.element( '#warningMessChCause' ).modal( 'show' );
                 } else {
                     angular.element( '#findAssigneeModel' ).modal( 'hide' );
@@ -1198,6 +1191,77 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
         this.chLineItem.isCaTextRevised = 'T';
         this.dataModified();
     }
+
+    openStandardTextFind(insertCauseText, inserCaText, insertPaText) {
+        this.insertCauseText = insertCauseText;
+        this.inserCaText = inserCaText;
+        this.insertPaText = insertPaText;
+        angular.element( '#standardTextQuery' ).modal( 'show' );
+        if(insertCauseText) {
+            let copyToAttachmentDTO = {
+                moduleType : this.causeAttachSettings.moduleType,
+                rStatus : "A",
+                businessUnit : this.causeAttachSettings.businessUnit,
+                attachmentGrp : this.causeAttachSettings.attachmentGrp
+            }
+            openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChCause", copyToAttachmentDTO );
+        } else if(inserCaText) {
+            let copyToAttachmentDTO = {
+                moduleType : this.correctiveActionAttachSettings.moduleType,
+                rStatus : "A",
+                businessUnit : this.correctiveActionAttachSettings.businessUnit,
+                attachmentGrp : this.correctiveActionAttachSettings.attachmentGrp
+            }
+            openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChCause", copyToAttachmentDTO );
+        } else {
+            let copyToAttachmentDTO = {
+                moduleType : this.preventiveActionAttachSettings.moduleType,
+                rStatus : "A",
+                businessUnit : this.preventiveActionAttachSettings.businessUnit,
+                attachmentGrp : this.preventiveActionAttachSettings.attachmentGrp
+            }
+            openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChCause", copyToAttachmentDTO );
+        }
+    }
+
+    standardTextFindFormGridClickOK ( memo, attachmentGrp, attachmentGrpUpdated ) {
+        angular.element( '#standardTextQuery' ).modal( 'hide' );
+        if(this.insertCauseText) {
+            if ( this.chLineItem.causeDescription ) {
+                this.chLineItem.causeDescription = this.chLineItem.causeDescription + "\n" + memo;
+            } else {
+                this.chLineItem.causeDescription = memo;
+            }
+            if(attachmentGrpUpdated) {
+                this.causeAttachSettings.attachmentGrp = attachmentGrp;
+                this.saveCauseAttachments(attachmentGrp);
+            }
+            this.updateCauseDescription();
+        } else if(this.inserCaText) {
+            if ( this.chLineItem.correctiveActionDescription ) {
+                this.chLineItem.correctiveActionDescription = this.chLineItem.correctiveActionDescription + "\n" + memo;
+            } else {
+                this.chLineItem.correctiveActionDescription = memo;
+            }
+            if(attachmentGrpUpdated) {
+                this.correctiveActionAttachSettings.attachmentGrp = attachmentGrp;
+                this.saveCorrectiveActionAttachments(attachmentGrp);
+            }
+            this.updateCorrectiveActionDescription();
+        } else {
+            if ( this.chLineItem.preventiveActionDescription ) {
+                this.chLineItem.preventiveActionDescription = this.chLineItem.preventiveActionDescription + "\n" + memo;
+            } else {
+                this.chLineItem.preventiveActionDescription = memo;
+            }
+            if(attachmentGrpUpdated) {
+                this.preventiveActionAttachSettings.attachmentGrp = attachmentGrp;
+                this.savePreventiveActionAttachments(attachmentGrp);
+            }
+            this.updatePreventiveActionDescription();
+        }
+    }
+
 }
 
 export default chCauseCorrectiveActionController;

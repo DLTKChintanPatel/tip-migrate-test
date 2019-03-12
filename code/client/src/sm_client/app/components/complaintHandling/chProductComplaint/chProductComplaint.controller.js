@@ -1,4 +1,4 @@
-// LINT_TAG 8A09C5813D52971AD51D948DF7397B927AD41F794A7FD25BD27B4C9A7C3D45B5
+// LINT_TAG 55632943B28014C703280FFC3B58745585E247B29DE1A2D51086AA63B5929F2E
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -309,7 +309,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 }
             }
         };
-        if ( this.userData.isWebAdmin == false ) {
+        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig ) {
             this.sortableOptionsCHDrawer = {
                 "disabled": true
             };
@@ -1722,11 +1722,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                         $log.info( 'Received: ', data );
                         let message = data.message;
                         if ( message ) {
-                            if ( message.indexOf( "exception" ) >= 0 ) {
-                                this.warningMessage = message;
-                            } else {
-                                this.warningMessage = this.vari[0][message];
-                            }
+                            this.warningMessage = this.getVariMessage(message);
                             angular.element( '#warningMessChDiscrep' ).modal( 'show' );
                         } else {
                             self.chData.chProductComplaint = data.chProductComplaint;
@@ -2174,7 +2170,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         } else {
             angular.element( '#warningMessYesNoDeleteLetter' ).modal( 'hide' );
         }
-        for ( let chEvaluation of this.chData.chEvaluations ) {
+        for ( let chEvaluation of this.chData.chEvaluation ) {
             if ( this.chProductComplaint.product.chLetter === chEvaluation.chLetter ) {
                 this.warningMessage = this.vari[0].CH_MATCHING_EVALUATION_LETTER;
                 angular.element( '#warningMessChDiscrep' ).modal( 'show' );
@@ -2188,7 +2184,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             }
             this.chProductComplaint = this.getChProductComplaint( this.scope.currentNumber );
             // this.loadCustomElementsData(this.chProductComplaint.product.chLetter);//TODO - Need to implement
-            this.scope.letterHighest = this.getHighestChProductComplaint().product.chLetter ? this.getHighestChProductComplaint().product.chLetter : '';
+            this.scope.letterHighest = (this.getHighestChProductComplaint().product && this.getHighestChProductComplaint().product.chLetter) ? this.getHighestChProductComplaint().product.chLetter : '';
             // this.checkModifyChProductComplaint();    //TODO - Need to implement
             this.updateViews();
             this.saveData();
@@ -3099,11 +3095,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             this.createApproval( params ).then( data => {
                 let message = data.message;
                 if ( message ) {
-                    if ( message.indexOf( "exception" ) >= 0 ) {
-                        this.warningMessage = message;
-                    } else {
-                        this.warningMessage = this.vari[0][message];
-                    }
+                    this.warningMessage = this.getVariMessage(message);
                     angular.element( '#warningMessChDiscrep' ).modal( 'show' );
                 } else {
                     angular.element( '#findAssigneeModel' ).modal( 'hide' );
@@ -3316,13 +3308,25 @@ class ChProductComplaintController extends ComplaintHandlingController {
     openStandardTextFind() {
         angular.element( '#standardTextQuery' ).modal( 'show' );
         if(this.complaintVisible) {
-            openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChComplaint" );
+            let copyToAttachmentDTO = {
+                moduleType : this.problemAttachSettings.moduleType,
+                rStatus : "A",
+                businessUnit : this.problemAttachSettings.businessUnit,
+                attachmentGrp : this.problemAttachSettings.attachmentGrp
+            }
+            openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChComplaint", copyToAttachmentDTO );
         } else {
-            openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChProduct" );
+            let copyToAttachmentDTO = {
+                moduleType : this.commentAttachSettings.moduleType,
+                rStatus : "A",
+                businessUnit : this.commentAttachSettings.businessUnit,
+                attachmentGrp : this.commentAttachSettings.attachmentGrp
+            }
+            openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChProduct", copyToAttachmentDTO );
         }
     }
 
-    standardTextFindFormGridClickOK ( memo ) {
+    standardTextFindFormGridClickOK ( memo, attachmentGrp, attachmentGrpUpdated ) {
         angular.element( '#standardTextQuery' ).modal( 'hide' );
         if(this.complaintVisible) {
             if ( this.chProductComplaint.complaint.eventProblemDescription ) {
@@ -3330,12 +3334,20 @@ class ChProductComplaintController extends ComplaintHandlingController {
             } else {
                 this.chProductComplaint.complaint.eventProblemDescription = memo;
             }
+            if(attachmentGrpUpdated) {
+                this.problemAttachSettings.attachmentGrp = attachmentGrp;
+                this.saveProblemAttachments(attachmentGrp);
+            }
             this.updateProblemText();
         } else {
             if ( this.chProductComplaint.product.commentsText ) {
                 this.chProductComplaint.product.commentsText = this.chProductComplaint.product.commentsText + "\n" + memo;
             } else {
                 this.chProductComplaint.product.commentsText = memo;
+            }
+            if(attachmentGrpUpdated) {
+                this.commentAttachSettings.attachmentGrp = attachmentGrp;
+                this.saveCommentAttachments(attachmentGrp);
             }
             this.updateCommentsText();
         }

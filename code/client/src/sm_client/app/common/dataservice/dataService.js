@@ -1,4 +1,4 @@
-// LINT_TAG 88ACBD0E35B6C6F4C51378930B13BD09DBCA1DE6B6D5EE328E3BD8BEE66E27D3
+// LINT_TAG ED8338DA11508C24F6A1865EADCEFA29E61EF9B716013BE29E60A9DE40645ABC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1539,6 +1539,10 @@ class DataService {
         return this.doPut('audit/amObjectiveComments', params);
     }
 
+    saveAmObjectiveComment(params) {
+        return this.doPut('audit/saveAmObjectiveComment', params);
+    }
+
     getLocationCodeList(params) {
         return this.doPut('find/getLocationCodesBasedOnModule', params);
     }
@@ -2198,6 +2202,31 @@ class DataService {
 
     createOrUpdateChApproval(params) {
         return this.doPut('ch/createOrUpdateApproval', params);
+    }
+
+    reassignCh(params) {
+        return this.doPut('ch/reassigComplaint', params);
+    }
+
+    //CH Subscription
+    getChSubscriptionList(params) {
+        return this.doPut('subscription/getChSubscriptionList', params);
+    }
+
+    updateChSubscriptionRelation(params) {
+        return this.doPut('subscription/updateChSubscriptionRelation', params);
+    }
+
+    saveChSubscriptionRelation(params) {
+        return this.doPut('subscription/saveChSubscriptionRelation', params);
+    }
+
+    deleteChSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteChSubscriptionRelation', params);
+    }
+
+    reverseCh(params) {
+        return this.doPut('ch/reverse', params);
     }
 
     //CH Escalation
@@ -6717,6 +6746,18 @@ class DataService {
 
     getAuditListFindForm(params) {
         return this.doPut('find/getAuditListForFindForm', params);
+    }
+
+    getTransactionInFromSupplierList(params) {
+        return this.doPut('gt/getTransactionInFromSupplierList', params);
+    }
+
+    findAssetNumberList(params) {
+        return this.doPut('find/getAssetNumberList', params);
+    }
+
+    getAssetStatusList(params) {
+        return this.doPut('gt/getAssetStatusList', params);
     }
 
     static factory($q, $http, restService) {

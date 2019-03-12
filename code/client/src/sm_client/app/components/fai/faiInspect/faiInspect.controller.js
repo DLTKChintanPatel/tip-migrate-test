@@ -1,4 +1,4 @@
-// LINT_TAG C11A80A7C6CFDC2288D9C7D2DD6B096A7526938FE8A536CD91CAF2AE546C2E8D
+// LINT_TAG B91D01D40995F66539FB47AC6D77BDC027CCEE5CD4C7836D4315626C72F425FD
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -1050,14 +1050,25 @@ class FaiInspectController extends FaiController {
         } else {
             busUnit = this.domain.currentRecord.businessUnit;
         }
-        openStandardTextFindForm( this, busUnit, "appliesToIpFaiScope" );
+        let copyToAttachmentDTO = {
+            moduleType : this.faiScopeAttachSettings.moduleType,
+            rStatus : "A",
+            businessUnit : this.faiScopeAttachSettings.businessUnit,
+            attachmentGrp : this.faiScopeAttachSettings.attachmentGrp
+        }
+        openStandardTextFindForm( this, busUnit, "appliesToIpFaiScope", copyToAttachmentDTO );
     }
-    standardTextFindFormGridClickOK ( memo ) {
+
+    standardTextFindFormGridClickOK ( memo, attachmentGrp, attachmentGrpUpdated ) {
         angular.element( '#standardTextQuery' ).modal( 'hide' );
         if ( this.domain.currentRecord.faiScope ) {
             this.domain.currentRecord.faiScope = this.domain.currentRecord.faiScope + "\n" + memo;
         } else {
             this.domain.currentRecord.faiScope = memo;
+        }
+        if(attachmentGrpUpdated) {
+            this.faiScopeAttachSettings.attachmentGrp = attachmentGrp;
+            this.saveFaiScopeAttachments(attachmentGrp);
         }
         this.valChanged();
     }
