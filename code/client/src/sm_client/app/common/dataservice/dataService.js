@@ -1,4 +1,4 @@
-// LINT_TAG 5F0114831B0431A93F217C84FD900CA5F924D5D11F9743559D7F71529FB06F4
+// LINT_TAG 88ACBD0E35B6C6F4C51378930B13BD09DBCA1DE6B6D5EE328E3BD8BEE66E27D3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2388,6 +2388,10 @@ class DataService {
 
     saveCaCoForCh(params) {
         return this.doPut('ch/saveChCca', params);
+    }
+
+    saveChClosure(params) {
+        return this.doPut('ch/saveChClosure', params);
     }
 
     saveChEvaluation(params) {

@@ -1,4 +1,4 @@
-// LINT_TAG A3A111DBE85C5B17263D372077EB05A21D4ED421A9DCAEEA28D4368C7D5A0BBB
+// LINT_TAG B4A6C501B9A409211CDAD03816EE57DEA132CF795E407A897C1D31112282FE36
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -19,11 +19,7 @@ class chClosureController extends ComplaintHandlingController {
         this.siState = this.domain.getSiStateData();
         this.parentScope = $scope.$parent.$parent.vm;
         this.standardDispoGridContainer = 'standardDispoGridContainer';
-        this.serialAssignGridContainer = 'serialAssignGridContainer';
-        this.traceGridContainer = 'traceGridContainer';
-        this.assignGridContainer = 'assignGridContainer';
         this.loginIdContainer = 'loginIdContainer';
-        this.serialAssignGridData = [];
         this.location = $location;
         this.scope = {};
         this.chLineItem = {};
@@ -44,11 +40,7 @@ class chClosureController extends ComplaintHandlingController {
             });
         }
         this.defaultContacts = [];
-        this.traceGridData = [];
-        this.assignGridData = [];
         this.chLineItemOrig = {};
-        this.chSerialMasterListBasedOnLetterForAssign = [];
-        this.chSerialMasterListBasedOnLetterForTrace = [];
         this.userAcceptedAllWarnings = false;
 
         this.setIsStatusViewOnly( false );
@@ -78,10 +70,6 @@ class chClosureController extends ComplaintHandlingController {
             //Called from UI config tab of CH Type Setup
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         } );
-
-        $scope.$on( 'CH_MODIFY_KEY_DATA_UPDATED', () => {
-            this.getAllocatedBasedOnLetter();
-        } );
         
         $scope.$on( 'CH_RECORD_SAVE', function () {
             self.saveData();
@@ -105,10 +93,8 @@ class chClosureController extends ComplaintHandlingController {
 
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
-            self.serialAssignGridConfig = self.getSerialAssignGridConfig();
         });
         if( self.vari ) {
-            self.serialAssignGridConfig = self.getSerialAssignGridConfig();
         }
     }
 
@@ -135,7 +121,6 @@ class chClosureController extends ComplaintHandlingController {
         this.initAttachmentBars();
         this.initUISortingOptions();
         this.loadCHClosureData();
-        this.checkIfTaskPlanExist();
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -198,30 +183,6 @@ class chClosureController extends ComplaintHandlingController {
         this.setupAttachBars( this.standardClosureAttachSettings );
     }
 
-    checkIfTaskPlanExist () {
-        if ( !this.isFromChUIConfig && this.chData && ( ( this.chType.activateDis == 'F' && this.chData.chlines ) || ( this.chType.activateDis == 'T' && this.chData.chlinesD ) ) ) {
-            if ( this.chType.activateDispositionManager == 'T' ) {
-                this.isTaskPlanEnable = false;
-            } else {
-                if ( this.chType.activateDis == 'F' ) {
-                    for ( let i = 0;i < this.chData.chlines.length;i++ ) {
-                        if ( this.chData.chlines[i].detailTaskPlanReq == 'T' ) {
-                            this.isTaskPlanEnable = true;
-                            break;
-                        }
-                    }
-                } else {
-                    for ( let i = 0;i < this.chData.chlinesD.length;i++ ) {
-                        if ( this.chData.chlinesD[i].detailTaskPlanReq == 'T' ) {
-                            this.isTaskPlanEnable = true;
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-    }
-
     assignViewDataSources ( generalView, standardView, CHDrawerView ) {
         this.assignUILayoutDataSources( generalView );
         this.assignUILayoutDataSources( standardView );
@@ -244,14 +205,14 @@ class chClosureController extends ComplaintHandlingController {
         ];
         this.generalView = [
             {
-                "id":             "letterAndLine",
+                "id":             "chLetter",
                 "elementType":    "input",
                 "displayLabelID": "LETTER",
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "chLineItem",
-                "bindValue":      "letterAndLine",
+                "bindValue":      "chLetter",
             },
             {
                 "id":             "letterHighest",
@@ -261,29 +222,29 @@ class chClosureController extends ComplaintHandlingController {
                 "isReadOnly":     true,
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "scope",
-                "bindValue":      "highestLine",
+                "bindValue":      "letterHighest",
             },
             {
-                "id":             "loginId",
+                "id":             "whoModified",
                 "elementType":    "mixedcaseinput",
                 "displayLabelID": "REVISED_BY",
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "chLineItem",
-                "bindValue":      "loginid",
+                "bindValue":      "whoModified",
                 "isDrilldown":    true,
                 "drilldownClickEventName": "drilldownRevisedBy"
             },
             {
-                "id":             "ndate",
+                "id":             "dateModified",
                 "elementType":    "input",
                 "displayLabelID": "DATE_REVISED",
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "chLineItem",
-                "bindValue":      "ndate",
+                "bindValue":      "dateModified",
             },
             {
                 "id":             "lineQty",
@@ -297,14 +258,39 @@ class chClosureController extends ComplaintHandlingController {
                 "drawRedBorder":  false
             },
             {
-                "id":                "physicalQty",
-                "elementType":       "number",
-                "displayLabelID":    "PHYSICAL_QUANTITY",
+                "id":                "shipDate",
+                "elementType":       "date",
+                "displayLabelID":    "SHIP_DATE",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "width":             'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName":    "chLineItem",
-                "bindValue":         "physicalQty",
+                "bindValue":         "shipDate",
+                "drawRedBorder":     false,
+                "ngChangeEventName": "dataModified",
+            },
+            {
+                "id":                "trackingNumber",
+                "elementType":       "mixedcaseinput",
+                "displayLabelID":    "TRACKING_NUMBER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "maxlength":         30,
+                "width":             'col-xs-6 col-sm-3 col-md-3',
+                "dataSourceName":    "chLineItem",
+                "bindValue":         "trackingNumber",
+                "drawRedBorder":     false,
+                "ngChangeEventName": "dataModified",
+            },
+            {
+                "id":                "customerNotified",
+                "elementType":       "checkbox",
+                "displayLabelID":    "CUSTOMER_NOTIFIED",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "width":             'col-xs-6 col-sm-3 col-md-3',
+                "dataSourceName":    "chLineItem",
+                "bindValue":         "customerNotified",
                 "drawRedBorder":     false,
                 "ngChangeEventName": "dataModified",
             }
@@ -336,22 +322,17 @@ class chClosureController extends ComplaintHandlingController {
     /** bindDataToScreen binds the Ch Dispsotion information to the UI: Fields, grids and the Ch Dispsotion Objective attachment bar. */
     bindDataToScreen () {
         if ( !this.isFromChUIConfig && this.chRecord ) {
-            if ( this.chRecord.chSerials == 'T' || this.chRecord.chLotControlled == 'T' ) {
-                this.loadSerialAssignGridWithData();
-            }
             this.updateWithChRecord(this.chRecord);
-            if ( this.chData.chlinesCls && this.chData.chlinesCls.length > 0 ) {
+            if ( this.chData.chClosures && this.chData.chClosures.length > 0 ) {
                 this.chLineItem = this.getCHLine( 0 );
                 this.scope.currentNumber = 0;
-                this.scope.highestLine = this.chData.chlinesCls[this.chData.chlinesCls.length - 1].letterAndLine;
-                this.scope.lineNumber = this.chData.chlinesCls[this.chData.chlinesCls.length - 1].lineNumber;
+                this.scope.letterHighest = this.chData.chClosures[this.chData.chClosures.length - 1].chLetter;
                 this.chLineItemOrig = jQuery.extend( true, {}, this.chLineItem );
-                this.getAllocatedBasedOnLetter(this);
                 this.updateViews(this);
             } else {
                 this.chLineItem = {};
-                this.scope.highestLine = 'A1';
-                this.scope.lineNumber = 0;
+                this.scope.currentNumber = -1;
+                this.creatingCH = true;
             }
         }
         // this.formatDate();
@@ -359,9 +340,7 @@ class chClosureController extends ComplaintHandlingController {
     }
 
     enableDisableFields () {
-        this.isChNonTraceable = ( this.chRecord.chSerials == 'F' && this.chRecord.chLotControlled == 'F' );
-        this.lookUpUIElementById.physicalQty.isReadOnly = ( !this.isChNonTraceable || this.getIsStatusViewOnly() );
-
+        this.isChNonTraceable = this.chRecord.chSerials == 'F';
         if ( this.chPwAdmin.allowProcWcl == 'T' && this.chRecord.chStatus == 'WCL' ) {
             this.domain.setProcessEnabled( true );
         }
@@ -385,41 +364,35 @@ class chClosureController extends ComplaintHandlingController {
         let self = this;
         this.processClick = true;
         this.saveData().then( function () {
-            self.validateChlinesData();
+            self.validateChClosureata();
         } );
     }
 
-    validateChlinesData ( continueWithEmptyComments ) {
-        for ( let i = 0; i < this.chData.chlinesCls.length; i++ ) {
-            if ( this.lookUpUIElementById.clsCommentsText.isRequired && this.isNullOrEmpty( this.chData.chlinesCls[i].closeMtsn ) ) {
-                if ( this.chType.mustEnterClosureComment == "P" ) {
-                    this.lookUpUIElementById.clsCommentsText.drawRedBorder = true;
-                    this.warningMessage = this.vari[0].CLS_COMMENTS_REQ + ": " + this.chData.chlinesCls[i].letterAndLine;
-                    angular.element( '#warningMessChClose' ).modal( 'show' );
-                    return false;
-                } else if ( this.chType.mustEnterClosureComment == "M" && !continueWithEmptyComments ) {
-                    this.warningMessage = this.vari[0].CLS_COMMENTS_EMPTY_WARN + ": " + this.chData.chlinesCls[i].letterAndLine + ". ";
-                    angular.element( '#warnOnEmptyComment' ).modal( 'show' );
-                    return false;
-                }
-            }
-            if ( this.getLineQtyFromChlineD( this.chData.chlinesCls[i].letterAndLine ) > this.chData.chlinesCls[i].physicalQty ) {
-                this.lookUpUIElementById.physicalQty.drawRedBorder = true;
-                this.warningMessage = this.vari[0].PHYSICAL_QTY_VALIDATION + ": " + this.chData.chlinesCls[i].letterAndLine;
-                angular.element( '#warningMessChClose' ).modal( 'show' );
-                return false;
-            }
-        }
+    validateChClosureata ( continueWithEmptyComments ) {
+        // for ( let i = 0; i < this.chData.chClosures.length; i++ ) {
+        //     if ( this.lookUpUIElementById.clsCommentsText.isRequired && this.isNullOrEmpty( this.chData.chClosures[i].closeMtsn ) ) {
+        //         if ( this.chType.mustEnterClosureComment == "P" ) {
+        //             this.lookUpUIElementById.clsCommentsText.drawRedBorder = true;
+        //             this.warningMessage = this.vari[0].CLS_COMMENTS_REQ + ": " + this.chData.chClosures[i].letterAndLine;
+        //             angular.element( '#warningMessChClose' ).modal( 'show' );
+        //             return false;
+        //         } else if ( this.chType.mustEnterClosureComment == "M" && !continueWithEmptyComments ) {
+        //             this.warningMessage = this.vari[0].CLS_COMMENTS_EMPTY_WARN + ": " + this.chData.chClosures[i].letterAndLine + ". ";
+        //             angular.element( '#warnOnEmptyComment' ).modal( 'show' );
+        //             return false;
+        //         }
+        //     }
+        // }
         this.processToNextChStatus();
     }
 
     saveData ( cleanup ) {
-        let chLineList = angular.copy( this.chData.chlinesCls );
+        let chLineList = angular.copy( this.chData.chClosures );
         for ( var i = 0; i < chLineList.length; i++ ) {
-            chLineList[i].ndate = this.dateToFrmtDate( chLineList[i].ndate );
+            chLineList[i].shipDate = this.dateToFrmtDate( chLineList[i].shipDate );
         }
         let params = {
-            "chLineClsList": chLineList,
+            "chClosures": chLineList,
             "chsn":          this.chRecord.chsn,
             "businessUnit":  this.userData.businessUnit,
             "loginId":       this.userData.loginId
@@ -441,12 +414,12 @@ class chClosureController extends ComplaintHandlingController {
                     self.warningMessage = self.getVariMessage(message);
                     angular.element( '#warningMessChClose' ).modal( 'show' );
                 } else {
-                    self.chData.chlinesCls = data.chLineClsList;
+                    self.chData.chClosures = data.chClosures;
                     super.chDataWasSaved ();
                     self.dataLoading = true;
-                    self.saveCustomElementsData(self.chLineItem.chLetter, self.chLineItem.lineNumber);
+                    // self.saveCustomElementsData(self.chLineItem.chLetter, self.chLineItem.lineNumber);  //TODO : Uncomment
                     self.chLineItem = self.getCHLine( self.scope.currentNumber );
-                    self.chLineItem.lineQty = self.getLineQtyFromChlineD( self.chLineItem.letterAndLine );
+                    // self.chLineItem.lineQty = self.getLineQtyFromChlineD( self.chLineItem.letterAndLine );
                     self.domain.setChData( self.chData );
                     self.updateWithChRecord(self.chData.chRecord);
                     if ( !self.processClick ) {
@@ -586,53 +559,20 @@ class chClosureController extends ComplaintHandlingController {
         }
     }
 
-    getLineQtyFromChlineD ( letterAndLine ) {
-        let lineQty = 0;
-        if ( this.chData.chlinesD ) {
-            for ( let i = 0; i < this.chData.chlinesD.length; i++ ) {
-                if ( this.chData.chlinesD[i].letterAndLine == letterAndLine ) {
-                    lineQty = this.chData.chlinesD[i].lineQty;
-                    break;
-                }
-            }
-        } else {
-            for ( let i = 0; i < this.chData.chlines.length; i++ ) {
-                if ( ( this.chData.chlines[i].chletter + "1" ) == letterAndLine ) {
-                    lineQty = this.chData.chlines[i].lineQty;
-                    break;
-                }
-            }
-        }
-
-        return lineQty;
-    }
-
-    getCurrentLineIndex ( letterAndLine ) {
-        let index = 0;
-        for ( let i = 0; i < this.chData.chlinesCls.length; i++ ) {
-            if ( this.chData.chlinesCls[i].letterAndLine == letterAndLine ) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
     setActiveRecord ( index ) {
         $log.info( 'setActiveRecord' );
-        if ( !this.isNullOrEmpty( this.chData.chlinesCls ) && index != this.scope.currentNumber && index >= 0 && index < this.chData.chlinesCls.length ) {
+        if ( !this.isNullOrEmpty( this.chData.chClosures ) && index != this.scope.currentNumber && index >= 0 && index < this.chData.chClosures.length ) {
             let self = this;
             // No need to hit the server if nothing changed
             if (this.domain.isChUpdating) {
                 this.saveData().then( function () {
                     self.chLineItem = self.getCHLine( index );
-                    self.loadCustomElementsData(self.chLineItem.chLetter, self.chLineItem.lineNumber);
-                    self.getAllocatedBasedOnLetter(self);
+                    // self.loadCustomElementsData(self.chLineItem.chLetter, self.chLineItem.lineNumber);  //TODO : Uncomment
                     self.updateViews(self);
                 } );
             } else {
                 this.chLineItem = this.getCHLine( index );
-                this.loadCustomElementsData(this.chLineItem.chLetter, this.chLineItem.lineNumber);
-                this.getAllocatedBasedOnLetter(self);
+                // this.loadCustomElementsData(this.chLineItem.chLetter, this.chLineItem.lineNumber);  //TODO : Uncomment
                 this.updateViews(self);
             }
         }
@@ -651,14 +591,14 @@ class chClosureController extends ComplaintHandlingController {
     }
 
     clickLast () {
-        this.setActiveRecord( this.chData.chlinesCls.length - 1 );
+        this.setActiveRecord( this.chData.chClosures.length - 1 );
     }
 
-    clickCachel () {
+    clickCancel () {
         $log.info( 'clickCancel' );
         // let currentIndex = this.getCurrentLineIndex(this.ncLineItem.letterAndLine);
-        this.chLineItem = this.chData.chlinesCls[this.scope.currentNumber] = jQuery.extend( true, {}, this.chLineItemOrig );
-        this.loadCustomElementsData(this.chLineItem.chLetter, this.chLineItem.lineNumber);
+        this.chLineItem = this.chData.chClosures[this.scope.currentNumber] = jQuery.extend( true, {}, this.chLineItemOrig );
+        // this.loadCustomElementsData(this.chLineItem.chLetter, this.chLineItem.lineNumber);      //TODO : Uncomment
         this.updateViews(this);
     }
 
@@ -667,9 +607,9 @@ class chClosureController extends ComplaintHandlingController {
         let result = {};
         this.scope.currentNumber = -1;
         if ( index > -1 ) {
-            if ( this.chData.chlinesCls && this.chData.chlinesCls.length > index ) {
+            if ( this.chData.chClosures && this.chData.chClosures.length > index ) {
                 this.scope.currentNumber = index;
-                result = this.chData.chlinesCls[index];
+                result = this.chData.chClosures[index];
             }
         }
         $log.info("getCHLine: ", result);
@@ -678,10 +618,10 @@ class chClosureController extends ComplaintHandlingController {
 
     updateViews (self) {
         $log.info( 'updateViews chLineItem: ', self.chLineItem );
-        self.chLineItem.lineQty = self.getLineQtyFromChlineD( self.chLineItem.letterAndLine );
+        // self.chLineItem.lineQty = self.getLineQtyFromChlineD( self.chLineItem.letterAndLine );
         let deferred = this.$q.defer();
         self.chLineItemOrig = jQuery.extend( true, {}, self.chLineItem );
-        // this.formatDate();
+        this.formatDate();
         self.clsAttachSettings.attachmentGrp = self.chLineItem.attachmentGrp;
         self.loadMemoTextForLetter(self).then( () => {
             $log.info("assignViewDataSources chLineItem: ", self.chLineItem);
@@ -689,6 +629,13 @@ class chClosureController extends ComplaintHandlingController {
             deferred.resolve();
         });
         return deferred.promise;
+    }
+
+    /** Convert all string date into javascript object to display in UI*/
+    formatDate() {
+        if(this.chLineItem) {
+            this.chLineItem.shipDate = this.chLineItem.shipDate ? this.frmtDateToDate(this.chLineItem.shipDate) : null;
+        }
     }
 
     updateMemosTextForLetter () {
@@ -743,10 +690,10 @@ class chClosureController extends ComplaintHandlingController {
     }
 
     resetMemoTextFlags () {
-        if ( this.chData.chlinesCls ) {
-            for ( let i = 0; i < this.chData.chlinesCls.length; i++ ) {
-                this.chData.chlinesCls[i].isTextRevised = 'F';
-                this.chData.chlinesCls[i].isAttachmentRevised = 'F';
+        if ( this.chData.chClosures ) {
+            for ( let i = 0; i < this.chData.chClosures.length; i++ ) {
+                this.chData.chClosures[i].isTextRevised = 'F';
+                this.chData.chClosures[i].isAttachmentRevised = 'F';
             }
         }
     }
@@ -775,8 +722,8 @@ class chClosureController extends ComplaintHandlingController {
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
         this.defaultUiFields();
-        let loadCustomElementPromise = this.loadCustomElements();
-        Promise.all( [ loadCustomElementPromise ] ).then( () => {
+        // let loadCustomElementPromise = this.loadCustomElements();       //TODO : Uncomment
+        // Promise.all( [ loadCustomElementPromise ] ).then( () => {       //TODO : Uncomment
             let chType = this.chType.typeCode;
             let typeRev = this.chType.typeRev;
             let params = {
@@ -812,7 +759,7 @@ class chClosureController extends ComplaintHandlingController {
                 this.assignViewDataSources( this.generalView, this.standardView, this.CHDrawerView );
                 let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.CHDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
-                if ( this.isNullOrEmpty( this.chData.chlinesD ) && !this.isFromChUIConfig ) {
+                if ( this.isNullOrEmpty( this.chData.chClosures ) && !this.isFromChUIConfig ) {
                     this.setScreenViewOnly();
                     this.isFirstLoad = true;
                 }
@@ -852,13 +799,13 @@ class chClosureController extends ComplaintHandlingController {
                 }
                 if ( this.isFromChUIConfig != true ) {
                     this.enableDisableFields();
-                    this.loadCustomElementsData(this.chLineItem.chLetter, this.chLineItem.lineNumber);
+                    // this.loadCustomElementsData(this.chLineItem.chLetter, this.chLineItem.lineNumber);  //TODO : Uncomment
                 }
     
                 // this.updateViews();
                 this.drawAsterisks();
             } );
-        });
+        // });
     }
 
     openTaskPlanning () {
@@ -932,254 +879,6 @@ class chClosureController extends ComplaintHandlingController {
                 } );
             }
         });
-    }
-
-    allocatedDeallocate () {
-        angular.element( "#allocateDeallocate" ).modal( 'show' );
-        this.traceGridConfig = this.getTraceGridConfig();
-        this.assignGridConfig = this.getAssignGridConfig();
-    }
-
-    closeAllocateDeallocate () {
-        this.saveData();
-    }
-
-    getSerialAssignGridConfig () {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.chClosureService.getSerialAssignGridColumns( this.vari[0] );
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
-            e.component.selectRowsByIndexes( 0 );
-        };
-        gridConfig.paging = {
-            "pageSize": 10
-        };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-            // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
-            //     this.getStandardTextMemo(e.selectedRowsData[0]);
-            // }
-        };
-        gridConfig.export = {
-            "enabled": false
-        };
-        return gridConfig;
-    }
-
-    loadSerialAssignGridWithData () {
-        this.serialAssignGridConfig = this.getSerialAssignGridConfig();
-        this.serialAssignGridData = [];
-    }
-
-    /* Trace grid */
-    getTraceGridConfig () {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.chClosureService.getTraceGridColumns( this.vari[0] );
-        gridConfig.height = 200;
-        gridConfig.scrolling = {
-            "mode": 'infinte'
-        };
-        gridConfig.selection = {
-            "mode": 'multiple'
-        };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClickForTrace', e );
-            this.setDataToGlobalVar( e );
-        };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-            this.setDataToGlobalVar( e );
-            // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
-            //     this.getStandardTextMemo(e.selectedRowsData[0]);
-            // }
-        };
-        gridConfig.export = {
-            "enabled": false
-        };
-        return gridConfig;
-    }
-
-    /* Assign grid */
-    getAssignGridConfig () {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.chClosureService.getAssignGridColumns( this.vari[0] );
-        gridConfig.height = 200;
-        gridConfig.scrolling = {
-            "mode": 'infinte'
-        };
-        gridConfig.selection = {
-            "mode": 'multiple'
-        };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClickForAssign', e );
-            this.setDataToGlobalVar( e );
-        };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-            this.setDataToGlobalVar( e );
-            // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
-            //     this.getStandardTextMemo(e.selectedRowsData[0]);
-            // }
-        };
-        gridConfig.export = {
-            "enabled": false
-        };
-        return gridConfig;
-    }
-
-    setDataToGlobalVar ( e ) {
-        this.moveData = e.component.getSelectedRowsData();
-        this.eventObjFor = e;
-    }
-
-    moveTraceToAssign () {
-        this.insertChSerialCls( this.moveData );
-    }
-
-    moveAssignToTrace () {
-        this.deleteChSerialCls( this.moveData );
-    }
-
-    loadAllocateDeallocateTrace ( chSerialMasterListBasedOnLetterForTrace ) {
-        this.traceGridData = [];
-        if ( chSerialMasterListBasedOnLetterForTrace ) {
-            for ( var i = 0; i < chSerialMasterListBasedOnLetterForTrace.length; i++ ) {
-                let element = {
-                    "chsn":         chSerialMasterListBasedOnLetterForTrace[i].chsn,
-                    "chLetter":     this.chLineItem.chLetter,
-                    "serialNumber": chSerialMasterListBasedOnLetterForTrace[i].sn,
-                    "lotCode":      chSerialMasterListBasedOnLetterForTrace[i].lotCode,
-                    "dateCode":     chSerialMasterListBasedOnLetterForTrace[i].dateCode,
-                    "heatCode":     chSerialMasterListBasedOnLetterForTrace[i].heatCode,
-                    "businessUnit": chSerialMasterListBasedOnLetterForTrace[i].businessUnit,
-                    "quantity":     chSerialMasterListBasedOnLetterForTrace[i].quantity,
-                    "chTransactSn": chSerialMasterListBasedOnLetterForTrace[i].chTransactSn
-                };
-                this.traceGridData.push( element );
-            }
-        }
-    }
-
-    loadAllocateDeallocateAssign ( chSerialMasterListBasedOnLetterForAssign ) {
-        this.assignGridData = [];
-        if ( chSerialMasterListBasedOnLetterForAssign ) {
-            for ( var i = 0; i < chSerialMasterListBasedOnLetterForAssign.length; i++ ) {
-                let element = {
-                    "chsn":         chSerialMasterListBasedOnLetterForAssign[i].chsn,
-                    "chLetter":     this.chLineItem.chLetter,
-                    "serialNumber": chSerialMasterListBasedOnLetterForAssign[i].sn,
-                    "lotCode":      chSerialMasterListBasedOnLetterForAssign[i].lotCode,
-                    "dateCode":     chSerialMasterListBasedOnLetterForAssign[i].dateCode,
-                    "heatCode":     chSerialMasterListBasedOnLetterForAssign[i].heatCode,
-                    "businessUnit": chSerialMasterListBasedOnLetterForAssign[i].businessUnit,
-                    "quantity":     chSerialMasterListBasedOnLetterForAssign[i].quantity,
-                    "chTransactSn": chSerialMasterListBasedOnLetterForAssign[i].chTransactSn
-                };
-                this.assignGridData.push( element );
-            }
-        }
-        this.serialAssignGridData = this.assignGridData;
-    }
-
-    getAllocatedBasedOnLetter (self, notUpdateViews) {
-        if ( self.chRecord.chSerials == 'T' || self.chRecord.chLotControlled == 'T' ) {
-            let params = {
-                "chsn":         self.chRecord.chsn,
-                "businessUnit": self.userData.businessUnit,
-                "chLetter":     self.chLineItem.chLetter,
-                "lineNumber":   self.chLineItem.lineNumber
-            };
-            self.chClosureService.getAllocatedBasedOnLetterForCls( params )
-                .then( data => {
-                    if ( data.message ) {
-
-                    } else {
-                        if ( data.chSerialMasterList || data.chSerialMasterForUnassigned ) {
-                            self.chSerialMasterListBasedOnLetterForAssign = data.chSerialMasterList;
-                            self.chSerialMasterListBasedOnLetterForTrace = data.chSerialMasterForUnassigned;
-                            self.loadAllocateDeallocateAssign( self.chSerialMasterListBasedOnLetterForAssign );
-                            self.loadAllocateDeallocateTrace( self.chSerialMasterListBasedOnLetterForTrace );
-                        }
-                    }
-                    self.updateQuantityBasedOnGrid();
-                    if ( notUpdateViews ) {
-
-                    } else {
-                        self.updateViews(self);
-                    }
-                } );
-        }
-        self.updateViews(self);
-    }
-
-    insertChSerialCls ( moveData ) {
-        let chSerailClsList = [];
-        for ( var i = 0; i < moveData.length; i++ ) {
-            let element = {
-                "chsn":         moveData[i].chsn,
-                "chLetter":     moveData[i].chLetter,
-                "businessUnit": moveData[i].businessUnit,
-                "chTransactSn": moveData[i].chTransactSn,
-                "quantity":     moveData[i].quantity,
-                "lineNumber":   this.chLineItem.lineNumber
-            };
-            chSerailClsList.push( element );
-        }
-        let params = {
-            "chSerialClsList": chSerailClsList
-        };
-        let self = this;
-        this.chClosureService.saveChSerialClsPerLetterPerTracebility( params )
-            .then( data => {
-                if ( data.message ) {
-
-                } else {
-                    self.getAllocatedBasedOnLetter(self, true);
-                    self.moveData = [];
-                }
-            } );
-    }
-
-    deleteChSerialCls ( moveData ) {
-        let chSerailClsList = [];
-        for ( var i = 0; i < moveData.length; i++ ) {
-            let element = {
-                "chsn":         moveData[i].chsn,
-                "chLetter":     moveData[i].chLetter,
-                "businessUnit": moveData[i].businessUnit,
-                "chTransactSn": moveData[i].chTransactSn,
-                "quantity":     moveData[i].quantity,
-            };
-            chSerailClsList.push( element );
-        }
-        let params = {
-            "chSerialClsList": chSerailClsList
-        };
-        let self = this;
-        this.chClosureService.deleteChSerialCls( params )
-            .then( data => {
-                if ( data.message ) {
-
-                } else {
-                    self.getAllocatedBasedOnLetter(self, true);
-                    self.moveData = [];
-                }
-            } );
-    }
-
-    updateQuantityBasedOnGrid () {
-        if ( this.serialAssignGridData && this.serialAssignGridData.length > 0 ) {
-            let quantity = 0;
-            for ( let i = 0; i < this.serialAssignGridData.length; i++ ) {
-                quantity = quantity + this.serialAssignGridData[i].quantity;
-            }
-            this.chLineItem.physicalQty = quantity;
-            this.updateViews(this);
-        }
     }
 
     showStandardClosure () {

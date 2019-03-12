@@ -1,4 +1,4 @@
-// LINT_TAG A1525655F64EB87D71D6E608D3417A129303AE9FB3B6EF114050002A5FA45847
+// LINT_TAG 5D1F6ADFC6F3E8F00CC3108383D81FB6BF1CD1AD91E4D241F802F15A87D11F8B
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -440,7 +440,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 } else {
                     e.component.selectRowsByIndexes(0);
                 }
-                self.keyWordRow = angular.copy(self.dmDocumentToKeywordList[this.selectedRelationIndex]);
+                self.keyWordRow = angular.copy(self.dmDocumentToKeywordList[self.selectedRelationIndex]);
             }
         };
         gridConfig.editing = {

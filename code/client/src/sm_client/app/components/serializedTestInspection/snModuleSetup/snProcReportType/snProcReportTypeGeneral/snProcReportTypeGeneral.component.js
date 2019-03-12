@@ -1,4 +1,4 @@
-// LINT_TAG 65C290CAD8E1A5504E6A45F6E75EF8C9435382E12AFD0ECAC485CE5712BCBC09
+// LINT_TAG 6EB959B7821E7DEFD62AB1C83E9524671F4EEB8681B18B3D2226DBD568590E95
 'use strict';
 import template from './snProcReportTypeGeneral.html!text';
 import controller from './snProcReportTypeGeneral.controller';
