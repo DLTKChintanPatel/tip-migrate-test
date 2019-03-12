@@ -1,4 +1,4 @@
-// LINT_TAG BD51D56F882BCDBFECAE24E9652E1025E46C683CCDD711EFE76E898E1AE9A199
+// LINT_TAG 53A8284FB2D796C52A7E10E659E654F3F6AFF4D1A33E71BAF02532E405B7B092
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.dao.GRepairOrdersDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ModelNumberDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
@@ -99,6 +100,7 @@ import com.tiptech.tipqadatamodel.dto.DefectCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAltItemRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAmCommonCriteriaResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormAssetNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCauseCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionListResponseDTO;
@@ -199,6 +201,7 @@ import com.tiptech.tipqaservices.dto.ComplaintCodeFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintCodeFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.ComplaintFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintFindFormResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormAssetNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDmNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDmTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormDmTypeResponseDTO;
@@ -386,6 +389,9 @@ public class LookupService {
     
     @Autowired
     private AuditDAO auditDAO;
+    
+    @Autowired
+    private GtMasterDAO gtMasterDAO;
     
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
@@ -1124,6 +1130,12 @@ public class LookupService {
         AuditFindFormResponseDTO response = new AuditFindFormResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildBusinessUnits(request.getBusinessUnit());
         response.setAuditList(auditDAO.getAuditListForFindForm(request, businessUnitList));
+        return response;
+    }
+    
+    public FindFormAssetNumberResponseDTO findAssetNumberList(FindFormAssetNumberRequestDTO request) {
+        FindFormAssetNumberResponseDTO response = new FindFormAssetNumberResponseDTO();
+        response.setGtMasterList(gtMasterDAO.findAssetNumberList(request, "A"));
         return response;
     }
 }

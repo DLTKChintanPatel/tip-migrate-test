@@ -1,4 +1,4 @@
-// LINT_TAG 931CC3C099B5B62C4684754FC77FD8B8A2411F0CE53D3A7683B84F0A4D5BD3CA
+// LINT_TAG CDB3E09BFBF24C0C5AE06FAB5025608B59D09C1968F35948A5B34C0387EA399D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormAssetNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInFromSupplierDTO;
@@ -889,4 +890,106 @@ public class GtMasterDAO extends BaseDAO {
         } while (!parentToolNumList.isEmpty());
         return response;
     }
+    
+    public List<GtMaster> findAssetNumberList(FindFormAssetNumberRequestDTO req, String RStatus) {
+        List<GtMaster> response= new ArrayList<>();
+        List<QueryCondition> conditions = new ArrayList<>();
+        if (!StringHelper.isNullorEmpty(req.getToolNum())) {
+            if (req.getToolNum().contains("%") || req.getToolNum().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "toolNum", req.getToolNum()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "toolNum", req.getToolNum()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getToolNumDesc())) {
+            if (req.getToolNumDesc().contains("%") || req.getToolNumDesc().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "toolNumDesc", req.getToolNumDesc()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "toolNumDesc", req.getToolNumDesc()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getGtype())) {
+            if (req.getGtype().contains("%") || req.getGtype().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "gtype", req.getGtype()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "gtype", req.getGtype()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getStockRoom())) {
+            if (req.getStockRoom().contains("%") || req.getStockRoom().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "stockRoom", req.getStockRoom()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "stockRoom", req.getStockRoom()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getPartNumber())) {
+            if (req.getPartNumber().contains("%") || req.getPartNumber().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "partNumber", req.getPartNumber()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", req.getPartNumber()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getCategory())) {
+            if (req.getCategory().contains("%") || req.getCategory().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "category", req.getCategory()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "category", req.getCategory()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getLocation())) {
+            if (req.getLocation().contains("%") || req.getLocation().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "location", req.getLocation()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "location", req.getLocation()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getCalStandard())) {
+            if (req.getCalStandard().contains("%") || req.getCalStandard().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "calStandard", req.getCalStandard()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "calStandard", req.getCalStandard()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getManufacturerSn())) {
+            if (req.getManufacturerSn().contains("%") || req.getManufacturerSn().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "manufacturerSn", req.getManufacturerSn()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "manufacturerSn", req.getManufacturerSn()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getRangeNum())) {
+            if (req.getRangeNum().contains("%") || req.getRangeNum().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "rangeNum", req.getRangeNum()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "rangeNum", req.getRangeNum()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getVnumber())) {
+            if (req.getVnumber().contains("%") || req.getVnumber().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "VNumber", req.getVnumber()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "VNumber", req.getVnumber()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getOwningOrganization())) {
+            if (req.getOwningOrganization().contains("%") || req.getOwningOrganization().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "owningOrganization", req.getOwningOrganization()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "owningOrganization", req.getOwningOrganization()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getToolFamily())) {
+            if (req.getToolFamily().contains("%") || req.getToolFamily().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "toolFamily", req.getToolFamily()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "toolFamily", req.getToolFamily()));
+            }
+        }
+        conditions.add(new QueryCondition(ConditionType.IN, "gtStatusCode", req.getStatusList()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", req.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
+        response = queryList(GtMaster.class, conditions);
+        return response;
+    }
+    
 }

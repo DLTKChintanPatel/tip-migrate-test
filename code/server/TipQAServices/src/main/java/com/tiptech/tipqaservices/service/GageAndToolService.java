@@ -1,4 +1,4 @@
-// LINT_TAG 1220A4708A1436F309261DF8C9B05BBA2B5CA23B6635A8EAF085C65E963EC825
+// LINT_TAG C76BBCC5DDD054CCFF9E61AA79E8E8B98E4880ABC7E70C6B73DCA1D8E41472A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.GtCustTransDAO;
 import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
+import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolUseDAO;
 import com.tiptech.tipqadatamodel.dao.GtTransUseDAO;
@@ -40,6 +41,7 @@ import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.GetAssetStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtAssetTransactionsResponseDTO;
@@ -137,6 +139,9 @@ public class GageAndToolService {
     
     @Autowired
     private MemoService memoService;
+    
+    @Autowired
+    private GtStatusDAO gtStatusDAO;
     
     @Autowired
     private com.tiptech.tipqadatamodel.util.DateUtils dateUtils;
@@ -1157,6 +1162,13 @@ public class GageAndToolService {
         GetTransactionInFromSupplierListResponseDTO response = new GetTransactionInFromSupplierListResponseDTO();
         response.setTransactionList(gtMasterDAO.getTransactionInFromSupplierList(request.getToolNumList(), request.getBusinessUnit(), businessUnitList,
                 request.getGtype(), request.getStockRoom()));
+        return response;
+    }
+    
+    public GetAssetStatusListResponseDTO getAssetStatusList(BaseRequestDTO request) {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GetAssetStatusListResponseDTO response = new GetAssetStatusListResponseDTO();
+        response.setStatusList(gtStatusDAO.getAssetStatusList(businessUnitList, "A"));
         return response;
     }
 }

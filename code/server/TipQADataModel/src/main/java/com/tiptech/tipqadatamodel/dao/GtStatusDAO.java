@@ -1,3 +1,4 @@
+// LINT_TAG C8EC9673FE4E422448BEE94BE442B69C1ACC5AFF640F6DF4D351DF372F450F57
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GtStatus;
 import com.tiptech.tipqadatamodel.dto.AssetStatusRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -127,5 +129,12 @@ public class GtStatusDAO extends BaseDAO {
             session.close();
             throw e;
         }
+    }
+    
+    public List<GtStatus> getAssetStatusList(List<String> businessUnitList, String RStatus) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
+        return queryList(GtStatus.class, conditions);
     }
 }
