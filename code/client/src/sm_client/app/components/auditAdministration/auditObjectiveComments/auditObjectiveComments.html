@@ -18,19 +18,19 @@
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
                 &nbsp;
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(vm.recordChanged == true || vm.domain.readOnly)"
+                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(vm.domain.recordChanged == true || vm.domain.readOnly)"
                     ng-click="vm.addObjectiveComment()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(vm.objectIsEmpty(vm.domain.currentAOCRecord) || vm.recordChanged == true  || vm.domain.readOnly || vm.domain.noDelete)"
+                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(vm.objectIsEmpty(vm.domain.currentAOCRecord) || vm.domain.recordChanged == true  || vm.domain.readOnly || vm.domain.notCurBU)"
                     ng-click="vm.deleteObjectiveComment()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.recordChanged == false || vm.domain.readOnly"
+                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.recordChanged == false || vm.domain.readOnly"
                     ng-click="vm.saveObjectiveComment()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.recordChanged == false || vm.domain.readOnly"
+                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.domain.recordChanged == false || vm.domain.readOnly"
                     ng-click="vm.cancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>

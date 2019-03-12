@@ -1,4 +1,4 @@
-// LINT_TAG ED00C567648875491C5F3DA347306EE01447297BA96916AF847A29EA8E977551
+// LINT_TAG 61014FCC112F94429B29812E87714C9D1C1086C8D9E3707A16B13D73CB03B51A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1537,6 +1537,10 @@ class DataService {
 
     findMemoTextListAM(params) {
         return this.doPut('audit/amObjectiveComments', params);
+    }
+
+    saveAmObjectiveComment(params) {
+        return this.doPut('audit/saveAmObjectiveComment', params);
     }
 
     getLocationCodeList(params) {

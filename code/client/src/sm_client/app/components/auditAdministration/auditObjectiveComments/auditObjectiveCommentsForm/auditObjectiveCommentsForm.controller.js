@@ -1,4 +1,4 @@
-// LINT_TAG 1E07D61A0167679DFE03105D40605ED054164717ECB9DD5675AA21054155B6EB
+// LINT_TAG DAEEBF1F721D057B1001EA6A544D03ECBC631307E45FCFC82340BD87A5212349
 'use strict';
 import $log from 'hlog';
 import AuditObjectiveCommentsController from '../auditObjectiveComments.controller';
@@ -30,6 +30,9 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
         $scope.$on('AOC_RECORD_CANCEL', function (event, arg) {
             self.changeCancel();
         });
+
+        this.getMemo();
+        
         
     }
 
@@ -41,29 +44,62 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
             params.mtsn = this.domain.currentAOCRecord.objCommentMtsn;
             params.businessUnit = this.userData.businessUnit;
 
-            this.auditObjectiveCommentsFormService.getMemoText().then( data => {
-                self.domain.currentAOCRecord.commentChanged = false;
-                self.domain.currentAOCRecord.memoText = data.memoHtml;
+            let self = this;
+            this.auditObjectiveCommentsFormService.getMemoText(params).then( data => {
+                $log.info("getMemoText result: ", data);
+                if(data.message) {
+                    let warningMessage = self.getVariMessage(data.message);
+                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    self.domain.currentAOCRecord.commentChanged = false;
+                    self.domain.currentAOCRecord.memoText = data.memoHtml;
+                }
             });
         }
+        
+    }
+
+    validateRecord() {
+        let result = false;
+        if(this.domain.currentAOCRecord) {
+            let rec = this.domain.currentAOCRecord;
+            if(rec.businessUnit && rec.shortDesc && rec.businessUnit == this.userData.businessUnit) {
+                result = true;
+            }
+            if(!rec.shortDesc) {
+                let warningMessage = this.vari[0].PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        }
+        return result;
     }
 
     saveRecord() {
-        let params = angular.copy(this.domain.currentAOCRecord);
-        let isNew = (params.amObjCommentsPk ? false : true);
-        let self = this;
-        this.auditObjectiveCommentsFormService.saveComment().then( data => {
-            self.domain.recordChanged = false;
+        if(this.validateRecord()) {
+            let params = angular.copy(this.domain.currentAOCRecord);
+            let isNew = (params.amObjCommentsPk ? false : true);
+            let self = this;
+            this.auditObjectiveCommentsFormService.saveObjComment(params).then( data => {
+                $log.info("saveObjComment result: ", data);
+                if(data.message) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    self.domain.recordChanged = false;
 
-            self.domain.origAOCRecord = data.record;
-            self.domain.currentAOCRecord = angular.copy(self.domain.origAOCRecord);
-            
-            if(isNew) {
-                self.domain.currentRecordIndex = self.domain.aocListGridData.push(self.domain.origAOCRecord) - 1;
-            } else {
-                self.domain.aocListGridData[self.domain.currentRecordIndex] = self.domain.origAOCRecord;
-            }
-        });
+                    self.domain.origAOCRecord = data.record;
+                    self.domain.currentAOCRecord = angular.copy(self.domain.origAOCRecord);
+                    
+                    if(isNew) {
+                        self.domain.currentRecordIndex = self.domain.aocListGridData.push(self.domain.origAOCRecord) - 1;
+                    } else {
+                        self.domain.aocListGridData[self.domain.currentRecordIndex] = self.domain.origAOCRecord;
+                    }
+                }
+            });
+        } else {
+
+        }
     }
 
     deleteRecord() {
@@ -98,21 +134,6 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
             self.domain.currentAOCRecord = angular.copy(self.domain.origAOCRecord);
             self.getMemo();
         });
-    }
-
-    markChanged(commentChanged) {
-        this.domain.recordChanged = true;
-        if(commentChanged) {
-            this.domain.currentAOCRecord.commentChanged = true;
-        }
-    }
-
-    createNewComment() {
-        this.domain.currentAOCRecord = {};
-        this.domain.currentAOCRecord.whoModified = this.userData.loginId;
-        this.domain.currentAOCRecord.dateModified = new Date();
-        this.domain.currentAOCRecord.businessUnit = this.userData.businessUnit;
-        this.markChanged(false);
     }
 
     changeCancel() {

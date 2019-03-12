@@ -1,4 +1,4 @@
-// LINT_TAG E71F600DF619CCF166BC7F1C35EE64B3A7C786D51AA9F7D19E972D174A62DAB8
+// LINT_TAG 93E4767BC773E1D1E0F52422880AF8C2DF40A62FEC040C0E38DA35C3E4040BB6
 'use strict';
 import $log from 'hlog';
 import AuditObjectiveCommentsController from '../auditObjectiveComments.controller';
@@ -26,9 +26,11 @@ class AuditObjectiveCommentsListController extends AuditObjectiveCommentsControl
         $scope.$on('AOC_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
         });
+
     }
 
     getGridConfig() {
+        var self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.auditObjectiveCommentsListService.getAOCListGridColumns(this.vari[0]);
         gridConfig.paging = {
@@ -46,49 +48,44 @@ class AuditObjectiveCommentsListController extends AuditObjectiveCommentsControl
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
             $log.info('onContentReady', e);
-            let dataGrid = getGridInstance(this.aocListGridContainer);
+            let dataGrid = getGridInstance(self.aocListGridContainer);
             let filter = dataGrid.getCombinedFilter();
             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             if (filter) {
-                this.domain.currentAOCRecord = {}
+                self.domain.currentAOCRecord = {}
             }
-            if (!this.isEmpty(this.domain.currentAOCRecord)) {
-                this.changeSelectedRow();
+            if (!self.isEmpty(self.domain.currentAOCRecord)) {
+                self.changeSelectedRow();
             } else {
                 e.component.selectRowsByIndexes(0);
-                this.domain.setCurrentAOC(e.component.getSelectedRowsData()[0])
+                self.domain.setCurrentAOC(e.component.getSelectedRowsData()[0], self.userData.businessUnit)
             }
-            this.mapSource.filter(filter ? filter : null);
-            this.mapSource.sort(sortOptions ? sortOptions : null);
-            this.domain.aocMapList = this.mapSource.store()._array;
+            self.mapSource.filter(filter ? filter : null);
+            self.mapSource.sort(sortOptions ? sortOptions : null);
+            self.domain.aocMapList = self.mapSource.store()._array;
             // dataGrid.filter(filter);
-            let self_ = this
             if (filter || sortOptions) {
                 this.mapSource.load()
                     .done(function (items) {
                         $log.info('My filtered datasource', items);
 
-                        self_.domain.aocMapList = items;
+                        self.domain.aocMapList = items;
                     });
             }
 
         }
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            this.domain.setCurrentAOC(e.selectedRowsData[0]);
-            this.changeSelectedRow();
+            self.domain.setCurrentAOC(e.selectedRowsData[0], self.userData.businessUnit);
+            self.changeSelectedRow();
         }
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
-                this.changeState();
+                self.changeState();
             }
         }
         return gridConfig;
-    }
-
-    changeState() {
-        this.$state.go('app.auditobjectivecomments.auditobjectivecommentsform');
     }
 
     changeSelectedRow() {
@@ -108,9 +105,22 @@ class AuditObjectiveCommentsListController extends AuditObjectiveCommentsControl
     runQuery() {
         let params = {};
         params.businessUnit = this.userData.businessUnit;
-        params.descQuery = this.domain.descQuery;
+        params.description = this.domain.descQuery;
         params.rStatus = this.domain.activeQuery ? 'A' : 'I';
-        $log.info("TODO: runQuery");
+        
+        this.auditObjectiveCommentsListService.getObjectiveComments(params).then( data => {
+            $log.info("getObjectiveComments results: ", data);
+            if(data.message) {
+                let warningMessage = this.getVariMessage(data.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.aocListGridData = data.objectiveComments;
+                if(data.maxExceeded) {
+                    let warningMessage = this.vari[0].RESULT_EXCEEDED_MAX_RECORD_COUNT;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            }
+        });
     }
 
 }
