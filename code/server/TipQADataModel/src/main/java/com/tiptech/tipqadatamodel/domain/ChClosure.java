@@ -1,8 +1,12 @@
-// LINT_TAG EF007FDD647CFD40FAF03BFB9926CD8D335BF2BBC19668CFA4AAAF01CABCC183
+// LINT_TAG B6E9FC9D84206F46F7346A257F759AF5BA7E7D0FBBE19FD61CF34E14FFDBCE14
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -17,6 +21,8 @@ public class ChClosure  extends DomainBase {
      private String businessUnit;
      private Long closeMtsn;
      private String whoModified;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private long attachmentGrp;
      private String popupComplete;
@@ -28,6 +34,8 @@ public class ChClosure  extends DomainBase {
      private BigDecimal lineQty;
      private Long chLetterOrd;
      private String isLetterDeleted;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date shipDate;
      private String trackingNumber;
      private String customerNotified;

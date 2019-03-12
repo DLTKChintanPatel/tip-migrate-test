@@ -1,4 +1,4 @@
-// LINT_TAG 8771FBCB215DF5F2EECA9A65C0EF4FA06255D440AEFA9DAA25CE6133766DCA18
+// LINT_TAG 6B9FE7317896D88952B2D39677B3B948379B028652CC764A03DF3F1B984A50F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -256,19 +256,6 @@ public class ComplaintHandlingDAO extends BaseDAO {
         );
         List<ChCca> chCauseCorrectiveActions = session.createQuery(criteria).getResultList();
         return chCauseCorrectiveActions;
-    }
-    
-    public List<ChClosure> getChClosure(long chsn, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<ChClosure> criteria = builder.createQuery(ChClosure.class);
-        Root<ChClosure> root = criteria.from(ChClosure.class);
-        criteria.select(root).where(
-                builder.equal(root.get("chsn"), chsn),
-                builder.equal(root.get("businessUnit"), businessUnit)
-        );
-        List<ChClosure> chClosures = session.createQuery(criteria).getResultList();
-        return chClosures;
     }
     
     public List<ChAppr> getChApprovals(long chsn, String businessUnit) {
@@ -1384,6 +1371,16 @@ public class ComplaintHandlingDAO extends BaseDAO {
         cr.add(Restrictions.eq("chLetter", chLetter));
         ChCca chCca = (ChCca)cr.uniqueResult();
         return chCca;
+    }
+    
+    public ChClosure getChClosureLetter(long chsn, String businessUnit, String chLetter) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(ChClosure.class);
+        cr.add(Restrictions.eq("chsn", chsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("chLetter", chLetter));
+        ChClosure chClosure = (ChClosure)cr.uniqueResult();
+        return chClosure;
     }
     
     public List<ChStandardLetter> getChLetterTypeList(List<String> businessUnits){
