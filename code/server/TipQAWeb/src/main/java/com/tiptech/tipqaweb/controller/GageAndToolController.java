@@ -1,4 +1,4 @@
-// LINT_TAG A749243A7B106C9481CF0A0DC48911AF88ABEA926B70AD7A3516E8CBFB06C576
+// LINT_TAG D7A2FF2720B3E288DE420F4716A9880B11F2D3214784DEF259800423C6CBCF43
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,9 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.GetAssetStatusListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtAssetTransactionsResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
@@ -180,6 +183,38 @@ public class GageAndToolController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveGtTransactionInTransferInResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/getTransactionInFromSupplierList", method = RequestMethod.PUT)
+    public GetTransactionInFromSupplierListResponseDTO getTransactionInFromSupplierList(@RequestBody GetTransactionInFromSupplierListRequestDTO request) {
+        GetTransactionInFromSupplierListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getTransactionInFromSupplierList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetTransactionInFromSupplierListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/getAssetStatusList", method = RequestMethod.PUT)
+    public GetAssetStatusListResponseDTO getAssetStatusList(@RequestBody BaseRequestDTO request) {
+        GetAssetStatusListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getAssetStatusList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetAssetStatusListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
