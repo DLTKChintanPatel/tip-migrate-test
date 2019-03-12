@@ -1,4 +1,4 @@
-// LINT_TAG E03BA1907EB693A9FC40F8F60CCE569676624D5398AB84D0D4702666C2E49708
+// LINT_TAG DAC4E929A3CF87EF09F1BC52223A9CEEB59F8BA02E1F9BBE9F8F25BE68774245
 'use strict';
 import $log from 'hlog';
 
@@ -287,17 +287,17 @@ class dmTaskPlanService {
         let columns = [
             {            
                 alignment: 'center',
-                dataField: 'dmTaskPlanTemplateUpper.templateName',
+                dataField: 'gtaskPlanTemplateUpper.templateName',
                 caption: lang.TASK_PLAN_TEMPLATES_NAME
             }, 
             {
                 alignment: 'center',
-                dataField: 'dmTaskPlanTemplateUpper.templateDesc',
+                dataField: 'gtaskPlanTemplateUpper.templateDesc',
                 caption: lang.TASK_PLAN_DESCRIPTION
             },
             {
                 alignment: 'center',
-                dataField: 'dmTaskPlanTemplateUpper.businessUnit',
+                dataField: 'gtaskPlanTemplateUpper.businessUnit',
                 caption: lang.BUSINESS_UNIT
             } 
         ];
