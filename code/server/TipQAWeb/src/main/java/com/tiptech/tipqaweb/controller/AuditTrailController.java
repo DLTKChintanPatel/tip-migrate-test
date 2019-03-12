@@ -32,7 +32,7 @@ public class AuditTrailController {
     AuditTrailResponseDTO getAuditTrail(@RequestBody AuditTrailRequestDTO req) {
         AuditTrailResponseDTO response = null;
         try {
-            response = auditTrailService.getAuditTrailRecords(req.getModuleSn(), req.getModuleName(), req.getBusinessUnit());
+            response = auditTrailService.getAuditTrailRecords(req.getModuleParam(), req.getModuleName(), req.getBusinessUnit());
         } catch (Exception e) {
             response = new AuditTrailResponseDTO();
             logger.error(e.getMessage(), e);
