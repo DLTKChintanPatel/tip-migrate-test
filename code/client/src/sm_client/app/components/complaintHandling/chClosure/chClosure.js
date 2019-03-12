@@ -1,4 +1,4 @@
-// LINT_TAG 23D6FB5E08E4F079EB9AB883FB88FF6E1DD3DDD34736E5F9FBE12EE4512E250B
+// LINT_TAG 950511B15ADC8E4DCAF1E187DB47B424C1FC04A4E471491A3A6DF59EFCDCDCB6
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -11,9 +11,11 @@ import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import chClosureService from './chClosure.svc';
 import chClosureComponent from './chClosure.component';
+import StandardTextFindForm from '../../common/standardTextFindForm/standardTextFindForm';
+
 
 let chClosure = angular.module('chclosure', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'zoommemoform', 'infodrilldownform'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'zoommemoform', 'infodrilldownform', 'standardtextfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
