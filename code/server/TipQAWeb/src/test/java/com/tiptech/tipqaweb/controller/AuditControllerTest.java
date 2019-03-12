@@ -1,4 +1,4 @@
-// LINT_TAG 9C175E4DE23294690B0A85C11799ABAF4633FFDCBD12EC21B63812A85F35434B
+// LINT_TAG 99E3657B38E7C9BDE2A3F1D9C744936EEBC087E558EFD8A610EDA173423F5FFE
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.AmPwadmin;
@@ -55,8 +55,8 @@ import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
-import com.tiptech.tipqaservices.dto.amObjectiveCommentsRequestDTO;
-import com.tiptech.tipqaservices.dto.amObjectiveCommentsResponseDTO;
+import com.tiptech.tipqaservices.dto.AmObjectiveCommentsRequestDTO;
+import com.tiptech.tipqaservices.dto.AmObjectiveCommentsResponseDTO;
 
 import java.util.List;
 import javax.servlet.http.HttpServletRequest;
@@ -722,11 +722,11 @@ public class AuditControllerTest {
     public void testGetObjectiveComments() {
         try {
             //Arrange
-            amObjectiveCommentsRequestDTO req = null;
+            AmObjectiveCommentsRequestDTO req = null;
             AuditController instance = new AuditController();
-            amObjectiveCommentsResponseDTO expResult = null;
+            AmObjectiveCommentsResponseDTO expResult = null;
             //Act
-            amObjectiveCommentsResponseDTO result = instance.getObjectiveComments(req);
+            AmObjectiveCommentsResponseDTO result = instance.getObjectiveComments(req);
             //Assert
             assertEquals(expResult, result);
             System.out.println(testGetObjectiveComments + nullRequest + testPassed);
@@ -1679,11 +1679,11 @@ public class AuditControllerTest {
     public void testGetObjectiveComments_EmptyRequest() {
         try {
             //Arrange
-            amObjectiveCommentsRequestDTO req = new amObjectiveCommentsRequestDTO();
+            AmObjectiveCommentsRequestDTO req = new AmObjectiveCommentsRequestDTO();
             AuditController instance = new AuditController();
 
             //Act
-            amObjectiveCommentsResponseDTO result = instance.getObjectiveComments(req);
+            AmObjectiveCommentsResponseDTO result = instance.getObjectiveComments(req);
 
             resultValue = result.getMessage();
 
