@@ -1,4 +1,4 @@
-// LINT_TAG BF3702A00DE50873D228B5FC43E018287760AC8ECC4692F12BE1A7D840EBACAF
+// LINT_TAG 62B47C51E06DFBADD16B9CA941F5C8CE33AD97CA9D06901BC19F0102F653D6E9
 'use strict';
 import $log from 'hlog';
 
@@ -23,10 +23,22 @@ class AuditObjectiveCommentsDomain {
         $log.info('AuditObjectiveCommentsDomain', AP.get(this));
     }
 
-    setCurrentAOC(rec) {
+    setCurrentAOC(rec, curBU) {
         this.origAOCRecord = rec;
         this.currentAOCRecord = angular.copy(rec);
+        if(this.currentAOCRecord) {
+            this.notCurBU = (this.currentAOCRecord.businessUnit != curBU);
+        }
     }
+
+    markChanged(commentChanged) {
+        this.recordChanged = true;
+        if(commentChanged) {
+            this.currentAOCRecord.commentChanged = true;
+        }
+    }
+
+    
 
     static factory() {
         return new AuditObjectiveCommentsDomain();

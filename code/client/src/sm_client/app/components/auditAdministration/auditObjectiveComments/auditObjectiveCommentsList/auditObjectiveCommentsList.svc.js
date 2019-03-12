@@ -1,4 +1,4 @@
-// LINT_TAG CF7CFA56A22E8F15ADAFB417BCA3225E0730666AF0E6701795329F2D55F003FA
+// LINT_TAG 13FB3D51F2A8585DCDAB3980174249195977BC42744660F4DAFB5B389E685A62
 'use strict';
 import $log from 'hlog';
 
@@ -6,6 +6,10 @@ class AuditObjectiveCommentsListService
 {
     constructor (dataService) {
         this.dataService = dataService;
+    }
+
+    getObjectiveComments ( request ) {
+        return this.dataService.findMemoTextListAM( request ).then( result => result.data );
     }
 
     getAOCListGridColumns(lang) {

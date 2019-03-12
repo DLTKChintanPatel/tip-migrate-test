@@ -1539,6 +1539,10 @@ class DataService {
         return this.doPut('audit/amObjectiveComments', params);
     }
 
+    saveAmObjectiveComment(params) {
+        return this.doPut('audit/saveAmObjectiveComment', params);
+    }
+
     getLocationCodeList(params) {
         return this.doPut('find/getLocationCodesBasedOnModule', params);
     }
