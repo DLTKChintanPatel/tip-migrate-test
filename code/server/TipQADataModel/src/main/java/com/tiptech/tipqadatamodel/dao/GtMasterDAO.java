@@ -1,4 +1,4 @@
-// LINT_TAG 657DE927203193A316D43F055668B6B458F9DBAE56071160BEB2A826CF33239C
+// LINT_TAG 9B651A24A4A4467D9B8DE64023F11175F81A3980BA00749177EF56FBBCDF1E6D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +9,10 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormAssetNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionInFromSupplierDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.interfaces.GtMasterIF;
@@ -794,4 +796,200 @@ public class GtMasterDAO extends BaseDAO {
             throw e;
         }
     }
+    
+    public List<GtTransactionInFromSupplierDTO> getTransactionInFromSupplierList(List<String> toolNumList, String businessUnit, List<String> businessUnitList,
+            String gtype, String stockRoom) {
+        List<GtTransactionInFromSupplierDTO> response = new ArrayList<>();
+        List<String> allToolNumList = new ArrayList<>();
+        List<String> parentToolNumList = new ArrayList<>();
+        boolean firstLoop = true;
+        do {
+            StringBuilder sql = new StringBuilder(3000);
+            sql.append(" SELECT GT_MASTER.TOOL_NUM, ");
+            sql.append("        GT_MASTER.TOOL_NUM_DESC, ");
+            sql.append("        GT_MASTER.TEST_STATION_NUM, ");
+            sql.append("        GT_VEND_USE.OUT_LOCATION, ");
+            sql.append("        GT_MASTER.V_NUMBER, ");
+            sql.append("        G_VENDOR.V_NAME, ");
+            sql.append("        GT_MASTER.SITE_CODE, ");
+            sql.append("        GT_VEND_USE.SHIPPER_NUMBER, ");
+            sql.append("        GT_VEND_USE.SHIPPER_DATE, ");
+            sql.append("        GT_MASTER.PART_NUMBER, ");
+            sql.append("        G_ITEM_MASTER.PART_DESC, ");
+            sql.append("        GT_MASTER.PART_REVISION, ");
+            sql.append("        GT_MASTER.LAST_CAL_DATE, ");
+            sql.append("        GT_MASTER.PO_NUMBER, ");
+            sql.append("        GT_MASTER.LINE_NUMBER, ");
+            sql.append("        GT_MASTER.DUE_DATE, ");
+            sql.append("        GT_VEND_USE.OUT_DATE, ");
+            sql.append("        GT_VEND_USE.OUT_STOCK_ROOM, ");
+            sql.append("        GT_MASTER.CONTRACT_AUTH_DOC, ");
+            sql.append("        GT_MASTER.GT_STATUS_CODE, ");
+            sql.append("        GT_MASTER.CALIBRATION_COST, ");
+            sql.append("        GT_MASTER.CERTIFICATE_NUM, ");
+            sql.append("        GT_VEND_USE.SUPPLIER_AUTH_DOC, ");
+            sql.append("        GT_VEND_USE.SUPPLIER_AUTH_DATE, ");
+            sql.append("        GT_MASTER.CAL_DUE_DATE, ");
+            sql.append("        GT_VEND_USE.IN_DATE_COMPLETED, ");
+            sql.append("        GT_MASTER.LOCATION, ");
+            sql.append("        GT_MASTER.GT_MASTER_PK, ");
+            sql.append("        GT_MASTER.STOCK_ROOM, ");
+            sql.append("        GT_MASTER.GTYPE, ");
+            sql.append("        GT_MASTER.FREQUENCY, ");
+            sql.append("        GT_MASTER.FREQUENCY_TYPE, ");
+            sql.append("        GT_VEND_USE.GT_VEND_USE_PK, ");
+            sql.append("        (SELECT Count(*) ");
+            sql.append("         FROM   GT_PREVENT_MAINTENANCE ");
+            sql.append("         WHERE  TOOL_NUM = GT_MASTER.TOOL_NUM ");
+            sql.append("                AND PM_TYPE = 'Interval' ");
+            sql.append("                AND BUSINESS_UNIT = :businessUnit ) AS INTERVAL_COUNT, ");
+            sql.append("        GT_MASTER.BUSINESS_UNIT ");
+            sql.append(" FROM   GT_MASTER ");
+            sql.append("        LEFT JOIN GT_VEND_USE ");
+            sql.append("               ON ( GT_MASTER.TOOL_NUM = GT_VEND_USE.TOOL_NUM ) ");
+            sql.append("                  AND ( GT_MASTER.BUSINESS_UNIT = GT_VEND_USE.BUSINESS_UNIT ) ");
+            sql.append("        LEFT JOIN G_VENDOR ");
+            sql.append("               ON ( GT_MASTER.V_NUMBER = G_VENDOR.V_NUMBER ");
+            sql.append("                    AND G_VENDOR.BUSINESS_UNIT IN :businessUnitList ) ");
+            sql.append("        LEFT JOIN G_ITEM_MASTER ");
+            sql.append("               ON ( GT_MASTER.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
+            sql.append("                    AND G_ITEM_MASTER.BUSINESS_UNIT IN :businessUnitList ) ");
+            sql.append(" WHERE  ( GT_VEND_USE.GTYPE = :gtype ) ");
+            sql.append("        AND ( GT_VEND_USE.OUT_STOCK_ROOM = :stockRoom ) ");
+            sql.append("        AND GT_VEND_USE.BUSINESS_UNIT = :businessUnit ");
+            sql.append("        AND ( GT_VEND_USE.TOOL_NUM_STATUS = 'O' ) ");
+            sql.append("        AND GT_MASTER.R_STATUS = 'A' ");
+            sql.append("        AND GT_MASTER.GT_STATUS_CODE = 'OS' ");
+            if (firstLoop) {
+                sql.append(" AND GT_MASTER.TOOL_NUM IN :toolNumList ");
+            } else {
+                sql.append(" AND GT_MASTER.TEST_STATION_NUM IN :parentToolNumList ");
+                sql.append(" AND GT_MASTER.TOOL_NUM NOT IN :allToolNumList ");
+            }
+            Session session = sessionFactory.getCurrentSession();
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameter("gtype", gtype);
+            query.setParameter("businessUnit", businessUnit);
+            query.setParameter("stockRoom", stockRoom);
+            query.setParameterList("businessUnitList", businessUnitList);
+            if (firstLoop) {
+                query.setParameterList("toolNumList", toolNumList);
+            } else {
+                query.setParameterList("parentToolNumList", parentToolNumList);
+                query.setParameterList("allToolNumList", allToolNumList);
+            }
+            firstLoop = false;
+            List<Object[]> queryList = query.list();
+            parentToolNumList.clear();
+            queryList.forEach((element) -> {
+                GtTransactionInFromSupplierDTO record = new GtTransactionInFromSupplierDTO(element);
+                response.add(record);
+                allToolNumList.add(record.getToolNum());
+                parentToolNumList.add(record.getToolNum());
+            });
+        } while (!parentToolNumList.isEmpty());
+        return response;
+    }
+    
+    public List<GtMaster> findAssetNumberList(FindFormAssetNumberRequestDTO req, String RStatus) {
+        List<GtMaster> response= new ArrayList<>();
+        List<QueryCondition> conditions = new ArrayList<>();
+        if (!StringHelper.isNullorEmpty(req.getToolNum())) {
+            if (req.getToolNum().contains("%") || req.getToolNum().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "toolNum", req.getToolNum()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "toolNum", req.getToolNum()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getToolNumDesc())) {
+            if (req.getToolNumDesc().contains("%") || req.getToolNumDesc().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "toolNumDesc", req.getToolNumDesc()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "toolNumDesc", req.getToolNumDesc()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getGtype())) {
+            if (req.getGtype().contains("%") || req.getGtype().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "gtype", req.getGtype()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "gtype", req.getGtype()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getStockRoom())) {
+            if (req.getStockRoom().contains("%") || req.getStockRoom().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "stockRoom", req.getStockRoom()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "stockRoom", req.getStockRoom()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getPartNumber())) {
+            if (req.getPartNumber().contains("%") || req.getPartNumber().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "partNumber", req.getPartNumber()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", req.getPartNumber()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getCategory())) {
+            if (req.getCategory().contains("%") || req.getCategory().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "category", req.getCategory()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "category", req.getCategory()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getLocation())) {
+            if (req.getLocation().contains("%") || req.getLocation().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "location", req.getLocation()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "location", req.getLocation()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getCalStandard())) {
+            if (req.getCalStandard().contains("%") || req.getCalStandard().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "calStandard", req.getCalStandard()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "calStandard", req.getCalStandard()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getManufacturerSn())) {
+            if (req.getManufacturerSn().contains("%") || req.getManufacturerSn().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "manufacturerSn", req.getManufacturerSn()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "manufacturerSn", req.getManufacturerSn()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getRangeNum())) {
+            if (req.getRangeNum().contains("%") || req.getRangeNum().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "rangeNum", req.getRangeNum()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "rangeNum", req.getRangeNum()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getVnumber())) {
+            if (req.getVnumber().contains("%") || req.getVnumber().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "VNumber", req.getVnumber()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "VNumber", req.getVnumber()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getOwningOrganization())) {
+            if (req.getOwningOrganization().contains("%") || req.getOwningOrganization().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "owningOrganization", req.getOwningOrganization()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "owningOrganization", req.getOwningOrganization()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getToolFamily())) {
+            if (req.getToolFamily().contains("%") || req.getToolFamily().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "toolFamily", req.getToolFamily()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "toolFamily", req.getToolFamily()));
+            }
+        }
+        conditions.add(new QueryCondition(ConditionType.IN, "gtStatusCode", req.getStatusList()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", req.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
+        response = queryList(GtMaster.class, conditions);
+        return response;
+    }
+    
 }

@@ -1,4 +1,4 @@
-// LINT_TAG DF46A7559085973467D73B2268B6A5A3934E189FD4474CC849DAFAE79FD30B37
+// LINT_TAG 313C0B5FD9FF0447FA7816EA58D37C78B40A95D8F9DF7C4F399416E0F2754257
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.GtCustTransDAO;
 import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
+import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolUseDAO;
 import com.tiptech.tipqadatamodel.dao.GtTransUseDAO;
@@ -44,6 +45,9 @@ import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.GetAssetStatusListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtAssetTransactionsResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
@@ -140,6 +144,9 @@ public class GageAndToolService {
     
     @Autowired
     private MemoService memoService;
+    
+    @Autowired
+    private GtStatusDAO gtStatusDAO;
     
     @Autowired
     private com.tiptech.tipqadatamodel.util.DateUtils dateUtils;
@@ -1199,6 +1206,21 @@ public class GageAndToolService {
             response.setMessage("ENTER_VALID_WORK_ORDER");
         }
         
+        return response;
+    }
+    
+    public GetTransactionInFromSupplierListResponseDTO getTransactionInFromSupplierList(GetTransactionInFromSupplierListRequestDTO request) {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GetTransactionInFromSupplierListResponseDTO response = new GetTransactionInFromSupplierListResponseDTO();
+        response.setTransactionList(gtMasterDAO.getTransactionInFromSupplierList(request.getToolNumList(), request.getBusinessUnit(), businessUnitList,
+                request.getGtype(), request.getStockRoom()));
+        return response;
+    }
+    
+    public GetAssetStatusListResponseDTO getAssetStatusList(BaseRequestDTO request) {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GetAssetStatusListResponseDTO response = new GetAssetStatusListResponseDTO();
+        response.setStatusList(gtStatusDAO.getAssetStatusList(businessUnitList, "A"));
         return response;
     }
 }

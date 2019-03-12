@@ -1,4 +1,4 @@
-// LINT_TAG 80E999EE994E6EA5638B0C0C70FEAF2630639073F08119474D4763E15A7BF441
+// LINT_TAG 46F05BB075F4A96B484182D4C6429C3A23517AB7BF71A4F45C5BF83C32C19B36
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,9 +61,6 @@ public class EmailService {
     
     @Autowired
     private SubscriptionDAO subscriptionDAO;
-    
-    @Autowired
-    private BusinessUnitService businessUnitService;
     
     public void createEmailRecord(Session session, String documentNumber, String module, String whoResp, String status, 
                                   String loginId, String businessUnit, String memoText, List<String> ccUsers, 
@@ -203,8 +200,7 @@ public class EmailService {
             ChSubscriptionListRequestDTO req = new ChSubscriptionListRequestDTO();
             req.setChsn(docSn);
             req.setBusinessUnit(businessUnit);
-            List<String> businessUnits = businessUnitService.getBusinessUnitListWithSession(session, businessUnit);
-            List<ChSubscriptionInfoDTO> subscriptions = subscriptionDAO.getChSubscriptionList(session, req, businessUnits);
+            List<ChSubscriptionInfoDTO> subscriptions = subscriptionDAO.getChSubscriptionList(session, req);
             for(ChSubscriptionInfoDTO subscription : subscriptions) {
                 extraRecipients.add(subscription.getLoginId());
             }
