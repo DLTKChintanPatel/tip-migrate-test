@@ -1,4 +1,4 @@
-// LINT_TAG C030A77385CA114E4D248306118B4E3C6306350C8DE9222880163F900D0F9404
+// LINT_TAG AC662B03FA6534407C356619833CB317465122BF18E1871E710792077E505BE2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -336,4 +336,10 @@ public class GTaskPlanDTO {
     public void setIsTaskResultTextRevised(String isTaskResultTextRevised) {
         this.isTaskResultTextRevised = isTaskResultTextRevised;
     }
+
+    @Override
+    public String toString() {
+        return "GTaskPlanDTO{" + "index=" + index + ", isExistInDb=" + isExistInDb + ", resultsText=" + resultsText + ", taskPlanText=" + taskPlanText + ", taskPlanType=" + taskPlanType + ", tpsn=" + tpsn + ", businessUnit=" + businessUnit + ", parentTpsn=" + parentTpsn + ", sn=" + sn + ", moduleType=" + moduleType + ", taskCode=" + taskCode + ", taskDesc=" + taskDesc + ", taskPlanMtsn=" + taskPlanMtsn + ", attachGrpTaskPlan=" + attachGrpTaskPlan + ", isTaskPlanTextRevised=" + isTaskPlanTextRevised + ", assignTo=" + assignTo + ", daysRequired=" + daysRequired + ", dateActionDue=" + dateActionDue + ", dateExtended=" + dateExtended + ", extendedBy=" + extendedBy + ", dateVerified=" + dateVerified + ", verifiedBy=" + verifiedBy + ", nextEscDate=" + nextEscDate + ", lastEscLoginid=" + lastEscLoginid + ", revision=" + revision + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", taskId=" + taskId + ", predecessorId=" + predecessorId + ", escsn=" + escsn + ", taskSequence=" + taskSequence + ", taskResultMtsn=" + taskResultMtsn + ", attachGrpTaskResult=" + attachGrpTaskResult + ", isTaskResultTextRevised=" + isTaskResultTextRevised + '}';
+    }
+    
 }

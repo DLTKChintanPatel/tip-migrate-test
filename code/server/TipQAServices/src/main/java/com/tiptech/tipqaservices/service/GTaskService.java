@@ -1,4 +1,4 @@
-// LINT_TAG 86CB9925CDB94D0C47CB6B4C48EA7B32028C5E2C20886D6B3A29261E0041C4ED
+// LINT_TAG D5CD237001797376227FCAFDBFBA99EA831AEE3A7659FF200F3DB8F99BFF31D8
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -107,10 +107,11 @@ public class GTaskService {
         GTaskPlanListDTO response = new GTaskPlanListDTO();
         List<GTaskPlanDTO> responseList = new ArrayList<>();
         List<GTaskPlanDTO> gTaskPlans = request.getGTaskPlans();
+        
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(request.getBusinessUnit());
         List<GTaskPlan> gTaskPlansFromDb = gTaskDAO.getGTaskPlansFromDb(businessUnitList, request.getSn(), request.getModuleType());
-                
+
         if(!isNull(gTaskPlansFromDb)){
             for(int j =0; j<gTaskPlansFromDb.size(); j++){
                 boolean found = false;
@@ -256,10 +257,10 @@ public class GTaskService {
     
     private void updateGTaskPlanMemoText(GTaskPlanDTO taskPlan) {
         if(taskPlan.getIsTaskPlanTextRevised().equalsIgnoreCase("T")){
-            taskPlan.setTaskPlanMtsn(memoService.saveMemo(taskPlan.getModuleType(), taskPlan.getBusinessUnit(), taskPlan.getTaskPlanText(), taskPlan.getTaskPlanMtsn()));  
+            taskPlan.setTaskPlanMtsn(memoService.saveMemo("G", taskPlan.getBusinessUnit(), taskPlan.getTaskPlanText(), taskPlan.getTaskPlanMtsn()));  
         }
         if(taskPlan.getIsTaskResultTextRevised().equalsIgnoreCase("T")){
-            taskPlan.setTaskResultMtsn(memoService.saveMemo(taskPlan.getModuleType(), taskPlan.getBusinessUnit(), taskPlan.getResultsText(), taskPlan.getTaskResultMtsn()));  
+            taskPlan.setTaskResultMtsn(memoService.saveMemo("G", taskPlan.getBusinessUnit(), taskPlan.getResultsText(), taskPlan.getTaskResultMtsn()));  
         }
     }
     
@@ -386,7 +387,7 @@ public class GTaskService {
     public List<GTaskPlanTemplateResponseDTO> getTaskPlanTemplate(GTaskBaseDTO request)throws Exception{       
         List<GTaskPlanTemplateUpper> gTaskPlanTemplateUpperList = gTaskDAO.getTaskPlanTemplate(request.getModuleType(), request.getBusinessUnit());
         List<GTaskPlanTemplateResponseDTO> response = new ArrayList();
-        if (gTaskPlanTemplateUpperList.isEmpty()) {
+        if (!gTaskPlanTemplateUpperList.isEmpty()) {
             for (GTaskPlanTemplateUpper gTaskPlanTemplateUpper : gTaskPlanTemplateUpperList) {
                 GTaskPlanTemplateResponseDTO temp = new GTaskPlanTemplateResponseDTO();
                 List<GTaskPlanTemplateLower> taskPlanLowerList = gTaskDAO.getTaskPlanTemplateLower(gTaskPlanTemplateUpper.getTemplateULSN(), gTaskPlanTemplateUpper.getBusinessUnit());
