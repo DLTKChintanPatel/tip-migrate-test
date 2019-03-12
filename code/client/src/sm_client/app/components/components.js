@@ -1,4 +1,4 @@
-// LINT_TAG 9D5757D636EDD1996B625035EEB841638A4C25D6CCECCE780B7EE5E20405B77C
+// LINT_TAG 1CB5A1C488E760CBBBCA5C8631C1D4D6F0F5C12839B8A2FDD6A08FE0B47A35AE
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -230,7 +230,7 @@ export default angular.module( 'app.components', [
     //'app.assetstatus',
     'app.amcommoncriteria',
     'app.amspecificcriteria',
-    'app.auditObjectiveComments',
+    'app.auditobjectivecomments',
     'app.riparameters',
     'app.rifai',
     'app.ricommoncriteria',
