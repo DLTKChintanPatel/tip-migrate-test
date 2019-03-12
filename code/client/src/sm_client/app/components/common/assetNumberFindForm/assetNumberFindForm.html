@@ -1,6 +1,6 @@
 <!-- assetNumber Find Form -->
 <div class="modal" id="assetNumberQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+    <div class="modal-dialog modal-lg"" role="document" style="margin-top: 90px !important;">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{vm.vari[0].FIND_ASSET_NUMBER}}</h5>
@@ -8,159 +8,181 @@
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findAssetNumberQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findAssetNumberQuery')">
-                        <a id="findlogQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel "
+                        <a id="findAssetQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel "
                             aria-controls="">
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
                     <li id="findAssetNumberQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findAssetNumberQueryResult')">
-                        <a id="findlogResult" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel "
+                        <a id="findAssetResult" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel "
                             aria-controls="">
                             {{vm.vari[0].LIST}}
                         </a>
                     </li>
                 </ul>
                 <div id="findAssetNumberQuery" class="tabcontent white-bk" style="display: block; min-height: 500px;">
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()">{{vm.vari[0].CLEAR
                                 }}</button>
                             <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL
                                 }}</button>
-                            <button type="button" class="btn btn-primary" ng-click="vm.findAssetNumberCodes()"
-                                ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY }}</button>
-                        </div>
-                    </div>
-                    <br />
-                    <div class="row">
-                        <div class="col-sm-3">
-                            <label>{{vm.vari[0].TOOL_NUMBER}}</label>
-                        </div>
-                        <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm" ng-model="vm.findForm.assetNumber" />
+                            <button type="button" class="btn btn-primary" ng-click="vm.findAssetNumberCodes()" ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY
+                                }}</button>
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-sm-3">
-                            <label>{{vm.vari[0].DESCRIPTION}}</label>
+                        <div class="col-md-8">
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-3">
+                                    <label>{{vm.vari[0].TOOL_NUMBER}}</label>
+                                </div>
+                                <div class="col-sm-9 input-group add-on">
+                                    <input type="text" class="form-control" capitalize="true" ng-model="vm.findForm.toolNum" />
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-3">
+                                    <label>{{vm.vari[0].DESCRIPTION}}</label>
+                                </div>
+                                <div class="col-sm-9 input-group add-on">
+                                    <input type="text" class="form-control" ng-model="vm.findForm.toolNumDesc" />
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-3">
+                                    <label>{{vm.vari[0].TOOL_TYPE}}</label>
+                                </div>
+                                <div class="col-sm-9 input-group add-on">
+                                    <input type="text" class="form-control" capitalize="true" ng-model="vm.findForm.gtype" ng-disabled="vm.gtDataReadOnly == true"/>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-3">
+                                    <label>{{vm.vari[0].STOCK_ROOM}}</label>
+                                </div>
+                                <div class="col-sm-9 input-group add-on">
+                                    <input type="text" class="form-control" capitalize="true" ng-model="vm.findForm.stockRoom" ng-disabled="vm.gtDataReadOnly == true"/>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-3">
+                                    <label>{{vm.vari[0].PART_NUMBER}}</label>
+                                </div>
+                                <div class="col-sm-9 input-group add-on">
+                                    <input type="text" class="form-control" capitalize="true" list="partNumberMRUList" ng-model="vm.findForm.partNumber">
+                                    <span ng-click="vm.openPartNumberFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                                        class="form-control-feedback">
+                                        <i class="fa fa-ellipsis-v"></i>
+                                    </span>
+                                    <datalist id="partNumberMRUList">
+                                        <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
+                                    </datalist>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-3">
+                                    <label>{{vm.vari[0].CATEGORY_CODE}}</label>
+                                </div>
+                                <div class="col-sm-9 input-group add-on">
+                                    <input type="text" capitalize="true" class="form-control" ng-model="vm.findForm.category" />
+                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                                        ng-click="vm.openAssetCategoryFindForm()">
+                                        <i class="fa fa-ellipsis-v"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-3">
+                                    <label>{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                                </div>
+                                <div class="col-sm-9 input-group add-on">
+                                    <input type="text" capitalize="true" class="form-control" ng-model="vm.findForm.location" />
+                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                                        ng-click="vm.openStockRoomLocFindForm()">
+                                        <i class="fa fa-ellipsis-v"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-3">
+                                    <label>{{vm.vari[0].STANDARD_TOOL_NUMBER}}</label>
+                                </div>
+                                <div class="col-sm-9 input-group add-on">
+                                    <div id="findFormCalStandard" dx-check-box="{value: null, onValueChanged: checkBoxToggled}"
+                                        ng-model="vm.findForm.calStandard"></div>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-3">
+                                    <label>{{vm.vari[0].MANUFACTURER_SERIAL_NUMBER}}</label>
+                                </div>
+                                <div class="col-sm-9 input-group add-on">
+                                    <input type="text" class="form-control" ng-model="vm.findForm.manufacturerSn" />
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-3">
+                                    <label>{{vm.vari[0].RANGE}}</label>
+                                </div>
+                                <div class="col-sm-9 input-group add-on">
+                                    <input type="text" class="form-control" ng-model="vm.findForm.rangeNum" />
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-3">
+                                    <label>{{vm.vari[0].CALIBRATION_SUPPLIER}}</label>
+                                </div>
+                                <div class="col-sm-9 input-group add-on">
+                                    <input type="text" capitalize="true" class="form-control" list="supplierFindFormMRUList" ng-model="vm.findForm.vnumber" />
+                                    <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <datalist id="supplierFindFormMRUList">
+                                        <option ng-repeat="mruData in vm.supplierMRUValues" value="{{mruData}}"></option>
+                                    </datalist>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-3">
+                                    <label>{{vm.vari[0].CUSTOMER}}</label>
+                                </div>
+                                <div class="col-sm-9 input-group add-on">
+                                    <input type="text" capitalize="true" class="form-control" list="customerFindFormMRUList" ng-model="vm.findForm.owningOrganization" />
+                                    <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <datalist id="customerFindFormMRUList">
+                                        <option ng-repeat="mruData in vm.customerMRUValues" value="{{mruData}}"></option>
+                                    </datalist>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-3">
+                                    <label>{{vm.vari[0].TOOL_FAMILY}}</label>
+                                </div>
+                                <div class="col-sm-9 input-group add-on">
+                                    <input type="text" capitalize="true" class="form-control" ng-model="vm.findForm.toolFamily" />
+                                    <span ng-click="vm.openAssetFamilyFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.firstName" />
+                        <div class="col-md-4">
+                            <div class="row">
+                                <div class="col-xs-12">
+                                    <fieldset class="scheduler-border">
+                                        <legend class="scheduler-border ng-binding" ng-attr-title="{{vm.vari[0].STATUS_SELECTED}}" title="{{vm.vari[0].STATUS_SELECTED}}">{{vm.vari[0].STATUS_SELECTED}}</legend>
+                                        <div class="text-center" style="margin-bottom: 5px">
+                                            <button type="button" class="btn btn-default" style="margin-left:15%" ng-click="vm.selectAllOpenStatus()">{{vm.toggleBtn
+                                                ? vm.vari[0].SELECT_ALL : vm.vari[0].CLEAR}}</button>
+                                        </div>
+                                        <tipgrid gridcontainer="vm.statusCodeGridContainer" gridconfig="vm.statusCodeGridConfig"
+                                            results="vm.statusCodeList"></tipgrid>
+                                    </fieldset>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-sm-3">
-                            <label>{{vm.vari[0].TOOL_TYPE}}</label>
-                        </div>
-                        <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.lastName" />
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-3">
-                            <label>{{vm.vari[0].STOCK_ROOM}}</label>
-                        </div>
-                        <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.inspectionStamp" />
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-3">
-                            <label>{{vm.vari[0].PART_NUMBER}}</label>
-                        </div>
-                        <div class="col-sm-9 input-group add-on">
-                            <!-- <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.inspectionStamp" /> -->
-                            <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.findForm.inspectionStamp">
-                        <span ng-click="vm.openPartNumberFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
-                            <i class="fa fa-ellipsis-v"></i>
-                            <datalist id="partNumberMRUList">
-                                <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
-                            </datalist>
-                        </span>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-3">
-                            <label>{{vm.vari[0].CATEGORY_CODE}}</label>
-                        </div>
-                        <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.countryCode" />
-                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
-                                ng-click="vm.assetCategoryFindForm()">
-                                <i class="fa fa-ellipsis-v"></i>
-                            </span>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-3">
-                            <label>{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
-                        </div>
-                        <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm" ng-model="vm.findForm.supervisor" />
-                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
-                                ng-click="vm.openStockRoomLocFindForm()">
-                                <i class="fa fa-ellipsis-v"></i>
-                            </span>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-3">
-                            <label>{{vm.vari[0].STATNDARD_TOOL_NUMBER}}</label>
-                        </div>
-                        <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.securityGroup" />
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-3">
-                            <label>{{vm.vari[0].MANUFACTURER_SERAL_NUMBER}}</label>
-                        </div>
-                        <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.securityGroup" />
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-3">
-                            <label>{{vm.vari[0].RANGE}}</label>
-                        </div>
-                        <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.securityGroup" />
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-3">
-                            <label>{{vm.vari[0].CALIBRATION_SUPPILER}}</label>
-                        </div>
-                        <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm uppercase" list="partNumberMRUList" ng-model="vm.findForm.securityGroup" />
-                            <span ng-click="vm.openSupplierFindForm()" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                            <datalist id="partNumberMRUList">
-                                    <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
-                                </datalist>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-3">
-                            <label>{{vm.vari[0].CUSTOMER}}</label>
-                        </div>
-                        <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm uppercase" list="partNumberMRUList" ng-model="vm.findForm.securityGroup" />
-                            <span ng-click="vm.openCustomerFindForm()" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                            <datalist id="partNumberMRUList">
-                                    <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
-                                </datalist>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-3">
-                            <label>{{vm.vari[0].TOOL_FAMILY}}</label>
-                        </div>
-                        <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.securityGroup" />
-                            <span ng-click="vm.openAssetFamilyFindForm()" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                        </div>
-                        
-                    </div>
+
                 </div>
                 <div id="findAssetNumberQueryResult" class="tabcontent white-bk">
                     <div class="row margin-btn-rows">
@@ -170,15 +192,15 @@
                                 <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div>
                             </button>
                             <button type="button" class="btn btn-primary" ng-click="vm.clickAssetNumberOkFunction()"
-                                ng-disabled="vm.isOKDisabled" ng-attr-title="{{vm.vari[0].OK }}">
+                                ng-disabled="vm.selectedRows.length == 0" ng-attr-title="{{vm.vari[0].OK }}">
                                 <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div>
                             </button>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
-                        <div class="col-sm-12">
-                            <tipgrid gridcontainer="vm.assetNumberListGridContainer" gridconfig="vm.assetNumberListGridConfig"
-                                results="vm.assetNumberListGridData"></tipgrid>
+                        <div class="col-sm-12 gt-transaction-in">
+                            <tiptreelist treelistcontainer="vm.assetNumberListGridContainer" treelistconfig="vm.assetNumberListGridConfig"
+                                results="vm.assetNumberListGridData"></tiptreelist>
                         </div>
                     </div>
                 </div>
@@ -187,10 +209,10 @@
     </div>
 </div>
 
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
 <tipassetcategoryfindform lang="vm.vari[0]" pagescope="vm"></tipassetcategoryfindform>
 <tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
 <tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tipassetfamilyfindform lang="vm.vari[0]" pagescope="vm"></tipassetfamilyfindform>
 <tipstockroomlocfindform lang="vm.vari[0]" pagescope="vm"></tipstockroomlocfindform>
 

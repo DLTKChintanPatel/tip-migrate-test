@@ -1,4 +1,4 @@
-// LINT_TAG 88ACBD0E35B6C6F4C51378930B13BD09DBCA1DE6B6D5EE328E3BD8BEE66E27D3
+// LINT_TAG ED00C567648875491C5F3DA347306EE01447297BA96916AF847A29EA8E977551
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6717,6 +6717,18 @@ class DataService {
 
     getAuditListFindForm(params) {
         return this.doPut('find/getAuditListForFindForm', params);
+    }
+
+    getTransactionInFromSupplierList(params) {
+        return this.doPut('gt/getTransactionInFromSupplierList', params);
+    }
+
+    findAssetNumberList(params) {
+        return this.doPut('find/getAssetNumberList', params);
+    }
+
+    getAssetStatusList(params) {
+        return this.doPut('gt/getAssetStatusList', params);
     }
 
     static factory($q, $http, restService) {
