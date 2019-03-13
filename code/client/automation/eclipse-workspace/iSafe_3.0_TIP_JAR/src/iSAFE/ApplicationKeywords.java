@@ -16,6 +16,7 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -52,6 +53,21 @@ public class ApplicationKeywords extends APIKeywords {
 		return tableRows;
 
 	}
+	
+	public void clickOnFindFormOK() {
+		waitTime(3);
+		String btn_ok = "OK#xpath=//div[@id='massUpdate']//div[contains(text(),'Ok')]";
+		clickOnSpecialElement(btn_ok);
+	}
+	
+	public void clickOnFindFormQuery() {
+		try {
+			String tab_Query = "Query Tab#xpath=//div[@id='partNumberFindForm']//a[contains(text(),'Query')]";
+			clickOn(tab_Query);
+		}catch(Exception e) {
+		writeToLogFile("Info", "Exception :"+e);	
+		}
+	}
 
 
 
@@ -86,7 +102,114 @@ public class ApplicationKeywords extends APIKeywords {
 		}
 		return index;
 	}
+	
+	public void login(String username, String password) {
+		try {
+			typeIn(GOR.txt_username, username);
+			typeIn(GOR.txt_password, password);
+			clickOn(GOR.btn_login);
+			if(isElementPresent(GOR.login_logo)) {
+				testStepPassed("Login Sucessful");
+			}
+			else {
+				testStepFailed("Login Failed");
+			}
+		}
+		catch(Exception e) {
+			testStepFailed("Login functionality failed.ERRROR :"+e.getMessage());
 
+		}
+
+	}
+	
+	public void waitForElementFast2(String xpath, long timeOutInSeconds) {
+		try {
+			WebDriverWait wait = new WebDriverWait(driver, timeOutInSeconds);
+			WebElement element = driver.findElement(By.xpath(xpath));
+			wait.until(ExpectedConditions.visibilityOf(element));
+		} 
+		catch (Exception e) 
+		{
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+
+			testStepFailed("Element not found in "+timeOutInSeconds+ "seconds");
+
+		}
+	}
+	
+	public void logout()
+	{
+		try {
+			selectFromSettingsDropDown("Logout");
+		} catch (Exception e) {
+			testStepFailed("Logout functionality failed. ERROR :"+e.getMessage());
+			e.printStackTrace();
+		}
+
+	}	
+	
+	public WebElement waitForElementFast(String xpath, long timeOutInSeconds) {
+		ExpectedCondition<WebElement> function = ExpectedConditions
+				.visibilityOfElementLocated(By.xpath(xpath));
+		return waitForElementFast(function, "Unable to locate element " + xpath
+				+ " within " + timeOutInSeconds, timeOutInSeconds);
+	}
+	
+	private WebElement waitForElementFast(ExpectedCondition<WebElement> function, String string,
+			long timeOutInSeconds) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	public void moveToTheElement(String xpath) 
+	{
+		try
+		{
+			WebElement element = driver.findElement(By.xpath(xpath));
+			((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", element);
+		}
+		catch (Exception e) 
+		{
+			testStepFailed("Exception : "+e.getStackTrace());
+		}
+	}
+	
+	public void supplierManagementPageNavigation(String navigation) 
+	{
+		driver.findElement(By.xpath("//button/i[contains(@class, '"+navigation+"')]")).click();
+	}
+	
+	public void verifytheSpecifiedTabisSelectedandinActiveState(String tabName) 
+	{
+		if (driver.findElement(By.xpath("//ul[contains(@role,'tablist')]//li[contains(@class,'active')]//a[contains(text(),'"+tabName+"')]")).isDisplayed()) 
+		{
+			testStepPassed(tabName+" Tab is selected and in Active state");
+		} 
+		else 
+		{
+			testStepFailed(tabName+" Tab is selected and in Active state");
+		}
+	}
+
+
+
+	public void navigatetoSpecificTabinSupplyManagement(String tabName) 
+	{
+		driver.findElement(By.xpath("//ul[contains(@role,'tablist')]//li//a[contains(text(),'"+tabName+"')]")).click();
+	}
+	
+	public void verifytheSpecifiedTabisAvailable(String tabName) 
+	{
+		if (driver.findElement(By.xpath("//ul[contains(@role,'tablist')]//li//a[contains(text(),'"+tabName+"')]")).isDisplayed()) 
+		{
+			testStepPassed(tabName+" Tab is available in Supplier Management");
+		} 
+		else 
+		{
+			testStepFailed(tabName+" Tab is not available in Supplier Management");
+		}
+	}
 
 	public int getTableRowIndexs(String id, String tableHeader, String headerName,String expectedResult) {
 		int index = 1;
@@ -257,13 +380,36 @@ public class ApplicationKeywords extends APIKeywords {
 	}
 
 	public void clickOnTab(String tabName) {
-		String btn_tabName = "" + tabName + " Tab name#xpath=//a[contains(text(),'" + tabName + "')]";
-		clickOn(btn_tabName);
+		try {
+			String btn_tabName = "" + tabName + " Tab name#xpath=//a[contains(text(),'" + tabName + "')]";
+			if(isElementPresent(btn_tabName)) {
+				clickOn(btn_tabName);
+			}
+			else {
+				testStepFailed("\""+tabName+"\" menu failed to display");
+			}
+		}
+		catch (Exception e) {
+			// TODO: handle exception
+			e.printStackTrace();
+		}
+		
 	}
 
 	public void clickOnAccessControlTab(String tabName) {
-		String btn_tabName = "" + tabName + " Tab name#xpath=//div[@id='megaMenu']//a[contains(text(),'" + tabName + "')]";
-		clickOn(btn_tabName);
+		try {
+			String btn_tabName = "" + tabName + " Tab name#xpath=//div[@id='megaMenu']//a[contains(text(),'" + tabName + "')]";
+			if(isElementPresent(btn_tabName)) {
+				clickOn(btn_tabName);
+			}
+			else {
+				testStepFailed("\""+tabName+"\" tab failed to display");
+			}
+		}
+		catch (Exception e) {
+			// TODO: handle exception
+			e.printStackTrace();
+		}
 	}
 
 	public void clickOnSideTab(String tabName) {
@@ -444,11 +590,12 @@ public class ApplicationKeywords extends APIKeywords {
 		try {
 			Path currentRelativePath = Paths.get(""); 
 			String absolutePath = currentRelativePath.toAbsolutePath().toString()+"\\AutoIt\\SaveAs.exe";
-			String filePathWithExtension=currentRelativePath.toAbsolutePath().toString()+"\\AutoIt\\"+fileNameWithExtension;
+			String filePathWithExtension=currentRelativePath.toAbsolutePath().toString()+"\\AutoIt\\Download\\"+fileNameWithExtension;
 			String[] inputArguments= {absolutePath, clickSave.toString(),filePathWithExtension};
 			fileLocation=inputArguments[2];
 			Process saveDialog= Runtime.getRuntime().exec(inputArguments);
 			saveDialog.waitFor();
+			saveDialog.destroyForcibly();
 			if(clickSave) {
 				File file=new File(filePathWithExtension);
 				long filesize1,filesize2;
@@ -496,11 +643,32 @@ public class ApplicationKeywords extends APIKeywords {
 	}
 	catch (Exception e) {
 		// TODO: handle exception
-		e.printStackTrace();
+  		e.printStackTrace();
 	}
 	return rowCount;
 	}
+	
+	
+	public void removeManipulation() {
+		clickOn("Remove manipulation#xpath=//span[@class='glyphicon glyphicon-remove']");
+	}
+	
+	public void selectPartStatusMultipleQuery() {
+		clickOn("Select all data#xpath=//div[@class='dx-select-checkbox dx-datagrid-checkbox-size dx-checkbox dx-widget dx-checkbox-indeterminate']");
+		clickOn("Ok button#xpath=//div[@id='findPartNumberQueryResult']//div[text()='Ok']");
 
+	}
+	
+	public void verifyPartStatusOutbound() {
+		moveToElement("Site code#xpath=//div[text()='Site Code']");
+		if(isElementPresent("Scroll value#xpath=//div[@class='dx-datagrid-rowsview dx-scrollable dx-visibility-change-handler dx-scrollable-both dx-scrollable-simulated dx-scrollable-scrollbars-alwaysvisible dx-scrollable-customizable-scrollbars']//div[@class='dx-scrollable-scrollbar dx-widget dx-scrollbar-vertical dx-scrollbar-hoverable']")) {
+			testStepPassed("Scroll bar present");
+		}
+		else {
+			testStepFailed("Scroll bar not present");
+		}
+	}
+	
 	public void selectpartPopUpValue(String data) {
 		clickOn("Select Part Status value#xpath=//div[@id='findPartNumberQuery']//button[normalize-space(text())='"+data+"']");
 	}
@@ -598,5 +766,35 @@ public class ApplicationKeywords extends APIKeywords {
 		//
 		//			System.out.println("Deletion successful."); 
 	}
+	
+	public void verifyTextFieldisEditable(String fieldLabel, String fieldType) {
+		String elementInput = fieldLabel+" Input Field#xpath=//label[text()='"+fieldLabel+"']/following-sibling::input";
+	
+		if(fieldType.equalsIgnoreCase("alphabets")) {
+			typeIn(elementInput, "TestData");
+			if(getText(elementInput).equals("TestData")) {
+				testStepPassed(fieldLabel+" field is editable and accepts alphabets");
+			}else {
+				testStepFailed(fieldLabel+" field is Not editable");
+			}
+				
+		}else if(fieldType.equalsIgnoreCase("numbers")) {
+			try {
+			typeIn(elementInput, "123");
+			testStepPassed(fieldLabel+" field is editable and accepts numerical values");
+			}catch(Exception e) {
+				testStepFailed(fieldLabel+" field is Not editable");
+			}
+		}else if(fieldType.equalsIgnoreCase("alphanumeric")) {
+			try {
+			    typeIn(elementInput, "123Test");
+				testStepPassed(fieldLabel+" field is editable and accepts alphanumberic values");
+			}catch(Exception e) {
+				testStepFailed(fieldLabel+" field is Not editable");
+		
+			}
+		}
+	}
+	
 
 }

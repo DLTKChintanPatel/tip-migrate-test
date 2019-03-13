@@ -108,7 +108,18 @@ public class AccessControl extends ApplicationKeywords {
 		}
 	}
 
-
+	public void selectProjectClickOK(String containerID, String fieldName,String partNumber) {
+		try {
+			String slct_project = " "+partNumber+" Project#xpath=//td[contains(text(),'"+partNumber+"')]";
+			String okbutton = "" + fieldName + " button#xpath=//div[@id='" + containerID + "']//div[contains(text(),'" + fieldName + "')]";
+			
+			clickOnSpecialElement(slct_project);
+			clickOn(okbutton);
+			
+		}catch(Exception e) {
+			writeToLogFile("INFO", "Exception :"+e);
+		}
+	}
 
 	/**
 	 * Validating query details in list table
@@ -911,10 +922,14 @@ public class AccessControl extends ApplicationKeywords {
 
 
 	public void clickOnOkButtonForFindProject(String containerID, String fieldName) {
+		try {
 		String okbutton = "" + fieldName + " button#xpath=//div[@id='" + containerID + "']//div[contains(text(),'" + fieldName + "')]";
-
 		clickOn(okbutton);
-
+		}
+		catch (Exception e) {
+			// TODO: handle exception
+			testStepFailed("Click On Ok Button For FindProject");
+		}
 
 	}
 	public void checkElementMayPresentInGrid(String fieldName, String cancelButton, String id) {
@@ -2324,6 +2339,26 @@ public void verifyDateFieldisDisplayed(String fieldName) {
 
 }
 
+public void verifyButtonisDisabledInSM(String fieldLabel, String id) {
+	try
+	{
+	String buttonPath ="Label input#xpath=//span[@class='glyphicon glyphicon-plus']";
+
+	String buttonDisabled = findWebElement(buttonPath).getAttribute("disabled");
+	
+	if (buttonDisabled.equalsIgnoreCase("disabled")||buttonDisabled.equals("true")) {
+		testStepPassed(buttonPath + " button is disabled.");
+	} else {
+		testStepFailed(buttonPath + " button is not disabled.");
+		testStepInfo(buttonDisabled + " button is disabled.");
+	}
+}
+	catch (Exception e) {
+		testStepFailed("Validate Add button functionality failed.ERROR :" + e.getClass());
+		e.printStackTrace();
+	}
+}
+
 public void verifyDataIsAlreadyExist(String headerName, String expectedResult, String id, String button) {
 	String actualResult = null;
 	try {
@@ -2351,6 +2386,8 @@ public void verifyDataIsAlreadyExist(String headerName, String expectedResult, S
 		e.printStackTrace();
 	}
 }
+
+
 
 
 }

@@ -6,7 +6,7 @@ import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.SupplierManagementModule.PartStatus;
-import pages.SupplierManagementModule.SuppilerManagement;
+import pages.SupplierManagementModule.SupplierManagement;
 import pages.SupplierManagementModule.*;
 
 public class SM_REQ_547 extends ApplicationKeywords {
@@ -14,9 +14,7 @@ public class SM_REQ_547 extends ApplicationKeywords {
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
-	Setup setup;
-	SuppilerManagement supplierManagement;
-	generalTabPage gt;
+	SupplierManagement supplierManagement;
 	PartStatus partstatus;
 
 	public SM_REQ_547(BaseClass obj) {
@@ -29,9 +27,7 @@ public class SM_REQ_547 extends ApplicationKeywords {
 	public void tC_SM_REQ_547() {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
-		setup = new Setup(obj);
-		supplierManagement =new SuppilerManagement(obj);
-		gt = new generalTabPage(obj);
+		supplierManagement =new SupplierManagement(obj);
 		partstatus = new PartStatus(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String suppilerName = retrieve("SuppilerName");
@@ -61,7 +57,7 @@ public class SM_REQ_547 extends ApplicationKeywords {
 		waitTime(10);
 		
 		
-		if (accessControl.testFailure || setup.testFailure || supplierManagement.testFailure) {
+		if (accessControl.testFailure || obj.testFailure || supplierManagement.testFailure || partstatus.testFailure) {
 			this.testFailure = true;
 		}
 

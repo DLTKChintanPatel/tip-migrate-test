@@ -48,10 +48,10 @@ public class SQM_35371_0477 extends ApplicationKeywords {
 		clickOnTab("Approvals");
 		nonconformance.isButtonPresent(btn);
 		clickOn(btn);
-		nonconformance.addQueryDetails(loginIdFieldName, loginId);
+		nonconformance.addQueryPersonDetails(loginIdFieldName, loginId);
 		nonconformance.verifyDataAddedInGrid("Responsible for APPROVAL",loginId,id);
 		clickOn(btn);
-		nonconformance.addQueryDetails(loginIdFieldName, loginId1);
+		nonconformance.addQueryPersonDetails(loginIdFieldName, loginId1);
 		nonconformance.verifyDataAddedInGrid("Responsible for APPROVAL",loginId1,id);
 		if(accessControl.testFailure||nonconformance.testFailure) {
 			this.testFailure = true;

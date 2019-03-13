@@ -36,6 +36,7 @@ public class SM_REQ_457 extends ApplicationKeywords{
 		clickOnAccessControlTab("Supplier Master");	
 		waitTime(5);
 		clickOnButton("Find");
+		waitTime(5);
 		clickOnTab("General");
 		supplierMaster.navigatedTabCheck("General");
 		clickOnTab("Address");

@@ -31,6 +31,12 @@ public class SM_REQN_1552   extends ApplicationKeywords {
 		supplierMaster =new SupplierMaster(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
+		
+		String fieldName1=retrieve("Supplier");
+		String fieldName2=retrieve("site_code");
+		String titleName=retrieve("title");
+		
+		
 		//String suppilerName = retrieve("SuppilerName");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("LogIn Id");
@@ -38,17 +44,13 @@ public class SM_REQN_1552   extends ApplicationKeywords {
 		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
-		waitTime(5);
+	    waitTime(5);
 		clickOnButton("Find");
 		//waitLoadingSpinExist();
 		//SupplierMaster.clickOnSuppilerMasterExistingRow("Supplier Name", suppilerName, "smListGridContainer");
 		clickOnTab("Current Rating");
 		supplierMaster.navigatedTabCheck("Current Rating");
-		waitTime(5);
-		clickOnConfigurationButton("Next Supplier", "pageContent");
-		waitTime(5);
-
-
+		supplierMaster.verifyFieldLabel(fieldName1, fieldName2,  titleName, "pageContent");
 
 
 

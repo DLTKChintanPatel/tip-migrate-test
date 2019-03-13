@@ -5,7 +5,7 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
 import pages.Login_Logout;
-import pages.SupplierManagementModule.SuppilerManagement;
+import pages.SupplierManagementModule.SupplierManagement;
 import pages.SupplierManagementModule.SupplierMaster;
 
 public class SM_REQ_469 extends ApplicationKeywords{
@@ -13,9 +13,8 @@ public class SM_REQ_469 extends ApplicationKeywords{
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
-	Administration administration;
 	SupplierMaster supplierMaster;
-	SuppilerManagement supplierManagement;
+	SupplierManagement supplierManagement;
 	public SM_REQ_469(BaseClass obj) 
 	{
 		super(obj);
@@ -27,7 +26,7 @@ public class SM_REQ_469 extends ApplicationKeywords{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		supplierMaster = new SupplierMaster(obj);
-		supplierManagement = new SuppilerManagement(obj);
+		supplierManagement = new SupplierManagement(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String status=retrieve("status");
@@ -81,7 +80,8 @@ public class SM_REQ_469 extends ApplicationKeywords{
 		
 		columnPosi=supplierMaster.retrieveColumnPositionINTable("Host Organization",id);
 		supplierMaster.retrieveStatusInTable("Host Organization",columnPosi,status,id);
-		if(accessControl.testFailure || supplierMaster.testFailure || supplierManagement.testFailure) {
+		
+		if(accessControl.testFailure || supplierMaster.testFailure || supplierManagement.testFailure || obj.testFailure) {
 			this.testFailure = true;
 		}
 	}

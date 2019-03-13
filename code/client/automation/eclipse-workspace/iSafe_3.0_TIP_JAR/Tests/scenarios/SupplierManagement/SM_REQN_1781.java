@@ -3,63 +3,56 @@ package scenarios.SupplierManagement;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
-import pages.Administration;
 import pages.Login_Logout;
-import pages.SupplierManagementModule.SuppilerManagement;
-import pages.SupplierManagementModule.SupplierMaster;
+import pages.SupplierManagementModule.*;
 
-public class SM_REQN_1781 extends ApplicationKeywords{
-	
+public class SM_REQN_1781 extends ApplicationKeywords {
+
 	BaseClass obj;
-	AccessControl accessControl;
 	Login_Logout login_logout;
-	Administration administration;
+	AccessControl accessControl;
 	SupplierMaster supplierMaster;
-	SuppilerManagement supplierManagement;
-
-	public SM_REQN_1781(BaseClass obj) 
-	{
+	public SM_REQN_1781(BaseClass obj) {
 		super(obj);
-		this.obj=obj;
+		this.obj = obj;
 	}
-	
-	public void sm_REQN_1781()
-	{
+
+	public void sM_REQN_1781() {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
+	
 		supplierMaster = new SupplierMaster(obj);
-		supplierManagement = new SuppilerManagement(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
-		waitTime(10);
+		String dropdown1WireFrame  = retrieve("Dropdown1WireFrame");
+		String dropdown2WireFrame  = retrieve("Dropdown2WireFrame");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("LogIn Id");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
-		clickOnModalTab("Supplier Master");	
-		supplierManagement.clickOnDropdownBox("-3");
-		supplierManagement.selectDropdownValueinSuppilerManagement("-3","Supplier Number");
-		waitLoadingSpinExist();
-		supplierManagement.clickOnDropdownBox("-2");
-		supplierManagement.selectDropdownValueinSuppilerManagement("-2","Which is not blank");
+		clickOnAccessControlTab("Supplier Master");	
+		supplierMaster.clickOnDropdownBox("-3");
+		supplierMaster.selectDropdownValueinSuppilerManagement("-3",dropdown1WireFrame);
+		supplierMaster.clickOnDropdownBox("-2");
+		supplierMaster.selectDropdownValueinSuppilerManagement("-2",dropdown2WireFrame);
+		clickOn("#xpath=//option[@label='GINGER ROOTS']");
 		clickOnButton("Find");
+		supplierMaster.clickOnSuppilerMasterExistingRow("Supplier", "2222", "smListGridContainer");
 		clickOnTab("Qualitative Analysis");
-		supplierMaster.verifyWeightDisplayed();
-		if(accessControl.testFailure || supplierMaster.testFailure || supplierManagement.testFailure) {
-	  this.testFailure = true;
+		supplierMaster.getGridcontainingRecords("Qualitative Indicator Record weights ","3");
+		
+
+		if (login_logout.testFailure || accessControl.testFailure || supplierMaster.testFailure) {
+			this.testFailure = true;
 		}
+
 	}
-	
+
 	public void login() {
-
-
 		try {
 			login_logout = new Login_Logout(obj);
 			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
 		} catch (Exception e) {
 			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
 			e.printStackTrace();
@@ -71,9 +64,6 @@ public class SM_REQN_1781 extends ApplicationKeywords{
 		try {
 			login_logout = new Login_Logout(obj);
 			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
 		} catch (Exception e) {
 			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
 			e.printStackTrace();

@@ -1660,7 +1660,29 @@ catch(Exception e) {
 			e.printStackTrace();
 		}
 	}
+	
+	public void clickOnFileInsertToDownload(String fileName) {
 
+		String fileSource = "" + fileName + " file#xpath=//button[contains(@title,'" + fileName + "')]";
+		if (isElementPresent(fileSource)) {
+			clickOn(fileSource);
+		} else {
+			testStepFailed(fileName + " file fail to display");
+
+		}
+	}
+	
+	public void verifyFileInsertIsDelete(String fileName) {
+
+		String fileSource = "" + fileName + " file#xpath=//button[contains(@title,'" + fileName + "')]";
+		if (!(isElementPresent(fileSource))) {
+			testStepPassed(fileName + " file delete successfully");
+		} else {
+			testStepFailed(fileName + " file fail to delete");
+
+		}
+	}
+	
 	public void verifyeExportLicenseMBUColumnData(String id,String headerName, String expectedResult) {
 		String actualResult = null;
 		try {
@@ -3703,6 +3725,7 @@ try {
 					ColumnField = " Column#xpath=//div[@id='gridContainerBU']//tr[contains(@class,'dx-data-row')][" + rowSize + "]//td[2]";
 					actualResult = tableRow.findElement(By.xpath("//div[@id='gridContainerBU']//tr[contains(@class,'dx-data-row')][" + rowSize + "]//td[2]")).getText();
 					if (!actualResult.contains(" ")) {
+						waitTime(10);
 						clickOn(ColumnField);
 						clickOn(Buttonxpath);
 						break;

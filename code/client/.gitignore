@@ -20,3 +20,11 @@ temp
 /automation/eclipse-workspace/iSafe_3.0_TIP_JAR/data/TestCaseSettings.xls
 /automation/eclipse-workspace/iSafe_3.0_TIP_JAR/data/TestConfiguration.xls
 /automation/eclipse-workspace/iSafe_3.0_TIP_JAR/data/TestData.xls
+*.png
+*.jpg
+*.html
+*.js
+*.xml
+*.css
+*.log
+*.gif

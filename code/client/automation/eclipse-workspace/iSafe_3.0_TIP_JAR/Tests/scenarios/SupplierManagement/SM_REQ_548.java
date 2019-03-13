@@ -6,7 +6,7 @@ import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.SupplierManagementModule.PartStatus;
-import pages.SupplierManagementModule.SuppilerManagement;
+import pages.SupplierManagementModule.SupplierManagement;
 import pages.SupplierManagementModule.*;
 
 public class SM_REQ_548 extends ApplicationKeywords {
@@ -15,8 +15,8 @@ public class SM_REQ_548 extends ApplicationKeywords {
 	AccessControl accessControl;
 	Login_Logout login_logout;
 	Setup setup;
-	SuppilerManagement supplierManagement;
-	generalTabPage gt;
+	SupplierManagement supplierManagement;
+	GeneralTabPage gt;
 	PartStatus partstatus;
 
 	public SM_REQ_548(BaseClass obj) {
@@ -31,8 +31,8 @@ public class SM_REQ_548 extends ApplicationKeywords {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		setup = new Setup(obj);
-		supplierManagement =new SuppilerManagement(obj);
-		gt = new generalTabPage(obj);
+		supplierManagement =new SupplierManagement(obj);
+		gt = new GeneralTabPage(obj);
 		partstatus = new PartStatus(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String suppilerName = retrieve("SuppilerName");

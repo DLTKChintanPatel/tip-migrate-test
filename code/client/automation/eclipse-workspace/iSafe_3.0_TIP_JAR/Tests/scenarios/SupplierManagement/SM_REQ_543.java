@@ -5,7 +5,7 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
-import pages.SupplierManagementModule.SuppilerManagement;
+import pages.SupplierManagementModule.SupplierManagement;
 import pages.SupplierManagementModule.*;
 
 public class SM_REQ_543 extends ApplicationKeywords {
@@ -14,8 +14,8 @@ public class SM_REQ_543 extends ApplicationKeywords {
 	AccessControl accessControl;
 	Login_Logout login_logout;
 	Setup setup;
-	SuppilerManagement supplierManagement;
-	generalTabPage gt;
+	SupplierManagement supplierManagement;
+	GeneralTabPage gt;
 
 	public SM_REQ_543(BaseClass obj) {
 		super(obj);
@@ -27,27 +27,27 @@ public class SM_REQ_543 extends ApplicationKeywords {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		setup = new Setup(obj);
-		supplierManagement =new SuppilerManagement(obj);
-		gt = new generalTabPage(obj);
+		supplierManagement =new SupplierManagement(obj);
+		gt = new GeneralTabPage(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String suppilerName = retrieve("SuppilerName");
+//		String suppilerName = retrieve("SuppilerName");
 		String loginId = retrieve("LoginId");
 		String labels = retrieve("labels");
 
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");
+		obj.clickOnSideTab("Access Control");
+		obj.clickOnAccessControlTab("LogIn Id");
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
-		clickOnSideTab("Supplier Management");
-		clickOnAccessControlTab("Supplier Master");
+		obj.clickOnButton("Ok");
+		obj.clickOnSideTab("Supplier Management");
+		obj.clickOnAccessControlTab("Supplier Master");
 		waitTime(20);
-		clickOnButton("Find");
-		waitLoadingSpinExist();
-		clickOnTab("Part Status");
+		obj.clickOnButton("Find");
+		obj.waitLoadingSpinExist();
+		obj.clickOnTab("Part Status");
 		supplierManagement.navigatedTabCheck("Part Status");
 		gt.labelsCheck(labels,"Part Status");
 				
-		if (accessControl.testFailure || setup.testFailure || supplierManagement.testFailure) {
+		if (obj.testFailure||accessControl.testFailure || supplierManagement.testFailure) {
 			this.testFailure = true;
 		}
 

@@ -19,6 +19,7 @@ public class RatingHistoryPage extends ApplicationKeywords{
 	
 	public RatingHistoryPage(BaseClass obj) {
 		// TODO Auto-generated constructor stub
+		super(obj);
 	}
 	
 	public void clickFirstDataInGridTable()
@@ -34,6 +35,7 @@ public class RatingHistoryPage extends ApplicationKeywords{
 		catch (Exception e) {
 			// TODO: handle exception
 			e.printStackTrace();
+			testStepFailed("Data in grid fail to display Rating History page of Supplier Master");
 		}
 	}
 	
@@ -61,6 +63,7 @@ public class RatingHistoryPage extends ApplicationKeywords{
 		}
 		catch (Exception e) {
 			// TODO: handle exception
+			testStepFailed("\""+columnName+"\" failed to display in Rating History page");
 			e.printStackTrace();
 		}
 		return columnIndex;
@@ -69,8 +72,8 @@ public class RatingHistoryPage extends ApplicationKeywords{
 	
 	public String[] retrieveGroupOfValuesInRatingHistory(String columnName,int columnIndex, int numberOfData) {
 		String[] specificColumnValues = new String[numberOfData];
+		int gridIteration=0;
 		try {
-			int gridIteration=0;
 			String xpathselectedRowValue="//div[@id='smRatingHistoryGridContainer']//tr[contains(@class,'dx-data-row')]/td["+columnIndex+"]";
 			List<WebElement> listRowValues=driver.findElementsByXPath(xpathselectedRowValue);
 			if(listRowValues.size()!=0 && numberOfData>listRowValues.size()) {
@@ -93,6 +96,7 @@ public class RatingHistoryPage extends ApplicationKeywords{
 			}
 		}
 		catch (Exception e) {
+			testStepFailed("Value for \""+columnName+"\" with column index: \""+columnIndex+"\" row index: \""+(gridIteration+1)+"\" is not exist");
 			// TODO: handle exception
 			e.printStackTrace();
 		}
@@ -111,6 +115,7 @@ public class RatingHistoryPage extends ApplicationKeywords{
 			}
 		}
 		catch (Exception e) {
+			testStepFailed("\"Process Monthly Result\" fail to display in Rating History page");
 			// TODO: handle exception
 			e.printStackTrace();
 		}
@@ -127,6 +132,7 @@ public class RatingHistoryPage extends ApplicationKeywords{
 			}
 		}
 		catch(Exception e) {
+			testStepFailed("No Process type choosed in Process Monthly Results page");
 			e.printStackTrace();
 		}
 	}
@@ -143,7 +149,7 @@ public class RatingHistoryPage extends ApplicationKeywords{
 		}
 		catch (Exception e) {
 			// TODO: handle exception
-			e.printStackTrace();
+			testStepFailed("Month field is empty in Process Monthly Results page");
 		}
 	}
 	
@@ -158,6 +164,7 @@ public class RatingHistoryPage extends ApplicationKeywords{
 			}
 		}
 		catch (Exception e) {
+			testStepFailed("Year field is empty in Process Monthly Results page");
 			// TODO: handle exception
 			e.printStackTrace();
 		}
@@ -174,6 +181,7 @@ public class RatingHistoryPage extends ApplicationKeywords{
 			}
 		}
 		catch (Exception e) {
+			testStepFailed("From Date field is empty in Process Monthly Results page");
 			// TODO: handle exception
 			e.printStackTrace();
 		}
@@ -191,6 +199,7 @@ public class RatingHistoryPage extends ApplicationKeywords{
 		}
 		catch (Exception e) {
 			// TODO: handle exception
+			testStepFailed("To Date field is empty in Process Monthly Results page");
 			e.printStackTrace();
 		}
 	}

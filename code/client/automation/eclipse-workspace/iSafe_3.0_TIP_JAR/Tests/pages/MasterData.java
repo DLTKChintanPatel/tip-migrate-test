@@ -5,6 +5,8 @@ import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.Select;
+
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 
@@ -134,7 +136,7 @@ public class MasterData extends ApplicationKeywords {
 		}
 
 	}
-	
+
 	public void verifyCheckboxDefaultingtoFalse(String fieldName) {
 
 		String checkBox = "Checkbox#xpath=//span[text()='"+fieldName+"']/../parent::div[@role='checkbox']";
@@ -237,7 +239,7 @@ public class MasterData extends ApplicationKeywords {
 		}
 
 	}
-	
+
 
 
 	public void verifyWarehousePartNumberRelationColumnHeader(String headerName) {
@@ -279,7 +281,7 @@ public class MasterData extends ApplicationKeywords {
 			testStepFailed("No elipse icon element is present for the " + fieldName + " field.");
 		}
 	}
-	
+
 	public void clickOnCheckbox(String fieldName) {
 		String checkBox = "Checkbox#xpath=//span[normalize-space(text())='"+fieldName+"']/ancestor::div[@role='checkbox']";
 		WebElement checkboxs = findWebElement(checkBox);
@@ -302,7 +304,7 @@ public class MasterData extends ApplicationKeywords {
 
 
 	}
-	
+
 	public void verifyQueryTabDisplaySameData(String fieldName, String expectedResult) {
 		String textBox = null;
 		textBox = "Text Box#xpath=//label[text()='"+fieldName+"']/parent::div/input[@type='text']";
@@ -312,10 +314,30 @@ public class MasterData extends ApplicationKeywords {
 		} else {
 			testStepFailed(""+textBox+" value is not displayed. It should not remain populated as before user moved to different TAB");
 		}
-		
+
 	}
-	
+
 	public void verifyFormAsDepicted() {
-		
+
+	}
+
+	public void verifyDropdownValues(String optionDescriptionValue, String optionFieldValue, String className)
+	{
+		try {
+			if(isElementPresent("Dropdown#xpath=//div[@class='"+className+"']//select"))
+			{
+				String dropdownOption = "Dropdown #xpath=//div[@class='"+className+"']/select/option[@label='"+optionDescriptionValue+"']";
+				Select labeldropdown=new Select(driver.findElement(By.xpath("//div[@class='"+className+"']/select")));
+				labeldropdown.selectByValue("string:"+optionFieldValue);
+				String dropdownValue = findWebElement(dropdownOption).getText().trim();
+				if(dropdownValue.equalsIgnoreCase(optionDescriptionValue))
+					testStepPassed("Select "+optionDescriptionValue+" Description for SR Category");
+			}
+			else {
+				testStepFailed("Description for MRP Status "+optionDescriptionValue+" fail to display");
+			}
+		}catch(Exception e) {
+			e.printStackTrace();
+		}
 	}
 }
