@@ -550,6 +550,7 @@ import java.io.File;
 import java.security.InvalidParameterException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import static java.util.Objects.isNull;
@@ -4058,20 +4059,17 @@ public class CommonCodeMaintService {
         return responseList;
     }
 
-    public GtTstStationResponseListDTO saveandupdateGtTstStation(GtTstStationRequestListDTO request) {
+    public GtTstStationResponseListDTO saveandupdateGtTstStation(GtTstStationRequestListDTO request) throws SQLException {
         GtTstStationResponseListDTO responseList = new GtTstStationResponseListDTO();
-        GtTstStationResponseDTO response = new GtTstStationResponseDTO();
 
-        List<GtTstStationResponseDTO> gtTstStationList = new ArrayList<GtTstStationResponseDTO>();
         for(GtTstStationRequestDTO req : request.getGtTstStationRequestList()) {
             GtMaster gtMaster = null;
             String toolNum = request.getToolNum();
             String whoModified = userInfo.getLoginId();
+            Date dateModified = dateUtils.getCurrentDBDate();
             gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), request.getToolNum());
 
-            //List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
             GtTstStation gtTstStation = null;
-
             gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
             gtMaster.setToolNum(toolNum);
             gtMaster.setBusinessUnit(req.getBusinessUnit());
@@ -4093,27 +4091,30 @@ public class CommonCodeMaintService {
             gtMaster.setRangeNum(req.getRangeNum());
             gtMaster.setWhoModified(whoModified);
             if(req.isIsNew()) {
-                gtTstStation = new GtTstStation(0, toolNum, req.getSubToolNum(), req.getBusinessUnit(), whoModified, null, null);
+                gtTstStation = new GtTstStation(0, toolNum, req.getSubToolNum(), req.getBusinessUnit(), whoModified, dateModified, null);
                 gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
 
                 //     gtMasterDAO.saveOrUpdate(gtMaster, req.isIsNew());
-            } else {
+            } else if(req.isIsDeleted()){
+                gtTstStationDAO.deleteDtTstStation(req.getBusinessUnit(), toolNum);
+            }else {
 
                 gtTstStation.setToolNum(toolNum);
                 gtTstStation.setSubToolNum(req.getSubToolNum());
                 gtTstStation.setBusinessUnit(req.getBusinessUnit());
                 gtTstStation.setWhoModified(whoModified);
+                gtTstStation.setDateModified(dateModified);
                 gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
                 //         gtMasterDAO.saveOrUpdate(gtMaster, false);
 
-            }
-            PropertyHelper.copyProperties(req, response);
-            gtTstStationList.add(response);
+            }        
+            GtTstStationRequestDTO gtTstStationRequest =  new GtTstStationRequestDTO();
+            gtTstStationRequest.setToolNum(toolNum);
+            gtTstStationRequest.setBusinessUnit(req.getBusinessUnit());
+            GtTstStationResponseListDTO gtTstStationResponseList = getGtTstStation(gtTstStationRequest);
+            responseList.setGtTstStationList(gtTstStationResponseList.getGtTstStationList());
         }
-
-        responseList.setGtTstStationList(gtTstStationList);
         return responseList;
-
     }
 
     public GtStdUsedResponeListDTO getGtStdUsed(GtStdUsedRequestDTO req) {

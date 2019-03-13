@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -86,6 +87,19 @@ public class GtTstStationDAO extends BaseDAO{
             session.close();
             throw e;
         }
+    }
+    
+    public Boolean deleteDtTstStation(String businessUnit, String toolNum) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM GT_TST_STATION \n"
+                + "WHERE BUSINESS_UNIT = :BUSINESS_UNIT AND TOOL_NUM = : TOOL_NUM");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("TOOL_NUM", toolNum);
+        query.executeUpdate();
+        return true;
     }
     
 }
