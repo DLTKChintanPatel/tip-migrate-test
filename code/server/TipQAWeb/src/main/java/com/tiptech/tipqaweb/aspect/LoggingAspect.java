@@ -1,6 +1,7 @@
-// LINT_TAG 3AFA408C6DE7B71840612A558699ABD9C8EF85CF1F74325358415E8BB016C55E
+// LINT_TAG 14D38B2D5AA3CE0C283CF0581ED007134EB4C2B4E9BBE341298AB801F05A6580
 package com.tiptech.tipqaweb.aspect;
 
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -28,7 +29,7 @@ public class LoggingAspect {
     private DateUtils dateUtils;
     
     @Autowired
-    private GSetup gSetup;
+    private GSetupDAO gSetupDAO;
 
     @Around("@annotation(com.tiptech.tipqadatamodel.aspect.Loggable)")
     public Object loggingControllerAdviceAroundLoggable(ProceedingJoinPoint joinPoint) throws Throwable {
@@ -49,6 +50,8 @@ public class LoggingAspect {
         Timestamp es = new Timestamp(endTime);
         System.out.println("####### " + joinPoint.getSignature().getName() + " ended at : "+ es.toString());
         System.out.println("####### " + joinPoint.getSignature().getName() + " Total time the request took is : "+ ((endTime-startTime)/1000) + " seconds");
+        
+        GSetup gSetup = gSetupDAO.getGSetup();
         
         if (gSetup != null && "T".equals(gSetup.getEnableTransactionLogging())) {
             String request = ((joinPoint.getArgs().length > 0) ? joinPoint.getArgs()[0].toString() : "");
