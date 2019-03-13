@@ -1,4 +1,4 @@
-// LINT_TAG 6938F2745A97E6EE2FB258DCE2FFFB4C1E16480BE0CB320F0AD9BDD0D55306B4
+// LINT_TAG 48AC08C9EFB19FB22FAD431AEC37F025EE2BDFB2B047BF46D7932EF6393614B2
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class GTMasterStandardToolNumberRelationController extends GTMasterController {
-    constructor(gtMasterStandardToolNumberRelationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, gtmasterservice) {
-        super(gtMasterStandardToolNumberRelationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope)
+    constructor(gtMasterStandardToolNumberRelationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice) {
+        super(gtMasterStandardToolNumberRelationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

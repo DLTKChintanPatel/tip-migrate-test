@@ -1,4 +1,4 @@
-// LINT_TAG FD6D7FB52A2D7B11F6DA46836FE4B20743E662D2352C28C3E1929F5C07AA3062
+// LINT_TAG 3D2F760FA8C642A965A4EEC48CE4E3B9BD726FF71780DB4797BCAD6A4FDB3E99
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -7,8 +7,8 @@ import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClic
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
 class GTMasterTestStationController extends GTMasterController {
-    constructor(gtMasterTestStationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, gtmasterservice, $compile) {
-        super(gtMasterTestStationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, gtmasterservice)
+    constructor(gtMasterTestStationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice) {
+        super(gtMasterTestStationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -85,8 +85,9 @@ class GTMasterTestStationController extends GTMasterController {
 
     addTestStation() {
         
-        this.testStationDataEdited = true;
+        //this.testStationDataEdited = true;
         this.testStationNewRecord = true;
+        this.relationDataEdited = true;
         let params = {
             isNew: true,
             businessUnit: this.userData.businessUnit
@@ -137,8 +138,6 @@ class GTMasterTestStationController extends GTMasterController {
     }
     
     saveUpdateTestStation(data) {
-        this.relationDataEdited = false;
-        this.relationNewRecord = false;
         let params = {
             "gtTstStationRequestList": [],
             "toolNum": this.domain.currentSelectedRecord.toolNum
@@ -207,6 +206,9 @@ class GTMasterTestStationController extends GTMasterController {
                     }
 
                 } else {
+                    
+                    this.relationDataEdited = false;
+                    this.relationNewRecord = false;
                     if (this.multiSelectProgramFindForm) {
                         this.relationDataEdited = false;
                         this.relationNewRecord = false;
@@ -240,7 +242,8 @@ class GTMasterTestStationController extends GTMasterController {
             this.gtMasterTestStationListGridData[this.masterTestStationRecordIndex] = this.currentTestStationSelectedRecordCopy;
         }
 
-        this.testStationDataEdited = false;
+        //this.testStationDataEdited = false;
+        this.relationDataEdited = false;
         this.testStationNewRecord = false;
     }
 
@@ -339,7 +342,7 @@ class GTMasterTestStationController extends GTMasterController {
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
-                            //container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridAssetNumberFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridAssetNumberFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.validationRules = [

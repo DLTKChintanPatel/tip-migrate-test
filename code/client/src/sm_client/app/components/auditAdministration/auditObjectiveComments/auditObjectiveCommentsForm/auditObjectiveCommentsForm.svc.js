@@ -1,4 +1,4 @@
-// LINT_TAG D142BA689E5397DAA5F5725F5B238A6139729AEC8D6CAB6CBC3ABD771EA56F2D
+// LINT_TAG FBB4552CB4D6561F95A6228758CA5A3289D5B59AEDCC0E3DA8DC69FA8296C214
 'use strict';
 import $log from 'hlog';
 
@@ -9,7 +9,11 @@ class AuditObjectiveCommentsFormService
     }
     
     getMemoText ( request ) {
-    return this.dataService.getMemo( request ).then( result => result.data );
+        return this.dataService.getMemo( request ).then( result => result.data );
+    }
+
+    saveObjComment(request) {
+        return this.dataService.saveAmObjectiveComment(request).then(result => result.data);
     }
 
     static factory (dataService) {

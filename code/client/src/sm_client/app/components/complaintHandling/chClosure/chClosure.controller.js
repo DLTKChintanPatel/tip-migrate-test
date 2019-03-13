@@ -1,10 +1,11 @@
-// LINT_TAG B4A6C501B9A409211CDAD03816EE57DEA132CF795E407A897C1D31112282FE36
+// LINT_TAG 61759274E6790B48241EB51C271AB33F4675FF89376C83D866BC5FE6731B1035
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
 
 class chClosureController extends ComplaintHandlingController {
     constructor ( chClosureService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain ) {
@@ -141,7 +142,7 @@ class chClosureController extends ComplaintHandlingController {
             "helper": 'clone'
         };
 
-        if ( this.userData.isWebAdmin == false ) {
+        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig ) {
             this.sortableOptionsCHDrawer = {
                 "disabled": true
             };
@@ -478,6 +479,41 @@ class chClosureController extends ComplaintHandlingController {
         }
     }
 
+    viewLetterList() {
+        this.letterListGridConfig = this.getLetterListGridConfig();
+        this.letterListGridData = [];
+        angular.element('#letterList').modal('show');
+        this.loadLetterList();
+    }
+
+    /* Letter List */
+    getLetterListGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.chClosureService.getLetterListGridColumns( this.vari[0] );
+        gridConfig.height = 200;
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.showBorders = true;
+        return gridConfig;
+    }
+
+    loadLetterList() {
+        let params = {
+            chsn: this.chRecord.chsn,
+            businessUnit: this.userData.businessUnit,
+            status: 'WE'
+        };
+        this.chClosureService.getChLetterList(params).then(data => {
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.data.message] : data.data.message;
+                angular.element('#warningMessChClose').modal('show');
+            } else {
+                this.letterListGridData = data.chLetterList;
+            }
+        });
+    }
+
     loginIdModalClickOk () {
         this.chRecord.chWhoResp = this.assignToTemp;
         angular.element( '#loginIdModal' ).modal( 'hide' );
@@ -681,6 +717,7 @@ class chClosureController extends ComplaintHandlingController {
     saveClsCommentsAttachments ( attachmentGrp ) {
         this.chLineItem.attachmentGrp = attachmentGrp;
         this.chLineItem.isAttachmentRevised = 'T';
+        this.dataModified();
     }
 
     updateClsCommentsText () {
@@ -808,23 +845,6 @@ class chClosureController extends ComplaintHandlingController {
         // });
     }
 
-    openTaskPlanning () {
-        $log.info( 'openTaskPlanning' );
-        this.saveData().then( () => {
-            let params = {
-                "currentLetter":    this.chLineItem.chLetter,
-                "fromState":        this.$state.current.name,
-                "recordIsViewOnly": this.getIsStatusViewOnly(),
-                "lineNumber":       this.chLineItem.lineNumber
-            };
-            if (this.domain.isShopFloorCh) {
-                this.$state.go('app.shopfloorexecution.sfecomplainthandling.sfechtaskplan', params);
-            } else {
-                this.$state.go('app.complainthandling.chtaskplan', params);
-            }
-        });
-    }
-
     getDefaultContacts () {
         if ( this.chRecord ) {
             let params = {
@@ -881,93 +901,31 @@ class chClosureController extends ComplaintHandlingController {
         });
     }
 
-    showStandardClosure () {
-        this.standardClosureGridConfig = this.getStandardClosureGridConfig();
-        this.standardClosureModalValue = '';
-        this.chClosureService.getStandardClosureData()
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.standardClosureGridData = data.standardClosure;
-
-                    // this.domain.setCAList(this.caListGridData);
-                }
-            } );
-        angular.element( '#standardClosureSelect' ).modal( 'show' );
+    openStandardTextFind() {
+        let copyToAttachmentDTO = {
+            moduleType : this.clsAttachSettings.moduleType,
+            rStatus : "A",
+            businessUnit : this.clsAttachSettings.businessUnit,
+            attachmentGrp : this.clsAttachSettings.attachmentGrp
+        }
+        angular.element( '#standardTextQuery' ).modal( 'show' );
+        openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChClose", copyToAttachmentDTO );
     }
 
-    getStandardClosureGridConfig () {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.chClosureService.getStandardClosureGridColumns( this.vari[0] );
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
-            e.component.selectRowsByIndexes( 0 );
-        };
-        gridConfig.paging = {
-            "pageSize": 3
-        };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-            if ( angular.isObject( e ) && angular.isObject( e.selectedRowsData[0] ) ) {
-                this.getStandardClosureMemoText( e.selectedRowsData[0] );
-            }
-        };
-        gridConfig.export = {
-            "enabled": false
-        };
-        return gridConfig;
-    }
-
-    getStandardClosureMemoText ( selectedRowData ) {
-        $log.info( 'getStandardClosureMemo()', angular.toJson( selectedRowData ) );
-        let standardClosureMemoReqDto = {
-            "moduleType":   "CH",
-            "rStatus":      "A",
-            "mtsn":         selectedRowData.standCloseMtsn,
-            "businessUnit": selectedRowData.businessUnit
-        };
-        if ( standardClosureMemoReqDto.mtsn != null && standardClosureMemoReqDto.mtsn != 0 ) {
-            this.chClosureService.getMemoText( standardClosureMemoReqDto )
-                .then( data => {
-                    this.standardClosureModalValue = data.text;
-                } );
+    standardTextFindFormGridClickOK ( memo, attachmentGrp, attachmentGrpUpdated ) {
+        angular.element( '#standardTextQuery' ).modal( 'hide' );
+        if ( this.chLineItem.clsCommentsText ) {
+            this.chLineItem.clsCommentsText = this.chLineItem.clsCommentsText + "\n" + memo;
         } else {
-            this.standardClosureModalValue = '';
+            this.chLineItem.clsCommentsText = memo;
         }
-        this.standardDispoAttachSettings.businessUnit = selectedRowData.businessUnit;
-        this.standardClosureAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
-    }
-
-    appendStandardClosure () {
-        this.chLineItem.clsCommentsText = ( this.chLineItem.clsCommentsText || '' ) + '\n' + ( this.standardClosureModalValue || '' );
-        this.updateClsCommentsText();
-
-        if ( this.standardClosureAttachSettings.attachmentGrp != 0 ) {
-            var copyAttachmentsDTO = {
-                "copyFromAttachmentDTO": {},
-                "copyToAttachmentDTO":   {}
-            };
-
-            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = this.standardClosureAttachSettings.moduleType;
-            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
-            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardClosureAttachSettings.businessUnit;
-            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardClosureAttachSettings.attachmentGrp;
-
-            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.clsAttachSettings.moduleType;
-            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
-            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.clsAttachSettings.businessUnit;
-            copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.clsAttachSettings.attachmentGrp;
-
-            this.dataService.copyAttachments( copyAttachmentsDTO )
-                .then( result => {
-                    this.chLineItem.attachmentGrp = this.clsAttachSettings.attachmentGrp = result.data;
-                    this.chLineItem.isAttachmentRevised = 'T';
-                } );
+        if(attachmentGrpUpdated) {
+            this.clsAttachSettings.attachmentGrp = attachmentGrp;
+            this.chLineItem.attachmentGrp = attachmentGrp;
+            this.chLineItem.isAttachmentRevised = 'T';
         }
+        this.chLineItem.isTextRevised = 'T';
+        this.dataModified();
     }
 
     getLoginIdGridConfig () {

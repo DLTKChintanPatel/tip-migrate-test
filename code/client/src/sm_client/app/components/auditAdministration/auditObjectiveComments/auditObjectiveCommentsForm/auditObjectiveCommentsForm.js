@@ -1,4 +1,4 @@
-// LINT_TAG 21A09605509CE3C30B928AB7450BDD3D02B400566D010AF724C8C74FB34A15E1
+// LINT_TAG 7B2EEB02FA72EBAE7CFC68F4522B72D6ED02C18290B958E3C1E7F2B7D7CB67A0
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -26,5 +26,5 @@ let auditObjectiveCommentsForm = angular.module( 'auditobjectivecommentsform', [
             } );
     } )
     .directive( 'auditobjectivecommentsform', auditObjectiveCommentsFormComponent )
-    .factory( 'auditobjectivecommentsformservice', auditObjectiveCommentsFormService.factory );
+    .factory( 'auditObjectiveCommentsFormService', auditObjectiveCommentsFormService.factory );
 export default auditObjectiveCommentsForm;

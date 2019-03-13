@@ -1,4 +1,4 @@
-// LINT_TAG 9AF0A9F410A2A161A30C11AD2C30C29BE93A348DAAD8AD8240E27BE7CDAAB587
+// LINT_TAG 22AF517657AE4CDD2C0E94C0FAD73BB52BF828C1150B1C062186DE816E66B720
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -10,8 +10,8 @@ import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFind
 class DmTaskPlanController extends dmProcessController {
     constructor ( dmTaskPlanService, dmProcessService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $location, $filter, $compile, $timeout, messageDialogBoxService, $http ) {
         super('dmTaskPlan', dmProcessService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http);
-
-        this.fromState = $stateParams.fromState;
+        this.dmscope = $scope;
+        this.fromState = $state.previousState.name;
         this.dmTaskPlanService = dmTaskPlanService;
         this.dmProcessService = dmProcessService;
         this.dmTaskPlanGridContainer = 'dmTaskPlanGridContainer';
@@ -102,7 +102,7 @@ class DmTaskPlanController extends dmProcessController {
     initAttachmentBars () {
         this.dispoTaskInsAttachSettings = {
             "isViewOnly":          false,
-            "moduleType":          "DM",
+            "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -113,7 +113,7 @@ class DmTaskPlanController extends dmProcessController {
         };
         this.taskResultsAttachSettings = {
             "isViewOnly":          false,
-            "moduleType":          "DM",
+            "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -124,7 +124,7 @@ class DmTaskPlanController extends dmProcessController {
         };
         this.dmTaskPlanCodeAttachSettings = {
             "isViewOnly":          true,
-            "moduleType":          "DM",
+            "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -136,7 +136,7 @@ class DmTaskPlanController extends dmProcessController {
 
         this.dmTaskTemplateCodeAttachSettings = {
             "isViewOnly":          true,
-            "moduleType":          "DM",
+            "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -231,19 +231,13 @@ class DmTaskPlanController extends dmProcessController {
             }
             // e.component.selectRowsByIndexes(0);
             this.updateViews();
-            if ( this.dmPwadmin.allowTaskPlanSequence == "T" ) {
+            //if ( this.dmPwadmin.allowTaskPlanSequence == "T" ) {
                 this.initDragging( e.element, this );
-            }
+            //}
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             e.component.selectRows( e.key, true );
-
-            /*
-                if(e.isSelected && !this.isRecordViewOnly && this.lookUpUIElementById){
-                    this.lookUpUIElementById[2].isReadOnly = false;
-                    this.taskResultAttachSettings.isViewOnly = false;
-                }*/
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -566,7 +560,7 @@ class DmTaskPlanController extends dmProcessController {
 
     updateMemoText ( rowData ) {
         let taskPlanTextReqDto = {
-            "moduleType":   "DM",
+            "moduleType":   "G",
             "rStatus":      "A",
             "mtsn":         rowData.taskPlanMtsn,
             "businessUnit": this.userData.businessUnit
@@ -581,7 +575,7 @@ class DmTaskPlanController extends dmProcessController {
         }
 
         let resultTextReqDto = {
-            "moduleType":   "DM",
+            "moduleType":   "G",
             "rStatus":      "A",
             "mtsn":         rowData.taskResultMtsn,
             "businessUnit": this.userData.businessUnit
@@ -610,25 +604,7 @@ class DmTaskPlanController extends dmProcessController {
         if(!this.domain.dmData || !this.domain.dmData.dmRecord) {
             return this.validFail;
         }
-        for ( let i = 0;i < this.dmTaskPlanGridData.length;i++ ) {
-            // if ( this.dmTaskPlanGridData[i].taskComplete == true || this.dmTaskPlanGridData[i].taskComplete == 'T' ) {
-            //     this.dmTaskPlanGridData[i].taskComplete = 'T';
-            //     this.dmTaskPlanGridData[i].isTaskCompleting = true;
-            // } else {
-            //     this.dmTaskPlanGridData[i].taskComplete = 'F';
-            //     this.dmTaskPlanGridData[i].dateCompleted = null;
-            //     this.dmTaskPlanGridData[i].isTaskCompleting = false;
-            //     if ( this.dmTaskPlanGridData[i].dateCompleted ) {
-            //         this.dmTaskPlanGridData[i].isTaskReopening = true;
-            //     }
-            // }
-            // if ( this.dmTaskPlanGridData[i].inspectComplete == true || this.dmTaskPlanGridData[i].inspectComplete == 'T' ) {
-            //     this.dmTaskPlanGridData[i].inspectComplete = 'T';
-            // } else {
-            //     this.dmTaskPlanGridData[i].inspectComplete = 'F';
-            //     this.dmTaskPlanGridData[i].dateInspected = null;
-            // }
-            
+        for ( let i = 0;i < this.dmTaskPlanGridData.length;i++ ) {            
             // if ( !continueWithoutResultComment && ( this.isNulllOrEmpty( this.dmTaskPlanGridData[i].taskResultMtsn ) && this.isNulllOrEmpty( this.dmTaskPlanGridData[i].resultsText ) ) && this.dmType.mustEnterTaskResults != "N" ) {
             //     if ( ( this.dmTaskPlanGridData[i].inspectComplete == true || this.dmTaskPlanGridData[i].inspectComplete == 'T' ) || ( this.dmTaskPlanGridData[i].taskComplete == true || this.dmTaskPlanGridData[i].taskComplete == 'T' ) ) {
             //         if ( this.dmType.mustEnterTaskResults == "M" && !continueWithoutResultComment ) {
@@ -644,28 +620,28 @@ class DmTaskPlanController extends dmProcessController {
             //         }
             //     }
             // }
-            if ( this.dmType.reqTaskActionDueDate == 'T' && this.dmTaskPlanGridData[i].assignTo && !this.dmTaskPlanGridData[i].dateActionDue ) {
-                this.warningMessage = this.vari[0].DATE_ACTION_DUE_REQ + " " + this.dmTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + " " + this.dmTaskPlanGridData[i].taskSequence;
-                angular.element( '#warningMessDmTask' ).modal( 'show' );
-                this.validFail = true;
-                return this.validFail;
-            }
-            if ( this.dmTaskPlanGridData[i].dateExtended && this.dmTaskPlanGridData[i].dateActionDue ) {
-                let dateExtended = this.frmtDateToDate( angular.copy( this.dmTaskPlanGridData[i].dateExtended ) );
-                let dateActionDue = this.frmtDateToDate( angular.copy( this.dmTaskPlanGridData[i].dateActionDue ) );
-                if ( dateExtended < dateActionDue ) {
-                    this.warningMessage = this.vari[0].DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE + " " + this.dmTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + " " + this.dmTaskPlanGridData[i].taskSequence;
-                    angular.element( '#warningMessDmTask' ).modal( 'show' );
-                    this.validFail = true;
-                    return this.validFail;
-                }
-            }
+            // if ( this.dmType.reqTaskActionDueDate == 'T' && this.dmTaskPlanGridData[i].assignTo && !this.dmTaskPlanGridData[i].dateActionDue ) {
+            //     this.warningMessage = this.vari[0].DATE_ACTION_DUE_REQ + " " + this.dmTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + " " + this.dmTaskPlanGridData[i].taskSequence;
+            //     angular.element( '#warningMessDmTask' ).modal( 'show' );
+            //     this.validFail = true;
+            //     return this.validFail;
+            // }
+            // if ( this.dmTaskPlanGridData[i].dateExtended && this.dmTaskPlanGridData[i].dateActionDue ) {
+            //     let dateExtended = this.frmtDateToDate( angular.copy( this.dmTaskPlanGridData[i].dateExtended ) );
+            //     let dateActionDue = this.frmtDateToDate( angular.copy( this.dmTaskPlanGridData[i].dateActionDue ) );
+            //     if ( dateExtended < dateActionDue ) {
+            //         this.warningMessage = this.vari[0].DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE + " " + this.dmTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + " " + this.dmTaskPlanGridData[i].taskSequence;
+            //         angular.element( '#warningMessDmTask' ).modal( 'show' );
+            //         this.validFail = true;
+            //         return this.validFail;
+            //     }
+            // }
             /**Check if object is date type
                  * If we modify date in grid, it change string into yyyy/mm/dd format instead of mm/dd/yyyy
                 * So we need to convert date yyyy/mm/dd string into date object then convert that date object into mm/dd/yyyy string.
                 */
-            this.dmTaskPlanGridData[i].dateExtended = this.dmTaskPlanGridData[i].dateExtended instanceof Date ? this.dateToFrmtDate( this.dmTaskPlanGridData[i].dateExtended ) : this.dmTaskPlanGridData[i].dateExtended ? this.dateToFrmtDate( new Date( this.dmTaskPlanGridData[i].dateExtended ) ) : null;
-            this.dmTaskPlanGridData[i].dateActionDue = this.dmTaskPlanGridData[i].dateActionDue instanceof Date ? this.dateToFrmtDate( this.dmTaskPlanGridData[i].dateActionDue ) : this.dmTaskPlanGridData[i].dateActionDue ? this.dateToFrmtDate( new Date( this.dmTaskPlanGridData[i].dateActionDue ) ) : null;
+            // this.dmTaskPlanGridData[i].dateExtended = this.dmTaskPlanGridData[i].dateExtended instanceof Date ? this.dateToFrmtDate( this.dmTaskPlanGridData[i].dateExtended ) : this.dmTaskPlanGridData[i].dateExtended ? this.dateToFrmtDate( new Date( this.dmTaskPlanGridData[i].dateExtended ) ) : null;
+            // this.dmTaskPlanGridData[i].dateActionDue = this.dmTaskPlanGridData[i].dateActionDue instanceof Date ? this.dateToFrmtDate( this.dmTaskPlanGridData[i].dateActionDue ) : this.dmTaskPlanGridData[i].dateActionDue ? this.dateToFrmtDate( new Date( this.dmTaskPlanGridData[i].dateActionDue ) ) : null;
         }
         // let dmLettersList;
         // let lineNumbers;
@@ -692,10 +668,6 @@ class DmTaskPlanController extends dmProcessController {
             "moduleType":   'DM',
             "loginId":      this.userData.loginId,
             "gTaskPlans":   this.dmTaskPlanGridData,
-            // "ncStatus":     this.domain.dmData.dmRecord.dmStatus,
-            // "ncPwadmin":    this.dmPwadmin,
-            // "letters":      dmLettersList,
-            // "lineNumbers":  lineNumbers
         };
         if ( cleanup ) {
             $log.info( 'cleanup' );
@@ -713,9 +685,6 @@ class DmTaskPlanController extends dmProcessController {
                         }
                         angular.element( '#warningMessDmTask' ).modal( 'show' );
                     } else {
-                        this.domain.dmData.dmRecord = data.dmRecord;
-                        this.dmData.dmRecord = data.dmRecord;
-                        this.domain.setDmData( this.dmData );
                         // this.updateWithDmRecord(this.domain.dmData.dmRecord);
                         if ( this.domain.dmData.dmRecord.dmStatus == 'REL' ) {
                             this.recordIsViewOnly = true;
@@ -723,7 +692,7 @@ class DmTaskPlanController extends dmProcessController {
                             this.reSeqDisable = true;
                             // super.setHeaderInfo( this.domain.dmData.dmRecord, this.parentScope );
                         }
-                        this.dmTaskPlanGridData = this.decideRowEditOrNot( data.dmTaskPlans );
+                        this.dmTaskPlanGridData = this.decideRowEditOrNot( data.gtaskPlans );
                         this.resetRevisionFlag();
                         this.updateViews();
                         this.fillMemoText();
@@ -970,36 +939,24 @@ class DmTaskPlanController extends dmProcessController {
                 "index":                 0,
                 "assignTo":              null,
                 "attachGrpTaskPlan":     selectedRows[i].attachGrpTaskPlan,
-                "attachGrpResult":       0,
+                //"attachGrpResult":       0,
                 "businessUnit":          this.userData.businessUnit,
-                // "completedBy":           null,
                 "dateActionDue":         null,
-                // "dateCompleted":         null,
                 "dateExtended":          null,
-                // "dateInspected":         null,
                 "dateModified":          null,
                 "escsn":                 null,
                 "extendedBy":            null,
-                // "inspectedBy":           null,
-                // "inspectComplete":       "F",
-                // "inspectCompleteBool":   false,
                 "isTaskResultTextRevised":   "F",
                 "isTaskPlanTextRevised": selectedRows[i].dmTaskCodeText? "T" : "F",
                 "lastEscLoginid":        null,
-                // "lineNumber":            this.lineNumber ? this.lineNumber : 1,
                 "sn":                    this.domain.dmData.dmRecord.dmsn,
-                "moduleType":            'DM',
-                // "ncLetter":              this.currentLetter ? this.currentLetter : 'A',
-                // "ncLetterOrd":           0,
+                "moduleType":            "DM",
                 "nextEscDate":           null,
                 "parentTpsn":            0,
                 "predecessorId":         0,
-                "taskResultMtsn":            0,
+                "taskResultMtsn":        0,
                 "revision":              1,
-                // "skillLevel":            selectedRows[i].skillLevel,
                 "taskCode":              selectedRows[i].taskCode,
-                // "taskComplete":          "F",
-                // "taskCompleteBool":      false,
                 "taskDesc":              selectedRows[i].taskDesc,
                 "taskId":                1,
                 "taskPlanMtsn":          0,
@@ -1007,9 +964,9 @@ class DmTaskPlanController extends dmProcessController {
                 "tpsn":                  0,
                 "whoModified":           this.userData.loginId,
                 "resultsText":           '',
-                "taskPlanText":          selectedRows[i].dmTaskCodeText,
-                "taskPlanType":          selectedRows[i].taskPlanType,
-                "isEditable":            true
+                "taskPlanText":          selectedRows[i].dmTaskCodeText ? selectedRows[i].dmTaskCodeText : null,
+                "taskPlanType":          selectedRows[i].taskPlanType ? selectedRows[i].taskPlanType : null,
+                //"isEditable":            true
             };
             this.dmTaskPlanGridData.push( taskObject );
         }
@@ -1025,11 +982,11 @@ class DmTaskPlanController extends dmProcessController {
                     "copyFromAttachmentDTO": {},
                     "copyToAttachmentDTO":   {}
                 };
-                copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = 'DM';
+                copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = 'G';
                 copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
                 copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = rowData.businessUnit;
                 copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = rowData.attachGrpTaskPlan;
-                copyAttachmentsDTO.copyToAttachmentDTO.moduleType = 'DM';
+                copyAttachmentsDTO.copyToAttachmentDTO.moduleType = 'G';
                 copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
                 copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = self.userData.businessUnit;
                 copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
@@ -1043,7 +1000,7 @@ class DmTaskPlanController extends dmProcessController {
         selectedRows.forEach( function ( rowData ) {
             if(rowData.taskPlanMtsn) {
                 let dmTaskCodeTextReqDto = {
-                    "moduleType":   "DM",
+                    "moduleType":   "G",
                     "rStatus":      "A",
                     "mtsn":         rowData.taskPlanMtsn,
                     "businessUnit": rowData.businessUnit
@@ -1108,7 +1065,7 @@ class DmTaskPlanController extends dmProcessController {
         var self = this;
         e.currentSelectedRowKeys.forEach( function ( rowData ) {
             let dmTaskCodeTextReqDto = {
-                "moduleType":   "DM",
+                "moduleType":   "G",
                 "rStatus":      "A",
                 "mtsn":         rowData.taskPlanMtsn,
                 "businessUnit": rowData.businessUnit
@@ -1146,7 +1103,6 @@ class DmTaskPlanController extends dmProcessController {
         this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
         this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
         let request = {
-            // "ncType":       this.domain.dmData.dmRecord.dmType,
             "businessUnit": this.userData.businessUnit
         };
         this.taskPlanTemplates = this.dmTaskPlanService.getTaskPlanTemplate( request )
@@ -1167,7 +1123,7 @@ class DmTaskPlanController extends dmProcessController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             let rows = gridGetSelectedRowsDataAll( this.taskPlanTemplateUpperGridContainer );
-            this.taskPlanTemplateLower = rows[0].dmTaskPlanTemplateLower;
+            this.taskPlanTemplateLower = rows[0].gtaskPlanTemplateLower;
         };
         return gridConfig;
     }
@@ -1207,7 +1163,7 @@ class DmTaskPlanController extends dmProcessController {
         var self = this;
         e.currentSelectedRowKeys.forEach( function ( rowData ) {
             let dmTaskTemplateCodeTextReqDto = {
-                "moduleType":   "DM",
+                "moduleType":   "G",
                 "rStatus":      "A",
                 "mtsn":         rowData.taskPlanMtsn,
                 "businessUnit": self.userData.businessUnit

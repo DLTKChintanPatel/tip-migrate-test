@@ -1,4 +1,4 @@
-// LINT_TAG 8F7F17523A68CD3C8C38B7156D06B5D9556700464861BCFB361CD86A26042333
+// LINT_TAG D8BFC61D84652FD1EC97087434ED621431068E99825A23CBBDF57F2033BE98B3
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -11,9 +11,10 @@ import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import chCauseCorrectiveActionService from './chCauseCorrectiveAction.svc';
 import chCauseCorrectiveActionComponent from './chCauseCorrectiveAction.component';
+import StandardTextFindForm from '../../common/standardTextFindForm/standardTextFindForm';
 
 let chCauseCorrectiveAction = angular.module('chCauseCorrectiveAction', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'zoommemoform', 'infodrilldownform'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'zoommemoform', 'infodrilldownform', 'standardtextfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -1,4 +1,4 @@
-// LINT_TAG 3F2CDD27599374B458A11F20F328CFC20BEE681A1034EF54F75722AF210C7722
+// LINT_TAG 9B59585FDACC1EE4D2AF315D8538468BBDEE0BAF3B3E084C2F96AF658C89D8C
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -267,7 +267,7 @@ class ChEvaluationController extends ComplaintHandlingController {
                 }
             }
         };
-        if ( this.userData.isWebAdmin == false ) {
+        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig ) {
             this.sortableOptionsCHDrawer = {
                 "disabled": true
             };
@@ -1818,11 +1818,7 @@ class ChEvaluationController extends ComplaintHandlingController {
             this.createApproval( params ).then( data => {
                 let message = data.message;
                 if ( message ) {
-                    if ( message.indexOf( "exception" ) >= 0 ) {
-                        this.warningMessage = message;
-                    } else {
-                        this.warningMessage = this.vari[0][message];
-                    }
+                    this.warningMessage = this.getVariMessage(message);
                     angular.element( '#warningMessChDiscrep' ).modal( 'show' );
                 } else {
                     angular.element( '#findAssigneeModel' ).modal( 'hide' );
@@ -1886,16 +1882,26 @@ class ChEvaluationController extends ComplaintHandlingController {
     }
 
     openStandardTextFind() {
+        let copyToAttachmentDTO = {
+            moduleType : this.commentAttachSettings.moduleType,
+            rStatus : "A",
+            businessUnit : this.commentAttachSettings.businessUnit,
+            attachmentGrp : this.commentAttachSettings.attachmentGrp
+        }
         angular.element( '#standardTextQuery' ).modal( 'show' );
-        openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChEvaluation" );
+        openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChEvaluation", copyToAttachmentDTO );
     }
 
-    standardTextFindFormGridClickOK ( memo ) {
+    standardTextFindFormGridClickOK ( memo, attachmentGrp, attachmentGrpUpdated ) {
         angular.element( '#standardTextQuery' ).modal( 'hide' );
         if ( this.chEvaluation.commentsText ) {
             this.chEvaluation.commentsText = this.chEvaluation.commentsText + "\n" + memo;
         } else {
             this.chEvaluation.commentsText = memo;
+        }
+        if(attachmentGrpUpdated) {
+            this.commentAttachSettings.attachmentGrp = attachmentGrp;
+            this.saveCommentAttachments(attachmentGrp);
         }
         this.updateCommentsText();
     }

@@ -1,3 +1,4 @@
+// LINT_TAG 5B0F68460FB4C1EABFC73A59F9E120AB5CD75B3A7E20B0A797F76B71D1C45677
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -70,6 +71,7 @@ class StandardTextFindFormController extends ComponentController {
         parm.businessUnit = rowdata.businessUnit;
         parm.rStatus = 'A';
         parm.mtsn = rowdata.standardTextMtsn;
+        self.standardTextAttachSettings.attachmentGrp = rowdata.attachmentGrp;
         self.dataService.getStandardRemarkMemo( parm ).then( data => {
             if ( data.data.message ) {
                 self.memoText = "";
@@ -95,7 +97,32 @@ class StandardTextFindFormController extends ComponentController {
     }
 
     stdTextOkFunction () {
-        parentScope.standardTextFindFormGridClickOK( this.memoText );
+        if ( this.standardTextAttachSettings.attachmentGrp ) {
+            this.copyAttachments().then(data=> {
+                parentScope.standardTextFindFormGridClickOK( this.memoText, this.attachmentGrp, this.attachmentGrpUpdated );
+            });
+        } else {
+            parentScope.standardTextFindFormGridClickOK( this.memoText, this.attachmentGrp, this.attachmentGrpUpdated );
+        }
+    }
+
+    copyAttachments() {
+        var copyAttachmentsDTO = {
+            "copyFromAttachmentDTO": {},
+            "copyToAttachmentDTO":   this.copyToAttachmentDTO
+        };
+        copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = this.standardTextAttachSettings.moduleType;
+        copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+        copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardTextAttachSettings.businessUnit;
+        copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardTextAttachSettings.attachmentGrp;
+
+        return this.dataService.copyAttachments( copyAttachmentsDTO )
+            .then( result => {
+                this.attachmentGrp = result.data;
+                if(result.data) {
+                    this.attachmentGrpUpdated = true;
+                }
+            } );
     }
 
     stdTextGridClickCancel () {}
@@ -121,20 +148,39 @@ class StandardTextFindFormController extends ComponentController {
         } );
     }
 
-    setup ( businessUnit, module ) {
+    setup ( businessUnit, module, copyToAttachmentDTO ) {
         this.module = module;
+        this.memoText = "";
+        this.attachmentGrp = 0;
+        this.attachmentGrpUpdated = false;
         this.businessUnit = businessUnit;
-
+        this.copyToAttachmentDTO = copyToAttachmentDTO;
         this.findStdText();
-
+        this.initAttachmentBars();
         this.stdTextGridConfig = this.getStdTextGridConfig( this.lang );
     }
+
+    initAttachmentBars() {
+        this.standardTextAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "G",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars( this.standardTextAttachSettings );
+    }
+    
 }
 
-export function openStandardTextFindForm ( pageScope, businessUnit, module ) {
+export function openStandardTextFindForm ( pageScope, businessUnit, module, copyToAttachmentDTO ) {
     parentScope = pageScope;
     fstxtCtx.lang = pageScope.vari[0];
-    fstxtCtx.setup( businessUnit, module );
+    fstxtCtx.setup( businessUnit, module, copyToAttachmentDTO );
 }
 
 export default StandardTextFindFormController;

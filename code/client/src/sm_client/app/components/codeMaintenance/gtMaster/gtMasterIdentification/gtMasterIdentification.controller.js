@@ -1,4 +1,4 @@
-// LINT_TAG 7DF0926F4E9190B2193D6DAE311BD93206904B01D787624D176DC6C813CCFAE0
+// LINT_TAG EB446B712142B27693DDBC71D1C52E40ADEDEB151D9E3D60C18491B302F5C673
 'use strict';
 import GTMasterController from '../gtMaster.controller'
 import $log from 'hlog';
@@ -6,8 +6,8 @@ import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partN
 import { openManufacturerFindForm } from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
 
 class GTMasterIdentificationController extends GTMasterController {
-    constructor(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, gtmasterservice) {
-        super(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope)
+    constructor(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice) {
+        super(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

@@ -1,4 +1,4 @@
-// LINT_TAG 574308B3061736580E1B689EF42496AC757D4F7BCEB48F1866130C30763AB8BF
+// LINT_TAG 884F9A7EDBBBAAA261CEF6CC75F500687715356A5193E62C2942A9F8BE1AC5A0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -932,13 +932,13 @@ class NonconformanceController extends ComponentController {
         }
     }
 
-    reassignNc(newWhoResp) {
+    reassignNc(newWhoResp, reassignComntText) {
         if (!this.isNullOrEmpty(this.ncRecord.ncsn)) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "supplierNumber": this.ncRecord.ncSupplier,
                 "ncsn": this.ncRecord.ncsn,
-                "reassignComntText": this.reassignComntText ? this.reassignComntText : null,
+                "reassignComntText": reassignComntText ? reassignComntText : null,
                 "newNcWhoResp": newWhoResp,
                 "isSupplier": this.userData.restrictSupplier ? true : false
             };

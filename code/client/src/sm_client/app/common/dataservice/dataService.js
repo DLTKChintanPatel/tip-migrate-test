@@ -1,4 +1,4 @@
-// LINT_TAG ED00C567648875491C5F3DA347306EE01447297BA96916AF847A29EA8E977551
+// LINT_TAG 8FCDF0D3A0021E4A0125B674DDE4C8BCC586E8EF5DB432AFF1C2BC6757A3A0E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1539,6 +1539,10 @@ class DataService {
         return this.doPut('audit/amObjectiveComments', params);
     }
 
+    saveAmObjectiveComment(params) {
+        return this.doPut('audit/saveAmObjectiveComment', params);
+    }
+
     getLocationCodeList(params) {
         return this.doPut('find/getLocationCodesBasedOnModule', params);
     }
@@ -2198,6 +2202,31 @@ class DataService {
 
     createOrUpdateChApproval(params) {
         return this.doPut('ch/createOrUpdateApproval', params);
+    }
+
+    reassignCh(params) {
+        return this.doPut('ch/reassigComplaint', params);
+    }
+
+    //CH Subscription
+    getChSubscriptionList(params) {
+        return this.doPut('subscription/getChSubscriptionList', params);
+    }
+
+    updateChSubscriptionRelation(params) {
+        return this.doPut('subscription/updateChSubscriptionRelation', params);
+    }
+
+    saveChSubscriptionRelation(params) {
+        return this.doPut('subscription/saveChSubscriptionRelation', params);
+    }
+
+    deleteChSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteChSubscriptionRelation', params);
+    }
+
+    reverseCh(params) {
+        return this.doPut('ch/reverse', params);
     }
 
     //CH Escalation

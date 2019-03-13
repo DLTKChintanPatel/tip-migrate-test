@@ -1,4 +1,4 @@
-// LINT_TAG C254972ED6E4E85212487F2705F74B49F17DA038387BD19F7742AC086F3CB614
+// LINT_TAG 9B250765A780FB09FBCA1C4F452861670745546C810B5FE521154FDA4CB02BC0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -45,49 +45,62 @@ class AuditObjectiveCommentsController extends ComponentController {
     }
 
     setRecord(record) {
-        this.domain.setCurrentAOC(record);
+        this.domain.setCurrentAOC(record, this.userData.businessUnit);
         this.relationScope.$broadcast('AOC_RECORD_CHANGED');
     }
 
     // Navigation
     prevRecord() {
-        if (this.domain.aocList && this.domain.aocList.length && this.domain.currentRecordIndex > 0) {
+        if (this.domain.aocListGridData && this.domain.aocListGridData.length && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.aocList[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.aocListGridData[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.aocList && this.domain.aocList.length && this.domain.currentRecordIndex < this.domain.aocList.length - 1) {
+        if (this.domain.aocListGridData && this.domain.aocListGridData.length && this.domain.currentRecordIndex < this.domain.aocListGridData.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.aocList[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.aocListGridData[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.aocList && this.domain.aocList.length) {
+        if (this.domain.aocListGridData && this.domain.aocListGridData.length) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.aocList[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.aocListGridData[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.aocList && this.domain.aocList.length) {
-            this.domain.currentRecordIndex = this.domain.aocList.length - 1;
-            this.setRecord(this.domain.aocList[this.domain.currentRecordIndex]);
+        if (this.domain.aocListGridData && this.domain.aocListGridData.length) {
+            this.domain.currentRecordIndex = this.domain.aocListGridData.length - 1;
+            this.setRecord(this.domain.aocListGridData[this.domain.currentRecordIndex]);
         }
     }
 
     allowPrev() {
-        return this.domain.aocList && this.domain.aocList.length && this.domain.currentRecordIndex > 0 && !this.domain.recordChanged;
+        return this.domain.aocListGridData && this.domain.aocListGridData.length && this.domain.currentRecordIndex > 0 && !this.domain.recordChanged;
     }
 
     allowNext() {
-        return this.domain.aocList && this.domain.aocList.length && this.domain.currentRecordIndex < (this.domain.aocList.length - 1) && !this.domain.recordChanged;
+        return this.domain.aocListGridData && this.domain.aocListGridData.length && this.domain.currentRecordIndex < (this.domain.aocListGridData.length - 1) && !this.domain.recordChanged;
+    }
+
+    changeState() {
+        this.$state.go('app.auditobjectivecomments.auditobjectivecommentsform', {}, { "reload": 'app.auditobjectivecomments.auditobjectivecommentsform' });
+    }
+
+    createNewComment() {
+        this.domain.currentAOCRecord = {};
+        this.domain.currentAOCRecord.whoModified = this.userData.loginId;
+        this.domain.currentAOCRecord.dateModified = new Date();
+        this.domain.currentAOCRecord.businessUnit = this.userData.businessUnit;
+        this.domain.markChanged(false);
     }
 
     addObjectiveComment() {
-        this.relationScope.$broadcast('AOC_RECORD_CREATE');
+        this.createNewComment();
+        this.changeState();
     }
 
     deleteObjectiveComment() {

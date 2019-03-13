@@ -1,4 +1,4 @@
-// LINT_TAG 15E630722FF17084695286851AC311697F3E4EC99F66095E0292819B8BB3585F
+// LINT_TAG 11FEEA66457EC0BCA239DD96EC6FFB3826C6DC6C44BACC47B63A04C41C691933
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -363,26 +363,23 @@ class ComplaintHandlingController extends ComponentController {
         if ( (this.domain.getPwadmin().alwRvrsRvsCls !== 'T' || (this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.alwRvrsFromCls !== 'T')) && row.chStatus === 'CLS' ) {
             return false;
         }
-        if ( this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WCL' &&
-             !(this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) ) {
+
+        if ( this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WE' &&
+                !(this.checkCurrentPage('evaluation') || this.checkCurrentPage('causecorrectiveaction') || this.checkCurrentPage('approvals') ||
+                this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) ) {
+            return true;
+        }
+        if ( this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WCA' &&
+                !(this.checkCurrentPage('causecorrectiveaction') || this.checkCurrentPage('approvals') ||
+                this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) ) {
             return true;
         }
         if ( this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WA' &&
              !(this.checkCurrentPage('approvals') || this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) ) {
             return true;
         }
-        if ( this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WD' &&
-             !(this.checkCurrentPage('disposition') || this.checkCurrentPage('approvals') || this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) ) {
-            return true;
-        }
-        if ( this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WCA' &&
-             !(this.checkCurrentPage('causecorrectiveaction') || this.checkCurrentPage('disposition') || this.checkCurrentPage('approvals') ||
-               this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) ) {
-            return true;
-        }
-        if ( this.domain.getPwadmin().alwRvrsRvsOther === 'T' && (row.chStatus === 'SPR' || row.chStatus === 'WPD') &&
-             !(this.checkCurrentPage('discrepancy') || this.checkCurrentPage('causecorrectiveaction') || this.checkCurrentPage('disposition') || this.checkCurrentPage('approvals') ||
-               this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) ) {
+        if ( this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WCL' &&
+             !(this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) ) {
             return true;
         }
         if ( this.domain.getPwadmin().alwRvrsRvsCls === 'T' && row.chStatus === 'CLS' &&
@@ -538,11 +535,11 @@ class ComplaintHandlingController extends ComponentController {
     targetChStatusForPage () {
         if ( this.checkCurrentPage('identification') ) {
             return 'NEW';
-        } else if ( this.checkCurrentPage('discrepancy') ) {
+        } else if ( this.checkCurrentPage('productcomplaint') ) {
             return 'NEW';
-        } else if ( this.checkCurrentPage('causecorrectiveaction') ) {
+        } else if ( this.checkCurrentPage('evaluation') ) {
             return 'WCA';
-        } else if ( this.checkCurrentPage('disposition') ) {
+        } else if ( this.checkCurrentPage('causecorrectiveaction') ) {
             return 'WD';
         } else if ( this.checkCurrentPage('approvals') ) {
             return 'WA';
@@ -812,17 +809,18 @@ class ComplaintHandlingController extends ComponentController {
         if (this.domain.isChUpdating) {
             return false;
         }
-        if (this.domain.chPwadmin) {
-            if (this.domain.chPwadmin.allowProcWc.allowProcWc == "F" && (this.chRecord.chStatus == 'NEW' || this.chRecord.chStatus == 'WC')) {
+        this.chRecord = (this.domain.chData && this.domain.chData.chRecord)? this.domain.chData.chRecord : this.chRecord;
+        if (this.domain.pwAdmin && this.chRecord) {
+            if (this.domain.pwAdmin.allowProcWc == "F" && (this.chRecord.chStatus == 'NEW' || this.chRecord.chStatus == 'WC')) {
                 return false;
             }
-            if (this.domain.chPwadmin.allowProcWc.allowProcWe == "F" && this.chRecord.chStatus == 'WE') {
+            if (this.domain.pwAdmin.allowProcWe == "F" && this.chRecord.chStatus == 'WE') {
                 return false;
             }
-            if (this.domain.chPwadmin.allowProcWc.allowProcWca == "F" && this.chRecord.chStatus == 'WCA') {
+            if (this.domain.pwAdmin.allowProcWca == "F" && this.chRecord.chStatus == 'WCA') {
                 return false;
             }
-            if (this.domain.chPwadmin.allowProcWc.allowProcWcl == "F" && this.chRecord.chStatus == 'WCL') {
+            if (this.domain.pwAdmin.allowProcWcl == "F" && this.chRecord.chStatus == 'WCL') {
                 return false;
             }
         } 
@@ -834,26 +832,26 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     reassignChPrompt () {
-        this.chRecord = this.domain.getChData();
-        this.ChType = this.domain.getChType();
-        if ( !this.isNullOrEmpty( this.chRecord.Chsn ) ) {
+        this.chRecord = (this.domain.chData && this.domain.chData.chRecord)? this.domain.chData.chRecord : this.chRecord;
+        this.chType =  (this.domain.chData && this.domain.chData.chTypeObject)? this.domain.chData.chTypeObject : this.chType;
+        if ( !this.isNullOrEmpty( this.chRecord.chsn ) ) {
             if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element( '#warningMessCh' ).modal( 'show' );
             } else {
                 angular.element( '#reassignModel' ).modal( 'show' );
-                openReassignModal( this.ChType, this, "CH" );
+                openReassignModal( this.chType, this, "CH" );
             }
         } 
     }
 
-    reassignCh ( newWhoResp ) {
-        if ( !this.isNullOrEmpty( this.chRecord.Chsn ) ) {
+    reassignCh ( newWhoResp, reassignComntText ) {
+        if ( !this.isNullOrEmpty( this.chRecord.chsn ) ) {
             let params = {
                 "businessUnit":      this.userData.businessUnit,
                 "supplierNumber":    this.chRecord.ChSupplier,
-                "Chsn":              this.chRecord.Chsn,
-                "reassignComntText": this.reassignComntText ? this.reassignComntText : null,
+                "chsn":              this.chRecord.chsn,
+                "reassignComntText": reassignComntText ? reassignComntText : null,
                 "newChWhoResp":      newWhoResp,
                 "isSupplier":        this.userData.restrictSupplier ? true : false
             };
@@ -863,7 +861,7 @@ class ComplaintHandlingController extends ComponentController {
                     angular.element( '#warningMessCh' ).modal( 'show' );
                 } else {
                     // this.updateChRecordFieldAfterReassign(data.data.chRecord);
-                    this.domain.ChData.chRecord = data.data.chRecord;
+                    this.domain.chData.chRecord = data.data.chRecord;
                     this.setHeaderInfo( data.data.chRecord, this );
                     this.warningMessage = this.vari[0].CH_REASSIGNED_TO + " " + data.data.chRecord.ChWhoResp;
                     this.scope.$broadcast( 'CH_RECORD_CHANGED' );
@@ -1004,6 +1002,7 @@ class ComplaintHandlingController extends ComponentController {
             businessUnit: this.userData.businessUnit,
             includeChild: false
         };
+        let self = this;
         this.complainthandlingservice.getSubscriptionIdentifierList(params).then(data => {
             if(data.message) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -1073,22 +1072,22 @@ class ComplaintHandlingController extends ComponentController {
             superCustomizeColumns(columns, index);
             $.each(columns, (index_, col) => {
                 if (col.dataField === 'loginId') {
-                    if (this.domain.getPwadmin().allowSubscribeOwnLogin !== 'T' &&
-                        this.domain.getPwadmin().allowSubscribeAllLogin === 'T') {
+                    if (self.domain.getPwadmin().allowSubscribeOwnLogin !== 'T' &&
+                    self.domain.getPwadmin().allowSubscribeAllLogin === 'T') {
                         col.cellTemplate = (container, options) => {
                             if (options.data.loginId) {
                                 container.append(`${options.data.loginId} `);
                             } else {
                                 container.append(`${""} `);
                             }
-                            container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(this.chscope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self.chscope));
                         };
                     }
                 } else if (col.dataField === 'subscriptionIdent') {
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                store: this.subscriptionIdentifiers
+                                store: self.subscriptionIdentifiers
                             };
                             return dataSourceConfiguration;
                         },

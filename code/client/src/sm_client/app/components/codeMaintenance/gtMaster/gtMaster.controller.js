@@ -1,10 +1,10 @@
-// LINT_TAG 8298CB3F98DBFB9B80D31CB4FA45CD1AF0B701CA6B735195FCE4A1FB6E46919C
+// LINT_TAG A27CC85EAD37AEEA0010F4DF50EE6DCA54E30009998012E56B4E21157D5670F7
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class GTMasterController extends CodeMaintenanceController {
-    constructor(gtmasterservice, dataService, $state, gtmasterdomain, $stateParams, $q, $scope) {
+    constructor(gtmasterservice, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
         super('gtMaster', dataService, gtmasterdomain, $state, $stateParams, $q, $scope);
         this.domain = gtmasterdomain;
         this.Scope = $scope.vm;
