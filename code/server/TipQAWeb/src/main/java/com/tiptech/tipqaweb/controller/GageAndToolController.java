@@ -1,4 +1,4 @@
-// LINT_TAG F65F6EC65FF842EF2A83D4A5FF8B92D2FF2E2D5A85CEB267E0A34B362E5C4D67
+// LINT_TAG 834B166B6FBCD4B68B5149FEB1763D0D07019D037E84CB251BFB4A771BE810E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -241,6 +241,7 @@ public class GageAndToolController {
         return response;
     }
     
+    @RequestMapping(value = "/gt/saveOrUpdateRecordToolUsages", method = RequestMethod.PUT)
     public BaseDTO saveOrUpdateRecordToolUsages(@RequestBody SaveUpdateRecordToolUsagesRequestDTO request) {
         BaseDTO response = null;
         try {
