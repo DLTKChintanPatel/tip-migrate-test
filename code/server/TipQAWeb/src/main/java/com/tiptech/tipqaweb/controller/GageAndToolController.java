@@ -1,4 +1,4 @@
-// LINT_TAG D7A2FF2720B3E288DE420F4716A9880B11F2D3214784DEF259800423C6CBCF43
+// LINT_TAG FD36FF4E4D1BEB856D2732FB044C7CBD5B85E503E019CCE0129848EFED574F5A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.GetAssetStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtAssetTransactionsResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
@@ -215,6 +217,22 @@ public class GageAndToolController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetAssetStatusListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/getTransactionInFromTransferList", method = RequestMethod.PUT)
+    public GetTransactionInFromTransferListResponseDTO getTransactionInFromTransferList(@RequestBody GetTransactionInFromTransferListRequestDTO request) {
+        GetTransactionInFromTransferListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getTransactionInFromTransferList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetTransactionInFromTransferListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
