@@ -1,4 +1,4 @@
-// LINT_TAG DD636018BE230D521A6EF1A2AFC981D9CBBF3644A3A4E783C07D6E9F52C15C5C
+// LINT_TAG C3FAEF78DDC8CEFD7DCC6CE5AC389937B49DA8230341E201544837058ECC0819
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,15 +8,9 @@ package com.tiptech.tipqadatamodel.dao;
 
 
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
-import com.tiptech.tipqadatamodel.domain.GtCategory;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

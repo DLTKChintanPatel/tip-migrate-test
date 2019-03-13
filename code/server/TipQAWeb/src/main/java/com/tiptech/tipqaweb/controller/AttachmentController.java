@@ -1,4 +1,4 @@
-// LINT_TAG 8C541C37932DD2E1241E77009843221E5CD4642B2ACB39DC97AB54B069858038
+// LINT_TAG 5B511D0493299FF7DC393EEE6B2BEB703D3818B1BECE96EB2231B74644D45F7E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -6,7 +6,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
-import com.tiptech.tipqaweb.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.Loggable;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;

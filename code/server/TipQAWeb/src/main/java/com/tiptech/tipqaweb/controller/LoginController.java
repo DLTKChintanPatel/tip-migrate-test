@@ -1,4 +1,4 @@
-// LINT_TAG 5FF1D29AD6F55D2D7BC0F137595C31278F42BCDB562C9FF7CA2680A3D49D2FD2
+// LINT_TAG 492396C85967E6FDD0F89800DACF340AFA3E1239157A0726D5E7907FFB280904
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
@@ -32,7 +32,7 @@ import com.tiptech.tipqaservices.service.UserInfo;
 //import com.tiptech.tipqaservices.service.SrAgentService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.VersionInfoService;
-import com.tiptech.tipqaweb.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqaweb.security.TipUser;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -218,7 +218,7 @@ public class LoginController {
         logger.info("response: "+ response);
         return response;
    }
-    
+    @Loggable
     @RequestMapping(value = "/sm/login", method = RequestMethod.PUT)
     public UserLoginResponseDTO sqmLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) throws Exception, Throwable {
         UserLoginResponseDTO response = new UserLoginResponseDTO();

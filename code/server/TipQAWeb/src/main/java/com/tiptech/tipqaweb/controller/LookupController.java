@@ -1,4 +1,4 @@
-// LINT_TAG BF617CD6E1D2E5EE79AC76E082B081FC34957400FDCCCCE03F26F52472EFF40A
+// LINT_TAG 6C4DA8416F60D14FF2BFDA30B075B47E9D633FC98F1D989997A1D0DA9C913F0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dto.DefectCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAltItemRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAmCommonCriteriaResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormAssetNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCauseCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionListResponseDTO;
@@ -111,6 +112,7 @@ import com.tiptech.tipqaservices.dto.ComplaintCodeFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.ComplaintFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomerTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormAssetNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDmNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDmTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormDmTypeResponseDTO;
@@ -133,7 +135,7 @@ import com.tiptech.tipqaservices.service.FracasIdentifierService;
 import com.tiptech.tipqaservices.service.LocationService;
 import com.tiptech.tipqaservices.service.LookupService;
 import com.tiptech.tipqaservices.service.ValidationService;
-import com.tiptech.tipqaweb.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -1157,6 +1159,21 @@ public class LookupController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AuditFindFormResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getAssetNumberList", method = RequestMethod.PUT)
+    public FindFormAssetNumberResponseDTO getAssetNumberListForFindForm(@RequestBody FindFormAssetNumberRequestDTO request) {
+        FindFormAssetNumberResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = lookupService.findAssetNumberList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new FindFormAssetNumberResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

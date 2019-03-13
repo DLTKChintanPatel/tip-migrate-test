@@ -1,4 +1,4 @@
-// LINT_TAG 8282428FF09EAC8F69738984B84E8EC35865A4487052067EB47EABEFE88F7A72
+// LINT_TAG CB0E9850862A4DFFA165E3D5E71728FC16DE0D4730730EDFFFC29D484C08B6E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,8 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
+import com.tiptech.tipqaservices.dto.CHApprovalCommentsRequestDTO;
+import com.tiptech.tipqaservices.dto.CHApprovalCommentsResponseDTO;
 import com.tiptech.tipqaservices.dto.ChActionHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.ChApprovalGroupListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChApprovalGroupListResp;
@@ -24,6 +26,7 @@ import com.tiptech.tipqaservices.dto.ChApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChBaseDTO;
 import com.tiptech.tipqaservices.dto.ChCcaListDTO;
+import com.tiptech.tipqaservices.dto.ChClosureListDTO;
 import com.tiptech.tipqaservices.dto.ChCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ChEscalationListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChEscalationListResponseDTO;
@@ -43,9 +46,11 @@ import com.tiptech.tipqaservices.dto.ChProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.ChProcessToNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.ChProductComplaintListDTO;
 import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
+import com.tiptech.tipqaservices.dto.ChReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.ChSerialEvaluationListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChSerialMasterListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChSerialProductListDTO;
+import com.tiptech.tipqaservices.dto.ChSortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
@@ -92,13 +97,15 @@ import com.tiptech.tipqaservices.dto.ComplaintCodeForChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintHandlingDTO;
 import com.tiptech.tipqaservices.dto.GetChLetterTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetChVoidComplaintResponsetDTO;
+import com.tiptech.tipqaservices.dto.ReassignChRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignChResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.VoidChIdentificationStatusRequestDTO;
 import com.tiptech.tipqaservices.service.ComplaintHandlingService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
-import com.tiptech.tipqaweb.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -294,7 +301,6 @@ public class ComplaintHandlingController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "/ch/saveChCca", method = RequestMethod.PUT)
     public @ResponseBody
     ChCcaListDTO saveChCca(@RequestBody ChCcaListDTO req) {
@@ -305,6 +311,22 @@ public class ComplaintHandlingController {
             }
         } catch (Exception e) {
             response = new ChCcaListDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/saveChClosure", method = RequestMethod.PUT)
+    public @ResponseBody
+    ChClosureListDTO saveChClosure(@RequestBody ChClosureListDTO req) {
+        ChClosureListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.saveChClosure(req);
+            }
+        } catch (Exception e) {
+            response = new ChClosureListDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
@@ -366,6 +388,39 @@ public class ComplaintHandlingController {
         try {
             if (req != null && req.validate()) {
                 response = complaintHandlingService.deleteChSerialProductPerLetterPerTracebility(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/reassigComplaint", method = RequestMethod.PUT)
+    public @ResponseBody
+    ReassignChResponseDTO reassignNc(@RequestBody ReassignChRequestDTO request) {
+        ReassignChResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.reassignComplaint(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ReassignChResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/reverse", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO reverseNc(@RequestBody ChReverseRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.reverseCh(req);
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -1053,6 +1108,54 @@ public class ComplaintHandlingController {
             }
         } catch (Exception e) {
             response = new ChTypeToCaTypeSaveUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/createOrUpdateApproval", method = RequestMethod.PUT)
+    public @ResponseBody
+    ChProcessToNextStatusResponseDTO createNewChApproval(@RequestBody ChProcessToNextStatusRequestDTO req) {
+        ChProcessToNextStatusResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.createNewChApproval(req);
+            }
+        } catch (Exception e) {
+            response = new ChProcessToNextStatusResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ch/saveUpdateApprovalComments", method = RequestMethod.PUT)
+    public @ResponseBody
+    CHApprovalCommentsResponseDTO saveUpdateApprovalComments(@RequestBody CHApprovalCommentsRequestDTO req) {
+        CHApprovalCommentsResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.saveUpdateApprovalComments(req);
+            }
+        } catch (Exception e) {
+            response = new CHApprovalCommentsResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ch/sortApprovals", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO sortApprovals(@RequestBody ChSortApprovalRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.getChApprList() != null) {
+                response = complaintHandlingService.sortApprovals(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

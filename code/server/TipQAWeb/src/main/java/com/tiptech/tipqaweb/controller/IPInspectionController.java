@@ -1,4 +1,4 @@
-// LINT_TAG 1944D8671756186A72D3A0F4BDECE5672D10B31CE72CAD72AF92845D8603A2AA
+// LINT_TAG D051948BE1D38EC312679954D2BDDA136A5A4C068DB7058FF86336E0C762800C
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -72,7 +72,7 @@ import com.tiptech.tipqaservices.service.IpToolUsageService;
 import com.tiptech.tipqaservices.service.ProcessCodeService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
-import com.tiptech.tipqaweb.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.Loggable;
 import org.springframework.web.bind.annotation.ResponseBody;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;

@@ -1,4 +1,4 @@
-// LINT_TAG 1420DCB152A233AD4C29ED5157F61F20EC632D02786E4CA776D78FF442D17E10
+// LINT_TAG FB4B42E8AD1D792F8C6CC8EC3749A0C60CECE29ABBBBE0A0C111547CB8FC8CF4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4871,6 +4871,7 @@ public class CommonCodeMaintService {
                 sequenceOnlyTables.put("G_NOTIFICATION", "G_NOTIFICATION_SEQ");
                 sequenceOnlyTables.put("G_TRANSACT_LOG", "G_TRANSACT_LOG_SEQ");
                 sequenceOnlyTables.put("NC_CUSTOM_DATA", "NC_CUSTOM_DATA_SEQ");
+                sequenceOnlyTables.put("CH_CUSTOM_DATA", "CH_CUSTOM_DATA_SEQ");
                 sequenceOnlyTables.put("SN_CUSTOM_DATA", "SN_CUSTOM_DATA_SEQ");
                 sequenceOnlyTables.put("SPC_CRITERIA_EXT", "SPC_CRITERIA_EXT_SEQ"); 
                 sequenceOnlyTables.put("SPC_CRITERIA_EXT_HIST", "SPC_CRITERIA_EXT_HIST_SEQ"); 

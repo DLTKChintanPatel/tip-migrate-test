@@ -1,4 +1,4 @@
-// LINT_TAG DAA41954A14B034297D0A92889BAB15CDEBA30167E855B27EEAA3E07C3541494
+// LINT_TAG 8A046E6CDC02D658A629FDE8F0794A5A1D5E2AE3FEB48455E4B2DDDDEFEC7EB7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
@@ -9,8 +9,18 @@ import com.tiptech.tipqadatamodel.domain.CaTaskPlanHist;
 import com.tiptech.tipqadatamodel.domain.CalineCaCoHist;
 import com.tiptech.tipqadatamodel.domain.CalineClsHist;
 import com.tiptech.tipqadatamodel.domain.CalineDHist;
+import com.tiptech.tipqadatamodel.domain.ChCcaAudit;
+import com.tiptech.tipqadatamodel.domain.ChClosureAudit;
+import com.tiptech.tipqadatamodel.domain.ChComplaintAudit;
+import com.tiptech.tipqadatamodel.domain.ChComplaintStdAudit;
+import com.tiptech.tipqadatamodel.domain.ChEvaluationAudit;
+import com.tiptech.tipqadatamodel.domain.ChEvaluationStdAudit;
+import com.tiptech.tipqadatamodel.domain.ChIdentificationAudit;
+import com.tiptech.tipqadatamodel.domain.ChProductAudit;
+import com.tiptech.tipqadatamodel.domain.ChProductStdAudit;
 import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.DmChildDocsHist;
+import com.tiptech.tipqadatamodel.domain.GtTstStationHst;
 import com.tiptech.tipqadatamodel.domain.IpFirstReceiptAudit;
 import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
 import com.tiptech.tipqadatamodel.domain.IpResultAudit;
@@ -101,6 +111,27 @@ public class AuditTrailService {
         addMemoAttach(NclineClsHist.class.getSimpleName(), "CLOSURE_COMMENTS", "closeMtsn", "attachmentGrp");
         ncHistTables.put(NcHoldRelHist.class, "ncsn");
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.NC.toString(), ncHistTables);
+        
+        //Nonconformance audit trail config
+        Map chHistTable = new LinkedHashMap();
+        chHistTable.put(ChIdentificationAudit.class, "chsn");
+        addMemoAttach(ChIdentificationAudit.class.getSimpleName(), "COMMENTS", "approvalMtsn", "attachGrpAppr");
+        chHistTable.put(ChProductAudit.class, "chsn");  
+        addMemoAttach(ChProductAudit.class.getSimpleName(), "COMMENTS", "productMtsn", "attachmentGrp");
+        chHistTable.put(ChProductStdAudit.class, "chsn");
+        chHistTable.put(ChComplaintAudit.class, "chsn");  
+        addMemoAttach(ChComplaintAudit.class.getSimpleName(), "EVENT_PROBLEM_DESCRIPTION", "eventProbMtsn", "attachmentGrp");
+        chHistTable.put(ChComplaintStdAudit.class, "chsn");
+        chHistTable.put(ChEvaluationAudit.class, "chsn");
+        addMemoAttach(ChEvaluationAudit.class.getSimpleName(), "COMMENTS", "evaluationMtsn", "attachmentGrp");
+        chHistTable.put(ChEvaluationStdAudit.class, "chsn");
+        chHistTable.put(ChCcaAudit.class, "chsn");
+        addMemoAttach(ChCcaAudit.class.getSimpleName(), "CAUSE_DESCRIPTION", "causeMtsn", "attachGrpCause");
+        addMemoAttach(ChCcaAudit.class.getSimpleName(), "CORRECTIVE_ACTION_DESCRIPTION", "correctMtsn", "attachGrpCorr");
+        addMemoAttach(ChCcaAudit.class.getSimpleName(), "PREVENTIVE_ACTION_DESCRIPTION", "preventMtsn", "attachGrpPrev");
+        chHistTable.put(ChClosureAudit.class, "chsn");
+        addMemoAttach(ChClosureAudit.class.getSimpleName(), "CLS_COMMENTS", "closeMtsn", "attachmentGrp");
+        auditTrailTableByModule.put(EnumTypes.MODULE_NAME.CH.toString(), chHistTable);
 
         //AM audit trail config
         Map amHistTables = new LinkedHashMap();
@@ -136,9 +167,14 @@ public class AuditTrailService {
         Map dmChildDocsHistTables = new LinkedHashMap();
         dmChildDocsHistTables.put( DmChildDocsHist.class, "dmsn" );
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.DM.toString(), dmChildDocsHistTables);
+        
+        // GT audit trail config
+        Map gtTstStationHistTables = new LinkedHashMap();
+        gtTstStationHistTables.put( GtTstStationHst.class, "toolNum" );
+        auditTrailTableByModule.put(EnumTypes.MODULE_NAME.GT_MASTER.toString(), gtTstStationHistTables);
     }
 
-    public AuditTrailResponseDTO getAuditTrailRecords(long moduleSn, String moduleName, String businessUnit) throws Exception{
+    public AuditTrailResponseDTO getAuditTrailRecords(String moduleParam, String moduleName, String businessUnit) throws Exception{
 
         AuditTrailResponseDTO response = new AuditTrailResponseDTO();
         List<AuditTrailRecordDTO> records = new ArrayList<>();
@@ -153,7 +189,7 @@ public class AuditTrailService {
         **/
         Map<Class,String> auditTrailTables = auditTrailTableByModule.get(moduleName);
 
-        if(moduleSn == 0 || auditTrailTables == null || auditTrailTables.isEmpty() || StringHelper.isNullorEmpty(businessUnit)){
+        if(StringHelper.isNullorEmpty(moduleParam) || auditTrailTables == null || auditTrailTables.isEmpty() || StringHelper.isNullorEmpty(businessUnit)){
             response.setMessage("REQUEST_PARAMS_INVALID");
             return response;
         }
@@ -178,12 +214,17 @@ public class AuditTrailService {
             auditTrailRecord.setColumnNames(columnNames);
             //4
             Map<String, Object> criteria = new HashMap<>();
-            if(auditTrailTables.get(classType).equals("receiverNum")){
+            
+            if(auditTrailTables.get(classType).equals("toolNum")){
+                criteria.put(auditTrailTables.get(classType), moduleParam);
+            }else if(auditTrailTables.get(classType).equals("receiverNum")){
                 //Exclusive for one case only
                 //Other way of doing the same is to do join with main table of the module
+                long moduleSn = Long.parseLong(moduleParam);
                 criteria.put(auditTrailTables.get(classType), "SRC"+String.valueOf(moduleSn));
             }else{
                 //For rest cases
+                long moduleSn = Long.parseLong(moduleParam);
                 criteria.put(auditTrailTables.get(classType), moduleSn);
             }
 

@@ -1,4 +1,4 @@
-// LINT_TAG D3DA402A5E3D4EC4E16AD721F0D22465006520AA71D10A58014CA8BABC7E0F41
+// LINT_TAG ADDFA84B20F39D51013BD565AB448A64E64FEC43B3F24F270BAA2B1281A92826
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,15 @@ public class ChProcessToNextStatusRequestDTO extends ChBaseDTO {
     private String revision;
     private String markNoNaAppr;
     private boolean userAcceptedAllWarnings;
+    private String apprGroup;
+
+    public String getApprGroup() {
+        return apprGroup;
+    }
+
+    public void setApprGroup(String apprGroup) {
+        this.apprGroup = apprGroup;
+    }
 
     public String getNextState() {
         return nextState;

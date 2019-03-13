@@ -1,8 +1,12 @@
-// LINT_TAG 94F6758993FFB06340B3D37715DE6D6D1547F7E53064982DFD884EFAA085C723
+// LINT_TAG B6E9FC9D84206F46F7346A257F759AF5BA7E7D0FBBE19FD61CF34E14FFDBCE14
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -17,6 +21,8 @@ public class ChClosure  extends DomainBase {
      private String businessUnit;
      private Long closeMtsn;
      private String whoModified;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private long attachmentGrp;
      private String popupComplete;
@@ -28,9 +34,13 @@ public class ChClosure  extends DomainBase {
      private BigDecimal lineQty;
      private Long chLetterOrd;
      private String isLetterDeleted;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date shipDate;
      private String trackingNumber;
      private String customerNotified;
+     //Non db fields
+     private String clsCommentsText;
 
     public ChClosure() {
     }
@@ -206,8 +216,13 @@ public class ChClosure  extends DomainBase {
         this.customerNotified = customerNotified;
     }
 
+    public String getClsCommentsText() {
+        return clsCommentsText;
+    }
 
-
+    public void setClsCommentsText(String clsCommentsText) {
+        this.clsCommentsText = clsCommentsText;
+    }
 
 }
 

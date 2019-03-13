@@ -1,8 +1,12 @@
-// LINT_TAG C4D79C1A7295D81EDD8981A1F11D127F411BEA74A48EE1D97889F455DD7CA7C
+// LINT_TAG F597DA34AF89ABBDB30D47FBCB7747E8EFB6E6AA4623954EFFE5572B1FB46DDE
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -23,10 +27,16 @@ public class ChProductAudit  extends DomainBase {
      private String other;
      private String manufactureSite;
      private String toBeReturned;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateExpectReturn;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateActualReturn;
      private Long productMtsn;
      private String whoModified;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private long attachmentGrp;
      private Long casn;

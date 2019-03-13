@@ -1,4 +1,4 @@
-// LINT_TAG 158754BD46346D6A99C9F36D03CD6BA84392314CCB0365AF9896A21FBA28B838
+// LINT_TAG 6B9FE7317896D88952B2D39677B3B948379B028652CC764A03DF3F1B984A50F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.ChApprovals;
 import com.tiptech.tipqadatamodel.domain.ChClosure;
 import com.tiptech.tipqadatamodel.domain.ChCca;
 import com.tiptech.tipqadatamodel.domain.ChCcaAudit;
+import com.tiptech.tipqadatamodel.domain.ChClosureAudit;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChIdentificationAudit;
 import com.tiptech.tipqadatamodel.domain.ChComplaint;
@@ -635,6 +636,51 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
             BeanUtils.copyProperties(chCca, chCcaHist);
             session.save(chCcaHist);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void saveChClosure(ChClosure chClosure, String commentText) throws IllegalAccessException, InvocationTargetException {
+        writeChClosure(chClosure, commentText, true);
+    }
+
+    public void updateChClosure(ChClosure chClosure, String commentText) throws IllegalAccessException, InvocationTargetException {
+        writeChClosure(chClosure, commentText, false);
+    }
+
+    private void writeChClosure(ChClosure chClosure, String commentText, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        ChClosureAudit chClosureHist = new ChClosureAudit();
+
+        try {
+            long tempMtsn;
+            long mtsn;
+
+            tempMtsn = (chClosure.getCloseMtsn()== null) ? 0 : chClosure.getCloseMtsn();
+            if("T".equals(chClosure.getIsTextRevised())) {
+                mtsn = memosDAO.updateMemo("CH", commentText, chClosure.getBusinessUnit(), 0);
+            } else {
+                mtsn = tempMtsn;
+            }
+            chClosure.setCloseMtsn(mtsn);
+            
+            if(isNewRecord) {
+                session.save(chClosure);
+            } else {
+                session.update(chClosure);
+            }
+
+            BeanUtils.copyProperties(chClosure, chClosureHist);
+            session.save(chClosureHist);
 
             tx.commit();
             session.close();
@@ -1325,6 +1371,16 @@ public class ComplaintHandlingDAO extends BaseDAO {
         cr.add(Restrictions.eq("chLetter", chLetter));
         ChCca chCca = (ChCca)cr.uniqueResult();
         return chCca;
+    }
+    
+    public ChClosure getChClosureLetter(long chsn, String businessUnit, String chLetter) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(ChClosure.class);
+        cr.add(Restrictions.eq("chsn", chsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("chLetter", chLetter));
+        ChClosure chClosure = (ChClosure)cr.uniqueResult();
+        return chClosure;
     }
     
     public List<ChStandardLetter> getChLetterTypeList(List<String> businessUnits){
@@ -2342,5 +2398,39 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     public void deleteChTypeToProcessReportType(ChTypeRptTypeRel chTypeRptTypeRel) {
         deleteObject(chTypeRptTypeRel);
+    }
+    
+    public Boolean saveChAppr(ChAppr chAppr) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            Criteria cr = session.createCriteria(ChAppr.class);
+            cr.add(Restrictions.eq("chsn", chAppr.getChsn()));
+            cr.add(Restrictions.eq("businessUnit", chAppr.getBusinessUnit()));
+            cr.add(Restrictions.eq("presp", chAppr.getPresp()));
+            //had to add pk because you can reject and have multiple if the same ncsn and presp now
+            cr.add(Restrictions.eq("chApprPk", chAppr.getChApprPk()));
+            ChAppr result = (ChAppr)cr.uniqueResult();
+            if(result != null) {
+                session.flush();
+                session.clear();
+                chAppr.setChApprPk(result.getChApprPk());
+            }
+            session.saveOrUpdate(chAppr);
+            tx.commit();
+            session.close();
+            isSuccess = true;
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        return isSuccess;
     }
 }

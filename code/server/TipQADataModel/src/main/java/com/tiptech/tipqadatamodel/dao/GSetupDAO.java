@@ -1,9 +1,5 @@
-// LINT_TAG 4C2BDB5FB1273623713B29B09D4AD421D2ADD212DF44D081117F2365DB68DCD0
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+// LINT_TAG ABBB29B04CED0FDACA4C01E82C3692C393FCD357153E2A36B4A1207618A2E949
+
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -17,14 +13,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- *
- * @author lgh
- */
-
 @Repository(value = "GSetupDAO")
 @Transactional
 public class GSetupDAO extends BaseDAO {
+    
     @Autowired
     private SessionFactory sessionFactory;
     

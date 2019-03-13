@@ -1,4 +1,4 @@
-// LINT_TAG B4CAA929AD046D286CB3481240312060DBD15EDD3A521BB8F6FCF94DA3FDD1D9
+// LINT_TAG 527EBDB3905B8BCC94D22C5B5CE00C5404EB63C419D6F8B3863F52A5BBACFCF8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1820,6 +1820,7 @@ public class ReceivingInspectionService {
                         critRec.setRiNumResultPk(numRes.getRiNumResultPk());
                         critRec.setNumCritType(numRes.getCritType());
                         critRec.setCritDesc(dto.getCritDesc());
+                        critRec.setNumResultSn(numRes.getNumResultSn());
 
                         recList.add(critRec);
                     }   
@@ -1979,12 +1980,21 @@ public class ReceivingInspectionService {
                 rec.setSpecMax(max);
                 rec.setSpecMin(min);
             }
-
-            boolean isFail = criteriaIsFail(rec);
-            if(isFail) {
-                failCnt++;
+            
+            boolean isFail = false;
+            
+            if("V".equals(rec.getMeasurementType()) ||
+                    ("A".equals(rec.getMeasurementType()) && (countRiResultRows(rec.getRiResultPk(), critList) != 1 || rec.getSampleSize() == BigDecimal.ONE))) {
+                isFail = criteriaIsFail(rec);
+                if(isFail) {
+                    failCnt++;
+                } else {
+                    passCnt++;
+                }
             } else {
-                passCnt++;
+                failCnt += rec.getFailQty().longValue();
+                passCnt += rec.getPassQty().longValue();
+                isFail = failCnt > 0;
             }
             // defect code
             if(StringUtils.isEmpty(rec.getDefectCode()) && isFail) {
@@ -2096,6 +2106,14 @@ public class ReceivingInspectionService {
             }
             addThisFailure(fails, resultPair, validationType, critCode, warningsAccepted);
         }
+        
+        if(!isNull(riRecord.getLotQty()) && new BigDecimal(passCnt + failCnt).compareTo(riRecord.getLotQty()) > 0) {
+            validationType = ValidationType.Validation;
+            resultPair = new ResultAndMessage();
+            resultPair.setIsSuccessful(false);
+            resultPair.setMessage("PASS_FAIL_QTY_GREATER_THAN_LOT_QTY");
+            addThisFailure(fails, resultPair, validationType, critCode, warningsAccepted);
+        }
 
         String tempMessage = "";
         if(fails.size() > 0) {
@@ -2103,6 +2121,16 @@ public class ReceivingInspectionService {
         }
 
         return tempMessage.trim();
+    }
+    
+    private long countRiResultRows(long riResultPk, List<RICriteriaRecordDTO> critList) {
+        long count = 0;
+        for(RICriteriaRecordDTO rec : critList) {
+            if(rec.getRiResultPk() == riResultPk) {
+                count++;
+            }
+        }
+        return count;
     }
 
     public RICriteriaListResponseDTO saveRiCriteriaList(RIInspectSaveRequestDTO req) throws Exception {
@@ -3751,6 +3779,7 @@ public class ReceivingInspectionService {
         riResult.setResultAttachmentGrp(0L);
         riResult.setRevision(1L);
         riResult.setCritType("I");
+        riResult.setCritSn(req.getCommonCriteria().getCritSn());
         List<RiNumResult> numList = new ArrayList<>();
 
         boolean doSave = true;
@@ -3776,6 +3805,8 @@ public class ReceivingInspectionService {
             critRec.setRiNumResultPk(numRes.getRiNumResultPk());
             critRec.setNumCritType(numRes.getCritType());
             critRec.setCritDesc(dto.getCritDesc());
+            critRec.setCritSn(dto.getCritSn());
+            critRec.setNumResultSn(numRes.getNumResultSn());
 
             recList.add(critRec);
         }
@@ -4430,7 +4461,7 @@ public class ReceivingInspectionService {
                 dto.setSerialNum(nr.getSerialNum());
                 dto.setPiece(nr.getPiece());
                 dto.setNumCritType(nr.getCritType());
-
+                dto.setNumResultSn(nr.getNumResultSn());
                 newCritList.add(dto);
             }
         }

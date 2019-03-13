@@ -1,4 +1,4 @@
-// LINT_TAG AE233C28C101CE3D0496C87BA3D4F48CD15D8F974F02EFB1C5F1BCF98CDEA84
+// LINT_TAG C95B55A1D0D16B5DD1DE5F98AD141BCB09A2959D9C3D6CB2A77D2F0B12290902
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,15 +8,19 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
+import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.sql.SQLException;
+import java.util.Date;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
@@ -295,7 +299,56 @@ public class GtToolUseDAO extends BaseDAO{
             throw e;
         }
     }
+    
+    public boolean checkGtStatusUsageMode(String toolNum, String businessUnit, List<String> businessUnitList) throws SQLException {
+        boolean canUse = true;
+        Date currentDate = dateUtils.getCurrentDBDate();
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT GT_STATUS.PREVENT_MOD_USAGE, GT_MASTER.TOOL_NUM FROM GT_MASTER GT_MASTER \n");
+        sql.append(" LEFT JOIN GT_STATUS GT_STATUS ON (GT_MASTER.GT_STATUS_CODE=GT_STATUS.GT_STATUS_CODE) AND (GT_STATUS.BUSINESS_UNIT IN (:businessUnitList)) \n");
+        sql.append(" WHERE ((GT_MASTER.TOOL_NUM = :toolNum ) \n");
+        sql.append(" AND ((GT_MASTER.CAL_DUE_DATE < :currentDate ) OR (GT_STATUS.PREVENT_MOD_USAGE = 'T'))");
+        sql.append(" AND (GT_MASTER.BUSINESS_UNIT = :businessUnit ))");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnitList", businessUnitList);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("toolNum", toolNum);
+        query.setParameter("currentDate", currentDate);
+        List<Object[]> queryResult = query.list();
+        
+        if(queryResult != null && queryResult.size() > 0) {
+            canUse = false;
+        }
+        
+        return canUse;
+    }
          
-   
+    public boolean saveOrUpdateRecordToolUsages(GtMasterUsage gtMasterUsage, GtMaster gtMaster) {
+        Transaction tx = null;
+        Boolean isSuccess = false;
+        GtMasterHist gtMasterHist = new GtMasterHist();
+        PropertyHelper.copyProperties(gtMaster, gtMasterUsage);
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(gtMasterUsage);
+            session.saveOrUpdate(gtMaster);
+            session.saveOrUpdate(gtMasterHist);
+            tx.commit();
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            throw e; 
+        } finally {
+            session.close();
+        }
+        
+        return isSuccess;
+    }
 }
 

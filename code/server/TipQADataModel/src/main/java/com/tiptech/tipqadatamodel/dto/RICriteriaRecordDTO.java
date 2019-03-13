@@ -1,4 +1,4 @@
-// LINT_TAG CEBE4EF5F5ACCF35030D3FF130252A1999C2F7BA218C367FBEA889B196CB1983
+// LINT_TAG 9A44D7236F611B0C09AC5D00DD957198D4378230642063DE0AC061E3D3761D2A
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -49,7 +49,8 @@ public class RICriteriaRecordDTO {
     private String findingCode;
     private long riNumResultPk;
     private String numCritType;
-
+    private long numResultSn;
+    
     // fields added to list from criteria
     private String critDesc;
     private String classification;
@@ -512,6 +513,14 @@ public class RICriteriaRecordDTO {
         this.numCritType = numCritType;
     }
 
+    public long getNumResultSn() {
+        return numResultSn;
+    }
+
+    public void setNumResultSn(long numResultSn) {
+        this.numResultSn = numResultSn;
+    }
+    
     public String getPreloadQtyType() {
         return preloadQtyType;
     }
