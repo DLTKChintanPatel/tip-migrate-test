@@ -1,10 +1,10 @@
-// LINT_TAG 6F963FB20F537EC0AE7F8F74B015A55076FBB9671AE05BAA933E17E0FE8C16E8
+// LINT_TAG 5E6DB0D2DD1C8F64EF6F1A448F4F049DE094944265C68A9F5FC0CA300AC4A5C0
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.service.MemoService;
-import com.tiptech.tipqaweb.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

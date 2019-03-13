@@ -1,4 +1,4 @@
-// LINT_TAG 136E29360200866268F58EF28DE1B781DDA2954831230368833C1A0FFE2FD251
+// LINT_TAG 430E568A1AA240B4EC246EF365AAD1A951D1BEB9EC83B6502E79AE2D631D2048
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -52,6 +52,7 @@ import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
 import com.tiptech.tipqaservices.enums.AccessPrivilege;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.util.UserPref;
 import com.tiptech.tipqaservices.dto.GtMenuItemAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
@@ -168,7 +169,7 @@ public class UserService {
         UserModuleSkillsResponseDTO response = new UserModuleSkillsResponseDTO(temp);
         return response;
     }
-    
+    @Loggable
     public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, APPLICATION_ID applicationId, String absoluteContextPath) throws Throwable {
         logger.debug("Database Connection Properties: " + connectionStats.getConnectionStats());
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();

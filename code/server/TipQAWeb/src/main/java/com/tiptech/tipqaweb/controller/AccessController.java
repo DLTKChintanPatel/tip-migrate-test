@@ -1,4 +1,4 @@
-// LINT_TAG 5EF83961E41A6983344BB8C652B61A5BFD12A3EDE086367DBD028A786AF008B1
+// LINT_TAG FAB00CB22B0DA953A6F95E9F2046A9EE1C61E6F9BCA04EFCC71280DC5FAE4E7C
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -51,7 +51,7 @@ import com.tiptech.tipqaservices.dto.SfePwAdminResponseDTO;
 import com.tiptech.tipqaservices.service.AccessControlService;
 import com.tiptech.tipqaservices.service.AccessService;
 import com.tiptech.tipqaservices.service.UserService;
-import com.tiptech.tipqaweb.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

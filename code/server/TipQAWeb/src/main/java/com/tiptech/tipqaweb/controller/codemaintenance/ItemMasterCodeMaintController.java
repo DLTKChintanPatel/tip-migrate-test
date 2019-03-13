@@ -1,4 +1,4 @@
-// LINT_TAG AF3FAAA690D70024103426FE57DD776D7ABE2E1193B84735805DDA8A87006ED9
+// LINT_TAG B2E7FC526463703A9EC83DB4BB90FABCB3ADB8B5828483B49B041C02544DA369
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,7 +19,7 @@ import com.tiptech.tipqaservices.dto.SaveItemMasterMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveItemMasterMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveItemMasterRequestDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
-import com.tiptech.tipqaweb.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

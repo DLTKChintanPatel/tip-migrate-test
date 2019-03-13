@@ -1,4 +1,4 @@
-// LINT_TAG 738437F9DFF42597F02925B11B5D0C89B8EEFA6487C622ED3A0F557FF8B133F3
+// LINT_TAG 867FBB56BF56CC546ECEA58EE4EDAC4ACAFD4B0870AB414C4540D6C27BAD1161
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,7 +28,7 @@ import com.tiptech.tipqaservices.service.SupplierPerformanceReportService;
 import com.tiptech.tipqaservices.service.SupplierPerformanceService;
 import com.tiptech.tipqaservices.service.SupplierRatingAgentService;
 import com.tiptech.tipqaservices.service.SupplierRatingService;
-import com.tiptech.tipqaweb.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

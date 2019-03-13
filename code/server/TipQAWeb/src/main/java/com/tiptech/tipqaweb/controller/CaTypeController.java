@@ -1,4 +1,4 @@
-// LINT_TAG C22F3607AA4C1C14CB3F998CE49CEA88408D218A1740CF2CD62638B3244C291F
+// LINT_TAG 5101C8738C6FC5EE332B8D065BB21E40F4E91AB407DB4D31E6BE87BF7ECD555B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,7 +50,7 @@ import com.tiptech.tipqaservices.dto.CaTypeTaskPlanTempRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.service.CaTypeService;
-import com.tiptech.tipqaweb.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
