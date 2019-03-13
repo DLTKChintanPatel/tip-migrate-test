@@ -1,4 +1,4 @@
-// LINT_TAG AC52BDC5C7A6D6B291FEE9F96922DD2FBC81CDFBBC97BB457E34B6CC61C5C848
+// LINT_TAG 9ACA3EBE54C44D4A77AB4D492DC1367BE249B88F44D9D8A5548AFEDA16D2A2BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1199,7 +1199,7 @@ public class GageAndToolService {
                     //Saving GT_MASTER_USAGE
                     gtToolUseDAO.saveOrUpdateRecordToolUsages(gtMasterUsage, oldGtMaster);
                 } else {
-                    response.setMessage("GT Status Usage Mode Prevented");
+                    response.setMessage("GT_STATUS_USAGE_MODE_PREVENTED");
                 }
             } else {
                 response.setMessage("PLEASE_ENTER_VALID_TOOL_NUMBER");
