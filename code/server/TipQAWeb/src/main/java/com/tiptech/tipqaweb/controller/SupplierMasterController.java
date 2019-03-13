@@ -1,4 +1,4 @@
-// LINT_TAG C539E1838AB79B3C70351A744FACFD97BA84EA6AF9E18FF5826F9EBE180F68F
+// LINT_TAG F1E887BCF95C3EBA742E03334E566CAF38CCD3C93A538DDD5472E9200E80048C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -99,7 +99,7 @@ import com.tiptech.tipqaservices.service.SupplierMasterService;
 import com.tiptech.tipqaservices.service.SupplierPartCertificationsService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
-import com.tiptech.tipqaweb.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.Loggable;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;

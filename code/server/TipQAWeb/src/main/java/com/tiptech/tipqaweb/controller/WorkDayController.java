@@ -1,4 +1,4 @@
-// LINT_TAG 7CECE328230ABEC9E76E99BEB39CE7E3091F7B71B5495321F938FF451F6F5A6F
+// LINT_TAG 6795448C992E9AC0C0C1924F99B5828FE6A918E788CD26C91473418D2406A725
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +17,7 @@ import com.tiptech.tipqaservices.dto.WorkDaysNewRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkDaysResponseDTO;
 import com.tiptech.tipqaservices.service.WorkDaysService;
 import com.tiptech.tipqaservices.util.NextDateInRange;
-import com.tiptech.tipqaweb.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.Loggable;
 import java.util.Date;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

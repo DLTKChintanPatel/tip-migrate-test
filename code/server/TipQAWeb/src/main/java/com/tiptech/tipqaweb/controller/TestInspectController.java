@@ -1,4 +1,4 @@
-// LINT_TAG 3C4F40538F0416582768FA62E95AAB65D3CF32156619D7EB2E86A1CA91689046
+// LINT_TAG 1305357750CF6C2FFE8CBF07977BFA488DB8CA3CCF898828623C73ECE1CCF11A
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListRequestDTO;
@@ -33,7 +33,7 @@ import com.tiptech.tipqaservices.dto.ViewDPMResultsQueryRequestDTO;
 import com.tiptech.tipqaservices.service.SupplierService;
 import com.tiptech.tipqaservices.service.TestInspectSaveService;
 import com.tiptech.tipqaservices.service.TestInspectService;
-import com.tiptech.tipqaweb.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -1,4 +1,4 @@
-// LINT_TAG 7BA765BB546F9C97A89F64FACB0E124BAE3DE5AF7A5CE4DA07FDBB7AADDFB971
+// LINT_TAG 288FE8C968994A57F146C51F12EDD137F4AC798117C6C7AF189E8EC1E061D006
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,7 +19,7 @@ import com.tiptech.tipqaservices.dto.SupplierStatusCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierTypeListingResponseDTO;
 import com.tiptech.tipqaservices.dto.SurveyApprovalListingResponseDTO;
 import com.tiptech.tipqaservices.service.ConfigurationService;
-import com.tiptech.tipqaweb.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

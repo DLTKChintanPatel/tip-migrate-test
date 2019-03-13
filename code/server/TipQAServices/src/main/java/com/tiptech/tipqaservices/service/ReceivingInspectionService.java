@@ -1,4 +1,4 @@
-// LINT_TAG 165E2E3C04977E3F701B34B349E7C38C6658E2480E87E663896A8DC7D712D7
+// LINT_TAG 527EBDB3905B8BCC94D22C5B5CE00C5404EB63C419D6F8B3863F52A5BBACFCF8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1820,6 +1820,7 @@ public class ReceivingInspectionService {
                         critRec.setRiNumResultPk(numRes.getRiNumResultPk());
                         critRec.setNumCritType(numRes.getCritType());
                         critRec.setCritDesc(dto.getCritDesc());
+                        critRec.setNumResultSn(numRes.getNumResultSn());
 
                         recList.add(critRec);
                     }   
@@ -3778,6 +3779,7 @@ public class ReceivingInspectionService {
         riResult.setResultAttachmentGrp(0L);
         riResult.setRevision(1L);
         riResult.setCritType("I");
+        riResult.setCritSn(req.getCommonCriteria().getCritSn());
         List<RiNumResult> numList = new ArrayList<>();
 
         boolean doSave = true;
@@ -3803,6 +3805,8 @@ public class ReceivingInspectionService {
             critRec.setRiNumResultPk(numRes.getRiNumResultPk());
             critRec.setNumCritType(numRes.getCritType());
             critRec.setCritDesc(dto.getCritDesc());
+            critRec.setCritSn(dto.getCritSn());
+            critRec.setNumResultSn(numRes.getNumResultSn());
 
             recList.add(critRec);
         }
@@ -4457,7 +4461,7 @@ public class ReceivingInspectionService {
                 dto.setSerialNum(nr.getSerialNum());
                 dto.setPiece(nr.getPiece());
                 dto.setNumCritType(nr.getCritType());
-
+                dto.setNumResultSn(nr.getNumResultSn());
                 newCritList.add(dto);
             }
         }

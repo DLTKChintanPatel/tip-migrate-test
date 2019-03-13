@@ -1,4 +1,4 @@
-// LINT_TAG 69B23D979D5F8D8CBAB90032DDA93AAD98199CD089FC7675107D9309399BEA07
+// LINT_TAG 6C4DA8416F60D14FF2BFDA30B075B47E9D633FC98F1D989997A1D0DA9C913F0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -135,7 +135,7 @@ import com.tiptech.tipqaservices.service.FracasIdentifierService;
 import com.tiptech.tipqaservices.service.LocationService;
 import com.tiptech.tipqaservices.service.LookupService;
 import com.tiptech.tipqaservices.service.ValidationService;
-import com.tiptech.tipqaweb.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
