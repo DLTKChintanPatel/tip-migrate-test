@@ -1,4 +1,4 @@
-// LINT_TAG 696C969301B970EABBAA2C111118539938352054E6967C378295097311961DD3
+// LINT_TAG D65FE36EF3F047BD9CBE7300A5C8265F203C67B7C920EB01F1EF7E76CFD583B9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -26,6 +26,8 @@ class ComplaintHandlingController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.getPwadmin();
+        this.getCaPwadmin();
+        this.getNcPwadmin();
         this.chTypeListGridContainer = this.enums.CH_TYPE_LIST_GRID_CONTAINER;
         this.chTypeListGenericName = this.enums.CH_TYPE_LIST_GRID_GENERIC_NAME;
         this.chTypeListGridData = [];
@@ -135,6 +137,39 @@ class ComplaintHandlingController extends ComponentController {
                     this.domain.setPwadmin( data.data.chPwadmin );
                 }
             } );
+    }
+
+    getCaPwadmin() {
+        if(this.objectIsEmpty(this.domain.caPwadmin)) {
+            let params = {
+                "loginId": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getCaPwAdmin(params).then(data => {
+                $log.info('get pwadmin: ', data.data);
+                if (data.data.message) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.domain.caPwadmin = data.data.caPwadmin;
+                }
+            });
+        }
+    }
+
+    getNcPwadmin() {
+        let params = {
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getNcPwAdmin(params)
+            .then(data => {
+                $log.info('get pwadmin: ', data);
+                if (data.data.message) {
+                    this.$state.go('error', { "data": data.data.message });
+                } else {
+                    this.domain.ncPwadmin = data.data.ncPwAdmin;
+                }
+            });
     }
 
     getPaddedSn ( chsn ) {
@@ -392,6 +427,26 @@ class ComplaintHandlingController extends ComponentController {
 
     allowSubscription () {
         return this.chSubscriptionChsn && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T');
+    }
+
+    allowNcCreate () {
+        return (
+            (this.domain.getProcessEnabled() && 
+            this.domain.ncPwadmin && 
+            this.domain.ncPwadmin.allowDocumentCreation == 'T' && 
+            this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.usingNcTrace == 'T' &&
+            (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') && 
+            this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0) ? true : false);
+    }
+
+    allowCaCreate () {
+        return (
+            (this.domain.getProcessEnabled() && 
+            this.domain.caPwadmin && 
+            this.domain.caPwadmin.allowDocumentCreation == 'T' && 
+            this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.usingCaTrace == 'T' &&
+            (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') && 
+            this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0) ? true : false);
     }
 
     allowModifyKeyData () {
@@ -1994,7 +2049,7 @@ class ComplaintHandlingController extends ComponentController {
     }
     
     /**Save custom element data in DB*/
-    saveCustomElementsData ( chLetter, chLine ) {
+    saveCustomElementsData ( chLetter ) {
         let dataToSave = this.createCustomElemenetDataDto();
         if(this.chRecord.chsn) {
             let params = {
@@ -2003,8 +2058,7 @@ class ComplaintHandlingController extends ComponentController {
                 "businessUnit":       this.userData.businessUnit,
                 "chsn":               this.chRecord.chsn,
                 "screenName":         this.name,
-                "chLetter": chLetter,
-                "chLine": chLine
+                "chLetter": chLetter
             };
             this.complainthandlingservice.saveCustomElementDataForCh( params ).then( data => {
                 let message = data.message;
@@ -2132,6 +2186,30 @@ class ComplaintHandlingController extends ComponentController {
             }
         })
     }
+
+    caCreateClick() {
+        let params = {
+            businessUnit: this.userData.businessUnit,
+        }
+        this.complainthandlingservice.getCaTypesListForSpc(params).then(data => {
+            $log.info('Received: ', data);
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#warningMessNc').modal('show');
+            } else {
+                this.caTypeListGridData = data.caTypes;
+                if (this.caTypeListGridData.length > 1) {
+                    angular.element('#caTypeModal').modal('show');
+                } else if (this.caTypeListGridData.length == 1) {
+                    this.createCaWithCaType(this.caTypeListGridData[0].type)
+                } else {
+                    this.warningMessage = this.vari[0].NO_TYPES_AVAILABLE;
+                    angular.element('#warningMessNc').modal('show');
+                }
+            }
+        });
+    }
+    
 
 }
 

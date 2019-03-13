@@ -1,4 +1,4 @@
-// LINT_TAG DFB6C2DC42222EBCC9A0B911C515B8DCBC9A50646FCDB710655A5F6623D98F67
+// LINT_TAG ECA3A8E230D48B5361D09F1D733388EA9673756960461335F81A57ED51C008A4
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -426,7 +426,7 @@ class chClosureController extends ComplaintHandlingController {
                     self.chData.chClosures = data.chClosures;
                     super.chDataWasSaved ();
                     self.dataLoading = true;
-                    // self.saveCustomElementsData(self.chLineItem.chLetter, self.chLineItem.lineNumber);  //TODO : Uncomment
+                    self.saveCustomElementsData(self.chLineItem.chLetter);
                     self.chLineItem = self.getCHLine( self.scope.currentNumber );
                     // self.chLineItem.lineQty = self.getLineQtyFromChlineD( self.chLineItem.letterAndLine );
                     self.domain.setChData( self.chData );
@@ -613,12 +613,12 @@ class chClosureController extends ComplaintHandlingController {
             if (this.domain.isChUpdating) {
                 this.saveData().then( function () {
                     self.chLineItem = self.getCHLine( index );
-                    // self.loadCustomElementsData(self.chLineItem.chLetter, self.chLineItem.lineNumber);  //TODO : Uncomment
+                    self.loadCustomElementsData(self.chLineItem.chLetter, self.chLineItem.lineNumber);
                     self.updateViews(self);
                 } );
             } else {
                 this.chLineItem = this.getCHLine( index );
-                // this.loadCustomElementsData(this.chLineItem.chLetter, this.chLineItem.lineNumber);  //TODO : Uncomment
+                this.loadCustomElementsData(this.chLineItem.chLetter, this.chLineItem.lineNumber);
                 this.updateViews(self);
             }
         }
@@ -644,7 +644,7 @@ class chClosureController extends ComplaintHandlingController {
         $log.info( 'clickCancel' );
         // let currentIndex = this.getCurrentLineIndex(this.ncLineItem.letterAndLine);
         this.chLineItem = this.chData.chClosures[this.scope.currentNumber] = jQuery.extend( true, {}, this.chLineItemOrig );
-        // this.loadCustomElementsData(this.chLineItem.chLetter, this.chLineItem.lineNumber);      //TODO : Uncomment
+        this.loadCustomElementsData(this.chLineItem.chLetter);
         this.updateViews(this);
     }
 
@@ -769,8 +769,8 @@ class chClosureController extends ComplaintHandlingController {
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
         this.defaultUiFields();
-        // let loadCustomElementPromise = this.loadCustomElements();       //TODO : Uncomment
-        // Promise.all( [ loadCustomElementPromise ] ).then( () => {       //TODO : Uncomment
+        let loadCustomElementPromise = this.loadCustomElements(); 
+        Promise.all( [ loadCustomElementPromise ] ).then( () => {
             let chType = this.chType.chType;
             let typeRev = this.chType.typeRev;
             let params = {
@@ -846,7 +846,7 @@ class chClosureController extends ComplaintHandlingController {
                 }
                 if ( this.isFromChUIConfig != true ) {
                     this.enableDisableFields();
-                    // this.loadCustomElementsData(this.chLineItem.chLetter, this.chLineItem.lineNumber);  //TODO : Uncomment
+                    this.loadCustomElementsData(this.chLineItem.chLetter);
                 } else {
                     this.setScreenViewOnly();
                 }
@@ -854,7 +854,7 @@ class chClosureController extends ComplaintHandlingController {
                 // this.updateViews();
                 this.drawAsterisks();
             } );
-        // });
+        });
     }
 
     getDefaultContacts () {
