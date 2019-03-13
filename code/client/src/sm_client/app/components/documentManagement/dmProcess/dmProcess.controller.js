@@ -1,4 +1,4 @@
-// LINT_TAG 7BBC6A94BFDBED9A4AB4016A4BFA15DEF8544B7609C5C2D3115127A0DDA4430F
+// LINT_TAG A845A0F6F38D92C56DFA6D0E31BEFD9DF16F37AB3ADB3BB8E367341613959395
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -47,8 +47,8 @@ class dmProcessController extends ComponentController {
             self.processDm();
         });
 
-        $scope.$on('DM_Record_Selected', function (event, data) {
-            self.listGridSelect(data);
+        $scope.$on('DM_Record_Selected', function (event, data, nav) {
+            self.listGridSelect(data, nav);
         });
 
     }
@@ -728,11 +728,11 @@ class dmProcessController extends ComponentController {
     // }
 
     allowPrev () {
-        return ( this.domain.dmResults && this.domain.currentDmRecordIndex > 0 );
+        return ( this.domain.dmResults && this.domain.saveDataDisable && this.domain.currentDmRecordIndex > 0 );
     }
 
     allowNext () {
-        return ( this.domain.dmResults && this.domain.currentDmRecordIndex < ( this.domain.dmResults.length - 1 ) );
+        return ( this.domain.dmResults && this.domain.saveDataDisable && this.domain.currentDmRecordIndex < ( this.domain.dmResults.length - 1 ) );
     }
 
     prevRecord () {
@@ -758,10 +758,10 @@ class dmProcessController extends ComponentController {
 
     selectDMGridRow ( index ) {
         this.domain.currentDmRecordIndex = index;
-        this.listGridSelect(this.domain.dmResults[this.domain.currentDmRecordIndex]);
+        this.listGridSelect(this.domain.dmResults[this.domain.currentDmRecordIndex], false);
     }
 
-    listGridSelect(rowData) {
+    listGridSelect(rowData, nav) {
         $log.info('listGridSelect', rowData);
         if (rowData) {
 
@@ -780,10 +780,31 @@ class dmProcessController extends ComponentController {
                 .then(data => {
                     if (!data.message || data.messageType === 'INFO') {
                         self.domain.setDmData(data.data);
+                        if(nav){
+                            if(data.data.dmRecord.dmStatus == "WE") {
+                                this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+                            } else if (data.data.dmRecord.dmStatus == "WA"){
+                                this.$state.go( 'app.documentmanagement.dmprocess.dmapprovals', {} );
+                            } else if (data.data.dmRecord.dmStatus == "WR"){
+                                this.$state.go( 'app.documentmanagement.dmprocess.dmrelease', {} );
+                            } else if (data.data.dmRecord.dmStatus == "REL"){
+                                this.$state.go( 'app.documentmanagement.dmprocess.dmreleaseddocument', {} );
+                            } else {
+                                this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+                            }
+                        } 
                         this.Scope.$broadcast("SELECTED_ROW_CHANGED");
                     }
                 });
         }
+    }
+
+    allowReverse(){
+
+    }
+
+    reverseDm(){
+        
     }
 
    
