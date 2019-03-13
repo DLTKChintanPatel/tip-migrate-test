@@ -1,4 +1,4 @@
-// LINT_TAG C159F42AC37633E56DC48341663785D7ACE91B2C04202E482A15ED539D415935
+// LINT_TAG D0FF07D6D64A1C526BD2B66FF3394041EFE1A9B72B351FB4EB0E8EC62F0D7E42
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 
 @Component(value = "GSetup")
 @Scope("singleton")
-public class GSetup  extends DomainBase {
+public class GSetup extends DomainBase {
 
 
      private long GSetupPk;
