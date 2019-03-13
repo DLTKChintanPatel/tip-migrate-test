@@ -833,6 +833,25 @@ public void verifytierdata(String value, String suppliername, String tireHeaderN
 		}
 	}
 	
+	public void subTierInsert(String btnTitle) {
+		try {
+		
+		String button = "sub button#xapth=//button[@title='"+btnTitle+"']";
+		
+		if (isElementPresent(button)) {
+			testStepPassed("Button is present");
+			clickOn(button);
+			
+		} else {
+			testStepFailed("Button is not present");
+
+		}
+		}catch (Exception e) {
+			testStepFailed("Button is unavailable");
+		}
+
+	}
+	
 	public void verifyValuesareDisplayedforSupplierSubTiersTable() 
 	{
 		List<WebElement> values = driver.findElements(By.xpath("//div[contains(@id,'smAssociatedSubtiersGridContainer')]//div[contains(@class,'datagrid-headers')]//div[contains(text(),'Supplier Name')]/following::tr"));
@@ -843,7 +862,17 @@ public void verifytierdata(String value, String suppliername, String tireHeaderN
 		{
 			testStepPassed("Values are displayed in Grid Table of Sub Tier Page. No.of rows displayed : "+valuesCount);
 		} 
-		else 
+		else if (valuesCount == 0) {
+			subTierInsert("New");
+			subTierInsert("Query");
+			subTierInsert("Ok");
+			if (valuesCount>=1) 
+			{
+				testStepPassed("Values are displayed in Grid Table of Sub Tier Page. No.of rows displayed : "+valuesCount);
+			} 
+	
+		}
+		else
 		{
 			testStepFailed("Values are not displayed in Grid Table of Sub Tier Page No.of rows displayed : "+valuesCount);
 		}
@@ -855,7 +884,8 @@ public void verifytierdata(String value, String suppliername, String tireHeaderN
 		{
 			String supplierNameinSearchResultsGrid = driver.findElement(By.xpath("//div[contains(@id,'smListGridContainer')]//div[contains(@class,'datagrid-headers')]//div[contains(text(),'Supplier Name')]/following::tr[1]//td[3]")).getText();
 			clickOn(lbl_supplierCategorySearchResults_FirstRow);
-			clickOn(lnk_AssociatedSubTierTab);
+			//clickOn(lnk_AssociatedSubTierTab);
+			clickOnTab("Associated Sub-tiers");
 			waitForElementFast("//div[contains(@class,'title')]//label[contains(text(),'Supplier')]", 20);
 			String supplierNameinSubTierPage = driver.findElement(By.xpath("(//div[contains(@class,'title')]//label[contains(text(),'Supplier')]/following::span)[1]")).getText();
 			if (supplierNameinSubTierPage.contains(supplierNameinSearchResultsGrid)) 

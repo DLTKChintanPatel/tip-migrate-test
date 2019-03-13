@@ -86,6 +86,7 @@ public class Nonconformance extends ApplicationKeywords {
 	String Nc_number;
 	String value;
 	String Sitecode;
+	static String txt;
 
 	public Nonconformance(BaseClass obj) {
 		super(obj);
@@ -2058,7 +2059,7 @@ public class Nonconformance extends ApplicationKeywords {
 				testStepInfo(buttonName + " button not present");
 			}
 		} catch (Exception e) {
-			e.printStackTrace();
+			testStepFailed(buttonName +" button is available");
 		}
 
 	}
@@ -2068,7 +2069,7 @@ public class Nonconformance extends ApplicationKeywords {
 			String nc_Drawingpromt = "Checking prompt is available #xpath=//div[@id='warningMessNcIdent']//div[@class='modal-content']";
 			if (isElementDisplayed(nc_Drawingpromt)) {
 				testStepInfo("prompt is available");
-				testStepFailed("prompt is available when the drawing number is disabled");
+				testStepFailed("prompt is available");
 
 			} else {
 
@@ -2077,22 +2078,23 @@ public class Nonconformance extends ApplicationKeywords {
 
 			}
 		} catch (Exception e) {
-			// TODO: handle exception
+			testStepPassed("No prompt is present");
 		}
 	}
 
 	public void isEditable(String id, String field) {
 		try {
-			WebElement e = driver.findElementByXPath("//input[@id='" + id + "']");
-			if (!e.getAttribute("readOnly").contains("true"))
+			WebElement e = driver.findElement(By.xpath("//input[@id='" + id + "']"));
+			if (!e.getAttribute("readonly").contains("true") || e.getAttribute("readonly") == null) {
 				// if(!e.isEnabled())
 				testStepPassed(field + " field is editable  ");
-			else
+			}
+			else {
 				testStepFailed(field + " field is not editable  ");
-
+			}
 		} catch (Exception e) {
 
-			e.printStackTrace();
+			testStepFailed(field +" field in not present");
 		}
 
 	}
@@ -2177,11 +2179,13 @@ public class Nonconformance extends ApplicationKeywords {
 				typeIn(fieldLot, value);
 
 			} else {
+				testStepFailed("No field is present");
 
 			}
 
 		} catch (Exception e) {
-			e.getMessage();
+			testStepFailed("No field is present");
+			
 		}
 
 	}
@@ -2240,5 +2244,249 @@ public class Nonconformance extends ApplicationKeywords {
 			// TODO: handle exception
 		}
 	}
+	
+	public void clickOnCreateNcSubButton(String btnName) {
+		try {
+		String btn = "Button xpath#xpath=//button[@class='btn btn-default']//span[@class='glyphicon glyphicon-"+btnName+"']";
+		 
+		if (isElementPresent(btn)) {
+			testStepInfo("Button is present");
+			clickOn(btn);
+			
+		} else {
+			testStepInfo("Button is not present");
+
+		}
+		}catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+		
+
+	}
+	
+	public String letterGetText(String id) {
+		try {
+		txt=driver.findElement(By.xpath("//input[@id='"+id+"']")).getText();
+		testStepInfo(txt);
+		waitTime(1);
+		}catch (Exception e) {
+
+			e.printStackTrace();
+		}
+		return txt;
+	}
+	
+	public void letterDropdown(String id,String text) {
+		try {
+		String letterDropdown="Letter Dropdown#xpath=//div[@id='"+id+"']//select[contains(@class,'form-control')]/option[text()='"+text+"']";
+		
+		if (isElementPresent(letterDropdown)) {
+			testStepPassed("Dropdown is present");
+			clickOn(letterDropdown);
+			
+		} else {
+			testStepFailed("Dropdown is not present");
+
+		}
+		}catch (Exception e) {
+			testStepFailed(e.getMessage());
+
+		}
+
+	}
+	
+	public void verifypopulatedFieldsDisposition() {
+		try {
+		clickOnButton("Process");
+		clickOnButton("Process");
+		clickOnButton("Process");
+		String quantity1 = letterGetText("lineQty");
+		String diposition1 =letterGetText("disposition");
+		String causeCode1 =letterGetText("causeCode");
+		clickOnButton("Process");
+		clickOnCreateNcSubButton("plus");
+		letterDropdown("letterSelect", "A");
+		String quantity2 =letterGetText("lineQty");
+		String diposition2 =letterGetText("disposition");
+		String causeCode2 =letterGetText("causeCode");
+		if (quantity1.equals(quantity2) && diposition1.equals(diposition2) && causeCode1.equals(causeCode2)) {
+			testStepPassed("The values populated are same ");
+			
+		} else {
+			testStepFailed("The values populated are same ");
+
+		}
+		}
+		catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+
+	}
+	
+
+    public void clickOnNcTypeOkButton(String buttonName) {
+    	try {
+    		String buttonXpath = "" + buttonName + " Button#xpath=//div[@id='NcTypeSelect']//h5[text()='Please Select an NC Type']/parent::div/parent::div/div[@class='modal-footer']/button[text()='"+buttonName+"']";
+    		if (isElementDisplayed(buttonXpath)) {
+    			clickOn(buttonXpath);
+    		} else {
+    			testStepFailed("[" + buttonName + "] button is not available");
+    		}
+    	} catch (Exception e) {
+    		testStepFailed("Click on button [" + buttonName + "]");
+    	}
+
+    }
+    
+    
+    public void clickOnNonconformanceExistingRowV2(String buttonName,String headerName, String expectedResult, String id) {
+
+		waitTime(8);
+		String ColumnField = null;
+		String actualResult = null;
+		String table = "Table#xpath=//div[@id='" + id + "']";
+		try {
+			int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
+			int rowindex = getTableRowIndexs(id, tableHeader, headerName, expectedResult);
+			List<WebElement> tableRows = getTableRows(table, tableRow);
+			if (!tableRows.isEmpty()) {
+				for (WebElement tableRow : tableRows) {
+					ColumnField = " Column#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
+							+ rowindex + "]//td[" + coloumnheaderIndex + "]";
+					actualResult = tableRow
+							.findElement(By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
+									+ rowindex + "]//td[" + coloumnheaderIndex + "]"))
+							.getText();
+					if (!actualResult.equals("")) {
+						clickOn(ColumnField);
+						waitTime(4);
+						clickOnNcTypeOkButton(buttonName);
+						break;
+					} else {
+						JavascriptExecutor js = (JavascriptExecutor) driver;
+						WebElement scrollBar = driver
+								.findElement(By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
+										+ rowindex + "]//td[" + coloumnheaderIndex + "]"));
+						js.executeScript("arguments[0].scrollIntoView();", scrollBar);
+					}
+				}
+			} else {
+				testStepFailed("No row may be present in grid containing table");
+			}
+		}
+
+		catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+			e.printStackTrace();
+		}
+
+	}
+    public void verifyFieldsDisabled1(String id) {
+		try {
+			String fieldXpath = "Field#xpath=//input[@id='" + id + "']";
+			String getAttributeField = getAttributeValue(fieldXpath, "readonly");
+
+			if (getAttributeField == null || getAttributeField.equals("readonly")) {
+				testStepPassed("The field is editable");
+			} else
+				testStepFailed("The field is not editable");
+
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+	}
+	
+    public void moduleSetUpSingleCheckBoxTasking(String values) {
+    	try {
+    		
+    		
+    		WebElement checkbox =driver.findElement(By.xpath("//label[normalize-space()='"+values+"']/div"));
+    		
+    		
+    		if (checkbox.isEnabled()) {
+    			testStepInfo("Checkbox is already selected");
+    		
+
+    		} else {
+
+    			
+    			checkbox.click();
+    		}
+    		
+    		JavascriptExecutor js = (JavascriptExecutor) driver;
+    		WebElement scrollBar = driver
+    				.findElement(By.xpath("//div[@id='nonConformanceModule']//button[@id='okButton']"));
+    		js.executeScript("arguments[0].scrollIntoView(true);", scrollBar);
+    		scrollBar.click();
+
+    		
+    		
+    	} catch (Exception e) {
+    		e.printStackTrace();
+    	}
+    }
+    
+    public void taskPlanningCheckBox() {
+		try {
+			
+			String checkBox="Checkbox in discrepancy tab #xpath=//input[@id='detailTaskPlanReq']";
+			
+			if (isElementDisplayed(checkBox)) {
+				testStepInfo("Check Box is available");
+				testStepPassed("CheckBox is available");
+				if (isCheckBoxSelected(checkBox)) {
+					testStepInfo("Check Box is selected");
+					testStepPassed("CheckBox is selected");
+					
+				} else {
+					clickOn(checkBox);
+					} 
+			
+			}
+			else
+			{
+				testStepFailed("No checkBox is available");
+			}
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
+	public void taskPlanningUnCheckBox() {
+		try {
+			
+			String checkBox="Checkbox in discrepancy tab #xpath=//input[@id='detailTaskPlanReq']";
+			
+			if (!isCheckBoxSelected(checkBox)) {
+				
+				testStepInfo("Check Box is selected");
+				testStepFailed("CheckBox is selected");
+				
+			} else {
+				clickOn(checkBox);
+				testStepInfo("CheckBox is not selected");
+				testStepPassed("Check Box is not selected");
+
+			}
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
+	public void verifyButtonisEnabled(String fieldLabel) {
+		WebElement button = driver
+				.findElement(By.xpath("//button[normalize-space()='" + fieldLabel + "']"));
+		if (button.isEnabled()) {
+			
+			testStepPassed(fieldLabel + " button is not disabled. Application shall allow to edit");
+		} else {
+			testStepFailed(fieldLabel + " button is disabled. Application shall allow a user to view only");
+		}
+	}
+	
+	
+
 
 }

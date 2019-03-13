@@ -18,7 +18,7 @@ public class SM_REQN_1645 extends ApplicationKeywords{
 
 	}
 
-	public void sM_REQN_2101() {
+	public void sM_REQN_1645() {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		nonconformance = new Nonconformance(obj);
