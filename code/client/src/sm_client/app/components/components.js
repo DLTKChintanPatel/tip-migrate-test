@@ -1,4 +1,4 @@
-// LINT_TAG 1CB5A1C488E760CBBBCA5C8631C1D4D6F0F5C12839B8A2FDD6A08FE0B47A35AE
+// LINT_TAG 6392DF67E726B71D3264584738E3ACE3AEFCC0563E9DFB6A2B3AEE8C96A2FA74
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -133,7 +133,7 @@ import 'angularjs-dropdown-multiselect';
 import './documentManagement/documentManagement';
 import dmCategory from './codeMaintenance/dmCategory/dmCategory';
 import keyword from './codeMaintenance/keyword/keyword';
-import  './codeMaintenance/gtMaster/gtMaster';
+import './codeMaintenance/gtMaster/gtMaster';
 import './codeMaintenance/assetInventory/assetInventory';
 import './codeMaintenance/assetRepair/assetRepair';
 import './codeMaintenance/gtTransaction/gtTransaction';
@@ -155,7 +155,7 @@ import './workOrderTraveller/workOrderTraveller';
 import './configurationInterface/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
-export default angular.module( 'app.components', [
+export default angular.module('app.components', [
     'app.nonconformance',
     'app.complainthandling',
     'app.ncvoid',
@@ -238,9 +238,9 @@ export default angular.module( 'app.components', [
     'app.rispecificcriteria',
     'app.rimaintainlocbyinspection',
     'app.riprioritybyinspection',
-     riPriorityByPartNumber.name,
-     riPriorityByPoLineNumber.name,
-     riPriorityByProject.name,
+    riPriorityByPartNumber.name,
+    riPriorityByPoLineNumber.name,
+    riPriorityByProject.name,
     'app.dmtaskplantemplate',
     'app.dmescalation',
     'app.dmvoiddocument',
@@ -300,5 +300,5 @@ export default angular.module( 'app.components', [
     'app.viewdpmresults',
     'app.snparams',
     'app.snprocreporttype'
-] )
-    .controller( 'ComponentController', ComponentController );
+])
+    .controller('ComponentController', ComponentController);
