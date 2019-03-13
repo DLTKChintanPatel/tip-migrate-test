@@ -41,7 +41,7 @@
         <exclude name="TC008_09_RI"/>
         <exclude name="TC008_10_SFE"/>
         <exclude name="TC008_11_SN"/>
-        <exclude name="TC008_12_SPC"/>
+        <include name="TC008_12_SPC"/>
         <exclude name="TC008_13_SR"/>
         <exclude name="TC008_14_TM"/>
         <exclude name="TC008_15_MD"/>
@@ -101,40 +101,9 @@
         <exclude name="SM-REQN-1551"/>
         <exclude name="SM_REQ_504"/>
         <exclude name="SM_REQ_506"/>
-<<<<<<< HEAD
         <exclude name="SM_REQN_1548"/>
         <exclude name=""/>
         <exclude name=""/>
-=======
-        <exclude name="SM_REQ_507"/>
-        <exclude name="SM_REQ_508"/>
-        <exclude name="SM_REQ_509"/>
-        <exclude name="SM_REQN_514"/>
-        <exclude name="SM_REQN_519"/>
-        <exclude name="SM_REQN_520"/>
-        <exclude name="SM_REQN_522"/>
-        <exclude name="SM_REQ_528"/>
-        <exclude name="SM_REQ_529"/>
-        <exclude name="SM_REQ_530"/>
-        <exclude name="SM_REQ_532"/>
-        <exclude name="SM_REQ_534"/>
-        <exclude name="SM_REQ_535"/>
-        <exclude name="SM_REQ_536"/>
-        <exclude name="SM_REQ_538"/>
-        <exclude name="SM_REQ_539"/>
-        <exclude name="SM_REQ_540"/>
-        <exclude name="SM_REQ_543"/>
-        <exclude name="SM_REQ_544"/>
-        <exclude name="SM_REQ_545"/>
-        <exclude name="SM_REQ_546"/>
-        <exclude name="SM_REQ_547"/>
-        <exclude name="SM_REQ_548"/>
-        <exclude name="SM_REQ_549"/>
-        <exclude name="SM_REQ_550"/>
-        <exclude name="SM_REQ_553"/>
-        <exclude name="SM_REQN_558"/>
-        <exclude name="SM_REQN_559"/>
->>>>>>> 1ad9d457c5fdd69d9aeace0746500f16662b2060
         <exclude name="SM_REQ_560"/>
         <exclude name=""/>
         <exclude name="SM_REQ_562"/>
@@ -150,7 +119,6 @@
         <exclude name="SM_REQN_2015"/>
         <exclude name="SM_REQN_2018"/>
         <exclude name="SM_REQN_2019"/>
-<<<<<<< HEAD
         <exclude name="SM_REQ_550"/>
         <exclude name="SM_REQN_1565"/>
         <exclude name="SM_REQN_1571"/>
@@ -170,24 +138,11 @@
         <exclude name="SM_REQ_974"/>
         <exclude name="SM_REQ_883"/>
         <exclude name="SM_REQ_937"/>
-        <include name="SM_REQN_1641"/>
-=======
-        <exclude name="SM_REQN_2020"/>
-        <exclude name="SM_REQ_489"/>
-        <exclude name="SM_REQN_1467"/>
-        <exclude name="SM_REQ_488"/>
-        <exclude name="SM_REQN_1777"/>
-        <exclude name="SM_REQN_1778"/>
-        <exclude name="SM_REQN_1779"/>
-        <exclude name="SM_REQN_1762"/>
-        <exclude name="SM_REQN_1593"/>
-        <exclude name="SQM_35371_0501"/>
-        <exclude name="SM_REQ_474"/>
-        <exclude name="SM_REQN_1592"/>
-        <exclude name="SM_REQN_1550"/>
-        <exclude name="SQM_35371_0507"/>
-        <include name="SM_REQN_1626"/>
->>>>>>> 1ad9d457c5fdd69d9aeace0746500f16662b2060
+        <exclude name="SM_REQN_1641"/>
+        <exclude name="SM_REQN_1672"/>
+        <exclude name="SM_REQN_1652"/>
+        <exclude name="SM_REQ_481"/>
+        <exclude name="SM_REQ_484"/>
       </methods>
     </classes>
   </test>

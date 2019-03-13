@@ -586,6 +586,18 @@ public class Nonconformance extends ApplicationKeywords {
 	}
 	}
 	
+	
+	public void clickOnCauseCodeDrop(String textName) {
+		try {
+		String btn_tabName = "" + textName + " Tab name#xpath=//select[@id='causeCode']//option[@label='" + textName
+				+ "']";
+		clickOn(btn_tabName);
+	
+	}catch(Exception e) {
+		testStepFailed("Click on button["+ textName +"]");
+
+	}
+	}
 	public void clickOnPlusInNc() {
 
 		String buttonXpath = " Button#xpath=//div[@id='NCDiscrepancyParentId']//button[@ng-click='vm.clickAdd()']";
