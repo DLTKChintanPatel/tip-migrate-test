@@ -790,9 +790,6 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         }
     }
 
-    cleanup ( eventType, event ) {
-        // return this.cleanupHandlerEvent ( eventType, event ) ;
-    }
 
     
 }

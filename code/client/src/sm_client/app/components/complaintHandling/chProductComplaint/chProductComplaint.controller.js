@@ -1,4 +1,4 @@
-// LINT_TAG 4BC3E028244825278A8CA54346D7B6DA0DB4D2DAD2F6ECA1A2DAE25446EDFB94
+// LINT_TAG 8D1B1E692B4DE52903892165E3B784ABA4C8A271AFC095C4F281C70A539BF0A6
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -122,7 +122,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         } );
 
         $scope.$on( 'CH_RECORD_SAVE', () => {
-            // this.saveCustomElementsData(this.chProductComplaint.product.chLetter);  //TODO
+            this.saveCustomElementsData(this.chProductComplaint.product.chLetter);
             //this.validateChProductComplaintData().then( () => {
                 this.saveData();
             //}, () => {
@@ -1397,7 +1397,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     process () {
         this.processClick = true;
-        // this.saveCustomElementsData(this.chProductComplaint.product.chLetter);   //TODO
+        this.saveCustomElementsData(this.chProductComplaint.product.chLetter);
         this.validateChProductComplaintData().then( () => {
             this.saveData().then( () => {
                 this.validateQty().then( () => {
@@ -1647,7 +1647,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             this.scope.currentNumber = this.origIdx;
             this.chProductComplaint = this.getChProductComplaint( this.scope.currentNumber );
             // if( previousLetter != this.chProductComplaint.product.chLetter ) {
-                // this.loadCustomElementsData(this.chProductComplaint.product.chLetter);   //TODO - Need to implement
+                this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
             // }
             // this.checkModifyChProductComplaint();   ////TODO
             this.updateViews();
@@ -1980,7 +1980,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         // No need to hit the server if we can't edit the data
         if ( this.isStatusViewOnly ) {
             this.chProductComplaint = this.getChProductComplaint( index );
-            // this.loadCustomElementsData(this.chProductComplaint.chLetter); //TODO
+            this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
             // this.checkModifyChProductComplaint();    ////TODO - Need to implement
             this.getAllocatedBasedOnLetterForProduct();
         } else {
@@ -1988,7 +1988,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             //this.validateChProductComplaintData( () => {
                 this.saveData().then( () => {
                     this.chProductComplaint = this.getChProductComplaint( index );
-                    // this.loadCustomElementsData(this.chProductComplaint.chLetter);   //TODO
+                    this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
                     // this.checkModifyChProductComplaint();    //TODO - Need to implement
                     this.getAllocatedBasedOnLetterForProduct();
                 } );
@@ -2148,7 +2148,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         this.chData.chProductComplaint.push( this.chProductComplaint );
         this.scope.letterHighest = this.chProductComplaint.product.chLetter;
         this.customElementData = {};
-        // this.loadCustomElementsData(this.chProductComplaint.product.chLetter);//TODO - Need to implement
+        this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
         // this.checkModifyChProductComplaint();       //TODO - Need to implement
         this.getAllocatedBasedOnLetterForProduct();
         this.updateViews();
@@ -2183,7 +2183,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 this.scope.currentNumber--;
             }
             this.chProductComplaint = this.getChProductComplaint( this.scope.currentNumber );
-            // this.loadCustomElementsData(this.chProductComplaint.product.chLetter);//TODO - Need to implement
+            this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
             this.scope.letterHighest = (this.getHighestChProductComplaint().product && this.getHighestChProductComplaint().product.chLetter) ? this.getHighestChProductComplaint().product.chLetter : '';
             // this.checkModifyChProductComplaint();    //TODO - Need to implement
             this.updateViews();
@@ -2196,7 +2196,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
     clickCancel () {
         $log.info( 'clickCancel' );
         this.chProductComplaint = this.chData.chProductComplaint[this.scope.currentNumber] = jQuery.extend( true, {}, this.chProductComplaintOrig );
-        // this.loadCustomElementsData(this.chProductComplaint.product.chLetter);//TODO - Need to implement
+        this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
         // this.checkModifyChProductComplaint();    //TODO - Need to implement
         this.updateViews();
     }
@@ -2558,7 +2558,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 if( this.isFromChUIConfig ) {
                     this.uiConfigSetup(); //Only for ChType maintenance
                 } else {
-                    // this.loadCustomElementsData(this.chProductComplaint.product.chLetter);  //TODO - Need to implement
+                    this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
                 }
             } );
         });

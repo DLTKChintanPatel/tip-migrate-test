@@ -1,4 +1,4 @@
-// LINT_TAG AC4D9F499E1C3D6C2C4F24CB4484DACDCC06C5D4054FF64D0A66D915C2C419C0
+// LINT_TAG E17AB4A33FB42BEFF4B7C2870411F61CB0EBA63C9A7BFAE369342D8843C109E8
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -32,6 +32,7 @@ class DataSegmentQueryController extends DataSegmentController {
         this.segmentType = "";
         this.appliesToOperation = undefined;
         this.appliesToNc = undefined;
+        this.appliesToCh = undefined;
         this.appliesToRi = undefined;
         this.appliesToIp = undefined;
         this.domain.deleteDisable = true;
@@ -48,6 +49,7 @@ class DataSegmentQueryController extends DataSegmentController {
             appliesToNc: this.appliesToNc == true ? "T" : (this.appliesToNc == false ? 'F' : this.appliesToNc),
             appliesToRi: this.appliesToRi == true ? "T" : (this.appliesToRi == false ? 'F' : this.appliesToRi),
             appliesToIp: this.appliesToIp == true ? "T" : (this.appliesToIp == false ? 'F' : this.appliesToIp),
+            appliesToCh: this.appliesToCh == true ? "T" : (this.appliesToCh == false ? 'F' : this.appliesToCh),
         };
         this.dataSegmentQueryService.findCustomElement(params).then(data =>{
             if(data.message){

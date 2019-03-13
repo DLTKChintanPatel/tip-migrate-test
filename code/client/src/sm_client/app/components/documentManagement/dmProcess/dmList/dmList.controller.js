@@ -1,4 +1,4 @@
-// LINT_TAG FE466CD8F81FC8F54E4933CFF71B5A408A789ADF46E421BB4F5AD762F604FF49
+// LINT_TAG 5BD1CC89685A4AF2B214AA03B038050D71B5875511BDE4935354B536E35196CC
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -25,6 +25,8 @@ class dmListController extends dmProcessController {
             "ctx": this
         };
 
+        this.firstLoad = true;
+
         this.dmListGridData = this.domain.dmResults;
         let self = this;
         if (this.vari) {
@@ -48,10 +50,9 @@ class dmListController extends dmProcessController {
 
     }
 
-
     listGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns(this.vari[0], this.$scope, this.$compile);
+        gridConfig.columns = this.dmListService.getListGridColumns(this.vari[0], this.$scope, this.$compile);
         self.baseColumnCount = gridConfig.columns.length;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -83,7 +84,7 @@ class dmListController extends dmProcessController {
             $log.info('onContentReady', e);
             superOnContentReady(e);
 
-            if (this.domain.dmResults.length > 0 && this.firstLoad) {
+            if (this.domain.dmResults.length > 0  && this.firstLoad) {
                 this.firstLoad = false;
                 var dataGrid = getGridInstance(self.dmListGridContainer);
                 let filter = dataGrid.getCombinedFilter();
@@ -98,7 +99,7 @@ class dmListController extends dmProcessController {
                     self.domain.setSelectedListRow(self.dmRowData);
                     self.domain.currentDmRecordIndex = 0;
                     //self.listGridSelect(self.dmRowData);
-                    self.scope.$emit("DM_Record_Selected", self.dmRowData);
+                    self.scope.$emit("DM_Record_Selected", self.dmRowData, false);
                     self.domain.obsoleteDis = (self.dmRowData.dmStatus == 'OBS' ? true : false || self.dmRowData.dmStatus == 'VD' ? true : false);
                     // if (self.chPwAdmin.allowViewWdPriorToWcl == 'F' && self.isLowerThanWCL(self.chRowData)) {
                     //     $('#chDisposition').hide();
@@ -108,13 +109,13 @@ class dmListController extends dmProcessController {
                 } else if (lastSelectedRow) {
                     self.changeSelectedRow();
                     //self.listGridSelect(lastSelectedRow);
-                    self.scope.$emit("DM_Record_Selected", lastSelectedRow);
+                    self.scope.$emit("DM_Record_Selected", lastSelectedRow, false);
                 }
 
-                self.mapSource.filter(filter ? filter : null);
-                self.mapSource.sort(sortOptions ? sortOptions : null);
+                // self.mapSource.filter(filter ? filter : null);
+                // self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
+                // self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
 
                 let self_ = this;
                 if (filter || sortOptions) {
@@ -155,17 +156,15 @@ class dmListController extends dmProcessController {
                 clearTimeout(this.clickTimer);
                 this.clickTimer = null;
                 this.lastRowCLickedId = e.rowIndex;
-                this.domain.currentDmRecordIndex = e.rowIndex;
-                this.scope.$emit("DM_Record_Selected", e.data);
-                //super.listGridSelect(e.key);
+                // console.log('double');
+                self.listGridSelect(e.key, true);
+                self.scope.$emit("DM_Record_Selected", e.data, true);
             } else {
-                this.domain.currentDmRecordIndex = e.rowIndex
-                this.scope.$emit("DM_Record_Selected", e.data);
-                //this.clickTimer = setTimeout(function () {
+                this.clickTimer = setTimeout(function () {
                     // console.log('single');
-                   // this.scope.$emit("DM_Record_Selected", e.data);
-                    //super.listGridSelect(e.key);
-               // }, 350);
+                    self.listGridSelect(e.key, false);
+                    self.scope.$emit("DM_Record_Selected", e.data, false);
+                }, 350);
             }
             self.domain.obsoleteDis = (e.data.dmStatus == 'OBS' ? true : false || e.data.dmStatus == 'VD' ? true : false);
             this.lastRowCLickedId = e.rowIndex;
@@ -266,224 +265,6 @@ class dmListController extends dmProcessController {
             }
         }
     }
-    
-    getListGridColumns(lang, $scope, $compile) {
-        let columns = [
-            {
-                alignment: 'center',
-                dataField: 'dmsn',
-                caption: lang.DM_NUMBER
-            },
-            {
-                alignment: 'center',
-                dataField: 'documentIdentifier',
-                caption: lang.IDENTIFIER
-            },
-            {
-                alignment: 'center',
-                dataField: 'revision',
-                caption: lang.DM_REVISION
-            },
-            {
-                alignment: 'center',
-                dataField: 'parentDocument',
-                caption: lang.PARENT_DOCUMENT
-            },
-            {
-                alignment: 'center',
-                dataField: 'dmStatus',
-                caption: lang.STATUS
-            },
-            {
-                alignment: 'center',
-                dataField: 'whoResp',
-                caption: lang.ASSIGNED_TO
-            },
-            {
-                alignment: 'center',
-                dataField: 'docTitle',
-                caption: lang.TITLE
-            },
-            {
-                alignment: 'center',
-                dataField: 'docAuthor',
-                caption: lang.AUTHOR
-            },
-            {
-                alignment: 'center',
-                dataField: 'owner',
-                caption: lang.OWNER
-            },
-            {
-                alignment: 'center',
-                dataField: 'dmCategory',
-                caption: lang.DM_CATEGORY_CODE
-            },
-            {
-                alignment: 'center',
-                dataField: 'dmTypeCode',
-                caption: lang.DM_TYPE_CODE
-            },
-            {
-                alignment: 'center',
-                dataField: 'deptNumber',
-                caption: lang.DEPARTMENT_NUMBER
-            },
-            {
-                alignment: 'center',
-                dataField: 'checkedoutBy',
-                caption: lang.CHECKED_OUT_BY
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateCheckedin',
-                caption: lang.DATE_CHECKED_IN
-            },
-            {
-                alignment: 'center',
-                dataField: 'factoryCode',
-                caption: lang.FACTORY_CODE
-            },
-            {
-                alignment: 'center',
-                dataField: 'location',
-                caption: lang.LOCATION_CODE
-            },
-            {
-                alignment: 'center',
-                dataField: 'dmReferenceDoc',
-                caption: lang.REFERENCE_DOCUMENT
-            },
-            {
-                alignment: 'center',
-                dataField: 'documentRevision',
-                caption: lang.DOCUMENT_REVISION
-            },
-            {
-                alignment: 'center',
-                dataField: 'docSuperseded',
-                caption: lang.DOCUMENT_SUPERSEDED
-            },
-            {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            },
-            {
-                alignment: 'center',
-                dataField: 'docReviewDate',
-                caption: lang.DOCUMENT_REVIEW_DATE
-            },
-            // {
-            //     alignment: 'center',
-            //     dataField: '',
-            //     caption: lang.OWNED_BY_PARENT
-            // },
-            {
-                alignment: 'center',
-                dataField: 'parentDocument',
-                caption: lang.PARENT_DM_NUMBER
-            },
-            // {
-            //     alignment: 'center',
-            //     dataField: '',
-            //     caption: lang.PARENT_DM_REVISION
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: '',
-            //     caption: lang.MODULE_CODE
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: '',
-            //     caption: lang.SEQUENCE_NUMBER
-            // },
-            {
-                alignment: 'center',
-                dataField: 'nextEscDate',
-                caption: lang.DATE_NEXT_ESCALATION_DUE
-            },
-            {
-                alignment: 'center',
-                dataField: 'lastEscLoginid',
-                caption: lang.LAST_ESCALATION_ID
-            },
-            {
-                alignment: 'center',
-                dataField: 'poNumber',
-                caption: lang.PO_NUMBER
-            },
-            {
-                alignment: 'center',
-                dataField: 'releaseNum',
-                caption: lang.RELEASE_NUMBER
-            },
-            {
-                alignment: 'center',
-                dataField: 'poLine',
-                caption: lang.PO_LINE
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateCreate',
-                caption: lang.DATE_CREATED
-            },
-            {
-                alignment: 'center',
-                dataField: 'contract',
-                caption: lang.CONTRACT
-            },
-            {
-                alignment: 'center',
-                dataField: 'project',
-                caption: lang.PROJECT
-            },
-            {
-                alignment: 'center',
-                dataField: 'priorityRating',
-                caption: lang.PRIORITY_RATING
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateReleased',
-                caption: lang.DATE_RELEASED
-            },
-            {
-                alignment: 'center',
-                dataField: 'releaseNum',
-                caption: lang.DOCUMENT_RELEASED
-            },
-            {
-                alignment: 'center',
-                dataField: 'productGroup',
-                caption: lang.PRODUCT_GROUP
-            },
-            {
-                alignment: 'center',
-                dataField: 'productSubgroup',
-                caption: lang.PRODUCT_SUB_GROUP
-            },
-            {
-                alignment: 'center',
-                dataField: 'fracasIdentifier',
-                caption: lang.FRACAS_IDENTIFIER
-            },
-            {
-                alignment: 'center',
-                dataField: 'programCode',
-                caption: lang.PROGRAM_CODE
-            },
-            {
-                alignment: 'center',
-                dataField: 'detailTaskPlanReq',
-                caption: lang.TASK_PLAN_REQUIRED
-            }
-        ];
-        return columns;
-    }
-
-
    
 }
 

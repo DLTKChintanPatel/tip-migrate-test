@@ -1,4 +1,4 @@
-// LINT_TAG E3A2D17B8E3F51BBA4C825F835DB38E009757955499C0780037E32709621B3DF
+// LINT_TAG 6E1AED033009DE4D6BB689E3B362646444C80C3D2D1BFCBF1AF2B7263B551CDF
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -528,7 +528,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                         } else {
                             this.getChRecordInfo(data).then(() => {
                                 //Can not save cutom element data without CHSN
-                                // this.saveCustomElementsData();   //TODO
+                                this.saveCustomElementsData();
                                 super.chDataWasSaved();
                                 if (this.domain.isShopFloorCh) {
                                     this.$scope.$emit('UPDATE_STEP_CH_STATUS');
@@ -1071,8 +1071,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 if (this.isFromChUIConfig) {
                     this.uiConfigSetup(); //Only for ChType maintenance
                 }
-                //TODO - Implement custom element data
-                // this.loadCustomElementsData();
+                this.loadCustomElementsData();
                 this.updateViews();
             });
         });

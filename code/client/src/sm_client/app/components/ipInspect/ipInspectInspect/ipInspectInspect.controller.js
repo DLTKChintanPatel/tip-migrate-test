@@ -1,4 +1,4 @@
-// LINT_TAG DC39047A9990A643709539568EC37553BB5C5D39ED05CCED459DF7140AB8AC43
+// LINT_TAG 86F6C6134D390378A34BFA835EF236437664AFA8CD560019DB88B1308646EB3B
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -446,7 +446,7 @@ class IpInspectInspectController extends IpInspectController {
                     }
                     //had issues with focus after grid was updating
                     e.component.selectRowsByIndexes( this.selectedRowIndex );
-                    this.criteriaStatusUpdate( e );
+                    self.criteriaStatusUpdate( e );
                 } else {
                     let params = {
                         value: e.row.data.critCode,

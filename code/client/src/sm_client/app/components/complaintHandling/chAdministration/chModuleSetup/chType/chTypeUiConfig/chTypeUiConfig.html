@@ -5,17 +5,29 @@
                 aria-controls="" role="tab">
                 {{vm.vari[0].IDENTIFICATION}}
             </a>
-        </li>            
+        </li>   
+        <li id="productComplaintUiConfig" role="presentation" ui-sref-active="active" >
+            <a id="tab_0" ng-attr-title="vm.vari[0].PRODUCT_COMPLAINT" class="inner_tab wrap-lablel" ui-sref="app.chtype.chtypeuiconfig.productcomplaint"
+                aria-controls="" role="tab">
+                {{vm.vari[0].PRODUCT_COMPLAINT}}
+            </a>
+        </li>         
         <li id="evaluationUiConfig" role="presentation" ui-sref-active="active" >
             <a id="tab_0" ng-attr-title="vm.vari[0].EVALUATION" class="inner_tab wrap-lablel" ui-sref="app.chtype.chtypeuiconfig.evaluation"
                 aria-controls="" role="tab">
                 {{vm.vari[0].EVALUATION}}
             </a>
         </li>
-        <li id="productComplaintUiConfig" role="presentation" ui-sref-active="active" >
-            <a id="tab_0" ng-attr-title="vm.vari[0].PRODUCT_COMPLAINT" class="inner_tab wrap-lablel" ui-sref="app.chtype.chtypeuiconfig.productcomplaint"
+        <li id="causeCorrectiveActionUiConfig" role="presentation" ui-sref-active="active" >
+            <a id="tab_0" ng-attr-title="vm.vari[0].CAUSE_CORRECTIVE_ACTION" class="inner_tab wrap-lablel" ui-sref="app.chtype.chtypeuiconfig.causecorrectiveaction"
                 aria-controls="" role="tab">
-                {{vm.vari[0].PRODUCT_COMPLAINT}}
+                {{vm.vari[0].CAUSE_CORRECTIVE_ACTION}}
+            </a>
+        </li>
+        <li id="closureUiConfig" role="presentation" ui-sref-active="active" >
+            <a id="tab_0" ng-attr-title="vm.vari[0].CLOSURE" class="inner_tab wrap-lablel" ui-sref="app.chtype.chtypeuiconfig.closure"
+                aria-controls="" role="tab">
+                {{vm.vari[0].CLOSURE}}
             </a>
         </li>
     </ul>
