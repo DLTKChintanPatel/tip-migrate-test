@@ -1,4 +1,4 @@
-// LINT_TAG D6876E481C76D3744337D140131B5195A38576A785ABCF6898D752504AAD727A
+// LINT_TAG FE466CD8F81FC8F54E4933CFF71B5A408A789ADF46E421BB4F5AD762F604FF49
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -41,7 +41,7 @@ class dmListController extends dmProcessController {
             $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
         });
 
-        $scope.$on('Selected_Row_Changed', function () {
+        $scope.$on('SELECTED_ROW_CHANGED', function () {
             self.changeSelectedRow();
         });
 
@@ -96,6 +96,7 @@ class dmListController extends dmProcessController {
                     e.component.selectRowsByIndexes(0);
                     self.dmRowData = e.component.getSelectedRowsData(0)[0];
                     self.domain.setSelectedListRow(self.dmRowData);
+                    self.domain.currentDmRecordIndex = 0;
                     //self.listGridSelect(self.dmRowData);
                     self.scope.$emit("DM_Record_Selected", self.dmRowData);
                     self.domain.obsoleteDis = (self.dmRowData.dmStatus == 'OBS' ? true : false || self.dmRowData.dmStatus == 'VD' ? true : false);
@@ -145,7 +146,7 @@ class dmListController extends dmProcessController {
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            self.domain.clear();
+            // self.domain.clear();
         };
         gridConfig.onRowClick = (e) => {
             // standard gridDoubleClick doesn't work, as we need both single & double click.
@@ -154,9 +155,11 @@ class dmListController extends dmProcessController {
                 clearTimeout(this.clickTimer);
                 this.clickTimer = null;
                 this.lastRowCLickedId = e.rowIndex;
+                this.domain.currentDmRecordIndex = e.rowIndex;
                 this.scope.$emit("DM_Record_Selected", e.data);
                 //super.listGridSelect(e.key);
             } else {
+                this.domain.currentDmRecordIndex = e.rowIndex
                 this.scope.$emit("DM_Record_Selected", e.data);
                 //this.clickTimer = setTimeout(function () {
                     // console.log('single');

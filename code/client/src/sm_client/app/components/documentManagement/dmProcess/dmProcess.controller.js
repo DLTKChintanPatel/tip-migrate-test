@@ -1,4 +1,4 @@
-// LINT_TAG 56C5522316FC041F39C9CE9BCFF8E9407A2992006EE0585D06B003B617D351F0
+// LINT_TAG 7BBC6A94BFDBED9A4AB4016A4BFA15DEF8544B7609C5C2D3115127A0DDA4430F
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -50,6 +50,7 @@ class dmProcessController extends ComponentController {
         $scope.$on('DM_Record_Selected', function (event, data) {
             self.listGridSelect(data);
         });
+
     }
 
     getPwadmin () {
@@ -726,52 +727,39 @@ class dmProcessController extends ComponentController {
     //     return ( this.domain.dmResults && ( this.domain.dmCreating ) );
     // }
 
-    // allowPrev () {
-    //     return ( this.domain.dmResults && !this.isEditingRecord() && this.domain.currentRecordIndex > 0 );
-    // }
+    allowPrev () {
+        return ( this.domain.dmResults && this.domain.currentDmRecordIndex > 0 );
+    }
 
-    // allowNext () {
-    //     return ( this.domain.dmResults && !this.isEditingRecord() && this.domain.currentRecordIndex < ( this.domain.dmResults.length - 1 ) );
-    // }
+    allowNext () {
+        return ( this.domain.dmResults && this.domain.currentDmRecordIndex < ( this.domain.dmResults.length - 1 ) );
+    }
 
-    // prevRecord () {
-    //     this.navigateDmRecord ( -1 );
-    // }
+    prevRecord () {
+        this.domain.currentDmRecordIndex--;
+        this.selectDMGridRow(this.domain.currentDmRecordIndex);
+        
+    }
 
-    // nextRecord () {
-    //     this.navigateDmRecord ( 1 );
-    // }
+    nextRecord () {
+        this.domain.currentDmRecordIndex++;
+        this.selectDMGridRow(this.domain.currentDmRecordIndex);
+    }
 
-    // firstRecord () {
-    //     this.navigateDmRecord ( 0 );
-    // }
+    firstRecord () {
+        this.domain.currentDmRecordIndex = 0;
+        this.selectDMGridRow(this.domain.currentDmRecordIndex);
+    }
 
-    // lastRecord () {
-    //     this.navigateDmRecord( this.domain.dmResults.length );
-    // }
+    lastRecord () {
+        this.domain.currentDmRecordIndex = this.domain.dmResults.length - 1;
+        this.selectDMGridRow(this.domain.currentDmRecordIndex);
+    }
 
-    // navigateDmRecord ( indexMove ) {
-    //     if ( this.domain.dmResults ) {
-    //         if ( indexMove == 0 ) {
-    //             this.selectDMGridRow( 0 );
-    //         } else if ( indexMove >= this.domain.dmResults.length - 1 ) {
-    //             this.selectDMGridRow( this.domain.dmResults.length - 1 );
-    //         } else {
-    //             this.selectDMGridRow( this.domain.currentRecordIndex + indexMove );
-    //         }
-    //     }
-    // }
-
-    // selectDMGridRow ( index ) {
-    //     if ( index > -1 ) {
-    //         // if ( this.domain.getCaRecord() && this.domain.getCaRecord().casn > 0 ) {
-    //         //     this.unlockCa( this.domain.getCaRecord().casn );
-    //         // }
-    //         this.domain.currentRecordIndex = index;
-    //         this.domain.dmData.dmRecord = this.domain.dmResults[this.domain.currentRecordIndex];
-    //         this.listGridSelect(this.domain.dmData.dmRecord);
-    //     }
-    // }
+    selectDMGridRow ( index ) {
+        this.domain.currentDmRecordIndex = index;
+        this.listGridSelect(this.domain.dmResults[this.domain.currentDmRecordIndex]);
+    }
 
     listGridSelect(rowData) {
         $log.info('listGridSelect', rowData);
@@ -781,7 +769,6 @@ class dmProcessController extends ComponentController {
             this.domain.currentDmRecordIndex = this.domain.dmResults.indexOf(rowData);
             this.domain.selectedListRow = this.domain.dmResults[this.domain.currentDmRecordIndex];
             self.domain.setSelectedListRow(rowData);
-            this.Scope.$broadcast("Selected_Row_Changed");
             self.domain.clearDmData();
 
             let request = {
@@ -793,12 +780,7 @@ class dmProcessController extends ComponentController {
                 .then(data => {
                     if (!data.message || data.messageType === 'INFO') {
                         self.domain.setDmData(data.data);
-                        // super.setHeaderInfo(data.data.chRecord, this.parentScope);
-                        // this.domain.setChType(data.data.chRecord.chType);
-                        // if (navigateToPage) {
-                        //     self.navigateToIdentificationTab(rowData);
-                        // }
-                        console.log(self.domain.dmData)
+                        this.Scope.$broadcast("SELECTED_ROW_CHANGED");
                     }
                 });
         }
