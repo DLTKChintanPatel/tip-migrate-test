@@ -2022,7 +2022,8 @@ public class CriteriaDAO extends BaseDAO{
                         " AND IP_RESULT.BUSINESS_UNIT   = G_INSP_SKILL_LEVEL.BUSINESS_UNIT \n" +
                         " WHERE IP_RESULT.BUSINESS_UNIT IN (:businessUnit) \n" +
                         " AND IP_RESULT.IP_RESULT_PK = :ipsn \n" +
-                        " AND IP_RESULT.SKILL_LEVEL IS NOT NULL \n " +
+                        " AND IP_RESULT.SKILL_LEVEL IS NOT NULL  \n " +
+                        " AND IP_RESULT.SKILL_LEVEL <> '' \n " +
                         " AND IP_RESULT.CRIT_CODE  = :critCode ");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
