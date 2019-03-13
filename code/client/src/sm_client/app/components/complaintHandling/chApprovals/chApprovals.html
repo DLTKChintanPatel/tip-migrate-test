@@ -1,22 +1,23 @@
 <div role="tabpanel" class="tab-pane active" id="tab_approvals" style="margin-bottom: 100px">
-    <div id="ncApprovalsView" class="white-bk">
+    <div id="chApprovalsView" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.ncPwadmin.alwApprGroupAdd =='F'" ng-click="vm.addRequirement()">{{vm.vari[0].ADD_REQUIREMENT}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.ncPwadmin.apprOverride == 'F' || vm.selectedRowData.markNoNaAppr == 'T'" ng-click="vm.markNotApplicable()">{{vm.vari[0].MARK_NOT_APPLICABLE}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.chPwadmin.alwApprGroupAdd =='F'" ng-click="vm.addRequirement()">{{vm.vari[0].ADD_REQUIREMENT}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.chPwadmin.apprOverride == 'F' || vm.selectedRowData.markNoNaAppr == 'T'" ng-click="vm.markNotApplicable()">{{vm.vari[0].MARK_NOT_APPLICABLE}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly" ng-click="vm.markAsApprove()">{{vm.vari[0].MARK_AS_APPROVED}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly" ng-click="vm.markAsReject()">{{vm.vari[0].MARK_AS_REJECT}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly" ng-click="vm.addMemoText()">{{vm.vari[0].COMMENTS}}</button>
             </div>
         </div>
 
         <div>
             <tipgrid
-                gridcontainer= "vm.ncApprovalsGridContainer"
-                gridconfig= "vm.ncApprovalsGridConfig"
-                results= "vm.ncApprovalsGridData"
-                gridcanedit= "vm.ncApprovalsgridCanEdit"
-                stategenericname= "vm.ncListConfigGenericName"
-                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.ncListGridContainer]"
+                gridcontainer= "vm.chApprovalsGridContainer"
+                gridconfig= "vm.chApprovalsGridConfig"
+                results= "vm.chApprovalsGridData"
+                gridcanedit= "vm.chApprovalsgridCanEdit"
+                stategenericname= "vm.chListConfigGenericName"
+                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.chListGridContainer]"
                 lang= "vm.vari[0]"
                 securitygroups= "vm.securityGroups"
                 savestate= "vm.saveGridConfigOkClick"
@@ -28,7 +29,7 @@
         <div>
             <div class="row">
                 <div class="col-sm-12" id="approvalsContainer">
-                    <textarea id="instructionsMemo" class="form-control textarea-smaller" rows="3" ng-model="vm.ncIdentificationData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
+                    <textarea id="instructionsMemo" class="form-control textarea-smaller" rows="3" ng-model="vm.chData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
                 </div>
             </div>
             <div class="row">
@@ -52,7 +53,7 @@
                 <form  class="form-horizontal" role="form">
                     <div class="row">
                         <div class="col-sm-12">
-                            <textarea class="form-control textarea-smaller" rows="3" ng-model="vm.ncIdentificationData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+                            <textarea class="form-control textarea-smaller" rows="3" ng-model="vm.chData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
                         </div>
                     </div>
                     <div class="row">
@@ -77,7 +78,7 @@
 <tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
 
 <!-- General warning model -->
-<div class="modal2 fade" id="warningMessNcAppr" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+<div class="modal2 fade" id="warningMessChAppr" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -113,8 +114,23 @@
                 <label></label>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length"  ng-click="vm.markAsApprove(true)" style="width: 30px;">Yes</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length"  ng-click="vm.markAsApprove(true)" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Reject model -->
+<div class="modal" id="markAsReject" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                    {{vm.markAsApprovalMsg}}
+                <label></label>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length"  ng-click="vm.markAsReject(true)" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
@@ -145,6 +161,42 @@
                         <!-- Button -->
                         <div class="col-sm-12 controls">
                             <a href="#" class="btn btn-success" ng-click="vm.changeAppr()" ng-attr-title="{{vm.vari[0].OK }}">{{vm.vari[0].OK}}</a>
+                            <a href="#" class="btn btn-primary" ng-click="vm.apprModelClear()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</a>
+                        </div>
+                    </div>
+                </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Change Reject model -->
+<div class="modal" id="changeRejectModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="container" role="document" style="margin-top: 160px;">
+        <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
+            <div class="panel panel-info" >
+                <div class="modal-header" style="background-color:#3f4f62;">
+                    <div class="modal-title text-center" style="color:white;">{{vm.vari[0].CHANGE_APPR}}</div>
+                </div>
+                <div style="padding-top:30px" class="panel-body" >
+                    <div style="display:none" class="alert alert-danger col-sm-12"></div>
+                    <div>
+                        <label>{{vm.vari[0].YOU_HAVE_NOT_BEEN_AUTHORIZED_TO_MARK_APPROVALS_FOR_THIS_LOGIN_ID}}</label>
+                    </div>
+                <form  class="form-horizontal" role="form">
+                    <div style="margin-bottom: 25px" class="input-group">
+                        <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
+                        <input  type="text" class="form-control" ng-model="vm.ApprUserName" name="username" value="" placeholder="username">
+                    </div>
+                    <div style="margin-bottom: 25px" class="input-group">
+                        <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
+                        <input type="password" class="form-control" ng-model="vm.ApprPassword" name="password" placeholder="password">
+                    </div>
+                    <div style="margin-top:10px" class="form-group">
+                        <!-- Button -->
+                        <div class="col-sm-12 controls">
+                            <a href="#" class="btn btn-success" ng-click="vm.changeRej()" ng-attr-title="{{vm.vari[0].OK }}">{{vm.vari[0].OK}}</a>
                             <a href="#" class="btn btn-primary" ng-click="vm.apprModelClear()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</a>
                         </div>
                     </div>

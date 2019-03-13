@@ -1,4 +1,4 @@
-// LINT_TAG 5931D13188248F06682D04BEACBFC6CAC873CC18C094B09DCDDD4C447C7E7125
+// LINT_TAG 9E22286AB841ECC509DF4F96B7FD20115A05A8F771A282CA4093A2FA03F407E2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -142,7 +142,6 @@ class MemoTextFindFormController{
             else{
                 this.memoTextTextArea = data.data.text;
                 this.memoFindFormAttachSettings.attachmentGrp = this.memoTextRowData.attachmentGrp;
-
             }
         });
     }
@@ -165,7 +164,7 @@ class MemoTextFindFormController{
     }
 
     memoTextGridClickOK(){
-        parentScope.memoTextFindFormGridClickOK(this.memoTextTextArea);  
+        parentScope.memoTextFindFormGridClickOK(this.memoTextTextArea, this.memoFindFormAttachSettings.attachmentGrp);  
     }
 
     memoTextGridClickCancel(){

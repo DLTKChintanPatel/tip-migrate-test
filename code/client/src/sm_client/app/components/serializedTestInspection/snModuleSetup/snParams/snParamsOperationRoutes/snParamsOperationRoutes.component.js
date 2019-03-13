@@ -1,4 +1,4 @@
-// LINT_TAG 859122F5A866F26F93AC8689B8A8A004DFAE7CF9D635983493A955159B9E79CC
+// LINT_TAG 58704FA93C461A539FFA624B4406B77967DCCEF57A5B50DDB08366660DAB5455
 'use strict';
 import template from './snParamsOperationRoutes.html!text';
 import controller from './snParamsOperationRoutes.controller';

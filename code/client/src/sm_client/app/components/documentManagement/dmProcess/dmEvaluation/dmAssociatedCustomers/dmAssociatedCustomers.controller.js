@@ -1,4 +1,4 @@
-// LINT_TAG 25E4AF6AD1D1F637841FD0FE0D767FF373945F1FCC64869D4AB7997F420C9F39
+// LINT_TAG EC6A14F1D8307AE941FB9AB6D4F5D758E0BBB8F240E95296B1CBEFF0C0DD41AB
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -16,6 +16,7 @@ import {openCustomerFindForm} from '../../../../common/customerFindForm/customer
 class DmAssociatedCustomersController extends dmEvaluationController {
     constructor(dmAssociatedCustomersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window) {
         super(dmAssociatedCustomersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
+        this.stateName = $state.current.name;
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -38,9 +39,9 @@ class DmAssociatedCustomersController extends dmEvaluationController {
         } else {
             this.relationIsScreenReadOnly = true;
         }
-        this.scope.$on('CA_TYPE_RECORD_CHANGED',function(event,arg){
-            self.loadGridData.call(self);
-        });
+        $scope.$on('SELECTED_ROW_CHANGED', () => {
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+        }); 
         this.loadGridData();
     }
 

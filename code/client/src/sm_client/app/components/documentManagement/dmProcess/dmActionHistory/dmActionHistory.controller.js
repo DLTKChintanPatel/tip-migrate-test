@@ -1,4 +1,4 @@
-// LINT_TAG A5AC5D5225B613C51023DF01FF20C917EB0F03D6EB69034CB2E0C760C66C38B2
+// LINT_TAG 5F247642955B31CE5051429FB503B429DEB3C63FF09CD7B18FC520395CC9FBF6
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -8,6 +8,7 @@ import { getToolBarConfig, initGridStateStoring, getGridInstance } from '../../.
 class dmActionHistoryController extends dmProcessController {
     constructor (dmActionHistoryService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http ) {
         super( 'dmActionHistory', dmActionHistoryService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http );
+        this.stateName = $state.current.name;
         super.activate();
         this.stateName = $state.current.name;
         this.domain = dmprocessdomain;
@@ -43,6 +44,10 @@ class dmActionHistoryController extends dmProcessController {
                 self.$state.go( self.stateName, {}, { "reload": self.stateName } );
             } );
         }
+
+        $scope.$on('SELECTED_ROW_CHANGED', () => {
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+        });
     }
 
     loadData () {

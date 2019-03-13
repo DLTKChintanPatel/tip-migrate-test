@@ -1,4 +1,4 @@
-// LINT_TAG 1702043A22D9D40DA0DCD9C811D2C3CC0EBD638E63EE46A75BC9CF1344586A61
+// LINT_TAG 86F6C6134D390378A34BFA835EF236437664AFA8CD560019DB88B1308646EB3B
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -293,7 +293,9 @@ class IpInspectInspectController extends IpInspectController {
                         valueSn: e.selectedRowsData[0].pk,
                         valueType: "ipCriteria"
                     }
-                    checkSkillValidation(self, params);
+                    if (this.inspectionData.ipRec.inspStatus != 'C') {
+                        checkSkillValidation(self, params);
+                    }
                 }
                 this.selectedRowIndex = currentRow;
             } else if ( e.selectedRowsData.length > 0 ) {
@@ -444,14 +446,16 @@ class IpInspectInspectController extends IpInspectController {
                     }
                     //had issues with focus after grid was updating
                     e.component.selectRowsByIndexes( this.selectedRowIndex );
-                    this.criteriaStatusUpdate( e );
+                    self.criteriaStatusUpdate( e );
                 } else {
                     let params = {
                         value: e.row.data.critCode,
                         valueSn: e.row.data.pk,
                         valueType: "ipCriteria"
                     }
-                    checkSkillValidation(self, params);
+                    if (this.inspectionData.ipRec.inspStatus != 'C') {
+                        checkSkillValidation(self, params);
+                    }
                 } 
             }
         };

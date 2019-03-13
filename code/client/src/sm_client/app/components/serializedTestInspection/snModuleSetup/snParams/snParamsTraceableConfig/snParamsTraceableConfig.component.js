@@ -1,4 +1,4 @@
-// LINT_TAG 859122F5A866F26F93AC8689B8A8A004DFAE7CF9D635983493A955159B9E79CC
+// LINT_TAG 610162ECF59ECF86857F66FDFF19B2783DE641831C27E2D15800F904AF8EF8E8
 'use strict';
 import template from './snParamsTraceableConfig.html!text';
 import controller from './snParamsTraceableConfig.controller';

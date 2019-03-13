@@ -1,4 +1,4 @@
-// LINT_TAG 595282AF221CEBBFA045D769751FDA50BCBAA16E78989DD2DD225730A42F7FAA
+// LINT_TAG E026392C79DA01EB207E34733202BF6A56255783533466BB16AE9587A1234B40
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -11,6 +11,7 @@ import { openSupplierFindForm } from '../../../../common/supplierFindForm/suppli
 class DmAssociatedSuppliersController extends dmEvaluationController {
     constructor(dmAssociatedSuppliersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window) {
         super(dmAssociatedSuppliersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
+        this.stateName = $state.current.name;
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -39,10 +40,12 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
         }
 
         let self = this;
-        this.scope.$on('CA_TYPE_RECORD_CHANGED', function (event, arg) {
-            self.loadGridData.call(self);
-        });
+
         this.loadGridData();
+
+        $scope.$on('SELECTED_ROW_CHANGED', () => {
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+        }); 
     }
 
     // loadGridData() {

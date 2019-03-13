@@ -1,4 +1,4 @@
-// LINT_TAG 4DF34C01DAF53F684028F5DD74C8BF46805F5EB40913A6B4AFA716B30A0A68D9
+// LINT_TAG 23EAAC7A2ED625591F68B9F415558A185806DEB10D3634DC645DF6847E4232B5
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -22,6 +22,7 @@ import dmAssociatedPartNumbers from './dmEvaluation/dmAssociatedPartNumbers/dmAs
 import dmAssociatedSuppliers from './dmEvaluation/dmAssociatedSuppliers/dmAssociatedSuppliers';
 import dmParentDocument from './dmEvaluation/dmParentDocument/dmParentDocument';
 import dmSecondaryDocument from './dmEvaluation/dmSecondaryDocument/dmSecondaryDocument';
+import dmTaskPlan from './dmTaskPlan/dmTaskPlan';
 
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import LoginIdFindForm from '../../common/loginIdFindForm/loginIdFindForm';
@@ -43,6 +44,7 @@ let dmProcess = angular.module('dmProcess', [
     dmAssociatedSuppliers.name,
     dmParentDocument.name,
     dmSecondaryDocument.name,
+    dmTaskPlan.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

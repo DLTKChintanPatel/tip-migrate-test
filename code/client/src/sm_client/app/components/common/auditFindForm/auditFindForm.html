@@ -1,0 +1,256 @@
+<!-- Audit Find Form -->
+<div class="modal" id="auditQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].FIND_AUDIT}}</h5>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li id="findAuditQueryTab" role="presentation" class="tablinks active"
+                        onclick="openTab(event, 'findAuditQuery')">
+                        <a id="findAudQuery" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel "
+                           aria-controls="">
+                            {{vm.vari[0].QUERY}}
+                        </a>
+                    </li>
+                    <li id="findAuditQueryResultTab" role="presentation" class="tablinks"
+                        onclick="openTab(event, 'findAuditQueryResult')">
+                        <a id="findAudResult" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel "
+                           aria-controls="">
+                            {{vm.vari[0].LIST}}
+                        </a>
+                    </li>
+                </ul>
+                <div id="findAuditQuery" class="tabcontent white-bk" style="display: block;">
+                    <div class="row">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}"
+                                    ng-click="vm.clearFields()">{{vm.vari[0].CLEAR}}
+                            </button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal"
+                                    ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}
+                            </button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.findAudits()"
+                                    ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY}}
+                            </button>
+                        </div>
+                    </div>
+                    </br>
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].SEQUENCE_NUMBER}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="number" class="form-control input-sm uppercase"
+                                   ng-model="vm.findForm.sequenceNumber"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].SUPPLIER}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" capitalize="true" class="form-control input-sm" list="supplierMRUList"
+                                   ng-model="vm.findForm.supplier"/><span ng-click="vm.openSupplierFindForm()"
+                                                                          style="pointer-events: auto;cursor:pointer;left: calc(95% - 46px)"
+                                                                          class="form-control-feedback"><i
+                            class="fa fa-ellipsis-v"/></span>
+                            <datalist id="supplierMRUList">
+                                <option ng-repeat="mruData in vm.findForm.supplierMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].FACTORY_CODE}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" capitalize="true" class="form-control input-sm"
+                                   ng-model="vm.findForm.factoryCode"/><span ng-click="vm.openFactoryFindForm()"
+                                                                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                                                             class="form-control-feedback"><i
+                            class="fa fa-ellipsis-v"/></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].LOCATION_CODE}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" capitalize="true" class="form-control input-sm"
+                                   ng-model="vm.findForm.locationCode"/><span ng-click="vm.openLocationCodeFindForm()"
+                                                                              style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                                                              class="form-control-feedback"><i
+                            class="fa fa-ellipsis-v"/></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].DATE_STARTED_FROM}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="date" class="form-control input-sm"
+                                   ng-model="vm.findForm.dateStartedFrom"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].DATE_STARTED_TO}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="date" class="form-control input-sm"
+                                   ng-model="vm.findForm.dateStartedTo"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].DATE_COMPLETED_FROM}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="date" class="form-control input-sm"
+                                   ng-model="vm.findForm.dateCompletedFrom"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].DATE_COMPLETED_TO}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="date" class="form-control input-sm"
+                                   ng-model="vm.findForm.dateCompletedTo"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].DATE_MODIFIED_FROM}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="date" class="form-control input-sm"
+                                   ng-model="vm.findForm.dateModifiedFrom"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].DATE_MODIFIED_TO}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="date" class="form-control input-sm"
+                                   ng-model="vm.findForm.dateModifiedTo"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].CUSTOMER}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" capitalize="true" class="form-control input-sm"
+                                   ng-model="vm.findForm.customer"/><span ng-click="vm.openCustomerFindForm()"
+                                                                          style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                                                          class="form-control-feedback"><i
+                            class="fa fa-ellipsis-v"/></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].PROGRAM_CODE}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" capitalize="true" class="form-control input-sm"
+                                   ng-model="vm.findForm.programCode"/><span ng-click="vm.openProgramFindForm()"
+                                                                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                                                             class="form-control-feedback"><i
+                            class="fa fa-ellipsis-v"/></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].PROJECT}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" capitalize="true" class="form-control input-sm"
+                                   ng-model="vm.findForm.project"/><span ng-click="vm.openProjectFindForm()"
+                                                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                                                         class="form-control-feedback"><i
+                            class="fa fa-ellipsis-v"/></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].PART_NUMBER}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" capitalize="true" class="form-control input-sm" list="partNumberMRUList"
+                                   ng-model="vm.findForm.partNumber"/><span ng-click="vm.openPartNumberFindForm()"
+                                                                            style="pointer-events: auto;cursor:pointer;left: calc(95% - 46px)"
+                                                                            class="form-control-feedback"><i
+                            class="fa fa-ellipsis-v"/></span>
+                            <datalist id="partNumberMRUList">
+                                <option ng-repeat="mruData in vm.findForm.partNumberMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].PART_GROUP}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" capitalize="true" class="form-control input-sm" list="commodityMRUList"
+                                   ng-model="vm.findForm.partGrp"/><span ng-click="vm.openPartGroupFindForm()"
+                                                                         style="pointer-events: auto;cursor:pointer;left: calc(95% - 46px)"
+                                                                         class="form-control-feedback"><i
+                            class="fa fa-ellipsis-v"/></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].COMMODITY_CODE}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" capitalize="true" class="form-control input-sm" list="commodityMRUList"
+                                   ng-model="vm.findForm.commodityCode"/><span ng-click="vm.openCommodityFindForm()"
+                                                                               style="pointer-events: auto;cursor:pointer;left: calc(95% - 46px)"
+                                                                               class="form-control-feedback"><i
+                            class="fa fa-ellipsis-v"/></span>
+                            <datalist id="commodityMRUList">
+                                <option ng-repeat="mruData in vm.findForm.commodityMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                        </div>
+                    </div>
+
+                </div>
+                <div id="findAuditQueryResult" class="tabcontent white-bk">
+                    <div class="row margin-btn-rows">
+                        <div class="pull-right">
+                            <button class="btn btn-default " type="button" data-dismiss="modal"
+                                    ng-click="vm.auditGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                                <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div>
+                            </button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.clickAuditOkFunction()"
+                                    ng-disabled="vm.isOKDisabled" ng-attr-title="{{vm.vari[0].OK }}">
+                                <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <tipgrid gridcontainer="vm.auditListGridContainer" gridconfig="vm.auditListGridConfig"
+                                     results="vm.auditListGridData"></tipgrid>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Find Forms  -->
+<tiplocationfindform lang='vm.vari[0]' pagescope='vm'></tiplocationfindform>
+<tipfactoryfindform lang='vm.vari[0]' pagescope='vm'></tipfactoryfindform>
+<tipcustomerfindform lang='vm.vari[0]' pagescope='vm'></tipcustomerfindform>
+<tipprogramfindform lang='vm.vari[0]' pagescope='vm'></tipprogramfindform>
+<tipprojectfindform lang='vm.vari[0]' pagescope='vm'></tipprojectfindform>
+<tippartgroupfindform lang='vm.vari[0]' pagescope='vm'></tippartgroupfindform>
+<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
+<tippartnumberfindform lang='vm.vari[0]' pagescope='vm'></tippartnumberfindform>
+<tipcommodityfindform lang='vm.vari[0]' pagescope='vm'></tipcommodityfindform>

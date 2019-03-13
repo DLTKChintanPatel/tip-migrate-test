@@ -1,4 +1,4 @@
-// LINT_TAG 7E8DED37A615ADDE431B6DC08757E1643D747ECA55434B8F29D39F9BBF02A5BB
+// LINT_TAG E1799A261BF2A2EE64050B496B455F343B35E84D93750A11833F04A8C045F6AA
 'use strict';
 
 import $log from 'hlog';
@@ -18,6 +18,7 @@ import { openDmNumberFindForm } from '../../../../common/dmNumberFindForm/dmNumb
 class DmAssociatedChildDocumentController extends dmEvaluationController {
     constructor ( dmAssociatedChildDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window) {
         super( dmAssociatedChildDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
+        this.stateName = $state.current.name;
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -43,6 +44,9 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
         // }
         $scope.$on('DM_PROCESS_SAVE', () => {
             this.process();
+        });
+        $scope.$on('SELECTED_ROW_CHANGED', () => {
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         });
         this.loadGridData();
     }

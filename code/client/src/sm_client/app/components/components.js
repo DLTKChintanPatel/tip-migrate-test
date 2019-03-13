@@ -1,4 +1,4 @@
-// LINT_TAG 3E1A1E052AA0010AFE181DC159418EC8F7445CFF8C97162403205706BB4BA760
+// LINT_TAG 7D2D4F9EE0228D1447D0A48800A1539A488DA60ACE0D5E4B5143FC2E650B71CD
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -99,6 +99,7 @@ import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
 import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
+import './auditAdministration/auditObjectiveComments/auditObjectiveComments';
 import './codeMaintenance/specificCalibration/specificCalibration';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection';
@@ -134,7 +135,7 @@ import 'angularjs-dropdown-multiselect';
 import './documentManagement/documentManagement';
 import dmCategory from './codeMaintenance/dmCategory/dmCategory';
 import keyword from './codeMaintenance/keyword/keyword';
-import  './codeMaintenance/gtMaster/gtMaster';
+import './codeMaintenance/gtMaster/gtMaster';
 import './codeMaintenance/assetInventory/assetInventory';
 import './codeMaintenance/assetRepair/assetRepair';
 import './codeMaintenance/gtTransaction/gtTransaction';
@@ -156,7 +157,7 @@ import './workOrderTraveller/workOrderTraveller';
 import './configurationInterface/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
-export default angular.module( 'app.components', [
+export default angular.module('app.components', [
     'app.nonconformance',
     'app.complainthandling',
     'app.ncvoid',
@@ -231,6 +232,7 @@ export default angular.module( 'app.components', [
     //'app.assetstatus',
     'app.amcommoncriteria',
     'app.amspecificcriteria',
+    'app.auditobjectivecomments',
     'app.riparameters',
     'app.rifai',
     'app.ricommoncriteria',
@@ -238,9 +240,9 @@ export default angular.module( 'app.components', [
     'app.rispecificcriteria',
     'app.rimaintainlocbyinspection',
     'app.riprioritybyinspection',
-     riPriorityByPartNumber.name,
-     riPriorityByPoLineNumber.name,
-     riPriorityByProject.name,
+    riPriorityByPartNumber.name,
+    riPriorityByPoLineNumber.name,
+    riPriorityByProject.name,
     'app.dmtaskplantemplate',
     'app.dmescalation',
     'app.dmvoiddocument',
@@ -302,5 +304,5 @@ export default angular.module( 'app.components', [
     'app.snprocreporttype',
     'app.traceelementstatus',
     'app.internalcustserialnumrel'
-] )
-    .controller( 'ComponentController', ComponentController );
+])
+    .controller('ComponentController', ComponentController);

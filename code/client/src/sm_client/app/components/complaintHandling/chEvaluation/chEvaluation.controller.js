@@ -1,4 +1,4 @@
-// LINT_TAG 3F2CDD27599374B458A11F20F328CFC20BEE681A1034EF54F75722AF210C7722
+// LINT_TAG 70565B6D90043D7952198AA3F14A9760881222507486A57AEA21CED974882CD8
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -114,7 +114,7 @@ class ChEvaluationController extends ComplaintHandlingController {
         } );
 
         $scope.$on( 'CH_RECORD_SAVE', () => {
-            // this.saveCustomElementsData(this.chEvaluation.chLetter);  //TODO
+            this.saveCustomElementsData(this.chEvaluation.chLetter);
             // this.validateChEvaluationData().then( () => {   //Uncommented in current commit
                 this.saveData();
             // }, () => {
@@ -267,7 +267,7 @@ class ChEvaluationController extends ComplaintHandlingController {
                 }
             }
         };
-        if ( this.userData.isWebAdmin == false ) {
+        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig ) {
             this.sortableOptionsCHDrawer = {
                 "disabled": true
             };
@@ -698,7 +698,7 @@ class ChEvaluationController extends ComplaintHandlingController {
 
     process () {
         this.processClick = true;
-        // this.saveCustomElementsData(this.chEvaluation.chLetter);   //TODO
+        this.saveCustomElementsData(this.chEvaluation.chLetter);
         this.validateChEvaluationData().then( () => {
             this.saveData().then( () => {
                 this.validateQty().then( () => {
@@ -895,7 +895,7 @@ class ChEvaluationController extends ComplaintHandlingController {
             this.scope.currentNumber = this.origIdx;
             this.chEvaluation = this.getChEvaluation( this.scope.currentNumber );
             // if( previousLetter != this.chEvaluation.chLetter ) {
-                // this.loadCustomElementsData(this.chEvaluation.chLetter);   //TODO - Need to implement
+                this.loadCustomElementsData(this.chEvaluation.chLetter);
             // }
             // this.checkModifyChEvaluation();   ////TODO
             this.updateViews();
@@ -1221,7 +1221,7 @@ class ChEvaluationController extends ComplaintHandlingController {
         // No need to hit the server if we can't edit the data
         if ( this.isStatusViewOnly ) {
             this.chEvaluation = this.getChEvaluation( index );
-            // this.loadCustomElementsData(this.chEvaluation.chLetter); //TODO
+            this.loadCustomElementsData(this.chEvaluation.chLetter);
             // this.checkModifyChEvaluation();    ////TODO - Need to implement
             this.getAllocatedBasedOnLetterForEvaluation();
         } else {
@@ -1229,7 +1229,7 @@ class ChEvaluationController extends ComplaintHandlingController {
             //this.validateChEvaluationData( () => {
                 this.saveData().then( () => {
                     this.chEvaluation = this.getChEvaluation( index );
-                    // this.loadCustomElementsData(this.chEvaluation.chLetter);   //TODO
+                    this.loadCustomElementsData(this.chEvaluation.chLetter);
                     // this.checkModifyChEvaluation();    //TODO - Need to implement
                     this.getAllocatedBasedOnLetterForEvaluation();
                 } );
@@ -1279,7 +1279,7 @@ class ChEvaluationController extends ComplaintHandlingController {
     clickCancel () {
         $log.info( 'clickCancel' );
         this.chEvaluation = this.chData.chEvaluation[this.scope.currentNumber] = jQuery.extend( true, {}, this.chEvaluationOrig );
-        // this.loadCustomElementsData(this.chEvaluation.chLetter);//TODO - Need to implement
+        this.loadCustomElementsData(this.chEvaluation.chLetter);
         // this.checkModifyChEvaluation();    //TODO - Need to implement
         this.updateViews();
     }
@@ -1559,7 +1559,7 @@ class ChEvaluationController extends ComplaintHandlingController {
                 if( this.isFromChUIConfig ) {
                     this.uiConfigSetup(); //Only for ChType maintenance
                 } else {
-                    // this.loadCustomElementsData(this.chEvaluation.chLetter);  //TODO - Need to implement
+                    this.loadCustomElementsData(this.chEvaluation.chLetter);
                 }
             } );
         });
@@ -1818,11 +1818,7 @@ class ChEvaluationController extends ComplaintHandlingController {
             this.createApproval( params ).then( data => {
                 let message = data.message;
                 if ( message ) {
-                    if ( message.indexOf( "exception" ) >= 0 ) {
-                        this.warningMessage = message;
-                    } else {
-                        this.warningMessage = this.vari[0][message];
-                    }
+                    this.warningMessage = this.getVariMessage(message);
                     angular.element( '#warningMessChDiscrep' ).modal( 'show' );
                 } else {
                     angular.element( '#findAssigneeModel' ).modal( 'hide' );
@@ -1886,16 +1882,26 @@ class ChEvaluationController extends ComplaintHandlingController {
     }
 
     openStandardTextFind() {
+        let copyToAttachmentDTO = {
+            moduleType : this.commentAttachSettings.moduleType,
+            rStatus : "A",
+            businessUnit : this.commentAttachSettings.businessUnit,
+            attachmentGrp : this.commentAttachSettings.attachmentGrp
+        }
         angular.element( '#standardTextQuery' ).modal( 'show' );
-        openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChEvaluation" );
+        openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChEvaluation", copyToAttachmentDTO );
     }
 
-    standardTextFindFormGridClickOK ( memo ) {
+    standardTextFindFormGridClickOK ( memo, attachmentGrp, attachmentGrpUpdated ) {
         angular.element( '#standardTextQuery' ).modal( 'hide' );
         if ( this.chEvaluation.commentsText ) {
             this.chEvaluation.commentsText = this.chEvaluation.commentsText + "\n" + memo;
         } else {
             this.chEvaluation.commentsText = memo;
+        }
+        if(attachmentGrpUpdated) {
+            this.commentAttachSettings.attachmentGrp = attachmentGrp;
+            this.saveCommentAttachments(attachmentGrp);
         }
         this.updateCommentsText();
     }

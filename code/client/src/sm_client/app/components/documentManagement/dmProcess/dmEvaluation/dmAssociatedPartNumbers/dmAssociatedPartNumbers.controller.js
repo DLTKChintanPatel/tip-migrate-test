@@ -1,4 +1,4 @@
-// LINT_TAG D653FD001CAF688DC838BB8A5056BD88EE362133BE07B7520B2E5FDD29E893C0
+// LINT_TAG 6A5FBA41DE54AE68FA0A8568B1A965575A910B70F80987712E4D148DBEFC36A
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -16,6 +16,7 @@ import {openPartNumberFindForm} from '../../../../common/partNumberFindForm/part
 class DmAssociatedPartNumbersController extends dmEvaluationController {
     constructor(dmAssociatedPartNumbersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $location, $timeout, $compile, messageDialogBoxService, $http, $window) {
         super(dmAssociatedPartNumbersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
+        this.stateName = $state.current.name;
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -38,9 +39,9 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
         } else {
             this.relationIsScreenReadOnly = true;
         }
-        this.scope.$on('CA_TYPE_RECORD_CHANGED',function(event,arg){
-            self.loadGridData.call(self);
-        });
+        $scope.$on('SELECTED_ROW_CHANGED', () => {
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+        });     
         this.loadGridData();
     }
 

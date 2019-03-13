@@ -1,4 +1,4 @@
-// LINT_TAG EA4BBFA171926DC15DD4EE72EAF2187000B6D31009A71DDC548A2B870350CB8C
+// LINT_TAG A0271BF5CAC63A79748E0CF02E6317275CDADCE188A2D5C4680EF7573533115D
 'use strict';
 import $log from 'hlog';
 
@@ -94,6 +94,7 @@ class DmProcessDomain {
         if(dmType.type.autoFillTitle === "T"){
             this.dmData.dmRecord.docTitle = filename;
         }
+        this.dmData.dmType = dmType.type;
     }
 
     clear() {
@@ -115,7 +116,8 @@ class DmProcessDomain {
             items: {}, 
             released: null, 
             releasedList: {},
-            history: {}
+            history: {},
+            keyword: {},
         }
     }
 
@@ -130,8 +132,11 @@ class DmProcessDomain {
     }
 
     resetDmData(){
-        let data = angular.copy(this.copyDmData);
-        this.setDmData(data);
+        this.clearDmData();
+        if(this.copyDmData){
+            let data = angular.copy(this.copyDmData);
+            this.setDmData(data);
+        } 
     }
 
     setPwadmin(pwadmin) {

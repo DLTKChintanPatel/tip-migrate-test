@@ -23,7 +23,6 @@
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromChUIConfig" ng-click ="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
-                        <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isChNonTraceable || !vm.canEditThisStatus">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.openStandardTextFind()" ng-disabled="!vm.canEditThisStatus">{{vm.vari[0].STANDARD_TEXT}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.viewLetterList()">{{vm.vari[0].VIEW_LETTER_LIST}}</button>
                     </div>
@@ -38,7 +37,7 @@
             </div> -->
         </div>
         <!-- <tipadminuidrawer ng-show="vm.isFromChUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsCHDrawer" elements-array="vm.CHDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer> -->
-        <tipadminuidrawer sortable-obptions="vm.sortableOptionsCHDrawer" elements-array="vm.CHDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+        <tipadminuidrawer ng-show="vm.isFromChUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsCHDrawer" elements-array="vm.CHDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView">
             <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"   ng-repeat="element in vm.generalView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>

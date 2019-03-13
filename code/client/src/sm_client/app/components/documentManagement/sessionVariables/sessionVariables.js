@@ -1,4 +1,4 @@
-// LINT_TAG 1729025E7E808110DC93DB7A414F2497BFD0177CF33E45F76DBC1EB03D245C2C
+// LINT_TAG 7CEBB2B44BE16B80C9BAF0BF93A062211022E327E6614DE41C9562899F4D4139
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,6 +9,7 @@ import * as dx from 'DevExpress';
 import sessionVariablesComponent from './sessionVariables.component';
 import sessionVariablesService from './sessionVariables.svc';
 import dmTypeFindForm from '../../common/dmTypeFindForm/dmTypeFindForm';
+//import dmProcessDomain from '../dmProcess.domain';
 let sessionVariables = angular.module('sessionvariables', [
         'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',dmTypeFindForm.name
     ])
@@ -22,6 +23,7 @@ let sessionVariables = angular.module('sessionvariables', [
             });
     })
     .directive('sessionvariables', sessionVariablesComponent)
+    //S.factory( 'dmprocessdomain', dmProcessDomain.factory )
     .factory('sessionVariablesService', sessionVariablesService.factory);
 
 export default sessionVariables;

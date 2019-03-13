@@ -1,4 +1,4 @@
-// LINT_TAG 63506BA50597CAB142FA5429149470909B5156050CBAC354DFE92813B7E7B80F
+// LINT_TAG B7D48C1F9ACE6CBCF3D6AE6E3B23ADB10043A3D809E1598B2E22237D46CAD577
 /**
  * Base controller class
  */
@@ -1037,15 +1037,18 @@ class ComponentController {
         }
     }
 
-    showAuditTrail(moduleName, moduleSn, businessUnit) {
+    showAuditTrail(moduleName, moduleParam, businessUnit) {
         $log.info('showAuditTrail clicked');
-        if (!moduleName || !moduleSn) {
+        if (!moduleName || !moduleParam) {
             $log.error('Select record to view audit trail.');
             return;
         }
+        if(typeof moduleParam === 'number'){
+            moduleParam.toString();
+        }
 
         this.allAuditTrails = [];
-        this.getAllAuditTrails(moduleName, moduleSn, businessUnit).then(data => {
+        this.getAllAuditTrails(moduleName, moduleParam, businessUnit).then(data => {
             this.auditTrailModule = moduleName;
             this.initAuditTrailGridHeader();
             this.initAuditTrailGridContainers();
@@ -1055,14 +1058,14 @@ class ComponentController {
         });
     }
 
-    getAllAuditTrails(moduleName, moduleSn, businessUnit) {
+    getAllAuditTrails(moduleName, moduleParam, businessUnit) {
         if (!businessUnit) {
             businessUnit = this.userData.businessUnit;
         }
         let params = {
             "businessUnit": businessUnit,
             "moduleName": moduleName,
-            "moduleSn": moduleSn
+            "moduleParam": moduleParam
         };
         return this.dataService.getAuditTrail(params).then(data => {
             $log.info("showAllAuditTrails data: ", data);

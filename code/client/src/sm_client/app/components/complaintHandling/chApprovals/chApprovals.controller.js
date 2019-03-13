@@ -1,4 +1,4 @@
-// LINT_TAG 6B938E60838ECD52561405719D46EB0707C82CE69B7EE4D2CA843DCE4A21761A
+// LINT_TAG D42FF428FD95998EBE5D932F8F772DA25A7FDA1DECC2616D053C5177FDA3B62
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -141,25 +141,25 @@ class ChApprovalsController extends ComplaintHandlingController {
     allowAccess () {
         /*Based on menu item access set following flag
         For accessType == "E" default permissions will apply*/
-        if ( this.userData.restrictSupplier ) {
-            if ( !this.userData.menuAccessMap.PStsApprovals349 ) {
-                this.warningMessage = this.vari[0].NOT_AUTHORIZED_NC_WA;
+        // if ( this.userData.restrictSupplier ) {
+        //     if ( !this.userData.menuAccessMap.PStsApprovals349 ) {
+        //         this.warningMessage = this.vari[0].NOT_AUTHORIZED_NC_WA;
+        //         this.$state.go( 'error', { "data": this.warningMessage } );
+        //     } else if ( this.userData.menuAccessMap.PStsApprovals349.accessType == "E" ) {
+        //         this.setIsStatusViewOnly( false );
+        //     } else if ( this.userData.menuAccessMap.PStsApprovals349.accessType == "V" ) {
+        //         this.setIsStatusViewOnly( true );
+        //     }
+        // } else if ( !this.userData.restrictSupplier ) {
+            if ( !this.userData.menuAccessMap.CHtsApprovals503 ) {
+                this.warningMessage = this.vari[0].NOT_AUTHORIZED_CH_WA;
                 this.$state.go( 'error', { "data": this.warningMessage } );
-            } else if ( this.userData.menuAccessMap.PStsApprovals349.accessType == "E" ) {
+            } else if ( this.userData.menuAccessMap.CHtsApprovals503.accessType == "E" ) {
                 this.setIsStatusViewOnly( false );
-            } else if ( this.userData.menuAccessMap.PStsApprovals349.accessType == "V" ) {
+            } else if ( this.userData.menuAccessMap.CHtsApprovals503.accessType == "V" ) {
                 this.setIsStatusViewOnly( true );
             }
-        } else if ( !this.userData.restrictSupplier ) {
-            if ( !this.userData.menuAccessMap.CHtsApprovals349 ) {
-                this.warningMessage = this.vari[0].NOT_AUTHORIZED_NC_WA;
-                this.$state.go( 'error', { "data": this.warningMessage } );
-            } else if ( this.userData.menuAccessMap.CHtsApprovals349.accessType == "E" ) {
-                this.setIsStatusViewOnly( false );
-            } else if ( this.userData.menuAccessMap.CHtsApprovals349.accessType == "V" ) {
-                this.setIsStatusViewOnly( true );
-            }
-        }
+        // }
         if ( ( this.chRecord.chStatus != "WA" ) || ( this.chData.recordAlreadyLocked ) ) {
             this.setIsStatusViewOnly( true );
         }
@@ -547,7 +547,7 @@ class ChApprovalsController extends ComplaintHandlingController {
         } else {
             let params = {
                 "chsn":             this.chRecord.chsn,
-                "chType":           this.chType.type,
+                "chType":           this.chType.chType,
                 "businessUnit":     this.userData.businessUnit,
                 "groupId":          this.selectedRowData.presp,
                 "chWhoResp":        this.userData.loginId,
@@ -606,7 +606,7 @@ class ChApprovalsController extends ComplaintHandlingController {
         } else {
             let params = {
                 "chsn":             this.chRecord.chsn,
-                "chType":           this.chType.type,
+                "chType":           this.chType.chType,
                 "businessUnit":     this.userData.businessUnit,
                 "groupId":          this.selectedRowData.presp,
                 "chWhoResp":        this.ApprUserName ? this.ApprUserName : this.userData.loginId,
@@ -628,6 +628,64 @@ class ChApprovalsController extends ComplaintHandlingController {
                         super.setHeaderInfo( this.chData.chRecord, this.parentScope );
                         super.navigateToPage( 'chapprovals', {}, true );
                         // this.$state.go('app.complainthandling.chapprovals', {}, {reload: 'app.complainthandling.chapprovals'});
+                    }
+                } );
+        }
+    }
+
+    markAsReject( clickedYes ) {
+        if ( !clickedYes ) {
+            if ( this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby ) {
+                this.warningMessage = this.vari[0].APPROVAL_HAS_ALREADY_BEEN_MARKED;
+                angular.element( '#warningMessChAppr' ).modal( 'show' );
+            } else {
+                this.apprModelClear();
+                let params = {
+                    "loginid":            this.userData.loginId,
+                    "businessUnit":       this.userData.businessUnit,
+                    "responsibleForAppr": this.selectedRowData.presp,
+                    "moduleName":         "CH"
+                };
+                this.validateApprovedGrp = this.chApprovalsService.validateApprovedGrp( params )
+                    .then( data => {
+                        $log.info( 'Received: ', data );
+                        if ( data.message ) {
+                            this.warningMessage = data.message;
+                            angular.element( '#warningMessChAppr' ).modal( 'show' );
+                        } else {
+                            if ( data.isValid == true ) {
+                                this.markAsApprovalMsg = this.vari[0].DO_YOU_WANT_TO_MARK_AS_REJECT_THE_LINE_ASSIGNED_TO.replace( "%1%", this.selectedRowData.presp );
+                                angular.element( '#markAsReject' ).modal( 'show' );
+                            } else {
+                                angular.element( '#changeRejectModel' ).modal( 'show' );
+                            }
+                        }
+                    } );
+            }
+        } else {
+            let params = {
+                "chsn":             this.chRecord.chsn,
+                "chType":           this.chType.chType,
+                "businessUnit":     this.userData.businessUnit,
+                "groupId":          this.selectedRowData.presp,
+                "chWhoResp":        this.ApprUserName ? this.ApprUserName : this.userData.loginId,
+                "approvalStatus":   "REJ",
+                "chApprPk":         this.selectedRowData.chApprPk,
+                "asmntOrder":       this.selectedRowData.asmntOrder,
+                "revision":         this.selectedRowData.revision,
+                "markNoNaAppr":     this.selectedRowData.markNoNaAppr
+            };
+            this.createOrUpdateChApproval = this.chApprovalsService.createOrUpdateChApproval( params )
+                .then( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        this.warningMessage = data.message;
+                        angular.element( '#warningMessChAppr' ).modal( 'show' );
+                    } else {
+                        this.apprModelClear();
+                        this.chData.chRecord = data.chRecord;
+                        super.setHeaderInfo( this.chData.chRecord, this.parentScope );
+                        super.navigateToPage( 'chapprovals', {}, true );
                     }
                 } );
         }
@@ -662,6 +720,41 @@ class ChApprovalsController extends ComplaintHandlingController {
                         } else {
                             this.apprModelClear();
                             angular.element( '#changeApprovalModel' ).modal( 'show' );
+                        }
+                    }
+                } );
+        }
+    }
+
+    changeRej () {
+        if ( !this.ApprUserName && !this.ApprPassword ) {
+            this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_AND_PASSWORD_COMBINATION_BEFORE_CONTINUING;
+            angular.element( '#warningMessChAppr' ).modal( 'show' );
+        } else {
+            let params = {
+                "loginid":            this.ApprUserName,
+                "passwd":             this.ApprPassword,
+                "businessUnit":       this.userData.businessUnit,
+                "responsibleForAppr": this.selectedRowData.presp,
+                "userChanged":        true,
+                "moduleName":         "NC"
+            };
+            this.validateApprovedGrp = this.chApprovalsService.validateApprovedGrp( params )
+                .then( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        angular.element( '#changeRejectModel' ).modal( 'hide' );
+                        this.warningMessage = data.message;
+                        angular.element( '#warningMessChAppr' ).modal( 'show' );
+                        this.apprModelClear();
+                    } else {
+                        if ( data.isValid == true ) {
+                            angular.element( '#changeRejectModel' ).modal( 'hide' );
+                            this.markAsApprovalMsg = this.vari[0].DO_YOU_WANT_TO_MARK_AS_REJECT_THE_LINE_ASSIGNED_TO.replace( "%1%", this.selectedRowData.presp );
+                            angular.element( '#markAsReject' ).modal( 'show' );
+                        } else {
+                            this.apprModelClear();
+                            angular.element( '#changeRejectModel' ).modal( 'show' );
                         }
                     }
                 } );

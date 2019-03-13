@@ -1,11 +1,11 @@
-// LINT_TAG CB64F9CCA519D158B8E334B508B253418784802C465511D31DEBAC230C6C86DB
+// LINT_TAG 267A19215AD4B1F0D61D1D9A21AAB5FE59CDBCF5B031537DA24C6B175B61DF4A
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';;
+import * as dx from 'DevExpress';
 import snParamsCodeUsageComponent from './snParamsCodeUsage.component';
 import snParamsCodeUsageService from './snParamsCodeUsage.svc';
 

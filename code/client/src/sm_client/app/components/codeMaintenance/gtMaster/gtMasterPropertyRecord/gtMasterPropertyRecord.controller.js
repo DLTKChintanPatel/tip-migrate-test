@@ -1,4 +1,4 @@
-// LINT_TAG 5F94E0CC2FE39C9CCDD9ABA5A14BF04D4D51E25D8472F5190D2639F3B827CBF3
+// LINT_TAG 25F33369257096ECC8F998541215C1AE774A19092164DABD0D518E0A0A5EE779
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -7,8 +7,8 @@ import {openFedSupplyCodeFindForm} from './../../../common/fedSupllyCodeFindForm
 import {openAssetClassifictaionFindForm} from './../../../common/assetClasificationFindForm/assetClasificationFindForm.controller';
 
 class GTMasterPropertyRecordController extends GTMasterController {
-    constructor(gtMasterPropertyRecordService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, gtmasterservice) {
-        super(gtMasterPropertyRecordService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope);
+    constructor(gtMasterPropertyRecordService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice) {
+        super(gtMasterPropertyRecordService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

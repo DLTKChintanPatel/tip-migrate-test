@@ -8,24 +8,27 @@
         </div>
 
         <div class="row">
-            <!-- <div class="pull-left">
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            </div> -->
-            <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.findDmTypeCodes()"
-                    ng-disabled="vm.allowCreate()">{{vm.vari[0].CREATE_DM}}</button>
-                <!-- <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="">{{vm.vari[0].REASSIGN}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="" ng-click="">{{vm.vari[0].REVERSE}}</button> -->
-                <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].OBOSOLETE}}"
-                    ng-disabled="vm.domain.obsoleteDis" ng-click="vm.showDmObosolete()">{{vm.vari[0].OBOSOLETE}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].UPDATE}}"
-                    ng-disabled="vm.updateDisable()" ng-click="vm.processDm()">{{vm.vari[0].UPDATE}}</button>
-                <!-- <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIBE}}" ng-disabled="" ng-click="">{{vm.vari[0].SUBSCRIBE}}</button> -->
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.processDm()"
-                    ng-disabled="vm.processDisable()">{{vm.vari[0].PROCESS}}</button>
+            <div class="col-md-12">
+                <div class="pull-left">
+                    <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                </div>
+                <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.findDmTypeCodes()"
+                        ng-disabled="vm.allowCreate()">{{vm.vari[0].CREATE_DM}}</button>
+                    <!-- <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="">{{vm.vari[0].REASSIGN}}</button> -->
+                    <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" 
+                        ng-disabled="vm.allowReverse()" ng-click="vm.reverseDm()">{{vm.vari[0].REVERSE}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].OBOSOLETE}}"
+                        ng-disabled="vm.domain.obsoleteDis" ng-click="vm.showDmObosolete()">{{vm.vari[0].OBOSOLETE}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].UPDATE}}"
+                        ng-disabled="vm.updateDisable()" ng-click="vm.processDm()">{{vm.vari[0].UPDATE}}</button>
+                    <!-- <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIBE}}" ng-disabled="" ng-click="">{{vm.vari[0].SUBSCRIBE}}</button> -->
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.processDm()"
+                        ng-disabled="vm.processDisable()">{{vm.vari[0].PROCESS}}</button>
+                </div>
             </div>
         </div>
 
@@ -82,6 +85,12 @@
                         {{vm.vari[0].APPROVALS}}
                     </a>
                 </li>
+                <!-- <li id="dmTaskPlan" role="presentation" ui-sref-active="active">
+                    <a id="tab_3" ng-attr-title="{{vm.vari[0].TASK_PLANNING}}" class="inner_tab wrap-lablel" ui-sref="app.documentmanagement.dmprocess.dmtaskplan"
+                        aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].TASK_PLANNING}}
+                    </a>
+                </li> -->
                 <li id="dmRelease" role="presentation" ui-sref-active="active">
                     <a id="tab_4" ng-attr-title="{{vm.vari[0].RELEASE}}" class="inner_tab wrap-lablel" ui-sref="app.documentmanagement.dmprocess.dmrelease"
                         aria-controls="tab_disposition" role="tab">
@@ -203,8 +212,8 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()">
-                    <div class="fixed-length" data-dismiss="modal" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()">
+                    <div class="fixed-length"  style="width: 30px;">{{ vm.vari[0].OK }}</div>
                 </button>
             </div>
         </div>

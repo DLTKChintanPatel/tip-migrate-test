@@ -1,4 +1,4 @@
-// LINT_TAG CF1FEED7AD4BD65165D7EA1494A5CA089FDB1DA1C6A8D6C8718F29D1BC948D1F
+// LINT_TAG 98ED822BC5312F4E3426A9C38ED465D94767F15FFFE9DB6E69954257BF232B7
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -104,6 +104,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.segmentRecord.mruCapable = "F";
         this.segmentRecord.appliesToOperation = "F";
         this.segmentRecord.appliesToNc = "F";
+        this.segmentRecord.appliesToCh = "T";
         this.segmentRecord.appliesToRi = "F";
         this.segmentRecord.appliesToIp = "F";
         this.screenIsViewOnly = false;
@@ -163,6 +164,7 @@ class DataSegmentDetailController extends DataSegmentController {
         newElement.mruCapable = this.segmentRecord.mruCapable;
         newElement.appliesToOperation = this.segmentRecord.appliesToOperation;
         newElement.appliesToNc = this.segmentRecord.appliesToNc;
+        newElement.appliesToCh = this.segmentRecord.appliesToCh;
         newElement.appliesToRi = this.segmentRecord.appliesToRi;
         newElement.appliesToIp = this.segmentRecord.appliesToIp;
         //Prepare data to send to server-- start
