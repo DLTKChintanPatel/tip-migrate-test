@@ -357,6 +357,12 @@ public class AccessControl extends ApplicationKeywords {
 		String checkbox = "Checkbox#xpath=(//span[@class='dx-checkbox-icon'])[2]";
 
 		clickOn(checkbox);
+	}
+		public void clickOnCheckboxInNC(String fieldName) {
+			
+			String checkBox = "Check Box#xpath=//label[normalize-space()='"+fieldName+"']//span[@class='dx-checkbox-icon']";
+
+			clickOn(checkBox);
 
 	}
 
@@ -933,7 +939,6 @@ public class AccessControl extends ApplicationKeywords {
 	 */
 
 	public void enterQueryDetailsofProjectAccess(String fieldName, String inputData) {
-
 		try {
 			String fieldXpath = "" + fieldName + " Field Name#xpath=//label[text()='" + fieldName
 					+ "']/../following-sibling::div//input[@type='text']";
@@ -941,7 +946,6 @@ public class AccessControl extends ApplicationKeywords {
 
 		} catch (Exception e) {
 			testStepFailed("Entering data in field name [" + fieldName + "] failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
 		}
 	}
 
@@ -1385,11 +1389,20 @@ public class AccessControl extends ApplicationKeywords {
 	}
 
 	public void selectDropdownMenuItemAccessValue(String fieldName) {
-
-		String dropdownXpath = "Dropdown Box value " + fieldName
-				+ "#xpath=//div[@id='pageContent']//label[text()='Module']/../following-sibling::div//select//option[text()='"
-				+ fieldName + "']";
-		clickOn(dropdownXpath);
+		try {
+			String dropdownXpath = "Dropdown Box value " + fieldName + "#xpath=//div[@id='pageContent']//label[text()='Module']/../following-sibling::div//select//option[text()='" + fieldName + "']";
+			if(isElementDisplayed(dropdownXpath)) {
+				clickOn(dropdownXpath);
+				testStepPassed(fieldName+" dropdown value is clicked");
+			}
+			else {
+				testStepFailed(fieldName+" dropdown value is not present in this dropdown options");
+			}
+		}
+		catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+		
 	}
 
 	public void clickOnOkButton(String fieldLabel) {
@@ -2169,6 +2182,12 @@ public class AccessControl extends ApplicationKeywords {
 
 	}
 
+
+
+
+
+	
+
 	public void verifyMenuItemAccessTabPopupGroupName(String popupMessages) {
 		String popupMessage = "Popup Message#xpath=//div/label[contains(text(),'" + popupMessages + "')]";
 		WebElement MenuItemAccesspopup = findWebElement(popupMessage);
@@ -2183,8 +2202,8 @@ public class AccessControl extends ApplicationKeywords {
 	}
 
 	public void verifyButtonisDisabled(String fieldLabel, String id) {
-		WebElement button = driver
-				.findElement(By.xpath("//div[@id='" + id + "']//button[@title='" + fieldLabel + "']"));
+		WebElement button = driver.findElement(By.xpath("//div[@id='" + id + "']//button[@title='" + fieldLabel + "']"));
+		
 		if (!button.isEnabled()) {
 			testStepPassed(fieldLabel + " button is disabled. Application shall allow a user to view only");
 		} else {
@@ -2192,8 +2211,7 @@ public class AccessControl extends ApplicationKeywords {
 		}
 	}
 
-	public void verifyRadioButtonDefaultingtoTrueInMenuItemAccess(String modelName, String fieldName) {
-
+	public void verifyRadioButtonDefaultingtoTrueInMenuItemAccess(String modelName, String fieldName ) {
 		String radioButton = "RadioButton#xpath=//input[@ng-model='" + modelName + "']";
 
 		WebElement radiobuttons = findWebElement(radioButton);
@@ -2321,21 +2339,28 @@ public class AccessControl extends ApplicationKeywords {
 
 	}
 
-	/*
-	 * public void verifyButtonisDisabledInSM(String fieldLabel, String id) { try {
-	 * String buttonPath
-	 * ="Label input#xpath=//span[@class='glyphicon glyphicon-plus']";
-	 * 
-	 * String buttonDisabled = findWebElement(buttonPath).getAttribute("disabled");
-	 * 
-	 * if
-	 * (buttonDisabled.equalsIgnoreCase("disabled")||buttonDisabled.equals("true"))
-	 * { testStepPassed(buttonPath + " button is disabled."); } else {
-	 * testStepFailed(buttonPath + " button is not disabled.");
-	 * testStepInfo(buttonDisabled + " button is disabled."); } } catch (Exception
-	 * e) { testStepFailed("Validate Add button functionality failed.ERROR :" +
-	 * e.getClass()); e.printStackTrace(); } }
-	 */
+
+	public void verifyButtonisDisabledInSM(String fieldLabel, String id) { 
+		try 
+		{
+		String buttonPath="Label input#xpath=//span[@class='glyphicon glyphicon-plus']";
+
+		String buttonDisabled = findWebElement(buttonPath).getAttribute("disabled");
+		if(buttonDisabled.equalsIgnoreCase("disabled")||buttonDisabled.equals("true"))
+		{
+			testStepPassed(buttonPath + " button is disabled."); 
+			} else {
+			testStepFailed(buttonPath + " button is not disabled.");
+			testStepInfo(buttonDisabled + " button is disabled."); 
+			}
+		}
+	catch (Exception e)
+	{
+		testStepFailed("Validate Add button functionality failed.ERROR :" +e.getClass());
+		e.printStackTrace();
+		}
+	}
+
 
 	public void verifyButtonisDisabledInSM() {
 		try {
@@ -2344,7 +2369,6 @@ public class AccessControl extends ApplicationKeywords {
 			String buttonDisabled = findWebElement(buttonPath).getAttribute("disabled");
 			String buttonDisabled1 = findWebElement(buttonPath).getAttribute("disabled");
 			testStepInfo("buttonDisabled1 value" + buttonDisabled1);
-
 			if (buttonDisabled.equalsIgnoreCase("disabled") || buttonDisabled.equals("true")) {
 				testStepPassed(buttonPath + " button is disabled.");
 			} else {
@@ -2422,6 +2446,7 @@ public class AccessControl extends ApplicationKeywords {
 			e.printStackTrace();
 		}
 	}
+
 
 	public void verifyCheckboxStatusFalseInMenuItemAccess(String fieldName) {
 		try {

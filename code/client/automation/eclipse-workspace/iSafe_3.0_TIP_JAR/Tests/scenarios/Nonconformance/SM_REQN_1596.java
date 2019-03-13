@@ -51,6 +51,7 @@ public class SM_REQN_1596 extends ApplicationKeywords{
     		String search = retrieve("search");
     		String result = retrieve("result");
     		String expectedResult3 = retrieve("expectedResult3");
+    	
     		clickOnSideTab("Access Control");
 			clickOnAccessControlTab("LogIn Id");	
 			accessControl.enterQueryDetails(loginIdFieldName, loginId);
@@ -72,9 +73,9 @@ public class SM_REQN_1596 extends ApplicationKeywords{
     		nonconformance.resultCheck(filtername, search, result);
     		nonconformance.clickOnNonConformanceExistingRow(headerName, expectedResult3, id);
     		nonconformance.textvalues();
-    		nonconformance.uncheckFilter();
+    		nonconformance.filterrevert(filtername, username, password, loginIdFieldName, loginId, expectedResult3, filtername);
     		
-    		if (obj.testFailure || accessControl.testFailure||nonconformance.testFailure || login_logout.testFailure || administration.testFailure) {
+    		if (obj.testFailure || accessControl.testFailure||nonconformance.testFailure || login_logout.testFailure || administration.testFailure || accessControl.testFailure) {
     			this.testFailure = true;
     		}
     		

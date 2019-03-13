@@ -5,7 +5,6 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
 import pages.Login_Logout;
-import pages.SupplierManagementModule.RatingHistoryPage;
 import pages.SupplierManagementModule.SupplierManagement;
 import pages.SupplierManagementModule.SupplierMaster;
 
@@ -17,7 +16,7 @@ public class SM_REQ_437 extends ApplicationKeywords{
 	Administration administration;
 	SupplierMaster supplierMaster;
 	SupplierManagement supplierManagement;
-	RatingHistoryPage ratingHistoryPage;
+
 
 	public SM_REQ_437(BaseClass obj) 
 	{
@@ -32,8 +31,6 @@ public class SM_REQ_437 extends ApplicationKeywords{
 		supplierMaster = new SupplierMaster(obj);
 		supplierManagement = new SupplierManagement(obj);
 		administration = new Administration(obj);
-		ratingHistoryPage = new RatingHistoryPage(obj);
-		
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String dropdownOption=retrieve("dropdownOption");
@@ -50,39 +47,31 @@ public class SM_REQ_437 extends ApplicationKeywords{
 //		supplierManagement.clickonAccessDropdownOption(dropdownOption);
 //		clickOnButton("Default All");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Rating History","tab_identification","Tabsheet");
-//		waitTime(10);
 		administration.clickonMenuItemAccessDropdownOption("Access Type", dropdownOption);
 		administration.scrollUpMenuItemAccess();
-		administration.clickOnTabs("Menu Item Access");
+//		administration.clickOnTabs("Menu Item Access");
 		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Supplier Management");
-		clickOnModalTab("Supplier Master");
+		clickOnModalTab("Supplier Master");	
+		supplierManagement.clickOnDropdownBox("-3");
+		supplierManagement.selectDropdownValueinSuppilerManagement("-3","Supplier Number");
 		waitLoadingSpinExist();
-		clickOnTab("Rating History");
-//		supplierManagement.clickOnDropdownBox("-3");
-//		supplierManagement.selectDropdownValueinSuppilerManagement("-3","Supplier Number");
-//		waitLoadingSpinExist();
-//		supplierManagement.clickOnDropdownBox("-2");
-//		supplierManagement.selectDropdownValueinSuppilerManagement("-2","Equals");
-//		supplierMaster.enterTextData("vm.element.dataSource[vm.element.bindValue]", "1");
-//		clickOnButton("Find");
+		supplierManagement.clickOnDropdownBox("-2");
+		supplierManagement.selectDropdownValueinSuppilerManagement("-2","Equals");
+		supplierMaster.enterTextData("vm.element.dataSource[vm.element.bindValue]", "1");
+		clickOnButton("Find");
 		//waitTime(10);
 		//waitLoadingSpinExist();
-		
-//	   accessControl.verifyButtonisDisabledInSM("New", "pageContent");
-		waitTime(10);
-		int columnIndexYear=ratingHistoryPage.retrieveColumnPositionInRatingHistory("Month");
-		ratingHistoryPage.retrieveGroupOfValuesInRatingHistory("Month", columnIndexYear, 5);
-		
+		clickOnTab("Rating History");
+	   accessControl.verifyButtonisDisabledInSM("New", "pageContent");
 	   logout();
 	   login();
 	   clickOnSideTab("Access Control");
 	   clickOnAccessControlTab("Menu Item Access");
-	   accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+//	   accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 	   accessControl.selectDropdownMenuItemAccessValue("SR");
-	   clickOnTab("Menu Item Access");
 	   administration.clickonMenuItemAccessDropdownIcon("Access Type","Rating History","tab_identification","Tabsheet");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", dropdownOption1);
 		administration.scrollUpMenuItemAccess();

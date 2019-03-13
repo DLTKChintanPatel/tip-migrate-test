@@ -31,7 +31,8 @@ public class SupplierMaster extends ApplicationKeywords {
 	private static final String NULL = null;
 	private static final String textFieldXpath1 = "Text field Xpath #xpath=//div[@id='queryBuilder']//div[@style='text-align:left;display:inline-block']//input[@type='text']";
 	private static final String textFieldXpath2 = "Text field Xpath #xpath=//div[@class='form-group ng-scope col-xs-12']//input[@type='text']";
-	
+	private static final String gridRow = "grid data is present#xpath=//div[@id='smListGridContainer']//tr[contains(@class,'dx-data-row')]";
+
 	
 	
 	public SupplierMaster(BaseClass obj) {
@@ -402,7 +403,7 @@ public class SupplierMaster extends ApplicationKeywords {
 			}
 		}
 		catch (Exception e) {
-			// TODO: handle exception
+			
 			e.printStackTrace();
 		}
 		return columnIndex;
@@ -1291,10 +1292,9 @@ public class SupplierMaster extends ApplicationKeywords {
 		}
 	}
 
-	public void verifyGridContainingData(String fieldName, String id) {
+	public void verifyGridContainingData(String fieldName) {
 		try {
 
-			String gridRow = "grid data is present#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]";
 			if (isElementPresent(gridRow)) {
 				testStepPassed("Internal User is allow to query recored by using "+fieldName+"");
 
@@ -1380,10 +1380,10 @@ public class SupplierMaster extends ApplicationKeywords {
 			if(isElementPresent("Dropdown#xpath=//div[@class='"+className+"']/select")) {
 				Select labeldropdown=new Select(driver.findElement(By.xpath("//div[@class='"+className+"']/select")));
 				labeldropdown.selectByValue("string:"+optionDescriptionValue);
-				testStepPassed("Select \""+optionDescriptionValue+"\" Description for SR Category");
+				testStepPassed("Internal User are allow to select "+optionDescriptionValue+" dropdown value from SR Category");
 			}
 			else {
-				testStepFailed("Description for SR Category fail to display");
+				testStepFailed("Internal User are not allow to select "+optionDescriptionValue+" dropdown value from SR Category");
 			}
 		}
 		catch(Exception e) {
