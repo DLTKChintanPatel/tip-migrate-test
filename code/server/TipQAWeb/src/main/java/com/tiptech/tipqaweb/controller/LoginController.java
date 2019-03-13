@@ -1,4 +1,4 @@
-// LINT_TAG 492396C85967E6FDD0F89800DACF340AFA3E1239157A0726D5E7907FFB280904
+// LINT_TAG C88ED678F2B7953CD2C0B31AD3948E09AB0525EF4D3F7D46FBFAA9C3AAF8D6B
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
@@ -38,6 +38,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.sql.Clob;
 import java.sql.SQLException;
+import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -229,7 +230,8 @@ public class LoginController {
             logger.info("Username: "+ username + ", Sessionid: "+ request.getSession().getId());
             login.setLoginId(username);
             login.setPassword(password); 
-                login.setRemoteHost(request.getRemoteHost());
+            login.setRemoteHost(request.getRemoteHost());
+            
             //If module id doesn't work in request then default it to SQM for now
             if(userLoginRequestDTO.getModuleId() != null && "SFE".equals(userLoginRequestDTO.getModuleId())) {
                 response = userService.login(login, false, EnumTypes.APPLICATION_ID.SFE, context.getRealPath(""));
@@ -268,7 +270,10 @@ public class LoginController {
         UserLoginRequestDTO requestDTO = new UserLoginRequestDTO();
         boolean addTipInfoToAuth = false; 
         String applicationId = null;
-        try{
+        try {
+            long startTime = System.currentTimeMillis();
+            Timestamp ts = new Timestamp(startTime);
+            System.out.println("####### Validating SAML credential started at : "+ ts.toString());
             SAMLCredential credential = (SAMLCredential)authentication.getCredentials();
             logger.info("credential:"+ credential); 
             logger.info("credential attribute:"+ credential.getAttributes().toString()); 
@@ -277,7 +282,7 @@ public class LoginController {
             requestDTO.setModuleId(credential.getAttributeAsString("moduleId"));
             applicationId = credential.getAttributeAsString("moduleId");
             addTipInfoToAuth = true;
-        }catch(Exception e){
+        } catch(Exception e){
             logger.info(e.getMessage());
             requestDTO.setLoginId(authentication.getName());
             applicationId = userInfo.getApplicationId().toString();
