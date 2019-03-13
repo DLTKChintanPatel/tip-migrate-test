@@ -20,7 +20,9 @@ import './nonconformance/ncadministration/ncGeneral/ncEscalation/ncEscalation';
 import './correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation';
 import './correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate';
 import './serializedTestInspection/snGeneral/traceableelementtransactions/traceableelementtransactions';
+import './serializedTestInspection/snGeneral/traceelementstatus/traceelementstatus';
 import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
+import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
 import './serializedTestInspection/snModuleSetup/snProcReportType/snProcReportType';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
@@ -297,6 +299,8 @@ export default angular.module( 'app.components', [
     tcSessionVariables.name,
     'app.viewdpmresults',
     'app.snparams',
-    'app.snprocreporttype'
+    'app.snprocreporttype',
+    'app.traceelementstatus',
+    'app.internalcustserialnumrel'
 ] )
     .controller( 'ComponentController', ComponentController );

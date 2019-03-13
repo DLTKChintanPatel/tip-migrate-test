@@ -1863,6 +1863,12 @@ class AppController extends ComponentController {
                                         "name": lang.VIEW_DPM_RESULTS,
                                         "url": "app.viewdpmresults.viewdpmresultsquery",
                                         "accessType": this.userData.menuAccessMap.SNfrmViewDPMResults5 ? this.userData.menuAccessMap.SNfrmViewDPMResults5.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('SNfrmSNInternal5'),
+                                        "name": lang.INTERNAL_CUST_SERIAL_NUM_REL,
+                                        "url": "app.internalcustserialnumrel.internalcustserialnumrelquery",
+                                        "accessType": this.userData.menuAccessMap.SNfrmSNInternal5 ? this.userData.menuAccessMap.SNfrmSNInternal5.accessType : "N"
                                     }
                                 ]
                             }
@@ -1887,7 +1893,15 @@ class AppController extends ComponentController {
                                 ]
                             },
                             {
-                                "name": lang.GENERAL
+                                "name": lang.GENERAL,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('SNfrmSnItemStatus214'),
+                                        "name": lang.TRACEABLE_ELEMENT_STATUS, 
+                                        "url": "app.traceelementstatus.traceelementstatusquery",
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnItemStatus214 ? this.userData.menuAccessMap.SNfrmSnItemStatus214.accessType : "N"
+                                    }
+                                ]
                             }
                         ]
                     },
