@@ -1,4 +1,4 @@
-// LINT_TAG 9B9D9FD7566D31E4EE60872EF37C5F6760F210C19456D548FDC3592336BCFC7
+// LINT_TAG EE3D466F8E55E96BD3AE08B810C954820262A6661BAA6FAA2975E79BFC784AB1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,10 +52,15 @@ import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
 import java.util.Map;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -1754,54 +1759,101 @@ public class AuditDAO extends BaseDAO{
         return amTypeList;
     }
     
-    public List<AmObjComments> getObjectiveComments(String description,List<String>businessUnitList){
+    public List<AmObjComments> getObjectiveComments(String description, List<String> buList, String rStatus) {
+        Session session = sessionFactory.getCurrentSession();
+        return getObjectiveComments(session, description, buList, rStatus);
+    }
+    
+    public List<AmObjComments> getObjectiveComments(Session session, String description, List<String> buList, String rStatus) {
+        List<AmObjComments> response = new ArrayList<>();
 
-         StringBuilder sql = new StringBuilder(2048);
-            sql.append("SELECT UNIQUESN, \n");
-            sql.append("SHORT_DESC, \n");
-            sql.append("OBJ_COMMENT_MTSN, \n");
-            sql.append("WHO_MODIFIED, \n");
-            sql.append("DATE_MODIFIED, \n");
-            sql.append("BUSINESS_UNIT, \n");
-            sql.append("R_STATUS, \n");
-            sql.append("AM_OBJ_COMMENTS_PK \n");
-            sql.append("FROM AM_OBJ_COMMENTS\n");
-            sql.append("WHERE AM_OBJ_COMMENTS.BUSINESS_UNIT IN :businessUnit \n");
-            if(!StringHelper.isNullorEmpty(description)){
-                if(description.contains("_") || description.contains("%"))
-                {
-                    sql.append("AND (AM_OBJ_COMMENTS.SHORT_DESC LIKE :description)\n");
-                }
-                else{
-                    sql.append("AND (AM_OBJ_COMMENTS.SHORT_DESC = :description)\n");
-                }
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT AM_OBJ_COMMENTS.UNIQUESN, \n");
+        sql.append("AM_OBJ_COMMENTS.SHORT_DESC, \n");
+        sql.append("AM_OBJ_COMMENTS.OBJ_COMMENT_MTSN, \n");
+        sql.append("AM_OBJ_COMMENTS.WHO_MODIFIED, \n");
+        sql.append("AM_OBJ_COMMENTS.DATE_MODIFIED, \n");
+        sql.append("AM_OBJ_COMMENTS.BUSINESS_UNIT, \n");
+        sql.append("AM_OBJ_COMMENTS.R_STATUS, \n");
+        sql.append("AM_OBJ_COMMENTS.AM_OBJ_COMMENTS_PK \n");
+        sql.append("FROM AM_OBJ_COMMENTS\n");
+        sql.append("WHERE AM_OBJ_COMMENTS.BUSINESS_UNIT IN ( :buList ) \n");
+        if(StringUtils.isNotEmpty(rStatus)) {
+            sql.append("AND AM_OBJ_COMMENTS.R_STATUS = :rstat \n");
+        }
+        if(StringUtils.isNotEmpty(description)) {
+            if(description.contains("_") || description.contains("%")) {
+                sql.append("AND (AM_OBJ_COMMENTS.SHORT_DESC LIKE :description)\n");
+            } else {
+                sql.append("AND (AM_OBJ_COMMENTS.SHORT_DESC = :description)\n");
             }
-            
-            Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sql.toString());
-            
-            query.setParameterList("businessUnit", businessUnitList);
-            if(!StringHelper.isNullorEmpty(description)){
-                query.setParameter("description", description);
-            }
-            
-            List<Object[]> queryResponse = query.list();
-            List<AmObjComments> response = new ArrayList();
-            for (Object item[] : queryResponse) {
-                AmObjComments temp = new AmObjComments();
-                temp.setUniquesn(((Number) item[0]).longValue());
-                temp.setShortDesc((String)item[1]);
-                temp.setObjCommentMtsn(((Number) item[2]).longValue());
-                temp.setWhoModified((String)item[3]);
-                temp.setDateModified((Date) item[4]);
-                temp.setBusinessUnit((String)item[5]);
-                temp.setRStatus((String)item[6]);
-                temp.setAmObjCommentsPk(((Number) item[7]).longValue());
-                response.add(temp);
-            }
-            
+        }
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("buList", buList);
+        if(StringUtils.isNotEmpty(rStatus)) {
+            query.setParameter("rstat", rStatus);
+        }
+        if(StringUtils.isNotEmpty(description)) {
+            query.setParameter("description", description);
+        }
+
+        List<Object[]> queryResponse = query.list();
+        for(Object item[] : queryResponse) {
+            AmObjComments temp = new AmObjComments();
+            temp.setUniquesn(((Number)item[0]).longValue());
+            temp.setShortDesc((String)item[1]);
+            temp.setObjCommentMtsn(((Number)item[2]).longValue());
+            temp.setWhoModified((String)item[3]);
+            temp.setDateModified((Date)item[4]);
+            temp.setBusinessUnit((String)item[5]);
+            temp.setrStatus((String)item[6]);
+            temp.setAmObjCommentsPk(((Number)item[7]).longValue());
+            response.add(temp);
+        }
 
         return response;
+    }
+    
+    public AmObjComments getObjectiveComment(long pk) {
+        Session session = sessionFactory.getCurrentSession();
+        return getObjectiveComment(session, pk);
+    }
+    
+    public AmObjComments getObjectiveComment(Session session, long pk) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AmObjComments> criteria = builder.createQuery(AmObjComments.class);
+        Root<AmObjComments> root = criteria.from(AmObjComments.class);
+
+        final List<Predicate> predicates = new ArrayList<>(1);
+
+        predicates.add(builder.equal(root.get("amObjCommentsPk"), pk));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        List<AmObjComments> response = session.createQuery(criteria).getResultList();
+        if(response != null && !response.isEmpty()) {
+            return response.get(0);
+        }
+        return null;
+    }
+    
+    public boolean saveObjectiveComment(Session session, AmObjComments rec, boolean isNew) {
+        ZNextId zNextId = null;
+        if(rec.getUniquesn() == 0) {
+            zNextId = getNext("AM_OBJ_COMMENTS", rec.getBusinessUnit(), "UNIQUESN");
+            rec.setUniquesn(zNextId.getNextId());
+        }
+        
+        if(isNew){
+            session.save(rec); 
+        }
+        else {
+            session.update(rec); 
+        }
+        
+        return true;
     }
     
     public void deleteScheduledAudit(long amsn, String businessUnit){

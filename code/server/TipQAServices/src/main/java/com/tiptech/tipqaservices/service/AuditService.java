@@ -1,4 +1,4 @@
-// LINT_TAG 9A22E857631E70E80404B7813EE0D4A38E6EAFAB9C2C610E42AA70E6E424CAC4
+// LINT_TAG 97E597E5037CAEE4C0F4F451CDF6A099106269626CB2EA7AB73F1F395FD2187D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,14 +19,17 @@ import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.LocationDAO;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.AmAuditToComm;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCrit;
@@ -36,6 +39,7 @@ import com.tiptech.tipqadatamodel.domain.AmAuditToProc;
 import com.tiptech.tipqadatamodel.domain.AmCommCrit;
 import com.tiptech.tipqadatamodel.domain.AmCommToCrit;
 import com.tiptech.tipqadatamodel.domain.AmCriteria;
+import com.tiptech.tipqadatamodel.domain.AmObjComments;
 import com.tiptech.tipqadatamodel.domain.AmPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.AmProcessToCrit;
 import com.tiptech.tipqadatamodel.domain.AmPwadmin;
@@ -56,6 +60,7 @@ import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.AmCommonCriteriaHistRequestDTO;
@@ -157,6 +162,8 @@ import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCaTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ViewableAuditTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.AmObjectiveCommentSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.AmObjectiveCommentSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -165,8 +172,8 @@ import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateFieldsResponseDTO;
-import com.tiptech.tipqaservices.dto.amObjectiveCommentsRequestDTO;
-import com.tiptech.tipqaservices.dto.amObjectiveCommentsResponseDTO;
+import com.tiptech.tipqaservices.dto.AmObjectiveCommentsRequestDTO;
+import com.tiptech.tipqaservices.dto.AmObjectiveCommentsResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import java.lang.reflect.InvocationTargetException;
@@ -186,10 +193,14 @@ import static java.util.Objects.isNull;
 import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
@@ -203,28 +214,10 @@ public class AuditService {
     final static Logger logger = LogManager.getLogger(AuditService.class);
     
     @Autowired
+    private AttachmentsDAO attachmentsDAO;
+    
+    @Autowired
     private AuditDAO auditDAO;
-    
-    @Autowired
-    private UserDAO userDao;
-    
-    @Autowired
-    private CriteriaDAO criteriaDAO;
-    
-    @Autowired
-    private GCommCodeDAO gCommCodeDAO;
-    
-    @Autowired
-    private GPartGroupDAO gPartGroupDAO;
-    
-    @Autowired
-    private GProcessCodesDAO gprocessCodesDAO;
-    
-    @Autowired
-    private GVendorDAO gVendorDAO;
-    
-    @Autowired
-    private CustomerDAO gCustomerDAO;
     
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
@@ -233,13 +226,19 @@ public class AuditService {
     private BusinessUnitService businessUnitService;
     
     @Autowired
-    private QueryService queryService;
+    private CaTypeDAO caTypeDAO;
+        
+    @Autowired
+    private ContractDAO contractDAO;
     
     @Autowired
-    private MemoService memoService;
+    private CorrectiveActionDAO correctiveActionDAO;
     
     @Autowired
-    private NextDateInRange nextDateInRange;
+    private CriteriaDAO criteriaDAO;
+    
+    @Autowired
+    private CustomerDAO customerDAO;
     
     @Autowired
     private DateUtils dateUtils;
@@ -251,49 +250,28 @@ public class AuditService {
     private ExportLicenseService exportLicenseSvc;
     
     @Autowired
-    TransactionManagementService transactionManagementService;
-    
-    @Autowired
-    private UserInfo userInfo;
-    
-    @Autowired
-    private SecurityDAO securityDAO;
-    
-    @Autowired
-    private CorrectiveActionDAO correctiveActionDAO;
-    
-    @Autowired
-    private RecordLockingService recordLockingService;
-    
-    @Autowired
-    private LocationService locationServiceService;
-    
-    @Autowired
     private FactoryService factoryService;
     
     @Autowired
     private FracasIdentifierService fracasIdentifierService;
       
     @Autowired
-    private SupplierMasterDAO supplierMasterDAO;
+    private GCommCodeDAO gCommCodeDAO;
     
     @Autowired
-    private SrSetupDAO srSetupDAO;
+    private GInspSkillLevelDAO gInspSkillLevelDAO;
     
     @Autowired
-    private UtilService utilService;
+    private GPartGroupDAO gPartGroupDAO;
     
     @Autowired
-    private AttachmentsDAO attachmentsDAO;
+    private GProcessCodesDAO gprocessCodesDAO;
     
     @Autowired
-    private ContractDAO contractDAO;
+    private GSetupDAO gSetupDAO;
     
     @Autowired
-    private CustomerDAO customerDAO;
-    
-    @Autowired
-    private ProgramDAO programDAO;
+    private GVendorDAO gVendorDAO;
     
     @Autowired
     private ItemDAO itemDAO;
@@ -302,11 +280,53 @@ public class AuditService {
     private LocationDAO locationDAO;
     
     @Autowired
-    private GInspSkillLevelDAO gInspSkillLevelDAO;
+    private LocationService locationServiceService;
     
     @Autowired
-    private CaTypeDAO caTypeDAO;
-        
+    private MemosDAO memosDAO;
+    
+    @Autowired
+    private MemoService memoService;
+    
+    @Autowired
+    private NextDateInRange nextDateInRange;
+    
+    @Autowired
+    private ProgramDAO programDAO;
+    
+    @Autowired
+    private QueryService queryService;
+    
+    @Autowired
+    private RecordLockingService recordLockingService;
+    
+    @Autowired
+    private SecurityDAO securityDAO;
+    
+    @Autowired
+    private SessionFactory sessionFactory;
+    
+    @Autowired
+    private SrSetupDAO srSetupDAO;
+    
+    @Autowired
+    private SupplierMasterDAO supplierMasterDAO;
+    
+    @Autowired
+    private TransactionManagementService transactionManagementService;
+    
+    @Autowired
+    private UserDAO userDao;
+    
+    @Autowired
+    private UserInfo userInfo;
+    
+    @Autowired
+    private UtilDAO utilDAO;
+    
+    @Autowired
+    private UtilService utilService;
+    
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         
         AuditIdentificationResponseDTO  response = new AuditIdentificationResponseDTO();
@@ -321,7 +341,7 @@ public class AuditService {
         Object[] temp =  auditDAO.getAuditIdentification(req.getAmSn(), req.getBusinessUnit());
         mainRecord = setDataIntoAuditIdentificationDTO(temp);
         if (!isNullorEmpty(mainRecord.getCustomerNumber())) {
-            GCustomer customerRecord = gCustomerDAO.getCustomerRecord(mainRecord.getCustomerNumber(), businessUnits);
+            GCustomer customerRecord = customerDAO.getCustomerRecord(mainRecord.getCustomerNumber(), businessUnits);
             if (customerRecord != null) {
                 mainRecord.setCustomerName(customerRecord.getCustomerName());
             }
@@ -1995,14 +2015,91 @@ public class AuditService {
         return response;
     }
     
-    public amObjectiveCommentsResponseDTO getObjectiveComments(amObjectiveCommentsRequestDTO req){
-        amObjectiveCommentsResponseDTO response = new amObjectiveCommentsResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        response.setObjectiveComments(auditDAO.getObjectiveComments(req.getDescription(),businessUnitList));
+    public AmObjectiveCommentsResponseDTO getObjectiveComments(AmObjectiveCommentsRequestDTO req) {
+        AmObjectiveCommentsResponseDTO response = new AmObjectiveCommentsResponseDTO();
+
+        List<String> buList = businessUnitService.getAmListOfCBUAndMBU();
+
+        GSetup gSetup = gSetupDAO.getGSetup();
+
+        String rStatus = req.getrStatus();
+        if(StringUtils.isEmpty(rStatus)) {
+            rStatus = "A";
+        }
+
+        List<AmObjComments> result = auditDAO.getObjectiveComments(req.getDescription(), buList, rStatus);
+        int max = (int)gSetup.getMaxRecordCount();
+        if(max > 0 && result.size() > max) {
+            response.setObjectiveComments(result.subList(0, max));
+            response.setMaxExceeded(true);
+        } else {
+            response.setObjectiveComments(result);
+            response.setMaxExceeded(false);
+        }
+
         return response;
     }
     
-    
+    @Transactional
+    public AmObjectiveCommentSaveResponseDTO saveAmObjectiveComment(AmObjectiveCommentSaveRequestDTO req) throws Throwable {
+        AmObjectiveCommentSaveResponseDTO response = new AmObjectiveCommentSaveResponseDTO();
+        
+        List<String> buList = businessUnitService.getAmListOfCBUAndMBU();
+        
+        try(Session session = sessionFactory.getCurrentSession()) {
+        
+            AmObjComments rec = null;
+            boolean isNew = false;
+            if (req.getAmObjCommentsPk() > 0) {
+                // get existing record
+                rec = auditDAO.getObjectiveComment(session, req.getAmObjCommentsPk());
+                if(rec == null) {
+                    response.setMessage("RECORD_NOT_FOUND");
+                    return response;
+                }
+                if(!req.getShortDesc().equals(rec.getShortDesc())) {
+                    List<AmObjComments> existList = auditDAO.getObjectiveComments(session, req.getShortDesc(), buList, null);
+                    if(!existList.isEmpty()) {
+                        response.setMessage("DUP_AUDIT_OBJECTIVE_DESCRIPTION");
+                        return response;
+                    }
+                }
+                rec.setrStatus(req.getrStatus());
+            } else {
+                // new record
+                List<AmObjComments> existList = auditDAO.getObjectiveComments(session, req.getShortDesc(), buList, null);
+                if(!existList.isEmpty()) {
+                    response.setMessage("DUP_AUDIT_OBJECTIVE_DESCRIPTION");
+                    return response;
+                }
+                rec = new AmObjComments();
+                isNew = true;
+                rec.setBusinessUnit(userInfo.getBusinessUnit());
+                rec.setrStatus("A");
+            }
+            
+            if(req.isCommentChanged()) {
+                long newMtsn = memosDAO.updateMemo(session, "AM", req.getMemoText(), rec.getBusinessUnit(), req.getObjCommentMtsn());
+                rec.setObjCommentMtsn(newMtsn);
+            }
+            
+            rec.setShortDesc(req.getShortDesc());
+            rec.setWhoModified(userInfo.getLoginId());
+            Date now = utilDAO.getDBCurrentDate(session);
+            rec.setDateModified(now);
+            
+            auditDAO.saveObjectiveComment(session, rec, isNew);
+            
+            response.setObjectiveComment(rec);
+            response.setSuccess(true);
+            
+            return response;
+            
+        } catch(Throwable e) {
+            logger.error(e.getMessage(), e);
+            throw e;
+        }
+    }
     
     public AmAuditToPartNumberSaveOrDeleteRequestDTO saveAmAuditToPartNumber(AmAuditToPartNumberSaveOrDeleteRequestDTO request) throws SQLException{
         AmAuditToPartNumberSaveOrDeleteRequestDTO response = new AmAuditToPartNumberSaveOrDeleteRequestDTO();

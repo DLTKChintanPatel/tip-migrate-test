@@ -1,4 +1,4 @@
-// LINT_TAG 4F17465F4592A62446BFCED0E4C37C6893809E3AF933D51DC5684A9B05635314
+// LINT_TAG 51FE259EC5D4F9AAA0E6EF08ABB86FCADCD4C02979408DE6E294B2718EC60D50
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,7 +32,7 @@ public class AuditTrailController {
     AuditTrailResponseDTO getAuditTrail(@RequestBody AuditTrailRequestDTO req) {
         AuditTrailResponseDTO response = null;
         try {
-            response = auditTrailService.getAuditTrailRecords(req.getModuleSn(), req.getModuleName(), req.getBusinessUnit());
+            response = auditTrailService.getAuditTrailRecords(req.getModuleParam(), req.getModuleName(), req.getBusinessUnit());
         } catch (Exception e) {
             response = new AuditTrailResponseDTO();
             logger.error(e.getMessage(), e);

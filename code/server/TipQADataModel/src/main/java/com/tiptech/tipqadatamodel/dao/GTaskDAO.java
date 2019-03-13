@@ -1,4 +1,4 @@
-// LINT_TAG DB749A9ABB9C97FC264E5B25C01BC0F0EE77F721738EBB53CFFC7EC61A067355
+// LINT_TAG 48638B38F5258F6F8858309317F65F5D359E6ECBED090485EEB1C6754B651982
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -282,7 +282,7 @@ public class GTaskDAO extends BaseDAO{
         Criteria cr = session.createCriteria(GTaskPlan.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("sn", sn));
-        cr.add(Restrictions.eq("moduleType", moduleType));
+        //cr.add(Restrictions.eq("moduleType", moduleType));
         
         //If there is no letter in list, then return task plan for all letter
 
@@ -338,7 +338,7 @@ public class GTaskDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GTaskPlanTemplateLower.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("templateUlsn", templateUlsn));
+        cr.add(Restrictions.eq("templateULSN", templateUlsn));
         cr.addOrder(Order.asc("taskSequence"));
         List<GTaskPlanTemplateLower> gTaskPlanTemplateLowerList = cr.list();   
         return gTaskPlanTemplateLowerList;

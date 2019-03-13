@@ -1,4 +1,4 @@
-// LINT_TAG 4F1B1D29341BB82F57B338E08B48070B8ABFD2B1A2C5F737EAC0D9FEAB214E
+// LINT_TAG 86C0B577B65843D0E321AF4DAB1CBF8437D5803C039894179D34BA508782D8E1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
@@ -7,6 +7,9 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChSubscriptionDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChSubscriptionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChSubscriptionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcSubscriptionListResponseDTO;
@@ -14,6 +17,8 @@ import com.tiptech.tipqaservices.dto.NcSubscriptionSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CaSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaSubscriptionSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ChSubscriptionListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChSubscriptionSaveRequestDTO;
 import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -73,5 +78,25 @@ public class SubscriptionService {
     
     public BaseDTO deleteCaSubscriptionRelation(CaSubscriptionDeleteRequestDTO req) {
         return subscriptionDAO.deleteCaSubscriptionRelation(req);
+    }
+    
+    public ChSubscriptionListResponseDTO getChSubscriptionList(ChSubscriptionListRequestDTO req){
+        ChSubscriptionListResponseDTO response = new ChSubscriptionListResponseDTO();
+        response.setSubscriptions(subscriptionDAO.getChSubscriptionList(null, req));
+        return response;
+    }
+    
+    public BaseDTO updateChSubscriptionRelation(ChSubscriptionUpdateRequestDTO req) {
+        return subscriptionDAO.updateChSubscriptionRelation(req, userInfo.getLoginId());
+    }
+    
+    public BaseDTO saveChSubscriptionRelation(ChSubscriptionSaveRequestDTO req) {
+        req.getRelation().setWhoModified(userInfo.getLoginId());
+        req.getRelation().setDateModified(utilDAO.getDBCurrentDate());
+        return subscriptionDAO.saveChSubscriptionRelation(req.getRelation());
+    }
+    
+    public BaseDTO deleteChSubscriptionRelation(ChSubscriptionDeleteRequestDTO req) {
+        return subscriptionDAO.deleteChSubscriptionRelation(req);
     }
 }

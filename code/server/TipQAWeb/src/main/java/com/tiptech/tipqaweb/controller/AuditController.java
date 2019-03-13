@@ -1,4 +1,4 @@
-// LINT_TAG 243A1DF8C22EBE18CFFDD203DFF2C389793D9C119175222F2B923E6A24FA5FCA
+// LINT_TAG 72B55EC2F717821DFBF2744C2FCD84A6F66BA3F200455F9EDD50216719A4B622
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,6 +81,8 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCaTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ViewableAuditTypeListRequestDTO;
+import com.tiptech.tipqaservices.dto.AmObjectiveCommentSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.AmObjectiveCommentSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -90,8 +92,8 @@ import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
-import com.tiptech.tipqaservices.dto.amObjectiveCommentsRequestDTO;
-import com.tiptech.tipqaservices.dto.amObjectiveCommentsResponseDTO;
+import com.tiptech.tipqaservices.dto.AmObjectiveCommentsRequestDTO;
+import com.tiptech.tipqaservices.dto.AmObjectiveCommentsResponseDTO;
 import com.tiptech.tipqaservices.service.AuditProcessReportService;
 import com.tiptech.tipqaservices.service.AuditReportService;
 import com.tiptech.tipqaservices.service.AuditService;
@@ -835,16 +837,33 @@ public class AuditController {
     }
     
         
-    @RequestMapping(value = "/audit/amObjectiveComments", method = RequestMethod.PUT)
-    public @ResponseBody amObjectiveCommentsResponseDTO getObjectiveComments(@RequestBody amObjectiveCommentsRequestDTO req) {
-        amObjectiveCommentsResponseDTO response = null;
+    @RequestMapping(value = "audit/amObjectiveComments", method = RequestMethod.PUT)
+    public @ResponseBody AmObjectiveCommentsResponseDTO getObjectiveComments(@RequestBody AmObjectiveCommentsRequestDTO req) {
+        AmObjectiveCommentsResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = auditService.getObjectiveComments(req);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
-            response = new amObjectiveCommentsResponseDTO();
+            response = new AmObjectiveCommentsResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }   
+        return response;
+    }
+            
+    @RequestMapping(value = "audit/saveAmObjectiveComment", method = RequestMethod.PUT)
+    public @ResponseBody AmObjectiveCommentSaveResponseDTO saveAmObjectiveComment(@RequestBody AmObjectiveCommentSaveRequestDTO req) {
+        AmObjectiveCommentSaveResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = auditService.saveAmObjectiveComment(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new AmObjectiveCommentSaveResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
