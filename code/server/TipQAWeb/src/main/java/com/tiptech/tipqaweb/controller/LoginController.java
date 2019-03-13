@@ -1,4 +1,4 @@
-// LINT_TAG C88ED678F2B7953CD2C0B31AD3948E09AB0525EF4D3F7D46FBFAA9C3AAF8D6B
+// LINT_TAG AF5F76926E55E9F628A5A11CE7733FD5B8845CDDD0F2739B3CE468065F1A692E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
@@ -270,12 +270,14 @@ public class LoginController {
         UserLoginRequestDTO requestDTO = new UserLoginRequestDTO();
         boolean addTipInfoToAuth = false; 
         String applicationId = null;
+         Timestamp ts = null;
         try {
             long startTime = System.currentTimeMillis();
-            Timestamp ts = new Timestamp(startTime);
-            System.out.println("####### Validating SAML credential started at : "+ ts.toString());
-            SAMLCredential credential = (SAMLCredential)authentication.getCredentials();
-            logger.info("credential:"+ credential); 
+            ts = new Timestamp(startTime);
+            System.out.println("####### Validating credential started at : "+ ts.toString());
+            Object credentialObj = authentication.getCredentials();
+            logger.info("credential :"+ ((credentialObj == null) ? "Credential is NULL" : credentialObj)); 
+            SAMLCredential credential = (SAMLCredential)credentialObj;
             logger.info("credential attribute:"+ credential.getAttributes().toString()); 
             logger.info("credential loginid:"+ credential.getAttributeAsString("loginId"));
             requestDTO.setLoginId(credential.getAttributeAsString("loginId"));
@@ -284,6 +286,8 @@ public class LoginController {
             addTipInfoToAuth = true;
         } catch(Exception e){
             logger.info(e.getMessage());
+            ts = new Timestamp(System.currentTimeMillis());
+            System.out.println("####### Validating TIP login credential started at : "+ ts.toString());
             requestDTO.setLoginId(authentication.getName());
             applicationId = userInfo.getApplicationId().toString();
             if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getBusinessUnit())){
@@ -292,17 +296,27 @@ public class LoginController {
         }       
         try {
             requestDTO.setRemoteHost(request.getRemoteHost());
+            ts = new Timestamp(System.currentTimeMillis());
+            System.out.println("####### Calling user service login at : "+ ts.toString());
             //If module id doesn't work in request then default it to SQM for now
             if(applicationId != null && "SFE".equals(applicationId)) {
                 response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED, context.getRealPath(""));
             } else {
                 response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED, context.getRealPath(""));
             }
+            ts = new Timestamp(System.currentTimeMillis());
+            System.out.println("####### User service login ended at : "+ ts.toString());
             if (addTipInfoToAuth) {
+                long startTime = System.currentTimeMillis();
+                ts = new Timestamp(startTime);
+                System.out.println("####### Starting to set the authentication at : "+ ts.toString());
+                
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
                 final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(), "none", response.getIsSupplier(), response.getModuleId(), grantedAuths);     
                 authentication = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
                 SecurityContextHolder.getContext().setAuthentication(authentication);
+                ts = new Timestamp(startTime);
+                System.out.println("####### Finished setting the authentication at : "+ ts.toString());
                 setSessionTimeout(response, request);
             }            
         } catch (Throwable e) {
