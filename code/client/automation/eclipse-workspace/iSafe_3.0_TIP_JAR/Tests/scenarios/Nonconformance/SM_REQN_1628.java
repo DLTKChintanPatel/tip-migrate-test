@@ -54,6 +54,8 @@ public class SM_REQN_1628 extends ApplicationKeywords {
 		clickOnAccessControlTab(" Nonconformance ");
 		clickOnConfigurationButton("New", "ncPageContainer");
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","VR","ncTypeListGridContainer");
+		ncSetup.clickOnNcTypeOkButton("Ok");
+		//ok Button Needed
 		ncSetup.typeInputLabel("NC Summary", "CriticalView", "Automation Test");
 		ncSetup.typeInputLabel("PO Number", "CriticalView", "18520");
 		ncSetup.typeInputLabel("Drawing Number", "StandardView", "123");
@@ -63,7 +65,8 @@ public class SM_REQN_1628 extends ApplicationKeywords {
 		clickOnConfigurationButton("Save", "ncPageContainer");
 		nonConformance.selectAlertPopUp("tracebility", "Save");
 		sManagement.navigatedTabCheckv2("Discrepancy");
-		ncSetup.labelDropdownSelection("Process Code", "GeneralView", 1);
+		ncSetup.setLabelMandatoryVerifications("GeneralView", "Cause Code"); 
+		ncSetup.labelDropdownSelection("Cause Code", "GeneralView", 1);
 		ncSetup.labelDropdownSelection("Predisposition", "GeneralView", 1);
 		ncSetup.typeInputLabel("Quantity", "GeneralView", "1");
 		ncSetup.typeInputLabel("Nonconformance Description", "StandardView", "Automation Testing");	
@@ -72,14 +75,17 @@ public class SM_REQN_1628 extends ApplicationKeywords {
 		nonConformance.getTextNc("SPR");
 		clickOnButton("Process");
 		nonConformance.getTextNc("WCA");
+		ncSetup.setLabelMandatoryVerifications("GeneralView", "Cause Code");
 		clickOnButton("Process");
 		nonConformance.getTextNc("WPD");
-		ncSetup.setLabelMandatoryVerifications("GeneralView", "Process Code");
+		ncSetup.checkorUnchecktheLabel("Detail Task Planning Required for this line item", "GeneralView", "uncheck");
+		ncSetup.setLabelMandatoryVerifications("GeneralView", "Cause Code");
 		//Reset the Configurations
 		clickOnSideTab("Nonconformance");	
 		waitTime(3);
 		clickOnAccessControlTab(" NC Type Setup ");
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","VR","ncTypeListGridContainer");
+		//ok needed
 		clickOnTab("Code Usage");
 		ncSetup.checkbeforeProcessingFollowingStatus("Status NEW", "Cause Code");
 		ncSetup.checkbeforeProcessingFollowingStatus("Status WPD", "Cause Code");

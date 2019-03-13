@@ -40,13 +40,13 @@ public class SM_REQN_1642 extends ApplicationKeywords {
 		ncSetup.typeInputLabel("NC Summary", "CriticalView", "Automation Test");
 		ncSetup.clickOnTripleDot("Work Order");
 		clickOnConfigurationButton("Query", "findWorkOrderQuery");
-		ncSetup.clickOnfirstRowinFindForm("findWorkOrderQueryResult");
+		ncSetup.clickOnfirstRowinFindForm("findWorkOrderQueryResult",1);
 		accessControl.clickOnOkButtonForFindProject("findWorkOrderQueryResult", "OK");
 		ncSetup.clickOnTripleDot("PO Number");
 		ncSetup.enterFindForminputData("findPoNumberQuery","PO Number", "%");
 		ncSetup.enterFindForminputData("findPoNumberQuery","Part Number", "%");
 		clickOnConfigurationButton("Query", "poNumberQuery");
-		ncSetup.clickOnfirstRowinFindForm("findPoNumberQueryResult");
+		ncSetup.clickOnfirstRowinFindForm("findPoNumberQueryResult",1);
 		accessControl.clickOnOkButtonForFindProject("findPoNumberQueryResult", "Ok");
 		ncSetup.typeInputLabel("Drawing Number", "StandardView", "123");
 		ncSetup.typeInputLabel("Lot", "QuantityView", "1");

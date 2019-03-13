@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.By.ByXPath;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -16,7 +17,6 @@ public class SupplierManagement extends ApplicationKeywords {
 
 	public static final String minusbutton="Selectind the delete button #xpath=//i[@class='glyphicon glyphicon-minus']";
 	public static final String deleteconfirmokbutton = "#xpath=//div[@id='confirmMess']//button[@title='Ok']";
-
 	public static final String warningokbutton="Duplicate ok button #xpath=//div[@class='modal in']//div[text()='Ok']";
 	public static final String Firstgridrow="Selecting the first row from the grid #xpath=//tr[contains(@class,'dx-data-row')][1]";
 	public static final String popupqueryselect="Selecting query in the pop up #xpath=//button[@title='Query']";
@@ -833,6 +833,25 @@ public void verifytierdata(String value, String suppliername, String tireHeaderN
 		}
 	}
 	
+	public void subTierInsert(String btnTitle) {
+		try {
+		
+		String button = "sub button#xapth=//button[@title='"+btnTitle+"']";
+		
+		if (isElementPresent(button)) {
+			testStepPassed("Button is present");
+			clickOn(button);
+			
+		} else {
+			testStepFailed("Button is not present");
+
+		}
+		}catch (Exception e) {
+			testStepFailed("Button is unavailable");
+		}
+
+	}
+	
 	public void verifyValuesareDisplayedforSupplierSubTiersTable() 
 	{
 		List<WebElement> values = driver.findElements(By.xpath("//div[contains(@id,'smAssociatedSubtiersGridContainer')]//div[contains(@class,'datagrid-headers')]//div[contains(text(),'Supplier Name')]/following::tr"));
@@ -843,7 +862,17 @@ public void verifytierdata(String value, String suppliername, String tireHeaderN
 		{
 			testStepPassed("Values are displayed in Grid Table of Sub Tier Page. No.of rows displayed : "+valuesCount);
 		} 
-		else 
+		else if (valuesCount == 0) {
+			subTierInsert("New");
+			subTierInsert("Query");
+			subTierInsert("Ok");
+			if (valuesCount>=1) 
+			{
+				testStepPassed("Values are displayed in Grid Table of Sub Tier Page. No.of rows displayed : "+valuesCount);
+			} 
+	
+		}
+		else
 		{
 			testStepFailed("Values are not displayed in Grid Table of Sub Tier Page No.of rows displayed : "+valuesCount);
 		}
@@ -855,7 +884,8 @@ public void verifytierdata(String value, String suppliername, String tireHeaderN
 		{
 			String supplierNameinSearchResultsGrid = driver.findElement(By.xpath("//div[contains(@id,'smListGridContainer')]//div[contains(@class,'datagrid-headers')]//div[contains(text(),'Supplier Name')]/following::tr[1]//td[3]")).getText();
 			clickOn(lbl_supplierCategorySearchResults_FirstRow);
-			clickOn(lnk_AssociatedSubTierTab);
+			//clickOn(lnk_AssociatedSubTierTab);
+			clickOnTab("Associated Sub-tiers");
 			waitForElementFast("//div[contains(@class,'title')]//label[contains(text(),'Supplier')]", 20);
 			String supplierNameinSubTierPage = driver.findElement(By.xpath("(//div[contains(@class,'title')]//label[contains(text(),'Supplier')]/following::span)[1]")).getText();
 			if (supplierNameinSubTierPage.contains(supplierNameinSearchResultsGrid)) 
@@ -2813,5 +2843,59 @@ public void addCheck() {
 	}
 }
 
+public void deleteYesNov2(String headingXpath)
+{
+	String sam = "sam#xpath=//div[normalize-space()='Are you sure you want to delete this record?']/..//button/div[text()='Yes']";
+	switch (headingXpath) {
+	case "Delete Record":
+		try {
+			List<WebElement> popUpInstance= driver.findElements(By.xpath("//div[normalize-space()='Delete Record ?']/..//button/div[text()='Yes'] | //div[normalize-space(text())='Are you sure you want to delete this record?']/../..//span[text()='Yes']"));
+			for(int instanceIter=popUpInstance.size()-1;instanceIter>=0;instanceIter--) {
+				for(int popUpIter=popUpInstance.size()-1;popUpIter>=0;popUpIter--) {
+					if(isElementPresent(sam)) {
+						waitTime(2);
+						/*JavascriptExecutor clickYes=(JavascriptExecutor) driver;
+						clickYes.executeScript("arguments[0].click();",popUpInstance.get(popUpIter) );
+						popUpInstance= driver.findElements(By.xpath("//div[normalize-space()='Delete Record ?']/..//button/div[text()='Yes']"));
+						*/
+						clickOn(sam);
+						break;
+					}
+					else {
+						waitTime(2);
+						String sam2 = "sam#xpath=//div[normalize-space()='Delete Record ?']/..//button/div[text()='Yes']";
+						 popUpInstance= driver.findElements(By.xpath("//div[normalize-space()='Delete Record ?']/..//button/div[text()='Yes']"));
+						for( instanceIter=popUpInstance.size()-1;instanceIter>=0;instanceIter--) {
+							for( popUpIter=popUpInstance.size()-1;popUpIter>=0;popUpIter--) {
+								if(isElementPresent(sam2)) {
+									waitTime(2);
+									/*JavascriptExecutor clickYes=(JavascriptExecutor) driver;
+									clickYes.executeScript("arguments[0].click();",popUpInstance.get(popUpIter) );
+									popUpInstance= driver.findElements(By.xpath("//div[normalize-space()='Delete Record ?']/..//button/div[text()='Yes']"));
+									*/
+									clickOn(sam2);
+									break;
 
+					}
+				}
+			}
+						
+			waitTime(5);
+
+					}
+				}
+			}
+		}
+		catch(Exception e)
+		{
+			//e.printStackTrace();
+//			testStepFailed("Failed to select Yes/No");		
+			}
+		break;
+
+	default:
+		break;
+	}
+	
+}
 }
