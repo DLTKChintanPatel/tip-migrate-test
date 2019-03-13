@@ -1,4 +1,4 @@
-// LINT_TAG 9A0AA08DE4ED3AA3AB0190D3CE5E16CDF01FCA0785349D50ED6F7A3FED471129
+// LINT_TAG 24282BD359257AA69FBF48BB9518C26E0206DA85500CD688E68777557E2D5D9B
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -859,7 +859,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
         this.defaultUiFields();
         // let loadCustomElementPromise = this.loadCustomElements();   //TODO
         // Promise.all( [ loadCustomElementPromise ] ).then( () => {   
-            let chType = this.chType.typeCode;
+            let chType = this.chType.chType;
             let typeRev = this.chType.typeRev;
             let params = {
                 "loginId":      this.userData.loginId,
@@ -960,6 +960,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
     uiConfigSetup() {
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
+        this.setScreenViewOnly();
     }
 
     /**When user click on validation icons for ChType setup, it doesn't update the actual value in ChType object. So we have to manualy update the ChType in domain object */
@@ -996,7 +997,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                 let params = {
                     "loginId":      this.userData.loginId,
                     "screenName":   this.name,
-                    "typeCode":     this.chType.typeCode,
+                    "typeCode":     this.chType.chType,
                     "typeRev":      this.chType.typeRev,
                     "businessUnit": this.userData.businessUnit,
                     "layoutObject": uiLayoutString
