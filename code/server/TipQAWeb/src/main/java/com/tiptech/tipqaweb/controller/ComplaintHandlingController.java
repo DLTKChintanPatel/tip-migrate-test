@@ -1,4 +1,4 @@
-// LINT_TAG B2A4011E2F11166107DBC0BDD643D6A4AE8E8E0D3AA0B713ED706C8EBEE917CC
+// LINT_TAG 1865939DE7FEE46FCA1D00E5157199BE8BB6C44CACD68474B4807FC03CC58435
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -102,7 +102,7 @@ import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.VoidChIdentificationStatusRequestDTO;
 import com.tiptech.tipqaservices.service.ComplaintHandlingService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
-import com.tiptech.tipqaweb.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

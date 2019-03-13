@@ -1,4 +1,4 @@
-// LINT_TAG 196A3634930E328BF64ACC593D821DF5409DCFFA7C7770B4E5D66A6FB64FA0
+// LINT_TAG B426CF26DDBE11AD7903ED221524881A29763BBE080A1779FDDEEB9797BF46EA
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -68,7 +68,7 @@ import com.tiptech.tipqaservices.dto.SrReceiverUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import com.tiptech.tipqaservices.service.RiToolUsageService;
-import com.tiptech.tipqaweb.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

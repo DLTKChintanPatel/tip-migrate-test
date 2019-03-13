@@ -1,4 +1,4 @@
-// LINT_TAG 41D347E1EB99C5764F9164823F3198E59E4C1361AC79993F7283A72D51F563C2
+// LINT_TAG B04B1FFF21469198E426CC6C227942A48481ADB31DE43E8885E9D8B933E7D1AD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -116,7 +116,7 @@ import com.tiptech.tipqaservices.service.CorrectiveActionReportService;
 import com.tiptech.tipqaservices.service.CorrectiveActionService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
-import com.tiptech.tipqaweb.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.Loggable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;

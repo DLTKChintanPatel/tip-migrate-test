@@ -1,4 +1,4 @@
-// LINT_TAG 87E17CD7BD49AD3E4A84200BDDEA88F456DE0BABC21171A126D5044CFF361BFC
+// LINT_TAG 661F071E8AD1558DCA47FDA75E6F10CF68B2C9D2B400F1C28C2007E6111E4533
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -62,84 +62,15 @@ public class GSetup  extends DomainBase {
      private Short maxLoginComputers;
      private String overrideSsoForTi;
      private Long clientEnabledModules;
+     private String enableTransactionLogging;
+
      //nonDb Field
      private String dbVersionInfo;
 
     public GSetup() {
+        super();
     }
 
-	
-    public GSetup(long GSetupPk, long gsetupSn, String usePasswds, String allwUsrChng, long maxRecordCount, String usePwTimeout, int dfltPwValidTime, long lockLoginCount, String denyOverMaxCnt, String loginCursorLoc, String restrictAccess, long attachmentGrp, String inactiveUserLogout, short inactiveUserTime, String activateExportControl, String overrideSsoForTi) {
-        this.GSetupPk = GSetupPk;
-        this.gsetupSn = gsetupSn;
-        this.usePasswds = usePasswds;
-        this.allwUsrChng = allwUsrChng;
-        this.maxRecordCount = maxRecordCount;
-        this.usePwTimeout = usePwTimeout;
-        this.dfltPwValidTime = dfltPwValidTime;
-        this.lockLoginCount = lockLoginCount;
-        this.denyOverMaxCnt = denyOverMaxCnt;
-        this.loginCursorLoc = loginCursorLoc;
-        this.restrictAccess = restrictAccess;
-        this.attachmentGrp = attachmentGrp;
-        this.inactiveUserLogout = inactiveUserLogout;
-        this.inactiveUserTime = inactiveUserTime;
-        this.activateExportControl = activateExportControl;
-        this.overrideSsoForTi = overrideSsoForTi;
-    }
-
-    public GSetup(long GSetupPk, long gsetupSn, String menuHeading, String companyId, String companyName, String companyAdd1, String companyAdd2, String companyAdd3, String location, Date revisionDate, String revisedBy, String dbType, String dbUpdateRev, String serialNum, Long numUsers, String usePasswds, String allwUsrChng, Long frcPasswordChg, String allwSingleLogin, long maxRecordCount, String usePwTimeout, int dfltPwValidTime, long lockLoginCount, String denyOverMaxCnt, String loginCursorLoc, String adminLoginId, String restrictAccess, String restrictAccessId, Long maxAttachmentSize, Long commentsMtsn, long attachmentGrp, Byte passwdMinLength, String passwdAllowAlpha, String passwdDiffAlias, Byte passwdNumToRemember, Byte passwdMinAge, Short passwdInactiveNumDays, String inactiveUserLogout, short inactiveUserTime, String inactiveUserNotify, String organizationName, String activateExportControl, Short maxLoginComputers, String overrideSsoForTi, Long clientEnabledModules, String dbVersionInfo) {
-        this.GSetupPk = GSetupPk;
-        this.gsetupSn = gsetupSn;
-        this.menuHeading = menuHeading;
-        this.companyId = companyId;
-        this.companyName = companyName;
-        this.companyAdd1 = companyAdd1;
-        this.companyAdd2 = companyAdd2;
-        this.companyAdd3 = companyAdd3;
-        this.location = location;
-        this.revisionDate = revisionDate;
-        this.revisedBy = revisedBy;
-        this.dbType = dbType;
-        this.dbUpdateRev = dbUpdateRev;
-        this.serialNum = serialNum;
-        this.numUsers = numUsers;
-        this.usePasswds = usePasswds;
-        this.allwUsrChng = allwUsrChng;
-        this.frcPasswordChg = frcPasswordChg;
-        this.allwSingleLogin = allwSingleLogin;
-        this.maxRecordCount = maxRecordCount;
-        this.usePwTimeout = usePwTimeout;
-        this.dfltPwValidTime = dfltPwValidTime;
-        this.lockLoginCount = lockLoginCount;
-        this.denyOverMaxCnt = denyOverMaxCnt;
-        this.loginCursorLoc = loginCursorLoc;
-        this.adminLoginId = adminLoginId;
-        this.restrictAccess = restrictAccess;
-        this.restrictAccessId = restrictAccessId;
-        this.maxAttachmentSize = maxAttachmentSize;
-        this.commentsMtsn = commentsMtsn;
-        this.attachmentGrp = attachmentGrp;
-        this.passwdMinLength = passwdMinLength;
-        this.passwdAllowAlpha = passwdAllowAlpha;
-        this.passwdDiffAlias = passwdDiffAlias;
-        this.passwdNumToRemember = passwdNumToRemember;
-        this.passwdMinAge = passwdMinAge;
-        this.passwdInactiveNumDays = passwdInactiveNumDays;
-        this.inactiveUserLogout = inactiveUserLogout;
-        this.inactiveUserTime = inactiveUserTime;
-        this.inactiveUserNotify = inactiveUserNotify;
-        this.organizationName = organizationName;
-        this.activateExportControl = activateExportControl;
-        this.maxLoginComputers = maxLoginComputers;
-        this.overrideSsoForTi = overrideSsoForTi;
-        this.clientEnabledModules = clientEnabledModules;
-        this.dbVersionInfo = dbVersionInfo;
-    }
-
-    
-    
-   
     public long getGSetupPk() {
         return this.GSetupPk;
     }
@@ -464,9 +395,20 @@ public class GSetup  extends DomainBase {
         this.dbVersionInfo = dbVersionInfo;
     }
 
+    public String getEnableTransactionLogging() {
+        return enableTransactionLogging;
+    }
 
+    public void setEnableTransactionLogging(String enableTransactionLogging) {
+        this.enableTransactionLogging = enableTransactionLogging;
+    }
 
+    @Override
+    public String toString() {
+        return "GSetup{" + "GSetupPk=" + GSetupPk + ", gsetupSn=" + gsetupSn + ", menuHeading=" + menuHeading + ", companyId=" + companyId + ", companyName=" + companyName + ", companyAdd1=" + companyAdd1 + ", companyAdd2=" + companyAdd2 + ", companyAdd3=" + companyAdd3 + ", location=" + location + ", revisionDate=" + revisionDate + ", revisedBy=" + revisedBy + ", dbType=" + dbType + ", dbUpdateRev=" + dbUpdateRev + ", serialNum=" + serialNum + ", numUsers=" + numUsers + ", usePasswds=" + usePasswds + ", allwUsrChng=" + allwUsrChng + ", frcPasswordChg=" + frcPasswordChg + ", allwSingleLogin=" + allwSingleLogin + ", maxRecordCount=" + maxRecordCount + ", usePwTimeout=" + usePwTimeout + ", dfltPwValidTime=" + dfltPwValidTime + ", lockLoginCount=" + lockLoginCount + ", denyOverMaxCnt=" + denyOverMaxCnt + ", loginCursorLoc=" + loginCursorLoc + ", adminLoginId=" + adminLoginId + ", restrictAccess=" + restrictAccess + ", restrictAccessId=" + restrictAccessId + ", maxAttachmentSize=" + maxAttachmentSize + ", commentsMtsn=" + commentsMtsn + ", attachmentGrp=" + attachmentGrp + ", passwdMinLength=" + passwdMinLength + ", passwdAllowAlpha=" + passwdAllowAlpha + ", passwdDiffAlias=" + passwdDiffAlias + ", passwdNumToRemember=" + passwdNumToRemember + ", passwdMinAge=" + passwdMinAge + ", passwdInactiveNumDays=" + passwdInactiveNumDays + ", inactiveUserLogout=" + inactiveUserLogout + ", inactiveUserTime=" + inactiveUserTime + ", inactiveUserNotify=" + inactiveUserNotify + ", organizationName=" + organizationName + ", activateExportControl=" + activateExportControl + ", maxLoginComputers=" + maxLoginComputers + ", overrideSsoForTi=" + overrideSsoForTi + ", clientEnabledModules=" + clientEnabledModules + ", enableTransactionLogging=" + enableTransactionLogging + ", dbVersionInfo=" + dbVersionInfo + '}';
+    }
 
+    
 }
 
 
