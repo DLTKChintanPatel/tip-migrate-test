@@ -2145,17 +2145,6 @@ public void ncTypesDataCheck(String ncName ,String value1, String ncName1 , Stri
 		}
 	}
 
-	public void editable_check() {
-		try {
-
-
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
-
-
-
 	public void ncTypeAdditionP(String ncName, String value1, String value2) {
 		try {
 

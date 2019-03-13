@@ -1326,9 +1326,21 @@ public class AccessControl extends ApplicationKeywords {
 	}
 
 	public void selectDropdownMenuItemAccessValue(String fieldName) {
+		try {
+			String dropdownXpath = "Dropdown Box value " + fieldName + "#xpath=//div[@id='pageContent']//label[text()='Module']/../following-sibling::div//select//option[text()='" + fieldName + "']";
+			if(isElementDisplayed(dropdownXpath)) {
+				clickOn(dropdownXpath);
+				testStepPassed(fieldName+" dropdown value is clicked");
+			}
+			else {
+				testStepFailed(fieldName+" dropdown value is not present in this dropdown options");
 
-		String dropdownXpath = "Dropdown Box value " + fieldName + "#xpath=//div[@id='pageContent']//label[text()='Module']/../following-sibling::div//select//option[text()='" + fieldName + "']";
-		clickOn(dropdownXpath);
+			}
+		}
+		catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+		
 	}
 
 	public void clickOnOkButton(String fieldLabel) {
