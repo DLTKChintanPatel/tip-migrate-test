@@ -9685,3 +9685,4 @@ TOTAL_NUMBER_USES = Total Number Uses
 CALIBRATION_USES = Calibration Uses
 INTERNAL_OR_EXTERNAL = Internal or External
 STATUS_CODE = Status Code
+PASS_FAIL_QTY_GREATER_THAN_LOT_QTY = The Pass / Fail Total Quantity is greater than the Lot Quantity on criteria (%1%).
