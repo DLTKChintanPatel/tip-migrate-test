@@ -1,36 +1,36 @@
-// LINT_TAG 7E72CFA048CE9E7B97ED4857D5929B8FBCC7565F073EA74451307B807DFE355A
+// LINT_TAG 2AA226343F0E0EC005B60B82B7CA0E73D16FA5BD9323A5C4DDA7FAA85B7A8F00
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
 
 public class GtTransactionInFromCustomerDTO {
 
-    private String toolNum;
-    private String testStationNum;
-    private String toolNumDesc;
+    private String toolNum; 
+    private String testStationNum; 
+    private String toolNumDesc; 
     private String partNumber;
-    private String partDesc;
+    private String partDesc; // G ITEM MASTER
     private String partRevision;
     private String transOutDisplayMessage;
     private String gtStatusCode;
     private Date statusCodeDate;
     private Date recalcCalStatusDate;
-    private String customerName;
-    private String inStockRoom;
+    private String customerName; //
+    private String inStockRoom; //CUST TRANS
     private String storedUid;
     private String concatenatedUid;
 
     // Fields
-    private String customerNumber;
+    private String customerNumber; // CUST TRANS
     private String owningContract;
-    private String programCode;
-    private String receivingDocument;
+    private String programCode; //CUST TRANS
+    private String receivingDocument;//CUST TRANS
     private String contractAuthDoc;
     private String location;
     private Date contractAuthDate;
     private Date contractPostDate;
     private Date calDueDate;
-
+    
     // Additional Fields
     private long gtMasterPk;
     private String stockRoom;
@@ -38,9 +38,46 @@ public class GtTransactionInFromCustomerDTO {
     private Long frequency;
     private String frequencyType;
     private long gtCustTransPk;
+    private String businessUnit;
+    private long intervalCount;
     private String commentInText;
 
     public GtTransactionInFromCustomerDTO() {
+    }
+    
+    public GtTransactionInFromCustomerDTO(Object[] element){
+        int i = 0;
+        this.toolNum = (String) element[i++]; 
+        this.testStationNum = (String) element[i++]; 
+        this.toolNumDesc = (String) element[i++]; 
+        this.partNumber = (String) element[i++];
+        this.partDesc = (String) element[i++]; 
+        this.partRevision = (String) element[i++];
+        this.transOutDisplayMessage = (String) element[i++];
+        this.gtStatusCode = (String) element[i++];
+        this.statusCodeDate = (Date) element[i++];
+        this.recalcCalStatusDate = (Date) element[i++];
+        this.customerName = (String) element[i++]; 
+        this.inStockRoom = (String) element[i++]; 
+        this.storedUid = (String) element[i++];
+        this.concatenatedUid = (String) element[i++];
+        this.customerNumber = (String) element[i++];
+        this.owningContract = (String) element[i++];
+        this.programCode = (String) element[i++]; 
+        this.receivingDocument = (String) element[i++];
+        this.contractAuthDoc = (String) element[i++];
+        this.location = (String) element[i++];
+        this.contractAuthDate = (Date) element[i++];
+        this.contractPostDate = (Date) element[i++];
+        this.calDueDate = (Date) element[i++];
+        this.gtMasterPk = element[i] == null ? null : ((Number) element[i]).longValue(); i++;
+        this.stockRoom = (String) element[i++];
+        this.gtype = (String) element[i++];
+        this.frequency = element[i] == null ? null : ((Number) element[i]).longValue(); i++;
+        this.frequencyType = (String) element[i++];
+        this.gtCustTransPk = element[i] == null ? null : ((Number) element[i]).longValue(); i++;
+        this.intervalCount = element[i] == null ? null : ((Number) element[i]).longValue(); i++;
+        this.businessUnit = (String) element[i++];
     }
 
     public String getToolNum() {
@@ -273,6 +310,22 @@ public class GtTransactionInFromCustomerDTO {
 
     public void setGtCustTransPk(long gtCustTransPk) {
         this.gtCustTransPk = gtCustTransPk;
+    }
+    
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public long getIntervalCount() {
+        return intervalCount;
+    }
+
+    public void setIntervalCount(long intervalCount) {
+        this.intervalCount = intervalCount;
     }
 
     public String getCommentInText() {
