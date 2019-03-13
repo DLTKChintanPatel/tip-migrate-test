@@ -30,7 +30,7 @@ public class SM_REQ_547 extends ApplicationKeywords {
 		supplierManagement =new SupplierManagement(obj);
 		partstatus = new PartStatus(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String suppilerName = retrieve("SuppilerName");
+		//String suppilerName = retrieve("SuppilerName");
 		String loginId = retrieve("LoginId");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("LogIn Id");
@@ -38,25 +38,24 @@ public class SM_REQ_547 extends ApplicationKeywords {
 		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
-		waitTime(20);
+		waitTime(5);
 		clickOnButton("Find");
 		waitLoadingSpinExist();
 		clickOnTab("Part Status");
 		supplierManagement.navigatedTabCheck("Part Status");
+		supplierManagement.deleteDetailsinGrid();
 		partstatus.manipulation();
 		accessControl.enterQueryDetailsofProjectAccess("Part Number", "MBUTESTPART");
 		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("partNumberQuery","Ok");
-		supplierManagement.addDropdownandsupplierstatus("APPROVED", "Supplier Status","Part Number", "SMPartStatusParentId", "MBUTESTPART");
+		supplierManagement.addDropdownandsupplierstatus("Approved", "Supplier Status","Part Number", "SMPartStatusParentId", "MBUTESTPART");
 		supplierManagement.addDropdownandsupplierstatus("AM1", "Host Organization","Part Number", "SMPartStatusParentId", "MBUTESTPART");
 		supplierManagement.saveButton();
-		supplierManagement.addDropdownandsupplierstatus("OLD", "Supplier Status","Part Number", "SMPartStatusParentId", "MBUTESTPART");
+		supplierManagement.addDropdownandsupplierstatus("Review", "Supplier Status","Part Number", "SMPartStatusParentId", "MBUTESTPART");
 		supplierManagement.singleClickOnSuppilerMasterExistingRow("Part Number", "MBUTESTPART", "SMPartStatusParentId");
 		supplierManagement.insertOrDeleteButton("minus");
 		supplierManagement.deleteYesNo("Yes");
-		waitTime(10);
-		
-		
+		waitTime(5);
 		if (accessControl.testFailure || obj.testFailure || supplierManagement.testFailure || partstatus.testFailure) {
 			this.testFailure = true;
 		}

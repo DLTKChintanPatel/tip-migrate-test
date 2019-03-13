@@ -908,14 +908,12 @@ public class AccessControl extends ApplicationKeywords {
   }*/
 
 	public void enterQueryDetailsofProjectAccess(String fieldName, String inputData) {
-
 		try {
 			String fieldXpath = "" + fieldName + " Field Name#xpath=//label[text()='" + fieldName + "']/../following-sibling::div//input[@type='text']";
 			typeIn(fieldXpath, inputData);
 
 		} catch (Exception e) {
 			testStepFailed("Entering data in field name [" + fieldName + "] failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
 		}
 	}
 
@@ -2339,7 +2337,7 @@ public void verifyDateFieldisDisplayed(String fieldName) {
 
 }
 
-public void verifyButtonisDisabledInSM(String fieldLabel, String id) {
+/*public void verifyButtonisDisabledInSM(String fieldLabel, String id) {
 	try
 	{
 	String buttonPath ="Label input#xpath=//span[@class='glyphicon glyphicon-plus']";
@@ -2357,7 +2355,30 @@ public void verifyButtonisDisabledInSM(String fieldLabel, String id) {
 		testStepFailed("Validate Add button functionality failed.ERROR :" + e.getClass());
 		e.printStackTrace();
 	}
+}*/
+
+public void verifyButtonisDisabledInSM() {
+	try
+	{
+	String buttonPath ="Label input#xpath=//button[@ng-click='vm.insertRow()']";
+
+	String buttonDisabled = findWebElement(buttonPath).getAttribute("disabled");
+	String buttonDisabled1 = findWebElement(buttonPath).getAttribute("disabled");
+	testStepInfo("buttonDisabled1 value"+buttonDisabled1);
+	
+	if (buttonDisabled.equalsIgnoreCase("disabled")||buttonDisabled.equals("true")) {
+		testStepPassed(buttonPath + " button is disabled.");
+	} else {
+		testStepFailed(buttonPath + " button is not disabled.");
+		testStepInfo(buttonDisabled + " button is disabled.");
+	}
 }
+	catch (Exception e) {
+		testStepFailed("Validate Add button functionality failed.ERROR :" + e.getClass());
+		e.printStackTrace();
+	}
+}
+
 
 public void verifyDataIsAlreadyExist(String headerName, String expectedResult, String id, String button) {
 	String actualResult = null;
@@ -2388,6 +2409,73 @@ public void verifyDataIsAlreadyExist(String headerName, String expectedResult, S
 }
 
 
+public void verifyCheckboxStatusTrueInMenuItemAccess( String fieldName) {
+try
+{
+		String checkBox = "Checkbox#xpath=//label[normalize-space()='Nonconformance Tab Sheet Located in Process Menu Item']/../div/div/label[normalize-space()='"+fieldName+"']/div";
+		String checkBox1 = "Check Box#xpath=//label[normalize-space()='"+fieldName+"']//span[@class='dx-checkbox-icon']";
+		
+		String checkboxs = findWebElement(checkBox).getAttribute("aria-checked");
+		
+		if (checkboxs.equals("true")) {
+			testStepPassed(fieldName + " checkbox is been defaulting to True");
+			
+			
+		} else {
+			clickOn(checkBox1);
+			JavascriptExecutor js = (JavascriptExecutor) driver;
+			WebElement scrollBar = driver
+					.findElement(By.xpath("//div[@id='nonConformanceModule']//button[@id='okButton']"));
+			js.executeScript("arguments[0].scrollIntoView(true);", scrollBar);
+			scrollBar.click();
+			
+		}
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+		WebElement scrollBar = driver
+				.findElement(By.xpath("//div[@id='nonConformanceModule']//button[@id='okButton']"));
+		
+		js.executeScript("arguments[0].scrollIntoView(true);", scrollBar);
+		scrollBar.click();
+
+	}
+catch (Exception e) {
+	testStepFailed("Validate checkbox functionality failed.ERROR :" + e.getClass());
+	e.printStackTrace();
+}
+}
+public void verifyCheckboxStatusFalseInMenuItemAccess(String fieldName) {
+try
+{
+		String checkBox = "Checkbox#xpath=//label[normalize-space()='Nonconformance Tab Sheet Located in Process Menu Item']/../div/div/label[normalize-space()='"+fieldName+"']/div";
+		String checkBox1 = "Check Box#xpath=//label[normalize-space()='"+fieldName+"']//span[@class='dx-checkbox-icon']";
+		String checkboxs = findWebElement(checkBox).getAttribute("aria-checked");
+		if (checkboxs.equals("false")) {
+			testStepPassed(fieldName + " checkbox is been defaulting to false");
+			
+			
+		} else {
+		
+			clickOn(checkBox1);
+			JavascriptExecutor js = (JavascriptExecutor) driver;
+			WebElement scrollBar = driver
+					.findElement(By.xpath("//div[@id='nonConformanceModule']//button[@id='okButton']"));
+			js.executeScript("arguments[0].scrollIntoView(true);", scrollBar);
+			scrollBar.click();
+			
+		}
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+		WebElement scrollBar = driver
+				.findElement(By.xpath("//div[@id='nonConformanceModule']//button[@id='okButton']"));
+		
+		js.executeScript("arguments[0].scrollIntoView(true);", scrollBar);
+		scrollBar.click();
+
+	}
+catch (Exception e) {
+	testStepFailed("Validate checkbox functionality failed.ERROR :" + e.getClass());
+	e.printStackTrace();
+}
+}
 
 
 }

@@ -785,7 +785,7 @@ catch(Exception e) {
 					waitTime(2);
 					Actions action = new Actions(driver);
 					WebElement element = driver.findElement(By.xpath("//div[@id='tab_identification']//tr[contains(@class,'dx-data-row')][" + rowheaderIndex + "]//td[" + coloumnheaderIndex + "]"));
-					action.doubleClick(element).build().perform();
+					action.click(element).build().perform();
 				} else {
 					testStepFailed("No Dropdown icon is Present");
 
@@ -805,17 +805,39 @@ catch(Exception e) {
 
 	public void clickonDropdownOption(String headerName, String dropdownValue) {
 		String actualResult = null;
+		int index = 1;
 		try {
-			List < WebElement > tableRows = getTableRows(table_List, tableRow);
+			String list = "#xpath=(//div[@role='option']//div[contains(@class,'dx-item-content')])";
+			List < WebElement > tableRows = findWebElements(list);
 			if (!tableRows.isEmpty()) {
-				actualResult = "Dropdown Value#xpath=//div[@role='option']//div[text()='" + dropdownValue + "']";
-				if (isElementDisplayed(actualResult)) {
-					clickOn(actualResult);
+				for(WebElement tableRow : tableRows) {
+
+				String dropdownOptions = "DropdownOptions#xpath=(//div[@role='option']//div[contains(@class,'dx-item-content')])["+index+"]";
+				actualResult = findWebElement(dropdownOptions).getText().trim();
+				
+				if (actualResult.equals(dropdownValue)) {
+					waitTime(2);
+					clickOn(dropdownOptions);
 					testStepPassed(dropdownValue + " isDropdown Option is clicked");
-				} else {
-					testStepFailed("The field is already contains some data");
+				} else if(actualResult.equals("")){
+					WebElement scrollBar = driver.findElement(By.xpath("(//div[@role='option']//div[contains(@class,'dx-item-content')])["+index+"]"));
+					((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", scrollBar);
+					clickonDropdownIcon("NC Type");
+					actualResult = findWebElement(dropdownOptions).getText().trim();
+					if (actualResult.equals(dropdownValue)) {
+						clickOn(actualResult);
+						testStepPassed(dropdownValue + " isDropdown Option is clicked");
+					}
+					else {
+						index++;
+					}
+				
 				}
-			} else {
+				else {
+						index++;
+				}
+			}			}
+			else {
 				testStepFailed("No row is be present in grid containing table");
 			}
 		} catch (Exception e) {
@@ -1073,12 +1095,18 @@ catch(Exception e) {
 
 	public void clickonDeletePopupButton(String popupText, String value) {
 
-		String button = "" + value + " button#xpath=//div[contains(text(),'" + popupText + "')]/..//button[text()='" + value + "']";
+		String button1 = "" + value + " button#xpath=//div[contains(text(),'" + popupText + "')]/..//button[text()='" + value + "']";
+		String button2 = "" + value + " button#xpath=//div[contains(text(),'" + popupText + "')]/..//button/div[text()='" + value + "']";
 
-		if (isElementDisplayed(button)) {
-			clickOn(button);
+		if (isElementPresent(button1)) {
+			clickOn(button1);
 			testStepPassed("Record has been sucessfully deleted");
-		} else {
+		}
+		else if(isElementPresent(button2)) {
+			clickOn(button2);
+			testStepPassed("Record has been sucessfully deleted");
+		}
+		else {
 			testStepFailed("Record has not yet been deleted");
 
 		}

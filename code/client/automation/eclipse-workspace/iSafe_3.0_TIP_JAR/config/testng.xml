@@ -12,6 +12,7 @@
     <classes name="1">
       <class id="1" name="TestCases.TestCases"/>
       <methods id="1">
+<<<<<<< HEAD
         <exclude name="TC001_01_LoginId"/>
         <exclude name="TC001_02_CBU"/>
         <exclude name="TC001_03_SuppilerAccess"/>
@@ -152,6 +153,72 @@
         <exclude name="SQM_35371_0481"/>
         <exclude name="SQM_35371_0507"/>
         <include name="SQM_35371_0508"/>
+=======
+        <exclude name="SQM_35371_0430"/>
+        <exclude name="SM_REQ_1004"/>
+        <exclude name="SM_REQN_1590"/>
+        <exclude name="SM_REQN_1595"/>
+        <exclude name="SM_REQ_855"/>
+        <exclude name="SM_REQN_1608"/>
+        <exclude name="SM_REQ_860"/>
+        <exclude name="SM_REQN_2105"/>
+        <exclude name="SM_REQN_1596"/>
+        <exclude name="SM_REQ_974"/>
+        <exclude name="SM_REQ_883"/>
+        <exclude name="SM_REQ_937"/>
+        <exclude name="SM_REQN_1641"/>
+        <exclude name="SM_REQN_1672"/>
+        <exclude name="SM_REQ_934"/>
+        <exclude name="SM_REQN_1634"/>
+        <exclude name="SM_REQN_1614"/>
+        <exclude name="SM_REQ_945"/>
+        <exclude name="SM_REQ_925"/>
+        <exclude name="SM_REQN_1625"/>
+        <exclude name="SM_REQN_1651"/>
+        <exclude name="SM_REQN_1607"/>
+        <exclude name="SM_REQ_1635"/>
+        <exclude name="SM_REQN_1653"/>
+        <exclude name="SM_REQN_1654"/>
+        <exclude name="SM_REQN_1598"/>
+        <exclude name="SM_REQN_1594"/>
+        <exclude name="SM_REQ_919_TC_1"/>
+        <exclude name="SM_REQ_922"/>
+        <exclude name="SM_REQ_923"/>
+        <exclude name="SM_REQN_1627"/>
+        <exclude name="SM_REQN_2101"/>
+        <exclude name="SM_REQN_2102"/>
+        <exclude name="SM_REQN_1592"/>
+        <exclude name="SM_REQN_1593"/>
+        <exclude name="SM_REQ_858"/>
+        <exclude name="SM_REQ_979"/>
+        <exclude name="SM_REQ_1597"/>
+        <exclude name="SM_REQN_1762_CompletedNC"/>
+        <exclude name="SQM_35371_0501"/>
+        <exclude name="SM_REQ_862"/>
+        <exclude name="SM_REQN_1609"/>
+        <exclude name="SM_REQN_1619"/>
+        <exclude name="SM_REQ_939"/>
+        <exclude name="SM_REQ_938"/>
+        <exclude name="SM_REQ_921"/>
+        <exclude name="SM_REQN_1660"/>
+        <exclude name="SM_REQ_882"/>
+        <exclude name="SQM-35371-0431"/>
+        <exclude name="SQM-35371-0485"/>
+        <exclude name="SM_REQN_1680"/>
+        <exclude name="SM-REQN-1596"/>
+        <exclude name="SM-REQ-857"/>
+        <exclude name="SM-REQ-861"/>
+        <exclude name="SM-REQ-863"/>
+        <exclude name="SM-REQN-1602"/>
+        <exclude name="SM-REQN-1603"/>
+        <exclude name="SM-REQ-881"/>
+        <exclude name="SM-REQ-969"/>
+        <exclude name="SM-REQN-2103"/>
+        <exclude name="SM-REQN-1658"/>
+        <exclude name="SM-REQN-1675"/>
+        <exclude name="SQM-35371-0433"/>
+        <include name="SM_REQN_1863"/>
+>>>>>>> 7be2c74997aabffe9cf0d11509b4df0784e67722
       </methods>
     </classes>
   </test>

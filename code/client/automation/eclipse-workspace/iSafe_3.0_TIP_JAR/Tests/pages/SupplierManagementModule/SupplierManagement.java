@@ -1,8 +1,10 @@
 package pages.SupplierManagementModule;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.By.ByXPath;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -15,7 +17,6 @@ public class SupplierManagement extends ApplicationKeywords {
 
 	public static final String minusbutton="Selectind the delete button #xpath=//i[@class='glyphicon glyphicon-minus']";
 	public static final String deleteconfirmokbutton = "#xpath=//div[@id='confirmMess']//button[@title='Ok']";
-
 	public static final String warningokbutton="Duplicate ok button #xpath=//div[@class='modal in']//div[text()='Ok']";
 	public static final String Firstgridrow="Selecting the first row from the grid #xpath=//tr[contains(@class,'dx-data-row')][1]";
 	public static final String popupqueryselect="Selecting query in the pop up #xpath=//button[@title='Query']";
@@ -65,11 +66,14 @@ public class SupplierManagement extends ApplicationKeywords {
 	public static final String itemspecificremakrstext="Getting the text #xpath=//div[@class='col-sm-12 ng-binding']";
 	public static final String itemspecificremarkcomments="Getting the value from the text box #xpath=//div[@class='col-sm-12']//textarea[contains(@class,'ng-not-empty')]";
 	private static final String commodity_tableHeader = "Table Header Xpath#xpath=//tr[contains(@class,'dx-header-row')]//div[contains(@class,'dx-datagrid')]";
+	public static final String approval_group = "Table header xpath #xpath=//tr[contains(@class,'dx-header-row')]//div[contains(@class,'dx-datagrid')]";
+	public static final String addresssavebutton="Saving the address button #xpath=//div[@id='SMAddressParentId']//button[text()='Save']";
 	
 	public SupplierManagement(BaseClass obj) {
 		super(obj);
 
 	}
+	List<String> fieldList1 = new ArrayList<String>();
 
 	public void addpart(String Value,String Value2, String Comments) {
 		 
@@ -1256,6 +1260,26 @@ public void verifytierdata(String value, String suppliername, String tireHeaderN
 		}
 	}
 
+	public void navigatedTabCheckv2(String tabName)
+	{
+		String tab = ""+tabName+"#xpath=//*[contains(@class,'active')]/a[normalize-space()='"+tabName+"']";
+		try
+		{
+			if(isElementDisplayed(tab))
+			{
+				testStepPassed("Navigated to " + tabName +" tab successfully");
+			}
+			else
+			{
+				testStepFailed("Not Navigated to " + tabName +" tab");
+			}
+		}
+		catch(Exception e)
+		{
+			System.out.println(e);
+			testStepFailed(tabName +" tab is Missing");
+		}
+	}
 
 	public void verifyFieldisDisabled(String fieldLabel) {
 
@@ -1319,17 +1343,31 @@ public void verifytierdata(String value, String suppliername, String tireHeaderN
 	public void addDropdownandsupplierstatus(String dropdown,String headerName,String partNumberHeaderName, String id, String expectedResult) {
 		try {
 			String table = "Table#xpath=//div[@id='"+id+"']";
-			int columncount = getTableColumnIndex(table,tableHeader,headerName);		
+			int columncount = getTableColumnIndexs(id, table, tableHeader, headerName);
+			waitTime(5);
 			int rowindex = getTableRowIndexs(id, tableHeader, partNumberHeaderName,expectedResult);
-			String rowheader="Selecting header #xpath=	//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]/td["+columncount+"]";
+			String rowheader="Selecting header #xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]/td["+columncount+"]";
 			String commodropdown="Selecting from dropdown values in commodity#xpath=//div[@class='dx-scrollview-content']//div[text()='"+dropdown+"']";
+			if(isElementDisplayed(rowheader)) {
+				clickOn(rowheader);
+				clickOn(rowheader);
+				waitTime(3);
+				clickOn(commodropdown);
+				testStepPassed(dropdown + " DrownDown Value is Selected");
+			}
+			else {
+				WebElement element = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]/td["+columncount+"]"));
+				((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", element);
 			clickOn(rowheader);
 			clickOn(rowheader);
+			waitTime(3);
 			clickOn(commodropdown);
+			testStepPassed(dropdown + " DrownDown Value is Selected");
+			}
+			
 		}
 		catch(Exception e) {
-			testStepFailed("addDropdownandsupplierstatus");
-			e.printStackTrace();
+			testStepFailed(dropdown + " DrownDown Value is Failed to Selected");
 		}	
 	}
 
@@ -1359,7 +1397,7 @@ public void associatesubtierscheck(String Value) {
 			
 			
 		} catch (Exception e) {
-			
+			testStepFailed("associatesubtierscheck");
 		}
 	}
 
@@ -1394,13 +1432,12 @@ public void associatesubtierscheck(String Value) {
 					}
 				}
 			}
-
 			waitTime(5);
 
 		}
 		catch(Exception e)
 		{
-			e.printStackTrace();
+			//e.printStackTrace();
 //			testStepFailed("Failed to select Yes/No");		
 			}
 	}
@@ -1510,6 +1547,7 @@ public void associatesubtierscheck(String Value) {
 
 	public void deleteDetailsinGrid()
 	{
+		testStepInfo("Mass Deletion ");
 		List<WebElement> element = driver.findElements(By.xpath("//tr[@class='dx-row dx-data-row dx-column-lines dx-selection']"));
 		int gridValuesize  = element.size();
 		int elementsize = 0;
@@ -1525,15 +1563,13 @@ public void associatesubtierscheck(String Value) {
 			clickOn(multicheck);
 			List<WebElement> element1 = driver.findElements(By.xpath("//div[@id='SMPartStatusParentId']//tbody[@role='presentation']//span[@class='dx-checkbox-icon']"));	
 			elementsize = element1.size();
-			String actualheaderName;
-			String exceptedHeaderName;
-		}
-		insertOrDeleteButton("minus");
-		for(int j= 1 ; j<elementsize;j++)
-		{
-			deleteYesNo("Yes");
-			waitTime(5);
+			insertOrDeleteButton("minus");
+			for(int j= 0 ; j<elementsize-1;j++)
+			{
+				deleteYesNo("Yes");
+				waitTime(3);
 
+			}
 		}
 
 	}
@@ -1837,6 +1873,7 @@ public void associatesubtierscheck(String Value) {
 
 	}catch(Exception e) {
 			e.printStackTrace();
+			testStepFailed("Addcomoditydropdownandsupplierstatus");
 		}	}
 
 
@@ -1863,8 +1900,6 @@ public void Editcomoditydropdownandsupplierstatus(String commoditydrpdown,String
 				System.out.println(addcommodropdowntext);
 				waitTime(3);
 */
-				
-				
 				
 				
 				int columncount1 =getTableColumnIndex(commoditytable,tableHeader,CommodityHeaderName);
@@ -1962,6 +1997,7 @@ public void Editcomoditydropdownandsupplierstatus(String commoditydrpdown,String
 		}
 		catch(Exception e) {
 			e.printStackTrace();
+			testStepFailed("Editcomoditydropdownandsupplierstatus");
 		}							
 	}
 
@@ -2000,7 +2036,7 @@ public void addVerify(String CommodityHeaderName, String Approvalstatus, String 
 
 } catch(Exception e) {
 	e.printStackTrace();
-	testStepFailed("Test step failed");
+	testStepFailed("addVerify");
 }
 
 }
@@ -2120,6 +2156,7 @@ public void anotherquerypopup() {
 		
 		
 	} catch (Exception e) {
+		testStepFailed(e.getMessage());
 	}
 	
 }
@@ -2382,7 +2419,7 @@ public void validation_check_incommodity() {
 
 	}catch(Exception e) {
 		e.printStackTrace();
-		testStepFailed("Test step failed");
+		
 	}
 
 }
@@ -2563,4 +2600,272 @@ public void clickonDeletePopupButton(String popupText, String value) {
 	}
 }
 
+public void Addcomoditydropdownandsupplierstatus(String commoditydrpdown, String CommodityHeaderName,
+		String Approvalstatus, String Approvalheader, String headerName) {
+	try {
+
+		int index = 1;
+
+		List<WebElement> rowscount = driver.findElements(
+				By.xpath("//div[@id='smCommodityGridContainer']//tr[contains(@class,'dx-data-row')]"));
+		int rowlist = rowscount.size();
+
+		String table = "Table#xpath=//div[@id='SMListParentId']";
+		int coloumnheaderIndex = getTableColumnIndexs("SMListParentId", table, commodity_tableHeader, headerName);
+		scrolltoElement("SMListParentId", index, coloumnheaderIndex);
+
+		manipulation();
+
+		int columncount = getTableColumnIndex(commoditytable, tableHeader, CommodityHeaderName);
+
+		String rowheader = "Selecting header #xpath=	//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')][1]/td["
+				+ columncount + "]";
+		clickOn(rowheader);
+		String commodropdown = "Selecting from dropdown values in commodity#xpath=//div[@class='dx-scrollview-content']//div[text()='"
+				+ commoditydrpdown + "']";
+
+		clickOn(commodropdown);
+		String commodityData = findWebElement(commodropdown).getText().trim();
+		System.out.println(commodityData);
+		waitTime(3);
+
+		// Supplier status selection
+
+		int columncountsupplier = getTableColumnIndex(commoditytable, tableHeader, Approvalheader);
+
+		String rowheadesupplier = "Selecting header #xpath=	//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')][1]/td["
+				+ columncountsupplier + "]";
+		String Supplierdropdown = "Selecting from dropdown values in Supplier status#xpath=//div[@class='dx-scrollview-content']//div[text()='"
+				+ Approvalstatus + "']";
+		clickOn(rowheadesupplier);
+		clickOn(rowheadesupplier);
+		clickOn(Supplierdropdown);
+		String Supplierdropdowntext = findWebElement(Supplierdropdown).getText().trim();
+
+		System.out.println(Supplierdropdowntext);
+		waitTime(3);
+		clickOn(savebutton);
+
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+
+public void validatingAdditionCheck(String headerName, String commoditydrpdown) {
+
+	String row1 = null;
+	try {
+		int index = 1;
+
+		List<String> fieldList = new ArrayList<String>();
+
+		List<WebElement> data = driver.findElements(
+				By.xpath("//div[@id='smCommodityGridContainer']//tr[contains(@class,'dx-data-row')]"));
+		int count = data.size();
+		System.out.println(count);
+		String table = "Table#xpath=//div[@id='SMListParentId']";
+		int coloumnheaderIndex = getTableColumnIndexs("SMListParentId", table, commodity_tableHeader, headerName);
+		for (WebElement tableRows : data) {
+			String row = "TableRow #xpath=//div[@id='SMListParentId']//tr[contains(@class,'dx-row dx-data-row')]["
+					+ index + "]/td[" + coloumnheaderIndex + "]";
+
+			row1 = findWebElement(row).getText().trim();
+			if (row1.equals("")) {
+				scrolltoElement("Commodity Code", index, coloumnheaderIndex);
+
+				row1 = findWebElement(row).getText().trim();
+				fieldList.add(row1);
+
+			} else {
+				fieldList.add(row1);
+				index++;
+
+			}
+
+		}
+
+		System.out.println(fieldList);
+
+		if (fieldList.contains(commoditydrpdown)) {
+			testStepPassed("New data is added");
+		}
+
+		else {
+			System.out.println("No data is added");
+			testStepFailed("No new data is been added to the list");
+		}
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+
+public void approvalGroups() {
+	String row1 = null;
+	try {
+		waitTime(8);
+		int index =1;
+		
+		if(driver.findElement(By.xpath("//div[@id='reporting']//button[text()='Ok']")).isDisplayed()){
+			driver.findElement(By.xpath("//div[@id='reporting']//button[text()='Ok']")).click();
+			
+		}
+		List<WebElement> approvalList=driver.findElements(By.xpath("//div[@id='approvalGroupListGridContainer']//tr[contains(@class,'dx-row dx-data-row')]"));
+		int counts= approvalList.size();
+		System.out.println(counts);
+		String table = "Table#xpath=//div[@id='approvalGroupListGridContainer']";
+		int coloumnheaderIndex = getTableColumnIndexs("approvalGroupListGridContainer", table, approval_group, "Approval Group");
+		
+		for (WebElement tableRows : approvalList) {
+			String row = "TableRow #xpath=//div[@id='approvalGroupListGridContainer']//tr[contains(@class,'dx-row dx-data-row')]["
+					+ index + "]/td[" + coloumnheaderIndex + "]";
+		
+			row1 = findWebElement(row).getText().trim();
+			if (row1.equals("")) {
+				scrolltoElement("Commodity Code", index, coloumnheaderIndex);
+
+				row1 = findWebElement(row).getText().trim();
+				fieldList1.add(row1);
+
+			} else {
+				fieldList1.add(row1);
+				index++;
+
+			}
+
+		}
+		
+		System.out.println(fieldList1);
+		
+		
+		
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+public void primary_Internal_Contact(String approvalist) {
+
+	try {
+		waitTime(5);
+		//String input= "test#xpath = //input[@id='internalContact']";
+		WebElement input =driver.findElement(By.xpath("//input[@id='internalContact']"));
+		System.out.println(input);
+	
+		if(input.isDisplayed()) {
+			
+			if(fieldList1.contains(approvalist)) {
+				
+			System.out.println("Element is present");
+			input.sendKeys("PRODUCT");
+			clickOn(addresssavebutton);
+		//	typeIn(input, "PRODUCT");
+			testStepPassed("Approval group is valid");
+			
+		}
+			else {
+				System.out.println("Approval group is invalid");
+				testStepFailed("Approval group is invalid");
+			}
+	
+		
+		}
+		
+		else {
+				System.out.println("No such element is present");
+					
+				}
+		
+
+		
+		
+		approvalGroups();
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+public void addCheck() {
+
+	try {
+
+		WebElement test = driver
+				.findElement(By.xpath("//button[@class='btn btn-default' and @disabled='disabled']"));
+
+		String test1 = test.getAttribute("disabled");
+
+		if (test1.contains("true")) {
+			System.out.println("The add button is disabled");
+			testStepPassed("Add button is diabled");
+
+		}
+
+		else {
+
+			System.out.println("Add button is enabled");
+			testStepFailed("Add button is enabled");
+		}
+
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+public void deleteYesNov2(String headingXpath)
+{
+	String sam = "sam#xpath=//div[normalize-space()='Are you sure you want to delete this record?']/..//button/div[text()='Yes']";
+	switch (headingXpath) {
+	case "Delete Record":
+		try {
+			List<WebElement> popUpInstance= driver.findElements(By.xpath("//div[normalize-space()='Delete Record ?']/..//button/div[text()='Yes'] | //div[normalize-space(text())='Are you sure you want to delete this record?']/../..//span[text()='Yes']"));
+			for(int instanceIter=popUpInstance.size()-1;instanceIter>=0;instanceIter--) {
+				for(int popUpIter=popUpInstance.size()-1;popUpIter>=0;popUpIter--) {
+					if(isElementPresent(sam)) {
+						waitTime(2);
+						/*JavascriptExecutor clickYes=(JavascriptExecutor) driver;
+						clickYes.executeScript("arguments[0].click();",popUpInstance.get(popUpIter) );
+						popUpInstance= driver.findElements(By.xpath("//div[normalize-space()='Delete Record ?']/..//button/div[text()='Yes']"));
+						*/
+						clickOn(sam);
+						break;
+					}
+					else {
+						waitTime(2);
+						String sam2 = "sam#xpath=//div[normalize-space()='Delete Record ?']/..//button/div[text()='Yes']";
+						 popUpInstance= driver.findElements(By.xpath("//div[normalize-space()='Delete Record ?']/..//button/div[text()='Yes']"));
+						for( instanceIter=popUpInstance.size()-1;instanceIter>=0;instanceIter--) {
+							for( popUpIter=popUpInstance.size()-1;popUpIter>=0;popUpIter--) {
+								if(isElementPresent(sam2)) {
+									waitTime(2);
+									/*JavascriptExecutor clickYes=(JavascriptExecutor) driver;
+									clickYes.executeScript("arguments[0].click();",popUpInstance.get(popUpIter) );
+									popUpInstance= driver.findElements(By.xpath("//div[normalize-space()='Delete Record ?']/..//button/div[text()='Yes']"));
+									*/
+									clickOn(sam2);
+									break;
+
+					}
+				}
+			}
+						
+			waitTime(5);
+
+					}
+				}
+			}
+		}
+		catch(Exception e)
+		{
+			//e.printStackTrace();
+//			testStepFailed("Failed to select Yes/No");		
+			}
+		break;
+
+	default:
+		break;
+	}
+	
+}
 }

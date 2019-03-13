@@ -1953,8 +1953,6 @@ public class SupplierMaster extends ApplicationKeywords {
 
 	}
 
-
-
 }
 
 

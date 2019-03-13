@@ -8,23 +8,31 @@ import pages.Login_Logout;
 import pages.SupplierManagementModule.*;
 
 public class SM_REQN_1779 extends ApplicationKeywords{
-	
+
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
 	Administration administration;
+<<<<<<< HEAD
 	SuppilerManagement supplierManagement;
+=======
+	SupplierManagement supplierManagement;
+>>>>>>> 7be2c74997aabffe9cf0d11509b4df0784e67722
 	public SM_REQN_1779(BaseClass obj) 
 	{
 		super(obj);
 		this.obj=obj;
 	}
-	
+
 	public void sm_REQN_1779()
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
+<<<<<<< HEAD
 		supplierManagement = new SuppilerManagement(obj);
+=======
+		supplierManagement = new SupplierManagement(obj);
+>>>>>>> 7be2c74997aabffe9cf0d11509b4df0784e67722
 		administration=new Administration(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
@@ -55,6 +63,7 @@ public class SM_REQN_1779 extends ApplicationKeywords{
 		supplierManagement.clickonAccessDropdownOption(dropdownOption1);
 		clickOnButton("Default All");
 		clickOnAccessControlButton("Save","tab_identification");
+<<<<<<< HEAD
 		
 		
 		
@@ -72,6 +81,25 @@ public class SM_REQN_1779 extends ApplicationKeywords{
 			this.testFailure = true;
 			}
 		
+=======
+
+
+
+		//				clickOnSideTab("Access Control");
+		//		   clickOnAccessControlTab("Menu Item Access");
+		//		   accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+		//		   accessControl.selectDropdownMenuItemAccessValue("SR");
+		//		   clickOnTab("Menu Item Access");
+		//		   supplierManagement.clickonAccessDropdownOption(dropdownOption1);
+		//		   clickOnButton("Default All");
+		//		   clickOnAccessControlButton("Save","tab_identification");
+
+
+		if(accessControl.testFailure || supplierManagement.testFailure ||administration.testFailure) {
+			this.testFailure = true;
+		}
+
+>>>>>>> 7be2c74997aabffe9cf0d11509b4df0784e67722
 	}
 	public void login() {
 
@@ -101,5 +129,5 @@ public class SM_REQN_1779 extends ApplicationKeywords{
 			e.printStackTrace();
 		}
 
-}
+	}
 }
