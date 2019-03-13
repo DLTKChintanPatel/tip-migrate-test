@@ -1,4 +1,4 @@
-// LINT_TAG 271B5C7367A9FDBC1F224033B9DDEA4F3BD7123614CA2010788C0A61CFF515D5
+// LINT_TAG 6CD3105485CD019293F737CA581190949EBA8702CE3628E499BBF50E62C75AE9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -871,7 +871,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_COMM_CRIT_HIST.TOLERANCE_TYPE AS TOLERANCE_TYPE2, \n");
         sql.append("  RI_RESULT.RESULT_ATTACHMENT_GRP, \n");
         sql.append("  RI_CRITERIA.SPC_CRIT_SN, \n");
-        sql.append("  RI_COMM_CRIT_HIST.SPC_CRIT_SN AS SPC_CRIT_SN2 ");
+        sql.append("  RI_COMM_CRIT_HIST.SPC_CRIT_SN AS SPC_CRIT_SN2, ");
+        sql.append("  RI_NUM_RESULT.NUM_RESULT_SN \n");
 
         sql.append("FROM RI_RESULT \n");
         sql.append("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RI_RESULT.RISN AND RI_NUM_RESULT.BUSINESS_UNIT = RI_RESULT.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RI_RESULT.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' AND (RI_NUM_RESULT.CRIT_SN = RI_RESULT.CRIT_SN OR RI_RESULT.CRIT_SN IS NULL) \n");
@@ -972,6 +973,7 @@ public class ReceivingDAO extends BaseDAO {
             if(item[72] != null) {
                 dto.setResultAttachmentGrp(((BigDecimal)item[72]).longValue());
             }
+            dto.setNumResultSn(Long.valueOf(((Number)item[75]).toString()));
 
             if(item[22] != null) {
                 // RI_CRITERIA
@@ -1002,7 +1004,7 @@ public class ReceivingDAO extends BaseDAO {
                     dto.setNumberRowsPerPiece(((BigDecimal)item[66]).longValue());
                 }
                 dto.setToleranceType((String)item[70]);
-                dto.setSpcCritSn(!isNull(item[72]) ? Long.valueOf(((Number)item[72]).toString()) : null);
+                dto.setSpcCritSn(!isNull(item[73]) ? Long.valueOf(((Number)item[73]).toString()) : null);
             } else if(item[31] != null) {
                 // RI_COMM_CRIT
                 dto.setAttachmentGrp(((BigDecimal)item[31]).longValue());
@@ -1030,7 +1032,7 @@ public class ReceivingDAO extends BaseDAO {
                     dto.setNumberRowsPerPiece(((BigDecimal)item[67]).longValue());
                 }
                 dto.setToleranceType((String)item[71]);
-                dto.setSpcCritSn(!isNull(item[73]) ? Long.valueOf(((Number)item[73]).toString()) : null);
+                dto.setSpcCritSn(!isNull(item[74]) ? Long.valueOf(((Number)item[74]).toString()) : null);
             }
 
             response.add(dto);
