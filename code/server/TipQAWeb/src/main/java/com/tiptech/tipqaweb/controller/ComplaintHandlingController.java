@@ -1,4 +1,4 @@
-// LINT_TAG 1865939DE7FEE46FCA1D00E5157199BE8BB6C44CACD68474B4807FC03CC58435
+// LINT_TAG CB0E9850862A4DFFA165E3D5E71728FC16DE0D4730730EDFFFC29D484C08B6E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,7 @@ import com.tiptech.tipqaservices.dto.ChProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.ChProcessToNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.ChProductComplaintListDTO;
 import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
+import com.tiptech.tipqaservices.dto.ChReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.ChSerialEvaluationListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChSerialMasterListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChSerialProductListDTO;
@@ -96,6 +97,8 @@ import com.tiptech.tipqaservices.dto.ComplaintCodeForChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintHandlingDTO;
 import com.tiptech.tipqaservices.dto.GetChLetterTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetChVoidComplaintResponsetDTO;
+import com.tiptech.tipqaservices.dto.ReassignChRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignChResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeResponseDTO;
@@ -385,6 +388,39 @@ public class ComplaintHandlingController {
         try {
             if (req != null && req.validate()) {
                 response = complaintHandlingService.deleteChSerialProductPerLetterPerTracebility(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/reassigComplaint", method = RequestMethod.PUT)
+    public @ResponseBody
+    ReassignChResponseDTO reassignNc(@RequestBody ReassignChRequestDTO request) {
+        ReassignChResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = complaintHandlingService.reassignComplaint(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ReassignChResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ch/reverse", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO reverseNc(@RequestBody ChReverseRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.reverseCh(req);
             }
         } catch (Exception e) {
             response = new BaseDTO();

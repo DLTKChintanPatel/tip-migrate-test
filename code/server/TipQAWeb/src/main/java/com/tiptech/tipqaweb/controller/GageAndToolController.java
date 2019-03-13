@@ -1,4 +1,4 @@
-// LINT_TAG 704C075DACE6D7E89CE9F6C5157B2A5A44FCC88B2DDD8C272F6A4FD69A1535AD
+// LINT_TAG D806DAD1ED6546F0456E752AFD792A3F887C3A5FF002002A1550EECA36A63A53
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -14,6 +15,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.GetAssetStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtAssetTransactionsResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
@@ -26,6 +29,7 @@ import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromCustomerResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromSupplierRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromSupplierResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInTransferInResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveUpdateRecordToolUsagesRequestDTO;
 import com.tiptech.tipqaservices.service.GageAndToolService;
 import com.tiptech.tipqaservices.service.SaveGtTransactionInTransferInRequestDTO;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
@@ -215,6 +219,38 @@ public class GageAndToolController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetAssetStatusListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/getTransactionInFromTransferList", method = RequestMethod.PUT)
+    public GetTransactionInFromTransferListResponseDTO getTransactionInFromTransferList(@RequestBody GetTransactionInFromTransferListRequestDTO request) {
+        GetTransactionInFromTransferListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getTransactionInFromTransferList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetTransactionInFromTransferListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/saveOrUpdateRecordToolUsages", method = RequestMethod.PUT)
+    public BaseDTO saveOrUpdateRecordToolUsages(@RequestBody SaveUpdateRecordToolUsagesRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.saveOrUpdateRecordToolUsages(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG DAA41954A14B034297D0A92889BAB15CDEBA30167E855B27EEAA3E07C3541494
+// LINT_TAG 2EE0942DB25CCEBC51D3170430477AD17FB1E8E05F47A68D6B6E3D929B6A01DB
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.CalineClsHist;
 import com.tiptech.tipqadatamodel.domain.CalineDHist;
 import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.DmChildDocsHist;
+import com.tiptech.tipqadatamodel.domain.GtTstStationHst;
 import com.tiptech.tipqadatamodel.domain.IpFirstReceiptAudit;
 import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
 import com.tiptech.tipqadatamodel.domain.IpResultAudit;
@@ -136,9 +137,14 @@ public class AuditTrailService {
         Map dmChildDocsHistTables = new LinkedHashMap();
         dmChildDocsHistTables.put( DmChildDocsHist.class, "dmsn" );
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.DM.toString(), dmChildDocsHistTables);
+        
+        // GT audit trail config
+        Map gtTstStationHistTables = new LinkedHashMap();
+        gtTstStationHistTables.put( GtTstStationHst.class, "toolNum" );
+        auditTrailTableByModule.put(EnumTypes.MODULE_NAME.GT_MASTER.toString(), gtTstStationHistTables);
     }
 
-    public AuditTrailResponseDTO getAuditTrailRecords(long moduleSn, String moduleName, String businessUnit) throws Exception{
+    public AuditTrailResponseDTO getAuditTrailRecords(String moduleParam, String moduleName, String businessUnit) throws Exception{
 
         AuditTrailResponseDTO response = new AuditTrailResponseDTO();
         List<AuditTrailRecordDTO> records = new ArrayList<>();
@@ -153,7 +159,7 @@ public class AuditTrailService {
         **/
         Map<Class,String> auditTrailTables = auditTrailTableByModule.get(moduleName);
 
-        if(moduleSn == 0 || auditTrailTables == null || auditTrailTables.isEmpty() || StringHelper.isNullorEmpty(businessUnit)){
+        if(StringHelper.isNullorEmpty(moduleParam) || auditTrailTables == null || auditTrailTables.isEmpty() || StringHelper.isNullorEmpty(businessUnit)){
             response.setMessage("REQUEST_PARAMS_INVALID");
             return response;
         }
@@ -178,12 +184,17 @@ public class AuditTrailService {
             auditTrailRecord.setColumnNames(columnNames);
             //4
             Map<String, Object> criteria = new HashMap<>();
-            if(auditTrailTables.get(classType).equals("receiverNum")){
+            
+            if(auditTrailTables.get(classType).equals("toolNum")){
+                criteria.put(auditTrailTables.get(classType), moduleParam);
+            }else if(auditTrailTables.get(classType).equals("receiverNum")){
                 //Exclusive for one case only
                 //Other way of doing the same is to do join with main table of the module
+                long moduleSn = Long.parseLong(moduleParam);
                 criteria.put(auditTrailTables.get(classType), "SRC"+String.valueOf(moduleSn));
             }else{
                 //For rest cases
+                long moduleSn = Long.parseLong(moduleParam);
                 criteria.put(auditTrailTables.get(classType), moduleSn);
             }
 

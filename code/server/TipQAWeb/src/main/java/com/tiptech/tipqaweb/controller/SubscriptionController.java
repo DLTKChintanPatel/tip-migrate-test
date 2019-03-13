@@ -1,4 +1,4 @@
-// LINT_TAG 4BEF6B38B36792462C43906BD1C92CF837116C142CEBE63F29984CD261E95E2C
+// LINT_TAG AA6DB58B2DF376D7BCEB250B4641E2CBED25629F45D54C708DA3B3C2BE040F90
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,9 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChSubscriptionDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChSubscriptionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChSubscriptionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -18,6 +21,8 @@ import com.tiptech.tipqaservices.dto.NcSubscriptionSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CaSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaSubscriptionSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ChSubscriptionListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChSubscriptionSaveRequestDTO;
 import com.tiptech.tipqaservices.service.SubscriptionService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -175,6 +180,75 @@ public class SubscriptionController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/subscription/getChSubscriptionList", method = RequestMethod.PUT)
+    public @ResponseBody
+    ChSubscriptionListResponseDTO getChSubscriptionList(@RequestBody ChSubscriptionListRequestDTO aRequest) {
+        ChSubscriptionListResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = subscriptionService.getChSubscriptionList(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ChSubscriptionListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/subscription/updateChSubscriptionRelation", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO updateChSubscriptionRelation(@RequestBody ChSubscriptionUpdateRequestDTO aRequest) {
+        BaseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = subscriptionService.updateChSubscriptionRelation(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/subscription/saveChSubscriptionRelation", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO saveChSubscriptionRelation(@RequestBody ChSubscriptionSaveRequestDTO aRequest) {
+        BaseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = subscriptionService.saveChSubscriptionRelation(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/subscription/deleteChSubscriptionRelation", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO deleteChSubscriptionRelation(@RequestBody ChSubscriptionDeleteRequestDTO aRequest) {
+        BaseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = subscriptionService.deleteChSubscriptionRelation(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
 }
 
 

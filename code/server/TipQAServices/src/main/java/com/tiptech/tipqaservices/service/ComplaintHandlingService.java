@@ -1,4 +1,4 @@
-// LINT_TAG A23994F9A1080DE41944EB15098D1853B25D6726373BC277542A406A44CBBED6
+// LINT_TAG 9203A4625D0C108FF2D879D8BD83636374FF03ED1995D4199853DCE15802DF1B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
 import com.tiptech.tipqadatamodel.dao.ProductGroupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.ChAging;
 import com.tiptech.tipqadatamodel.domain.ChAppr;
@@ -135,6 +136,7 @@ import com.tiptech.tipqaservices.dto.ChProductComplaintDTO;
 import com.tiptech.tipqaservices.dto.ChProductComplaintListDTO;
 import com.tiptech.tipqaservices.dto.ChProductDTO;
 import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
+import com.tiptech.tipqaservices.dto.ChReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.ChSerialEvaluationListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChSerialMasterListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChSerialProductListDTO;
@@ -190,6 +192,8 @@ import com.tiptech.tipqaservices.dto.FindFormProductGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormProductSubGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.GetChLetterTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetChVoidComplaintResponsetDTO;
+import com.tiptech.tipqaservices.dto.ReassignChRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignChResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeResponseDTO;
@@ -261,6 +265,9 @@ public class ComplaintHandlingService {
     
     @Autowired
     private DateUtils dateUtils;
+    
+    @Autowired
+    private UserDAO userDAO;
     
     @Autowired
     private ExportLicenseService exportLicenseSvc;
@@ -2965,6 +2972,63 @@ public class ComplaintHandlingService {
         }
 
         return tempMessage.trim();
+    }
+    
+    public ReassignChResponseDTO reassignComplaint(ReassignChRequestDTO req) throws Exception{
+        ReassignChResponseDTO response = new ReassignChResponseDTO();
+        ChIdentification chRecord = complaintHandlingDAO.getChRecord(req.getChsn(), req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildBusinessUnits(req.getBusinessUnit());
+        ChType chTypeObj = chTypeDAO.getChType(chRecord.getChType(), chRecord.getChTypeRev(), businessUnitList);
+        reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getNewChWhoResp());
+        updateCh(chRecord, req.getReassignComntText(), true);
+        ChIdentification chRecordResp = complaintHandlingDAO.getChRecord(req.getChsn(), req.getBusinessUnit());
+        response.setChRecord(chRecordResp);
+        return response;
+    }
+    
+    public BaseDTO reverseCh(ChReverseRequestDTO req) throws Exception {
+        BaseDTO response = new BaseDTO();
+        String newChStatus = req.getNewChStatus();
+        String businessUnit = req.getBusinessUnit();
+        ChIdentification fetched = complaintHandlingDAO.getChRecord(req.getChsn(), businessUnit);
+        if(fetched == null) {
+            response.setMessage(PropertyUtil.getString("COMPLAINT_NOT_FOUND"));
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+
+        String previousStatus = fetched.getChStatus();
+        String newChRev = StringHelper.IncRevLetter(fetched.getChRev());
+        fetched.setChStatus(newChStatus);
+        fetched.setChRev(newChRev);
+        fetched.setChWhoResp(userInfo.getLoginId());
+        fetched.setChDeptResp(userDAO.getDeptForUser(businessUnit, userInfo.getLoginId()));
+        
+        if("WCL".equals(newChStatus) || "WA".equals(newChStatus) || "WCA".equals(newChStatus) || "WE".equals(newChStatus) || "NEW".equals(newChStatus)) {
+//            fetched.setProcessDateWcl(null);
+        }
+        if("WA".equals(newChStatus) || "WCA".equals(newChStatus) || "WE".equals(newChStatus) || "NEW".equals(newChStatus)) {
+            fetched.setProcessDateWa(null);
+        }
+        if("WCA".equals(newChStatus) || "WE".equals(newChStatus) || "NEW".equals(newChStatus)) {
+            fetched.setProcessDateWca(null);
+        }
+        if("WE".equals(newChStatus) || "NEW".equals(newChStatus)) {
+            fetched.setProcessDateWe(null);
+        }
+        if("NEW".equals(newChStatus)) {
+            fetched.setProcessDateNew(null);
+        }
+        complaintHandlingDAO.updateChRecord(fetched);
+        agingService.saveAgingInfo("CH", fetched.getChsn(), previousStatus, fetched.getChStatus(),
+                                fetched.getChWhoResp(), fetched.getChDeptResp(), fetched.getChRev(),
+                                req.getComments(), userInfo.getLoginId(), fetched.getBusinessUnit());
+        
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(fetched.getBusinessUnit());
+        ChType chType = chTypeDAO.getChType(fetched.getChType(), fetched.getChTypeRev(), businessUnitList);
+        setCHEscalationInfo(null, chType, fetched);
+
+        return response;
     }
 
     public ChTypeListResponseDTO getChTypeList(ChTypeListRequestDTO request) {
