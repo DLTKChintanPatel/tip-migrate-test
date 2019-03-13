@@ -3,6 +3,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TraceElementStatusQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ViewDpmResultsQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -28,6 +29,8 @@ import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.TraceElementStatusQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceElementStatusUpdateDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.ViewDPMResultsQueryRequestDTO;
 import com.tiptech.tipqaservices.service.SupplierService;
@@ -296,12 +299,40 @@ public class TestInspectController {
 
     @RequestMapping(value = "sn/saveUpdateDelSnProcRptType", method = RequestMethod.PUT)
     public @ResponseBody
-    SnProcReportTypeSaveUpdateDeleteRequestDTO getViewDpmResultsQueryResult(@RequestBody SnProcReportTypeSaveUpdateDeleteRequestDTO request) {
+    SnProcReportTypeSaveUpdateDeleteRequestDTO saveUpdateDeleteSnProcRptType(@RequestBody SnProcReportTypeSaveUpdateDeleteRequestDTO request) {
         SnProcReportTypeSaveUpdateDeleteRequestDTO response = null;
         try {
             response = testInspectService.saveUpdateDeleteSnProcRptType(request);
         } catch (Exception e) {
             response = new SnProcReportTypeSaveUpdateDeleteRequestDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sn/getTraceElementStatusQueryResult", method = RequestMethod.PUT)
+    public @ResponseBody
+    TraceElementStatusQueryResponseDTO getTraceElementStatusQueryResult(@RequestBody TraceElementStatusQueryRequestDTO request) {
+        TraceElementStatusQueryResponseDTO response = null;
+        try {
+            response = testInspectService.getTraceElementStatusQueryResult(request);
+        } catch (Exception e) {
+            response = new TraceElementStatusQueryResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sn/updateDelTraceElementStatus", method = RequestMethod.PUT)
+    public @ResponseBody
+    TraceElementStatusUpdateDeleteRequestDTO updateDelTraceElementStatus(@RequestBody TraceElementStatusUpdateDeleteRequestDTO request) {
+        TraceElementStatusUpdateDeleteRequestDTO response = null;
+        try {
+            response = testInspectService.updateDelTraceElementStatusRecord(request);
+        } catch (Exception e) {
+            response = new TraceElementStatusUpdateDeleteRequestDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

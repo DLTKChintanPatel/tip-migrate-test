@@ -6,6 +6,8 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
@@ -28,8 +30,8 @@ public class GSerialAssign  extends DomainBase {
      private String businessUnit;
      private long revision;
      private String whoModified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateModified;
      private String storedUid;
      private String rawUid;
@@ -46,6 +48,7 @@ public class GSerialAssign  extends DomainBase {
      private String isCustSnAttachmentRevised;
      private String isCustSnTextRevised;
      private String project;
+     private String commentsText;
 
     public GSerialAssign() {
     }
@@ -297,6 +300,14 @@ public class GSerialAssign  extends DomainBase {
     
     public void setProject(String project) {
         this.project = project;
+    }
+
+    public String getCommentsText() {
+        return commentsText;
+    }
+
+    public void setCommentsText(String commentsText) {
+        this.commentsText = commentsText;
     }
 
 

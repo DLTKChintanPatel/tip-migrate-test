@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SerialReworkOrScrapDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnDevHistRptDAO;
+import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.StandardRemarkDAO;
@@ -24,12 +25,15 @@ import com.tiptech.tipqadatamodel.domain.SnDevHistRpt;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnRefDesignatorDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierSiteDTO;
+import com.tiptech.tipqadatamodel.dto.TraceElementQueryResponseObj;
+import com.tiptech.tipqadatamodel.dto.TraceElementStatusQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ViewDpmResultsQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ViewDpmResultsResponse;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -58,6 +62,8 @@ import com.tiptech.tipqaservices.dto.SupplierFromReceiverRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.TraceElementStatusQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceElementStatusUpdateDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.ViewDPMResultsQueryRequestDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -143,6 +149,9 @@ public class TestInspectService {
     
     @Autowired
     private SnDevHistRptDAO snDevHistRptDAO;
+    
+    @Autowired
+    private SnProcDAO snProcDAO;
     
     final static Logger logger = LogManager.getLogger(TestInspectService.class);  
     
@@ -592,4 +601,59 @@ public class TestInspectService {
         }
         return request;   
     }
+    
+    public TraceElementStatusQueryResponseDTO getTraceElementStatusQueryResult(TraceElementStatusQueryRequestDTO request) throws Exception{
+        TraceElementStatusQueryResponseDTO response = null;
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response = snProcDAO.getTraceElementStatusQueryResult(request.getSerialNumber(), request.getHeatCode(), request.getDateCode(), request.getLotCode(), request.getTraceCode(), request.getPartNumber(), request.getPartRevision(), request.getWorkOrder(), request.getLastOperation(), request.getStepOrder(), request.getSubStepOrder(), request.getInsp(), request.getManuf(), request.getOsp(), request.getNextOpStepOrder(), request.getNextOpSubStepOrder(), request.getPassOrFail(), request.getNextOperation(), request.getFactoryCode(), request.getLocationCode(), request.getOperator(), request.getWorkCenter(), request.getDateOfOperationFrom(), request.getDateOfOperationTo(), 
+                request.getEngineering(), request.getManufacturing(), request.getPhatom(), request.getPriority(), request.getWorkOrderStatus(), request.getProject(), request.getRouteTempUsed(), request.getRouteTempRev(), request.getPlanner(), request.getDateReleasedFrom(), request.getDateReleasedTo(), request.getDateCompSchedFrom(), request.getDateCompSchedTo(), request.getBusinessUnit(), businessUnitList);
+        return response;
+    }
+    
+    public TraceElementStatusUpdateDeleteRequestDTO updateDelTraceElementStatusRecord(TraceElementStatusUpdateDeleteRequestDTO request) throws Exception {
+        TraceElementStatusUpdateDeleteRequestDTO response = new TraceElementStatusUpdateDeleteRequestDTO();
+        SnTransCurr requestData = request.getSnTransCurr();
+        SnTransCurr snTransCurrRec = null;
+        long snTransCurrPk = 0;
+        if(request.isIsDeleting()){
+            snTransCurrRec = snProcDAO.getSnTransCurrRec(requestData.getBusinessUnit(), requestData.getSnsn());
+            snProcDAO.deleteSnTransCurrRecord(snTransCurrRec);
+        }
+        else if(request.isIsUpdating()){
+            snTransCurrRec = snProcDAO.getSnTransCurrRec(requestData.getBusinessUnit(), requestData.getSnsn());
+            if(!isNull(snTransCurrRec)){
+                snTransCurrPk = snTransCurrRec.getSnTransCurrPk();
+            }
+            else{
+                response.setMessage("SN_TRANS_CURR_NOT_FOUND");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        }
+        
+        if(snTransCurrRec != null && isNullorEmpty(request.getMessage()) && !request.isIsDeleting()){
+
+            if(snTransCurrPk != 0){
+                snTransCurrRec.setSnTransCurrPk(snTransCurrPk);
+            }
+
+            String[] excluded = {"snTransCurrPk"};
+            if(request.isIsUpdating()){
+                String[] excludedProperties = {"snTransCurrPk"};
+                boolean canSave = (PropertyHelper.isModified(snTransCurrRec, requestData, false, excludedProperties));
+                if(canSave){
+                    BeanUtils.copyProperties(requestData, snTransCurrRec, excluded);
+                    snProcDAO.saveSnTransCurr(snTransCurrRec, null, userInfo.getLoginId());
+                }
+                else{
+                    response.setMessage("NO_CHANGES_MADE");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                }
+            }
+            response.setSnTransCurr(snTransCurrRec);
+        }
+        return response;   
+    }
+    
+    
 }

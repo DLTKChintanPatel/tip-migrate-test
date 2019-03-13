@@ -22,11 +22,15 @@ import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
 import com.tiptech.tipqadatamodel.dto.OperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
+import com.tiptech.tipqadatamodel.dto.TraceElementQueryResponseObj;
+import com.tiptech.tipqadatamodel.dto.TraceElementStatusQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import java.util.Random;
@@ -41,6 +45,7 @@ import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
@@ -155,6 +160,9 @@ public class SnProcDAO extends BaseDAO {
     }
     
     public SnTransCurr saveSnTransCurr ( SnTransCurr snTransCurr, Session session, String user ) throws Exception {
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
         ZNextId zNextId = null;
         snTransCurr.setRevision( snTransCurr.getRevision() + 1L );
         snTransCurr.setWhoModified( user );
@@ -1150,4 +1158,380 @@ public class SnProcDAO extends BaseDAO {
 
         return response;
     }
+    
+    
+    
+    public TraceElementStatusQueryResponseDTO getTraceElementStatusQueryResult (String serialnum, String heatCode, String dateCode, String lotCode, String traceCode, String partNumber, String partRevision, String workOrder, String lastOp, Long stepOrder, Long stepOrderSub, 
+                                                                           String opControlInsp, String opControlManuf, String opControlOsp, Long nextOpStepOrder, Long nextOpStepOrderSub, String passFail, String nextOp, String factoryCode, String locationCode, String operator,
+                                                                           String workCenter, Date dateOfOperationFrom, Date dateofOperationTo, String itemTypeE, String itemTypeM, String itemTypeP, String priority, String woStatus, String project, String routeTempUsed, Long routeTempRev,
+                                                                           String planner, Date dateReleasedFrom, Date dateReleasedTo, Date schedCompDatefrom, Date schedCompDateTo, String businessUnit, List<String> businessUnitList) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        List<String> itemTypeList = new ArrayList<>();
+        if(!isNullorEmpty(itemTypeE) && "T".equals(itemTypeE)){
+            itemTypeList.add("E");
+        }
+        if(!isNullorEmpty(itemTypeM) && "T".equals(itemTypeM)){
+            itemTypeList.add("M");
+        }
+        if(!isNullorEmpty(itemTypeP) && "T".equals(itemTypeP)){
+            itemTypeList.add("P");
+        }
+        StringBuilder sql = new StringBuilder( 2048 );
+        sql.append( "SELECT SN_TRANS_CURR.*,\n" +
+                    "       G_ITEM_MASTER.ITEM_TYPE,\n" +
+                    "       G_WORK_ORDERS.PROJECT,\n" +
+                    "       G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED,\n" +
+                    "       G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED,\n" +
+                    "       G_WORK_ORDERS.PLANNER,\n" +
+                    "       G_WORK_ORDERS.JOBDATE,\n" +
+                    "       G_WORK_ORDERS.SCH_COMPLETE_DATE,\n" +
+                    "       G_WORK_ORDERS.WORK_ORDER_STATUS,\n" +
+                    "       SFE_PRIORITY.PRIORITY\n" +
+                    "  FROM SN_TRANS_CURR  SN_TRANS_CURR\n" +
+                    "       LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER\n" +
+                    "           ON     (SN_TRANS_CURR.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)\n" +
+                    "              AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:buList))\n" +
+                    "       LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS\n" +
+                    "           ON     (SN_TRANS_CURR.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER)\n" +
+                    "              AND (G_WORK_ORDERS.BUSINESS_UNIT IN (:buList))\n" +
+                    "       LEFT JOIN SFE_PRIORITY SFE_PRIORITY\n" +
+                    "           ON     (G_WORK_ORDERS.WORK_ORDER = SFE_PRIORITY.WORK_ORDER)\n" +
+                    "              AND (SFE_PRIORITY.BUSINESS_UNIT IN (:buList)) \n" );
+        
+        sql.append(" WHERE  1 = 1 \n");
+        if(!isNullorEmpty(serialnum)){
+            if(serialnum.contains("%") || serialnum.contains("_")){
+                sql.append(" AND (SN_TRANS_CURR.SERIALNUM like :serialnum) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_CURR.SERIALNUM = :serialnum) \n");
+            }
+        }
+        if(!isNullorEmpty(heatCode)){
+            if(heatCode.contains("%") || heatCode.contains("_")){
+                sql.append(" AND (SN_TRANS_CURR.HEAT_CODE like :heatCode) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_CURR.HEAT_CODE = :heatCode) \n");
+            }
+        }
+        if(!isNullorEmpty(dateCode)){
+            if(dateCode.contains("%") || dateCode.contains("_")){
+                sql.append(" AND (SN_TRANS_CURR.DATE_CODE like :dateCode) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_CURR.DATE_CODE = :dateCode) \n");
+            }
+        }
+        if(!isNullorEmpty(lotCode)){
+            if(lotCode.contains("%") || lotCode.contains("_")){
+                sql.append(" AND (SN_TRANS_CURR.LOT_CODE like :lotCode) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_CURR.LOT_CODE = :lotCode) \n");
+            }
+        }
+        if(!isNullorEmpty(traceCode)){
+            if(traceCode.contains("%") || traceCode.contains("_")){
+                sql.append(" AND (SN_TRANS_CURR.TRACE_CODE like :traceCode) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_CURR.TRACE_CODE = :traceCode) \n");
+            }
+        }
+        if(!isNullorEmpty(partNumber)){
+            if(partNumber.contains("%") || partNumber.contains("_")){
+                sql.append(" AND (SN_TRANS_CURR.PART_NUMBER like :partNumber) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_CURR.PART_NUMBER = :partNumber) \n");
+            }
+        }
+        if(!isNullorEmpty(partRevision)){
+            if(partRevision.contains("%") || partRevision.contains("_")){
+                sql.append(" AND (SN_TRANS_CURR.PART_REVISION like :partRevision) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_CURR.PART_REVISION = :partRevision) \n");
+            }
+        }
+        if(!isNullorEmpty(workOrder)){
+            if(workOrder.contains("%") || workOrder.contains("_")){
+                sql.append(" AND (SN_TRANS_CURR.WORK_ORDER like :workOrder) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_CURR.WORK_ORDER = :workOrder) \n");
+            }
+        }
+        if(!isNullorEmpty(lastOp)){
+            if(lastOp.contains("%") || lastOp.contains("_")){
+                sql.append(" AND (SN_TRANS_CURR.LAST_OPERATION like :lastOp) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_CURR.LAST_OPERATION = :lastOp) \n");
+            }
+        }   
+        if(stepOrder != null && stepOrder > 0){
+            sql.append(" AND (SN_TRANS_CURR.STEP_ORDER = :stepOrder) \n");
+        }
+        if(stepOrderSub != null && stepOrderSub > 0){
+            sql.append(" AND (SN_TRANS_CURR.STEP_ORDER_SUB = :stepOrderSub) \n");
+        }
+        if(!isNullorEmpty(opControlInsp)){
+            sql.append(" AND (SN_TRANS_CURR.OP_CONTROL_INSPECTION = :opControlInsp) \n");
+        }
+        if(!isNullorEmpty(opControlManuf)){
+            sql.append(" AND (SN_TRANS_CURR.OP_CONTROL_MANUFACTURING = :opControlManuf) \n");
+        }
+        if(!isNullorEmpty(opControlOsp)){
+            sql.append(" AND (SN_TRANS_CURR.OP_CONTROL_OSP = :opControlOsp) \n");
+        }
+        if(nextOpStepOrder != null && nextOpStepOrder > 0){
+            sql.append(" AND (SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER = :nextOpStepOrder) \n");
+        }
+        if(nextOpStepOrderSub != null && nextOpStepOrderSub > 0){
+            sql.append(" AND (SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER_SUB = :nextOpStepOrderSub) \n");
+        }
+        if(!isNullorEmpty(passFail)){
+            sql.append(" AND (SN_TRANS_CURR.PASS_FAIL = :passFail) \n");
+        }
+        if(!isNullorEmpty(nextOp)){
+            if(nextOp.contains("%") || nextOp.contains("_")){
+                sql.append(" AND (SN_TRANS_CURR.NEXT_OPERATION like :nextOp) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_CURR.NEXT_OPERATION = :nextOp) \n");
+            }
+        }
+        if(!isNullorEmpty(factoryCode)){
+            if(nextOp.contains("%") || nextOp.contains("_")){
+                sql.append(" AND (SN_TRANS_CURR.FACTORY_CODE like :factoryCode) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_CURR.FACTORY_CODE = :factoryCode) \n");
+            }
+        }
+        if(!isNullorEmpty(locationCode)){
+            if(nextOp.contains("%") || nextOp.contains("_")){
+                sql.append(" AND (SN_TRANS_CURR.LOCATE_CODE like :locationCode) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_CURR.LOCATE_CODE = :locationCode) \n");
+            }
+        }
+        if(!isNullorEmpty(operator)){
+            if(operator.contains("%") || operator.contains("_")){
+                sql.append(" AND (SN_TRANS_CURR.OPERATOR like :operator) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_CURR.OPERATOR = :operator) \n");
+            }
+        }
+        if(!isNullorEmpty(workCenter)){
+            if(workCenter.contains("%") || workCenter.contains("_")){
+                sql.append(" AND (SN_TRANS_CURR.WORK_CENTER like :workCenter) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_CURR.WORK_CENTER = :workCenter) \n");
+            }
+        }
+        if(!isNullorEmpty(priority)){
+            sql.append(" AND (SFE_PRIORITY.PRIORITY = :priority) \n");
+        }
+        if(!isNullorEmpty(woStatus)){
+            sql.append(" AND (G_WORK_ORDERS.WORK_ORDER_STATUS = :woStatus) \n");
+        }
+        if(!isNullorEmpty(project)){
+            if(project.contains("%") || project.contains("_")){
+                sql.append(" AND (G_WORK_ORDERS.PROJECT like :project) \n");
+            }
+            else{
+                sql.append(" AND (G_WORK_ORDERS.PROJECT = :project) \n");
+            }
+        }
+        if(!isNullorEmpty(routeTempUsed)){
+            if(routeTempUsed.contains("%") || routeTempUsed.contains("_")){
+                sql.append(" AND (G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED like :routeTempUsed) \n");
+            }
+            else{
+                sql.append(" AND (G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED = :routeTempUsed) \n");
+            }
+        }
+        if(!isNull(routeTempRev) && routeTempRev > 0){
+           sql.append(" AND (G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED = :routeTempRev) \n");
+        }
+        if(!isNullorEmpty(planner)){
+            if(planner.contains("%") || planner.contains("_")){
+                sql.append(" AND (G_WORK_ORDERS.PLANNER like :planner) \n");
+            }
+            else{
+                sql.append(" AND (G_WORK_ORDERS.PLANNER = :planner) \n");
+            }
+        }
+        if(!isNull(dateOfOperationFrom)){
+            sql.append(" AND (SN_TRANS_CURR.OPDATETIME >= :dateOfOperationFrom) \n");
+        }
+        if(!isNull(dateofOperationTo)){
+            sql.append(" AND (SN_TRANS_CURR.OPDATETIME =< :dateofOperationTo) \n");
+        }
+        if(!isNull(dateReleasedFrom)){
+            sql.append(" AND (G_WORK_ORDERS.JOBDATE >= :dateReleasedFrom) \n");
+        }
+        if(!isNull(dateReleasedTo)){
+            sql.append(" AND (G_WORK_ORDERS.JOBDATE =< :dateReleasedTo) \n");
+        }
+        if(!isNull(schedCompDatefrom)){
+            sql.append(" AND (G_WORK_ORDERS.SCH_COMPLETE_DATE >= :schedCompDatefrom) \n");
+        }
+        if(!isNull(schedCompDateTo)){
+            sql.append(" AND (G_WORK_ORDERS.SCH_COMPLETE_DATE =< :schedCompDateTo) \n");
+        }
+        if(!isNull(itemTypeList) && !itemTypeList.isEmpty()){
+            sql.append(" AND (G_ITEM_MASTER.ITEM_TYPE IN (:itemTypeList)) \n");
+        }
+        
+
+        sql.append(" AND (SN_TRANS_CURR.BUSINESS_UNIT = :businessUnit) \n");
+        
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("buList", businessUnitList);
+        if(!isNullorEmpty(serialnum)){
+            query.setParameter("serialnum", serialnum);
+        }
+        if(!isNullorEmpty(heatCode)){
+            query.setParameter("heatCode", heatCode);
+        }
+        if(!isNullorEmpty(dateCode)){
+            query.setParameter("dateCode", dateCode);
+        }
+        if(!isNullorEmpty(lotCode)){
+            query.setParameter("lotCode", lotCode);
+        }
+        if(!isNullorEmpty(traceCode)){
+            query.setParameter("traceCode", traceCode);
+        }
+        if(!isNullorEmpty(partNumber)){
+            query.setParameter("partNumber", partNumber);
+        }
+        if(!isNullorEmpty(partRevision)){
+            query.setParameter("partRevision", partRevision);
+        }
+        if(!isNullorEmpty(workOrder)){
+            query.setParameter("workOrder", workOrder);
+        }
+        if(!isNullorEmpty(lastOp)){
+            query.setParameter("lastOp", lastOp);
+        }
+        if(!isNull(stepOrder) && stepOrder >0){
+            query.setParameter("stepOrder", stepOrder);
+        }
+        if(!isNull(stepOrderSub) && stepOrderSub>0){
+            query.setParameter("stepOrderSub", stepOrderSub);
+        }
+        if(!isNullorEmpty(opControlInsp)){
+            query.setParameter("opControlInsp", opControlInsp);
+        }
+        if(!isNullorEmpty(opControlManuf)){
+            query.setParameter("opControlManuf", opControlManuf);
+        }
+        if(!isNullorEmpty(opControlOsp)){
+            query.setParameter("opControlOsp", opControlOsp);
+        }     
+        if(!isNull(nextOpStepOrder) && nextOpStepOrder > 0){
+            query.setParameter("nextOpStepOrder", nextOpStepOrder);
+        } 
+        if(!isNull(nextOpStepOrderSub) && nextOpStepOrderSub > 0){
+            query.setParameter("nextOpStepOrderSub", nextOpStepOrderSub);
+        } 
+        if(!isNullorEmpty(passFail)){
+            query.setParameter("passFail", passFail);
+        }
+        if(!isNullorEmpty(nextOp)){
+            query.setParameter("nextOp", nextOp);
+        }
+        if(!isNullorEmpty(factoryCode)){
+            query.setParameter("factoryCode", factoryCode);
+        }
+        if(!isNullorEmpty(locationCode)){
+            query.setParameter("locationCode", locationCode);
+        }
+        if(!isNullorEmpty(operator)){
+            query.setParameter("operator", operator);
+        }
+        if(!isNullorEmpty(priority)){
+            query.setParameter("priority", priority);
+        }
+        if(!isNullorEmpty(woStatus)){
+            query.setParameter("woStatus", woStatus);
+        }
+        if(!isNullorEmpty(project)){
+            query.setParameter("project", project);
+        }
+        if(!isNullorEmpty(routeTempUsed)){
+            query.setParameter("routeTempUsed", routeTempUsed);
+        }
+        if(!isNull(routeTempRev) && routeTempRev > 0){
+            query.setParameter("routeTempRev", routeTempRev);
+        }
+        if(!isNullorEmpty(planner)){
+            query.setParameter("planner", planner);
+        }
+        if(!isNull(dateOfOperationFrom)){
+            query.setParameter("dateOfOperationFrom", dateOfOperationFrom);
+        }
+        if(!isNull(dateofOperationTo)){
+            query.setParameter("dateofOperationTo", dateofOperationTo);
+        }
+        if(!isNull(schedCompDatefrom)){
+            query.setParameter("schedCompDatefrom", schedCompDatefrom);
+        }
+        if(!isNull(schedCompDateTo)){
+            query.setParameter("schedCompDateTo", schedCompDateTo);
+        }
+        if(!isNull(itemTypeList) && !itemTypeList.isEmpty()){
+            query.setParameterList("itemTypeList", itemTypeList);
+        }
+        
+        List<Object[]> qlist = query.list();
+        TraceElementStatusQueryResponseDTO response = new TraceElementStatusQueryResponseDTO();
+        List<TraceElementQueryResponseObj> recordList = new ArrayList();
+        for(Object[] element: qlist){
+            TraceElementQueryResponseObj record =  new TraceElementQueryResponseObj(element);
+            recordList.add(record);
+        }
+        response.setTraceElementStatusList(recordList);
+        return response;
+    }
+    
+    public SnTransCurr getSnTransCurrRec ( String businessUnit, long snsn) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria( SnTransCurr.class );
+        cr.add( Restrictions.eq( "snsn", snsn ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+
+        SnTransCurr snTranCurr = (SnTransCurr) cr.uniqueResult();
+        return snTranCurr;
+    }
+    
+    public void deleteSnTransCurrRecord ( SnTransCurr snTransCurr ) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            session.delete(snTransCurr);
+            tx.commit();
+            session.close();
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+
+    
 }
