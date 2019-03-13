@@ -15,9 +15,9 @@ public class NC_Type_Setup extends ApplicationKeywords{
 	public NC_Type_Setup (BaseClass obj) {
 		super(obj);
 	}
+	private static final String btn_new = "Add Letter#xpath=//div[@id='NCDiscrepancyParentId']//button[contains(@ng-click,'Add')]";
 	private static final String tableHeader = "Table Header Xpath#xpath=//tr[contains(@class,'dx-header-row')]//div[contains(@class,'dx-datagrid-text-content')]";
 	private static final String tableRow = "List Table Rows#xpath=//tr[contains(@class,'dx-data-row')]";
-
 
 	public void setLabelVerifications(String table,String labelName,String iconName)
 	{
@@ -210,21 +210,6 @@ public void labelDropdownSelection(String labelName , String uisortableValue,int
 
 
 
-public void clickOnNcTypeOkButton(String buttonName) {
-	try {
-		String buttonXpath = "" + buttonName + " Button#xpath=//div[@id='NcTypeSelect']//h5[text()='Please Select an NC Type']/parent::div/parent::div/div[@class='modal-footer']/button[text()='"+buttonName+"']";
-		if (isElementDisplayed(buttonXpath)) {
-			clickOn(buttonXpath);
-		} else {
-			testStepFailed("[" + buttonName + "] button is not available");
-		}
-	} catch (Exception e) {
-		testStepFailed("Click on button [" + buttonName + "]");
-	}
-
-}
-
-
 	public void UncheckbeforeProcessingFollowingStatus(String groupBoxValue,String mandatoryCheckBox)//Status NEW
 	{
 		try {
@@ -248,8 +233,8 @@ public void clickOnNcTypeOkButton(String buttonName) {
 	public void checkbeforeProcessingFollowingStatus(String groupBoxValue,String mandatoryCheckBox)//Status NEW
 	{
 		try {
-			String setMandatoryFieldGroupBoxisUncheck = " "+groupBoxValue+ "GroupBox #xpath=//legend[@class='scheduler-border ng-binding' and text()='"+groupBoxValue+"']/parent::fieldset//label[text()='"+mandatoryCheckBox+"']/../input[contains(@class,'ng-empty')]/../input";
-			String setMandatoryFieldGroupBoxisCheck = " "+groupBoxValue+ "GroupBox #xpath=//legend[@class='scheduler-border ng-binding' and text()='"+groupBoxValue+"']/parent::fieldset//label[text()='"+mandatoryCheckBox+"']/../input[contains(@class,'ng-not-empty')]/../input";
+			String setMandatoryFieldGroupBoxisUncheck = " "+groupBoxValue+ "GroupBox #xpath=//legend[@class='scheduler-border ng-binding' and text()='"+groupBoxValue+"']/parent::fieldset//label[text()='"+mandatoryCheckBox+"']/../input[contains(@class,'ng-empty')]"; //cont /../input
+			String setMandatoryFieldGroupBoxisCheck = " "+groupBoxValue+ "GroupBox #xpath=//legend[@class='scheduler-border ng-binding' and text()='"+groupBoxValue+"']/parent::fieldset//label[text()='"+mandatoryCheckBox+"']/../input[contains(@class,'ng-not-empty')]"; //cont /../input
 			if(isElementPresent(setMandatoryFieldGroupBoxisCheck))
 			{
 				testStepInfo(mandatoryCheckBox+ " is Already Checked");
@@ -281,6 +266,68 @@ public void clickOnNcTypeOkButton(String buttonName) {
 			testStepFailed("Failed to Enter the Value in the Input Field");
 			// TODO: handle exception
 		}
+	}
+	
+	public void checkorUnchecktheLabel(String labelName,String uisortableValue,String checkorUncheck)
+	{
+		try {
+			String uncheck = ""+labelName+" #xpath=//div[@ui-sortable='vm.sortableOptions"+uisortableValue+"']//following-sibling::label[text()='"+labelName+"']/parent::div/input[contains(@class,'ng-empty')]/../input |//div[@ui-sortable='vm.sortableOptionssortableOptions"+uisortableValue+"']//following-sibling::label[text()='"+labelName+"']/parent::div/textarea[contains(@class,'ng-empty')]/../textarea";
+			String check = ""+labelName+" #xpath=//div[@ui-sortable='vm.sortableOptions"+uisortableValue+"']//following-sibling::label[text()='"+labelName+"']/parent::div/input[contains(@class,'ng-not-empty')]/../input |//div[@ui-sortable='vm.sortableOptionssortableOptions"+uisortableValue+"']//following-sibling::label[text()='"+labelName+"']/parent::div/textarea[contains(@class,'ng-not-empty')]/../textarea";
+			String value = checkorUncheck.toLowerCase();
+			switch (value) {
+			case "check" :
+				try {
+					if(isElementPresent(check))
+					{
+						testStepInfo(labelName+ " is Already Checked");
+					}else
+					{
+						clickOn(uncheck);
+						testStepPassed("Successfully Checked "+labelName);
+					}
+
+				} catch (Exception e) {
+					// TODO: handle exception
+					testStepFailed("Failed to Check"+labelName);
+				}
+				break;
+			case "uncheck" :
+				try {
+					if(isElementPresent(uncheck))
+					{
+						testStepInfo(labelName+ " is Already Unchecked");
+					}else
+					{
+						clickOn(check);
+						testStepPassed("Successfully Checked "+labelName);
+					}
+
+				} catch (Exception e) {
+					// TODO: handle exception
+					testStepFailed("Failed to Check"+labelName);
+				}
+				break;
+			default:
+				break;
+			}
+		} catch (Exception e) {
+			// TODO: handle exception
+			testStepFailed("Failed to check the Label");
+		}
+	}
+	
+	public void clickOnNcTypeOkButton(String buttonName) {
+		try {
+			String buttonXpath = "" + buttonName + " Button#xpath=//div[@id='NcTypeSelect']//h5[text()='Please Select an NC Type']/parent::div/parent::div/div[@class='modal-footer']/button[text()='"+buttonName+"']";
+			if (isElementDisplayed(buttonXpath)) {
+				clickOn(buttonXpath);
+			} else {
+				testStepFailed("[" + buttonName + "] button is not available");
+			}
+		} catch (Exception e) {
+			testStepFailed("Click on button [" + buttonName + "]");
+		}
+
 	}
 	
 	public void clickOnTripleDot(String fieldLabel) {
@@ -329,6 +376,64 @@ public void clickOnNcTypeOkButton(String buttonName) {
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}
+	}
+	
+	public void clickOnfirstRowinFindForm(String findformId) {
+		String table = "Table#xpath=//div[@id='"+findformId+"']";
+		try {
+			List < WebElement > tableRows = getTableRows(table, tableRow);
+			if (!tableRows.isEmpty()) {
+			String tablefirstRow = "Table Row#xpath=//div[@id='"+findformId+"']//tr[contains(@class,'dx-data-row')][1]/td[2]";
+			if(isElementDisplayed(tablefirstRow)) {
+				clickOnSpecialElement(tablefirstRow);
+				testStepPassed("Table First row is clicked");
+			}
+			else {
+				testStepFailed("No any expected row is displayed in findform");
+			}
+			} else {
+				testStepFailed("No data present in the column");
+			}
+
+		} catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+			e.printStackTrace();
+		}
+	}
+	
+	
+	public void clickOnAddLetter() {
+		try {
+			clickOn(btn_new);
+		}catch(Exception e) {
+			writeToLogFile("INFO", "Exception :"+e);
+		}
+	}
+
+	public void getTextFieldValue(String labelName , String uisortableValue , String expectedValue) {
+		try {
+			WebElement element= driver.findElement(By.id("//div[@ui-sortable='vm.sortableOptions"+uisortableValue+"']//following-sibling::label[text()='"+labelName+"']/parent::div/input |//div[@ui-sortable='vm.sortableOptions"+uisortableValue+"']//following-sibling::label[text()='"+labelName+"']/parent::div/textarea"));  
+			 String val=element.getAttribute("innerText");
+			 if(expectedValue.contains(val)) {
+				 testStepPassed("Successfully verified that the given value is present");
+			 }else {
+				 testStepFailed("Failed to verify whether the given value is present");
+			 }
+		}catch(Exception e) {
+			writeToLogFile("INFO", "Exception :"+e);
+		}
+	}
+	
+	public void subTabCodeUsage(String subTabName)
+	{
+		String subTab =""+subTabName+" #xpath=//nctypesetup[@class='ng-scope ng-isolate-scope']/div[@class='white-bk']/div/ui-view//a[normalize-space()='Code Usage']";
+		try {
+			clickOn(subTab);
+			testStepPassed(subTabName+" is successfully");
+		} catch (Exception e) {
+			// TODO: handle exception
+			testStepFailed(subTabName+" is not successfull");
 		}
 	}
 

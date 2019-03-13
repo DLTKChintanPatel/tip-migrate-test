@@ -353,6 +353,12 @@ public class AccessControl extends ApplicationKeywords {
 		String checkbox = "Checkbox#xpath=(//span[@class='dx-checkbox-icon'])[2]";
 
 		clickOn(checkbox);
+	}
+		public void clickOnCheckboxInNC(String fieldName) {
+			
+			String checkBox = "Check Box#xpath=//label[normalize-space()='"+fieldName+"']//span[@class='dx-checkbox-icon']";
+
+			clickOn(checkBox);
 
 	}
 	public void validateMassUpdateScreenWindow() {
@@ -2091,6 +2097,12 @@ public class AccessControl extends ApplicationKeywords {
 
 	}
 
+
+
+
+
+	
+
 	public void verifyMenuItemAccessTabPopupGroupName(String popupMessages) {
 		String popupMessage = "Popup Message#xpath=//div/label[contains(text(),'" + popupMessages + "')]";
 		WebElement MenuItemAccesspopup = findWebElement(popupMessage);
@@ -2105,13 +2117,15 @@ public class AccessControl extends ApplicationKeywords {
 	}
 	public void verifyButtonisDisabled(String fieldLabel, String id) {
 		WebElement button = driver.findElement(By.xpath("//div[@id='" + id + "']//button[@title='" + fieldLabel + "']"));
+		
 		if (!button.isEnabled()) {
 			testStepPassed(fieldLabel + " button is disabled. Application shall allow a user to view only");
 		} else {
 			testStepFailed(fieldLabel + " button is not disabled. Application shall allow to edit");
 		}
 	}
-
+	
+	
 	public void verifyRadioButtonDefaultingtoTrueInMenuItemAccess(String modelName, String fieldName ) {
 
 		String radioButton = "RadioButton#xpath=//input[@ng-model='"+modelName+"']";
@@ -2249,7 +2263,7 @@ public void verifyDateFieldisDisplayed(String fieldName) {
 
 }
 
-/*public void verifyButtonisDisabledInSM(String fieldLabel, String id) {
+public void verifyButtonisDisabledInSM(String fieldLabel, String id) {
 	try
 	{
 	String buttonPath ="Label input#xpath=//span[@class='glyphicon glyphicon-plus']";
@@ -2267,7 +2281,7 @@ public void verifyDateFieldisDisplayed(String fieldName) {
 		testStepFailed("Validate Add button functionality failed.ERROR :" + e.getClass());
 		e.printStackTrace();
 	}
-}*/
+}
 
 public void verifyButtonisDisabledInSM() {
 	try

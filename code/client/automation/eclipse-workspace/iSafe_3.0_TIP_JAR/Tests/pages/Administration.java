@@ -2454,7 +2454,6 @@ try {
 		}
 
 	}
-
 	public void verifyFileMayInsert(String fileName) {
 
 		String fileSource = "" + fileName + " file#xpath=//button[contains(@title,'" + fileName + "')]";
@@ -2465,6 +2464,25 @@ try {
 
 		}
 	}
+
+
+	public void verifyFileInsert(String id,String fileName) {
+		try
+		{
+
+		String fileSource = "" + fileName + " file#xpath=//div[@id='"+id+"']//button[@title='"+fileName+"']";
+		if (isElementPresent(fileSource)) {
+			testStepPassed(fileName + " file is inserted");
+		} else {
+			testStepFailed(fileName + " file is not inserted");
+
+		}
+	
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+
+}
 
 	public void deleteAttachment(String option, String fieldValue, String warningPopup) {
 		String radioButton = "" + option + " radio Button name#xpath=//div[@id='pageContent']//div[@class='btn-group dropdown open']//label[normalize-space(text()) ='" + option + "']/preceding-sibling::input[@type='radio']";
@@ -4112,20 +4130,67 @@ public void verifySecurityGroupAssociationWithLoginID(String headerName, String 
 }
 
 public void verifySideTabNotPresent(String tabName) {
-	String lnk_sideTab = "Side tab#xpath=//span[contains(text(),'" + tabName + "')]";
-	if (!isElementPresent(lnk_sideTab)) {
-		testStepPassed("The " + tabName + " is not present");
+	try
+	{
+		String lnk_sideTab = "Side tab#xpath=//span[contains(text(),'" + tabName + "')]";
+		if (!isElementPresent(lnk_sideTab)) {
+			testStepPassed("The " + tabName + " is not present");
+		} else {
+			testStepFailed("The " + tabName + " is present");
+
+		}
+	}
+	
+	catch (Exception e) {
+		// TODO: handle exception
+		e.printStackTrace();
+	}
+	
+}
+public void clickonAttachmentButton(String id) {
+try
+{
+	String removeAttachmentButton = "button#xpath=//div[@id='approvalCommentsModel']//button[@id='"+id+"']";
+
+	if (isElementDisplayed(removeAttachmentButton)) {
+		clickOn(removeAttachmentButton);
+		
+		testStepPassed("pop up displayed");
 	} else {
-		testStepFailed("The " + tabName + " is present");
+		testStepFailed("pop up not displayed");
 
 	}
 }
+catch (Exception e) {
+	// TODO: handle exception
+	e.printStackTrace();
+}
 
-public void verifyLockedRecordisDisplayed() {
+}
 	
+
+public void clickOnAddOrRemoveAttachmentRadioButton(String buttonName, String value) {
+try
+{
+	String attachmentButton = "button#xpath=//label[contains(text(),'"+buttonName+"')]/..//input[@value='"+value+"']";
+
+	if (isElementDisplayed(attachmentButton)) {
+		clickOn(attachmentButton);
+		
+		testStepPassed("pop up displayed");
+	} else {
+		testStepFailed("pop up not displayed");
+
+	}
+}
+catch (Exception e) {
+	// TODO: handle exception
+	e.printStackTrace();
+}
+
+}
 }
 
 
 
 
-}
