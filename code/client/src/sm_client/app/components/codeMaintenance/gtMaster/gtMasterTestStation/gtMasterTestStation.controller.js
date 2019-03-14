@@ -1,4 +1,4 @@
-// LINT_TAG 3D2F760FA8C642A965A4EEC48CE4E3B9BD726FF71780DB4797BCAD6A4FDB3E99
+// LINT_TAG 4C770F7ECAF0537B3630231F6785D97C29262E87B37E8E03DE5D5F0460E4AE1E
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -34,6 +34,7 @@ class GTMasterTestStationController extends GTMasterController {
             this.useAsTestStation = false;
             this.isUseAsTestStation = false;
         }
+
         $scope.$on('RECORD_CHANGED', function () {
             self.getMasterTestStation();
         });
@@ -41,6 +42,12 @@ class GTMasterTestStationController extends GTMasterController {
            // self.updateGridRow();
         });
 
+    }
+
+    disSaveCancleBtn(){
+        if(!this.isUseAsTestStation && !this.relationDataEdited){
+            return true;
+        }
     }
 
     getMasterTestStation(){
@@ -57,7 +64,7 @@ class GTMasterTestStationController extends GTMasterController {
             else{
                 this.domain.testStationData = data.gtTstStationList;
                 this.gtMasterTestStationListGridData = this.domain.testStationData;
-                if(this.gtMasterTestStationListGridData.length > 0){
+                if(this.gtMasterTestStationListGridData && this.gtMasterTestStationListGridData.length > 0){
                     this.useAsTestStation = true;
                     this.isUseAsTestStation = true;
                 }
@@ -94,8 +101,6 @@ class GTMasterTestStationController extends GTMasterController {
         }
         this.gtMasterTestStationListGridData.push(params);
         this.currentTestStationSelectedRecord = params;
-        let dataGrid = getGridInstance(this.gridTestStationListContainer);
-        dataGrid.selectRows(this.currentTestStationSelectedRecord, false);
     }
 
     deleteTestStationData() {
@@ -106,15 +111,20 @@ class GTMasterTestStationController extends GTMasterController {
     deleteTestStation() {
         let params = {
             "gtMasterPk": this.currentTestStationSelectedRecord.gtMasterPk,
-            "toolNum": this.domain.currentSelectedRecord.toolNum
+            "toolNum": this.domain.currentSelectedRecord.toolNum,
+            "businessUnit": this.currentTestStationSelectedRecord.businessUnit,
+            "isDeleted": true
 
         };
-        this.dataService.deleteTestStationData(params).then(data => {
+        this.dataService.saveAndUpdateGtTstStation(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMessGTTestStation').modal('show');
             } else {
-                this.currentTestStationSelectedRecord = this.contractToProgramRelationGridData[0] ? this.contractToProgramRelationGridData[0] : {};
+                                    
+                this.domain.testStationData = data.data.gtTstStationList;
+                this.gtMasterTestStationListGridData = this.domain.testStationData ? this.domain.testStationData : [];
+                this.currentTestStationSelectedRecord = this.gtMasterTestStationListGridData[0] ? this.gtMasterTestStationListGridData[0] : {};
                 getGridInstance(this.gridTestStationListContainer).refresh();
             }
         });
@@ -128,8 +138,9 @@ class GTMasterTestStationController extends GTMasterController {
         let data = [];
         let param = {
             "gtMasterPk": 0,
-            "subToolNum": this.selectedRelation.subToolNum ? this.selectedRelation.subToolNum.toUpperCase() : null,
-            "businessUnit": this.selectedRelation.businessUnit
+            "subToolNum": this.currentTestStationSelectedRecord.subToolNum ? this.currentTestStationSelectedRecord.subToolNum.toUpperCase() : null,
+            "businessUnit": this.currentTestStationSelectedRecord.businessUnit,
+            "isNew": this.currentTestStationSelectedRecord.isNew ? this.currentTestStationSelectedRecord.isNew : false
         };
         data.push(param);
         if (!this.multiSelectProgramFindForm) {
@@ -146,13 +157,13 @@ class GTMasterTestStationController extends GTMasterController {
         for (var i = 0; i < data.length; i++) {
             if(data[i].subToolNum){
                 var exists = false;
-                for (var j = 0; j < this.contractToProgramRelationGridData.length; j++) {
+                for (var j = 0; j < this.gtMasterTestStationListGridData.length; j++) {
                     exists = false;
     
                     if (!this.multiSelectProgramFindForm && this.gridDataCopyBeforeInserting[j].subToolNum && (this.gridDataCopyBeforeInserting[j].subToolNum == data[i].subToolNum)) {
                         exists = true;
                         break;
-                    } else if (this.multiSelectProgramFindForm && this.contractToProgramRelationGridData[j].subToolNum == data[i].subToolNum) {
+                    } else if (this.multiSelectProgramFindForm && this.gtMasterTestStationListGridData[j].subToolNum == data[i].subToolNum) {
                         exists = true;
                         break;
                     }
@@ -160,8 +171,7 @@ class GTMasterTestStationController extends GTMasterController {
                 }
                 if (!exists) {
                     var gtTstStationRequest = {
-                        "gtMasterPk": 0,
-                        "toolNum":     data[i].toolNum,
+                        "gtMasterPk": data[i].gtMasterPk ? data[i].gtMasterPk : 0,
                         "toolNumDesc": data[i].toolNumDesc,
                         "stockRoom":   data[i].stockRoom,
                         "locationCode": data[i].locationCode,
@@ -169,24 +179,23 @@ class GTMasterTestStationController extends GTMasterController {
                         "whoModified": this.userData.loginId,
                         "dateModified": this.getCurrentDate(),
                         "businessUnit": data[i].businessUnit,
+                        "isNew": data[i].isNew ? data[i].isNew : false
                     };
                     params.gtTstStationRequestList.push(gtTstStationRequest);
                     params.oldRecordKey = this.oldRecord.gtMasterPk ? this.oldRecord.gtMasterPk : 0;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_CONTRACT_TO_PROGRAM_REL_EXIST
+                    this.warningMessage = this.vari[0].DUPLICATE_SUB_TOOL_NUM_EXIST;
                     angular.element('#gtMastertestStationWarningModal').modal('show');
                     if (data[i].gtMasterPk == 0) {
                         this.setParamOnError();
     
                     } else {
                         this.multiSelectProgramFindForm = false;
-                    }
-    
+                    }              
                 }
-                params.contract = this.domain.selectedContract.contract;
             }else{
                 var exists = true;
-                this.warningMessage = this.vari[0].ENTER_VALID_PROGRAM_CODE;
+                this.warningMessage = this.vari[0].ENTER_VALID_SUB_TOOL_NUMBER;
                 angular.element('#gtMastertestStationWarningModal').modal('show');
                 this.setParamOnError();
             }
@@ -194,16 +203,16 @@ class GTMasterTestStationController extends GTMasterController {
         if (!exists) {
             this.dataService.saveAndUpdateGtTstStation(params).then(result => {
                 if (result.data.message) {
-                    if (result.data.message == "ENTER_VALID_PROGRAM_CODE") {
-                        this.warningMessage = this.vari[0].ENTER_VALID_PROGRAM_CODE;
-                        angular.element('#gtMastertestStationWarningModal').modal('show');
-                        if (this.oldRecord.gtMasterPk != 0) {
-                            this.loadContractToProgramData();
-                        }
-                    } else {
+                    // if (result.data.message == "ENTER_VALID_PROGRAM_CODE") {
+                    //     this.warningMessage = this.vari[0].ENTER_VALID_SUB_TOOL_NUMBER;
+                    //     angular.element('#gtMastertestStationWarningModal').modal('show');
+                    //     if (this.oldRecord.gtMasterPk != 0) {
+                    //         this.loadContractToProgramData();
+                    //     }
+                    // } else {
                         this.warningMessage = result.data.message;
                         angular.element('#gtMastertestStationWarningModal').modal('show');
-                    }
+                    // }
 
                 } else {
                     
@@ -214,10 +223,10 @@ class GTMasterTestStationController extends GTMasterController {
                         this.relationNewRecord = false;
                         this.multiSelectProgramFindForm = false;
                     }
-                    this.domain.testStationData = data1.gtTstStationList;
-                    this.gtMasterTestStationListGridData = this.domain.testStationData;
+                    this.domain.testStationData = result.data.gtTstStationList;
+                    this.gtMasterTestStationListGridData = this.domain.testStationData ? this.domain.testStationData : [];
                     this.currentTestStationSelectedRecord = this.gtMasterTestStationListGridData[0] ? this.gtMasterTestStationListGridData[0] : {};
-                    getGridInstance(this.gridListContainer).refresh();
+                    getGridInstance(this.gridTestStationListContainer).refresh();
                 }
             });
         }
@@ -276,7 +285,7 @@ class GTMasterTestStationController extends GTMasterController {
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            self.masterTestStationRecordIndex= self.gtMasterTestStationListGridData.indexOf(e.selectedRowsData[0]);
+            self.masterTestStationRecordIndex = self.gtMasterTestStationListGridData.indexOf(e.selectedRowsData[0]);
             self.currentTestStationSelectedRecord = self.gtMasterTestStationListGridData[self.gtMasterTestStationListGridData.indexOf(e.selectedRowsData[0])];
         };
 
@@ -348,7 +357,7 @@ class GTMasterTestStationController extends GTMasterController {
                     col.validationRules = [
                         {
                             type: "required",
-                            message: self.vari[0].ENTER_VALID_PROGRAM_CODE
+                            message: self.vari[0].ENTER_VALID_SUB_TOOL_NUMBER
                         },
                     ];
                 }
@@ -540,13 +549,12 @@ class GTMasterTestStationController extends GTMasterController {
     }
 
     openGridAssetNumberFindForm(index) {
-        angular.element('#assetNumberQuery').modal('show');
         this.multiSelectProgramFindForm = false;
         let datagrid = getGridInstance(this.gridTestStationListContainer);
         this.LocationGridkey = datagrid.getKeyByRowIndex(index);
-        if (this.relationDataEdited && this.LocationGridkey != this.selectedRelation) {
-            return;
-        }
+        // if (this.relationDataEdited && this.LocationGridkey != this.currentTestStationSelectedRecord) {
+        //     return;
+        // }
         this.gridDataCopyBeforeInserting = angular.copy(this.gtMasterTestStationListGridData);
         this.oldRecord = this.LocationGridkey;
         this.multiSelectProgramFindForm = false;
@@ -554,7 +562,7 @@ class GTMasterTestStationController extends GTMasterController {
         if (key) {
             datagrid.byKey(key).then(data => {
                 angular.element('#assetNumberQuery').modal('show');
-                openAssetNumberFindForm(data, false);
+                openAssetNumberFindForm(this, false);
             });
         }
         
@@ -571,7 +579,7 @@ class GTMasterTestStationController extends GTMasterController {
         if (this.multiSelectProgramFindForm) {
             this.saveUpdateTestStation(data);
         } else {
-            this.LocationGridkey.toolNum = data[0].toolNum;
+            this.LocationGridkey.subToolNum = data[0].toolNum;
             this.LocationGridkey.toolNumDesc = data[0].toolNumDesc;
             this.LocationGridkey.stockRoom = data[0].stockRoom;
             this.LocationGridkey.locationCode = data[0].locationCode;
@@ -580,6 +588,13 @@ class GTMasterTestStationController extends GTMasterController {
             this.LocationGridkey.businessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
         }
+    }
+
+    
+    getCurrentDate() {
+        let currentDate = new Date();
+        currentDate = this.dateToFrmtDate(currentDate);
+        return currentDate;
     }
 
 

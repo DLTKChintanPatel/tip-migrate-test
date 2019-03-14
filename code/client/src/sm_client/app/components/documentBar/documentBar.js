@@ -1,3 +1,4 @@
+// LINT_TAG C9AC5DE2021BAADC7736A011DABEAE13E9221D74D40F9D447CD838D1298B8E8D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -64,18 +65,18 @@ documentBarModule.controller('DocumentBarCtrl', function($scope, $http, $filter,
     }
     
     var showModal = function(modalSettings) {
-        var modalController = function (thisScope, $uibModalInstance) {
-            thisScope.modalHeader = modalSettings.modalHeader;
-            thisScope.modalMessage = modalSettings.modalMessage;
-            thisScope.canShowCancel = modalSettings.canShowCancel;
-            thisScope.modalOkText = modalSettings.modalOkText;
-            thisScope.modalCancelText = modalSettings.modalCancelText;
+        var modalController = function (inScope, $uibModalInstance) {
+            inScope.modalHeader = modalSettings.modalHeader;
+            inScope.modalMessage = modalSettings.modalMessage;
+            inScope.canShowCancel = modalSettings.canShowCancel;
+            inScope.modalOkText = modalSettings.modalOkText;
+            inScope.modalCancelText = modalSettings.modalCancelText;
             
-            thisScope.ok = function() {
+            inScope.ok = function() {
                 $uibModalInstance.close('ok');
             };
 
-            thisScope.cancel = function() {
+            inScope.cancel = function() {
                 $uibModalInstance.dismiss('cancel');
             };
         };
@@ -113,6 +114,56 @@ documentBarModule.controller('DocumentBarCtrl', function($scope, $http, $filter,
         thisScope.maintenanceType = "";   
         thisScope.showDelete = false;
     };
+
+    var addDocument = function() {            
+        attachmentUploadDTO.moduleType = thisScope.settings.moduleType;
+        attachmentUploadDTO.filename = fileRef.name;
+        attachmentUploadDTO.attachmentGrp = thisScope.settings.attachmentGrp;
+        attachmentUploadDTO.storeFile = "T";
+        attachmentUploadDTO.storeDoc = "F";
+        attachmentUploadDTO.businessUnit = thisScope.settings.businessUnit;
+        attachmentUploadDTO.dmsnBusinessUnit = thisScope.settings.businessUnit;
+        attachmentUploadDTO.docViewed = "F";
+        attachmentUploadDTO.reuseAttachGrp = thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false;
+        attachmentUploadDTO.supplier = thisScope.settings.supplierNumber;
+        attachmentUploadDTO.siteCode = thisScope.settings.siteCode;
+        attachmentUploadDTO.docRev = thisScope.settings.docRev;
+        attachmentUploadDTO.dmStatus = thisScope.settings.dmStatus;
+        attachmentUploadDTO.dmTypeCode = thisScope.settings.dmTypeCode;
+        attachmentUploadDTO.docAuthor = thisScope.settings.docAuthor;
+        attachmentUploadDTO.owner = thisScope.settings.owner;
+        attachmentUploadDTO.dmCategory = thisScope.settings.dmCategory;
+        attachmentUploadDTO.deptNumber = thisScope.settings.deptNumber;
+    
+        //var jsonData = JSON.stringify(attachmentUploadDTO);
+        var jsonData = angular.toJson(attachmentUploadDTO);
+        
+        var url = API_BASE_URL + "sm/addDmDocument"; 
+        
+        $http.put(url, jsonData)
+        .then(function(response) {                   
+        }, function(response) {});
+        
+    };
+
+    var convertToBase64 = function() {
+        var reader = new FileReader();
+        
+        reader.onload = (function(evt) {
+           var binary = '';
+           var bytes = new Uint8Array(evt.target.result);
+           var len = bytes.byteLength;     
+           for (var i = 0; i < len; i++) {
+                binary += String.fromCharCode( bytes[ i ] );
+            }
+                
+            attachmentUploadDTO.attachment = window.btoa( binary );//base64js.fromByteArray(bytes);
+            attachmentUploadDTO.document = window.btoa( binary );//base64js.fromByteArray(bytes);
+            addDocument();    
+        });
+        
+        reader.readAsArrayBuffer(fileRef);      
+    };
     
     thisScope.$watch(function(scope) {return scope.canDoUpload},
         function(newValue, oldValue, scope) {
@@ -142,7 +193,7 @@ documentBarModule.controller('DocumentBarCtrl', function($scope, $http, $filter,
                     evt.target.value = null;  //JPC 3/16/16 Joe found that inserting the same attachment again does nothing. 
 //                });
             }, false);
-        };
+        }
         inputElem.click();             
     };
     
@@ -177,7 +228,7 @@ documentBarModule.controller('DocumentBarCtrl', function($scope, $http, $filter,
             
             fileRef = null;                       
             return;   
-        };
+        }
         
         var tempArray = [];
             
@@ -231,59 +282,8 @@ documentBarModule.controller('DocumentBarCtrl', function($scope, $http, $filter,
         } else {
             attachmentUploadDTO.proprietary = "F";
             thisScope.$apply(() => {thisScope.canDoUpload = true;});    
-        };
+        }
     };
-    
-    var convertToBase64 = function() {
-        var reader = new FileReader();
-        
-        reader.onload = (function(evt) {
-           var binary = '';
-           var bytes = new Uint8Array(evt.target.result);
-           var len = bytes.byteLength;     
-           for (var i = 0; i < len; i++) {
-                binary += String.fromCharCode( bytes[ i ] );
-            }
-                
-            attachmentUploadDTO.attachment = window.btoa( binary );//base64js.fromByteArray(bytes);
-            attachmentUploadDTO.document = window.btoa( binary );//base64js.fromByteArray(bytes);
-            addDocument();    
-        });
-        
-        reader.readAsArrayBuffer(fileRef);      
-    };
-
-    var addDocument = function() {            
-        attachmentUploadDTO.moduleType = thisScope.settings.moduleType;
-        attachmentUploadDTO.filename = fileRef.name;
-        attachmentUploadDTO.attachmentGrp = thisScope.settings.attachmentGrp;
-        attachmentUploadDTO.storeFile = "T";
-        attachmentUploadDTO.storeDoc = "F";
-        attachmentUploadDTO.businessUnit = thisScope.settings.businessUnit;
-        attachmentUploadDTO.dmsnBusinessUnit = thisScope.settings.businessUnit;
-        attachmentUploadDTO.docViewed = "F";
-        attachmentUploadDTO.reuseAttachGrp = thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false;
-        attachmentUploadDTO.supplier = thisScope.settings.supplierNumber;
-        attachmentUploadDTO.siteCode = thisScope.settings.siteCode;
-        attachmentUploadDTO.docRev = thisScope.settings.docRev;
-        attachmentUploadDTO.dmStatus = thisScope.settings.dmStatus;
-        attachmentUploadDTO.dmTypeCode = thisScope.settings.dmTypeCode;
-        attachmentUploadDTO.docAuthor = thisScope.settings.docAuthor;
-        attachmentUploadDTO.owner = thisScope.settings.owner;
-        attachmentUploadDTO.dmCategory = thisScope.settings.dmCategory;
-        attachmentUploadDTO.deptNumber = thisScope.settings.deptNumber;
-    
-        //var jsonData = JSON.stringify(attachmentUploadDTO);
-        var jsonData = angular.toJson(attachmentUploadDTO);
-        
-        var url = API_BASE_URL + "sm/addDmDocument"; 
-        
-        $http.put(url, jsonData)
-        .then(function(response) {                   
-        }, function(response) {});
-        
-    };
-
     
     var uploadFile = function() {
         attachmentUploadDTO.moduleType = thisScope.settings.moduleType;
@@ -392,24 +392,29 @@ documentBarModule.controller('DocumentBarCtrl', function($scope, $http, $filter,
         document.body.removeChild(form);
     }; 
     
-    this.getFiles = function(settings) {
-        var request = {};
-        
-        request.moduleType = settings.moduleType;
-        request.businessUnit = settings.businessUnit;
-        request.attachmentGrp = settings.attachmentGrp;
-        request.rStatus = "A";
-        request.atSn = 0;
-        request.atRev = 0;
-        var jsonData = JSON.stringify(request);
-        var url = API_BASE_URL + "getAttachmentList"; 
-        
-        $http.put(url, jsonData)
-        .then(function(response) {                   
-            thisScope.attachments = response.data;  
-            // $scope.response = response.data;
-        }, function(response) {}); 
-    };              
+    this.getFiles = function (settings) {
+        if (settings &&
+            settings.moduleType &&
+            settings.businessUnit &&
+            settings.attachmentGrp) {
+            var request = {};
+
+            request.moduleType = settings.moduleType;
+            request.businessUnit = settings.businessUnit;
+            request.attachmentGrp = settings.attachmentGrp;
+            request.rStatus = "A";
+            request.atSn = 0;
+            request.atRev = 0;
+            var jsonData = JSON.stringify(request);
+            var url = API_BASE_URL + "getAttachmentList";
+
+            $http.put(url, jsonData)
+                .then(function (response) {
+                    thisScope.attachments = response.data;
+                    // $scope.response = response.data;
+                }, function (response) { });
+        }
+    };
 
 })
 .directive('documentbar', function() {
@@ -417,14 +422,14 @@ documentBarModule.controller('DocumentBarCtrl', function($scope, $http, $filter,
     function link(scope, element, attrs, attachCtrl) {
         attachCtrl.getFiles(scope.settings);   
         
-        scope.$watchCollection(function(scope) {return scope.settings},
-            function(newValue, oldValue, scope) {
+        scope.$watchCollection(function(inscope) {return inscope.settings},
+            function(newValue, oldValue, inscope) {
                 if (newValue) {
-                    attachCtrl.getFiles(scope.settings);
+                    attachCtrl.getFiles(inscope.settings);
                 }
             }
         );
-    };
+    }
     
     return {
         template,

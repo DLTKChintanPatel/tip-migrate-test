@@ -1,4 +1,4 @@
-// LINT_TAG E368AA83FDDA65A91E9454704E9DA1395ED9835CDD0C6DC069923C7E5817AD18
+// LINT_TAG BA2D9703D1B0722F2BABC5FFC008F6387369D0DEC4C9D203ADC12150991EB455
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -43,6 +43,7 @@ class DataSegmentFindFormController {
             elementType: self.segmentType? self.segmentType.id : "",
             businessUnit: self.userData.businessUnit,
             appliesToNc: lookupParams.appliesTo == 'NC' ? "T" : null,
+            appliesToCh: lookupParams.appliesTo == 'CH' ? "T" : null,
             appliesToRi: lookupParams.appliesTo == 'RI' ? "T" : null,
             appliesToOperation: lookupParams.appliesTo == 'OPERATION' ? 'T' : null,
             appliesToIp: lookupParams.appliesTo == 'IP' ? 'T' : null
@@ -147,6 +148,15 @@ class DataSegmentFindFormController {
                 caption: lang.APPLIES_TO_IP,
                 calculateCellValue: function (data) {
                     let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true)? true: false;
+                    return cellvalue;
+                }
+            },
+            {            
+                alignment: 'center',
+                dataField: 'appliesToCh',
+                caption: lang.APPLIES_TO_CH,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToCh == 'T' || data.appliesToCh == true)? true: false;
                     return cellvalue;
                 }
             }

@@ -1,4 +1,4 @@
-// LINT_TAG ACD74C22238D5E33F6ECFF91175B1AEBBF52116C8DBF5EB6CA887516D945E52D
+// LINT_TAG 93A244ED3A40A570409CCB6D0BBCACB5E618E63C687252071EDB6C0A5FBA111E
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -7,6 +7,8 @@ import 'angular-sanitize';
 import chTypeUiConfigIdentification from './chTypeUiConfigIdentification/chTypeUiConfigIdentification';
 import chTypeUiConfigEvaluation from './chTypeUiConfigEvaluation/chTypeUiConfigEvaluation';
 import chTypeUiConfigProductComplaint from './chTypeUiConfigProductComplaint/chTypeUiConfigProductComplaint';
+import chTypeUiConfigCauseCorrectiveAction from './chTypeUiConfigCauseCorrectiveAction/chTypeUiConfigCauseCorrectiveAction';
+import chTypeUiConfigClosure from './chTypeUiConfigClosure/chTypeUiConfigClosure';
 import template from './chTypeUiConfig.html!text';
 import controller from '../chTypeState.controller';
 
@@ -26,7 +28,9 @@ let chTypeUiConfig = angular.module('chTypeUiConfig', [
     'ui.bootstrap',
     chTypeUiConfigIdentification.name,
     chTypeUiConfigEvaluation.name,
-    chTypeUiConfigProductComplaint.name
+    chTypeUiConfigProductComplaint.name,
+    chTypeUiConfigCauseCorrectiveAction.name,
+    chTypeUiConfigClosure.name
 ])
 .config(($stateProvider, $urlRouterProvider ) => {
         $urlRouterProvider.otherwise('/');

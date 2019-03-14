@@ -18,8 +18,9 @@
                 <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.findDmTypeCodes()"
                         ng-disabled="vm.allowCreate()">{{vm.vari[0].CREATE_DM}}</button>
-                    <!-- <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="">{{vm.vari[0].REASSIGN}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="" ng-click="">{{vm.vari[0].REVERSE}}</button> -->
+                    <!-- <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="">{{vm.vari[0].REASSIGN}}</button> -->
+                    <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" 
+                        ng-disabled="vm.allowReverse()" ng-click="vm.reverseDm()">{{vm.vari[0].REVERSE}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].OBOSOLETE}}"
                         ng-disabled="vm.domain.obsoleteDis" ng-click="vm.showDmObosolete()">{{vm.vari[0].OBOSOLETE}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].UPDATE}}"

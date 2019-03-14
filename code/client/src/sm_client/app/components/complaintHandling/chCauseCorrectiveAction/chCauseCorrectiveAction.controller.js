@@ -1,4 +1,4 @@
-// LINT_TAG 9A0AA08DE4ED3AA3AB0190D3CE5E16CDF01FCA0785349D50ED6F7A3FED471129
+// LINT_TAG A9CE5526A50E3C396FD9E0E3AD2A90596ED314A63FC5E9094474D2411971F1C0
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -70,14 +70,13 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
         } );
         
         $scope.$on( 'CH_RECORD_SAVE', function () {
-            // self.saveCustomElementsData( self.chLineItem.chLetter );     //TODO
+            self.saveCustomElementsData( self.chLineItem.chLetter );
             self.saveData();
         } );
 //        $scope.$on( 'CH_RECORD_REVERSE', ( event, args ) => {
 //            self.reverseRecord( args.newChStatus );
 //        } );
         $scope.$on( 'CH_RECORD_PROCESS', function () {
-            // self.saveCustomElementsData( self.chLineItem.chLetter );     //TODO
             self.process();
         } );
 
@@ -407,7 +406,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
     setActiveRecord ( index ) {
         this.scope.currentNumber = index;
         this.chLineItem = this.getCHLine( this.chDomainData.causeCorrectiveActions, this.getLetterFromNumber( this.scope.currentNumber ) );
-        // this.loadCustomElementsData( this.chLineItem.chLetter );     //TODO
+        this.loadCustomElementsData( this.chLineItem.chLetter );
         // No need to hit the server if we can't edit the data
         if ( this.isStatusViewOnly ) {
             // this.checkModifyChlineC();   //TODO
@@ -455,7 +454,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
     clickCancel () {
         $log.info( 'clickCancel' );
         this.chLineItem = this.chDomainData.causeCorrectiveActions[this.scope.currentNumber] = jQuery.extend( true, {}, this.chLineItemOrig );
-        // this.loadCustomElementsData( this.chLineItem.chLetter );         //TODO
+        this.loadCustomElementsData( this.chLineItem.chLetter );
         // this.checkModifyChlineC();       //TODO
         this.updateViews();
     }
@@ -657,6 +656,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
 
     process () {
         this.processClick = true;
+        this.saveCustomElementsData( this.chLineItem.chLetter );
         this.saveData().then( () => {
             if ( this.validateChLinesCaCo() ) {
                 this.processToNextChStatus();
@@ -714,6 +714,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
         if ( this.scope.currentNumber != this.origIdx ) {
             this.scope.currentNumber = this.origIdx;
             this.chLineItem = this.getCHLine( this.chDomainData.causeCorrectiveActions, this.getLetterFromNumber( this.scope.currentNumber ) );
+            this.loadCustomElementsData( this.chLineItem.chLetter );
         }
         return true;
     }
@@ -857,9 +858,9 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
     // /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
         this.defaultUiFields();
-        // let loadCustomElementPromise = this.loadCustomElements();   //TODO
-        // Promise.all( [ loadCustomElementPromise ] ).then( () => {   
-            let chType = this.chType.typeCode;
+        let loadCustomElementPromise = this.loadCustomElements();
+        Promise.all( [ loadCustomElementPromise ] ).then( () => {   
+            let chType = this.chType.chType;
             let typeRev = this.chType.typeRev;
             let params = {
                 "loginId":      this.userData.loginId,
@@ -925,11 +926,11 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                 if( this.isFromChUIConfig ) {
                     this.uiConfigSetup(); //Only for ChType maintenance
                 } else {
-                    // this.loadCustomElementsData( this.chLineItem.chLetter );     //TODO
+                    this.loadCustomElementsData( this.chLineItem.chLetter );
                 }
                 // this.updateViews();
             } );
-        // });
+        });
     }
 
     setElementState ( element, readOnlyValue, validateValue, forceRequired, editWoRevValue ) {
@@ -960,6 +961,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
     uiConfigSetup() {
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
+        this.setScreenViewOnly();
     }
 
     /**When user click on validation icons for ChType setup, it doesn't update the actual value in ChType object. So we have to manualy update the ChType in domain object */
@@ -996,7 +998,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                 let params = {
                     "loginId":      this.userData.loginId,
                     "screenName":   this.name,
-                    "typeCode":     this.chType.typeCode,
+                    "typeCode":     this.chType.chType,
                     "typeRev":      this.chType.typeRev,
                     "businessUnit": this.userData.businessUnit,
                     "layoutObject": uiLayoutString
