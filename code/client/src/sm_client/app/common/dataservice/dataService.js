@@ -1,4 +1,4 @@
-// LINT_TAG 539EC7649DABF3DCC790482EAE06047C104A028518D5F6407D82B3B4345A432
+// LINT_TAG 5D29F7DE0F6F875CA0AFB1D7D6FA2579D9E0A677BB56F7A7DE3CC12414C2FEDE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6779,6 +6779,10 @@ class DataService {
 
     saveOrUpdateRecordToolUsages(params) {
         return this.doPut('gt/saveOrUpdateRecordToolUsages', params);
+    }
+
+    documentReverse(params) {
+        return this.doPut('dm/documentReverse', params);
     }
 
     static factory($q, $http, restService) {
