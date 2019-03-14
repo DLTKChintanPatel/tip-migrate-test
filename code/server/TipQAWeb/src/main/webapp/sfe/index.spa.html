@@ -3,37 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <title>TIPSFE</title>
-  <link href="./../views/images/icons/TIPSQM.ico" rel="icon" type="image/x-icon" />
+  <link href="./../views/images/icons/TIPQA.ico" rel="icon" type="image/x-icon" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv='expires' content='0'>
   <meta http-equiv='pragma' content='no-cache'>
   <script src="./../views/assets/global/plugins/jquery.min.js" type="text/javascript"></script>
-    <!--<script>
 
-        function listener(event) {
-            if (event.data === 'iframe_close') {
-              //ignore and let the message pass to other listeners.
-              console.log("Received iframe_close message.");
-            } else {
-                var data = JSON.parse(event.data);
-                if (data.command === undefined) {
-                    console.log("Storing data into localStorage " + JSON.stringify(event.data));
-                    localStorage.setItem('ngStorage-initialData', JSON.stringify(event.data));
-                    parent.postMessage('DataReceived', '*');
-                } else {
-                    console.log("Unsupported message received");
-                    return;
-                }
-            }
-        }    
-
-        if (window.addEventListener) {
-            addEventListener("message", listener, false)
-        } else {
-            attachEvent("onmessage", listener)
-        }
-
-    </script>-->
     <link rel="stylesheet" href="./../views/styles/app.css">
     <link rel="stylesheet" href="./../views/styles/bootstrap.css">
     <link rel="stylesheet" href="./../views/styles/dx.common.css">
@@ -48,7 +23,6 @@
 		<script src="./../views/scripts/globalize.js"></script>
         <script src="./../views/scripts/quill.min.js"></script>
         <script src="./../views/scripts/moment.min.js"></script>
-        <script src="./../views/scripts/daterangepicker.min.js"></script>
         <script>
             $.ajax({
                 url: '/TipQAWeb/getBuildVersionDetails',
