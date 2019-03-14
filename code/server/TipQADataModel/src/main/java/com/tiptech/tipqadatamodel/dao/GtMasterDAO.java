@@ -1,4 +1,4 @@
-// LINT_TAG 1EE4C443F74A94D9ED908FF66B7866AB1D52AB37285C594B9861520488CB4134
+// LINT_TAG 2941DD020BD5CFBB01617CF45D2F31FAF5E442E8039A550B89B5AE369696614F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -840,6 +840,7 @@ public class GtMasterDAO extends BaseDAO {
             sql.append("        GT_MASTER.GTYPE, ");
             sql.append("        GT_MASTER.FREQUENCY, ");
             sql.append("        GT_MASTER.FREQUENCY_TYPE, ");
+            sql.append("        GT_MASTER.CAL_INT_OR_EXT, ");
             sql.append("        GT_VEND_USE.GT_VEND_USE_PK, ");
             sql.append("        (SELECT Count(*) ");
             sql.append("         FROM   GT_PREVENT_MAINTENANCE ");
@@ -1013,6 +1014,7 @@ public class GtMasterDAO extends BaseDAO {
             sql.append(" AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, \n");
             sql.append(" AC_IDS_BUM.DEPT_NUM, AC_IDS_BUM.WORK_SHIFT, \n");
             sql.append(" G_ITEM_MASTER.PART_DESC, \n");
+            sql.append(" GT_MASTER.LOCATION, \n");
             sql.append(" (SELECT Count(*) FROM   GT_PREVENT_MAINTENANCE \n");
             sql.append(" WHERE  TOOL_NUM = GT_MASTER.TOOL_NUM \n");
             sql.append(" AND PM_TYPE = 'Interval' \n");
@@ -1101,8 +1103,8 @@ public class GtMasterDAO extends BaseDAO {
           sql.append("        GT_TOOL_USE.IN_LOCATION, ");
           sql.append("        GT_TOOL_USE.OUT_QTY, ");
           sql.append("        GT_TOOL_USE.ISSUED_TO_LOCATION, ");
-          sql.append("        GT_MASTER_HIST.LOCATION_CODE, ");
-          sql.append("        G_ITEM_MATER.PART_DESC, ");
+          sql.append("        GT_MASTER.LOCATION_CODE, ");
+          sql.append("        G_ITEM_MASTER.PART_DESC, ");
           sql.append("        GT_MASTER.GT_MASTER_PK, ");
           sql.append("        GT_TOOL_USE.GT_TOOL_USE_PK, ");
           sql.append("        AC_IDS.FIRSTNAME, ");
@@ -1118,17 +1120,14 @@ public class GtMasterDAO extends BaseDAO {
           sql.append("        LEFT JOIN GT_TOOL_USE ");
           sql.append("              ON ( GT_MASTER.TOOL_NUM = GT_TOOL_USE.TOOL_NUM )");
           sql.append("                  AND ( GT_MASTER.BUSINESS_UNIT = GT_TOOL_USE.BUSINESS_UNIT )");
-          sql.append("        LEFT JOIN GT_MASTER_HIST ");
-          sql.append("              ON ( GT_MASTER.TOOL_NUM = GT_MASTER_HIST.TOOL_NUM ");
-          sql.append("                  AND GT_MASTER_HIST.BUSINESS_UNIT IN :businessUnitList )");
           sql.append("        LEFT JOIN G_ITEM_MASTER ");
           sql.append("              ON ( GT_MASTER.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
           sql.append("                  AND G_ITEM_MASTER.BUSINESS_UNIT IN :businessUnitList ) ");
           sql.append("        LEFT JOIN AC_IDS ");
           sql.append("              ON ( AC_IDS.LOGINID = GT_TOOL_USE.OUT_EMPLOYEE ) ");
           sql.append("        LEFT JOIN AC_IDS_BUM ");
-          sql.append("              ON ( AC_IDS.LOGINID = GT_TOOL_USE.OUT_EMPLOYEE ");
-          sql.append("                  AND BUSINESS_UNIT = :businessUnit ) ");
+          sql.append("              ON ( AC_IDS_BUM.LOGINID = GT_TOOL_USE.OUT_EMPLOYEE ");
+          sql.append("                  AND AC_IDS_BUM.BUSINESS_UNIT = :businessUnit ) ");
           sql.append(" WHERE  ( GT_TOOL_USE.GTYPE = :gtype ) ");
           sql.append("        AND ( GT_TOOL_USE.OUT_STOCK_ROOM = :stockRoom ) ");
           sql.append("        AND GT_TOOL_USE.BUSINESS_UNIT = :businessUnit ");
@@ -1179,7 +1178,7 @@ public class GtMasterDAO extends BaseDAO {
           sql.append("        GT_MASTER.TOOL_NUM_DESC, ");
           sql.append("        GT_MASTER.PART_NUMBER, ");
           sql.append("        G_ITEM_MASTER.PART_DESC, ");
-          sql.append("        GT_MASTER.PART_PRVISION, ");
+          sql.append("        GT_MASTER.PART_REVISION, ");
           sql.append("        GT_MASTER.TRANS_OUT_DISPLAY_MESSAGE, ");
           sql.append("        GT_MASTER.GT_STATUS_CODE, ");
           sql.append("        GT_MASTER.STATUS_CODE_DATE, ");
@@ -1189,7 +1188,7 @@ public class GtMasterDAO extends BaseDAO {
           sql.append("        GT_MASTER.STORED_UID, ");
           sql.append("        GT_MASTER.CONCATENATED_UID, ");
           sql.append("        GT_CUST_TRANS.CUSTOMER_NUMBER, ");
-          sql.append("        GT_MASTER.OWING_CONTRACT, ");
+          sql.append("        GT_MASTER.OWNING_CONTRACT, ");
           sql.append("        GT_CUST_TRANS.PROGRAM_CODE, ");
           sql.append("        GT_CUST_TRANS.RECEIVING_DOCUMENT, ");
           sql.append("        GT_MASTER.CONTRACT_AUTH_DOC, ");

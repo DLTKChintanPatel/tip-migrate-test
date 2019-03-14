@@ -1,10 +1,10 @@
-// LINT_TAG 6EAE0E939687F73C1E719C424D1E7BE48A548B0A04920677305EA7B5D1D6D05E
+// LINT_TAG 5CBD7D672DE5A74FAEA7030ABD95FB3F822EB24563DA1F19113D73EB2A8D341A
 
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
 
-public class GtTransactionInByEmployeeRequestDTO extends BaseDTO {
+public class GtTransactionInByEmployeeRequestDTO {
     private String toolNum;
     private String toolNumDesc;
     private String testStationNum;
@@ -23,7 +23,8 @@ public class GtTransactionInByEmployeeRequestDTO extends BaseDTO {
     private String deptNum;
     private String outLocation;
     private String outStockRoom;
-    private String outQty;
+    private String inLocation;
+    private Long outQty;
     private String unitOfMeasure;
     private String recalcCalDue;
     private String gtStatusCode;
@@ -48,6 +49,9 @@ public class GtTransactionInByEmployeeRequestDTO extends BaseDTO {
     private long intervalCount;
     private String toolUseInText;
     private boolean toolUseInUpdated;
+
+    public GtTransactionInByEmployeeRequestDTO() {
+    }
     
     public GtTransactionInByEmployeeRequestDTO(Object[] element){
         int i = 0;
@@ -75,7 +79,8 @@ public class GtTransactionInByEmployeeRequestDTO extends BaseDTO {
         this.outEmployee = (String) element[i++];
         this.outLocation = (String) element[i++];
         this.outStockRoom = (String) element[i++];
-        this.outQty = (String) element[i++];
+        this.inLocation = (String) element[i++];
+        this.outQty = element[i] == null ? null : ((Number) element[i]).longValue(); i++;
         this.issuedToLocation = (String) element[i++];
         
         this.locationCode = (String) element[i++];
@@ -89,133 +94,15 @@ public class GtTransactionInByEmployeeRequestDTO extends BaseDTO {
         this.intervalCount = element[i] == null ? null : ((Number) element[i]).longValue(); i++;
         this.businessUnit = (String) element[i++];
     }
-    
-    public long getGtToolUsePk(){
-        return gtToolUsePk;
-    }
-    
-    public void setGtToolUsePk(long gtToolUsePk){
-        this.gtToolUsePk = gtToolUsePk;
-    }
-    
-    public long getGtMasterPk(){
-        return gtMasterPk;
-    }
-    
-    public void setGtMasterPk(long gtMasterPk){
-        this.gtMasterPk = gtMasterPk;
-    }
-    
-    public String getToolNum(){
+
+    public String getToolNum() {
         return toolNum;
     }
-    
-    public void setToolNum(String toolNum){
+
+    public void setToolNum(String toolNum) {
         this.toolNum = toolNum;
     }
-    
-    public String getGtype() {
-        return gtype;
-    }
 
-    public void setGtype(String gtype) {
-        this.gtype = gtype;
-    }
-
-    public String getInEmployee(){
-        return inEmployee;
-    }
-    
-    public void setInEmployee(String inEmployee) {
-        this.inEmployee = inEmployee;
-    }
-    public String getInStockRoom(){
-        return inStockRoom;
-    }
-    
-    public void setInStockRoom(String inStockRoom) {
-        this.inStockRoom = inStockRoom;
-    }
-    
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
-    }
-    
-    public String getToolNumStatus() {
-        return toolNumStatus;
-    }
-
-    public void setToolNumStatus(String toolNumStatus) {
-        this.toolNumStatus = toolNumStatus;
-    }
-    
-    public String getWhoModified(){
-        return whoModified;
-    }
-    
-    public void setWhoModified(String whoModified) {
-        this.whoModified = whoModified;
-    }
-    
-    public String getToolCriticalityCode(){
-        return toolCriticalityCode;
-    }
-    
-    public void setToolCriticalityCode(String toolCriticalityCode) {
-        this.toolCriticalityCode = toolCriticalityCode;
-    }
-    
-    public long getProperty(){
-        return priority;
-    }
-    
-    public void setProperty(long priority){
-        this.priority = priority;
-    }
-    
-    public String getToolUseInText(){
-        return toolUseInText;
-    }
-    
-    public void setToolUseInText(String toolUseInText) {
-        this.toolUseInText = toolUseInText;
-    }
-    
-    public boolean isToolUseInUpdated(){
-        return toolUseInUpdated;
-    }
-    
-    public void setIsToolUseInUpdated(boolean toolUseInUpdated) {
-        this.toolUseInUpdated = toolUseInUpdated;
-    }
-    
-    public Date getCalDueDate() {
-        return calDueDate;
-    }
-
-    public void setCalDueDate(Date calDueDate) {
-        this.calDueDate = calDueDate;
-    }
-
-    public Long getPriority() {
-        return priority;
-    }
-
-    public void setPriority(Long priority) {
-        this.priority = priority;
-    }
-
-    public String getLocation() {
-        return location;
-    }
-
-    public void setLocation(String location) {
-        this.location = location;
-    }
     public String getToolNumDesc() {
         return toolNumDesc;
     }
@@ -304,6 +191,14 @@ public class GtTransactionInByEmployeeRequestDTO extends BaseDTO {
         this.outEmployee = outEmployee;
     }
 
+    public String getInEmployee() {
+        return inEmployee;
+    }
+
+    public void setInEmployee(String inEmployee) {
+        this.inEmployee = inEmployee;
+    }
+
     public String getFirstName() {
         return firstName;
     }
@@ -344,11 +239,19 @@ public class GtTransactionInByEmployeeRequestDTO extends BaseDTO {
         this.outStockRoom = outStockRoom;
     }
 
-    public String getOutQty() {
+    public String getInLocation() {
+        return inLocation;
+    }
+
+    public void setInLocation(String inLocation) {
+        this.inLocation = inLocation;
+    }
+
+    public Long getOutQty() {
         return outQty;
     }
 
-    public void setOutQty(String outQty) {
+    public void setOutQty(Long outQty) {
         this.outQty = outQty;
     }
 
@@ -383,7 +286,95 @@ public class GtTransactionInByEmployeeRequestDTO extends BaseDTO {
     public void setIssuedToLocation(String issuedToLocation) {
         this.issuedToLocation = issuedToLocation;
     }
-    
+
+    public String getToolNumStatus() {
+        return toolNumStatus;
+    }
+
+    public void setToolNumStatus(String toolNumStatus) {
+        this.toolNumStatus = toolNumStatus;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public String getToolCriticalityCode() {
+        return toolCriticalityCode;
+    }
+
+    public void setToolCriticalityCode(String toolCriticalityCode) {
+        this.toolCriticalityCode = toolCriticalityCode;
+    }
+
+    public Long getPriority() {
+        return priority;
+    }
+
+    public void setPriority(Long priority) {
+        this.priority = priority;
+    }
+
+    public Date getCalDueDate() {
+        return calDueDate;
+    }
+
+    public void setCalDueDate(Date calDueDate) {
+        this.calDueDate = calDueDate;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public long getGtMasterPk() {
+        return gtMasterPk;
+    }
+
+    public void setGtMasterPk(long gtMasterPk) {
+        this.gtMasterPk = gtMasterPk;
+    }
+
+    public long getGtToolUsePk() {
+        return gtToolUsePk;
+    }
+
+    public void setGtToolUsePk(long gtToolUsePk) {
+        this.gtToolUsePk = gtToolUsePk;
+    }
+
+    public String getInStockRoom() {
+        return inStockRoom;
+    }
+
+    public void setInStockRoom(String inStockRoom) {
+        this.inStockRoom = inStockRoom;
+    }
+
+    public String getGtype() {
+        return gtype;
+    }
+
+    public void setGtype(String gtype) {
+        this.gtype = gtype;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
     public Long getFrequency() {
         return frequency;
     }
@@ -407,4 +398,21 @@ public class GtTransactionInByEmployeeRequestDTO extends BaseDTO {
     public void setIntervalCount(long intervalCount) {
         this.intervalCount = intervalCount;
     }
+
+    public String getToolUseInText() {
+        return toolUseInText;
+    }
+
+    public void setToolUseInText(String toolUseInText) {
+        this.toolUseInText = toolUseInText;
+    }
+
+    public boolean isToolUseInUpdated() {
+        return toolUseInUpdated;
+    }
+
+    public void setToolUseInUpdated(boolean toolUseInUpdated) {
+        this.toolUseInUpdated = toolUseInUpdated;
+    }
+    
 }

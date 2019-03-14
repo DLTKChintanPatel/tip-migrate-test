@@ -1,4 +1,4 @@
-// LINT_TAG DBFF859C6083219953C5D69F56F18D31B75EDECE7F9EDF1330ED9E1EB497EE01
+// LINT_TAG 77DA61C197D0C31564FBF95171D7511A10AD728B15D69E3C5FE6190A2CD775F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -929,10 +929,6 @@ public class GageAndToolService {
         gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
         gtMaster.setDueDate(null);
         gtMaster.setLocationCode(null);
-        gtMaster.setEscCalibDate(null);
-        gtMaster.setEscCalibLoginid(null);
-        gtMaster.setEscTransDate(null);
-        gtMaster.setEscTransLoginid(null);
         return gtMaster;
     }
 
@@ -964,6 +960,8 @@ public class GageAndToolService {
                 gtMaster.setCertificateNum(transaction.getCertificateNum());
                 gtMaster.setLastCalDate(transaction.getLastCalDate());
                 gtMaster.setLocation(transaction.getLocation());
+                gtMaster.setEscCalibDate(null);
+                gtMaster.setEscCalibLoginid(null);
 
                 // Update Vend Use
                 gtVendUse.setToolNumStatus("I");
@@ -1015,6 +1013,8 @@ public class GageAndToolService {
                 gtMaster.setContractAuthDoc(transaction.getContractAuthDoc());
                 gtMaster.setContractAuthDate(transaction.getContractAuthDate());
                 gtMaster.setContractPostDate(transaction.getContractPostDate());
+                gtMaster.setEscTransDate(null);
+                gtMaster.setEscTransLoginid(null);
                 
 
                 // Update Vend Use
@@ -1150,6 +1150,8 @@ public class GageAndToolService {
                 gtMaster.setLocation(transaction.getLocation());
                 gtMaster.setToolFamily(request.getGtType());
                 gtMaster.setStockRoom(request.getStockRoom());
+                gtMaster.setEscTransDate(null);
+                gtMaster.setEscTransLoginid(null);
                 
                 //Update Gt Trans Use  
                 gtTransUse.setToolNumStatus("I");

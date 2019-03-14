@@ -9685,3 +9685,6 @@ TOTAL_NUMBER_USES = Total Number Uses
 CALIBRATION_USES = Calibration Uses
 INTERNAL_OR_EXTERNAL = Internal or External
 STATUS_CODE = Status Code
+PLEASE_ENTER_A_VALID_ASSET_NUMBER_1_BEFORE_CONTINUING = Please enter a valid Asset Number (%1%) before continuing
+A_DUPLICATE_ASSET_NUMBER_ALREADY_EXISTS_IN_THE_TRANSACTION_LISTING = A duplicate Asset Number already exists in the Transaction Listing
+DELETE_SELECTED_ASSET_NUMBERS_FROM_LIST = Delete selected asset numbers from list?
