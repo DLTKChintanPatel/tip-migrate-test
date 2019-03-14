@@ -1,4 +1,4 @@
-// LINT_TAG 5D29F7DE0F6F875CA0AFB1D7D6FA2579D9E0A677BB56F7A7DE3CC12414C2FEDE
+// LINT_TAG 52C31E8500A18124AA26CAC195FED5EB4A9C3F46F5265AE679B7763D9502123E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6758,6 +6758,22 @@ class DataService {
 
     getTransactionInFromSupplierList(params) {
         return this.doPut('gt/getTransactionInFromSupplierList', params);
+    }
+
+    getTransactionInFromTransferList(params) {
+        return this.doPut('gt/getTransactionInFromTransferList', params);
+    }
+
+    getTransactionInByEmployeeList(params) {
+        return this.doPut('gt/getTransactionInByEmployeeList', params);
+    }
+
+    getTransactionInFromCustomerList(params) {
+        return this.doPut('gt/getTransactionInFromCustomerList', params);
+    }
+
+    saveGtTransactionInFromSupplier(params) {
+        return this.doPut('gt/saveGtTransactionInFromSupplier', params);
     }
 
     findAssetNumberList(params) {

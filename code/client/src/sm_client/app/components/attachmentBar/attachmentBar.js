@@ -1,4 +1,4 @@
-// LINT_TAG 3FFFE833D4E5C318CC99DB14FA13580E1DB77507B95E895622937403AE5A610C
+// LINT_TAG 6BC463C7DFA622500E15028F485C41196F0F3B2D1409968B5A33C308502BC157
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -666,7 +666,11 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     };
 
     this.getFiles = function ( settings ) {
-        if( settings ) {
+        if( settings &&
+            settings.moduleType &&
+            settings.businessUnit &&
+            settings.attachmentGrp) {
+                
             var request = {};
 
             request.moduleType = settings.moduleType;

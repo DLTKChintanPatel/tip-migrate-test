@@ -101,8 +101,6 @@ class GTMasterTestStationController extends GTMasterController {
         }
         this.gtMasterTestStationListGridData.push(params);
         this.currentTestStationSelectedRecord = params;
-        let dataGrid = getGridInstance(this.gridTestStationListContainer);
-        dataGrid.selectRows(this.currentTestStationSelectedRecord, false);
     }
 
     deleteTestStationData() {
@@ -186,7 +184,7 @@ class GTMasterTestStationController extends GTMasterController {
                     params.gtTstStationRequestList.push(gtTstStationRequest);
                     params.oldRecordKey = this.oldRecord.gtMasterPk ? this.oldRecord.gtMasterPk : 0;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_CONTRACT_TO_PROGRAM_REL_EXIST
+                    this.warningMessage = this.vari[0].DUPLICATE_SUB_TOOL_NUM_EXIST;
                     angular.element('#gtMastertestStationWarningModal').modal('show');
                     if (data[i].gtMasterPk == 0) {
                         this.setParamOnError();
@@ -287,7 +285,7 @@ class GTMasterTestStationController extends GTMasterController {
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            self.masterTestStationRecordIndex= self.gtMasterTestStationListGridData.indexOf(e.selectedRowsData[0]);
+            self.masterTestStationRecordIndex = self.gtMasterTestStationListGridData.indexOf(e.selectedRowsData[0]);
             self.currentTestStationSelectedRecord = self.gtMasterTestStationListGridData[self.gtMasterTestStationListGridData.indexOf(e.selectedRowsData[0])];
         };
 

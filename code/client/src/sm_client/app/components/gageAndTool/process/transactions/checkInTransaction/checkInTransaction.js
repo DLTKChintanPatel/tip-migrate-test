@@ -1,4 +1,4 @@
-// LINT_TAG 8223C84A9B165E72FBEC939B763743CC9DA1BCB9336951D91E31452D882B2F0D
+// LINT_TAG 477986BCB260840982C4790144330167D472D00B0B667F405CDD13F171D1B7B4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -15,6 +15,7 @@ import transferIn from "./transferIn/transferIn";
 import treeList from "../../../../treeList/treeList";
 import 'angular-ui-sortable';
 import loginIdFindForm from '../../../../common/loginIdFindForm/loginIdFindForm';
+import assetNumberFindForm from '../../../../common/assetNumberFindForm/assetNumberFindForm';
 
 let checkInTransaction = angular.module('gtcheckintransaction', [
         'ui.router',
@@ -25,7 +26,8 @@ let checkInTransaction = angular.module('gtcheckintransaction', [
         fromSupplier.name,
         byEmployee.name,
         transferIn.name,
-        loginIdFindForm.name
+        loginIdFindForm.name,
+        assetNumberFindForm.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
