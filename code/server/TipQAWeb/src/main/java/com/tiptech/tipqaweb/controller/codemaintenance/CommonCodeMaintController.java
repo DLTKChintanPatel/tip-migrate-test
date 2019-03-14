@@ -2812,7 +2812,9 @@ public class CommonCodeMaintController {
 
         GtTstStationResponseListDTO response = null;
         try {
-            response = commonCodeMaintService.getGtTstStation(req);
+            if(req.getToolNum() != null && req.getBusinessUnit() != null){
+                response = commonCodeMaintService.getGtTstStation(req);
+            }  
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GtTstStationResponseListDTO();

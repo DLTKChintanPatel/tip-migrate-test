@@ -1,4 +1,4 @@
-// LINT_TAG 1420DCB152A233AD4C29ED5157F61F20EC632D02786E4CA776D78FF442D17E10
+// LINT_TAG FB4B42E8AD1D792F8C6CC8EC3749A0C60CECE29ABBBBE0A0C111547CB8FC8CF4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -550,6 +550,7 @@ import java.io.File;
 import java.security.InvalidParameterException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import static java.util.Objects.isNull;
@@ -4058,20 +4059,17 @@ public class CommonCodeMaintService {
         return responseList;
     }
 
-    public GtTstStationResponseListDTO saveandupdateGtTstStation(GtTstStationRequestListDTO request) {
+    public GtTstStationResponseListDTO saveandupdateGtTstStation(GtTstStationRequestListDTO request) throws SQLException {
         GtTstStationResponseListDTO responseList = new GtTstStationResponseListDTO();
-        GtTstStationResponseDTO response = new GtTstStationResponseDTO();
 
-        List<GtTstStationResponseDTO> gtTstStationList = new ArrayList<GtTstStationResponseDTO>();
         for(GtTstStationRequestDTO req : request.getGtTstStationRequestList()) {
             GtMaster gtMaster = null;
             String toolNum = request.getToolNum();
             String whoModified = userInfo.getLoginId();
+            Date dateModified = dateUtils.getCurrentDBDate();
             gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), request.getToolNum());
 
-            //List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
             GtTstStation gtTstStation = null;
-
             gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
             gtMaster.setToolNum(toolNum);
             gtMaster.setBusinessUnit(req.getBusinessUnit());
@@ -4093,27 +4091,30 @@ public class CommonCodeMaintService {
             gtMaster.setRangeNum(req.getRangeNum());
             gtMaster.setWhoModified(whoModified);
             if(req.isIsNew()) {
-                gtTstStation = new GtTstStation(0, toolNum, req.getSubToolNum(), req.getBusinessUnit(), whoModified, null, null);
+                gtTstStation = new GtTstStation(0, toolNum, req.getSubToolNum(), req.getBusinessUnit(), whoModified, dateModified, null);
                 gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
 
                 //     gtMasterDAO.saveOrUpdate(gtMaster, req.isIsNew());
-            } else {
+            } else if(req.isIsDeleted()){
+                gtTstStationDAO.deleteDtTstStation(req.getBusinessUnit(), toolNum);
+            }else {
 
                 gtTstStation.setToolNum(toolNum);
                 gtTstStation.setSubToolNum(req.getSubToolNum());
                 gtTstStation.setBusinessUnit(req.getBusinessUnit());
                 gtTstStation.setWhoModified(whoModified);
+                gtTstStation.setDateModified(dateModified);
                 gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
                 //         gtMasterDAO.saveOrUpdate(gtMaster, false);
 
-            }
-            PropertyHelper.copyProperties(req, response);
-            gtTstStationList.add(response);
+            }        
+            GtTstStationRequestDTO gtTstStationRequest =  new GtTstStationRequestDTO();
+            gtTstStationRequest.setToolNum(toolNum);
+            gtTstStationRequest.setBusinessUnit(req.getBusinessUnit());
+            GtTstStationResponseListDTO gtTstStationResponseList = getGtTstStation(gtTstStationRequest);
+            responseList.setGtTstStationList(gtTstStationResponseList.getGtTstStationList());
         }
-
-        responseList.setGtTstStationList(gtTstStationList);
         return responseList;
-
     }
 
     public GtStdUsedResponeListDTO getGtStdUsed(GtStdUsedRequestDTO req) {
@@ -4871,6 +4872,7 @@ public class CommonCodeMaintService {
                 sequenceOnlyTables.put("G_NOTIFICATION", "G_NOTIFICATION_SEQ");
                 sequenceOnlyTables.put("G_TRANSACT_LOG", "G_TRANSACT_LOG_SEQ");
                 sequenceOnlyTables.put("NC_CUSTOM_DATA", "NC_CUSTOM_DATA_SEQ");
+                sequenceOnlyTables.put("CH_CUSTOM_DATA", "CH_CUSTOM_DATA_SEQ");
                 sequenceOnlyTables.put("SN_CUSTOM_DATA", "SN_CUSTOM_DATA_SEQ");
                 sequenceOnlyTables.put("SPC_CRITERIA_EXT", "SPC_CRITERIA_EXT_SEQ"); 
                 sequenceOnlyTables.put("SPC_CRITERIA_EXT_HIST", "SPC_CRITERIA_EXT_HIST_SEQ"); 

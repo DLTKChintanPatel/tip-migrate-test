@@ -1,4 +1,4 @@
-// LINT_TAG A9443635DA06D947935DFF41E7538530318EA25DE031FF407CBF9A9A94239DC9
+// LINT_TAG 5DEA61E64E21179D8B8F98710BB8F42158A8D4289CF442558A9879D6A44AF29
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,7 @@ public class CustomElementDTO extends BaseDTO{
     private String appliesToNc;
     private String appliesToRi;
     private String appliesToIp;
+    private String appliesToCh;
 
     public long getElementId() {
         return elementId;
@@ -172,9 +173,17 @@ public class CustomElementDTO extends BaseDTO{
         this.appliesToIp = appliesToIp;
     } 
 
+    public String getAppliesToCh() {
+        return appliesToCh;
+    }
+
+    public void setAppliesToCh(String appliesToCh) {
+        this.appliesToCh = appliesToCh;
+    }
+
     @Override
     public String toString() {
-        return "CustomElementDTO{" + "elementId=" + elementId + ", GUiElementsPk=" + GUiElementsPk + ", label=" + label + ", elementType=" + elementType + ", attributes=" + attributes + ", mruCapable=" + mruCapable + ", isRequired=" + isRequired + ", screenName=" + screenName + ", groupName=" + groupName + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", revision=" + revision + ", businessUnit=" + businessUnit + ", appliesToOperation=" + appliesToOperation + ", appliesToNc=" + appliesToNc + ", appliesToRi=" + appliesToRi + ", appliesToIp=" + appliesToIp + '}';
+        return "CustomElementDTO{" + "elementId=" + elementId + ", GUiElementsPk=" + GUiElementsPk + ", label=" + label + ", elementType=" + elementType + ", attributes=" + attributes + ", mruCapable=" + mruCapable + ", isRequired=" + isRequired + ", screenName=" + screenName + ", groupName=" + groupName + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", revision=" + revision + ", businessUnit=" + businessUnit + ", appliesToOperation=" + appliesToOperation + ", appliesToNc=" + appliesToNc + ", appliesToRi=" + appliesToRi + ", appliesToIp=" + appliesToIp + ", appliesToCh=" + appliesToCh +'}';
     }
     
     

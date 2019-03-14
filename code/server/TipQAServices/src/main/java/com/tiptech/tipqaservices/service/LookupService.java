@@ -911,20 +911,22 @@ public class LookupService {
         }
         
         List<GOperation> operations = operationDAO.getOperationCodes(opRequest, businessUnits);
-        
-        if(req.getAppliesTo().get(0).equals("APPLIES_TO_SN")){
-            SnPwadmin snPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SnPwadmin.class);
-            if(snPwadmin.getAllowLimitOpcodeConfigs().equals("F") ){
-                List<GOperation> filteredList = new ArrayList<>();
-                for(GOperation opRecord:  operations){
-                    if(opRecord.getLimitConfigAccess().equals("F") ){
-                        filteredList.add(opRecord);
-                    } 
+        if(req.getAppliesTo() != null && !req.getAppliesTo().isEmpty()){
+            if(req.getAppliesTo().get(0).equals("APPLIES_TO_SN")){
+                SnPwadmin snPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SnPwadmin.class);
+                if(snPwadmin.getAllowLimitOpcodeConfigs().equals("F") ){
+                    List<GOperation> filteredList = new ArrayList<>();
+                    for(GOperation opRecord:  operations){
+                        if(opRecord.getLimitConfigAccess().equals("F") ){
+                            filteredList.add(opRecord);
+                        } 
+                    }
+                    response.setOperationList(filteredList);
+                    return response;
                 }
-                response.setOperationList(filteredList);
-                return response;
             }
         }
+        
         response.setOperationList(operations);
 
         return response;

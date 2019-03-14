@@ -1,4 +1,4 @@
-// LINT_TAG 8B0A7D818FB23C1E85B5B9B3E9DDEE539F6E8AEE15E5478A94E488FB14D6D99
+// LINT_TAG 1B60604E0E65887A76EA42605E730D2EC6E9F3185E567BFA2CF94A884D747952
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,8 @@ import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAssetNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionInByEmployeeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionInFromCustomerDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInFromSupplierDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInFromTransferDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -838,6 +840,7 @@ public class GtMasterDAO extends BaseDAO {
             sql.append("        GT_MASTER.GTYPE, ");
             sql.append("        GT_MASTER.FREQUENCY, ");
             sql.append("        GT_MASTER.FREQUENCY_TYPE, ");
+            sql.append("        GT_MASTER.CAL_INT_OR_EXT, ");
             sql.append("        GT_VEND_USE.GT_VEND_USE_PK, ");
             sql.append("        (SELECT Count(*) ");
             sql.append("         FROM   GT_PREVENT_MAINTENANCE ");
@@ -1011,6 +1014,7 @@ public class GtMasterDAO extends BaseDAO {
             sql.append(" AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, \n");
             sql.append(" AC_IDS_BUM.DEPT_NUM, AC_IDS_BUM.WORK_SHIFT, \n");
             sql.append(" G_ITEM_MASTER.PART_DESC, \n");
+            sql.append(" GT_MASTER.LOCATION, \n");
             sql.append(" (SELECT Count(*) FROM   GT_PREVENT_MAINTENANCE \n");
             sql.append(" WHERE  TOOL_NUM = GT_MASTER.TOOL_NUM \n");
             sql.append(" AND PM_TYPE = 'Interval' \n");
@@ -1063,5 +1067,194 @@ public class GtMasterDAO extends BaseDAO {
         } while(!parentToolNumList.isEmpty());
         
         return response;
+    }
+    
+    public List<GtTransactionInByEmployeeRequestDTO> getTransactionInByEmployeeList(List<String> toolNumList, 
+            String businessUnit, List<String> businessUnitList, String gtype, String stockRoom){
+        List<GtTransactionInByEmployeeRequestDTO> response = new ArrayList<>();
+        List<String> allToolNumList = new ArrayList<>();
+        List<String> parentToolNumList = new ArrayList<>();
+        boolean firstLoop = true;
+        do{
+          StringBuilder sql = new StringBuilder(3000);
+          sql.append(" SELECT GT_MASTER.TOOL_NUM, ");
+          sql.append("        GT_MASTER.TOOL_NUM_DESC, ");
+          sql.append("        GT_MASTER.TEST_STATION_NUM, ");
+          sql.append("        GT_MASTER.CAL_DUE_DATE, ");
+          sql.append("        GT_MASTER.DUE_DATE, ");
+          sql.append("        GT_MASTER.PART_NUMBER, ");
+          sql.append("        GT_MASTER.PART_REVISION, ");
+          sql.append("        GT_MASTER.UNIT_OF_MEASURE, ");
+          sql.append("        GT_MASTER.RECALC_CAL_DUE, ");
+          sql.append("        GT_MASTER.GT_STATUS_CODE, ");
+          sql.append("        GT_MASTER.TOOL_CRITICALITY_CODE, ");
+          sql.append("        GT_MASTER.PRIORITY, ");
+          sql.append("        GT_MASTER.LOCATION, ");
+          sql.append("        GT_MASTER.STOCK_ROOM, ");
+          sql.append("        GT_MASTER.GTYPE, ");
+          sql.append("        GT_MASTER.FREQUENCY, ");
+          sql.append("        GT_MASTER.FREQUENCY_TYPE, ");
+          sql.append("        GT_TOOL_USE.OUT_DATE, ");
+          sql.append("        GT_TOOL_USE.WORK_ORDER, ");
+          sql.append("        GT_TOOL_USE.PROJECT, ");
+          sql.append("        GT_TOOL_USE.OUT_EMPLOYEE, ");
+          sql.append("        GT_TOOL_USE.OUT_LOCATION, ");
+          sql.append("        GT_TOOL_USE.OUT_STOCK_ROOM, ");
+          sql.append("        GT_TOOL_USE.IN_LOCATION, ");
+          sql.append("        GT_TOOL_USE.OUT_QTY, ");
+          sql.append("        GT_TOOL_USE.ISSUED_TO_LOCATION, ");
+          sql.append("        GT_MASTER.LOCATION_CODE, ");
+          sql.append("        G_ITEM_MASTER.PART_DESC, ");
+          sql.append("        GT_MASTER.GT_MASTER_PK, ");
+          sql.append("        GT_TOOL_USE.GT_TOOL_USE_PK, ");
+          sql.append("        AC_IDS.FIRSTNAME, ");
+          sql.append("        AC_IDS.LASTNAME, ");
+          sql.append("        AC_IDS_BUM.DEPT_NUM, ");
+          sql.append("        (SELECT Count(*) ");
+          sql.append("         FROM   GT_PREVENT_MAINTENANCE ");
+          sql.append("         WHERE  TOOL_NUM = GT_MASTER.TOOL_NUM ");
+          sql.append("                AND PM_TYPE = 'Interval' ");
+          sql.append("                AND BUSINESS_UNIT = :businessUnit ) AS INTERVAL_COUNT, ");
+          sql.append("        GT_MASTER.BUSINESS_UNIT "); 
+          sql.append(" FROM   GT_MASTER ");
+          sql.append("        LEFT JOIN GT_TOOL_USE ");
+          sql.append("              ON ( GT_MASTER.TOOL_NUM = GT_TOOL_USE.TOOL_NUM )");
+          sql.append("                  AND ( GT_MASTER.BUSINESS_UNIT = GT_TOOL_USE.BUSINESS_UNIT )");
+          sql.append("        LEFT JOIN G_ITEM_MASTER ");
+          sql.append("              ON ( GT_MASTER.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
+          sql.append("                  AND G_ITEM_MASTER.BUSINESS_UNIT IN :businessUnitList ) ");
+          sql.append("        LEFT JOIN AC_IDS ");
+          sql.append("              ON ( AC_IDS.LOGINID = GT_TOOL_USE.OUT_EMPLOYEE ) ");
+          sql.append("        LEFT JOIN AC_IDS_BUM ");
+          sql.append("              ON ( AC_IDS_BUM.LOGINID = GT_TOOL_USE.OUT_EMPLOYEE ");
+          sql.append("                  AND AC_IDS_BUM.BUSINESS_UNIT = :businessUnit ) ");
+          sql.append(" WHERE  ( GT_TOOL_USE.GTYPE = :gtype ) ");
+          sql.append("        AND ( GT_TOOL_USE.OUT_STOCK_ROOM = :stockRoom ) ");
+          sql.append("        AND GT_TOOL_USE.BUSINESS_UNIT = :businessUnit ");
+          sql.append("        AND ( GT_TOOL_USE.TOOL_NUM_STATUS = 'O' ) ");
+          sql.append("        AND GT_MASTER.R_STATUS = 'A' ");
+          sql.append("        AND GT_MASTER.GT_STATUS_CODE = 'OE' ");
+          if(firstLoop){
+              sql.append(" AND GT_MASTER.TOOL_NUM IN :toolNumList ");
+          } else{
+              sql.append(" AND GT_MASTER.TEST_STATION_NUM IN :parentToolNumList ");
+              sql.append(" AND GT_MASTER.TOOL_NUM NOT IN :allToolNumList ");
+          }
+          Session session = sessionFactory.getCurrentSession();
+          NativeQuery query = session.createNativeQuery(sql.toString());
+          query.setParameter("gtype", gtype);
+          query.setParameter("businessUnit", businessUnit);
+          query.setParameter("stockRoom", stockRoom);
+          query.setParameterList("businessUnitList", businessUnitList);
+          if(firstLoop){
+              query.setParameterList("toolNumList", toolNumList);
+          } else{
+              query.setParameterList("parentToolNumList", parentToolNumList);
+              query.setParameterList("allToolNumList", allToolNumList);
+          }
+          firstLoop = false;
+          List<Object[]> queryList = query.list();
+          parentToolNumList.clear();
+          queryList.forEach((element) -> {
+              GtTransactionInByEmployeeRequestDTO record = new GtTransactionInByEmployeeRequestDTO(element);
+              response.add(record);
+              allToolNumList.add(record.getToolNum());
+              parentToolNumList.add(record.getToolNum());
+          });
+        } while(!parentToolNumList.isEmpty());
+        return response;
+    }
+    
+    public List<GtTransactionInFromCustomerDTO> getTransactionInFromCustomerList(List<String> toolNumList, 
+            String businessUnit, List<String> businessUnitList, String gtype, String stockRoom){
+        List<GtTransactionInFromCustomerDTO> response = new ArrayList<>();
+        List<String> allToolNumList = new ArrayList<>();
+        List<String> parentToolNumList = new ArrayList<>();
+        boolean firstLoop = true;
+        do{
+          StringBuilder sql = new StringBuilder(3000);
+          sql.append(" SELECT GT_MASTER.TOOL_NUM, ");
+          sql.append("        GT_MASTER.TEST_STATION_NUM, ");
+          sql.append("        GT_MASTER.TOOL_NUM_DESC, ");
+          sql.append("        GT_MASTER.PART_NUMBER, ");
+          sql.append("        G_ITEM_MASTER.PART_DESC, ");
+          sql.append("        GT_MASTER.PART_REVISION, ");
+          sql.append("        GT_MASTER.TRANS_OUT_DISPLAY_MESSAGE, ");
+          sql.append("        GT_MASTER.GT_STATUS_CODE, ");
+          sql.append("        GT_MASTER.STATUS_CODE_DATE, ");
+          sql.append("        GT_MASTER.RECALC_CAL_STATUS_DATE, ");
+          sql.append("        G_CUSTOMER.CUSTOMER_NAME, ");
+          sql.append("        GT_CUST_TRANS.IN_STOCK_ROOM, ");
+          sql.append("        GT_MASTER.STORED_UID, ");
+          sql.append("        GT_MASTER.CONCATENATED_UID, ");
+          sql.append("        GT_CUST_TRANS.CUSTOMER_NUMBER, ");
+          sql.append("        GT_MASTER.OWNING_CONTRACT, ");
+          sql.append("        GT_CUST_TRANS.PROGRAM_CODE, ");
+          sql.append("        GT_CUST_TRANS.RECEIVING_DOCUMENT, ");
+          sql.append("        GT_MASTER.CONTRACT_AUTH_DOC, ");
+          sql.append("        GT_MASTER.LOCATION, ");
+          sql.append("        GT_MASTER.CONTRACT_AUTH_DATE, ");
+          sql.append("        GT_MASTER.CONTRACT_POST_DATE, ");
+          sql.append("        GT_MASTER.CAL_DUE_DATE, ");
+          sql.append("        GT_MASTER.GT_MASTER_PK, ");
+          sql.append("        GT_MASTER.STOCK_ROOM, ");
+          sql.append("        GT_MASTER.GTYPE, ");
+          sql.append("        GT_MASTER.FREQUENCY, ");
+          sql.append("        GT_MASTER.FREQUENCY_TYPE, ");
+          sql.append("        GT_CUST_TRANS.GT_CUST_TRANS_PK, ");
+          sql.append("        (SELECT Count(*) ");
+          sql.append("         FROM   GT_PREVENT_MAINTENANCE ");
+          sql.append("         WHERE  TOOL_NUM = GT_MASTER.TOOL_NUM ");
+          sql.append("                AND PM_TYPE = 'Interval' ");
+          sql.append("                AND BUSINESS_UNIT = :businessUnit ) AS INTERVAL_COUNT, ");
+          sql.append("        GT_MASTER.BUSINESS_UNIT ");
+          sql.append(" FROM   GT_MASTER ");
+          sql.append("        LEFT JOIN GT_CUST_TRANS ");
+          sql.append("              ON ( GT_MASTER.TOOL_NUM = GT_CUST_TRANS.TOOL_NUM ) ");
+          sql.append("                  AND ( GT_MASTER.BUSINESS_UNIT = GT_CUST_TRANS.BUSINESS_UNIT ) ");
+          sql.append("        LEFT JOIN G_ITEM_MASTER ");
+          sql.append("              ON ( GT_MASTER.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
+          sql.append("                  AND G_ITEM_MASTER.BUSINESS_UNIT IN :businessUnitList ) ");
+          sql.append("        LEFT JOIN G_CUSTOMER ");
+          sql.append("              ON ( G_CUSTOMER.CUSTOMER_NUMBER = GT_CUST_TRANS.CUSTOMER_NUMBER ");
+          sql.append("                  AND G_CUSTOMER.BUSINESS_UNIT IN :businessUnitList ) ");
+          sql.append(" WHERE ( GT_CUST_TRANS.GTYPE = :gtype ) ");
+          sql.append("       AND ( GT_CUST_TRANS.OUT_STOCK_ROOM = :stockRoom ) ");
+          sql.append("       AND ( GT_CUST_TRANS.BUSINESS_UNIT = :businessUnit ) ");
+          sql.append("       AND ( GT_CUST_TRANS.TOOL_NUM_STATUS = 'O' ) ");
+          sql.append("       AND ( GT_MASTER.R_STATUS = 'A' ) ");
+          sql.append("       AND ( GT_MASTER.GT_STATUS_CODE = 'OC' ) ");
+          if (firstLoop) {
+            sql.append(" AND GT_MASTER.TOOL_NUM IN :toolNumList ");
+          } else {
+            sql.append(" AND GT_MASTER.TEST_STATION_NUM IN :parentToolNumList ");
+            sql.append(" AND GT_MASTER.TOOL_NUM NOT IN :allToolNumList ");
+          } 
+          Session session = sessionFactory.getCurrentSession();
+          NativeQuery query = session.createNativeQuery(sql.toString());
+          query.setParameter("gtype", gtype);
+          query.setParameter("businessUnit", businessUnit);
+          query.setParameter("stockRoom", stockRoom);
+          query.setParameterList("businessUnitList", businessUnitList);
+          if (firstLoop) {
+              query.setParameterList("toolNumList", toolNumList);
+          } else {
+              query.setParameterList("parentToolNumList", parentToolNumList);
+              query.setParameterList("allToolNumList", allToolNumList);
+          }
+          firstLoop = false;
+          List<Object[]> queryList = query.list();
+          parentToolNumList.clear();
+          queryList.forEach((element) -> {
+              GtTransactionInFromCustomerDTO record = new GtTransactionInFromCustomerDTO(element);
+              response.add(record);
+              allToolNumList.add(record.getToolNum());
+              parentToolNumList.add(record.getToolNum());
+          });
+          
+        } while(!parentToolNumList.isEmpty());
+        
+        return response;
+        
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 3C39D1A256B6A83CA0F9FB7EC57E1A05119D97DFD70DD4B6E685D89F20E4A499
+// LINT_TAG CDBE2BF1118638EFA5686E20016DE5A3A6BA91502DF891C2E6E6B48431A51CB7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -303,7 +303,7 @@ public class OperationDAO extends BaseDAO {
         
         if(!operations.isEmpty() && (!StringHelper.isNullorEmpty(request.getSegmentName()) || !StringHelper.isNullorEmpty(request.getSegmentType()))){
             //Find pk of all elements which are matched with query criteria
-            List<GUiElements> customElements = customElementDao.findCustomElements(session, request.getSegmentName(), request.getSegmentType(), request.getBusinessUnit(), "T", "F", "F","F");
+            List<GUiElements> customElements = customElementDao.findCustomElements(session, request.getSegmentName(), request.getSegmentType(), request.getBusinessUnit(), "T", "F", "F","F", "F");
             List<Long> elementsList = customElements.stream().map(GUiElements::getGUiElementsPk).collect(Collectors.toList());
             List<Long> operationElements = new ArrayList<>();
             Set<Long> operationToKeep = new  HashSet<>();

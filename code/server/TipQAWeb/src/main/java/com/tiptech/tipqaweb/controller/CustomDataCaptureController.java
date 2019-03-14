@@ -1,4 +1,4 @@
-// LINT_TAG 3B78CD26CD8BE89AA2C4E4662EDD1875157FE8286DCC6458C4D8F25EE0564466
+// LINT_TAG 1AAE142488879F821FEFAF3BDADC223651FDBA9210B2208C30BD815CA1C883D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,9 @@
 
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqaservices.dto.ChCustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.ChCustomDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.ChCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementActivationRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementActivationResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementAuditTrailRequestDTO;
@@ -144,6 +147,36 @@ public class CustomDataCaptureController {
         try {
             if(request != null && request.validate()){
                 response = customDataCaptureService.saveNcCustomData(request);
+            }
+        } catch (Throwable e) {
+            response = new CustomElementSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ch/dataCapture/getSavedData", method = RequestMethod.PUT)
+    public @ResponseBody ChCustomDataGetResponseDTO getSavedCustomElementDataForCh(@RequestBody ChCustomDataGetRequestDTO request) {
+        ChCustomDataGetResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getChCustomElementsData(request);
+            }
+        } catch (Exception e) {
+            response = new ChCustomDataGetResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ch/dataCapture/saveData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForCh(@RequestBody ChCustomDataSaveRequestDTO request) {
+        CustomElementSaveResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.saveChCustomData(request);
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();

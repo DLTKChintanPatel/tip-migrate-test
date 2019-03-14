@@ -1,4 +1,4 @@
-// LINT_TAG 2EE0942DB25CCEBC51D3170430477AD17FB1E8E05F47A68D6B6E3D929B6A01DB
+// LINT_TAG 8A046E6CDC02D658A629FDE8F0794A5A1D5E2AE3FEB48455E4B2DDDDEFEC7EB7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
@@ -9,6 +9,15 @@ import com.tiptech.tipqadatamodel.domain.CaTaskPlanHist;
 import com.tiptech.tipqadatamodel.domain.CalineCaCoHist;
 import com.tiptech.tipqadatamodel.domain.CalineClsHist;
 import com.tiptech.tipqadatamodel.domain.CalineDHist;
+import com.tiptech.tipqadatamodel.domain.ChCcaAudit;
+import com.tiptech.tipqadatamodel.domain.ChClosureAudit;
+import com.tiptech.tipqadatamodel.domain.ChComplaintAudit;
+import com.tiptech.tipqadatamodel.domain.ChComplaintStdAudit;
+import com.tiptech.tipqadatamodel.domain.ChEvaluationAudit;
+import com.tiptech.tipqadatamodel.domain.ChEvaluationStdAudit;
+import com.tiptech.tipqadatamodel.domain.ChIdentificationAudit;
+import com.tiptech.tipqadatamodel.domain.ChProductAudit;
+import com.tiptech.tipqadatamodel.domain.ChProductStdAudit;
 import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.DmChildDocsHist;
 import com.tiptech.tipqadatamodel.domain.GtTstStationHst;
@@ -102,6 +111,27 @@ public class AuditTrailService {
         addMemoAttach(NclineClsHist.class.getSimpleName(), "CLOSURE_COMMENTS", "closeMtsn", "attachmentGrp");
         ncHistTables.put(NcHoldRelHist.class, "ncsn");
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.NC.toString(), ncHistTables);
+        
+        //Nonconformance audit trail config
+        Map chHistTable = new LinkedHashMap();
+        chHistTable.put(ChIdentificationAudit.class, "chsn");
+        addMemoAttach(ChIdentificationAudit.class.getSimpleName(), "COMMENTS", "approvalMtsn", "attachGrpAppr");
+        chHistTable.put(ChProductAudit.class, "chsn");  
+        addMemoAttach(ChProductAudit.class.getSimpleName(), "COMMENTS", "productMtsn", "attachmentGrp");
+        chHistTable.put(ChProductStdAudit.class, "chsn");
+        chHistTable.put(ChComplaintAudit.class, "chsn");  
+        addMemoAttach(ChComplaintAudit.class.getSimpleName(), "EVENT_PROBLEM_DESCRIPTION", "eventProbMtsn", "attachmentGrp");
+        chHistTable.put(ChComplaintStdAudit.class, "chsn");
+        chHistTable.put(ChEvaluationAudit.class, "chsn");
+        addMemoAttach(ChEvaluationAudit.class.getSimpleName(), "COMMENTS", "evaluationMtsn", "attachmentGrp");
+        chHistTable.put(ChEvaluationStdAudit.class, "chsn");
+        chHistTable.put(ChCcaAudit.class, "chsn");
+        addMemoAttach(ChCcaAudit.class.getSimpleName(), "CAUSE_DESCRIPTION", "causeMtsn", "attachGrpCause");
+        addMemoAttach(ChCcaAudit.class.getSimpleName(), "CORRECTIVE_ACTION_DESCRIPTION", "correctMtsn", "attachGrpCorr");
+        addMemoAttach(ChCcaAudit.class.getSimpleName(), "PREVENTIVE_ACTION_DESCRIPTION", "preventMtsn", "attachGrpPrev");
+        chHistTable.put(ChClosureAudit.class, "chsn");
+        addMemoAttach(ChClosureAudit.class.getSimpleName(), "CLS_COMMENTS", "closeMtsn", "attachmentGrp");
+        auditTrailTableByModule.put(EnumTypes.MODULE_NAME.CH.toString(), chHistTable);
 
         //AM audit trail config
         Map amHistTables = new LinkedHashMap();

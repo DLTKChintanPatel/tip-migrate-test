@@ -42,6 +42,7 @@ public class GtTstStationRequestDTO extends BaseDTO {
     private String modelNum;
     private String rangeNum;
     private boolean isNew;
+    private boolean isDeleted;
 
     /**
      * @return the toolNum
@@ -338,6 +339,13 @@ public class GtTstStationRequestDTO extends BaseDTO {
     public void setGtMasterPk(long gtMasterPk) {
         this.gtMasterPk = gtMasterPk;
     }
-    
+
+    public boolean isIsDeleted() {
+        return isDeleted;
+    }
+
+    public void setIsDeleted(boolean isDeleted) {
+        this.isDeleted = isDeleted;
+    }
     
 }

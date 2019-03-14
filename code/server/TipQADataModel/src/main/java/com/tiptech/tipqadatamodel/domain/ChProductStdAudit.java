@@ -1,8 +1,12 @@
-// LINT_TAG 759171A0F26912E1D19DFB9269988B65D991B0B4A9EF3D08EF5C49B6A53101BE
+// LINT_TAG 225D129FE75CFCA791254EA4AC60048EAC103E134931B52241C726D57F307616
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -24,6 +28,8 @@ public class ChProductStdAudit  extends DomainBase {
      private String invoiceDocNumber;
      private String customerQarNumber;
      private String whoModified;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private long revision;
      private String chLetter;
