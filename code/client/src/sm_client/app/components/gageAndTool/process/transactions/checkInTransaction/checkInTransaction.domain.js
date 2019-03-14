@@ -1,10 +1,12 @@
-// LINT_TAG CDBD9B8BC2E61A897BB7BBDFCBFC7DAAF19139AE185CB9E942B400D83C613F71
+// LINT_TAG DD43AFED4B7FF7FB62E7F330EFFD051C2E0E91DDBDE577EBC35B35F2832B526B
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
 class CheckInTransactionDomain {
-    constructor () {
+    constructor() {
+        this.screenName = "";
+        this.statusList = [];
         this.clear();
     }
 
@@ -19,6 +21,9 @@ class CheckInTransactionDomain {
         this.requestingEmployee = {};
         this.invalidHeader = true;
         this.currentUserData = {};
+        this.transactionTreeData = [];
+        this.originalTreeListData = [];
+        this.selectedRows = [];
         this.header = {};
     }
 

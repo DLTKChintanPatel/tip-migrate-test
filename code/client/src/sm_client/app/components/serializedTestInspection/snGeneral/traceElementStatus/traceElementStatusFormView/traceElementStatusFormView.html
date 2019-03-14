@@ -1,0 +1,305 @@
+<div id="formViewScreen" class=" white-bk" style="padding:20px">
+    <div class="row margin-btn-rows">   
+        <div class="col-md-7 col-sm-12">
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].SERIAL_NUMBER}}</label>
+                </div>
+                <div class="col-md-7 col-sm-6">
+                    <input type="text" ng-model="vm.domain.selectedListRow.serialnum" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly() || vm.domain.selectedListRow.snTransCurrPk > 0">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].PART_NUMBER}}</label>
+                </div>
+                <div class="col-md-7 col-sm-6 has-feedback">
+                    <input type="text" ng-model="vm.domain.selectedListRow.partNumber" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly() || vm.domain.selectedListRow.snTransCurrPk > 0"><span ng-click="!vm.isTraceElementStatusViewOnly() && vm.openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right"> {{ vm.vari[0].WORK_ORDER}}</label>
+                </div>
+                <div class="col-md-7 col-sm-6 has-feedback">
+                    <input type="text" ng-model="vm.domain.selectedListRow.workOrder" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()"><span ng-click="!vm.isTraceElementStatusViewOnly() && vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-offset-4 col-md-8 col-sm-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ITEM_TYPE}}">{{vm.vari[0].ITEM_TYPE}}</legend>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-4">
+                                <input type="radio" ng-model="vm.domain.selectedListRow.itemType" value="E"  ng-disabled="true"> <label>{{vm.vari[0].ENGINEERING}} </label> 
+                            </div>
+                            <div class="col-md-4">
+                                <input type="radio" ng-model="vm.domain.selectedListRow.itemType" value="M"  ng-disabled="true"><label>{{vm.vari[0].MANUFACTURING}} </label> 
+                            </div>
+                            <div class="col-md-4">
+                                <input type="radio" ng-model="vm.domain.selectedListRow.itemType" value="P"  ng-disabled="true"><label>{{vm.vari[0].PHANTOM}} </label> 
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].PART_REVISION}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <input type="text" ng-model="vm.domain.selectedListRow.partRevision" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].LAST_OPERATION}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6 has-feedback">
+                    <input type="text" ng-model="vm.domain.selectedListRow.lastOperation" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()"><span ng-click="!vm.isTraceElementStatusViewOnly() && vm.openOperationFindFormModal('LO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].OPERATION_CODE_REVISION}}</label>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <input type="number" ng-model="vm.domain.selectedListRow.opcodeRevision" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].STEP_ORDER}}</label>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <input type="number" ng-model="vm.domain.selectedListRow.stepOrder" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].SUB_STEP_ORDER}}</label>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <input type="number" ng-model="vm.domain.selectedListRow.stepOrderSub" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-offset-4 col-md-8 col-sm-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OPERATION_CONTROL}}">{{vm.vari[0].OPERATION_CONTROL}}</legend>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-4">
+                                <label>{{vm.vari[0].INSPECTION}} </label> <input type="checkbox" ng-model="vm.domain.selectedListRow.opControlInspection" ng-true-value="'T'" ng-false-true="'F'"  ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                            </div>
+                            <div class="col-md-4">
+                                <label>{{vm.vari[0].MANUFACTURING}} </label> <input type="checkbox" ng-model="vm.domain.selectedListRow.opControlManufacturing" ng-true-value="'T'" ng-false-true="'F'"  ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                            </div>
+                            <div class="col-md-4">
+                                <label>{{vm.vari[0].OSP}} </label> <input type="checkbox" ng-model="vm.domain.selectedListRow.opControlOsp" ng-true-value="'T'" ng-false-true="'F'"  ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+        </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].PASS_OR_FAIL}}</label>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <input type="text" ng-model="vm.domain.selectedListRow.passFail" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].NEXT_OPERATION}}</label>
+                </div>
+                <div class="col-md-7 col-sm-6 has-feedback">
+                    <input type="text" ng-model="vm.domain.selectedListRow.nextOperation" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()"><span ng-click="!vm.isTraceElementStatusViewOnly() && vm.openOperationFindFormModal('NO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].NEXT_OPERATION_STEP_ORDER}}</label>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <input type="number" ng-model="vm.domain.selectedListRow.nextOperationStepOrder" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}</label>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <input type="number" ng-model="vm.domain.selectedListRow.nextOperationStepOrderSub" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].FACTORY_CODE}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6 has-feedback">
+                    <input type="text" ng-model="vm.domain.selectedListRow.factoryCode" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()"><span ng-click="!vm.isTraceElementStatusViewOnly() && vm.openFactoryFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].LOCATION_CODE}}</label>
+                </div>
+                <div class="col-md-7 col-sm-6 has-feedback">
+                    <input type="text" ng-model="vm.domain.selectedListRow.locateCode" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()"><span ng-click="!vm.isTraceElementStatusViewOnly() && vm.openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].OPERATOR}}</label>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <input type="text" ng-model="vm.domain.selectedListRow.operator" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].DATE_OF_OPERATION}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <input type="date" ng-model="vm.domain.selectedListRow.opdatetime" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].NC_SEQUENCE_NUMBER}}</label>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <input type="number" ng-model="vm.domain.selectedListRow.ncsn" class="form-control" ng-change="vm.dataModified()" ng-disabled="true">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].WORK_CENTER}}</label>
+                </div>
+                <div class="col-md-7 col-sm-6 has-feedback">
+                    <input type="text" ng-model="vm.domain.selectedListRow.workCenter" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()"><span ng-click="!vm.isTraceElementStatusViewOnly() && vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].STORED_UID}}</label>
+                </div>
+                <div class="col-md-7 col-sm-6">
+                    <input type="text" ng-model="vm.domain.selectedListRow.storedUid" class="form-control" ng-change="vm.dataModified()" ng-disabled="true">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].CONCATENATED_UID}}</label>
+                </div>
+                <div class="col-md-7 col-sm-6">
+                    <input type="text" ng-model="vm.domain.selectedListRow.concatenatedUid" class="form-control" ng-change="vm.dataModified()" ng-disabled="true">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].UID_CONFIRMED_BY}}</label>
+                </div>
+                <div class="col-md-7 col-sm-6">
+                    <input type="text" ng-model="vm.domain.selectedListRow.whoUidConfirmed" class="form-control" ng-change="vm.dataModified()" ng-disabled="true">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].DATE_UID_CONFIRMED}}</label>
+                </div>
+                <div class="col-md-7 col-sm-6">
+                    <input type="date" ng-model="vm.domain.selectedListRow.dateUidConfirmedString" class="form-control" ng-change="vm.dataModified()"  ng-disabled="true">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].DATE_CODE}}</label>
+                </div>
+                <div class="col-md-7 col-sm-6">
+                    <input type="text" ng-model="vm.domain.selectedListRow.dateCode" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].LOT_CODE}}</label>
+                </div>
+                <div class="col-md-7 col-sm-6">
+                    <input type="text" ng-model="vm.domain.selectedListRow.lotCode" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right">{{ vm.vari[0].HEAT_CODE}}</label>
+                </div>
+                <div class="col-md-7 col-sm-6">
+                    <input type="text" ng-model="vm.domain.selectedListRow.heatCode" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">   
+                <div class="col-md-4 col-sm-6">
+                    <label style="float:right"> {{ vm.vari[0].TRACE_CODE}}</label>
+                </div>
+                <div class="col-md-7 col-sm-6">
+                    <input type="text" ng-model="vm.domain.selectedListRow.traceCode" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</legend>
+                <div class="row margin-btn-rows">   
+                    <div class="col-md-offset-4 col-md-6 col-sm-12">
+                        <button class="btn btn-default" ng-click="vm.openAuditTrail()" ng-disabled="!vm.domain.selectedListRow.snTransCurrPk">{{ vm.vari[0].AUDIT_TRAIL }}</button>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">   
+                    <div class="col-md-4 col-sm-6">
+                        <label style="float:right">{{ vm.vari[0].REVISION}}</label>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <input type="text" ng-model="vm.domain.selectedListRow.revision" class="form-control"  ng-disabled="true">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">   
+                    <div class="col-md-4 col-sm-6">
+                        <label style="float:right">{{ vm.vari[0].REVISED_BY}}</label>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <input type="text" ng-model="vm.domain.selectedListRow.whoModified" class="form-control" ng-disabled="true">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">   
+                    <div class="col-md-4 col-sm-6">
+                        <label style="float:right">{{ vm.vari[0].DATE_REVISED}}</label>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <input type="text" ng-model="vm.domain.selectedListRow.dateModifiedString" class="form-control" ng-disabled="true">
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>
+
+<tippartnumberfindform lang='vm.vari[0]' pagescope='vm'></tippartnumberfindform>
+<tipoperationfindform lang='vm.vari[0]' pagescope='vm'></tipoperationfindform>
+<tipworkorderfindform lang='vm.vari[0]' pagescope='vm'></tipworkorderfindform>
+<tipfactoryfindform lang='vm.vari[0]' pagescope='vm'></tipfactoryfindform>
+<tiplocationfindform lang='vm.vari[0]' pagescope='vm'></tiplocationfindform>
+<tipworkcenterfind lang='vm.vari[0]' pagescope='vm'></tipworkcenterfind>
+
+<!-- Warning Modal -->
+<div class="modal fade" id="traceElementStatusFormViewWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

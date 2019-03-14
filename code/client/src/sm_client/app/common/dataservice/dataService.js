@@ -1,4 +1,4 @@
-// LINT_TAG 539EC7649DABF3DCC790482EAE06047C104A028518D5F6407D82B3B4345A432
+// LINT_TAG 52C31E8500A18124AA26CAC195FED5EB4A9C3F46F5265AE679B7763D9502123E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6760,12 +6760,41 @@ class DataService {
         return this.doPut('gt/getTransactionInFromSupplierList', params);
     }
 
+    getTransactionInFromTransferList(params) {
+        return this.doPut('gt/getTransactionInFromTransferList', params);
+    }
+
+    getTransactionInByEmployeeList(params) {
+        return this.doPut('gt/getTransactionInByEmployeeList', params);
+    }
+
+    getTransactionInFromCustomerList(params) {
+        return this.doPut('gt/getTransactionInFromCustomerList', params);
+    }
+
+    saveGtTransactionInFromSupplier(params) {
+        return this.doPut('gt/saveGtTransactionInFromSupplier', params);
+    }
+
     findAssetNumberList(params) {
         return this.doPut('find/getAssetNumberList', params);
     }
 
     getAssetStatusList(params) {
         return this.doPut('gt/getAssetStatusList', params);
+    }
+
+    // Trace Element Status
+    getTraceElementStatusQueryResult(params){
+        return this.doPut('sn/getTraceElementStatusQueryResult', params); 
+    }
+
+    updateDelTraceElementStatus(params){
+        return this.doPut('sn/updateDelTraceElementStatus', params); 
+    }
+
+    saveOrUpdateRecordToolUsages(params) {
+        return this.doPut('gt/saveOrUpdateRecordToolUsages', params);
     }
 
     static factory($q, $http, restService) {

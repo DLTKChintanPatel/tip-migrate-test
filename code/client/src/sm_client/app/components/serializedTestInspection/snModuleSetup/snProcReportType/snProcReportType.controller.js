@@ -1,7 +1,6 @@
 // LINT_TAG 215BD7804257B46A8115DEC6062917E5ADD8071123D51736E19E00BCBD68F12D
 'use strict';
 import $log from 'hlog';
-//import TrainingManagementController from '../../trainingManagement.controller';
 import ComponentController from '../../../components.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
@@ -23,22 +22,16 @@ class SnProcReportTypeController extends ComponentController {
             this.initLanguage( $timeout );
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
-            this.domain.viewOnly = false;
-        }else{
-            this.domain.viewOnly = true;
-        }
-
-        this.snProcReportTypeListGridContainer = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER;
-        this.snProcReportTypeListGenericName = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GENERIC_NAME;
-        this.snProcReportTypeList = [];
+        // this.snProcReportTypeListGridContainer = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER;
+        // this.snProcReportTypeListGenericName = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GENERIC_NAME;
+        // this.snProcReportTypeList = [];
         
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
             self.vari = self.dataService.returnLanguage();
         });
         $scope.$on('tip:logout', ( ) => {
-            $log.info("TmClassSchedulingController tip:logout");
+            $log.info("SnProcReportTypeController tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
@@ -218,6 +211,7 @@ class SnProcReportTypeController extends ComponentController {
         this.domain.saveDataDisable = true;
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
+        this.domain.dataChanged = false;
         this.domain.recordCreationInProcess = false;
         this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
         this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );

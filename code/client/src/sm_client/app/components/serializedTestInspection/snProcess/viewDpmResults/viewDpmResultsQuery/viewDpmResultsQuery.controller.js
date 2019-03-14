@@ -45,7 +45,7 @@ class ViewDpmResultsQueryController extends ViewDpmResultsController {
             this.initializeVariables();
         }
 
-        this.domain.setCurrentGridResults(this.domain.tmSkillLevelGridData);
+        this.domain.setCurrentGridResults(this.domain.viewDpmResultsGridData);
 
     }
 
@@ -83,7 +83,7 @@ class ViewDpmResultsQueryController extends ViewDpmResultsController {
         this.viewDpmResultsQueryService.getViewDpmResultsQueryResult(params).then(data =>{
             if(data.message){
                 this.warningMessage = data.message;
-                angular.element("#tmSkillLevelQueryWarningModal").modal("show")
+                angular.element("#warningMessViewDpmResultsQueryModal").modal("show")
             }
             else{
                 this.domain.clear();

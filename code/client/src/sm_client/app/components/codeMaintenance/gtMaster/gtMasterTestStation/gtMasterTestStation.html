@@ -1,7 +1,7 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <div dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-disabled="vm.isUseAsTestStation" ng-model="vm.useAsTestStation"></div><label>
+            <div dx-check-box="{value: false, onValueChanged: checkBoxToggled}" ng-disabled="vm.isUseAsTestStation" ng-model="vm.useAsTestStation"></div><label>
                 {{vm.vari[0].USE_AS_A_TEST_STATION}}</label>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
@@ -18,9 +18,9 @@
                 ng-click="vm.addTestStation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
             <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || !vm.useAsTestStation || vm.relationDataEdited == true"
                 ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.deleteTestStationData()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn" title="Save" ng-disabled="!vm.domain.saveDataDisable || vm.relationDataEdited == false"
+            <button class="btn" title="Save" ng-disabled="!vm.domain.saveDataDisable || vm.relationDataEdited == false || vm.disSaveCancleBtn()" 
                 ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.saveTestStation()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-disabled="!vm.domain.saveDataDisable || vm.relationDataEdited == false"
+            <button class="btn" title="Cancel" ng-disabled="!vm.domain.saveDataDisable || vm.relationDataEdited == false || vm.disSaveCancleBtn()"
                 ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.rowCancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
         </div>
     </div>

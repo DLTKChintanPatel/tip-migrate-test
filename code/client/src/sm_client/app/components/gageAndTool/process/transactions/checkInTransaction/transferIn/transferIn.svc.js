@@ -1,4 +1,4 @@
-// LINT_TAG 4CDAE10D0AA32C5D24F08B71287149054007B0D9F233B1D4098559E2C923BC47
+// LINT_TAG 4DBA851A7D083B085B0C3DFCD72349D2A670362488B5C57AED76B76E43A8DC7E
 'use strict';
 
 class TransferIn {
@@ -174,11 +174,6 @@ class TransferIn {
             },
         ];
         return columns;
-    }
-
-    getMockData() {
-        return [
-        ];
     }
 
     static factory(dataService) {

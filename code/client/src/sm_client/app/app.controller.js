@@ -1,4 +1,4 @@
-// LINT_TAG 8B87A4837A3B3C1D147C80AE94941F33549079F638849023D332421C4AD952DB
+// LINT_TAG 2D25025261A38D91CAB37943966D4E85F7F1ABEFA04F7A432F5BBC03B22C6649
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -105,6 +105,7 @@ class AppController extends ComponentController {
         this.isSelectFavoriteModalOpen = false;
 
         this.tipQaVersion = "";
+        this.tipQaBuildDate = "";
         this.userService = userService;
         this.loginId;
         this.password;
@@ -913,11 +914,12 @@ class AppController extends ComponentController {
     }
 
     openAboutModal() {
-        if (this.tipQaVersion) {
+        if (this.tipQaVersion && this.tipQaBuildDate) {
             angular.element("#aboutTipQA").modal("show");
         } else {
             this.dataService.getVersionInfo().then(data => {
                 this.tipQaVersion = data.data.buildNumber;
+                this.tipQaBuildDate = data.data.buildDate;
                 angular.element("#aboutTipQA").modal("show");
             });
         }
@@ -1863,6 +1865,12 @@ class AppController extends ComponentController {
                                         "name": lang.VIEW_DPM_RESULTS,
                                         "url": "app.viewdpmresults.viewdpmresultsquery",
                                         "accessType": this.userData.menuAccessMap.SNfrmViewDPMResults5 ? this.userData.menuAccessMap.SNfrmViewDPMResults5.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('SNfrmSNInternal5'),
+                                        "name": lang.INTERNAL_CUST_SERIAL_NUM_REL,
+                                        "url": "app.internalcustserialnumrel.internalcustserialnumrelquery",
+                                        "accessType": this.userData.menuAccessMap.SNfrmSNInternal5 ? this.userData.menuAccessMap.SNfrmSNInternal5.accessType : "N"
                                     }
                                 ]
                             }
@@ -1887,7 +1895,15 @@ class AppController extends ComponentController {
                                 ]
                             },
                             {
-                                "name": lang.GENERAL
+                                "name": lang.GENERAL,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('SNfrmSnItemStatus214'),
+                                        "name": lang.TRACEABLE_ELEMENT_STATUS, 
+                                        "url": "app.traceelementstatus.traceelementstatusquery",
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnItemStatus214 ? this.userData.menuAccessMap.SNfrmSnItemStatus214.accessType : "N"
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -2968,6 +2984,12 @@ class AppController extends ComponentController {
                                         "name": lang.ISSUE_TO_UPDATE,
                                         "url": "app.codemaintenance.issuetoupdate",// app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGtIssuedToUpdate233 ? this.userData.gtData.gtAccessMap.GTfrmGtIssuedToUpdate233.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPageForGt('GTfrmGtRecordToolUsage233'),
+                                        "name": lang.RECORD_TOOL_USAGE,
+                                        "url": "app.recordtoolusage",// app.gageandtool.gtprocess
+                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233 ? this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233.accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPageForGt('GTfrmTransferOutEmp233'),
