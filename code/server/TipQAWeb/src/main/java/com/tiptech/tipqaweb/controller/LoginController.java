@@ -1,4 +1,4 @@
-// LINT_TAG AF5F76926E55E9F628A5A11CE7733FD5B8845CDDD0F2739B3CE468065F1A692E
+// LINT_TAG 14B1510789F7CB69DFE1B10005BF0B4B38F2A04A92D52910581E223DA966D322
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
@@ -270,7 +270,7 @@ public class LoginController {
         UserLoginRequestDTO requestDTO = new UserLoginRequestDTO();
         boolean addTipInfoToAuth = false; 
         String applicationId = null;
-         Timestamp ts = null;
+        Timestamp ts = null;
         try {
             long startTime = System.currentTimeMillis();
             ts = new Timestamp(startTime);
