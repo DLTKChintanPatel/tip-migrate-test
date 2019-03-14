@@ -37,7 +37,6 @@ public class AccessControl extends ApplicationKeywords {
 	private static final String table_containerID = "Table Rows#xpath=//tipgrid";
 	private static final String table_process_FindForm = "Access Control Table#xpath=//div[@id='findSupplierQueryResult']";
 	private static final String table_CUBAuditTrail = "Current business unit Table#xpath=//div[@id='currentBusinessUnitAuditTrailListGridContainer']";
-
 	public AccessControl(BaseClass obj) {
 		super(obj);
 
@@ -2183,25 +2182,6 @@ public class AccessControl extends ApplicationKeywords {
 
 	}
 
-
-
-
-
-	
-
-	public void verifyMenuItemAccessTabPopupGroupName(String popupMessages) {
-		String popupMessage = "Popup Message#xpath=//div/label[contains(text(),'" + popupMessages + "')]";
-		WebElement MenuItemAccesspopup = findWebElement(popupMessage);
-		String popupMessageMenuItemAccess = MenuItemAccesspopup.getText().trim();
-		if (popupMessages.equals(popupMessageMenuItemAccess)) {
-
-			testStepPassed(popupMessages + " is Displayed");
-		} else {
-			testStepFailed(popupMessages + " is not Displayed");
-		}
-
-	}
-
 	public void verifyButtonisDisabled(String fieldLabel, String id) {
 		WebElement button = driver.findElement(By.xpath("//div[@id='" + id + "']//button[@title='" + fieldLabel + "']"));
 		
@@ -2645,8 +2625,8 @@ public class AccessControl extends ApplicationKeywords {
 		}
 	}
 		
-		public void verifyCheckboxUnSelected(String popUpHeaderName, String checkboxValue) {
-			try {
+	public void verifyCheckboxUnSelected(String popUpHeaderName, String checkboxValue) {
+		try {
 				String checkbox ="Checking the checkbox #xpath=//h3[text()='"+popUpHeaderName+"']/parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@role='checkbox']";
 				if (isCheckBoxSelected(checkbox)) {
 					testStepFailed("Checkbox is selected");
@@ -2663,10 +2643,65 @@ public class AccessControl extends ApplicationKeywords {
 			}
 		
 
+		}
+	public void verifyMenuItemAccessTabPopupGroupName(String popupMessages) {
+		try {
+			
+		
+		String popupMessage = "Popup Message#xpath=//div/label[contains(text(),'" + popupMessages + "')]";
+		WebElement MenuItemAccesspopup = findWebElement(popupMessage);
+		String popupMessageMenuItemAccess = MenuItemAccesspopup.getText().trim();
+		if (popupMessages.equals(popupMessageMenuItemAccess)) {
+
+		testStepPassed(popupMessages + " is Displayed");
+			} else {
+				testStepFailed(popupMessages + " is not Displayed");
+			}
+
+		}
+	 catch (Exception e) {
+		testStepPassed("Group Name is not available");
+	}
+
 	}
 	
-	
+		
+	public void verifyAccessControlSetupFormisDisplayedInIP(String fieldLabel) {
+			String popup = "popup#xpath=//h3[contains(text(),'" + fieldLabel + "')]";
+			if (isElementDisplayed(popup)) {
+			testStepPassed(fieldLabel + " form is displayed");
+			} else {
+			testStepFailed(fieldLabel + " form is not displayed");
+			}
+		}
+
+		public void verifyMenuItemAccessTabPopupGroupNames(String popupMessages) {
+			String popupMessage = "Popup Message#xpath=//legend[text()='" + popupMessages + "']";
+			WebElement MenuItemAccesspopup = findWebElement(popupMessage);
+			String popupMessageMenuItemAccess = MenuItemAccesspopup.getText().trim();
+			if (popupMessages.equals(popupMessageMenuItemAccess)) {
+			testStepPassed(popupMessages + " is Displayed");
+			} else {
+			testStepFailed(popupMessages + " is not Displayed");
+			}
+		}
+			
+		public void clickOnCheckbox(String popUpHeaderName, String checkboxValue, String option) {
+			String checkBox = "Checkbox#xpath=//h3[text()='"+popUpHeaderName+"']/parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@aria-checked='"+option+"']";
+			try
+			{
+			if (isElementPresent(checkBox)) {
+			clickOn(checkBox);
+			} else {
+			testStepFailed("Already Checkbox is selected");
+			}
+		}
+			catch (Exception e) {
+				testStepFailed(e.getMessage());
+				}
+			}
+	}
+			
 	
 	
 
-}
