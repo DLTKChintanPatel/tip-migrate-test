@@ -1,4 +1,4 @@
-// LINT_TAG 1B50043FD37BD487AF7B60A0FB94DC968A789644AF17A1A7F518A3A0241378BF
+// LINT_TAG CF324C5270E18C15496F7B9AFFDFF8EBA6ECAC715B17186D06C7C40612AE78C3
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -21,7 +21,18 @@ public class GtTransactionInTransferInDTO {
     private Date calDueDate;
     private long inQty;
     private String commentInText;
-    
+
+    public GtTransactionInTransferInDTO() {
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
     public String getToolNum() {
         return toolNum;
     }
@@ -29,21 +40,13 @@ public class GtTransactionInTransferInDTO {
     public void setToolNum(String toolNum) {
         this.toolNum = toolNum;
     }
-    
+
     public String getInToolType() {
         return inToolType;
     }
 
     public void setInToolType(String inToolType) {
         this.inToolType = inToolType;
-    }
-    
-    public String getLocation() {
-        return location;
-    }
-
-    public void setLocation(String location) {
-        this.location = location;
     }
 
     public long getGtMasterPk() {
@@ -53,7 +56,7 @@ public class GtTransactionInTransferInDTO {
     public void setGtMasterPk(long gtMasterPk) {
         this.gtMasterPk = gtMasterPk;
     }
-    
+
     public long getGtTransUsePk() {
         return gtTransUsePk;
     }
@@ -61,47 +64,7 @@ public class GtTransactionInTransferInDTO {
     public void setGtTransUsePk(long gtTransUsePk) {
         this.gtTransUsePk = gtTransUsePk;
     }
-    
-    public String getStockRoom() {
-        return stockRoom;
-    }
 
-    public void setStockRoom(String stockRoom) {
-        this.stockRoom = stockRoom;
-    }
-
-    public String getGtype() {
-        return gtype;
-    }
-
-    public void setGtype(String gtype) {
-        this.gtype = gtype;
-    }
-    
-    public Date getCalDueDate() {
-        return calDueDate;
-    }
-
-    public void setCalDueDate(Date calDueDate) {
-        this.calDueDate = calDueDate;
-    }
-    
-    public long getInQty() {
-        return inQty;
-    }
-
-    public void setInQty(long inQty) {
-        this.inQty = inQty;
-    }
-    
-    public String getCommentInText() {
-        return commentInText;
-    }
-
-    public void setCommentInText(String commentInText) {
-        this.commentInText = commentInText;
-    }
-    
     public Long getFrequency() {
         return frequency;
     }
@@ -117,4 +80,45 @@ public class GtTransactionInTransferInDTO {
     public void setFrequencyType(String frequencyType) {
         this.frequencyType = frequencyType;
     }
+
+    public String getGtype() {
+        return gtype;
+    }
+
+    public void setGtype(String gtype) {
+        this.gtype = gtype;
+    }
+
+    public String getStockRoom() {
+        return stockRoom;
+    }
+
+    public void setStockRoom(String stockRoom) {
+        this.stockRoom = stockRoom;
+    }
+
+    public Date getCalDueDate() {
+        return calDueDate;
+    }
+
+    public void setCalDueDate(Date calDueDate) {
+        this.calDueDate = calDueDate;
+    }
+
+    public long getInQty() {
+        return inQty;
+    }
+
+    public void setInQty(long inQty) {
+        this.inQty = inQty;
+    }
+
+    public String getCommentInText() {
+        return commentInText;
+    }
+
+    public void setCommentInText(String commentInText) {
+        this.commentInText = commentInText;
+    }
+    
 }

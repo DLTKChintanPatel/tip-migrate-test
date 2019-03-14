@@ -1,4 +1,4 @@
-// LINT_TAG D806DAD1ED6546F0456E752AFD792A3F887C3A5FF002002A1550EECA36A63A53
+// LINT_TAG 980B2FE2D0676C4CDB50BF39F61BA197696FF34A804C9269C290DB104E6B5A5F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,10 @@ import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.GetAssetStatusListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetTransactionInByEmployeeListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetTransactionInByEmployeeListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetTransactionInFromCustomerListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetTransactionInFromCustomerListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListRequestDTO;
@@ -251,6 +255,38 @@ public class GageAndToolController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/gt/getTransactionInByEmployeeList", method = RequestMethod.PUT)
+    public GetTransactionInByEmployeeListResponseDTO getTransactionInByEmployeeList(@RequestBody GetTransactionInByEmployeeListRequestDTO request){
+        GetTransactionInByEmployeeListResponseDTO response = null;
+        try{
+            if(request != null && request.validate()){
+                response = gageAndToolService.getTransactionInByEmployeeList(request);
+            }
+        } catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new GetTransactionInByEmployeeListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/getTransactionInFromCustomerList", method = RequestMethod.PUT)
+    public GetTransactionInFromCustomerListResponseDTO getTransactionInFromCustomerList(@RequestBody GetTransactionInFromCustomerListRequestDTO request){
+        GetTransactionInFromCustomerListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getTransactionInFromCustomerList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetTransactionInFromCustomerListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
