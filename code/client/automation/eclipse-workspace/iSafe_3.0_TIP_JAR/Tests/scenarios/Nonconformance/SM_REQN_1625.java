@@ -24,16 +24,16 @@ public class SM_REQN_1625 extends ApplicationKeywords {
 		String lotval = retrieve("lotno");
 		String drano= retrieve("drawno");	
 
-		String nctype = retrieve("headerName");
-		String ncval= retrieve("ncName");	
+		String nctype = retrieve("Dropdown1WireFrame");
+		String ncval= retrieve("Dropdown2WireFrame");	
 
 
-		String linequant = retrieve("Line_quanitty");
+		String linequant = retrieve("Line_quantity");
 		String defquan= retrieve("defect_quantity");	
-		String dropdownval = retrieve("dropdownVal");
-		String processcode = retrieve("Process_code");
-		String updatedProcesscode=retrieve("UpdatedProcesscode");
-		String tabnme1=retrieve("NCTabName1");
+		String dropdownval = retrieve("dropdownval");
+		String processcode = retrieve("process_code");
+		String updatedProcesscode=retrieve("Updatedprocesscode");
+		String tabnme1=retrieve("NcTabName1");
 		String tabnme2=retrieve("NCTabName2");
 
 
