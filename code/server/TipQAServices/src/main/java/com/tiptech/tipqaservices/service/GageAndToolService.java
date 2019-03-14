@@ -1,4 +1,4 @@
-// LINT_TAG 384D9E5E5719DCE9B7E5E104CAC7A7A2B4B6480A60B354521CF324943A898277
+// LINT_TAG BFAE80BDEB67BC46D6A795F7356F819F45EAB5C454082A0F33A7F9270C10455B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1172,12 +1172,14 @@ public class GageAndToolService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(request.getWorkOrder(), businessUnitList);
         if(gWorkOrder != null) {
-            GtMaster oldGtMaster = gtMasterDAO.getGtMaster(request.getToolNum(), request.getBusinessUnit());
+            GtMaster oldGtMaster = gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getToolNum());
             if(oldGtMaster != null) {
                 if(gtToolUseDAO.checkGtStatusUsageMode(request.getToolNum(), request.getBusinessUnit(), businessUnitList)) {
                     
                     //Creating new GT_MASTER_USAGE
+                    long gtUsageSn = gtToolUseDAO.getNext("GT_MASTER_USAGE", request.getBusinessUnit(), "GT_USAGE_SN").getNextId();
                     GtMasterUsage gtMasterUsage = new GtMasterUsage();
+                    gtMasterUsage.setGtUsageSn(gtUsageSn);
                     gtMasterUsage.setModule("GT");
                     gtMasterUsage.setToolNum(request.getToolNum());
                     gtMasterUsage.setDateUsed(dateUtils.getCurrentDBDate());
