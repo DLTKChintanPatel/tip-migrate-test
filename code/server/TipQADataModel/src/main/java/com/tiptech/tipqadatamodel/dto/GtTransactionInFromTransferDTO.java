@@ -1,4 +1,4 @@
-// LINT_TAG 3F172E8DE532AC2402726D355B1975ECB9505DAD1E39AF38444332411B7B0704
+// LINT_TAG 17BCE76338F909E4AB01B72AFF15C3F035384334753D1AD34DF8FC5C6BC41B2F
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -19,6 +19,7 @@ public class GtTransactionInFromTransferDTO {
     private Date statusCodeDate;
     private Date recalcCalStatusDate;
     private String businessUnit;
+    private String location;
 
     //GT_TRANS_USE
     private long gtTransUsePk;
@@ -56,7 +57,7 @@ public class GtTransactionInFromTransferDTO {
     
     public GtTransactionInFromTransferDTO(Object[] element) {
         int i = 0;
-        this.gtMasterPk = ((Number)element[i++]).longValue();
+        this.gtMasterPk = element[i] == null ? null : ((Number) element[i]).longValue(); i++;
         this.toolNum = (String)element[i++];
         this.testStationNum = (String)element[i++];
         this.toolNumDesc = (String)element[i++];
@@ -70,15 +71,15 @@ public class GtTransactionInFromTransferDTO {
         this.statusCodeDate = (Date)element[i++];
         this.recalcCalStatusDate = (Date)element[i++];
         this.businessUnit = (String)element[i++];
-        this.gtTransUsePk = ((Number)element[i++]).longValue();
+        this.gtTransUsePk = element[i] == null ? null : ((Number) element[i]).longValue(); i++;
         this.outToolType = (String)element[i++];
         this.outStockRoom = (String)element[i++];
         this.outLocation = (String)element[i++];
-        this.outQty = ((Number)element[i++]).longValue();
+        this.outQty = element[i] == null ? null : ((Number) element[i]).longValue(); i++;
         this.inToolType = (String)element[i++];
         this.inStockRoom = (String)element[i++];
         this.inLocation = (String)element[i++];
-        this.inQty = ((Number)element[i++]).longValue();
+        this.inQty = element[i] == null ? null : ((Number) element[i]).longValue(); i++;
         this.outEmployee = (String)element[i++];
         this.outDate = (Date)element[i++];
         this.outEmployeeFirstName = (String)element[i++];
@@ -86,7 +87,8 @@ public class GtTransactionInFromTransferDTO {
         this.outEmployeeDepartment = (String)element[i++];
         this.outEmployeeWorkShift = (String)element[i++];
         this.partDesc = (String)element[i++];
-        this.intervalCount = ((Number)element[i++]).longValue();
+        this.location = (String) element[i++];
+        this.intervalCount = element[i] == null ? null : ((Number) element[i]).longValue(); i++;
     }
 
     public void setGtMasterPk(long gtMasterPk) {
@@ -344,4 +346,13 @@ public class GtTransactionInFromTransferDTO {
     public String getCommentInText() {
         return commentInText;
     }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+    
 }

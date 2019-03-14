@@ -1,4 +1,4 @@
-// LINT_TAG BFAE80BDEB67BC46D6A795F7356F819F45EAB5C454082A0F33A7F9270C10455B
+// LINT_TAG 8AC885EDD8E4D49C944EC2B4786108118EF2F43DAC8622A3C7F29AC5E73B2422
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,10 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GetAssetStatusListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetTransactionInByEmployeeListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetTransactionInByEmployeeListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetTransactionInFromCustomerListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetTransactionInFromCustomerListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListRequestDTO;
@@ -925,10 +929,6 @@ public class GageAndToolService {
         gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
         gtMaster.setDueDate(null);
         gtMaster.setLocationCode(null);
-        gtMaster.setEscCalibDate(null);
-        gtMaster.setEscCalibLoginid(null);
-        gtMaster.setEscTransDate(null);
-        gtMaster.setEscTransLoginid(null);
         return gtMaster;
     }
 
@@ -960,6 +960,8 @@ public class GageAndToolService {
                 gtMaster.setCertificateNum(transaction.getCertificateNum());
                 gtMaster.setLastCalDate(transaction.getLastCalDate());
                 gtMaster.setLocation(transaction.getLocation());
+                gtMaster.setEscCalibDate(null);
+                gtMaster.setEscCalibLoginid(null);
 
                 // Update Vend Use
                 gtVendUse.setToolNumStatus("I");
@@ -1011,6 +1013,8 @@ public class GageAndToolService {
                 gtMaster.setContractAuthDoc(transaction.getContractAuthDoc());
                 gtMaster.setContractAuthDate(transaction.getContractAuthDate());
                 gtMaster.setContractPostDate(transaction.getContractPostDate());
+                gtMaster.setEscTransDate(null);
+                gtMaster.setEscTransLoginid(null);
                 
 
                 // Update Vend Use
@@ -1146,6 +1150,8 @@ public class GageAndToolService {
                 gtMaster.setLocation(transaction.getLocation());
                 gtMaster.setToolFamily(request.getGtType());
                 gtMaster.setStockRoom(request.getStockRoom());
+                gtMaster.setEscTransDate(null);
+                gtMaster.setEscTransLoginid(null);
                 
                 //Update Gt Trans Use  
                 gtTransUse.setToolNumStatus("I");
@@ -1221,6 +1227,22 @@ public class GageAndToolService {
         return response;
     }
     
+    public GetTransactionInByEmployeeListResponseDTO getTransactionInByEmployeeList(GetTransactionInByEmployeeListRequestDTO request){
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GetTransactionInByEmployeeListResponseDTO response = new GetTransactionInByEmployeeListResponseDTO();
+        response.setTransactionList(gtMasterDAO.getTransactionInByEmployeeList(request.getToolNumList(), request.getBusinessUnit(), businessUnitList, 
+                request.getGtype(), request.getStockRoom()));
+        return response;
+    }
+    
+    public GetTransactionInFromCustomerListResponseDTO getTransactionInFromCustomerList(GetTransactionInFromCustomerListRequestDTO request){
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GetTransactionInFromCustomerListResponseDTO response = new GetTransactionInFromCustomerListResponseDTO();
+        response.setTransactionList(gtMasterDAO.getTransactionInFromCustomerList(request.getToolNumList(), request.getBusinessUnit(), businessUnitList, 
+                request.getGtype(), request.getStockRoom()));
+        return response;
+    }
+    
     public GetAssetStatusListResponseDTO getAssetStatusList(BaseRequestDTO request) {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GetAssetStatusListResponseDTO response = new GetAssetStatusListResponseDTO();
@@ -1234,4 +1256,5 @@ public class GageAndToolService {
         response.setTransactionList(gtMasterDAO.getTransactionInFromTransferList(request.getToolNumList(), request.getGtype(), request.getStockRoom(), request.getBusinessUnit(), businessUnitList));
         return response;
     }
+
 }
