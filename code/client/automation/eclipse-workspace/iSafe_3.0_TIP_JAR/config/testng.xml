@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><suite name="Suite" parallel="tests" thread-count="20">
   <test id="1" name="Desktop1">
     <parameter name="selenium.machinename" value="Desktop1"/>
-    <parameter name="selenium.host" value="10.0.1.127"/>
+    <parameter name="selenium.host" value="localhost"/>
     <parameter name="selenium.port" value="1234"/>
     <parameter name="selenium.browser" value="Chrome"/>
     <parameter id="1" name="selenium.url" value="http://10.0.1.189:8080/TipQAWeb/views/login.html"/>
@@ -41,7 +41,7 @@
         <exclude name="TC008_09_RI"/>
         <exclude name="TC008_10_SFE"/>
         <exclude name="TC008_11_SN"/>
-        <include name="TC008_12_SPC"/>
+        <exclude name="TC008_12_SPC"/>
         <exclude name="TC008_13_SR"/>
         <exclude name="TC008_14_TM"/>
         <exclude name="TC008_15_MD"/>
@@ -143,6 +143,7 @@
         <exclude name="SM_REQN_1652"/>
         <exclude name="SM_REQ_481"/>
         <exclude name="SM_REQ_484"/>
+        <include name="NC_Type_Creation"/>
       </methods>
     </classes>
   </test>
