@@ -1,4 +1,4 @@
-// LINT_TAG F593929748076DB91FD4B04B62979F6235C2282EA1D363BD0636A3394514ED70
+// LINT_TAG BABC573928B9EF95B13A0B0EE5985BEBF05AFA5DE6D54B7BD7D7AEBACFEBB1BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1195,6 +1195,20 @@ public class DMDocumentDAO extends BaseDAO {
         if (chilDmsn>0) {
             ca.add(Restrictions.eq("childDmsn", chilDmsn));
         }
+        DmChildDocs dmChildDocs = (DmChildDocs) ca.uniqueResult();
+        return dmChildDocs;
+    }
+    
+    public DmChildDocs getDmChildDocument(long dmsn, long chilDmsn, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(DmChildDocs.class);
+        if(dmsn>0){
+            ca.add(Restrictions.eq("dmsn", dmsn));
+        }
+        if (chilDmsn>0) {
+            ca.add(Restrictions.eq("childDmsn", chilDmsn));
+        }
+        ca.add(Restrictions.in("businessUnit", businessUnits));
         DmChildDocs dmChildDocs = (DmChildDocs) ca.uniqueResult();
         return dmChildDocs;
     }
