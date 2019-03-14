@@ -1,4 +1,4 @@
-// LINT_TAG 9B59585FDACC1EE4D2AF315D8538468BBDEE0BAF3B3E084C2F96AF658C89D8C
+// LINT_TAG 70565B6D90043D7952198AA3F14A9760881222507486A57AEA21CED974882CD8
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -114,7 +114,7 @@ class ChEvaluationController extends ComplaintHandlingController {
         } );
 
         $scope.$on( 'CH_RECORD_SAVE', () => {
-            // this.saveCustomElementsData(this.chEvaluation.chLetter);  //TODO
+            this.saveCustomElementsData(this.chEvaluation.chLetter);
             // this.validateChEvaluationData().then( () => {   //Uncommented in current commit
                 this.saveData();
             // }, () => {
@@ -698,7 +698,7 @@ class ChEvaluationController extends ComplaintHandlingController {
 
     process () {
         this.processClick = true;
-        // this.saveCustomElementsData(this.chEvaluation.chLetter);   //TODO
+        this.saveCustomElementsData(this.chEvaluation.chLetter);
         this.validateChEvaluationData().then( () => {
             this.saveData().then( () => {
                 this.validateQty().then( () => {
@@ -895,7 +895,7 @@ class ChEvaluationController extends ComplaintHandlingController {
             this.scope.currentNumber = this.origIdx;
             this.chEvaluation = this.getChEvaluation( this.scope.currentNumber );
             // if( previousLetter != this.chEvaluation.chLetter ) {
-                // this.loadCustomElementsData(this.chEvaluation.chLetter);   //TODO - Need to implement
+                this.loadCustomElementsData(this.chEvaluation.chLetter);
             // }
             // this.checkModifyChEvaluation();   ////TODO
             this.updateViews();
@@ -1221,7 +1221,7 @@ class ChEvaluationController extends ComplaintHandlingController {
         // No need to hit the server if we can't edit the data
         if ( this.isStatusViewOnly ) {
             this.chEvaluation = this.getChEvaluation( index );
-            // this.loadCustomElementsData(this.chEvaluation.chLetter); //TODO
+            this.loadCustomElementsData(this.chEvaluation.chLetter);
             // this.checkModifyChEvaluation();    ////TODO - Need to implement
             this.getAllocatedBasedOnLetterForEvaluation();
         } else {
@@ -1229,7 +1229,7 @@ class ChEvaluationController extends ComplaintHandlingController {
             //this.validateChEvaluationData( () => {
                 this.saveData().then( () => {
                     this.chEvaluation = this.getChEvaluation( index );
-                    // this.loadCustomElementsData(this.chEvaluation.chLetter);   //TODO
+                    this.loadCustomElementsData(this.chEvaluation.chLetter);
                     // this.checkModifyChEvaluation();    //TODO - Need to implement
                     this.getAllocatedBasedOnLetterForEvaluation();
                 } );
@@ -1279,7 +1279,7 @@ class ChEvaluationController extends ComplaintHandlingController {
     clickCancel () {
         $log.info( 'clickCancel' );
         this.chEvaluation = this.chData.chEvaluation[this.scope.currentNumber] = jQuery.extend( true, {}, this.chEvaluationOrig );
-        // this.loadCustomElementsData(this.chEvaluation.chLetter);//TODO - Need to implement
+        this.loadCustomElementsData(this.chEvaluation.chLetter);
         // this.checkModifyChEvaluation();    //TODO - Need to implement
         this.updateViews();
     }
@@ -1559,7 +1559,7 @@ class ChEvaluationController extends ComplaintHandlingController {
                 if( this.isFromChUIConfig ) {
                     this.uiConfigSetup(); //Only for ChType maintenance
                 } else {
-                    // this.loadCustomElementsData(this.chEvaluation.chLetter);  //TODO - Need to implement
+                    this.loadCustomElementsData(this.chEvaluation.chLetter);
                 }
             } );
         });

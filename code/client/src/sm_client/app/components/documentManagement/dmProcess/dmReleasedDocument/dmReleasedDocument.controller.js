@@ -1,4 +1,4 @@
-// LINT_TAG C48ED1CAB753B4303BA9A0DCF661ACAEA8EB7C73BE56C397FE45C222422800BA
+// LINT_TAG DA9DB0DBAD6FFBB8D0157180142FA5A0CB70C7D49FC61B66C04D0A91A49B6814
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -11,6 +11,7 @@ class DmReleasedDocumentController extends dmProcessController {
     constructor(dmReleasedDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, restService, messageDialogBoxService, $http) {
         super('dmReleasedDocument', dmReleasedDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http);
         this.scope = $scope;
+        this.stateName = $state.current.name;
         this.state = $state;
         this.location = $location;
         this.restService = restService;
@@ -48,6 +49,10 @@ class DmReleasedDocumentController extends dmProcessController {
             } else {
                 self.springlogout();
             }
+        });
+
+        $scope.$on('SELECTED_ROW_CHANGED', () => {
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         });
 
     }

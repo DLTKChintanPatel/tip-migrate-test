@@ -18,18 +18,15 @@ class SnProcReportTypeDomain {
         // this.isAqlListDataLoaded = false
         // this.showIpTypeHistory = false;
         this.queryObject = {};
-        this.mapSource = [];  
         this.snProcReportTypeGridData = [];
         this.selectedListRow = null;
         this.originalRecord = null;
         this.currentSnProcReportTypeRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
-        this.skillLevelHistoryList = []
     }
 
-    clear () {
-        this.mapSource = [];  
+    clear () {  
         this.snProcReportTypeGridData = []
         this.selectedListRow = null;
         this.originalRecord = null;
@@ -63,7 +60,7 @@ class SnProcReportTypeDomain {
     }
 
     dumpToLog () {
-        $log.info( 'tmSkillLevelDomain ', SC.get( this ) );
+        $log.info( 'snProcReportTypeDomain ', SC.get( this ) );
     }
 
     static factory () {

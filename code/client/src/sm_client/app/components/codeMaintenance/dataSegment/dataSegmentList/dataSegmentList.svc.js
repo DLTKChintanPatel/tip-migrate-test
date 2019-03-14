@@ -1,4 +1,4 @@
-// LINT_TAG 602ED285D2B1D4B274C55EEAE82F79C18AA1C0DF76C94CB1121B9F901A3C257
+// LINT_TAG 5CB61CD78BDD40A95A083B07A92EBB7E20AE542BC9662BC26465FC80F235954
 'use strict';
 
 class dataSegmentListService {
@@ -65,6 +65,15 @@ class dataSegmentListService {
                 caption: lang.APPLIES_TO_IP,
                 calculateCellValue: function (data) {
                     let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true)? true: false;
+                    return cellvalue;
+                }
+            },
+            {            
+                alignment: 'center',
+                dataField: 'appliesToCh',
+                caption: lang.APPLIES_TO_CH,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToCh == 'T' || data.appliesToCh == true)? true: false;
                     return cellvalue;
                 }
             }

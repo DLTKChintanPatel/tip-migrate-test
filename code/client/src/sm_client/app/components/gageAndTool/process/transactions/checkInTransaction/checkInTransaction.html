@@ -29,18 +29,26 @@
     </div>
     <div class="row margin-btn-rows" style="margin-top:5px">
         <div class="col-xs-6 has-feedback">
-            <div class="equal-margin form-group"> <!-- TODO: ADD NG-CLICK-->
-                <button type="button" class="btn btn-primary">{{vm.vari[0].FIND_MULTIPLE}}</button>
+            <div class="equal-margin form-group">
+                <button type="button" class="btn btn-primary" ng-click="vm.findMultipleAsset()">{{vm.vari[0].FIND_MULTIPLE}}</button>
             </div>
         </div>
-        <div class="col-xs-6 has-feedback">
-            <!-- TODO: CHECK NG-CLICK-->
+        <div class="col-xs-6">
             <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
-            <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.header.toolNum">
-            <span ng-click="vm.openAssetNumberFindForm()"
-                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
-                <i class="fa fa-ellipsis-v"></i>
-            </span>
+            <div>
+                <div class="input-group">
+                    <div class="has-feedback ">
+                        <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.header.toolNum">
+                        <span ng-click="vm.openAssetNumberFindForm()"
+                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                    <span class="input-group-btn">
+                        <button class="btn btn-default" style="line-height: inherit" title="New" ng-disabled="!vm.allowCreate()" ng-click="vm.createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    </span>
+                </div>
+            </div>
         </div>
     </div>
 </div>
@@ -107,11 +115,14 @@
         </div>
         <div class="col-md-6">
             <!-- <div class="text-center"> TODO: ng-click -->
-            <button type="button" class="btn btn-md btn-primary" ng-click="" ng-disabled="vm.allowCheckIn()">{{vm.vari[0].CHECK_IN}}</button>
-            <button type="button" class="btn btn-md btn-primary" ng-click="" ng-disabled="vm.allowCancelCheckIn()">{{vm.vari[0].CANCEL_CHECK_IN}}</button>
+            <button type="button" class="btn btn-md btn-primary" ng-click="vm.checkInTransactionData()" ng-disabled="!vm.allowCheckIn()">
+                <i class="glyphicon glyphicon-ok noMargin"></i> {{vm.vari[0].CHECK_IN}}</button>
+            <button type="button" class="btn btn-md btn-primary" ng-click="vm.cancelCheckInTransaction()" ng-disabled="!vm.allowCancelCheckIn()">
+                <i class="glyphicon glyphicon-remove noMargin"></i> {{vm.vari[0].CANCEL_CHECK_IN}}</button>
             <!-- </div> -->
         </div>
     </div>
 </div>
 
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"> </tiploginidfindform>
+<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"> </tipassetnumberfindform>

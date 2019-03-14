@@ -1,4 +1,4 @@
-// LINT_TAG 2EF5C268E0582EA8C3B1D1087FB76A1637F41286A844DBA26DCF9B9405A906B
+// LINT_TAG A4C04345A765F70BB2A85BCA0EE99FC727C219CBD81C9C8731F10B666D2FAD67
 'use strict';
 
 class CheckInTransactionService {
@@ -12,6 +12,26 @@ class CheckInTransactionService {
     
     getLoginIdList(params) {
         return this.dataService.getLoginIdList(params).then(result => result.data);
+    }
+
+    getTransactionInFromSupplierList(params) {
+        return this.dataService.getTransactionInFromSupplierList(params).then(result => result.data);
+    }
+
+    getTransactionInFromTransferList(params) {
+        return this.dataService.getTransactionInFromTransferList(params).then(result => result.data);
+    }
+
+    getTransactionInByEmployeeList(params) {
+        return this.dataService.getTransactionInByEmployeeList(params).then(result => result.data);
+    }
+    
+    getTransactionInFromCustomerList(params) {
+        return this.dataService.getTransactionInFromCustomerList(params).then(result => result.data);
+    }
+
+    saveGtTransactionInFromSupplier(params) {
+        return this.dataService.saveGtTransactionInFromSupplier(params).then(result => result.data);
     }
     
     static factory ( dataService ) {

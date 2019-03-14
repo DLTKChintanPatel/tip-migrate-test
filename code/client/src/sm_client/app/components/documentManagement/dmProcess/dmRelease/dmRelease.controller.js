@@ -1,4 +1,4 @@
-// LINT_TAG 693CB3FBD414085EA438DC52823E881EDF0433C839875F746877B0DAB8EAB36A
+// LINT_TAG EF8E7D9F4ABD04B58A3DD0C37D0DF9EEA356D22AFA4135FE9BAA97F94581811B
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -73,24 +73,10 @@ class dmReleaseController extends dmProcessController {
             }
         });
         let self = this;
-        $scope.$on('NC_RECORD_CHANGED', () => {
-            self.$state.go(self.stateName, {}, { "reload": self.stateName });
-            // Activate not needed, state.go reloads the page & data already
-            // this.activate();
-        });
 
-        $scope.$on('RECORD_CHANGED', function () {
-            //Called from UI config tab of NC Type Setup
-            self.$state.go(self.stateName, {}, { "reload": self.stateName });
-        });
-
-        $scope.$on('NC_RECORD_SAVE', () => {
-            this.saveCustomElementsData(this.ncLineItem.ncLetter);
-            //this.validateNclinesData().then( () => {
-            this.saveData();
-            //}, () => {
-            //} );
-        });
+        $scope.$on('SELECTED_ROW_CHANGED', () => {
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+        }); 
 
         $scope.$on('DM_PROCESS_SAVE', () => {
             this.process();

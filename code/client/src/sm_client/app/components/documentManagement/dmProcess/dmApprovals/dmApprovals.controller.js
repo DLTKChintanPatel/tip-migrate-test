@@ -1,4 +1,4 @@
-// LINT_TAG FDA4B4545085B180BDC3A26A05104D5796300AD385AAB6AAE33E41C138A3196
+// LINT_TAG 7F74F31ABC1EAB549F3BB825436A1327737E7A302FACE9970D43AD9B81D29221
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -9,6 +9,7 @@ import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm
 class DmApprovalsController extends dmProcessController {
     constructor( dmApprovalsService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http) {
         super( 'dmApprovals', dmApprovalsService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http);
+        this.stateName = $state.current.name;
         this.scope = $scope;
         this.stateName = $state.current.name;
         this.location = $location;
@@ -27,11 +28,11 @@ class DmApprovalsController extends dmProcessController {
 
         this.yesApprAction = () => { angular.element('#warningMessYesNoDmAppr').modal('hide'); };
         this.noApprAction = () => { angular.element('#warningMessYesNoDmAppr').modal('hide'); };
+        let self = this;
 
         if (this.vari) {
             this.dmApprovalsGridConfig = this.getApprovalsGridConfig(this.vari);
         } else {
-            let self = this;
             $scope.$on('LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
                 self.dmApprovalsGridConfig = self.getApprovalsGridConfig(self.vari);
@@ -52,7 +53,11 @@ class DmApprovalsController extends dmProcessController {
             }
         });
 
-        let self = this;
+        $scope.$on('SELECTED_ROW_CHANGED', () => {
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+        }); 
+
+
         this.activate();
     }
 

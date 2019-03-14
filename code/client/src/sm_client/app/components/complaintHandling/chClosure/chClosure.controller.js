@@ -1,4 +1,4 @@
-// LINT_TAG 61759274E6790B48241EB51C271AB33F4675FF89376C83D866BC5FE6731B1035
+// LINT_TAG ECA3A8E230D48B5361D09F1D733388EA9673756960461335F81A57ED51C008A4
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -97,6 +97,14 @@ class chClosureController extends ComplaintHandlingController {
         });
         if( self.vari ) {
         }
+
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            if (self.domain.isChUpdating) {
+                event.preventDefault();
+                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                angular.element( '#warningMessChClose' ).modal( 'show' );
+            }
+        });
     }
 
     loadData ( self ) {
@@ -272,7 +280,7 @@ class chClosureController extends ComplaintHandlingController {
             },
             {
                 "id":                "trackingNumber",
-                "elementType":       "mixedcaseinput",
+                "elementType":       "input",
                 "displayLabelID":    "TRACKING_NUMBER",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -418,7 +426,7 @@ class chClosureController extends ComplaintHandlingController {
                     self.chData.chClosures = data.chClosures;
                     super.chDataWasSaved ();
                     self.dataLoading = true;
-                    // self.saveCustomElementsData(self.chLineItem.chLetter, self.chLineItem.lineNumber);  //TODO : Uncomment
+                    self.saveCustomElementsData(self.chLineItem.chLetter);
                     self.chLineItem = self.getCHLine( self.scope.currentNumber );
                     // self.chLineItem.lineQty = self.getLineQtyFromChlineD( self.chLineItem.letterAndLine );
                     self.domain.setChData( self.chData );
@@ -541,44 +549,46 @@ class chClosureController extends ComplaintHandlingController {
         };
         this.chClosureService.processToNextChStatus( params )
             .then( data => {
-                if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+                if ( data.message && data.message == "LINKED_CA_MUST_BE_CLOSED_PRIOR_TO_CH_CLOSE") {
                     this.userAcceptedAllWarnings = false;
                     this.warningMessage = this.vari[0][data.message];
-                    if ( this.isNullOrEmpty( this.warningMessage ) ) {
-                        this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_CH_STATUS;
-                    }
-
-                    let msgElement = ( data.messageType == 'WARNING' ) ? '#warningMessYesNoChClose' : '#warningMessChClose';
-                    angular.element( msgElement ).modal( 'show' );
+                    this.warningMessage = this.warningMessage.replace("%1%", data.openLinkedItems);
+                    angular.element( '#warningMessChClose' ).modal( 'show' );
+                } else if ( data.message && data.message == "LINKED_NC_MUST_BE_CLOSED_PRIOR_TO_CH_CLOSE") {
+                    this.userAcceptedAllWarnings = false;
+                    this.warningMessage = this.vari[0][data.message];
+                    this.warningMessage = this.warningMessage.replace("%1%", data.openLinkedItems);
+                    angular.element( '#warningMessChClose' ).modal( 'show' );
                 } else {
-                    if(data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED"){
-                        this.chScope.$emit("SET_WARNING_MESS",this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED);
+                    if(data.message){
+                        this.chScope.$emit("SET_WARNING_MESS", this.getVariMessage(data.message));
                         angular.element('#warningMess').modal('show'); 
-                    }
-                    let reqParams = {
-                        "chnumber":       data.chRecord.chnumber,
-                        "loginId":        this.userData.loginId,
-                        "businessUnit":   this.userData.businessUnit,
-                        "chsn":           data.chRecord.chsn,
-                        "siteCode":       data.chRecord.siteCode,
-                        "supplierNumber": data.chRecord.chSupplier,
-                        "securityGroups": this.userData.securityGroups
-                    };
-                    this.chClosureService.getChRecord( reqParams )
-                        .then( chData => {
-                            if ( chData.message ) {
-
-                            } else {
-                                this.domain.setChData( chData );
-                                this.chRecord = chData.chRecord;
-                                this.updateWithChRecord(this.chRecord);
-                                if ( this.userData.restrictSupplier ) {
-                                    this.getDefaultContacts();
+                    } else {
+                        let reqParams = {
+                            "chnumber":       data.chRecord.chnumber,
+                            "loginId":        this.userData.loginId,
+                            "businessUnit":   this.userData.businessUnit,
+                            "chsn":           data.chRecord.chsn,
+                            "siteCode":       data.chRecord.siteCode,
+                            "supplierNumber": data.chRecord.chSupplier,
+                            "securityGroups": this.userData.securityGroups
+                        };
+                        this.chClosureService.getChRecord( reqParams )
+                            .then( chData => {
+                                if ( chData.message ) {
+    
+                                } else {
+                                    this.domain.setChData( chData );
+                                    this.chRecord = chData.chRecord;
+                                    this.updateWithChRecord(this.chRecord);
+                                    if ( this.userData.restrictSupplier ) {
+                                        this.getDefaultContacts();
+                                    }
+                                    // this.eraseRedBorders();
+                                    this.changeState();
                                 }
-                                // this.eraseRedBorders();
-                                this.changeState();
-                            }
-                        } );
+                            } );
+                    }
                 }
             } );
     }
@@ -603,12 +613,12 @@ class chClosureController extends ComplaintHandlingController {
             if (this.domain.isChUpdating) {
                 this.saveData().then( function () {
                     self.chLineItem = self.getCHLine( index );
-                    // self.loadCustomElementsData(self.chLineItem.chLetter, self.chLineItem.lineNumber);  //TODO : Uncomment
+                    self.loadCustomElementsData(self.chLineItem.chLetter, self.chLineItem.lineNumber);
                     self.updateViews(self);
                 } );
             } else {
                 this.chLineItem = this.getCHLine( index );
-                // this.loadCustomElementsData(this.chLineItem.chLetter, this.chLineItem.lineNumber);  //TODO : Uncomment
+                this.loadCustomElementsData(this.chLineItem.chLetter, this.chLineItem.lineNumber);
                 this.updateViews(self);
             }
         }
@@ -634,7 +644,7 @@ class chClosureController extends ComplaintHandlingController {
         $log.info( 'clickCancel' );
         // let currentIndex = this.getCurrentLineIndex(this.ncLineItem.letterAndLine);
         this.chLineItem = this.chData.chClosures[this.scope.currentNumber] = jQuery.extend( true, {}, this.chLineItemOrig );
-        // this.loadCustomElementsData(this.chLineItem.chLetter, this.chLineItem.lineNumber);      //TODO : Uncomment
+        this.loadCustomElementsData(this.chLineItem.chLetter);
         this.updateViews(this);
     }
 
@@ -759,9 +769,9 @@ class chClosureController extends ComplaintHandlingController {
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
         this.defaultUiFields();
-        // let loadCustomElementPromise = this.loadCustomElements();       //TODO : Uncomment
-        // Promise.all( [ loadCustomElementPromise ] ).then( () => {       //TODO : Uncomment
-            let chType = this.chType.typeCode;
+        let loadCustomElementPromise = this.loadCustomElements(); 
+        Promise.all( [ loadCustomElementPromise ] ).then( () => {
+            let chType = this.chType.chType;
             let typeRev = this.chType.typeRev;
             let params = {
                 "loginId":      this.userData.loginId,
@@ -836,13 +846,15 @@ class chClosureController extends ComplaintHandlingController {
                 }
                 if ( this.isFromChUIConfig != true ) {
                     this.enableDisableFields();
-                    // this.loadCustomElementsData(this.chLineItem.chLetter, this.chLineItem.lineNumber);  //TODO : Uncomment
+                    this.loadCustomElementsData(this.chLineItem.chLetter);
+                } else {
+                    this.setScreenViewOnly();
                 }
     
                 // this.updateViews();
                 this.drawAsterisks();
             } );
-        // });
+        });
     }
 
     getDefaultContacts () {
@@ -873,7 +885,7 @@ class chClosureController extends ComplaintHandlingController {
         this.saveChType().then( success => {
             if(success) {
                 this.updateRecordsToElementsRelation();
-                let chType = this.chType.typeCode;
+                let chType = this.chType.chType;
                 let typeRev = this.chType.typeRev;
                 let generalView = this.getViewWithoutDataSources( this.generalView );
                 let standardView = this.getViewWithoutDataSources( this.standardView );

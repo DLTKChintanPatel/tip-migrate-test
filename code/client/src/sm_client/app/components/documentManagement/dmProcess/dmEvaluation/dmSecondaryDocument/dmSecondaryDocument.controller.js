@@ -1,4 +1,4 @@
-// LINT_TAG D47AEFECF4F0BE8EAB4EF5C78FD94EA6A5DF230C494265898D86518C56CEAC3A
+// LINT_TAG B20EC3A2C777926F8D407C91E9438DDC22E89AB61A6896622E9F7D59D58E797
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -14,6 +14,7 @@ class dmSecondaryDocumentController extends dmEvaluationController {
     constructor(dmSecondaryDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window) {
         super(dmSecondaryDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
         // super.activate();
+        this.stateName = $state.current.name;
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = dmprocessdomain;
@@ -44,6 +45,10 @@ class dmSecondaryDocumentController extends dmEvaluationController {
         $scope.$on('DM_PROCESS_SAVE', () => {
             this.process();
         });
+
+        $scope.$on('SELECTED_ROW_CHANGED', () => {
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+        }); 
         
         this.activate();
     }
