@@ -28,14 +28,14 @@ public class GeneralTabPage extends ApplicationKeywords {
 		String configButton = " Configuration button#xpath=//div[contains(@class,'btn-group dropdown')]/button[@id='attachment-management' and @title='Maintain Attachments']";
 
 		try {
-//			clickOn(configButton);
-//			clickOn(radioButton);
-//			clickOn(okButton);
-//			String currentDirectory = System.getProperty("user.dir");
-//			String[] inputArguments= {currentDirectory + "\\AutoIt\\fileupload.exe", currentDirectory + "\\ToUpload\\"+fileName};
-//			Process p = Runtime.getRuntime().exec(inputArguments);
-//			p.waitFor();
-			clickOn(yesButton);
+		clickOn(configButton);
+		clickOn(radioButton);
+			clickOn(okButton);
+			String currentDirectory = System.getProperty("user.dir");
+			String[] inputArguments= {currentDirectory + "\\AutoIt\\fileupload.exe", currentDirectory + "\\ToUpload\\"+fileName};
+			Process p = Runtime.getRuntime().exec(inputArguments);
+	    	p.waitFor();
+			//clickOn(yesButton);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
@@ -177,7 +177,7 @@ public class GeneralTabPage extends ApplicationKeywords {
 		try {
 			if(isElementPresent(labeltype))
 			{
-				testStepPassed(labeltype+" input field is verified");
+				testStepPassed(value+" input field is verified");
 			}
 			else
 			{

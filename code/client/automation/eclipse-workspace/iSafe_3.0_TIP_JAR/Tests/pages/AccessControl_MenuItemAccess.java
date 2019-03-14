@@ -1,22 +1,118 @@
+
 package pages;
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 
 public class AccessControl_MenuItemAccess extends ApplicationKeywords {
-
+	
 	public AccessControl_MenuItemAccess(BaseClass obj) {
 		super(obj);
+	}
+	public void moduleSetUpSingleCheckBox(String values) {
+		try {
+			
+			String checkbox ="Checking the checkbox #xpath=(//label[normalize-space()='"+values+"'])[7]//span[@class='dx-checkbox-icon']";
+			testStepInfo(checkbox);
+			
+			if (isCheckBoxSelected(checkbox)) {
+				testStepInfo("Checkbox is already selected");
+			
+
+			} else {
+
+				
+				clickOn(checkbox);
+			}
+			
+			
+
+			
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+
+	public void clickOnButton(String buttonName, String id) {
+		try {
+			String buttonXpath = "" + buttonName + " Button#xpath=//div[@id='"+id+"']//button[text()='"+buttonName+"']";
+			if (isElementDisplayed(buttonXpath)) {
+				clickOn(buttonXpath);
+			} else {
+				testStepFailed("[" + buttonName + "] button is not available");
+			}
+		} catch (Exception e) {
+			testStepFailed("Click on button [" + buttonName + "]");
+		}
 
 	}
 
+	
+	public void verifySPC_Page(String text) {
+		try {
+			String xpath = "Page Title#xpath=//div[@class='modal-header']//h5//b[contains(text(),'"+text+"')]";
+			if (isElementPresent(xpath)) {
+				testStepPassed("Statistical Process Control Setup is successfully launched");
+				
+			} else {
+				testStepFailed("Statistical Process Control Setup is not launched");
+
+			}
+			
+		} catch (Exception e) {
+			testStepFailed("Statistical Process Control Setup is not found");
+			
+		}
+
+	}
+	
+	public void verifySFE_Page(String text) {
+		try {
+			String xpath = "Page Title#xpath=//div[@class='modal-header']//h5[contains(text(),'"+text+"')]";
+			if (isElementPresent(xpath)) {
+				testStepPassed("Shop Floor Execution Setup is successfully launched");
+				
+			} else {
+				testStepFailed("Shop Floor Execution Setup is not launched");
+
+			}
+			
+		} catch (Exception e) {
+			testStepFailed("Shop Floor Execution Setup is not found");
+			
+		}
+
+	}
+	
+	public void verifySFE_SubPage(String text) {
+		try {
+			String xpath = "Page Title#xpath=//b[normalize-space()='"+text+"']";
+			if (isElementPresent(xpath)) {
+				testStepPassed("Shop Floor Execution Setup is successfully launched");
+				
+			} else {
+				testStepFailed("Shop Floor Execution Setup is not launched");
+
+			}
+			
+		} catch (Exception e) {
+			testStepFailed("Shop Floor Execution Setup is not found");
+			
+		}
+
+	}
+	
 	public void verifyCheckboxDefaultValueisTrue(String popUpHeaderName, String checkboxValue) {
-		String checkbox = "Checkbox#xpath=//h3[text()='"+popUpHeaderName+"']/parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@role='checkbox']";
+		String checkbox = "Checkbox#xpath=//h5/child::b[normalize-space()='"+popUpHeaderName+"']/../parent::div/..//label[normalize-space()='"+checkboxValue+"']/div";
 	try {
 		String check = findWebElement(checkbox).getAttribute("aria-checked");
 		if(check.equalsIgnoreCase("true")) {
 			testStepPassed(checkboxValue+" checkbox is defaulty to true");
+			
 		}
 		else {
 			testStepFailed(checkboxValue+" checkbox is not defaulty to true");
@@ -27,8 +123,24 @@ public class AccessControl_MenuItemAccess extends ApplicationKeywords {
 	}
 	}
 	
+	public void verifyCheckboxDefaultValueisTrue_SFE(String popUpHeaderName, String checkboxValue) {
+		String checkbox = "Checkbox#xpath=//h5[text()='"+popUpHeaderName+"']/../parent::div/..//label[normalize-space()='"+checkboxValue+"']/div";
+	try {
+		String check = findWebElement(checkbox).getAttribute("aria-checked");
+		if(check.equalsIgnoreCase("true")) {
+			testStepPassed(checkboxValue+" checkbox is defaulty to true");
+			
+		}
+		else {
+			testStepFailed(checkboxValue+" checkbox is not defaulty to true");
+		}
+	}
+	catch (Exception e) {
+		testStepFailed(e.getMessage());
+	}
+	}
 	public void verifyCheckboxDefaultValueisFalse(String popUpHeaderName, String checkboxValue) {
-		String checkbox = "Checkbox#xpath=//h3[text()='"+popUpHeaderName+"']/parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@role='checkbox']";
+		String checkbox = "Checkbox#xpath=//h5/child::b[text()='"+popUpHeaderName+"']/../parent::div/..//label[normalize-space()='"+checkboxValue+"']/div";
 	try {
 		String check = findWebElement(checkbox).getAttribute("aria-checked");
 		if(check.equalsIgnoreCase("false")) {
@@ -42,6 +154,41 @@ public class AccessControl_MenuItemAccess extends ApplicationKeywords {
 		testStepFailed(e.getMessage());
 	}
 	}
+	
+	public void verifyCheckboxDefaultValueisFalse_SFE(String popUpHeaderName, String checkboxValue) {
+		String checkbox = "Checkbox#xpath=//h5[text()='"+popUpHeaderName+"']/../parent::div/..//label[normalize-space()='"+checkboxValue+"']/div";
+	try {
+		String check = findWebElement(checkbox).getAttribute("aria-checked");
+		if(check.equalsIgnoreCase("false")) {
+			testStepPassed(checkboxValue+" checkbox is defaulty to false");
+		}
+		else {
+			testStepFailed(checkboxValue+" checkbox is not defaulty to false");
+		}
+	}
+	catch (Exception e) {
+		testStepFailed(e.getMessage());
+	}
+	}
+	public void clickOnCheckBox(String checkboxText) {
+		try {
+				String btn_tabName = "Tab name#xpath=//h5/child::b[text()=' Statistical Process Control ']/../parent::div/..//label[normalize-space()='"+checkboxText+"']/div";
+				 {
+					
+				clickOn(btn_tabName);
+				testStepInfo("Checkbox is clicked");
+				
+				}
+			
+		
+	}catch(Exception e) {
+		e.getMessage();
+		
+	}
+
+		
+	
+}
 	
 	public void verifyMenuItemAccessTabPopupGroupName(String popupMessages) {
 		try {
@@ -60,5 +207,4 @@ public class AccessControl_MenuItemAccess extends ApplicationKeywords {
 			testStepFailed(e.getMessage());
 			}
 		}
-		
 }

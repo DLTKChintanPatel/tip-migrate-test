@@ -38,9 +38,6 @@ public class SM_REQN_1863 extends ApplicationKeywords {
 		waitTime(3);
 		clickOnAccessControlTab(" NC Type Setup ");
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","VR","ncTypeListGridContainer");
-//		nonConformance.clickOnNcTypeOkButton("Ok");
-		//clickOnConfigurationButton("New", "pageContent");
-		//double click Needed may be
 		scrollToTop();
 		clickOnTab("Code Usage");
 		ncSetup.subTabCodeUsage("Code Usage");
@@ -68,29 +65,7 @@ public class SM_REQN_1863 extends ApplicationKeywords {
 		clickOnConfigurationButton("Query", "causeCodeQuery");
 		sManagement.multiselectPartyStatus(2);
 		accessControl.clickOnOkButtonForFindProject("findPoNumberQueryResult", "Ok");
-		//int columnHeaderLocator  = nonConformance.getColumnIndex("Cause Code");
-		
-		
-	/*	//
-		clickOnSideTab("Nonconformance");
-		waitTime(3);
-		clickOnAccessControlTab(" Nonconformance ");
-		clickOnConfigurationButton("New", "ncPageContainer");
-		nonConformance.clickOnNonconformanceExistingRow("NC Type","VR","ncTypeListGridContainer");
-		nonConformance.clickOnNcTypeOkButton("Ok");
-		ncSetup.typeInputLabel("NC Summary", "CriticalView", "Automation Test");
-		ncSetup.typeInputLabel("PO Number", "CriticalView", "18520");
-		ncSetup.typeInputLabel("Drawing Number", "StandardView", "123");
-		ncSetup.typeInputLabel("Lot", "QuantityView", "1");
-		ncSetup.typeInputLabel("Nonconforming", "QuantityView", "2");
-		ncSetup.typeInputLabel("Work Order", "CriticalView", "05.01.1.2");
-		clickOnConfigurationButton("Save", "ncPageContainer");
-		nonConformance.selectAlertPopUp("tracebility", "Save");
-		sManagement.navigatedTabCheckv2("Discrepancy");
-		*/
-		
-	
-		
+		//int columnHeaderLocator  = nonConformance.getColumnIndex("Cause Code");		
 		//Mass Delete for Cause code
 	     rowSize = nonConformance.getRowSize("ncTypeCauseCodeRelationListGridContainer");
 	    for(int i = 0;i<rowSize;i++)

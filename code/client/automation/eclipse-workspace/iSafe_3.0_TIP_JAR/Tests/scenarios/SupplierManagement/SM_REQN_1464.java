@@ -34,14 +34,14 @@ public class SM_REQN_1464 extends ApplicationKeywords {
 		supplierMaster =new SupplierMaster(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
-		String expectedResult=retrieve("expectedResult");
+		//String expectedResult=retrieve("expectedResult");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("LogIn Id");
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
-        supplierMaster.clickOnTheSuppilerMasterExistingRow("Supplier Name",expectedResult,"smListGridContainer");
+       // supplierMaster.clickOnTheSuppilerMasterExistingRow("Supplier Name",expectedResult,"smListGridContainer");
  
 		
 		
@@ -50,7 +50,7 @@ public class SM_REQN_1464 extends ApplicationKeywords {
 		clickOnTab("Supplier Recovery");
 		supplierMaster.verifyAddButtonisNotDisplayed("glyphicon glyphicon-plus");
 		supplierMaster.verifyRemoveButtonisNotDisplayed("glyphicon glyphicon-minus");
-		supplierMaster.verifyEditButtonisNotDisplayed("glyphicon glyphicon-remove");
+		//supplierMaster.verifyEditButtonisNotDisplayed("glyphicon glyphicon-remove");
 		
 
 	
