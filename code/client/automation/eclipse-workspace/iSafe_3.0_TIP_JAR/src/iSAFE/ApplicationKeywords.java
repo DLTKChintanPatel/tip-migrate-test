@@ -414,17 +414,26 @@ public class ApplicationKeywords extends APIKeywords {
 
 	public void clickOnSideTab(String tabName) {
 		boolean flag = true;
-		String lnk_sideTab = "Side tab#xpath=//span[contains(text(),'" + tabName + "')]";
-		String module_drpdwn = "module dropdown#xpath=//div[@id='headingTwo']//span[text()='Modules']";
-		if(isElementDisplayed(lnk_sideTab)) {
-			flag = false;
+		try {
+			String lnk_sideTab = "Side tab#xpath=//span[normalize-space()='"+tabName+"']";
+			String module_drpdwn = "module dropdown#xpath=//div[@id='headingTwo']//span[text()='Modules']";
+			if(isElementDisplayed(lnk_sideTab)) {
+				testStepInfo("Old Side Panel UI");
+				flag = false;
+			}
+			if(flag == true) {
+				testStepInfo("NEW Side Panel Module UI Filter");
+				clickOn(module_drpdwn);
+				
+			}
+			clickOn(lnk_sideTab);
+			testStepPassed("Click on side tab "+tabName);
+		
 		}
-		if(flag == true) {
-			clickOn(module_drpdwn);
-
+		catch(Exception e) {
+			testStepFailed(""+tabName+" tab is not present in side panel" +e.getMessage());
 		}
-		clickOn(lnk_sideTab);
-		testStepPassed("Click on side tab "+tabName);
+		
 	}
 
 	public void moveToElement(String objectLocator) {
