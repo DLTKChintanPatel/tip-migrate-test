@@ -1,4 +1,4 @@
-// LINT_TAG 77A3633D417376F28DB420CB57F7AB1ADC87C93E16C8C036A969ED0A6A16A1B8
+// LINT_TAG 6DFD8052A3024CADAC951DB73D8A4E40DA252477A9A527A2EA8EF3100D97A323
 'use strict';
 import $log from 'hlog';
 
@@ -26,19 +26,32 @@ class AuditObjectiveCommentsDomain {
     setCurrentAOC(rec, curBU) {
         this.origAOCRecord = rec;
         this.currentAOCRecord = angular.copy(rec);
-        if(this.currentAOCRecord) {
+        if (this.currentAOCRecord) {
+            this.setNotCurBU(this.currentAOCRecord, curBU);
+            this.recordChanged = false;
+        }
+    }
+
+    clearCurrent(curBU) {
+        this.setCurrentAOC({}, curBU);
+    }
+
+    setNotCurBU(rec, curBU) {
+        if (rec && rec.businessUnit) {
             this.notCurBU = (this.currentAOCRecord.businessUnit != curBU);
+        } else {
+            this.notCurBU = true;
         }
     }
 
     markChanged(commentChanged) {
         this.recordChanged = true;
-        if(commentChanged) {
+        if (commentChanged) {
             this.currentAOCRecord.commentChanged = true;
         }
     }
 
-    
+
 
     static factory() {
         return new AuditObjectiveCommentsDomain();

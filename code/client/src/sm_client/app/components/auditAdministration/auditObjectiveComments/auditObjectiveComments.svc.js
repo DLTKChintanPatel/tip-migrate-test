@@ -1,12 +1,12 @@
-// LINT_TAG 4A9F5C11D961B5D40B20C8112BE6A01AE9AF03F417903D891F8DD09BF8106200
+// LINT_TAG FF0584D1280754D48474C479E0B51AD0FF118BEE303E3301E6A863C42A6B239C
 'use strict';
 
 class auditObjectiveCommentsService {
-    constructor (dataService) {
+    constructor(dataService) {
         this.dataService = dataService;
     }
 
-    static factory (dataService) {
+    static factory(dataService) {
         return new auditObjectiveCommentsService(dataService);
     }
 }
