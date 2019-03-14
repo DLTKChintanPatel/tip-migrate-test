@@ -1,4 +1,4 @@
-// LINT_TAG E5024BC39F1B0AE3A845501F99CDB9E5FAA39D892DFF326EE881BF36982AA6CB
+// LINT_TAG 74EDB23C2883614218B30808F2E2B5756039BF428D8646FBF37684653A8C7514
 'use strict';
 import $log from 'hlog';
 import AuditObjectiveCommentsController from '../auditObjectiveComments.controller';
@@ -13,14 +13,29 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
 
         $scope.$on('AOC_RECORD_CHANGED', function (event, arg) {
             self.getMemo();
+            if (self.editorInstance) {
+                if (self.domain.readOnly || self.domain.notCurBU) {
+                    self.editorInstance.option('readOnly', true);
+                } else {
+                    self.editorInstance.option('readOnly', false);
+                }
+            }
         });
 
         $scope.$on('AOC_RECORD_CREATE', function (event, arg) {
             self.createNewComment();
+
+            if (self.editorInstance) {
+                if (self.domain.readOnly || self.domain.notCurBU) {
+                    self.editorInstance.option('readOnly', true);
+                } else {
+                    self.editorInstance.option('readOnly', false);
+                }
+            }
         });
 
         $scope.$on('AOC_RECORD_DELETE', function (event, arg) {
-            self.deleteRecord();
+            self.getMemo();
         });
 
         $scope.$on('AOC_RECORD_SAVE', function (event, arg) {
@@ -29,11 +44,32 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
 
         $scope.$on('AOC_RECORD_CANCEL', function (event, arg) {
             self.changeCancel();
+            if (self.editorInstance) {
+                if (self.domain.readOnly || self.domain.notCurBU) {
+                    self.editorInstance.option('readOnly', true);
+                } else {
+                    self.editorInstance.option('readOnly', false);
+                }
+            }
         });
 
-        this.getMemo();
-        
-        
+        $log.info("state: ", this.state);
+        if (this.state.params.isNew) {
+            this.createNewComment();
+            if (self.editorInstance) {
+                self.editorInstance.option('readOnly', false);
+            }
+        } else {
+            this.getMemo();
+            if (this.editorInstance) {
+                if (this.domain.readOnly || this.domain.notCurBU) {
+                    this.editorInstance.option('readOnly', true);
+                } else {
+                    this.editorInstance.option('readOnly', false);
+                }
+            }
+        }
+
     }
 
     getMemo() {
@@ -45,9 +81,9 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
             params.businessUnit = this.userData.businessUnit;
 
             let self = this;
-            this.auditObjectiveCommentsFormService.getMemoText(params).then( data => {
+            this.auditObjectiveCommentsFormService.getMemoText(params).then(data => {
                 $log.info("getMemoText result: ", data);
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = self.getVariMessage(data.message);
                     self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -56,17 +92,17 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
                 }
             });
         }
-        
+
     }
 
     validateRecord() {
         let result = false;
-        if(this.domain.currentAOCRecord) {
+        if (this.domain.currentAOCRecord) {
             let rec = this.domain.currentAOCRecord;
-            if(rec.businessUnit && rec.shortDesc && rec.businessUnit == this.userData.businessUnit) {
+            if (rec.businessUnit && rec.shortDesc && rec.businessUnit == this.userData.businessUnit) {
                 result = true;
             }
-            if(!rec.shortDesc) {
+            if (!rec.shortDesc) {
                 let warningMessage = this.vari[0].PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
@@ -75,59 +111,37 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
     }
 
     saveRecord() {
-        if(this.validateRecord()) {
+        if (this.validateRecord()) {
             let params = angular.copy(this.domain.currentAOCRecord);
             let isNew = (params.amObjCommentsPk ? false : true);
             let self = this;
-            this.auditObjectiveCommentsFormService.saveObjComment(params).then( data => {
+            this.saveObjComment(params).then(data => {
                 $log.info("saveObjComment result: ", data);
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    self.domain.recordChanged = false;
+                    self.domain.setCurrentAOC(data.objectiveComment, self.userData.businessUnit);
 
-                    self.domain.origAOCRecord = data.record;
-                    self.domain.currentAOCRecord = angular.copy(self.domain.origAOCRecord);
-                    
-                    if(isNew) {
+                    if (isNew) {
                         self.domain.currentRecordIndex = self.domain.aocListGridData.push(self.domain.origAOCRecord) - 1;
                     } else {
                         self.domain.aocListGridData[self.domain.currentRecordIndex] = self.domain.origAOCRecord;
                     }
                 }
             });
-        } else {
-
         }
-    }
-
-    deleteRecord() {
-        let params = angular.copy(this.domain.currentAOCRecord);
-        params.rStatus = 'I';
-
-        this.auditObjectiveCommentsFormService.saveComment().then( data => {
-            self.domain.recordChanged = false;
-
-            self.domain.aocListGridData.splice(self.domain.currentRecordIndex, 1);
-            if(self.domain.aocListGridData.length == self.domain.currentRecordIndex) {
-                self.domain.currentRecordIndex--;
-            }
-            self.domain.origAOCRecord = self.domain.aocListGridData[self.domain.currentRecordIndex];
-            self.domain.currentAOCRecord = angular.copy(self.domain.origAOCRecord);
-            self.getMemo();
-        });
     }
 
     enableRecord() {
         let params = angular.copy(this.domain.currentAOCRecord);
         params.rStatus = 'A';
 
-        this.auditObjectiveCommentsFormService.saveComment().then( data => {
+        this.auditObjectiveCommentsFormService.saveComment().then(data => {
             self.domain.recordChanged = false;
 
             self.domain.aocListGridData.splice(self.domain.currentRecordIndex, 1);
-            if(self.domain.aocListGridData.length == self.domain.currentRecordIndex) {
+            if (self.domain.aocListGridData.length == self.domain.currentRecordIndex) {
                 self.domain.currentRecordIndex--;
             }
             self.domain.origAOCRecord = self.domain.aocListGridData[self.domain.currentRecordIndex];
@@ -137,8 +151,7 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
     }
 
     changeCancel() {
-        this.domain.recordChanged = false;
-        this.domain.currentAOCRecord = angular.copy(this.domain.origAOCRecord);
+        this.domain.setCurrentAOC(this.domain.origAOCRecord, this.userData.businessUnit);
         this.getMemo();
     }
 
@@ -146,14 +159,15 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
-        editorConfig.readOnly = 'vm.domain.readOnly';
+        editorConfig.readOnly = false;
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             let instance = e.component;
+            self.editorInstance = e.component;
             let quillInstance = instance.getQuillInstance();
-            quillInstance.on('text-change', function(delta, oldDelta, source) {
+            quillInstance.on('text-change', function (delta, oldDelta, source) {
                 if (source == 'user') {
-                    self.markChanged(true);
+                    self.domain.markChanged(true);
                 }
             });
         }
