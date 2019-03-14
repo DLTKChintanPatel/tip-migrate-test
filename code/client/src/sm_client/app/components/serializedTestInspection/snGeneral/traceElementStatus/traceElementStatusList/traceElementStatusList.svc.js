@@ -63,17 +63,32 @@ class traceElementStatusListService {
             {            
                 alignment: 'center',
                 dataField: 'opControlInspection',
-                caption: lang.INSPECTION
+                caption: lang.INSPECTION,
+                dataType: 'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.opControlInspection == 'T' || data.opControlInspection == true ) ? true : false;
+                    return cellvalue;
+                },
             },
             {            
                 alignment: 'center',
                 dataField: 'opControlManufacturing',
-                caption: lang.MANUFACTURING
+                caption: lang.MANUFACTURING,
+                dataType: 'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.opControlManufacturing == 'T' || data.opControlManufacturing == true ) ? true : false;
+                    return cellvalue;
+                },
             },
             {            
                 alignment: 'center',
                 dataField: 'opControlOsp',
-                caption: lang.OSP
+                caption: lang.OSP,
+                dataType: 'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.opControlOsp == 'T' || data.opControlOsp == true ) ? true : false;
+                    return cellvalue;
+                },
             },
             {            
                 alignment: 'center',
@@ -163,7 +178,11 @@ class traceElementStatusListService {
             {            
                 alignment: 'center',
                 dataField: 'itemType',
-                caption: lang.ITEM_TYPE
+                caption: lang.ITEM_TYPE,
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.itemType == 'E') ? this.vari[0].ENGINEERING : data.itemType == 'M' ? this.vari[0].MANUFACTURING : this.vari[0].PHANTOM;
+                    return cellvalue;
+                },
             },
             {            
                 alignment: 'center',

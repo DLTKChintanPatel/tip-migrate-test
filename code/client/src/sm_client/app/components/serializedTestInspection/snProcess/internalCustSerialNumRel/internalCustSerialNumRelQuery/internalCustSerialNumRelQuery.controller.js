@@ -61,9 +61,10 @@ class InternalCustSerialNumRelQueryController extends InternalCustSerialNumRelCo
         this.domain.queryObject.partNumber = "";
         this.domain.queryObject.endUsePartModelNumber = "";
         this.domain.queryObject.workOrder = "";
-        this.domain.queryObject.customSerialNumber = "";
+        this.domain.queryObject.customerSerialNumber = "";
         this.domain.queryObject.salesOrderNumber = "";
-        this.domain.queryObject.dateOfOperation = null;
+        this.domain.queryObject.dateOfOperationFrom = null;
+        this.domain.queryObject.dateOfOperationTo= null;
         this.domain.queryObject.assetIdentifier = "";
         this.domain.queryObject.assetNumber = "";
         this.domain.queryObject.project = "";
@@ -83,9 +84,8 @@ class InternalCustSerialNumRelQueryController extends InternalCustSerialNumRelCo
             partNumber: this.domain.queryObject.partNumber,
             endUsePartModelNumber: this.domain.queryObject.endUsePartModelNumber,
             workOrder: this.domain.queryObject.workOrder,
-            customSerialNumber: this.domain.queryObject.customSerialNumber,
+            customerSerialNumber: this.domain.queryObject.customerSerialNumber,
             salesOrderNumber: this.domain.queryObject.salesOrderNumber,
-            dateOfOperation: this.domain.queryObject.dateOfOperation,
             assetIdentifier: this.domain.queryObject.assetIdentifier,
             assetNumber: this.domain.queryObject.assetNumber,
             project: this.domain.queryObject.project,
@@ -97,7 +97,7 @@ class InternalCustSerialNumRelQueryController extends InternalCustSerialNumRelCo
             dateOfOperationFrom: this.domain.queryObject.dateOfOperationFrom ? this.dateToFrmtDate(this.domain.queryObject.dateOfOperationFrom) : this.domain.queryObject.dateOfOperationFrom,
             dateOfOperationTo: this.domain.queryObject.dateOfOperationTo ? this.dateToFrmtDate(this.domain.queryObject.dateOfOperationTo) : this.domain.queryObject.dateOfOperationTo,
         }
-        this.internalCustSerialNumRelQueryService.getInternalCustSerialNumRelQueryResult(params).then(data =>{
+        this.internalCustSerialNumRelQueryService.getInternalCustSerialNumRelQueryResultList(params).then(data =>{
             if(data.message){
                 this.warningMessage = data.message;
                 angular.element("#warningMessInternalCustSerialNumRelQueryModal").modal("show")
