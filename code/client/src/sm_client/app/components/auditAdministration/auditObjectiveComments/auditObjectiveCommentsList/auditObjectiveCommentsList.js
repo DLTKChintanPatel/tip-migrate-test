@@ -1,4 +1,4 @@
-// LINT_TAG 5521BE6A8D7DF404A80C8A90E882CA1547A3F0358237E6D0EE1A50D99D49062E
+// LINT_TAG 4E77BF56476C8A967E1E26C4BC4CD7F6AB9839935950F4D46635C24E38421E35
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,18 +12,18 @@ import auditObjectiveCommentsListService from './auditObjectiveCommentsList.svc'
 
 import 'angular-ui-sortable';
 
-let auditObjectiveCommentsList = angular.module( 'auditobjectivecommentslist', [
-    'ui.router', 'ui.bootstrap', 'dx','ngSanitize', 'app.common', 'ui.sortable'
-] )
-    .config( ( $stateProvider, $urlRouterProvider )=>{
-        $urlRouterProvider.otherwise( '/' );
+let auditObjectiveCommentsList = angular.module('auditobjectivecommentslist', [
+    'ui.router', 'ui.bootstrap', 'dx', 'ngSanitize', 'app.common', 'ui.sortable'
+])
+    .config(($stateProvider, $urlRouterProvider) => {
+        $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state( 'app.auditobjectivecomments.auditobjectivecommentslist', {
-                "url":      '/auditobjectivecommentslist',
+            .state('app.auditobjectivecomments.auditobjectivecommentslist', {
+                "url": '/auditobjectivecommentslist',
                 "template": '<auditobjectivecommentslist></auditobjectivecommentslist>'
-            } );
-    } )
-    .directive( 'auditobjectivecommentslist', auditObjectiveCommentsListComponent )
-    .factory( 'auditObjectiveCommentsListService', auditObjectiveCommentsListService.factory );
+            });
+    })
+    .directive('auditobjectivecommentslist', auditObjectiveCommentsListComponent)
+    .factory('auditObjectiveCommentsListService', auditObjectiveCommentsListService.factory);
 export default auditObjectiveCommentsList;

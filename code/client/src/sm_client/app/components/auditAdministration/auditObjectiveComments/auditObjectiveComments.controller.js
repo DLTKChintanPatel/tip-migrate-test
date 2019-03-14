@@ -1,4 +1,4 @@
-// LINT_TAG 9B250765A780FB09FBCA1C4F452861670745546C810B5FE521154FDA4CB02BC0
+// LINT_TAG 3E5BD7437E5812F1AD0A05C20F12AD46795141573EE7B06F12B2EE7EBF5E1EC4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -11,6 +11,7 @@ class AuditObjectiveCommentsController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.relationScope = $scope;
         this.Scope = $scope.vm;
+        this.state = $state;
         // this.$stateParams = $stateParams;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
@@ -21,25 +22,35 @@ class AuditObjectiveCommentsController extends ComponentController {
             this.initLanguage($timeout);
         }
 
-        if(this.userData.menuAccessMap.AMfrmAmObjectiveComments398.accessType == 'E') {
+        if (this.userData.menuAccessMap.AMfrmAmObjectiveComments398.accessType == 'E') {
             this.domain.readOnly = false;
-        } else if(this.userData.menuAccessMap.AMfrmAmObjectiveComments398.accessType == 'V') {
+        } else if (this.userData.menuAccessMap.AMfrmAmObjectiveComments398.accessType == 'V') {
             this.domain.readOnly = true;
         } else {
             // shouldn't be here
         }
 
+        var self = this;
+
         $scope.$on('tip:logout', () => {
             $log.info("auditObjectiveComments tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
             if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
             if (doLogout) {
-                this.logout(true);
+                self.logout(true);
             } else {
-                this.springlogout();
+                self.springlogout();
+            }
+        });
+
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            if (self.domain.recordChanged) {
+                event.preventDefault();
+                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
@@ -86,25 +97,62 @@ class AuditObjectiveCommentsController extends ComponentController {
         return this.domain.aocListGridData && this.domain.aocListGridData.length && this.domain.currentRecordIndex < (this.domain.aocListGridData.length - 1) && !this.domain.recordChanged;
     }
 
-    changeState() {
-        this.$state.go('app.auditobjectivecomments.auditobjectivecommentsform', {}, { "reload": 'app.auditobjectivecomments.auditobjectivecommentsform' });
-    }
-
     createNewComment() {
         this.domain.currentAOCRecord = {};
         this.domain.currentAOCRecord.whoModified = this.userData.loginId;
         this.domain.currentAOCRecord.dateModified = new Date();
         this.domain.currentAOCRecord.businessUnit = this.userData.businessUnit;
+        this.domain.currentAOCRecord.memoText = "";
+        this.domain.setNotCurBU(this.domain.currentAOCRecord, this.userData.businessUnit);
         this.domain.markChanged(false);
     }
 
     addObjectiveComment() {
-        this.createNewComment();
-        this.changeState();
+        let params = {}
+        params.isNew = true;
+        this.$state.go('app.auditobjectivecomments.auditobjectivecommentsform', params, { "reload": 'app.auditobjectivecomments.auditobjectivecommentsform' });
+        this.relationScope.$broadcast('AOC_RECORD_CREATE');
+    }
+
+    clickDelete() {
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteObjectiveComment();
+            }
+        });
+    }
+
+    deleteCurrentRow(self) {
+        self.domain.aocListGridData.splice(self.domain.currentRecordIndex, 1);
+        if (self.domain.aocListGridData.length == self.domain.currentRecordIndex) {
+            self.domain.currentRecordIndex--;
+        }
+        if (self.domain.currentRecordIndex > -1) {
+            self.domain.setCurrentAOC(self.domain.aocListGridData[self.domain.currentRecordIndex], self.userData.businessUnit);
+        } else {
+            self.domain.clearCurrent(self.userData.businessUnit);
+        }
+        this.relationScope.$broadcast('AOC_RECORD_DELETE');
     }
 
     deleteObjectiveComment() {
-        this.relationScope.$broadcast('AOC_RECORD_DELETE');
+        let params = angular.copy(this.domain.currentAOCRecord);
+        params.rStatus = 'I';
+        var self = this;
+        this.saveObjComment(params).then(data => {
+            $log.info("saveObjComment result: ", data);
+            if (data.message) {
+                let warningMessage = self.getVariMessage(data.message);
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.deleteCurrentRow(self);
+            }
+        });
+    }
+
+    saveObjComment(request) {
+        return this.dataService.saveAmObjectiveComment(request).then(result => result.data);
     }
 
     saveObjectiveComment() {
@@ -113,6 +161,21 @@ class AuditObjectiveCommentsController extends ComponentController {
 
     cancelChanges() {
         this.relationScope.$broadcast('AOC_RECORD_CANCEL');
+    }
+
+    reactivateComment() {
+        let params = angular.copy(this.domain.currentAOCRecord);
+        params.rStatus = 'A';
+        var self = this;
+        this.saveObjComment(params).then(data => {
+            $log.info("saveObjComment result: ", data);
+            if (data.message) {
+                let warningMessage = self.getVariMessage(data.message);
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.deleteCurrentRow(self);
+            }
+        });
     }
 }
 

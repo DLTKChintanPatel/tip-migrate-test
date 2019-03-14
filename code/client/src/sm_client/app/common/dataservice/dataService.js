@@ -6797,6 +6797,10 @@ class DataService {
         return this.doPut('gt/saveOrUpdateRecordToolUsages', params);
     }
 
+    documentReverse(params) {
+        return this.doPut('dm/documentReverse', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

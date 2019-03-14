@@ -1,4 +1,4 @@
-// LINT_TAG A9CE5526A50E3C396FD9E0E3AD2A90596ED314A63FC5E9094474D2411971F1C0
+// LINT_TAG 9F35BF85D8D8252E97D5076EC49065A8ACC0C3D5BBD262EDE3E855E582DB388D
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -87,6 +87,11 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                 angular.element( '#warningMessChCause' ).modal( 'show' );
             }
         });
+
+        $scope.$on( 'CREATE_LINKED_CA', function () {
+            //Called from UI config tab of CH Type Setup
+            self.createCa(self.scope.currentNumber);
+        } );
 
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CHCauseParentId",displayAdminPane);

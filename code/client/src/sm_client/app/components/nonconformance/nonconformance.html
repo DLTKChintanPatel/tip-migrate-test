@@ -520,58 +520,9 @@
     </div>
 </div>
 
-<div class="modal" id="caTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div class="col-sm-6">
-                    <h4 class="modal-title">{{vm.vari[0].SEL_CA_TYPE}}</h4>
-                </div>
-                <div class="col-sm-6">
-                    <div class="pull-right">
-                        <button class="btn btn-md btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                        <button class="btn btn-md btn-primary" data-dismiss="modal" ng-click="vm.selectedCaType()">{{vm.vari[0].OK}}</button>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-body">
-                <div class='col-sm-12'>
-                    <tipgrid gridcontainer="vm.ncCaTypeGridContainer" gridconfig="vm.caTypeListGridConfig" results="vm.caTypeListGridData"></tipgrid> 
-                </div>
-                <div style="clear: both;"></div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Select CA Letter Modal -->
-<div class="modal" id="ncLetterSelect" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].CREATE_CORRECTIVE_ACTION}}</h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <tipgrid gridcontainer="vm.letterDataGridContainer" gridconfig="vm.letterDataGridConfig" results="vm.lettersForCreateCAListData"></tipgrid>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn-md btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button class="btn btn-md btn-primary" data-dismiss="modal" ng-click="vm.insertLetterForCA()">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
 
 <tiploginidfindform lang='vm.vari[0]' pagescope='vm'></tiploginidfindform>
+<tiplinkedcacreationprompt lang='vm.vari[0]' pagescope='vm'></tiplinkedcacreationprompt>

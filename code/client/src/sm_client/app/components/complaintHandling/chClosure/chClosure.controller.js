@@ -1,4 +1,4 @@
-// LINT_TAG ECA3A8E230D48B5361D09F1D733388EA9673756960461335F81A57ED51C008A4
+// LINT_TAG 9FDC730A0672D7682E298449A921BD6F86FD225B99D1199000A6AE6185A482FE
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -105,6 +105,11 @@ class chClosureController extends ComplaintHandlingController {
                 angular.element( '#warningMessChClose' ).modal( 'show' );
             }
         });
+
+        $scope.$on( 'CREATE_LINKED_CA', function () {
+            //Called from UI config tab of CH Type Setup
+            self.createCa(self.scope.currentNumber);
+        } );
     }
 
     loadData ( self ) {
