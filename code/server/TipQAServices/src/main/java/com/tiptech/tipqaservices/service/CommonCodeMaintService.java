@@ -4096,7 +4096,7 @@ public class CommonCodeMaintService {
 
                 //     gtMasterDAO.saveOrUpdate(gtMaster, req.isIsNew());
             } else if(req.isIsDeleted()){
-                gtTstStationDAO.deleteDtTstStation(req.getBusinessUnit(), toolNum);
+                gtTstStationDAO.deleteDtTstStation(req.getBusinessUnit(), req.getSubToolNum());
             }else {
 
                 gtTstStation.setToolNum(toolNum);
