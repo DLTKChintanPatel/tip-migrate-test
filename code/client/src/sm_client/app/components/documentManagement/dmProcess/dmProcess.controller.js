@@ -800,7 +800,13 @@ class dmProcessController extends ComponentController {
     }
 
     allowReverse(){
+        //defaults no record or record edited
+        if(!this.domain.dmData.dmRecord || !this.domain.saveDataDisable){
+            return true;
+        }
 
+        //if editing is allowed
+        return false;
     }
 
     reverseDm(){
