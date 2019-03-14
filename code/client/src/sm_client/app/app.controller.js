@@ -2984,6 +2984,12 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGtIssuedToUpdate233 ? this.userData.gtData.gtAccessMap.GTfrmGtIssuedToUpdate233.accessType : "N"
                                     },
                                     {
+                                        "isVisible": this.userCanViewPageForGt('GTfrmGtRecordToolUsage233'),
+                                        "name": lang.RECORD_TOOL_USAGE,
+                                        "url": "app.recordtoolusage",// app.gageandtool.gtprocess
+                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233 ? this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233.accessType : "N"
+                                    },
+                                    {
                                         "isVisible": this.userCanViewPageForGt('GTfrmTransferOutEmp233'),
                                         "name": lang.TRANSACTION_OUT,
                                         "url": "app.gttransaction.gttransactiontransferout",// app.gageandtool.gtprocess app.gageandtool.gtprocess
