@@ -1,4 +1,4 @@
-// LINT_TAG E3A99313F3BA59A8D7FF95FD742BC5DA4C46605EE3B566286F3352EA6ED7ACC4
+// LINT_TAG B4B0A53AFBABE042B69BA88541593C20F3B81C3BDD10D4A42D9E358B797C2A37
 'use strict';
 import CheckInTransactionController from '../checkInTransaction.controller';
 import TreeListController from "../../../../../treeList/treeList.controller";
@@ -11,24 +11,25 @@ class FromSupplierController extends CheckInTransactionController {
         this.gtInFromSupplierService = gtInFromSupplierService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.treeListContainer = this.enums.GT_IN_FROM_SUPPLIER_TREE_LIST_CONTAINER;
-        this.originalTreeListData = [];
+        this.domain.originalTreeListData = [];
         this.parentIdExpr = 'testStationNum';
-        this.selectedRows = [];
+        this.domain.selectedRows = [];
         this.treeNodesByToolNum = {};
         this.childList = {};
         this.visited = {};
+        this.domain.statusList = ['OS'];
         this.domain.header = {
             ...this.domain.currentUserData
         };
         this.domain.requestingEmployee = {...this.domain.currentUserData};
         this.currentSelectedRecord = {};
         this.currentCustomerFindFormField = '';
+        this.domain.screenName = "FromSupplier";
         this.loadTreeList();
     }
 
     loadTreeList() {
-        this.originalTreeListData = this.gtInFromSupplierService.getMockData();
-        // TODO: convert date string to date type
+        this.convertStringToDateForListData(["shipperDate", "lastCalDate", "dueDate", "outDate", "supplierAuthDate", "calDueDate", "inDateCompleted"]);
         this.generateTree();
         this.treeListConfig = this.getTreeListConfig(this.gtInFromSupplierService.getTreeListColumns(this.vari[0]));
     }

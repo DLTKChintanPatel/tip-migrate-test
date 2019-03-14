@@ -1,4 +1,4 @@
-// LINT_TAG A845A0F6F38D92C56DFA6D0E31BEFD9DF16F37AB3ADB3BB8E367341613959395
+// LINT_TAG AA99D3739DA5E16E431FA0FDFC229BFDD8B0B8E0A2D44B1E827C47FF641EDE27
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -800,11 +800,144 @@ class dmProcessController extends ComponentController {
     }
 
     allowReverse(){
+        //defaults no record or record edited
+        if(!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin){
+            return true;
+        }
+        //reverse document from status other (WR & WA)
+        if(this.pwAdmin.alwRvrsRvsOther == "T"){
+            if(this.$state.current.name.includes("dmevaluation") && (this.domain.dmData.dmRecord.dmStatus === "WA" || this.domain.dmData.dmRecord.dmStatus === "WR")){
+                return false;
+            }
+            if(this.$state.current.name.includes("dmapprovals") && this.domain.dmData.dmRecord.dmStatus === "WR"){
+                return false;
+            }
+        }
+        //reverse document from REL
+        if(this.pwAdmin.alwRvrsRvsCls == "T" && this.domain.dmData.dmRecord.dmStatus === "REL" && this.$state.current.name.includes("dmrelease")){
+            return false;
+        }
 
+        if(this.pwAdmin.alwRvrsRvsOther == "T" && this.domain.dmData.dmType.alwRvrsFromObs === "T" && this.domain.dmData.dmRecord.dmStatus === "OBS"){
+            return false;
+        }
+
+        //default lock record
+        return true;
     }
 
-    reverseDm(){
-        
+    toggleReverseDm(){
+        this.warningMessage = "";
+        if(this.domain.dmData.dmType.promptForCommentsReassign === "T"){
+            if(this.pwAdmin.alwRvrsRvsOther == "T" && this.domain.dmData.dmType.alwRvrsFromObs === "T" && this.domain.dmData.dmRecord.dmStatus === "OBS"){
+                this.warningMessage = this.vari[0].DM_REVERSE_OBSOLETE;
+            } else {
+                this.warningMessage = this.vari[0].REVERSE_DM_TO_STATUS;
+                if(this.$state.current.name.includes("dmevaluation")){
+                    this.warningMessage = this.warningMessage + ' "WE"';
+                } else if(this.$state.current.name.includes("dmapprovals")){
+                    this.warningMessage = this.warningMessage + ' "WA"';
+                } else if(this.$state.current.name.includes("dmrelease")){
+                    this.warningMessage = this.warningMessage + ' "WR"';
+                }
+            }
+            this.documentReverseCommentModel = "";
+            this.errorMessageShow = false;
+            angular.element("#reverseCommentsModal").modal("show");
+        } else {
+            this.reverseDm(false,false);
+        }
+    }
+
+    reverseCommentsClick(){
+        if(this.domain.dmData.dmType.forceReassignComment === "T"){
+            if(this.documentReverseCommentModel == ""){
+                this.errorMessageShow = true;
+                angular.element("#reverseCommentsModal").modal("show");
+            } else {
+               this.reverseDm(false,false); 
+               angular.element("#reverseCommentsModal").modal("hide");
+            }
+        } else {
+            this.reverseDm(false,false);
+            angular.element("#reverseCommentsModal").modal("hide");
+        }
+    }
+
+    reverseRestore(){
+        this.documentReverseCommentModel = "";
+        this.errorMessageShow = false;
+        angular.element("#reverseCommentsModal").modal("show");
+    }
+
+    reverseDm(dependancyVal, updateChildren){
+        let reverseComments = $('#documentReverseComments').html();
+
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            dmsn: this.domain.dmData.dmRecord.dmsn,
+            comments: reverseComments,
+            dependancyVal: dependancyVal,
+            updateChildren: updateChildren,
+        };
+        if(this.pwAdmin.alwRvrsRvsOther == "T" && this.domain.dmData.dmType.alwRvrsFromObs === "T" && this.domain.dmData.dmRecord.dmStatus === "OBS"){
+            params.toState = "WE";
+        } else {
+            if(this.$state.current.name.includes("dmevaluation")){
+                params.toState = "WE";
+            } else if(this.$state.current.name.includes("dmapprovals")){
+                params.toState = "WA";
+            } else if(this.$state.current.name.includes("dmrelease")){
+                params.toState = "WR";
+            }
+        }
+        this.dataService.documentReverse(params).then(data => {
+            if (data.data.message) {
+                if(data.data.message == "DM_REVERSE_CHILD_DOCUMENTS"){
+                    this.warningMessage = this.vari[0].DM_REVERSE_CHILD_DOCUMENTS;
+                    //bypass secondary warning and reprocess
+                    this.yesAction = () => { angular.element('#warningMessYesNoDm').modal('hide'); 
+                                            this.processDm(true,true)};
+                    //cancel process
+                    this.noAction = () => { angular.element('#warningMessYesNoDm').modal('hide');
+                                            this.processDm(true,false)};
+                    angular.element("#warningMessYesNoDm").modal("show");
+                } else if(data.data.message == "DM_REVERSE_PARENT_DOCUMENTS"){
+                    this.warningMessage = this.vari[0].DM_REVERSE_PARENT_DOCUMENTS;
+                    //bypass secondary warning and reprocess
+                    this.yesAction = () => { angular.element('#warningMessYesNoDm').modal('hide'); 
+                                            this.processDm(true,false)};
+                    //cancel process
+                    this.noAction = () => { angular.element('#warningMessYesNoDm').modal('hide');};
+                    angular.element("#warningMessYesNoDm").modal("show");
+                } else {
+                    this.warningMessage = this.vari[0].data.message;
+                    angular.element("#warningMessDm").modal("show");
+                }
+            } else {
+
+                //set approvals data
+                if(params.toState == "WA"){
+                    this.domain.dmData.approvals = data.data.dmApprGroup;
+                }
+                
+                //set new dmRecord
+                this.domain.dmData.dmRecord = angular.copy(data.data.dmDocument);
+
+                //reset domain copy
+                this.domain.makeDmCopy();
+
+                if(params.toState == "WE") {
+                    this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+                } else if (params.toState == "WA"){
+                    this.$state.go( 'app.documentmanagement.dmprocess.dmapprovals', {} );
+                } else if (params.toState == "WR"){
+                    this.$state.go( 'app.documentmanagement.dmprocess.dmrelease', {} );
+                }
+
+                this.Scope.$broadcast("SELECTED_ROW_CHANGED");
+            }
+        });
     }
 
    
