@@ -2180,15 +2180,8 @@ public class AccessControl extends ApplicationKeywords {
 		} else {
 			testStepFailed(fieldName + " checkbox is not been defaulting to True");
 		}
-
 	}
-
-
-
-
-
 	
-
 	public void verifyMenuItemAccessTabPopupGroupName(String popupMessages) {
 		String popupMessage = "Popup Message#xpath=//div/label[contains(text(),'" + popupMessages + "')]";
 		WebElement MenuItemAccesspopup = findWebElement(popupMessage);
@@ -2590,9 +2583,6 @@ public class AccessControl extends ApplicationKeywords {
 					.findElement(By.xpath("//div[@id='documentManagementModule']//button[text()='"+action+"']"));
 			js.executeScript("arguments[0].scrollIntoView(true);", scrollBar);
 			scrollBar.click();
-
-			
-			
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
@@ -2618,10 +2608,7 @@ public class AccessControl extends ApplicationKeywords {
 			WebElement scrollBar = driver
 					.findElement(By.xpath("//div[@id='documentManagementModule']//button[text()='"+action+"']"));
 			js.executeScript("arguments[0].scrollIntoView(true);", scrollBar);
-			scrollBar.click();
-
-			
-			
+			scrollBar.click();	
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
@@ -2633,13 +2620,10 @@ public class AccessControl extends ApplicationKeywords {
 			if (isCheckBoxSelected(checkbox)) {
 				testStepPassed("Checkbox is selected");
 				testStepPassed("No changes happened");
-				
 			} else {
 				testStepFailed("Checkbox is not selected");
 				testStepFailed("Changes reflected");
-
 			}
-			
 		} catch (Exception e) {
 			testStepPassed("Checkbox is not available");
 		}
@@ -2655,18 +2639,12 @@ public class AccessControl extends ApplicationKeywords {
 				} else {
 					testStepPassed("Checkbox is not selected");
 					testStepPassed("Changes reflected");
-
 				}
 				
 			} catch (Exception e) {
 				testStepPassed("Checkbox is not available");
 			}
-		
-
 	}
-	
-	
-	
 	
 
 }
