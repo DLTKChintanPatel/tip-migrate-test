@@ -1,4 +1,4 @@
-// LINT_TAG 67D50C42B0B58D563F0CDDA501CF2C3AB972095B8879D00B8DF3624FFF1F1C86
+// LINT_TAG 92C62C0B78EB4EAAA54B56A9EB93339873791F0ED5FE8AD8829AAC48F110108B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -78,6 +78,10 @@ class SourceInspectionService {
         return this.dataService.getSupplierName(params).then(result => result.data);
     }
 
+    validatePO ( params ) {
+        return this.dataService.validatePO( params ).then( result => result.data );
+    }
+    
     lockAudit(request) {
         return this.dataService.lockAudit(request).then(result => result.data);
     }
