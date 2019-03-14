@@ -804,6 +804,7 @@ class dmProcessController extends ComponentController {
         if(!this.domain.dmData.dmRecord || !this.domain.saveDataDisable){
             return true;
         }
+        
 
         //if editing is allowed
         return false;

@@ -7,8 +7,8 @@ import 'angular-sanitize';
 import chTypeUiConfigIdentification from './chTypeUiConfigIdentification/chTypeUiConfigIdentification';
 import chTypeUiConfigEvaluation from './chTypeUiConfigEvaluation/chTypeUiConfigEvaluation';
 import chTypeUiConfigProductComplaint from './chTypeUiConfigProductComplaint/chTypeUiConfigProductComplaint';
-import chTypeUiConfigCauseCorrectiveAction from './chTypeUiConfigCauseCorrectiveAction/chTypeUiConfigCauseCorrectiveAction';
-import chTypeUiConfigClosure from './chTypeUiConfigClosure/chTypeUiConfigClosure';
+//import chTypeUiConfigCauseCorrectiveAction from './chTypeUiConfigCauseCorrectiveAction/chTypeUiConfigCauseCorrectiveAction';
+//import chTypeUiConfigClosure from './chTypeUiConfigClosure/chTypeUiConfigClosure';
 import template from './chTypeUiConfig.html!text';
 import controller from '../chTypeState.controller';
 
@@ -29,8 +29,8 @@ let chTypeUiConfig = angular.module('chTypeUiConfig', [
     chTypeUiConfigIdentification.name,
     chTypeUiConfigEvaluation.name,
     chTypeUiConfigProductComplaint.name,
-    chTypeUiConfigCauseCorrectiveAction.name,
-    chTypeUiConfigClosure.name
+    //chTypeUiConfigCauseCorrectiveAction.name,
+    //chTypeUiConfigClosure.name
 ])
 .config(($stateProvider, $urlRouterProvider ) => {
         $urlRouterProvider.otherwise('/');
