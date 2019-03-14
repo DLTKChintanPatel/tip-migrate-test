@@ -1,9 +1,10 @@
-// LINT_TAG 70DECF55B79F6008078DD253ACBEA5E32A20B716ADB0AC3DB83F10A103FEFA7B
+// LINT_TAG 1992366093D60E41C092D07161EA831E69A6F18E3568E1A36273EF17B84B0720
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import ComponentController from '../../../../components.controller';
 import TreeListController, { getTreeListInstance } from "../../../../treeList/treeList.controller";
+import {openAssetNumberFindForm} from '../../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
 class CheckInTransactionController extends ComponentController {
     constructor(name, checkInTransactionService, dataService, $state, checkInTransactionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -70,6 +71,27 @@ class CheckInTransactionController extends ComponentController {
                 this.logout(true);
             } else {
                 this.springlogout();
+            }
+        });
+
+        $scope.$on('GT_TRANSACTION_DATA_FETCHED', ()=> {
+            if (this.name != 'checkInTransaction') {
+                this.selectAll = true;
+                this.domain.originalTreeListData = this.domain.originalTreeListData.concat(this.domain.transactionTreeData);
+                let size = this.domain.originalTreeListData.length;
+                this.domain.originalTreeListData = this.sanitizeSelectedList(this.domain.originalTreeListData);
+                if (size > this.domain.originalTreeListData.length) {
+                    this.showWarningMessage('A_DUPLICATE_ASSET_NUMBER_ALREADY_EXISTS_IN_THE_TRANSACTION_LISTING');
+                }
+                this.loadTreeList();
+            }
+        });
+
+        $scope.$on('GT_CANCEL_TRANSACTION_CHECK_IN', () => {
+            if (this.name != 'checkInTransaction') {
+                this.domain.originalTreeListData = [];
+                this.currentSelectedRecord = {};
+                this.loadTreeList();
             }
         });
 
@@ -203,16 +225,16 @@ class CheckInTransactionController extends ComponentController {
     // common tree list functions
 
     generateTree() {
-        this.toolNumbers = this.originalTreeListData.map(row => row.toolNum);
+        this.toolNumbers = this.domain.originalTreeListData.map(row => row.toolNum);
         this.treeNodesByToolNum = {};
         this.childList = {};
-        this.originalTreeListData.forEach(row => {
+        this.domain.originalTreeListData.forEach(row => {
             row.parentIdExpr = this.toolNumbers.includes(row[this.parentIdExpr]) ? row[this.parentIdExpr] : null;
             this.treeNodesByToolNum[row.toolNum] = row;
             this.childList[row.toolNum] = [];
         });
 
-        this.originalTreeListData.forEach(row => {
+        this.domain.originalTreeListData.forEach(row => {
             if (!!row.parentIdExpr) {
                 this.childList[row.parentIdExpr].push(row);
             }
@@ -240,24 +262,37 @@ class CheckInTransactionController extends ComponentController {
             selectAllMode: 'allPages',
             showCheckBoxesMode: 'none'
         };
+        let superContentReady = treeListConfig.onContentReady;
+        treeListConfig.onContentReady = (e) => {
+            superContentReady(e);
+            if(this.selectAll) {
+                this.selectAll = false;
+                let treeList = getTreeListInstance(this.treeListContainer);
+                treeList.selectAll();
+            }
+        }
         treeListConfig.onSelectionChanged = (event) => {
             let selectedRowKeys = event.selectedRowKeys;
             let selectedRows = [];
+            if (this.canCheckInPartialTransaction() && event.currentDeselectedRowKeys.length && event.currentSelectedRowKeys.length == 0) {
+                this.domain.selectedRows = event.selectedRowsData;
+                return;
+            }
             if (this.checkSameSelectedRows(selectedRowKeys)) {
                 return;
             }
             if (this.domain.recordEdited) {
-                this.selectTreeListRows(this.selectedRows);
+                this.selectTreeListRows(this.domain.selectedRows);
                 return;
             }
             this.clearVisitedList();
             selectedRowKeys.forEach(node => {
                 this.selectRowsRecursively(node, selectedRows);
             });
-            this.selectedRows = this.sanitizeSelectedList(selectedRows);
+            this.domain.selectedRows = this.sanitizeSelectedList(selectedRows);
             this.clearVisitedList();
-            if (selectedRowKeys.length != this.selectedRows.length) {
-                this.selectTreeListRows(this.selectedRows);
+            if (selectedRowKeys.length != this.domain.selectedRows.length) {
+                this.selectTreeListRows(this.domain.selectedRows);
             }
         };
         treeListConfig.onRowClick = (row) => {
@@ -270,7 +305,7 @@ class CheckInTransactionController extends ComponentController {
     }
 
     checkSameSelectedRows(gridSelectedRows) {
-        return angular.equals(gridSelectedRows.sort(), this.selectedRows.map(row => row.toolNum).sort());
+        return angular.equals(gridSelectedRows.sort(), this.domain.selectedRows.map(row => row.toolNum).sort());
     }
 
     selectTreeListRows(list) {
@@ -380,14 +415,14 @@ class CheckInTransactionController extends ComponentController {
     canDeleteTransaction() {
         if (this.domain.recordEdited) {
             return false;
-        } else if (this.selectedRows.length == 0) {
+        } else if (this.domain.selectedRows.length == 0) {
             return false;
         } else if (this.canCheckInPartialTransaction()) {
             return true;
         } else {
-            let toolList = this.selectedRows.map(row => row.toolNum);
+            let toolList = this.domain.selectedRows.map(row => row.toolNum);
             let flag = true;
-            this.selectedRows.forEach(row => {
+            this.domain.selectedRows.forEach(row => {
                 if (!!row.parentIdExpr) {
                     flag = flag & toolList.includes(row.parentIdExpr);
                 }
@@ -397,13 +432,21 @@ class CheckInTransactionController extends ComponentController {
     }
 
     canCheckInPartialTransaction() {
-        return false;
+        return !this.objectIsEmpty(this.domain.gtPwAdmin) && this.domain.gtPwAdmin.allowSubToolDeletion == 'T';
     }
 
     removeTransaction() {
-        let toolList = this.selectedRows.map(row => row.toolNum);
-        this.originalTreeListData = this.originalTreeListData.filter(row => !toolList.includes(row.toolNum));
-        this.selectedRows = [];
+        this.messageDialogBoxService.show(this.getVariMessage('DELETE_SELECTED_ASSET_NUMBERS_FROM_LIST'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.removeTransactionFromCheckIn();
+            }
+        });
+    }
+
+    removeTransactionFromCheckIn() {
+        let toolList = this.domain.selectedRows.map(row => row.toolNum);
+        this.domain.originalTreeListData = this.domain.originalTreeListData.filter(row => !toolList.includes(row.toolNum));
+        this.domain.selectedRows = [];
         this.currentSelectedKey = null;
         this.generateTree();
     }
@@ -425,7 +468,7 @@ class CheckInTransactionController extends ComponentController {
     }
 
     checkNavigationValidity() {
-        if (this.domain.recordEdited) {
+        if (this.domain.originalTreeListData.length) {
             this.openSaveCancelWarningModal();
             return true;
         }
@@ -437,7 +480,9 @@ class CheckInTransactionController extends ComponentController {
     }
 
     openSaveCancelWarningModal() {
-        this.showWarningMessage('SAVE_DATA_WARNING');
+        if (this.name != 'checkInTransaction') {
+            this.showWarningMessage('SAVE_DATA_WARNING');
+        }
     }
 
     fieldReadOnly() {
@@ -483,6 +528,223 @@ class CheckInTransactionController extends ComponentController {
         this.$timeout(() => {
             angular.element('#' + id).focus();
         }, 0);
+    }
+
+    createRecord() {
+        if (this.domain.header.toolNum != null && this.domain.header.toolNum != '') {
+           let params = {
+               toolNumList: [this.domain.header.toolNum],
+               gtype: this.userData.gtData.gtype,
+               stockRoom: this.userData.gtData.stockRoom,
+               businessUnit: this.userData.businessUnit
+           };
+           let transactionPromise = this.fetchTransactionData(params);
+           
+           if (transactionPromise) {
+               transactionPromise.then(data => {
+                   if (data.message) {
+                       this.showWarningMessage(data.message);
+                   } else if (!data.transactionList || data.transactionList.length == 0) {
+                        let message = this.vari[0].PLEASE_ENTER_A_VALID_ASSET_NUMBER_1_BEFORE_CONTINUING;
+                        message = message.replace('%1%', this.domain.header.toolNum);
+                        this.showWarningMessage(message);
+                   } else {
+                        this.domain.transactionTreeData = data.transactionList ? data.transactionList : [];
+                        this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
+                   }
+               });
+           }
+        }
+    }
+
+    fetchTransactionData(params) {
+        if (this.domain.screenName == "FromSupplier") {
+            return this.checkInTransactionService.getTransactionInFromSupplierList(params);
+        } else if (this.domain.screenName == "TransferIn") {
+            return this.checkInTransactionService.getTransactionInFromTransferList(params);
+        } else if (this.domain.screenName == "ByEmployee") {
+            return this.checkInTransactionService.getTransactionInByEmployeeList(params);
+        } else if (this.domain.screenName == "FromCustomer") {
+            return this.checkInTransactionService.getTransactionInFromCustomerList(params);
+        }
+        return null;
+    }
+
+    checkInTransactionData(warningAccepted = []) {
+
+        // TODO: Client side validation needed for requirement WR-VII-JW-0095.05 - 06
+        let params = {
+            transactionList: [...this.domain.selectedRows],
+            gtType: this.userData.gtData.gtype,
+            stockRoom: this.userData.gtData.stockRoom,
+            employee: this.domain.header.loginId,
+            warningAccepted: warningAccepted
+        };
+
+        let response = this.checkInTransactionDataResponse(params);
+        if(!!response) {
+            response.then(data => {
+                if(data.message) {
+                    this.showWarningMessage(data.message);
+                } else if (!this.objectIsEmpty(data.failsList)) {
+                    this.validateCheckInServerSide(data.failsList);
+                } else {
+                    this.removeTransactionFromCheckIn();
+                }
+            })
+        }
+    }
+
+    validateCheckInServerSide(failsList) {
+        let mapFieldToTools = {};
+        let preventList = [];
+        let preventToolList = [];
+        this.fieldLabels = {
+            location: this.vari[0].STOCK_ROOM_LOCATION,
+            calDueDate: this.vari[0].DATE_NEXT_CALIBRATION_DUE,
+            certificateNum: this.vari[0].CERTIFICATE_NUMBER,
+            customerNumber: this.vari[0].CUSTOMER,
+            owningContract: this.vari[0].CONTRACT,
+        }
+        for(let tool in failsList) {
+            let fails = failsList[tool];
+            for(let field in fails) {
+                if(fails[field] == this.enums.VALIDATION_TYPE.VALIDATION) {
+                    if (!preventList.include(field)) {
+                        preventList.push(field);
+                    }
+                    if (!preventToolList.include(tool)) {
+                        preventList.push(tool);
+                    }
+                    continue;
+                }
+                if (!mapFieldToTools[field]) {
+                    mapFieldToTools[field] = [];
+                }
+                mapFieldToTools[field].push(tool);
+            }
+        }
+        if (preventList.length) {
+            let message = this.getVariMessage('ENTER_VALID_VARIABLE');
+            message = message.replace('%1%', preventList.map(field => this.fieldLabels[field]).join(', '));
+            this.showWarningMessage(message);
+            this.deSelectRowsByKeys(preventToolList);
+        } else if (Object.keys(this.mapFieldToTools).length) {
+            let failList = Object.keys(this.mapFieldToTools);
+            this.showNextWarningMessage(0, failList, mapFieldToTools);
+        }
+    }
+
+    showNextWarningMessage(index, failList, mapFieldToTools, acceptedWarnings = []) {
+        if(index == failList.length) {
+            this.checkInTransactionData(acceptedWarnings);
+            return;
+        }
+        let field = failList[index];
+        let message = this.getVariMessage('YES_NO_VARIABLE');
+        message = message.replace('%1%', this.fieldLabels[field]);
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                acceptedWarnings.push(field);
+                showNextWarningMessage(index + 1, failList, mapFieldToTools, acceptedWarnings);
+            }
+            this.deSelectRowsByKeys(mapFieldToTools[field]);
+        });
+    }
+
+    deSelectRowsByKeys(keys = []) {
+        let treeList = getTreeListInstance(this.treeListContainer);
+        treeList.deselectRows(keys);
+    }
+
+    checkInTransactionDataResponse(params) {
+        if (this.domain.screenName == "FromSupplier") {
+            return this.checkInTransactionService.saveGtTransactionInFromSupplier(params);
+        } 
+        // else if (this.domain.screenName == "TransferIn") {
+        //     return this.checkInTransactionService.getTransactionInFromTransferList(params);
+        // } else if (this.domain.screenName == "ByEmployee") {
+        //     return this.checkInTransactionService.getTransactionInByEmployeeList(params);
+        // } else if (this.domain.screenName == "FromCustomer") {
+        //     return this.checkInTransactionService.getTransactionInFromCustomerList(params);
+        // }
+        return null;
+    }
+
+    convertStringToDateForListData(dateFields) {
+        this.domain.originalTreeListData.forEach(row => {
+            dateFields.forEach(field => {
+                row[field] = row[field] ? new Date(row[field]) : null;
+            });
+        });
+    }
+
+    findMultipleAsset() {
+        angular.element('#assetNumberQuery').modal('show');
+        let statusList = this.domain.statusList;
+        let gtData = {
+            gtype: this.userData.gtData.gtype,
+            stockRoom: this.userData.gtData.stockRoom,
+            readOnly: true
+        };
+        openAssetNumberFindForm(this, true, gtData, {
+            statusList: [...statusList]
+        });
+    }
+
+    openAssetNumberFindForm() {
+        angular.element('#assetNumberQuery').modal('show');
+        let statusList = this.domain.statusList;
+        let gtData = {
+            gtype: this.userData.gtData.gtype,
+            stockRoom: this.userData.gtData.stockRoom,
+            readOnly: true
+        };
+        openAssetNumberFindForm(this, false, gtData, {
+            statusList: [...statusList]
+        });
+    }
+
+    assetNumberFindFormGridClickOK(dataList, multiple) {
+        if(multiple) {
+            let params = {
+                toolNumList: dataList.map(row => row.toolNum),
+                gtype: this.userData.gtData.gtype,
+                stockRoom: this.userData.gtData.stockRoom,
+                businessUnit: this.userData.businessUnit
+            };
+            let transactionPromise = this.fetchTransactionData(params);
+
+            if (transactionPromise) {
+                transactionPromise.then(data => {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        this.domain.transactionTreeData = data.transactionList ? data.transactionList : [];
+                        this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
+                    }
+                });
+            }
+        } else {
+            this.domain.header.toolNum = dataList[0].toolNum;
+        }
+        angular.element('#assetNumberQuery').modal('hide');
+    }
+
+    allowCreate() {
+        return this.domain.header.toolNum && this.domain.header.toolNum.length;
+    }
+
+    allowCheckIn() {
+        return !this.domain.recordEdited && this.domain.selectedRows.length;
+    }
+
+    allowCancelCheckIn() {
+        return !this.domain.recordEdited && this.domain.originalTreeListData.length;
+    }
+
+    cancelCheckInTransaction() {
+        this.$scope.$broadcast('GT_CANCEL_TRANSACTION_CHECK_IN');
     }
 
 }
