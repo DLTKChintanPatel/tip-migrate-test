@@ -180,13 +180,13 @@ public class Nonconformance extends ApplicationKeywords {
 					//columnField = " Column#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]";
 					actualResult = tableRow.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]")).getText();
 					if(actualResult.equals("")) {
-						
+
 						testStepPassed("Canceled data not present in grid containing table successfully");
 					}
 					else {
 						testStepFailed("Canceled data present in grid containing table");
 					}
-						
+
 				}
 			}
 		}
@@ -194,7 +194,7 @@ public class Nonconformance extends ApplicationKeywords {
 			e.printStackTrace();
 		}
 	}
-		
+
 	public void clickOnDropdownBoxInNC(String option) {
 		try {
 			String dropdownXpath = "Dropdown Box#xpath=//option[@label='"+option+"']";
@@ -351,109 +351,109 @@ public class Nonconformance extends ApplicationKeywords {
 	}
 
 
-		public void cancelQueryDetails(String fieldName,String loginId) {
-			try {
-				String radioButtonXpath = "Radio Button#xpath=//ncapprovals[@class='ng-scope ng-isolate-scope']//label[@title='Person']";
-				String fieldXpath = "" + fieldName + " Field Name#xpath=//label[normalize-space(text()) ='LogIn Id']/../following::div/input[@ng-model='vm.assigneeFindForm.loginId']";
-				String btn_cancel = "Cancel Button#xpath=//div[@id='findAssigneeQueryResult']/div/div/button[@title='Cancel']";
-				clickOn(radioButtonXpath);
-				clickOn(fieldXpath);
-				typeIn(fieldXpath, loginId);
-				clickOnButton("Query");
-				clickOn(btn_cancel);
-				testStepPassed("Able to cancel the requirement via login id successfully");
-			} catch (Exception e) {
-				testStepFailed("Cancel requirement functionality failed:" + e.getMessage());
-				e.printStackTrace();
-			}
-		
+	public void cancelQueryDetails(String fieldName,String loginId) {
+		try {
+			String radioButtonXpath = "Radio Button#xpath=//ncapprovals[@class='ng-scope ng-isolate-scope']//label[@title='Person']";
+			String fieldXpath = "" + fieldName + " Field Name#xpath=//label[normalize-space(text()) ='LogIn Id']/../following::div/input[@ng-model='vm.assigneeFindForm.loginId']";
+			String btn_cancel = "Cancel Button#xpath=//div[@id='findAssigneeQueryResult']/div/div/button[@title='Cancel']";
+			clickOn(radioButtonXpath);
+			clickOn(fieldXpath);
+			typeIn(fieldXpath, loginId);
+			clickOnButton("Query");
+			clickOn(btn_cancel);
+			testStepPassed("Able to cancel the requirement via login id successfully");
+		} catch (Exception e) {
+			testStepFailed("Cancel requirement functionality failed:" + e.getMessage());
+			e.printStackTrace();
+		}
+
 	}
 	public void clickOnAccessControlTab(String tabName) {
 		try {
-	
-		String btn_tabName = "" + tabName + " Tab name#xpath=//div[@id='megaMenu']//a[normalize-space()='"+ tabName +"']";
-		clickOn(btn_tabName);
-	}
-	 catch (Exception e) {
-		 
-	 
-		 testStepFailed("" + tabName + " is not  clicked");
-		e.printStackTrace();
-	}
+
+			String btn_tabName = "" + tabName + " Tab name#xpath=//div[@id='megaMenu']//a[normalize-space()='"+ tabName +"']";
+			clickOn(btn_tabName);
+		}
+		catch (Exception e) {
+
+
+			testStepFailed("" + tabName + " is not  clicked");
+			e.printStackTrace();
+		}
 	}
 	public void verifyAddRequirementModelDisplayed() {
 		try {
 			String popUpText = "PopUp#xpath=//ncapprovals[@class='ng-scope ng-isolate-scope']//h5[text()='View Person/Approval Group']";
-		
+
 			if(isElementDisplayed(popUpText)) {
 				testStepPassed("Add Requirement Model pop up present");
 			}else {
 				testStepFailed("Add Requirement Model pop not present");
 			}
 		}
-			catch (Exception e) {
-				e.printStackTrace();
-				testStepFailed("Add requirement model pop up is not displayed");
-			}
+		catch (Exception e) {
+			e.printStackTrace();
+			testStepFailed("Add requirement model pop up is not displayed");
+		}
 	}
 	public void verifyCommentModelDisplayed() {
 		try {
 			String popUpText = "CommentPopUp#xpath=//div[@id='approvalCommentsModel']//div[text()='Approval Comments']";
-		
+
 			if(isElementDisplayed(popUpText)) {
 				testStepPassed("Comment Model pop up present");
 			}else {
 				testStepFailed("Comment Model pop not present");
 			}
 		}
-			catch (Exception e) {
-				e.printStackTrace();
-				testStepFailed("Comment model pop up is not displayed");
-			}
+		catch (Exception e) {
+			e.printStackTrace();
+			testStepFailed("Comment model pop up is not displayed");
+		}
 	}
 	public void addComment(String inputValue) {
 		try {
 			String commentBox = "CommentBox#xpath=//div[@id='approvalCommentsModel']//textarea[@ng-model='vm.ncIdentificationData.descriptionText']";
-		
+
 			if(isElementDisplayed(commentBox)) {
 				typeIn(commentBox, inputValue);
 				testStepPassed("Comments added successfully");
 			}else {
 				testStepFailed("Comments not added");
 			}
-			
-			
+
+
 
 		}
-			catch (Exception e) {
-				e.printStackTrace();
-				testStepFailed("Add comment functionality failed");
-			}
+		catch (Exception e) {
+			e.printStackTrace();
+			testStepFailed("Add comment functionality failed");
+		}
 	}
 	public void verifyPopUp(String popupButtons, String data)
-	 {
-		 
-		 
-			 String popupButton = "Popup Ok button#xpath=//div[@id='infoMess']/div/div/div[@class='modal-body ng-binding']/following::button[@title='" + popupButtons + "']";
-				
-				String actualResult = null;
-				try {
+	{
 
-					WebElement popup = driver.findElement(By.xpath("//div[@id='infoMess']/div/div/div[@class='modal-body ng-binding']"));
-					actualResult = popup.getText().trim();
-					if (actualResult.equalsIgnoreCase(data)) {
-						clickOn(popupButton);
-						testStepPassed("Popup displayed when user select Mark not Applicable button in Approvals Tab ");
-					} else {
-						testStepPassed("Popup not displayed when user select Mark not Applicable button in Approvals Tab");
-					} 
-		 }
-		 catch(Exception e)
-		 {
-			 System.out.println(e);
-			 
-		 }
-	 }
+
+		String popupButton = "Popup Ok button#xpath=//div[@id='infoMess']/div/div/div[@class='modal-body ng-binding']/following::button[@title='" + popupButtons + "']";
+
+		String actualResult = null;
+		try {
+
+			WebElement popup = driver.findElement(By.xpath("//div[@id='infoMess']/div/div/div[@class='modal-body ng-binding']"));
+			actualResult = popup.getText().trim();
+			if (actualResult.equalsIgnoreCase(data)) {
+				clickOn(popupButton);
+				testStepPassed("Popup displayed when user select Mark not Applicable button in Approvals Tab ");
+			} else {
+				testStepPassed("Popup not displayed when user select Mark not Applicable button in Approvals Tab");
+			} 
+		}
+		catch(Exception e)
+		{
+			System.out.println(e);
+
+		}
+	}
 	public void clickOnNCApprovalsExistingRow(String headerName, String expectedResult, String id) {
 		String ColumnField = null;
 		String actualResult = null;
@@ -470,30 +470,30 @@ public class Nonconformance extends ApplicationKeywords {
 						clickOn(ColumnField);
 						clickOn(ColumnField);
 						Actions action = new Actions(driver);
-						 WebElement ele = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]"));
-						 action.doubleClick(ele).build().perform();
+						WebElement ele = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]"));
+						action.doubleClick(ele).build().perform();
 						break;
 					}
 					else
 					{
 						JavascriptExecutor js = (JavascriptExecutor) driver;
 						WebElement scrollBar = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]"));
-				        js.executeScript("arguments[0].scrollIntoView();", scrollBar);
-							}
+						js.executeScript("arguments[0].scrollIntoView();", scrollBar);
+					}
 				}
 			}
 			else {
 				testStepFailed("No row may be present in grid containing table");
 			}
-		
-	
-	}
+
+
+		}
 		catch(Exception e)
-		 {
-			 System.out.println(e);
-			 
-		 }
-	 }
+		{
+			System.out.println(e);
+
+		}
+	}
 
 
 
@@ -667,7 +667,7 @@ public class Nonconformance extends ApplicationKeywords {
 			e.printStackTrace();
 		}
 	}
-	
+
 	public int retrieveColumnPositionInNonConformanceTable(String columnName) {
 		int columnIndex = 0;
 		int iterColumnName = 0;
@@ -758,39 +758,39 @@ public class Nonconformance extends ApplicationKeywords {
 
 	public void clickOnDropDown(String textName) {
 		try {
-		String btn_tabName = "" + textName + " Tab name#xpath=//select[@id='defectCode']//option[@label='" + textName
-				+ "']";
-		clickOn(btn_tabName);
-	}catch(Exception e) {
-		testStepFailed("Click on button["+ textName +"]");
+			String btn_tabName = "" + textName + " Tab name#xpath=//select[@id='defectCode']//option[@label='" + textName
+					+ "']";
+			clickOn(btn_tabName);
+		}catch(Exception e) {
+			testStepFailed("Click on button["+ textName +"]");
 
-	}
 		}
+	}
 
 	public void clickOnDispositiomDrop(String textName) {
 		try {
-		String btn_tabName = "" + textName + " Tab name#xpath=//select[@id='disposition']//option[@label='" + textName
-				+ "']";
-		clickOn(btn_tabName);
-	
-	}catch(Exception e) {
-		testStepFailed("Click on button["+ textName +"]");
+			String btn_tabName = "" + textName + " Tab name#xpath=//select[@id='disposition']//option[@label='" + textName
+					+ "']";
+			clickOn(btn_tabName);
 
+		}catch(Exception e) {
+			testStepFailed("Click on button["+ textName +"]");
+
+		}
 	}
-	}
-	
+
 	public void clickOnProcessCodeDrop(String textName) {
 		try {
-		String btn_tabName = "" + textName + " Tab name#xpath=//select[@id='processCode']//option[@label='" + textName
-				+ "']";
-		clickOn(btn_tabName);
-	
-	}catch(Exception e) {
-		testStepFailed("Click on button["+ textName +"]");
+			String btn_tabName = "" + textName + " Tab name#xpath=//select[@id='processCode']//option[@label='" + textName
+					+ "']";
+			clickOn(btn_tabName);
 
+		}catch(Exception e) {
+			testStepFailed("Click on button["+ textName +"]");
+
+		}
 	}
-	}
-	
+
 	public void clickOnPlusInNc() {
 
 		String buttonXpath = " Button#xpath=//div[@id='NCDiscrepancyParentId']//button[@ng-click='vm.clickAdd()']";
@@ -804,12 +804,12 @@ public class Nonconformance extends ApplicationKeywords {
 		}
 
 	}
-	
+
 	public void LetterGetText(String id) {
 		try {
-		String txt=driver.findElement(By.xpath("//input[@id='"+id+"']")).getText();
-		testStepInfo(txt);
-		//waitTime(1);
+			String txt=driver.findElement(By.xpath("//input[@id='"+id+"']")).getText();
+			testStepInfo(txt);
+			//waitTime(1);
 		}catch (Exception e) {
 
 			e.printStackTrace();
@@ -818,25 +818,25 @@ public class Nonconformance extends ApplicationKeywords {
 	}
 	public void letterDropdown(String id,String text) {
 		try {
-		String letterDropdown="Letter Dropdown#xpath=//div[@id='"+id+"']//select[contains(@class,'form-control')]/option[text()='"+text+"']";
-		
-		if (isElementPresent(letterDropdown)) {
-			testStepPassed("Dropdown is present");
-			clickOn(letterDropdown);
-			
-		} else {
-			testStepFailed("Dropdown is not present");
+			String letterDropdown="Letter Dropdown#xpath=//div[@id='"+id+"']//select[contains(@class,'form-control')]/option[text()='"+text+"']";
 
-		}
+			if (isElementPresent(letterDropdown)) {
+				testStepPassed("Dropdown is present");
+				clickOn(letterDropdown);
+
+			} else {
+				testStepFailed("Dropdown is not present");
+
+			}
 		}catch (Exception e) {
 			testStepFailed(e.getMessage());
 
 		}
 
 	}
-	
-	
-	
+
+
+
 	public void clickOnSelectLetterDropdown(String option) {
 		try {
 			String txt = "Dropdown Box#xpath=//option[@label='"+option+"'] is present";
@@ -873,7 +873,7 @@ public class Nonconformance extends ApplicationKeywords {
 					if (actualResult.equals(expectedResult)) {
 						clickOn(ColumnField);
 						clickOn(ColumnField);
-						
+
 						// wait(5);
 						/*
 						 * Actions action = new Actions(driver); WebElement ele =
@@ -1134,53 +1134,53 @@ public class Nonconformance extends ApplicationKeywords {
 				testStepFailed("\"" + tabTitle + "\" menu failed to display");
 			}
 		}
-			catch (Exception e) {
-				// TODO: handle exception
-				e.printStackTrace();
+		catch (Exception e) {
+			// TODO: handle exception
+			e.printStackTrace();
+		}
+
+	}
+
+	public void clickOnCheckBoxCodeUsage(String checkboxText) {
+		try {
+			String btn_tabName = "Tab name#xpath=//div[@class='col-md-12 col-sm-12']//label[text()='"+ checkboxText+"']//..//input";
+			if(!isCheckBoxSelected(btn_tabName)) {
+
+				clickOn(btn_tabName);
+
+			}else {
+
+				testStepInfo("Checkbox is already selected");
 			}
-			
-		}
-		
-		public void clickOnCheckBoxCodeUsage(String checkboxText) {
-			try {
-					String btn_tabName = "Tab name#xpath=//div[@class='col-md-12 col-sm-12']//label[text()='"+ checkboxText+"']//..//input";
-					if(!isCheckBoxSelected(btn_tabName)) {
-						
-					clickOn(btn_tabName);
-					
-					}else {
-						
-						testStepInfo("Checkbox is already selected");
-					}
-			
+
 		}catch(Exception e) {
 			e.getMessage();
-			
+
 		}
-			
-			
-		}
-		
-		public void clickOnTestPlanningCheckBox(String checkboxText) {
-			try {
-					String btn_tabName = "Tab name #xpath= //input[@id='activateTaskPlanningDis']";
-					if(!isCheckBoxSelected(btn_tabName)) {
-						
-					clickOn(btn_tabName);
-					
-					}else {
-						
-						testStepInfo("Checkbox is already selected");
-					}
-			
+
+
+	}
+
+	public void clickOnTestPlanningCheckBox(String checkboxText) {
+		try {
+			String btn_tabName = "Tab name #xpath= //input[@id='activateTaskPlanningDis']";
+			if(!isCheckBoxSelected(btn_tabName)) {
+
+				clickOn(btn_tabName);
+
+			}else {
+
+				testStepInfo("Checkbox is already selected");
+			}
+
 		}catch(Exception e) {
 			e.getMessage();
-			
+
 		}
-			
-			
-		}
-		
+
+
+	}
+
 
 
 
@@ -1260,62 +1260,62 @@ public class Nonconformance extends ApplicationKeywords {
 	}
 
 
-public void verifyDataAddedNotInGrid1(String headerName, String expectedResult, String id) {
-	//String columnField = null;
-	String actualResult = null;
-	//int rowindex=1;
-	String table = "Table#xpath=//div[@id='"+id+"']";
-	try {
-		int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
-		int rowindex = getTableRowIndexs(id, tableHeader, headerName,expectedResult);
-		List<WebElement> tableRows = getTableRows(table, tableRow);
-		if(!tableRows.isEmpty()) {
-			for (WebElement tableRow : tableRows) {
-				//columnField = " Column#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]";
-				actualResult = tableRow.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]")).getText();
-				if(actualResult.equals("")) {
-					
-					testStepPassed("Cancelled data not present in grid containing table");
+	public void verifyDataAddedNotInGrid1(String headerName, String expectedResult, String id) {
+		//String columnField = null;
+		String actualResult = null;
+		//int rowindex=1;
+		String table = "Table#xpath=//div[@id='"+id+"']";
+		try {
+			int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
+			int rowindex = getTableRowIndexs(id, tableHeader, headerName,expectedResult);
+			List<WebElement> tableRows = getTableRows(table, tableRow);
+			if(!tableRows.isEmpty()) {
+				for (WebElement tableRow : tableRows) {
+					//columnField = " Column#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]";
+					actualResult = tableRow.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]")).getText();
+					if(actualResult.equals("")) {
+
+						testStepPassed("Cancelled data not present in grid containing table");
+					}
+					else {
+						testStepFailed("Canceled data present in grid containing table");
+					}
+
 				}
-				else {
-					testStepFailed("Canceled data present in grid containing table");
-				}
-					
 			}
 		}
-	}
-	catch(Exception e) {
-		e.printStackTrace();
-	}
-}
-public void clickOnFindSuplierOkButton(String buttonName) {
-	try {
-		String buttonXpath = "" + buttonName + " (//button[@title='"+buttonName+"'])[4]";
-		if (isElementDisplayed(buttonXpath)) {
-			clickOn(buttonXpath);
-		} else {
-			testStepFailed("[" + buttonName + "] button is not available");
+		catch(Exception e) {
+			e.printStackTrace();
 		}
-	} catch (Exception e) {
-		testStepFailed("Click on button [" + buttonName + "]");
 	}
-
-}
-
-
-public void clickOnNCSetupOkButton(String buttonName) {
-	try {
-		String buttonXpath = "" + buttonName + "(//button[text()='"+buttonName+"'])[5]";
-		if (isElementDisplayed(buttonXpath)) {
-			clickOn(buttonXpath);
-		} else {
-			testStepFailed("[" + buttonName + "] button is not available");
+	public void clickOnFindSuplierOkButton(String buttonName) {
+		try {
+			String buttonXpath = "" + buttonName + " (//button[@title='"+buttonName+"'])[4]";
+			if (isElementDisplayed(buttonXpath)) {
+				clickOn(buttonXpath);
+			} else {
+				testStepFailed("[" + buttonName + "] button is not available");
+			}
+		} catch (Exception e) {
+			testStepFailed("Click on button [" + buttonName + "]");
 		}
-	} catch (Exception e) {
-		testStepFailed("Click on button [" + buttonName + "]");
+
 	}
 
-}
+
+	public void clickOnNCSetupOkButton(String buttonName) {
+		try {
+			String buttonXpath = "" + buttonName + "(//button[text()='"+buttonName+"'])[5]";
+			if (isElementDisplayed(buttonXpath)) {
+				clickOn(buttonXpath);
+			} else {
+				testStepFailed("[" + buttonName + "] button is not available");
+			}
+		} catch (Exception e) {
+			testStepFailed("Click on button [" + buttonName + "]");
+		}
+
+	}
 
 
 	public void identification() {
@@ -1366,131 +1366,131 @@ public void clickOnNCSetupOkButton(String buttonName) {
 
 		try {
 
-		waitTime(3);
+			waitTime(3);
 
-		String processcode = "id of #xpath=//select[@id='processCode']/option[text()='NO AM - ']";
-		clickOn(processcode);
+			String processcode = "id of #xpath=//select[@id='processCode']/option[text()='NO AM - ']";
+			clickOn(processcode);
 
-		String defectcode = "id of #xpath=//select[@id='defectCode']/option[text()='SN - ']";
-		clickOn(defectcode);
+			String defectcode = "id of #xpath=//select[@id='defectCode']/option[text()='SN - ']";
+			clickOn(defectcode);
 
-		typeIn(qtylot, "1");
-		clickOn(NC_save);
-		Nc_number = getText(ncnumbertitle);
-		System.out.println(Nc_number);
-		clickOn(listmenu);
+			typeIn(qtylot, "1");
+			clickOn(NC_save);
+			Nc_number = getText(ncnumbertitle);
+			System.out.println(Nc_number);
+			clickOn(listmenu);
 
 		} catch (Exception e) {
-		e.printStackTrace();
+			e.printStackTrace();
 		}
-		}
-
-
-public void clickOnButton(String buttonName) {
-	try {
-		String buttonXpath = "" + buttonName + " Button#xpath=//button[normalize-space(text())='" + buttonName + "']";
-		if (isElementDisplayed(buttonXpath)) {
-			clickOn(buttonXpath);
-		} else {
-			testStepFailed("[" + buttonName + "] button is not available");
-		}
-	} catch (Exception e) {
-		testStepFailed("Click on button [" + buttonName + "]");
 	}
 
-}
 
-
-public void clickOnNcTypeOkButton(String buttonName) {
-	try {
-		String buttonXpath = "" + buttonName + " Button#xpath=//div[@id='NcTypeSelect']//h5[text()='Please Select an NC Type']/parent::div/parent::div/div[@class='modal-footer']/button[text()='"+buttonName+"']";
-		if (isElementDisplayed(buttonXpath)) {
-			clickOn(buttonXpath);
-		} else {
-			testStepFailed("[" + buttonName + "] button is not available");
+	public void clickOnButton(String buttonName) {
+		try {
+			String buttonXpath = "" + buttonName + " Button#xpath=//button[normalize-space(text())='" + buttonName + "']";
+			if (isElementDisplayed(buttonXpath)) {
+				clickOn(buttonXpath);
+			} else {
+				testStepFailed("[" + buttonName + "] button is not available");
+			}
+		} catch (Exception e) {
+			testStepFailed("Click on button [" + buttonName + "]");
 		}
-	} catch (Exception e) {
-		testStepFailed("Click on button [" + buttonName + "]");
+
 	}
 
-}
 
-public void clickOnNcCheck(String buttonName) {
-	try {
-		String buttonXpath = "" + buttonName + " Button#xpath=(//button[normalize-space(text())='" + buttonName + "'])[20]";
-		if (isElementDisplayed(buttonXpath)) {
-			clickOn(buttonXpath);
-		} else {
-			testStepFailed("[" + buttonName + "] button is not available");
+	public void clickOnNcTypeOkButton(String buttonName) {
+		try {
+			String buttonXpath = "" + buttonName + " Button#xpath=//div[@id='NcTypeSelect']//h5[text()='Please Select an NC Type']/parent::div/parent::div/div[@class='modal-footer']/button[text()='"+buttonName+"']";
+			if (isElementDisplayed(buttonXpath)) {
+				clickOn(buttonXpath);
+			} else {
+				testStepFailed("[" + buttonName + "] button is not available");
+			}
+		} catch (Exception e) {
+			testStepFailed("Click on button [" + buttonName + "]");
 		}
-	} catch (Exception e) {
-		testStepFailed("Click on button [" + buttonName + "]");
+
 	}
 
-}
+	public void clickOnNcCheck(String buttonName) {
+		try {
+			String buttonXpath = "" + buttonName + " Button#xpath=(//button[normalize-space(text())='" + buttonName + "'])[20]";
+			if (isElementDisplayed(buttonXpath)) {
+				clickOn(buttonXpath);
+			} else {
+				testStepFailed("[" + buttonName + "] button is not available");
+			}
+		} catch (Exception e) {
+			testStepFailed("Click on button [" + buttonName + "]");
+		}
 
-public void prompt_Check() {
-	try {
-		
-		if(driver.findElement(By.xpath("//input[@id='promptForTraceability']")).isEnabled()) {
-			System.out.println("Checkbox is selected");
-			testStepPassed("Already selected");
-			
-		}
-		
-		else
-		{
-			System.out.println("checkBox is not selected");
-			testStepFailed("Checkbox is not selected");
-		}
-		
-	} catch (Exception e) {
-		e.printStackTrace();
+	}
+
+	public void prompt_Check() {
+		try {
+
+			if(driver.findElement(By.xpath("//input[@id='promptForTraceability']")).isEnabled()) {
+				System.out.println("Checkbox is selected");
+				testStepPassed("Already selected");
+
+			}
+
+			else
+			{
+				System.out.println("checkBox is not selected");
+				testStepFailed("Checkbox is not selected");
+			}
+
+		} catch (Exception e) {
+			e.printStackTrace();
 		} 
 	}
 
-public void TypeInt_CheckBox() {
-	try {
-		
-		if(driver.findElement(By.xpath("//input[@id='appliesToPs']")).isEnabled()) {
-			System.out.println("Checkbox is selected");
-			testStepPassed("Already selected");
-			
-		}
-		
-		else
-		{
-			System.out.println("checkBox is not selected");
-			testStepFailed("Checkbox is not selected");
-			String click="#xpath=//input[@id='appliesToPs']";
-			clickOn(click);
-		}
-		
-	} catch (Exception e) {
-		e.printStackTrace();
-	}
-}
+	public void TypeInt_CheckBox() {
+		try {
 
-public void promptdisable_Check() {
-	try {
-		
-		if(driver.findElement(By.xpath("//input[@id='promptForTraceability']")).isEnabled()) {
-			driver.findElement(By.xpath("//input[@id='promptForTraceability']")).click();
-			testStepPassed("not  selected");
-			String f= "Save #xpath=//div[@id='pageContent']//div[@class='pull-right']//button[@title='Save']";
-			clickOn(f);
+			if(driver.findElement(By.xpath("//input[@id='appliesToPs']")).isEnabled()) {
+				System.out.println("Checkbox is selected");
+				testStepPassed("Already selected");
+
+			}
+
+			else
+			{
+				System.out.println("checkBox is not selected");
+				testStepFailed("Checkbox is not selected");
+				String click="#xpath=//input[@id='appliesToPs']";
+				clickOn(click);
+			}
+
+		} catch (Exception e) {
+			e.printStackTrace();
 		}
-		
-		else
-		{
-			System.out.println("checkBox is  selected");
-			testStepFailed("Checkbox is  selected");
-		}
-		
-	} catch (Exception e) {
-		e.printStackTrace();
 	}
-}
+
+	public void promptdisable_Check() {
+		try {
+
+			if(driver.findElement(By.xpath("//input[@id='promptForTraceability']")).isEnabled()) {
+				driver.findElement(By.xpath("//input[@id='promptForTraceability']")).click();
+				testStepPassed("not  selected");
+				String f= "Save #xpath=//div[@id='pageContent']//div[@class='pull-right']//button[@title='Save']";
+				clickOn(f);
+			}
+
+			else
+			{
+				System.out.println("checkBox is  selected");
+				testStepFailed("Checkbox is  selected");
+			}
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
 
 	public void updationAndVerification(String loginId) {
 		try {
@@ -1626,22 +1626,22 @@ public void promptdisable_Check() {
 			e.printStackTrace();
 		}
 	}
-public void clickOnCheckBoxTypeIn(String tabName, String checkBox) {
-	try {
-		String btn_tabName = "" + checkBox + " Tab name#xpath=//input[@id='"+tabName+"']";
-		if(isElementPresent(btn_tabName)) {
-			clickOn(btn_tabName);
+	public void clickOnCheckBoxTypeIn(String tabName, String checkBox) {
+		try {
+			String btn_tabName = "" + checkBox + " Tab name#xpath=//input[@id='"+tabName+"']";
+			if(isElementPresent(btn_tabName)) {
+				clickOn(btn_tabName);
+			}
+			else {
+				testStepFailed("\""+checkBox+"\" menu failed to display");
+			}
 		}
-		else {
-			testStepFailed("\""+checkBox+"\" menu failed to display");
+		catch (Exception e) {
+			// TODO: handle exception
+			e.printStackTrace();
 		}
+
 	}
-	catch (Exception e) {
-		// TODO: handle exception
-		e.printStackTrace();
-	}
-	
-}
 
 	public void DragandDrop() {
 		try {
@@ -1749,169 +1749,169 @@ public void clickOnCheckBoxTypeIn(String tabName, String checkBox) {
 
 
 
-public void clickOnExistingGridColumn(String headerName, String expectedResult, String id) {
-	String ColumnField = null;
-	String actualResult = null;
-	String table = "Table#xpath=//div[@id='"+id+"']";
-	try {
-		int coloumnheaderIndex = getTableColumnIndex(table, tableHeader, headerName);
-		int rowindex = getTableRowIndexs(id, tableHeader, headerName,expectedResult);
-		List<WebElement> tableRows = getTableRows(table, tableRow);
-		if(!tableRows.isEmpty()) {
-			for (WebElement tableRow : tableRows) {
-				ColumnField = " Column#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]";
-				actualResult = tableRow.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]")).getText();
-				if(!actualResult.contains(" ")) 		 {
-					clickOn(ColumnField);
-					clickOn(ColumnField);
-					testStepPassed("new data with field "+headerName+"is dispalyed");
-					break;
+	public void clickOnExistingGridColumn(String headerName, String expectedResult, String id) {
+		String ColumnField = null;
+		String actualResult = null;
+		String table = "Table#xpath=//div[@id='"+id+"']";
+		try {
+			int coloumnheaderIndex = getTableColumnIndex(table, tableHeader, headerName);
+			int rowindex = getTableRowIndexs(id, tableHeader, headerName,expectedResult);
+			List<WebElement> tableRows = getTableRows(table, tableRow);
+			if(!tableRows.isEmpty()) {
+				for (WebElement tableRow : tableRows) {
+					ColumnField = " Column#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]";
+					actualResult = tableRow.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]")).getText();
+					if(!actualResult.contains(" ")) 		 {
+						clickOn(ColumnField);
+						clickOn(ColumnField);
+						testStepPassed("new data with field "+headerName+"is dispalyed");
+						break;
+					}
+					else
+					{
+						JavascriptExecutor js = (JavascriptExecutor) driver;
+						WebElement scrollBar = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]"));
+						js.executeScript("arguments[0].scrollIntoView();", scrollBar);
+					}
 				}
-				else
-				{
-					JavascriptExecutor js = (JavascriptExecutor) driver;
-					WebElement scrollBar = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]"));
-			        js.executeScript("arguments[0].scrollIntoView();", scrollBar);
-						}
+			}
+			else {
+				testStepFailed("No row may be present in grid containing table");
 			}
 		}
-		else {
-			testStepFailed("No row may be present in grid containing table");
+
+		catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+			e.printStackTrace();
+		}
+
+	}
+
+	public void SelectLabelUIConfigurationMIcons(String table,String labelName,String iconName)
+	{
+		try {
+			boolean labelconfirmation = false;
+			boolean labelMandatoryStatus = false;
+			String labelCheck = ""+labelName+"+ check #xpath=//div[@ui-sortable='vm.sortableOptions"+table+"']//following-sibling::label[text()='"+labelName+"']";
+			if(isElementPresent(labelCheck))
+			{
+				testStepPassed(""+labelName+" is Present");
+				labelconfirmation = true;
+			}
+			else
+			{
+				testStepFailed("Label is missing");
+			}
+			if(labelconfirmation == true)
+			{ //eye //active
+				String labelMandatoryUnCheck = ""+labelName+"+ check #xpath=//div[@ui-sortable='vm.sortableOptions"+table+"']//following-sibling::label[text()='"+labelName+"']/parent::div/div/i[contains(@class,'"+iconName+"') and contains (@class,'fa fa-"+iconName+" ng-scope inactive')]";
+				String labelMandatoryCheck = ""+labelName+"+ check #xpath=//div[@ui-sortable='vm.sortableOptions"+table+"']//following-sibling::label[text()='"+labelName+"']/parent::div/div/i[contains(@class,'"+iconName+"') and contains (@class,'fa fa-"+iconName+" ng-scope active')]";
+				if(isElementPresent(labelMandatoryUnCheck))
+				{
+					labelMandatoryStatus = true;
+				}
+				else if(isElementPresent(labelMandatoryCheck)) {
+					testStepInfo("Label Mandatory is Already Clicked");
+				}
+				else {
+					testStepFailed("Label Icon is not Present");
+				}
+				if(labelMandatoryStatus == true)
+				{
+					clickOn(labelMandatoryUnCheck);
+				}
+			}
+		}
+		catch (Exception e) {
+			testStepFailed("Failed in Selecting Mandatory Label Icon");
 		}
 	}
 
-	catch (Exception e) {
-		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
-		e.printStackTrace();
-	}
-
-}
-
-public void SelectLabelUIConfigurationMIcons(String table,String labelName,String iconName)
-{
-	try {
-	boolean labelconfirmation = false;
-	boolean labelMandatoryStatus = false;
-	String labelCheck = ""+labelName+"+ check #xpath=//div[@ui-sortable='vm.sortableOptions"+table+"']//following-sibling::label[text()='"+labelName+"']";
-	if(isElementPresent(labelCheck))
+	public void deSelectLabelUIConfigurationMIcons(String table,String labelName,String iconName)
 	{
-		testStepPassed(""+labelName+" is Present");
-		labelconfirmation = true;
-	}
-	else
-	{
-		testStepFailed("Label is missing");
-	}
-	if(labelconfirmation == true)
-	{ //eye //active
-		String labelMandatoryUnCheck = ""+labelName+"+ check #xpath=//div[@ui-sortable='vm.sortableOptions"+table+"']//following-sibling::label[text()='"+labelName+"']/parent::div/div/i[contains(@class,'"+iconName+"') and contains (@class,'fa fa-"+iconName+" ng-scope inactive')]";
-		String labelMandatoryCheck = ""+labelName+"+ check #xpath=//div[@ui-sortable='vm.sortableOptions"+table+"']//following-sibling::label[text()='"+labelName+"']/parent::div/div/i[contains(@class,'"+iconName+"') and contains (@class,'fa fa-"+iconName+" ng-scope active')]";
-		if(isElementPresent(labelMandatoryUnCheck))
-		{
-			labelMandatoryStatus = true;
+		try {
+			boolean labelconfirmation = false;
+			boolean labelMandatoryStatusCheck = false;
+			String labelCheck = ""+labelName+"+ check #xpath=//div[@ui-sortable='vm.sortableOptions"+table+"']//following-sibling::label[text()='"+labelName+"']";
+			if(isElementPresent(labelCheck))
+			{
+				testStepPassed(""+labelName+" is Present");
+				labelconfirmation = true;
+			}
+			else
+			{
+				testStepFailed("Label is missing");
+			}
+			if(labelconfirmation == true)
+			{ //eye //active
+				String labelMandatoryUnCheck = ""+labelName+"+ check #xpath=//div[@ui-sortable='vm.sortableOptions"+table+"']//following-sibling::label[text()='"+labelName+"']/parent::div/div/i[contains(@class,'"+iconName+"') and contains (@class,'fa fa-"+iconName+" ng-scope inactive')]";
+				String labelMandatoryCheck = ""+labelName+"+ check #xpath=//div[@ui-sortable='vm.sortableOptions"+table+"']//following-sibling::label[text()='"+labelName+"']/parent::div/div/i[contains(@class,'"+iconName+"') and contains (@class,'fa fa-"+iconName+" ng-scope active')]";
+				if(isElementPresent(labelMandatoryUnCheck))
+				{
+					testStepInfo("Label Mandatory is Already UnClicked");
+				}
+				else if(isElementPresent(labelMandatoryCheck)) {
+					labelMandatoryStatusCheck = true;
+				}			else {
+					testStepFailed("Label Icon is not Present");
+				}
+				if(labelMandatoryStatusCheck == true)
+				{
+					clickOn(labelMandatoryCheck);
+				}
+			}
 		}
-		else if(isElementPresent(labelMandatoryCheck)) {
-			testStepInfo("Label Mandatory is Already Clicked");
-		}
-		else {
-			testStepFailed("Label Icon is not Present");
-		}
-		if(labelMandatoryStatus == true)
-		{
-			clickOn(labelMandatoryUnCheck);
-		}
-	}
-	}
-	catch (Exception e) {
-		testStepFailed("Failed in Selecting Mandatory Label Icon");
-	}
-}
-
-public void deSelectLabelUIConfigurationMIcons(String table,String labelName,String iconName)
-{
-	try {
-	boolean labelconfirmation = false;
-	boolean labelMandatoryStatusCheck = false;
-	String labelCheck = ""+labelName+"+ check #xpath=//div[@ui-sortable='vm.sortableOptions"+table+"']//following-sibling::label[text()='"+labelName+"']";
-	if(isElementPresent(labelCheck))
-	{
-		testStepPassed(""+labelName+" is Present");
-		labelconfirmation = true;
-	}
-	else
-	{
-		testStepFailed("Label is missing");
-	}
-	if(labelconfirmation == true)
-	{ //eye //active
-		String labelMandatoryUnCheck = ""+labelName+"+ check #xpath=//div[@ui-sortable='vm.sortableOptions"+table+"']//following-sibling::label[text()='"+labelName+"']/parent::div/div/i[contains(@class,'"+iconName+"') and contains (@class,'fa fa-"+iconName+" ng-scope inactive')]";
-		String labelMandatoryCheck = ""+labelName+"+ check #xpath=//div[@ui-sortable='vm.sortableOptions"+table+"']//following-sibling::label[text()='"+labelName+"']/parent::div/div/i[contains(@class,'"+iconName+"') and contains (@class,'fa fa-"+iconName+" ng-scope active')]";
-		if(isElementPresent(labelMandatoryUnCheck))
-		{
-			testStepInfo("Label Mandatory is Already UnClicked");
-		}
-		else if(isElementPresent(labelMandatoryCheck)) {
-			labelMandatoryStatusCheck = true;
-		}			else {
-			testStepFailed("Label Icon is not Present");
-		}
-		if(labelMandatoryStatusCheck == true)
-		{
-			clickOn(labelMandatoryCheck);
+		catch (Exception e) {
+			testStepFailed("Failed in UnSelecting Mandatory Label Icon");
 		}
 	}
-	}
-	catch (Exception e) {
-		testStepFailed("Failed in UnSelecting Mandatory Label Icon");
-	}
-}
-public void clickOnCheckBoxTypeInt(String checkboxText) {
-	try {
+	public void clickOnCheckBoxTypeInt(String checkboxText) {
+		try {
 			String btn_tabName = "Tab name#xpath=//label[text()='"+checkboxText+"']//..";
 			if(!isCheckBoxSelected(btn_tabName)) {
-				
+
 				clickOn(btn_tabName);
-			
+
 			}else {
-				
+
 				testStepInfo("Checkbox is selected already");
 			}
-	
-}catch(Exception e) {
-	e.getMessage();
-	
-}
-}
 
-
-public void ncTypesDataCheck(String ncName ,String value1, String ncName1 , String value5, String value2,String value) {
-	try { 
-
-		waitTime(5);
-
-		List<WebElement> rows = driver.findElements(By.xpath("//tr[contains(@class,'dx-data-row')]"));
-		int rows_count = rows.size();
-		testStepInfo("List of rows in the grid" + rows_count);
-
-		JavascriptExecutor js = (JavascriptExecutor) driver;
-		WebElement scrollBar = driver.findElement(By.xpath(
-				"//tr[contains(@class,'dx-data-row')][1]"));
-		js.executeScript("arguments[0].scrollIntoView(false);", scrollBar);
-
-		if(rows_count==0 || rows.isEmpty()) {
-			testStepInfo("No data in the grid");	
-			ncTypemenus(value);
-			ncTypeAdditionP(ncName1, value1, value2);
-			ncTypeAdditionC(ncName1, value5, value2);
-
+		}catch(Exception e) {
+			e.getMessage();
 
 		}
-
-	} catch (Exception e) {
-		e.printStackTrace();
-
 	}
-}
+
+
+	public void ncTypesDataCheck(String ncName ,String value1, String ncName1 , String value5, String value2,String value) {
+		try { 
+
+			waitTime(5);
+
+			List<WebElement> rows = driver.findElements(By.xpath("//tr[contains(@class,'dx-data-row')]"));
+			int rows_count = rows.size();
+			testStepInfo("List of rows in the grid" + rows_count);
+
+			JavascriptExecutor js = (JavascriptExecutor) driver;
+			WebElement scrollBar = driver.findElement(By.xpath(
+					"//tr[contains(@class,'dx-data-row')][1]"));
+			js.executeScript("arguments[0].scrollIntoView(false);", scrollBar);
+
+			if(rows_count==0 || rows.isEmpty()) {
+				testStepInfo("No data in the grid");	
+				ncTypemenus(value);
+				ncTypeAdditionP(ncName1, value1, value2);
+				ncTypeAdditionC(ncName1, value5, value2);
+
+
+			}
+
+		} catch (Exception e) {
+			e.printStackTrace();
+
+		}
+	}
 
 	public void clickOnFilter(String filtername) {
 		try {
@@ -2657,145 +2657,145 @@ public void ncTypesDataCheck(String ncName ,String value1, String ncName1 , Stri
 		}
 
 	}
-	
+
 	public void PredispositionValidation(String defectcode,String Quantity,String predisposition,String processcode,String referencedesignator,String predisposition1,String predisposition2) {
 		try {
 			String nc_Drawingpromt = "Checking prompt is available #xpath=//div[@id='warningMessNcIdent']//div[@class='modal-content']";
 			if (isElementDisplayed(nc_Drawingpromt)) {
 				testStepInfo("prompt is available");
 				testStepFailed("prompt is available");
-			for(int i=0;i<=2;i++) {
-				String LetterGroup= null;
-				if(isElementPresent(plusIconin_discrepancytab)) {
-					testStepPassed("Plus Icon is present");
-					if(i!=0) {
-						clickOnSpecialElement(plusIconin_discrepancytab);
+				for(int i=0;i<=2;i++) {
+					String LetterGroup= null;
+					if(isElementPresent(plusIconin_discrepancytab)) {
+						testStepPassed("Plus Icon is present");
+						if(i!=0) {
+							clickOnSpecialElement(plusIconin_discrepancytab);
+						}
+						LetterGroup= getAttributeValue(LetterTxt_discrepancytab, "value");
+						testStepPassed("Value in Letter field is"+LetterGroup);
+
+					}	
+					if(i==0) {
+						if(LetterGroup.equals("A")) {
+							testStepPassed("Letter group succesfully verified before clicking on + icon"+LetterGroup);
+							FillMandatoryFieldsInDiscrepancyTab( defectcode, Quantity, predisposition, processcode, referencedesignator);
+							if(isElementPresent(Save_NC_btn)) {
+								clickOnSpecialElement(Save_NC_btn);
+								testStepPassed("Clicked on Save Icon");
+							}
+							else {
+
+								testStepFailed("Failed to Click on Save Icon");
+							}
+							//	i++;
+						}
+						else {
+							testStepFailed("Failed to verify Letter group before clicking on + icon"+LetterGroup); 
+						}
 					}
-					LetterGroup= getAttributeValue(LetterTxt_discrepancytab, "value");
-					testStepPassed("Value in Letter field is"+LetterGroup);
+					else if(i==1) {
+						if(LetterGroup.equals("B")) {
+							testStepPassed("Letter group succesfully verified before clicking on + icon"+LetterGroup);
+							FillMandatoryFieldsInDiscrepancyTab( defectcode, Quantity, predisposition, processcode, referencedesignator);
 
-				}	
-				if(i==0) {
-					if(LetterGroup.equals("A")) {
-						testStepPassed("Letter group succesfully verified before clicking on + icon"+LetterGroup);
-						FillMandatoryFieldsInDiscrepancyTab( defectcode, Quantity, predisposition, processcode, referencedesignator);
-						if(isElementPresent(Save_NC_btn)) {
-							clickOnSpecialElement(Save_NC_btn);
-							testStepPassed("Clicked on Save Icon");
+							if(isElementPresent(Save_NC_btn)) {
+								clickOnSpecialElement(Save_NC_btn);
+								testStepPassed("Clicked on Save Icon");
+							}
+							else {
+
+								testStepFailed("Failed to Click on Save Icon");
+							}
+							// i++;
 						}
 						else {
-
-							testStepFailed("Failed to Click on Save Icon");
+							testStepFailed("Failed to verify Letter group before clicking on + icon"+LetterGroup); 
 						}
-						//	i++;
 					}
-					else {
-						testStepFailed("Failed to verify Letter group before clicking on + icon"+LetterGroup); 
-					}
-				}
-				else if(i==1) {
-					if(LetterGroup.equals("B")) {
-						testStepPassed("Letter group succesfully verified before clicking on + icon"+LetterGroup);
-						FillMandatoryFieldsInDiscrepancyTab( defectcode, Quantity, predisposition, processcode, referencedesignator);
+					else if(i==2){
+						if(LetterGroup.equals("C")) {
+							testStepPassed("Letter group succesfully verified before clicking on + icon"+LetterGroup);
+							FillMandatoryFieldsInDiscrepancyTab( defectcode, Quantity, predisposition, processcode, referencedesignator);
+							if(isElementPresent(Save_NC_btn)) {
+								clickOnSpecialElement(Save_NC_btn);
+								testStepPassed("Clicked on Save Icon");
+							}
+							else {
 
-						if(isElementPresent(Save_NC_btn)) {
-							clickOnSpecialElement(Save_NC_btn);
-							testStepPassed("Clicked on Save Icon");
-						}
-						else {
+								testStepFailed("Failed to Click on Save Icon");
+							}	
 
-							testStepFailed("Failed to Click on Save Icon");
-						}
-						// i++;
-					}
-					else {
-						testStepFailed("Failed to verify Letter group before clicking on + icon"+LetterGroup); 
-					}
-				}
-				else if(i==2){
-					if(LetterGroup.equals("C")) {
-						testStepPassed("Letter group succesfully verified before clicking on + icon"+LetterGroup);
-						FillMandatoryFieldsInDiscrepancyTab( defectcode, Quantity, predisposition, processcode, referencedesignator);
-						if(isElementPresent(Save_NC_btn)) {
-							clickOnSpecialElement(Save_NC_btn);
-							testStepPassed("Clicked on Save Icon");
-						}
-						else {
+							//add code to click on process and change the status
+							String Status =getText(NEW_status);
+							if(Status.equalsIgnoreCase("NEW")) {
+								testStepPassed("The status is "+Status);
+							}
+							else {
+								testStepFailed("The Status is not new");
+							}
+							if(isElementPresent(Process_btn)) {
+								clickOn(Process_btn);
+								testStepPassed("Succesfully clicked on Process button ");
+							}
+							else {
+								testStepFailed("Failed to click on process button");
+							}
 
-							testStepFailed("Failed to Click on Save Icon");
-						}	
+							if(isElementPresent(Predisposition_dropdown)) {
+								selectFromDropdown(Predisposition_dropdown, predisposition1.trim());
+								testStepPassed("Succesfully selected Predisposition value ");
+							}
+							else {
+								testStepFailed("Failed to select Predisposition");
+							}	
+							if(isElementPresent(Save_NC_btn)) {
+								clickOnSpecialElement(Save_NC_btn);
+								testStepPassed("Clicked on Save Icon");
+							}
+							else {
 
-						//add code to click on process and change the status
-						String Status =getText(NEW_status);
-						if(Status.equalsIgnoreCase("NEW")) {
-							testStepPassed("The status is "+Status);
-						}
-						else {
-							testStepFailed("The Status is not new");
-						}
-						if(isElementPresent(Process_btn)) {
-							clickOn(Process_btn);
-							testStepPassed("Succesfully clicked on Process button ");
-						}
-						else {
-							testStepFailed("Failed to click on process button");
-						}
+								testStepFailed("Failed to Click on Save Icon");
+							}	
+							//---
+							if(isElementPresent(Process_btn)) {
+								clickOn(Process_btn);
+								testStepPassed("Succesfully clicked on Process button ");
+							}
+							else {
+								testStepFailed("Failed to click on process button");
+							}
+							//--
 
-						if(isElementPresent(Predisposition_dropdown)) {
-							selectFromDropdown(Predisposition_dropdown, predisposition1.trim());
-							testStepPassed("Succesfully selected Predisposition value ");
+							if(isElementPresent(Process_btn)) {
+								clickOn(Process_btn);
+								testStepPassed("Succesfully clicked on Process button ");
+							}
+							else {
+								testStepFailed("Failed to click on process button");
+							}
+							if(isElementPresent(Predisposition_dropdown)) {
+								selectFromDropdown(Predisposition_dropdown, predisposition2.trim());
+								testStepPassed("Succesfully selected Predisposition value ");
+							}
+							else {
+								testStepFailed("Failed to select Predisposition");
+							}
+							String Status1 =getText(WPD_status);
+							if(Status1.equalsIgnoreCase("WPD")) {
+								testStepPassed("The status is "+Status1);
+							}
+							else {
+								testStepFailed("The status is "+Status1);
+							}
+							//  i++;
 						}
 						else {
-							testStepFailed("Failed to select Predisposition");
-						}	
-						if(isElementPresent(Save_NC_btn)) {
-							clickOnSpecialElement(Save_NC_btn);
-							testStepPassed("Clicked on Save Icon");
+							testStepFailed("Failed to verify Letter group before clicking on + icon"+LetterGroup); 
 						}
-						else {
-
-							testStepFailed("Failed to Click on Save Icon");
-						}	
-						//---
-						if(isElementPresent(Process_btn)) {
-							clickOn(Process_btn);
-							testStepPassed("Succesfully clicked on Process button ");
-						}
-						else {
-							testStepFailed("Failed to click on process button");
-						}
-						//--
-
-						if(isElementPresent(Process_btn)) {
-							clickOn(Process_btn);
-							testStepPassed("Succesfully clicked on Process button ");
-						}
-						else {
-							testStepFailed("Failed to click on process button");
-						}
-						if(isElementPresent(Predisposition_dropdown)) {
-							selectFromDropdown(Predisposition_dropdown, predisposition2.trim());
-							testStepPassed("Succesfully selected Predisposition value ");
-						}
-						else {
-							testStepFailed("Failed to select Predisposition");
-						}
-						String Status1 =getText(WPD_status);
-						if(Status1.equalsIgnoreCase("WPD")) {
-							testStepPassed("The status is "+Status1);
-						}
-						else {
-							testStepFailed("The status is "+Status1);
-						}
-						//  i++;
-					}
-					else {
-						testStepFailed("Failed to verify Letter group before clicking on + icon"+LetterGroup); 
 					}
 				}
 			}
-		}
-			}catch (Exception e) {
+		}catch (Exception e) {
 			testStepPassed("No prompt is present");
 		}
 	}
@@ -3142,7 +3142,7 @@ public void ncTypesDataCheck(String ncName ,String value1, String ncName1 , Stri
 
 	}
 
-	
+
 
 	public void getTextNc(String title) {
 		try {
@@ -3193,12 +3193,12 @@ public void ncTypesDataCheck(String ncName ,String value1, String ncName1 , Stri
 
 		} catch (Exception e) {
 			testStepFailed("No field is present");
-			
+
 		}
 
 	}
 
-	
+
 
 	public void promptDrawingRevisionNc() {
 		try {
@@ -3217,67 +3217,67 @@ public void ncTypesDataCheck(String ncName ,String value1, String ncName1 , Stri
 			// TODO: handle exception
 		}
 	}
-	
+
 	public void clickOnCreateNcSubButton(String btnName) {
 		try {
-		String btn = "Button xpath#xpath=//button[@class='btn btn-default']//span[@class='glyphicon glyphicon-"+btnName+"']";
-		 
-		if (isElementPresent(btn)) {
-			testStepInfo("Button is present");
-			clickOn(btn);
-			
-		} else {
-			testStepInfo("Button is not present");
+			String btn = "Button xpath#xpath=//button[@class='btn btn-default']//span[@class='glyphicon glyphicon-"+btnName+"']";
 
-		}
+			if (isElementPresent(btn)) {
+				testStepInfo("Button is present");
+				clickOn(btn);
+
+			} else {
+				testStepInfo("Button is not present");
+
+			}
 		}catch (Exception e) {
 			testStepFailed(e.getMessage());
 		}
-		
+
 
 	}
-	
+
 	public String letterGetText(String id) {
 		try {
-		txt=driver.findElement(By.xpath("//input[@id='"+id+"']")).getText();
-		testStepInfo(txt);
-		waitTime(1);
+			txt=driver.findElement(By.xpath("//input[@id='"+id+"']")).getText();
+			testStepInfo(txt);
+			waitTime(1);
 		}catch (Exception e) {
 
 			e.printStackTrace();
 		}
 		return txt;
 	}
-	
+
 	public void verifypopulatedFieldsDisposition() {
 		try {
-		clickOnButton("Process");
-		clickOnButton("Process");
-		clickOnButton("Process");
-		String quantity1 = letterGetText("lineQty");
-		String diposition1 =letterGetText("disposition");
-		String causeCode1 =letterGetText("causeCode");
-		clickOnButton("Process");
-		clickOnCreateNcSubButton("plus");
-		letterDropdown("letterSelect", "A");
-		String quantity2 =letterGetText("lineQty");
-		String diposition2 =letterGetText("disposition");
-		String causeCode2 =letterGetText("causeCode");
-		if (quantity1.equals(quantity2) && diposition1.equals(diposition2) && causeCode1.equals(causeCode2)) {
-			testStepPassed("The values populated are same ");
-			
-		} else {
-			testStepFailed("The values populated are same ");
+			clickOnButton("Process");
+			clickOnButton("Process");
+			clickOnButton("Process");
+			String quantity1 = letterGetText("lineQty");
+			String diposition1 =letterGetText("disposition");
+			String causeCode1 =letterGetText("causeCode");
+			clickOnButton("Process");
+			clickOnCreateNcSubButton("plus");
+			letterDropdown("letterSelect", "A");
+			String quantity2 =letterGetText("lineQty");
+			String diposition2 =letterGetText("disposition");
+			String causeCode2 =letterGetText("causeCode");
+			if (quantity1.equals(quantity2) && diposition1.equals(diposition2) && causeCode1.equals(causeCode2)) {
+				testStepPassed("The values populated are same ");
 
-		}
+			} else {
+				testStepFailed("The values populated are same ");
+
+			}
 		}
 		catch (Exception e) {
 			testStepFailed(e.getMessage());
 		}
 
 	}
-    
-    public void clickOnNonconformanceExistingRowV2(String buttonName,String headerName, String expectedResult, String id) {
+
+	public void clickOnNonconformanceExistingRowV2(String buttonName,String headerName, String expectedResult, String id) {
 
 		waitTime(8);
 		String ColumnField = null;
@@ -3319,7 +3319,7 @@ public void ncTypesDataCheck(String ncName ,String value1, String ncName1 , Stri
 		}
 
 	}
-    public void verifyFieldsDisabled1(String id) {
+	public void verifyFieldsDisabled1(String id) {
 		try {
 			String fieldXpath = "Field#xpath=//input[@id='" + id + "']";
 			String getAttributeField = getAttributeValue(fieldXpath, "readonly");
@@ -3333,98 +3333,98 @@ public void ncTypesDataCheck(String ncName ,String value1, String ncName1 , Stri
 			testStepFailed(e.getMessage());
 		}
 	}
-	
-    public void moduleSetUpSingleCheckBoxTasking(String values) {
-    	try {
-    		
-    		
-    		WebElement checkbox =driver.findElement(By.xpath("//label[normalize-space()='"+values+"']/div"));
-    		
-    		
-    		if (checkbox.isEnabled()) {
-    			testStepInfo("Checkbox is already selected");
-    		
 
-    		} else {
-
-    			
-    			checkbox.click();
-    		}
-    		
-    		JavascriptExecutor js = (JavascriptExecutor) driver;
-    		WebElement scrollBar = driver
-    				.findElement(By.xpath("//div[@id='nonConformanceModule']//button[@id='okButton']"));
-    		js.executeScript("arguments[0].scrollIntoView(true);", scrollBar);
-    		scrollBar.click();
-
-    		
-    		
-    	} catch (Exception e) {
-    		e.printStackTrace();
-    	}
-    }
-    
-    public void taskPlanningCheckBox() {
+	public void moduleSetUpSingleCheckBoxTasking(String values) {
 		try {
-			
+
+
+			WebElement checkbox =driver.findElement(By.xpath("//label[normalize-space()='"+values+"']/div"));
+
+
+			if (checkbox.isEnabled()) {
+				testStepInfo("Checkbox is already selected");
+
+
+			} else {
+
+
+				checkbox.click();
+			}
+
+			JavascriptExecutor js = (JavascriptExecutor) driver;
+			WebElement scrollBar = driver
+					.findElement(By.xpath("//div[@id='nonConformanceModule']//button[@id='okButton']"));
+			js.executeScript("arguments[0].scrollIntoView(true);", scrollBar);
+			scrollBar.click();
+
+
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+
+	public void taskPlanningCheckBox() {
+		try {
+
 			String checkBox="Checkbox in discrepancy tab #xpath=//input[@id='detailTaskPlanReq']";
-			
+
 			if (isElementDisplayed(checkBox)) {
 				testStepInfo("Check Box is available");
 				testStepPassed("CheckBox is available");
 				if (isCheckBoxSelected(checkBox)) {
 					testStepInfo("Check Box is selected");
 					testStepPassed("CheckBox is selected");
-					
+
 				} else {
 					clickOn(checkBox);
-					} 
-			
+				} 
+
 			}
 			else
 			{
 				testStepFailed("No checkBox is available");
 			}
-			
+
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 	}
-	
+
 	public void taskPlanningUnCheckBox() {
 		try {
-			
+
 			String checkBox="Checkbox in discrepancy tab #xpath=//input[@id='detailTaskPlanReq']";
-			
+
 			if (!isCheckBoxSelected(checkBox)) {
-				
+
 				testStepInfo("Check Box is selected");
 				testStepFailed("CheckBox is selected");
-				
+
 			} else {
 				clickOn(checkBox);
 				testStepInfo("CheckBox is not selected");
 				testStepPassed("Check Box is not selected");
 
 			}
-			
+
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 	}
-	
+
 	public void verifyButtonisEnabled(String fieldLabel) {
 		WebElement button = driver
 				.findElement(By.xpath("//button[normalize-space()='" + fieldLabel + "']"));
 		if (button.isEnabled()) {
-			
+
 			testStepPassed(fieldLabel + " button is not disabled. Application shall allow to edit");
 		} else {
 			testStepFailed(fieldLabel + " button is disabled. Application shall allow a user to view only");
 		}
 	}
-	
-	
+
+
 
 
 
@@ -3734,79 +3734,103 @@ public void ncTypesDataCheck(String ncName ,String value1, String ncName1 , Stri
 		}
 	}
 
-public int getRowSize(String tableID)
-{
-	int size = 0;
-	// ID for cause code relation : ncTypeCauseCodeRelationListGridContainer
-	try {
-		String rowCount = "RowCount #xpath=//div[@id='"+tableID+"']//tr[contains(@class,'dx-row dx-data-row dx-column-lines')]";
-		List<WebElement> rowsize =findWebElements(rowCount);
-		 size = rowsize.size();
-		testStepInfo(size+" Rows is Present");
-	} catch (Exception e) {
-		// TODO: handle exception
-		testStepFailed("Failed to get the size of the Row");
-	}
-	return size;
-}
-
-
-public int getColumnIndex(String headerValue)
-{
-	int j=0;
-	try {
-		String column = "Column Size#xpath=//div[@id='ncTypeCauseCodeRelationListGridContainer']//div[@class='dx-datagrid-headers']//td";
-		moveToElement(column);
-		List<WebElement> columnHeader = findWebElements(column);
-		List<String> listofHeaders = new ArrayList<String>() ;
-		for(WebElement element : columnHeader)
-		{
-			String headerName = element.getText().trim();
-			listofHeaders.add(headerName);
+	public int getRowSize(String tableID)
+	{
+		int size = 0;
+		// ID for cause code relation : ncTypeCauseCodeRelationListGridContainer
+		try {
+			String rowCount = "RowCount #xpath=//div[@id='"+tableID+"']//tr[contains(@class,'dx-row dx-data-row dx-column-lines')]";
+			List<WebElement> rowsize =findWebElements(rowCount);
+			size = rowsize.size();
+			testStepInfo(size+" Rows is Present");
+		} catch (Exception e) {
+			// TODO: handle exception
+			testStepFailed("Failed to get the size of the Row");
 		}
-		int size=listofHeaders.size();
-		
-		for(int i=0;i<size;i++)
-		{
-			String HeaderValue = listofHeaders.get(i);
-			if(headerValue.equals(HeaderValue))
+		return size;
+	}
+
+
+	public int getColumnIndex(String headerValue)
+	{
+		int j=0;
+		try {
+			String column = "Column Size#xpath=//div[@id='ncTypeCauseCodeRelationListGridContainer']//div[@class='dx-datagrid-headers']//td";
+			moveToElement(column);
+			List<WebElement> columnHeader = findWebElements(column);
+			List<String> listofHeaders = new ArrayList<String>() ;
+			for(WebElement element : columnHeader)
 			{
-				break;
-			}else {
-				j++;
+				String headerName = element.getText().trim();
+				listofHeaders.add(headerName);
 			}
-					
+			int size=listofHeaders.size();
+
+			for(int i=0;i<size;i++)
+			{
+				String HeaderValue = listofHeaders.get(i);
+				if(headerValue.equals(HeaderValue))
+				{
+					break;
+				}else {
+					j++;
+				}
+
+			}
+
+		} catch (Exception e) {
+			// TODO: handle exception
+		}
+		return j;
+	}
+
+
+
+	public void verifyCommentUpdatedInGrid(String id, String expectedResult) {
+
+		try
+		{
+			String actualResult = driver.findElement(By.xpath("//div[@id='ncApprovalsView']//textarea")).getAttribute("value");
+
+			if (actualResult.equals(expectedResult)) {
+				testStepPassed(actualResult + "is same as that we entered in comment box");
+			} else {
+				testStepFailed(actualResult + "is not same as that we entered in comment box");
+
+			}
+
+
+		}
+		catch (Exception e) {
+			testStepFailed("Failed to update the comment in the grid page");
+			e.printStackTrace();
+		}
+
+
+	}
+	
+	public void clickOnSideExpand(String optionToExpand) {
+		try {
+		String expand = "Expand Xpath#xpath=//span[contains(text(),'"+optionToExpand+"')]";
+		
+		if (isElementPresent(expand)) {
+			
+			testStepPassed(optionToExpand +" is present");
+			clickOn(expand);
+			
+		} else {
+			testStepFailed(optionToExpand +" is not present");
+
+		}
+		}catch (Exception e) {
+			testStepFailed(optionToExpand +" is not present");
 		}
 		
-	} catch (Exception e) {
-		// TODO: handle exception
-	}
-	return j;
-}
-
-
-
-public void verifyCommentUpdatedInGrid(String id, String expectedResult) {
-
-try
-{
-		String actualResult = driver.findElement(By.xpath("//div[@id='ncApprovalsView']//textarea")).getAttribute("value");
-
-		if (actualResult.equals(expectedResult)) {
-			testStepPassed(actualResult + "is same as that we entered in comment box");
-		} else {
-			testStepFailed(actualResult + "is not same as that we entered in comment box");
-
-		}
-
+		
 
 	}
-	catch (Exception e) {
-		testStepFailed("Failed to update the comment in the grid page");
-		e.printStackTrace();
-	}
 
 
-	}
+
 }
 
