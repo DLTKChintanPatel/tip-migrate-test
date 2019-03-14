@@ -1,4 +1,4 @@
-// LINT_TAG D8F25617F5B6323631C50BEC74759A7A65AFC2F7FE153CF6A7A8EA40AD683E58
+// LINT_TAG C169B9E2C57ADEFF6D180FEF1B21173C74C3F2A3BB7CCDE99B0D94ACC4306B35
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +17,8 @@ public class ChProcessToNextStatusResponseDTO extends BaseDTO {
     
     private ChIdentification chRecord;
     private Boolean isCreateApprovalGroup;
-    private List<ChApprovals> approvalGroups;    
+    private List<ChApprovals> approvalGroups;
+    private List<Long> openLinkedItems;
 
     public ChIdentification getChRecord() {
         return chRecord;
@@ -41,6 +42,14 @@ public class ChProcessToNextStatusResponseDTO extends BaseDTO {
 
     public void setApprovalGroups(List<ChApprovals> approvalGroups) {
         this.approvalGroups = approvalGroups;
+    }
+
+    public List<Long> getOpenLinkedItems() {
+        return openLinkedItems;
+    }
+
+    public void setOpenLinkedItems(List<Long> openLinkedItems) {
+        this.openLinkedItems = openLinkedItems;
     }
 
 }

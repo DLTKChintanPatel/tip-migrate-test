@@ -6,6 +6,8 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
@@ -15,63 +17,63 @@ import java.util.Date;
 public class SnTransCurr  extends DomainBase {
 
 
-     private long snTransCurrPk;
-     private long snsn;
-     private String serialnum;
-     private String operator;
+     protected long snTransCurrPk;
+     protected long snsn;
+     protected String serialnum;
+     protected String operator;
      @JsonSerialize(using=JsonDateSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date opdatetime;
-     private String partNumber;
-     private String partRevision;
-     private String workOrder;
-     private String lastOperation;
-     private String passFail;
-     private String nextOperation;
-     private String RStatus;
-     private Long ncsn;
-     private String businessUnit;
-     private String prevWorkOrder;
-     private String ncnumber;
-     private String ncLetter;
-     private Long lineQty;
-     private String workCenter;
-     private String dateCode;
-     private String accepted;
-     private Long dateCodeQuantity;
-     private String lotCode;
-     private long revision;
-     private String whoModified;
+     protected Date opdatetime;
+     protected String partNumber;
+     protected String partRevision;
+     protected String workOrder;
+     protected String lastOperation;
+     protected String passFail;
+     protected String nextOperation;
+     protected String RStatus;
+     protected Long ncsn;
+     protected String businessUnit;
+     protected String prevWorkOrder;
+     protected String ncnumber;
+     protected String ncLetter;
+     protected Long lineQty;
+     protected String workCenter;
+     protected String dateCode;
+     protected String accepted;
+     protected Long dateCodeQuantity;
+     protected String lotCode;
+     protected long revision;
+     protected String whoModified;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     protected Date dateModified;
+     protected String storedUid;
+     protected String rawUid;
+     protected String concatenatedUid;
+     protected Long stepOrder;
+     protected String heatCode;
+     protected String fromHost;
+     protected String hostMrpType;
+     protected String hostOrganization;
      @JsonSerialize(using=JsonDateSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date dateModified;
-     private String storedUid;
-     private String rawUid;
-     private String concatenatedUid;
-     private Long stepOrder;
-     private String heatCode;
-     private String fromHost;
-     private String hostMrpType;
-     private String hostOrganization;
+     protected Date hostLastImportDate;
+     protected String traceCode;
+     protected Long nextOperationStepOrder;
+     protected String locateCode;
+     protected String factoryCode;
+     protected Long stepOrderSub;
+     protected Long nextOperationStepOrderSub;
+     protected String reworkStep;
+     protected String uidConfirmed;
      @JsonSerialize(using=JsonDateSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date hostLastImportDate;
-     private String traceCode;
-     private Long nextOperationStepOrder;
-     private String locateCode;
-     private String factoryCode;
-     private Long stepOrderSub;
-     private Long nextOperationStepOrderSub;
-     private String reworkStep;
-     private String uidConfirmed;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date dateUidConfirmed;
-     private String whoUidConfirmed;
-     private String opControlInspection;
-     private String opControlManufacturing;
-     private String opControlOsp;
-     private long opcodeRevision;
+     protected Date dateUidConfirmed;
+     protected String whoUidConfirmed;
+     protected String opControlInspection;
+     protected String opControlManufacturing;
+     protected String opControlOsp;
+     protected long opcodeRevision;
 
     public SnTransCurr() {
     }
