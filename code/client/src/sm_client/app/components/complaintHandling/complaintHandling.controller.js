@@ -1,4 +1,4 @@
-// LINT_TAG 8845893EF123C30A08974D95FD1A849BB050E615CA85449A2E0C5CCE65F21344
+// LINT_TAG 9512DE5190A6EA7208F439B82E0CCE615105437FBD28F9011A1B7079381202FF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2217,7 +2217,7 @@ class ComplaintHandlingController extends ComponentController {
         for(let j = 0; j < this.domain.chData.chProductComplaint.length; j++) {
             for (let i = 0; i < selectedLetters.length; i++) {
                 if(this.domain.chData.chProductComplaint[j].product.chLetter == selectedLetters[i].chLetter){
-                    this.domain.chData.chProductComplaint[j].product.canumber = caRecord.canumber;
+                    this.domain.chData.chProductComplaint[j].product.casn = caRecord.canumber;
                 }
             }
         }
