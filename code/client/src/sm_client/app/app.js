@@ -60,7 +60,7 @@ let appModule = angular.module( 'app', [
                                 }
                             }
                         }    
-                        var userObj = dataService.getUserFromServer(userLoginReq).then( data => {
+                        var userObj = dataService.getUserFromServerWhenChangeBusinessUnit(userLoginReq).then( data => {
                             console.log( "User Data: ", data.data );
                             let myuser = userService.validateUser( data.data );
                             console.log( "User Data let: ", myuser );
