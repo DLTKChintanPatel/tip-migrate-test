@@ -6760,6 +6760,11 @@ class DataService {
         return this.doPut('gt/getAssetStatusList', params);
     }
 
+
+    saveOrUpdateRecordToolUsages(params) {
+        return this.doPut('gt/saveOrUpdateRecordToolUsages', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
