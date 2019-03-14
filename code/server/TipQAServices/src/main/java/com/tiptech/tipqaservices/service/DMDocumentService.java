@@ -1,4 +1,4 @@
-// LINT_TAG 87F139D1CA7BC61D79117F984FC657AD3E83885FE13CD795EEBF8693DC6E7649
+// LINT_TAG 995BA12D9905EB782F67C08F00BBB0DE1BA0E57C6A5F0FFC2FB18E260138A2D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,6 +66,7 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentManagementRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentReverseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmItemDTO;
 import com.tiptech.tipqadatamodel.dto.DmNotificationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmRecordGetRequestDTO;
@@ -1682,4 +1683,99 @@ public class DMDocumentService {
         return response;
     }
     
+    public DmDocumentNextStatusResponseDTO documentReverse(DmDocumentReverseRequestDTO req) throws SQLException, Exception{
+        DmDocumentNextStatusResponseDTO response = new DmDocumentNextStatusResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+         
+        DmDocument dmDocument = new DmDocument();
+        dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), 0, null, null, null);
+        
+        String validate = validateReverse(dmDocument, req);
+        if(!isNullorEmpty(validate)){
+            response.setMessage(validate);
+            return response;
+        }  
+        
+        switch(dmDocument.getDmStatus()){
+            case "WA":
+                dmDocument.setDmStatus("WE");
+                dmDocument.setNextEscDate(setDmEscDate("WE",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
+                break;
+            case "WR":
+                //update approvals
+                List<DmAppr> approvalList = getDmWaApprovalList(dmDocument.getDmTypeCode(), dmDocument.getDmsn(), dmDocument.getDocRev(), req.getBusinessUnit(), dmDocument.getDeptNumber());
+                for(DmAppr tempGrp : approvalList){
+                    dmApprDAO.saveOrUpdate(tempGrp);   
+                }
+                List<DmAppr> approvalResponse = dmApprDAO.getDmAppr(businessUnits, dmDocument.getDmsn());
+                dmDocument.setWhoResp(approvalResponse.get(0).getPresp());
+                
+                dmDocument.setDmStatus("WA");
+                dmDocument.setNextEscDate(setDmEscDate("WA",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
+                break;
+            case "REL":
+                dmDocument.setDmStatus("WR");
+                dmDocument.setNextEscDate(setDmEscDate("WR",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
+                break;
+            case "OBS":
+                dmDocument.setDmStatus("WE");
+                dmDocument.setNextEscDate(setDmEscDate("WE",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
+                break;
+            default:
+                break;
+        }
+                
+        dmDocument.setRevision(dmDocument.getRevision() + 1); 
+        dmDocument.setWhoModified(userInfo.getLoginId());
+        dmDocument.setDateModified(dateUtils.getCurrentDBDate());
+        //save and save to hist
+        dmDocumentDAO.saveDmDocument(dmDocument);
+        
+        //modify aging service
+        agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),
+            dmDocument.getWhoResp(), " ", dmDocument.getDocRev(),
+            req.getComments(), userInfo.getLoginId(), dmDocument.getBusinessUnit());
+        
+        //update children
+        if(req.isUpdateChildren()){
+            List<DmChildDocs> dmChildDocumentList = dmDocumentDAO.getDmChildDocumentList(dmDocument.getDmsn(), businessUnits);
+            for(DmChildDocs child : dmChildDocumentList){
+                DmDocumentReverseRequestDTO childRequest = new DmDocumentReverseRequestDTO(child.getBusinessUnit(), child.getDmsn(), dmDocument.getDmStatus(), req.getComments());
+                childRequest.setUpdateChildren(true);
+                childRequest.setDependancyVal(true);
+                documentReverse(childRequest);
+            }
+        }
+        
+        //check if needs to re-enter 
+        if(isNullorEmpty(response.getMessage()) && !dmDocument.getDmStatus().equals(req.getToState())){
+            response = documentReverse(req);
+        }  
+
+        response.setDmDocument(dmDocument);
+        
+        return response;
+    }
+    
+    private String validateReverse(DmDocument dmDocument, DmDocumentReverseRequestDTO req){
+        String valid = "";
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        if(!req.isDependancyVal()){
+            if(("T").equals(dmDocument.getParentDocument())){
+                List<DmChildDocs> dmChildDocumentList = dmDocumentDAO.getDmChildDocumentList(dmDocument.getDmsn(), businessUnits);
+                if (dmChildDocumentList != null && dmChildDocumentList.size() > 0) {
+                    valid = "DM_REVERSE_CHILD_DOCUMENTS";
+                    return valid;
+                }
+            } else {
+                DmChildDocs parentDoc = dmDocumentDAO.getDmChildDocument(0, dmDocument.getDmsn(), businessUnits);
+                if(parentDoc != null){
+                    valid = "DM_REVERSE_PARENT_DOCUMENTS";
+                    return valid;
+                }
+            }           
+        }
+        return valid;
+    }
+        
 }

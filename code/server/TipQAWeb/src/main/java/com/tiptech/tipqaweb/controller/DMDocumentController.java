@@ -1,4 +1,4 @@
-// LINT_TAG B03C9938F0BE631AE581FC5198F23EC59422F29CC9AFCCC26F1C8CE606346A76
+// LINT_TAG FBBFD5CAD712AE97B91685B0054A5A70E0B5B0021C64D86FCB574737769B340D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -75,6 +75,7 @@ import com.tiptech.tipqaservices.dto.UpdateDmEscalationRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateDmEscalationResponseDTO;
 import com.tiptech.tipqaservices.service.DMDocumentService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.DmDocumentReverseRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -913,6 +914,21 @@ public class DMDocumentController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "dm/documentReverse", method = RequestMethod.PUT)
+    public DmDocumentNextStatusResponseDTO documentReverse(@RequestBody DmDocumentReverseRequestDTO req) throws Exception, Throwable {
+        DmDocumentNextStatusResponseDTO response = null;
+        try {
+            if (req != null) {
+                response = dmDocumentService.documentReverse(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DmDocumentNextStatusResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
