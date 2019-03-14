@@ -1,0 +1,386 @@
+// LINT_TAG BA2D9703D1B0722F2BABC5FFC008F6387369D0DEC4C9D203ADC12150991EB455
+'use strict';
+import $log from 'hlog';
+import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
+var parentScope = {};
+var componentScope;
+
+class LinkedCaCreationPromptController {
+	constructor($stateParams, $state, $q, $scope, dataService, $timeout){
+        this.name = 'linkedCaCreationPrompt';
+        this.$timeout = $timeout;
+        this.dataService = dataService
+        this.$state = $state;
+        this.dataSegmentListGridContainer = 'dataSegmentListGridContainer'
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.caTypeGridContainerLinkedCa = 'caTypeGridContainerLinkedCa';
+        this.letterDataGridContainer = 'letterDataGridContainer';
+        componentScope = this;
+    }
+
+    setup( params ) {
+        this.caTypeListGridConfig = this.getCaTypeListGridConfigs(this.vari);
+        this.parentLines = params.parentLines;
+        this.parentModule = params.currentModule;
+        this.letterFieldName = params.letterFieldName;
+        this.parentRecord = params.parentRecord;
+        this.propertyMap = params.propertyMap;
+        this.allowLetterSelect = params.allowLetterSelect;
+        this.defaultLine = params.defaultLine;
+    }
+
+    isNullOrEmpty(field){
+        if(field == '' || field == null || field == 0){
+            return true
+        }
+        return false
+    }
+
+    createCa() {
+        if(this.allowLetterSelect) {
+            this.lettersForCreateCAListData = [];
+            if (this.parentLines && this.parentLines.length > 0) {
+                this.letterDataGridConfig = this.getLetterDataGridConfig();
+                for (let i = 0; i < this.parentLines.length; i++) {
+                    if (!this.parentLines[i].canumber) {    //TODO
+                        this.lettersForCreateCAListData.push(this.parentLines[i]);
+                    }
+                }
+            }
+            if (this.lettersForCreateCAListData.length > 0) {
+                //view Multi select letter modal
+                angular.element('#letterSelectForCa').modal('show');
+            }
+        } else {
+            let selectedLetter = [];
+            selectedLetter.push(this.defaultLine);
+            this.selectedLetters = selectedLetter;
+            this.initCA();
+        }
+
+    }
+
+    getLetterDataGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getLetterDataGridColumns(this.vari[0], this.letterFieldName);
+        gridConfig.selection = {
+            "mode": "multiple"
+        };
+        return gridConfig;
+    }
+
+    insertLetterForCA() {
+        angular.element('#letterSelectForCa').modal('hide');
+        let rows = this.getSelectedRow();
+        if (rows) {
+            this.selectedLetters = rows;
+            this.initCA();
+        }
+    }
+
+    getSelectedRow() {
+        let rows = gridGetSelectedRowsDataAll(this.letterDataGridContainer);
+        return rows;
+    }
+
+    initCA() {
+        let params = {
+            businessUnit: this.userData.businessUnit,
+        }
+        this.dataService.getCaTypesListForSpc(params).then(data => {
+            $log.info('Received: ', data);
+            data = data.data;
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#warningMessLinedCaCreate').modal('show');
+            } else {
+                this.caTypeListGridData = data.caTypes;
+                if (this.caTypeListGridData.length > 1) {
+                    angular.element('#caTypeModal').modal('show');
+                } else if (this.caTypeListGridData.length == 1) {
+                    this.createCaWithCaType(this.caTypeListGridData[0].type)
+                } else {
+                    this.warningMessage = this.vari[0].NO_TYPES_AVAILABLE;
+                    angular.element('#warningMessLinedCaCreate').modal('show');
+                }
+            }
+        });
+    }
+
+    selectedCaType() {
+        let rows = getGridInstance(this.caTypeGridContainerLinkedCa).getSelectedRowsData();
+        if (rows.length > 0) {
+            this.createCaWithCaType(rows[0]);
+        }
+    }
+
+    createCaWithCaType(caType) {
+        //Return if no parentRecordSelected
+        let params = {
+            loginId: this.userData.loginId,
+            isCaCreating: true,
+            isCaUpdating: false,
+            isCaDeleting: false,
+            userAcceptedAllWarnings: true,
+            businessUnit: this.userData.businessUnit,
+            correct: {
+                caType: caType.type,
+                typeRev: caType.typeRev,
+                caStatus: 'NEW',
+                businessUnit: this.userData.businessUnit,
+                caNcnumber: this.parentRecord.ncsn, //This is valid only if CA is created from NC
+                caPn: this.parentRecord[this.propertyMap.caPn] ? this.parentRecord[this.propertyMap.caPn] : '',
+                caPnRev: this.parentRecord[this.propertyMap.caPnRev] ? this.parentRecord[this.propertyMap.caPnRev] : '',
+                partDescription: this.parentRecord[this.propertyMap.partDescription] ? this.parentRecord[this.propertyMap.partDescription] : '',
+                caSupplier: this.parentRecord[this.propertyMap.caSupplier] ? this.parentRecord[this.propertyMap.caSupplier] : '',
+                siteCode: this.parentRecord[this.propertyMap.siteCode] ? this.parentRecord[this.propertyMap.siteCode] : '',
+                workOrder: this.parentRecord[this.propertyMap.workOrder] ? this.parentRecord[this.propertyMap.workOrder] : '',
+                caCommodity: this.parentRecord[this.propertyMap.caCommodity] ? this.parentRecord[this.propertyMap.caCommodity] : '',
+                caContract: this.parentRecord[this.propertyMap.caContract] ? this.parentRecord[this.propertyMap.caContract] : '',
+                caModelNumber: this.parentRecord[this.propertyMap.caModelNumber] ? this.parentRecord[this.propertyMap.caModelNumber] : '',
+                caProject: this.parentRecord[this.propertyMap.caProject] ? this.parentRecord[this.propertyMap.caProject] : '',
+                caPo: this.parentRecord[this.propertyMap.caPo] ? this.parentRecord[this.propertyMap.caPo] : '',
+                caQtyNc: this.parentRecord[this.propertyMap.caQtyNc] ? this.parentRecord[this.propertyMap.caQtyNc] : 0,
+                caLotQty: this.parentRecord[this.propertyMap.caLotQty] ? this.parentRecord[this.propertyMap.caLotQty] : 0,
+                caQtyInsp: this.parentRecord[this.propertyMap.caQtyInsp] ? this.parentRecord[this.propertyMap.caQtyInsp] : 0,
+                caLn: this.parentRecord[this.propertyMap.caLn] ? this.parentRecord[this.propertyMap.caLn] : 0, //PO Line Number
+                releaseNum: this.parentRecord[this.propertyMap.releaseNum] ? this.parentRecord[this.propertyMap.releaseNum] : 0,
+                mslLevel: this.parentRecord[this.propertyMap.mslLevel] ? this.parentRecord[this.propertyMap.mslLevel] : '',
+                caPartCriticality: this.parentRecord[this.propertyMap.caPartCriticality] ? this.parentRecord[this.propertyMap.caPartCriticality] : '',
+                caPriority: this.parentRecord[this.propertyMap.caPriority] ? this.parentRecord[this.propertyMap.caPriority] : '',
+                modLinkFrom: this.parentModule,
+                modLinkSn: this.parentRecord[this.propertyMap.modLinkSn] ? this.parentRecord[this.propertyMap.modLinkSn] : 0,
+                caWhoResp: this.userData.loginId,
+                caLocation: this.parentRecord[this.propertyMap.caLocation] ? this.parentRecord[this.propertyMap.caLocation] : '',
+                caFactoryCode: this.parentRecord[this.propertyMap.caFactoryCode] ? this.parentRecord[this.propertyMap.caFactoryCode] : '',
+                fracasIdentifier: this.parentRecord[this.propertyMap.fracasIdentifier] ? this.parentRecord[this.propertyMap.fracasIdentifier] : '',
+                caProgramCode: this.parentRecord[this.propertyMap.caProgramCode] ? this.parentRecord[this.propertyMap.caProgramCode] : '',
+                caSummary: this.parentRecord[this.propertyMap.caSummary] ? this.parentRecord[this.propertyMap.caSummary] : '',
+                caBuyer: this.parentRecord[this.propertyMap.caBuyer] ? this.parentRecord[this.propertyMap.caBuyer] : '',
+                caSupPn: this.parentRecord[this.propertyMap.caSupPn] ? this.parentRecord[this.propertyMap.caSupPn] : '',
+                mfgPartNumber: this.parentRecord[this.propertyMap.mfgPartNumber] ? this.parentRecord[this.propertyMap.mfgPartNumber] : '',
+                caDrawNum: this.parentRecord[this.propertyMap.caDrawNum] ? this.parentRecord[this.propertyMap.caDrawNum] : '',
+                caDrawRev: this.parentRecord[this.propertyMap.caDrawRev] ? this.parentRecord[this.propertyMap.caDrawRev] : '',
+                workCenter: this.parentRecord[this.propertyMap.workCenter] ? this.parentRecord[this.propertyMap.workCenter] : '',
+                planner: this.parentRecord[this.propertyMap.planner] ? this.parentRecord[this.propertyMap.planner] : '',
+                lotNumber: this.parentRecord[this.propertyMap.lotNumber] ? this.parentRecord[this.propertyMap.lotNumber] : '',
+                productGroup: this.parentRecord[this.propertyMap.productGroup] ? this.parentRecord[this.propertyMap.productGroup] : '',
+                productSubgroup: this.parentRecord[this.propertyMap.productSubgroup] ? this.parentRecord[this.propertyMap.productSubgroup] : '',
+                customerNumber: this.parentRecord[this.propertyMap.customerNumber] ? this.parentRecord[this.propertyMap.customerNumber] : '',
+                salesOrderNumber: this.parentRecord[this.propertyMap.salesOrderNumber] ? this.parentRecord[this.propertyMap.salesOrderNumber] : '',
+                salesOrderLineNumber: this.parentRecord[this.propertyMap.salesOrderLineNumber] ? this.parentRecord[this.propertyMap.salesOrderLineNumber] : '',
+                workSupervisor: this.parentRecord[this.propertyMap.workSupervisor] ? this.parentRecord[this.propertyMap.workSupervisor] : '',
+            },
+            followupText: '',
+            effectivenessText: '',
+            dateExtendedComments: ''
+        };
+        this.dataService.saveCaIdentification(params).then(data => {
+            data = data.data;
+            if (data.isSuccess) {
+                this.handleCreatedCaRecord(data.caRecord);
+            } else {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                if (this.warningMessage) {
+                    angular.element('#warningMessLinedCaCreate').modal('show');
+                }
+            }
+        });
+    }
+
+    handleCreatedCaRecord(caRecord) {
+        let param_A = {
+            casn: caRecord.casn,
+            businessUnit: this.userData.businessUnit,
+            loginId: this.userData.loginId,
+            isCaViewOnly: false
+        };
+        this.dataService.getCaRecord(param_A).then(data => {
+            data = data.data;
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#warningMessLinedCaCreate').modal('show');
+                // this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                $log.info('getCaRecord', data);
+                this.caLineDList = [];
+                for(let j = 0; j < this.parentLines.length; j++){
+                    for (let i = 0; i < this.selectedLetters.length; i++) {
+                        if(this.parentLines[j][this.letterFieldName] == this.selectedLetters[i][this.letterFieldName]){
+                            // this.parentLines[j].canumber = data.caResults.canumber;
+                            this.caLineDList.push(this.getCaLineItem(
+                                caRecord.casn, i, this.userData.businessUnit, 
+                                this.parentLines[i].processCode, this.parentLines[i].defectLocation));  //TODO
+                        }
+                    }
+                }
+                let param_B = {
+                    "caLineDList": this.caLineDList,
+                    "casn": caRecord.casn,
+                    "businessUnit": this.userData.businessUnit,
+                    "loginId": this.userData.loginId
+                };
+                return this.dataService.saveCaDiscrepancy(param_B)
+                    .then(data1 => {
+                        data1 = data1.data;
+                        $log.info('Received: ', data1);
+                        let message = data1.message;
+                        if (message) {
+                            if (message.indexOf("exception") >= 0) {
+                                this.warningMessage = message;
+                            } else {
+                                this.warningMessage = this.vari[0][message];
+                            }
+                            angular.element('#warningMessLinedCaCreate').modal('show');
+                        } else {
+                            parentScope.createLinkedCaCallback(data.caResults, this.selectedLetters);
+                        }
+                    });
+                }
+            });
+    }
+
+    getCaTypeListGridConfigs() {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        let self = this;
+        gridConfig.columns = self.getCaTypeListGridColumns(self.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            var keys = e.component.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            e.component.selectRows(e.key, false);
+        };
+        return gridConfig;
+    }
+
+    getCaTypeListGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'type',
+                "caption": lang.CA_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'typeDesc',
+                "caption": lang.CA_TYPE_DESCRIPTION
+            }
+        ];
+        return columns;
+    }
+
+    getCaLineItem(casn, currentNumber, businessUnit, processCode, defectLocation) {
+        let caLineItem =
+        {
+            "casn": casn,
+            "caLetter": this.getLetterFromNumber(currentNumber),
+            "discrepMtsn": 0,
+            "revisedBy": null,
+            "revisedDate": null,
+            "popupComplete": 'F',
+            "attachmentGrp": 0,
+            "caCategory": '',
+            "businessUnit": businessUnit,
+            "revision": 1,
+            "isTextRevised": 'F',
+            "processCode": processCode ? processCode : '',
+            "caLetterOrd": 0,
+            "isPopupRevised": 'F',
+            "isAttachmentRevised": 'F',
+            "eraImplemented": 'F',
+            "eraPerformedBy": '',
+            "dateEraComplete": null,
+            "eraMtsn": 0,
+            "eraAttachmentGrp": 0,
+            "isEraTextRevised": 'F',
+            "isEraAttachmentRevised": 'F',
+            "containImplemented": 'F',
+            "containPerformedBy": '',
+            "dateContainComplete": null,
+            "containMtsn": 0,
+            "containAttachmentGrp": 0,
+            "isContainTextRevised": 'F',
+            "isContainAttachmentRevised": 'F',
+            "d2ProblemDefined": 'F',
+            "dateContainmentDue": null, //Not sure how to handle this here
+            "isLetterDeleted": 'F',
+            "defectLocation": defectLocation ? defectLocation : '',
+            "riskCompleted": 'F',
+            "riskCompletedBy": '',
+            "dateRiskCompleted": null,
+            "riskMtsn": 0,
+            "riskAttachmentGrp": 0,
+            "isRiskTextRevised": 'F',
+            "isRiskAttachmentRevised": 'F',
+            "riskAssessmentLevel": ''
+        };
+        return caLineItem;
+    }
+
+    getLetterDataGridColumns ( lang, letterFieldName ) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": letterFieldName,
+                "caption":   lang.LETTER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lineQty',
+                "caption":   lang.QTY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'canumber',
+                "caption":   lang.CA
+            },
+            {
+                "alignment": 'center',
+                "dataField": '',
+                "caption":   lang.STATUS
+            }
+        ];
+        return columns;
+    }
+
+    getLetterFromNumber(currentNumber) {
+        if (currentNumber < 0) {
+            return '';
+        }
+        let firstLetter = '';
+        let secondLetter = '';
+        if (currentNumber / 26 < 1) {
+            firstLetter = '';
+        } else {
+            firstLetter = String.fromCharCode((currentNumber / 26) + 64);
+        }
+        secondLetter = String.fromCharCode((currentNumber % 26) + 65);
+        return firstLetter + secondLetter;
+    }
+
+}
+
+export function openLinkedCaCreationPrompt( pageScope, params ) {
+    parentScope = pageScope;
+    componentScope.setup( params );
+    componentScope.createCa();
+}
+
+export default LinkedCaCreationPromptController;

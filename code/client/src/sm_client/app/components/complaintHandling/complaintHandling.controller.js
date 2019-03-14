@@ -1,4 +1,4 @@
-// LINT_TAG D65FE36EF3F047BD9CBE7300A5C8265F203C67B7C920EB01F1EF7E76CFD583B9
+// LINT_TAG 8845893EF123C30A08974D95FD1A849BB050E615CA85449A2E0C5CCE65F21344
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11,6 +11,8 @@ import { runClockOn } from '../common/sfeClock/sfeClock.controller';
 import { hideFirstPane, showFirstPane } from '../splitter/splitter'
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import * as dx from 'DevExpress';
+import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/linkedCaCreationPrompt.controller';
+
 
 class ComplaintHandlingController extends ComponentController {
     constructor ( name, dataService, complainthandlingdomain, complainthandlingservice, $state, $stateParams, $q, $scope, $compile, $timeout ) {
@@ -2187,30 +2189,99 @@ class ComplaintHandlingController extends ComponentController {
         })
     }
 
-    caCreateClick() {
-        let params = {
-            businessUnit: this.userData.businessUnit,
+    getChProductComplaint ( index ) {
+        // this.resetMemoTextFlags();
+        if ( index > -1 ) {
+            if ( this.chData.chProductComplaint && this.chData.chProductComplaint.length > 0 ) {
+                this.scope.currentNumber = index;
+                return this.chData.chProductComplaint[index];
+            }
         }
-        this.complainthandlingservice.getCaTypesListForSpc(params).then(data => {
-            $log.info('Received: ', data);
-            if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                angular.element('#warningMessNc').modal('show');
-            } else {
-                this.caTypeListGridData = data.caTypes;
-                if (this.caTypeListGridData.length > 1) {
-                    angular.element('#caTypeModal').modal('show');
-                } else if (this.caTypeListGridData.length == 1) {
-                    this.createCaWithCaType(this.caTypeListGridData[0].type)
-                } else {
-                    this.warningMessage = this.vari[0].NO_TYPES_AVAILABLE;
-                    angular.element('#warningMessNc').modal('show');
+        this.scope.currentNumber = -1;
+        return {};
+    }
+
+    getChEvaluation ( index ) {
+        // this.resetMemoTextFlags();
+        if ( index > -1 ) {
+            if ( this.chData.chEvaluation && this.chData.chEvaluation.length > 0 ) {
+                this.scope.currentNumber = index;
+                return this.chData.chEvaluation[index];
+            }
+        }
+        this.scope.currentNumber = -1;
+        return {};
+    }
+
+    createLinkedCaCallback(caRecord, selectedLetters) {
+        for(let j = 0; j < this.domain.chData.chProductComplaint.length; j++) {
+            for (let i = 0; i < selectedLetters.length; i++) {
+                if(this.domain.chData.chProductComplaint[j].product.chLetter == selectedLetters[i].chLetter){
+                    this.domain.chData.chProductComplaint[j].product.canumber = caRecord.canumber;
                 }
             }
-        });
+        }
+        let params_C = {
+            "chProductComplaint":   this.domain.chData.chProductComplaint,
+            "chsn":         this.domain.chData.chRecord.chsn,
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId
+        };
+        return this.dataService.saveChProductComplaint( params_C )
+            .then( data2 => {
+                data2 = data2.data;
+                if (data2.message) {
+                    this.warningMessage = this.vari[0][data2.message] ? this.vari[0][data2.message] : data2.message;
+                    angular.element('#warningMessCh').modal('show');
+                } else {
+                    this.$state.go('app.correctiveaction.caidentification', { casn: caRecord.casn, caReturnState: this.$state.current.name });
+                }
+            });
+    }
+
+    caCreateClick() {
+        this.scope.$broadcast( 'CREATE_LINKED_CA' );
+    }
+
+    createCa(currentNumber) {
+        let currentChEvaluation = this.getChEvaluation(currentNumber);
+        let chEvaluations = [];
+        chEvaluations.push(this.getChEvaluation(currentNumber));
+        let chProductComplaint = this.getChProductComplaint(currentNumber);
+        let chRecord = Object.assign({}, chProductComplaint.product, chProductComplaint.complaint, this.chRecord);
+
+        let propertyMap = {
+            caPn: "partNumber",
+            workOrder: "workOrder",
+            caContract: "contract",
+            caModelNumber: "productModelNum",
+            caProject: "project",
+            caLocation: "locationCode",
+            caProgramCode: "programCode",
+            caSupPn: "supplierPartNumber",
+            mfgPartNumber: "mfgPartNumber",
+            lotNumber: "lotNumber",
+            modLinkSn: "chsn",
+            productGroup: "productGroup",
+            productSubgroup: "productSubgroup",
+            customerNumber: "customerNumber",
+            salesOrderNumber: "orgSalesOrderNumber",
+            salesOrderLineNumber: "orgSalesOrderLineNumber",
+            workSupervisor: "workSupervisor",
+            caLotQty: "chQtyCh"
+        }
+        let params = {
+            parentRecord : chRecord,     //Object from where you want to copy data to CA identification
+            parentLines : chEvaluations,       //Object(s) from where you want to copy data to CA Discrepancy
+            propertyMap : propertyMap,      //Map which map properties of two module
+            currentModule : 'CH',           //Module in which you are currently in
+            letterFieldName : 'chLetter',    //Filled name of letter eg: ncLetter, chLetter
+            allowLetterSelect: false,     //If you want to create CA using multiple letter then true, else false
+            defaultLine: currentChEvaluation     //allowLetterSelect is false than set the current line as default line
+        }
+        openLinkedCaCreationPrompt( this, params);
     }
     
-
 }
 
 export default ComplaintHandlingController;

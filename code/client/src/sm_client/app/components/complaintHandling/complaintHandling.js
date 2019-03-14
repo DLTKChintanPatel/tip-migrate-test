@@ -1,4 +1,4 @@
-// LINT_TAG 6037BA8E86914065EBCE2BAE6161C87BE0567F057B353BC96B284597987CA2EF
+// LINT_TAG C79D155A92155C4431342EB8C1F2780BD7652919CA7653511F267E02800F3D60
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -26,6 +26,7 @@ import LoginIdFindForm from '../common/loginIdFindForm/loginIdFindForm';
 import '../common/reassigneeFindForm/reassigneeFindForm';
 import chType from './chAdministration/chModuleSetup/chType/chType';
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
+import LinkedCaCreationPrompt from '../common/linkedCaCreationPrompt/linkedCaCreationPrompt';
 
 let complaintHandlingComponent = function () {
     return {
@@ -56,6 +57,7 @@ let complaintHandling = angular.module( 'app.complainthandling', [
     'infodrilldownform',
     'loginidfindform',
     'attachmentBar',
+    'linkedcacreationprompt',
     chType.name,
     messageDialogBox.name
 ] )

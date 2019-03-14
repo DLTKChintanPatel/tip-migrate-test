@@ -1,4 +1,4 @@
-// LINT_TAG 70565B6D90043D7952198AA3F14A9760881222507486A57AEA21CED974882CD8
+// LINT_TAG C23CC4177C9348645FDDA749BD7580EA3941AC7E271F77949BBF3E33C4363C9F
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -142,6 +142,11 @@ class ChEvaluationController extends ComplaintHandlingController {
         if( self.vari ) {
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();
         }
+
+        $scope.$on( 'CREATE_LINKED_CA', function () {
+            //Called from UI config tab of CH Type Setup
+            self.createCa(self.scope.currentNumber);
+        } );
 
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
             if (self.domain.isChUpdating) {
@@ -1300,18 +1305,6 @@ class ChEvaluationController extends ComplaintHandlingController {
         } else {
             setTimeout(() => checkModifyChEvaluation(), 0);
         }
-    }
-
-    getChEvaluation ( index ) {
-        // this.resetMemoTextFlags();
-        if ( index > -1 ) {
-            if ( this.chData.chEvaluation && this.chData.chEvaluation.length > 0 ) {
-                this.scope.currentNumber = index;
-                return this.chData.chEvaluation[index];
-            }
-        }
-        this.scope.currentNumber = -1;
-        return {};
     }
 
     getLetterFromNumber ( currentNumber ) {
