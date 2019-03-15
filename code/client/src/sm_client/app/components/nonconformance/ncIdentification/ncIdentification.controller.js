@@ -1,4 +1,4 @@
-// LINT_TAG B22573288B4D6DA024DFAD125D29264920B4E13A42BB29D8CA2F2557D0BA849E
+// LINT_TAG A4D23EF5440EF944E4C109464978D2A9BFCE1D1DB8606D4569FBA16415A24689
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -2667,6 +2667,7 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly": true,
             "dataSourceName": "ncRecord",
             "bindValue": "gtCommRefNum",
+            "ngChangeEventName": "dataModified",
             "isLockIconVisible": false,
             "isRequiredIconVisible": false,
             "isLookupIconVisible": false,
@@ -2755,6 +2756,7 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly": true, // never editable
             "dataSourceName": "ncRecord",
             "bindValue": "dmDocRev",
+            "ngChangeEventName": "dataModified",
             "isLockIconVisible": false,
             "isRequiredIconVisible": false,
             "isLookupIconVisible": false,
@@ -2770,6 +2772,7 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly": true, // never editable
             "dataSourceName": "ncRecord",
             "bindValue": "originatingWorkOrder",
+            "ngChangeEventName": "dataModified",
             "isLockIconVisible": false,
             "isRequiredIconVisible": false,
             "isLookupIconVisible": false,
@@ -3482,7 +3485,7 @@ class NcIdentificationController extends NonconformanceController {
                 "supplier": this.ncRecord.ncSupplier
             };
             this.ncIdentificationService.validateSupplier(params).then(data => {
-                this.ncRecord.siteCodeList = data.siteCodeList;
+                this.ncRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
                 if (this.ncRecord.siteCodeList && this.ncRecord.siteCode && this.ncRecord.siteCodeList.indexOf(this.ncRecord.siteCode) < 0) {
                     this.ncRecord.siteCode = "";
                 }

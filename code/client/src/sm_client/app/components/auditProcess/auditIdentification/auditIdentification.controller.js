@@ -1,4 +1,4 @@
-// LINT_TAG 25C55736197E0565E09470044DC66F913F5501A72FE0DC8C8B0E7DE95D28FDB7
+// LINT_TAG 4FD108CFB6AF7B8AD824114BE153721E2E4F826C06CF0FCC016B1B7E7C710422
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -368,7 +368,7 @@ class AuditIdentificationController extends AuditProcessController {
                 supplier: this.auditIdentificationData.amRecord.supplier
             }
             this.auditIdentificationService.validateSupplier(params).then(data=>{
-                this.auditIdentificationData.amRecord.siteCodeList = data.siteCodeList;
+                this.auditIdentificationData.amRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
                 this.auditIdentificationData.amRecord.vname = data.supplierName
                 //assign back privious site code
                 this.auditIdentificationData.amRecord.siteCode = siteCode;

@@ -1,4 +1,4 @@
-// LINT_TAG B8A13C247A41AFC5335656A46733C2AA7BD7A82642AA1B4172C6799E1A555E1A
+// LINT_TAG 9AE75AC26DF9F2679EA3AC451E552DC81EFA8BAC6B8085A2B23E21F32A1BEA6E
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelationController from '../tmPersonnelToSkillRelation.controller';
@@ -126,7 +126,7 @@ class TmPersonneltoSkillRelationQueryController extends TmPersonnelToSkillRelati
     //             "supplier": this.domain.queryObject.supplier
     //         };
     //         this.dataService.getSupplierName(params).then(data => {
-    //                 this.siteCodeArray = data.data.siteCodeList;
+    //                 this.siteCodeArray = data.data.siteCodeList ? data.data.siteCodeList : [];
     //         });
     //     }
     // }

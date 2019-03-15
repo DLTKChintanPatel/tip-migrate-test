@@ -1,4 +1,4 @@
-// LINT_TAG B5FC547CB9BC22555C5B24C9706625CA0BB13A5E10DB9A2B8FBDDB16782A83E7
+// LINT_TAG 62B1286F8E9B8186B173DF023B0A19C10E8A65664B69B869DD3570018D251028
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -524,7 +524,7 @@ class SourceInspectionController extends ComponentController{
                 supplier: this.supplier
             }
             this.sourceInspectionService.validateSupplier(params).then(data => {
-                this.siteCodeList = data.siteCodeList;
+                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
                 if(!this.siteCode && this.siteCodeList && this.siteCodeList.length > 0){
                     this.siteCode = this.siteCodeList[0];
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG E577D22233E44A8834A7ECF7AE68506870C22A0670D0F47BB3C33D6A0B0BA616
+// LINT_TAG CFAFF64CD23ED6A2089FC91790001B11ADB85EB6CE656BE1F406C00AABB1469E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -157,7 +157,7 @@ class RiSpecificCriteriaController extends ComponentController {
             supplier: this.domain.headerData.supplier
         }
         this.dataService.getSupplierName(params).then(data=>{
-            this.siteCodeList = data.data.siteCodeList;
+            this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
         })  
     }
 
