@@ -1,4 +1,4 @@
-// LINT_TAG 74DB3695703A9D35E6250362CA00142638B52D532E1195CA3CF2BFB2036D1718
+// LINT_TAG 7462D643457B619A3B0EFD4A67E77A371CE6F4A874B37DBF96CC3D5DE3C47B7D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -209,7 +209,9 @@ class OperationCodeController extends ComponentController{
         }
     }
 
-
+    openSpecificInstructions() {
+        this.$state.go("app.codemaintenance.specificinstruction.specificinstructionquery")
+    }
 
 
 }

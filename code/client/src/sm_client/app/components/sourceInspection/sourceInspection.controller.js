@@ -59,6 +59,8 @@ class SourceInspectionController extends ComponentController{
         this.saveHide = false;
         this.cancelHide = false;         
         this.userData = this.dataService.getUser().getUserData();
+        this.poResolve = null;
+        this.poReject = null;
         let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
             self.vari = self.dataService.returnLanguage();
@@ -175,10 +177,26 @@ class SourceInspectionController extends ComponentController{
         }
         this.siConfigData = this.domain.getSiConfig();
         // this.domain.setSiConfig(this.siConfigData);
+        this.poNumberValidate = this.siConfigData.poNumberValidate;
+        if (this.siConfigData.lockPoFld == 'T') {
+            this.siPoLock = true;
+        } else {
+            this.siPoLock = false;
+        }
+        if (this.siConfigData.reqPoLineNumSi == 'T') {
+            this.reqPoLineSi = true;
+        } else {
+            this.reqPoLineSI = false;
+        }
         if (this.siConfigData.lockPoLineFld == "T") {
             this.siPoLineLock = true;
         } else {
             this.siPoLineLock = false;
+        }
+        if (this.siConfigData.appliesToSiPoNumber == 'T') {
+            this.appliesToSiPoNumber = true;
+        } else {
+            this.appliesToSiPoNumber = false;
         }
         if (this.siConfigData.allowModPartRev == "T") {
             this.editPartRev = true;
@@ -263,6 +281,7 @@ class SourceInspectionController extends ComponentController{
                 this.disableSupplierField = false;
                 if (data.message) {
                     this.invalidPO = true;
+                    this.invalidPOLine = true;
                     this.invalidInput = true;
                     this.siPoPartNumber = null;
                     this.siScheduleDate = null;
@@ -290,6 +309,7 @@ class SourceInspectionController extends ComponentController{
                     this.internalContact = this.userData.loginId;
                     this.invalidInput = false;
                     this.invalidPO = false;
+                    this.invalidPOLine = false;
                     this.countAvailableQty();
                     //Auto populate supplier and sitecode associated to po line and disable the input field.
                     this.supplier = this.siPoRecord.supplier;
@@ -393,10 +413,8 @@ class SourceInspectionController extends ComponentController{
     }
 
     siCreate() {
-        if ( this.siValidate() ) {
-            this.siDbCreate();
+        this.siValidate().then(() => this.siDbCreate()).catch(() => {});
         }
-    }
 
     siDbCreate(){
         let params = {
@@ -432,6 +450,7 @@ class SourceInspectionController extends ComponentController{
     }
 
     siValidate() {
+        return new Promise((resolve, reject) => {
         let isValid = true;
         if (this.siConfigData.appliesToSiMan == "T" && this.siConfigData.manufactrValidate == "V" && !this.siPomfgPartNumber) {
             this.manufactureReq = true;
@@ -439,19 +458,14 @@ class SourceInspectionController extends ComponentController{
         } else {
             this.manufactureReq = false;
         }
-        this.invalidPO = false;
-        if (this.poNumber == null) {
-            this.invalidPO = true;
+            if (!this.siPoLineLock && this.reqPoLineSI && this.poLineNumber == null && this.appliesToSiPoNumber) {
+                this.invalidPOLine = true;
             isValid = false;
         } 
-        if (!this.siPoLineLock && this.poLineNumber == null) {
-            this.invalidPO = true;
-            isValid = false;
-        }
-        if ( this.releaseNum == null || this.releaseNum === '' ) {
-            this.invalidPO = true;
-            isValid = false;
-        }
+            // if (this.releaseNum == null || this.releaseNum === '') {
+            //     this.invalidPO = true;
+            //     isValid = false;
+            // }
         if (this.inspQty == null || this.inspQty === '') {
             this.requiredInspQty = true;
             isValid = false;
@@ -464,7 +478,32 @@ class SourceInspectionController extends ComponentController{
             this.warningMessage = this.vari[0].SI_QUANTITY_IS_LARGER_THEN_AVALIABLE;
             angular.element("#modalQtyWarn").modal('show');
         }
-        return(isValid);
+            if (isValid && this.appliesToSiPoNumber && !this.siPoLock) {
+                if (this.poNumber && this.poLineNumber && (this.releaseNum || this.releaseNum == 0) && (this.poNumberValidate == "V" || this.poNumberValidate == "N")) {
+                    let params = {
+                        "businessUnit": this.userData.businessUnit,
+                        "poNumber": this.poNumber.toUpperCase(),
+                        "poLine": this.poLineNumber,
+                        "releaseNum": this.ncRecord.releaseNum
+                    };
+                    this.sourceInspectionService.validatePO(params).then(data => {
+                        let message = data.message;
+                        if (message) {
+                            this.invalidPO = true;
+                            reject(this.warningMessage);
+                        } else {
+                            resolve(true);
+    }
+                    });
+                }
+            } else {
+                if (isValid) {
+                    resolve(true);
+                } else {
+                    reject('validation failed');
+                }
+            }
+        });
     }
 
     clearModelFields() {
@@ -483,6 +522,7 @@ class SourceInspectionController extends ComponentController{
         this.minusQty = false;
         this.zeroQty = false;
         this.invalidPO = false;
+        this.invalidPOLine = false;
         this.invalidInput = false;
         this.manufactureReq = false;
         this.requiredInspQty = false;

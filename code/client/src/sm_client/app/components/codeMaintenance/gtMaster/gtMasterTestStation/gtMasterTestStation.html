@@ -7,7 +7,6 @@
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
 
             <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="(vm.relationDataEdited == true)" ng-click="vm.openAssetNumberFindForm()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
-            <button class="btn btn-md btn-primary"  ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('GT_MASTER', vm.domain.currentSelectedRecord.toolNum, vm.domain.dmData.dmRecord.businessUnit)">{{vm.vari[0].AUDIT_TRAIL}}</button>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
             <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
@@ -76,8 +75,5 @@
         </div>
     </div>
 </div>
-
-<!-- audit trail -->
-<div ng-include="'./app/common/html/global/auditTrail.html'"></div>
 
 <tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>

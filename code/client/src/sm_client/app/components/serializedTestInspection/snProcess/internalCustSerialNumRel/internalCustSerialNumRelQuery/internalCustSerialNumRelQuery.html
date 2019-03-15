@@ -53,7 +53,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input type="number" class="form-control"  ng-model="vm.domain.queryObject.workOrder" capitalize="true"><span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.workOrder" capitalize="true"><span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -61,7 +61,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CUSTOMER_SERIAL_NUMBER}}">{{vm.vari[0].CUSTOMER_SERIAL_NUMBER}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input type="number" class="form-control"  ng-model="vm.domain.queryObject.customerSerialNumber" capitalize="true">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.customerSerialNumber" capitalize="true">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -76,7 +76,7 @@
                 <div class="col-md-4 col-sm-6">
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_OF_OPERATION_FROM}}">{{vm.vari[0].DATE_OF_OPERATION_FROM}}</label>
                 </div>
-                <div class="col-md-6 col-sm-6 has-feedback">
+                <div class="col-md-6 col-sm-6 ">
                     <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateOfOperationFrom" >
                 </div>
             </div>
@@ -84,7 +84,7 @@
                 <div class="col-md-4 col-sm-6">
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_OF_OPERATION_TO}}">{{vm.vari[0].DATE_OF_OPERATION_TO}}</label>
                 </div>
-                <div class="col-md-6 col-sm-6 has-feedback">
+                <div class="col-md-6 col-sm-6">
                     <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateOfOperationTo" >
                 </div>
             </div>
@@ -93,7 +93,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ASSET_IDENTIFIER}}">{{vm.vari[0].ASSET_IDENTIFIER}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input type="number" class="form-control"  ng-model="vm.domain.queryObject.assetIdentifier" >
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.assetIdentifier" >
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -101,7 +101,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input type="number" class="form-control"  ng-model="vm.domain.queryObject.assetNumber" >
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.assetNumber" >
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -128,7 +128,7 @@
                             <div class="col-md-4 col-sm-6">
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CONTRACT_LINE}}">{{vm.vari[0].CONTRACT_LINE}}</label>
                             </div>
-                            <div class="col-md-6 col-sm-6 has-feedback">
+                            <div class="col-md-6 col-sm-6">
                                 <input type="number" class="form-control"  ng-model="vm.domain.queryObject.contractLine">
                             </div>
                         </div>
@@ -176,7 +176,7 @@
 
 
 <!-- Warning Modal -->
-<div class="modal fade" id="warningMessTraceElementStatusQueryModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal fade" id="warningMessInternalCustSerialNumRelQueryModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

@@ -53,7 +53,7 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
     initAttachmentBars () {
         this.snAttachmentSettings = {
             "isViewOnly":          false,
-            "moduleType":          "SN",
+            "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -68,7 +68,9 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
 
     
     loadCommentData(){
-        this.domain.selectedListRow.dateModifiedString = this.frmtDateToDate(this.domain.selectedListRow.dateModified);
+        if(this.domain.selectedListRow){
+            this.domain.selectedListRow.dateModifiedString = this.domain.selectedListRow ? this.frmtDateToDate(this.domain.selectedListRow.dateModified) : "";
+        }
         this.loadCommentsTextData();
     }
 
@@ -78,9 +80,9 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
             this.snAttachmentSettings.attachmentGrp = this.domain.selectedListRow.custSnAttachmentGrp;
             this.snAttachmentSettings.isViewOnly = this.isInternalCustSerialNumRelViewOnly();
             let memoTextReqDto = {
-                "moduleType": "SN",
+                "moduleType": "G",
                 "rStatus": "A",
-                "mtsn": this.domain.selectedListRow.commentsMtsn,
+                "mtsn": this.domain.selectedListRow.custSnMtsn,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
 
@@ -108,13 +110,14 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
 
     snAttachmentSaveEvent(attachmentGrp){
         this.domain.selectedListRow.custSnAttachmentGrp = attachmentGrp;
-        this.dataModified()
+        this.domain.selectedListRow.isCustSnAttachmentRevised = "T";
+        this.dataModified();
     }
 
     commentChanged(){
         this.domain.selectedListRow.commentsText = $("#snComments").html();
         this.domain.selectedListRow.isCustSnTextRevised = "T";
-        this.dataModified()
+        this.dataModified();
     }
 
     openLocationFindFormModal(){
@@ -125,7 +128,7 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
     locationFindFormGridClickOK(selectedRows){
         angular.element('#locationQuery').modal("hide")
         if(selectedRows && selectedRows.length > 0){
-            this.domain.selectedListRow.locationCode = selectedRows[0].locateCode;
+            this.domain.selectedListRow.locateCode = selectedRows[0].locateCode;
             this.dataModified();
         }
     }
@@ -162,9 +165,9 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
     }
 
     customerFindFormGridClickOK(selectedRows){
-        angular.element('#contractQuery').modal("hide")
+        angular.element('#customerQuery').modal("hide")
         if(selectedRows && selectedRows.length > 0){
-            this.domain.selectedListRow.customer = selectedRows[0].customer;
+            this.domain.selectedListRow.customerNumber = selectedRows[0].customer;
             this.dataModified();
         }
     }
@@ -178,7 +181,7 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if (this.domain.selectedListRow.dataChanged && !super.getGoingToState().includes("internalcustserialnumrel") ) {
+                if (this.domain.dataChanged && !super.getGoingToState().includes("internalcustserialnumrel") ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#internalCustSerialNumRelFormViewWarningModal' ).modal( 'show' );
