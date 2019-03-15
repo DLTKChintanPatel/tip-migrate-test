@@ -4063,13 +4063,13 @@ public class CommonCodeMaintService {
         GtTstStationResponseListDTO responseList = new GtTstStationResponseListDTO();
 
         for(GtTstStationRequestDTO req : request.getGtTstStationRequestList()) {
-            GtMaster gtMaster = null;
+            GtMaster gtMaster = new GtMaster();
             String toolNum = request.getToolNum();
             String whoModified = userInfo.getLoginId();
             Date dateModified = dateUtils.getCurrentDBDate();
             gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), request.getToolNum());
 
-            GtTstStation gtTstStation = null;
+            GtTstStation gtTstStation = new GtTstStation();
             gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
             gtMaster.setToolNum(toolNum);
             gtMaster.setBusinessUnit(req.getBusinessUnit());
@@ -4096,7 +4096,7 @@ public class CommonCodeMaintService {
 
                 //     gtMasterDAO.saveOrUpdate(gtMaster, req.isIsNew());
             } else if(req.isIsDeleted()){
-                gtTstStationDAO.deleteDtTstStation(req.getBusinessUnit(), req.getSubToolNum());
+                gtTstStationDAO.deleteDtTstStation(req.getBusinessUnit(), req.getToolNum(), req.getSubToolNum());
             }else {
 
                 gtTstStation.setToolNum(toolNum);
