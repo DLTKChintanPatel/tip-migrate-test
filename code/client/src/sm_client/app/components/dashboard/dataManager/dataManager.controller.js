@@ -1,3 +1,4 @@
+// LINT_TAG E173C5CC11E8D790D068F5FC2EEA9F50A86E7BC182E587155CC547654B03E52F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -200,18 +201,13 @@ class DataManagerController extends ComponentController {
                 var recordDetails = data.data;
                 var self = this;
                 if (recordDetails && recordDetails.queryType) {
-                    var promise1 = this.fetchFieldsForQueryType(recordDetails.queryType).then(function (ret) {
-                        self.fieldsForQueryType = ret.data;
+                    this.fetchOperatorsForQueryType(recordDetails.queryType).then( res => {
+                        self.fieldsForQueryType = res.data.fields;
                         self.addDataSet.remainingColumns = angular.copy(self.fieldsForQueryType);
                         self.addDataSet.selectedColumns = [];
-                        return ret.data;
-                    });
-                    var promise2 = this.fetchOperatorsForQueryType(recordDetails.queryType).then(function(res) {
-                        self.fieldOperators = res.data && res.data.operations && res.data.operations.length ? res.data.operations : [];
-                        return res.data;
-                    });
 
-                    this.$q.all([ promise1, promise2 ]).then( () => {
+                        self.fieldOperators = res.data && res.data.operations && res.data.operations.length ? res.data.operations : [];
+
                         angular.element('#AddDataSetModal').modal('show');
                         self.initQueryBuilder();
                         self.addDataSet.dataSetName = recordDetails.description;
@@ -231,6 +227,37 @@ class DataManagerController extends ComponentController {
                         self.addToSelectedColumns();
                         self.loadExistingQuery();
                     });
+                    // var promise1 = this.fetchFieldsForQueryType(recordDetails.queryType).then(function (ret) {
+                    //     self.fieldsForQueryType = ret.data;
+                    //     self.addDataSet.remainingColumns = angular.copy(self.fieldsForQueryType);
+                    //     self.addDataSet.selectedColumns = [];
+                    //     return ret.data;
+                    // });
+                    // var promise2 = this.fetchOperatorsForQueryType(recordDetails.queryType).then(function(res) {
+                    //     self.fieldOperators = res.data && res.data.operations && res.data.operations.length ? res.data.operations : [];
+                    //     return res.data;
+                    // });
+
+                    // this.$q.all([ promise1, promise2 ]).then( () => {
+                    //     angular.element('#AddDataSetModal').modal('show');
+                    //     self.initQueryBuilder();
+                    //     self.addDataSet.dataSetName = recordDetails.description;
+                    //     self.addDataSet.dataSource = recordDetails.queryType;
+                    //     self.addDataSet.updateFrequency = recordDetails.scheduleType;
+                    //     self.addDataSet.customFrequencyNumber = recordDetails.scheduleIntervalTime ? parseInt(recordDetails.scheduleIntervalTime) : 2;
+                    //     self.addDataSet.customFrequencyType = recordDetails.scheduleInterval;
+                    //     // var selectedColumns = recordDetails.columnList;
+                    //     self.addDataSet.aggregateFunction = recordDetails.aggregateFunction;
+                    //     self.addDataSet.executeBusinessUnit = recordDetails.executeBusinessUnit;
+                    //     self.addDataSet.aggregateColumn = parseInt(recordDetails.aggregateColumn);
+                    //     self.addAggregateColumns();
+                    //     self.onChangeOfAggregateFunction();
+                    //     self.queryConditions = recordDetails.conditions || [];
+                    //     self.normalizeQueryConditionsData();
+                    //     self.addDataSet.columnsToSelect = recordDetails.columnList;
+                    //     self.addToSelectedColumns();
+                    //     self.loadExistingQuery();
+                    // });
                 }
 
             });
@@ -374,23 +401,36 @@ class DataManagerController extends ComponentController {
 
     onChangeOfDataSource() {
         var self = this;
-        var promise1 = this.fetchFieldsForQueryType(this.addDataSet.dataSource).then(function (data) {
-            self.fieldsForQueryType = data.data;
+        this.fetchOperatorsForQueryType(this.addDataSet.dataSource).then( data => {
+            self.fieldsForQueryType = data.data.fields;
             self.addDataSet.remainingColumns = angular.copy(self.fieldsForQueryType);
             self.addDataSet.selectedColumns = [];
             self.updateSelectedColumns(self, self.addDataSet.remainingColumns);
             self.addDataSet.aggregateColumn = 0;
             self.addDataSet.aggregateFunction = '';
             self.addAggregateColumns();
-            return data;
-        });
-        var promise2 = this.fetchOperatorsForQueryType(this.addDataSet.dataSource).then(function(data) {
-            self.fieldOperators = data.data && data.data.operations && data.data.operations.length ? data.data.operations : [];
-            return data.data;
-        });
-        this.$q.all( [ promise1, promise2 ] ).then(function (result) {
+
+            self.fieldOperators = (data.data && data.data.operations && data.data.operations.length) ? data.data.operations : [];
+
             self.initQueryBuilder();
         });
+        // var promise1 = this.fetchFieldsForQueryType(this.addDataSet.dataSource).then(function (data) {
+        //     self.fieldsForQueryType = data.data;
+        //     self.addDataSet.remainingColumns = angular.copy(self.fieldsForQueryType);
+        //     self.addDataSet.selectedColumns = [];
+        //     self.updateSelectedColumns(self, self.addDataSet.remainingColumns);
+        //     self.addDataSet.aggregateColumn = 0;
+        //     self.addDataSet.aggregateFunction = '';
+        //     self.addAggregateColumns();
+        //     return data;
+        // });
+        // var promise2 = this.fetchOperatorsForQueryType(this.addDataSet.dataSource).then(function(data) {
+        //     self.fieldOperators = (data.data && data.data.operations && data.data.operations.length) ? data.data.operations : [];
+        //     return data.data;
+        // });
+        // this.$q.all( [ promise1, promise2 ] ).then(function (result) {
+        //     self.initQueryBuilder();
+        // });
     }
 
     updateSelectedColumns(scope, remainingColumns) {
@@ -609,7 +649,7 @@ class DataManagerController extends ComponentController {
         this.bindCounter++;
         let columnField = {
             id: this.counter++,
-            elementType: "dropdownOper",
+            elementType: "QBdropdownOper",
             isRequired: true,
             isVisible: true,
             isReadOnly: false,
@@ -625,7 +665,7 @@ class DataManagerController extends ComponentController {
 
         let operationField = {
             id: this.counter++,
-            elementType: "dropdownOper",
+            elementType: "QBdropdownOper",
             isRequired: true,
             isVisible: true,
             isReadOnly: false,
@@ -661,7 +701,6 @@ class DataManagerController extends ComponentController {
 
     setupQueryBuilder() {
         var fields = this.fieldsForQueryType;
-        // var operators = this.getAllFieldOperatorsNew();
         var operators = this.fieldOperators;
 
         for ( var item of fields ) {
@@ -673,19 +712,35 @@ class DataManagerController extends ComponentController {
             };
             this.columns.push(newc);
         }
-        let newName;
-        for ( var item of operators ) {
+        // let newName;
+        for ( var item2 of operators ) {
             var newo = {
-                "id": item.id,
-                "name": /^\d/.test(item.id) ? this.lang[item.displayKey] : item.displayKey,
-                "opGroup": item.qOpGroupName,
-                "valAllowed": item.valueAllowed,
-                "valType": item.valueType
+                "id": item2.id,
+                "name": this.getVariMessage(item2.displayKey),
+                "opGroup": item2.qOpGroupName,
+                "valAllowed": item2.valueAllowed,
+                "valType": item2.valueType
             };
-            if ( this.ops.get(item.qOpGroupName) ) {
-                this.ops.get(item.qOpGroupName).push(newo);
+            if ( this.ops.get(item2.qOpGroupName) ) {
+                this.ops.get(item2.qOpGroupName).push(newo);
             } else {
-                this.ops.set(item.qOpGroupName, [newo]);
+                this.ops.set(item2.qOpGroupName, [newo]);
+            }
+            if ( item2.choices ) {
+                let myOptName = "op" + item2.id;
+                let choices = [];
+                for ( var choice of item2.choices ) {
+                    var newSelect = {
+                        "id": choice.id
+                    }
+                    if ( choice.name && choice.name.length > 0 ) {
+                        newSelect.name = this.getVariMessage(choice.name);
+                    } else {
+                        newSelect.name = choice.id;
+                    }
+                    choices.push(newSelect);
+                }
+                this.valsrc[myOptName] = choices;
             }
         }
         let this_ = this;
@@ -707,7 +762,7 @@ class DataManagerController extends ComponentController {
 
         let column = {
             // id: this.counter++,
-            elementType: "dropdownOper",
+            elementType: "QBdropdownOper",
             displayLabelID: "BLANK",
             isRequired: true,
             isVisible: true,
@@ -720,7 +775,7 @@ class DataManagerController extends ComponentController {
         },
         operation = {
             // id: this.counter++,
-            elementType: "dropdownOper",
+            elementType: "QBdropdownOper",
             displayLabelID: "BLANK",
             isRequired: true,
             isVisible: true,
@@ -777,6 +832,7 @@ class DataManagerController extends ComponentController {
                 operationField.ngChangeEvent = (bindValue, id) => { self.onOperationChange(bindValue, id) };
 
                 let op = self.getOpById(item.operationValue);
+                let oid = op.id;
                 $log.info("prepareUIFields op: " + op);
 
                 let criteriaField = angular.copy(criteria);
@@ -796,6 +852,14 @@ class DataManagerController extends ComponentController {
                     case "doublenumber":
                         criteriaField.elementType = "QBinputDoublenumber";
                         break;
+                    case "choice":
+                        criteriaField.elementType = "QBchoice";
+                        criteriaField.dropdownselection = "op" + oid;
+                        break;
+                    case "choicemulti":
+                        criteriaField.elementType = "QBchoicemulti";
+                        criteriaField.dropdownselection = "op" + oid;
+                        break;
                     default:
                         criteriaField.elementType = "QBinput";
                         break;
@@ -811,6 +875,10 @@ class DataManagerController extends ComponentController {
                         criteriaField.bindValue2 = criteriaField.bindValue + "-2";
                         criteriaField.dataSource[criteriaField.bindValue2] = criteriaField.defaultValue2;
                         // this rolls through to default to do the main fields
+                    case "choicemulti":
+                        criteriaField.defaultValue = item.criteriaValue;
+                        criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue
+                        break;
                     default:
                         criteriaField.defaultValue = item.criteriaValue && item.criteriaValue.length ? item.criteriaValue[0] : null;
                         criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
@@ -868,6 +936,14 @@ class DataManagerController extends ComponentController {
                         break;
                     case "doublenumber":
                         element.elementType = "QBinputDoublenumber";
+                        break;
+                    case "choice":
+                        element.elementType = "QBchoice";
+                        element.dropdownselection = "op" + oid;
+                        break;
+                    case "choicemulti":
+                        element.elementType = "QBchoicemulti";
+                        element.dropdownselection = "op" + oid;
                         break;
                     default:
                         element.elementType = "QBinput";
@@ -934,6 +1010,9 @@ class DataManagerController extends ComponentController {
                                 let tdate = element.dataSource[element.bindValue];
                                 let tstr = self.dateToFrmtDate(tdate);
                                 tempCondition[key] = [tstr];
+                                break;
+                            case "choicemulti":
+                                tempCondition[key] = element.dataSource[element.bindValue];
                                 break;
                             default:
                                 tempCondition[key] = [(element.dataSource[element.bindValue])];
@@ -1055,137 +1134,5 @@ class DataManagerController extends ComponentController {
         ];
     }
 
-    getAllFieldOperatorsNew() {
-        return [
-            {
-              "id": "51",
-              "displayKey": "NUMERIC_EQUALS",
-              "qOpGroupName": "number",
-              "template": "col = snip",
-              "valueType": "number",
-              "valueAllowed": "T"
-            },
-            {
-              "id": "52",
-              "displayKey": "NUMERIC_LESS_THAN",
-              "qOpGroupName": "number",
-              "template": "col < snip",
-              "valueType": "number",
-              "valueAllowed": "T"
-            },
-            {
-              "id": "53",
-              "displayKey": "NUMERIC_GREATER_THAN",
-              "qOpGroupName": "number",
-              "template": "col > snip",
-              "valueType": "number",
-              "valueAllowed": "T"
-            },
-            {
-              "id": "54",
-              "displayKey": "NUMERIC_LESS_OR_EQUAL",
-              "qOpGroupName": "number",
-              "template": "col <= snip",
-              "valueType": "number",
-              "valueAllowed": "T"
-            },
-            {
-              "id": "55",
-              "displayKey": "NUMERIC_GREATER_OR_EQUAL",
-              "qOpGroupName": "number",
-              "template": "col >= snip",
-              "valueType": "number",
-              "valueAllowed": "T"
-            },
-            {
-              "id": "56",
-              "displayKey": "NUMERIC_NOT_EQUAL",
-              "qOpGroupName": "number",
-              "template": "col <> snip",
-              "valueType": "number",
-              "valueAllowed": "T"
-            },
-            {
-              "id": "1",
-              "displayKey": "TEXT_EQUALS",
-              "qOpGroupName": "text",
-              "template": "col = 'snip'",
-              "valueType": "text",
-              "valueAllowed": "T"
-            },
-            {
-              "id": "2",
-              "displayKey": "TEXT_WHICH_STARTS_WITH",
-              "qOpGroupName": "text",
-              "template": "col like 'snip%'",
-              "valueType": "text",
-              "valueAllowed": "T"
-            },
-            {
-              "id": "3",
-              "displayKey": "TEXT_WHICH_CONTAINS",
-              "qOpGroupName": "text",
-              "template": "col like '%snip%'",
-              "valueType": "text",
-              "valueAllowed": "T"
-            },
-            {
-              "id": "4",
-              "displayKey": "TEXT_ENDS_WITH",
-              "qOpGroupName": "text",
-              "template": "col like '%snip'",
-              "valueType": "text",
-              "valueAllowed": "T"
-            },
-            {
-              "id": "5",
-              "displayKey": "TEXT_WHICH_IS_BLANK",
-              "qOpGroupName": "text",
-              "template": "(col is null or col = '')",
-              "valueType": "text",
-              "valueAllowed": "F"
-            },
-            {
-              "id": "6",
-              "displayKey": "TEXT_WHICH_IS_NOT_BLANK",
-              "qOpGroupName": "text",
-              "template": "(col is not null or col != '')",
-              "valueType": "text",
-              "valueAllowed": "F"
-            },
-            {
-              "id": "7",
-              "displayKey": "TEXT_NOT_STARTS_WITH",
-              "qOpGroupName": "text",
-              "template": "col not like 'snip%'",
-              "valueType": "text",
-              "valueAllowed": "T"
-            },
-            {
-              "id": "8",
-              "displayKey": "TEXT_NOT_CONTAIN",
-              "qOpGroupName": "text",
-              "template": "col not like '%snip%'",
-              "valueType": "text",
-              "valueAllowed": "T"
-            },
-            {
-              "id": "9",
-              "displayKey": "TEXT_NOT_ENDS_WITH",
-              "qOpGroupName": "text",
-              "template": "col not like '%snip'",
-              "valueType": "text",
-              "valueAllowed": "T"
-            },
-            {
-              "id": "10",
-              "displayKey": "TEXT_CONTAINED_IN_LIST",
-              "qOpGroupName": "text",
-              "template": "col in (snip)",
-              "valueType": "listtext",
-              "valueAllowed": "T"
-            }
-          ];
-    }
 }
 export default DataManagerController;
