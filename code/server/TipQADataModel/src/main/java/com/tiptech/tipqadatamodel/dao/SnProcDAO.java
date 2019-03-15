@@ -1372,19 +1372,19 @@ public class SnProcDAO extends BaseDAO {
             sql.append(" AND (SN_TRANS_CURR.OPDATETIME >= :dateOfOperationFrom) \n");
         }
         if(!isNull(dateofOperationTo)){
-            sql.append(" AND (SN_TRANS_CURR.OPDATETIME =< :dateofOperationTo) \n");
+            sql.append(" AND (SN_TRANS_CURR.OPDATETIME <= :dateofOperationTo) \n");
         }
         if(!isNull(dateReleasedFrom)){
             sql.append(" AND (G_WORK_ORDERS.JOBDATE >= :dateReleasedFrom) \n");
         }
         if(!isNull(dateReleasedTo)){
-            sql.append(" AND (G_WORK_ORDERS.JOBDATE =< :dateReleasedTo) \n");
+            sql.append(" AND (G_WORK_ORDERS.JOBDATE <= :dateReleasedTo) \n");
         }
         if(!isNull(schedCompDatefrom)){
             sql.append(" AND (G_WORK_ORDERS.SCH_COMPLETE_DATE >= :schedCompDatefrom) \n");
         }
         if(!isNull(schedCompDateTo)){
-            sql.append(" AND (G_WORK_ORDERS.SCH_COMPLETE_DATE =< :schedCompDateTo) \n");
+            sql.append(" AND (G_WORK_ORDERS.SCH_COMPLETE_DATE <= :schedCompDateTo) \n");
         }
         if(!isNull(itemTypeList) && !itemTypeList.isEmpty()){
             sql.append(" AND (G_ITEM_MASTER.ITEM_TYPE IN (:itemTypeList)) \n");
@@ -1459,6 +1459,9 @@ public class SnProcDAO extends BaseDAO {
         if(!isNullorEmpty(operator)){
             query.setParameter("operator", operator);
         }
+        if(!isNullorEmpty(workCenter)){
+            query.setParameter("workCenter", workCenter);
+        }
         if(!isNullorEmpty(priority)){
             query.setParameter("priority", priority);
         }
@@ -1482,6 +1485,12 @@ public class SnProcDAO extends BaseDAO {
         }
         if(!isNull(dateofOperationTo)){
             query.setParameter("dateofOperationTo", dateofOperationTo);
+        }
+        if(!isNull(dateReleasedFrom)){
+            query.setParameter("dateReleasedFrom", dateReleasedFrom);
+        }
+        if(!isNull(dateReleasedTo)){
+            query.setParameter("dateReleasedTo", dateReleasedTo);
         }
         if(!isNull(schedCompDatefrom)){
             query.setParameter("schedCompDatefrom", schedCompDatefrom);

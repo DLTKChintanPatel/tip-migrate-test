@@ -17,38 +17,38 @@ import java.util.Date;
 public class GSerialAssign  extends DomainBase {
 
 
-     private long GSerialAssignPk;
-     private String serialnum;
-     private String partNumber;
-     private String workOrder;
-     private String operator;
-     private Date opdatetime;
-     private String assignRevision;
-     private String lastOperation;
-     private String custSerialNumber;
-     private String salesOrderNum;
-     private String businessUnit;
-     private long revision;
-     private String whoModified;
+     protected long GSerialAssignPk;
+     protected String serialnum;
+     protected String partNumber;
+     protected String workOrder;
+     protected String operator;
+     protected Date opdatetime;
+     protected String assignRevision;
+     protected String lastOperation;
+     protected String custSerialNumber;
+     protected String salesOrderNum;
+     protected String businessUnit;
+     protected long revision;
+     protected String whoModified;
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
-     private Date dateModified;
-     private String storedUid;
-     private String rawUid;
-     private String concatenatedUid;
-     private String labelPrinted;
-     private String contract;
-     private Long contractLine;
-     private String assetId;
-     private String customerNumber;
-     private Long assetNumber;
-     private String locateCode;
-     private long custSnMtsn;
-     private long custSnAttachmentGrp;
-     private String isCustSnAttachmentRevised;
-     private String isCustSnTextRevised;
-     private String project;
-     private String commentsText;
+     protected Date dateModified;
+     protected String storedUid;
+     protected String rawUid;
+     protected String concatenatedUid;
+     protected String labelPrinted;
+     protected String contract;
+     protected Long contractLine;
+     protected String assetId;
+     protected String customerNumber;
+     protected Long assetNumber;
+     protected String locateCode;
+     protected long custSnMtsn;
+     protected long custSnAttachmentGrp;
+     protected String isCustSnAttachmentRevised;
+     protected String isCustSnTextRevised;
+     protected String project;
+     protected String commentsText;
 
     public GSerialAssign() {
     }
