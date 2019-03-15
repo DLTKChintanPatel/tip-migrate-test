@@ -1,4 +1,4 @@
-// LINT_TAG 995BA12D9905EB782F67C08F00BBB0DE1BA0E57C6A5F0FFC2FB18E260138A2D8
+// LINT_TAG 58894511E0F05C0794C2983F6FD58A0962CE1F46EC8C4282B7E4568719F34AE4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1472,18 +1472,31 @@ public class DMDocumentService {
      
     public ReassignDmResponseDTO reassignDmDocument(ReassignDmRequestDTO req) throws Exception, Throwable{
         ReassignDmResponseDTO response = new ReassignDmResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), 0, null, null, null);
-        if( req.getNewDmWhoResp() == null || req.getNewDmWhoResp().length() == 0 ) {
+        if(!isNullorEmpty(req.getNewDmWhoResp())) {
             dmDocument.setWhoResp(req.getNewDmWhoResp());
         } 
-            dmDocument.setRevision(dmDocument.getRevision() + 1);
-            DmDocument returnDmObject = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument);
+        dmDocument.setRevision(dmDocument.getRevision() + 1);
+        DmType dmType = dmTypeDAO.getDmType(businessUnits, dmDocument.getDmTypeCode());
+        if("T".equals(dmType.getReassignResetEscalation())){
+            dmDocument.setNextEscDate(setDmEscDate(dmDocument.getDmStatus(),dmDocument.getDmTypeCode(),dmDocument.getBusinessUnit()));
+        }
+        
+        DmDocument returnDmObject = dmDocumentDAO.saveOrUpdateDmDocument(dmDocument);
+        List<String> ccUser = new ArrayList<>();
+        ccUser.add(req.getEmailResp());
         String dmsn = Long.toString(dmDocument.getDmsn()); // TODO
-        emailService.createEmailRecord(null,dmsn, "DM", returnDmObject.getWhoResp(), returnDmObject.getDmStatus(),
-                                  userInfo.getLoginId(), dmDocument.getBusinessUnit(), null, null,
-                                  null, returnDmObject.getNcsn(), 0, null,  null,
+        emailService.createEmailRecord(null,dmsn, "DM", req.getNewDmWhoResp(), returnDmObject.getDmStatus(),
+                                  userInfo.getLoginId(), dmDocument.getBusinessUnit(), req.getComments(), ccUser,
+                                  null, returnDmObject.getDmsn(), 0, null,  null,
                                   null, null,  false,
                                   false,"", "", ""); 
+
+        //modify aging service
+        agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),
+            dmDocument.getWhoResp(), " ", dmDocument.getDocRev(),
+            req.getComments(), userInfo.getLoginId(), dmDocument.getBusinessUnit());
         
         response.setDmDocument(returnDmObject);
         return response;
@@ -1724,7 +1737,7 @@ public class DMDocumentService {
             default:
                 break;
         }
-                
+        dmDocument.setDocRev(incrementDocRevNumber(dmDocument.getDocRev()));
         dmDocument.setRevision(dmDocument.getRevision() + 1); 
         dmDocument.setWhoModified(userInfo.getLoginId());
         dmDocument.setDateModified(dateUtils.getCurrentDBDate());
@@ -1777,5 +1790,52 @@ public class DMDocumentService {
         }
         return valid;
     }
+    
+    //ugly but works
+    private String incrementDocRevNumber(String docRev){
+        String parts[] = docRev.split("");
+        String leading = "";
+        String trailing = "";
+        boolean trailingTrigger = false;
+        for(String aPart : parts){
+            boolean numeric = aPart.matches("-?\\d+(\\.\\d+)?");
+            if(numeric && !trailingTrigger){
+                leading = leading + aPart;
+            } else {
+                trailingTrigger = true;
+                trailing = trailing + aPart;
+            }
+        }
+        StringBuilder end = new StringBuilder(trailing);
+        char last = trailing.charAt(trailing.length()-1);
+        if(last == 'Z'){
+          if(trailing.length() > 1){
+            char sndLast = trailing.charAt(trailing.length()-2);
+            last ='A';
+            end.setCharAt(trailing.length()-1, last);
+            if(sndLast == 'Z'){
+              if(trailing.length() > 2){
+                char trdLast = trailing.charAt(trailing.length()-3);
+                sndLast ='A';
+                end.setCharAt(trailing.length()-2, sndLast);
+                trdLast+=1;
+                end.setCharAt(trailing.length()-3, trdLast);
+              } else {
+                end = new StringBuilder("AAA");
+              }
+            } else {
+              sndLast+=1;
+              end.setCharAt(trailing.length()-2, sndLast);
+            }
+          } else {
+            end = new StringBuilder("AA");
+          }
+        } else {
+          last+=1;
+          end.setCharAt(trailing.length()-1, last);
+        }
+        String response = leading + end;
+        return response;
+     }
         
 }
