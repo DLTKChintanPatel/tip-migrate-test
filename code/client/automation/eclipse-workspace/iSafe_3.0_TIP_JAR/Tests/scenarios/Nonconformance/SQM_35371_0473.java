@@ -5,7 +5,7 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
-import pages.SupplierManagementModule.SupplierManagement;
+import pages.SupplierManagementModule.SuppilerManagement;
 import pages.Administration;
 
 public class SQM_35371_0473 extends ApplicationKeywords {
@@ -13,7 +13,7 @@ public class SQM_35371_0473 extends ApplicationKeywords {
 	AccessControl accessControl;
 	Login_Logout login_logout;
 	Nonconformance nonconformance;
-	SupplierManagement supplierManagement;
+	SuppilerManagement supplierManagement;
 	Administration administration;
 	public SQM_35371_0473(BaseClass obj) 
 	{

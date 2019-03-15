@@ -55,19 +55,14 @@ public class SM_REQN_1779 extends ApplicationKeywords{
 		supplierManagement.clickonAccessDropdownOption(dropdownOption1);
 		clickOnButton("Default All");
 		clickOnAccessControlButton("Save","tab_identification");
-
-
-
-		//				clickOnSideTab("Access Control");
-		//		   clickOnAccessControlTab("Menu Item Access");
-		//		   accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-		//		   accessControl.selectDropdownMenuItemAccessValue("SR");
-		//		   clickOnTab("Menu Item Access");
-		//		   supplierManagement.clickonAccessDropdownOption(dropdownOption1);
-		//		   clickOnButton("Default All");
-		//		   clickOnAccessControlButton("Save","tab_identification");
-
-
+//				clickOnSideTab("Access Control");
+//		   clickOnAccessControlTab("Menu Item Access");
+//		   accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+//		   accessControl.selectDropdownMenuItemAccessValue("SR");
+//		   clickOnTab("Menu Item Access");
+//		   supplierManagement.clickonAccessDropdownOption(dropdownOption1);
+//		   clickOnButton("Default All");
+//		   clickOnAccessControlButton("Save","tab_identification");
 		if(accessControl.testFailure || supplierManagement.testFailure ||administration.testFailure) {
 			this.testFailure = true;
 		}

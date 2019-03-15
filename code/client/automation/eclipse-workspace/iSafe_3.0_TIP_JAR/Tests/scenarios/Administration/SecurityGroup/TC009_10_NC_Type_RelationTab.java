@@ -72,7 +72,7 @@ public class TC009_10_NC_Type_RelationTab extends ApplicationKeywords{
 		administration.verifySecurityGroupColumnHeader("Description");
 
 		//WR-V-35484-0180.10
-		testStepInfo("WR-V-35484-0180.10");
+	  	testStepInfo("WR-V-35484-0180.10");
 		administration.verifyDataIsAlreadyExist("Description", ncDescription, "tab_secGrpToNcType", "Delete", "Delete Record","Yes");
 		clickOnConfigurationButton("New","tab_secGrpToNcType" );
 		administration.verifyNewRowMayInserted("NC Type");

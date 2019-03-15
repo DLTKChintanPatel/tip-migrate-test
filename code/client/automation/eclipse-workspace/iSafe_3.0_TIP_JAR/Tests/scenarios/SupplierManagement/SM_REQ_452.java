@@ -12,6 +12,7 @@ public class SM_REQ_452 extends ApplicationKeywords {
 	Login_Logout login_logout;
 	AccessControl accessControl;
 	SupplierMaster supplierMaster;
+	SupplierManagement supplierManagement;
 	public SM_REQ_452(BaseClass obj) {
 		super(obj);
 		this.obj = obj;
@@ -21,31 +22,34 @@ public class SM_REQ_452 extends ApplicationKeywords {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		supplierMaster = new SupplierMaster(obj);
+		supplierManagement = new SupplierManagement(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
-		//String suppilerQuery  = retrieve("SuppilerQuery");
-		String dropdown1WireFrame  = retrieve("Dropdown1WireFrame");
-		String dropdown2WireFrame  = retrieve("Dropdown2WireFrame");
+		String dropdown1  = retrieve("Dropdown1");
+		String dropdown2  = retrieve("Dropdown2");
+		String mrpDropdownvalue1 = retrieve("MRPdropdownvalue1");
+		String mrpDropdownvalue2 = retrieve("MRPdropdownvalue2");
+		String mrpDropdownvalue3 = retrieve("MRPdropdownvalue3");
+		String moduleName = retrieve("ModuleName");
+		String tabName = retrieve("TabName");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("LogIn Id");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
-		clickOnSideTab("Supplier Management");
-		clickOnAccessControlTab("Supplier Master");	
-		supplierMaster.clickOnDropdownBox("-3");
-		supplierMaster.selectDropdownValueinSuppilerManagement("-3",dropdown1WireFrame);
-		supplierMaster.clickOnDropdownBox("-2");
-		supplierMaster.selectDropdownValueinSuppilerManagement("-2",dropdown2WireFrame);
+		clickOnSideTab(moduleName);
+		clickOnAccessControlTab(tabName);	
+		supplierManagement.selectSupplierCategory(dropdown1);
+		supplierManagement.selectSupplierCategorySearchOptions(dropdown2);
 		supplierMaster.verifyDropdownValueisVisible("col-xs-12");
-		System.out.println("Approved".substring(0,"Approved".length()-("Approved".length() - 1) ));
-		supplierMaster.selectDescriptionDropDown("Approved".substring(0,"Approved".length()-("Approved".length() - 1)),"col-xs-12" );
-		supplierMaster.verifyDropdownValuesV2("Approved","Approved".substring(0,"Approved".length()-("Approved".length() - 1) ),"col-xs-12");
-		supplierMaster.selectDescriptionDropDown("Disapproved".substring(0,"Disapproved".length()-("Disapproved".length() - 1)),"col-xs-12");
-		supplierMaster.verifyDropdownValuesV2("Disapproved","Disapproved".substring(0,"Disapproved".length()-("Disapproved".length() - 1) ),"col-xs-12");
-		supplierMaster.selectDescriptionDropDown("Unapproved".substring(0,"Unapproved".length()-("Unapproved".length() - 1)), "col-xs-12" );
-		supplierMaster.verifyDropdownValuesV2("Unapproved","Unapproved".substring(0,"Unapproved".length()-("Unapproved".length() - 1) ),"col-xs-12");
+		System.out.println("Approved".substring(0,mrpDropdownvalue1.length()-(mrpDropdownvalue1.length() - 1) ));
+		supplierMaster.selectDescriptionDropDown(mrpDropdownvalue1.substring(0,mrpDropdownvalue1.length()-(mrpDropdownvalue1.length() - 1)),"col-xs-12" );
+		supplierMaster.verifyDropdownValuesV2(mrpDropdownvalue1,mrpDropdownvalue1.substring(0,mrpDropdownvalue1.length()-(mrpDropdownvalue1.length() - 1) ),"col-xs-12");
+		supplierMaster.selectDescriptionDropDown(mrpDropdownvalue2.substring(0,mrpDropdownvalue2.length()-(mrpDropdownvalue2.length() - 1)),"col-xs-12");
+		supplierMaster.verifyDropdownValuesV2(mrpDropdownvalue2,mrpDropdownvalue2.substring(0,mrpDropdownvalue2.length()-(mrpDropdownvalue2.length() - 1) ),"col-xs-12");
+		supplierMaster.selectDescriptionDropDown(mrpDropdownvalue3.substring(0,mrpDropdownvalue3.length()-(mrpDropdownvalue3.length() - 1)), "col-xs-12" );
+		supplierMaster.verifyDropdownValuesV2(mrpDropdownvalue3,mrpDropdownvalue3.substring(0,mrpDropdownvalue3.length()-(mrpDropdownvalue3.length() - 1) ),"col-xs-12");
 
-		if (login_logout.testFailure || accessControl.testFailure || supplierMaster.testFailure) {
+		if (login_logout.testFailure || accessControl.testFailure || supplierMaster.testFailure || supplierManagement.testFailure) {
 			this.testFailure = true;
 		}
 

@@ -12,6 +12,7 @@ public class SM_REQ_448 extends ApplicationKeywords {
 	Login_Logout login_logout;
 	AccessControl accessControl;
 	SupplierMaster supplierMaster;
+	SupplierManagement supplierManagement;
 	public SM_REQ_448(BaseClass obj) {
 		super(obj);
 		this.obj = obj;
@@ -21,28 +22,30 @@ public class SM_REQ_448 extends ApplicationKeywords {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		supplierMaster = new SupplierMaster(obj);
+		supplierManagement = new SupplierManagement(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
-		String suppilerQuery  = retrieve("SuppilerQuery");
-		String dropdown1WireFrame  = retrieve("Dropdown1WireFrame");
-		String dropdown2WireFrame  = retrieve("Dropdown2WireFrame");
-		String suppilerName = retrieve("SuppilerName");
+		String supplierQuery  = retrieve("SupplierQuery");
+		String dropdown1  = retrieve("Dropdown1");
+		String dropdown2  = retrieve("Dropdown2");
+		String moduleName = retrieve("ModuleName");
+		String tabName = retrieve("TabName");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("LogIn Id");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
-		clickOnSideTab("Supplier Management");
-		clickOnAccessControlTab("Supplier Master");	
-		supplierMaster.clickOnDropdownBox("-3");
-		supplierMaster.selectDropdownValueinSuppilerManagement("-3",dropdown1WireFrame);
-		supplierMaster.clickOnDropdownBox("-2");
-		supplierMaster.selectDropdownValueinSuppilerManagement("-2",dropdown2WireFrame);
-		supplierMaster.enterDatainInputBox("queryFind", suppilerQuery);
+		clickOnSideTab(moduleName);
+		clickOnAccessControlTab(tabName);	
+		//supplierMaster.clickOnDropdownBox("-3");
+		supplierManagement.selectSupplierCategory(dropdown1);
+		//supplierMaster.clickOnDropdownBox("-2");
+		supplierManagement.selectSupplierCategorySearchOptions(dropdown2);
+		supplierMaster.enterDatainInputBox("queryFind", supplierQuery);
 	    waitTime(5);
 		clickOnButton("Find");
 		//waitLoadingSpinExist();
-		supplierMaster.verifyGridContainingData(suppilerQuery, "smListGridContainer");
-		if (login_logout.testFailure || accessControl.testFailure || supplierMaster.testFailure) {
+		supplierMaster.verifyGridContainingData(supplierQuery);
+		if (login_logout.testFailure || accessControl.testFailure || supplierMaster.testFailure || supplierManagement.testFailure) {
 			this.testFailure = true;
 		}
 

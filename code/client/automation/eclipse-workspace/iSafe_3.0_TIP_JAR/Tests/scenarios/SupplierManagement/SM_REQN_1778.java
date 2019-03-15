@@ -30,6 +30,7 @@ public class SM_REQN_1778 extends ApplicationKeywords{
 		accessControl = new AccessControl(obj);
 		supplierMaster = new SupplierMaster(obj);
 		supplierManagement = new SupplierManagement(obj);
+		supplierManagement = new SupplierManagement(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String dropdownOption=retrieve("dropdownOption");
@@ -57,6 +58,10 @@ public class SM_REQN_1778 extends ApplicationKeywords{
 		supplierManagement.selectDropdownValueinSuppilerManagement("-2","Equals");
 		supplierMaster.enterTextData("vm.element.dataSource[vm.element.bindValue]", "1");
 		clickOnButton("Find");
+		clickOnTab("Part Status");
+	   accessControl.verifyButtonisDisabledInSM();
+		//waitTime(10);
+		//waitLoadingSpinExist();
 		clickOnTab("Part Status");
 	   accessControl.verifyButtonisDisabledInSM();
 	   logout();
