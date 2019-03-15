@@ -1,4 +1,4 @@
-// LINT_TAG 430E568A1AA240B4EC246EF365AAD1A951D1BEB9EC83B6502E79AE2D631D2048
+// LINT_TAG 52EA2B35B07528766F56D2548C8F269E31C4B7C0EEF0E7AEACAA7326CC36DDF8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -10,7 +10,7 @@ import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
-import com.tiptech.tipqadatamodel.dao.SupplierDAO;
+//import com.tiptech.tipqadatamodel.dao.SupplierDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -66,6 +66,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.sql.Clob;
 import java.sql.SQLException;
+import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
@@ -128,8 +129,8 @@ public class UserService {
     @Autowired
     private OperationDAO operationDAO;
     
-    @Autowired
-    private SupplierDAO supplierDAO;
+    //@Autowired
+    //private SupplierDAO supplierDAO;
     
     @Autowired
     private SfeClockDAO sfeClockDao;
@@ -244,9 +245,10 @@ public class UserService {
                 }
             }
         } else {
-            List<String> businessUnitList = new ArrayList<>();
+            /*List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(businessUnitName);
             siteCodesBySupplierNum = supplierDAO.getSiteCodes(businessUnitList);
+            */
         }
        
         if (applicationId.equals(EnumTypes.APPLICATION_ID.SQM)) { 
@@ -318,7 +320,9 @@ public class UserService {
         licenseRequestDTO.setClient(client);  //host name/ip from client
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
-
+        long startTime = System.currentTimeMillis();
+        Timestamp ts = new Timestamp(startTime);
+        logger.debug("########### About to perform license checks at :"+ts.toString());
         //For iFrame, pbly we can set to WEB for now
         switch (applicationId) {
             case HANDHELD_ASSET:
@@ -339,6 +343,9 @@ public class UserService {
 		
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
         LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO, absoluteContextPath);
+        
+        ts = new Timestamp(System.currentTimeMillis());
+        logger.debug("########### License checks completed at :"+ts.toString());
         String resp = licenseResponseDTO.getMessage();
         userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         if (!StringHelper.isNullorEmpty(resp)) { 
@@ -354,6 +361,8 @@ public class UserService {
         if (isNull(gBusinessUnit)) {
             throw new IllegalArgumentException(DebugUtility.objToString(gBusinessUnit, GBusinessUnit.class));
         }
+        ts = new Timestamp(System.currentTimeMillis());
+        logger.debug("########### Reading BU headers at :"+ts.toString());
         PropertyHelper.copyProperties(gBusinessUnit, businessUnitDTO);
         // rjw: copyProperties doesn't seem to be copying blob.. not sure why
 //        if (isPortal) { //JPC only load for portal at this point.  please don't load this for iFrame. 
@@ -366,9 +375,12 @@ public class UserService {
         
         // rjw: don't pass the serial num back to client, security issue
         gSetup.setSerialNum("");
+         ts = new Timestamp(System.currentTimeMillis());
+        logger.debug("########### Determining Enabled Modules List at :"+ts.toString());
         userLoginResponseDTO.setClientModuleList(globalProductSetupService.modulesToList(gSetup.getClientEnabledModules()));
         userLoginResponseDTO.setSetupObj(gSetup);
-        
+         ts = new Timestamp(System.currentTimeMillis());
+        logger.debug("########### Determining Security Groups List at :"+ts.toString());
         List<AcSecurityGroup> securityGroups = securityDAO.getSecurityGroups(loginId, businessUnitName);
         
         userLoginResponseDTO.setConsolidatedSecurityGroup(PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroup.class));
@@ -380,7 +392,8 @@ public class UserService {
             securityGroupList.add(acSecurityGroup.getSecurityGroup());
         }
         userLoginResponseDTO.setSecurityGroups(securityGroupList);
-        
+        ts = new Timestamp(System.currentTimeMillis());
+        logger.debug("########### Determining MBU/LBU at :"+ts.toString());
         //This is a list of business units for use with getAllowTypes() & getDenyTypes().
         List businessUnitList = new ArrayList();
         if(gBusinessUnit.getParentBu() != null){
