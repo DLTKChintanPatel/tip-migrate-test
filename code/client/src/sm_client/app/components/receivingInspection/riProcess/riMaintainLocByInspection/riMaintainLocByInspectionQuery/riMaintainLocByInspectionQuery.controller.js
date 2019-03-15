@@ -1,4 +1,4 @@
-// LINT_TAG 31B497D67E225E021E9505DAE30D1D2F5DA0CD4AF5B70A5B79A2DC0EABEA2367
+// LINT_TAG A6119270133B1AB610FC618768FDE99C56DF91DDF27D378A332258843D173BEF
 'use strict';
 import $log from 'hlog';
 import RiMaintainLocByInspectionController from './../riMaintainLocByInspection.controller';
@@ -103,16 +103,32 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
 
     updateSiteCode () {
         this.siteCodes = [''];
-        console.log(`supplierSiteCodeMap: ${JSON.stringify(this.userData.supplierSiteCodeMap)}`)
-        for(let supplier in this.userData.supplierSiteCodeMap) {
-            for(let siteCode of this.userData.supplierSiteCodeMap[supplier]) {
-                if(!this.siteCodes.includes(siteCode)) {
-                    this.siteCodes.push(siteCode);
-                }
+        if(this.userData.restrictSupplier) {
+            let supplier = this.domain.query.supplier;
+            for (var i in this.userData.supplierSiteCodeMap[supplier]) {
+                this.siteCodes.push(this.userData.supplierSiteCodeMap[supplier][i]);
+            }
+            if (this.siteCodes && this.domain.query.siteCode && this.siteCodes.indexOf(this.domain.query.siteCode) < 0) {
+                this.domain.query.siteCode = "";
             }
         }
-        if(this.siteCodes.indexOf(this.domain.query.siteCode) < 0) {
-            this.domain.query.siteCode = '';
+        else{
+            this.validateSupplierAndGetSiteCodes()
+        }
+    }
+
+    validateSupplierAndGetSiteCodes(){
+        if(this.domain.query && this.domain.query.supplier){
+            let params ={
+                businessUnit: this.userData.businessUnit,
+                supplier: this.domain.query.supplier
+            }
+            this.dataService.getSupplierName(params).then(data => {
+                this.siteCodes = data.data.siteCodeList ? data.data.siteCodeList : [];
+                if (this.siteCodes && this.domain.query.siteCode && this.siteCodes.indexOf(this.domain.query.siteCode) < 0) {
+                    this.domain.query.siteCode = "";
+                }
+            });
         }
     }
 
@@ -200,9 +216,6 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
         if(selectedRow && selectedRow[0] && selectedRow[0].factoryCode) {
             this.domain.query.factoryCode = selectedRow[0].factoryCode;
         }
-    }
-
-    validateSupplierAndGetSiteCodes () {
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 5CB9FA78CF5928C7375A9464D03D56E34A86F73E1054673287657C5CC654EB55
+// LINT_TAG 62B1286F8E9B8186B173DF023B0A19C10E8A65664B69B869DD3570018D251028
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -414,7 +414,7 @@ class SourceInspectionController extends ComponentController{
 
     siCreate() {
         this.siValidate().then(() => this.siDbCreate()).catch(() => {});
-    }
+        }
 
     siDbCreate(){
         let params = {
@@ -451,33 +451,33 @@ class SourceInspectionController extends ComponentController{
 
     siValidate() {
         return new Promise((resolve, reject) => {
-            let isValid = true;
-            if (this.siConfigData.appliesToSiMan == "T" && this.siConfigData.manufactrValidate == "V" && !this.siPomfgPartNumber) {
-                this.manufactureReq = true;
-                isValid = false;
-            } else {
-                this.manufactureReq = false;
-            }
+        let isValid = true;
+        if (this.siConfigData.appliesToSiMan == "T" && this.siConfigData.manufactrValidate == "V" && !this.siPomfgPartNumber) {
+            this.manufactureReq = true;
+            isValid = false;
+        } else {
+            this.manufactureReq = false;
+        }
             if (!this.siPoLineLock && this.reqPoLineSI && this.poLineNumber == null && this.appliesToSiPoNumber) {
                 this.invalidPOLine = true;
-                isValid = false;
-            }
+            isValid = false;
+        } 
             // if (this.releaseNum == null || this.releaseNum === '') {
             //     this.invalidPO = true;
             //     isValid = false;
             // }
-            if (this.inspQty == null || this.inspQty === '') {
-                this.requiredInspQty = true;
-                isValid = false;
-            } else {
-                this.requiredInspQty = false;
-            }
-            this.validateInspQty();
-            if (this.invalidInput) {
-                isValid = false;
-                this.warningMessage = this.vari[0].SI_QUANTITY_IS_LARGER_THEN_AVALIABLE;
-                angular.element("#modalQtyWarn").modal('show');
-            }
+        if (this.inspQty == null || this.inspQty === '') {
+            this.requiredInspQty = true;
+            isValid = false;
+        } else {
+            this.requiredInspQty = false;
+        }
+        this.validateInspQty();
+        if ( this.invalidInput ) {
+            isValid = false;
+            this.warningMessage = this.vari[0].SI_QUANTITY_IS_LARGER_THEN_AVALIABLE;
+            angular.element("#modalQtyWarn").modal('show');
+        }
             if (isValid && this.appliesToSiPoNumber && !this.siPoLock) {
                 if (this.poNumber && this.poLineNumber && (this.releaseNum || this.releaseNum == 0) && (this.poNumberValidate == "V" || this.poNumberValidate == "N")) {
                     let params = {
@@ -493,7 +493,7 @@ class SourceInspectionController extends ComponentController{
                             reject(this.warningMessage);
                         } else {
                             resolve(true);
-                        }
+    }
                     });
                 }
             } else {
@@ -564,7 +564,7 @@ class SourceInspectionController extends ComponentController{
                 supplier: this.supplier
             }
             this.sourceInspectionService.validateSupplier(params).then(data => {
-                this.siteCodeList = data.siteCodeList;
+                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
                 if(!this.siteCode && this.siteCodeList && this.siteCodeList.length > 0){
                     this.siteCode = this.siteCodeList[0];
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG 524E740F3C7FCD5C14E133E9EA6270EE725DF94FA014AC8E334E5791588548F1
+// LINT_TAG 72D907029680CF20BF5406EE50BF01D2187AE3C89256BFCDBEA318CBB2DAACBF
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -431,6 +431,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "dataSourceName": "caRecord",
                 "bindValue": "siteCode",
                 "dropdownselection": "siteCodeList",
+                "ngChangeEventName": "dataModified",
                 "isLockIconVisible": true,
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": false,
@@ -448,6 +449,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "bindValue": "caLocation",
                 "dropdownselection": "locationCodeList",
                 "ngClickEventName": "openLocationFindForm",
+                "ngChangeEventName": "dataModified",
                 "isLockIconVisible": true,
                 "isRequiredIconVisible": false, // true,
                 "isLookupIconVisible": true,
@@ -571,6 +573,7 @@ class CaIdentificationController extends CorrectiveActionController {
             "dataSourceName": "caRecord",
             "bindValue": "caPn",
             "ngClickEventName": "openPartNumberFindForm",
+            "ngChangeEventName": "dataModified",
             "isLockIconVisible": true,
             "isRequiredIconVisible": false,
             "isLookupIconVisible": true,
@@ -1008,6 +1011,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "drawRedBorder": false,
                 "dataSourceName": "caRecord",
                 "bindValue": "caFactoryCode",
+                "ngChangeEventName": "dataModified",
                 "dropdownselection": "factoryList",
                 "ngClickEventName": (this.caData.caTypes && this.caData.caTypes.useCaTypeToFactory == "T") ? null : "openFactoryFindForm",
                 "isLockIconVisible": false,
@@ -1026,6 +1030,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "drawRedBorder": false,
                 "dataSourceName": "caRecord",
                 "bindValue": "caProgramcode",
+                "ngChangeEventName": "dataModified",
                 "ngClickEventName": "openProgramFindForm",
                 "isLockIconVisible": true,
                 "isRequiredIconVisible": false,
@@ -1044,6 +1049,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "dataSourceName": "caRecord",
                 "bindValue": "caProject",
                 "ngClickEventName": "projectFindForm",
+                "ngChangeEventName": "dataModified",
                 "isLockIconVisible": true,
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": true,
@@ -1349,6 +1355,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     onSupplierChange() {
         this.updateSiteCode();
+        this.dataModified();
     }
 
     updateSiteCode(lookUpArrayIsReady) {
@@ -1402,7 +1409,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "supplier": this.caRecord.caSupplier
             };
             this.caIdentificationService.validateSupplier(params).then(data => {
-                this.caRecord.siteCodeList = data.siteCodeList;
+                this.caRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
                 if (this.caRecord.siteCodeList && this.caRecord.siteCode && this.caRecord.siteCodeList.indexOf(this.caRecord.siteCode) < 0) {
                     this.caRecord.siteCode = "";
                 }

@@ -26,6 +26,7 @@ class InternalCustSerialNumRelDomain {
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
         this.skillLevelHistoryList = []
+        this.snPwadmin = null;
     }
 
     clear () {

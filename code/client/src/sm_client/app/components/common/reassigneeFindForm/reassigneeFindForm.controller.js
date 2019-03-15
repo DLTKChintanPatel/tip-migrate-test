@@ -1,4 +1,4 @@
-// LINT_TAG 9B19AB0050A63F709674E18D69232F9D55D42FD970E9BE62C0EB01F185ABB18
+// LINT_TAG 8332F55FDD9EA135CCC508F9EE0E9ED58939ABE6D224186292BA86958D29D20F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -541,6 +541,8 @@ class ReassigneeFindFormController {
                     parentScope.approvalGroupFindFormGridClickOK(assigneeRowData);
                     angular.element('#findAssigneeModel').modal('hide');
                 } else if (fromModuleScreen == 'DM_VOID_DOCUMENT') {
+                    parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
+                } else if (fromModuleScreen == 'DM') {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
                 } else if (fromModuleScreen == "MASS_DOC_REASSIGNMENT"){
                     let assignedToValue = "";

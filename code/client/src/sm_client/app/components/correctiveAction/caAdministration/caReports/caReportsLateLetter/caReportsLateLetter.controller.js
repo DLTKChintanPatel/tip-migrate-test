@@ -1,4 +1,4 @@
-// LINT_TAG ACA00857E4B27F2FC019F4E6952BC47BB74EAA30447D7273F3B5C785C71799CD
+// LINT_TAG CD6BBE4B5B4107EF9004D43F5CD9AD08B2DF485D15E7736F43AE90B8C56F1F0E
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -124,16 +124,29 @@ class caReportsLateLetterController extends caReportsController {
 
     updateSiteCode () {
         this.siteCodes = [''];
-        console.log(`supplierSiteCodeMap: ${JSON.stringify(this.userData.supplierSiteCodeMap)}`)
-        for(let supplier in this.userData.supplierSiteCodeMap) {
-            for(let siteCode of this.userData.supplierSiteCodeMap[supplier]) {
-                if(!this.siteCodes.includes(siteCode)) {
-                    this.siteCodes.push(siteCode);
-                }
+        if(this.userData.restrictSupplier) {
+            let supplier = this.record.caSupplier;
+            for (var i in this.userData.supplierSiteCodeMap[supplier]) {
+                this.siteCodes.push(this.userData.supplierSiteCodeMap[supplier][i]);
             }
         }
-        if(this.siteCodes.indexOf(this.record.siteCode) < 0) {
-            this.record.siteCode = '';
+        else{
+            this.validateSupplierAndGetSiteCodes()
+        }
+    }
+
+    validateSupplierAndGetSiteCodes(){
+        if(this.record && this.record.caSupplier){
+            let params ={
+                businessUnit: this.userData.businessUnit,
+                supplier: this.record.caSupplier
+            }
+            this.dataService.getSupplierName(params).then(data => {
+                this.siteCodes = data.data.siteCodeList ? data.data.siteCodeList : [];
+                if (this.siteCodes && this.record.siteCode && this.siteCodes.indexOf(this.record.siteCode) < 0) {
+                    this.record.siteCode = "";
+                }
+            });
         }
     }
 
@@ -226,9 +239,6 @@ class caReportsLateLetterController extends caReportsController {
             this.record.caSupplier = selectedRow.supplierNumber;
             this.updateSiteCode();
         }
-    }
-
-    validateSupplierAndGetSiteCodes () {
     }
 
     openPersonApprovalGroupFindForm(){

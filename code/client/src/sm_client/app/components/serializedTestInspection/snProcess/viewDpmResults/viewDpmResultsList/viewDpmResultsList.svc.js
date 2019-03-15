@@ -53,7 +53,11 @@ class viewDpmResultsListService {
             {            
                 alignment: 'center',
                 dataField: 'appliesTo',
-                caption: lang.APPLIES_TO
+                caption: lang.APPLIES_TO,
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.appliesTo == 'B') ? lang.ALL : data.appliesTo == 'I' ? lang.IP_MODULE : lang.SN_MODULE;
+                    return cellvalue;
+                },
             },
             {            
                 alignment: 'center',

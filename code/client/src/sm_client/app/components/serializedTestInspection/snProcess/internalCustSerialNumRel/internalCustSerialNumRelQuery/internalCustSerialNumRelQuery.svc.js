@@ -6,8 +6,8 @@ class internalCustSerialNumRelQueryService {
         this.dataService = dataService;
     }
 
-    getTraceElementStatusQueryResult(request){
-        return this.dataService.getTraceElementStatusQueryResult(request).then(result => result.data);
+    getInternalCustSerialNumRelQueryResultList(request){
+        return this.dataService.getInternalCustSerialNumRelQueryResultList(request).then(result => result.data);
     }
 
     static factory ( dataService ) {

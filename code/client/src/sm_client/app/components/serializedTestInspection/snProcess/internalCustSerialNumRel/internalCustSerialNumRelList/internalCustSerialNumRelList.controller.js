@@ -78,7 +78,7 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
 
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.internalCustSerialNumRelListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.internalCustSerialNumRelListService.getListGridColumns( this.vari[0], this.domain.snPwadmin.allowSecControlData);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.selection = { mode: 'single' };
@@ -205,7 +205,33 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
     }
     
     navigateToDetailPage(){
-        this.$state.go( 'app.traceelementstatus.traceelementstatusformview' ); 
+        this.$state.go( 'app.internalcustserialnumrel.internalcustserialnumrelformview' ); 
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.domain.dataChanged && !super.getGoingToState().includes("internalcustserialnumrel") ) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#internalCustSerialNumRelListWarningModal' ).modal( 'show' );
+                }
+                doLogout = false;
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
   
 }

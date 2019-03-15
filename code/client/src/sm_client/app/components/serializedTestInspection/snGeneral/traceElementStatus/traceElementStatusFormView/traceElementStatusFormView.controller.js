@@ -45,15 +45,19 @@ class TraceElementStatusFormViewController extends TraceElementStatusController 
         } );
 
         $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
-            self.recordChanged();
+            self.loadDates();
          });
+
+         this.loadDates();
 
     }
 
-    recordChanged(){
-        this.domain.selectedListRow.opdatetime = this.frmtDateToDate(this.domain.selectedListRow.opdatetime);
-        this.domain.selectedListRow.dateModifiedString = this.dateToFrmtDateDetailed(this.domain.selectedListRow.dataModified);
-        this.domain.selectedListRow.dateUidConfirmedString = this.dateToFrmtDateDetailed(this.domain.selectedListRow.dateUidConfirmed);
+    loadDates(){
+        if(this.domain.selectedListRow){
+            this.domain.selectedListRow.opdatetime = this.domain.selectedListRow ? this.frmtDateToDate(this.domain.selectedListRow.opdatetime) : null;
+            this.domain.selectedListRow.dateModifiedString = this.domain.selectedListRow ? this.dateToFrmtDateDetailed(this.domain.selectedListRow.dateModified) : "";
+            this.domain.selectedListRow.dateUidConfirmedString = this.domain.selectedListRow ? this.dateToFrmtDateDetailed(this.domain.selectedListRow.dateUidConfirmed) : "";
+        }
     }
 
     openPartNumberFindFormModal(){
@@ -147,7 +151,7 @@ class TraceElementStatusFormViewController extends TraceElementStatusController 
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if (this.domain.selectedListRow.dataChanged && !super.getGoingToState().includes("traceelementstatus") ) {
+                if (this.domain.dataChanged && !super.getGoingToState().includes("traceelementstatus") ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#traceElementStatusFormViewWarningModal' ).modal( 'show' );

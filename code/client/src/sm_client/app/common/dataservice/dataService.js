@@ -1,4 +1,4 @@
-// LINT_TAG 52C31E8500A18124AA26CAC195FED5EB4A9C3F46F5265AE679B7763D9502123E
+// LINT_TAG 4B96EA1C1D7A00D33C3161BB19E0FEE5C444E8832CD5BF43729FC09F62D20F1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6743,7 +6743,7 @@ class DataService {
         return this.doPut('sn/updateSnSetup', params);
     }
 
-    // SN Process Report Type
+    // SN Process Report Type Start
     getSnProcReportTypeList(){
         return this.doPut('sn/getSnProcReportTypeList');
     }
@@ -6751,6 +6751,8 @@ class DataService {
     saveUpdateDelSnProcRptType(params){
         return this.doPut('sn/saveUpdateDelSnProcRptType', params);
     }
+
+       // SN Process Report Type End
 
     getAuditListFindForm(params) {
         return this.doPut('find/getAuditListForFindForm', params);
@@ -6784,7 +6786,7 @@ class DataService {
         return this.doPut('gt/getAssetStatusList', params);
     }
 
-    // Trace Element Status
+    // Trace Element Status Start
     getTraceElementStatusQueryResult(params){
         return this.doPut('sn/getTraceElementStatusQueryResult', params); 
     }
@@ -6793,12 +6795,37 @@ class DataService {
         return this.doPut('sn/updateDelTraceElementStatus', params); 
     }
 
+    getTraceElementStatusHistory(params){
+        return this.doPut('sn/getTraceElementStatusHistory', params); 
+    }
+
+    // Trace Element Status End
+
+    // Internal Cust/Serial Num rel Start
+    getInternalCustSerialNumRelQueryResultList(params){
+        return this.doPut('sn/getInternalCustSerialNumRelQueryResultList', params); 
+    }
+
+    updateInternalCustSerialNumRel(params){
+        return this.doPut('sn/updateInternalCustSerialNumRel', params); 
+    }
+
+    getGSerialAssignHistList(params){
+        return this.doPut('sn/getGSerialAssignHistList', params); 
+    }
+
+    // Internal Cust/Serial Num rel End
+
     saveOrUpdateRecordToolUsages(params) {
         return this.doPut('gt/saveOrUpdateRecordToolUsages', params);
     }
 
     documentReverse(params) {
         return this.doPut('dm/documentReverse', params);
+    }
+
+    reassignDmDocument(params) {
+        return this.doPut('dm/reassignDmDocument', params);
     }
 
     static factory($q, $http, restService) {

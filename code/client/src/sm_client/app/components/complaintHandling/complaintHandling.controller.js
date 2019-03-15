@@ -1,4 +1,4 @@
-// LINT_TAG 9512DE5190A6EA7208F439B82E0CCE615105437FBD28F9011A1B7079381202FF
+// LINT_TAG 7FF635BB00A804FAB6DE850C575B0D749B9CCCD23DE6D5DA85AF9646754310F8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -125,20 +125,22 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     getPwadmin () {
-        let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
-        };
-
-        this.dataService.getChPwAdmin( params )
-            .then( data => {
-                $log.info( 'get pwadmin: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.domain.setPwadmin( data.data.chPwadmin );
-                }
-            } );
+        if(this.objectIsEmpty(this.domain.getPwadmin())) {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+    
+            this.dataService.getChPwAdmin( params )
+                .then( data => {
+                    $log.info( 'get pwadmin: ', data );
+                    if ( data.message ) {
+                        this.$state.go( 'error', { "data": data.message } );
+                    } else {
+                        this.domain.setPwadmin( data.data.chPwadmin );
+                    }
+                } );
+        }
     }
 
     getCaPwadmin() {
@@ -159,19 +161,21 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     getNcPwadmin() {
-        let params = {
-            "loginId": this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.dataService.getNcPwAdmin(params)
-            .then(data => {
-                $log.info('get pwadmin: ', data);
-                if (data.data.message) {
-                    this.$state.go('error', { "data": data.data.message });
-                } else {
-                    this.domain.ncPwadmin = data.data.ncPwAdmin;
-                }
-            });
+        if(this.objectIsEmpty(this.domain.ncPwadmin)) {
+            let params = {
+                "loginId": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getNcPwAdmin(params)
+                .then(data => {
+                    $log.info('get pwadmin: ', data);
+                    if (data.data.message) {
+                        this.$state.go('error', { "data": data.data.message });
+                    } else {
+                        this.domain.ncPwadmin = data.data.ncPwAdmin;
+                    }
+                });
+        }
     }
 
     getPaddedSn ( chsn ) {
@@ -1964,7 +1968,7 @@ class ComplaintHandlingController extends ComponentController {
             }
         }
 
-        if ( this.chRecord && this.chRecord.chsn ) {
+        if ( this.chRecord && this.chRecord.chsn && elementIdList.length > 0) {
             let params = {
                 "elementId": elementIdList,
                 "chsn":  this.chRecord.chsn,

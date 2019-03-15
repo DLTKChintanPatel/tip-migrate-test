@@ -1,4 +1,4 @@
-// LINT_TAG EA918DD4B083DE1F5E5E0AA8C5148F3AAA0CF5E1A354FE0ED76C7A64F636DD97
+// LINT_TAG 90C668CDB5ED646BBFDB31D92E9290B0197318D52E178EF853ADE56A192A1414
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -88,7 +88,7 @@ class QueryBuildController extends PurchasingDetailController{
                 "supplier": this.purchaseData.supplierSearch
             };
             this.dataService.getSupplierName(params).then(data => {
-                this.siteCodeArray = data.data.siteCodeList;
+                this.siteCodeArray = data.data.siteCodeList ? data.data.siteCodeList : [];
             });
         }
     }

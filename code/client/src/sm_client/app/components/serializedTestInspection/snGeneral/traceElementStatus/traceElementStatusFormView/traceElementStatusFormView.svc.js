@@ -6,6 +6,10 @@ class traceElementStatusFormViewService {
         this.dataService = dataService;
     }
 
+    getTraceElementStatusHistory(request) {
+        return this.dataService.getTraceElementStatusHistory(request).then(result => result.data);
+    }
+
     static factory ( dataService ) {
         return new traceElementStatusFormViewService( dataService );
     }
