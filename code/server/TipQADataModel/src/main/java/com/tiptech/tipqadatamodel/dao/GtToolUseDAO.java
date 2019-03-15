@@ -1,4 +1,4 @@
-// LINT_TAG C95B55A1D0D16B5DD1DE5F98AD141BCB09A2959D9C3D6CB2A77D2F0B12290902
+// LINT_TAG 42F0159CA1C894712ADB98766F9F18BD54625BFA767007CADF5AC5561DEED348
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -329,11 +329,12 @@ public class GtToolUseDAO extends BaseDAO{
         Transaction tx = null;
         Boolean isSuccess = false;
         GtMasterHist gtMasterHist = new GtMasterHist();
-        PropertyHelper.copyProperties(gtMaster, gtMasterUsage);
+        
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
+            PropertyHelper.copyProperties(gtMaster, gtMasterHist);
             session.saveOrUpdate(gtMasterUsage);
             session.saveOrUpdate(gtMaster);
             session.saveOrUpdate(gtMasterHist);

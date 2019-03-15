@@ -1,4 +1,4 @@
-// LINT_TAG E8736D6A7A6F5D2A4AD069383F0A1AF424BBD54E7F6BA89EE4FA74514CAA1CE0
+// LINT_TAG 32E0B7AAA2392B598F90D5ED16F5041CDC8160872F17CFB624EFD2AD72C8E989
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -41,6 +41,7 @@ public class GtTransactionInFromSupplierDTO {
     private String gtype;
     private Long frequency;
     private String frequencyType;
+    private String calIntOrExt;
     private long gtVendUsePk;
     private long intervalCount;
     private String businessUnit;
@@ -86,6 +87,7 @@ public class GtTransactionInFromSupplierDTO {
         this.frequency = element[i] == null ? null : ((Number) element[i]).longValue();
         i++;
         this.frequencyType = (String) element[i++];
+        this.calIntOrExt = (String) element[i++];
         this.gtVendUsePk = element[i] == null ? null : ((Number) element[i]).longValue();
         i++;
         this.intervalCount = element[i] == null ? null : ((Number) element[i]).longValue();
@@ -380,4 +382,13 @@ public class GtTransactionInFromSupplierDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+    public String getCalIntOrExt() {
+        return calIntOrExt;
+    }
+
+    public void setCalIntOrExt(String calIntOrExt) {
+        this.calIntOrExt = calIntOrExt;
+    }
+    
 }

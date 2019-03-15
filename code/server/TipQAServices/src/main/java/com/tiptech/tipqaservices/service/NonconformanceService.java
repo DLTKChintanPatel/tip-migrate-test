@@ -1,4 +1,4 @@
-// LINT_TAG 67B1BD2FEAF5F00A542A3435C00BA5B8FFF3218F97492606C2BAA85BA5189D4
+// LINT_TAG CD6C41FE02278379A4D5696E4F03746CB5450142AB4A1FC4BB72114DD3963539
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
@@ -365,6 +366,9 @@ public class NonconformanceService {
 
     @Autowired
     private InspectionService inspectionService;
+    
+    @Autowired
+    private SecurityDAO securityDAO;
     
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -2876,11 +2880,11 @@ public class NonconformanceService {
         NcTypeListResponseDTO response = new NcTypeListResponseDTO();
         try {
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            List<String> ncTypesToCreate = securityDAO.getUserNCTypesCreate(request.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
             //Update the allow deny map in userInfo
-            Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(request.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
-            userInfo.setAllowDenyMap(allowDenyMap);
-
-            List<String> ncTypesToCreate = allowDenyMap.get("NCTypesCreate");
+            Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+            allowDenyMap.put("NCTypesCreate", ncTypesToCreate);
+            
             String modLinkFrom = request.getModLinkFrom();
             if (userInfo.isSupplierLogin()) {
                 modLinkFrom = "PS";

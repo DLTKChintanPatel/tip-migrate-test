@@ -1,4 +1,4 @@
-// LINT_TAG FB4B42E8AD1D792F8C6CC8EC3749A0C60CECE29ABBBBE0A0C111547CB8FC8CF4
+// LINT_TAG AC89A73B4336D855C9E840C488A45B21A9C2DDF24FDAB3167A8FA4E00924230
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -550,6 +550,7 @@ import java.io.File;
 import java.security.InvalidParameterException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import static java.util.Objects.isNull;
@@ -4058,20 +4059,17 @@ public class CommonCodeMaintService {
         return responseList;
     }
 
-    public GtTstStationResponseListDTO saveandupdateGtTstStation(GtTstStationRequestListDTO request) {
+    public GtTstStationResponseListDTO saveandupdateGtTstStation(GtTstStationRequestListDTO request) throws SQLException {
         GtTstStationResponseListDTO responseList = new GtTstStationResponseListDTO();
-        GtTstStationResponseDTO response = new GtTstStationResponseDTO();
 
-        List<GtTstStationResponseDTO> gtTstStationList = new ArrayList<GtTstStationResponseDTO>();
         for(GtTstStationRequestDTO req : request.getGtTstStationRequestList()) {
             GtMaster gtMaster = null;
             String toolNum = request.getToolNum();
             String whoModified = userInfo.getLoginId();
+            Date dateModified = dateUtils.getCurrentDBDate();
             gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), request.getToolNum());
 
-            //List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
             GtTstStation gtTstStation = null;
-
             gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
             gtMaster.setToolNum(toolNum);
             gtMaster.setBusinessUnit(req.getBusinessUnit());
@@ -4093,27 +4091,30 @@ public class CommonCodeMaintService {
             gtMaster.setRangeNum(req.getRangeNum());
             gtMaster.setWhoModified(whoModified);
             if(req.isIsNew()) {
-                gtTstStation = new GtTstStation(0, toolNum, req.getSubToolNum(), req.getBusinessUnit(), whoModified, null, null);
+                gtTstStation = new GtTstStation(0, toolNum, req.getSubToolNum(), req.getBusinessUnit(), whoModified, dateModified, null);
                 gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
 
                 //     gtMasterDAO.saveOrUpdate(gtMaster, req.isIsNew());
-            } else {
+            } else if(req.isIsDeleted()){
+                gtTstStationDAO.deleteDtTstStation(req.getBusinessUnit(), req.getSubToolNum());
+            }else {
 
                 gtTstStation.setToolNum(toolNum);
                 gtTstStation.setSubToolNum(req.getSubToolNum());
                 gtTstStation.setBusinessUnit(req.getBusinessUnit());
                 gtTstStation.setWhoModified(whoModified);
+                gtTstStation.setDateModified(dateModified);
                 gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
                 //         gtMasterDAO.saveOrUpdate(gtMaster, false);
 
-            }
-            PropertyHelper.copyProperties(req, response);
-            gtTstStationList.add(response);
+            }        
+            GtTstStationRequestDTO gtTstStationRequest =  new GtTstStationRequestDTO();
+            gtTstStationRequest.setToolNum(toolNum);
+            gtTstStationRequest.setBusinessUnit(req.getBusinessUnit());
+            GtTstStationResponseListDTO gtTstStationResponseList = getGtTstStation(gtTstStationRequest);
+            responseList.setGtTstStationList(gtTstStationResponseList.getGtTstStationList());
         }
-
-        responseList.setGtTstStationList(gtTstStationList);
         return responseList;
-
     }
 
     public GtStdUsedResponeListDTO getGtStdUsed(GtStdUsedRequestDTO req) {
@@ -4804,9 +4805,32 @@ public class CommonCodeMaintService {
         new Runnable() {
             @Override
             public void run() {
-                List<String> tableList = tablesNameDAO.getAllTablesName(request.getFieldName());
-                for (String tableName : tableList) {
-                    tablesNameDAO.generateCsvFile(tableName, request.getFieldName(), request.getFieldValue());
+                try {
+                    logger.debug( "Starting Clone Data Export. " );
+                    List<String> tableList = tablesNameDAO.getAllTablesName(request.getFieldName());
+                    logger.debug( tableList.size() + " tables found to process. " );
+                    boolean isOkToProcess = false;
+                    String startingTableName = request.getStartingTableName();
+                    if (startingTableName == null) {
+                        isOkToProcess = true;                        
+                    }
+                    for (String tableName : tableList) {
+                        if (!isOkToProcess) {
+                            if (tableName.equals(startingTableName)) {
+                                isOkToProcess = true;
+                            } else {
+                                logger.debug( "Skipping Table. Table: " + tableName + " comes before the requested starting table: " + startingTableName);                                
+                            }
+                        }
+                        if (isOkToProcess) {
+                            logger.debug( "Processing table: " + tableName );
+                            tablesNameDAO.generateCsvFile(tableName, request.getFieldName(), request.getFieldValue());
+                        }
+                    }
+                    logger.debug( "Clone Data Export Completed. " );
+                } catch (Exception e) {
+                    logger.error("Exception Occured : " + e.getMessage(), e);
+                    e.printStackTrace();
                 }
             }
 
@@ -4818,91 +4842,103 @@ public class CommonCodeMaintService {
         new Runnable() {
             @Override
             public void run() {
-                //create a map of the parent tables and fields
-                Map<String, String> parentTables = new HashMap<String, String>();
-                parentTables.put("CA_6M_POPUP", "CA_6M_POPUP_PK");
-                parentTables.put("DM_CATEGORY", "DM_CATEGORY_PK");
-                parentTables.put("DM_DOCUMENT", "DM_DOCUMENT_PK");
-                parentTables.put("G_AQL_SAMPLE", "G_AQL_SAMPLE_PK");
-                parentTables.put("G_CLASS_CODE", "G_CLASS_CODE_PK");
-                parentTables.put("G_CUSTOMER", "G_CUSTOMER_PK");
-                parentTables.put("G_DEPARTMENT_TO_APROVALS", "G_DEPARTMENT_TO_APROVALS");
-                parentTables.put("G_HOST_TRANS", "G_HOST_TRANS_PK");
-                parentTables.put("G_MANUFACTURER", "G_MANUFACTURER_PK");
-                parentTables.put("G_SAMPLE_LETTERS", "G_SAMPLE_LETTERS_PK");
-                parentTables.put("G_SAMPLE_LEVELS", "G_SAMPLE_LEVELS_PK");
-                parentTables.put("G_SAMPLE_PLANS", "G_SAMPLE_PLANS_PK");
-                parentTables.put("G_UI_ELEMENTS", "G_UI_ELEMENTS_PK");
-                parentTables.put("IP_MASTER", "IP_MASTER_PK");
-                parentTables.put("IP_RESULT", "IP_RESULT_PK");
-                parentTables.put("RI_CLAUSE_TO_CRIT", "RI_CLAUSE_TO_CRIT_PK");
-                parentTables.put("RI_COMM_TO_CRIT", "RI_COMM_TO_CRIT_PK");
-                parentTables.put("RI_MASTER", "RI_MASTER_PK");
-                parentTables.put("RI_PGRP_TO_CRIT", "RI_PGRP_TO_CRIT_PK");
-                parentTables.put("RI_RESULT", "RI_RESULT_PK");
-                parentTables.put("SR_VENDOR_LETTER", "SR_VENDOR_LETTER_PK");
+                try {
+                    logger.debug( "Starting Clone Data Import. " );
+                    
+                    //create a map of the parent tables and fields
+                    logger.debug( "Mapping parent tables. " );
+                    Map<String, String> parentTables = new HashMap<String, String>();
+                    parentTables.put("CA_6M_POPUP", "CA_6M_POPUP_PK");
+                    parentTables.put("DM_CATEGORY", "DM_CATEGORY_PK");
+                    parentTables.put("DM_DOCUMENT", "DM_DOCUMENT_PK");
+                    parentTables.put("G_AQL_SAMPLE", "G_AQL_SAMPLE_PK");
+                    parentTables.put("G_CLASS_CODE", "G_CLASS_CODE_PK");
+                    parentTables.put("G_CUSTOMER", "G_CUSTOMER_PK");
+                    parentTables.put("G_DEPARTMENT_TO_APROVALS", "G_DEPARTMENT_TO_APROVALS");
+                    parentTables.put("G_HOST_TRANS", "G_HOST_TRANS_PK");
+                    parentTables.put("G_MANUFACTURER", "G_MANUFACTURER_PK");
+                    parentTables.put("G_SAMPLE_LETTERS", "G_SAMPLE_LETTERS_PK");
+                    parentTables.put("G_SAMPLE_LEVELS", "G_SAMPLE_LEVELS_PK");
+                    parentTables.put("G_SAMPLE_PLANS", "G_SAMPLE_PLANS_PK");
+                    parentTables.put("G_UI_ELEMENTS", "G_UI_ELEMENTS_PK");
+                    parentTables.put("IP_MASTER", "IP_MASTER_PK");
+                    parentTables.put("IP_RESULT", "IP_RESULT_PK");
+                    parentTables.put("RI_CLAUSE_TO_CRIT", "RI_CLAUSE_TO_CRIT_PK");
+                    parentTables.put("RI_COMM_TO_CRIT", "RI_COMM_TO_CRIT_PK");
+                    parentTables.put("RI_MASTER", "RI_MASTER_PK");
+                    parentTables.put("RI_PGRP_TO_CRIT", "RI_PGRP_TO_CRIT_PK");
+                    parentTables.put("RI_RESULT", "RI_RESULT_PK");
+                    parentTables.put("SR_VENDOR_LETTER", "SR_VENDOR_LETTER_PK");
         
-                //create a map of the child tables and fields
-                MultiKeyMap childTables = new MultiKeyMap();
-                childTables.put("DM_CATEGORY_EXT", "DM_CATEGORY_PK", "DM_CATEGORY_PK");
-                childTables.put("G_AQL_SAMPLE_EXT", "G_AQL_SAMPLE_PK", "G_AQL_SAMPLE_PK");
-                childTables.put("G_CLASS_CODE_EXT", "G_CLASS_CODE_PK", "G_CLASS_CODE_PK");
-                childTables.put("G_DEPARTMENT_TO_APROVALS_EXT", "G_DEPARTMENT_TO_APROVALS_PK", "G_DEPARTMENT_TO_APROVALS_PK");
-                childTables.put("G_DLL_CODES", "PARENT_PK", "CA_6M_POPUP_PK");
-                childTables.put("G_DM_CUSTOMER_REL", "DM_DOCUMENT_PK", "DM_DOCUMENT_PK");
-                childTables.put("G_DM_CUSTOMER_REL", "G_CUSTOMER_PK", "G_CUSTOMER_PK");
-                childTables.put("G_HOST_TRANS_DISP", "G_HOST_TRANS_PK", "G_HOST_TRANS_PK");
-                childTables.put("G_MANUFACTURER_EXT", "G_MANUFACTURER_PK", "G_MANUFACTURER_PK");
-                childTables.put("G_SAMPLE_LETTERS_EXT", "G_SAMPLE_LETTERS_PK", "G_SAMPLE_LETTERS_PK");
-                childTables.put("G_SAMPLE_LEVELS_EXT", "G_SAMPLE_LEVELS_PK", "G_SAMPLE_LEVELS_PK");
-                childTables.put("G_SAMPLE_PLANS_EXT", "G_SAMPLE_PLANS_PK", "G_SAMPLE_PLANS_PK");
-                childTables.put("G_UI_ELEMENTS_REVISIONS", "ELEMENT_PK", "G_UI_ELEMENTS_PK");
-                childTables.put("IP_SAMP_LEVEL", "IP_MASTER_PK", "IP_MASTER_PK");
-                childTables.put("IP_SAMP_LEVEL_HIST", "IP_MASTER_PK", "IP_MASTER_PK");
-                childTables.put("RI_CLAUSE_TO_CRIT_EXT", "RI_CLAUSE_TO_CRIT_PK", "RI_CLAUSE_TO_CRIT_PK");
-                childTables.put("RI_COMM_TO_CRIT_EXT", "RI_COMM_TO_CRIT_PK", "RI_COMM_TO_CRIT_PK");
-                childTables.put("RI_PGRP_TO_CRIT_EXT", "RI_PGRP_TO_CRIT_PK", "RI_PGRP_TO_CRIT_PK");
-                childTables.put("RI_SAMP_LEVEL", "RI_MASTER_PK", "RI_MASTER_PK");
-                childTables.put("RI_SAMP_LEVEL_HIST", "RI_MASTER_PK", "RI_MASTER_PK");
-                childTables.put("SR_VENDOR_LETTER_QM", "SR_VENDOR_LETTER_PK", "SR_VENDOR_LETTER_PK");
-        
-                Map<String, String> sequenceOnlyTables = new HashMap<String, String>();
-                sequenceOnlyTables.put("G_DASHBOARD_USER_WEB", "G_DASHBOARD_USER_WEB_SEQ");
-                sequenceOnlyTables.put("G_NOTIFICATION", "G_NOTIFICATION_SEQ");
-                sequenceOnlyTables.put("G_TRANSACT_LOG", "G_TRANSACT_LOG_SEQ");
-                sequenceOnlyTables.put("NC_CUSTOM_DATA", "NC_CUSTOM_DATA_SEQ");
-                sequenceOnlyTables.put("CH_CUSTOM_DATA", "CH_CUSTOM_DATA_SEQ");
-                sequenceOnlyTables.put("SN_CUSTOM_DATA", "SN_CUSTOM_DATA_SEQ");
-                sequenceOnlyTables.put("SPC_CRITERIA_EXT", "SPC_CRITERIA_EXT_SEQ"); 
-                sequenceOnlyTables.put("SPC_CRITERIA_EXT_HIST", "SPC_CRITERIA_EXT_HIST_SEQ"); 
-                sequenceOnlyTables.put("SPC_WECO_RESULT", "SPC_WECO_RESULT_SEQ");
-                sequenceOnlyTables.put("SPC_WECO_SETUP", "SPC_WECO_SETUP_SEQ");        
+                    //create a map of the child tables and fields
+                    logger.debug( "Mapping child tables. " );
+                    MultiKeyMap childTables = new MultiKeyMap();
+                    childTables.put("DM_CATEGORY_EXT", "DM_CATEGORY_PK", "DM_CATEGORY_PK");
+                    childTables.put("G_AQL_SAMPLE_EXT", "G_AQL_SAMPLE_PK", "G_AQL_SAMPLE_PK");
+                    childTables.put("G_CLASS_CODE_EXT", "G_CLASS_CODE_PK", "G_CLASS_CODE_PK");
+                    childTables.put("G_DEPARTMENT_TO_APROVALS_EXT", "G_DEPARTMENT_TO_APROVALS_PK", "G_DEPARTMENT_TO_APROVALS_PK");
+                    childTables.put("G_DLL_CODES", "PARENT_PK", "CA_6M_POPUP_PK");
+                    childTables.put("G_DM_CUSTOMER_REL", "DM_DOCUMENT_PK", "DM_DOCUMENT_PK");
+                    childTables.put("G_DM_CUSTOMER_REL", "G_CUSTOMER_PK", "G_CUSTOMER_PK");
+                    childTables.put("G_HOST_TRANS_DISP", "G_HOST_TRANS_PK", "G_HOST_TRANS_PK");
+                    childTables.put("G_MANUFACTURER_EXT", "G_MANUFACTURER_PK", "G_MANUFACTURER_PK");
+                    childTables.put("G_SAMPLE_LETTERS_EXT", "G_SAMPLE_LETTERS_PK", "G_SAMPLE_LETTERS_PK");
+                    childTables.put("G_SAMPLE_LEVELS_EXT", "G_SAMPLE_LEVELS_PK", "G_SAMPLE_LEVELS_PK");
+                    childTables.put("G_SAMPLE_PLANS_EXT", "G_SAMPLE_PLANS_PK", "G_SAMPLE_PLANS_PK");
+                    childTables.put("G_UI_ELEMENTS_REVISIONS", "ELEMENT_PK", "G_UI_ELEMENTS_PK");
+                    childTables.put("IP_SAMP_LEVEL", "IP_MASTER_PK", "IP_MASTER_PK");
+                    childTables.put("IP_SAMP_LEVEL_HIST", "IP_MASTER_PK", "IP_MASTER_PK");
+                    childTables.put("RI_CLAUSE_TO_CRIT_EXT", "RI_CLAUSE_TO_CRIT_PK", "RI_CLAUSE_TO_CRIT_PK");
+                    childTables.put("RI_COMM_TO_CRIT_EXT", "RI_COMM_TO_CRIT_PK", "RI_COMM_TO_CRIT_PK");
+                    childTables.put("RI_PGRP_TO_CRIT_EXT", "RI_PGRP_TO_CRIT_PK", "RI_PGRP_TO_CRIT_PK");
+                    childTables.put("RI_SAMP_LEVEL", "RI_MASTER_PK", "RI_MASTER_PK");
+                    childTables.put("RI_SAMP_LEVEL_HIST", "RI_MASTER_PK", "RI_MASTER_PK");
+                    childTables.put("SR_VENDOR_LETTER_QM", "SR_VENDOR_LETTER_PK", "SR_VENDOR_LETTER_PK");
 
-                MultiKeyMap oldNewDataMap = new MultiKeyMap();
-        
-                String folderName = request.getFileLocation();
-                String businessUnit = request.getFieldValue();
+                    Map<String, String> sequenceOnlyTables = new HashMap<String, String>();
+                    logger.debug( "Mapping sequence only tables. " );
+                    sequenceOnlyTables.put("G_DASHBOARD_USER_WEB", "G_DASHBOARD_USER_WEB_SEQ");
+                    sequenceOnlyTables.put("G_NOTIFICATION", "G_NOTIFICATION_SEQ");
+                    sequenceOnlyTables.put("G_TRANSACT_LOG", "G_TRANSACT_LOG_SEQ");
+                    sequenceOnlyTables.put("NC_CUSTOM_DATA", "NC_CUSTOM_DATA_SEQ");
+                    sequenceOnlyTables.put("CH_CUSTOM_DATA", "CH_CUSTOM_DATA_SEQ");
+                    sequenceOnlyTables.put("SN_CUSTOM_DATA", "SN_CUSTOM_DATA_SEQ");
+                    sequenceOnlyTables.put("SPC_CRITERIA_EXT", "SPC_CRITERIA_EXT_SEQ"); 
+                    sequenceOnlyTables.put("SPC_CRITERIA_EXT_HIST", "SPC_CRITERIA_EXT_HIST_SEQ"); 
+                    sequenceOnlyTables.put("SPC_WECO_RESULT", "SPC_WECO_RESULT_SEQ");
+                    sequenceOnlyTables.put("SPC_WECO_SETUP", "SPC_WECO_SETUP_SEQ");        
 
-                File folder = new File(folderName);
-                File[] listOfFiles = folder.listFiles();
-                Arrays.sort(listOfFiles);
+                    MultiKeyMap oldNewDataMap = new MultiKeyMap();
 
-                Boolean gSkillLevelOverrideExists = false;
-                File gSkillLevelOverrideFile = null;
-                String fileName = "";
-        
-                for (int i = 0; i < listOfFiles.length; i++) {
-                    tablesNameDAO.readCSVSaveToDatabse(listOfFiles[i], businessUnit, parentTables, childTables, sequenceOnlyTables, oldNewDataMap, false);
-                    fileName = listOfFiles[i].getName();
-                    if ("G_SKILL_LEVEL_OVERRIDE.csv".equals(fileName)) {
-                        gSkillLevelOverrideExists = true;
-                        gSkillLevelOverrideFile = listOfFiles[i];
+                    String folderName = request.getFileLocation();
+                    String businessUnit = request.getFieldValue();
+
+                    File folder = new File(folderName);
+                    File[] listOfFiles = folder.listFiles();
+                    Arrays.sort(listOfFiles);
+
+                    Boolean gSkillLevelOverrideExists = false;
+                    File gSkillLevelOverrideFile = null;
+                    String fileName = "";
+
+                    for (int i = 0; i < listOfFiles.length; i++) {
+                        fileName = listOfFiles[i].getName();
+                        logger.debug( "Processing: " + fileName );
+                        tablesNameDAO.readCSVSaveToDatabse(listOfFiles[i], businessUnit, parentTables, childTables, sequenceOnlyTables, oldNewDataMap, false);
+                        if ("G_SKILL_LEVEL_OVERRIDE.csv".equals(fileName)) {
+                            gSkillLevelOverrideExists = true;
+                            gSkillLevelOverrideFile = listOfFiles[i];
+                        }
                     }
+                    if ((gSkillLevelOverrideExists) && (gSkillLevelOverrideFile != null)) {
+                        tablesNameDAO.readCSVSaveToDatabse(gSkillLevelOverrideFile, businessUnit, parentTables, childTables, sequenceOnlyTables, oldNewDataMap, true);            
+                    }
+                    logger.debug( "Clone Data Import Completed. " );
+                } catch (Exception e) {
+                    logger.error("Exception Occured : " + e.getMessage(), e);
+                    e.printStackTrace();
                 }
-                if ((gSkillLevelOverrideExists) && (gSkillLevelOverrideFile != null)) {
-                    tablesNameDAO.readCSVSaveToDatabse(gSkillLevelOverrideFile, businessUnit, parentTables, childTables, sequenceOnlyTables, oldNewDataMap, true);            
-                }
-            }
+            } 
         }.run();
     }
 
