@@ -1,4 +1,4 @@
-// LINT_TAG 884F9A7EDBBBAAA261CEF6CC75F500687715356A5193E62C2942A9F8BE1AC5A0
+// LINT_TAG DB84F1EE537F8E3D0C30D85AE3F81E2C555C557956579253B86E694D78B79328
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10,6 +10,7 @@ import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.c
 import { runClockOn } from '../common/sfeClock/sfeClock.controller';
 import { hideFirstPane, showFirstPane } from '../splitter/splitter'
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/linkedCaCreationPrompt.controller';
 import * as dx from 'DevExpress';
 
 class NonconformanceController extends ComponentController {
@@ -49,7 +50,6 @@ class NonconformanceController extends ComponentController {
         this.keyDataModified = false;
         this.keyDataModifiedRow = null;
         this.keyDataSavedRow = null;
-        this.letterDataGridContainer = 'letterDataGridContainer';
         this.letterDataGridConfig = null;
         this.yesAction = () => { angular.element('#warnignMessYesNoNc').modal('hide'); };
         this.noAction = () => { angular.element('#warnignMessYesNoNc').modal('hide'); };
@@ -59,15 +59,6 @@ class NonconformanceController extends ComponentController {
         this.subscriptionIdentifiers = [];
         if (!this.vari) {
             this.initLanguage($timeout);
-        }
-
-        if (this.vari) {
-            this.caTypeListGridConfig = this.getCaTypeListGridConfigs(this.vari);
-        } else {
-            $scope.$on('LANGUAGE_READY', function (event, arg) {
-                this.vari = this.dataService.returnLanguage();
-                this.caTypeListGridConfig = this.getCaTypeListGridConfigs(this.vari);
-            });
         }
 
         this.domain.isShopFloorNc = ($state.current.name.includes('shopfloorexecution'));
@@ -2241,308 +2232,83 @@ class NonconformanceController extends ComponentController {
         })
     }
 
-    createCa() {
-        if(this.domain.isNcUpdating){
-            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-            angular.element('#warningMessNc').modal('show');
-        }else{
-            this.lettersForCreateCAListData = [];
-            if (this.domain.ncData && this.domain.ncData.nclines && this.domain.ncData.nclines.length > 0) {
-                this.letterDataGridConfig = this.getLetterDataGridConfig();
-                for (let i = 0; i < this.domain.ncData.nclines.length; i++) {
-                    if (!this.domain.ncData.nclines[i].canumber) {
-                        this.lettersForCreateCAListData.push(this.domain.ncData.nclines[i]);
-                    }
+    createLinkedCaCallback(caRecord, selectedLetters) {
+        for(let j = 0; j < this.domain.ncData.nclines.length; j++) {
+            for (let i = 0; i < selectedLetters.length; i++) {
+                if(this.domain.ncData.nclines[j].ncLetter == selectedLetters[i].ncLetter){
+                    this.domain.ncData.nclines[j].canumber = caRecord.canumber;
                 }
             }
-            if (this.lettersForCreateCAListData.length > 0) {
-                //view Multi select letter modal
-                angular.element('#ncLetterSelect').modal('show');
-            }
         }
-
-    }
-
-    getLetterDataGridConfig() {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.nonconformanceservice.getLetterDataGridColumns(this.vari[0]);
-        gridConfig.selection = {
-            "mode": "multiple"
+        let params_C = {
+            "ncLineList":   this.domain.ncData.nclines,
+            "ncsn":         this.domain.ncData.ncRecord.ncsn,
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId
         };
-        return gridConfig;
-    }
-
-    insertLetterForCA() {
-        angular.element('#ncLetterSelect').modal('hide');
-        let rows = this.getSelectedRow();
-        if (rows) {
-            this.selectedLetters = rows;
-            this.initCA();
-        }
-    }
-
-    getSelectedRow() {
-        let rows = gridGetSelectedRowsDataAll(this.letterDataGridContainer);
-        return rows;
-    }
-
-    initCA() {
-        let params = {
-            businessUnit: this.userData.businessUnit,
-        }
-        this.nonconformanceservice.getCaTypesListForSpc(params).then(data => {
-            $log.info('Received: ', data);
-            if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                angular.element('#warningMessNc').modal('show');
-            } else {
-                this.caTypeListGridData = data.caTypes;
-                if (this.caTypeListGridData.length > 1) {
-                    angular.element('#caTypeModal').modal('show');
-                } else if (this.caTypeListGridData.length == 1) {
-                    this.createCaWithCaType(this.caTypeListGridData[0].type)
+        return this.nonconformanceservice.saveNcDiscrepancy( params_C )
+            .then( data2 => {
+                if (data2.message) {
+                    let warningMessage = this.vari[0][data2.message] ? this.vari[0][data2.message] : data2.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.warningMessage = this.vari[0].NO_TYPES_AVAILABLE;
-                    angular.element('#warningMessNc').modal('show');
+                    this.$state.go('app.correctiveaction.caidentification', { casn: caRecord.casn, caReturnState: this.$state.current.name });
                 }
-            }
-        });
+            });
     }
 
-    selectedCaType() {
-        let rows = getGridInstance(this.ncCaTypeGridContainer).getSelectedRowsData();
-        if (rows.length > 0) {
-            this.createCaWithCaType(rows[0]);
+    createCa() {
+        let propertyMap = {
+            caPn: "ncPn",
+            caPnRev: "ncPnRev",
+            partDescription: "ncPnDesc",
+            caSupplier: "ncSupplier",
+            siteCode: "siteCode",
+            workOrder: "workOrder",
+            caCommodity: "ncCommodity",
+            caContract: "ncContract",
+            caModelNumber: "ncModelNumber",
+            caProject: "ncProject",
+            caPo: "ncPo",
+            caQtyNc: "ncQtyNc",
+            caLotQty: "ncLotQty",
+            caQtyInsp: "ncQtyInsp",
+            caLn: "ncLn",
+            releaseNum: "releaseNum",
+            mslLevel: "mslLevel",
+            caPartCriticality: "ncPartCriticality",
+            caPriority: "ncPriority",
+            modLinkSn: "ncsn",
+            caLocation: "ncLocation",
+            caFactoryCode: "ncFactoryCode",
+            fracasIdentifier: "fracasIdentifier",
+            caProgramCode: "ncProgramcode",
+            caSummary: "ncSummary",
+            caBuyer: "ncBuyer",
+            caSupPn: "ncSupPn",
+            mfgPartNumber: "mfgPartNumber",
+            caDrawNum: "ncDrawNum",
+            caDrawRev: "ncDrawRev",
+            workCenter: "workCenter",
+            planner: "planner",
+            lotNumber: "lotNumber",
+            productGroup: "productGroup",
+            productSubgroup: "productSubgroup",
+            customerNumber: "customerNumber",
+            salesOrderNumber: "salesOrderNumber",
+            salesOrderLineNumber: "salesOrderLineNumber",
+            workSupervisor: "workSupervisor"
         }
-    }
-
-    createCaWithCaType(caType) {
-        let ncData = this.domain.ncData.ncRecord;
         let params = {
-            loginId: this.userData.loginId,
-            isCaCreating: true,
-            isCaUpdating: false,
-            isCaDeleting: false,
-            userAcceptedAllWarnings: true,
-            businessUnit: this.userData.businessUnit,
-            correct: {
-                caType: caType.type,
-                typeRev: caType.typeRev,
-                caStatus: 'NEW',
-                businessUnit: this.userData.businessUnit,
-                caNcnumber: ncData.ncsn,
-                caPn: ncData.ncPn ? ncData.ncPn : '',
-                caPnRev: ncData.ncPnRev ?  ncData.ncPnRev: '',
-                partDescription: ncData.ncPnDesc ? ncData.ncPnDesc: '',
-                caSupplier: ncData.ncSupplier ? ncData.ncSupplier: '',
-                siteCode: ncData.siteCode ?  ncData.siteCode : '',
-                workOrder: ncData.workOrder ?  ncData.workOrder : '',
-                caCommodity: ncData.ncCommodity ? ncData.ncCommodity : '',
-                caContract: ncData.ncContract ? ncData.ncContract : '',
-                caModelNumber: ncData.ncModelNumber ? ncData.ncModelNumber : '',
-                caProject: ncData.ncProject ? ncData.ncProject : '',
-                caPo: ncData.ncPo ? ncData.ncPo : '',
-                caQtyNc: ncData.ncQtyNc ? ncData.ncQtyNc : 0,
-                caLotQty: ncData.ncLotQty ? ncData.ncLotQty : 0,
-                caQtyInsp: ncData.ncQtyInsp ? ncData.ncQtyInsp : 0,
-                caLn: ncData.ncLn ? ncData.ncLn : 0, //PO Line Number
-                releaseNum: ncData.releaseNum ? ncData.releaseNum : 0,
-                mslLevel: ncData.mslLevel ? ncData.mslLevel : '',
-                caPartCriticality: ncData.ncPartCriticality ? ncData.ncPartCriticality : '',
-                caPriority: ncData.ncPriority ? ncData.ncPriority : '',
-                modLinkFrom: 'NC',
-                modLinkSn: ncData.ncsn ? ncData.ncsn : 0,
-                caWhoResp: this.userData.loginId,
-                caLocation: ncData.ncLocation ? ncData.ncLocation : '',
-                caFactoryCode: ncData.ncFactoryCode ? ncData.ncFactoryCode : '',
-                fracasIdentifier: ncData.fracasIdentifier ? ncData.fracasIdentifier : '',
-                caProgramCode: ncData.ncProgramcode ? ncData.ncProgramcode : '',
-                caSummary: ncData.ncSummary ? ncData.ncSummary : '',
-                caBuyer: ncData.ncBuyer ? ncData.ncBuyer : '',
-                caSupPn: ncData.ncSupPn ? ncData.ncSupPn : '',
-                mfgPartNumber: ncData.mfgPartNumber ? ncData.mfgPartNumber : '',
-                caDrawNum: ncData.ncDrawNum ? ncData.ncDrawNum : '',
-                caDrawRev: ncData.ncDrawRev ? ncData.ncDrawRev : '',
-                workCenter: ncData.workCenter ? ncData.workCenter : '',
-                planner: ncData.planner ? ncData.planner : '',
-                lotNumber: ncData.lotNumber ? ncData.lotNumber : '',
-                productGroup: ncData.productGroup ? ncData.productGroup : '',
-                productSubgroup: ncData.productSubgroup ? ncData.productSubgroup : '',
-                customerNumber: ncData.customerNumber ? ncData.customerNumber : '',
-                salesOrderNumber: ncData.salesOrderNumber ? ncData.salesOrderNumber : '',
-                salesOrderLineNumber: ncData.salesOrderLineNumber ?  ncData.salesOrderLineNumber : '',
-                workSupervisor: ncData.workSupervisor ?  ncData.workSupervisor : ''
-            },
-            followupText: '',
-            effectivenessText: '',
-            dateExtendedComments: ''
-        };
-        this.nonconformanceservice.saveCaIdentification(params).then(data => {
-            if (data.isSuccess) {
-                this.handleCreatedCaRecord(data.caRecord);
-            } else {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                if (this.warningMessage) {
-                    angular.element('#warningMessNc').modal('show');
-                }
-            }
-        });
-    }
-
-    handleCreatedCaRecord(caRecord) {
-        let param_A = {
-            casn: caRecord.casn,
-            businessUnit: this.userData.businessUnit,
-            loginId: this.userData.loginId,
-            isCaViewOnly: false
-        };
-        this.nonconformanceservice.getCaRecord(param_A).then(data => {
-            if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                $log.info('getCaRecord', data);
-                this.domain.ncData.canumber = data.caResults.canumber;
-                this.caLineDList = [];
-                for(let j = 0; j < this.domain.ncData.nclines.length; j++){
-                    for (let i = 0; i < this.selectedLetters.length; i++) {
-                        if(this.domain.ncData.nclines[j].ncLetter == this.selectedLetters[i].ncLetter){
-                            this.domain.ncData.nclines[j].canumber = data.caResults.canumber;
-                            this.caLineDList.push(this.getCaLineItem(
-                                caRecord.casn, i, this.userData.businessUnit, 
-                                this.domain.ncData.nclines[i].processCode, this.domain.ncData.nclines[i].defectLocation));
-                        }
-                    }
-                }
-                let param_B = {
-                    "caLineDList": this.caLineDList,
-                    "casn": caRecord.casn,
-                    "businessUnit": this.userData.businessUnit,
-                    "loginId": this.userData.loginId
-                };
-                return this.nonconformanceservice.saveCaDiscrepancy(param_B)
-                    .then(data1 => {
-                        $log.info('Received: ', data1);
-                        let message = data1.message;
-                        if (message) {
-                            if (message.indexOf("exception") >= 0) {
-                                this.warningMessage = message;
-                            } else {
-                                this.warningMessage = this.vari[0][message];
-                            }
-                            angular.element('#warningMessNc').modal('show');
-                        } else {
-                            let params_C = {
-                                "ncLineList":   this.domain.ncData.nclines,
-                                "ncsn":         this.domain.ncData.ncRecord.ncsn,
-                                "businessUnit": this.userData.businessUnit,
-                                "loginId":      this.userData.loginId
-                            };
-                            return this.nonconformanceservice.saveNcDiscrepancy( params_C )
-                            .then( data2 => {
-                                if (data2.message) {
-                                    let warningMessage = this.vari[0][data2.message] ? this.vari[0][data2.message] : data2.message;
-                                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                } else {
-                                    this.$state.go('app.correctiveaction.caidentification', { casn: caRecord.casn, caReturnState: this.$state.current.name });
-                                }
-                            });
-                        }
-                    });
-            }
-        });
-    }
-
-    getCaTypeListGridConfigs() {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        let self = this;
-        gridConfig.columns = self.getCaTypeListGridColumns(self.vari[0]);
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'row'
-        };
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
-            superOnContentReady(e);
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
-            }
-        };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-        };
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-            e.component.selectRows(e.key, false);
-        };
-        return gridConfig;
-    }
-
-    getCaTypeListGridColumns(lang) {
-        let columns = [
-            {
-                "alignment": 'center',
-                "dataField": 'type',
-                "caption": lang.CA_TYPE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'typeDesc',
-                "caption": lang.CA_TYPE_DESCRIPTION
-            }
-        ];
-        return columns;
-    }
-
-    getCaLineItem(casn, currentNumber, businessUnit, processCode, defectLocation) {
-        let caLineItem =
-        {
-            "casn": casn,
-            "caLetter": this.getLetterFromNumber(currentNumber),
-            "discrepMtsn": 0,
-            "revisedBy": null,
-            "revisedDate": null,
-            "popupComplete": 'F',
-            "attachmentGrp": 0,
-            "caCategory": '',
-            "businessUnit": businessUnit,
-            "revision": 1,
-            "isTextRevised": 'F',
-            "processCode": processCode ? processCode : '',
-            "caLetterOrd": 0,
-            "isPopupRevised": 'F',
-            "isAttachmentRevised": 'F',
-            "eraImplemented": 'F',
-            "eraPerformedBy": '',
-            "dateEraComplete": null,
-            "eraMtsn": 0,
-            "eraAttachmentGrp": 0,
-            "isEraTextRevised": 'F',
-            "isEraAttachmentRevised": 'F',
-            "containImplemented": 'F',
-            "containPerformedBy": '',
-            "dateContainComplete": null,
-            "containMtsn": 0,
-            "containAttachmentGrp": 0,
-            "isContainTextRevised": 'F',
-            "isContainAttachmentRevised": 'F',
-            "d2ProblemDefined": 'F',
-            "dateContainmentDue": null, //Not sure how to handle this here
-            "isLetterDeleted": 'F',
-            "defectLocation": defectLocation ? defectLocation : '',
-            "riskCompleted": 'F',
-            "riskCompletedBy": '',
-            "dateRiskCompleted": null,
-            "riskMtsn": 0,
-            "riskAttachmentGrp": 0,
-            "isRiskTextRevised": 'F',
-            "isRiskAttachmentRevised": 'F',
-            "riskAssessmentLevel": ''
-        };
-        return caLineItem;
+            parentRecord : this.domain.ncData.ncRecord,     //Object from where you want to copy data to CA identification
+            parentLines : this.domain.ncData.nclines,       //Object(s) from where you want to copy data to CA Discrepancy
+            propertyMap : propertyMap,      //Map which map properties of two module
+            currentModule : 'NC',           //Module in which you are currently in
+            letterFieldName : 'ncLetter',    //Filed name of letter eg: ncLetter, chLetter
+            allowLetterSelect: true,     //If you want to create CA using multiple letter then true, else false
+            defaultLine: null     //allowLetterSelect is false than set the current line as default line
+        }
+        openLinkedCaCreationPrompt( this, params);
     }
 
 }

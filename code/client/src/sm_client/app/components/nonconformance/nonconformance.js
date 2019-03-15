@@ -1,4 +1,4 @@
-// LINT_TAG 7C7950ED771C0EBEBD72DDA34C5515D445BF575886A77FFBC69CA5E3C0E41998
+// LINT_TAG A4F52F253047869C53CBA5792512FA713FE8C9A07F43CB753B397322E2A0D20E
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -21,6 +21,7 @@ import template from './nonconformance.html!text';
 import controller from './nonconformanceState.controller';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import LoginIdFindForm from '../common/loginIdFindForm/loginIdFindForm';
+import LinkedCaCreationPrompt from '../common/linkedCaCreationPrompt/linkedCaCreationPrompt';
 
 let nonconformanceComponent = function () {
     return {
@@ -49,6 +50,7 @@ let nonconformance = angular.module( 'app.nonconformance', [
     'reassigneefindform',
     'infodrilldownform',
     'loginidfindform',
+    'linkedcacreationprompt',
     'attachmentBar'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

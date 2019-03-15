@@ -1,4 +1,4 @@
-// LINT_TAG D122F10B0BA76E25EAEECE20586F0D50B54F6F2B7464208EBE838304842DB1F8
+// LINT_TAG 43BD9F43C3BF742B3653184C80480D9F00240C29470EC046B474E79783800CA
 'use strict';
 import $log from 'hlog';
 
@@ -27,7 +27,7 @@ class AuditObjectiveCommentsListService
             {
                 alignment: 'center',
                 dataField: 'dateModified',
-                dataType: 'date',
+                dataType: 'datetime',
                 caption: lang.DATE_REVISED
             }, 
             {
