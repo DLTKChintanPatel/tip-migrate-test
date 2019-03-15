@@ -2,6 +2,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GDpmResultsDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
@@ -20,21 +21,26 @@ import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.StandardRemarkDAO;
 import com.tiptech.tipqadatamodel.dao.TestInspectDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperationCustomPopup;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GSerialAssignAudit;
 import com.tiptech.tipqadatamodel.domain.SnDevHistRpt;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
+import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.InternalCustSerialNumRelQueryResponseObj;
 import com.tiptech.tipqadatamodel.dto.InternalCustSerialNumRelQueryResultListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnRefDesignatorDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierSiteDTO;
+import com.tiptech.tipqadatamodel.dto.TraceElementQueryResponseObj;
 import com.tiptech.tipqadatamodel.dto.TraceElementStatusQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ViewDpmResultsQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ViewDpmResultsResponse;
@@ -46,6 +52,8 @@ import com.tiptech.tipqaservices.dto.ComponentPartFromBOMRequestDTO;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMResponseDTO;
 import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMRequestDTO;
 import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMResponseDTO;
+import com.tiptech.tipqaservices.dto.GetTraceStatusInternCustSnRelHistRequestDTO;
+import com.tiptech.tipqaservices.dto.GetTraceStatusInternCustSnRelHistResponseDTO;
 import com.tiptech.tipqaservices.dto.InternalCustSerialNumRelQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.InternalCustSerialNumRelUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -163,6 +171,9 @@ public class TestInspectService {
     
     @Autowired
     private DateUtils dateUtils;
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
     
     final static Logger logger = LogManager.getLogger(TestInspectService.class);  
     
@@ -500,7 +511,7 @@ public class TestInspectService {
         List<ViewDpmResultsResponse> viewDpmResultsList = new ArrayList<>();
         if(response != null && response.getViewDpmResultsList() != null){
             for ( ViewDpmResultsResponse record : response.getViewDpmResultsList() ) {
-                if ( !exportLicenseSvc.exportRestricted( record.getPartNumber(), record.getCountryCode(), Boolean.TRUE ) ) {
+                if ( !exportLicenseSvc.exportRestricted( record.getPartNumber(), "", Boolean.TRUE ) ) { // DDD: After talking to NJP, no need to pass record.getCountryCode()
                     viewDpmResultsList.add( record );
                 }
             }
@@ -618,6 +629,23 @@ public class TestInspectService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response = snProcDAO.getTraceElementStatusQueryResult(request.getSerialNumber(), request.getHeatCode(), request.getDateCode(), request.getLotCode(), request.getTraceCode(), request.getPartNumber(), request.getPartRevision(), request.getWorkOrder(), request.getLastOperation(), request.getStepOrder(), request.getSubStepOrder(), request.getInsp(), request.getManuf(), request.getOsp(), request.getNextOpStepOrder(), request.getNextOpSubStepOrder(), request.getPassOrFail(), request.getNextOperation(), request.getFactoryCode(), request.getLocationCode(), request.getOperator(), request.getWorkCenter(), request.getDateOfOperationFrom(), request.getDateOfOperationTo(), 
                 request.getEngineering(), request.getManufacturing(), request.getPhatom(), request.getPriority(), request.getWorkOrderStatus(), request.getProject(), request.getRouteTempUsed(), request.getRouteTempRev(), request.getPlanner(), request.getDateReleasedFrom(), request.getDateReleasedTo(), request.getDateCompSchedFrom(), request.getDateCompSchedTo(), request.getBusinessUnit(), businessUnitList);
+        if(response != null && response.getTraceElementStatusList() != null){
+            List<TraceElementQueryResponseObj> traceElementStatusListTemp = response.getTraceElementStatusList();
+            List<TraceElementQueryResponseObj> traceElementStatusList = new ArrayList<>();
+            for(TraceElementQueryResponseObj traceElementQueryResponseObj : traceElementStatusListTemp){
+                if(!exportLicenseSvc.exportRestricted(traceElementQueryResponseObj.getPartNumber(), "", Boolean.TRUE)){
+                    traceElementStatusList.add(traceElementQueryResponseObj);
+                }
+            }
+            response.setTraceElementStatusList(traceElementStatusList);
+        }
+        return response;
+    }
+    
+    public GetTraceStatusInternCustSnRelHistResponseDTO getSnTransCurrHistList(GetTraceStatusInternCustSnRelHistRequestDTO request) throws Exception{
+        GetTraceStatusInternCustSnRelHistResponseDTO response = new GetTraceStatusInternCustSnRelHistResponseDTO();
+        List<SnTransCurrAudit> listRecords = snProcDAO.getSnTransCurrHistory(request.getSnsn(), request.getBusinessUnit());
+        response.setSnTransCurrAuditList(listRecords);
         return response;
     }
     
@@ -668,8 +696,39 @@ public class TestInspectService {
     
     public InternalCustSerialNumRelQueryResultListResponseDTO getInternalCustSerialNumRelQueryResult(InternalCustSerialNumRelQueryRequestDTO request) throws Exception{
         InternalCustSerialNumRelQueryResultListResponseDTO response = null;
+        GBusinessUnit gBuObj = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        response = gSerialAssignDAO.getInternalCustSerialNumRelQueryResult(businessUnitList, request.getBusinessUnit(), request.getOperator(), request.getInternalSerialNumber(), request.getAssignRevision(), request.getPartNumber(), request.getEndUsePartModelNumber(), request.getWorkOrder(), request.getCustomerSerialNumber(), request.getSalesOrderNumber(), request.getDateOfOperationFrom(), request.getDateOfOperationTo(), request.getAssetIdentifier(), request.getAssetNumber(), request.getProject(), request.getContract(), request.getContractLine(), request.getCustomer(), request.getLastOperation(), request.getLocationCode());
+        response = gSerialAssignDAO.getInternalCustSerialNumRelQueryResult(businessUnitList, request.getBusinessUnit(), request.getOperator(), request.getInternalSerialNumber(), request.getAssignRevision(), request.getPartNumber(), request.getEndUsePartModelNumber(), request.getWorkOrder(), request.getCustomerSerialNumber(), request.getSalesOrderNumber(), request.getDateOfOperationFrom(), request.getDateOfOperationTo(), request.getAssetIdentifier(), request.getAssetNumber(), request.getProject(), request.getContract(), request.getContractLine(), request.getCustomer(), request.getLastOperation(), request.getLocationCode(), gBuObj.getActivateProjAccs(), userInfo.getLoginId());
+        if(response != null && response.getInternalCustSnRelList() != null){
+            List<InternalCustSerialNumRelQueryResponseObj> internalCustSnRelListTemp = response.getInternalCustSnRelList();
+            List<InternalCustSerialNumRelQueryResponseObj> internalCustSnRelList = new ArrayList<>();
+            for(InternalCustSerialNumRelQueryResponseObj internalCustSnRelObj : internalCustSnRelListTemp){
+                if(!exportLicenseSvc.exportRestricted(internalCustSnRelObj.getPartNumber(), "", Boolean.TRUE)){
+                    internalCustSnRelList.add(internalCustSnRelObj);
+                }
+            }
+            response.setInternalCustSnRelList(internalCustSnRelList);
+        }
+        return response;
+    }
+    
+    public GetTraceStatusInternCustSnRelHistResponseDTO getGSerialAssignHist(GetTraceStatusInternCustSnRelHistRequestDTO request) throws Exception{
+        GetTraceStatusInternCustSnRelHistResponseDTO response = new GetTraceStatusInternCustSnRelHistResponseDTO();
+        SnPwadmin pwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), SnPwadmin.class);
+        List<GSerialAssignAudit> listRecords = gSerialAssignDAO.getGSerialAssignHistory(request.getSerialnum(), request.getPartNumber(), request.getBusinessUnit());
+        if("T".equals(pwadmin.getAllowSecControlData())){
+            for(GSerialAssignAudit record : listRecords){
+                record.setProject("");
+                record.setContract("");
+                record.setContractLine(null);
+                record.setCustomerNumber("");
+                record.setLastOperation("");
+                record.setLocateCode("");
+                record.setCustSnMtsn(0L);
+                record.setCustSnAttachmentGrp(0L);
+            }
+        }
+        response.setgSerialAssignAuditList(listRecords);
         return response;
     }
     

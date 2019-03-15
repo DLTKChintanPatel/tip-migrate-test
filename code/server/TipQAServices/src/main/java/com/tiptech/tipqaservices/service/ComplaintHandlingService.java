@@ -1993,7 +1993,7 @@ public class ComplaintHandlingService {
                 chRecords.add(chRecord);
             } else if(!exportLicenseSvc.exportRestricted(chRecord.getPartNumber(), "", Boolean.TRUE)){
                 chRecords.add(chRecord);
-        }
+            }
         }
        
         logger.debug("queryList viewOnly: " + Long.toString(System.currentTimeMillis()));

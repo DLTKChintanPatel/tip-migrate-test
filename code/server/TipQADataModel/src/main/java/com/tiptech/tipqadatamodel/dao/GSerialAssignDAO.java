@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDT
 import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InternalCustSerialNumRelQueryResponseObj;
 import com.tiptech.tipqadatamodel.dto.InternalCustSerialNumRelQueryResultListResponseDTO;
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -29,6 +30,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
@@ -46,6 +48,9 @@ public class GSerialAssignDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private ProjectAccess projectAccess;
 
     final static Logger logger = LogManager.getLogger(GSerialAssignDAO.class);
 
@@ -358,7 +363,7 @@ public class GSerialAssignDAO {
     
     
     public InternalCustSerialNumRelQueryResultListResponseDTO getInternalCustSerialNumRelQueryResult(List<String> buList, String businessUnit, String operator, String internalSerialNumber, String assignRevision, String partNumber, String endUsePartModelNumber, 
-            String workOrder, String customerSerialNumber, String salesOrderNumber, Date dateOfOperationFrom, Date dateOfOperationTo, String assetIdentifier, String assetNumber, String project, String contract, Long contractLine, String customer, String lastOperation, String locationCode){
+            String workOrder, String customerSerialNumber, String salesOrderNumber, Date dateOfOperationFrom, Date dateOfOperationTo, String assetIdentifier, String assetNumber, String project, String contract, Long contractLine, String customer, String lastOperation, String locationCode, String checkProjectAccess, String loginId){
         InternalCustSerialNumRelQueryResultListResponseDTO response = new InternalCustSerialNumRelQueryResultListResponseDTO();
         StringBuilder sql = new StringBuilder( 2048 );
         sql.append( "SELECT G_SERIAL_ASSIGN.*,\n" +
@@ -502,12 +507,25 @@ public class GSerialAssignDAO {
             }
         }
         
+        if(!isNullorEmpty(project)){
+            if(project.contains("%") || project.contains("_")){
+                sql.append(" AND (G_SERIAL_ASSIGN.PROJECT  like :project) \n");
+            }
+            else{
+                sql.append(" AND (G_SERIAL_ASSIGN.PROJECT  = :project) \n");
+            }
+        }
+        
          if(!isNull(dateOfOperationFrom)){
             sql.append(" AND (G_SERIAL_ASSIGN.OPDATETIME >= :dateOfOperationFrom) \n");
         }
         if(!isNull(dateOfOperationTo)){
             sql.append(" AND (G_SERIAL_ASSIGN.OPDATETIME <= :dateOfOperationTo) \n");
         }
+        if("T".equals(checkProjectAccess)){
+            sql.append(" AND (").append(projectAccess.createProjectSQL("G_SERIAL_ASSIGN.PROJECT", loginId, businessUnit, true)).append(" )");
+        }
+
        
         sql.append(" AND (G_SERIAL_ASSIGN.BUSINESS_UNIT = :businessUnit) \n");
         Session session = sessionFactory.getCurrentSession();
@@ -565,6 +583,9 @@ public class GSerialAssignDAO {
         if(!isNullorEmpty(workOrder)){
             query.setParameter("workOrder", workOrder);
         }
+        if(!isNullorEmpty(project)){
+            query.setParameter("project", project);
+        }
         
         List<Object[]> qlist = query.list();
         List<InternalCustSerialNumRelQueryResponseObj> recordList = new ArrayList();
@@ -574,5 +595,16 @@ public class GSerialAssignDAO {
         }
         response.setInternalCustSnRelList(recordList);
         return response;
+    }
+    
+    public List<GSerialAssignAudit> getGSerialAssignHistory(String serialnum,String partNumber, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GSerialAssignAudit.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("serialnum", serialnum));
+        ca.add(Restrictions.eq("partNumber", partNumber));
+        ca.addOrder(Order.desc("revision"));
+        List<GSerialAssignAudit> records = ca.list();
+        return records;
     }
 }

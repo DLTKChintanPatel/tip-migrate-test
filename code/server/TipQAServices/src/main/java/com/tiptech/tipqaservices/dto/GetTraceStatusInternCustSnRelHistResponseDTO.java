@@ -1,0 +1,40 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.domain.GSerialAssignAudit;
+import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.util.List;
+
+/**
+ *
+ * @author Dhaivat
+ */
+public class GetTraceStatusInternCustSnRelHistResponseDTO extends BaseDTO{
+    private List<GSerialAssignAudit> gSerialAssignAuditList;
+    private List<SnTransCurrAudit> snTransCurrAuditList;
+
+    public List<GSerialAssignAudit> getgSerialAssignAuditList() {
+        return gSerialAssignAuditList;
+    }
+
+    public void setgSerialAssignAuditList(List<GSerialAssignAudit> gSerialAssignAuditList) {
+        this.gSerialAssignAuditList = gSerialAssignAuditList;
+    }
+
+    public List<SnTransCurrAudit> getSnTransCurrAuditList() {
+        return snTransCurrAuditList;
+    }
+
+    public void setSnTransCurrAuditList(List<SnTransCurrAudit> snTransCurrAuditList) {
+        this.snTransCurrAuditList = snTransCurrAuditList;
+    }
+
+
+    
+    
+}

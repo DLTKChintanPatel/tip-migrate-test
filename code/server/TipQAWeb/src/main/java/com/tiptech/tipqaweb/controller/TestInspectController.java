@@ -38,6 +38,8 @@ import com.tiptech.tipqaservices.service.TestInspectSaveService;
 import com.tiptech.tipqaservices.service.TestInspectService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.InternalCustSerialNumRelQueryResultListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetTraceStatusInternCustSnRelHistRequestDTO;
+import com.tiptech.tipqaservices.dto.GetTraceStatusInternCustSnRelHistResponseDTO;
 import com.tiptech.tipqaservices.dto.InternalCustSerialNumRelQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.InternalCustSerialNumRelUpdateRequestDTO;
 import org.apache.logging.log4j.LogManager;
@@ -346,6 +348,22 @@ public class TestInspectController {
         return response;
     }
     
+    @RequestMapping(value = "sn/getTraceElementStatusHistory", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetTraceStatusInternCustSnRelHistResponseDTO getTraceElementStatusHistoryList(@RequestBody GetTraceStatusInternCustSnRelHistRequestDTO request) {
+        GetTraceStatusInternCustSnRelHistResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = testInspectService.getSnTransCurrHistList(request);
+            }
+        } catch (Exception e) {
+            response = new GetTraceStatusInternCustSnRelHistResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "sn/getInternalCustSerialNumRelQueryResultList", method = RequestMethod.PUT)
     public @ResponseBody
     InternalCustSerialNumRelQueryResultListResponseDTO getInternalCustSerialNumRelQueryResultList(@RequestBody InternalCustSerialNumRelQueryRequestDTO request) {
@@ -372,6 +390,22 @@ public class TestInspectController {
             }
         } catch (Exception e) {
             response = new InternalCustSerialNumRelUpdateRequestDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sn/getGSerialAssignHistList", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetTraceStatusInternCustSnRelHistResponseDTO getGSerialAssignHistList(@RequestBody GetTraceStatusInternCustSnRelHistRequestDTO request) {
+        GetTraceStatusInternCustSnRelHistResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = testInspectService.getGSerialAssignHist(request);
+            }
+        } catch (Exception e) {
+            response = new GetTraceStatusInternCustSnRelHistResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

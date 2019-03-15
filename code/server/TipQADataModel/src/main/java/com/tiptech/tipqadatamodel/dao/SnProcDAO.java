@@ -1542,5 +1542,14 @@ public class SnProcDAO extends BaseDAO {
         }
     }
 
+    public List<SnTransCurrAudit> getSnTransCurrHistory(long snsn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(SnTransCurrAudit.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("snsn", snsn));
+        ca.addOrder(Order.desc("revision"));
+        List<SnTransCurrAudit> records = ca.list();
+        return records;
+    }
     
 }
