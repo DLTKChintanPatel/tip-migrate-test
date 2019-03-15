@@ -8907,6 +8907,7 @@ FIELD_NAME = Field Name
 IMPORT_DATA = Import Data
 NEW_BUSINESS_UNIT = New Business Unit
 FILE_LOCATION = File Location
+STARTING_TABLE_NAME = Starting Table Name - leave blank to start from the beginning.
 DUPLICATE_CH_TYPE_TO_CA_TYPE_REL = A duplicate CH Type to CA Type Relationship already exists in the database. Please re-enter.
 DM_ESCALATION_QUERY_TYPE_CODE = DM Type Code
 FIND_FORM_DM_TYPE_CODE = DM Type Code

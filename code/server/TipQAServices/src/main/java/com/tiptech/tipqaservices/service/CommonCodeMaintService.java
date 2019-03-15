@@ -4809,9 +4809,23 @@ public class CommonCodeMaintService {
                     logger.debug( "Starting Clone Data Export. " );
                     List<String> tableList = tablesNameDAO.getAllTablesName(request.getFieldName());
                     logger.debug( tableList.size() + " tables found to process. " );
+                    boolean isOkToProcess = false;
+                    String startingTableName = request.getStartingTableName();
+                    if (startingTableName == null) {
+                        isOkToProcess = true;                        
+                    }
                     for (String tableName : tableList) {
-                        logger.debug( "Processing table: " + tableName );
-                        tablesNameDAO.generateCsvFile(tableName, request.getFieldName(), request.getFieldValue());
+                        if (!isOkToProcess) {
+                            if (tableName.equals(startingTableName)) {
+                                isOkToProcess = true;
+                            } else {
+                                logger.debug( "Skipping Table. Table: " + tableName + " comes before the requested starting table: " + startingTableName);                                
+                            }
+                        }
+                        if (isOkToProcess) {
+                            logger.debug( "Processing table: " + tableName );
+                            tablesNameDAO.generateCsvFile(tableName, request.getFieldName(), request.getFieldValue());
+                        }
                     }
                     logger.debug( "Clone Data Export Completed. " );
                 } catch (Exception e) {

@@ -15,6 +15,7 @@ public class CloneDataRequestDTO extends BaseDTO {
     private String fieldName;
     private String fieldValue;
     private String fileLocation;
+    private String startingTableName;
 
     public String getConnectionName() {
         return connectionName;
@@ -47,6 +48,13 @@ public class CloneDataRequestDTO extends BaseDTO {
     public void setFileLocation(String fileLocation) {
         this.fileLocation = fileLocation;
     }
-    
-       
+
+    public String getStartingTableName() {
+        return startingTableName;
+    }
+
+    public void setStartingTableName(String startingTableName) {
+        this.startingTableName = startingTableName;
+    }
+           
 }
