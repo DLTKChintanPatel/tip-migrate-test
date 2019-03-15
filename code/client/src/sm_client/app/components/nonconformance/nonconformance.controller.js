@@ -1,4 +1,4 @@
-// LINT_TAG DB84F1EE537F8E3D0C30D85AE3F81E2C555C557956579253B86E694D78B79328
+// LINT_TAG 20E7052A0A234E0E709ADC65B7EDC56E707427F0687F3F70241CA86014E5755D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -142,37 +142,41 @@ class NonconformanceController extends ComponentController {
     }
 
     getPwadmin() {
-        let params = {
-            "loginId": this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
-        };
-
-        this.dataService.getNcPwAdmin(params)
-            .then(data => {
-                $log.info('get pwadmin: ', data);
-                if (data.data.message) {
-                    this.$state.go('error', { "data": data.data.message });
-                } else {
-                    this.domain.setPwadmin(data.data.ncPwAdmin);
-                    this.getCAPwadmin();
-                }
-            });
+        if(this.objectIsEmpty(this.domain.getPwadmin())) {
+            let params = {
+                "loginId": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+    
+            this.dataService.getNcPwAdmin(params)
+                .then(data => {
+                    $log.info('get pwadmin: ', data);
+                    if (data.data.message) {
+                        this.$state.go('error', { "data": data.data.message });
+                    } else {
+                        this.domain.setPwadmin(data.data.ncPwAdmin);
+                        this.getCAPwadmin();
+                    }
+                });
+        }
     }
 
     getCAPwadmin() {
-        let params = {
-            "loginId": this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.dataService.getCaPwAdmin(params).then(data => {
-            $log.info('get pwadmin: ', data.data);
-            if (data.data.message) {
-                let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.domain.caPwadmin = data.data.caPwadmin;
-            }
-        });
+        if(this.objectIsEmpty(this.domain.caPwadmin)) {
+            let params = {
+                "loginId": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getCaPwAdmin(params).then(data => {
+                $log.info('get pwadmin: ', data.data);
+                if (data.data.message) {
+                    let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.caPwadmin = data.data.caPwadmin;
+                }
+            });
+        }
     }
 
     getPaddedSn(ncsn) {
@@ -2011,8 +2015,8 @@ class NonconformanceController extends ComponentController {
                 }
             }
         }
-
-        if (this.ncRecord && this.ncRecord.ncsn) {
+        //No need to call if there are no custom elements in screen
+        if (this.ncRecord && this.ncRecord.ncsn && elementIdList.length > 0) {
             let params = {
                 "elementId": elementIdList,
                 "ncsn": this.ncRecord.ncsn,
