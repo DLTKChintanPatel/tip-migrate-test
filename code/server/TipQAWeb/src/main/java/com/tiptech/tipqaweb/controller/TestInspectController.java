@@ -37,6 +37,9 @@ import com.tiptech.tipqaservices.service.SupplierService;
 import com.tiptech.tipqaservices.service.TestInspectSaveService;
 import com.tiptech.tipqaservices.service.TestInspectService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.InternalCustSerialNumRelQueryResultListResponseDTO;
+import com.tiptech.tipqaservices.dto.InternalCustSerialNumRelQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.InternalCustSerialNumRelUpdateRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -316,7 +319,9 @@ public class TestInspectController {
     TraceElementStatusQueryResponseDTO getTraceElementStatusQueryResult(@RequestBody TraceElementStatusQueryRequestDTO request) {
         TraceElementStatusQueryResponseDTO response = null;
         try {
-            response = testInspectService.getTraceElementStatusQueryResult(request);
+            if (request != null && request.validate()) {
+                response = testInspectService.getTraceElementStatusQueryResult(request);
+            }
         } catch (Exception e) {
             response = new TraceElementStatusQueryResponseDTO();
             logger.error(e.getMessage(), e);
@@ -330,9 +335,43 @@ public class TestInspectController {
     TraceElementStatusUpdateDeleteRequestDTO updateDelTraceElementStatus(@RequestBody TraceElementStatusUpdateDeleteRequestDTO request) {
         TraceElementStatusUpdateDeleteRequestDTO response = null;
         try {
-            response = testInspectService.updateDelTraceElementStatusRecord(request);
+            if (request != null && request.validate()) {
+                response = testInspectService.updateDelTraceElementStatusRecord(request);
+            }
         } catch (Exception e) {
             response = new TraceElementStatusUpdateDeleteRequestDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sn/getInternalCustSerialNumRelQueryResultList", method = RequestMethod.PUT)
+    public @ResponseBody
+    InternalCustSerialNumRelQueryResultListResponseDTO getInternalCustSerialNumRelQueryResultList(@RequestBody InternalCustSerialNumRelQueryRequestDTO request) {
+        InternalCustSerialNumRelQueryResultListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = testInspectService.getInternalCustSerialNumRelQueryResult(request);
+            }
+        } catch (Exception e) {
+            response = new InternalCustSerialNumRelQueryResultListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sn/updateInternalCustSerialNumRel", method = RequestMethod.PUT)
+    public @ResponseBody
+    InternalCustSerialNumRelUpdateRequestDTO updateInternalCustSerialNumRel(@RequestBody InternalCustSerialNumRelUpdateRequestDTO request) {
+        InternalCustSerialNumRelUpdateRequestDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = testInspectService.updateGSerialAssignRecord(request);
+            }
+        } catch (Exception e) {
+            response = new InternalCustSerialNumRelUpdateRequestDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

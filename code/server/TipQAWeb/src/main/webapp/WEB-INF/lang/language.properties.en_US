@@ -9717,3 +9717,4 @@ PLEASE_ENTER_VALID_DM_TYPE = Please enter valid DM Type value. The DMType has to
 PLEASE_SELECT_TASK_CODES = Please select task codes
 GT_STATUS_USAGE_MODE_PREVENTED = GT Status Usage Mode Prevented
 RELEASED = Released
+G_SERIAL_ASSIGN_REC_NOT_FOUND = Record not found in the database.
