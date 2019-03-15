@@ -72,6 +72,14 @@
                             <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.organizationName">
                         </div>
                     </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-7 col-md-7 text-right">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ENABLE_TRANSACTION_LOGGING}}">{{vm.vari[0].ENABLE_TRANSACTION_LOGGING}}</label>
+                        </div>
+                        <div class="col-sm-5 col-md-5" style="padding-left: 0;">
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="null || '' || 'F'" ng-disabled="vm.domain.viewOnly" ng-click="vm.transactionLogWarning()" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.enableTransactionLogging">
+                        </div>
+                    </div>
                 </fieldset>
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INACTIVE_USERS}}">{{vm.vari[0].INACTIVE_USERS}}</legend>

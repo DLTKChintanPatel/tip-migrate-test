@@ -1,3 +1,4 @@
+// LINT_TAG 947A08040DC575A1D471FB2B40D0E48B4A87F22C00D3EDE5F52A1446DD242257
 ﻿'use strict';
 
 class GSetup {
@@ -47,6 +48,7 @@ class GSetup {
         this.serialNum = null;
         this.usePasswds = null;
         this.usePwTimeout = null;
+        this.enableTransactionLogging = null;
     }
 }
 

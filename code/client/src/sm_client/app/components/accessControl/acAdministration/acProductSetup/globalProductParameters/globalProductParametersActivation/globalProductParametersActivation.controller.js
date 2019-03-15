@@ -1,4 +1,4 @@
-// LINT_TAG 5C2905802F5A34989730EE0D9A29F527C7199A1C01BE71C938C353D82A478163
+// LINT_TAG 5EA3619510552364D8935C167FE72BC6C829851541BFD88E2789A8D88BE289A
 'use strict';
 //import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
@@ -69,6 +69,13 @@ class globalProductParametersActivationController extends globalProductParameter
         if(selectedRowsData && selectedRowsData.length > 0){
             this.domain.currentSelectedRecord.restrictAccessId = selectedRowsData[0].loginId
             this.domain.recordIsEdited();
+        }
+    }
+
+    transactionLogWarning() {
+        if (this.domain.currentSelectedRecord.enableTransactionLogging == 'T') {
+            this.warningMessage = this.vari[0].ENABLE_TRANSACTION_LOG_WARNING_MESSAGE;
+            angular.element('#globalActivationWarningModal').modal('show');
         }
     }
 
