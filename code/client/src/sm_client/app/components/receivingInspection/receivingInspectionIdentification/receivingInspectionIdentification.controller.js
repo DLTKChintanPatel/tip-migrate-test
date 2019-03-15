@@ -1,4 +1,4 @@
-// LINT_TAG 36AD790040BFDF2DBF2A20B46EA88371AB745608F5BD0633EA4F4FC1BED72BC6
+// LINT_TAG 3A9C2C3432E62B47200228535EC3ACCC5AE6828A58FC82E6E24F707DEA5021EA
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -1805,7 +1805,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "supplier": this.domain.modifiedRiIdentRec.riRecord.supplier
             };
             this.dataService.getSupplierName(params).then(data => {
-                this.domain.modifiedRiIdentRec.riRecord.siteCodeList = data.data.siteCodeList;
+                this.domain.modifiedRiIdentRec.riRecord.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
                 if (this.domain.modifiedRiIdentRec.riRecord.siteCodeList && this.domain.modifiedRiIdentRec.riRecord.siteCode && this.domain.modifiedRiIdentRec.riRecord.siteCodeList.indexOf(this.domain.modifiedRiIdentRec.riRecord.siteCode) < 0) {
                     this.domain.modifiedRiIdentRec.riRecord.siteCode = "";
                 }

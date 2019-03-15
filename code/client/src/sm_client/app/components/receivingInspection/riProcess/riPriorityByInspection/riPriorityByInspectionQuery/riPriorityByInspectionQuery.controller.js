@@ -1,4 +1,4 @@
-// LINT_TAG 6AE3608B88DE42474029040E9C3586C68F6F6DEB904FD1A1AA1F833F10C3EF56
+// LINT_TAG FEB9355A49B160D49594FE9414486A6FB4A10CA44B73BF095263320570AD30D3
 'use strict';
 import $log from 'hlog';
 import RiPriorityByInspectionController from './../riPriorityByInspection.controller';
@@ -84,16 +84,32 @@ class RiPriorityByInspectionQueryController extends RiPriorityByInspectionContro
 
     updateSiteCode () {
         this.siteCodes = [''];
-        console.log(`supplierSiteCodeMap: ${JSON.stringify(this.userData.supplierSiteCodeMap)}`)
-        for(let supplier in this.userData.supplierSiteCodeMap) {
-            for(let siteCode of this.userData.supplierSiteCodeMap[supplier]) {
-                if(!this.siteCodes.includes(siteCode)) {
-                    this.siteCodes.push(siteCode);
-                }
+        if(this.userData.restrictSupplier) {
+            let supplier = this.domain.query.supplier;
+            for (var i in this.userData.supplierSiteCodeMap[supplier]) {
+                this.siteCodes.push(this.userData.supplierSiteCodeMap[supplier][i]);
+            }
+            if (this.siteCodes && this.domain.query.siteCode && this.siteCodes.indexOf(this.domain.query.siteCode) < 0) {
+                this.domain.query.siteCode = "";
             }
         }
-        if(this.siteCodes.indexOf(this.domain.query.siteCode) < 0) {
-            this.domain.query.siteCode = '';
+        else{
+            this.validateSupplierAndGetSiteCodes()
+        }
+    }
+
+    validateSupplierAndGetSiteCodes(){
+        if(this.domain.query && this.domain.query.supplier){
+            let params ={
+                businessUnit: this.userData.businessUnit,
+                supplier: this.domain.query.supplier
+            }
+            this.dataService.getSupplierName(params).then(data => {
+                this.siteCodes = data.data.siteCodeList ? data.data.siteCodeList : [];
+                if (this.siteCodes && this.domain.query.siteCode && this.siteCodes.indexOf(this.domain.query.siteCode) < 0) {
+                    this.domain.query.siteCode = "";
+                }
+            });
         }
     }
 

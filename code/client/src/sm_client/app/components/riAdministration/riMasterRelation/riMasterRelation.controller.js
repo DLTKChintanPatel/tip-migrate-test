@@ -1,4 +1,4 @@
-// LINT_TAG F416912E3A8F87964A5AF523B8753439E6133B5E4B3407CC02C371F8899EE84
+// LINT_TAG 4DC6A92911FAF8F9D90A8667029CD69DB26C6E039ED2B60B195A6EA4FBBBE1FB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -360,7 +360,7 @@ class RiMasterRelationController extends ComponentController {
                     angular.element( "#riMasterRelationParentWarningModal" ).modal( "show" );
                 }
                 else{
-                    this.domain.siteCodeArray = data.data.siteCodeList;
+                    this.domain.siteCodeArray = data.data.siteCodeList ? data.data.siteCodeList : [];
                 }
 
             });

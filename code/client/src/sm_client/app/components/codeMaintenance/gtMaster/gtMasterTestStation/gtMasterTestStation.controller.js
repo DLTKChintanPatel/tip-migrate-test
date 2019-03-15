@@ -1,4 +1,4 @@
-// LINT_TAG 4C770F7ECAF0537B3630231F6785D97C29262E87B37E8E03DE5D5F0460E4AE1E
+// LINT_TAG CE8F3838853A99F421B21794922342F405C109DEA64F195C1A3DF03ADD1247BE
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller'
@@ -20,6 +20,7 @@ class GTMasterTestStationController extends GTMasterController {
         this.domain = gtmasterdomain;
         this.oldRecord = {};
         this.gridDataCopyBeforeInserting = [];
+        this.relationDataEdited = false;
 
         this.gridTestStationListContainer = this.enums.GT_MASTER_TEST_LIST_GRID_CONTAINER;
         this.gridTestStationListGenericName = this.enums.GT_MASTER_TEST_LIST_GENERIC_NAME;
@@ -67,6 +68,7 @@ class GTMasterTestStationController extends GTMasterController {
                 if(this.gtMasterTestStationListGridData && this.gtMasterTestStationListGridData.length > 0){
                     this.useAsTestStation = true;
                     this.isUseAsTestStation = true;
+                    this.relationDataEdited = false;
                 }
             }
         })
@@ -110,18 +112,22 @@ class GTMasterTestStationController extends GTMasterController {
 
     deleteTestStation() {
         let params = {
+            "gtTstStationRequestList": [],
+            "toolNum": this.domain.currentSelectedRecord.toolNum
+        };
+        let gtTstStationRequest = {
             "gtMasterPk": this.currentTestStationSelectedRecord.gtMasterPk,
             "toolNum": this.domain.currentSelectedRecord.toolNum,
+            "subToolNum": this.currentTestStationSelectedRecord.subToolNum,
             "businessUnit": this.currentTestStationSelectedRecord.businessUnit,
             "isDeleted": true
-
         };
+        params.gtTstStationRequestList.push(gtTstStationRequest);
         this.dataService.saveAndUpdateGtTstStation(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMessGTTestStation').modal('show');
-            } else {
-                                    
+            } else {                        
                 this.domain.testStationData = data.data.gtTstStationList;
                 this.gtMasterTestStationListGridData = this.domain.testStationData ? this.domain.testStationData : [];
                 this.currentTestStationSelectedRecord = this.gtMasterTestStationListGridData[0] ? this.gtMasterTestStationListGridData[0] : {};
@@ -155,6 +161,10 @@ class GTMasterTestStationController extends GTMasterController {
         };
 
         for (var i = 0; i < data.length; i++) {
+            if (this.multiSelectProgramFindForm) {
+                data[i].subToolNum = angular.copy(data[i].toolNum);
+                data[i].isNew = true;
+            }
             if(data[i].subToolNum){
                 var exists = false;
                 for (var j = 0; j < this.gtMasterTestStationListGridData.length; j++) {
@@ -187,7 +197,7 @@ class GTMasterTestStationController extends GTMasterController {
                     this.warningMessage = this.vari[0].DUPLICATE_SUB_TOOL_NUM_EXIST;
                     angular.element('#gtMastertestStationWarningModal').modal('show');
                     if (data[i].gtMasterPk == 0) {
-                        this.setParamOnError();
+                        //this.setParamOnError();
     
                     } else {
                         this.multiSelectProgramFindForm = false;
@@ -197,7 +207,7 @@ class GTMasterTestStationController extends GTMasterController {
                 var exists = true;
                 this.warningMessage = this.vari[0].ENTER_VALID_SUB_TOOL_NUMBER;
                 angular.element('#gtMastertestStationWarningModal').modal('show');
-                this.setParamOnError();
+                //this.setParamOnError();
             }
         }
         if (!exists) {

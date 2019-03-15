@@ -1,4 +1,4 @@
-// LINT_TAG 2D25025261A38D91CAB37943966D4E85F7F1ABEFA04F7A432F5BBC03B22C6649
+// LINT_TAG 7B9E245860D1CD6B1DF421D09B6C9B010D881D9E7C4E32FFAF6946B1C0E7D3ED
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1710,10 +1710,10 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible": true,
+                                        "isVisible": true, //TODO - Need to create menu item access
                                         "name": lang.WORK_ORDER_TRAVELER,
                                         "url": "app.workordertraveller",
-                                        "accessType": this.userData.menuAccessMap.SFEfrmGSerialAssignments822 ? this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.SFEfrmGSerialAssignments822 ? this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType : "N" //TODO - Need to create menu item access
                                     }
                                 ]
                             }
@@ -2919,7 +2919,7 @@ class AppController extends ComponentController {
                                     //     "accessType": this.userData.menuAccessMap["CAfrmCaLetter416"] ? this.userData.menuAccessMap["CAfrmCaLetter416"].accessType : "N"
                                     // },
                                     {
-                                        "isVisible": true,
+                                        "isVisible": this.userCanViewPage('CAfrmCaLetter416'),
                                         "name": lang.CA_LETTER,
                                         "url": "app.caletter",
                                         "accessType": this.userData.menuAccessMap.CAfrmCaLetter416 ? this.userData.menuAccessMap.CAfrmCaLetter416.accessType : "N"
@@ -3273,8 +3273,8 @@ class AppController extends ComponentController {
                             "li": [{
                                 "name": lang.CLONE_DATA,
                                 "url": "app.accesscontrol.clonedata.exportdata",
-                                "isVisible": this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T",
-                                "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N"
+                                "isVisible": this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T", //TODO - Need to create menu item access
+                                "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N"    //TODO - Need to create menu item access
                             },{
                                 "name": lang.RECORD_LOCK,
                                 "url": "app.codemaintenance.recordlock.recordlockquery",
@@ -3289,8 +3289,8 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.TRANSACTION_LOG,
                                 "url": "app.accesscontrol.transactionlog.transactionlogquery",
-                                "isVisible": true,
-                                "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N"
+                                "isVisible": true, //TODO - Need to create menu item access
+                                "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N" //TODO - Need to create menu item access
                             },
                             {
                                 "name": lang.MASS_DOCUMENT_REASSIGNMENT,
