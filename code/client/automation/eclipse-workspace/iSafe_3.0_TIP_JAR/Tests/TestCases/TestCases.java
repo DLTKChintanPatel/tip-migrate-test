@@ -5640,15 +5640,15 @@ public class TestCases {
 	public void SM_REQN_1653(Method method) {
 
 		TestStart(method.getName());
-		SM_REQN_1653 sM_REQN_1654 = new SM_REQN_1653(obj);
+		SM_REQN_1653 sM_REQN_1653 = new SM_REQN_1653(obj);
 		
-		for (int i = 0; i < sM_REQN_1654.iterationCount.size(); i++) {
-			sM_REQN_1654.dataRowNo = Integer.parseInt(sM_REQN_1654.iterationCount.get(i).toString());
-			sM_REQN_1654.testStepInfo(
+		for (int i = 0; i < sM_REQN_1653.iterationCount.size(); i++) {
+			sM_REQN_1653.dataRowNo = Integer.parseInt(sM_REQN_1653.iterationCount.get(i).toString());
+			sM_REQN_1653.testStepInfo(
 					"################################DataSet: " + (i + 1) + "################################");
-			sM_REQN_1654.sM_REQN_1653();
+			sM_REQN_1653.sM_REQN_1653();
 		}
-		obj.testFailure = sM_REQN_1654.testFailure;
+		obj.testFailure = sM_REQN_1653.testFailure;
 		//SM.logout();
 		TestEnd();
 	}
