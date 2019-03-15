@@ -18,7 +18,8 @@
                 <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.findDmTypeCodes()"
                         ng-disabled="vm.allowCreate()">{{vm.vari[0].CREATE_DM}}</button>
-                    <!-- <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="">{{vm.vari[0].REASSIGN}}</button> -->
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.toggleReassign()" 
+                        ng-disabled="vm.allowReassign()">{{vm.vari[0].REASSIGN}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" 
                         ng-disabled="vm.allowReverse()" ng-click="vm.toggleReverseDm()">{{vm.vari[0].REVERSE}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].OBOSOLETE}}"
@@ -53,7 +54,7 @@
         <div class="row margin-btn-rows">
             <div class="col-md-4 col-sm-4 has-feedback">
                 <label>{{ vm.vari[0].ASSIGNED_TO}}</label>
-                <input type="text" ng-model="vm.domain.dmData.dmRecord.whoModified" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable"
+                <input type="text" ng-model="vm.domain.dmData.dmRecord.whoResp" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable"
                     capitalize="true"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openCustomerFindForm()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i
                         class="fa fa-ellipsis-v"></i></span>
@@ -474,7 +475,6 @@
     </div>
 </div>
 
-
 <!-- Reverse Comments Modal -->
 <div class="modal fade" id="reverseCommentsModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 50px;">
@@ -487,16 +487,76 @@
                     <div class="col-md-12 col-sm-12">
                         <div ng-if="vm.errorMessageShow" style="color: red"><span>{{ vm.vari[0].PLEASE_ENTER_REVERSE_COMMENTS }}</span></div>
                         <div class="row">
-                            <div id="documentReverseComments" contenteditable="true" class="form-control input-md"
-                                style="overflow:auto;resize:both;height:400px" ng-model="vm.documentReverseCommentModel"></div>
+                            <div class="col-md-12">
+                                <div id="documentReverseComments" contenteditable="true" class="form-control input-md"
+                                    style="overflow:auto;resize:both;height:400px" ng-model="vm.documentReverseCommentModel"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.reverseRestore()">{{vm.vari[0].RESTORE}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-default" ng-click="vm.reverseCommentsClick()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-default" ng-click="vm.reverseRestore()">{{vm.vari[0].RESTORE}}</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.reverseCommentsClick()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reassign Comments Modal -->
+<div class="modal fade" id="reassignCommentsModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 50px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].DOCUMENT_REASSIGNMENTS}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <label>{{ vm.vari[0].ASSIGNEE_LOGINID_APPR_GRP }}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-12">
+                        <input type="text" ng-model="vm.reassign.loginId" class="form-control">
+                        <span ng-click="vm.assigneeLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div ng-if='vm.pwAdmin.allowReassignEmailCc == "T"'>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label>{{ vm.vari[0].EMAIL_LOGIN }}</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 col-sm-12">
+                            <input type="text" ng-model="vm.reassign.emailId" class="form-control">
+                            <span ng-click="vm.emailIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div ng-if="vm.promptForCommentsReassign">
+                    <div class="row">
+                        <div class="col-md-12 col-sm-12">
+                            <div ng-if="vm.errorMessageShow" style="color: red"><span>{{ vm.vari[0].PLEASE_ENTER_REASSIGN_COMMENTS }}</span></div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div id="documentReassignComments" contenteditable="true" class="form-control input-md"
+                                        style="overflow:auto;resize:both;height:400px" ng-model="vm.documentReassignCommentModel"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-click="vm.reassignRestore()">{{vm.vari[0].RESTORE}}</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.reassignCommentsClick()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
