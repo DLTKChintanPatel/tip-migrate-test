@@ -1,4 +1,4 @@
-// LINT_TAG FB4B42E8AD1D792F8C6CC8EC3749A0C60CECE29ABBBBE0A0C111547CB8FC8CF4
+// LINT_TAG AC89A73B4336D855C9E840C488A45B21A9C2DDF24FDAB3167A8FA4E00924230
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4096,7 +4096,7 @@ public class CommonCodeMaintService {
 
                 //     gtMasterDAO.saveOrUpdate(gtMaster, req.isIsNew());
             } else if(req.isIsDeleted()){
-                gtTstStationDAO.deleteDtTstStation(req.getBusinessUnit(), toolNum);
+                gtTstStationDAO.deleteDtTstStation(req.getBusinessUnit(), req.getSubToolNum());
             }else {
 
                 gtTstStation.setToolNum(toolNum);
@@ -4809,9 +4809,23 @@ public class CommonCodeMaintService {
                     logger.debug( "Starting Clone Data Export. " );
                     List<String> tableList = tablesNameDAO.getAllTablesName(request.getFieldName());
                     logger.debug( tableList.size() + " tables found to process. " );
+                    boolean isOkToProcess = false;
+                    String startingTableName = request.getStartingTableName();
+                    if (startingTableName == null) {
+                        isOkToProcess = true;                        
+                    }
                     for (String tableName : tableList) {
-                        logger.debug( "Processing table: " + tableName );
-                        tablesNameDAO.generateCsvFile(tableName, request.getFieldName(), request.getFieldValue());
+                        if (!isOkToProcess) {
+                            if (tableName.equals(startingTableName)) {
+                                isOkToProcess = true;
+                            } else {
+                                logger.debug( "Skipping Table. Table: " + tableName + " comes before the requested starting table: " + startingTableName);                                
+                            }
+                        }
+                        if (isOkToProcess) {
+                            logger.debug( "Processing table: " + tableName );
+                            tablesNameDAO.generateCsvFile(tableName, request.getFieldName(), request.getFieldValue());
+                        }
                     }
                     logger.debug( "Clone Data Export Completed. " );
                 } catch (Exception e) {

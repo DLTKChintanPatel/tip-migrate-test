@@ -1,4 +1,4 @@
-// LINT_TAG 228034FDBA00838795AAC2B4B6B526BA75BC1CBF1BACB2081491D1804F161420
+// LINT_TAG E3B93872FA3CC9040DECA4C07CEA0A2842F8FE3B6BBBD7C856D8EF4C4A5C76BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2046,59 +2046,58 @@ public class AuditService {
         
         List<String> buList = businessUnitService.getAmListOfCBUAndMBU();
         
-        try(Session session = sessionFactory.getCurrentSession()) {
+        Session session = sessionFactory.getCurrentSession();
         
-            AmObjComments rec = null;
-            boolean isNew = false;
-            if (req.getAmObjCommentsPk() > 0) {
-                // get existing record
-                rec = auditDAO.getObjectiveComment(session, req.getAmObjCommentsPk());
-                if(rec == null) {
-                    response.setMessage("RECORD_NOT_FOUND");
-                    return response;
-                }
-                if(!req.getShortDesc().equals(rec.getShortDesc())) {
-                    List<AmObjComments> existList = auditDAO.getObjectiveComments(session, req.getShortDesc(), buList, null);
-                    if(!existList.isEmpty()) {
-                        response.setMessage("DUP_AUDIT_OBJECTIVE_DESCRIPTION");
-                        return response;
-                    }
-                }
-                rec.setrStatus(req.getrStatus());
-            } else {
-                // new record
+        AmObjComments rec = null;
+        boolean isNew = false;
+        if (req.getAmObjCommentsPk() > 0) {
+            // get existing record
+            rec = auditDAO.getObjectiveComment(session, req.getAmObjCommentsPk());
+            if(rec == null) {
+                response.setMessage("RECORD_NOT_FOUND");
+                return response;
+            }
+            if(!req.getShortDesc().equals(rec.getShortDesc())) {
                 List<AmObjComments> existList = auditDAO.getObjectiveComments(session, req.getShortDesc(), buList, null);
                 if(!existList.isEmpty()) {
                     response.setMessage("DUP_AUDIT_OBJECTIVE_DESCRIPTION");
                     return response;
                 }
-                rec = new AmObjComments();
-                isNew = true;
-                rec.setBusinessUnit(userInfo.getBusinessUnit());
-                rec.setrStatus("A");
             }
-            
-            if(req.isCommentChanged()) {
-                long newMtsn = memosDAO.updateMemo(session, "AM", req.getMemoText(), rec.getBusinessUnit(), req.getObjCommentMtsn());
-                rec.setObjCommentMtsn(newMtsn);
+            rec.setrStatus(req.getrStatus());
+        } else {
+            // new record
+            List<AmObjComments> existList = auditDAO.getObjectiveComments(session, req.getShortDesc(), buList, null);
+            if(!existList.isEmpty()) {
+                response.setMessage("DUP_AUDIT_OBJECTIVE_DESCRIPTION");
+                return response;
             }
-            
-            rec.setShortDesc(req.getShortDesc());
-            rec.setWhoModified(userInfo.getLoginId());
-            Date now = utilDAO.getDBCurrentDate(session);
-            rec.setDateModified(now);
-            
-            auditDAO.saveObjectiveComment(session, rec, isNew);
-            
-            response.setObjectiveComment(rec);
-            response.setSuccess(true);
-            
-            return response;
-            
-        } catch(Throwable e) {
-            logger.error(e.getMessage(), e);
-            throw e;
+            rec = new AmObjComments();
+            isNew = true;
+            rec.setBusinessUnit(userInfo.getBusinessUnit());
+            rec.setrStatus("A");
         }
+
+        if(req.isCommentChanged()) {
+            long curMtsn = 0;
+            if(rec.getObjCommentMtsn() != null) {
+                curMtsn = rec.getObjCommentMtsn();
+            }
+            long newMtsn = memosDAO.updateMemo(session, "AM", req.getMemoText(), rec.getBusinessUnit(), curMtsn);
+            rec.setObjCommentMtsn(newMtsn);
+        }
+
+        rec.setShortDesc(req.getShortDesc());
+        rec.setWhoModified(userInfo.getLoginId());
+        Date now = utilDAO.getDBCurrentDate(session);
+        rec.setDateModified(now);
+
+        auditDAO.saveObjectiveComment(session, rec, isNew);
+
+        response.setObjectiveComment(rec);
+        response.setSuccess(true);
+
+        return response;
     }
     
     public AmAuditToPartNumberSaveOrDeleteRequestDTO saveAmAuditToPartNumber(AmAuditToPartNumberSaveOrDeleteRequestDTO request) throws SQLException{

@@ -4,6 +4,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GDpmResultsDAO;
+import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.OperationCustomPopupDAO;
@@ -21,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.TestInspectDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperationCustomPopup;
+import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.SnDevHistRpt;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
@@ -28,14 +30,15 @@ import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.InternalCustSerialNumRelQueryResultListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnRefDesignatorDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierSiteDTO;
-import com.tiptech.tipqadatamodel.dto.TraceElementQueryResponseObj;
 import com.tiptech.tipqadatamodel.dto.TraceElementStatusQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ViewDpmResultsQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ViewDpmResultsResponse;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -43,6 +46,8 @@ import com.tiptech.tipqaservices.dto.ComponentPartFromBOMRequestDTO;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMResponseDTO;
 import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMRequestDTO;
 import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMResponseDTO;
+import com.tiptech.tipqaservices.dto.InternalCustSerialNumRelQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.InternalCustSerialNumRelUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.OperationCustomPopup;
@@ -152,6 +157,12 @@ public class TestInspectService {
     
     @Autowired
     private SnProcDAO snProcDAO;
+    
+    @Autowired
+    private GSerialAssignDAO gSerialAssignDAO;
+    
+    @Autowired
+    private DateUtils dateUtils;
     
     final static Logger logger = LogManager.getLogger(TestInspectService.class);  
     
@@ -655,5 +666,60 @@ public class TestInspectService {
         return response;   
     }
     
+    public InternalCustSerialNumRelQueryResultListResponseDTO getInternalCustSerialNumRelQueryResult(InternalCustSerialNumRelQueryRequestDTO request) throws Exception{
+        InternalCustSerialNumRelQueryResultListResponseDTO response = null;
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response = gSerialAssignDAO.getInternalCustSerialNumRelQueryResult(businessUnitList, request.getBusinessUnit(), request.getOperator(), request.getInternalSerialNumber(), request.getAssignRevision(), request.getPartNumber(), request.getEndUsePartModelNumber(), request.getWorkOrder(), request.getCustomerSerialNumber(), request.getSalesOrderNumber(), request.getDateOfOperationFrom(), request.getDateOfOperationTo(), request.getAssetIdentifier(), request.getAssetNumber(), request.getProject(), request.getContract(), request.getContractLine(), request.getCustomer(), request.getLastOperation(), request.getLocationCode());
+        return response;
+    }
     
+    public InternalCustSerialNumRelUpdateRequestDTO updateGSerialAssignRecord(InternalCustSerialNumRelUpdateRequestDTO request) throws Exception {
+        InternalCustSerialNumRelUpdateRequestDTO response = new InternalCustSerialNumRelUpdateRequestDTO();
+        GSerialAssign requestData = request.getgSerialAssignRecord();
+        GSerialAssign gSerialAssignRec = null;
+        long gSerialAssignPk = 0;
+        if(request.isIsUpdating()){
+            gSerialAssignRec = gSerialAssignDAO.getGSerialAssignRecordByPk(requestData.getGSerialAssignPk());
+            if(!isNull(gSerialAssignRec)){
+                gSerialAssignPk = gSerialAssignRec.getGSerialAssignPk();
+            }
+            else{
+                response.setMessage("G_SERIAL_ASSIGN_REC_NOT_FOUND");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        }
+        
+        if(gSerialAssignRec != null && isNullorEmpty(request.getMessage())){
+
+            if(gSerialAssignPk != 0){
+                gSerialAssignRec.setGSerialAssignPk(gSerialAssignPk);
+            }
+
+            String[] excluded = {"GSerialAssignPk","commentsText", "dateModified"};
+            if(request.isIsUpdating()){
+                String[] excludedProperties = {"GSerialAssignPk","commentsText", "dateModified"};
+                boolean canSave = (PropertyHelper.isModified(gSerialAssignRec, requestData, false, excludedProperties));
+                if(canSave){
+                    BeanUtils.copyProperties(requestData, gSerialAssignRec, excluded);
+                    if("T".equalsIgnoreCase(requestData.getIsCustSnTextRevised())){
+                        gSerialAssignRec.setCustSnMtsn(memoService.saveMemoHtml("G", gSerialAssignRec.getBusinessUnit(), requestData.getCommentsText(), gSerialAssignRec.getCustSnMtsn()));
+                    }
+                    gSerialAssignRec.setGSerialAssignPk(gSerialAssignPk);
+                    gSerialAssignRec.setDateModified(dateUtils.getCurrentDBDate());
+                    gSerialAssignRec.setWhoModified(userInfo.getLoginId());
+                    gSerialAssignRec.setRevision(gSerialAssignRec.getRevision() + 1);
+                    gSerialAssignDAO.updateGSerialAssign(gSerialAssignRec);
+                    gSerialAssignRec.setIsCustSnTextRevised("F");
+                    gSerialAssignRec.setIsCustSnAttachmentRevised("F");
+                }
+                else{
+                    response.setMessage("NO_CHANGES_MADE");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                }
+            }
+            response.setgSerialAssignRecord(gSerialAssignRec);
+        }
+        return response;   
+    }
 }
