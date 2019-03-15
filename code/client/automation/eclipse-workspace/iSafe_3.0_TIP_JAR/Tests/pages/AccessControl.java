@@ -2181,6 +2181,8 @@ public class AccessControl extends ApplicationKeywords {
 	}
 
 	public void verifyMenuItemAccessTabPopupGroupName(String popupMessages) {
+		try
+		{
 		String popupMessage = "Popup Message#xpath=//div/label[contains(text(),'" + popupMessages + "')]";
 		WebElement MenuItemAccesspopup = findWebElement(popupMessage);
 		String popupMessageMenuItemAccess = MenuItemAccesspopup.getText().trim();
@@ -2190,8 +2192,17 @@ public class AccessControl extends ApplicationKeywords {
 		} else {
 			testStepFailed(popupMessages + " is not Displayed");
 		}
+	}
+	catch (Exception e)
+	{
+		testStepFailed("Validate Add button functionality failed.ERROR :" +e.getClass());
+		e.printStackTrace();
+		}
+	}
+		
+	
 
-	}	public void verifyButtonisDisabled(String fieldLabel, String id) {
+ public void verifyButtonisDisabled(String fieldLabel, String id) {
 		WebElement button = driver.findElement(By.xpath("//div[@id='" + id + "']//button[@title='" + fieldLabel + "']"));
 		
 		if (!button.isEnabled()) {
@@ -2643,29 +2654,11 @@ public class AccessControl extends ApplicationKeywords {
 			} catch (Exception e) {
 				testStepPassed("Checkbox is not available");
 			}
-	public void verifyMenuItemAccessTabPopupGroupName(String popupMessages) {
-		try {
-			
-		
-		String popupMessage = "Popup Message#xpath=//div/label[contains(text(),'" + popupMessages + "')]";
-		WebElement MenuItemAccesspopup = findWebElement(popupMessage);
-		String popupMessageMenuItemAccess = MenuItemAccesspopup.getText().trim();
-		if (popupMessages.equals(popupMessageMenuItemAccess)) {
-
-		testStepPassed(popupMessages + " is Displayed");
-			} else {
-				testStepFailed(popupMessages + " is not Displayed");
-			}
-
-		}
-	 catch (Exception e) {
-		testStepPassed("Group Name is not available");
-	}
-
 	}
 	
-		
-	public void verifyAccessControlSetupFormisDisplayedInIP(String fieldLabel) {
+ public void verifyAccessControlSetupFormisDisplayedInIP(String fieldLabel) {
+		try
+		{
 			String popup = "popup#xpath=//h3[contains(text(),'" + fieldLabel + "')]";
 			if (isElementDisplayed(popup)) {
 			testStepPassed(fieldLabel + " form is displayed");
@@ -2673,8 +2666,15 @@ public class AccessControl extends ApplicationKeywords {
 			testStepFailed(fieldLabel + " form is not displayed");
 			}
 		}
+		catch (Exception e) {
+			testStepPassed("Failed to display the form name");
+		}
 
-		public void verifyMenuItemAccessTabPopupGroupNames(String popupMessages) {
+		}
+
+	public void verifyMenuItemAccessTabPopupGroupNames(String popupMessages) {
+		try
+		{
 			String popupMessage = "Popup Message#xpath=//legend[text()='" + popupMessages + "']";
 			WebElement MenuItemAccesspopup = findWebElement(popupMessage);
 			String popupMessageMenuItemAccess = MenuItemAccesspopup.getText().trim();
@@ -2684,11 +2684,16 @@ public class AccessControl extends ApplicationKeywords {
 			testStepFailed(popupMessages + " is not Displayed");
 			}
 		}
+		catch (Exception e) {
+			testStepPassed("Failed to display the form name");
+		}
+
+		}
 			
-		public void clickOnCheckbox(String popUpHeaderName, String checkboxValue, String option) {
+	public void clickOnCheckbox(String popUpHeaderName, String checkboxValue, String option) {
+		try
+		{
 			String checkBox = "Checkbox#xpath=//h3[text()='"+popUpHeaderName+"']/parent::div/..//label[normalize-space()='"+checkboxValue+"']/div[@aria-checked='"+option+"']";
-			try
-			{
 			if (isElementPresent(checkBox)) {
 			clickOn(checkBox);
 			} else {
@@ -2696,8 +2701,7 @@ public class AccessControl extends ApplicationKeywords {
 			}
 		}
 			catch (Exception e) {
-				testStepFailed(e.getMessage());
+				testStepFailed("Failed to check the checkbox");
 				}
 			}
 	}
-}

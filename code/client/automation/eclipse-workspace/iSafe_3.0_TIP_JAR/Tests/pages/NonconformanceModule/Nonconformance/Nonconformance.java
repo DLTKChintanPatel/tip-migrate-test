@@ -3841,7 +3841,7 @@ try
 			testStepFailed(optionToExpand +" is not present");
 		}
 	}
-}
+
 
 public void CreateNC_MandatoryFieldsInIdentificationTab1(String NCtype, String NCsummary, String Ponumber,
 		String lotqty, String DrawingNumber) {
@@ -4608,6 +4608,7 @@ public void clickonAccessDropdownOption(String dropdownValue) {
 		e.printStackTrace();
 	}
 
+}
 }
 
 
